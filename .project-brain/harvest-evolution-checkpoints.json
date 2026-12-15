@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T09:11:40.408Z",
+  "last_updated": "2026-12-15T09:32:57.063Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T08:50:31.172Z",
@@ -958,12 +958,12 @@
       "staged_for_review": 1
     },
     "redisearch-redisearch-learnings.md": {
-      "processed_at": "2026-12-14T04:37:49.487Z",
+      "processed_at": "2026-12-15T09:32:54.931Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "salvo-rs-salvo-learnings.md": {
-      "processed_at": "2026-12-13T22:36:25.260Z",
+      "processed_at": "2026-12-15T09:32:08.841Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1363,7 +1363,7 @@
       "staged_for_review": 1
     },
     "nginx-kubernetes-ingress-learnings.md": {
-      "processed_at": "2026-12-08T20:02:35.511Z",
+      "processed_at": "2026-12-15T09:32:50.679Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -4903,7 +4903,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 10992,
-  "total_canonical_promoted": 975,
-  "total_staged_for_review": 8177
+  "total_dossiers_evaluated": 10995,
+  "total_canonical_promoted": 976,
+  "total_staged_for_review": 8179
 }

@@ -4,24 +4,24 @@
 {
   "source_repository": "RediSearch/RediSearch",
   "source_url": "https://github.com/RediSearch/RediSearch",
-  "source_version": "4d643e7f",
+  "source_version": "d381952d",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-12T08:59:51.945Z",
+  "timestamp": "2026-12-15T09:32:02.731Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-redisearch-redisearch",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `4d643e7f`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-12T08:59:51.945Z`  
+> **Provenance**: Harvested from [RediSearch/RediSearch](https://github.com/RediSearch/RediSearch) (Revision: `d381952d`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-15T09:32:02.731Z`  
 > **Learning ID**: `learn-github-redisearch-redisearch`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from RediSearch/RediSearch:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T08:59:50.249Z  
+> **Harvest Timestamp**: 2026-12-15T09:32:00.375Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -689,6 +689,27 @@ const RETRO_SCHEMA = Object.fromEntries(
   ]),
 );
 
+/** A blocker an operator may waive for one revision of a stage, titled as the operator reads it. */
+export type Blocker = { stage: Stage; candidate: string; title: string } & (
+  | { kind: 'gate'; problem: string }
+  | { kind: 'floor' }
+  | { kind: 'bench'; command: string; problem: string }
+);
+
+/** A blocker as the worker hears of it: a floor's measurements stay private. */
+const toldWorker = (b: Blocker) =>
+  b.kind === 'floor' ? `${b.stage} at ${b.candidate.slice(0, 10)}: the growth floor` : b.title;
+
+/** What tells a blocker from every other, its title aside. */
+const blockerKey = (b: Blocker) =>
+  JSON.stringify([
+    b.kind,
+    b.stage,
+    b.candidate,
+    'problem' in b && b.problem,
+    'command' in b && b.command,
+  ]);
+
 /** Something the worker can do, which the host offers as a tool named by {@link Host.toolName}. */
 export interface Operation {
   name: string;
@@ -814,23 +835,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
     },
     {
       name: 'amend',
-      description: `${guidance('planning')} Amend the recorded plan with a one-line reason and whole replacement parts: header is every field except stages; stages names the complete stage parts to replace. Reviews only the changed parts. Invalidates the first changed part and every stage after it.`,
-      schema: {
-        type: 'object',
-        properties: {
-          reason: { type: 'string' },
-          header: { type: 'object' },
-          stages: {
-            type: 'object',
-            properties: Object.fromEntries(stages.map((s) => [s, { type: 'object' }])),
-            additionalProperties: false,
-          },
-        },
-        required: ['reason'],
-      },
-      run: (input, thread, signal) =>
-        withOwnedJob(tool('amend'), thread, async (state) => {
- 
+      description: `${guidance('plannin
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/gates.ts`
@@ -1294,6 +1299,8 @@ export interface Job<X = {}> {
   floorWaivers: {
     stage: Stage;
     candidate: string;
+    /** Absent from waivers recorded before floor waivers took a reason. */
+    reason?: string;
     at: string;
     by: string;
     applied?: { tokens: number; evidence: number };
@@ -1492,8 +1499,7 @@ export interface Retro {
 /** A short digest of `parts`, independent of the order of keys in any object among them. */
 export function hash(...parts: unknown[]): string {
   const sorted = (_: string, value: unknown) =>
-    value && typeof value === 'object' && !Array.isArray(value)
-      ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.local
+    value && typeof value === 'object' && 
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/plan.ts`
@@ -1947,11 +1953,11 @@ export interface Profile<X = {}> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #12532** (2026-12-07): **[BUG] Search on Flash: TAG compaction fails with "operand's last doc id is not greater than previous operands'" and the shard aborts (SIGABRT) while indexing ~100M HASHes**
-  *Symptoms*: **Describe the bug**  On Redis Software Flex with Search on Flash, building a new index over about 100M existing HASHes crashed the shard. The Search log showed an inverted-index merge-order error:  ``` operand's last doc id is not greater than previous operands' ```  A failed TAG column-family compaction and a Search panic followed. Redis exited with SIGABRT (signal 6) and restarted inside the same container. There were no OOM or OOM-kill events.  This is filed separately from #12458, which mentions this abort only as possibly related. A shard abort is a different symptom from wrong TAG membership, and no shared cause is established.  **To Reproduce** (one full-scale run; no minimal reproduction yet)  1. Dedicated Flex database: one shard, Search on Flash, 12 GiB Flex RAM cache, 24 GiB container memory limit, persistence off. 2. One client writes 99,997,497 HASHes under one prefix (105 fields, the ClickBench `hits` table), taking about 3 h 40 min. 3. Create `FT.CREATE … ON HASH … SKIPINITIALSCAN` with 77 `NUMERIC` and 28 `TAG SEPARATOR "\x1f" CASESENSITIVE INDEXEMPTY` attributes, with no `SORTABLE`. 4. Feed existing HASHes to the index by rewriting one field with its existing value, in batches of up to 256 keys via a Redis Function. This comes from our client code at the commit used; the run did not log it separately. 5. Indexing ran at about 3,770 documents/s. The last sample before the abort showed 1,584,640 indexed documents and zero indexing failures.  After restart, the
+- **Issue #12933** (2026-12-14): **[BUG] HNSW KNN SORTBY d ASC ranks NaN distances ahead of finite neighbors (FLOAT16 COSINE and FLOAT32 L2/IP)**
+  *Symptoms*: **Describe the bug** In RediSearch HNSW vector queries with `SORTBY d ASC`, documents whose vector distance evaluates to `NaN` are silently ranked ahead of valid finite neighbors, polluting Top-K results. This reproduces in two distinct ways: 1. **FLOAT16 quantization (`COSINE`)**: Switching an HNSW `COSINE` index from `FLOAT32` to `FLOAT16` causes a zero vector (`[0,0,0,0]`) to produce `d = nan` and sort ahead of a finite neighbor (`d = 0.10546875`). 2. **FLOAT32 `L2` / `IP`**: Inserting a vector containing `NaN` into an HNSW `L2` or `IP` index causes `SORTBY d ASC` to rank the `NaN` document ahead of a valid finite neighbor (`d = 0.5`).  **To Reproduce** ```python import struct, numpy as np, redis  r = redis.Redis(host="127.0.0.1", port=6379, decode_responses=False)  # Case 1: FLOAT16 COSINE zero vector -> NaN ranks ahead of finite 0.1055 r.execute_command("FT.CREATE", "f16c", "ON", "HASH", "PREFIX", "1", "a:",                   "SCHEMA", "v", "VECTOR", "HNSW", "6", "TYPE", "FLOAT16", "DIM", "4", "DISTANCE_METRIC", "COSINE") r.hset("a:1", mapping={"v": np.array([1, 0, 0, 0], dtype=np.float16).tobytes()}) r.hset("a:2", mapping={"v": np.array([0, 0, 0, 0], dtype=np.float16).tobytes()}) r.hset("a:3", mapping={"v": np.array([1, 0.5, 0, 0], dtype=np.float16).tobytes()}) q1 = np.array([1, 0, 0, 0], dtype=np.float16).tobytes() print("FLOAT16 COSINE:", r.execute_command("FT.SEARCH", "f16c", "*=>[KNN 3 @v $B AS d]",       "PARAMS", "2", "B", q1, "SORTBY", "d", "ASC", "RETURN", "1", 
 
-- **Issue #12458** (2026-11-29): **[BUG] Flex TAG INDEXEMPTY GC can add empty-valued documents to a nonempty TAG result**
-  *Symptoms*: **Describe the bug**  On Redis Software Flex with Search on Flash, a TAG field declared with `INDEXEMPTY` returned an empty-valued HASH for a nonempty TAG query after native index GC. Before GC the query returned only the correct nonempty document; the HASH values did not change.  This was reproduced on Software/Flex only, not Redis Community. Please route to the appropriate Software/Flex component if the fix belongs outside this repository.  **Captured reproduction sequence**  These names are sanitized; no backend connection details or credentials are included.  1. On a dedicated empty Flex database with Search on Flash, create an `ON HASH` index for a unique prefix, schema `f TAG SEPARATOR <U+001F> CASESENSITIVE INDEXEMPTY`. 2. Write HASHes in this order: `empty` with `f=""`, `redis` with `f="redis"`, then `deleted` with `f="search"`. 3. Delete `deleted`. Before GC: `*` returns `empty, redis`; `@f:{redis}` returns only `redis`; `@f:{search}` returns no documents; `@f:{""}` returns only `empty`. 4. Run a native index GC cycle in the isolated test fixture. The captured GC invocation completed successfully. 5. After GC, `@f:{redis}` returns both `empty` and `redis`. `HGET empty f` still returns the empty string. The all-document query still returns the same two surviving HASHes; the deleted `search` value still has no match.  We have not established how frequently an ordinary workload reaches this state or reproduced it on a newer supported Software build.  **Expected behavior
+- **Issue #12815** (2026-12-14): **[BUG] FT.SPELLCHECK returns suggestions for terms shorter than three characters**
+  *Symptoms*: **Describe the bug**  In Redis Open Source 8.10.3 with the bundled RediSearch 8.10.1 module, `FT.SPELLCHECK` incorrectly returns one- and two-character ASCII query tokens as misspelled terms and provides spelling suggesstions for them.  According to the [official spellchecking documentation](https://redis.io/docs/latest/develop/ai/search-and-query/advanced-concepts/spellcheck/), a term must contain at least three characters to be eligible for spellchecking.  **To Reproduce** Steps to reproduce the behavior: ``` FT.CREATE repro:spell:idx ON HASH PREFIX 1 repro:spell:doc: SCHEMA body TEXT HSET repro:spell:doc:1 body controlword FT.DICTADD repro:spell:dict y qy qzy wqy FT.SPELLCHECK repro:spell:idx x TERMS INCLUDE repro:spell:dict FT.SPELLCHECK repro:spell:idx qx TERMS INCLUDE repro:spell:dict FT.SPELLCHECK repro:spell:idx qzx TERMS INCLUDE repro:spell:dict FT.SPELLCHECK repro:spell:idx wqx TERMS INCLUDE repro:spell:dict ```  **Expected behavior**  One- and two-character tokens should not be returned as misspelled `TERM` entries.  Three-character and longer tokens should remain eligible for spelling suggestions, provided they satisfy the other documented conditions.   **Additional context**  Related Reference : https://github.com/redis/redis/issues/16324 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1968,257 +1974,405 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a5d3ffe5` (2026-12-11)
-**Commit Message**: [MOD-22069] Fix safe loader memory leaks on upstream EOF or error (#12895)
+### Incident Patch 1: `cd4de87e` (2026-12-14)
+**Commit Message**: [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update (#12970)
 
-Fix safe loader scratch result leaks on EOF and error
+The gcc:12-bookworm CI job fails to compile C++ that includes <mutex>
+(cannot convert '<brace-enclosed initializer list>' to 'unsigned int').
+The apt install upgrades libc6-dev to 2.36-9+deb12u15, which changes
+PTHREAD_COND_INITIALIZER, but GCC's fixincludes copy of pthread.h keeps the
+old one and shadows the system header. Delete that stale copy after apt.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-87d7586e-f7da-47d9-8472-238e77c525ae
-
-Co-authored-by: Amp <[REDACTED_EMAIL]>
-
-**File**: `src/result_processor.c` (modified, +1/-0)
+**File**: `.install/debian_gnu_linux_12.sh` (modified, +5/-0)
 ```diff
-@@ -1764,6 +1764,7 @@ static int rpSafeLoaderNext_Accumulate(ResultProcessor *rp, SearchResult *res) {
-       break;
-     }
-   }
-+  SearchResult_Destroy(&resToBuffer);
-   rp->parent->resultLimit = bufferLimit; // Restore the result limit
-   // A stop requested by this loader's checkpoint under a RETURN stop policy still ends the query
-   // after this buffer. A stop held upstream ends it when that stage runs out of rows.
-```
-
-**File**: `tests/pytests/test_multithread.py` (modified, +23/-0)
-```diff
-@@ -15,6 +15,29 @@ def initEnv(moduleArgs: str = 'WORKERS 1', **kwargs):
-     return env
+@@ -6,5 +6,10 @@ MODE=$1 # whether to install using sudo or not
+ apt_install git wget build-essential openssl libssl-dev \
+         rsync unzip curl gdb
  
- 
-+@skip(cluster=True)
-+def test_safe_loader_upstream_error_cleanup():
-+    """An APPLY error must release the scratch result's document metadata reference."""
-+    env = initEnv()
-+    env.expect('FT.CREATE', 'idx', 'SCHEMA', 't', 'TEXT', 'n', 'NUMERIC', 'SORTABLE').ok()
-+    getConnectionByEnv(env).execute_command('HSET', 'doc:0', 't', 'hello')
-+    env.expect('FT.AGGREGATE', 'idx', '*', 'APPLY', '@n * 2', 'AS', 'doubled',
-+               'GROUPBY', 1, '@t', 'REDUCE', 'COUNT', 0, 'AS', 'count').error().contains(
-+        'Could not find the value for a parameter name, consider using EXISTS if applicable for n')
++# A GCC built from source (as in the gcc:* images) keeps a fixincludes copy of
++# pthread.h that goes stale when glibc is updated (new PTHREAD_COND_INITIALIZER
++# layout) and shadows the system header; drop it. Distro GCC has no such copy.
++_sh "fixed_dir=\"\$(gcc -print-file-name=include-fixed 2>/dev/null || true)\"; if [ \"\${fixed_dir#/}\" != \"\$fixed_dir\" ] && [ -f \"\$fixed_dir/pthread.h\" ]; then echo \"Removing stale fixincludes header \$fixed_dir/pthread.h\"; $MODE rm -f \"\$fixed_dir/pthread.h\"; fi"
 +
-+
-+@skip(cluster=True)
-+def test_safe_loader_upstream_eof_cleanup():
-+    """A pager reaching EOF must release scratch row storage, checked by LeakSanitizer."""
-+    env = initEnv()
-+    env.expect('FT.CREATE', 'idx', 'SCHEMA', 'v', 'VECTOR', 'FLAT', 6,
-+               'TYPE', 'FLOAT32', 'DIM', 1, 'DISTANCE_METRIC', 'L2').ok()
-+    vector = b'\x00\x00\x80\x3f'
-+    getConnectionByEnv(env).execute_command('HSET', 'doc:0', 'v', vector)
-+    env.expect('FT.SEARCH', 'idx', '*=>[KNN 1 @v $vec]', 'LIMIT', 1, 10,
-+               'PARAMS', 2, 'vec', vector, 'DIALECT', 2).equal([1])
-+
-+
- @skip(cluster=True)
- def test_workers_pause_nowait():
-     """Pause dispatch while a query is parked and keep the next query queued until resume."""
+ # Need clang for LTO
+ source "$(dirname "${BASH_SOURCE[0]}")/install_llvm.sh" $MODE
 ```
 
 ---
 
-### Incident Patch 2: `5a278dfd` (2026-12-10)
-**Commit Message**: rust-port: require swap mutants only for Rust code it adds (#12889)
+### Incident Patch 2: `c88cf7f6` (2026-12-14)
+**Commit Message**: [MOD-21803][MOD-21801] Regression tests for many-field reply rows and many-term tag phrases (#12934)
 
-The swap gate asked for a mutants check whenever the swap touched Rust
-outside its FFI crate. A swap that only deletes a C benchmark's build
-script or links the FFI crate in with extern crate or use gives cargo
-mutants nothing to mutate, so the check then fails as finding no mutants
-and the swap cannot be admitted either way.
+Regression tests for many-field reply rows and many-term tag phrases
 
-The gate now counts a file only when its added lines hold code beyond
-comments, attributes, use, extern crate and mod declarations. Any added
-function, statement or macro call still requires the check.
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Amp-Thread-ID: https://ampcode.com/threads/T-27668eac-9c6c-45c6-9f95-f3aa32891648
-
-**File**: `.amp/plugins/rust-port/c-to-rust/port.ts` (modified, +20/-2)
+**File**: `tests/pytests/test_aggregate.py` (modified, +17/-0)
 ```diff
-@@ -308,8 +308,12 @@ export async function checkSwap(
-       `${o.stage} changes the pure crate ${o.rust} writes (${misplaced.join(', ')}): move these ` +
-         `changes into the ${o.rust} commit, claim ${o.rust} again, then rebase ${o.stage} onto it`,
-     );
--  // Exports are not mutation candidates, but other Rust the swap adds is.
--  const pure = changed.filter((f) => layout.isPure(f) && !misplaced.includes(f));
-+  // Exports are not mutation candidates, but other Rust the swap adds is. Deleted lines, imports
-+  // and linkage, such as a removed build script or an `extern crate`, give it nothing to mutate.
-+  const pure = o.files
-+    .filter((f) => changed.includes(f.path) && layout.isPure(f.path) && addsCode(f.added))
-+    .map((f) => f.path)
-+    .filter((f) => !misplaced.includes(f));
-   if (pure.length && !o.plan.stages[o.stage].checks.flat().some((c) => c.kind === 'mutants'))
-     problems.push(
-       `${o.stage} changes Rust outside its FFI crate (${pure.join(', ')}): add a mutants check`,
-@@ -353,6 +357,20 @@ export async function checkSwap(
-   return problems;
- }
+@@ -1882,6 +1882,23 @@ def testeAggregateBadApplyFunction(env):
+         .contains("Unknown function name 'unexisting_function'")
  
-+/**
-+ * Whether added Rust lines hold anything but comments, attributes, `use`, `extern crate` and
-+ * `mod` declarations: code cargo mutants could mutate. A macro call counts, since it may expand
-+ * to code.
-+ */
-+function addsCode(added: string[]): boolean {
-+  const rest = added
-+    .join('\n')
-+    .replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, '')
-+    .replace(/#!?\[[^\]]*\]/g, '')
-+    .replace(/\b(pub(\([^)]*\))?\s+)?(use|extern\s+crate)\b[^;]*;|\bmod\s+\w+\s*;/g, '');
-+  return /\S/.test(rest);
-+}
+ 
++def testAggregateManyReplyFields(env):
++    """Tests that FT.AGGREGATE replies with every field of a row that has many
++    APPLY fields, in order."""
++    n_fields = 200
++    env.expect('FT.CREATE', 'idx', 'SCHEMA', 't', 'TEXT').ok()
++    conn = getConnectionByEnv(env)
++    conn.execute_command('HSET', 'doc:1', 't', 'x')
 +
- /**
-  * The C and C++ tests a diff deletes: definitions it removes and does not add back, as a
-  * rewritten one would be. Only the swap may delete them, each listed in `replacedTests`.
++    apply_args = []
++    expected_row = []
++    for i in range(n_fields):
++        apply_args += ['APPLY', str(i), 'AS', f'f{i}']
++        expected_row += [f'f{i}', str(i)]
++
++    res = env.cmd('FT.AGGREGATE', 'idx', '*', *apply_args)
++    env.assertEqual(res, [1, expected_row])
++
+ def testWithoutCountWithSortBy(env):
+     """Tests that we sort correctly when using WITHOUTCOUNT and SORTBY"""
+     env.cmd('FT.CREATE', 'idx', 'SCHEMA',
 ```
 
-**File**: `.amp/plugins/rust-port/dist/plugin.js` (modified, +19/-2)
+**File**: `tests/pytests/test_hybrid_apply_filter.py` (modified, +20/-0)
 ```diff
-@@ -22018,8 +22018,12 @@ async function checkSwap(layout, o) {
-     if (misplaced.length)
-         problems.push(`${o.stage} changes the pure crate ${o.rust} writes (${misplaced.join(', ')}): move these ` +
-             `changes into the ${o.rust} commit, claim ${o.rust} again, then rebase ${o.stage} onto it`);
--    // Exports are not mutation candidates, but other Rust the swap adds is.
--    const pure = changed.filter((f) => layout.isPure(f) && !misplaced.includes(f));
-+    // Exports are not mutation candidates, but other Rust the swap adds is. Deleted lines, imports
-+    // and linkage, such as a removed build script or an `extern crate`, give it nothing to mutate.
-+    const pure = o.files
-+        .filter((f) => changed.includes(f.path) && layout.isPure(f.path) && addsCode(f.added))
-+        .map((f) => f.path)
-+        .filter((f) => !misplaced.includes(f));
-     if (pure.length && !o.plan.stages[o.stage].checks.flat().some((c) => c.kind === 'mutants'))
-         problems.push(`${o.stage} changes Rust outside its FFI crate (${pure.join(', ')}): add a mutants check`);
-     const headers = tracked.filter((f) => f.startsWith(layout.headers));
-@@ -22056,6 +22060,19 @@ async function checkSwap(layout, o) {
-             'that calls it at the Rust API');
-     return problems;
- }
-+/**
-+ * Whether added Rust lines hold anything but comments, attributes, `use`, `extern crate` and
-+ * `mod` declarations: code cargo mutants could mutate. A macro call counts, since it may expand
-+ * to code.
-+ */
-+function addsCode(added) {
-+    const rest = added
-+        .join('\n')
-+        .replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, '')
-+        .replace(/#!?\[[^\]]*\]/g, '')
-+        .replace(/\b(pub(\([^)]*\))?\s+)?(use|extern\s+crate)\b[^;]*;|\bmod\s+\w+\s*;/g, '');
-+    return /\S/.test(rest);
-+}
- /**
-  * The C and C++ tests a diff deletes: definitions it removes and does not add back, as a
-  * rewritten one would be. Only the swap may delete them, each listed in `replacedTests`.
+@@ -151,3 +151,23 @@ def run_matched_terms(*extra_search_args):
+     # Requesting a score must not change the matched_terms() output: the no-score
+     # path now agrees with the path that already preserved the index result.
+     env.assertEqual(run_matched_terms('YIELD_SCORE_AS', 's_score'), terms)
++
++def test_hybrid_apply_many_reply_fields():
++    """Tests that FT.HYBRID replies with every field of rows that have many
++    APPLY fields."""
++    env = Env()
++    setup_basic_index(env)
++    query_vector = np.array([0, 0]).astype(np.float32).tobytes()
++    n_fields = 200
++
++    apply_args = []
++    for i in range(n_fields):
++        apply_args += ['APPLY', str(i), 'AS', f'f{i}']
++
++    response = env.cmd('FT.HYBRID', 'idx', 'SEARCH', 'shoes', 'VSIM', '@embedding', '$BLOB',
++        'LOAD', '1', '@__key', *apply_args, 'PARAMS', '2', 'BLOB', query_vector)
++    results, count = get_results_from_hybrid_response(response)
++    env.assertEqual(set(results.keys()), {'doc:1', 'doc:2', 'doc:3', 'doc:4'}, message=response)
++    for key, row in results.items():
++        for i in range(n_fields):
++            env.assertEqual(row.get(f'f{i}'), str(i), message=(key, row))
 ```
 
-**File**: `.amp/plugins/rust-port/redisearch/test/gates.test.ts` (modified, +29/-0)
+**File**: `tests/pytests/test_tags.py` (modified, +16/-0)
 ```diff
-@@ -240,6 +240,35 @@ test('the swap may change the tests of the pure crate the Rust writes, and other
-   ]);
- });
- 
-+test('a swap needs a mutants check only for Rust code it adds outside its FFI crate', async () => {
-+  const { commit, diff, swap } = await repository();
-+  const bencher = 'src/redisearch_rs/geo_bencher/';
-+  const base = await commit({
-+    [`${bencher}build.rs`]: 'fn main() {\n    build_utils::bind_foreign_c_symbols();\n}\n',
-+    [`${bencher}src/lib.rs`]: 'pub fn bench() {}\n',
-+  });
-+  const plan = portPlan({
-+    module: [],
-+    symbols: [],
-+    replacedTests: [],
-+    stages: { swap: { checks: [] } },
-+  });
-+  const check = async (candidate: string) => swap(plan, candidate, await diff(base, candidate));
-+  // Deleting a build script and linking a crate in give cargo mutants nothing to mutate.
-+  const linkage = await commit({
-+    [`${bencher}build.rs`]: '',
-+    [`${bencher}src/lib.rs`]:
-+      '// Links the exports.\nextern crate geo_ffi as _;\n#[expect(unused)]\nuse geo::Geo;\npub fn bench() {}\n',
-+  });
-+  assert.deepEqual(await check(linkage), []);
-+  const behavior = await commit({
-+    [`${bencher}src/lib.rs`]: 'extern crate geo_ffi as _;\npub fn bench() -> u32 {\n    1\n}\n',
-+  });
-+  assert.deepEqual(await check(behavior), [
-+    `swap changes Rust outside its FFI crate (${bencher}src/lib.rs): add a mutants check`,
-+  ]);
-+});
+@@ -1392,3 +1392,19 @@ def testDialect1TagQueryOnANonTagFieldMatchesNothing(env):
+         env.expect('FT.SEARCH', 'idx', f'@{field}:{{red}}', 'DIALECT', 1).equal([0])
+         env.expect('FT.SEARCH', 'idx', f'@{field}:{{red}} @t:{{red}}', 'DIALECT', 1).equal([0])
+     env.expect('FT.SEARCH', 'idx', '@t:{red}', 'NOCONTENT', 'DIALECT', 1).equal([1, 'doc:1'])
 +
- test('a plan made before replacedTests existed replaces no test', async () => {
-   const { commit, swap } = await repository();
-   const plan = portPlan({ module: [], symbols: [], stages: { swap: { checks: [] } } });
++def testTagPhraseManyTerms(env):
++    """Tests that a tag phrase with many terms matches the tag value made of
++    those terms joined by spaces."""
++    # Keep the joined value under the 4096-byte tag length limit.
++    n_terms = 800
++    conn = getConnectionByEnv(env)
++    env.expect('FT.CREATE', 'idx', 'SCHEMA', 't', 'TAG').ok()
++
++    words = [f'w{i}' for i in range(n_terms)]
++    conn.execute_command('HSET', 'doc1', 't', ' '.join(words))
++    conn.execute_command('HSET', 'doc2', 't', ' '.join(words[:-1]))
++
++    # Upper-case query terms are lower-cased on a non case-sensitive field before joining.
++    query = '@t:{' + ' '.join(w.upper() for w in words) + '}'
++    env.expect('FT.SEARCH', 'idx', query, 'NOCONTENT').equal([1, 'doc1'])
 ```
 
 ---
 
-### Incident Patch 3: `4d643e7f` (2026-12-11)
-**Commit Message**: [MOD-22069] Prevent debug scan overread after index creation (#12898)
+### Incident Patch 3: `c8967713` (2026-12-14)
+**Commit Message**: FT.SPELLCHECK and FT.SUGGET reject terms shorter than MINPREFIX (#12905)
 
-Fix debug scan callback selection for queued scanners
+* Reject spellcheck terms and dictionary entries shorter than MINPREFIX
 
-Amp-Thread-ID: https://ampcode.com/threads/T-2cd000f7-8db3-4b5e-beb9-1dce22f7412e
+FT.SPELLCHECK returned suggestions for one- and two-character query terms,
+contradicting the documented minimum. It now fails with a clear error when
+any query term is shorter than MINPREFIX, before a reply is started.
+FT.DICTADD applies the same minimum and rejects the whole command, adding
+nothing, when any term is too short.
 
-Co-authored-by: Amp <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/indexes_scan.c` (modified, +2/-2)
+* Drop the FT.DICTADD minimum and fix the remaining spellcheck test
+
+FT.DICTADD no longer enforces MINPREFIX: the check also rejected internal
+traffic that replays stored dictionaries (slot migration, replication), so
+one short term could fail a whole transfer. Only FT.SPELLCHECK query terms
+are validated now. A surrogate-term test that spellchecked a single
+character is moved to a two-character query.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* Reject FT.SUGGET prefixes shorter than MINPREFIX
+
+FT.SUGGET now fails with a clear error when the prefix is shorter than
+MINPREFIX, with or without FUZZY. The FT.SPELLCHECK error now uses the
+SEARCH_QUERY_
+
+**File**: `src/module.c` (modified, +7/-0)
 ```diff
-@@ -417,8 +417,8 @@ static void Indexes_ScanAndReindexTask(IndexesScanner *scanner) {
-   } else {
-     RedisModule_Log(ctx, "notice", "Scanning index %s in background", scanner->spec_name_for_logs);
+@@ -411,6 +411,13 @@ int SpellCheckCommand(RedisModuleCtx *ctx, RedisModuleString **argv, int argc) {
+     goto end;
    }
--  if (globalDebugCtx.debugMode) {
--    // If we are in debug mode, we need to use the debug scanner function
-+  if (scanner->isDebug) {
-+    // The callback requires a DebugIndexesScanner, even if debug mode changed after queueing.
-     scanner_func = (RedisModuleScanCB)DebugIndexes_ScanProc;
  
-     // If background indexing paused, wait until it is resumed
++  // Terms shorter than MINPREFIX are rejected up front, before any reply is started.
++  if (SpellCheck_ValidateTermLengths(&qast, RSGlobalConfig.iteratorsConfigParams.minTermPrefix,
++                                     &status) != REDISMODULE_OK) {
++    RedisModule_ReplyWithError(ctx, QueryError_GetUserError(&status));
++    goto end;
++  }
++
+   includeDict = array_new(const char *, DICT_INITIAL_SIZE);
+   excludeDict = array_new(const char *, DICT_INITIAL_SIZE);
+ 
 ```
 
-**File**: `tests/pytests/test_debug_commands.py` (modified, +16/-0)
+**File**: `src/spell_check.c` (modified, +23/-0)
 ```diff
-@@ -671,6 +671,22 @@ def testPauseOnScannedDocs(env: Env):
-     docs_in_index = env.cmd('FT.SEARCH', 'idx2', '*')[0]
-     env.assertEqual(docs_in_index, num_docs)
+@@ -329,6 +329,29 @@ static bool SpellCheck_CheckTermDictsExistance(SpellCheckCtx *scCtx) {
+   return true;
+ }
  
-+@skip(cluster=True)
-+def testEnableDebugAfterScanQueued(env: Env):
-+    """Enabling debug mode must not turn a queued normal scanner into a debug scanner."""
-+    env.expect('HSET', 'doc', 'name', 'hello').equal(1)
-+    # EXEC holds the GIL until debug mode is enabled, after the normal scanner is allocated.
-+    env.expect('MULTI').ok()
-+    env.expect('FT.CREATE', 'idx', 'SCHEMA', 'name', 'TEXT').equal('QUEUED')
-+    env.expect(bgScanCommand(), 'SET_PAUSE_BEFORE_SCAN', 'true').equal('QUEUED')
++static int validateTermLenCallback(QueryNode *n, QueryNode *orig, void *arg) {
++  uint32_t minTermLen = *(uint32_t *)((void **)arg)[0];
++  QueryError *status = ((void **)arg)[1];
++  if (n->type == QN_TOKEN && n->tn.len < minTermLen) {
++    QueryError_SetWithUserDataFmt(status, QUERY_ERROR_CODE_INVAL,
++                                  "Term is shorter than the minimum length for spell checking "
++                                  "(MINPREFIX)",
++                                  ": '%.*s' has fewer than %u characters", (int)n->tn.len,
++                                  n->tn.str, minTermLen);
++    return 0;
++  }
++  return 1;
++}
++
++int SpellCheck_ValidateTermLengths(QueryAST *q, uint32_t minTermLen, QueryError *status) {
++  if (!q->root) {
++    return REDISMODULE_OK;
++  }
++  void *args[2] = {&minTermLen, status};
++  return QueryNode_ForEach(q->root, validateTermLenCallback, args, 1) ? REDISMODULE_OK
++                                                                      : REDISMODULE_ERR;
++}
++
+ static int forEachCallback(QueryNode *n, QueryNode *orig, void *arg) {
+   SpellCheckCtx *scCtx = arg;
+   if (n->type == QN_TOKEN &&
+```
+
+**File**: `src/spell_check.h` (modified, +7/-0)
+```diff
+@@ -51,4 +51,11 @@ void SpellCheck_SendReplyOnTerm(RedisModule_Reply *reply, char *term, size_t len
+                                 SpellCheckCandidates *s, uint64_t totalDocNumber);
+ void SpellCheck_Reply(SpellCheckCtx *ctx, QueryAST *q);
+ 
++/**
++ * Checks that every term of the parsed query is at least `minTermLen` bytes long, the same
++ * minimum `MINPREFIX` applies to prefix expansions. On the first shorter term, sets an error
++ * on `status` and returns REDISMODULE_ERR; otherwise returns REDISMODULE_OK.
++ */
++int SpellCheck_ValidateTermLengths(QueryAST *q, uint32_t minTermLen, QueryError *status);
++
+ #endif /* SRC_SPELL_CHECK_H_ */
+```
+
+**File**: `src/suggest.c` (modified, +10/-0)
+```diff
+@@ -10,6 +10,7 @@
+ #include <stddef.h>
+ #include <strings.h>
+ 
++#include "config.h"
+ #include "redisearch.h"
+ #include "rmutil/util.h"
+ #include "rmutil/args.h"
+@@ -310,6 +311,15 @@ int RSSuggestGetCommand(RedisModuleCtx *ctx, RedisModuleString **argv, int argc)
+   if (len > TRIE_MAX_PREFIX * sizeof(rune)) {
+     return RedisModule_ReplyWithError(ctx, "Invalid query length");
+   }
++  // A prefix shorter than MINPREFIX would expand over too much of the trie.
++  uint32_t minPrefix = RSGlobalConfig.iteratorsConfigParams.minTermPrefix;
++  if (len < minPrefix) {
++    return RedisModule_ReplyWithErrorFormat(
++        ctx,
++        "Prefix is shorter than the minimum length (MINPREFIX): '%.*s' has fewer than %u "
++        "characters",
++        (int)len, s, minPrefix);
++  }
+ 
+   SuggestOptions options = {.numResults = 5};
+   QueryError status = QueryError_Default();
+```
+
+**File**: `tests/pytests/test_dict_trie_encoding.py` (modified, +5/-5)
+```diff
+@@ -277,14 +277,14 @@ def testSpellCheckIncludeSurfacesMangledEntry(env):
+     env.assertEqual(res, [['TERM', 'abc', [['0', '!bc']]]])
+ 
+ def testSpellCheckIncludeSurrogateMakesReplyInvalidUtf8(env):
+-    # A lone-surrogate dictionary entry (rune 0xD800, one edit away from any
+-    # single-char query term) is re-encoded verbatim into the FT.SPELLCHECK
++    # A dictionary entry holding a lone surrogate (rune 0xD800 after 'a', one edit
++    # away from the query term 'ax') is re-encoded verbatim into the FT.SPELLCHECK
+     # reply: like DICTDUMP, the reply itself becomes invalid UTF-8.
+     env.cmd('ft.create', 'idx', 'ON', 'HASH', 'SCHEMA', 't', 'TEXT')
+-    env.cmd('ft.dictadd', 'dict', b'\xed\xa0\x80')
+-    res = env.cmd('ft.spellcheck', 'idx', 'x', 'TERMS', 'INCLUDE', 'dict',
++    env.cmd('ft.dictadd', 'dict', b'a\xed\xa0\x80')
++    res = env.cmd('ft.spellcheck', 'idx', 'ax', 'TERMS', 'INCLUDE', 'dict',
+                   **{NEVER_DECODE: []})
+-    env.assertEqual(res, [[b'TERM', b'x', [[b'0', b'\xed\xa0\x80']]]])
++    env.assertEqual(res, [[b'TERM', b'ax', [[b'0', b'a\xed\xa0\x80']]]])
+ 
+ def testSpellCheckExcludeMatchesNulTruncatedEntry(env):
+     # DICTADD b'foo\x00bar' stores 'foo'. The EXCLUDE lookup is an exact
+```
+
+**File**: `tests/pytests/test_spell_check.py` (modified, +31/-0)
+```diff
+@@ -252,3 +252,34 @@ def test_spell_check_with_params(env:Env):
+     res1 = env.cmd('ft.spellcheck', 'idx', '%hell%', 'DIALECT', '2')
+     res2 = env.cmd('ft.spellcheck', 'idx', '%$tok%', 'PARAMS', '2', 'tok', 'hell', 'DIALECT', '2')
+     compare_lists(env, res1, res2)
++
++def testSpellCheckRejectsTermShorterThanMinPrefix(env):
++    """A query term shorter than MINPREFIX fails with a clear error instead of getting suggestions."""
++    env.expect('FT.CREATE', 'idx', 'ON', 'HASH', 'SCHEMA', 'body', 'TEXT').ok()
++    env.expect('FT.DICTADD', 'dict', 'y', 'qy', 'qzy').equal(3)
++    with env.getClusterConnectionIfNeeded() as conn:
++        conn.execute_command('HSET', '{spellcheck}:1', 'body', 'controlword')
++    waitForIndex(env, 'idx')
++
++    # MINPREFIX defaults to 2: a single character is rejected.
++    env.expect('FT.SPELLCHECK', 'idx', 'x', 'TERMS', 'INCLUDE', 'dict').error().contains(
++        'shorter than the minimum length').contains('MINPREFIX')
++    # One short term fails the whole query, even next to a valid one.
++    env.expect('FT.SPELLCHECK', 'idx', 'controlwrd x').error().contains('shorter than the minimum length')
++    # A term of exactly MINPREFIX characters is still spell-checked.
++    env.expect('FT.SPELLCHECK', 'idx', 'qx', 'TERMS', 'INCLUDE', 'dict').equal(
++        [['TERM', 'qx', [['0', 'qy']]]])
++
++def testSpellCheckMinPrefixIsConfigurable(env):
++    """The minimum follows MINPREFIX."""
++    env.expect('FT.CREATE', 'idx', 'ON', 'HASH', 'SCHEMA', 'body', 'TEXT').ok()
++    with env.getClusterConnectionIfNeeded() as conn:
++        conn.execute_command('HSET', '{spellcheck}:1', 'body', 'controlword')
++    waitForIndex(env, 'idx')
++
++    run_command_on_all_shards(env, config_cmd(), 'SET', 'MINPREFIX', 4)
 +    try:
-+        env.expect('EXEC').equal(['OK', 'OK'])
-+        waitForIndex(env, 'idx')
-+        env.expect('FT.SEARCH', 'idx', 'hello', 'NOCONTENT').equal([1, 'doc'])
++        env.expect('FT.SPELLCHECK', 'idx', 'qzx').error().contains('shorter than the minimum length')
++        env.expect('FT.SPELLCHECK', 'idx', 'qzxy').equal([['TERM', 'qzxy', []]])
 +    finally:
-+        env.cmd(bgScanCommand(), 'SET_PAUSE_BEFORE_SCAN', 'false')
++        run_command_on_all_shards(env, config_cmd(), 'SET', 'MINPREFIX', 2)
+```
+
+**File**: `tests/pytests/test_suggest.py` (modified, +32/-10)
+```diff
+@@ -146,7 +146,7 @@ def testIssue_866(env):
+         env.assertEqual(res, 2)
+         res = conn.execute_command('ft.sugdel', 'sug', 'test')
+         env.assertEqual(res, 0)
+-        res = conn.execute_command('ft.sugget', 'sug', '')
++        res = conn.execute_command('ft.sugget', 'sug', 'te')
+         env.assertEqual(res, ['test123', 'test456'])
+ 
+ def testSuggestMax(env):
+@@ -240,19 +240,19 @@ def testSuggestTrimDropsTail(env):
+     skipOnCrdtEnv(env)
+     conn = env.getClusterConnectionIfNeeded()
+ 
+-    env.assertEqual(1, conn.execute_command('FT.SUGADD', 'sug', 'ha', '100'))
+-    env.assertEqual(2, conn.execute_command('FT.SUGADD', 'sug', 'hb', '1'))
+-    env.assertEqual(3, conn.execute_command('FT.SUGADD', 'sug', 'hc', '1'))
+-    env.assertEqual(4, conn.execute_command('FT.SUGADD', 'sug', 'hd', '1'))
+-    env.assertEqual(5, conn.execute_command('FT.SUGADD', 'sug', 'he', '1'))
++    env.assertEqual(1, conn.execute_command('FT.SUGADD', 'sug', 'hxa', '100'))
++    env.assertEqual(2, conn.execute_command('FT.SUGADD', 'sug', 'hxb', '1'))
++    env.assertEqual(3, conn.execute_command('FT.SUGADD', 'sug', 'hxc', '1'))
++    env.assertEqual(4, conn.execute_command('FT.SUGADD', 'sug', 'hxd', '1'))
++    env.assertEqual(5, conn.execute_command('FT.SUGADD', 'sug', 'hxe', '1'))
+ 
+-    res = conn.execute_command('FT.SUGGET', 'sug', 'h', 'MAX', '10', 'TRIM')
+-    env.assertEqual(res, ['ha'])
++    res = conn.execute_command('FT.SUGGET', 'sug', 'hx', 'MAX', '10', 'TRIM')
++    env.assertEqual(res, ['hxa'])
+ 
+     # Server must still be alive and the trie intact: a follow-up SUGGET
+     # without TRIM still returns the full set.
+-    res = conn.execute_command('FT.SUGGET', 'sug', 'h', 'MAX', '10')
+-    env.assertEqual(sorted(res), ['ha', 'hb', 'hc', 'hd', 'he'])
++    res = conn.execute_command('FT.SUGGET', 'sug', 'hx', 'MAX', '10')
++    env.assertEqual(sorted(res), ['hxa', 'hxb', 'hxc', 'hxd', 'hxe'])
+ 
+ def testWrongType(env):
+     skipOnCrdtEnv(env)
+@@ -411,3 +411,25 @@ def testSuggestSplitKeepsHigherScoreFirst(env):
+ 
+     res = conn.execute_command('FT.SUGGET', 'sug', 'bc', 'MAX', '1')
+     env.assertEqual(res, ['bczzzzzzzz'])
 +
++def testSugGetRejectsPrefixShorterThanMinPrefix(env):
++    """FT.SUGGET fails with a clear error when the prefix is shorter than MINPREFIX."""
++    skipOnCrdtEnv(env)
++    conn = env.getClusterConnectionIfNeeded()
++    env.assertEqual(1, conn.execute_command('FT.SUGADD', 'sug', 'hello', '1'))
 +
- @skip(cluster=True)
- def testPauseBeforeScan(env: Env):
-     num_docs = 10
++    # MINPREFIX defaults to 2: an empty or single-character prefix is rejected, with or without FUZZY.
++    for args in (('h',), ('',), ('h', 'FUZZY')):
++        with env.assertResponseError(contained='Prefix is shorter than the minimum length (MINPREFIX)'):
++            conn.execute_command('FT.SUGGET', 'sug', *args)
++    # A prefix of exactly MINPREFIX characters still returns suggestions.
++    env.assertEqual(conn.execute_command('FT.SUGGET', 'sug', 'he'), ['hello'])
++
++    # The minimum follows MINPREFIX.
++    run_command_on_all_shards(env, config_cmd(), 'SET', 'MINPREFIX', 4)
++    try:
++        with env.assertResponseError(contained='MINPREFIX'):
++            conn.execute_command('FT.SUGGET', 'sug', 'hel')
++        env.assertEqual(conn.execute_command('FT.SUGGET', 'sug', 'hell'), ['hello'])
++    finally:
++        run_command_on_all_shards(env, config_cmd(), 'SET', 'MINPREFIX', 2)
+```
+
+**File**: `tests/pytests/test_terms_trie_encoding.py` (modified, +4/-4)
+```diff
+@@ -175,12 +175,12 @@ def testSurrogateBytesIndexedVerbatim(env):
+ def testSurrogateTermSurfacesInSpellCheckReply(env):
+     create_index(env)
+     # FT.SPELLCHECK suggestions come from spec->terms (no dictionaries
+-    # involved): the surrogate term is one edit from 'x', its re-encoded
++    # involved): the surrogate term is one edit from 'ax', its re-encoded
+     # bytes hit the inverted index (so it gets a real score), and the reply
+     # contains invalid UTF-8.
+-    add_doc(env, 'doc1', b'\xed\xa0\x80')
+-    res = env.cmd('ft.spellcheck', 'idx', 'x', **{NEVER_DECODE: []})
+-    env.assertEqual(res, [[b'TERM', b'x', [[b'1', b'\xed\xa0\x80']]]])
++    add_doc(env, 'doc1', b'a\xed\xa0\x80')
++    res = env.cmd('ft.spellcheck', 'idx', 'ax', **{NEVER_DECODE: []})
++    env.assertEqual(res, [[b'TERM', b'ax', [[b'1', b'a\xed\xa0\x80']]]])
+ 
+ 
+ # ================= INVALID UTF-8 ABOVE THE BMP ======================
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12900** (2026-12-10): rust-port: let operators waive claim gates (@gdesmott)
-- **PR #12898** (2026-12-11): [MOD-22069] Prevent debug scan overread after index creation (@JonasKruckenberg)
-- **PR #12895** (2026-12-11): [MOD-22069] Fix safe loader memory leaks on upstream EOF or error (@JonasKruckenberg)
-- **PR #12894** (2026-12-10): [MOD-21780] Cover the disk numeric top-k optimizer routing (@GuyAv46)
-- **PR #12890** (closed): [MOD-20941] Expose the Flex INDEXMISSING schema count (@dkyurtovv)
-- **PR #12889** (2026-12-10): rust-port: require swap mutants only for Rust code it adds (@gdesmott)
+- **PR #12999** (2026-12-14): [8.2] [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update (@alexd-redis)
+- **PR #12998** (2026-12-14): [8.4] [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update (@alexd-redis)
+- **PR #12997** (2026-12-14): [8.6] [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update (@alexd-redis)
+- **PR #12989** (2026-12-14): [MOD-22140] Pin scoring distance and matched-term order (@gdesmott)
+- **PR #12984** (2026-12-14): [MOD-20504] Speed up wide numeric range queries with a branchless union heap sift-down (@ofiryanai)
+- **PR #12974** (2026-12-14): Pin legacy document table loading before the Rust port (@gdesmott)
 
 ---
 
@@ -2238,21 +2392,25 @@ Co-authored-by: Amp <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-22069] Fix safe loader memory leaks on upstream EOF or error
+## X. [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update
 
 **RULE**:
-When implementing operations in `src/result_processor.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.install/debian_gnu_linux_12.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a5d3ffe5`: [MOD-22069] Fix safe loader memory leaks on upstream EOF or error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd4de87e`: [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/result_processor.c`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.install/debian_gnu_linux_12.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  SearchResult_Destroy(&resToBuffer);
+# A GCC built from source (as in the gcc:* images) keeps a fixincludes copy of
+# pthread.h that goes stale when glibc is updated (new PTHREAD_COND_INITIALIZER
+# layout) and shadows the system header; drop it. Distro GCC has no such copy.
+_sh "fixed_dir=\"\$(gcc -print-file-name=include-fixed 2>/dev/null || true)\"; if [ \"\${fixed_dir#/}\" != \"\$fixed_dir\" ] && [ -f \"\$fixed_dir/pthread.h\" ]; then echo \"Removing stale fixincludes header \$fixed_dir/pthread.h\"; $MODE rm -f \"\$fixed_dir/pthread.h\"; fi"
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2262,7 +2420,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a5d3ffe5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd4de87e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

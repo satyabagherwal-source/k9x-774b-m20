@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T09:11:32.469Z",
-    "lastVerified": "2026-12-15T09:11:32.469Z",
+    "lastChecked": "2026-12-15T09:32:08.572Z",
+    "lastVerified": "2026-12-15T09:32:08.572Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -299,22 +299,21 @@
     "lastVerified": "2026-12-14T09:24:08.171Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T08:00:55.090Z",
-    "lastVerified": "2026-12-15T08:00:55.090Z",
+    "lastChecked": "2026-12-15T09:32:02.744Z",
+    "lastVerified": "2026-12-15T09:32:02.744Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "6d58d117e88f25f623754efb8eee2cde7de9dcf18c6d6a358c88dcb67d3d2df1",
+    "contentHash": "e7f505d073d9dc36f84789218be67c8fe0c1b68c46d0f351c953b3c140f4ceea",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c72f9e76"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -358,11 +357,21 @@
     "lastVerified": "2026-12-13T07:21:56.717Z"
   },
   "nginx-kubernetes-ingress": {
-    "name": "kubernetes-ingress",
+    "name": "nginx/kubernetes-ingress",
     "officialUrl": "https://github.com/nginx/kubernetes-ingress",
-    "lastChecked": "2026-12-14T06:58:34.423Z",
-    "revisionIdentifier": "5159f84a",
-    "lastVerified": "2026-12-14T06:58:34.423Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-15T09:31:54.919Z",
+    "lastVerified": "2026-12-15T09:31:54.919Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nginx-kubernetes-ingress",
+    "contentHash": "fd127e62ae253a9376046b82bf4fc661fe1ac5e5742a4e5805cb164387e08c95",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "openziti-zrok": {
     "name": "zrok",
@@ -1515,9 +1524,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-15T03:01:49.989Z",
+    "lastChecked": "2026-12-15T09:31:52.568Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-15T03:01:49.989Z"
+    "lastVerified": "2026-12-15T09:31:52.568Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -4548,14 +4557,14 @@
     "officialUrl": "https://github.com/salvo-rs/salvo",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-13T22:36:17.967Z",
-    "lastVerified": "2026-12-13T22:36:17.967Z",
+    "lastChecked": "2026-12-15T09:31:47.310Z",
+    "lastVerified": "2026-12-15T09:31:47.310Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-salvo-rs-salvo",
-    "contentHash": "b40ffaa4926eb964e52ce58e9b5e1d87dbbc709dc944d9f2705168c239b455d5",
+    "contentHash": "cb8b114eed33b5936fe10bdf5c3da7f31e1e904efaa4756fa747130cf1544bde",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 5,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6339,14 +6348,14 @@
     "officialUrl": "https://github.com/RediSearch/RediSearch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T04:37:40.159Z",
-    "lastVerified": "2026-12-14T04:37:40.159Z",
+    "lastChecked": "2026-12-15T09:32:00.375Z",
+    "lastVerified": "2026-12-15T09:32:00.375Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "8437e952c92e46bf55772280f3d1ed2826519378a21a5bfa3868c7335b25cffe",
+    "contentHash": "4a7a793917c0c537f0d62bfcae22a6a1d505504002fa9b2cfc35a9725fc8a04a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9616,5 +9625,19 @@
     "lastChecked": "2026-12-15T09:11:00.268Z",
     "revisionIdentifier": "c5c87b85",
     "lastVerified": "2026-12-15T09:11:00.268Z"
+  },
+  "scrapy-plugins-scrapy-zyte-api": {
+    "name": "scrapy-zyte-api",
+    "officialUrl": "https://github.com/scrapy-plugins/scrapy-zyte-api",
+    "lastChecked": "2026-12-15T09:31:45.043Z",
+    "revisionIdentifier": "4ac4958b",
+    "lastVerified": "2026-12-15T09:31:45.043Z"
+  },
+  "shubham0812-swiftui-animations": {
+    "name": "SwiftUI-Animations",
+    "officialUrl": "https://github.com/Shubham0812/SwiftUI-Animations",
+    "lastChecked": "2026-12-15T09:31:47.522Z",
+    "revisionIdentifier": "494a3635",
+    "lastVerified": "2026-12-15T09:31:47.522Z"
   }
 }

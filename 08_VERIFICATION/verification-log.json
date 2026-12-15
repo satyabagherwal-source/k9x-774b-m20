@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-N08W",
-    "timestamp": "2026-12-12T23:26:09.920Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "415ef4eb883dd9d88fb5a962508f12af6b1b686460b30e6a0017f65ebffbc032",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-04UK",
-    "timestamp": "2026-12-12T23:36:22.412Z",
-    "repository": "maziyarpanahi/openmed",
-    "learningId": "learn-github-maziyarpanahi-openmed",
-    "contentHash": "347b0d6c0aa6873b2dbab45afdf5abf58aa8a35e2a3e6b2f2540b0e580537300",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-FTF4",
-    "timestamp": "2026-12-12T23:48:34.096Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "af61f6a3003d39f079f4b49860d68a3d66b01053b07af41bfb69892fcb7cb415",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-FWIF",
-    "timestamp": "2026-12-12T23:48:38.103Z",
-    "repository": "bernaferrari/FigmaToCode",
-    "learningId": "learn-github-bernaferrari-figmatocode",
-    "contentHash": "a72773e4e43fa50a1d2284f76653d6de0cf7f2ce6d0d7914b64a972b8b8d13cc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-BPYJ",
     "timestamp": "2026-12-13T00:13:22.603Z",
     "repository": "buresdv/Cork",
@@ -7490,6 +7430,66 @@
     "repository": "actions/actions-runner-controller",
     "learningId": "learn-github-actions-actions-runner-controller",
     "contentHash": "ba1fe35dc0e41ad21e1204ae056fb1a6af858a651f936ed15611b656080c17e9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-5OF5",
+    "timestamp": "2026-12-15T09:31:53.441Z",
+    "repository": "salvo-rs/salvo",
+    "learningId": "learn-github-salvo-rs-salvo",
+    "contentHash": "cb8b114eed33b5936fe10bdf5c3da7f31e1e904efaa4756fa747130cf1544bde",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-5R5G",
+    "timestamp": "2026-12-15T09:31:56.980Z",
+    "repository": "nginx/kubernetes-ingress",
+    "learningId": "learn-github-nginx-kubernetes-ingress",
+    "contentHash": "fd127e62ae253a9376046b82bf4fc661fe1ac5e5742a4e5805cb164387e08c95",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-5V9O",
+    "timestamp": "2026-12-15T09:32:02.316Z",
+    "repository": "RediSearch/RediSearch",
+    "learningId": "learn-github-redisearch-redisearch",
+    "contentHash": "4a7a793917c0c537f0d62bfcae22a6a1d505504002fa9b2cfc35a9725fc8a04a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-5WZD",
+    "timestamp": "2026-12-15T09:32:04.537Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "e7f505d073d9dc36f84789218be67c8fe0c1b68c46d0f351c953b3c140f4ceea",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

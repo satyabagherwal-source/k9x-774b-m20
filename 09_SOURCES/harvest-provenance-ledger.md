@@ -19119,3 +19119,8 @@ Every entry in this ledger must capture:
 | `learn-github-oblador-hush` | `https://github.com/oblador/hush` | `255cb1df` | Multi-dimensional audit evidence | 2026-12-15T08:50:20.229Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `75630998` | Multi-dimensional audit evidence | 2026-12-15T09:11:21.284Z |
 | `learn-github-actions-actions-runner-controller` | `https://github.com/actions/actions-runner-controller` | `7010989b` | Multi-dimensional audit evidence | 2026-12-15T09:11:28.506Z |
+| `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `8cf28dcb` | Multi-dimensional audit evidence | 2026-12-15T09:31:53.446Z |
+| `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `1de759a3` | Multi-dimensional audit evidence | 2026-12-15T09:31:56.986Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `d381952d` | Multi-dimensional audit evidence | 2026-12-15T09:32:02.321Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `90f762d9` | Multi-dimensional audit evidence | 2026-12-15T09:32:04.543Z |
+| `learn-dom-l-b126c6f4` | `project://nginx-kubernetes-ingress` | `1de759a3` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md` | 2026-12-15T09:32:50.679Z |

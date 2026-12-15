@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "c72f9e76",
+    "sourceVersion": "90f762d9",
     "license": "Apache-2.0",
-    "contentHash": "6d58d117e88f25f623754efb8eee2cde7de9dcf18c6d6a358c88dcb67d3d2df1",
-    "lastHarvestedAt": "2026-12-15T00:36:51.308Z",
+    "contentHash": "e7f505d073d9dc36f84789218be67c8fe0c1b68c46d0f351c953b3c140f4ceea",
+    "lastHarvestedAt": "2026-12-15T09:32:04.543Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5483,10 +5483,10 @@
     "repository": "salvo-rs/salvo",
     "platform": "github",
     "sourceUrl": "https://github.com/salvo-rs/salvo",
-    "sourceVersion": "15c8c958",
+    "sourceVersion": "8cf28dcb",
     "license": "Apache-2.0",
-    "contentHash": "b40ffaa4926eb964e52ce58e9b5e1d87dbbc709dc944d9f2705168c239b455d5",
-    "lastHarvestedAt": "2026-12-13T22:36:19.980Z",
+    "contentHash": "cb8b114eed33b5936fe10bdf5c3da7f31e1e904efaa4756fa747130cf1544bde",
+    "lastHarvestedAt": "2026-12-15T09:31:53.446Z",
     "learningId": "learn-github-salvo-rs-salvo"
   },
   "react-metro": {
@@ -6023,10 +6023,10 @@
     "repository": "RediSearch/RediSearch",
     "platform": "github",
     "sourceUrl": "https://github.com/RediSearch/RediSearch",
-    "sourceVersion": "2df28075",
+    "sourceVersion": "d381952d",
     "license": "NOASSERTION",
-    "contentHash": "8437e952c92e46bf55772280f3d1ed2826519378a21a5bfa3868c7335b25cffe",
-    "lastHarvestedAt": "2026-12-14T04:37:42.197Z",
+    "contentHash": "4a7a793917c0c537f0d62bfcae22a6a1d505504002fa9b2cfc35a9725fc8a04a",
+    "lastHarvestedAt": "2026-12-15T09:32:02.321Z",
     "learningId": "learn-github-redisearch-redisearch"
   },
   "taiga-family-taiga-ui": {
@@ -6663,10 +6663,10 @@
     "repository": "nginx/kubernetes-ingress",
     "platform": "github",
     "sourceUrl": "https://github.com/nginx/kubernetes-ingress",
-    "sourceVersion": "5159f84a",
+    "sourceVersion": "1de759a3",
     "license": "Apache-2.0",
-    "contentHash": "ae31705ef5d64c06d2695a285aad043a45ae0f42acf3f7d29f71a308b6317525",
-    "lastHarvestedAt": "2026-12-11T03:53:01.578Z",
+    "contentHash": "fd127e62ae253a9376046b82bf4fc661fe1ac5e5742a4e5805cb164387e08c95",
+    "lastHarvestedAt": "2026-12-15T09:31:56.986Z",
     "learningId": "learn-github-nginx-kubernetes-ingress"
   },
   "milvus-io-milvus": {

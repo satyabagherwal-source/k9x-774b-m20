@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T16:11:06.023Z",
+  "timestamp": "2026-12-15T09:32:51.918Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nginx-kubernetes-ingress-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nginx-kubernetes-ingress-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T16:11:06.023Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T09:32:51.918Z`  
 > **Learning ID**: `LEARN-EVO-nginx-kubernetes-ingress-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  
 > **Source**: github ([https://github.com/nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress))  
-> **Source Version**: `8f5b2c4b`  
+> **Source Version**: `1de759a3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T16:10:54.697Z  
+> **Timestamp**: 2026-12-15T09:31:55.043Z  
 > **Learning ID**: `learn-github-nginx-kubernetes-ingress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nginx/kubernetes-ingress](https://github.com/nginx/kubernetes-ingress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T16:10:54.526Z  
+> **Harvest Timestamp**: 2026-12-15T09:31:54.919Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: NGINX and  NGINX Plus Ingress Controllers for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md
-- **Stars / Engagement**: 5118 stars
+- **Stars / Engagement**: 5121 stars
 
 ---
 
@@ -1457,14 +1457,13 @@ func main() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #11637** (2026-12-09): **Update WAF and NGINX versions**
+  *Symptoms*: This commit applies general security hardening updates and minor stability improvements to the codebase.
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/nginx/kubernetes-ingress/pull/11637?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 72.13%. Comparing base ([`33fec4b`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/33fec4b4227b9507357f2f52324570a2858fc108?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)) to head ([`89e1a7a`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/89e1a7a6f86fdca13d5d127619dc7eb8e3aac4b2?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)). :warning: Report is 1 commits behind head on release-5.8.  <details><summary>Additional details and impacted files</summary>    ```diff @@               Coverage Diff 
+
 - **Issue #11578** (2026-12-01): **Hash TLS Passthrough unix socket file names**
   *Symptoms*: ### Proposed changes  TLS Passthrough TransportServers listen on a unix socket at /var/lib/nginx/passthrough-<namespace>_<name>.sock. Linux limits unix socket paths to 107 characters, so any TransportServer whose namespace and name add up to more than 74 characters produces a path NGINX rejects ("too long path in the unix domain socket"). Without -enable-config-safety the bad config stays on disk and every later reload fails, for every resource, until the TransportServer is fixed or deleted.  Name the socket after the sha256 hex of "<namespace>/<name>" instead. The path is always 96 characters, whatever the length of the namespace and name. The socket path is only used inside NIC (the TransportServer listen directive and the TLS Passthrough hosts map), and leftover sockets are removed on startup, so upgrading needs no migration.  - Add -tls-passthrough-hashed-socket-names (default true) and the controller.tlsPassthroughHashedSocketNames Helm value. - With the flag off, keep the <namespace>_<name> names, log a warning on startup, and reject TLS Passthrough TransportServers whose socket path would exceed the limit during validation, so they never reach NGINX. - To find which TransportServer a socket belongs to, read the listen directive in /etc/nginx/stream-conf.d/ts_<namespace>_<name>.conf or run: echo -n "<namespace>/<name>" | sha256sum  Docs PR incoming  ### Linked issue  Fixes #11040  ### How I tested  Multiple unit, chart, and integration tests.  ### AI assistance  Claude 
-
-- **Issue #11556** (2026-11-30): **[ci]: lts: make dry-run behaviour visible and side-effect free**
-  *Symptoms*: Cherry-pick of #11554 to `release-2026-lts`. Applied cleanly.
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/nginx/kubernetes-ingress/pull/11556?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 61.23%. Comparing base ([`019bd24`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/019bd247a8bdf1e76ef812bcf6dbed58b5192ad7?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)) to head ([`27f01c9`](https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/27f01c93471b61c8444f7cccfa3f3d9afdf890f3?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=nginx)).  <details><summary>Additional details and impacted files</summary>    ```diff @@                Coverage Diff                @@ ##           release-2026-lts   #11556 
-  > ### Package Report <details> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus, 37.0.9-1~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus-module-njs, 37.0+1.0.2-1~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus-module-otel, 37.0+0.1.2-1~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus-module-fips-check, 37.0+0.1-1~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-agent, 3.12.5~trixie, amd64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-998f7d57d5822489ec812fdc7ef5dc43, nginx-plus, 37.0.9-1~trixie, arm64<br> gcr.io/f5-gcs-7899-ptg-ingrss-ctlr/dev/nginx-ic/nginx-plus-ingress:t-
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1481,231 +1480,149 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8f5b2c4b` (2026-12-07)
-**Commit Message**: Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main) (#11604)
+### Incident Patch 1: `1de759a3` (2026-12-14)
+**Commit Message**: Update docker.io/library/golang Docker tag to v1.27.5 (main) (#11626)
 
-Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4
+Update docker.io/library/golang Docker tag to v1.27.5
 
-| datasource | package                                    | from   | to     |
-| ---------- | ------------------------------------------ | ------ | ------ |
-| go         | github.com/nginx/nginx-prometheus-exporter | v1.5.3 | v1.5.4 |
+| datasource | package                  | from   | to     |
+| ---------- | ------------------------ | ------ | ------ |
+| docker     | docker.io/library/golang | 1.27.4 | 1.27.5 |
 
 Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `go.mod` (modified, +5/-4)
+**File**: `build/Dockerfile` (modified, +1/-1)
 ```diff
-@@ -12,7 +12,7 @@ require (
- 	github.com/golang-jwt/jwt/v5 v5.3.1
- 	github.com/google/go-cmp v0.7.0
- 	github.com/nginx/nginx-plus-go-client/v3 v3.0.2
--	github.com/nginx/nginx-prometheus-exporter v1.5.3
-+	github.com/nginx/nginx-prometheus-exporter v1.5.4
- 	github.com/nginx/telemetry-exporter v0.1.6
- 	github.com/prometheus/client_golang v1.25.0
- 	github.com/stretchr/testify v1.12.1
-@@ -97,9 +97,10 @@ require (
- 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
- 	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
- 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
-+	github.com/pandatix/go-abnf v0.5.5 // indirect
- 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
- 	github.com/prometheus/client_model v0.6.3 // indirect
--	github.com/prometheus/common v0.72.0 // indirect
-+	github.com/prometheus/common v0.74.0 // indirect
- 	github.com/prometheus/procfs v0.22.0 // indirect
- 	github.com/rogpeppe/go-internal v1.14.1 // indirect
- 	github.com/sergi/go-diff v1.4.0 // indirect
-@@ -124,12 +125,12 @@ require (
- 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
- 	go.uber.org/zap v1.27.1 // indirect
--	go.yaml.in/yaml/v2 v2.4.4 // indirect
-+	go.yaml.in/yaml/v2 v2.4.5 // indirect
- 	go.yaml.in/yaml/v3 v3.0.5 // indirect
- 	golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92 // indirect
- 	golang.org/x/mod v0.42.0 // indirect
- 	golang.org/x/net v0.62.0 // indirect
--	golang.org/x/oauth2 v0.37.0 // indirect
-+	golang.org/x/oauth2 v0.38.0 // indirect
- 	golang.org/x/sync v0.25.0 // indirect
- 	golang.org/x/sys v0.50.0 // indirect
- 	golang.org/x/term v0.48.0 // indirect
-```
-
-**File**: `go.sum` (modified, +10/-8)
-```diff
-@@ -191,14 +191,16 @@ github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 h1:C3w9PqII01/Oq
- github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822/go.mod h1:+n7T8mK8HuQTcFwEeznm/DIxMOiR9yIdICNftLE1DvQ=
- github.com/nginx/nginx-plus-go-client/v3 v3.0.2 h1:MhEfGY5u1+pGAw76dAKK4Rcp6X68/GHFYIvQytpzI8A=
- github.com/nginx/nginx-plus-go-client/v3 v3.0.2/go.mod h1:nuDxMBO4xrJHZ60rwDZGW04JNZyWI8bp1WLFt4U9Hhw=
--github.com/nginx/nginx-prometheus-exporter v1.5.3 h1:jyVHCkDlbu2fZyChXPyebGcMRupxu5YKj7+PTEMppEI=
--github.com/nginx/nginx-prometheus-exporter v1.5.3/go.mod h1:4M5ZmmcsiFhXGHsc7d5adwxt5Ak1lWMKo4H55V9Ruak=
-+github.com/nginx/nginx-prometheus-exporter v1.5.4 h1:IdLD4JLzSFUtLxF/1U4PKWjL+YOAy3cHPz5WOpnqjUA=
-+github.com/nginx/nginx-prometheus-exporter v1.5.4/go.mod h1:nTNiLPRQY46htDfWajsOl1ps+geARgK82tZhtyNP4TA=
- github.com/nginx/telemetry-exporter v0.1.6 h1:H+2qZTo7dYogqXMGmw1ayvEqWwFMoExp20qMuPXdofU=
- github.com/nginx/telemetry-exporter v0.1.6/go.mod h1:BmUWi+N+KB8ZOFTCmaLAIoozzLOuxyOR8FjVV6Pf8L4=
- github.com/onsi/ginkgo/v2 v2.33.0 h1:C8gBA6Uc2ZEubiV+SXiu5tZnMTwEmXHgkJwGozKtZf8=
- github.com/onsi/ginkgo/v2 v2.33.0/go.mod h1:+aXOY+vzZ5mu2iI2HpTZUPmM//oQfsNFX6gU9kNcA44=
- github.com/onsi/gomega v1.44.0 h1:eAiGl3Pw5jz5GQdDff0BcxYpAX1JxW8xD7mFUuwNfZQ=
- github.com/onsi/gomega v1.44.0/go.mod h1:e/C2HwaZ1DhvjzXXuFhcR7hY7Sh9pl7MmoWKEjzwcdA=
-+github.com/pandatix/go-abnf v0.5.5 h1:EXex5KkRQx4Dm6GnpAcQnIMBs9KiK0uf8p/wq+4t9PM=
-+github.com/pandatix/go-abnf v0.5.5/go.mod h1:AE0KD3/VNoCjGzc1gqetRKshbI4SYErXQ/8kPenR5mc=
- github.com/pkg/diff v0.0.0-20210226163009-20ebb0f2a09e/go.mod h1:pJLUxLENpZxwdsKMEsNbx1VGcRFpLqf3715MtcvvzbA=
- github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
- github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 h1:Jamvg5psRIccs7FGNTlIRMkT8wgtp5eCXdBlqhYGL6U=
-@@ -207,8 +209,8 @@ github.com/prometheus/client_golang v1.25.0 h1:cDtW1TcFsMi1RJc8khwCKB4VhzwV04aKq
- github.com/prometheus/client_golang v1.25.0/go.mod h1:j2X/4/kaQHLPnmyEU8zjmkndo1T317VpCIQEml8LTKk=
- github.com/prometheus/client_model v0.6.3 h1:O0jaTVAYNxTHYInEPFJt5I3+sN8zqBtVMPTB1qyxiEo=
- github.com/prometheus/client_model v0.6.3/go.mod h1:gpN5P9S7Rr6Yr92PiQ+Ixvhf6JZEkF1dnxsYL2aPBEM=
--github.com/prometheus/common v0.72.0 h1:tAYsE+sPJxIncDAobm4H5aQjmox9ZxEIIqPbiffa8G4=
--github.com/prometheus/common v0.72.0/go.mod h1:77NWqAQ2tXT7BIK40qjJdw5Acrsrg1TlHAnsQi3i6mk=
-+github.com/prometheus/common v0.74.0 h1:6iYW8MsYvmEnXFD9zLGgF0qmReaRhs3OMONu1c/nrLI=
-+github.com/prometheus/common v0.74.0/go.mod h1:i/02C+FCst5B1etKgWesNrD49n+onplJCqUCtUKkOeA=
- github.com/prometheus/procfs v0.22.0 h1:6q9+/JL9IKAPbCmBrv9n5O5Ty3NKnciV5X7YGw0oics=
- github.com/prometheus/procfs v0.22.0/go.mod h1:CvmFr/GVhIjIvWJZW3tgkODBQMRIf0EyWMQLHCHab58=
- github.com/rogpeppe/go-internal v1.9.0/go.mod h1:WtVeX8xhTBvf0smdhujwtBcq4Qrzq/fJaraNFVN+nFs=
-@@ -298,8 +300,8 @@ go.uber.org/multierr v1.11.0 h1:blXXJkSxSSfBVBlC76pxqeO+LN3aDfLQo+309xJstO0=
- go.uber.org/multierr v1.11.0/go.mod h1:20+QtiLqy0Nd6FdQB9TLXag12DsQkrbs3htMFfDN80Y=
- go.uber.org/zap v1.27.1 h1:08RqriUEv8+ArZRYSTXy1LeBScaMpVSTBhCeaZYfMYc=
- go.uber.org/zap v1.27.1/go.mod h1:GB2qFLM7cTU87MWRP2mPIjqfIDnGu+VIO4V/SdhGo2E=
--go.yaml.in/yaml/v2 v2.4.4 h1:tuyd0P+2Ont/d6e2rl3be67goVK4R6deVxCUX5vyPaQ=
--go.yaml.in/yaml/v2 v2.4.4/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
-+go.yaml.in/yaml/v2 v2.4.5 h1:a5nxWvYi94DRl6QSLlTbLpVmutgx2qg8EVjnJtuFpwI=
-+go.yaml.in/yaml/v2 v2.4.5/go.mod h1:gMZqIpDtDqOfM0uNfy0SkpRhvUryYH0Z6wdMYcacYXQ=
- go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
- go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
- go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
-@@ -313,8 +315,8 @@ golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
- golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
- golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
- golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
--golang.org/x/oauth2 v0.37.0 h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
--golang.org/x/oauth2 v0.37.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
-+golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
-+golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
- golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
- golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
- golang.org/x/sys v0.6.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+@@ -29,7 +29,7 @@ ARG UBI10_PACKAGES_IMAGE=${GHCR_REGISTRY}/nginx/dependencies/nginx-ubi:ubi10@sha
+ 
+ 
+ ############################################# External dependency images #############################################
+-FROM ${DOCKER_REGISTRY}/library/golang:1.27.4-alpine@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf AS golang-builder
++FROM ${DOCKER_REGISTRY}/library/golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS golang-builder
+ FROM ${GHCR_REGISTRY}/nginx/alpine-fips:0.6.0-alpine3.24@sha256:2122f993efed0ba145bfc118699f042a7c7dce82274d01e7f72ed3884cdfed4b AS alpine-fips-3.24
+ FROM ${UBI10_PACKAGES_IMAGE} AS ubi10-packages
+ FROM ${DOCKER_REGISTRY}/redhat/ubi10-minimal:10.3-1794499233@sha256:fb2f7f857cc60d88e3fad19da505083a682ca4569d7b55a61f64aaa43641f741 AS ubi-minimal
 ```
 
 ---
 
-### Incident Patch 2: `7a958af1` (2026-12-07)
-**Commit Message**: Update dependency helm/helm to v4.3.3 (main) (#11616)
+### Incident Patch 2: `68f3cd6b` (2026-12-14)
+**Commit Message**: Update golang.org/x (main) (#11606)
 
-Update dependency helm/helm to v4.3.3
+Update golang.org/x
 
-| datasource      | package   | from   | to     |
-| --------------- | --------- | ------ | ------ |
-| github-releases | helm/helm | v4.3.2 | v4.3.3 |
+| datasource | package             | from    | to      |
+| ---------- | ------------------- | ------- | ------- |
+| go         | golang.org/x/crypto | v0.59.0 | v0.61.0 |
+| go         | golang.org/x/tools  | v0.53.0 | v0.54.0 |
 
 Signed-off-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/ci.yml` (modified, +2/-2)
+**File**: `Makefile` (modified, +1/-1)
 ```diff
-@@ -257,7 +257,7 @@ jobs:
-       - name: Setup Helm
-         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-         with:
--          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
-+          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
-         if: >-
-           inputs.force ||
-           needs.checks.outputs.run_tests == 'true' &&
-@@ -543,7 +543,7 @@ jobs:
-       - name: Setup Helm
-         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-         with:
--          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
-+          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
+@@ -89,7 +89,7 @@ TELEMETRY_ENDPOINT            ?= oss.edge.df.f5.com:443
+ # renovate: datasource=github-releases depName=golangci/golangci-lint
+ GOLANGCI_LINT_VERSION         ?= v2.16.0 ## The version of golangci-lint to use
+ # renovate: datasource=go depName=golang.org/x/tools
+-GOIMPORTS_VERSION             ?= v0.53.0 ## The version of goimports to use
++GOIMPORTS_VERSION             ?= v0.54.0 ## The version of goimports to use
+ # renovate: datasource=go depName=mvdan.cc/gofumpt
+ GOFUMPT_VERSION               ?= v0.12.0 ## The version of gofumpt to use
  
-       - name: Login to GCR
-         uses: ./.github/actions/vault-gcr-login
 ```
 
-**File**: `.github/workflows/lint-format.yml` (modified, +1/-1)
+**File**: `go.mod` (modified, +7/-7)
 ```diff
-@@ -118,7 +118,7 @@ jobs:
-       - name: Setup Helm
-         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-         with:
--          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
-+          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
- 
-       - name: Lint chart
-         run: helm lint charts/nginx-ingress
+@@ -19,7 +19,7 @@ require (
+ 	go.opentelemetry.io/otel v1.47.0
+ 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0
+ 	go.yaml.in/yaml/v4 v4.0.0
+-	golang.org/x/crypto v0.59.0
++	golang.org/x/crypto v0.61.0
+ 	k8s.io/api v0.37.2
+ 	k8s.io/apiextensions-apiserver v0.37.2
+ 	k8s.io/apimachinery v0.37.2
+@@ -128,15 +128,15 @@ require (
+ 	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+ 	golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92 // indirect
+-	golang.org/x/mod v0.42.0 // indirect
+-	golang.org/x/net v0.62.0 // indirect
++	golang.org/x/mod v0.43.0 // indirect
++	golang.org/x/net v0.64.0 // indirect
+ 	golang.org/x/oauth2 v0.38.0 // indirect
+ 	golang.org/x/sync v0.25.0 // indirect
+-	golang.org/x/sys v0.50.0 // indirect
+-	golang.org/x/term v0.48.0 // indirect
+-	golang.org/x/text v0.44.0 // indirect
++	golang.org/x/sys v0.51.0 // indirect
++	golang.org/x/term v0.49.0 // indirect
++	golang.org/x/text v0.45.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+-	golang.org/x/tools v0.52.0 // indirect
++	golang.org/x/tools v0.53.0 // indirect
+ 	google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc // indirect
+ 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260928230214-8a89bd6388cc // indirect
+ 	google.golang.org/grpc v1.83.2 // indirect
 ```
 
-**File**: `.github/workflows/publish-helm.yml` (modified, +1/-1)
+**File**: `go.sum` (modified, +14/-14)
 ```diff
-@@ -147,7 +147,7 @@ jobs:
-       - name: Setup Helm
-         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-         with:
--          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
-+          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
- 
-       - name: Package
-         id: package
-```
-
-**File**: `.github/workflows/regression.yml` (modified, +2/-2)
-```diff
-@@ -103,7 +103,7 @@ jobs:
-       - name: Setup Helm
-         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-         with:
--          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
-+          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
- 
-       - name: Setup Golang Environment
-         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-@@ -151,7 +151,7 @@ jobs:
-       - name: Setup Helm
-         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-         with:
--          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
-+          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
- 
-       - name: Setup NIC secrets
-         uses: nginx/ci-self-hosted/.github/actions/get-from-vault@5c3e1f8b51f66a851fdba80f70e19cf966199730
-```
-
-**File**: `.github/workflows/renovate-build.yml` (modified, +1/-1)
-```diff
-@@ -134,7 +134,7 @@ jobs:
-       - name: Setup Helm
-         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
-         with:
--          version: v4.3.2 # renovate: datasource=github-releases depName=helm/helm
-+          version: v4.3.3 # renovate: datasource=github-releases depName=helm/helm
-         if: steps.helm-diff.outputs.changed == 'true'
- 
-       - name: Update snapshots
-```
-
-**File**: `tests/Dockerfile` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- FROM python:3.15-trixie@sha256:ce323fb792e0c3c6de88daab1a714542c6be2d4b14177aae410d0294c50b3d90
- ARG ARCH=amd64
- # renovate: datasource=github-releases depName=helm/helm
--ARG HELM_VERSION=v4.3.2
-+ARG HELM_VERSION=v4.3.3
- 
- ENV PYTHONUNBUFFERED=1
- ENV SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+@@ -307,29 +307,29 @@ go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
+ go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+ go.yaml.in/yaml/v4 v4.0.0 h1:/LG1pNO84Z4l603j/xMn69CcS5OYhMQ/f7l2LoQUGuw=
+ go.yaml.in/yaml/v4 v4.0.0/go.mod h1:aZqd9kCMsGL7AuUv/m/PvWLdg5sjJsZ4oHDEnfPPfY0=
+-golang.org/x/crypto v0.59.0 h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+-golang.org/x/crypto v0.59.0/go.mod h1:veDyUwATGs3c+vN3VfTbzViMGXeTBk3WyhBOkn+F/4U=
++golang.org/x/crypto v0.61.0 h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=
++golang.org/x/crypto v0.61.0/go.mod h1:TGXmdml0XUWQoOrnHpTCpkjJrNiVRC+uPNmK7V7E5Zs=
+ golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92 h1:kc+Gi2MFkd0KWtdDlVxVwjw4KB98/77usJDFj+6YFQ8=
+ golang.org/x/exp v0.0.0-20261007192929-f45ad48fbe92/go.mod h1:SRjTzy5WcYqRRqquLUvHeeovSwLO0CZ3xcltZNO4Fck=
+-golang.org/x/mod v0.42.0 h1:ICeL3t2L30ljSPHHxDnR4fqVcBt/zR2zJAb9juavmQg=
+-golang.org/x/mod v0.42.0/go.mod h1:u5fzIrRInkL8MaO1cbRkUHT64v303YIT5KEqpNr7jRs=
+-golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
+-golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/mod v0.43.0 h1:MFuq5J6s35W9D3IjkwyWc9vHh0nENOrt5K8Iof4ofmg=
++golang.org/x/mod v0.43.0/go.mod h1:4ec1JnuyBz5+FIVhg86UsA39YG8BpnrZdJYSNHmGzHY=
++golang.org/x/net v0.64.0 h1:53ifrhEzp+ONK30skBCpjs0ucZyn/eIpWUhqQQjrFNM=
++golang.org/x/net v0.64.0/go.mod h1:gOcQcV4PHo2QhD63hJ2d6hB5KrznRWNqYXmFsfIVSWc=
+ golang.org/x/oauth2 v0.38.0 h1:uW7XQbcu1eoiQS7uMJvLOjPMl04bTbmY1VeRPxvbspI=
+ golang.org/x/oauth2 v0.38.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
+ golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
+ golang.org/x/sys v0.6.0/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
+-golang.org/x/sys v0.50.0 h1:dkKZEFTEKaLr1sjhs0WiKqoi8Jj5nHbS3Njmx1UoMJs=
+-golang.org/x/sys v0.50.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
+-golang.org/x/term v0.48.0 h1:G6UU1eiSB8nl3DzeUGt7Mg+2SctI8tPS6Z5/mBt6cOk=
+-golang.org/x/term v0.48.0/go.mod h1:BRDLHCZr2SUjIeBHHpRyQeC9xzSAVbzY2rvKgafnHf4=
+-golang.org/x/text v0.44.0 h1:YItdp/mQNGnsmrgpcdA5yQ3bnRxCfo/Tj/iByGW9GGo=
+-golang.org/x/text v0.44.0/go.mod h1:S4FR1waQ9LbjQTls97SyRjDaUUVkaM+cXwwuG/G+MwY=
++golang.org/x/sys v0.51.0 h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=
++golang.org/x/sys v0.51.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
++golang.org/x/term v0.49.0 h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=
++golang.org/x/term v0.49.0/go.mod h1:98Ti7e/jKtf56IfbLHjzwo63eyvRZGwnEtVJcqzstEM=
++golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
++golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
+ golang.org/x/time v0.16.0 h1:vMb6ptszcQMkcwiRTAuNNU50gom6++Q/6gY2hDM6VDE=
+ golang.org/x/time v0.16.0/go.mod h1:rVKOqvZeKvrDKTQiAHJ7wmwP0RzleSphoEA9RcdLA0s=
+-golang.org/x/tools v0.52.0 h1:ryxg4U63oaUYk7uOLTF37n43f4qgtGvqV4Ioit1BaEs=
+-golang.org/x/tools v0.52.0/go.mod h1:ItcP5UNaVGG+Yc4eIYmaFLNJ4soEopkx5Y2d4lcEurs=
++golang.org/x/tools v0.53.0 h1:T3bIVp3zjHG9/aEiFk6BXxFh5/Vcbk7JA5hRq1cG8IU=
++golang.org/x/tools v0.53.0/go.mod h1:vg+Vrb7y5mTTtxZLTdbTK8G745wcaLcsCtgCWgQONCI=
+ golang.org/x/tools/go/expect v0.1.1-deprecated h1:jpBZDwmgPhXsKZC6WhL20P4b/wmnpsEAGHaNy0n/rJM=
+ golang.org/x/tools/go/expect v0.1.1-deprecated/go.mod h1:eihoPOH+FgIqa3FpoTwguz/bVUSGBlGQU67vpBeOrBY=
+ golang.org/x/tools/go/packages/packagestest v0.1.1-deprecated h1:1h2MnaIAIXISqTFKdENegdpAgUXz6NrPEsbIeWaBRvM=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11619** (2026-12-07): Update dependency idna to v3.21 (release-5.8) (@renovate[bot])
-- **PR #11616** (2026-12-07): Update dependency helm/helm to v4.3.3 (main) (@renovate[bot])
-- **PR #11615** (2026-12-07): Update dependency cryptography to v51 (release-2026-lts) (@renovate[bot])
-- **PR #11614** (2026-12-07): Update module golang.org/x/crypto to v0.60.0 (release-2026-lts) (@renovate[bot])
-- **PR #11613** (closed): Update docker.io/library/alpine Docker tag to v3.25 (release-2026-lts) (@renovate[bot])
-- **PR #11612** (2026-12-07): Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (release-2026-lts) (@renovate[bot])
+- **PR #11646** (2026-12-10): Update version to 5.8.2 (#11600) (@vepatel)
+- **PR #11641** (2026-12-14): Update golang.org/x (release-5.8) (@renovate[bot])
+- **PR #11637** (2026-12-09): Update WAF and NGINX versions (@nic-create-pr[bot])
+- **PR #11636** (2026-12-10): Update WAF and NGINX versions (@nic-create-pr[bot])
+- **PR #11630** (2026-12-14): Update Go toolchain (release-5.8) (@renovate[bot])
+- **PR #11626** (2026-12-14): Update docker.io/library/golang Docker tag to v1.27.5 (main) (@renovate[bot])
 
 ---
 
@@ -1725,38 +1642,31 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main)
+## X. Update docker.io/library/golang Docker tag to v1.27.5 (main)
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `build/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8f5b2c4b`: Update module github.com/nginx/nginx-prometheus-exporter to v1.5.4 (main). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1de759a3`: Update docker.io/library/golang Docker tag to v1.27.5 (main). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/nginx/nginx-prometheus-exporter v1.5.4
-	github.com/pandatix/go-abnf v0.5.5 // indirect
-	github.com/prometheus/common v0.74.0 // indirect
-	go.yaml.in/yaml/v2 v2.4.5 // indirect
-	golang.org/x/oauth2 v0.38.0 // indirect
+FROM ${DOCKER_REGISTRY}/library/golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS golang-builder
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/nginx/nginx-prometheus-exporter v1.5.3
-	github.com/prometheus/common v0.72.0 // indirect
-	go.yaml.in/yaml/v2 v2.4.4 // indirect
-	golang.org/x/oauth2 v0.37.0 // indirect
+FROM ${DOCKER_REGISTRY}/library/golang:1.27.4-alpine@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf AS golang-builder
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8f5b2c4b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1de759a3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

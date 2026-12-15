@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T09:11:28.517Z",
+  "last_updated": "2026-12-15T09:32:04.555Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "6d58d117e88f25f623754efb8eee2cde7de9dcf18c6d6a358c88dcb67d3d2df1",
-      "verified_at": "2026-12-15T00:36:51.321Z",
+      "content_hash": "e7f505d073d9dc36f84789218be67c8fe0c1b68c46d0f351c953b3c140f4ceea",
+      "verified_at": "2026-12-15T09:32:04.554Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T00:36:51.321Z"
+      "last_updated": "2026-12-15T09:32:04.554Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -8346,14 +8346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-salvo-rs-salvo",
-      "content_hash": "b40ffaa4926eb964e52ce58e9b5e1d87dbbc709dc944d9f2705168c239b455d5",
-      "verified_at": "2026-12-13T22:36:19.991Z",
+      "content_hash": "cb8b114eed33b5936fe10bdf5c3da7f31e1e904efaa4756fa747130cf1544bde",
+      "verified_at": "2026-12-15T09:31:53.457Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T22:36:19.991Z"
+      "last_updated": "2026-12-15T09:31:53.457Z"
     },
     "react/metro": {
       "repository": "react/metro",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "8437e952c92e46bf55772280f3d1ed2826519378a21a5bfa3868c7335b25cffe",
-      "verified_at": "2026-12-14T04:37:42.208Z",
+      "content_hash": "4a7a793917c0c537f0d62bfcae22a6a1d505504002fa9b2cfc35a9725fc8a04a",
+      "verified_at": "2026-12-15T09:32:02.332Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T04:37:42.208Z"
+      "last_updated": "2026-12-15T09:32:02.332Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",
@@ -10056,14 +10056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nginx-kubernetes-ingress",
-      "content_hash": "ae31705ef5d64c06d2695a285aad043a45ae0f42acf3f7d29f71a308b6317525",
-      "verified_at": "2026-12-11T03:53:01.587Z",
+      "content_hash": "fd127e62ae253a9376046b82bf4fc661fe1ac5e5742a4e5805cb164387e08c95",
+      "verified_at": "2026-12-15T09:31:56.997Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T03:53:01.587Z"
+      "last_updated": "2026-12-15T09:31:56.997Z"
     },
     "milvus-io/milvus": {
       "repository": "milvus-io/milvus",

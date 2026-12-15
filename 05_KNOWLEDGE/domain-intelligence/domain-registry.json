@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T09:11:40.011Z",
-  "total_records": 4114,
+  "last_updated": "2026-12-15T09:32:56.379Z",
+  "total_records": 4115,
   "domains": {
     "A": {
       "total": 40,
@@ -4108,7 +4108,7 @@
       ]
     },
     "L": {
-      "total": 65,
+      "total": 66,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4174,7 +4174,8 @@
         "domain_intelligence-deployment-operations-intelligence-kuddev-pebrel-learnings-core-invariants",
         "DOM-L-B0E7892B",
         "DOM-L-F896567E",
-        "DOM-L-9622BE35"
+        "DOM-L-9622BE35",
+        "DOM-L-B126C6F4"
       ]
     },
     "M": {
@@ -12407,8 +12408,8 @@
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "repository": "salvo-rs/salvo",
-      "content_hash": "8e1efdbe80a6c792cd4300588b407bda366a979c94d10908ff864cabd7b60076",
-      "created_at": "2026-12-13T22:36:20.808Z"
+      "content_hash": "d2ecccb64ca6b3a515a8b130c09edad7b5d9dc1c15e95dffeebb19d58e9e5dcc",
+      "created_at": "2026-12-15T09:31:54.283Z"
     },
     "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zulip-zulip-core-invariants",
@@ -12434,8 +12435,8 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-learnings-technical-construction-intelligence-salvo-rs-salvo-lear.md",
       "repository": "salvo-rs-salvo-learnings",
-      "content_hash": "06de22d120cc6af77654cc4338510313641592b5138a385fc65437673b95f027",
-      "created_at": "2026-12-13T22:36:27.220Z"
+      "content_hash": "56472e166e9fdcd7690ad8498ac915eacd06ae3fd24fb52ba2a7e32f8b01c675",
+      "created_at": "2026-12-15T09:32:10.703Z"
     },
     "DOM-D-A812096F": {
       "record_id": "DOM-D-A812096F",
@@ -17193,8 +17194,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "0f2338c35fa1bc15893358dea13898299d91c5302dd4925e761bfc488fcbe492",
-      "created_at": "2026-12-15T00:36:52.228Z"
+      "content_hash": "c3a13a11c6b564d9c4d09dc2c940cc3a681856c7eb20843d0bf9ac1656725556",
+      "created_at": "2026-12-15T09:32:05.354Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -26363,8 +26364,8 @@
       "title": "Architecture Intelligence: nginx/kubernetes-ingress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-architecture-intelligence-nginx-kubernetes-ingress-core.md",
       "repository": "nginx/kubernetes-ingress",
-      "content_hash": "7b28e682ed791ee93564b8752dafae0e911362ac5ff991272d93f0693df94ebf",
-      "created_at": "2026-12-11T03:53:02.197Z"
+      "content_hash": "f57beb973194952e1259816bd3b07b2dbdcd71d2bb62b87e57462c4691efce3a",
+      "created_at": "2026-12-15T09:31:57.789Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-core-invariants",
@@ -26381,8 +26382,8 @@
       "title": "Architecture Intelligence: nginx-kubernetes-ingress-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-learnings-architecture-intelligence-nginx-kubernetes-in.md",
       "repository": "nginx-kubernetes-ingress-learnings",
-      "content_hash": "4b0bd63c0216806dc2bf40dc841e4890ce205285799bd50ee01b3c31c6817f4b",
-      "created_at": "2026-12-08T20:02:37.250Z"
+      "content_hash": "4e20c41584e960a3f1ee0c7818b81f089ba3d93237efc726bac99b9054a1cce3",
+      "created_at": "2026-12-15T09:32:54.173Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants",
@@ -29665,8 +29666,8 @@
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "repository": "RediSearch/RediSearch",
-      "content_hash": "5550627ee3eb028a5ec5ef63de7623cc643fc1559cc2bf18c9411120d954da13",
-      "created_at": "2026-12-12T08:59:52.238Z"
+      "content_hash": "1da19c20b48b551524788300bddbdfce080acead0b1961ce548cd6f00096a426",
+      "created_at": "2026-12-15T09:32:03.157Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants",
@@ -37790,8 +37791,8 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-learnings-architecture-intelligence-redisearch-redisearch-.md",
       "repository": "redisearch-redisearch-learnings",
-      "content_hash": "25aff5b9171fc273cb1e633786c8d4ad731be4fea46629e8b2a33d5c67866739",
-      "created_at": "2026-12-10T06:03:29.816Z"
+      "content_hash": "70426528e20a5d141c64d42a91cdec557e1831daf673614fa586bc15cd876520",
+      "created_at": "2026-12-15T09:32:56.379Z"
     },
     "DOM-J-FBEC7580": {
       "record_id": "DOM-J-FBEC7580",
@@ -73055,6 +73056,48 @@
       "repository": "oblador-hush-learnings",
       "content_hash": "8743fb33df6538f8b4bcc135e3c8276620ffdc5a49e4393809fb62ce556db01c",
       "created_at": "2026-12-15T08:50:27.810Z"
+    },
+    "DOM-L-B126C6F4": {
+      "record_id": "DOM-L-B126C6F4",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "L",
+          "id": "deployment_operations",
+          "name": "Deployment & Operations Intelligence"
+        }
+      ],
+      "title": "Update docker.io/library/golang Docker tag to v1.27.5 (main)",
+      "content": "When implementing operations in `build/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nginx/kubernetes-ingress. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "d52978a26fc860bead7ded264679e9be22538d3a77aa0b17550d28fd2fa9118e",
+      "summary": "Prevents defects observed in production commit `1de759a3`: Update docker.io/library/golang Docker tag to v1.27.5 (main). Unvalidated executi -> When implementing operations in `build/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/",
+      "provenance": {
+        "source_uri": "project://nginx-kubernetes-ingress/nginx-kubernetes-ingress-learnings.md",
+        "source_version": "1de759a3",
+        "observed_at": "2026-12-15T09:31:55.043Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nginx-kubernetes-ingress)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of nginx-kubernetes-ingress"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "L"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T09:32:50.525Z"
     }
   }
 }

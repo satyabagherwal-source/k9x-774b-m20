@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T09:11:40.011Z",
+  "last_updated": "2026-12-15T09:32:56.740Z",
   "total_verified_learnings": 9323,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35930,
+  "total_items": 35939,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216494,8 +216494,8 @@
       "slug": "salvo-rs-salvo",
       "platform": "github",
       "source_url": "https://github.com/salvo-rs/salvo",
-      "source_version": "15c8c958",
-      "content_hash": "b40ffaa4926eb964e52ce58e9b5e1d87dbbc709dc944d9f2705168c239b455d5",
+      "source_version": "8cf28dcb",
+      "content_hash": "cb8b114eed33b5936fe10bdf5c3da7f31e1e904efaa4756fa747130cf1544bde",
       "dossier_path": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "promoted_rules": [
@@ -216523,6 +216523,11 @@
           "number": 13891,
           "title": "Require a single lock-aware tus expiration operation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14144,
+          "title": "harden HTTP/3 graceful shutdown, ConnectionGuard notify, and HttpRange pa",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216530,7 +216535,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T22:36:19.549Z",
+      "verified_at": "2026-12-15T09:31:52.977Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216558,10 +216563,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "repository": "salvo-rs/salvo",
-      "source_version": "15c8c958",
-      "content_hash": "8e1efdbe80a6c792cd4300588b407bda366a979c94d10908ff864cabd7b60076",
+      "source_version": "8cf28dcb",
+      "content_hash": "d2ecccb64ca6b3a515a8b130c09edad7b5d9dc1c15e95dffeebb19d58e9e5dcc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T22:36:20.808Z"
+      "persisted_at": "2026-12-15T09:31:54.283Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo",
@@ -216570,10 +216575,10 @@
       "relative_path": "12_DECISIONS/ADR-salvo-rs-salvo-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "15c8c958",
-      "content_hash": "8b38af0c9720aa442df172d703f89be7e5a6d381d6256d98e65fd5d1e438af6f",
+      "source_version": "8cf28dcb",
+      "content_hash": "109f7a6929e2ec489cdcb2ec887c27114f9ededbb07deba88c02a1da757f81c5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T22:36:21.164Z"
+      "persisted_at": "2026-12-15T09:31:54.748Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo",
@@ -216582,10 +216587,10 @@
       "relative_path": "08_VERIFICATION/salvo-rs-salvo-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo.md",
       "title": "Verification Protocol: Empirical Defect Shield for salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "15c8c958",
-      "content_hash": "c22cec0db5c93e8655b220197666d576fffcf9d4c37dfd40f3b1e95ddc032fda",
+      "source_version": "8cf28dcb",
+      "content_hash": "b1bf2c5b2a4608380dc3d7e40d97b6a532ab14f455da1672fd4282f3f1486771",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T22:36:21.478Z"
+      "persisted_at": "2026-12-15T09:31:55.057Z"
     },
     "learn-github-zulip-zulip": {
       "learning_id": "learn-github-zulip-zulip",
@@ -216911,9 +216916,9 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "06de22d120cc6af77654cc4338510313641592b5138a385fc65437673b95f027",
+      "content_hash": "56472e166e9fdcd7690ad8498ac915eacd06ae3fd24fb52ba2a7e32f8b01c675",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T22:36:27.220Z"
+      "persisted_at": "2026-12-15T09:32:10.703Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings",
@@ -216923,9 +216928,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ef5683d2c25b9397300056b5f051c52408dbf82b70ac8d28d902f6de590c220",
+      "content_hash": "aad59ab9243d2beb5924e3a7603928353ca08e93233fb6f8397089f365f4d2fc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T22:36:27.573Z"
+      "persisted_at": "2026-12-15T09:32:11.077Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings",
@@ -216935,9 +216940,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "990a606c1959805c992e3f60a16d4dbb7ba24b2b0a4115d552a51b9676bad973",
+      "content_hash": "e25817595f1587abdef7cf44352b48d12310f11c5257c03cf67f26f2530ab986",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T22:36:27.883Z"
+      "persisted_at": "2026-12-15T09:32:11.388Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-flash-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-flash-learnings-core-invarian",
@@ -221220,8 +221225,8 @@
       "slug": "nginx-kubernetes-ingress",
       "platform": "github",
       "source_url": "https://github.com/nginx/kubernetes-ingress",
-      "source_version": "5159f84a",
-      "content_hash": "ae31705ef5d64c06d2695a285aad043a45ae0f42acf3f7d29f71a308b6317525",
+      "source_version": "1de759a3",
+      "content_hash": "fd127e62ae253a9376046b82bf4fc661fe1ac5e5742a4e5805cb164387e08c95",
       "dossier_path": "07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
       "promoted_rules": [
@@ -221309,6 +221314,11 @@
           "number": 13386,
           "title": "Publish to F5 registry",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14145,
+          "title": "Update docker.io/library/golang Docker tag to v1.27.5 (main)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221316,7 +221326,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T03:53:01.226Z",
+      "verified_at": "2026-12-15T09:31:56.542Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221370,10 +221380,10 @@
       "relative_path": "08_VERIFICATION/nginx-kubernetes-ingress-verification-protocol-empirical-defect-shield-for-nginx.md",
       "title": "Verification Protocol: Empirical Defect Shield for nginx/kubernetes-ingress",
       "repository": "nginx/kubernetes-ingress",
-      "source_version": "5159f84a",
-      "content_hash": "67763d297478f7e89b9fa4247a4de9eff837bf7f6aa21a66324d372da943f2e8",
+      "source_version": "1de759a3",
+      "content_hash": "3d57b63512226c7a81cf8cc5257b39b2a9a1923bc7ccb10e147d4a0cf2659423",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T03:53:02.479Z"
+      "persisted_at": "2026-12-15T09:31:58.137Z"
     },
     "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-learnings-core-invaria",
@@ -221431,9 +221441,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nginx-kubernetes-ingress-learnings",
       "repository": "nginx-kubernetes-ingress-learnings",
       "source_version": "HEAD",
-      "content_hash": "215572d6be5794f42cbd9a528c5881dd5ce2738444995411b337a1bbce70c42a",
+      "content_hash": "ec01194dd9eb4938c9dc1d0a9fea7569026982202eb33479f43fd54a983595c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T16:11:06.831Z"
+      "persisted_at": "2026-12-15T09:32:54.547Z"
     },
     "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k": {
       "learning_id": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
@@ -236786,8 +236796,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "c72f9e76",
-      "content_hash": "6d58d117e88f25f623754efb8eee2cde7de9dcf18c6d6a358c88dcb67d3d2df1",
+      "source_version": "90f762d9",
+      "content_hash": "e7f505d073d9dc36f84789218be67c8fe0c1b68c46d0f351c953b3c140f4ceea",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -237370,6 +237380,11 @@
           "number": 14078,
           "title": "Draft NUC 208 List and Population Running Sums",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14147,
+          "title": "Draft NUC 211 List and Population Rotation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237377,7 +237392,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T00:36:50.859Z",
+      "verified_at": "2026-12-15T09:32:04.158Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237419,10 +237434,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "c72f9e76",
-      "content_hash": "0f2338c35fa1bc15893358dea13898299d91c5302dd4925e761bfc488fcbe492",
+      "source_version": "90f762d9",
+      "content_hash": "c3a13a11c6b564d9c4d09dc2c940cc3a681856c7eb20843d0bf9ac1656725556",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T00:36:52.228Z"
+      "persisted_at": "2026-12-15T09:32:05.354Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -237431,10 +237446,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "c72f9e76",
-      "content_hash": "08f917e80871e058062cf5843b8feac80221e06072382f845d47df4264b609e4",
+      "source_version": "90f762d9",
+      "content_hash": "d0c46ac63b61ac872e471762fbb5bb4bab18c6c00439deb07b8535f3f20ab481",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T00:36:52.702Z"
+      "persisted_at": "2026-12-15T09:32:05.748Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -271851,8 +271866,8 @@
       "slug": "redisearch-redisearch",
       "platform": "github",
       "source_url": "https://github.com/RediSearch/RediSearch",
-      "source_version": "2df28075",
-      "content_hash": "8437e952c92e46bf55772280f3d1ed2826519378a21a5bfa3868c7335b25cffe",
+      "source_version": "d381952d",
+      "content_hash": "4a7a793917c0c537f0d62bfcae22a6a1d505504002fa9b2cfc35a9725fc8a04a",
       "dossier_path": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "promoted_rules": [
@@ -271955,6 +271970,11 @@
           "number": 13917,
           "title": "[MOD-21975] Count FT.HYBRID memory stops once, in the right INFO section",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14146,
+          "title": "[CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271962,7 +271982,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T04:37:41.686Z",
+      "verified_at": "2026-12-15T09:32:01.756Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276051,10 +276071,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nginx-kubernetes-ingress-architecture-intelligence-nginx-kubernetes-ingress-core.md",
       "title": "Architecture Intelligence: nginx/kubernetes-ingress Core Invariants",
       "repository": "nginx/kubernetes-ingress",
-      "source_version": "5159f84a",
-      "content_hash": "7b28e682ed791ee93564b8752dafae0e911362ac5ff991272d93f0693df94ebf",
+      "source_version": "1de759a3",
+      "content_hash": "f57beb973194952e1259816bd3b07b2dbdcd71d2bb62b87e57462c4691efce3a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T03:53:02.197Z"
+      "persisted_at": "2026-12-15T09:31:57.789Z"
     },
     "learn-github-rustls-rustls": {
       "learning_id": "learn-github-rustls-rustls",
@@ -276325,9 +276345,9 @@
       "title": "Architecture Intelligence: nginx-kubernetes-ingress-learnings Core Invariants",
       "repository": "nginx-kubernetes-ingress-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b0bd63c0216806dc2bf40dc841e4890ce205285799bd50ee01b3c31c6817f4b",
+      "content_hash": "4e20c41584e960a3f1ee0c7818b81f089ba3d93237efc726bac99b9054a1cce3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T20:02:37.250Z"
+      "persisted_at": "2026-12-15T09:32:54.173Z"
     },
     "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-rustls-rustls-learnings-core-invariants",
@@ -292713,10 +292733,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "repository": "RediSearch/RediSearch",
-      "source_version": "4d643e7f",
-      "content_hash": "5550627ee3eb028a5ec5ef63de7623cc643fc1559cc2bf18c9411120d954da13",
+      "source_version": "d381952d",
+      "content_hash": "1da19c20b48b551524788300bddbdfce080acead0b1961ce548cd6f00096a426",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T08:59:52.238Z"
+      "persisted_at": "2026-12-15T09:32:03.157Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch",
@@ -292725,10 +292745,10 @@
       "relative_path": "08_VERIFICATION/redisearch-redisearch-verification-protocol-empirical-defect-shield-for-redisear.md",
       "title": "Verification Protocol: Empirical Defect Shield for RediSearch/RediSearch",
       "repository": "RediSearch/RediSearch",
-      "source_version": "2df28075",
-      "content_hash": "e8ff828c17b325433502b8d847ac61283a7b11182f1b3130276d88f015be92c5",
+      "source_version": "d381952d",
+      "content_hash": "c3a9db57ef8c5a9b1381a74e4124b7709872f9ecae97b4d67fd959d09d47032c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T04:37:43.438Z"
+      "persisted_at": "2026-12-15T09:32:03.571Z"
     },
     "learn-huggingface-autogluon-chronos-2": {
       "learning_id": "learn-huggingface-autogluon-chronos-2",
@@ -324146,9 +324166,9 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "25aff5b9171fc273cb1e633786c8d4ad731be4fea46629e8b2a33d5c67866739",
+      "content_hash": "70426528e20a5d141c64d42a91cdec557e1831daf673614fa586bc15cd876520",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T06:03:29.816Z"
+      "persisted_at": "2026-12-15T09:32:56.379Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning",
@@ -324158,9 +324178,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for redisearch-redisearch-learnings",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "f02b0751c4a094632324aeb81bf26dc0d85840854baa9e1ea532f41ea40a0084",
+      "content_hash": "b437efa12e5ecb6166588d099d5a4f01bc6926db9953e218fc6bb0fb8cb3d1d8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T04:37:50.775Z"
+      "persisted_at": "2026-12-15T09:32:56.740Z"
     },
     "rule-9566": {
       "learning_id": "rule-9566",
@@ -502658,6 +502678,122 @@
       "content_hash": "d336c06d577161131f8f4b57e6a403ec644cd292ac2450761dd22deb68de58b7",
       "domain_letter": "G",
       "persisted_at": "2026-12-15T09:11:34.398Z"
+    },
+    "rule-14144": {
+      "learning_id": "rule-14144",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14144,
+      "title": "harden HTTP/3 graceful shutdown, ConnectionGuard notify, and HttpRange pa",
+      "source_url": "https://github.com/salvo-rs/salvo",
+      "source_version": "8cf28dcb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T09:31:52.977Z"
+    },
+    "candidate_directive-harden-http-3-graceful-shutdown-connectionguard-notify-and-httprange-pa": {
+      "item_id": "candidate_directive-harden-http-3-graceful-shutdown-connectionguard-notify-and-httprange-pa",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5OQW-harden-http-3-graceful-shutdown-connectionguard-notify-and-httprange-pa.md",
+      "title": "harden HTTP/3 graceful shutdown, ConnectionGuard notify, and HttpRange pa",
+      "repository": "salvo-rs/salvo",
+      "source_version": "8cf28dcb",
+      "content_hash": "44e3b923418b9af0b4b62ac0fb28980953a85ea76e518aa5209bb7608825d28f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T09:31:53.866Z"
+    },
+    "rule-14145": {
+      "learning_id": "rule-14145",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14145,
+      "title": "Update docker.io/library/golang Docker tag to v1.27.5 (main)",
+      "source_url": "https://github.com/nginx/kubernetes-ingress",
+      "source_version": "1de759a3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T09:31:56.542Z"
+    },
+    "candidate_directive-update-docker-io-library-golang-docker-tag-to-v1-27-5-main": {
+      "item_id": "candidate_directive-update-docker-io-library-golang-docker-tag-to-v1-27-5-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6XPP-update-docker-io-library-golang-docker-tag-to-v1-27-5-main.md",
+      "title": "Update docker.io/library/golang Docker tag to v1.27.5 (main)",
+      "repository": "nginx-kubernetes-ingress-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f72a323bcc0b1715213ebae10efeb33678cdddb5fd2f75648e2cac2d6cb71d2a",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-15T09:32:52.146Z"
+    },
+    "rule-14146": {
+      "learning_id": "rule-14146",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14146,
+      "title": "[CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update",
+      "source_url": "https://github.com/RediSearch/RediSearch",
+      "source_version": "d381952d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T09:32:01.756Z"
+    },
+    "candidate_directive-ci-fix-gcc-builds-on-debian-12-after-the-glibc-deb12u15-update": {
+      "item_id": "candidate_directive-ci-fix-gcc-builds-on-debian-12-after-the-glibc-deb12u15-update",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-70MZ-ci-fix-gcc-builds-on-debian-12-after-the-glibc-deb12u15-update.md",
+      "title": "[CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update",
+      "repository": "redisearch-redisearch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c7b48455f412909dfc4e42050b3a0249c9911233b90c43fdd968c4182e4ad50a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T09:32:55.932Z"
+    },
+    "rule-14147": {
+      "learning_id": "rule-14147",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14147,
+      "title": "Draft NUC 211 List and Population Rotation",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "90f762d9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T09:32:04.158Z"
+    },
+    "candidate_directive-draft-nuc-211-list-and-population-rotation": {
+      "item_id": "candidate_directive-draft-nuc-211-list-and-population-rotation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5XB1-draft-nuc-211-list-and-population-rotation.md",
+      "title": "Draft NUC 211 List and Population Rotation",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "90f762d9",
+      "content_hash": "2a7cf74348a8dba6789dcda5a092f4c372d4d856e14faec02fdd1fd3ac6b80a8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T09:32:04.959Z"
+    },
+    "candidate_directive-core-harden-http-3-graceful-shutdown-connectionguard-notify-and-httprange-pa": {
+      "item_id": "candidate_directive-core-harden-http-3-graceful-shutdown-connectionguard-notify-and-httprange-pa",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-61FI-core-harden-http-3-graceful-shutdown-connectionguard-notify-and-httprange-pa.md",
+      "title": "core): harden HTTP/3 graceful shutdown, ConnectionGuard notify, and HttpRange pa",
+      "repository": "salvo-rs-salvo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b5a25defabcb45f576ce3df70ee4802bf9a3243b2b466651a3a46dbdd8d7a5e3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T09:32:10.304Z"
     }
   },
   "ai-builder-brain": {

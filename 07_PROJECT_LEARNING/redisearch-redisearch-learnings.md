@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source**: github ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
-> **Source Version**: `2df28075`  
+> **Source Version**: `d381952d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T04:37:40.166Z  
+> **Timestamp**: 2026-12-15T09:32:00.381Z  
 > **Learning ID**: `learn-github-redisearch-redisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T04:37:40.159Z  
+> **Harvest Timestamp**: 2026-12-15T09:32:00.375Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -675,6 +675,27 @@ const RETRO_SCHEMA = Object.fromEntries(
   ]),
 );
 
+/** A blocker an operator may waive for one revision of a stage, titled as the operator reads it. */
+export type Blocker = { stage: Stage; candidate: string; title: string } & (
+  | { kind: 'gate'; problem: string }
+  | { kind: 'floor' }
+  | { kind: 'bench'; command: string; problem: string }
+);
+
+/** A blocker as the worker hears of it: a floor's measurements stay private. */
+const toldWorker = (b: Blocker) =>
+  b.kind === 'floor' ? `${b.stage} at ${b.candidate.slice(0, 10)}: the growth floor` : b.title;
+
+/** What tells a blocker from every other, its title aside. */
+const blockerKey = (b: Blocker) =>
+  JSON.stringify([
+    b.kind,
+    b.stage,
+    b.candidate,
+    'problem' in b && b.problem,
+    'command' in b && b.command,
+  ]);
+
 /** Something the worker can do, which the host offers as a tool named by {@link Host.toolName}. */
 export interface Operation {
   name: string;
@@ -800,23 +821,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
     },
     {
       name: 'amend',
-      description: `${guidance('planning')} Amend the recorded plan with a one-line reason and whole replacement parts: header is every field except stages; stages names the complete stage parts to replace. Reviews only the changed parts. Invalidates the first changed part and every stage after it.`,
-      schema: {
-        type: 'object',
-        properties: {
-          reason: { type: 'string' },
-          header: { type: 'object' },
-          stages: {
-            type: 'object',
-            properties: Object.fromEntries(stages.map((s) => [s, { type: 'object' }])),
-            additionalProperties: false,
-          },
-        },
-        required: ['reason'],
-      },
-      run: (input, thread, signal) =>
-        withOwnedJob(tool('amend'), thread, async (state) => {
- 
+      description: `${guidance('plannin
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/gates.ts`
@@ -1280,6 +1285,8 @@ export interface Job<X = {}> {
   floorWaivers: {
     stage: Stage;
     candidate: string;
+    /** Absent from waivers recorded before floor waivers took a reason. */
+    reason?: string;
     at: string;
     by: string;
     applied?: { tokens: number; evidence: number };
@@ -1478,8 +1485,7 @@ export interface Retro {
 /** A short digest of `parts`, independent of the order of keys in any object among them. */
 export function hash(...parts: unknown[]): string {
   const sorted = (_: string, value: unknown) =>
-    value && typeof value === 'object' && !Array.isArray(value)
-      ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.local
+    value && typeof value === 'object' && 
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/plan.ts`
@@ -1933,11 +1939,11 @@ export interface Profile<X = {}> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #12532** (2026-12-07): **[BUG] Search on Flash: TAG compaction fails with "operand's last doc id is not greater than previous operands'" and the shard aborts (SIGABRT) while indexing ~100M HASHes**
-  *Symptoms*: **Describe the bug**  On Redis Software Flex with Search on Flash, building a new index over about 100M existing HASHes crashed the shard. The Search log showed an inverted-index merge-order error:  ``` operand's last doc id is not greater than previous operands' ```  A failed TAG column-family compaction and a Search panic followed. Redis exited with SIGABRT (signal 6) and restarted inside the same container. There were no OOM or OOM-kill events.  This is filed separately from #12458, which mentions this abort only as possibly related. A shard abort is a different symptom from wrong TAG membership, and no shared cause is established.  **To Reproduce** (one full-scale run; no minimal reproduction yet)  1. Dedicated Flex database: one shard, Search on Flash, 12 GiB Flex RAM cache, 24 GiB container memory limit, persistence off. 2. One client writes 99,997,497 HASHes under one prefix (105 fields, the ClickBench `hits` table), taking about 3 h 40 min. 3. Create `FT.CREATE … ON HASH … SKIPINITIALSCAN` with 77 `NUMERIC` and 28 `TAG SEPARATOR "\x1f" CASESENSITIVE INDEXEMPTY` attributes, with no `SORTABLE`. 4. Feed existing HASHes to the index by rewriting one field with its existing value, in batches of up to 256 keys via a Redis Function. This comes from our client code at the commit used; the run did not log it separately. 5. Indexing ran at about 3,770 documents/s. The last sample before the abort showed 1,584,640 indexed documents and zero indexing failures.  After restart, the
+- **Issue #12933** (2026-12-14): **[BUG] HNSW KNN SORTBY d ASC ranks NaN distances ahead of finite neighbors (FLOAT16 COSINE and FLOAT32 L2/IP)**
+  *Symptoms*: **Describe the bug** In RediSearch HNSW vector queries with `SORTBY d ASC`, documents whose vector distance evaluates to `NaN` are silently ranked ahead of valid finite neighbors, polluting Top-K results. This reproduces in two distinct ways: 1. **FLOAT16 quantization (`COSINE`)**: Switching an HNSW `COSINE` index from `FLOAT32` to `FLOAT16` causes a zero vector (`[0,0,0,0]`) to produce `d = nan` and sort ahead of a finite neighbor (`d = 0.10546875`). 2. **FLOAT32 `L2` / `IP`**: Inserting a vector containing `NaN` into an HNSW `L2` or `IP` index causes `SORTBY d ASC` to rank the `NaN` document ahead of a valid finite neighbor (`d = 0.5`).  **To Reproduce** ```python import struct, numpy as np, redis  r = redis.Redis(host="127.0.0.1", port=6379, decode_responses=False)  # Case 1: FLOAT16 COSINE zero vector -> NaN ranks ahead of finite 0.1055 r.execute_command("FT.CREATE", "f16c", "ON", "HASH", "PREFIX", "1", "a:",                   "SCHEMA", "v", "VECTOR", "HNSW", "6", "TYPE", "FLOAT16", "DIM", "4", "DISTANCE_METRIC", "COSINE") r.hset("a:1", mapping={"v": np.array([1, 0, 0, 0], dtype=np.float16).tobytes()}) r.hset("a:2", mapping={"v": np.array([0, 0, 0, 0], dtype=np.float16).tobytes()}) r.hset("a:3", mapping={"v": np.array([1, 0.5, 0, 0], dtype=np.float16).tobytes()}) q1 = np.array([1, 0, 0, 0], dtype=np.float16).tobytes() print("FLOAT16 COSINE:", r.execute_command("FT.SEARCH", "f16c", "*=>[KNN 3 @v $B AS d]",       "PARAMS", "2", "B", q1, "SORTBY", "d", "ASC", "RETURN", "1", 
 
-- **Issue #12458** (2026-11-29): **[BUG] Flex TAG INDEXEMPTY GC can add empty-valued documents to a nonempty TAG result**
-  *Symptoms*: **Describe the bug**  On Redis Software Flex with Search on Flash, a TAG field declared with `INDEXEMPTY` returned an empty-valued HASH for a nonempty TAG query after native index GC. Before GC the query returned only the correct nonempty document; the HASH values did not change.  This was reproduced on Software/Flex only, not Redis Community. Please route to the appropriate Software/Flex component if the fix belongs outside this repository.  **Captured reproduction sequence**  These names are sanitized; no backend connection details or credentials are included.  1. On a dedicated empty Flex database with Search on Flash, create an `ON HASH` index for a unique prefix, schema `f TAG SEPARATOR <U+001F> CASESENSITIVE INDEXEMPTY`. 2. Write HASHes in this order: `empty` with `f=""`, `redis` with `f="redis"`, then `deleted` with `f="search"`. 3. Delete `deleted`. Before GC: `*` returns `empty, redis`; `@f:{redis}` returns only `redis`; `@f:{search}` returns no documents; `@f:{""}` returns only `empty`. 4. Run a native index GC cycle in the isolated test fixture. The captured GC invocation completed successfully. 5. After GC, `@f:{redis}` returns both `empty` and `redis`. `HGET empty f` still returns the empty string. The all-document query still returns the same two surviving HASHes; the deleted `search` value still has no match.  We have not established how frequently an ordinary workload reaches this state or reproduced it on a newer supported Software build.  **Expected behavior
+- **Issue #12815** (2026-12-14): **[BUG] FT.SPELLCHECK returns suggestions for terms shorter than three characters**
+  *Symptoms*: **Describe the bug**  In Redis Open Source 8.10.3 with the bundled RediSearch 8.10.1 module, `FT.SPELLCHECK` incorrectly returns one- and two-character ASCII query tokens as misspelled terms and provides spelling suggesstions for them.  According to the [official spellchecking documentation](https://redis.io/docs/latest/develop/ai/search-and-query/advanced-concepts/spellcheck/), a term must contain at least three characters to be eligible for spellchecking.  **To Reproduce** Steps to reproduce the behavior: ``` FT.CREATE repro:spell:idx ON HASH PREFIX 1 repro:spell:doc: SCHEMA body TEXT HSET repro:spell:doc:1 body controlword FT.DICTADD repro:spell:dict y qy qzy wqy FT.SPELLCHECK repro:spell:idx x TERMS INCLUDE repro:spell:dict FT.SPELLCHECK repro:spell:idx qx TERMS INCLUDE repro:spell:dict FT.SPELLCHECK repro:spell:idx qzx TERMS INCLUDE repro:spell:dict FT.SPELLCHECK repro:spell:idx wqx TERMS INCLUDE repro:spell:dict ```  **Expected behavior**  One- and two-character tokens should not be returned as misspelled `TERM` entries.  Three-character and longer tokens should remain eligible for spelling suggestions, provided they satisfy the other documented conditions.   **Additional context**  Related Reference : https://github.com/redis/redis/issues/16324 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1954,835 +1960,405 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f9c537be` (2026-12-13)
-**Commit Message**: [MOD-21975] Count FT.HYBRID memory stops once, in the right INFO section (#12818)
+### Incident Patch 1: `cd4de87e` (2026-12-14)
+**Commit Message**: [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update (#12970)
 
-* Count an FT.HYBRID shard's error in the shard section
+The gcc:12-bookworm CI job fails to compile C++ that includes <mutex>
+(cannot convert '<brace-enclosed initializer list>' to 'unsigned int').
+The apt install upgrades libc6-dev to 2.36-9+deb12u15, which changes
+PTHREAD_COND_INITIALIZER, but GCC's fixincludes copy of pthread.h keeps the
+old one and shadows the system header. Delete that stale copy after apt.
 
-The error a shard's internal FT.HYBRID stores for a blocked client was counted
-by the coordinator, because the request's own flags never carry the internal
-flag (only its subqueries' do). One client-visible OOM error moved the
-coordinator counter on every process and the shard counter on none. Read the
-flag from a subquery, as the timeout callbacks beside it do.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-* Count an FT.HYBRID shard's OOM stop once
-
-A shard counted a memory stop when it replied the subquery cursors and again
-when the coordinator read each stopped subquery's cursor, because the cursor
-reads are ordinary internal replies. The stop counted once per stopped
-subquery on top of the reply's own count. Count it only in the reply that hands
-out the cursors, which counts it once however many subqueries stopped and does
-not depend on the coordinator reading them.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-* Count a stop that first happens in a hybrid cursor read
-
-A shard's FT.HYBRID subquery cursor read that meets memo
-
-**File**: `src/aggregate/aggregate.h` (modified, +2/-0)
+**File**: `.install/debian_gnu_linux_12.sh` (modified, +5/-0)
 ```diff
-@@ -132,6 +132,8 @@ typedef enum {
-    * was capped to the limit. Surfaced as a RESP3 warning by the reply
-    * emitters. */
-   QEXEC_S_MAX_TIMEOUT_CAPPED = 0x10,
-+  /* A shard's FT.HYBRID subquery whose memory stop is already in the OOM warning counter. */
-+  QEXEC_S_OOM_WARNING_COUNTED = 0x20,
- } QEStateFlags;
+@@ -6,5 +6,10 @@ MODE=$1 # whether to install using sudo or not
+ apt_install git wget build-essential openssl libssl-dev \
+         rsync unzip curl gdb
  
- 
-```
-
-**File**: `src/aggregate/aggregate_exec.c` (modified, +20/-2)
-```diff
-@@ -690,6 +690,20 @@ static void prepareSendChunkReply_Resp2(AREQ *req, RedisModule_Reply *reply,
-       QITR_ReportedTotal(qctx));
- }
- 
-+// A shard's FT.HYBRID counts a memory stop once per subquery: in the reply that hands out its
-+// cursors, or, when the stop first happens while a cursor is read, in that read. Later reads of the
-+// cursor report the same stop again.
-+static inline bool shouldCountOomWarning(AREQ *req) {
-+  if (!IsInternal(req) || !(IsHybridSearchSubquery(req) || IsHybridVectorSubquery(req))) {
-+    return true;
-+  }
-+  if (req->stateflags & QEXEC_S_OOM_WARNING_COUNTED) {
-+    return false;
-+  }
-+  req->stateflags |= QEXEC_S_OOM_WARNING_COUNTED;
-+  return true;
-+}
++# A GCC built from source (as in the gcc:* images) keeps a fixincludes copy of
++# pthread.h that goes stale when glibc is updated (new PTHREAD_COND_INITIALIZER
++# layout) and shadows the system header; drop it. Distro GCC has no such copy.
++_sh "fixed_dir=\"\$(gcc -print-file-name=include-fixed 2>/dev/null || true)\"; if [ \"\${fixed_dir#/}\" != \"\$fixed_dir\" ] && [ -f \"\$fixed_dir/pthread.h\" ]; then echo \"Removing stale fixincludes header \$fixed_dir/pthread.h\"; $MODE rm -f \"\$fixed_dir/pthread.h\"; fi"
 +
- /**
-  * Tracks warnings in global statistics and profile context.
-  */
-@@ -705,7 +719,9 @@ static void trackWarnings_Resp2(AREQ *req, QueryProcessingCtx *qctx, int rc) {
-     ProfileWarnings_Add(&req->profileCtx.warnings, PROFILE_WARNING_TYPE_TIMEOUT);
-   }
-   if (QueryError_HasQueryOOMWarning(qctx->err)) {
--    QueryWarningsGlobalStats_UpdateWarning(QUERY_WARNING_CODE_OUT_OF_MEMORY_COORD, 1, !IsInternal(req));
-+    if (shouldCountOomWarning(req)) {
-+      QueryWarningsGlobalStats_UpdateWarning(QUERY_WARNING_CODE_OUT_OF_MEMORY_COORD, 1, !IsInternal(req));
-+    }
-     ProfileWarnings_Add(&req->profileCtx.warnings, PROFILE_WARNING_TYPE_QUERY_OOM);
-   }
-   if (QueryError_HasReachedMaxPrefixExpansionsWarning(qctx->err)) {
-@@ -914,7 +930,9 @@ static void _replyWarnings(AREQ *req, RedisModule_Reply *reply, int rc) {
-     ProfileWarnings_Add(&profileCtx->warnings, PROFILE_WARNING_TYPE_BG_SCAN_OOM);
-   }
-   if (QueryError_HasQueryOOMWarning(qctx->err)) {
--    QueryWarningsGlobalStats_UpdateWarning(QUERY_WARNING_CODE_OUT_OF_MEMORY_COORD, 1, !IsInternal(req));
-+    if (shouldCountOomWarning(req)) {
-+      QueryWarningsGlobalStats_UpdateWarning(QUERY_WARNING_CODE_OUT_OF_MEMORY_COORD, 1, !IsInternal(req));
-+    }
-     // A shard stopped for OOM reports the shard wording, which the coordinator recognizes.
-     RedisModule_Reply_SimpleString(reply, IsInternal(req) ? QUERY_WOOM_SHARD : QUERY_WOOM_COORD);
-     ProfileWarnings_Add(&profileCtx->warnings, PROFILE_WARNING_TYPE_QUERY_OOM);
-```
-
-**File**: `src/hybrid/hybrid_exec.c` (modified, +13/-6)
-```diff
-@@ -687,7 +687,7 @@ void HREQ_ReplyOrStoreError(HybridRequest *hreq, RedisModuleCtx *ctx, QueryError
-                                     IsInternal(hreq), IsProfile(hreq));
-     QueryError_ClearError(status);
-   } else {
--    QueryErrorsGlobalStats_UpdateError(QueryError_GetCode(status), 1, !IsInternal(hreq));
-+    QueryErrorsGlobalStats_UpdateError(QueryError_GetCode(status), 1, !HREQ_IsInternal(hreq));
-     QueryError_ReplyAndClear(ctx, status);
-   }
- }
-@@ -889,8 +889,15 @@ static inline void replyWithCursors(RedisModuleCtx *replyCtx, HybridRequest *hre
-     }
-     // The shard wording, which the coordinator maps to ON_OOM.
-     if (HybridRequest_HasMemoryStoppedSubquery(hreq)) {
--      QueryWarningsGlobalStats_UpdateWarning(QUERY_WARNING_CODE_OUT_OF_MEMORY_COORD, 1,
--                                             SHARD_ERR_WARN);
-+      // One count per stopped subquery, as in the cursor reads, which must not count it again.
-+      for (size_t i = 0; i < hreq->nrequests; i++) {
-+        AREQ *areq = hreq->requests[i];
-+        if (QueryRequestLimits_IsMemoryStopped(&areq->base.limits)) {
-+          QueryWarningsGlobalStats_UpdateWarning(QUERY_WARNING_CODE_OUT_OF_MEMORY_COORD, 1,
-+                                                 SHARD_ERR_WARN);
-+          areq->stateflags |= QEXEC_S_OOM_WARNING_COUNTED;
-+        }
-+      }
-       RedisModule_Reply_SimpleString(reply, QUERY_WOOM_SHARD);
-     }
-     for (size_t i = 0; i < hreq->nrequests; i++) {
-@@ -1217,7 +1224,7 @@ static int HybridQueryTimeoutFailCallback(RedisModuleCtx *ctx, RedisModuleString
-   // Signal timeout to background thread
-   QueryRequestLimits_MarkTimedOut(&hreq->base.limits);
-   HybridRequest_PropagateTimeoutToSubqueries(hreq);
--  const bool coordinator = !IsInternal(hreq->requests[0]);
-+  const bool coordinator = !HREQ_IsInternal(hreq);
-   recordHREQTimeoutStage(hreq, /*isError=*/true, coordinator);
- 
-   // Reply with timeout error
-@@ -1247,7 +1254,7 @@ static int HybridQueryTimeoutReturnStrictCallback(RedisModuleCtx *ctx, RedisModu
-   // Signal timeout to the worker and to all subquery depleters.
-   QueryRequestLimits_MarkTimedOut(&hreq->base.limits);
-   HybridRequest_PropagateTimeoutToSubqueries(hreq);
--  recordHREQTimeoutStage(hreq, /*isError=*/false, !IsInternal(hreq->requests[0]));
-+  recordHREQTimeoutStage(hreq, /*isError=*/false, !HREQ_IsInternal(hreq));
- 
-   if (HybridRequest_TryClaimAggregateResults(hreq)) {
-     // The worker has not reached the tail aggregation phase yet.
-@@ -1294,7 +1301,7 @@ static int HybridQueryCursorTimeoutReturnStrictCallback(RedisModuleCtx *ctx, Red
-   HybridRequest_PropagateTimeoutToSubqueries(hreq);
-   // Record at the stage the deadline caught the request (REPLY once the cursors
-   // were published, QUEUE/PIPELINE before that).
--  recordHREQTimeoutStage(hreq, /*isError=*/false, !IsInternal(hreq->requests[0]));
-+  recordHREQTimeoutStage(hreq, /*isError=*/false, !HREQ_IsInternal(hreq));
- 
-   common_hybrid_query_reply_empty(ctx, QUERY_ERROR_CODE_TIMED_OUT, true, IsProfile(hreq));
- 
-```
-
-**File**: `src/hybrid/hybrid_exec.h` (modified, +8/-0)
-```diff
-@@ -114,6 +114,14 @@ static inline uint32_t HREQ_RequestFlags(HybridRequest *hreq) {
-   return hreq->reqflags;
- }
- 
-+/**
-+ * Whether this request is the internal one a shard runs for a coordinator. The tail's own flags
-+ * never carry QEXEC_F_INTERNAL; the subqueries' do.
-+ */
-+static inline bool HREQ_IsInternal(const HybridRequest *hreq) {
-+  return IsInternal(hreq->requests[0]);
-+}
-+
- #ifdef __cplusplus
- }
- #endif
-```
-
-**File**: `tests/pytests/test_coord_memory_checkpoints.py` (modified, +112/-0)
-```diff
-@@ -15,6 +15,9 @@
- 
- from common import *
- from redis import ResponseError
-+from test_info_modules import (
-+    OOM_ERROR_SHARD_METRIC, OOM_WARNING_SHARD_METRIC, WARN_ERR_SECTION, info_modules_to_dict,
-+)
- from test_query_memory_checkpoints import coord_oom_counters
- from test_query_oom import COORD_OOM_WARNING, OOM_QUERY_ERROR, SHARD_OOM_WARNING
- 
-@@ -1495,6 +1498,115 @@ def test_hybrid_subquery_stream_stop():
-         allShards_change_oom_policy(env, 'return')
- 
- 
-+def shard_oom_counters(conn):
-+    section = info_modules_to_dict(conn)[WARN_ERR_SECTION]
-+    return int(section[OOM_ERROR_SHARD_METRIC]), int(section[OOM_WARNING_SHARD_METRIC])
-+
-+
-+@skip(cluster=False)
-+def test_hybrid_oom_counters_by_role():
-+    """A clustered FT.HYBRID stopped for memory on two of the three shards counts the stop once in
-+    the coordinator section, on the coordinator's process only, and once in the shard section of
-+    each process whose shard stopped: the internal request a shard runs for the coordinator is
-+    never a coordinator-side stop. Without and with workers, under ON_OOM FAIL and RETURN."""
-+    env = Env(protocol=3)
-+    skipIfNoEnableAssert(env)
-+    env.expect('FT.CREATE', 'hidx', 'SCHEMA', 'name', 'TEXT',
-+               'v', 'VECTOR', 'FLAT', 6, 'TYPE', 'FLOAT32', 'DIM', 2, 'DISTANCE_METRIC', 'L2').ok()
-+    conn = getConnectionByEnv(env)
-+    for i in range(300):
-+        conn.execute_command('HSET', f'h{i}', 'name', 'hello',
-+                             'v', np.array([i, 0], dtype=np.float32).tobytes())
-+    query = ('FT.HYBRID', 'hidx', 'SEARCH', 'hello', 'VSIM', '@v', '$b', 'KNN', 2, 'K', 50,
-+             'COMBINE', 'RRF', 2, 'WINDOW', 50, 'PARAMS', 2, 'b',
-+             np.zeros(2, dtype=np.float32).tobytes())
-+    coord = env.getConnection(1)
-+    stoppers = [env.getConnection(i) for i in range(2, env.shardsCount + 1)]
-+    try:
-+        for workers, oom_policy in itertools.product((0, 2), ('fail', 'return')):
-+            set_workers(env, workers)
-+            allShards_change_oom_policy(env, oom_policy)
-+            case = (workers, oom_policy)
-+            before = [(coord_oom_counters(c), shard_oom_counters(c)) for c in [coord] + stoppers]
-+            for c in stoppers:
-+                c.execute_command(debug_cmd(), 'MEMORY_PRESSURE', 'AT_CALL', 5)
-+            try:
-+                res = coord.execute_command(*query)
-+            except ResponseError as e:
-+                res = e
-+            finally:
-+                for c in stoppers:
-+                    c.execute_command(debug_cmd(), 'MEMORY_PRESSURE', 'RESET')
-+            is_fail = oom_policy == 'fail'
-+            env.assertEqual(isinstance(res, ResponseError), is_fail, message=(case, res))
-+            if is_fail:
-+                env.assertContains(OOM_QUERY_ERROR, str(res), message=case)
-+            else:
-+                env.assertContains(COORD_OOM_WARNING, res['warnings'], message=(case, res))
-+            moved = (1, 0) if is_fail else (0, 1)
-+            env.assertEqual(coord_oom_counters(coord),
-+                            tuple(a + b for a, b in zip(before[0][0], moved)), message=case)
-+            env.assertEqual(shard_oom_counters(coord), before[0][1], message=case)
-+            for c, (coord_before, shard_before) in zip(stoppers, before[1:]):
-+                # A shard may count its stop after the coordinator replied; a counter that never
-+                # moves ends the wait and fails the comparison below.
-+                deadline = time.time() + 10
-+                while shard_oom_counters(c) == shard_before and time.time() < deadline:
-+                    time.sleep(0.05)
-+                env.assertEqual(coord_oom_counters(c), coord_before, message=case)
-+                env.assertEqual(shard_oom_counters(c),
-+                                tuple(a + b for a, b in zip(shard_before, moved)), message=case)
-+            expect_clean_end(env, coord)
-+    finally:
-+        set_workers(env, 0)
-+        allShards_change_oom_policy(env, 'return')
-+
-+
-+@skip(cluster=False)
-+def test_hybrid_oom_counted_when_the_stop_happens_in_a_cursor_read():
-+    """A shard of an FT.HYBRID that first meets memory pressure while the coordinator reads its
-+    subquery cursors, after its cursor mapping was replied without a stop, counts that stop once in
-+    its shard section. ON_TIMEOUT RETURN-STRICT with workers replays the buffered rows at reply
-+    time, where a cursor read checks memory per row."""
-+    env = Env(protocol=3)
-+    skipIfNoEnableAssert(env)
-+    env.expect('FT.CREATE', 'hidx', 'SCHEMA', 'name', 'TEXT',
-+               'v', 'VECTOR', 'FLAT', 6, 'TYPE', 'FLOAT32', 'DIM', 2, 'DISTANCE_METRIC', 'L2').ok()
-+    conn = getConnectionByEnv(env)
-+    for i in range(HYBRID_DOCS):
-+        conn.execute_command('HSET', f'h{i}', 'name', 'hello',
-+                             'v', np.array([i, 0], dtype=np.float32).tobytes())
-+    coord = env.getConnection(1)
-+    stopper = env.getConnection(2)
-+    set_workers(env, 2)
-+    set
+ # Need clang for LTO
+ source "$(dirname "${BASH_SOURCE[0]}")/install_llvm.sh" $MODE
 ```
 
 ---
 
-### Incident Patch 2: `1d31e79d` (2026-12-13)
-**Commit Message**: [MOD-21973] Read memory while the FT.HYBRID merger merges (#12817)
+### Incident Patch 2: `c88cf7f6` (2026-12-14)
+**Commit Message**: [MOD-21803][MOD-21801] Regression tests for many-field reply rows and many-term tag phrases (#12934)
 
-* Read memory per row merged by the FT.HYBRID merger
+Regression tests for many-field reply rows and many-term tag phrases
 
-The merger stores one entry per document of both subqueries before it yields anything, with no
-checkpoint, so a large WINDOW grew by tens of megabytes between two reads. It now reads memory
-per merged row on the request's own limits and ends the merge on a stop. A depleter yields its
-first row only after it finished, so no depleter thread is left running.
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-After a stop the merge replies no rows with a total of 0: fusing part of the window is not a
-prefix of the result. The yield phase ends on the stop, also when no entry was stored, so ON_OOM
-RETURN replies the OOM warning and ON_OOM FAIL the OOM error.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-* Report a stop after the FT.HYBRID merger's last row as a complete reply
-
-Accum returns the stop after its setup, and Yield is back to the end of
-merge result it had, so a stop that lands after the merger's last row no
-longer adds the OOM warning to a reply with every row. The hybrid stop
-scans now check that a complete reply carries no OOM warning.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Drop 
-
-**File**: `src/result_processor.c` (modified, +15/-1)
+**File**: `tests/pytests/test_aggregate.py` (modified, +17/-0)
 ```diff
-@@ -2917,6 +2917,11 @@ static bool hybridMergerStoreUpstreamResult(RPHybridMerger *self, SearchResult *
-    *r = SearchResult_New();
-    ResultProcessor *upstream = self->upstreams[upstreamIndex];
-    while (consumed < maxResults && (rc = upstream->Next(upstream, r)) == RS_RESULT_OK) {
-+       // A depleter yields its first row only after it finished, so ending the merge here leaves
-+       // no depleter thread running; the rest of the window is freed with the depleters.
-+       if (QueryMemory_Checkpoint(self->sctx->limits)) {
-+         break;
-+       }
-        double score = SearchResult_GetScore(r);
-        consumed++;
-        if (self->hybridScoringCtx->scoringType == HYBRID_SCORING_RRF) {
-@@ -3023,6 +3028,13 @@ static int RPHybridMerger_Yield(ResultProcessor *rp, SearchResult *r) {
-     return RS_RESULT_STOPPED;
-   }
+@@ -1882,6 +1882,23 @@ def testeAggregateBadApplyFunction(env):
+         .contains("Unknown function name 'unexisting_function'")
  
-+  const bool memStopped = QueryRequestLimits_IsMemoryStopped(self->sctx->limits);
-+  if (memStopped) {
-+    // Fusing part of the window is not a prefix of the full result: the merge replies no rows,
-+    // and its entries are freed now.
-+    dictEmpty(self->hybridResults, NULL);
-+  }
+ 
++def testAggregateManyReplyFields(env):
++    """Tests that FT.AGGREGATE replies with every field of a row that has many
++    APPLY fields, in order."""
++    n_fields = 200
++    env.expect('FT.CREATE', 'idx', 'SCHEMA', 't', 'TEXT').ok()
++    conn = getConnectionByEnv(env)
++    conn.execute_command('HSET', 'doc:1', 't', 'x')
 +
-   // Initialize iterator for yield phase
-   self->iterator = dictGetIterator(self->hybridResults);
- 
-@@ -3034,7 +3046,9 @@ static int RPHybridMerger_Yield(ResultProcessor *rp, SearchResult *r) {
- 
-   // Switch to yield phase
-   rp->Next = RPHybridMerger_Yield;
--  return rp->Next(rp, r);
-+  // The stop ended the merge, an empty one included, so Yield's end of merge must not turn a stop
-+  // that lands after the last row into the reply's outcome.
-+  return memStopped ? RS_RESULT_STOPPED : rp->Next(rp, r);
-  }
- 
-  /* Free function for RPHybridMerger */
++    apply_args = []
++    expected_row = []
++    for i in range(n_fields):
++        apply_args += ['APPLY', str(i), 'AS', f'f{i}']
++        expected_row += [f'f{i}', str(i)]
++
++    res = env.cmd('FT.AGGREGATE', 'idx', '*', *apply_args)
++    env.assertEqual(res, [1, expected_row])
++
+ def testWithoutCountWithSortBy(env):
+     """Tests that we sort correctly when using WITHOUTCOUNT and SORTBY"""
+     env.cmd('FT.CREATE', 'idx', 'SCHEMA',
 ```
 
-**File**: `tests/pytests/test_query_memory_checkpoints.py` (modified, +97/-0)
+**File**: `tests/pytests/test_hybrid_apply_filter.py` (modified, +20/-0)
 ```diff
-@@ -253,6 +253,103 @@ def test_hybrid_build_checkpoint_fails_before_execution(env):
-     env.assertEqual(res[res.index('warnings') + 1], [COORD_OOM_WARNING], message=res)
- 
- 
-+def hybrid_field(res, key):
-+    return res[res.index(key) + 1]
+@@ -151,3 +151,23 @@ def run_matched_terms(*extra_search_args):
+     # Requesting a score must not change the matched_terms() output: the no-score
+     # path now agrees with the path that already preserved the index result.
+     env.assertEqual(run_matched_terms('YIELD_SCORE_AS', 's_score'), terms)
 +
++def test_hybrid_apply_many_reply_fields():
++    """Tests that FT.HYBRID replies with every field of rows that have many
++    APPLY fields."""
++    env = Env()
++    setup_basic_index(env)
++    query_vector = np.array([0, 0]).astype(np.float32).tobytes()
++    n_fields = 200
 +
-+def hybrid_calls(env, *query):
-+    """The checkpoint calls of one run of `query`."""
-+    memory_pressure(env, 'AT_CALL', 1 << 40)
-+    try:
-+        env.cmd(*query)
-+        return checkpoint_calls(env)
-+    finally:
-+        memory_pressure(env, 'RESET')
++    apply_args = []
++    for i in range(n_fields):
++        apply_args += ['APPLY', str(i), 'AS', f'f{i}']
 +
++    response = env.cmd('FT.HYBRID', 'idx', 'SEARCH', 'shoes', 'VSIM', '@embedding', '$BLOB',
++        'LOAD', '1', '@__key', *apply_args, 'PARAMS', '2', 'BLOB', query_vector)
++    results, count = get_results_from_hybrid_response(response)
++    env.assertEqual(set(results.keys()), {'doc:1', 'doc:2', 'doc:3', 'doc:4'}, message=response)
++    for key, row in results.items():
++        for i in range(n_fields):
++            env.assertEqual(row.get(f'f{i}'), str(i), message=(key, row))
+```
+
+**File**: `tests/pytests/test_tags.py` (modified, +16/-0)
+```diff
+@@ -1392,3 +1392,19 @@ def testDialect1TagQueryOnANonTagFieldMatchesNothing(env):
+         env.expect('FT.SEARCH', 'idx', f'@{field}:{{red}}', 'DIALECT', 1).equal([0])
+         env.expect('FT.SEARCH', 'idx', f'@{field}:{{red}} @t:{{red}}', 'DIALECT', 1).equal([0])
+     env.expect('FT.SEARCH', 'idx', '@t:{red}', 'NOCONTENT', 'DIALECT', 1).equal([1, 'doc:1'])
 +
-+def expect_consistent_hybrid_cut(env, res, full, message):
-+    """A cut reply carries an OOM warning (a shard's, in a cluster, or the coordinator's); one with
-+    no rows counts none."""
-+    rows = hybrid_result_count(res)
-+    if rows < full:
-+        warnings = hybrid_field(res, 'warnings')
-+        env.assertTrue(warnings and set(warnings) <= {COORD_OOM_WARNING, SHARD_OOM_WARNING},
-+                       message=message)
-+    if rows == 0:
-+        env.assertEqual(hybrid_field(res, 'total_results'), 0, message=message)
++def testTagPhraseManyTerms(env):
++    """Tests that a tag phrase with many terms matches the tag value made of
++    those terms joined by spaces."""
++    # Keep the joined value under the 4096-byte tag length limit.
++    n_terms = 800
++    conn = getConnectionByEnv(env)
++    env.expect('FT.CREATE', 'idx', 'SCHEMA', 't', 'TAG').ok()
 +
++    words = [f'w{i}' for i in range(n_terms)]
++    conn.execute_command('HSET', 'doc1', 't', ' '.join(words))
++    conn.execute_command('HSET', 'doc2', 't', ' '.join(words[:-1]))
 +
-+def scan_hybrid_stops(env, query, workers):
-+    """Replies of `query` with each checkpoint call of a run in turn reporting pressure. With
-+    workers the call order differs between runs, so the scan only checks what holds at every call."""
-+    full = hybrid_result_count(env.cmd(*query))
-+    set_workers(env, workers)
-+    try:
-+        replies = [run_at_call(env, at_call, *query)
-+                   for at_call in range(1, hybrid_calls(env, *query) + 1)]
-+        for at_call, res in enumerate(replies, 1):
-+            expect_consistent_hybrid_cut(env, res, full, (workers, at_call, res))
-+        with oom_policy(env, 'fail'):
-+            for at_call in range(1, len(replies) + 1):
-+                expect_oom_error_at_call(env, at_call, *query)
-+    finally:
-+        set_workers(env, 0)
-+    return replies
-+
-+
-+@skip(cluster=True)
-+def test_hybrid_merger_reads_memory_per_merged_row(env):
-+    """The merger holds one entry per document of both subqueries before it yields a row, so it
-+    reads memory per row it merges: a stop at one of those calls ends the merge, and ON_OOM RETURN
-+    replies no rows, a total of 0 and the OOM warning (part of the window fused is not a prefix of
-+    the result), ON_OOM FAIL the OOM error. Without workers the calls of a query come in the same
-+    order every time, so exactly the calls of the two subqueries' merged rows stop the merge."""
-+    create_hybrid_index(env)
-+    replies = scan_hybrid_stops(env, HYBRID, workers=0)
-+    empty = [at_call for at_call, res in enumerate(replies, 1) if hybrid_result_count(res) == 0]
-+    env.assertEqual(len(empty), 2 * N_DOCS, message=empty)
-+
-+    errors, warnings = coord_oom_counters(env)
-+    run_at_call(env, empty[0], *HYBRID)
-+    env.assertEqual(coord_oom_counters(env), (errors, warnings + 1))
-+    with oom_policy(env, 'fail'):
-+        expect_oom_error_at_call(env, empty[0], *HYBRID)
-+    env.assertEqual(coord_oom_counters(env), (errors + 1, warnings + 1))
-+
-+
-+@skip(cluster=True)
-+def test_hybrid_merger_stop_with_workers(env):
-+    """With workers the subqueries deplete on threads and the merger reads their rows once they are
-+    done. A stop at any call keeps the reply rules, and the calls that land in the merger reply no
-+    rows."""
-+    create_hybrid_index(env)
-+    replies = scan_hybrid_stops(env, HYBRID, workers=2)
-+    env.assertTrue(any(hybrid_result_count(res) == 0 for res in replies), message=replies)
-+
-+
-+@skip(cluster=True)
-+def test_hybrid_merger_stop_in_profile(env):
-+    """FT.PROFILE of an FT.HYBRID whose merge ends on a stop still replies: ON_OOM RETURN with the
-+    profile, ON_OOM FAIL with the OOM error."""
-+    create_hybrid_index(env)
-+    profile = ('FT.PROFILE', 'idx', 'HYBRID', 'QUERY') + HYBRID[2:]
-+    calls = hybrid_calls(env, *profile)
-+    for at_call in range(1, calls + 1):
-+        env.assertTrue(run_at_call(env, at_call, *profile), message=at_call)
-+    with oom_policy(env, 'fail'):
-+        for at_call in range(1, calls + 1):
-+            expect_oom_error_at_call(env, at_call, *profile)
-+
-+
-+@skip(cluster=False)
-+def test_hybrid_coordinator_merger_stop(env):
-+    """The coordinator merges the shards' streams with the same merger: the calls of its process
-+    keep the reply rules under both policies, and some of them stop the merge before any row."""
-+    create_hybrid_index(env)
-+    replies = scan_hybrid_stops(env, HYBRID, workers=0)
-+    env.assertTrue(any(hybrid_result_count(res) == 0 for res in replies), message=replies)
-+
-+
- @skip(cluster=False)
- @env_spec(protocol=3)
- def test_build_checkpoint_stop_on_shards_reaches_the_coordinator(env):
++    # Upper-case query terms are lower-cased on a non case-sensitive field before joining.
++    query = '@t:{' + ' '.join(w.upper() for w in words) + '}'
++    env.expect('FT.SEARCH', 'idx', query, 'NOCONTENT').equal([1, 'doc1'])
 ```
 
 ---
 
-### Incident Patch 3: `96dd64fd` (2026-12-13)
-**Commit Message**: [MOD-21972][MOD-21974] Keep cutting rows while a query stays over its memory limit (#12822)
+### Incident Patch 3: `c8967713` (2026-12-14)
+**Commit Message**: FT.SPELLCHECK and FT.SUGGET reject terms shorter than MINPREFIX (#12905)
 
-* Keep checking memory while a safe loader loads after a stop
+* Reject spellcheck terms and dictionary entries shorter than MINPREFIX
 
-Once a stop was requested while the loader buffered rows, rpSafeLoader_Load turned its memory
-check off and loaded every buffered row. Under ON_OOM RETURN that is unbounded in the width of
-the loaded fields, and FT.HYBRID has one loader per subquery, so the load ran past the limit.
+FT.SPELLCHECK returned suggestions for one- and two-character query terms,
+contradicting the documented minimum. It now fails with a clear error when
+any query term is shorter than MINPREFIX, before a reply is started.
+FT.DICTADD applies the same minimum and rejects the whole command, adding
+nothing, when any term is too short.
 
-After a stop the load now re-reads memory per row (QueryMemory_IsOverLimit) and ends while memory
-is still over the limit: rows loaded before the pressure are replied with the warning and the rest
-are dropped. A stop that memory has recovered from still loads the whole buffer. Without workers
-the plain loader has no buffer and is unchanged.
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* Drop the FT.DICTADD minimum and fix the remaining spellcheck test
 
-* End the ON_OOM RETURN reply while memory stays over the limit
+FT.DICTADD no longer enforces MINPREFIX: the check also rejected internal
+traffic that replays stored dictionaries (slot migration, replication), so
+one short term could fail a whole transfer. Only FT.SPELLCHECK query terms
+are validated now. A surrogate-term test that spellchecked a single
+character is moved to a two-character query.
 
-PipelineRead_ShouldStop let the rows that stages hold keep coming after any memory stop under
-RETURN, so each remaining row still added its expressions and reply to the memory that stopped
-the query. With workers the safe loader has already loaded every row by then: FT.AGGREGATE with
-long APPLY str
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/aggregate/aggregate_exec_common.c` (modified, +21/-3)
+* Reject FT.SUGGET prefixes shorter than MINPREFIX
+
+FT.SUGGET now fails with a clear error when the prefix is shorter than
+MINPREFIX, with or without FUZZY. The FT.SPELLCHECK error now uses the
+SEARCH_QUERY_
+
+**File**: `src/module.c` (modified, +7/-0)
 ```diff
-@@ -98,14 +98,24 @@ static bool oomStopKeepsBufferedRows(const QueryRequestLimits *limits, RSOomPoli
-          !QueryRequestLimits_IsBlockedClientTimedOut(limits);
+@@ -411,6 +411,13 @@ int SpellCheckCommand(RedisModuleCtx *ctx, RedisModuleString **argv, int argc) {
+     goto end;
+   }
+ 
++  // Terms shorter than MINPREFIX are rejected up front, before any reply is started.
++  if (SpellCheck_ValidateTermLengths(&qast, RSGlobalConfig.iteratorsConfigParams.minTermPrefix,
++                                     &status) != REDISMODULE_OK) {
++    RedisModule_ReplyWithError(ctx, QueryError_GetUserError(&status));
++    goto end;
++  }
++
+   includeDict = array_new(const char *, DICT_INITIAL_SIZE);
+   excludeDict = array_new(const char *, DICT_INITIAL_SIZE);
+ 
+```
+
+**File**: `src/spell_check.c` (modified, +23/-0)
+```diff
+@@ -329,6 +329,29 @@ static bool SpellCheck_CheckTermDictsExistance(SpellCheckCtx *scCtx) {
+   return true;
  }
  
-+// Whether an OOM stop taken earlier ends the rows that stages still hold: only while memory is
-+// over the limit, read afresh since the stop flag stays set.
-+static bool heldRowsOverLimit(const QueryRequestLimits *limits, RSOomPolicy oomPolicy) {
-+  return oomStopKeepsBufferedRows(limits, oomPolicy) && QueryMemory_IsOverLimit();
++static int validateTermLenCallback(QueryNode *n, QueryNode *orig, void *arg) {
++  uint32_t minTermLen = *(uint32_t *)((void **)arg)[0];
++  QueryError *status = ((void **)arg)[1];
++  if (n->type == QN_TOKEN && n->tn.len < minTermLen) {
++    QueryError_SetWithUserDataFmt(status, QUERY_ERROR_CODE_INVAL,
++                                  "Term is shorter than the minimum length for spell checking "
++                                  "(MINPREFIX)",
++                                  ": '%.*s' has fewer than %u characters", (int)n->tn.len,
++                                  n->tn.str, minTermLen);
++    return 0;
++  }
++  return 1;
 +}
 +
- bool PipelineRead_ShouldStop(QueryProcessingCtx *qctx, int *rc) {
-   QueryRequestLimits *limits = qctx->limits;
-+  // Read apart from the checkpoint's own load: nothing else sets the request's stop while the
-+  // reply loop runs.
-+  const bool stoppedBefore = QueryRequestLimits_IsMemoryStopped(limits);
-   if (!QueryMemory_Checkpoint(limits)) {
-     return false;
-   }
-   // Held rows read nothing upstream, so no per-row check there sees a clock deadline: this one
-   // ends the drain on it.
--  if (oomStopKeepsBufferedRows(limits, qctx->oomPolicy) && !QueryRequestLimits_IsTimedOut(limits)) {
-+  if (stoppedBefore && oomStopKeepsBufferedRows(limits, qctx->oomPolicy) &&
-+      !QueryRequestLimits_IsTimedOut(limits) && !QueryMemory_IsOverLimit()) {
-     RP_EndRowSourceOnStop(qctx);
-     return false;
-   }
-@@ -190,9 +200,17 @@ static inline void debugCheckAndPauseAfterAggregateResult(AREQ *areq) {}
-  }
- 
-  void startPipelineCommon(CommonPipelineCtx *ctx, ResultProcessor *rp, SearchResult ***results, SearchResult *r, int *rc) {
-+   // The loops check memory only from the second row of a read on, so a read that starts under a
-+   // standing stop is cut here (a cursor read of one row would otherwise never be).
-+   const bool cutBeforeFirstRow = heldRowsOverLimit(ctx->limits, ctx->oomPolicy);
-    if (ctx->limits->timeout.config.timeoutPolicy != TimeoutPolicy_Return || ctx->oomPolicy == OomPolicy_Fail) {
-      // Aggregate all results before populating the response
--     *results = AggregateResults(rp, ctx->areq, rc);
-+     if (cutBeforeFirstRow) {
-+       *results = array_new(SearchResult *, 0);
-+       *rc = RS_RESULT_STOPPED;
-+     } else {
-+       *results = AggregateResults(rp, ctx->areq, rc);
-+     }
-      // Check timeout after aggregation; a memory stop raised while filling the limit ends it the
-      // same way, except under ON_OOM RETURN, where the held rows keep coming over the next reads.
-      if (QueryRequestLimits_IsTimedOutExact(ctx->limits) ||
-@@ -202,7 +220,7 @@ static inline void debugCheckAndPauseAfterAggregateResult(AREQ *areq) {}
-      }
-    } else {
-      // Send the results received from the pipeline as they come (no need to aggregate)
--     *rc = rp->Next(rp, r);
-+     *rc = cutBeforeFirstRow ? RS_RESULT_STOPPED : rp->Next(rp, r);
-    }
-  }
- 
-```
-
-**File**: `src/aggregate/aggregate_exec_common.h` (modified, +5/-4)
-```diff
-@@ -64,10 +64,11 @@ bool StoredResults_StopBeforeReply(struct QueryRequestLimits *limits, RSOomPolic
-  * Per-row memory stop check of the loops that read a pipeline's rows (the inline reply loops and
-  * AggregateResults), on `qctx`'s limits. The reply grows the client output buffer, which only the
-  * memory ratio sees, so this is a reply loop's only memory check. On true `rc` is
-- * RS_RESULT_STOPPED, mapped by the caller (ApplyOomStop). An OOM stop under ON_OOM RETURN does not
-- * end the loop: the rows the stages already hold still come, `qctx`'s row source is ended
-- * (RP_EndRowSourceOnStop), and the clock deadline is read here since those rows read nothing
-- * upstream.
-+ * RS_RESULT_STOPPED, mapped by the caller (ApplyOomStop). An OOM stop under ON_OOM RETURN that an
-+ * upstream stage took before this call ends the loop only while memory is still over the limit
-+ * (QueryMemory_IsOverLimit, read per row): once it is back under, the rows the stages already hold
-+ * still come, `qctx`'s row source is ended (RP_EndRowSourceOnStop), and the clock deadline is read
-+ * here since those rows read nothing upstream. A stop first found by this call ends the loop.
-  */
- bool PipelineRead_ShouldStop(struct QueryProcessingCtx *qctx, int *rc);
- 
-```
-
-**File**: `src/query_memory.c` (modified, +4/-0)
-```diff
-@@ -120,6 +120,10 @@ bool QueryMemory_CheckpointExact(QueryRequestLimits *limits) {
-   return memoryStops(limits, isPressureAtThisCall());
- }
- 
-+bool QueryMemory_IsOverLimit(void) {
-+  return memoryStops(NULL, false);
++int SpellCheck_ValidateTermLengths(QueryAST *q, uint32_t minTermLen, QueryError *status) {
++  if (!q->root) {
++    return REDISMODULE_OK;
++  }
++  void *args[2] = {&minTermLen, status};
++  return QueryNode_ForEach(q->root, validateTermLenCallback, args, 1) ? REDISMODULE_OK
++                                                                      : REDISMODULE_ERR;
 +}
 +
- int QueryMemory_CheckBeforeExecution(QueryRequestLimits *limits, RSOomPolicy oomPolicy,
-                                      QueryError *err) {
-   RS_ASSERT(limits);
+ static int forEachCallback(QueryNode *n, QueryNode *orig, void *arg) {
+   SpellCheckCtx *scCtx = arg;
+   if (n->type == QN_TOKEN &&
 ```
 
-**File**: `src/query_memory.h` (modified, +11/-2)
+**File**: `src/spell_check.h` (modified, +7/-0)
 ```diff
-@@ -24,7 +24,8 @@ extern "C" {
- 
- /**
-  * The query path's single "should I stop?" check for memory pressure, and its
-- * only reader of process memory.
-+ * main reader of process memory. QueryMemory_IsOverLimit is a second reader: it reads
-+ * memory on every call and ignores the checkpoint counter and AT_CALL.
-  *
-  * Returns true when the query should stop: a memory stop was already
-  * requested, or this call found memory at or above REDIS_MEMORY_OOM_RATIO, in which case it
-@@ -81,6 +82,14 @@ static inline bool QueryMemory_Checkpoint(QueryRequestLimits *limits) {
- /** QueryMemory_Checkpoint as a linked symbol, for callers that cannot inline it (Rust). */
- bool QueryMemory_CheckpointExtern(QueryRequestLimits *limits);
+@@ -51,4 +51,11 @@ void SpellCheck_SendReplyOnTerm(RedisModule_Reply *reply, char *term, size_t len
+                                 SpellCheckCandidates *s, uint64_t totalDocNumber);
+ void SpellCheck_Reply(SpellCheckCtx *ctx, QueryAST *q);
  
 +/**
-+ * Reads memory now and returns whether it is at or above REDIS_MEMORY_OOM_RATIO, ignoring any
-+ * stop already requested. Counts no checkpoint call, requests no stop, and ignores AT_CALL
-+ * pressure (a forced ratio is honoured). False under ON_OOM IGNORE. Any thread, with or without
-+ * the GIL.
++ * Checks that every term of the parsed query is at least `minTermLen` bytes long, the same
++ * minimum `MINPREFIX` applies to prefix expansions. On the first shorter term, sets an error
++ * on `status` and returns REDISMODULE_ERR; otherwise returns REDISMODULE_OK.
 + */
-+bool QueryMemory_IsOverLimit(void);
++int SpellCheck_ValidateTermLengths(QueryAST *q, uint32_t minTermLen, QueryError *status);
 +
- /**
-  * The non-amortized checkpoint: reads memory on every call and touches no
-  * counter, like QueryRequestLimits_IsTimedOutExact. Reports an already
-@@ -119,7 +128,7 @@ uint32_t QueryMemory_GetRatioReadInterval(void);
- 
- /**
-  * Replaces the memory read of every checkpoint and of the query entry guard
-- * (QueryMemoryGuard) with `ratio`, whether or not the server has the memory
-+ * (QueryMemoryGuard) and of QueryMemory_IsOverLimit with `ratio`, whether or not the server has the memory
-  * API. Callers pass a non-negative ratio; QueryMemory_ResetFakePressure restores the real read.
-  */
- void QueryMemory_SetForcedRatio(float ratio);
+ #endif /* SRC_SPELL_CHECK_H_ */
 ```
 
-**File**: `src/result_processor.c` (modified, +15/-6)
+**File**: `src/suggest.c` (modified, +10/-0)
 ```diff
-@@ -1676,20 +1676,28 @@ static void rpSafeLoader_TruncateBuffer(RPSafeLoader *self, size_t end) {
-   self->buffer_results_count = end;
- }
+@@ -10,6 +10,7 @@
+ #include <stddef.h>
+ #include <strings.h>
  
-+// Whether the load ends before the next buffered row. Once a stop is requested the checkpoint is
-+// true on every call, so memory is re-read instead: rows load while it is under the limit and the
-+// rest are cut, since wide fields can multiply what stopped the query. This holds for rows an
-+// upstream stage held past the stop too: the cut rows are a suffix, so the reply stays a prefix.
-+static bool rpSafeLoader_ShouldCut(QueryRequestLimits *limits) {
-+  if (!limits) {
-+    return false;
-+  }
-+  return QueryRequestLimits_IsMemoryStopped(limits) ? QueryMemory_IsOverLimit()
-+                                                    : QueryMemory_Checkpoint(limits);
-+}
-+
- static void rpSafeLoader_Load(RPSafeLoader *self) {
-   SearchResult *curr_res;
-   // The pipeline's request limits, NULL for a pipeline built without a request.
-   QueryRequestLimits *limits = self->base_loader.base.parent->limits;
--  // A stop requested while buffering already chose to load the whole buffer (RETURN), and an
--  // upstream hold ends the stream when that stage drains, so only memory found short while loading,
--  // with nothing held upstream, cuts the load.
--  const bool checkMemory = limits && !QueryRequestLimits_IsMemoryStopped(limits);
- 
-   // iterate the buffer.
-   // TODO: implement `GetNextResult` that gets the current block to save calculation time.
-   while ((curr_res = GetNextResult(self))) {
-     // A timeout never cuts the load: its callback waits for this worker.
--    if (checkMemory && QueryMemory_Checkpoint(limits)) {
-+    if (rpSafeLoader_ShouldCut(limits)) {
-       // Rows load in order, so the loaded prefix ends here: the yield phase hands it out, then
-       // ends on the stop. The rest still matched the query, so they are not counted as skipped.
-       self->last_buffered_rc = RS_RESULT_STOPPED;
-@@ -1767,7 +1775,8 @@ static int rpSafeLoaderNext_Accumulate(ResultProcessor *rp, SearchResult *res) {
-   SearchResult_Destroy(&resToBuffer);
-   rp->parent->resultLimit = bufferLimit; // Restore the result limit
-   // A stop requested by this loader's checkpoint under a RETURN stop policy still ends the query
--  // after this buffer. A stop held upstream ends it when that stage runs out of rows.
-+  // after this buffer. A stop held upstream ends it when that stage runs out of rows,
-+  // or earlier when rpSafeLoader_Load finds memory still over the limit.
-   if (result_status == RS_RESULT_OK && ownStop) {
-     result_status = RS_RESULT_STOPPED;
++#include "config.h"
+ #include "redisearch.h"
+ #include "rmutil/util.h"
+ #include "rmutil/args.h"
+@@ -310,6 +311,15 @@ int RSSuggestGetCommand(RedisModuleCtx *ctx, RedisModuleString **argv, int argc)
+   if (len > TRIE_MAX_PREFIX * sizeof(rune)) {
+     return RedisModule_ReplyWithError(ctx, "Invalid query length");
    }
++  // A prefix shorter than MINPREFIX would expand over too much of the trie.
++  uint32_t minPrefix = RSGlobalConfig.iteratorsConfigParams.minTermPrefix;
++  if (len < minPrefix) {
++    return RedisModule_ReplyWithErrorFormat(
++        ctx,
++        "Prefix is shorter than the minimum length (MINPREFIX): '%.*s' has fewer than %u "
++        "characters",
++        (int)len, s, minPrefix);
++  }
+ 
+   SuggestOptions options = {.numResults = 5};
+   QueryError status = QueryError_Default();
 ```
 
-**File**: `tests/pytests/test_coord_memory_checkpoints.py` (modified, +39/-0)
+**File**: `tests/pytests/test_dict_trie_encoding.py` (modified, +5/-5)
 ```diff
-@@ -1662,3 +1662,42 @@ def test_high_cardinality_groupby_stops_for_memory():
-                 expect_clean_end(env, coord)
-     finally:
-         allShards_change_oom_policy(env, 'return')
-+
-+
-+@skip(cluster=False)
-+def test_aggregate_sorter_reply_loop_stop_resp3():
-+    """A coordinator SORTBY holds every shard row when its reply loop reads memory. A stop found by
-+    that loop ends the reply with the sorted rows already written and the coordinator OOM warning,
-+    where it used to reply them all with no warning; ON_OOM IGNORE replies them all. The stop is
-+    placed on the loop's third read, from a call count taken on an unpressured run."""
-+    env = Env(protocol=3)
-+    skipIfNoEnableAssert(env)
-+    create_index(env)
-+    coord = env.getConnection(1)
-+    query = ('FT.AGGREGATE', 'idx', '*', 'LOAD', 1, '@n', 'SORTBY', 2, '@n', 'ASC', 'MAX',
-+             N_DOCS, 'TIMEOUT', 100000)
-+    debug = lambda *args: coord.execute_command(debug_cmd(), 'MEMORY_PRESSURE', *args)
-+    try:
-+        debug('AT_CALL', 1 << 40)
-+        coord.execute_command(*query)
-+        calls = debug('STATUS')[5]
-+        debug('RESET')
-+        # The reply loop reads memory before each row after the first; one more call follows it.
-+        k = 3
-+        at_call = calls - N_DOCS + k
-+        errors, warnings = coord_oom_counters(coord)
-+        debug('AT_CALL', at_call)
-+        res = coord.execute_command(*query)
-+        debug('RESET')
-+        env.assertEqual([r['extra_attributes']['n'] for r in res['results']],
-+                        [str(i) for i in range(k)], message=res)
-+        env.assertEqual(res['warning'], [COORD_OOM_WARNING], message=res)
-+        env.assertEqual(coord_oom_counters(coord), (errors, warnings + 1))
-+
-+        set_policies(env, 'RETURN', 'ignore')
-+        debug('AT_CALL', at_call)
-+        res = coord.execute_command(*query)
-+        env.assertEqual(len(res['results']), N_DOCS, message=res)
-+    finally:
-+        debug('RESET')
-+        reset_policies(env)
+@@ -277,14 +277,14 @@ def testSpellCheckIncludeSurfacesMangledEntry(env):
+     env.assertEqual(res, [['TERM', 'abc', [['0', '!bc']]]])
+ 
+ def testSpellCheckIncludeSurrogateMakesReplyInvalidUtf8(env):
+-    # A lone-surrogate dictionary entry (rune 0xD800, one edit away from any
+-    # single-char query term) is re-encoded verbatim into the FT.SPELLCHECK
++    # A dictionary entry holding a lone surrogate (rune 0xD800 after 'a', one edit
++    # away from the query term 'ax') is re-encoded verbatim into the FT.SPELLCHECK
+     # reply: like DICTDUMP, the reply itself becomes invalid UTF-8.
+     env.cmd('ft.create', 'idx', 'ON', 'HASH', 'SCHEMA', 't', 'TEXT')
+-    env.cmd('ft.dictadd', 'dict', b'\xed\xa0\x80')
+-    res = env.cmd('ft.spellcheck', 'idx', 'x', 'TERMS', 'INCLUDE', 'dict',
++    env.cmd('ft.dictadd', 'dict', b'a\xed\xa0\x80')
++    res = env.cmd('ft.spellcheck', 'idx', 'ax', 'TERMS', 'INCLUDE', 'dict',
+                   **{NEVER_DECODE: []})
+-    env.assertEqual(res, [[b'TERM', b'x', [[b'0', b'\xed\xa0\x80']]]])
++    env.assertEqual(res, [[b'TERM', b'ax', [[b'0', b'a\xed\xa0\x80']]]])
+ 
+ def testSpellCheckExcludeMatchesNulTruncatedEntry(env):
+     # DICTADD b'foo\x00bar' stores 'foo'. The EXCLUDE lookup is an exact
 ```
 
-**File**: `tests/pytests/test_query_memory_checkpoints.py` (modified, +222/-47)
+**File**: `tests/pytests/test_spell_check.py` (modified, +31/-0)
 ```diff
-@@ -170,6 +170,41 @@ def test_build_checkpoint_stop_ends_the_cursor(env):
- TANH = ('SCORER', 'BM25STD.TANH', 'BM25STD_TANH_FACTOR', 4)
- 
- 
-+def run_parked_at_safe_loader(env, query, at_call, ratio_while_parked=None,
-+                              sync_point='BeforeSafeLoaderGILLock'):
-+    """Runs `query` with workers so that a safe loader buffers rows, with the `at_call`-th checkpoint
-+    call reporting pressure while it buffers. Once the loader has buffered, and before it loads the
-+    rows, memory is forced to `ratio_while_parked` (still under pressure) when given. `sync_point`
-+    moves the park, e.g. to 'BeforeSafeLoaderExitGIL', after the load."""
-+    env.cmd(debug_cmd(), 'SYNC_POINT', 'CLEAR')
-+    env.cmd(debug_cmd(), 'SYNC_POINT', 'ARM', sync_point)
-+    memory_pressure(env, 'AT_CALL', at_call)
-+    result = []
+@@ -252,3 +252,34 @@ def test_spell_check_with_params(env:Env):
+     res1 = env.cmd('ft.spellcheck', 'idx', '%hell%', 'DIALECT', '2')
+     res2 = env.cmd('ft.spellcheck', 'idx', '%$tok%', 'PARAMS', '2', 'tok', 'hell', 'DIALECT', '2')
+     compare_lists(env, res1, res2)
 +
-+    def run(conn):
-+        try:
-+            result.append(conn.execute_command(*query))
-+        except Exception as e:
-+            result.append(e)
++def testSpellCheckRejectsTermShorterThanMinPrefix(env):
++    """A query term shorter than MINPREFIX fails with a clear error instead of getting suggestions."""
++    env.expect('FT.CREATE', 'idx', 'ON', 'HASH', 'SCHEMA', 'body', 'TEXT').ok()
++    env.expect('FT.DICTADD', 'dict', 'y', 'qy', 'qzy').equal(3)
++    with env.getClusterConnectionIfNeeded() as conn:
++        conn.execute_command('HSET', '{spellcheck}:1', 'body', 'controlword')
++    waitForIndex(env, 'idx')
 +
-+    thread = threading.Thread(target=run, args=(env.getConnection(),), daemon=True)
-+    thread.start()
++    # MINPREFIX defaults to 2: a single character is rejected.
++    env.expect('FT.SPELLCHECK', 'idx', 'x', 'TERMS', 'INCLUDE', 'dict').error().contains(
++        'shorter than the minimum length').contains('MINPREFIX')
++    # One short term fails the whole query, even next to a valid one.
++    env.expect('FT.SPELLCHECK', 'idx', 'controlwrd x').error().contains('shorter than the minimum length')
++    # A term of exactly MINPREFIX characters is still spell-checked.
++    env.expect('FT.SPELLCHECK', 'idx', 'qx', 'TERMS', 'INCLUDE', 'dict').equal(
++        [['TERM', 'qx', [['0', 'qy']]]])
++
++def testSpellCheckMinPrefixIsConfigurable(env):
++    """The minimum follows MINPREFIX."""
++    env.expect('FT.CREATE', 'idx', 'ON', 'HASH', 'SCHEMA', 'body', 'TEXT').ok()
++    with env.getClusterConnectionIfNeeded() as conn:
++        conn.execute_command('HSET', '{spellcheck}:1', 'body', 'controlword')
++    waitForIndex(env, 'idx')
++
++    run_command_on_all_shards(env, config_cmd(), 'SET', 'MINPREFIX', 4)
 +    try:
-+        wait_for_condition(
-+            lambda: (env.cmd(debug_cmd(), 'SYNC_POINT', 'IS_WAITING', sync_point) == 1, {}),
-+            'Timeout waiting for the safe loader')
-+        if ratio_while_parked is not None:
-+            memory_pressure(env, 'RATIO', ratio_while_parked)
-+        env.cmd(debug_cmd(), 'SYNC_POINT', 'SIGNAL', sync_point)
-+        thread.join(timeout=30)
++        env.expect('FT.SPELLCHECK', 'idx', 'qzx').error().contains('shorter than the minimum length')
++        env.expect('FT.SPELLCHECK', 'idx', 'qzxy').equal([['TERM', 'qzxy', []]])
 +    finally:
-+        memory_pressure(env, 'RESET')
-+        env.cmd(debug_cmd(), 'SYNC_POINT', 'CLEAR')
-+    env.assertFalse(thread.is_alive())
-+    env.assertFalse(isinstance(result[0], Exception), message=result)
-+    return result[0]
-+
-+
- @skip(cluster=True)
- @env_spec(protocol=3)
- def test_per_query_tanh_factor_keeps_the_oom_policy(env):
-@@ -203,6 +238,33 @@ def test_per_query_tanh_factor_keeps_the_oom_policy_on_the_coordinator(env):
-                 run_command_on_all_shards(env, debug_cmd(), 'MEMORY_PRESSURE', 'RESET')
++        run_command_on_all_shards(env, config_cmd(), 'SET', 'MINPREFIX', 2)
+```
+
+**File**: `tests/pytests/test_suggest.py` (modified, +32/-10)
+```diff
+@@ -146,7 +146,7 @@ def testIssue_866(env):
+         env.assertEqual(res, 2)
+         res = conn.execute_command('ft.sugdel', 'sug', 'test')
+         env.assertEqual(res, 0)
+-        res = conn.execute_command('ft.sugget', 'sug', '')
++        res = conn.execute_command('ft.sugget', 'sug', 'te')
+         env.assertEqual(res, ['test123', 'test456'])
  
+ def testSuggestMax(env):
+@@ -240,19 +240,19 @@ def testSuggestTrimDropsTail(env):
+     skipOnCrdtEnv(env)
+     conn = env.getClusterConnectionIfNeeded()
  
-+@skip(cluster=True)
-+@env_spec(protocol=3)
-+def test_safe_loader_stops_loading_while_memory_stays_over_after_a_stop(env):
-+    """A stop requested while the safe loader buffers must not let it load
-+    every buffered row regardless of memory: while memory is still over the limit the load ends,
-+    and ON_OOM RETURN replies the rows loaded so far (none here) with the OOM warning. When memory
-+    has recovered the buffered rows are still loaded and replied. Rows an upstream stage holds past
-+    the stop are cut the same way (see the sustained pressure tests below). Needs a sync point, so
-+    an assert build."""
-+    skipIfNoEnableAssert(env)
-+    create_index(env)
-+    query = ('FT.AGGREGATE', 'idx', '*', 'LOAD', 1, '@t')
-+    set_workers(env, 2)
+-    env.assertEqual(1, conn.execute_command('FT.SUGADD', 'sug', 'ha', '100'))
+-    env.assertEqual(2, conn.execute_command('FT.SUGADD', 'sug', 'hb', '1'))
+-    env.assertEqual(3, conn.execute_command('FT.SUGADD', 'sug', 'hc', '1'))
+-    env.assertEqual(4, conn.execute_command('FT.SUGADD', 'sug', 'hd', '1'))
+-    env.assertEqual(5, conn.execute_command('FT.SUGADD', 'sug', 'he', '1'))
++    env.assertEqual(1, conn.execute_command('FT.SUGADD', 'sug', 'hxa', '100'))
++    env.assertEqual(2, conn.execute_command('FT.SUGADD', 'sug', 'hxb', '1'))
++    env.assertEqual(3, conn.execute_command('FT.SUGADD', 'sug', 'hxc', '1'))
++    env.assertEqual(4, conn.execute_command('FT.SUGADD', 'sug', 'hxd', '1'))
++    env.assertEqual(5, conn.execute_command('FT.SUGADD', 'sug', 'hxe', '1'))
+ 
+-    res = conn.execute_command('FT.SUGGET', 'sug', 'h', 'MAX', '10', 'TRIM')
+-    env.assertEqual(res, ['ha'])
++    res = conn.execute_command('FT.SUGGET', 'sug', 'hx', 'MAX', '10', 'TRIM')
++    env.assertEqual(res, ['hxa'])
+ 
+     # Server must still be alive and the trie intact: a follow-up SUGGET
+     # without TRIM still returns the full set.
+-    res = conn.execute_command('FT.SUGGET', 'sug', 'h', 'MAX', '10')
+-    env.assertEqual(sorted(res), ['ha', 'hb', 'hc', 'hd', 'he'])
++    res = conn.execute_command('FT.SUGGET', 'sug', 'hx', 'MAX', '10')
++    env.assertEqual(sorted(res), ['hxa', 'hxb', 'hxc', 'hxd', 'hxe'])
+ 
+ def testWrongType(env):
+     skipOnCrdtEnv(env)
+@@ -411,3 +411,25 @@ def testSuggestSplitKeepsHigherScoreFirst(env):
+ 
+     res = conn.execute_command('FT.SUGGET', 'sug', 'bc', 'MAX', '1')
+     env.assertEqual(res, ['bczzzzzzzz'])
++
++def testSugGetRejectsPrefixShorterThanMinPrefix(env):
++    """FT.SUGGET fails with a clear error when the prefix is shorter than MINPREFIX."""
++    skipOnCrdtEnv(env)
++    conn = env.getClusterConnectionIfNeeded()
++    env.assertEqual(1, conn.execute_command('FT.SUGADD', 'sug', 'hello', '1'))
++
++    # MINPREFIX defaults to 2: an empty or single-character prefix is rejected, with or without FUZZY.
++    for args in (('h',), ('',), ('h', 'FUZZY')):
++        with env.assertResponseError(contained='Prefix is shorter than the minimum length (MINPREFIX)'):
++            conn.execute_command('FT.SUGGET', 'sug', *args)
++    # A prefix of exactly MINPREFIX characters still returns suggestions.
++    env.assertEqual(conn.execute_command('FT.SUGGET', 'sug', 'he'), ['hello'])
++
++    # The minimum follows MINPREFIX.
++    run_command_on_all_shards(env, config_cmd(), 'SET', 'MINPREFIX', 4)
 +    try:
-+        at_call = BUILD_CHECKPOINTS + 3
-+        res = run_parked_at_safe_loader(env, query, at_call)
-+        env.assertEqual(sorted(r['extra_attributes']['t'] for r in res['results']),
-+                        sorted(f'hello{i}' for i in range(at_call - BUILD_CHECKPOINTS)), message=res)
-+        env.assertEqual(res['warning'], [COORD_OOM_WARNING], message=res)
-+
-+        res = run_parked_at_safe_loader(env, query, at_call, ratio_while_parked=1)
-+        env.assertEqual(res['results'], [], message=res)
-+        env.assertEqual(res['warning'], [COORD_OOM_WARNING], message=res)
++        with env.assertResponseError(contained='MINPREFIX'):
++            conn.execute_command('FT.SUGGET', 'sug', 'hel')
++        env.assertEqual(conn.execute_command('FT.SUGGET', 'sug', 'hell'), ['hello'])
 +    finally:
-+        set_workers(env, 0)
-+
-+
- @skip(cluster=True)
- def test_explain_does_not_read_memory(env):
-     """FT.EXPLAIN builds a plan it never runs, so pressure neither fails it nor counts as a
-@@ -737,7 +799,9 @@ def test_safe_loader_stop_yields_the_loaded_prefix(env):
-     """With workers, loads go through the safe loader, which buffers rows and then loads them all
-     under the GIL. Stopped while buffering it loads and replies what it buffered; stopped while
-     loading it replies the rows it loaded. Both with the OOM warning, under every timeout policy;
--    ON_OOM FAIL replies the OOM error."""
-+    ON_OOM FAIL replies the OOM error. These stops are placed with AT_CALL, so memory itself has
-+    recovered and the loaded rows are the whole buffer; under sustained pressure the load ends at
-+    the first row (see test_safe_loader_stops_loading_while_memory_stays_over_after_a_stop)."""
++        run_command_on_all_shards(env, config_cmd(), 'SET', 'MINPREFIX', 2)
+```
+
+**File**: `tests/pytests/test_terms_trie_encoding.py` (modified, +4/-4)
+```diff
+@@ -175,12 +175,12 @@ def testSurrogateBytesIndexedVerbatim(env):
+ def testSurrogateTermSurfacesInSpellCheckReply(env):
      create_index(env)
-     set_workers(env, 2)
-     try:
-@@ -1050,51 +1114,14 @@ def test_loader_drains_a_held_sorter_prefix_across_cursor_reads(env):
-             env.assertEqual(warnings[-1], [COORD_OOM_WARNING], message=(workers, warnings))
+     # FT.SPELLCHECK suggestions come from spec->terms (no dictionaries
+-    # involved): the surrogate term is one edit from 'x', its re-encoded
++    # involved): the surrogate term is one edit from 'ax', its re-encoded
+     # bytes hit the inverted index (so it gets a real score), and the reply
+     # contains invalid UTF-8.
+-    add_doc(env, 'doc1', b'\xed\xa0\x80')
+-    res = env.cmd('ft.spellcheck', 'idx', 'x', **{NEVER_DECODE: []})
+-    env.assertEqual(res, [[b'TERM', b'x', [[b'1', b'\xed\xa0\x80']]]])
++    add_doc(env, 'doc1', b'a\xed\xa0\x80')
++    res = env.cmd('ft.spellcheck', 'idx', 'ax', **{NEVER_DECODE: []})
++    env.assertEqual(res, [[b'TERM', b'ax', [[b'1', b'a\xed\xa0\x80']]]])
  
  
--@skip(cluster=True)
--@env_spec(protocol=3)
--def test_loader_drains_a_held_sorter_prefix_under_sustained_pressure(env):
--    """Same as above, but the pressure stays on through the cursor reads, so the loader's own
--    checkpoint fires first in every read after the sorter's stop. The loader must still see the
--    sorter's hold (the stop is sticky across cursor reads) and leave the end of the stream to it. It holds under every ON_TIMEOUT policy."""
-
-```
-
-**File**: `tests/pytests/test_query_oom_results.py` (modified, +4/-4)
-```diff
-@@ -434,8 +434,8 @@ def test_hybrid_stored_results_replay_stop_truncates(env):
- @env_spec(protocol=3)
- def test_hybrid_buffered_results_stop_replies_by_on_oom_policy(env):
-     """FT.HYBRID maps a stop while buffering its tail like the other commands: ON_OOM FAIL
--    replies the OOM error; under ON_OOM RETURN a tail stop after the merger holds every row cuts
--    nothing, so the reply is complete and warns of nothing."""
-+    replies the OOM error; under ON_OOM RETURN the stop found by the tail's own buffering ends it
-+    there, so the reply is the rows buffered so far with the OOM warning."""
-     try:
-         _hybrid_index(env)
-         rows = len(env.cmd(*HYBRID)['results'])
-@@ -455,8 +455,8 @@ def tail_buffering_call(n, replay_calls):
-             _set_policies(env, 'fail', 'return', workers)
-             memory_pressure(env, 'AT_CALL', tail_buffering_call(2, rows))
-             res = env.cmd(*HYBRID)
--            env.assertEqual(len(res['results']), rows, message=(workers, res))
--            env.assertEqual(res['warnings'], [], message=(workers, res))
-+            env.assertEqual(len(res['results']), 2, message=(workers, res))
-+            env.assertEqual(res['warnings'], [COORD_OOM_WARNING], message=(workers, res))
-     finally:
-         _reset(env)
- 
+ # ================= INVALID UTF-8 ABOVE THE BMP ======================
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12929** (2026-12-13): [MOD-21902] Let fast-track approve PRs tiered T0 or T1 (@eyalrund)
-- **PR #12927** (closed): [8.10-rse] [MOD-21975] Count FT.HYBRID memory stops once, in the right INFO section (@redisearch-backport-pull-request[bot])
-- **PR #12926** (2026-12-13): [8.12] [MOD-21970] Stop BM25STD_TANH_FACTOR from overwriting the request's ON_OOM policy (@redisearch-backport-pull-request[bot])
-- **PR #12925** (closed): [8.10-rse] [MOD-21970] Stop BM25STD_TANH_FACTOR from overwriting the request's ON_OOM policy (@redisearch-backport-pull-request[bot])
-- **PR #12924** (2026-12-13): [MOD-21018] Report resident DocTable memory per index (@raz-mon)
-- **PR #12922** (2026-12-13): [MOD-21018] Abort rejected resident doc-table writes (@raz-mon)
+- **PR #12999** (2026-12-14): [8.2] [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update (@alexd-redis)
+- **PR #12998** (2026-12-14): [8.4] [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update (@alexd-redis)
+- **PR #12997** (2026-12-14): [8.6] [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update (@alexd-redis)
+- **PR #12989** (2026-12-14): [MOD-22140] Pin scoring distance and matched-term order (@gdesmott)
+- **PR #12984** (2026-12-14): [MOD-20504] Speed up wide numeric range queries with a branchless union heap sift-down (@ofiryanai)
+- **PR #12974** (2026-12-14): Pin legacy document table loading before the Rust port (@gdesmott)
 
 ---
 
@@ -2802,22 +2378,25 @@ long APPLY str
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-21975] Count FT.HYBRID memory stops once, in the right INFO section
+## X. [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update
 
 **RULE**:
-When implementing operations in `src/aggregate/aggregate.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.install/debian_gnu_linux_12.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f9c537be`: [MOD-21975] Count FT.HYBRID memory stops once, in the right INFO section. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd4de87e`: [CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/aggregate/aggregate.h`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.install/debian_gnu_linux_12.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  /* A shard's FT.HYBRID subquery whose memory stop is already in the OOM warning counter. */
-  QEXEC_S_OOM_WARNING_COUNTED = 0x20,
+# A GCC built from source (as in the gcc:* images) keeps a fixincludes copy of
+# pthread.h that goes stale when glibc is updated (new PTHREAD_COND_INITIALIZER
+# layout) and shadows the system header; drop it. Distro GCC has no such copy.
+_sh "fixed_dir=\"\$(gcc -print-file-name=include-fixed 2>/dev/null || true)\"; if [ \"\${fixed_dir#/}\" != \"\$fixed_dir\" ] && [ -f \"\$fixed_dir/pthread.h\" ]; then echo \"Removing stale fixincludes header \$fixed_dir/pthread.h\"; $MODE rm -f \"\$fixed_dir/pthread.h\"; fi"
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2827,4 +2406,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f9c537be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd4de87e` are properly handled with clean fallback behavior.

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T09:11:33.777Z",
+  "updated_at": "2026-12-15T09:32:55.309Z",
   "stats": {
-    "total_discovered": 18538,
-    "approved_pending_harvest": 17636,
+    "total_discovered": 18543,
+    "approved_pending_harvest": 17641,
     "harvested_count": 0,
     "rejected_count": 902,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17570,
+      "COMMUNITY_AND_EXPERT": 17575,
       "OFFICIAL_DOCUMENTATION": 551,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
@@ -401552,6 +401552,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md",
         "fileName": "actions-actions-runner-controller-learnings.md"
+      }
+    },
+    "SRC-8749DC1DC530": {
+      "id": "SRC-8749DC1DC530",
+      "url": "https://app.codecov.io/gh/nginx/kubernetes-ingress/pull/11637?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/nginx/kubernetes-ingress/pull/11637?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T09:32:51.087Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
+        "fileName": "nginx-kubernetes-ingress-learnings.md"
+      }
+    },
+    "SRC-90CE0C844FF9": {
+      "id": "SRC-90CE0C844FF9",
+      "url": "https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/33fec4b4227b9507357f2f52324570a2858fc108?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/33fec4b4227b9507357f2f52324570a2858fc108?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T09:32:51.336Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
+        "fileName": "nginx-kubernetes-ingress-learnings.md"
+      }
+    },
+    "SRC-3DAD2ADF37DA": {
+      "id": "SRC-3DAD2ADF37DA",
+      "url": "https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/89e1a7a6f86fdca13d5d127619dc7eb8e3aac4b2?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/nginx/kubernetes-ingress/commit/89e1a7a6f86fdca13d5d127619dc7eb8e3aac4b2?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T09:32:51.518Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
+        "fileName": "nginx-kubernetes-ingress-learnings.md"
+      }
+    },
+    "SRC-B75435C1716A": {
+      "id": "SRC-B75435C1716A",
+      "url": "https://redis.io/docs/latest/develop/ai/search-and-query/advanced-concepts/spellcheck",
+      "title": "https://redis.io/docs/latest/develop/ai/search-and-query/advanced-concepts/spellcheck",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T09:32:55.107Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
+        "fileName": "redisearch-redisearch-learnings.md"
+      }
+    },
+    "SRC-56A3FC37954C": {
+      "id": "SRC-56A3FC37954C",
+      "url": "https://github.com/redis/redis/issues/16324",
+      "title": "https://github.com/redis/redis/issues/16324",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T09:32:55.309Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
+        "fileName": "redisearch-redisearch-learnings.md"
       }
     }
   }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T09:11:37.783Z",
+  "last_updated": "2026-12-15T09:32:55.932Z",
   "directives": [
     {
       "id": "CD-001",
@@ -150748,6 +150748,70 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3AE58D-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-5OQW",
+      "directive_title": "harden HTTP/3 graceful shutdown, ConnectionGuard notify, and HttpRange pa",
+      "source_repo": "salvo-rs/salvo",
+      "source_commit": "8cf28dcb",
+      "staged_file": "11_INBOX/candidate-directives/CD-5OQW-harden-http-3-graceful-shutdown-connectionguard-notify-and-httprange-pa.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-6XPP",
+      "directive_title": "Update docker.io/library/golang Docker tag to v1.27.5 (main)",
+      "source_repo": "nginx-kubernetes-ingress-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6XPP-update-docker-io-library-golang-docker-tag-to-v1-27-5-main.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-70MZ",
+      "directive_title": "[CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update",
+      "source_repo": "redisearch-redisearch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-70MZ-ci-fix-gcc-builds-on-debian-12-after-the-glibc-deb12u15-update.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-5XB1",
+      "directive_title": "Draft NUC 211 List and Population Rotation",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "90f762d9",
+      "staged_file": "11_INBOX/candidate-directives/CD-5XB1-draft-nuc-211-list-and-population-rotation.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-61FI",
+      "directive_title": "core): harden HTTP/3 graceful shutdown, ConnectionGuard notify, and HttpRange pa",
+      "source_repo": "salvo-rs-salvo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-61FI-core-harden-http-3-graceful-shutdown-connectionguard-notify-and-httprange-pa.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-D2DD60",
+      "directive_title": "[CI] Fix GCC builds on Debian 12 after the glibc deb12u15 update",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "redisearch-redisearch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D2DD60--ci-fix-gcc-builds-on-debian-12-after-th.md",
       "staged_date": "2026-12-15"
     }
   ]
