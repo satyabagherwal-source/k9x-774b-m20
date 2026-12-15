@@ -19214,3 +19214,6 @@ Every entry in this ledger must capture:
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `31db8f28` | Multi-dimensional audit evidence | 2026-12-15T18:57:54.865Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `ee6e3c1f` | Multi-dimensional audit evidence | 2026-12-15T18:57:57.409Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `b50c758b` | Multi-dimensional audit evidence | 2026-12-15T19:12:47.695Z |
+| `learn-github-iziz-libphonenumber-ios` | `https://github.com/iziz/libPhoneNumber-iOS` | `2df9d30f` | Multi-dimensional audit evidence | 2026-12-15T19:28:13.593Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `f0e637e8` | Multi-dimensional audit evidence | 2026-12-15T19:28:22.906Z |
+| `learn-dom-h-7caf8d6e` | `project://tursodatabase-turso` | `f0e637e8` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-turso-learnings.md` | 2026-12-15T19:29:08.747Z |

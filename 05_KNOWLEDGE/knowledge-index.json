@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T19:12:56.673Z",
+  "last_updated": "2026-12-15T19:29:14.410Z",
   "total_verified_learnings": 9328,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36135,
+  "total_items": 36139,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113015,25 +113015,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "da660f9f",
-      "content_hash": "8f0f549520fca502dcdf7d563d1d6495d584c8b15620113c73b1ce2668162663",
+      "source_version": "f0e637e8",
+      "content_hash": "ab1bae5cdcc483b8f0ebe53a509251e169b748be447762db036f874a1a36fc87",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T11:23:03.348Z"
+      "persisted_at": "2026-12-15T19:28:23.788Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "da660f9f",
-      "content_hash": "d663ef2d6db44e41b86533d833043d845d2d93483062606599227defd17a3358",
+      "source_version": "f0e637e8",
+      "content_hash": "949fb32222b91ab365b1740191a6f74be1c35652d9aeca0020410943b5e0330e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T11:23:03.640Z"
+      "persisted_at": "2026-12-15T19:28:24.237Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "dab8d912c1c2ee1adbd81b6935461c8f8b73c84c67894b22517ae1f51f91ee2a",
+      "content_hash": "317402be603b2692baef14ba6ef3d6c65c22d42df2206fd1e89e5a35cb276aa2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T19:12:54.476Z"
+      "persisted_at": "2026-12-15T19:29:14.012Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d089994e8532bd84445fb43d1dad6fa699d188c2ea921f9a702a818d6252d29",
+      "content_hash": "b0ea408f135f253a92fcd931d5b6567b0c3ee3033edf9993848b10906194ffd8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T19:12:54.781Z"
+      "persisted_at": "2026-12-15T19:29:14.410Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -214387,13 +214387,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-limbo",
+      "slug": "tursodatabase-turso",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/limbo",
-      "source_version": "da660f9f",
-      "content_hash": "6dc78cb854357db15b83e66e2dd2d9167667689db2698d225a02d62c233f0ca7",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "f0e637e8",
+      "content_hash": "ceabbaef09ec9c7b3c4aed572f9c64cbc55290151ba51b9b224f4ce6bf9bbb2b",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214599,6 +214599,11 @@
           "number": 14160,
           "title": "Merge 'Automated CPU Optimization: less memory for prepared statements' from Mik",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14214,
+          "title": "Merge 'Automated CPU Optimization: less memory for FTS queries, sorts, hash join",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214606,7 +214611,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T11:23:02.394Z",
+      "verified_at": "2026-12-15T19:28:22.450Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275998,9 +276003,9 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "repository": "tursodatabase-turso-learnings",
       "source_version": "HEAD",
-      "content_hash": "a481e8b8290d4a4b52a99895ce2359a7a42f81921a69d383310169f156686965",
+      "content_hash": "086e90d5c25d0d56ebf70268d2cb0e7b43f199a41f30d6f3f3bc956a16d1670e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T09:49:27.868Z"
+      "persisted_at": "2026-12-15T19:29:11.581Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso-learnings",
@@ -276010,9 +276015,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase-turso-learnings",
       "repository": "tursodatabase-turso-learnings",
       "source_version": "HEAD",
-      "content_hash": "aef40269d3484d0a777c190247df2c1580fbe2caa38585ce587326d4c2617772",
+      "content_hash": "30841304066b0b6b164126926686de9caccc7859c09a361b1ae99104bb7f226a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T09:49:28.169Z"
+      "persisted_at": "2026-12-15T19:29:12.004Z"
     },
     "learn-huggingface-n4ze3m-tiny-voca": {
       "learning_id": "learn-huggingface-n4ze3m-tiny-voca",
@@ -348462,8 +348467,8 @@
       "slug": "iziz-libphonenumber-ios",
       "platform": "github",
       "source_url": "https://github.com/iziz/libPhoneNumber-iOS",
-      "source_version": "01c4c4f5",
-      "content_hash": "5c48a167a5e6d7559a737009da2530048f3fbfbcfcffd42f99b717b9cb78d397",
+      "source_version": "2df9d30f",
+      "content_hash": "2a88be10704097fee59f6a445afa545cfe84fe3c71af0e9cfb8ea5823b67bcf5",
       "dossier_path": "07_PROJECT_LEARNING/iziz-libphonenumber-ios-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iziz-libphonenumber-ios-learnings.md",
       "promoted_rules": [],
@@ -348472,7 +348477,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-23T20:38:52.188Z",
+      "verified_at": "2026-12-15T19:28:13.150Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -348500,10 +348505,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iziz-libphonenumber-ios-architecture-intelligence-iziz-libphonenumber-ios-core-i.md",
       "title": "Architecture Intelligence: iziz/libPhoneNumber-iOS Core Invariants",
       "repository": "iziz/libPhoneNumber-iOS",
-      "source_version": "01c4c4f5",
-      "content_hash": "40f35d8dab7651fb3ae4cb5b6090fd857a80fd6753883d3abca3060fcbf9e27d",
+      "source_version": "2df9d30f",
+      "content_hash": "9c067cdaa0178bf9c1a34214cc91cddca8a7bc60b18cea51e97a625ff4c1347f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T20:38:52.823Z"
+      "persisted_at": "2026-12-15T19:28:14.635Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-iziz-libphonenumber-ios": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-iziz-libphonenumber-ios",
@@ -348512,10 +348517,10 @@
       "relative_path": "08_VERIFICATION/iziz-libphonenumber-ios-verification-protocol-empirical-defect-shield-for-iziz-l.md",
       "title": "Verification Protocol: Empirical Defect Shield for iziz/libPhoneNumber-iOS",
       "repository": "iziz/libPhoneNumber-iOS",
-      "source_version": "01c4c4f5",
-      "content_hash": "859cd25fb9e684f80fdc6376808ec239d33e7c17add574f83413f21aa5835bf6",
+      "source_version": "2df9d30f",
+      "content_hash": "73742f2c0c40b67e22407672047f8804992a6d53e13df0a7bdee02fcfa9abc73",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T20:38:53.000Z"
+      "persisted_at": "2026-12-15T19:28:15.001Z"
     },
     "learn-github-go-kratos-kratos": {
       "learning_id": "learn-github-go-kratos-kratos",
@@ -348672,9 +348677,9 @@
       "title": "Architecture Intelligence: iziz-libphonenumber-ios-learnings Core Invariants",
       "repository": "iziz-libphonenumber-ios-learnings",
       "source_version": "HEAD",
-      "content_hash": "2050e70ecda343ef040a21d84505a687febe45f875dc3ca98fb0859863b8778f",
+      "content_hash": "45b864c68d63dea6cedfb073f102c2cf9aad7454b3f0ec90d50cd4f0f5571e70",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T20:39:05.043Z"
+      "persisted_at": "2026-12-15T19:28:28.869Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-iziz-libphonenumber-ios-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-iziz-libphonenumber-ios-learni",
@@ -348684,9 +348689,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for iziz-libphonenumber-ios-learnings",
       "repository": "iziz-libphonenumber-ios-learnings",
       "source_version": "HEAD",
-      "content_hash": "a724bf87825f3df21a8d9c289b6f90b059620c95b6a1ed75b22f0ab3a0e694bc",
+      "content_hash": "112e3ffc7d2720995b8fe29ce401942aeed4c0af109cc9a2f50086e40e613911",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T20:39:05.240Z"
+      "persisted_at": "2026-12-15T19:28:29.232Z"
     },
     "candidate_directive-ci-read-pr-files-through-the-api-in-comment-check-instead-of-checking-out-fork": {
       "item_id": "candidate_directive-ci-read-pr-files-through-the-api-in-comment-check-instead-of-checking-out-fork",
@@ -493730,13 +493735,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WV3L-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HUUL-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "48c4d498c6dc6fab9c790f735f962c02555b586f3c41e1b28de6c1986eb132ed",
+      "content_hash": "a4fc6046c48390647aa1f223ad9d864c17bc99c495fc39186fb6419f814acc48",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T19:12:54.129Z"
+      "persisted_at": "2026-12-15T19:29:13.582Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -505693,6 +505698,56 @@
       "content_hash": "b3b539b13ff20b8b77052bd66bfe9fe406fb923c164e7c4f0f62393686ee45da",
       "domain_letter": "K",
       "persisted_at": "2026-12-15T19:12:52.367Z"
+    },
+    "candidate_directive-bound-input-length-in-isalphanumber": {
+      "item_id": "candidate_directive-bound-input-length-in-isalphanumber",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GL2G-bound-input-length-in-isalphanumber.md",
+      "title": "bound input length in isAlphaNumber",
+      "repository": "iziz/libPhoneNumber-iOS",
+      "source_version": "2df9d30f",
+      "content_hash": "9645c724fa15d23dd0892fa8304b4f98227697e063283167cc7fa800b3d6d75c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T19:28:14.249Z"
+    },
+    "rule-14214": {
+      "learning_id": "rule-14214",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14214,
+      "title": "Merge 'Automated CPU Optimization: less memory for FTS queries, sorts, hash join",
+      "source_url": "https://github.com/tursodatabase/turso",
+      "source_version": "f0e637e8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T19:28:22.450Z"
+    },
+    "candidate_directive-merge-automated-cpu-optimization-less-memory-for-fts-queries-sorts-hash-join": {
+      "item_id": "candidate_directive-merge-automated-cpu-optimization-less-memory-for-fts-queries-sorts-hash-join",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HRVK-merge-automated-cpu-optimization-less-memory-for-fts-queries-sorts-hash-join.md",
+      "title": "Merge 'Automated CPU Optimization: less memory for FTS queries, sorts, hash join",
+      "repository": "tursodatabase-turso-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c2f203c620ccbfa3744053ee7b5f95e804218546d1753d2d7e15171b7df840da",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T19:29:09.729Z"
+    },
+    "candidate_directive-core-bound-input-length-in-isalphanumber": {
+      "item_id": "candidate_directive-core-bound-input-length-in-isalphanumber",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GW13-core-bound-input-length-in-isalphanumber.md",
+      "title": "core): bound input length in isAlphaNumber",
+      "repository": "iziz-libphonenumber-ios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e3f94d278d11f54511495d3d908a5d194f8e817858c707dde6232a355de2ce00",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T19:28:28.457Z"
     }
   },
   "ai-builder-brain": {

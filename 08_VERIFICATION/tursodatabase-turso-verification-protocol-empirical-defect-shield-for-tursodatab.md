@@ -4,22 +4,22 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/turso",
-  "source_version": "9b33dd79",
+  "source_version": "f0e637e8",
   "license": "MIT",
-  "timestamp": "2026-12-14T12:59:21.003Z",
+  "timestamp": "2026-12-15T19:28:23.395Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `9b33dd79`).  
-> **License**: MIT | **Timestamp**: `2026-12-14T12:59:21.003Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `f0e637e8`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T19:28:23.395Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tursodatabase/turso` (Commit: `9b33dd79`)
+- **Target Repository**: `tursodatabase/turso` (Commit: `f0e637e8`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T12:59:18.585Z  
+> **Harvest Timestamp**: 2026-12-15T19:28:20.874Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25559 stars
+- **Stars / Engagement**: 25568 stars
 
 ---
 
@@ -1443,11 +1443,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13710** (2026-12-13): **postgres/frontend: run position as the function of pg_proc**
-  *Symptoms*: ## What was wrong  The translator wrote `POSITION(a IN b)` as a call of `strpos`, which the engine runs. PostgreSQL has no `strpos` of bytea: `position(bytea, bytea)` is its own row of pg_proc, with the function `byteapos`. A call of `strpos` on a bytea fails with 42883 once the check of the arguments reads pg_proc. The engine's `strpos` never read a bytea as PostgreSQL does.  Core asks the dialect about a function name that the engine does not have only when `chooses_function_named` says so, and it knew only the functions of the network types. So a call of `pg_get_indexdef` with arguments that no row takes failed with the engine's message, not PostgreSQL's.  ## The fix  The translator keeps the name `position`, and the call resolves through the rows of pg_proc:  - `position(text, text)` runs `textpos`. It counts characters, gives 1 for an empty string, and 0 when the string is shorter than the one it searches. - `position(bytea, bytea)` runs `byteapos`. It counts bytes.  Both are translated from varlena.c. `chooses_function_named` now says yes for every name that pg_proc resolves, so `pg_get_indexdef(regclass, boolean)` fails with `function pg_get_indexdef(regclass, boolean) does not exist`. The test no longer expects the engine's message.  ## What changes for users  A resolved function gets its argument types from the typer, which has none for the value of a function of the catalog. `position('x' IN pg_get_expr(...))` needs a cast to text now, as `length(pg_get_expr(...))` 
+- **Issue #13791** (2026-12-15): **core/vector: sum sparse L2 distance in f64**
+  *Symptoms*: ## Background  `vector_distance_l2` has a dense f32 path and a sparse f32 path. The dense path uses simsimd. The sparse path (`vector_f32_sparse_distance_l2`) is plain Rust. The sparse dot product and the Float8 L2 distance already add up in f64.  ## Problem  The sparse L2 distance added up squared differences in f32, so it lost precision at about the 7th significant digit. The test `prop_vector_distance_l2_dense_vs_sparse` did not show this, because it used an absolute tolerance of 1e-4 and its comment said that simsimd causes the difference.  This is a follow-up to #13787, which fixed the same f32 sum in the sparse cosine distance.  ## Solution  `vector_f32_sparse_distance_l2` now adds up in f64.  A new property test, `prop_vector_distance_l2_sparse_vs_f64_reference`, compares the sparse distance with an f64 sum over the same f32 values, within a relative tolerance of 1e-12. The test does not depend on simsimd, so it gives the same result on all platforms.  The dense-vs-sparse test now uses a relative tolerance of 1e-6, and its comment now gives the real cause. Dense L2 from simsimd adds up in f32, so the two paths can only agree to f32 precision. Distances in the test reach about 40, so an absolute tolerance does not fit.  ## Results  Relative tolerance in `prop_vector_distance_l2_dense_vs_sparse`, with `QUICKCHECK_TESTS=100000` on aarch64:  | Tolerance | Without the fix | With the fix | |---|---|---| | 1e-7 | fails | fails (delta 1.0e-7) | | 3e-7 | fails (delta 3.7e-7) | 
 
-- **Issue #13707** (2026-12-14): **core/fkeys: resolve key columns once and type action parameters**
-  *Symptoms*: Stacked on #13369, which makes tursopg check foreign keys by default.  ## Background  A foreign key compares each child key value with a parent key value. The checks of child rows and parent rows compare in bytecode. An ON DELETE or ON UPDATE action (CASCADE, SET NULL or SET DEFAULT) works differently: the engine writes it as an UPDATE or DELETE statement on the child table, gives it the parent key as parameters, and compiles that statement like other SQL.  Several places decided how the key values compare:  - `ResolvedFkRef` had parallel arrays of positions, parent collations, comparison affinities and rowid flags. - Each check and each action resolved a `KeyConversions` value again. It held the conversions of keys whose two types store equal values differently (a date that references a timestamp), and the key columns that compare as the parent type (a text that references a char(n)). - The action SQL took its parameter types from `KeyConversions` and its collation names from the parent collations.  ## Problem  When #13369 turned the checks on, Autofixer found actions that failed in tursopg. #13369 fixed the actions of keys whose child key compares as the parent type, such as a numeric parent key with an int child key. These actions still failed:  - With `p(k date PRIMARY KEY)`, `c(k date REFERENCES p ON DELETE CASCADE)` and the key 2024-01-01, `DELETE FROM p` failed with `invalid input syntax for type date: "8766"`. Keys of type time, timestamp and timestamptz failed for th
+- **Issue #13787** (2026-12-15): **core/vector: sum f32 distances in f64**
+  *Symptoms*: ## Background  `vector_distance_cos`, `vector_distance_l2` and `vector_distance_jaccard` have dense and sparse f32 paths. Dense cosine and L2 use simsimd when it is available. simsimd adds up f32 values in several f32 lanes. Builds without simsimd (wasm, Windows on aarch64, or no `simd` feature) use a Rust fallback. The other paths are plain Rust. The sparse dot product, the dense dot fallback and the Float8 paths already add up in f64.  ## Problem  Several plain-Rust f32 paths added up in one f32 sum and lost about 1e-6 of precision over 100 elements:  - Sparse cosine. `prop_vector_distance_cos_dense_vs_sparse` requires 1e-6 and failed at random on unrelated PRs, for example in `conn-raw-api-tests` on #13369: https://github.com/tursodatabase/turso/actions/runs/49541922564/job/152533104525. For those inputs the f64 reference is ≈ 0.5331664, dense (simsimd) gives 0.5331665, and sparse gives 0.5331653. - Sparse L2. Its dense-vs-sparse test used an absolute tolerance of 1e-4, which hid the error. - Dense and sparse f32 Jaccard. - The dense f32 cosine and L2 fallbacks. On builds without simsimd, they would disagree with the fixed sparse paths.  SQL users could see these errors through the distance functions.  ## Solution  All Rust f32 distance paths now add up in f64. Only simsimd adds up in f32.  The f32 Rust paths now add the same f64 terms in the same order as the f64 Rust paths, so they give exactly the same result. New property tests check this for cosine (sparse and fallbac
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1464,590 +1464,1093 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9b33dd79` (2026-12-14)
-**Commit Message**: Merge 'benches: add WAL spill benchmarks' from Jordan McQueen
+### Incident Patch 1: `870f9193` (2026-12-15)
+**Commit Message**: Merge 'Automated CPU Optimization: less memory for FTS queries, sorts, hash joins and MVCC checkpoints' from Mikaël Francoeur
+
+This run of the automated optimization task measures memory instead of
+CPU instructions, as requested for this run. The title keeps the prefix
+of the task. The work of the run is complete: 22 commits, each with its
+numbers. The section "Regressions above 3%" at the end compares every
+benchmark of the last CodSpeed run of this PR with `main`: no benchmark
+is more than 3% slower or larger.
 
 ## Background
 
-When the page cache is full during a write transaction, the pager writes
-("spills") dirty pages to the WAL. A spilled page stays dirty, so if the
-transaction changes it again, a later spill writes it again.
+The `CodSpeed Memory` workflow runs three groups of benchmarks with the
+memory instrument of CodSpeed. For each benchmark, CodSpeed reports the
+peak heap, the allocated bytes and the number of allocations. CodSpeed
+shows the peak heap as the main value.
 
-## Problem
+- The `fts_queries` benchmarks run FTS queries in 60 configurations. An
+FTS index keeps its data in immutable segments. The benchmarks with
+10,000 documents have 10 segments. An unordered query (`fts_match`
+without an ORDER BY on the score) reads the hits of one segment after
+the other.
+- The memory profiles of `perf/memory/codspeed/` run SQL workloads
+through the Rust SDK in WAL and MVCC mode. The `-checkpo
 
-No benchmark makes a transaction spill the same page more than once. The
-benchmarks that write many pages either set a 64 MiB cache, so that
-nothing spills (`drop_table_benchmark`, `savepoint_rollback_benchmark`),
-or change fewer pages than the default cache holds
-(`write_perf_benchmark`). So CodSpeed cannot show the effect of a change
-to the spill path, such as #13378, which makes a spill write a page over
-the frame that the transaction already has for that page.
-
-## Solution
-
-A new bench target, `wal_spill_benchmark`, with two benchmarks on
-`MemoryIO`:
-
-- `delete_with_repeated_spills`: `DELETE FROM t WHERE id % 2 = 0` and
-its commit, with a page cache of 200 pages. `t` has 20,000 rows and an
-index on a text column whose order is not the rowid order, so the DELETE
-changes the index pages out of order and spills them again and again.
-- `open_after_repeated_spills`: opening a copy of the da
-
-**File**: `benches/Cargo.toml` (modified, +5/-0)
+**File**: `.claude/skills/memory-benchmark/SKILL.md` (modified, +1/-1)
 ```diff
-@@ -198,5 +198,10 @@ name = "drop_table_benchmark"
- path = "drop_table_benchmark.rs"
- harness = false
+@@ -72,7 +72,7 @@ Options: `--sql FILE|-`, `--format human|json|csv`, `--top N`, `--statement N[,N
  
-+[[bench]]
-+name = "wal_spill_benchmark"
-+path = "wal_spill_benchmark.rs"
-+harness = false
-+
- [lints]
- workspace = true
+ `.github/workflows/codspeed-memory.yml` runs every profile in both journal modes under CodSpeed's memory instrument. Benchmarks are in `perf/memory/codspeed/` and named `<mode>/<workload>/<total-ops>`, at 1x/2x/4x scale plus an 8x `-checkpoint` variant that lowers `mvcc_checkpoint_threshold` to 16 KiB and ends with `PRAGMA wal_checkpoint(TRUNCATE)`. WAL auto-checkpoints at 1000 frames.
+ 
+-The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened with one connection that reads its table), connections (`connections[N]`) or prepared statements (`statements[N]`) open at the same time. The WAL database files are made before the measurement. Its peak grows with the memory that one database, connection or statement keeps. The workloads are in `perf/memory/src/footprint.rs`.
++The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened with one connection that reads its table), connections (`connections[N]`) or prepared statements (`statements[N]`) open at the same time. The WAL database files are made before the measurement. Its peak grows with the memory that one database, connection or statement keeps. `sorted_rows[N]` sorts a table of 1,000 or 10,000 rows by a column that has no index, so its peak grows with the memory of one sorted row. `spilled_sorted_rows[100000]` does the same sort with the smallest page cache, so the sorter writes three sorted runs to a file. `joined_rows[10000]` joins two tables of 10,000 rows on a column that has no index, so the join keeps the rows of one table in a hash table and probes it for each row of the other table. The workloads are in `perf/memory/src/footprint.rs`.
+ 
+ The bench crate has no `[[bin]]` targets. Cargo builds bins (panic=abort in release) next to benches (panic=unwind), and the duplicated `turso_sdk_kit` units then collide on output filenames.
+ 
 ```
 
-**File**: `benches/wal_spill_benchmark.rs` (added, +250/-0)
+**File**: `core/index_method/fts/format.rs` (modified, +222/-45)
 ```diff
-@@ -0,0 +1,250 @@
-+//! A write transaction that spills the same pages to the WAL many times.
-+//!
-+//! When the page cache is full, the pager writes dirty pages to the WAL: it
-+//! spills them. A DELETE that changes an index in random order changes a page
-+//! again after the page spilled, so the same page spills many times. These
-+//! benchmarks show the cost of such a transaction and of the WAL that it
-+//! leaves:
-+//!
-+//!   - delete_with_repeated_spills : `DELETE FROM t WHERE id % 2 = 0`,
-+//!     including the commit, with a page cache of 200 pages.
-+//!   - open_after_repeated_spills  : opening a copy of the database and of the
-+//!     WAL that this DELETE left, and one point query. WAL recovery reads and
-+//!     checks each frame of the WAL.
-+//!
-+//! The table has an INTEGER PRIMARY KEY and an index on a text column whose
-+//! order is not the order of the rowids. The table and the index have about
-+//! 500 pages each. Each measurement uses a new WAL database on `MemoryIO`,
-+//! made from a copy of prepared files. The setup is not measured.
-+//!
-+//! Run:  cargo bench -p turso_benches --bench wal_spill_benchmark
-+
-+use divan::{black_box, Bencher};
-+use mimalloc::MiMalloc;
-+use std::sync::atomic::{AtomicUsize, Ordering};
-+use std::sync::{Arc, LazyLock};
-+use turso_core::storage::sqlite3_ondisk::WAL_HEADER_SIZE;
-+use turso_core::{
-+    Buffer, Completion, ConnectOpts, Connection, Database, MemoryIO, OpenFlags, SessionRole,
-+    Statement, IO,
-+};
-+use turso_sqlite::SqliteDialect;
-+
-+#[global_allocator]
-+static ALLOC: MiMalloc = MiMalloc;
-+
-+#[cfg(not(feature = "codspeed"))]
-+fn main() {
-+    divan::Divan::default().sample_count(20).main();
-+}
-+
-+#[cfg(feature = "codspeed")]
-+fn main() {
-+    divan::main();
-+}
-+
-+/// Number of rows in `t`.
-+const ROWS: i64 = 20_000;
-+/// Size of the page cache, in pages. The table and the index have about 1,100
-+/// pages, so the DELETE must spill. `PRAGMA cache_size` raises a smaller value
-+/// to 200.
-+const CACHE_PAGES: i64 = 200;
-+
-+/// Each database gets its own file name, because a file name that is open
-+/// already gives the open Database again.
-+static NEXT_DB: AtomicUsize = AtomicUsize::new(0);
-+
-+#[turso_macros::divan_bench_single_call]
-+fn delete_with_repeated_spills(bencher: Bencher) {
-+    // Make sure that the DELETE does what the benchmark says before measuring.
-+    LazyLock::force(&SPILLED_IMAGE);
-+
-+    bencher
-+        .with_inputs(DeleteFixture::new)
-+        .bench_local_values(|mut fixture| {
-+            black_box(&mut fixture.delete).run_ignore_rows().unwrap();
-+            fixture
-+        });
-+}
-+
-+#[turso_macros::divan_bench_single_call]
-+fn open_after_repeated_spills(bencher: Bencher) {
-+    let image = &*SPILLED_IMAGE;
-+    // Make sure that WAL recovery accepts the DELETE before measuring.
-+    let conn = MemoryFiles::new(&image.db, &image.wal).open();
-+    assert_eq!(
-+        query_i64(&conn, "SELECT count(*) FROM t"),
-+        ROWS / 2,
-+        "WAL recovery did not apply the DELETE ({} WAL bytes)",
-+        image.wal.len()
-+    );
-+
-+    bencher
-+        .with_inputs(|| MemoryFiles::new(&image.db, &image.wal))
-+        .bench_local_values(|files| {
-+            let conn = files.open();
-+            black_box(query_i64(&conn, "SELECT id FROM t WHERE id = 1"));
-+            (files, conn)
-+        });
-+}
-+
-+/// A database whose DELETE is prepared.
-+struct DeleteFixture {
-+    files: MemoryFiles,
-+    conn: Arc<Connection>,
-+    delete: Statement,
-+}
-+
-+impl DeleteFixture {
-+    fn new() -> Self {
-+        let files = MemoryFiles::new(&SEEDED_DB, &[]);
-+        let conn = files.open();
-+        conn.execute("PRAGMA synchronous = OFF").unwrap();
-+        conn.execute("PRAGMA wal_autocheckpoint = 0").unwrap();
-+        conn.execute(format!("PRAGMA cache_size = {CACHE_PAGES}"))
-+            .unwrap();
-+        assert_eq!(
-+            query_i64(&conn, "PRAGMA cache_size"),
-+            CACHE_PAGES,
-+            "the page cache must have {CACHE_PAGES} pages"
-+        );
-+        let delete = conn.prepare("DELETE FROM t WHERE id % 2 = 0").unwrap();
-+        Self {
+@@ -264,6 +264,34 @@ impl SegmentDescriptor {
+     }
+ 
+     pub fn decode(segment_id: SegmentId, bytes: &[u8]) -> Result<Self> {
++        let mut files = Vec::new();
++        let max_doc = Self::parse(bytes, |file_count, name, size, num_chunks| {
++            if files.is_empty() {
++                files.reserve_exact(file_count.min(64));
++            }
++            files.push(SegmentFileEntry {
++                name: name.to_string(),
++                size,
++                num_chunks,
++            });
++        })?;
++        Ok(Self {
++            segment_id,
++            max_doc,
 +            files,
-+            conn,
-+            delete,
++        })
++    }
++
++    /// The document count of a registry row. It checks the row as
++    /// [Self::decode] does, but it makes no list of the files of the segment.
++    pub(super) fn decode_max_doc(bytes: &[u8]) -> Result<u32> {
++        Self::parse(bytes, |_, _, _, _| {})
++    }
++
++    /// Checks the checksum and the format of a registry row, and gives the
++    /// number of files and the name, size and chunk count of each file entry
++    /// to `file`. Returns the document count of the segment.
++    fn parse(bytes: &[u8], mut file: impl FnMut(usize, &str, u64, u32)) -> Result<u32> {
+         let payload = verify_checksum(bytes, "segment descriptor")?;
+         let mut offset = 0;
+         if take::<8>(payload, &mut offset)? != *FTS2_SEGMENT_MAGIC {
+@@ -273,7 +301,6 @@ impl SegmentDescriptor {
+         }
+         let max_doc = u32::from_le_bytes(take(payload, &mut offset)?);
+         let file_count = u32::from_le_bytes(take(payload, &mut offset)?) as usize;
+-        let mut files = Vec::with_capacity(file_count.min(64));
+         for _ in 0..file_count {
+             let name_len = u32::from_le_bytes(take(payload, &mut offset)?) as usize;
+             let name_end = offset
+@@ -284,31 +311,22 @@ impl SegmentDescriptor {
+                 .ok_or_else(|| LimboError::Corrupt("truncated FTS segment file name".into()))?;
+             offset = name_end;
+             let name = std::str::from_utf8(name_bytes)
+-                .map_err(|_| LimboError::Corrupt("FTS segment file name is not UTF-8".into()))?
+-                .to_string();
++                .map_err(|_| LimboError::Corrupt("FTS segment file name is not UTF-8".into()))?;
+             let size = u64::from_le_bytes(take(payload, &mut offset)?);
+             let num_chunks = u32::from_le_bytes(take(payload, &mut offset)?);
+             if num_chunks == 0 {
+                 return Err(LimboError::Corrupt(format!(
+                     "FTS segment file {name} has zero chunks"
+                 )));
+             }
+-            files.push(SegmentFileEntry {
+-                name,
+-                size,
+-                num_chunks,
+-            });
++            file(file_count, name, size, num_chunks);
+         }
+         if offset != payload.len() {
+             return Err(LimboError::Corrupt(
+                 "FTS segment descriptor has trailing payload bytes".into(),
+             ));
+         }
+-        Ok(Self {
+-            segment_id,
+-            max_doc,
+-            files,
+-        })
++        Ok(max_doc)
+     }
+ }
+ 
+@@ -318,51 +336,119 @@ impl SegmentDescriptor {
+ /// one. The code builds it once per segment load and caches it with the
+ /// segment bytes, because a segment never changes.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+-pub(super) struct SegmentIdentities {
+-    by_position: Vec<DocumentIdentity>,
+-    /// Positions sorted by their identity, for binary search.
+-    positions_by_identity: Vec<u32>,
++pub(super) enum SegmentIdentities {
++    /// The identities of a segment from one build, which gives consecutive
++    /// identities to its documents: position `p` has the identity
++    /// `first.plus(p)`, for each of the `len` positions.
++    Consecutive { first: DocumentIdentity, len: u32 },
++    /// Any other identities, such as those of a merged segment.
++    Listed {
++        by_position: Vec<DocumentIdentity>,
++        /// Positions sorted by their identity, for binary search. Empty when
++        /// `by_position` is sorted, because a binary search of `by_position`
++        /// then gives the position.
++        positions_by_identity: Vec<u32>,
++    },
+ }
+ 
+ impl SegmentIdentities {
++    /// The identities of the positions of `by_position`. Consecutive
++    /// identities keep only the first one.
+     pub fn new(by_position: Vec<DocumentIdentity>) -> Self {
+-        let mut positions_by_identity: Vec<u32> = (0..by_position.len() as u32).collect();
+-        positions_by_identity.sort_unstable_by_key(|position| by_position[*position as usize]);
+-        Self {
++        if let Some(&first) = by_position.first() {
++            let consecutive = by_position
++                .iter()
++                .zip(0u32..)
++                .all(|(identity, position)| *identity == first.plus(position));
++            if consecutive {
++                return Self::Consecutive {
++                    first,
++                    len: by_position.len() as u32,
++       
+```
+
+**File**: `core/index_method/fts/mod.rs` (modified, +218/-97)
+```diff
+@@ -51,7 +51,7 @@ use tantivy::{
+     fastfield::Column,
+     index::SegmentId,
+     indexer::{AddOperation, SegmentWriter},
+-    query::{EnableScoring, Query, Scorer},
++    query::{EnableScoring, Query, Scorer, Weight},
+     schema::{
+         Field, FieldType, IndexRecordOption, JsonObjectOptions, OwnedValue, Schema,
+         TextFieldIndexing, TextOptions,
+@@ -541,13 +541,7 @@ type SearcherKey = Vec<(SegmentId, u32, BTreeSet<u32>)>;
+ fn searcher_key(segments: &[LoadedSegment]) -> SearcherKey {
+     let mut key: SearcherKey = segments
+         .iter()
+-        .map(|segment| {
+-            (
+-                segment.id(),
+-                segment.descriptor.max_doc,
+-                segment.deleted.clone(),
+-            )
+-        })
++        .map(|segment| (segment.id(), segment.max_doc, segment.deleted.clone()))
+         .collect();
+     // `SegmentId` compares the bytes of the UUID. They sort in the same
+     // order as `uuid_string()`, which is lowercase hex, and the sort then
+@@ -1206,7 +1200,7 @@ struct PendingPublish {
+ /// Driver states for the open/scan machine. Everything that must survive
+ /// an I/O yield inside one state lives in the variant; scan results shared
+ /// across states live in scratch fields on the cursor
+-/// (`scan_descriptors`, `scan_tombs`, `scan_data`).
++/// (`scan_segments`, `scan_tombs`, `scan_data`).
+ #[derive(Debug)]
+ enum FtsState {
+     /// Initial state.
+@@ -1221,7 +1215,7 @@ enum FtsState {
+     /// by the pre-registry FTS implementation (which is refused).
+     ProbeFormat { rewound: bool },
+     /// Range-scanning the visible `(SEGMENT, *)` registry rows. `seen`
+-    /// holds the ids that this scan put in `scan_descriptors`, so that a
++    /// holds the ids that this scan put in `scan_segments`, so that a
+     /// duplicate row is found without a search through all of them.
+     ScanSegments {
+         seeked: bool,
+@@ -1231,7 +1225,7 @@ enum FtsState {
+     /// Range-scanning the visible tombstone rows.
+     ScanTombs { seeked: bool, advance_pending: bool },
+     /// Loading chunk rows for visible segments absent from the byte cache.
+-    /// `queue` holds indices into `scan_descriptors`.
++    /// `queue` holds indices into `scan_segments`.
+     LoadChunks {
+         queue: Vec<usize>,
+         pos: usize,
+@@ -1277,15 +1271,56 @@ enum StatementCommitState {
+     Finish,
+ }
+ 
++/// A segment that the registry scan of an open found.
++#[derive(Debug)]
++enum ScannedSegment {
++    /// The byte cache held the data of the segment, and the scan put it in
++    /// `scan_data`. The scan read only the document count of the row.
++    Cached { segment_id: SegmentId, max_doc: u32 },
++    /// The decoded row of a segment that the open loads, unless the byte
++    /// cache holds it when the load starts.
++    Decoded(SegmentDescriptor),
++}
++
++impl ScannedSegment {
++    fn segment_id(&self) -> SegmentId {
++        match self {
++            Self::Cached { segment_id, .. } => *segment_id,
++            Self::Decoded(descriptor) => descriptor.segment_id,
++        }
++    }
++
++    fn max_doc(&self) -> u32 {
++        match self {
++            Self::Cached { max_doc, .. } => *max_doc,
++            Self::Decoded(descriptor) => descriptor.max_doc,
 +        }
 +    }
 +}
 +
-+/// The database file with `ROWS` rows in `t` and every page checkpointed, so
-+/// that the WAL is empty.
-+static SEEDED_DB: LazyLock<Vec<u8>> = LazyLock::new(|| {
-+    let files = MemoryFiles::new(&[], &[]);
-+    let conn = files.open();
-+    conn.execute("PRAGMA journal_mode = WAL").unwrap();
-+    conn.execute("PRAGMA synchronous = OFF").unwrap();
-+    conn.execute("CREATE TABLE t(id INTEGER PRIMARY KEY, v TEXT NOT NULL)")
-+        .unwrap();
-+    conn.execute("CREATE INDEX t_v ON t(v)").unwrap();
-+    // `(id * 7919) % ROWS` puts the keys of the index in an order that is not
-+    // the order of the rowids. The suffix makes each key about 100 bytes long,
-+    // so that the index has many pages.
-+    conn.execute(format!(
-+        "INSERT INTO t SELECT value, printf('%08d', (value * 7919) % {RO
+ /// Streaming query support: one segment's scorer plus its rowid column.
+ struct FtsStreamingSegment {
+     scorer: Box<dyn Scorer>,
+     rowids: Column<i64>,
+     alive: Option<tantivy::fastfield::AliveBitSet>,
+ }
+ 
++/// The hits of an unordered query, read one segment after the other. The
++/// scorer of a segment can be large (the union scorer of an OR query keeps a
++/// buffer of 16 KiB), so the stream makes the scorer of a segment when it
++/// gets to the segment, and drops it when it goes to the next segment.
+ struct FtsHitStream {
+-    segments: Vec<FtsStreamingSegment>,
++    /// The weight of the query, until the stream makes the scorer of the last
++    /// segment. No later scorer needs it, and a weight can be larger than the
++    /// scorer of a segment.
++    weight: Option<Box<dyn Weight>>,
++    /// The searcher of the query. The stream keeps its own handle, so that it
++    /// reads the segments of the query also if the cursor assembles a new view.
++    searcher: Searcher,
++    /// The rowid column of each segment of `searcher`.
++    rowid_readers: Arc<[Column<i64>]>,
++    /// The scorer of the segment at `segment_pos`, after the stream made it.
++    segment: Option<FtsStreamingSegment>,
+     segment_pos: usize,
+     remaining: usize,
+     scores_enabled: bool,
+@@ -1299,9 +1334,34 @@ impl FtsHitStream {
+             return Ok(false);
+         }
+ 
+-        while let Some(segment) = self.segments.get_mut(self.segment_pos) {
++        loop {
++            let segment = match &mut self.segment {
++                Some(segment) => segment,
++                None => {
++                    let segment_readers = self.searcher.segment_readers();
++                    let Some(segment_reader) = segment_readers.get(self.segment_p
+```
+
+**File**: `core/index_method/fts/tests.rs` (modified, +5/-5)
+```diff
+@@ -309,7 +309,7 @@ fn segment_build_round_trips_through_synthesized_snapshot() {
+         &attachment,
+         &[(1, "hello turso"), (2, "hello world"), (3, "goodbye")],
+     );
+-    assert_eq!(segment.descriptor.max_doc, 3);
++    assert_eq!(segment.max_doc, 3);
+     // Rows: chunks for every captured file plus one descriptor row.
+     let descriptor_rows = rows
+         .iter()
+@@ -361,7 +361,7 @@ fn merged_segment_files_can_be_rekeyed_to_a_minted_id() {
+     // bytes never embed the segment id.
+     let (rekeyed, _) = segment_rows_from_files(
+         minted,
+-        segment.descriptor.max_doc,
++        segment.max_doc,
+         renamed,
+         segment.data.identities.clone(),
+     )
+@@ -457,7 +457,7 @@ fn rowid_lookup_uses_current_deletes_with_reordered_segments() {
+ }
+ 
+ fn identities_of(segment: &LoadedSegment) -> Vec<DocumentIdentity> {
+-    (0..segment.descriptor.max_doc)
++    (0..segment.max_doc)
+         .map(|position| segment.data.identities.identity_of(position).unwrap())
+         .collect()
+ }
+@@ -492,7 +492,7 @@ fn segment_load_reads_the_identities_the_build_wrote() {
+         &scratch,
+         &attachment.schema,
+         segment.id(),
+-        segment.descriptor.max_doc,
++        segment.max_doc,
+         files,
+         &DynAllocator::default(),
+     )
+@@ -649,7 +649,7 @@ fn merge_keeps_document_identities_and_retires_only_dropped_tombstones() {
+     };
+     assert_eq!(merged.len(), 1);
+     let merged = merged.into_iter().next().unwrap();
+-    assert_eq!(merged.descriptor.max_doc, 2);
++    assert_eq!(merged.max_doc, 2);
+     assert_eq!(
+         identities_of(&merged).into_iter().collect::<BTreeSet<_>>(),
+         kept.into_iter().collect::<BTreeSet<_>>(),
+```
+
+**File**: `core/mvcc/database/checkpoint.rs` (modified, +15/-10)
+```diff
+@@ -1,6 +1,6 @@
+ use crate::alloc::{
+-    ConcurrentAllocator, TryReserveError, TursoAllocator, TursoIteratorExt, TursoVecExt, Vec,
+-    ALLOC_ERR_MSG,
++    ConcurrentAllocator, TryReserveError, TursoAllocator, TursoIteratorExt, TursoTryNewExt,
++    TursoVecExt, Vec, ALLOC_ERR_MSG,
+ };
+ use crate::mvcc::clock::LogicalClock;
+ use crate::mvcc::database::{
+@@ -318,7 +318,9 @@ pub struct CheckpointStateMachine<Clock: LogicalClock, A: ConcurrentAllocator =
+     checkpoint_lock: Arc<TursoRwLock>,
+     /// All committed versions to write to the B-tree, with the `RowID` of their chain.
+     /// In the case of CREATE TABLE / DROP TABLE ops, contains a [SpecialWrite] to create/destroy the B-tree.
+-    write_set: Vec<(RowID, RowVersion, Option<SpecialWrite>)>,
++    /// The [SpecialWrite] is boxed: few versions have one, and the list has an entry for
++    /// each version that the checkpoint writes.
++    write_set: Vec<(RowID, RowVersion, Option<Box<SpecialWrite>>)>,
+     /// State machine for writing rows to the B-tree
+     write_row_state_machine: Option<StateMachine<WriteRowStateMachine>>,
+     /// State machine for deleting rows from the B-tree
+@@ -1237,7 +1239,7 @@ impl<Clock: LogicalClock, A: ConcurrentAllocator> CheckpointStateMachine<Clock,
+     #[turso_macros::spec(ensures: |out| out.is_err()
+         || write_set.is_sorted_by(|a, b| Self::write_set_order(a) <= Self::write_set_order(b)))]
+     fn sort_write_set(
+-        write_set: &mut [(RowID, RowVersion, Option<SpecialWrite>)],
++        write_set: &mut [(RowID, RowVersion, Option<Box<SpecialWrite>>)],
+     ) -> std::result::Result<(), TryReserveError> {
+         let mut order: Vec<usize> = (0..write_set.len()).try_collect()?;
+         order.sort_by(|&a, &b| {
+@@ -1261,7 +1263,7 @@ impl<Clock: LogicalClock, A: ConcurrentAllocator> CheckpointStateMachine<Clock,
+     /// The sort key of an entry of the write set: the table id, descending, and then the row
+     /// id.
+     fn write_set_order(
+-        (row_id, _, _): &(RowID, RowVersion, Option<SpecialWrite>),
++        (row_id, _, _): &(RowID, RowVersion, Option<Box<SpecialWrite>>),
+     ) -> (std::cmp::Reverse<MVTableId>, &RowKey) {
+         (std::cmp::Reverse(row_id.table_id), &row_id.row_id)
+     }
+@@ -1458,6 +1460,9 @@ impl<Clock: LogicalClock, A: ConcurrentAllocator> CheckpointStateMachine<Clock,
+             if should_write_to_btree {
+                 tracing::trace!("adding to write_set {:?}", (key, &version, &special_write));
+                 with_mvcc_checkpoint_allocation_site!(CheckpointWriteSet, {
++                    let special_write = special_write
++                        .map(<Box<SpecialWrite> as TursoTryNewExt<_>>::try_new)
++                        .transpose()?;
+                     self.write_set
+                         .try_push((key.clone(), version, special_write))?;
+                 });
+@@ -1830,15 +1835,15 @@ impl<Clock: LogicalClock, A: ConcurrentAllocator> CheckpointStateMachine<Clock,
+     fn get_current_row_version(
+         &self,
+         write_set_index: usize,
+-    ) -> Option<&(RowID, RowVersion, Option<SpecialWrite>)> {
++    ) -> Option<&(RowID, RowVersion, Option<Box<SpecialWrite>>)> {
+         self.write_set.get(write_set_index)
+     }
+ 
+     /// Mutably get the current row version to write to the B-tree
+     fn get_current_row_version_mut(
+         &mut self,
+         write_set_index: usize,
+-    ) -> Option<&mut (RowID, RowVersion, Option<SpecialWrite>)> {
++    ) -> Option<&mut (RowID, RowVersion, Option<Box<SpecialWrite>>)> {
+         self.write_set.get_mut(write_set_index)
+     }
+ 
+@@ -2741,7 +2746,7 @@ impl<Clock: LogicalClock, A: ConcurrentAllocator> CheckpointStateMachine<Clock,
+                     (
+                         row_version.column_count(row_id),
+                         row_id.table_id,
+-                        *special_write,
++                        special_write.as_deref().copied(),
+                         drop_ts,
+                     )
+                 };
+@@ -4186,7 +4191,7 @@ mod tests {
+             (-1, 2),
+             (-3, 1),
+         ];
+-        let mut write_set: std::vec::Vec<(RowID, RowVersion, Option<SpecialWrite>)> = keys
++        let mut write_set: std::vec::Vec<(RowID, RowVersion, Option<Box<SpecialWrite>>)> = keys
+             .iter()
+             .enumerate()
+             .map(|(id, &(table_id, row_id))| {
+@@ -4215,7 +4220,7 @@ mod tests {
+         CheckpointStateMachine::<crate::mvcc::clock::MvccClock>::sort_write_set(&mut write_set)
+             .unwrap();
+ 
+-        let version_ids = |set: &[(RowID, RowVersion, Option<SpecialWrite>)]| {
++        let version_ids = |set: &[(RowID, RowVersion, Option<Box<SpecialWrite>>)]| {
+             set.iter()
+                 .map(|(_, version, _)| version.id)
+                 .collect::<std::vec::Vec<_>>()
+```
+
+**File**: `core/parameters.rs` (modified, +9/-7)
+```diff
+@@ -132,13 +132,15 @@ impl Parameters {
+         // neither renames it nor makes "?N" resolvable — and a numbered
+         // slot keeps "?N" across later bare-? occurrences.
+         let numbered = numbered && !self.index_to_name.contains_key(&index);
+-        match self.present.insert(index, numbered) {
+-            None => self.list.push(Parameter::Indexed(index)),
+-            Some(was_numbered) => {
+-                if was_numbered && !numbered {
+-                    self.present.insert(index, true);
+-                }
+-            }
++        // An index that is present only gets its numbered bit. An insert would
++        // also work, but it makes room for a new entry before it looks for the
++        // key, so it grows a full map. A statement registers each of its
++        // parameters two times.
++        if let Some(was_numbered) = self.present.get_mut(&index) {
++            *was_numbered |= numbered;
++        } else {
++            self.present.insert(index, numbered);
++            self.list.push(Parameter::Indexed(index));
+         }
+         tracing::trace!("indexed parameter at {index}");
+         index
+```
+
+**File**: `core/translate/emitter/update.rs` (modified, +2/-0)
+```diff
+@@ -1605,6 +1605,8 @@ fn emit_update_insns<'a>(
+     {
+         let columns = target_table.table.columns();
+         let is_strict = target_table.table.is_strict();
++        // One entry for each column and one for the rowid.
++        t_ctx.resolver.register_columns.reserve(columns.len() + 1);
+         for (idx, col) in columns.iter().enumerate() {
+             let register_column =
+                 RegisterColumn::table_column(col, is_strict, t_ctx.resolver.schema());
+```
+
+**File**: `core/translate/insert.rs` (modified, +6/-0)
+```diff
+@@ -931,6 +931,12 @@ pub fn translate_insert(
+     // INTEGER affinity and evaluate under type-ordering rules, producing
+     // wrong index entries. Collations likewise: a rewritten reference to a
+     // NOCASE column must keep comparing case-insensitively.
++    //
++    // One entry for each column mapping and one for the rowid. With the room
++    // reserved, the map does not grow while it is filled.
++    resolver
++        .register_columns
++        .reserve(insertion.col_mappings.len() + 1);
+     for cm in &insertion.col_mappings {
+         let register_column =
+             RegisterColumn::table_column(cm.column, ctx.table.is_strict, resolver.schema());
 ```
 
 ---
 
-### Incident Patch 2: `874eec31` (2026-12-13)
-**Commit Message**: Merge 'postgres: call a set-returning function of pg_proc in FROM and in a select list' from Glauber Costa
+### Incident Patch 2: `0da64c60` (2026-12-14)
+**Commit Message**: differential-fuzzer: remove five fixed fk gaps
 
-## The problem
+The foreign key stack fixed five differences that the fuzzer still
+avoided, so it did not test the new behavior:
 
-`\d table` of psql 18 failed on tursopg. To list the foreign keys that
-refer to a table, psql sends:
+- TursopgDropsReferencedTable: DROP TABLE of a referenced table now
+  fails with 2BP01 (#13473).
+- TursopgDropsIndexOfForeignKey: DROP INDEX of the parent key index now
+  fails with 2BP01 (#13467).
+- TursopgReportsRestrictAsForeignKeyViolation: RESTRICT now reports
+  23001, as PostgreSQL 18 does.
+- TursopgChecksForeignKeysBeforeUnique: tursopg now reports 23505
+  before 23503.
+- TursopgSelfReferenceFailsAcrossNumericTypes: a numeric(18,4) key of
+  a table on itself now finds its numeric parent row.
 
-```sql
-SELECT conname, conrelid::pg_catalog.regclass AS ontable, ...
-FROM pg_catalog.pg_constraint c
-WHERE confrelid IN (SELECT pg_catalog.pg_partition_ancestors('16384')
-                    UNION ALL VALUES ('16384'::pg_catalog.regclass))
-  AND contype = 'f' AND conparentid = 0
-```
+Remove the variants, the generator code that avoided them, and the two
+SQLSTATE pairs that the oracle accepted. The oracle tests now check
+that those pairs are mismatches.
 
-tursopg had no `pg_partition_ancestors`, and no set-returning function
-in a select list at all.
+Two parts of the old avoidances stay, for other reasons:
 
-## The change
+- The DROP INDEX avoidance also hid a gap that remains. tursopg
+  refuses with 0A000 a DROP INDEX of the last unique index with the
+  referenced columns in key order, where PostgreSQL drops it when the
+  key depends on an index with another column order. The new
+  TursopgRefusesDropOfLastKeyOrderIndex
 
-**Commit 1** adds an index of `PROCS` by oid, by name and by source.
-Each lookup of a function read the whole table before. It is a separate
-refactor: the fix does not depend on it.
-
-**Commit 2** replaces `TwoColumnFunction`, a table function with two
-columns and one argument, with `SetReturningFunction`, which takes any
-number of columns and arguments.
-
-**Commit 3** makes the translator read PostgreSQL's row of a function in
-FROM: the number of arguments, the type of each, and the names of the
-columns of the result. `table_function` gives the table function that
-runs a 
-
-**File**: `docs/sql-reference/statements/select.mdx` (modified, +8/-0)
+**File**: `postgres/conformance/pg-sqltests/gaps/foreign-keys-enforcement.sqltest` (modified, +2/-5)
 ```diff
-@@ -676,6 +676,14 @@ currently returns no rows.
- missing trigger OIDs and NULL arguments. PostgreSQL triggers are not currently
- supported, so no trigger definitions are available.
- 
-+`pg_partition_ancestors(regclass)` works in the `FROM` clause and returns no
-+rows, because partitioned tables are not supported. It also works as a whole
-+item of a select list, as in `SELECT a, pg_partition_ancestors(b) FROM t`. In
-+a select list it is not supported inside an expression, next to `*`, an
-+aggregate, a window function, `GROUP BY`, `DISTINCT ON` or a second
-+set-returning function. `generate_series` and `unnest` are supported in the
-+`FROM` clause only.
-+
- `pg_catalog.pg_rewrite` exposes the hidden system column `tableoid` for rule
- discovery. The catalog currently returns no rows. Select `tableoid` explicitly;
- it is not included in `SELECT *`.
-```
-
-**File**: `postgres/COMPAT.md` (modified, +9/-0)
-```diff
-@@ -217,6 +217,15 @@ exposes it for policy discovery. `pg_publication`, `pg_publication_rel`, and
- `pg_publication_namespace` expose hidden `tableoid` for publication discovery.
- `pg_get_triggerdef(oid)` and `pg_get_triggerdef(oid, pretty)` return NULL:
- PostgreSQL triggers are not supported and `pg_trigger` is empty.
-+`pg_partition_ancestors(regclass)` works in FROM and in a select list, and
-+returns no rows: partitioned tables are not supported. An argument whose type
-+has only an explicit cast to `regclass`, such as `name`, is accepted;
-+PostgreSQL fails with 42883. In a select list the call must be a whole item
-+of the list, as in `SELECT a, pg_partition_ancestors(b) FROM t`. It fails
-+with 0A000 inside an expression, in ORDER BY, next to `*`, an aggregate, a
-+window function, GROUP BY, DISTINCT ON or a second set-returning function.
-+`generate_series` and `unnest` work in FROM only: in a select list they fail
-+with 42883.
- Catalog introspection functions: `format_type`,
- `pg_get_constraintdef`, `pg_get_indexdef`, `pg_get_expr` (`pg_get_expr` and
- `pg_get_constraintdef` print `CHECK` constraints, `pg_get_expr` prints
-```
-
-**File**: `postgres/conformance/pg-sqltests/set-returning-functions.sqltest` (added, +346/-0)
-```diff
-@@ -0,0 +1,346 @@
-+# A function whose row of pg_proc has proretset is a set-returning function.
-+
-+@database :memory:
-+
-+test set-returning-function-has-a-row-in-pg-proc {
-+    SELECT proname, proretset, prorettype::regtype, proargtypes[0]::regtype, prosrc
-+    FROM pg_proc WHERE proname = 'pg_partition_ancestors';
-+}
-+expect {
-+    pg_partition_ancestors|t|regclass|regclass|pg_partition_ancestors
-+}
-+
-+test partition-ancestors-of-a-table-that-is-not-a-partition {
-+    CREATE TABLE t (a int);
-+    INSERT INTO t VALUES (1);
-+    SELECT count(*) FROM pg_partition_ancestors('t');
-+    SELECT count(*) FROM pg_catalog.pg_partition_ancestors('t'::regclass);
-+    SELECT count(*) FROM pg_partition_ancestors('t'::regclass::oid);
-+    SELECT count(*) FROM pg_partition_ancestors(1);
-+    SELECT count(*) FROM pg_partition_ancestors(NULL);
-+    SELECT count(*) FROM t, pg_partition_ancestors('t');
-+    SELECT count(*) FROM t LEFT JOIN pg_partition_ancestors('t') ON true;
-+}
-+expect {
-+    0
-+    0
-+    0
-+    0
-+    0
-+    0
-+    1
-+}
-+
-+test set-returning-function-names-its-column-as-its-out-parameter {
-+    CREATE TABLE t (a int);
-+    SELECT count(relid) FROM pg_partition_ancestors('t');
-+    SELECT count(x.relid) FROM pg_partition_ancestors('t') AS x;
-+    SELECT count(r) FROM pg_partition_ancestors('t') AS x(r);
-+    SELECT count(ordinality) FROM pg_partition_ancestors('t') WITH ORDINALITY;
-+    SELECT count(r), count(n) FROM pg_partition_ancestors('t') WITH ORDINALITY AS x(r, n);
-+}
-+expect {
-+    0
-+    0
-+    0
-+    0
-+    0|0
-+}
-+
-+test set-returning-function-reads-a-column-of-an-earlier-table {
-+    CREATE TABLE t (a int, o oid);
-+    INSERT INTO t VALUES (1, 1);
-+    SELECT count(*) FROM t, pg_partition_ancestors(a);
-+    SELECT count(*) FROM t, pg_partition_ancestors(o);
-+}
-+expect {
-+    0
-+    0
-+}
-+
-+test set-returning-function-reads-its-argument-as-the-declared-type {
-+    SELECT * FROM pg_partition_ancestors('no_such_table');
-+}
-+@sqlstate 42P01
-+expect error {
-+}
-+
-+# A user can define a function with the name of a set-returning function
-+# and another number of arguments, and tursopg cannot call a function of a
-+# user in FROM.
-+@compat-gap "function:pg_partition_ancestors"
-+test set-returning-function-with-no-arguments {
-+    SELECT * FROM pg_partition_ancestors();
-+}
-+@sqlstate 42883
-+expect error {
-+}
-+@sqlstate 0A000
-+expect @tursopg error {
-+}
-+
-+@compat-gap "function:pg_partition_ancestors"
-+test set-returning-function-with-too-many-arguments {
-+    SELECT * FROM pg_partition_ancestors('pg_class', 1);
-+}
-+@sqlstate 42883
-+expect error {
-+}
-+@sqlstate 0A000
-+expect @tursopg error {
-+}
-+
-+@compat-gap "function:pg_partition_ancestors"
-+test function-of-a-user-with-the-name-of-a-set-returning-function-in-from {
-+    CREATE FUNCTION pg_partition_ancestors(x int, y int) RETURNS int LANGUAGE sql AS 'SELECT x + y';
-+    SELECT * FROM pg_partition_ancestors(1, 2);
-+}
-+expect {
-+    3
-+}
-+@sqlstate 0A000
-+expect @tursopg error {
-+}
-+
-+test function-of-a-user-with-the-name-of-a-set-returning-function {
-+    CREATE FUNCTION pg_partition_ancestors(x int, y int) RETURNS int LANGUAGE sql AS 'SELECT x + y';
-+    SELECT pg_partition_ancestors(1, 2) + 1;
-+    SELECT pg_partition_ancestors(1, 2) FROM (VALUES (1), (2)) v(a);
-+    SELECT public.pg_partition_ancestors(1, 2);
-+    SELECT count(*) FROM pg_partition_ancestors('pg_class');
-+}
-+expect {
-+    4
-+    3
-+    3
-+    3
-+    0
-+}
-+
-+test catalog-qualified-call-of-a-set-returning-function-with-too-many-arguments {
-+    CREATE FUNCTION pg_partition_ancestors(x int, y int) RETURNS int LANGUAGE sql AS 'SELECT x + y';
-+    SELECT pg_catalog.pg_partition_ancestors(1, 2);
-+}
-+@sqlstate 42883
-+expect error {
-+}
-+
-+test set-returning-function-with-more-column-aliases-than-columns {
-+    SELECT * FROM pg_partition_ancestors('pg_class') AS x(a, b);
-+}
-+@sqlstate 42P10
-+expect error {
-+}
-+
-+# PostgreSQL has no implicit cast from name to regclass and fails with 42883.
-+@compat-gap "function:pg_partition_ancestors"
-+test set-returning-function-with-an-argument-that-has-no-implicit-cast {
-+    CREATE TABLE t (n name);
-+    SELECT count(*) FROM t, pg_partition_ancestors(n);
-+}
-+@sqlstate 42883
-+expect error {
-+}
-+expect @tursopg {
-+    0
-+}
-+
-+test set-returning-function-in-a-select-list {
-+    CREATE TABLE t (a int);
-+    INSERT INTO t VALUES (1), (2);
-+    SELECT count(*) FROM (SELECT pg_partition_ancestors('t')) AS s;
-+    SELECT count(*) FROM (SELECT a, pg_partition_ancestors('t') FROM t) AS s;
-+    SELECT count(*) FROM (SELECT a, pg_partition_ancestors(a) FROM t ORDER BY a LIMIT 1) AS s;
-+    SELECT count(*) FROM (SELECT DISTINCT pg_catalog.pg_partition_ancestors('t') FROM t) AS s;
-+    SELECT count(pg_partition_ancestors) FROM (SELECT pg_partition_ancestors('t')) AS s;
-+    SELECT count(x) FROM (SELECT pg_partition_ancestors('t') AS x) AS s;
-+}
-+expect {
-+    0
-+    0
-+    0
-+    0
-+    0
-+    0
-+}
-+
-+test set-returning-function-in-a-select-list-of-a-set-operation {
-+    
-```
-
-**File**: `postgres/frontend/casts.rs` (modified, +1/-3)
-```diff
-@@ -326,9 +326,7 @@ pub(crate) fn modifier_coercion_function(ty: CastType) -> Option<&'static crate:
-     let row = CASTS
-         .iter()
-         .find(|cast| cast.source == ty && cast.target == ty && cast.function != 0)?;
--    crate::procs::PROCS
--        .iter()
--        .find(|proc| proc.oid == row.function)
-+    crate::procs::proc_with_oid(row.function)
+@@ -518,9 +518,7 @@ expect error {
  }
  
- /// Whether the implicit cast of a value of the type `oid` to text has a
-```
-
-**File**: `postgres/frontend/catalog.rs` (modified, +21/-4)
-```diff
-@@ -4019,20 +4019,37 @@ pub(crate) fn register_catalog_modules(mut options: OpenOptions) -> OpenOptions
-         VTabKind::TableValuedFunction,
-         crate::unnest::Unnest,
-     );
-+    options = options.native_module(
-+        "pg_partition_ancestors",
-+        VTabKind::TableValuedFunction,
-+        crate::set_returning::PG_PARTITION_ANCESTORS,
-+    );
-     options = options.native_module(
-         "pg_json_each",
-         VTabKind::TableValuedFunction,
--        crate::options::TwoColumnFunction {
-+        crate::set_returning::SetReturningFunction {
-             schema: "CREATE TABLE pg_json_each (key TEXT, value TEXT, input TEXT HIDDEN)",
--            append_rows: crate::functions::exec_json_each,
-+            result_columns: 2,
-+            arguments: 1,
-+            rows: |args| {
-+                let mut rows = Vec::new();
-+                crate::functions::exec_json_each(&args[0], &mut rows)?;
-+                Ok(rows)
-+            },
-         },
-     );
-     options = options.native_module(
-         "pg_options_to_table",
-         VTabKind::TableValuedFunction,
--        crate::options::TwoColumnFunction {
-+        crate::set_returning::SetReturningFunction {
-             schema: "CREATE TABLE pg_options_to_table (option_name TEXT, option_value TEXT, options_array TEXT HIDDEN)",
--            append_rows: crate::options::append_options,
-+            result_columns: 2,
-+            arguments: 1,
-+            rows: |args| {
-+                let mut rows = Vec::new();
-+                crate::options::append_options(&args[0], &mut rows)?;
-+                Ok(rows)
-+            },
-         },
-     );
+ # A key that references its own table, with a numeric type of another
+-# precision and scale than the parent key. The differential fuzzer's
+-# KnownGap TursopgSelfReferenceFailsAcrossNumericTypes records a failure
+-# here, which this test shows is fixed.
++# precision and scale than the parent key.
+ test fk-self-reference-across-numeric-typmods-accepts-own-row {
+     CREATE TABLE s (id numeric PRIMARY KEY, x numeric(18,4) REFERENCES s (id));
+     INSERT INTO s VALUES (10, 10);
+@@ -560,8 +558,7 @@ expect error {}
  
+ # When one row breaks a unique constraint and a foreign key, PostgreSQL
+ # reports the unique constraint, because it inserts the index entries
+-# before the foreign key triggers run. The differential fuzzer's KnownGap
+-# TursopgChecksForeignKeysBeforeUnique records the opposite order.
++# before the foreign key triggers run.
+ test fk-update-reports-unique-violation-before-foreign-key {
+     CREATE TABLE p (id int PRIMARY KEY);
+     CREATE TABLE c (id int PRIMARY KEY, pid int REFERENCES p (id));
 ```
 
-**File**: `postgres/frontend/function_choice.rs` (modified, +5/-4)
+**File**: `testing/differential-oracle/fuzzer/pg/oracle.rs` (modified, +75/-87)
 ```diff
-@@ -13,7 +13,7 @@ use crate::error::{sqlstate_error, sqlstate_error_with_hint};
- use crate::functions::undefined_function;
- use crate::operators::operand_type_name;
- use crate::pg_type::{numeric_function_name, INTERVAL_AVG, INTERVAL_SUM, NUMERIC_AVG, NUMERIC_SUM};
--use crate::procs::PROCS;
-+use crate::procs::procs_named;
- use turso_core::ast;
- use turso_core::dialect::{ChosenFunction, EngineType, FunctionChoice, OperandType};
- use turso_core::{Register, Result, Value};
-@@ -156,7 +156,7 @@ pub(crate) fn choose_function(
-     if let Some(choice) = crate::function_resolution::choose(&name, &args)? {
-         return Ok(choice);
-     }
--    if PROCS.iter().any(|row| row.name == name) {
-+    if !procs_named(&name).is_empty() {
-         check_arguments_that_never_cast(&name, &args)?;
-     }
-     // `numeric(numeric, int4)` gives a numeric.
-@@ -425,9 +425,10 @@ fn check_arguments_that_never_cast(name: &str, args: &[OperandType]) -> Result<(
-     if oids.iter().all(Option::is_none) {
-         return Ok(());
-     }
--    let mut same_arity = PROCS
-+    let mut same_arity = procs_named(name)
-         .iter()
--        .filter(|row| row.name == name && row.arg_types.len() == args.len())
-+        .copied()
-+        .filter(|row| row.arg_types.len() == args.len())
-         .peekable();
-     if same_arity.peek().is_none() {
-         return Ok(());
-```
-
-**File**: `postgres/frontend/function_resolution.rs` (modified, +2/-4)
-```diff
-@@ -4,7 +4,7 @@ use crate::catalog::{pg_type_name, pg_type_oid};
- use crate::error::{not_supported, sqlstate_error, sqlstate_error_with_hint};
- use crate::functions::undefined_function;
- use crate::operators::{engine_type_oid, operand_type_name};
--use crate::procs::{is_resolved, PROCS, UNIMPLEMENTED_SOURCES};
-+use crate::procs::{is_resolved, proc_with_oid, UNIMPLEMENTED_SOURCES};
- use crate::resolve::{resolve_function, ArgCoercion, ArgType, PgCatalog, Resolution, ResolveError};
- use turso_core::ast;
- use turso_core::dialect::{ChosenFunction, FunctionChoice, OperandType};
-@@ -50,9 +50,7 @@ pub(crate) fn choose(name: &str, arguments: &[OperandType]) -> Result<Option<Fun
-     if call.variadic.is_some() {
-         return Err(not_supported(format!("{name}() with a variadic parameter")));
-     }
--    let row = PROCS
--        .iter()
--        .find(|row| row.oid == call.oid)
-+    let row = proc_with_oid(call.oid)
-         .expect("PROCS has every row that pg_proc has of a resolved function");
-     if UNIMPLEMENTED_SOURCES.contains(&row.source) {
-         return Err(not_supported(format!(
-```
-
-**File**: `postgres/frontend/functions.rs` (modified, +5/-2)
-```diff
-@@ -1099,7 +1099,7 @@ fn exec_json_strip_nulls(value: &Value) -> Result<Option<Json>> {
- /// unescaped and the text of its value as the input writes it, in the order of
- /// the input and with repeated keys kept. The engine's json_each() is SQLite's,
- /// which turns a number member into a SQL value and writes it again.
--pub(crate) fn exec_json_each(value: &Value, rows: &mut Vec<[Value; 2]>) -> Result<()> {
-+pub(crate) fn exec_json_each(value: &Value, rows: &mut Vec<Vec<Value>>) -> Result<()> {
-     let json = match value {
-         Value::Null => return Ok(()),
-         Value::Text(text) => text.as_str(),
-@@ -1129,7 +1129,10 @@ pub(crate) fn exec_json_each(value: &Value, rows: &mut Vec<[Value; 2]>) -> Resul
-     }
-     walk_json_members(json, |key, value| {
-         let key = key.expect("every member of an object has a key");
--        rows.push([Value::build_text(key), Value::build_text(value.to_string())]);
-+        rows.push(vec![
-+            Value::build_text(key),
-+            Value::build_text(value.to_string()),
-+        ]);
-     })
+@@ -32,54 +32,29 @@ pub struct SqlstateGap {
+ /// The kinds of statement that a [`SqlstateGap`] covers.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum GapStatements {
+-    /// DELETE, UPDATE, and INSERT ... ON CONFLICT DO UPDATE: the statements
+-    /// that delete or change a parent key.
+-    ParentKeyWrites,
+-    /// UPDATE and INSERT ... ON CONFLICT DO UPDATE.
+-    UpdatesAndUpserts,
+     /// DROP INDEX.
+     DropIndex,
  }
  
+ impl GapStatements {
+-    /// Whether `sql` is one of these statements. The PostgreSQL dialect
+-    /// generates no WITH clause on a write, so the first keyword names the
+-    /// statement.
++    /// Whether `sql` is one of these statements, which its first keyword
++    /// names.
+     fn cover(self, sql: &str) -> bool {
+         let sql = sql.trim_start();
+-        let upsert = sql.starts_with("INSERT ") && sql.contains(" DO UPDATE SET ");
+         match self {
+-            GapStatements::ParentKeyWrites => {
+-                sql.starts_with("DELETE ") || sql.starts_with("UPDATE ") || upsert
+-            }
+-            GapStatements::UpdatesAndUpserts => sql.starts_with("UPDATE ") || upsert,
+             GapStatements::DropIndex => sql.starts_with("DROP INDEX "),
+         }
+     }
+ }
+ 
+ /// The SQLSTATE differences that the oracle can accept. Remove an entry when
+ /// its gap is closed.
+-pub const KNOWN_SQLSTATE_GAPS: &[SqlstateGap] = &[
+-    SqlstateGap {
+-        postgres: "23001",
+-        turso: "23503",
+-        statements: GapStatements::ParentKeyWrites,
+-        gap: KnownGap::TursopgReportsRestrictAsForeignKeyViolation,
+-    },
+-    SqlstateGap {
+-        postgres: "23505",
+-        turso: "23503",
+-        statements: GapStatements::UpdatesAndUpserts,
+-        gap: KnownGap::TursopgChecksForeignKeysBeforeUnique,
+-    },
+-    SqlstateGap {
+-        postgres: "42704",
+-        turso: "22000",
+-        statements: GapStatements::DropIndex,
+-        gap: KnownGap::TursopgReportsMissingIndexAs22000,
+-    },
+-];
++pub const KNOWN_SQLSTATE_GAPS: &[SqlstateGap] = &[SqlstateGap {
++    postgres: "42704",
++    turso: "22000",
++    statements: GapStatements::DropIndex,
++    gap: KnownGap::TursopgReportsMissingIndexAs22000,
++}];
+ 
+ /// The result of comparing one statement.
+ #[derive(Debug, PartialEq, Eq)]
+@@ -347,54 +322,67 @@ mod tests {
+         ));
+     }
+ 
++    /// Compare the errors of `sql`, with an aborted transaction on both
++    /// engines.
++    fn compare_errors(
++        sql: &str,
++        postgres_code: &str,
++        turso_code: &str,
++        avoided: &AvoidedGaps,
++    ) -> Verdict {
++        compare_steps(
++            sql,
++            &step(error(postgres_code), TxState::Aborted),
++            &step(error(turso_code), TxState::Aborted),
++            false,
++            avoided,
++        )
++    }
++
+     #[test]
+     fn allow_listed_sqlstates_are_known_gaps() {
+-        for (sql, postgres_code, turso_code) in [
+-            ("DELETE FROM p WHERE id = 1", "23001", "23503"),
+-            ("UPDATE c SET k = 2", "23505", "23503"),
+-            (
+-                "INSERT INTO c VALUES (1, 2) ON CONFLICT (id) DO UPDATE SET k = 2",
+-                "23505",
+-                "23503",
+-            ),
+-            ("DROP INDEX missing_index", "42704", "22000"),
++        let verdict = compare_errors(
++            "DROP INDEX missing_index",
++            "42704",
++            "22000",
++            &AvoidedGaps::all(),
++        );
++        let Verdict::KnownGap(gap) = verdict else {
++            panic!("42704 vs 22000 of DROP INDEX must be a known gap, got {verdict:?}");
++        };
++        assert_eq!(gap.gap, KnownGap::TursopgReportsMissingIndexAs22000);
++    }
++
++    #[test]
++    fn allow_listed_sqlstates_of_other_statements_mismatch() {
++        for sql in [
++            "CREATE TABLE t (a my_type)",
++            "DROP TABLE missing_table",
++            "SELECT 1 FROM t",
+         ] {
+-            let verdict = compare_steps(
+-                sql,
+-                &step(error(postgres_code), TxState::Aborted),
+-                &step(error(turso_code), TxState::Aborted),
+-                false,
+-                &AvoidedGaps::all(),
++            let verdict = compare_errors(sql, "42704", "22000", &AvoidedGaps::all());
++            assert!(
++                matches!(verdict, Verdict::Mismatch(_)),
++                "{sql}: {verdict:?}"
+             );
+-            let Verdict::KnownGap(gap) = verdict else {
+-                panic!(
+-                    "{sql}: {postgres_code} vs {turso_code} must be a known gap, got {verdict:?}"
+-                );
+-            };
+-            assert_eq!((gap.postgres, gap.turso), (postgres_code, turso_code));
+         }
+     }
+ 
+     #[test]
+-    fn allow_listed_sqlstates_of_other_statements_mismatch() {
+-        for (sql, postgres_code, turso_code) in [
+-            ("INSERT INTO c VALUES (1, 2)", "23505", "23503"),
++    fn sqlstate_pairs_of_closed_gaps_mismatch() {
++        // tursopg reporting 23503 (foreign_key_violation) where Post
+```
+
+**File**: `testing/differential-oracle/fuzzer/tests/cli.rs` (modified, +4/-1)
+```diff
+@@ -9,7 +9,10 @@ fn a_known_gap_that_cannot_show_in_the_run_is_refused() {
+     std::fs::create_dir_all(&dir).unwrap();
+     let runs: [&[&str]; 2] = [
+         // A gap of the PostgreSQL frontend, in a SQLite run.
+-        &["--no-avoid-known-gap", "TursopgDropsReferencedTable"],
++        &[
++            "--no-avoid-known-gap",
++            "TursopgConfusesSameNameTablesInJoin",
++        ],
+         // A gap that shows only in MVCC mode, without --mvcc.
+         &["--no-avoid-known-gap", "MvccAssignsOtherRowids"],
+     ];
+```
+
+**File**: `testing/differential-oracle/fuzzer/tests/pg_smoke.rs` (modified, +1/-1)
+```diff
+@@ -96,7 +96,7 @@ const SCRIPT: &[(&str, Kind, Expect)] = &[
+         Kind::Write,
+         Expect::Ok(TxState::Idle),
+     ),
+-    // RESTRICT: PostgreSQL reports 23001, tursopg may report 23503 (D-51).
++    // RESTRICT reports 23001 (restrict_violation).
+     (
+         "DELETE FROM auth.users WHERE id = 2",
+         Kind::Write,
+```
+
+**File**: `testing/differential-oracle/sql_gen/src/generate/foreign_key.rs` (modified, +10/-28)
+```diff
+@@ -363,16 +363,9 @@ pub(super) fn declare_foreign_key<C: Capabilities>(
+                 Dialect::Sqlite => None,
+                 Dialect::Postgres => {
+                     let drawn = choose_pg_type_name(ctx, data_type, policy);
+-                    let (parent_type_name, self_reference) =
++                    let parent_type_name =
+                         parent_type_name(ctx, policy, parent, parent_column, table);
+-                    foreign_key_child_type_name(
+-                        ctx,
+-                        policy,
+-                        data_type,
+-                        drawn,
+-                        parent_type_name,
+-                        self_reference,
+-                    )
++                    foreign_key_child_type_name(ctx, policy, data_type, drawn, parent_type_name)
+                 }
+             };
+             (data_type, type_name)
+@@ -538,28 +531,24 @@ fn choose_deferral(
+ }
+ 
+ /// The declared type name of `column` of the parent key `parent`, as one of
+-/// the names that the dialect writes, and whether the parent is the new
+-/// table `table` itself.
++/// the names that the dialect writes.
+ fn parent_type_name(
+     ctx: &Context,
+     policy: &Policy,
+     parent: &ParentKey,
+     column: &str,
+     table: &NewTable,
+-) -> (Option<&'static str>, bool) {
++) -> Option<&'static str> {
+     if table.owns(parent) {
+-        let type_name = table
++        return table
+             .columns
+             .iter()
+             .find(|c| c.name == column)
+             .and_then(|c| c.type_name);
+-        return (type_name, true);
+     }
+     let parent_table = table_literal_key(policy, parent.database.as_deref(), &parent.table);
+-    let type_name = ctx
+-        .column_type_name(&parent_table, column)
+-        .and_then(known_pg_type_name);
+-    (type_name, false)
++    ctx.column_type_name(&parent_table, column)
++        .and_then(known_pg_type_name)
+ }
+ 
+ /// Every key that a new foreign key of `table` can reference: the keys of
+@@ -848,8 +837,7 @@ fn cross_child_type<C: Capabilities>(
+         Dialect::Postgres => {
+             let parent_declared =
+                 parent_declared_type(generator.schema(), table, parent, parent_column);
+-            let (parent_name, self_reference) =
+-                parent_type_name(ctx, policy, parent, parent_column, table);
++            let parent_name = parent_type_name(ctx, policy, parent, parent_column, table);
+             let others: Vec<&'static str> = pg_type_names(parent_type)
+                 .filter(|name| Some(pg_format_type(name)) != parent_declared)
+                 .filter(|name| child_type_holds_parent(policy, Some(name), parent_name))
+@@ -858,14 +846,8 @@ fn cross_child_type<C: Capabilities>(
+                 Some(name) => Some(*name),
+                 None => choose_pg_type_name(ctx, parent_type, policy),
+             };
+-            let type_name = foreign_key_child_type_name(
+-                ctx,
+-                policy,
+-                parent_type,
+-                drawn,
+-                parent_name,
+-                self_reference,
+-            );
++            let type_name =
++                foreign_key_child_type_name(ctx, policy, parent_type, drawn, parent_name);
+             (parent_type, type_name)
+         }
+     }
+```
+
+**File**: `testing/differential-oracle/sql_gen/src/generate/stmt.rs` (modified, +68/-41)
+```diff
+@@ -1419,28 +1419,34 @@ pub(super) fn pg_format_type(type_name: &str) -> String {
+ }
+ 
+ /// Generate a DROP TABLE statement.
++///
++/// PostgreSQL refuses to drop a table that a foreign key of another table
++/// references, and the generator writes no CASCADE, so such a drop keeps
++/// the table. A PostgreSQL run that tried such drops kept a larger schema,
++/// and the checks after each statement, which read every table, made a
++/// seed take about twice as long. So a PostgreSQL drop picks a table that no
++/// other table references, unless every table is referenced (a cycle of
++/// foreign keys).
+ pub fn generate_drop_table<C: Capabilities>(
+     generator: &SqlGen<C>,
+     ctx: &mut Context,
+ ) -> Result<Stmt, GenError> {
+     let policy = generator.policy();
+     let schema = generator.schema();
+-    let all: Vec<&Table> = schema.tables.iter().collect();
+-    let mut candidates = all.clone();
+-    if policy.avoids(KnownGap::TursopgDropsReferencedTable) {
+-        candidates.retain(|table| !is_referenced_by_another_table(schema, table));
+-        // Only a cycle of foreign keys leaves no unreferenced table. Then any
+-        // table can be dropped, and the DROP can show the gap and stop the
+-        // run. Such a schema is rare, so the generator allows this.
+-        if candidates.is_empty() {
+-            candidates = all;
+-        } else if candidates.len() < all.len() {
+-            ctx.record_avoided_gap(KnownGap::TursopgDropsReferencedTable);
+-        }
++    let unreferenced: Vec<&Table> = match policy.dialect {
++        Dialect::Sqlite => Vec::new(),
++        Dialect::Postgres => schema
++            .tables
++            .iter()
++            .filter(|table| !is_referenced_by_another_table(schema, table))
++            .collect(),
++    };
++    let table = if unreferenced.is_empty() {
++        ctx.choose(&schema.tables)
++    } else {
++        ctx.choose(&unreferenced).copied()
+     }
+-    let table = ctx
+-        .choose(&candidates)
+-        .ok_or_else(|| GenError::schema_empty("tables"))?;
++    .ok_or_else(|| GenError::schema_empty("tables"))?;
+ 
+     Ok(Stmt::DropTable(DropTableStmt {
+         table: table.qualified_name(),
+@@ -1742,20 +1748,20 @@ pub fn generate_drop_index<C: Capabilities>(
+     let ident_config = &policy.identifier_config;
+ 
+     let mut indexes: Vec<&Index> = schema.indexes.iter().collect();
+-    let mut hold_back = |gap: KnownGap, shows_gap: fn(&Schema, &Index) -> bool| {
++    // A drop that leaves a foreign key only a key in another column order
++    // shows a different gap in each dialect.
++    for gap in [
++        KnownGap::PermutedParentKeyIsMismatch,
++        KnownGap::TursopgRefusesDropOfLastKeyOrderIndex,
++    ] {
+         if policy.avoids(gap) {
+             let count = indexes.len();
+-            indexes.retain(|index| !shows_gap(schema, index));
++            indexes.retain(|index| !leaves_permuted_parent_key(schema, index));
+             if indexes.len() < count {
+                 ctx.record_avoided_gap(gap);
+             }
+         }
+-    };
+-    hold_back(KnownGap::TursopgDropsIndexOfForeignKey, is_parent_key_index);
+-    hold_back(
+-        KnownGap::PermutedParentKeyIsMismatch,
+-        leaves_permuted_parent_key,
+-    );
++    }
+     // Try to use an existing index, or generate a plausible name
+     let index_name = if let Some(index) = ctx.choose(&indexes) {
+         index.qualified_name()
+@@ -1769,24 +1775,6 @@ pub fn generate_drop_index<C: Capabilities>(
+     }))
+ }
+ 
+-/// Whether `index` is a unique index on the parent key of a foreign key,
+-/// which the foreign key then depends on.
+-fn is_parent_key_index(schema: &Schema, index: &Index) -> bool {
+-    let same_columns = |columns: &[String]| {
+-        columns.len() == index.columns.len() && columns.iter().all(|c| index.columns.contains(c))
+-    };
+-    index.unique
+-        && schema
+-            .tables
+-            .iter()
+-            .flat_map(|table| &table.foreign_keys)
+-            .any(|fk| {
+-                fk.parent_table == index.table_name
+-                    && fk.parent_database == index.database
+-                    && same_columns(&fk.parent_columns)
+-            })
+-}
+-
+ /// Whether dropping `index` leaves a foreign key whose parent key only
+ /// matches a remaining key in another column order.
+ fn leaves_permuted_parent_key(schema: &Schema, index: &Index) -> bool {
+@@ -2614,6 +2602,45 @@ mod tests {
+         assert!(sql.starts_with("DROP TRIGGER"));
+     }
+ 
++    #[test]
++    fn postgres_drops_only_tables_that_no_other_table_references() {
++        let schema = SchemaBuilder::new()
++            .table(Table::new(
++                "parent",
++                vec![ColumnDef::new("id", DataType::Integer).primary_key()],
++            ))
++            .table(
++                Table::new(
++                    "child",
++                    vec![ColumnDef::new("parent_id", DataType::Integer)],
++                )
++                .with_foreign_key(ForeignKey {
++                    columns: vec!["p
+```
+
+**File**: `testing/differential-oracle/sql_gen/src/generate/typed.rs` (modified, +7/-22)
+```diff
+@@ -170,35 +170,20 @@ pub fn choose_stored_pg_literal(
+ }
+ 
+ /// The type name of a child column of a foreign key of type family
+-/// `data_type`: `drawn`, unless the policy avoids a gap that it would hit.
+-/// `parent` is the declared type of the parent column, `None` when it is
+-/// unknown, and `self_reference` tells that the parent is the child's own
+-/// table.
+-///
+-/// - [`KnownGap::TursopgSelfReferenceFailsAcrossNumericTypes`]: a numeric
+-///   child of its own table gets the parent's type.
+-/// - [`KnownGap::TursopgChecksValuesOnlyWhenWriting`]: a child whose type
+-///   does not hold every value of the parent's type gets the parent's
+-///   type, or the widest type of the family when the parent's is unknown.
+-///   A foreign key copies parent values into the child, and a wider child
+-///   keeps keys of different widths.
++/// `data_type`: `drawn`, unless the policy avoids
++/// [`KnownGap::TursopgChecksValuesOnlyWhenWriting`] and `drawn` does not
++/// hold every value of the parent's type `parent` (`None` when it is
++/// unknown). Then the child gets the parent's type, or the widest type of
++/// the family when the parent's is unknown. A foreign key copies parent
++/// values into the child, and a wider child keeps keys of different
++/// widths.
+ pub fn foreign_key_child_type_name(
+     ctx: &mut Context,
+     policy: &Policy,
+     data_type: DataType,
+     drawn: Option<&'static str>,
+     parent: Option<&'static str>,
+-    self_reference: bool,
+ ) -> Option<&'static str> {
+-    let numeric_gap = KnownGap::TursopgSelfReferenceFailsAcrossNumericTypes;
+-    if self_reference
+-        && data_type == DataType::Numeric
+-        && drawn != parent
+-        && policy.avoids(numeric_gap)
+-    {
+-        ctx.record_avoided_gap(numeric_gap);
+-        return parent.or_else(|| pg_type_name(data_type));
+-    }
+     let gap = KnownGap::TursopgChecksValuesOnlyWhenWriting;
+     if !policy.avoids(gap) || holds_every_value(PgValueLimit::of(drawn), PgValueLimit::of(parent)) {
+         return drawn;
+```
+
+**File**: `testing/differential-oracle/sql_gen/src/known_gap.rs` (modified, +17/-45)
+```diff
+@@ -28,11 +28,6 @@ pub enum KnownGap {
+     /// and an immediate foreign key, so the generator gives all foreign keys
+     /// of one table the same deferral mode.
+     FailedStatementKeepsDeferredViolations,
+-    /// PR #13473: tursopg drops a table that a foreign key of another table
+-    /// references, where PostgreSQL refuses with 2BP01
+-    /// (dependent_objects_still_exist). Avoided by not dropping such
+-    /// tables.
+-    TursopgDropsReferencedTable,
+     /// No issue yet: tursopg refuses `ALTER TABLE ... ADD COLUMN ... NOT
+     /// NULL` without a default even on an empty table, where PostgreSQL
+     /// fails only when the table has rows. Avoided by adding nullable
+@@ -58,21 +53,14 @@ pub enum KnownGap {
+     /// parent's primary key columns. Avoided by reading the parent's
+     /// primary key when `confkey` is empty.
+     TursopgLeavesConfkeyEmpty,
+-    /// Gap D-51 of the PostgreSQL frontend (see
+-    /// `postgres/tests/integration/postgres/cross_schema_foreign_keys/`), no
+-    /// issue yet: tursopg reports a RESTRICT violation as an ordinary
+-    /// foreign key violation, 23503 (foreign_key_violation) where PostgreSQL
+-    /// reports 23001 (restrict_violation). Avoided by accepting that
+-    /// SQLSTATE pair.
+-    TursopgReportsRestrictAsForeignKeyViolation,
+     /// Gaps D-53 and D-54 of the PostgreSQL frontend (see
+     /// `postgres/tests/integration/postgres/cross_schema_foreign_keys/`),
+     /// documented in PR #13021 and not fixed by it: tursopg checks an ON
+     /// DELETE or ON UPDATE RESTRICT key before it deletes or updates the
+     /// parent row. PostgreSQL checks it after the statement's own changes to
+     /// the parent table and after the actions of the keys created before it,
+     /// in the order of the CREATE TABLE text. So PostgreSQL passes and
+-    /// tursopg fails with 23503 when an earlier CASCADE, SET NULL or SET
++    /// tursopg fails with 23001 when an earlier CASCADE, SET NULL or SET
+     /// DEFAULT key of the same child and parent tables removes the child row
+     /// from the key. This also happens with a separate parent table, and for
+     /// ON UPDATE. Example: `CREATE TABLE t (id bigint PRIMARY KEY, a bigint
+@@ -88,12 +76,6 @@ pub enum KnownGap {
+     /// action for the same event (DELETE or UPDATE), and no RESTRICT key
+     /// that references its own table.
+     TursopgChecksRestrictFirst,
+-    /// No issue yet: when one UPDATE or upsert violates both a unique
+-    /// constraint and a foreign key, tursopg checks the foreign key first
+-    /// and PostgreSQL the unique constraint, so tursopg reports 23503 where
+-    /// PostgreSQL reports 23505 (unique_violation). Avoided by accepting
+-    /// that SQLSTATE pair for UPDATE and INSERT ... ON CONFLICT DO UPDATE.
+-    TursopgChecksForeignKeysBeforeUnique,
+     /// No issue yet: tursopg does not have the functions `initcap`, `md5`,
+     /// `left` and `right`, nor the aggregates `bool_and` and `bool_or`, so a
+     /// call fails with 42883 (undefined_function) on tursopg only. Avoided
+@@ -110,31 +92,29 @@ pub enum KnownGap {
+     /// child column narrower than its parent gets parent values. Avoided by
+     /// declaring every child column at least as wide as its parent column.
+     TursopgChecksValuesOnlyWhenWriting,
+-    /// No issue yet, found by this fuzzer: a row that references itself
+-    /// fails the foreign key check when the child and parent columns are
+-    /// numerics of different types, such as numeric(18,4) and numeric:
+-    /// `CREATE TABLE s (id numeric PRIMARY KEY, x numeric(18,4) REFERENCES
+-    /// s(id)); INSERT INTO s VALUES (10, 10);` fails with 23503. Avoided by
+-    /// giving a numeric child of its own table the parent's type.
+-    TursopgSelfReferenceFailsAcrossNumericTypes,
+     /// No issue yet (see `FIXME(pg-collation)` in
+     /// `postgres/parser/translator.rs`): tursopg reports the collation
+     /// en_US.UTF-8 but compares text byte by byte, so `'SEhsj' >= 'ow18'` is
+     /// false on tursopg and true on PostgreSQL. Avoided by creating the
+     /// PostgreSQL database with the C collation.
+     TursopgComparesTextAsBytes,
+-    /// No issue yet, found by this fuzzer: tursopg drops a unique index that
+-    /// the parent key of a foreign key uses, where PostgreSQL refuses with
+-    /// 2BP01 (dependent_objects_still_exist). Avoided by not dropping such
+-    /// indexes.
+-    TursopgDropsIndexOfForeignKey,
+     /// No issue yet, found by this fuzzer: DROP INDEX of an index that does
+     /// not exist fails with 22000 (data_exception) on tursopg, where
+     /// PostgreSQL reports 42704 (undefined_object). The generator names a
+-    /// made-up index when the avoidance of
+-    /// [`KnownGap::TursopgDropsIndexOfForeignKey`] leaves no index to drop.
+-    /// Accepted as a SQLSTATE pair.
++    /// made-up index when the schema has no index, or when the avoidance of
++    /// [`KnownGap::TursopgRefusesDropOfLastKeyOrderIndex`] leaves no index
++    /// to drop. Accepted as a S
+```
+
+---
+
+### Incident Patch 3: `9a208660` (2026-12-15)
+**Commit Message**: core/vector: build f8 test vector with alloc vec!
+
+The regression test built its quantized bytes with crate::alloc::Vec::new().
+With --cfg nightly, ValueBlob uses TursoAllocator, but that call gives a
+Vec in the global allocator, so the nightly-cfg-check job failed to
+compile the test. Use crate::alloc::vec![], which picks the allocator
+that matches the cfg.
+
+**File**: `core/vector/operations/distance_cos.rs` (modified, +1/-1)
+```diff
+@@ -229,7 +229,7 @@ mod tests {
+     /// Builds a Float8 vector from the 100 quantized bytes, alpha and shift
+     /// that `ArbitraryVector<100>` prints.
+     fn f8_vector(data: &[u8; 108]) -> Vector<'static> {
+-        let mut quantized = crate::alloc::Vec::new();
++        let mut quantized = crate::alloc::vec![];
+         quantized.extend_from_slice(&data[..100]);
+         let alpha = f32::from_le_bytes(data[100..104].try_into().unwrap());
+         let shift = f32::from_le_bytes(data[104..108].try_into().unwrap());
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13710** (closed): postgres/frontend: run position as the function of pg_proc (@glommer)
-- **PR #13707** (closed): core/fkeys: resolve key columns once and type action parameters (@jmqd)
-- **PR #13701** (2026-12-14): benches: add WAL spill benchmarks (@jmqd)
-- **PR #13700** (2026-12-13): postgres: choose a function of a user by the types of the arguments (@glommer)
-- **PR #13699** (2026-12-13): postgres/typing: refuse a call of a function that no pg_proc row takes (@glommer)
-- **PR #13698** (2026-12-13): postgres/typing: move the function resolver into the typing crate (@glommer)
+- **PR #13791** (closed): core/vector: sum sparse L2 distance in f64 (@jmqd)
+- **PR #13787** (2026-12-15): core/vector: sum f32 distances in f64 (@jmqd)
+- **PR #13776** (2026-12-15): core/vdbe: stop two-argument unhex at the first NUL (@Sheape)
+- **PR #13771** (2026-12-15): Automated CPU Optimization: less memory for FTS queries, sorts, hash joins and MVCC checkpoints (@LeMikaelF)
+- **PR #13768** (closed): scripts: stop publish-crates.sh at the first error (@LeMikaelF)
+- **PR #13762** (2026-12-15): core/vdbe: find the first NUL with memchr on long values (@lilienblum)
 
 ---
 
@@ -2067,35 +2570,31 @@ runs a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'benches: add WAL spill benchmarks' from Jordan McQueen
+## X. Merge 'Automated CPU Optimization: less memory for FTS queries, sorts, hash join
 
 **RULE**:
-When implementing operations in `benches/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/memory-benchmark/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9b33dd79`: Merge 'benches: add WAL spill benchmarks' from Jordan McQueen. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `870f9193`: Merge 'Automated CPU Optimization: less memory for FTS queries, sorts, hash joins and MVCC checkpoints' from Mikaël Francoeur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `benches/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/memory-benchmark/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[[bench]]
-name = "wal_spill_benchmark"
-path = "wal_spill_benchmark.rs"
-harness = false
-
+The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened with one connection that reads its table), connections (`connections[N]`) or prepared statements (`statements[N]`) open at the same time. The WAL database files are made before the measurement. Its peak grows with the memory that one database, connection or statement keeps. `sorted_rows[N]` sorts a table of 1,000 or 10,000 rows by a column that has no index, so its peak grows with the memory of one sorted row. `spilled_sorted_rows[100000]` does the same sort with the smallest page cache, so the sorter writes three sorted runs to a file. `joined_rows[10000]` joins two tables of 10,000 rows on a column that has no index, so the join keeps the rows of one table in a hash table and probes it for each row of the other table. The workloads are in `perf/memory/src/footprint.rs`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened with one connection that reads its table), connections (`connections[N]`) or prepared statements (`statements[N]`) open at the same time. The WAL database files are made before the measurement. Its peak grows with the memory that one database, connection or statement keeps. The workloads are in `perf/memory/src/footprint.rs`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9b33dd79` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `870f9193` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

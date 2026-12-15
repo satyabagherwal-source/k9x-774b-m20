@@ -19181,3 +19181,6 @@
 | `CYCLE-20261215-DL7W` | `2026-12-15T18:57:54.860Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14211` | Yes (`362c9de5...`) |
 | `CYCLE-20261215-DN6K` | `2026-12-15T18:57:57.404Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14212` | Yes (`05965ddf...`) |
 | `CYCLE-20261215-WQ4P` | `2026-12-15T19:12:47.689Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14213` | Yes (`ef7692be...`) |
+| `CYCLE-20261215-GKK4` | `2026-12-15T19:28:13.588Z` | `iziz/libPhoneNumber-iOS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/iziz-libphonenumber-ios-learnings.md` | Yes (`2a88be10...`) |
+| `CYCLE-20261215-GRQS` | `2026-12-15T19:28:22.900Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14214` | Yes (`ceabbaef...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T19:29:08.747Z` | `tursodatabase-turso` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7CAF8D6E` [Domain H] | Yes (`e5985571...`) |

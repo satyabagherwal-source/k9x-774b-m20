@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T19:12:51.487Z",
-    "lastVerified": "2026-12-15T19:12:51.487Z",
+    "lastChecked": "2026-12-15T19:28:27.107Z",
+    "lastVerified": "2026-12-15T19:28:27.107Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -323,8 +323,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T18:29:18.670Z",
-    "lastVerified": "2026-12-15T18:29:18.670Z",
+    "lastChecked": "2026-12-15T19:28:18.917Z",
+    "lastVerified": "2026-12-15T19:28:18.917Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1219,14 +1219,14 @@
     "officialUrl": "https://github.com/tursodatabase/turso",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T12:59:18.585Z",
-    "lastVerified": "2026-12-14T12:59:18.585Z",
+    "lastChecked": "2026-12-15T19:28:20.874Z",
+    "lastVerified": "2026-12-15T19:28:20.874Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "fd7e97d422479feb1258da92621e7b746f02bef76d4b79650834937822a78f16",
+    "contentHash": "ceabbaef09ec9c7b3c4aed572f9c64cbc55290151ba51b9b224f4ce6bf9bbb2b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1912,8 +1912,8 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T10:59:18.275Z",
-    "lastVerified": "2026-12-15T10:59:18.275Z",
+    "lastChecked": "2026-12-15T19:28:14.137Z",
+    "lastVerified": "2026-12-15T19:28:14.137Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -2797,9 +2797,9 @@
   "openkruise-kruise": {
     "name": "kruise",
     "officialUrl": "https://github.com/openkruise/kruise",
-    "lastChecked": "2026-12-14T16:20:02.570Z",
+    "lastChecked": "2026-12-15T19:28:11.459Z",
     "revisionIdentifier": "4a40f56a",
-    "lastVerified": "2026-12-14T16:20:02.570Z"
+    "lastVerified": "2026-12-15T19:28:11.459Z"
   },
   "pingcap-autoflow": {
     "name": "autoflow",
@@ -6309,9 +6309,9 @@
   "topgrade-rs-topgrade": {
     "name": "topgrade",
     "officialUrl": "https://github.com/topgrade-rs/topgrade",
-    "lastChecked": "2026-12-14T04:12:19.611Z",
+    "lastChecked": "2026-12-15T19:28:03.965Z",
     "revisionIdentifier": "2ef9e08d",
-    "lastVerified": "2026-12-14T04:12:19.611Z"
+    "lastVerified": "2026-12-15T19:28:03.965Z"
   },
   "hf-bingsu-adetailer": {
     "name": "Bingsu/adetailer",
@@ -10512,5 +10512,29 @@
     "lastChecked": "2026-12-15T19:12:33.285Z",
     "revisionIdentifier": "27b7e1d2",
     "lastVerified": "2026-12-15T19:12:33.286Z"
+  },
+  "andythefactory-newspaper4k": {
+    "name": "newspaper4k",
+    "officialUrl": "https://github.com/AndyTheFactory/newspaper4k",
+    "lastChecked": "2026-12-15T19:28:06.447Z",
+    "revisionIdentifier": "22a4be5c",
+    "lastVerified": "2026-12-15T19:28:06.447Z"
+  },
+  "iziz-libphonenumber-ios": {
+    "name": "iziz/libPhoneNumber-iOS",
+    "officialUrl": "https://github.com/iziz/libPhoneNumber-iOS",
+    "sourceType": "github",
+    "technology": "Objective-C",
+    "lastChecked": "2026-12-15T19:28:12.444Z",
+    "lastVerified": "2026-12-15T19:28:12.444Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-iziz-libphonenumber-ios",
+    "contentHash": "2a88be10704097fee59f6a445afa545cfe84fe3c71af0e9cfb8ea5823b67bcf5",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

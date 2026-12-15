@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T19:12:51.905Z",
+  "updated_at": "2026-12-15T19:29:09.042Z",
   "stats": {
-    "total_discovered": 18851,
-    "approved_pending_harvest": 17939,
+    "total_discovered": 18853,
+    "approved_pending_harvest": 17941,
     "harvested_count": 0,
     "rejected_count": 912,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17876,
+      "COMMUNITY_AND_EXPERT": 17878,
       "OFFICIAL_DOCUMENTATION": 555,
       "STANDARDS_AND_SPECIFICATIONS": 236,
       "ENGINEERING_BLOGS": 11,
@@ -408368,6 +408368,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
         "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-58F2D1511659": {
+      "id": "SRC-58F2D1511659",
+      "url": "https://github.com/google/libphonenumber/pull/4119",
+      "title": "https://github.com/google/libphonenumber/pull/4119",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T19:28:27.788Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iziz-libphonenumber-ios-learnings.md",
+        "fileName": "iziz-libphonenumber-ios-learnings.md"
+      }
+    },
+    "SRC-8B9CAC100E82": {
+      "id": "SRC-8B9CAC100E82",
+      "url": "https://github.com/tursodatabase/turso/actions/runs/49541922564/job/152533104525",
+      "title": "https://github.com/tursodatabase/turso/actions/runs/49541922564/job/152533104525",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T19:29:09.042Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+        "fileName": "tursodatabase-turso-learnings.md"
       }
     }
   }

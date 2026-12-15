@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T19:12:56.109Z",
-  "total_records": 4140,
+  "last_updated": "2026-12-15T19:29:14.012Z",
+  "total_records": 4141,
   "domains": {
     "A": {
       "total": 44,
@@ -2360,7 +2360,7 @@
       ]
     },
     "H": {
-      "total": 1090,
+      "total": 1091,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3451,7 +3451,8 @@
         "DOM-H-C9913E5E",
         "domain_intelligence-technical-construction-intelligence-louis-cfm-coucou-learnings-core-invariants",
         "DOM-H-675F9622",
-        "DOM-H-5AEC24F8"
+        "DOM-H-5AEC24F8",
+        "DOM-H-7CAF8D6E"
       ]
     },
     "I": {
@@ -10349,10 +10350,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "8f0f549520fca502dcdf7d563d1d6495d584c8b15620113c73b1ce2668162663",
-      "created_at": "2026-12-15T11:23:03.348Z"
+      "content_hash": "ab1bae5cdcc483b8f0ebe53a509251e169b748be447762db036f874a1a36fc87",
+      "created_at": "2026-12-15T19:28:23.788Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -10873,8 +10874,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "dab8d912c1c2ee1adbd81b6935461c8f8b73c84c67894b22517ae1f51f91ee2a",
-      "created_at": "2026-12-15T19:12:54.476Z"
+      "content_hash": "317402be603b2692baef14ba6ef3d6c65c22d42df2206fd1e89e5a35cb276aa2",
+      "created_at": "2026-12-15T19:29:14.012Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -26302,8 +26303,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-turso-learnings",
-      "content_hash": "a481e8b8290d4a4b52a99895ce2359a7a42f81921a69d383310169f156686965",
-      "created_at": "2026-12-13T09:49:27.868Z"
+      "content_hash": "086e90d5c25d0d56ebf70268d2cb0e7b43f199a41f30d6f3f3bc956a16d1670e",
+      "created_at": "2026-12-15T19:29:11.581Z"
     },
     "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants",
@@ -42719,8 +42720,8 @@
       "title": "Architecture Intelligence: iziz/libPhoneNumber-iOS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iziz-libphonenumber-ios-architecture-intelligence-iziz-libphonenumber-ios-core-i.md",
       "repository": "iziz/libPhoneNumber-iOS",
-      "content_hash": "40f35d8dab7651fb3ae4cb5b6090fd857a80fd6753883d3abca3060fcbf9e27d",
-      "created_at": "2026-11-23T20:38:52.823Z"
+      "content_hash": "9c067cdaa0178bf9c1a34214cc91cddca8a7bc60b18cea51e97a625ff4c1347f",
+      "created_at": "2026-12-15T19:28:14.635Z"
     },
     "domain_intelligence-architecture-intelligence-go-kratos-kratos-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-go-kratos-kratos-core-invariants",
@@ -42737,8 +42738,8 @@
       "title": "Architecture Intelligence: iziz-libphonenumber-ios-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iziz-libphonenumber-ios-learnings-architecture-intelligence-iziz-libphonenumber-.md",
       "repository": "iziz-libphonenumber-ios-learnings",
-      "content_hash": "2050e70ecda343ef040a21d84505a687febe45f875dc3ca98fb0859863b8778f",
-      "created_at": "2026-11-23T20:39:05.043Z"
+      "content_hash": "45b864c68d63dea6cedfb073f102c2cf9aad7454b3f0ec90d50cd4f0f5571e70",
+      "created_at": "2026-12-15T19:28:28.869Z"
     },
     "domain_intelligence-architecture-intelligence-go-kratos-kratos-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-go-kratos-kratos-learnings-core-invariants",
@@ -73621,6 +73622,48 @@
       "repository": "hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings",
       "content_hash": "ba28260ca51d613d63ef3aafbc7ca0b4ca79b11ca4aa906e8cf39eec87b69ad9",
       "created_at": "2026-12-15T18:42:01.234Z"
+    },
+    "DOM-H-7CAF8D6E": {
+      "record_id": "DOM-H-7CAF8D6E",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "Merge 'Automated CPU Optimization: less memory for FTS queries, sorts, hash join",
+      "content": "When implementing operations in `.claude/skills/memory-benchmark/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "e598557146504f7a6892af5ca7a39b8760ef282aeaf2c76956f30f5df3f17376",
+      "summary": "Prevents defects observed in production commit `870f9193`: Merge 'Automated CPU Optimization: less memory for FTS queries, sorts, hash joins -> When implementing operations in `.claude/skills/memory-benchmark/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state ",
+      "provenance": {
+        "source_uri": "project://tursodatabase-turso/tursodatabase-turso-learnings.md",
+        "source_version": "f0e637e8",
+        "observed_at": "2026-12-15T19:28:20.881Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tursodatabase-turso)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tursodatabase-turso"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.69,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T19:29:08.658Z"
     }
   }
 }
