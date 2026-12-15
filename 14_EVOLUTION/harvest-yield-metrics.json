@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T10:59:21.117Z",
-  "total_cycles_completed": 17993,
-  "total_learnings_persisted": 17993,
-  "total_rules_promoted": 15325,
+  "last_updated": "2026-12-15T11:23:02.773Z",
+  "total_cycles_completed": 17995,
+  "total_learnings_persisted": 17995,
+  "total_rules_promoted": 15327,
   "history": [
-    {
-      "timestamp": "2026-12-14T12:06:44.181Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T12:21:02.351Z",
-      "repository": "google/tcmalloc",
-      "learningId": "learn-github-google-tcmalloc",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T12:21:08.314Z",
       "repository": "meshtastic/Meshtastic-Android",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T10:59:21.117Z",
       "repository": "duongductrong/Snapzy",
       "learningId": "learn-github-duongductrong-snapzy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T11:22:57.219Z",
+      "repository": "gardener/gardener",
+      "learningId": "learn-github-gardener-gardener",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T11:23:02.773Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T10:59:21.121Z",
+  "last_updated": "2026-12-15T11:23:02.777Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "fd7e97d422479feb1258da92621e7b746f02bef76d4b79650834937822a78f16",
-      "verified_at": "2026-12-14T12:59:20.562Z",
+      "content_hash": "6dc78cb854357db15b83e66e2dd2d9167667689db2698d225a02d62c233f0ca7",
+      "verified_at": "2026-12-15T11:23:02.776Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T12:59:20.562Z"
+      "last_updated": "2026-12-15T11:23:02.776Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -10401,14 +10401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gardener-gardener",
-      "content_hash": "d976fc342b68cddcafa2d4347dbbf499bdf230c12939420ca730a995beef7437",
-      "verified_at": "2026-12-14T07:57:35.439Z",
+      "content_hash": "0b7fc4791a5d44f5558dbdec3446d1f44a9208afe2eb144edad400827c2b2fff",
+      "verified_at": "2026-12-15T11:22:57.221Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T07:57:35.439Z"
+      "last_updated": "2026-12-15T11:22:57.221Z"
     },
     "NirDiamant/RAG_Techniques": {
       "repository": "NirDiamant/RAG_Techniques",

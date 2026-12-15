@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "9b33dd79",
+    "sourceVersion": "da660f9f",
     "license": "MIT",
-    "contentHash": "c311e0ccb367708238b152dab1727202896e72ea7b4caa425356d691461b92c7",
-    "lastHarvestedAt": "2026-12-14T05:40:44.519Z",
+    "contentHash": "6dc78cb854357db15b83e66e2dd2d9167667689db2698d225a02d62c233f0ca7",
+    "lastHarvestedAt": "2026-12-15T11:23:02.768Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "3021c418",
+    "sourceVersion": "c089d101",
     "license": "Apache-2.0",
-    "contentHash": "d976fc342b68cddcafa2d4347dbbf499bdf230c12939420ca730a995beef7437",
-    "lastHarvestedAt": "2026-12-14T07:57:35.426Z",
+    "contentHash": "0b7fc4791a5d44f5558dbdec3446d1f44a9208afe2eb144edad400827c2b2fff",
+    "lastHarvestedAt": "2026-12-15T11:22:57.213Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {

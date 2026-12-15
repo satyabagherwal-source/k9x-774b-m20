@@ -19104,3 +19104,5 @@
 | `CYCLE-20261215-G7T6` | `2026-12-15T10:36:04.362Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14156` | Yes (`5b4c2510...`) |
 | `CYCLE-20261215-A3YS` | `2026-12-15T10:59:19.060Z` | `ArchiveBox/ArchiveBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14157` | Yes (`4542b699...`) |
 | `CYCLE-20261215-A5JM` | `2026-12-15T10:59:21.106Z` | `duongductrong/Snapzy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14158` | Yes (`bc15dfc1...`) |
+| `CYCLE-20261215-4I7U` | `2026-12-15T11:22:57.210Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14159` | Yes (`0b7fc479...`) |
+| `CYCLE-20261215-4MI4` | `2026-12-15T11:23:02.764Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14160` | Yes (`6dc78cb8...`) |

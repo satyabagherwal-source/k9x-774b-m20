@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T10:59:30.189Z",
+  "last_updated": "2026-12-15T11:23:10.539Z",
   "directives": [
     {
       "id": "CD-001",
@@ -138632,11 +138632,11 @@
       "staged_date": "2026-12-12"
     },
     {
-      "id": "CD-ACJW",
+      "id": "CD-4SI3",
       "directive_title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ACJW-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-4SI3-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "status": "STAGED_FOR_HUMAN_REVIEW",
       "reason": "Human approval authorization required before canonical promotion",
       "date_staged": "2026-12-15",
@@ -151042,6 +151042,55 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-123848-project-learning-record-full-spectrum-fo.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-4QMF",
+      "directive_title": "Use `uuid` function from stdlib and some modernize enhancements",
+      "source_repo": "gardener-gardener-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4QMF-use-uuid-function-from-stdlib-and-some-modernize-enhancements.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-4RL2",
+      "directive_title": "Merge 'Automated CPU Optimization: less memory for prepared statements' from Mik",
+      "source_repo": "tursodatabase-limbo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4RL2-merge-automated-cpu-optimization-less-memory-for-prepared-statements-from-mik.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-A2D755",
+      "directive_title": "Use `uuid` function from stdlib and some modernize enhancements",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gardener-gardener",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A2D755-use-uuid-function-from-stdlib-and-some-m.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-763413",
+      "directive_title": "Merge 'Automated CPU Optimization: less memory for prepared statements' from Mik",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tursodatabase-limbo",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-763413-merge-automated-cpu-optimization-less-me.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-713011",
+      "directive_title": "Project Learning Record (Full-Spectrum Forensic Harvest): zvec-ai/zvec-grep",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-713011-project-learning-record-full-spectrum-fo.md",
       "staged_date": "2026-12-15"
     }
   ]

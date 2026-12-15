@@ -19137,3 +19137,5 @@ Every entry in this ledger must capture:
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `88ac4462` | Multi-dimensional audit evidence | 2026-12-15T10:36:04.368Z |
 | `learn-github-archivebox-archivebox` | `https://github.com/ArchiveBox/ArchiveBox` | `8ca05db7` | Multi-dimensional audit evidence | 2026-12-15T10:59:19.066Z |
 | `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `d7d196aa` | Multi-dimensional audit evidence | 2026-12-15T10:59:21.111Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `c089d101` | Multi-dimensional audit evidence | 2026-12-15T11:22:57.213Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `da660f9f` | Multi-dimensional audit evidence | 2026-12-15T11:23:02.768Z |

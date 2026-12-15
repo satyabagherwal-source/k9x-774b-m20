@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T10:59:26.847Z",
+  "updated_at": "2026-12-15T11:23:08.991Z",
   "stats": {
-    "total_discovered": 18591,
-    "approved_pending_harvest": 17685,
+    "total_discovered": 18597,
+    "approved_pending_harvest": 17691,
     "harvested_count": 0,
     "rejected_count": 906,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17623,
+      "COMMUNITY_AND_EXPERT": 17629,
       "OFFICIAL_DOCUMENTATION": 551,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
@@ -402690,6 +402690,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/archivebox-archivebox-learnings.md",
         "fileName": "archivebox-archivebox-learnings.md"
+      }
+    },
+    "SRC-92852705D06A": {
+      "id": "SRC-92852705D06A",
+      "url": "https://redirect.github.com/nginx/docker-nginx/compare/1.31.10...1.31.11",
+      "title": "https://redirect.github.com/nginx/docker-nginx/compare/1.31.10...1.31.11",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T11:23:06.883Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
+        "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-C9D234AF092D": {
+      "id": "SRC-C9D234AF092D",
+      "url": "https://redirect.github.com/docker/cli",
+      "title": "https://redirect.github.com/docker/cli",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T11:23:07.256Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
+        "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-08E44D836CE3": {
+      "id": "SRC-08E44D836CE3",
+      "url": "https://developer.mend.io/api/mc/badges/age/go/github.com%2fdocker%2fcli/v29.10.2+incompatible?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/go/github.com%2fdocker%2fcli/v29.10.2+incompatible?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T11:23:07.402Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
+        "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-1C53496A871C": {
+      "id": "SRC-1C53496A871C",
+      "url": "https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fdocker%2fcli/v29.10.1+incompatible/v29.10.2+incompatible?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fdocker%2fcli/v29.10.1+incompatible/v29.10.2+incompatible?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T11:23:07.528Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
+        "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-9618CB0049A3": {
+      "id": "SRC-9618CB0049A3",
+      "url": "https://redirect.github.com/docker/cli/compare/v29.10.1...v29.10.2",
+      "title": "https://redirect.github.com/docker/cli/compare/v29.10.1...v29.10.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T11:23:07.660Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gardener-gardener-learnings.md",
+        "fileName": "gardener-gardener-learnings.md"
+      }
+    },
+    "SRC-631CED74C7DD": {
+      "id": "SRC-631CED74C7DD",
+      "url": "https://github.com/tursodatabase/turso/actions/runs/49366197805/job/151926402811",
+      "title": "https://github.com/tursodatabase/turso/actions/runs/49366197805/job/151926402811",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T11:23:08.991Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+        "fileName": "tursodatabase-limbo-learnings.md"
       }
     }
   }

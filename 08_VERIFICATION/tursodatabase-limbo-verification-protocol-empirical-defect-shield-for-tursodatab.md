@@ -4,22 +4,22 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/limbo",
-  "source_version": "9b33dd79",
+  "source_version": "da660f9f",
   "license": "MIT",
-  "timestamp": "2026-12-14T05:40:44.963Z",
+  "timestamp": "2026-12-15T11:23:03.095Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `9b33dd79`).  
-> **License**: MIT | **Timestamp**: `2026-12-14T05:40:44.963Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `da660f9f`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T11:23:03.095Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tursodatabase/turso` (Commit: `9b33dd79`)
+- **Target Repository**: `tursodatabase/turso` (Commit: `da660f9f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T05:40:43.035Z  
+> **Harvest Timestamp**: 2026-12-15T11:23:01.330Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25554 stars
+- **Stars / Engagement**: 25566 stars
 
 ---
 
@@ -1443,11 +1443,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13710** (2026-12-13): **postgres/frontend: run position as the function of pg_proc**
-  *Symptoms*: ## What was wrong  The translator wrote `POSITION(a IN b)` as a call of `strpos`, which the engine runs. PostgreSQL has no `strpos` of bytea: `position(bytea, bytea)` is its own row of pg_proc, with the function `byteapos`. A call of `strpos` on a bytea fails with 42883 once the check of the arguments reads pg_proc. The engine's `strpos` never read a bytea as PostgreSQL does.  Core asks the dialect about a function name that the engine does not have only when `chooses_function_named` says so, and it knew only the functions of the network types. So a call of `pg_get_indexdef` with arguments that no row takes failed with the engine's message, not PostgreSQL's.  ## The fix  The translator keeps the name `position`, and the call resolves through the rows of pg_proc:  - `position(text, text)` runs `textpos`. It counts characters, gives 1 for an empty string, and 0 when the string is shorter than the one it searches. - `position(bytea, bytea)` runs `byteapos`. It counts bytes.  Both are translated from varlena.c. `chooses_function_named` now says yes for every name that pg_proc resolves, so `pg_get_indexdef(regclass, boolean)` fails with `function pg_get_indexdef(regclass, boolean) does not exist`. The test no longer expects the engine's message.  ## What changes for users  A resolved function gets its argument types from the typer, which has none for the value of a function of the catalog. `position('x' IN pg_get_expr(...))` needs a cast to text now, as `length(pg_get_expr(...))` 
+- **Issue #13768** (2026-12-15): **scripts: stop publish-crates.sh at the first error**
+  *Symptoms*: ## Background  When a version tag is pushed, the Publish Crates workflow runs `scripts/publish-crates.sh`. The script runs `cargo publish` once for each crate, in dependency order. It does not use `set -e`.  ## Problem  When a publish failed, the script continued with the next crate. The job took the exit status of the last command only, the publish of `turso`. As a result, the job showed success when a crate was not published.  This occurred in the `v0.9.0-pre.10` release ([run](https://github.com/tursodatabase/turso/actions/runs/49366197805/job/151926402811#step:4:146)). `turso_pg_parser` failed to publish because it depends on `turso_pg_catalog`, which is not on crates.io. The job showed success. On crates.io, `turso_pg_parser` stays at `0.9.0-pre.9`.  ## Solution  Add `set -e` to the script. The script stops at the first crate that fails, and the job fails.  **Before you merge:** with `main` as it is, the next release stops at `turso_pg_parser`. The crates after it in the script are not published: `turso_core`, `turso_sqlite`, `turso_sdk_kit_macros`, `turso_sdk_kit`, `turso_sync_engine`, `turso_sync_sdk_kit` and `turso`. Fix the `turso_pg_parser` publish first. One fix is to stop publishing it (`publish = false`), because no crate on crates.io depends on it. Another fix is to also publish `turso_pg_catalog`.  Also, if a release fails after some crates were published, a re-run of the job stops at the first crate, because that version already exists on crates.io.  ## Result
 
-- **Issue #13707** (2026-12-14): **core/fkeys: resolve key columns once and type action parameters**
-  *Symptoms*: Stacked on #13369, which makes tursopg check foreign keys by default.  ## Background  A foreign key compares each child key value with a parent key value. The checks of child rows and parent rows compare in bytecode. An ON DELETE or ON UPDATE action (CASCADE, SET NULL or SET DEFAULT) works differently: the engine writes it as an UPDATE or DELETE statement on the child table, gives it the parent key as parameters, and compiles that statement like other SQL.  Several places decided how the key values compare:  - `ResolvedFkRef` had parallel arrays of positions, parent collations, comparison affinities and rowid flags. - Each check and each action resolved a `KeyConversions` value again. It held the conversions of keys whose two types store equal values differently (a date that references a timestamp), and the key columns that compare as the parent type (a text that references a char(n)). - The action SQL took its parameter types from `KeyConversions` and its collation names from the parent collations.  ## Problem  When #13369 turned the checks on, Autofixer found actions that failed in tursopg. #13369 fixed the actions of keys whose child key compares as the parent type, such as a numeric parent key with an int child key. These actions still failed:  - With `p(k date PRIMARY KEY)`, `c(k date REFERENCES p ON DELETE CASCADE)` and the key 2024-01-01, `DELETE FROM p` failed with `invalid input syntax for type date: "8766"`. Keys of type time, timestamp and timestamptz failed for th
+- **Issue #13756** (2026-12-14): **postgres: store the owner of a sequence in pg_depend**
+  *Symptoms*: ## Background  The PostgreSQL frontend keeps the relations of a database in its own table, `__turso_internal_classes`. Two of its columns have no column in `pg_class`: `relownedby` (the table whose serial or identity column owns a sequence) and `relownedbycolumn` (the name of that column). PostgreSQL keeps this fact in `pg_depend`: a row from the sequence to the column, with `deptype` `a` for a serial column and `i` for an identity column.  `pg_depend` was a virtual table. It computed all its rows from the schema for each query. The stored catalogs (`pg_index`, `pg_policy` and others) are served by `catalog_table.rs`: the built-in rows of the binary plus the rows of a stored table, through an overlay.  ## Problem  `pg_class` cannot become the stored table of the relations while the owner of a sequence is in two columns that `pg_class` does not have.  ## Solution  `pg_depend` is now a stored catalog, and the owner of a sequence is a row in it.  - `ALTER SEQUENCE ... OWNED BY` writes the row. A serial column and an identity column use that statement too. A statement that drops the sequence deletes the row, and core drops the owned sequences when it drops a table or a column. - The row holds the number of the column, so a rename of the column writes nothing. `ALTER TABLE ... DROP COLUMN` gives the later columns their new number in `refobjsubid`, as it does for `pg_index.indkey`. - The load of the schema state reads the rows and gives each sequence its owner. A statement changes 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1464,355 +1464,544 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7c8f67de` (2026-12-13)
-**Commit Message**: postgres/typing: move the rows that the resolver reads into Builtins
+### Incident Patch 1: `3d599b74` (2026-12-15)
+**Commit Message**: Merge 'Automated CPU Optimization: less memory for prepared statements' from Mikaël Francoeur
 
-The resolver reads the rows of `pg_type`, `pg_cast` and `pg_proc` through its
-`Catalog` trait. The frontend built them in `PgCatalog`, so the typer, which
-the frontend depends on, could not give the resolver a catalog of its own.
+This run of the automated optimization task measures memory instead of
+CPU instructions, as requested for this run. The title keeps the prefix
+of the task.
 
-The tables and the `Catalog` implementation move to `Builtins`, next to the
-typer's own reads of the same rows, without a change of code. They write a type
-name as its `typname`. The frontend's `PgCatalog` forwards the reads to
-`Builtins` with `#[turso_macros::delegate]` and writes only the names that
-`format_type` gives.
+## Background
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+The `CodSpeed Memory` workflow runs three groups of benchmarks with the
+memory instrument of CodSpeed. For each benchmark, CodSpeed reports the
+peak heap, the allocated bytes and the number of allocations. CodSpeed
+shows the peak heap as the main value.
 
-**File**: `Cargo.lock` (modified, +1/-0)
+- The memory profiles of `perf/memory/codspeed/` run SQL workloads
+through the Rust SDK in WAL and MVCC mode. Each statement is prepared
+again, so the cost of each prepare is a large part of each profile.
+- The `footprint` benchmarks keep 1, 8 or 32 databases, connections or
+prepared statements open at the same time. The peak of `statements[1]`
+and `connections[1]` is in the planner of the one statement that they
+prepare.
+- The `fts_queries` benchmarks run FTS queries in 60 configurations.
+
+PR #13570 (closed) and PR #13661 (merged) had other changes of this
+kind. This PR does not repeat their changes: an earlier version of this
+PR had three changes that PR #13570 also h
+
+**File**: `core/mvcc/database/mod.rs` (modified, +4/-0)
 ```diff
-@@ -7594,6 +7594,7 @@ name = "turso_pg_typing"
- version = "0.9.0-pre.9"
- dependencies = [
-  "turso_ast",
-+ "turso_macros",
-  "turso_pg_catalog",
- ]
+@@ -7094,6 +7094,10 @@ impl<Clock: LogicalClock, A: ConcurrentAllocator> MvStore<Clock, A> {
+             // lookup finds the transaction after the remove above, and only the
+             // connection of the transaction reads its write set.
+             drop(tx.write_set.lock().take());
++            // For the same reason, free the room of the savepoint stack now. Each
++            // savepoint keeps a copy of the database header, so the room for the
++            // savepoints of a statement is about 1 KiB.
++            drop(std::mem::take(&mut *tx.savepoint_stack.write()));
+             if held_checkpoint_read {
+                 self.blocking_checkpoint_lock.unlock();
+             }
+```
+
+**File**: `core/schema.rs` (modified, +13/-11)
+```diff
+@@ -1027,7 +1027,7 @@ pub enum MakeFromBtreePhase {
+     /// After the sqlite_schema scan completes we walk each sequence's
+     /// backing table to reconstruct its descriptor (start / inc / min /
+     /// max / cycle). These two phases drive that scan via the
+-    /// `sequence_cursor` field on the state, yielding `IOResult::IO` on
++    /// `cursor` field on the state, yielding `IOResult::IO` on
+     /// each cursor I/O — the previous implementation called the
+     /// synchronous `populate_sequences(pager)` helper at the EOF of
+     /// `FetchingRecord`, which blocked the pager inside an async state
+@@ -1049,15 +1049,18 @@ pub enum MakeFromBtreePhase {
+ /// State machine for async schema loading - passed by caller, not stored on Schema
+ pub struct MakeFromBtreeState {
+     phase: MakeFromBtreePhase,
++    /// The cursor of the table that the current phase scans: sqlite_schema,
++    /// then the backing table of each sequence (the back of
++    /// `sequence_sources`), then the types table. A phase drops its cursor
++    /// before the next phase opens one, so one cursor is enough. A b-tree
++    /// cursor is about 1.5 KiB, and the open state of a database keeps this
++    /// state.
+     cursor: Option<BTreeCursor>,
+     unbuilt: Option<UnbuiltViewsAndIndexes>,
+     read_tx_active: bool,
+     /// Backing tables left to walk during the
+     /// `PopulatingSequencesRewind`/`PopulatingSequencesFetch` phases.
+     sequence_sources: Vec<SequenceBackingTableSource>,
+-    /// Cursor for the source currently being scanned (the back of
+-    /// `sequence_sources` is popped onto this when entering Rewind).
+-    sequence_cursor: Option<BTreeCursor>,
+     /// CREATE TYPE statements read from the types table.
+     type_sqls: Vec<String>,
+ }
+@@ -1076,7 +1079,6 @@ impl MakeFromBtreeState {
+             unbuilt: None,
+             read_tx_active: false,
+             sequence_sources: vec![],
+-            sequence_cursor: None,
+             type_sqls: vec![],
+         }
+     }
+@@ -3606,14 +3608,14 @@ impl Schema {
+                     // Either no sources left → load the types, or pop the
+                     // next source and rewind its cursor.
+                     if state.sequence_sources.is_empty() {
+-                        state.sequence_cursor = None;
++                        state.cursor = None;
+                         state.phase = MakeFromBtreePhase::LoadingTypesStart;
+                         continue;
+                     }
+                     // Drop any cursor from a previous source before opening
+                     // the new one (Drop logic on the BTreeCursor releases
+                     // its page pins).
+-                    state.sequence_cursor = None;
++                    state.cursor = None;
+                     let source = state
+                         .sequence_sources
+                         .last()
+@@ -3629,15 +3631,15 @@ impl Schema {
+                     }
+                     let cursor =
+                         BTreeCursor::new_table(pager.clone(), source.root_page, source.num_columns);
+-                    state.sequence_cursor = Some(cursor);
+-                    let cursor = state.sequence_cursor.as_mut().expect("just set");
++                    state.cursor = Some(cursor);
++                    let cursor = state.cursor.as_mut().expect("just set");
+                     return_if_io!(cursor.rewind());
+                     state.phase = MakeFromBtreePhase::PopulatingSequencesFetch;
+                 }
+ 
+                 MakeFromBtreePhase::PopulatingSequencesFetch => {
+                     let cursor = state
+-                        .sequence_cursor
++                        .cursor
+                         .as_mut()
+                         .expect("cursor must be initialized in PopulatingSequencesRewind");
+                     let record = return_if_io!(cursor.record());
+@@ -3661,7 +3663,7 @@ impl Schema {
+                     // Drop the cursor before transitioning back so we
+                     // release its page pins before the next source's
+                     // rewind starts.
+-                    state.sequence_cursor = None;
++                    state.cursor = None;
+                     state.phase = MakeFromBtreePhase::PopulatingSequencesRewind;
+                 }
  
 ```
 
-**File**: `postgres/frontend/resolve/pg_catalog.rs` (modified, +4/-116)
+**File**: `core/statement.rs` (modified, +9/-0)
 ```diff
-@@ -1,126 +1,14 @@
- //! The rows of `pg_type`, `pg_cast` and `pg_proc` that PostgreSQL 18 has, as
--//! the resolver reads them.
-+//! the resolver reads them, with the type names that `format_type` writes.
+@@ -1622,6 +1622,15 @@ impl Statement {
+     }
  
--use super::{CastMethod, CastRow, Catalog, ProcRow, TypeKind, TypeRow};
-+use super::Catalog;
- use crate::functions::format_type;
--use std::collections::HashMap;
--use std::sync::LazyLock;
--use turso_pg_catalog::{PgProc, PgType, PG_CAST, PG_PROC, PG_TYPE};
--use turso_pg_typing::Coercion as CastContext;
-+use turso_pg_typing::Builtins;
- 
--/// `pg_type`, `pg_cast` and `pg_proc` as `turso_pg_catalog` has them.
- pub(crate) struct PgCatalog;
- 
--struct Proc {
--    row: &'static PgProc,
--    arg_types: Vec<i64>,
--}
--
--struct Tables {
--    type_oids: HashMap<&'static str, i64>,
--    casts: HashMap<(i64, i64), CastRow>,
--    procs: HashMap<&'static str, Vec<Proc>>,
--}
--
--static TABLES: LazyLock<Tables> = LazyLock::new(|| {
--    let mut type_oids = HashMap::new();
--    for ty in PG_TYPE.iter().filter(|ty| ty.typisdefined) {
--        type_oids
--            .entry(ty.typname)
--            .or_insert_with(|| i64::from(ty.oid));
--    }
--    let casts = PG_CAST
--        .iter()
--        .map(|cast| {
--            let context = match cast.castcontext {
--                'i' => CastContext::Implicit,
--                'a' => CastContext::Assignment,
--                _ => CastContext::Explicit,
--            };
--            let method = match cast.castmethod {
--                'f' => CastMethod::Function(i64::from(cast.castfunc)),
--                'i' => CastMethod::InputOutput,
--                _ => CastMethod::Binary,
--            };
--            (
--                (i64::from(cast.castsource), i64::from(cast.casttarget)),
--                CastRow { context, method },
--            )
--        })
--        .collect();
--    let mut procs: HashMap<&'static str, Vec<Proc>> = HashMap::new();
--    for row in PG_PROC.iter() {
--        procs.entry(row.proname).or_default().push(Proc {
--            row,
--            arg_types: row.proargtypes.iter().map(|oid| i64::from(*oid)).collect(),
--        });
--    }
--    Tables {
--        type_oids,
--        casts,
--        procs,
--    }
--});
--
--/// Whether the subscript function of the type is `array_subscript_handler`,
--/// which makes the type a true array (`IsTrueArrayType`).
--fn is_true_array(ty: &PgType) -> bool {
--    PgProc::by_oid(ty.typsubscript)
--        .is_some_and(|handler| handler.proname == "array_subscript_handler")
--}
--
-+#[turso_macros::delegate(to = Builtins)]
- impl Catalog for PgCatalog {
--    fn pg_type(&self, oid: i64) -> Option<TypeRow> {
--        let ty = PgType::by_oid(u32::try_from(oid).ok()?)?;
--        Some(TypeRow {
--            category: ty.typcategory,
--            is_preferred: ty.typispreferred,
--            kind: match ty.typtype {
--                'c' => TypeKind::Composite,
--                'd' => TypeKind::Domain,
--                'e' => TypeKind::Enum,
--                'p' => TypeKind::Pseudo,
--                'r' => TypeKind::Range,
--                'm' => TypeKind::Multirange,
--                _ => TypeKind::Base,
--            },
--            array_element: if is_true_array(ty) {
--                i64::from(ty.typelem)
--            } else {
--                0
--            },
--            array_type: i64::from(ty.typarray),
--        })
--    }
--
--    fn pg_type_oid(&self, name: &str) -> Option<i64> {
--        TABLES.type_oids.get(name).copied()
--    }
--
--    fn pg_cast(&self, source: i64, target: i64) -> Option<CastRow> {
--        TABLES.casts.get(&(source, target)).copied()
--    }
--
--    fn pg_proc(&self, name: &str) -> Vec<ProcRow<'_>> {
--        TABLES
--            .procs
--            .get(name)
--            .map(|procs| {
--                procs
--                    .iter()
--                    .map(|proc| ProcRow {
--                        oid: i64::from(proc.row.oid),
--                        kind: proc.row.prokind,
--                        arg_types: &proc.arg_types,
--                        result: i64::from(proc.row.prorettype),
--                        variadic: i64::from(proc.row.provariadic),
--                        default_count: usize::try_from(proc.row.pronargdefaults).unwrap_or(0),
--                    })
--                    .collect()
--            })
--            .unwrap_or_default()
--    }
--
-     fn format_type_name(&self, oid: i64) -> String {
-         format_type(oid, None)
+     pub fn bind_at(&mut self, index: NonZero<usize>, value: Value) -> Result<()> {
++        // The first push to a Vec makes room for 4 values, also when the
++        // program has one parameter. Thus the first bind makes room for the
++        // parameters of the program only. A clear of the bindings keeps the
++        // room.
++        if self.state.parameters.capacity() == 0 {
++            self.state
++                .parameters
++                .reserve_exact(self.program.parameters.count());
++        }
+         self.state.bind_at(index, value)?;
+         Ok(())
      }
 ```
 
-**File**: `postgres/typing/Cargo.toml` (modified, +1/-0)
+**File**: `core/translate/aggregation.rs` (modified, +6/-0)
 ```diff
-@@ -12,5 +12,6 @@ workspace = true
- 
- [dependencies]
- turso_ast = { workspace = true }
-+turso_macros = { workspace = true }
- turso_pg_catalog = { workspace = true }
- 
+@@ -55,6 +55,12 @@ pub fn emit_ungrouped_aggregation<'a>(
+     // we now have the agg results in (agg_start_reg..agg_start_reg + aggregates.len() - 1)
+     // we need to call translate_expr on each result column, but replace the expr with a register copy in case any part of the
+     // result column expression matches a) a group by column or b) an aggregation result.
++    // An entry of the cache is large, and the first push to a Vec makes room
++    // for 4 entries, so make room for the aggregates first.
++    t_ctx
++        .resolver
++        .expr_to_reg_cache
++        .reserve_exact(plan.aggregates.len());
+     for (i, agg) in plan.aggregates.iter().enumerate() {
+         t_ctx.resolver.cache_aggregate_reg(
+             std::borrow::Cow::Borrowed(&agg.original_expr),
 ```
 
-**File**: `postgres/typing/src/builtins.rs` (modified, +125/-1)
+**File**: `core/translate/emitter/mod.rs` (modified, +18/-10)
 ```diff
-@@ -1,10 +1,16 @@
-+use std::collections::HashMap;
-+use std::sync::LazyLock;
- use turso_ast as ast;
- use turso_pg_catalog::{
-     PgCast, PgOperator, PgProc, PgType, PG_AMOP, PG_CAST, PG_NAMESPACE, PG_OPERATOR, PG_OPFAMILY,
--    PG_TYPE,
-+    PG_PROC, PG_TYPE,
+@@ -56,6 +56,7 @@ use crate::{
+     CaptureDataChangesExt, Connection, DatabaseCatalog, LimboError, Result, RwLock, SymbolTable,
  };
+ use rustc_hash::FxHashMap as HashMap;
++use smallvec::SmallVec;
+ use std::borrow::Cow;
+ use std::cell::{Cell, RefCell};
+ use std::rc::Rc;
+@@ -160,8 +161,11 @@ pub struct Resolver<'a> {
+     /// internal ID.
+     pub(crate) in_subquery_column_types: Rc<SubqueryMap<Vec<ExprType>>>,
+     /// Context and metadata for resolving Expr::Column values that use
+-    /// [TableInternalId::SELF_TABLE] as a placeholder.
+-    self_table_scope: RefCell<Option<SelfTableScope>>,
++    /// [TableInternalId::SELF_TABLE] as a placeholder. It is boxed because
++    /// few expressions set it, for example the keys of expression indexes
++    /// and generated columns, and inline it makes each resolver 120 bytes
++    /// larger.
++    self_table_scope: RefCell<Option<Box<SelfTableScope>>>,
+     /// Controls whether unresolved double-quoted identifiers fall back to string
+     /// literals (SQLite's DQS misfeature) in DML statements.
+     pub dqs_dml: DoubleQuotedDml,
+@@ -572,7 +576,7 @@ impl<'a> Resolver<'a> {
  
- use crate::catalog::{CastRow, Catalog, FunctionRow, OperatorRow};
-+use crate::resolve::{
-+    CastMethod, CastRow as ResolverCastRow, Catalog as ResolverCatalog, ProcRow, TypeKind, TypeRow,
-+};
-+use crate::Coercion;
- 
- /// The built-in rows of the PostgreSQL 18 catalogs.
- pub struct Builtins;
-@@ -117,3 +123,121 @@ fn pg_catalog() -> u32 {
-         .map(|row| row.oid)
-         .expect("pg_namespace has pg_catalog")
+     /// Runs `f` with `SELF_TABLE` column references referring to `ctx`.
+     pub(crate) fn with_self_table<T>(&self, ctx: &SelfTableContext, f: impl FnOnce() -> T) -> T {
+-        let scope = SelfTableScope::new(ctx.clone());
++        let scope = Box::new(SelfTableScope::new(ctx.clone()));
+         let prev = self.self_table_scope.borrow_mut().replace(scope);
+         let result = f();
+         *self.self_table_scope.borrow_mut() = prev;
+@@ -1088,7 +1092,10 @@ pub struct HashCtx {
+ /// generation process.
+ pub struct TranslateCtx<'a> {
+     // A typical query plan is a nested loop. Each loop has its own LoopLabels (see the definition of LoopLabels for more details)
+-    pub labels_main_loop: Vec<LoopLabels>,
++    // The lists with an entry for each table of the loop keep one entry
++    // inline, because most statements read one table: then these lists
++    // allocate nothing.
++    pub(super) labels_main_loop: SmallVec<[LoopLabels; 1]>,
+     // label for the instruction that jumps to the next phase of the query after the main loop
+     // we don't know ahead of time what that is (GROUP BY, ORDER BY, etc.)
+     pub label_main_loop_end: Option<BranchOffset>,
+@@ -1110,19 +1117,20 @@ pub struct TranslateCtx<'a> {
+     pub reg_offset: Option<usize>,
+     // The register holding the limit+offset value, if any.
+     pub reg_limit_offset_sum: Option<usize>,
+-    // metadata for the group by operator
+-    pub meta_group_by: Option<GroupByMetadata>,
++    // metadata for the group by operator. It is boxed because most queries
++    // have no GROUP BY, and inline it makes each context 168 bytes larger.
++    pub(super) meta_group_by: Option<Box<GroupByMetadata>>,
+     // metadata for the order by operator
+     pub meta_sort: Option<SortMetadata>,
+     /// Match state for each JOIN that keeps unmatched left rows.
+     ///
+     /// Left-row and right-row match state are separate because a FULL JOIN needs both.
+     /// This matches SQLite's `WhereLevel.iLeftJoin` and `WhereLevel.pRJ` fields.
+-    pub meta_left_joins: Vec<Option<LeftJoinMetadata>>,
++    pub(super) meta_left_joins: SmallVec<[Option<LeftJoinMetadata>; 1]>,
+     /// Match state for each JOIN that keeps unmatched right rows.
+-    pub meta_right_joins: Vec<Option<RightJoinMetadata>>,
++    pub(super) meta_right_joins: SmallVec<[Option<RightJoinMetadata>; 1]>,
+     /// mapping between table loop index and associated metadata (for semi/anti joins)
+-    pub meta_semi_anti_joins: Vec<Option<SemiAntiJoinMetadata>>,
++    pub(super) meta_semi_anti_joins: SmallVec<[Option<SemiAntiJoinMetadata>; 1]>,
+     pub resolver: Resolver<'a>,
+     /// Hash table contexts for hash joins, keyed by build table index.
+     pub hash_table_contexts: HashMap<usize, HashCtx>,
+@@ -1153,7 +1161,7 @@ pub struct TranslateCtx<'a> {
+     /// and each `TranslateCtx` that a statement makes would hold its 392 bytes.
+     pub meta_window: Option<Box<WindowMetadata<'a>>>,
+     /// Metadata stored during `open_loop` for `Search::InSeek`, consumed by `close_loop`.
+-    pub meta_in_seeks: Vec<Option<InSeekMetadata>>,
++    pub(super) meta_in_seeks: SmallVec<[Option<InSeekMetadata>; 1]>,
+     pub unsafe_testing: bool,
  }
-+
-+struct Proc {
-+    row: &'static PgProc,
-+    arg_types: Vec<i64>,
-+}
-+
-+struct Tables {
-+    type_oids: HashMap<&'static str, i64>,
-+    casts: HashMap<(i64, i64), ResolverCastRow>,
-+    procs: HashMap<&'static str, Vec<Proc>>,
-+}
-+
-+static TABLES: LazyLock<Tables> = LazyLock::new(|| {
-+    let mut type_oids = HashMap::new();
-+    for ty in PG_TYPE.iter().filter(|ty| ty.typisdefined) {
-+        type_oids
-+            .entry(ty.typname)
-+            .or_insert_with(|| i64::from(ty.oid));
-+    }
-+    let casts = PG_CAST
-+        .iter()
-+        .map(|cast| {
-+            let context = match cast.castcontext {
-+                'i' => Coercion::Implicit,
-+                'a' => Coercion::Assignment,
-+                _ => Coercion::Explicit,
-+            };
-+            let method = match cast.castmethod {
-+                'f' => CastMethod::Function(i64::from(cast.castfunc)),
-+                'i' => CastMethod::InputOutput,
-+                _ => CastMethod::Binary,
-+            };
-+            (
-+                (i64::from(cast.castsource), i64::from(cast.casttarget)),
-+                ResolverCastRow { context, method },
-+            )
-+        })
-+        .collect();
-+    let mut procs: HashMap<&'static str, Vec<Proc>> = HashMap::new();
-+    for row in PG_PROC.iter() {
-+        procs.entry(row.proname).or_default().push(Proc {
-+            row,
-+            arg_types: row.proargtypes.iter().map(|oid| i64::from(*oid)).collect(),
-+        });
-+    }
-+    Tables {
-+        type_oids,
-+        casts,
-+        procs,
-+    }
-+});
-+
-+/// Whether the subscript function of the type is `array_subscript_handler`,
-+/// which makes the type a true array (`IsTrueArrayType`).
-+fn is_true_array(ty: &PgType) -> bool {
-+    PgProc::by_oid(ty.typsubscript)
-+        .is_some_and(|handler| handler.proname == "array_subscript_handler")
-+}
-+
-+impl ResolverCatalog for Builtins {
-+    fn pg_type(&self, oid: i64) -> Option<TypeRow> {
-+        let ty = PgType::by_oid(u32::try_from(oid).ok()?)?;
-+        Some(TypeRow {
-+            category: ty.typcategory,
-+            is_preferred: ty.typispreferred,
-+            kind: match ty.typtype {
-+                'c' => TypeKind::Composite,
-+                'd' => TypeKind::Domain,
-+                'e' => TypeKind::Enum,
-+                'p' => TypeKind::Pseudo,
-+                'r' => TypeKind::Range,
-+                'm' => TypeKind::Multirange,
-+                _ => TypeKind::Base,
-+            },
-+            array_element: if is_true_array(ty) {
-+                i64::from(ty.typelem)
-+            } else {
-+                0
-+            },
-+            array_type: i64::from(ty.typarray),
-+        })
-+    }
-+
-+    fn pg_type_oid(&self, name: &str) -> Option<i64> {
-+        TABLES.type_oids.get(name).copied()
-+    }
-+
-+    fn pg_cast(&self, source: i64, target: i64) -> Option<ResolverCastRow> {
-+        TABLES.casts.get(&(source, target)).copied()
-+    }
-+
-+    fn pg_proc(&self, name: &str) -> Vec<ProcRow<'_>> {
-+        TABLES
-+            .procs
-+            .get(name)
-+            .map(|procs| {
-+                procs
-+                    .iter()
-+                    .map(|proc| ProcRow {
-+                        oid: i64::from(proc.row.oid),
-+                        kind: proc.row.prokind,
-+                        arg_types: &proc.arg_types,
-+                        result: i64::from(proc.row.prorettype),
-+                        variadic: i64::from(proc.row.provariadic),
-+                        default_count: usize::try_from(proc.row.pronargdefaults).unwrap_or(0),
-+                    })
-+                    .collect()
-+            })
-+            .unwrap_or_default()
-+    }
-+
-+    fn format_type_name(&self, oid: i64) -> String {
-+        u32::try_from(oid)
-+            .ok()
-+            .and_then(PgType::by_oid)
-+            .map_or_else(|| "???".to_string(), |ty| ty.typname.to_string())
-+    }
-+}
-```
-
-**File**: `postgres/typing/src/resolve/catalog.rs` (modified, +1/-0)
-```diff
-@@ -26,6 +26,7 @@ pub const ANYCOMPATIBLERANGEOID: i64 = 5080;
- pub const TYPCATEGORY_INVALID: char = '\0';
- pub const TYPCATEGORY_STRING: char = 'S';
- 
-+#[turso_macros::delegatable(module = crate::resolve::catalog)]
- pub trait Catalog {
-     fn pg_type(&self, oid: i64) -> Option<TypeRow>;
  
 ```
 
-**File**: `postgres/typing/src/resolve/mod.rs` (modified, +1/-1)
+**File**: `core/translate/emitter/update.rs` (modified, +19/-17)
 ```diff
-@@ -2,7 +2,7 @@
- //! rules of PostgreSQL 18.
+@@ -48,6 +48,7 @@ use crate::{
+         subquery::{emit_non_from_clause_subqueries_for_eval_at, emit_non_from_clause_subquery},
+         trigger_exec::{
+             fire_trigger, get_triggers_including_temp, has_triggers_including_temp, TriggerContext,
++            UpdatedColumns,
+         },
+         ProgramBuilder,
+     },
+@@ -1232,16 +1233,13 @@ fn emit_update_insns<'a>(
+     // BEFORE triggers set.
+     let mut changed_columns = updated_column_indices;
+     changed_columns.union_with(columns_modified_by_triggers)?;
+-    let updated_column_names: Vec<_> = set_clauses
+-        .iter()
+-        .flat_map(|set_clause| set_clause.column_names.iter().cloned())
+-        .try_collect()?;
++    let updated_column_names = UpdatedColumns::SetClauses(set_clauses);
+     let has_any_update_triggers = if let Some(btree_table) = target_table.table.btree() {
+         has_triggers_including_temp(
+             &t_ctx.resolver,
+             update_namespace,
+             TriggerEvent::Update,
+-            Some(&updated_column_names),
++            Some(updated_column_names),
+             &btree_table,
+             connection,
+         )
+@@ -1361,7 +1359,7 @@ fn emit_update_insns<'a>(
+             update_namespace,
+             TriggerEvent::Update,
+             TriggerTime::Before,
+-            Some(&updated_column_names),
++            Some(updated_column_names),
+             &btree_table,
+             connection,
+         ),
+@@ -1426,7 +1424,7 @@ fn emit_update_insns<'a>(
+                 &t_ctx.resolver,
+                 update_namespace,
+                 TriggerEvent::Update,
+-                Some(&updated_column_names),
++                Some(updated_column_names),
+                 &btree_table,
+                 connection,
+             );
+@@ -1873,15 +1871,19 @@ fn emit_update_insns<'a>(
+         }
  
- mod candidates;
--mod catalog;
-+pub mod catalog;
- mod coerce;
- mod error;
- mod function;
+         // Rows that row-level security does not let the role write fail
+-        // before the CHECK constraints, as in PostgreSQL.
+-        crate::translate::row_security::emit_row_checks(
+-            program,
+-            &mut t_ctx.resolver,
+-            row_checks,
+-            &TableReferences::new(vec![target_table.as_ref().clone()], vec![]),
+-            effective_rowid_reg,
+-            layout.row_registers(btree_table.columns(), start, effective_rowid_reg),
+-        )?;
++        // before the CHECK constraints, as in PostgreSQL. Most UPDATEs have
++        // no row checks, so the copy of the target table that the checks
++        // read is made only when there are checks.
++        if !row_checks.is_empty() {
++            crate::translate::row_security::emit_row_checks(
++                program,
++                &mut t_ctx.resolver,
++                row_checks,
++                &TableReferences::new(vec![target_table.as_ref().clone()], vec![]),
++                effective_rowid_reg,
++                layout.row_registers(btree_table.columns(), start, effective_rowid_reg),
++            )?;
++        }
+ 
+         if !btree_table.check_constraints.is_empty() {
+             // As SQLite's checkConstraintUnchanged, a CHECK runs when it reads
+@@ -2267,7 +2269,7 @@ fn emit_update_insns<'a>(
+                     update_namespace,
+                     TriggerEvent::Update,
+                     TriggerTime::After,
+-                    Some(&updated_column_names),
++                    Some(updated_column_names),
+                     &btree_table,
+                     connection,
+                 );
+```
+
+**File**: `core/translate/expr/binding.rs` (modified, +3/-2)
+```diff
+@@ -3882,8 +3882,9 @@ pub(super) fn validate_custom_type_function_call(
+     args: &[Box<ast::Expr>],
+     resolver: &Resolver<'_>,
+ ) -> Result<()> {
+-    let normalized = crate::util::normalize_ident(resolver.schema().ident_rules(), name);
+-    match normalized.as_str() {
++    // The key borrows the name when the name is already in its key form.
++    let normalized = resolver.schema().ident_rules().key(name);
++    match normalized.as_ref() {
+         // Arrays
+         "array" | "array_element" | "array_set_element" | "array_length" | "cardinality"
+         | "array_append" | "array_prepend" | "array_cat" | "array_remove" | "array_contains"
+```
+
+**File**: `core/translate/group_by.rs` (modified, +12/-6)
+```diff
+@@ -235,7 +235,7 @@ impl EmitGroupBy {
+             return_reg: reg_subrtn_acc_clear_return_offset,
+         });
+ 
+-        t_ctx.meta_group_by = Some(GroupByMetadata {
++        t_ctx.meta_group_by = Some(Box::new(GroupByMetadata {
+             row_source,
+             labels: GroupByLabels {
+                 label_subrtn_acc_output,
+@@ -257,7 +257,7 @@ impl EmitGroupBy {
+                 reg_subrtn_acc_clear_return_offset,
+                 reg_group_by_source_cols_start,
+             },
+-        });
++        }));
+         Ok(())
+     }
+ }
+@@ -702,7 +702,7 @@ pub fn group_by_process_single_group(
+         ..
+     } = t_ctx
+         .meta_group_by
+-        .as_ref()
++        .as_deref()
+         .expect("group by metadata not found");
+     program.preassign_label_to_next_insn(labels.label_sort_loop_start);
+     let groups_start_reg = match &row_source {
+@@ -1019,7 +1019,7 @@ pub fn group_by_agg_phase(
+ ) -> Result<()> {
+     let GroupByMetadata {
+         labels, row_source, ..
+-    } = t_ctx.meta_group_by.as_mut().unwrap();
++    } = t_ctx.meta_group_by.as_deref_mut().unwrap();
+     let group_by = plan.group_by.as_ref().unwrap();
+ 
+     let label_sort_loop_start = labels.label_sort_loop_start;
+@@ -1056,7 +1056,7 @@ pub fn group_by_emit_row_phase<'a>(
+         labels, registers, ..
+     } = t_ctx
+         .meta_group_by
+-        .as_ref()
++        .as_deref()
+         .expect("group by metadata not found");
+     program.add_comment(program.offset(), "emit row for final group");
+     program.emit_insn(Insn::Gosub {
+@@ -1101,7 +1101,13 @@ pub fn group_by_emit_row_phase<'a>(
+ 
+     // Resolve the label for the start of the group by output row subroutine
+     program.preassign_label_to_next_insn(labels.label_agg_final);
+-    // Finalize aggregate values for output
++    // Finalize aggregate values for output. An entry of the register cache is
++    // large, and the first push to a Vec makes room for 4 entries, so make
++    // room for the aggregates first.
++    t_ctx
++        .resolver
++        .expr_to_reg_cache
++        .reserve_exact(plan.aggregates.len());
+     for (i, agg) in plan.aggregates.iter().enumerate() {
+         let agg_start_reg = t_ctx
+             .reg_agg_start
+```
+
+---
+
+### Incident Patch 2: `5ea5ba52` (2026-12-13)
+**Commit Message**: core/schema: fix renumber_foreign_keys comments
+
+The doc comment said that renumber_foreign_keys keeps the order of
+foreign_keys that create_table builds. That was wrong:
+replace_column_foreign_keys adds the new keys at the end of the list,
+so renumber_foreign_keys must move them into that order. The doc
+comment also said that the whole table after ALTER COLUMN is the same
+as after a reopen, but the function changes only the foreign keys.
+
+The rotate_left step works only because the sort puts the REFERENCES
+clauses first, and a comment now says so.
+
+**File**: `core/schema.rs` (modified, +6/-3)
+```diff
+@@ -7384,9 +7384,10 @@ impl BTreeTable {
+     ///
+     /// `self.foreign_keys` has a different order: `create_table` puts the
+     /// table constraints first, then the `REFERENCES` clauses in column order.
+-    /// This function keeps that order, so the table after ALTER COLUMN is the
+-    /// same as after a reopen. The child-side checks go through the keys in
+-    /// this order (`Schema::resolved_fks_for_child`).
++    /// This function puts `self.foreign_keys` in that order, so the foreign
++    /// keys of the table after ALTER COLUMN are the same as after a reopen.
++    /// The child-side checks go through the keys in this order
++    /// (`Schema::resolved_fks_for_child`).
+     fn renumber_foreign_keys(&mut self) {
+         let mut foreign_keys = std::mem::replace(&mut self.foreign_keys, vec![]);
+         foreign_keys.sort_by_key(|fk| match fk.placement {
+@@ -7405,6 +7406,8 @@ impl BTreeTable {
+             }
+         }
+ 
++        // The sort put the REFERENCES clauses first. Move them after the
++        // table constraints, where create_table puts them.
+         let column_fk_count =
+             foreign_keys.partition_point(|fk| fk.placement == ConstraintPlacement::Column);
+         foreign_keys.rotate_left(column_fk_count);
+```
+
+---
+
+### Incident Patch 3: `df5ead74` (2026-12-14)
+**Commit Message**: core/translate: keep one loop entry inline in the translate context
+
+TranslateCtx keeps five lists with one entry for each table of the loop
+of a statement: the loop labels, and the metadata of left joins, right
+joins, semi and anti joins, and IN seeks. Each statement and subquery
+makes a TranslateCtx, so a statement that reads one table allocated 5
+small lists. These lists are now SmallVecs that keep one entry inline.
+A statement that reads one table, as most statements do, allocates none
+of them. TranslateCtx, which is in one box, gets 128 bytes larger.
+
+Measured with a counting allocator, as the CodSpeed memory instrument
+runs the benchmarks (one warm-up run, then one measured run):
+
+| Benchmarks | Allocations | Allocated bytes | Peak |
+|---|---|---|---|
+| footprint/connections[32] | 3,489 -> 3,329 (-4.6%) | -0.3% | 151,132 -> 151,052 B (-0.1%) |
+| footprint/statements[32] | 3,532 -> 3,372 (-4.5%) | -0.4% | 193,639 -> 193,559 B (0%) |
+| wal/read-heavy/4000-checkpoint | 1,119,165 -> 1,101,100 (-1.6%) | -0.1% | 146,000 -> 146,000 B (0%) |
+| 9 footprint benchmarks | -4.6% to -1.7% | -0.4% to -0.1% | -0.6% to 0% |
+| 56 memory profiles | -3.1% to 0% | -0.1% to 0% | -0.2% to +0.1% |
+|
+
+**File**: `core/translate/emitter/mod.rs` (modified, +9/-5)
+```diff
+@@ -56,6 +56,7 @@ use crate::{
+     CaptureDataChangesExt, Connection, DatabaseCatalog, LimboError, Result, RwLock, SymbolTable,
+ };
+ use rustc_hash::FxHashMap as HashMap;
++use smallvec::SmallVec;
+ use std::borrow::Cow;
+ use std::cell::{Cell, RefCell};
+ use std::rc::Rc;
+@@ -1088,7 +1089,10 @@ pub struct HashCtx {
+ /// generation process.
+ pub struct TranslateCtx<'a> {
+     // A typical query plan is a nested loop. Each loop has its own LoopLabels (see the definition of LoopLabels for more details)
+-    pub labels_main_loop: Vec<LoopLabels>,
++    // The lists with an entry for each table of the loop keep one entry
++    // inline, because most statements read one table: then these lists
++    // allocate nothing.
++    pub(super) labels_main_loop: SmallVec<[LoopLabels; 1]>,
+     // label for the instruction that jumps to the next phase of the query after the main loop
+     // we don't know ahead of time what that is (GROUP BY, ORDER BY, etc.)
+     pub label_main_loop_end: Option<BranchOffset>,
+@@ -1118,11 +1122,11 @@ pub struct TranslateCtx<'a> {
+     ///
+     /// Left-row and right-row match state are separate because a FULL JOIN needs both.
+     /// This matches SQLite's `WhereLevel.iLeftJoin` and `WhereLevel.pRJ` fields.
+-    pub meta_left_joins: Vec<Option<LeftJoinMetadata>>,
++    pub(super) meta_left_joins: SmallVec<[Option<LeftJoinMetadata>; 1]>,
+     /// Match state for each JOIN that keeps unmatched right rows.
+-    pub meta_right_joins: Vec<Option<RightJoinMetadata>>,
++    pub(super) meta_right_joins: SmallVec<[Option<RightJoinMetadata>; 1]>,
+     /// mapping between table loop index and associated metadata (for semi/anti joins)
+-    pub meta_semi_anti_joins: Vec<Option<SemiAntiJoinMetadata>>,
++    pub(super) meta_semi_anti_joins: SmallVec<[Option<SemiAntiJoinMetadata>; 1]>,
+     pub resolver: Resolver<'a>,
+     /// Hash table contexts for hash joins, keyed by build table index.
+     pub hash_table_contexts: HashMap<usize, HashCtx>,
+@@ -1153,7 +1157,7 @@ pub struct TranslateCtx<'a> {
+     /// and each `TranslateCtx` that a statement makes would hold its 392 bytes.
+     pub meta_window: Option<Box<WindowMetadata<'a>>>,
+     /// Metadata stored during `open_loop` for `Search::InSeek`, consumed by `close_loop`.
+-    pub meta_in_seeks: Vec<Option<InSeekMetadata>>,
++    pub(super) meta_in_seeks: SmallVec<[Option<InSeekMetadata>; 1]>,
+     pub unsafe_testing: bool,
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13710** (closed): postgres/frontend: run position as the function of pg_proc (@glommer)
-- **PR #13707** (closed): core/fkeys: resolve key columns once and type action parameters (@jmqd)
-- **PR #13701** (2026-12-14): benches: add WAL spill benchmarks (@jmqd)
-- **PR #13700** (2026-12-13): postgres: choose a function of a user by the types of the arguments (@glommer)
-- **PR #13699** (2026-12-13): postgres/typing: refuse a call of a function that no pg_proc row takes (@glommer)
-- **PR #13698** (2026-12-13): postgres/typing: move the function resolver into the typing crate (@glommer)
+- **PR #13768** (closed): scripts: stop publish-crates.sh at the first error (@LeMikaelF)
+- **PR #13756** (closed): postgres: store the owner of a sequence in pg_depend (@pedrocarlo)
+- **PR #13754** (2026-12-14): postgres: read Boolean settings as PostgreSQL's parse_bool does (@LeMikaelF)
+- **PR #13751** (2026-12-15): postgres: make check_function_bodies a setting of the session (@LeMikaelF)
+- **PR #13745** (2026-12-14): postgres/frontend: remove duplicate code of the stored catalogs (@pedrocarlo)
+- **PR #13738** (2026-12-15): Automated CPU Optimization: less memory for prepared statements (@LeMikaelF)
 
 ---
 
@@ -1832,21 +2021,24 @@ Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. postgres/typing: move the rows that the resolver reads into Builtins
+## X. Merge 'Automated CPU Optimization: less memory for prepared statements' from Mik
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/mvcc/database/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7c8f67de`: postgres/typing: move the rows that the resolver reads into Builtins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3d599b74`: Merge 'Automated CPU Optimization: less memory for prepared statements' from Mikaël Francoeur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/mvcc/database/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "turso_macros",
+            // For the same reason, free the room of the savepoint stack now. Each
+            // savepoint keeps a copy of the database header, so the room for the
+            // savepoints of a statement is about 1 KiB.
+            drop(std::mem::take(&mut *tx.savepoint_stack.write()));
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1856,7 +2048,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7c8f67de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3d599b74` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

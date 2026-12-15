@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-5PYE",
-    "timestamp": "2026-12-13T02:28:40.742Z",
-    "repository": "wrong-nebula/sculta",
-    "learningId": "learn-github-wrong-nebula-sculta",
-    "contentHash": "4da960f2255d2eff498f45eaa9102835e1625971ec7b634d6a3446be12e9fc75",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-604R",
-    "timestamp": "2026-12-13T02:28:53.931Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "0381b58c54354c51f11820d2bd6e27a313df6e29c99cd8dc7e7df4b090019b16",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-LNAE",
     "timestamp": "2026-12-13T02:41:03.783Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7460,36 @@
     "repository": "duongductrong/Snapzy",
     "learningId": "learn-github-duongductrong-snapzy",
     "contentHash": "bc15dfc16fc92728bedaea82da78a33fe1512f1b239dcd5683e87e22a0220d67",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-4I7U",
+    "timestamp": "2026-12-15T11:22:57.210Z",
+    "repository": "gardener/gardener",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "0b7fc4791a5d44f5558dbdec3446d1f44a9208afe2eb144edad400827c2b2fff",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-4MI4",
+    "timestamp": "2026-12-15T11:23:02.764Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "6dc78cb854357db15b83e66e2dd2d9167667689db2698d225a02d62c233f0ca7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

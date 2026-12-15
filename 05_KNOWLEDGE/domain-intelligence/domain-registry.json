@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T10:59:29.134Z",
+  "last_updated": "2026-12-15T11:23:09.705Z",
   "total_records": 4117,
   "domains": {
     "A": {
@@ -10326,10 +10326,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "5610b3503e1756540d3b03d6ccfe587f6e6b733209f9f0f5848cf634da3a93e5",
-      "created_at": "2026-12-14T12:59:21.395Z"
+      "content_hash": "8f0f549520fca502dcdf7d563d1d6495d584c8b15620113c73b1ce2668162663",
+      "created_at": "2026-12-15T11:23:03.348Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -13706,8 +13706,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "caf065b625fc42cdb17114141e09a38352046fdd7e8ef9bd0a77d6c1ef50a18c",
-      "created_at": "2026-12-14T07:57:36.327Z"
+      "content_hash": "6a53cd5cc20261249927d7b8878660f953026464e2af93f7109a2b718b5065fc",
+      "created_at": "2026-12-15T11:22:57.887Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -13801,8 +13801,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "75878393549d9fdce65a7b523874ca4f50c674a2e83cd4ca828ff5aa9d2f115e",
-      "created_at": "2026-12-14T07:57:46.080Z"
+      "content_hash": "0d3bd8ea1b53935d0690e292f52805152dccaa6d177a2e74b8bccddf16957a17",
+      "created_at": "2026-12-15T11:23:08.360Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -25789,8 +25789,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-limbo-learnings",
-      "content_hash": "cec2a9f0c7589c69885165ba11b5c9e7639ad226e31da394ff3d31da44165f77",
-      "created_at": "2026-12-08T04:49:42.905Z"
+      "content_hash": "b41dbec69cecc9b3012a784741aa7f67b972b26bacc83e3b6b1f2aaacb76f5f5",
+      "created_at": "2026-12-15T11:23:09.705Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants",

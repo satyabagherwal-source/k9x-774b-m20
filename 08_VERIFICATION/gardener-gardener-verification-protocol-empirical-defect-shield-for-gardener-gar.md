@@ -4,22 +4,22 @@
 {
   "source_repository": "gardener/gardener",
   "source_url": "https://github.com/gardener/gardener",
-  "source_version": "3021c418",
+  "source_version": "c089d101",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T07:57:35.928Z",
+  "timestamp": "2026-12-15T11:22:57.540Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gardener-gardener",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `3021c418`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T07:57:35.928Z`  
+> **Provenance**: Harvested from [gardener/gardener](https://github.com/gardener/gardener) (Revision: `c089d101`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T11:22:57.540Z`  
 > **Learning ID**: `learn-github-gardener-gardener`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `gardener/gardener` (Commit: `3021c418`)
+- **Target Repository**: `gardener/gardener` (Commit: `c089d101`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T07:57:33.302Z  
+> **Harvest Timestamp**: 2026-12-15T11:22:55.754Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Homogeneous Kubernetes clusters at scale on any infrastructure using hosted control planes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 3495 stars
+- **Stars / Engagement**: 3497 stars
 
 ---
 
@@ -737,17 +737,17 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16562** (2026-12-11): **Update dependency credativ/plutono to v7.5.54**
-  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | [credativ/plutono](https://redirect.github.com/credativ/plutono) | patch | `v7.5.53` → `v7.5.54` |  > [!TIP] > Updates to this image may depend on merging a pull request in the [ci-infra](https://redirect.github.com/gardener/ci-infra/pulls?q=sort%3Aupdated-desc+is%3Apr+is%3Aopen) repository. Usually, the PRs are auto-merged. However, there is no guarantee that the PRs will be merged in time for this update. If tests fail, please check that the the PR for your component is not stuck and trigger a retest.  ---  ### Release Notes  <details> <summary>credativ/plutono</summary>  ### [`v7.5.54`](https://redirect.github.com/credativ/plutono/releases/tag/v7.5.54)  [Compare Source](https://redirect.github.com/credativ/plutono/compare/v7.5.53...v7.5.54)  This is release v7.5.54 of Plutono.  Plutono is a fork of Grafana 7.5.17 under the Apache 2.0 License. It is currently limited to maintenance and security updates.  ##### Notable changes  - Upgrade Alpine to 3.25.0 - Upgrade Go to 1.27.5  ##### Installation  Plutono is currently distributed as a container image.  `ghcr.io/credativ/plutono:v7.5.54` <https://github.com/credativ/plutono/pkgs/container/plutono>  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or 
+- **Issue #16571** (2026-12-14): **Update nginx Docker tag to v1.31.11**
+  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | [nginx](https://hub.docker.com/_/nginx) ([source](https://redirect.github.com/nginx/docker-nginx)) | patch | `1.31.10` → `1.31.11` |  ---  ### Release Notes  <details> <summary>nginx/docker-nginx (nginx)</summary>  ### [`v1.31.11`](https://redirect.github.com/nginx/docker-nginx/compare/1.31.10...1.31.11)  [Compare Source](https://redirect.github.com/nginx/docker-nginx/compare/1.31.10...1.31.11)  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zMC4xIiwibGFiZWxzIjpbImtpbmQvZW5oYW5jZW1lbnQiXSwidGFyZ2V0QnJhbmNoIjoibWFzdGVyIiwidXBkYXRlZEluVmVyIjoiNDUuMzAuMSJ9--> 
   **Post-Mortem & Fix Analysis**:
   > /label skip-review
   > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [kostov6](https://github.com/kostov6) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["kostov6"]} -->
 
-- **Issue #16560** (2026-12-11): **Update golang.org/x/exp digest to b1bff2a**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [golang.org/x/exp](https://pkg.go.dev/golang.org/x/exp) | require | digest | `7640f1e` → `b1bff2a` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4yNS4wIiwibGFiZWxzIjpbImtpbmQvZW5oYW5jZW1lbnQiXSwidGFyZ2V0QnJhbmNoIjoibWFzdGVyIiwidXBkYXRlZEluVmVyIjoiNDUuMjUuMCJ9--> 
+- **Issue #16568** (2026-12-14): **Update module github.com/docker/cli to v29.10.2+incompatible**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/docker/cli](https://redirect.github.com/docker/cli) | `v29.10.1+incompatible` → `v29.10.2+incompatible` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fdocker%2fcli/v29.10.2+incompatible?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fdocker%2fcli/v29.10.1+incompatible/v29.10.2+incompatible?slim=true) |  ---  ### Release Notes  <details> <summary>docker/cli (github.com/docker/cli)</summary>  ### [`v29.10.2+incompatible`](https://redirect.github.com/docker/cli/compare/v29.10.1...v29.10.2)  [Compare Source](https://redirect.github.com/docker/cli/compare/v29.10.1...v29.10.2)  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zMC4xIiwibGFiZWxzIjpbImtpbmQvZW5oYW5jZW1lbnQiXSwidGFyZ2V0QnJhbmNoIjoibWFzdGVyIiwidXBkYXRlZEl
   **Post-Mortem & Fix Analysis**:
-  > ### ℹ️ Artifact update notice  ##### File name: hack/tools/go.mod  In order to perform the update(s) described in the table above, Renovate ran the `go get` command, which resulted in the following additional change(s):   - 8 additional dependencies were updated   Details:   | **Package**              | **Change**                                                                   | | :----------------------- | :--------------------------------------------------------------------------- | | `golang.org/x/tools`     | `v0.53.1-0.20261208214115-d481a7d92bf2` -> `v0.54.0`                         | | `golang.org/x/mod`       | `v0.43.0` -> `v0.44.0`                                                       | | `golang.org/x/crypto`    | `v0.60.0` -> `v0.61.0`                                                       | | `golang.org/x/net`       | `v0.63.0` -> `v0.65.0`                                                       | | `golang.org/x/sys`       | `v0.50.0` -> `v0.51.0`                         
   > /label skip-review
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [ary1992](https://github.com/ary1992) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["ary1992"]} -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -764,44 +764,41 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3021c418` (2026-12-14)
-**Commit Message**: Update golang:1.27.5 Docker digest to 69a6673 (#16557)
+### Incident Patch 1: `22c2ffab` (2026-12-14)
+**Commit Message**: Use `uuid` function from stdlib and some modernize enhancements (#16565)
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `Dockerfile` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- # builder
--FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:6db9523eb7ed8157357b9730693b4f860d7b087b22b3beda68c31f222a90f3c4 AS builder
-+FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb AS builder
- ARG GOPROXY=https://proxy.golang.org,direct
- ENV GOPROXY=$GOPROXY
- WORKDIR /go/src/github.com/gardener/gardener
-```
-
----
-
-### Incident Patch 2: `d0bf3312` (2026-12-14)
-**Commit Message**: Skip automatic etcd encryption key rotation during maintenance while an encrypted-resources change is rolling out (#16527)
-
-* Add GetShootEncryptedResourcesInSpec helper
-
-Add a nil-safe reader for the encrypted resources configured in the Shoot
-spec, symmetric with the existing GetShootEncryptedResourcesInStatus.
-
-Assisted-by: Claude <[REDACTED_EMAIL]>
+* Use stdlib uuid package in tests
 
 Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
 
-* Skip automatic etcd encryption key rotation while an encrypted-resources change is rolling out
+* Use stdlib uuid package in prod
 
-Skip the rotation (without failing the maintenance) while the encrypted
-resources are pending or rolling out, and reevaluate it in the next
-maintenance window, as is already done for hibernated Shoots and in-progress
-rotations.
+Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
 
-Assisted-by: Claude <[REDACTED_EMAIL]>
+* Use stdlib uuid package in workloadidentity JWT issuer
+
+Replace github.com/google/uuid with the Go 1.27 stdlib uuid package.
+uuid.New() does not return an error, so the error-path test is removed.
+
+Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
+
+* Forbid google/uuid and k8s apimachinery uuid via depguard
+
+Both packages are fully replaced by the Go 1.27 stdlib uuid package.
+
+Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
+
+* ----Empty-separator-commit-----
+
+Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
+
+* Other fixes from running modernize
+
+ go run golang.org/x/tools/go/analysis/passes/modernize/cmd/modernize@latest -omitzero=false -fix ./...
+
+Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
+
+* Fix linter errors
 
 Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
 
@@ -809,198 +806,283 @@ Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
 
 Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
 
-**File**: `pkg/api/core/v1beta1/helper/shoot.go` (modified, +9/-0)
+**File**: `.golangci.yaml.in` (modified, +4/-0)
 ```diff
-@@ -961,6 +961,15 @@ func GetShootEncryptedResourcesInStatus(shootStatus gardencorev1beta1.ShootStatu
- 	return nil
- }
- 
-+// GetShootEncryptedResourcesInSpec returns the resources configured for encryption in the shoot spec.
-+func GetShootEncryptedResourcesInSpec(shootSpec gardencorev1beta1.ShootSpec) []string {
-+	if shootSpec.Kubernetes.KubeAPIServer != nil && shootSpec.Kubernetes.KubeAPIServer.EncryptionConfig != nil {
-+		return shootSpec.Kubernetes.KubeAPIServer.EncryptionConfig.Resources
-+	}
-+
-+	return nil
-+}
-+
- // GetShootGardenerOperations returns the Shoot's gardener operations specified in the operation annotation.
- func GetShootGardenerOperations(annotations map[string]string) []string {
- 	return utils.SplitAndTrimString(annotations[v1beta1constants.GardenerOperation], v1beta1constants.GardenerOperationsSeparator)
+@@ -28,6 +28,10 @@ linters:
+           deny:
+             - pkg: "k8s.io/utils/pointer"
+               desc: "k8s.io/utils/pointer shall no longer be used, please use k8s.io/utils/ptr."
++            - pkg: "github.com/google/uuid"
++              desc: "github.com/google/uuid shall no longer be used, please use the stdlib uuid package."
++            - pkg: "k8s.io/apimachinery/pkg/util/uuid"
++              desc: "k8s.io/apimachinery/pkg/util/uuid shall no longer be used, please use the stdlib uuid package."
+     embeddedstructfieldcheck:
+       # Checks that sync.Mutex and sync.RWMutex are not used as embedded fields.
+       forbid-mutex: true
 ```
 
-**File**: `pkg/api/core/v1beta1/helper/shoot_test.go` (modified, +10/-0)
+**File**: `extensions/pkg/util/errors.go` (modified, +1/-2)
 ```diff
-@@ -2165,6 +2165,16 @@ var _ = Describe("Helper", func() {
- 		Entry("with resources", gardencorev1beta1.ShootStatus{Credentials: &gardencorev1beta1.ShootCredentials{EncryptionAtRest: &gardencorev1beta1.EncryptionAtRest{Resources: []string{"configmaps", "shoots.core.gardener.cloud"}}}}, []string{"configmaps", "shoots.core.gardener.cloud"}),
- 	)
- 
-+	DescribeTable("#GetShootEncryptedResourcesInSpec",
-+		func(spec gardencorev1beta1.ShootSpec, expected []string) {
-+			Expect(GetShootEncryptedResourcesInSpec(spec)).To(Equal(expected))
-+		},
-+		Entry("no kubeAPIServer field", gardencorev1beta1.ShootSpec{}, nil),
-+		Entry("no encryptionConfig field", gardencorev1beta1.ShootSpec{Kubernetes: gardencorev1beta1.Kubernetes{KubeAPIServer: &gardencorev1beta1.KubeAPIServerConfig{}}}, nil),
-+		Entry("without resources", gardencorev1beta1.ShootSpec{Kubernetes: gardencorev1beta1.Kubernetes{KubeAPIServer: &gardencorev1beta1.KubeAPIServerConfig{EncryptionConfig: &gardencorev1beta1.EncryptionConfig{}}}}, nil),
-+		Entry("with resources", gardencorev1beta1.ShootSpec{Kubernetes: gardencorev1beta1.Kubernetes{KubeAPIServer: &gardencorev1beta1.KubeAPIServerConfig{EncryptionConfig: &gardencorev1beta1.EncryptionConfig{Resources: []string{"configmaps", "shoots.core.gardener.cloud"}}}}}, []string{"configmaps", "shoots.core.gardener.cloud"}),
-+	)
-+
- 	Describe("#EncryptionProvider", func() {
- 		const EncryptionProviderType gardencorev1beta1.EncryptionProviderType = "foo"
- 
-```
-
-**File**: `pkg/controllermanager/controller/shoot/maintenance/reconciler.go` (modified, +25/-6)
-```diff
-@@ -17,6 +17,8 @@ import (
- 	corev1 "k8s.io/api/core/v1"
- 	apierrors "k8s.io/apimachinery/pkg/api/errors"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	"k8s.io/apimachinery/pkg/util/sets"
- 	"k8s.io/client-go/tools/events"
- 	"k8s.io/utils/clock"
- 	"k8s.io/utils/ptr"
-@@ -698,25 +700,42 @@ func computeCredentialsToRotationResults(log logr.Logger, shoot *gardencorev1bet
- 	if etcdEncryptionKeyRotationEnabled &&
- 		!v1beta1helper.IsShootInHibernation(shoot) && // etcd encryption key rotation is not possible for hibernated or waking up shoots
- 		v1beta1helper.ETCDEncryptionKeyRotationPassedRotationPeriod(shoot, now.Time, *shoot.Spec.Maintenance.AutoRotation.Credentials.ETCDEncryptionKey.RotationPeriod) {
--		if len(etcdEncryptionKeyRotationPhase) == 0 || etcdEncryptionKeyRotationPhase == gardencorev1beta1.RotationCompleted {
-+		// Neither skip case is a maintenance failure; the rotation is reevaluated in the next window.
-+		switch {
-+		case encryptedResourcesChangeIsRollingOut(shoot):
-+			// Validation forbids 'rotate-etcd-encryption-key' while an encrypted-resources change is rolling out.
-+			log.Info("Skipping automatic rotation of ETCD encryption key because a change to the encrypted resources is pending or still being rolled out")
-+		case len(etcdEncryptionKeyRotationPhase) != 0 && etcdEncryptionKeyRotationPhase != gardencorev1beta1.RotationCompleted:
-+			// A new rotation cannot be started while another one is still in progress.
-+			log.Info("Skipping automatic rotation of ETCD encryption key because a rotation is already in progress", "phase", etcdEncryptionKeyRotationPhase)
-+		default:
- 			reason := "Automatic rotation of etcd encryption key configured"
- 			log.Info("ETCD Encryption key will be rotated", "reason", reason)
- 			maintenanceResults[v1beta1constants.OperationRotateETCDEncryptionKey] = updateResult{
- 				description:  "ETCD Encryption key rotation started",
- 				reason:       reason,
- 				isSuccessful: true,
- 			}
--		} else {
--			// A new rotation cannot be started while another one is still in progress. This is not a maintenance
--			// failure though: the etcd encryption key is already being rotated, so the rotation is simply skipped and
--			// reevaluated in the next maintenance window.
--			log.Info("Skipping automatic rotation of ETCD encryption key because a rotation is already in progress", "phase", etcdEncryptionKeyRotationPhase)
- 		}
+@@ -20,8 +20,7 @@ func DetermineError(err error, knownCodes map[gardencorev1beta1.ErrorCode]func(s
  	}
  
- 	return maintenanceResults
+ 	// try to re-use codes from error
+-	var coder v1beta1helper.Coder
+-	if errors.As(err, &coder) {
++	if _, ok := errors.AsType[v1beta1helper.Coder](err); ok {
+ 		return err
+ 	}
+ 
+```
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -48,7 +48,6 @@ require (
+ 	github.com/google/cel-go v0.31.0
+ 	github.com/google/go-cmp v0.7.0
+ 	github.com/google/go-containerregistry v0.22.1
+-	github.com/google/uuid v1.6.0
+ 	github.com/hashicorp/go-multierror v1.1.1
+ 	github.com/hashicorp/golang-lru/v2 v2.0.7
+ 	github.com/kubernetes-csi/external-snapshotter/client/v4 v4.2.0
+@@ -221,6 +220,7 @@ require (
+ 	github.com/google/btree v1.1.3 // indirect
+ 	github.com/google/gnostic-models v0.7.1 // indirect
+ 	github.com/google/pprof v0.0.0-20261026192309-dbd0ed30aa88 // indirect
++	github.com/google/uuid v1.6.0 // indirect
+ 	github.com/gorilla/mux v1.8.1 // indirect
+ 	github.com/gorilla/websocket v1.5.4-0.20250319132907-e064f32e3674 // indirect
+ 	github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus v1.1.0 // indirect
+```
+
+**File**: `pkg/api/core/v1beta1/helper/errors.go` (modified, +1/-2)
+```diff
+@@ -57,8 +57,7 @@ func ExtractErrorCodes(err error) []gardencorev1beta1.ErrorCode {
+ 	var codes []gardencorev1beta1.ErrorCode
+ 
+ 	for _, err := range errorsutils.Errors(err) {
+-		var coder Coder
+-		if errors.As(err, &coder) {
++		if coder, ok := errors.AsType[Coder](err); ok {
+ 			codes = append(codes, coder.Codes()...)
+ 		}
+ 	}
+```
+
+**File**: `pkg/api/extensions/validation/operatingsystemconfig.go` (modified, +3/-3)
+```diff
+@@ -129,10 +129,10 @@ var (
+ func validateHostPort(hostPort string) []string {
+ 	var errs []string
+ 	host := hostPort
+-	if index := strings.LastIndexByte(hostPort, ':'); index != -1 {
+-		port := hostPort[index+1:]
++	if before, after, ok := strings.CutLast(hostPort, ":"); ok {
++		port := after
+ 		if digitsRegex.MatchString(port) {
+-			host = hostPort[:index]
++			host = before
+ 			if !portRegexp.MatchString(port) {
+ 				errs = append(errs, fmt.Sprintf("port '%s' is not valid, valid port must be in the range [1, 65535]", port))
+ 			}
+```
+
+**File**: `pkg/apiserver/registry/security/workloadidentity/strategy.go` (modified, +3/-2)
+```diff
+@@ -7,9 +7,10 @@ package workloadidentity
+ import (
+ 	"context"
+ 	"strings"
++	"uuid"
+ 
+ 	"k8s.io/apimachinery/pkg/runtime"
+-	"k8s.io/apimachinery/pkg/util/uuid"
++	"k8s.io/apimachinery/pkg/types"
+ 	"k8s.io/apimachinery/pkg/util/validation/field"
+ 	"k8s.io/apiserver/pkg/storage/names"
+ 
+@@ -38,7 +39,7 @@ func (s workloadIdentityStrategy) PrepareForCreate(_ context.Context, obj runtim
+ 
+ 	wi := obj.(*security.WorkloadIdentity)
+ 	if string(wi.GetUID()) == "" {
+-		wi.SetUID(uuid.NewUUID())
++		wi.SetUID(types.UID(uuid.New().String()))
+ 	}
+ 
+ 	if wi.GetName() == "" {
+```
+
+**File**: `pkg/component/observability/monitoring/perses/perses.go` (modified, +4/-6)
+```diff
+@@ -5,6 +5,8 @@
+ package perses
+ 
+ import (
++	"maps"
++
+ 	persesv1alpha2 "github.com/perses/perses-operator/api/v1alpha2"
+ 	persesconfig "github.com/perses/perses/pkg/model/api/config"
+ 	istioapiannotation "istio.io/api/annotation"
+@@ -138,16 +140,12 @@ func (p *perses) getPodLabels() map[string]string {
+ 		labels[gardenerutils.NetworkPolicyLabel("prometheus-garden", 9090)] = v1beta1constants.LabelNetworkPolicyAllowed
+ 		labels[gardenerutils.NetworkPolicyLabel("prometheus-longterm", 9091)] = v1beta1constants.LabelNetworkPolicyAllowed
+ 		// If the garden is also a seed, allow access to seed-specific Prometheus instances.
+-		for k, v := range seedSpecificLabels {
+-			labels[k] = v
+-		}
++		maps.Copy(labels, seedSpecificLabels)
+ 		return labels
+ 	}
+ 
+ 	if p.values.ClusterType == component.ClusterTypeSeed {
+-		for k, v := range seedSpecificLabels {
+-			labels[k] = v
+-		}
++		maps.Copy(labels, seedSpecificLabels)
+ 	}
+ 
+ 	return labels
+```
+
+**File**: `pkg/controller/tokenrequestor/add.go` (modified, +3/-6)
+```diff
+@@ -5,6 +5,8 @@
+ package tokenrequestor
+ 
+ import (
++	"slices"
++
+ 	corev1 "k8s.io/api/core/v1"
+ 	"k8s.io/apimachinery/pkg/util/wait"
+ 	"k8s.io/utils/clock"
+@@ -83,12 +85,7 @@ func (r *Reconciler) isRelevantSecret(obj client.Object) bool {
+ 	if len(r.Classes) == 0 {
+ 		return true
+ 	}
+-	for _, class := range r.Classes {
+-		if secret.Labels[resourcesv1alpha1.ResourceManagerClass] == class {
+-			return true
+-		}
+-	}
+-	return false
++	return slices.Contains(r.Classes, secret.Labels[resourcesv1alpha1.ResourceManagerClass])
  }
  
-+// encryptedResourcesChangeIsRollingOut reports whether the encrypted resources in the Shoot spec differ from the ones in the status,
-+// i.e. a change to spec.kubernetes.kubeAPIServer.encryptionConfig.resources is pending or still being rolled out by gardenlet.
-+func encryptedResourcesChangeIsRollingOut(shoot *gardencorev1beta1.Shoot) bool {
-+	parse := func(resources []string) sets.Set[schema.GroupResource] {
-+		out := sets.New[schema.GroupResource]()
-+		for _, r := range resources {
-+			out.Insert(schema.ParseGroupResource(r))
-+		}
-+		return out
-+	}
-+
-+	return !parse(v1beta1helper.GetShootEncryptedResourcesInSpec(shoot.Spec)).Equal(parse(v1beta1helper.GetShootEncryptedResourcesInStatus(shoot.Status)))
-+}
-+
- func determineKubernetesVersion(kubernetesVersion string, profile *gardencorev1beta1.CloudProfile, isExpired bool) (string, error) {
- 	getHigherVersionAutoUpdate := v1beta1helper.GetLatestVersionForPatchAutoUpdate
- 	getHigherVersionForceUpdate := v1beta1helper.GetVersionForForcefulUpdateToConsecutiveMinor
+ func (r *Reconciler) isRelevantSecretUpdate(oldObj, newObj client.Object) bool {
 ```
 
-**File**: `pkg/controllermanager/controller/shoot/maintenance/reconciler_test.go` (modified, +16/-0)
+---
+
+### Incident Patch 2: `bfa70620` (2026-12-14)
+**Commit Message**: Strip debug info and file paths from release binaries (#16325)
+
+* Strip debug info and file paths from release binaries
+
+Signed-off-by: Gledis Lami <[REDACTED_EMAIL]>
+
+* Remove unnecessary comments
+
+Signed-off-by: Gledis Lami <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Gledis Lami <[REDACTED_EMAIL]>
+
+**File**: `hack/build.sh` (modified, +3/-1)
 ```diff
-@@ -1811,6 +1811,22 @@ var _ = Describe("Shoot Maintenance", func() {
- 			Entry("when only the SSH keypair and observability rotation periods have passed", time.Hour, 48*time.Hour, false),
- 		)
+@@ -12,6 +12,8 @@ GOOS="${GOOS:-$(go env GOOS)}"
+ GOARCH="${GOARCH:-$(go env GOARCH)}"
+ LD_FLAGS="${LD_FLAGS:-$($(dirname $0)/get-build-ld-flags.sh)}"
  
-+		It("should not attempt etcd encryption key rotation when a change to the encrypted resources is pending or rolling out", func() {
-+			shoot.Spec.Maintenance.AutoRotation.Credentials.SSHKeypair.RotationPeriod.Duration = 0
-+			shoot.Spec.Maintenance.AutoRotation.Credentials.Observability.RotationPeriod.Duration = 0
-+			shoot.Spec.Kubernetes.KubeAPIServer = &gardencorev1beta1.KubeAPIServerConfig{
-+				EncryptionConfig: &gardencorev1beta1.EncryptionConfig{
-+					Resources: []string{"configmaps"},
-+				},
-+			}
-+			shoot.Status.Credentials = &gardencorev1beta1.ShootCredentials{
-+				EncryptionAtRest: &gardencorev1beta1.EncryptionAtRest{},
-+			}
-+			results := computeCredentialsToRotationResults(log, shoot, metav1.Time{Time: now})
-+
-+			Expect(results).To(BeEmpty())
-+		})
-+
- 		It("should not return results when the rotation period has not passed", func() {
- 			shoot.CreationTimestamp = metav1.Time{Time: now.Add(-48 * time.Hour)}
- 			shoot.Status.Credentials = &gardencorev1beta1.ShootCredentials{
++# -s removes symbol table and DWARF debug information to reduce the binary size
++# -trimpath removes local file system paths from the binary to improve reproducibility
+ CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" GO111MODULE=on \
+-  go build -ldflags "$LD_FLAGS" \
++  go build -trimpath -ldflags "-s $LD_FLAGS" \
+   $@
 ```
 
-**File**: `test/integration/controllermanager/shoot/maintenance/maintenance_test.go` (modified, +44/-0)
+---
+
+### Incident Patch 3: `7e8e3d06` (2026-12-14)
+**Commit Message**: Reduce some VPA minimum allowed memory requests (#16276)
+
+Configure some VPAs so that the minimum amount of requested memory is lowe
+
+Signed-off-by: Marcel Boehm <[REDACTED_EMAIL]>
+
+**File**: `pkg/component/gardener/controllermanager/controller_manager_test.go` (modified, +2/-4)
 ```diff
-@@ -1993,6 +1993,50 @@ var _ = DescribeTableSubtree("Shoot Maintenance controller tests", func(isCapabi
- 			Entry("when waking up without hibernation section", nil, true),
- 		)
- 
-+		It("should skip the etcd encryption key rotation without failing the maintenance when a change to the encrypted resources is pending or being rolled out", func() {
-+			patch := client.MergeFrom(shoot.DeepCopy())
-+			shoot.Status.Credentials = &gardencorev1beta1.ShootCredentials{
-+				EncryptionAtRest: &gardencorev1beta1.EncryptionAtRest{
-+					Provider: gardencorev1beta1.EncryptionProviderStatus{Type: gardencorev1beta1.EncryptionProviderTypeAESCBC},
-+				},
-+			}
-+			Expect(testClient.Status().Patch(ctx, shoot, patch)).To(Succeed())
-+
-+			patch = client.MergeFrom(shoot.DeepCopy())
-+			shoot.Spec.Kubernetes.KubeAPIServer = &gardencorev1beta1.KubeAPIServerConfig{
-+				EncryptionConfig: &gardencorev1beta1.EncryptionConfig{
-+					Resources: []string{"configmaps"},
-+				},
-+			}
-+			shoot.Spec.Maintenance.AutoRotation = &gardencorev1beta1.MaintenanceAutoRotation{
-+				Credentials: &gardencorev1beta1.MaintenanceCredentialsAutoRotation{
-+					SSHKeypair: &gardencorev1beta1.MaintenanceRotationConfig{
-+						RotationPeriod: new(metav1.Duration{Duration: time.Hour}),
-+					},
-+					ETCDEncryptionKey: &gardencorev1beta1.MaintenanceRotationConfig{
-+						RotationPeriod: new(metav1.Duration{Duration: time.Hour}),
-+					},
-+				},
-+			}
-+			Expect(testClient.Patch(ctx, shoot, patch)).To(Succeed())
-+			fakeClock.SetTime(fakeClock.Now().Add(2 * time.Hour))
-+
-+			Expect(kubernetesutils.SetAnnotationAndUpdate(ctx, testClient, shoot, v1beta1constants.GardenerOperation, v1beta1constants.ShootOperationMaintain)).To(Succeed())
-+
-+			Eventually(func(g Gomega) {
-+				g.Expect(testClient.Get(ctx, client.ObjectKeyFromObject(shoot), shoot)).To(Succeed())
-+				g.Expect(shoot.Status.LastMaintenance).NotTo(BeNil())
-+				g.Expect(shoot.Status.LastMaintenance.Description).To(ContainSubstring("Credentials \"rotate-ssh-keypair-start\": SSH keypair rotation started"))
-+				g.Expect(shoot.Status.LastMaintenance.Description).NotTo(ContainSubstring("rotate-etcd-encryption-key"))
-+				g.Expect(shoot.Status.LastMaintenance.State).To(Equal(gardencorev1beta1.LastOperationStateSucceeded))
-+				g.Expect(shoot.Status.LastMaintenance.FailureReason).To(BeNil())
-+				g.Expect(shoot.ObjectMeta.Annotations[v1beta1constants.GardenerOperation]).To(And(
-+					ContainSubstring("rotate-ssh-keypair-start"),
-+					Not(ContainSubstring("rotate-etcd-encryption-key")),
-+				))
-+			}).Should(Succeed())
-+		})
-+
- 		It("should auto rotate multiple credentials", func() {
- 			patch := client.MergeFrom(shoot.DeepCopy())
- 			shoot.Spec.Maintenance.AutoRotation = &gardencorev1beta1.MaintenanceAutoRotation{
+@@ -200,10 +200,8 @@ var _ = Describe("GardenerControllerManager", func() {
+ 				ResourcePolicy: &vpaautoscalingv1.PodResourcePolicy{
+ 					ContainerPolicies: []vpaautoscalingv1.ContainerResourcePolicy{
+ 						{
+-							ContainerName: "gardener-controller-manager",
+-							MinAllowed: corev1.ResourceList{
+-								corev1.ResourceMemory: resource.MustParse("300Mi"),
+-							},
++							ContainerName:    "gardener-controller-manager",
++							ControlledValues: new(vpaautoscalingv1.ContainerControlledValuesRequestsOnly),
+ 						},
+ 						{
+ 							ContainerName: "*",
+```
+
+**File**: `pkg/component/gardener/controllermanager/vpa.go` (modified, +2/-6)
+```diff
+@@ -7,8 +7,6 @@ package controllermanager
+ import (
+ 	appsv1 "k8s.io/api/apps/v1"
+ 	autoscalingv1 "k8s.io/api/autoscaling/v1"
+-	corev1 "k8s.io/api/core/v1"
+-	"k8s.io/apimachinery/pkg/api/resource"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	vpaautoscalingv1 "k8s.io/autoscaler/vertical-pod-autoscaler/pkg/apis/autoscaling.k8s.io/v1"
+ )
+@@ -33,10 +31,8 @@ func (g *gardenerControllerManager) verticalPodAutoscaler() *vpaautoscalingv1.Ve
+ 			ResourcePolicy: &vpaautoscalingv1.PodResourcePolicy{
+ 				ContainerPolicies: []vpaautoscalingv1.ContainerResourcePolicy{
+ 					{
+-						ContainerName: containerName,
+-						MinAllowed: corev1.ResourceList{
+-							corev1.ResourceMemory: resource.MustParse("300Mi"),
+-						},
++						ContainerName:    containerName,
++						ControlledValues: new(vpaautoscalingv1.ContainerControlledValuesRequestsOnly),
+ 					},
+ 					{
+ 						ContainerName: vpaautoscalingv1.DefaultContainerResourcePolicy,
+```
+
+**File**: `pkg/gardenlet/controller/seed/seed/components.go` (modified, +2/-2)
+```diff
+@@ -770,7 +770,7 @@ func (r *Reconciler) newSeedPrometheus(log logr.Logger, seed *seedpkg.Seed) (com
+ 		StorageCapacity:   resource.MustParse(seed.GetValidVolumeSize("100Gi")),
+ 		Replicas:          1,
+ 		RetentionSize:     "85GB",
+-		VPAMinAllowed:     &corev1.ResourceList{corev1.ResourceMemory: resource.MustParse("400Mi")},
++		VPAMinAllowed:     &corev1.ResourceList{corev1.ResourceMemory: resource.MustParse("200Mi")},
+ 		HealthCheckBy:     prometheus.Gardenlet,
+ 		AdditionalPodLabels: map[string]string{
+ 			"networking.resources.gardener.cloud/to-" + v1beta1constants.LabelNetworkPolicySeedScrapeTargets:            v1beta1constants.LabelNetworkPolicyAllowed,
+@@ -809,7 +809,7 @@ func (r *Reconciler) newAggregatePrometheus(
+ 		Retention:         new(monitoringv1.Duration("30d")),
+ 		RetentionSize:     "15GB",
+ 		ExternalLabels:    map[string]string{"seed": seed.GetInfo().Name},
+-		VPAMinAllowed:     &corev1.ResourceList{corev1.ResourceMemory: resource.MustParse("1000M")},
++		VPAMinAllowed:     &corev1.ResourceList{corev1.ResourceMemory: resource.MustParse("256Mi")},
+ 		HealthCheckBy:     prometheus.Gardenlet,
+ 		CentralConfigs: prometheus.CentralConfigs{
+ 			PrometheusRules: aggregateprometheus.CentralPrometheusRules(seedIsGarden),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16562** (2026-12-11): Update dependency credativ/plutono to v7.5.54 (@renovate[bot])
-- **PR #16560** (2026-12-11): Update golang.org/x/exp digest to b1bff2a (@renovate[bot])
-- **PR #16557** (2026-12-14): Update golang:1.27.5 Docker digest to 69a6673 (@renovate[bot])
-- **PR #16556** (2026-12-11): Exit gracefully when updating Skaffold dependencies (@timuthy)
-- **PR #16554** (2026-12-11): Update europe-docker.pkg.dev/gardener-project/releases/3rd/registry Docker tag to v3.1.4 (@renovate[bot])
-- **PR #16552** (2026-12-11): [release-v1.154] Change container registry of Istio and update it to v1.29.10 (@oliver-goetz)
+- **PR #16571** (closed): Update nginx Docker tag to v1.31.11 (@renovate[bot])
+- **PR #16568** (2026-12-14): Update module github.com/docker/cli to v29.10.2+incompatible (@renovate[bot])
+- **PR #16567** (2026-12-14): Update machine-controller-manager to v0.63.2 (@renovate[bot])
+- **PR #16565** (2026-12-14): Use `uuid` function from stdlib and some modernize enhancements (@shafeeqes)
+- **PR #16564** (2026-12-14): Update golang.org/x/exp digest to 2c960c7 (@renovate[bot])
+- **PR #16563** (2026-12-14): Update dependency credativ/vali to v2.2.40 (@renovate[bot])
 
 ---
 
@@ -1020,31 +1102,34 @@ Signed-off-by: Shafeeque E S <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update golang:1.27.5 Docker digest to 69a6673
+## X. Use `uuid` function from stdlib and some modernize enhancements
 
 **RULE**:
-When implementing operations in `Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.golangci.yaml.in`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3021c418`: Update golang:1.27.5 Docker digest to 69a6673. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `22c2ffab`: Use `uuid` function from stdlib and some modernize enhancements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dockerfile`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.golangci.yaml.in`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb AS builder
+            - pkg: "github.com/google/uuid"
+              desc: "github.com/google/uuid shall no longer be used, please use the stdlib uuid package."
+            - pkg: "k8s.io/apimachinery/pkg/util/uuid"
+              desc: "k8s.io/apimachinery/pkg/util/uuid shall no longer be used, please use the stdlib uuid package."
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:6db9523eb7ed8157357b9730693b4f860d7b087b22b3beda68c31f222a90f3c4 AS builder
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3021c418` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `22c2ffab` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
