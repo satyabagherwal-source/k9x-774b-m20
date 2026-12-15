@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-BPYJ",
-    "timestamp": "2026-12-13T00:13:22.603Z",
-    "repository": "buresdv/Cork",
-    "learningId": "learn-github-buresdv-cork",
-    "contentHash": "bab3321ead7d5001e53e4b3fdf0315cc1cc1fb67cd3ab6264f04a5275300149c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-PZ7O",
-    "timestamp": "2026-12-13T00:24:27.780Z",
-    "repository": "crawlseo/crawlseo",
-    "learningId": "learn-github-crawlseo-crawlseo",
-    "contentHash": "1dc991c9bdb82d634e5929cfa1f3f9f4c57dbc8adace090dd3ea300c5f463b04",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-Q7TN",
-    "timestamp": "2026-12-13T00:24:38.939Z",
-    "repository": "pixeltable/pixeltable",
-    "learningId": "learn-github-pixeltable-pixeltable",
-    "contentHash": "0acf64c77be1286045b40b1b5863d81947f78b7c28f7f74fdf90a944e3fce97f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-6NM6",
     "timestamp": "2026-12-13T00:37:25.902Z",
     "repository": "watchexec/watchexec",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "e7f505d073d9dc36f84789218be67c8fe0c1b68c46d0f351c953b3c140f4ceea",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-1B3B",
+    "timestamp": "2026-12-15T09:56:29.159Z",
+    "repository": "dragonflydb/dragonfly",
+    "learningId": "learn-github-dragonflydb-dragonfly",
+    "contentHash": "4d4b817ae779a27fa42eef3409082ada3a1b36a0deae01921701ee58976cd3ba",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-1B4V",
+    "timestamp": "2026-12-15T09:56:29.215Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "1d72ae26643755f451a2d50c792ca30ba5e2676ab165ce3e445740c7841eb38d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-1EEH",
+    "timestamp": "2026-12-15T09:56:33.449Z",
+    "repository": "kubernetes-sigs/aws-load-balancer-controller",
+    "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
+    "contentHash": "85bbdd6253384f51d0b03d1766a9ff1196c4babfdc4b0b5f5928196055381e68",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

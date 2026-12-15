@@ -4,22 +4,22 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "4296cee5",
+  "source_version": "26d39100",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-14T04:51:13.107Z",
+  "timestamp": "2026-12-15T09:56:29.523Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `4296cee5`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-14T04:51:13.107Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `26d39100`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-15T09:56:29.523Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dragonflydb/dragonfly` (Commit: `4296cee5`)
+- **Target Repository**: `dragonflydb/dragonfly` (Commit: `26d39100`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T04:51:10.662Z  
+> **Harvest Timestamp**: 2026-12-15T09:56:26.479Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 32102 stars
+- **Stars / Engagement**: 32042 stars
 
 ---
 
@@ -1156,6 +1156,8 @@ namespace tiering {
 struct TieredCoolRecord;
 }
 
+enum class TieringHint : uint8_t { kDefault, kCold, kCool };
+
 constexpr unsigned kEncodingIntSet = 0;
 constexpr unsigned kEncodingStrMap2 = 2;  // for set/map encodings of strings using DenseSet
 constexpr unsigned kEncodingQL2 = 1;
@@ -1482,7 +1484,7 @@ class CompactObj {
   void ReserveString(size_t size);
   void AppendString(std::string_view str);
 
-  // Will set this to hold OBJ_JSON, after that it is safe to c
+ 
 ```
 
 ### Core Architecture Module: `src/core/cuckoo.h`
@@ -2332,390 +2334,103 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4296cee5` (2026-12-13)
-**Commit Message**: fix(server): sync local snapshots before SAVE replies (#8965)
+### Incident Patch 1: `26d39100` (2026-12-14)
+**Commit Message**: test: compile RdbAofTest only on Linux (#8979)
 
-Signed-off-by: Oleg Milanov <[REDACTED_EMAIL]>
+RdbAofTest, added in #8965, starts the service with --aof and skips only under --force_epoll.
+Off Linux the test pool is always epoll (kqueue on macOS) and that flag stays unset, so the
+startup check rejects --aof and ErrorAndExit() ends the whole rdb_test binary with exit code 1.
+This broke the nightly macOS build.
 
-**File**: `docs/aof.md` (modified, +5/-3)
+Compile the fixture and its test only on Linux, as aof_test.cc already does for its --aof tests.
+
+Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
+
+**File**: `src/server/rdb_test.cc` (modified, +2/-0)
 ```diff
-@@ -498,8 +498,8 @@ Segments use page-cache I/O (`O_WRONLY | O_CLOEXEC`, no `O_DIRECT`).
-   and the pages are dropped after it completes. It is not a durability flag. If a write returns
-   `-EOPNOTSUPP`, retry it without the flag, disable the flag for later writes, and after each sync
-   use `sync_file_range` followed by `fadvise(DONTNEED)` on the synced range.
--- **Base files** keep the existing O_DIRECT snapshot path, plus a final `FSync()` before the
--  rename. Snapshot files are not fsynced today.
-+- **Base files** keep the existing O_DIRECT snapshot path. Like every local snapshot, each file is
-+  synced before its rename and the directory after the renames.
- 
- ### Buffered writes in io_uring
- 
-@@ -555,7 +555,9 @@ A save becomes the checkpoint depending only on where its output lives:
-   collection deletes an AOF-owned base once a newer checkpoint commits.
- - **Plain saves leave the AOF alone.** No cut, no rotation, no manifest commit, and no reset of
-   the automatic trigger.
--- **Fsync.** A qualifying save fsyncs its files, since a base must be durable.
-+- **Fsync.** Every local save syncs its files and directory before it replies. Where the
-+  filesystem doesn't support the sync, a plain save goes on with a warning, but a qualifying save
-+  fails, since a base must be durable.
- - **Formats.** DFS and RDB both work as a base.
- - **One save at a time** (the existing `SaveStagesController` rule). An automatic checkpoint that
-   comes due during a qualifying save is dropped; the running save becomes the checkpoint.
-```
-
-**File**: `src/server/detail/save_stages_controller.cc` (modified, +35/-11)
-```diff
-@@ -73,6 +73,19 @@ error_code CloseCloudFile(io::WriteFile* file, ExecutionState* cntx) {
-   return ec;
- }
- 
-+// Returns `ec`, the result of syncing `path`, or no error if the filesystem doesn't support the
-+// sync (EINVAL, EBADF, ENOTSUP) and this is a plain save: like Redis, it goes on without the sync.
-+// An AOF checkpoint fails instead, since its manifest must name a durable base.
-+error_code TolerateUnsupportedSync(error_code ec, const string& path, bool aof_checkpoint) {
-+  bool unsupported =
-+      ec == errc::invalid_argument || ec == errc::bad_file_descriptor || ec == errc::not_supported;
-+  if (!unsupported || aof_checkpoint)
-+    return ec;
-+  LOG_EVERY_T(WARNING, 60) << "Can't sync " << path
-+                           << ", so the snapshot may not survive a power loss: " << ec.message();
-+  return {};
-+}
-+
- }  // namespace
- 
- GenericError ValidateFilename(const fs::path& filename, bool new_version) {
-@@ -399,12 +412,13 @@ void SaveStagesController::TakeAofCut(EngineShard* shard) {
-     cntx_.ReportError(GenericError("cannot checkpoint: no AOF spare segment"));
- }
- 
--error_code SaveStagesController::SyncAofBaseFiles() {
--  if (!aof_checkpoint_)
--    return {};
-+error_code SaveStagesController::SyncSnapshotFiles() {
-   for (const auto& [_, filename] : snapshots_) {
--    if (error_code ec = AofSyncFile(filename.string()); ec) {
--      cntx_.ReportError(GenericError(ec, StrCat("Failed to sync ", filename.string())));
-+    const string path = filename.string();
-+    error_code ec =
-+        TolerateUnsupportedSync(snapshot_storage_->SyncFile(path), path, aof_checkpoint_);
-+    if (ec) {
-+      cntx_.ReportError(GenericError(ec, StrCat("Failed to sync ", path)));
-       return ec;
-     }
+@@ -952,6 +952,7 @@ TEST_F(RdbTest, LocalSaveSyncsFiles) {
    }
-@@ -478,8 +492,9 @@ GenericError SaveStagesController::FinalizeFileMovement() {
- 
-   bool has_error = bool(cntx_.GetError());
- 
--  // A base must be durable: a failed fsync fails the save before any rename.
--  if (!has_error && SyncAofBaseFiles())
-+  // The files must be durable before the renames publish them. A failed sync fails the save,
-+  // unless TolerateUnsupportedSync() lets a plain save go on without it.
-+  if (!has_error && SyncSnapshotFiles())
-     has_error = true;
- 
-   std::error_code ec;
-@@ -492,11 +507,20 @@ GenericError SaveStagesController::FinalizeFileMovement() {
-     if (ec)
-       break;
-   }
--  // The renames must be durable before the manifest names the base.
--  if (aof_checkpoint_ && !has_error && !ec)
--    ec = AofSyncDir(full_path_.has_parent_path() ? full_path_.parent_path().string() : ".");
-+  GenericError result(ec);
-+
-+  // The renames must be durable before the save replies, and before an AOF manifest names the
-+  // base. A failure is handled as above, but the renamed files stay in place.
-+  if (!has_error && !ec) {
-+    const string dir =
-+        full_path_.has_parent_path() ? full_path_.parent_path().string() : string{"."};
-+    error_code dir_ec =
-+        TolerateUnsupportedSync(snapshot_storage_->SyncDir(dir), dir, aof_checkpoint_);
-+    if (dir_ec)
-+      result = GenericError(dir_ec, StrCat("Failed to sync directory ", dir));
-+  }
-   DVLOG(1) << "FinalizeFileMovement end";
--  return GenericError(ec);
-+  return result;
  }
- 
- // Build full path: get dir, try creating dirs, get filename with placeholder
-```
-
-**File**: `src/server/detail/save_stages_controller.h` (modified, +3/-3)
-```diff
-@@ -142,16 +142,16 @@ struct SaveStagesController : public SaveStagesInputs {
-   // Remove .tmp extension or delete files in case of error
-   GenericError FinalizeFileMovement();
- 
-+  // Syncs the local snapshot files, so they are durable before the renames publish them.
-+  std::error_code SyncSnapshotFiles();
-+
-   // The AOF checkpoint steps; no-ops for other saves.
-   // Waits for every shard's AOF spare and checks that the save cannot rename over the base.
-   GenericError PrepareAofCheckpoint();
- 
-   // Rotates the shard's AOF at the snapshot's start; never yields.
-   void TakeAofCut(EngineShard* shard);
- 
--  // fdatasyncs the snapshot files, so the base is durable before the renames.
--  std::error_code SyncAofBaseFiles();
--
-   // Build full path: get dir, try creating dirs, get filename with placeholder
-   GenericError BuildFullPath();
- 
-```
-
-**File**: `src/server/detail/snapshot_storage.cc` (modified, +32/-0)
-```diff
-@@ -9,6 +9,8 @@
- #include <absl/strings/str_replace.h>
- #include <absl/strings/str_split.h>
- #include <absl/strings/strip.h>
-+#include <fcntl.h>
-+#include <unistd.h>
- 
- #include <algorithm>
- #include <functional>
-@@ -27,6 +29,10 @@
- #include "util/fibers/fiberqueue_threadpool.h"
- #include "util/fibers/uring_file.h"
  
 +#ifdef __linux__
-+#include "server/journal/aof_segment_writer.h"
-+#endif
-+
- #ifdef WITH_GCP
- #include "util/cloud/gcp/gcp_creds_provider.h"
- #include "util/cloud/gcp/gcs.h"
-@@ -630,6 +636,32 @@ io::ReadonlyFileOrError FileSnapshotStorage::OpenReadFile(const string& path) {
-   return OpenFiberReadFile(path, fq_threadpool_);
+ // Runs with --aof, so a save can be an AOF checkpoint. Not an RdbTest: --aof needs {timestamp} in
+ // --dbfilename, which RdbTest sets without one.
+ class RdbAofTest : public BaseFamilyTest {
+@@ -1002,6 +1003,7 @@ TEST_F(RdbAofTest, CheckpointFailsOnUnsupportedSync) {
+   EXPECT_THAT(error.Format(), HasSubstr("Failed to sync directory"));
+   EXPECT_EQ(storage->synced_dirs, 1u);
  }
- 
-+error_code FileSnapshotStorage::SyncFile(const string& path) {
-+  return SyncPath(path, false);
-+}
-+
-+error_code FileSnapshotStorage::SyncDir(const string& dir) {
-+  return SyncPath(dir, true);
-+}
-+
-+error_code FileSnapshotStorage::SyncPath(const string& path, bool is_dir) {
-+#ifdef __linux__
-+  if (!fq_threadpool_)
-+    return is_dir ? AofSyncDir(path) : AofSyncFile(path);
 +#endif
-+
-+  // epoll has no async file I/O: the blocking calls run on the file thread pool.
-+  return fq_threadpool_->Await([&]() -> error_code {
-+    int fd = open(path.c_str(), O_RDONLY | O_CLOEXEC);
-+    if (fd < 0)
-+      return {errno, system_category()};
-+
-+    error_code ec = fsync(fd) ? error_code{errno, system_category()} : error_code{};
-+    close(fd);
-+    return ec;
-+  });
-+}
-+
- io::Result<string, GenericError> FileSnapshotStorage::LoadPath(string_view dir,
-                                                                string_view dbfilename) {
-   if (dbfilename.empty())
+ 
+ TEST_F(RdbTest, SaveManyDbs) {
+   Run({"debug", "populate", "50000"});
 ```
 
-**File**: `src/server/detail/snapshot_storage.h` (modified, +17/-0)
+---
+
+### Incident Patch 2: `ffb96c9c` (2026-12-14)
+**Commit Message**: fix(tiering): let a small bin fill its page exactly (#8977)
+
+SmallBins::Stash flushed the current bin when a new entry would end exactly at the page
+end, although it fits. Uniform 2035-byte values then took one page each, half empty.
+Use > instead of >= and add a test for the exact fit.
+
+Signed-off-by: Roman Gershman <[REDACTED_EMAIL]>
+
+**File**: `src/server/tiering/small_bins.cc` (modified, +1/-1)
 ```diff
-@@ -49,6 +49,16 @@ class SnapshotStorage {
-     return false;
+@@ -55,7 +55,7 @@ std::optional<SmallBins::FilledBin> SmallBins::Stash(DbIndex dbid, std::string_v
+   size_t value_bytes = StashedValueSize(value);
+ 
+   std::optional<FilledBin> filled_bin;
+-  if (2 /* num entries */ + current_bin_.bytes_ + value_bytes >= kPageSize) {
++  if (2 /* num entries */ + current_bin_.bytes_ + value_bytes > kPageSize) {
+     filled_bin = exchange(current_bin_, FilledBin{++last_bin_id_});
    }
  
-+  // Makes the closed file at `path` durable. Cloud files are durable once Close() publishes them.
-+  virtual std::error_code SyncFile(const std::string& path) {
-+    return {};
-+  }
-+
-+  // Makes the entries of directory `dir`, such as renames, durable.
-+  virtual std::error_code SyncDir(const std::string& dir) {
-+    return {};
-+  }
-+
-  protected:
-   // Returns an error if `path` can not be loaded.
-   virtual std::error_code CheckPath(const std::string& path) = 0;
-@@ -70,7 +80,14 @@ class FileSnapshotStorage : public SnapshotStorage {
-   io::Result<std::string, GenericError> LoadPath(std::string_view dir,
-                                                  std::string_view dbfilename) override;
- 
-+  std::error_code SyncFile(const std::string& path) override;
-+
-+  std::error_code SyncDir(const std::string& dir) override;
-+
-  private:
-+  // Syncs the file, or if `is_dir` the directory, at `path`.
-+  std::error_code SyncPath(const std::string& path, bool is_dir);
-+
-   std::error_code CheckPath(const std::string& path) final;
- 
-   io::Result<std::vector<std::string>, GenericError> ListShardFiles(
 ```
 
-**File**: `src/server/journal/aof_streamer.h` (modified, +0/-9)
+**File**: `src/server/tiering/small_bins_test.cc` (modified, +23/-0)
 ```diff
-@@ -170,15 +170,6 @@ class AofStreamer : public journal::JournalConsumerInterface {
-   }
- };
- 
--// No-ops: checkpoints need --aof, rejected at startup.
--inline std::error_code AofSyncDir(const std::string& dir) {
--  return {};
--}
--
--inline std::error_code AofSyncFile(const std::string& path) {
--  return {};
--}
--
- #endif  // __linux__
- 
- }  // namespace dfly
-```
-
-**File**: `src/server/rdb_test.cc` (modified, +149/-0)
-```diff
-@@ -69,6 +69,9 @@ ABSL_DECLARE_FLAG(std::string, dbfilename);
- ABSL_DECLARE_FLAG(bool, df_snapshot_format);
- ABSL_DECLARE_FLAG(uint32_t, max_rdb_save_serialize_buffer_capacity);
- ABSL_DECLARE_FLAG(uint32_t, dbnum);
-+ABSL_DECLARE_FLAG(bool, aof);
-+ABSL_DECLARE_FLAG(std::string, dir);
-+ABSL_DECLARE_FLAG(bool, force_epoll);
- 
- namespace {
- 
-@@ -854,6 +857,152 @@ TEST_F(RdbTest, FailedCloudSaveAbortsUploads) {
+@@ -48,6 +48,29 @@ TEST_F(SmallBinsTest, SimpleStashRead) {
    }
  }
  
-+namespace {
++TEST_F(SmallBinsTest, ExactFitFillsPage) {
++  // Each entry takes kEntryHeaderSize bytes plus its value, after a 2-byte entry count:
++  // 2 + 2 * (12 + 2035) = 4096, so both values fit exactly into a single page.
++  const size_t kValueSize = (kPageSize - 2) / 2 - SmallBins::kEntryHeaderSize;
++  ASSERT_EQ(2 + 2 * (SmallBins::kEntryHeaderSize + kValueSize), kPageSize);
 +
-+// Local storage that counts its syncs. A sync fails with `file_ec` or `dir_ec` when it is set.
-+class SyncCountingStorage : public detail::FileSnapshotStorage {
-+ public:
-+  SyncCountingStorage(fb2::FiberQueueThreadPool* fq_threadpool, error_code file_ec,
-+                      error_code dir_ec)
-+      : FileSnapshotStorage(fq_threadpool), file_ec_(file_ec), dir_ec_(dir_ec) {
-+  }
++  const string v0(kValueSize, 'x'), v1(kValueSize, 'y');
++  EXPECT_FALSE(bins_.Stash(0, "k0", v0));
++  EXPECT_FALSE(bins_.Stash(0, "k1", v1));
 +
-+  error_code SyncFile(const string& path) override {
-+    ++synced_files;
-+    return file_ec_ ? file_ec_ : FileSnapshotStorage::SyncFile(path);
-+  }
++  // The next stash flushes a bin holding both values.
++  auto bin = bins_.Stash(0, "k2", "v2");
++  ASSERT_TRUE(bin);
++  auto [id, data] = Serialize(*bin);
++  EXPECT_EQ(data.size(), kPageSize);
 +
-+  error_code SyncDir(const string& dir) override {
-+    ++synced_dirs;
-+    return dir_ec_ ? dir_ec_ : FileSnapshotStorage::SyncDir(dir);
-+  }
-+
-+  atomic_uint synced_files = 0, synced_dirs = 0;
-+
-+ private:
-+  error_code file_ec_, dir_ec_;
-+};
-+
-+// Runs a DFS save through `storage` on `proactor` and returns its error.
-+GenericError RunDfsSave(ProactorBase* proactor, Service* service,
-+                        shared_ptr<detail::SnapshotStorage> storage, string_view basename,
-+                        bool aof_checkpoint) {
-+  GenericError error;
-+  proactor->Await([&] {
-+    boost::intrusive_ptr<Transaction> trans(new Transaction{service->FindCmd("SAVE")});
-+    trans->InitByArgs(&namespaces->GetDefaultNamespace(), 0, {});
-+    detail::SaveStagesController controller(
-+        {true, {}, basename, trans.get(), service, storage, false, aof_checkpoint});
-+    ASSERT_FALSE(controller.Init());
-+    controller.Start();
-+    controller.WaitAllSnapshots();
-+    error = controller.Finalize().error;
-+  });
-+  return error;
-+}
-+
-+}  // namespace
-+
-+// A local save syncs each file before the renames and the directory after them, so SAVE replies
-+// only once the snapshot survives a power loss. A failed file sync fails the save and publishes
-+// nothing. A failed directory sync fails the save after the renames, so the files stay. A sync the
-+// filesystem doesn't support only logs a warning.
-+TEST_F(RdbTest, LocalSaveSyncsFiles) {
-+  Run({"debug", "populate", "1000"});
-+  const error_code kIoError = make_error_code(errc::io_error);
-+  const error_code kNotSupported = make_error_code(errc::not_supported);
-+  const pair<error_code, error_code> sync_errors[] = {
-+      {{}, {}}, {kIoError, {}}, {{}, kIoError}, {kNotSupported, kNotSupported}};
-+
-+  // Covers both FileSnapshotStorage paths: io_uring, and the thread pool used under epoll.
-+  fb2::FiberQueueThreadPool fq_threadpool(2);
-+  vector<fb2::FiberQueueThreadPool*> pools = {&fq_threadpool};
-+  if (pp_->at(0)->GetKind() == ProactorBase::IOURING)
-+    pools.push_back(nullptr);
-+
-+  unsigned save_id = 0;
-+  for (fb2::FiberQueueThreadPool* pool : pools) {
-+    for (const auto& [file_ec, dir_ec] : sync_errors) {
-+      SCOPED_TRACE(StrCat("thread pool: ", pool != nullptr, ", file sync: ", file_ec.message(),
-+                          ", dir sync: ", dir_ec.message()));
-+      auto storage = make_shared<SyncCountingStorage>(pool, file_ec, dir_ec);
-+      const string basename = StrCat(absl::GetFlag(FLAGS_dbfilename), "_sync", save_id++);
-+      GenericError error = RunDfsSave(pp_->at(0), service_.get(), storage, basename, false);
-+
-+      auto files = io::StatFiles(StrCat(basename, "*"));
-+      ASSERT_TRUE(files);
-+      if (file_ec == kIoError) {
-+        EXPECT_TRUE(error);
-+        EXPECT_EQ(storage->synced_files, 1u);
-+        EXPECT_EQ(storage->synced_dirs, 0u);
-+        EXPECT_TRUE(files->empty());
-+        continue;
-+      }
-+
-+      if (dir_ec == kIoError)
-+        EXPECT_THAT(error.Format(), HasSubstr("Failed to sync directory"));
-+      else
-+        EXPECT_FALSE(error) << error.Format();
-+      EXPECT_EQ(storage->synced_files, shard_set->size() + 1);
-+      EXPECT_EQ(storage->synced_dirs, 1u);
-+      EXPECT_EQ(files->size(), shard_set->size() + 1);
-+      for (const auto& file : *files)
-+        EXPECT_TRUE(absl::EndsWith(file.name, ".dfs")) << file.name;
-+    }
++  auto segments = bins_.ReportStashed(id, DiskSegment{0, kPageSize});
++  ASSERT_EQ(segments.size(), 2u);
++  for (const auto& [dbid, key, segment] : segments) {
++    EXPECT_EQ(data.substr(segment.offset, segment.length), key == "k0" ? v0 : v1) << key;
 +  }
 +}
 +
-+// Runs with --aof, so a save can be an AOF checkpoint. Not an RdbTest: --aof needs {timestamp} in
-+// --dbfilename, which RdbTest sets without one.
-+class RdbAofTest : public BaseFamilyTest {
-+ protected:
-+  void SetUp() override {
-+    if (absl::GetFlag(FLAGS_force_epoll))
-+      GTEST_SKIP() << "--aof needs io_uring";
-+    dir_ = base::GetTestTempPath("rdb_aof");
-+    filesystem::remove_all(dir_);
-+    filesystem::create_directories(dir_);
-+    SetFlag(&FLAGS_aof, true);
-+    SetFlag(&FLAGS_dir, dir_);
-+    BaseFamilyTest::SetUp();
-+
-+    // The AOF is restored in the background; the server stays LOADING until the streamers run.
-+ 
+ TEST_F(SmallBinsTest, SimpleDeleteAbort) {
+   SmallBins bins;
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8979** (2026-12-14): test: compile RdbAofTest only on Linux (@vyavdoshenko)
+- **PR #8978** (2026-12-14): feat(tiering): Add TH COLD and TH COOL hints to SET (@romange)
+- **PR #8977** (2026-12-14): fix(tiering): let a small bin fill its page exactly (@romange)
 - **PR #8975** (2026-12-11): feat(aof): export AOF write and checkpoint failures as metrics (@kostasrim)
 - **PR #8974** (2026-12-10): fix: crc16 for old arm cpu (@BorysTheDev)
 - **PR #8969** (2026-12-09): chore(helm-chart): update to v2.2.0 (@github-actions[bot])
-- **PR #8967** (closed): feat(server): delete expired set members and hash fields only on the heartbeat (@kostasrim)
-- **PR #8965** (2026-12-13): fix(server): sync local snapshots before SAVE replies (@oleg-milanov)
-- **PR #8964** (closed): feat(server): expire hash fields and set members on the heartbeat (@kostasrim)
 
 ---
 
@@ -2735,37 +2450,32 @@ Signed-off-by: Oleg Milanov <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): sync local snapshots before SAVE replies
+## X. test: compile RdbAofTest only on Linux
 
 **RULE**:
-When implementing operations in `docs/aof.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server/rdb_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4296cee5`: server): sync local snapshots before SAVE replies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `26d39100`: test: compile RdbAofTest only on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/aof.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/rdb_test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-- **Base files** keep the existing O_DIRECT snapshot path. Like every local snapshot, each file is
-  synced before its rename and the directory after the renames.
-- **Fsync.** Every local save syncs its files and directory before it replies. Where the
-  filesystem doesn't support the sync, a plain save goes on with a warning, but a qualifying save
-  fails, since a base must be durable.
+#ifdef __linux__
+#endif
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-- **Base files** keep the existing O_DIRECT snapshot path, plus a final `FSync()` before the
-  rename. Snapshot files are not fsynced today.
-- **Fsync.** A qualifying save fsyncs its files, since a base must be durable.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4296cee5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `26d39100` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -19091,3 +19091,6 @@
 | `CYCLE-20261215-5V9O` | `2026-12-15T09:32:02.316Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14146` | Yes (`4a7a7939...`) |
 | `CYCLE-20261215-5WZD` | `2026-12-15T09:32:04.537Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14147` | Yes (`e7f505d0...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T09:32:50.679Z` | `nginx-kubernetes-ingress` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-B126C6F4` [Domain L] | Yes (`d52978a2...`) |
+| `CYCLE-20261215-1B3B` | `2026-12-15T09:56:29.159Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14148` | Yes (`4d4b817a...`) |
+| `CYCLE-20261215-1B4V` | `2026-12-15T09:56:29.215Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14148` | Yes (`1d72ae26...`) |
+| `CYCLE-20261215-1EEH` | `2026-12-15T09:56:33.449Z` | `kubernetes-sigs/aws-load-balancer-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14149` | Yes (`85bbdd62...`) |

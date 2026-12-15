@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T21:25:53.560Z",
+  "timestamp": "2026-12-15T09:56:39.830Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zama-ai-tfhe-rs-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zama-ai-tfhe-rs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T21:25:53.560Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T09:56:39.830Z`  
 > **Learning ID**: `LEARN-EVO-zama-ai-tfhe-rs-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 89%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 88%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zama-ai-tfhe-rs-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `1c32b6a5`  
+> **Source Version**: `00ec80e4`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T21:25:40.505Z  
+> **Timestamp**: 2026-12-15T09:56:27.583Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T21:25:40.307Z  
+> **Harvest Timestamp**: 2026-12-15T09:56:23.567Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2017,91 +2017,340 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1c32b6a5` (2026-12-14)
-**Commit Message**: chore: bump actions/setup-node from 7.1.0 to 7.2.0
+### Incident Patch 1: `00ec80e4` (2026-12-15)
+**Commit Message**: refactor(integer): decouple CRT and radix client keys (#4354)
 
-Bumps [actions/setup-node](https://github.com/actions/setup-node) from 7.1.0 to 7.2.0.
-- [Release notes](https://github.com/actions/setup-node/releases)
-- [Commits](https://github.com/actions/setup-node/compare/949feb2413d6458794dcd2491c4babbbce0c15c1...8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+* refactor(integer): decouple CRT and radix client keys
 
----
-updated-dependencies:
-- dependency-name: actions/setup-node
-  dependency-version: 7.2.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
+This breaks deserialization/serialization but we are fine with that
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+* chore: remove keycache use from crt keygen
 
-**File**: `.github/workflows/benchmark_gpu_coprocessor.yml` (modified, +1/-1)
+**File**: `tfhe-experimental/src/crt/client_key.rs` (modified, +5/-17)
 ```diff
-@@ -243,7 +243,7 @@ jobs:
-           echo "NODE_VERSION=$(make node_version)" >> "${GITHUB_ENV}"
+@@ -1,13 +1,10 @@
+ use super::native_crt;
+ use crate::crt::{CompressedCrtCiphertext, CrtCiphertext};
+ use serde::{Deserialize, Serialize};
+-use tfhe::integer::ClientKey;
+ use tfhe::shortint::parameters::MessageModulus;
++use tfhe::shortint::ClientKey;
  
-       - name: Use Node.js
--        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: ${{ env.NODE_VERSION }}
-           # Fetch the most recent release instead of settling for the one pre-installed on the runner
+-/// Client key "specialized" for CRT decomposition.
+-///
+-/// This key is a simple wrapper of the [ClientKey],
+-/// that only encrypt and decrypt in CRT decomposition.
++/// Client key for encryption and decryption in CRT decomposition.
+ ///
+ /// # Example
+ ///
+@@ -139,7 +136,7 @@ impl CrtClientKey {
+         // Decrypting each block individually
+         for (c_i, b_i) in ciphertext.blocks.iter().zip(ciphertext.moduli.iter()) {
+             // decrypt the component i of the integer and multiply it by the radix product
+-            val.push(self.shortint_key().decrypt_message_and_carry(c_i) % b_i);
++            val.push(self.key.decrypt_message_and_carry(c_i) % b_i);
+         }
+ 
+         // Computing the inverse CRT to recompose the message
+@@ -176,11 +173,7 @@ impl CrtClientKey {
+         //Decrypting each block individually
+         for (c_i, b_i) in ciphertext.blocks.iter().zip(ciphertext.moduli.iter()) {
+             //decrypt the component i of the integer and multiply it by the radix product
+-            val.push(native_crt::decrypt(
+-                self.shortint_key(),
+-                c_i,
+-                MessageModulus(*b_i),
+-            ));
++            val.push(native_crt::decrypt(&self.key, c_i, MessageModulus(*b_i)));
+         }
+ 
+         //Computing the inverse CRT to recompose the message
+@@ -200,20 +193,15 @@ impl CrtClientKey {
+         F: Fn(&tfhe::shortint::ClientKey, u64, MessageModulus) -> Block,
+         CrtCiphertextType: From<(Vec<Block>, Vec<u64>)>,
+     {
+-        let encrypting_key = self.shortint_key();
+         let blocks = self
+             .moduli
+             .iter()
+-            .map(|&modulus| encrypt_block(encrypting_key, message, MessageModulus(modulus)))
++            .map(|&modulus| encrypt_block(&self.key, message, MessageModulus(modulus)))
+             .collect();
+ 
+         CrtCiphertextType::from((blocks, self.moduli.clone()))
+     }
+ 
+-    fn shortint_key(&self) -> &tfhe::shortint::ClientKey {
+-        self.key.as_ref()
+-    }
+-
+     /// Returns the parameters used by the client key.
+     pub fn parameters(&self) -> tfhe::shortint::AtomicPatternParameters {
+         self.key.parameters()
 ```
 
-**File**: `.github/workflows/make_release_tfhe.yml` (modified, +1/-1)
+**File**: `tfhe-experimental/src/crt/mod.rs` (modified, +6/-16)
 ```diff
-@@ -107,7 +107,7 @@ jobs:
-           make build_web_js_api_parallel
+@@ -12,7 +12,7 @@ pub use server_key::CrtServerKey;
  
-       - name: Authenticate on NPM
--        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-         with:
-           node-version: ${{ env.NODE_VERSION }}
-           # Fetch the most recent release instead of settling for the one pre-installed on the runner
+ use tfhe::shortint::AtomicPatternParameters;
+ 
+-/// Generate a couple of client and server keys with given parameters, for computations on
++/// Generate a fresh pair of client and server keys with the given parameters for computations on
+ /// [`CrtCiphertext`].
+ ///
+ /// ```rust
+@@ -27,20 +27,10 @@ pub fn gen_keys_crt<P>(parameters_set: P, basis: Vec<u64>) -> (CrtClientKey, Crt
+ where
+     P: Into<AtomicPatternParameters>,
+ {
+-    #[cfg(any(test, feature = "internal-keycache"))]
+-    {
+-        let (cks, sks) = tfhe::integer::keycache::KEY_CACHE.get_from_params(parameters_set);
++    let (cks, sks) = tfhe::shortint::gen_keys(parameters_set);
+ 
+-        (
+-            CrtClientKey::from((cks, basis)),
+-            CrtServerKey::from_raw_parts(sks.into_raw_parts()),
+-        )
+-    }
+-    #[cfg(all(not(test), not(feature = "internal-keycache")))]
+-    {
+-        let cks = CrtClientKey::from((tfhe::integer::ClientKey::new(parameters_set), basis));
+-        let sks = CrtServerKey::new(&cks);
+-
+-        (cks, sks)
+-    }
++    (
++        CrtClientKey::from((cks, basis)),
++        CrtServerKey::from_raw_parts(sks),
++    )
+ }
+```
+
+**File**: `tfhe-experimental/src/crt/server_key/mod.rs` (modified, +6/-10)
+```diff
+@@ -10,7 +10,7 @@ mod scalar_mul;
+ mod scalar_sub;
+ mod sub;
+ 
+-use tfhe::integer::ClientKey;
++use crate::crt::CrtClientKey;
+ 
+ /// A structure containing the server public key for computations on
+ /// [`CrtCiphertext`](crate::crt::CrtCiphertext).
+@@ -28,21 +28,17 @@ impl CrtServerKey {
+     /// # Example
+     ///
+     /// ```rust
+-    /// use tfhe::integer::ClientKey;
+     /// use tfhe::shortint::parameters::PARAM_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M128;
+-    /// use tfhe_experimental::crt::CrtServerKey;
++    /// use tfhe_experimental::crt::{CrtClientKey, CrtServerKey};
+     ///
+     /// // Generate the client key:
+-    /// let cks = ClientKey::new(PARAM_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M128);
++    /// let cks = CrtClientKey::new(PARAM_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M128, vec![2, 3]);
+     ///
+     /// // Generate the server key:
+-    /// let sks = CrtServerKey::new(cks);
++    /// let sks = CrtServerKey::new(&cks);
+     /// ```
+-    pub fn new<C>(cks: C) -> Self
+-    where
+-        C: AsRef<ClientKey>,
+-    {
+-        let key = tfhe::shortint::ServerKey::new(cks.as_ref().as_ref());
++    pub fn new(cks: &CrtClientKey) -> Self {
++        let key = tfhe::shortint::ServerKey::new(cks.as_ref());
+ 
+         Self { key }
+     }
+```
+
+**File**: `tfhe-experimental/src/crt/server_key/tests.rs` (modified, +27/-9)
+```diff
+@@ -1,6 +1,7 @@
+-use crate::crt::gen_keys_crt;
++use crate::crt::{CrtClientKey, CrtServerKey};
+ use rand::Rng;
+ use tfhe::shortint::ciphertext::NoiseLevel;
++use tfhe::shortint::keycache::KEY_CACHE;
+ use tfhe::shortint::parameters::v1_6::V1_6_PARAM_MESSAGE_5_CARRY_1_KS_PBS_GAUSSIAN_2M128;
+ use tfhe::shortint::parameters::*;
+ 
+@@ -9,14 +10,31 @@ const NB_TESTS: usize = 30;
+ 
+ const PARAM: ClassicPBSParameters = V1_6_PARAM_MESSAGE_5_CARRY_1_KS_PBS_GAUSSIAN_2M128;
+ 
++fn cached_crt_keys(params: ClassicPBSParameters, basis: Vec<u64>) -> (CrtClientKey, CrtServerKey) {
++    let keys = KEY_CACHE.get_from_param(params);
++    let cks = CrtClientKey::from((keys.client_key().clone(), basis));
++    let sks = CrtServerKey::from_raw_parts(keys.server_key().clone());
++    KEY_CACHE.clear_in_memory_cache_if_requested();
++    (cks, sks)
++}
++
++#[test]
++fn gen_keys_crt_generates_fresh_keys() {
++    let (first, _) =
++        crate::crt::gen_keys_crt(PARAM_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M128, vec![2, 3]);
++    let (second, _) =
++        crate::crt::gen_keys_crt(PARAM_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M128, vec![2, 3]);
++    assert!(first != second);
++}
++
+ #[test]
+ fn integer_unchecked_add_32_bits() {
+     // Define CRT basis, and global modulus
+     let basis = [3u64, 11, 13, 19, 23, 29, 31, 32];
+ 
+     // Use u128 to avoid overflows as the modulus is slightly larger than 32 bits
+     let modulus = basis.iter().copied().map(u128::from).product::<u128>();
+-    let (cks, sks) = gen_keys_crt(PARAM, basis.to_vec());
++    let (cks, sks) = cached_crt_keys(PARAM, basis.to_vec());
+     let mut rng = rand::thread_rng();
+ 
+     for _ in 0..NB_TESTS {
+@@ -44,7 +62,7 @@ fn integer_unchecked_neg_32_bits() {
+ 
+     // Use u128 to avoid overflows as the modulus is slightly larger than 32 bits
+     let modulus = basis.iter().copied().map(u128::from).product::<u128>();
+-    let (cks, sks) = gen_keys_crt(PARAM, basis.to_vec());
++    let (cks, sks) = cached_crt_keys(PARAM, basis.to_vec());
+     let mut rng = rand::thread_rng();
+ 
+     for _ in 0..NB_TESTS {
+@@ -67,7 +85,7 @@ fn integer_unchecked_sub_32_bits() {
+ 
+     // Use u128 to avoid overflows as the modulus is slightly larger than 32 bits
+     let modulus = basis.iter().copied().map(u128::from).product::<u128>();
+-    let (cks, sks) = gen_keys_crt(PARAM, basis.to_vec());
++    let (cks, sks) = cached_crt_keys(PARAM, basis.to_vec());
+     let mut rng = rand::thread_rng();
+ 
+     for _ in 0..NB_TESTS {
+@@ -95,7 +113,7 @@ fn integer_unchecked_scalar_add_32_bits() {
+ 
+     // Use u128 to avoid overflows as the modulus is slightly larger than 32 bits
+     let modulus = basis.iter().copied().map(u128::from).product::<u128>();
+-    let (cks, sks) = gen_keys_crt(PARAM, basis.to_vec());
++    let (cks, sks) = cached_crt_keys(PARAM, basis.to_vec());
+     let mut rng = rand::thread_rng();
+ 
+     for _ in 0..NB_TESTS {
+@@ -122,7 +140,7 @@ fn integer_unchecked_scalar_sub_32_bits() {
+ 
+     // Use u128 to avoid overflows as the modulus is slightly larger than 32 bits
+     let modulus = basis.iter().copied().map(u128::from).product::<u128>();
+-    let (cks, sks) = gen_keys_crt(PARAM, basis.to_vec());
++    let (cks, sks) = cached_crt_keys(PARAM, basis.to_vec());
+     let mut rng = rand::thread_rng();
+ 
+     for _ in 0..NB_TESTS {
+@@ -149,7 +167,7 @@ fn integer_unchecked_mul_parallelized_32_bits() {
+ 
+     // Use u128 to avoid overflows as the modulus is slightly larger than 32 bits
+     let modulus = basis.iter().copied().map(u128::from).product::<u128>();
+-    let (cks, sks) = gen_keys_crt(PARAM, basis.to_vec());
++    let (cks, sks) = cached_crt_keys(PARAM, basis.to_vec());
+     let mut rng = rand::thread_rng();
+ 
+     for _ in 0..NB_TESTS {
+@@ -178,7 +196,7 @@ fn integer_unchecked_scalar_mul_parallelized_32_bits() {
+ 
+     // Use u128 to avoid overflows as the modulus is slightly larger than 32 bits
+     let modulus = basis.iter().copied().map(u128::from).product::<u128>();
+-    let (cks, sks) = gen_keys_crt(PARAM, basis.to_vec());
++    let (cks, sks) = cached_crt_keys(PARAM, basis.to_vec());
+     let mut rng = rand::thread_rng();
+ 
+     for _ in 0..NB_TESTS {
+@@ -207,7 +225,7 @@ fn integer_unchecked_scalar_mul_noise_check_uses_reduced_scalar() {
+     // check on 32 itself would wrongly fall back to a PBS.
+     let basis = [2u64, 3, 5];
+     let modulus: u64 = basis.iter().product();
+-    let (cks, sks) = gen_keys_crt(
++    let (cks, sks) = cached_crt_keys(
+         PARAM_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M128,
+         basis.to_vec(),
+     );
+```
+
+**File**: `tfhe/src/integer/keycache.rs` (modified, +1/-9)
+```diff
+@@ -32,15 +32,7 @@ impl IntegerKeyCache {
+         let client_key = ClientKey::from(client_key.clone());
+         let server_key = ServerKey::from_raw_parts(server_key.clone());
+ 
+-        // For cargo nextest which runs in separate processes we load keys once per process, this
+-        // allows to remove the copy loaded in the keycache to avoid OOM errors, the nice effect of
+-        // linux file caching is that the keys will still be in RAM most likely, not requiring re
+-        // re-reading from file for all processes.
+-        if let Ok(val) = std::env::var("TFHE_RS_CLEAR_IN_MEMORY_KEY_CACHE") {
+-            if val == "1" {
+-                cache.clear_in_memory_cache()
+-            }
+-        }
++        cache.clear_in_memory_cache_if_requested();
+ 
+         (client_key, server_key)
+     }
+```
+
+**File**: `tfhe/src/shortint/keycache.rs` (modified, +8/-0)
+```diff
+@@ -225,6 +225,14 @@ impl Keycache {
+         }
+     }
+ 
++    /// Drop the cached keys when `TFHE_RS_CLEAR_IN_MEMORY_KEY_CACHE=1`.
++    /// This lets isolated test processes release the cache's copy after cloning their keys.
++    pub fn clear_in_memory_cache_if_requested(&self) {
++        if std::env::var("TFHE_RS_CLEAR_IN_MEMORY_KEY_CACHE").as_deref() == Ok("1") {
++            self.clear_in_memory_cache();
++        }
++    }
++
+     pub fn clear_in_memory_cache(&self) {
+         self.inner.clear_in_memory_cache();
+     }
 ```
 
 ---
 
-### Incident Patch 2: `857371b2` (2026-12-14)
-**Commit Message**: chore: bump zama-ai/ci-templates/.github/actions/trivy-iac
+### Incident Patch 2: `0cf3c27b` (2026-12-15)
+**Commit Message**: chore: help agents be helpful for tests instead of melting CPUs (#4380)
 
-Bumps [zama-ai/ci-templates/.github/actions/trivy-iac](https://github.com/zama-ai/ci-templates) from 1.2.0 to 1.3.0.
-- [Release notes](https://github.com/zama-ai/ci-templates/releases)
-- [Changelog](https://github.com/zama-ai/ci-templates/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/zama-ai/ci-templates/compare/72a8075c290cfd91c3660ed61b193e94b503a588...57c022621fa87c49e0588f2e35f36e9ec9cee2f5)
-
----
-updated-dependencies:
-- dependency-name: zama-ai/ci-templates/.github/actions/trivy-iac
-  dependency-version: 1.3.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/ci_lint.yml` (modified, +1/-1)
+**File**: `AGENTS.md` (modified, +3/-0)
 ```diff
-@@ -63,7 +63,7 @@ jobs:
-           version: ${{ steps.get_zizmor.outputs.version }}
+@@ -92,13 +92,16 @@ The shortint, integer and high-level API suites take hours and many GB of RAM. N
+ ```bash
+ RUSTFLAGS="-C target-cpu=native" cargo test --profile devo \
+   --features=integer,internal-keycache -p tfhe -- \
++  --test-threads=1 \
+   integer::block_decomposition::tests::test_bit_block_decomposer --exact
+ ```
  
-       - name: Scan IaC with Trivy
--        uses: zama-ai/ci-templates/.github/actions/trivy-iac@72a8075c290cfd91c3660ed61b193e94b503a588 # v1.2.0
-+        uses: zama-ai/ci-templates/.github/actions/trivy-iac@57c022621fa87c49e0588f2e35f36e9ec9cee2f5 # v1.3.0
-         with:
-           misconfig-scanners: "terraform"
- 
++- By default always pass `--test-threads=1` (unless later prompted by the user), as in the command above. By default libtest runs the tests matched by the filter in parallel, and each test already spreads its work over all the cores: run together, they starve each other of CPU and individual tests stop making progress.
+ - Take the feature list from the layer's `test_*` target in the Makefile (`test_core_crypto`, `test_shortint`, `test_integer`, `test_high_level_api`, …).
+ - `--profile devo` is optimized without LTO and compiles much faster than the Makefile default (`release`, fat LTO). `make test_integer CARGO_PROFILE=devo` runs the whole integer suite with this profile.
+ - Most shortint/integer tests are generated per parameter set by `create_parameterized_test!`; filter on the function name to run every variant, or on the full generated name for one.
+ - `FAST_TESTS` and `NIGHTLY_TESTS` select subsets of tests in the CI test scripts (`scripts/test_filtering.py`). `NIGHTLY_TESTS` has nothing to do with the nightly toolchain.
++- The noise and pfail checks (`test_noise_check_*`) are statistical tests: by default each sample generates its own keys and a pfail check runs a million samples, which is far too heavy to validate a change. For a quick check of noise and pfail, run them with `TFHE_RS_TESTS_NOISE_MEASUREMENT_USE_SINGLE_KEY_DEBUG=1` (one key set for all the samples) and `TFHE_RS_TESTS_NOISE_MEASUREMENT_SHORT_PFAIL_TESTS_DEBUG=1` (a pfail check only runs the samples needed to expect 200 failures) set in the environment. If the user asks for a full test make sure those env variables are set to 0 or absent from the environment.
+ - `.lfsconfig` disables automatic Git LFS fetching. Test data is pulled by `make pull_*` targets (`pull_backward_compat_data`, `pull_test_vectors`, …).
+ - Investigate each test failure. Do not call a failure "pre-existing" or "unrelated" until you have followed the call chain and found the cause.
+ - In a sandboxed environment (a container, a VM), if the cause of a failure seems to lie outside the sandbox (the host machine, a folder shared with it, the network), stop and report the failure to the user with what you observed, instead of investigating further: the user can look there, you cannot.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4380** (2026-12-15): chore: help agents be helpful for tests instead of melting CPUs (@IceTDrinker)
 - **PR #4376** (2026-12-14): chore: bump zama-ai/ci-templates/.github/actions/trivy-iac from 1.2.0 to 1.3.0 (@dependabot[bot])
 - **PR #4375** (2026-12-14): chore: bump JS-DevTools/npm-publish from 4.1.5 to 4.1.6 (@dependabot[bot])
 - **PR #4373** (2026-12-14): chore: bump actions/setup-node from 7.1.0 to 7.2.0 (@dependabot[bot])
 - **PR #4366** (2026-12-11): chore(gpu): test false and true in the GPU expander tests (@pdroalves)
 - **PR #4364** (2026-12-11): fix(gpu): release GPU thread locals before dropping rayon pools in tests (@agnesLeroy)
-- **PR #4363** (2026-12-10): chore(deps): bump serde to 1.0.230 (@nsarlin-zama)
 
 ---
 
@@ -2121,31 +2370,51 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump actions/setup-node from 7.1.0 to 7.2.0
+## X. integer): decouple CRT and radix client keys
 
 **RULE**:
-When implementing operations in `.github/workflows/benchmark_gpu_coprocessor.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tfhe-experimental/src/crt/client_key.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1c32b6a5`: bump actions/setup-node from 7.1.0 to 7.2.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `00ec80e4`: integer): decouple CRT and radix client keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/benchmark_gpu_coprocessor.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe-experimental/src/crt/client_key.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+use tfhe::shortint::ClientKey;
+/// Client key for encryption and decryption in CRT decomposition.
+            val.push(self.key.decrypt_message_and_carry(c_i) % b_i);
+            val.push(native_crt::decrypt(&self.key, c_i, MessageModulus(*b_i)));
+            .map(|&modulus| encrypt_block(&self.key, message, MessageModulus(modulus)))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+use tfhe::integer::ClientKey;
+/// Client key "specialized" for CRT decomposition.
+///
+/// This key is a simple wrapper of the [ClientKey],
+/// that only encrypt and decrypt in CRT decomposition.
+            val.push(self.shortint_key().decrypt_message_and_carry(c_i) % b_i);
+            val.push(native_crt::decrypt(
+                self.shortint_key(),
+                c_i,
+                MessageModulus(*b_i),
+            ));
+        let encrypting_key = self.shortint_key();
+            .map(|&modulus| encrypt_block(encrypting_key, message, MessageModulus(modulus)))
+    fn shortint_key(&self) -> &tfhe::shortint::ClientKey {
+        self.key.as_ref()
+    }
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1c32b6a5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `00ec80e4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

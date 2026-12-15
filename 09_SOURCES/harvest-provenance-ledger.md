@@ -19124,3 +19124,6 @@ Every entry in this ledger must capture:
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `d381952d` | Multi-dimensional audit evidence | 2026-12-15T09:32:02.321Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `90f762d9` | Multi-dimensional audit evidence | 2026-12-15T09:32:04.543Z |
 | `learn-dom-l-b126c6f4` | `project://nginx-kubernetes-ingress` | `1de759a3` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md` | 2026-12-15T09:32:50.679Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `26d39100` | Multi-dimensional audit evidence | 2026-12-15T09:56:29.164Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `00ec80e4` | Multi-dimensional audit evidence | 2026-12-15T09:56:29.221Z |
+| `learn-github-kubernetes-sigs-aws-load-balancer-controller` | `https://github.com/kubernetes-sigs/aws-load-balancer-controller` | `1091d982` | Multi-dimensional audit evidence | 2026-12-15T09:56:33.454Z |

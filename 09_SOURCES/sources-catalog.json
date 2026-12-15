@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "1c32b6a5",
+    "sourceVersion": "00ec80e4",
     "license": "NOASSERTION",
-    "contentHash": "34e0cbc8573e1453b92ef90e47605e850f3c1fd57242b822dec44363f6c43b26",
-    "lastHarvestedAt": "2026-12-14T21:25:42.044Z",
+    "contentHash": "1d72ae26643755f451a2d50c792ca30ba5e2676ab165ce3e445740c7841eb38d",
+    "lastHarvestedAt": "2026-12-15T09:56:29.221Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "4296cee5",
+    "sourceVersion": "26d39100",
     "license": "NOASSERTION",
-    "contentHash": "2643447a658e289528cdc0506ecc3680e62219de7eab14dcf71e3460499bd8f5",
-    "lastHarvestedAt": "2026-12-14T04:51:12.703Z",
+    "contentHash": "4d4b817ae779a27fa42eef3409082ada3a1b36a0deae01921701ee58976cd3ba",
+    "lastHarvestedAt": "2026-12-15T09:56:29.164Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {
@@ -6703,10 +6703,10 @@
     "repository": "kubernetes-sigs/aws-load-balancer-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-    "sourceVersion": "2899b71c",
+    "sourceVersion": "1091d982",
     "license": "Apache-2.0",
-    "contentHash": "adc3d5d68fb536ea98222822ba415624c6fcce3123a98732ae60f097ea1b5d44",
-    "lastHarvestedAt": "2026-12-12T11:46:21.209Z",
+    "contentHash": "85bbdd6253384f51d0b03d1766a9ff1196c4babfdc4b0b5f5928196055381e68",
+    "lastHarvestedAt": "2026-12-15T09:56:33.454Z",
     "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller"
   },
   "qdrant-qdrant": {

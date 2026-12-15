@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T09:32:56.379Z",
+  "last_updated": "2026-12-15T09:56:41.566Z",
   "total_records": 4115,
   "domains": {
     "A": {
@@ -9948,8 +9948,8 @@
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "f95959778f315c011f8c398d299420e233b62f677413f13c592c09ac590a1883",
-      "created_at": "2026-12-14T04:51:13.561Z"
+      "content_hash": "070d8132326e601a060ec75af0b5d8fbaa081bea93245f501c0c7b5130273881",
+      "created_at": "2026-12-15T09:56:29.819Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -9966,8 +9966,8 @@
       "title": "Technical Construction Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-learnings-technical-construction-intelligence-dragonflydb-.md",
       "repository": "dragonflydb-dragonfly-learnings",
-      "content_hash": "af3cbea40ca3ff4c6ae81fc355fd9e7fecdfa9dd8a37f830480ec471e96f2906",
-      "created_at": "2026-12-14T04:51:21.635Z"
+      "content_hash": "b4ed7e39b66047dc039a2cd65982d1ce2b853c8896c6bc23af65982034bb0ea9",
+      "created_at": "2026-12-15T09:56:41.566Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants",
@@ -11964,8 +11964,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "0fcaffd83303c3b4e162d5d725e44127e5acf62c57bbb03ebbc930b2f8d40771",
-      "created_at": "2026-12-14T21:25:42.983Z"
+      "content_hash": "3a696b615f0a4baacadf81ded3d85d96190740b8a185644979e575de73195fae",
+      "created_at": "2026-12-15T09:56:29.871Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -29111,8 +29111,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "f4980f8a0ad690b6e299f3649a391499ed4a26548e23d255d74a78ab84d7e7bc",
-      "created_at": "2026-12-14T21:25:54.187Z"
+      "content_hash": "8a1b17d129def0674a108f4b7de6758090afe36409889f440d3b6bf822bc9140",
+      "created_at": "2026-12-15T09:56:40.294Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",
@@ -32849,8 +32849,8 @@
       "title": "Architecture Intelligence: kubernetes-sigs/aws-load-balancer-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubernetes-sigs-aws-load-balancer-controller-architecture-intelligence-kubernete.md",
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
-      "content_hash": "d3fd9b1b076ae67e2827f68ee3ef4580d7d999f070d846b24f3a54766e2032a3",
-      "created_at": "2026-12-12T11:46:21.883Z"
+      "content_hash": "fb1051fde84380f0482f6945d2e2847971a3cbc6cf2145930866a8e01369eee4",
+      "created_at": "2026-12-15T09:56:34.045Z"
     },
     "domain_intelligence-quality-verification-intelligence-cross-encoder-ms-marco-minilm-l6-v2-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-cross-encoder-ms-marco-minilm-l6-v2-core-invar",
@@ -32953,8 +32953,8 @@
       "title": "Architecture Intelligence: kubernetes-sigs-aws-load-balancer-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubernetes-sigs-aws-load-balancer-controller-learnings-architecture-intelligence.md",
       "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
-      "content_hash": "33238d0d5814210ad6dc4bb326dcae002d7eb7a38caf867deccfecb27dbd6c21",
-      "created_at": "2026-12-12T11:48:47.797Z"
+      "content_hash": "b3f8cc50f2d18353612151088efc48b958a5587b2f06e1c8587b24e9d91cefe5",
+      "created_at": "2026-12-15T09:56:39.035Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-core-invariants",
