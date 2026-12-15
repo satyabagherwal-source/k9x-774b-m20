@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T18:58:08.650Z",
+  "last_updated": "2026-12-15T19:12:56.109Z",
   "total_records": 4140,
   "domains": {
     "A": {
@@ -9883,8 +9883,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "ca82c2d35614b2bbef43c4a8944f8ff3c9474565613be63dc589a9a55767677f",
-      "created_at": "2026-12-15T10:36:03.169Z"
+      "content_hash": "10f425a1e82b9e79fd39503fc2ee7dc100800f2cdb820a68b6365c7b797fe42e",
+      "created_at": "2026-12-15T19:12:48.383Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9901,8 +9901,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "7b2f2349169e1e8d2c095775ef38ed5613602e59e717a3399325305e40a2d8cf",
-      "created_at": "2026-12-15T10:36:20.010Z"
+      "content_hash": "748ddae38a7654c4205f0dd0e21624048ad154cf35362f5f9c411ab8c30dcd6b",
+      "created_at": "2026-12-15T19:12:52.683Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -9955,8 +9955,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "ee5dd0b6e0c9c790d9e8f6b01a974a4a7aeab33c9f1b92ecbd39cd5698d99c96",
-      "created_at": "2026-12-15T18:12:11.569Z"
+      "content_hash": "453f95f910913f94cae6783a75ae65423307c422a022703085a6b5189649dfee",
+      "created_at": "2026-12-15T19:12:56.109Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10873,8 +10873,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "b872b105709e9877fb6ad76b81b9c936020389d42191d0818ba21580cef31c68",
-      "created_at": "2026-12-15T18:42:05.667Z"
+      "content_hash": "dab8d912c1c2ee1adbd81b6935461c8f8b73c84c67894b22517ae1f51f91ee2a",
+      "created_at": "2026-12-15T19:12:54.476Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",

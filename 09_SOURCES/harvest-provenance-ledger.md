@@ -19213,3 +19213,4 @@ Every entry in this ledger must capture:
 | `learn-github-iplug2-iplug2` | `https://github.com/iPlug2/iPlug2` | `2171bc71` | Multi-dimensional audit evidence | 2026-12-15T18:57:53.545Z |
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `31db8f28` | Multi-dimensional audit evidence | 2026-12-15T18:57:54.865Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `ee6e3c1f` | Multi-dimensional audit evidence | 2026-12-15T18:57:57.409Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `b50c758b` | Multi-dimensional audit evidence | 2026-12-15T19:12:47.695Z |

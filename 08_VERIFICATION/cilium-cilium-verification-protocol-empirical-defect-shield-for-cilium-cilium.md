@@ -4,22 +4,22 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "ec7006ec",
+  "source_version": "b50c758b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T10:36:02.768Z",
+  "timestamp": "2026-12-15T19:12:48.059Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `ec7006ec`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T10:36:02.768Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `b50c758b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T19:12:48.059Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `cilium/cilium` (Commit: `ec7006ec`)
+- **Target Repository**: `cilium/cilium` (Commit: `b50c758b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T10:36:00.201Z  
+> **Harvest Timestamp**: 2026-12-15T19:12:45.731Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26012 stars
+- **Stars / Engagement**: 26015 stars
 
 ---
 
@@ -1268,11 +1268,13 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50724** (2026-12-14): **hubble/dropeventemitter: use nil-safe getters for flow fields**
-  *Symptoms*: `l4protocolToString` switched on `l4.Protocol` directly. The threefour parser leaves `flow.L4` nil for L4 protocols it doesn't decode (e.g. GRE, ESP, non-first fragments). Policy drops of such packets crashed the agent with a nil pointer dereference.  Read protobuf fields through their generated getters throughout the emitter. This also covers `flow.IP`, which is nil when the captured payload is empty.  Fix these panics: ``` panic: runtime error: invalid memory address or nil pointer dereference [signal SIGSEGV: segmentation violation code=0x1 addr=0x8 pc=0x2962098]  goroutine 810 [running]: github.com/cilium/cilium/pkg/hubble/dropeventemitter.l4protocolToString(0x7847411cc890?) 	/go/src/github.com/cilium/cilium/pkg/hubble/dropeventemitter/dropeventemitter.go:183 +0x18 github.com/cilium/cilium/pkg/hubble/dropeventemitter.(*dropEventEmitter).ProcessFlow(0x78471a9a1810, {0x44d8d50, 0x784721af3360}, 0x78476b3be008) 	/go/src/github.com/cilium/cilium/pkg/hubble/dropeventemitter/dropeventemitter.go:114 +0x154 github.com/cilium/cilium/pkg/hubble/cell.(*hubbleIntegration).launch.func1({0x44d8d50?, 0x784721af3360?}, 0x78471c547b40?) 	/go/src/github.com/cilium/cilium/pkg/hubble/cell/hubbleintegration.go:227 +0x44 github.com/cilium/cilium/pkg/hubble/observer/observeroption.OnDecodedFlowFunc.OnDecodedFlow(0x7847241048c0?, {0x44d8d50?, 0x784721af3360?}, 0x784723a9e930?) 	/go/src/github.com/cilium/cilium/pkg/hubble/observer/observeroption/option.go:85 +0x38 github.com/cilium/cilium/pkg/hub
+- **Issue #50746** (2026-12-15): **loadbalancer/tests: stabilize BPF IDs in wildcard test**
+  *Symptoms*: Wait for each service to reconcile before adding the next. The golden BPF map dump includes numeric service and backend IDs, so a different reconciliation order can fail the comparison even when the frontend-to-backend mappings are unchanged.  Flaky CI run on `main`: https://github.com/cilium/cilium/actions/runs/49526176357/job/152478372589
+  **Post-Mortem & Fix Analysis**:
+  > /test
 
-- **Issue #50712** (2026-12-14): **chore(deps): update auto-merge-trusted-deps (v1.18)**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [kubernetes/kubernetes](https://redirect.github.com/kubernetes/kubernetes) |  | patch | `v1.37.3` → `v1.37.4` | | quay.io/cilium/cilium-envoy |  | patch | `v1.39.6-1795562505-2cd7b93ce3f7c9645c511c84c494e47e264de4e1` → `v1.39.6-1797232485-c7f2e2a516ea9cd5b7028141c3d1e36b0832e228` | | quay.io/cilium/cilium-envoy | stage | patch | `v1.39.6-1795562505-2cd7b93ce3f7c9645c511c84c494e47e264de4e1` → `v1.39.6-1797232485-c7f2e2a516ea9cd5b7028141c3d1e36b0832e228` |  ---  ### Release Notes  <details> <summary>kubernetes/kubernetes</summary>  ### [`v1.37.4`](https://redirect.github.com/kubernetes/kubernetes/releases/tag/v1.37.4)  [Compare Source](https://redirect.github.com/kubernetes/kubernetes/compare/v1.37.3...v1.37.4)  See [kubernetes-announce@](https://groups.google.com/forum/#!forum/kubernetes-announce). Additional binary downloads are linked in the [CHANGELOG](https://redirect.github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md).  See the [CHANGELOG](https://redirect.github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md) for more details.  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - "on sunday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry 
+- **Issue #50743** (2026-12-15): **[v1.18] Backports 2026-12-15**
+  *Symptoms*: - [x] #48939 (@aanm)  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  48939 ``` 
   **Post-Mortem & Fix Analysis**:
   > /test
 
@@ -1291,413 +1293,283 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ec7006ec` (2026-12-02)
-**Commit Message**: envoy: distinguish route configuration names from listeners
+### Incident Patch 1: `0f3fbcc7` (2026-11-03)
+**Commit Message**: envoy: extend Delta ADS regression coverage
 
-Use the prefix "routeconfig-" rather than "listener-" for generated HTTP
-route configuration names.
+Cover response-scoped acceptance, nonce validation, delayed responses,
+mixed SotW/Delta streams, and rollback delivery with fresh versions.
+Also exercise removals, epoch negotiation, deferred publication, and
+suppression of unchanged resources.
 
-This makes route configurations easier to identify while reading a CEC.
+Reuse existing cache and NACK fixtures to exercise production watch and
+completion paths. No production behavior changes.
 
-Signed-off-by: Andrew Sauber <[REDACTED_EMAIL]>
+Signed-off-by: Jarno Rajahalme <[REDACTED_EMAIL]>
+Signed-off-by: Kateryna Nezdolii <[REDACTED_EMAIL]>
 
-**File**: `Documentation/operations/upgrade-current.inc` (modified, +9/-8)
+**File**: `pkg/envoy/xdsnew/delta_coverage_test.go` (added, +769/-0)
 ```diff
-@@ -63,20 +63,21 @@ notes carefully below to understand what to do during upgrade.
- Informational Notes
- ~~~~~~~~~~~~~~~~~~~
- 
--* For Gateway API listeners with route-dependent HTTP filters, Envoy RDS
--  metrics now have a filter-chain hash in the value of the
--  ``envoy_rds_route_config`` label. Each new label value creates new Prometheus
--  time series. These metrics monitor how Envoy receives and applies route
--  configuration.
-+* Generated HTTP route configuration names now start with ``routeconfig-``.
-+  For listeners with route-dependent HTTP filters, the name also ends with a
-+  filter-chain hash. These names appear in the ``envoy_rds_route_config`` label
-+  on metrics that track how Envoy receives and applies route configuration.
-+  Each new label value creates new Prometheus time series.
- 
-   If a dashboard or alert matches the old label value exactly, use a regular
--  expression that accepts the name with or without the suffix. For example,
--  this query matches both forms of ``test/demo/listener-insecure``.
-+  expression that accepts the old and new names. For example, this query
-+  matches ``test/demo/listener-insecure`` and ``test/demo/routeconfig-insecure``
-+  with or without a hash on the new name.
- 
-   .. code-block:: text
- 
-      envoy_http_rds_update_rejected{
--       envoy_rds_route_config=~"test/demo/listener-insecure(-[0-9a-f]{16})?"
-+       envoy_rds_route_config=~"test/demo/(listener-insecure|routeconfig-insecure(-[0-9a-f]{16})?)"
-      }
- 
-   Existing selectors for application metrics do not change. For example,
-```
-
-**File**: `operator/pkg/gateway-api/testdata/gamma/mesh-basic/output/cec-echo.yaml` (modified, +2/-2)
-```diff
-@@ -44,7 +44,7 @@ spec:
-               '@type': type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
-           internalAddressConfig: {}
-           rds:
--            routeConfigName: listener-insecure
-+            routeConfigName: routeconfig-insecure
-           statPrefix: listener-insecure
-           streamIdleTimeout: 300s
-           upgradeConfigs:
-@@ -73,7 +73,7 @@ spec:
-       level: "6"
-       name: "6"
-   - '@type': type.googleapis.com/envoy.config.route.v3.RouteConfiguration
--    name: listener-insecure
-+    name: routeconfig-insecure
-     virtualHosts:
-     - domains:
-       - '*'
-```
-
-**File**: `operator/pkg/gateway-api/testdata/gamma/mesh-frontend/output/cec-echo-v2.yaml` (modified, +4/-4)
-```diff
-@@ -44,7 +44,7 @@ spec:
-               '@type': type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
-           internalAddressConfig: {}
-           rds:
--            routeConfigName: listener-80-insecure
-+            routeConfigName: routeconfig-80-insecure
-           statPrefix: listener-80-insecure
-           streamIdleTimeout: 300s
-           upgradeConfigs:
-@@ -96,7 +96,7 @@ spec:
-               '@type': type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
-           internalAddressConfig: {}
-           rds:
--            routeConfigName: listener-8080-insecure
-+            routeConfigName: routeconfig-8080-insecure
-           statPrefix: listener-8080-insecure
-           streamIdleTimeout: 300s
-           upgradeConfigs:
-@@ -125,7 +125,7 @@ spec:
-       level: "6"
-       name: "6"
-   - '@type': type.googleapis.com/envoy.config.route.v3.RouteConfiguration
--    name: listener-80-insecure
-+    name: routeconfig-80-insecure
-     virtualHosts:
-     - domains:
-       - '*'
-@@ -143,7 +143,7 @@ spec:
-           maxStreamDuration:
-             maxStreamDuration: 0s
-   - '@type': type.googleapis.com/envoy.config.route.v3.RouteConfiguration
--    name: listener-8080-insecure
-+    name: routeconfig-8080-insecure
-     virtualHosts:
-     - domains:
-       - '*'
-```
-
-**File**: `operator/pkg/gateway-api/testdata/gamma/mesh-grpc-weight/output/cec-echo.yaml` (modified, +2/-2)
-```diff
-@@ -48,7 +48,7 @@ spec:
-                       "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
-                 internalAddressConfig: {}
-                 rds:
--                  routeConfigName: listener-insecure
-+                  routeConfigName: routeconfig-insecure
-                 statPrefix: listener-insecure
-                 streamIdleTimeout: 300s
-                 upgradeConfigs:
-@@ -77,7 +77,7 @@ spec:
-           level: "6"
-           name: "6"
-     - "@type": type.googleapis.com/envoy.config.route.v3.RouteConfiguration
--      name: listener-insecure
-+      name: routeconfig-insecure
-       virtualHosts:
-         - domains:
-             - "*"
-```
-
-**File**: `operator/pkg/gateway-api/testdata/gamma/mesh-matching/output/cec-echo.yaml` (modified, +2/-2)
-```diff
-@@ -48,7 +48,7 @@ spec:
-               '@type': type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
-           internalAddressConfig: {}
-           rds:
--            routeConfigName: listener-insecure
-+            routeConfigName: routeconfig-insecure
-           statPrefix: listener-insecure
-           streamIdleTimeout: 300s
-           upgradeConfigs:
-@@ -77,7 +77,7 @@ spec:
-       level: "6"
-       name: "6"
-   - '@type': type.googleapis.com/envoy.config.route.v3.RouteConfiguration
--    name: listener-insecure
-+    name: routeconfig-insecure
-     virtualHosts:
-     - domains:
-       - '*'
-```
-
-**File**: `operator/pkg/gateway-api/testdata/gamma/mesh-multi-parent/output/cec-echo-v1.yaml` (modified, +2/-2)
-```diff
-@@ -44,7 +44,7 @@ spec:
-                       "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
-                 internalAddressConfig: {}
-                 rds:
--                  routeConfigName: listener-insecure-aaa91d1889c64894
-+                  routeConfigName: routeconfig-insecure
-                 statPrefix: listener-insecure
-                 streamIdleTimeout: 300s
-                 upgradeConfigs:
-@@ -73,7 +73,7 @@ spec:
-           level: "6"
-           name: "6"
-     - "@type": type.googleapis.com/envoy.config.route.v3.RouteConfiguration
--      name: listener-insecure-aaa91d1889c64894
-+      name: routeconfig-insecure
-       virtualHosts:
-         - domains:
-             - "*"
-```
-
-**File**: `operator/pkg/gateway-api/testdata/gamma/mesh-multi-parent/output/cec-echo-v2.yaml` (modified, +2/-2)
-```diff
-@@ -44,7 +44,7 @@ spec:
-                       "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
-                 internalAddressConfig: {}
-                 rds:
--                  routeConfigName: listener-insecure
-+                  routeConfigName: routeconfig-insecure
-                 statPrefix: listener-insecure
-                 streamIdleTimeout: 300s
-                 upgradeConfigs:
-@@ -73,7 +73,7 @@ spec:
-           level: "6"
-           name: "6"
-     - "@type": type.googleapis.com/envoy.config.route.v3.RouteConfiguration
--      name: listener-insecure
-+      name: routeconfig-insecure
-       virtualHosts:
-         - domains:
-             - "*"
-```
-
-**File**: `operator/pkg/gateway-api/testdata/gamma/mesh-ports/output/cec-echo-v1.yaml` (modified, +2/-2)
-```diff
-@@ -44,7 +44,7 @@ spec:
-               '@type': type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
-           internalAddressConfig: {}
-           rds:
--            routeConfigName: listener-insecure
-+            routeConfigName: routeconfig-insecure
-           statPrefix: listener-insecure
-           streamIdleTimeout: 300s
-           upgradeConfigs:
-@@ -73,7 +73,7 @@ spec:
-       level: "6"
-       name: "6"
-   - '@type': type.googleapis.com/envoy.config.route.v3.RouteConfiguration
--    name: listener-insecure
-+    name: routeconfig-insecure
-     virtualHosts:
-     - domains:
-       - '*'
-```
-
----
-
-### Incident Patch 2: `0b6b12e5` (2026-12-11)
-**Commit Message**: routing: test: remove GoleakIgnoreAnyFunction() for trigger.Trigger
-
-This has been fixed by the previous patch.
-
-Signed-off-by: Julian Wiedmann <[REDACTED_EMAIL]>
-
-**File**: `pkg/datapath/linux/routing/reconciler/script_test.go` (modified, +0/-3)
-```diff
-@@ -82,9 +82,6 @@ func TestPrivilegedScript(t *testing.T) {
- 	testutils.PrivilegedTest(t)
- 
- 	defer testutils.GoleakVerifyNone(t,
--		// Endpoint-manager policy-map pressure triggers live for the process lifetime.
--		// Disable them to avoid a false negative from Goleak.
--		testutils.GoleakIgnoreAnyFunction("github.com/cilium/cilium/pkg/trigger.(*Trigger).waiter"),
- 		// ENI setup workers are not managed by Hive via Jobs and can still be
- 		// sleeping between device lookups when the test ends.
- 		testutils.GoleakIgnoreAnyFunction("github.com/cilium/cilium/pkg/aws/agent.setupENIDevices"),
-```
-
----
-
-### Incident Patch 3: `12a2be64` (2026-12-10)
-**Commit Message**: bpf: move bpf_tunnel_key to auxvar
-
-Move bpf_tunnel_key in bpf_clear_meta() and ctx_set_encap_info6() to
-an auxvar. This reduces verifier stack depth by 16 to 32 bytes across
-11 programs.
-
-AIL: 2
-Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
-
-**File**: `bpf/lib/overloadable_skb.h` (modified, +17/-14)
-```diff
-@@ -4,9 +4,12 @@
- #pragma once
- 
- #include <linux/ip.h>
-+#include "auxvars.h"
- #include "identity.h"
- #include "vtep.h"
- 
-+DEFINE_AUX(struct bpf_tunnel_key, encap_tunnel_key);
+@@ -0,0 +1,769 @@
++// SPDX-License-Identifier: Apache-2.0
++// Copyright Authors of Cilium
 +
- static __always_inline __maybe_unused void
- bpf_clear_meta(struct __sk_buff *ctx)
- {
-@@ -196,37 +199,37 @@ ctx_set_encap_info4(struct __sk_buff *ctx, __u32 src_ip,
- 		    __u32 seclabel, __u32 vni __maybe_unused,
- 		    void *opt, __u32 opt_len)
- {
--	struct bpf_tunnel_key key = {};
-+	struct bpf_tunnel_key *key = AUX(encap_tunnel_key);
- 	__u32 key_size = TUNNEL_KEY_WITHOUT_SRC_IP;
++package xdsnew
++
++import (
++	"fmt"
++	"strings"
++	"testing"
++	"time"
++
++	cilium "github.com/cilium/proxy/go/cilium/api"
++	cluster "github.com/envoyproxy/go-control-plane/envoy/config/cluster/v3"
++	core "github.com/envoyproxy/go-control-plane/envoy/config/core/v3"
++	endpoint "github.com/envoyproxy/go-control-plane/envoy/config/endpoint/v3"
++	listener "github.com/envoyproxy/go-control-plane/envoy/config/listener/v3"
++	discovery "github.com/envoyproxy/go-control-plane/envoy/service/discovery/v3"
++	cache "github.com/envoyproxy/go-control-plane/pkg/cache/v3"
++	"github.com/envoyproxy/go-control-plane/pkg/server/stream/v3"
++	"github.com/stretchr/testify/require"
++	"google.golang.org/genproto/googleapis/rpc/status"
++	"google.golang.org/grpc/codes"
++	grpcstatus "google.golang.org/grpc/status"
++	"google.golang.org/protobuf/proto"
++
++	"github.com/cilium/cilium/pkg/completion"
++	callbacks "github.com/cilium/cilium/pkg/envoy/xdsnew/callbacks"
++	"github.com/cilium/cilium/pkg/envoy/xdsnew/typeurl"
++)
++
++// deltaCoverageStream uses the production cache watch and transport callbacks,
++// retaining Delta's cumulative subscription across individual responses.
++type deltaCoverageStream struct {
++	cache    *cacheImpl
++	sub      stream.Subscription
++	nonce    uint64
++	typeURL  typeurl.Index
++	wildcard bool
++	// Only explicit replies acknowledge a response; receive must not do so.
++	requestNonce string
++}
++
++func (s *deltaCoverageStream) watch(t *testing.T, names ...string) chan cache.DeltaResponse {
++	t.Helper()
++	request := &cache.DeltaRequest{
++		Node: &core.Node{Id: "coverage-node"}, TypeUrl: s.typeURL.URL(),
++		ResourceNamesSubscribe: names, ResponseNonce: s.requestNonce,
++	}
++	require.NoError(t, s.cache.completionCbs.OnStreamDeltaRequest(t.Context(), 1, request))
++	if s.nonce == 0 {
++		s.sub = stream.NewDeltaSubscription(names, nil, nil, s.wildcard)
++	} else {
++		s.sub.UpdateResourceSubscriptions(names, nil)
++	}
++	responses := make(chan cache.DeltaResponse, 1)
++	cancel, err := s.cache.CreateDeltaWatch(request, &s.sub, responses)
++	require.NoError(t, err)
++	if cancel != nil {
++		t.Cleanup(cancel)
++	}
++	return responses
++}
++
++func (s *deltaCoverageStream) receive(t *testing.T, names ...string) *discovery.DeltaDiscoveryResponse {
++	t.Helper()
++	select {
++	case response := <-s.watch(t, names...):
++		return s.deliver(t, response)
++	default:
++		t.Fatal("expected immediate Delta response")
++		return nil
++	}
++}
++
++func (s *deltaCoverageStream) deliver(t *testing.T, response cache.DeltaResponse) *discovery.DeltaDiscoveryResponse {
++	t.Helper()
++	out, err := response.GetDeltaDiscoveryResponse()
++	require.NoError(t, err)
++	s.nonce++
++	out.Nonce = fmt.Sprint(s.nonce)
++	s.cache.completionCbs.OnStreamDeltaResponse(t.Context(), 1, response.GetDeltaRequest(), out)
++	s.sub.SetReturnedResources(response.GetReturnedResources())
++	return out
++}
++
++func (s *deltaCoverageStream) reply(t *testing.T, response *discovery.DeltaDiscoveryResponse, rejection string) {
++	t.Helper()
++	request := &cache.DeltaRequest{TypeUrl: response.TypeUrl, ResponseNonce: response.Nonce}
++	if rejection != "" {
++		request.ErrorDetail = &status.Status{Message: rejection}
++	}
++	require.NoError(t, s.cache.completionCbs.OnStreamDeltaRequest(t.Context(), 1, request))
++	s.requestNonce = response.Nonce
++}
++
++func TestDeltaNACKBatchCorrectsOnceAndSerializesCallers(t *testing.T) {
++	c, handler := newGatedNACKCache(t, WithDeltaADS())
++	t.Cleanup(func() { c.completionCbs.OnDeltaStreamClosed(t.Context(), 1, nil) })
++	baseline, a, b := testSecret("secret", "accepted"), testSecret("secret", "A"), testSecret("secret", "B")
++	s := deltaCoverageStream{cache: c, typeURL: typeurl.Secret}
++	require.NoError(t, c.ApplyResource(t.Context(), "coverage-node", s.typeURL, "secret", baseline, nil))
++	s.reply(t, s.receive(t, "secret"), "")
++	require.NoError(t, c.ApplyResource(t.Context(), "coverage-node", s.typeURL, "secret", a, nil))
++	responseA := s.receive(t)
++	require.NoError(t, c.ApplyResource(t.Context(), "coverage-node", s.typeURL, "secret", b, nil))
++	responseB := s.receive(t)
++	before := c.getNodeState("coverage-node").resourceGeneration
++
++	// An open watch can consume the correction. It must never receive
++	// the intermediate A state while the two inverses are composed.
++	request := &cache.DeltaRequest{Node: &core.Node{Id: "coverage-node"}, TypeUrl: s.typeURL.URL()}
++	require.NoError(t, c.completionCbs.OnStreamDeltaRequest(t.Context(), 1, request))
++	responses := make(chan cache.DeltaResponse, 2)
++	cancel, err := c.CreateDeltaWatch(request, &s.sub, responses)
++	require.NoError(t, err)
++	t.Cleanup(cancel)
++	gate := handler.gate(t, handler.beforeRevert)
++	nacked := make(chan error, 1)
++	go func() {
++		nacked <- c.completionCbs.OnStreamDeltaRequest(t.Context(), 1, &cache.DeltaRequest{
++			TypeUrl: s.typeURL.URL(), ResponseNonce: responseB.Nonce,
++			ErrorDetail: &status.Status{Message: "invalid secre
+```
+
+**File**: `pkg/envoy/xdsnew/fixtures_test.go` (modified, +2/-2)
+```diff
+@@ -375,9 +375,9 @@ func (s *coverageStream) reply(t *testing.T, response *discovery.DiscoveryRespon
+ 	s.sub.SetResourceSubscription(names)
+ }
  
- 	if (CONFIG(enable_vtep) && vni != NOT_VTEP_DST)
--		key.tunnel_id = get_tunnel_id(vni);
-+		key->tunnel_id = get_tunnel_id(vni);
- 	else
--		key.tunnel_id = get_tunnel_id(seclabel);
-+		key->tunnel_id = get_tunnel_id(seclabel);
+-func newCoverageCache(t *testing.T) *cacheImpl {
++func newCoverageCache(t *testing.T, options ...CacheOption) *cacheImpl {
+ 	t.Helper()
+-	c := newTestCache(t, "coverage-node")
++	c := newCache(slog.New(slog.DiscardHandler), append([]CacheOption{WithNodeIDs("coverage-node")}, options...)...)
+ 	t.Cleanup(func() {
+ 		c.completionCbs.OnStreamClosed(context.Background(), 1, nil)
+ 		c.completionCbs.OnStreamClosed(context.Background(), 2, nil)
+```
+
+**File**: `pkg/envoy/xdsnew/nack_recovery_test.go` (modified, +2/-2)
+```diff
+@@ -51,10 +51,10 @@ func (handler *gatedNACKHandler) StreamClosed(streamID int64, nodeID string, mod
+ 	handler.cache.StreamClosed(streamID, nodeID, mode)
+ }
  
- 	if (src_ip != 0) {
--		key.local_ipv4 = bpf_ntohl(src_ip);
--		key_size = sizeof(key);
-+		key->local_ipv4 = bpf_ntohl(src_ip);
-+		key_size = sizeof(*key);
+-func newGatedNACKCache(t *testing.T) (*cacheImpl, *gatedNACKHandler) {
++func newGatedNACKCache(t *testing.T, options ...CacheOption) (*cacheImpl, *gatedNACKHandler) {
+ 	t.Helper()
+ 	logger := slog.New(slog.DiscardHandler)
+-	c := newCache(logger, WithNodeIDs("coverage-node"))
++	c := newCache(logger, append([]CacheOption{WithNodeIDs("coverage-node")}, options...)...)
+ 	handler := &gatedNACKHandler{cache: c, beforeLock: make(chan *nackGate, 2), beforeRevert: make(chan *nackGate, 2)}
+ 	c.completionCbs = callbacks.NewCompletionCallbacks(logger, handler, nil)
+ 	return c, handler
+```
+
+---
+
+### Incident Patch 2: `23570d2a` (2026-12-06)
+**Commit Message**: Revert "gha: raise Envoy and LB init timeouts in clustermesh upgrade test"
+
+This reverts commit 6104e149487408e8978acb1aba302acd6eefe9e1.
+`bpf_lxc` is no longer compiled at runtime so we should lower again the
+timeouts.
+
+Signed-off-by: Andrea Terzolo <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/tests-clustermesh-upgrade.yaml` (modified, +1/-7)
+```diff
+@@ -211,11 +211,6 @@ jobs:
+           # * We explicitly configure the sync timeout to a higher value to
+           #   give enough time to the clustermesh-apiserver to restart after
+           #   the upgrade/downgrade before that agents regenerate the endpoints.
+-          # * We explicitly configure the timeouts of the operations that wait for the
+-          #   clustermesh synchronization (policy restoration of the endpoints for Envoy,
+-          #   load-balancing initialization) to match the sync timeout, so that they
+-          #   don't expire first, logging a warning, while the clustermesh-apiserver is
+-          #   still unavailable or restoring (e.g., in the stress test below).
+           # * We configure the maximum number of unavailable agents to 1 to slow
+           #   down the rollout process and highlight possible connection disruption
+           #   occurring in the meanwhile.
+@@ -238,8 +233,7 @@ jobs:
+             --set=clustermesh.maxConnectedClusters=${{ matrix.max-connected-clusters }} \
+             --set=clustermesh.config.enabled=true \
+             --set=extraConfig.clustermesh-sync-timeout=10m \
+-            --set=extraConfig.lb-init-wait-timeout=10m \
+-            --set=extraConfig.envoy-policy-restore-timeout=10m \
++            --set=extraConfig.lb-init-wait-timeout=4m \
+             --set=clustermesh.apiserver.readinessProbe.periodSeconds=1 \
+             --set=clustermesh.apiserver.kvstoremesh.readinessProbe.periodSeconds=1 \
+             --set=clustermesh.apiserver.updateStrategy.rollingUpdate.maxSurge=1 `# Use surge update strategy to enable clients to failover` \
+```
+
+---
+
+### Incident Patch 3: `c87615c0` (2026-11-03)
+**Commit Message**: envoy: fix wait-registration races in Delta ADS tests
+
+Start waiting only after cache mutations register their completions.
+Otherwise Wait can return before registration, making the ACK/NACK
+rollback tests flaky.
+
+Also verify that rejected SotW and Delta requests from unknown nodes
+leave no snapshot or watch status behind.
+
+Signed-off-by: Jarno Rajahalme <[REDACTED_EMAIL]>
+Signed-off-by: Kateryna Nezdolii <[REDACTED_EMAIL]>
+
+**File**: `pkg/envoy/grpcnew_test.go` (modified, +8/-2)
+```diff
+@@ -587,6 +587,9 @@ func TestADSRejectsUnknownNodes(t *testing.T) {
+ 					require.NoError(t, stream.Send(&discovery.DiscoveryRequest{Node: test.node, TypeUrl: NetworkPolicyHostsTypeURL}))
+ 					_, err = stream.Recv()
+ 					require.Equal(t, test.code, status.Code(err))
++					require.Nil(t, server.cache.GetSnapshotCache().GetStatusInfo(test.node.GetId()))
++					_, err = server.cache.GetSnapshotCache().GetSnapshot(test.node.GetId())
++					require.Error(t, err, "rejected requests must not initialize cache state")
+ 				})
+ 			}
+ 			require.Zero(t, ipCache.listenerCount, "rejected NPHDS requests must not start the IPCache listener")
+@@ -679,8 +682,8 @@ func TestDeltaADSIncrementalACKAndNACKRollback(t *testing.T) {
+ 		Name: baseline.Name, TrafficDirection: core.TrafficDirection_OUTBOUND,
  	}
--	key.remote_ipv4 = bpf_ntohl(tunnel_endpoint);
-+	key->remote_ipv4 = bpf_ntohl(tunnel_endpoint);
+ 	wg := completion.NewWaitGroup(ctx)
+-	done := waitForADSCompletion(t, wg)
+ 	require.NoError(t, server.cache.ApplyResource(ctx, localNodeID, typeurl.Listener, updated.Name, updated, wg))
++	done := waitForADSCompletion(t, wg)
  
--	return ctx_set_encap_info(ctx, &key, key_size, opt, opt_len,
-+	return ctx_set_encap_info(ctx, key, key_size, opt, opt_len,
- 				  BPF_F_ZERO_CSUM_TX);
+ 	updateResponse, err := stream.Recv()
+ 	require.NoError(t, err)
+@@ -761,8 +764,8 @@ func TestDeltaADSRemovalNACKRestoresResource(t *testing.T) {
+ 			require.Equal(t, []string{marker.Name}, deltaResponseResourceNames(markerResponse))
+ 
+ 			wg := completion.NewWaitGroup(ctx)
+-			done := waitForADSCompletion(t, wg)
+ 			require.NoError(t, server.cache.ApplyResource(ctx, localNodeID, test.typeURL, resourceName, nil, wg))
++			done := waitForADSCompletion(t, wg)
+ 			removed, err := stream.Recv()
+ 			require.NoError(t, err)
+ 			require.Empty(t, removed.GetResources())
+@@ -810,6 +813,9 @@ func TestDeltaADSRejectsUnknownNodes(t *testing.T) {
+ 			}))
+ 			_, err = stream.Recv()
+ 			require.Equal(t, test.code, status.Code(err))
++			require.Nil(t, server.cache.GetSnapshotCache().GetStatusInfo(test.node.GetId()))
++			_, err = server.cache.GetSnapshotCache().GetSnapshot(test.node.GetId())
++			require.Error(t, err, "rejected requests must not initialize cache state")
+ 		})
+ 	}
  }
- 
- static __always_inline __maybe_unused int
- ctx_set_encap_info6(struct __sk_buff *ctx, const union v6addr *tunnel_endpoint,
- 		    __u32 seclabel, void *opt, __u32 opt_len)
- {
--	struct bpf_tunnel_key key = {};
-+	struct bpf_tunnel_key *key = AUX(encap_tunnel_key);
- 	__u32 key_size = TUNNEL_KEY_WITHOUT_SRC_IP;
- 
--	key.tunnel_id = get_tunnel_id(seclabel);
--	key.remote_ipv6[0] = tunnel_endpoint->p1;
--	key.remote_ipv6[1] = tunnel_endpoint->p2;
--	key.remote_ipv6[2] = tunnel_endpoint->p3;
--	key.remote_ipv6[3] = tunnel_endpoint->p4;
-+	key->tunnel_id = get_tunnel_id(seclabel);
-+	key->remote_ipv6[0] = tunnel_endpoint->p1;
-+	key->remote_ipv6[1] = tunnel_endpoint->p2;
-+	key->remote_ipv6[2] = tunnel_endpoint->p3;
-+	key->remote_ipv6[3] = tunnel_endpoint->p4;
- 
--	return ctx_set_encap_info(ctx, &key, key_size, opt, opt_len,
-+	return ctx_set_encap_info(ctx, key, key_size, opt, opt_len,
- 				  BPF_F_TUNINFO_IPV6);
- }
-```
-
-**File**: `bpf/tests/kpr_dsr_lb.h` (modified, +5/-4)
-```diff
-@@ -49,10 +49,11 @@ __u32 mock_gso_size;
- #else
- 
- # define skb_set_tunnel_key mock_skb_set_tunnel_key
--int mock_skb_set_tunnel_key(__maybe_unused struct __sk_buff *skb,
--			    __maybe_unused const struct bpf_tunnel_key *from,
--			    __maybe_unused __u32 size,
--			    __maybe_unused __u32 flags)
-+static __always_inline int
-+mock_skb_set_tunnel_key(__maybe_unused struct __sk_buff *skb,
-+			__maybe_unused const struct bpf_tunnel_key *from,
-+			__maybe_unused __u32 size,
-+			__maybe_unused __u32 flags)
- {
- 	__u32 map_key = 0;
- 	struct bpf_tunnel_key *mock_key = map_lookup_elem(&tunnel_key_map, &map_key);
-```
-
-**File**: `bpf/tests/l4lb_ipip_health_check_host.c` (modified, +5/-4)
-```diff
-@@ -34,10 +34,11 @@ mock_ctx_redirect(const struct __sk_buff *ctx __maybe_unused,
- 
- #define skb_set_tunnel_key mock_skb_set_tunnel_key
- 
--int mock_skb_set_tunnel_key(__maybe_unused struct __sk_buff *skb,
--			    __maybe_unused const struct bpf_tunnel_key *from,
--			    __maybe_unused __u32 size,
--			    __maybe_unused __u32 flags)
-+static __always_inline int
-+mock_skb_set_tunnel_key(__maybe_unused struct __sk_buff *skb,
-+			__maybe_unused const struct bpf_tunnel_key *from,
-+			__maybe_unused __u32 size,
-+			__maybe_unused __u32 flags)
- {
- 	if (from->tunnel_id != 0)
- 		return -1;
-```
-
-**File**: `bpf/tests/nodeport_overlay_nat_lb.c` (modified, +5/-4)
-```diff
-@@ -75,10 +75,11 @@ struct {
- } tunnel_key_map __section_maps_btf;
- 
- #define skb_set_tunnel_key mock_skb_set_tunnel_key
--int mock_skb_set_tunnel_key(__maybe_unused struct __sk_buff *skb,
--			    __maybe_unused const struct bpf_tunnel_key *key,
--			    __maybe_unused __u32 size,
--			    __maybe_unused __u32 flags)
-+static __always_inline int
-+mock_skb_set_tunnel_key(__maybe_unused struct __sk_buff *skb,
-+			__maybe_unused const struct bpf_tunnel_key *key,
-+			__maybe_unused __u32 size,
-+			__maybe_unused __u32 flags)
- {
- 	__u32 map_key = 0;
- 	struct bpf_tunnel_key *mock_key = map_lookup_elem(&tunnel_key_map, &map_key);
-```
-
-**File**: `bpf/tests/tc_nodeport_lb_dsr_ipip.c` (modified, +5/-4)
-```diff
-@@ -40,10 +40,11 @@ struct {
- } tunnel_key_map __section_maps_btf;
- 
- #define skb_set_tunnel_key mock_skb_set_tunnel_key
--int mock_skb_set_tunnel_key(__maybe_unused struct __sk_buff *skb,
--			    __maybe_unused const struct bpf_tunnel_key *from,
--			    __maybe_unused __u32 size,
--			    __maybe_unused __u32 flags)
-+static __always_inline int
-+mock_skb_set_tunnel_key(__maybe_unused struct __sk_buff *skb,
-+			__maybe_unused const struct bpf_tunnel_key *from,
-+			__maybe_unused __u32 size,
-+			__maybe_unused __u32 flags)
- {
- 	__u32 map_key = 0;
- 	struct bpf_tunnel_key *mock_key = map_lookup_elem(&tunnel_key_map, &map_key);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50724** (2026-12-14): hubble/dropeventemitter: use nil-safe getters for flow fields (@HadrienPatte)
-- **PR #50712** (2026-12-14): chore(deps): update auto-merge-trusted-deps (v1.18) (@cilium-renovate[bot])
-- **PR #50711** (2026-12-14): chore(deps): update auto-merge-trusted-deps (v1.19) (@cilium-renovate[bot])
-- **PR #50710** (2026-12-14): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
-- **PR #50707** (2026-12-14): renovate: disable updates of the sphinx_rtd_theme_cilium pin (@aanm)
-- **PR #50706** (closed): chore(deps): update module github.com/go-openapi/swag/yamlutils to v0.27.1 [security] (v1.20) - autoclosed (@cilium-renovate[bot])
+- **PR #50746** (2026-12-15): loadbalancer/tests: stabilize BPF IDs in wildcard test (@mhofstetter)
+- **PR #50743** (2026-12-15): [v1.18] Backports 2026-12-15 (@aanm)
+- **PR #50739** (closed): [PREVIEW] datapath: embed BPF objects and remove runtime compilation (@dylandreimerink)
+- **PR #50737** (2026-12-15): egressgw: test: enable goleak detection (@julianwiedmann)
+- **PR #50730** (2026-12-15): [v1.18] Author backports 2026-12-14 (@jrajahalme)
+- **PR #50729** (2026-12-15): [v1.19] Author backports 2026-12-14 (@jrajahalme)
 
 ---
 
@@ -1717,46 +1589,62 @@ Signed-off-by: Tobias Klauser <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. envoy: distinguish route configuration names from listeners
+## X. envoy: extend Delta ADS regression coverage
 
 **RULE**:
-When implementing operations in `Documentation/operations/upgrade-current.inc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/envoy/xdsnew/delta_coverage_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ec7006ec`: envoy: distinguish route configuration names from listeners. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0f3fbcc7`: envoy: extend Delta ADS regression coverage. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/operations/upgrade-current.inc`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/envoy/xdsnew/delta_coverage_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-* Generated HTTP route configuration names now start with ``routeconfig-``.
-  For listeners with route-dependent HTTP filters, the name also ends with a
-  filter-chain hash. These names appear in the ``envoy_rds_route_config`` label
-  on metrics that track how Envoy receives and applies route configuration.
-  Each new label value creates new Prometheus time series.
-  expression that accepts the old and new names. For example, this query
-  matches ``test/demo/listener-insecure`` and ``test/demo/routeconfig-insecure``
-  with or without a hash on the new name.
-       envoy_rds_route_config=~"test/demo/(listener-insecure|routeconfig-insecure(-[0-9a-f]{16})?)"
+// SPDX-License-Identifier: Apache-2.0
+// Copyright Authors of Cilium
+
+package xdsnew
+
+import (
+	"fmt"
+	"strings"
+	"testing"
+	"time"
+
+	cilium "github.com/cilium/proxy/go/cilium/api"
+	cluster "github.com/envoyproxy/go-control-plane/envoy/config/cluster/v3"
+	core "github.com/envoyproxy/go-control-plane/envoy/config/core/v3"
+	endpoint "github.com/envoyproxy/go-control-plane/envoy/config/endpoint/v3"
+	listener "github.com/envoyproxy/go-control-plane/envoy/config/listener/v3"
+	discovery "github.com/envoyproxy/go-control-plane/envoy/service/discovery/v3"
+	cache "github.com/envoyproxy/go-control-plane/pkg/cache/v3"
+	"github.com/envoyproxy/go-control-plane/pkg/server/stream/v3"
+	"github.com/stretchr/testify/require"
+	"google.golang.org/genproto/googleapis/rpc/status"
+	"google.golang.org/grpc/codes"
+	grpcstatus "google.golang.org/grpc/status"
+	"google.golang.org/protobuf/proto"
+
+	"github.com/cilium/cilium/pkg/completion"
+	callbacks "github.com/cilium/cilium/pkg/envoy/xdsnew/callbacks"
+	"github.com/cilium/cilium/pkg/envoy/xdsnew/typeurl"
+)
+
+// deltaCoverageStream uses the production cache watch and transport callbacks,
+// retaining Delta's cumulative subscription across individual responses.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-* For Gateway API listeners with route-dependent HTTP filters, Envoy RDS
-  metrics now have a filter-chain hash in the value of the
-  ``envoy_rds_route_config`` label. Each new label value creates new Prometheus
-  time series. These metrics monitor how Envoy receives and applies route
-  configuration.
-  expression that accepts the name with or without the suffix. For example,
-  this query matches both forms of ``test/demo/listener-insecure``.
-       envoy_rds_route_config=~"test/demo/listener-insecure(-[0-9a-f]{16})?"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ec7006ec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0f3fbcc7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

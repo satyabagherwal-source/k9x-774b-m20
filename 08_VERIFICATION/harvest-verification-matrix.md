@@ -19180,3 +19180,4 @@
 | `CYCLE-20261215-DK77` | `2026-12-15T18:57:53.539Z` | `iPlug2/iPlug2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14210` | Yes (`74379f13...`) |
 | `CYCLE-20261215-DL7W` | `2026-12-15T18:57:54.860Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14211` | Yes (`362c9de5...`) |
 | `CYCLE-20261215-DN6K` | `2026-12-15T18:57:57.404Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14212` | Yes (`05965ddf...`) |
+| `CYCLE-20261215-WQ4P` | `2026-12-15T19:12:47.689Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14213` | Yes (`ef7692be...`) |

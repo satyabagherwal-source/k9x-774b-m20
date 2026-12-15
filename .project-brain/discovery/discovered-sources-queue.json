@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T18:58:05.088Z",
+  "updated_at": "2026-12-15T19:12:51.905Z",
   "stats": {
-    "total_discovered": 18850,
-    "approved_pending_harvest": 17938,
+    "total_discovered": 18851,
+    "approved_pending_harvest": 17939,
     "harvested_count": 0,
     "rejected_count": 912,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17875,
+      "COMMUNITY_AND_EXPERT": 17876,
       "OFFICIAL_DOCUMENTATION": 555,
       "STANDARDS_AND_SPECIFICATIONS": 236,
       "ENGINEERING_BLOGS": 11,
@@ -408346,6 +408346,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/digitalbazaar-pyld-learnings.md",
         "fileName": "digitalbazaar-pyld-learnings.md"
+      }
+    },
+    "SRC-EA642C2722E5": {
+      "id": "SRC-EA642C2722E5",
+      "url": "https://github.com/cilium/cilium/actions/runs/49526176357/job/152478372589",
+      "title": "https://github.com/cilium/cilium/actions/runs/49526176357/job/152478372589",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T19:12:51.905Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
       }
     }
   }
