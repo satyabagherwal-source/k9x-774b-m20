@@ -19155,3 +19155,8 @@
 | `CYCLE-20261215-VKVF` | `2026-12-15T16:23:56.523Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14192` | Yes (`43f9ace4...`) |
 | `CYCLE-20261215-VO0K` | `2026-12-15T16:24:00.596Z` | `run-llama/llama_index` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`c58a7a03...`) |
 | `CYCLE-20261215-VQ4Q` | `2026-12-15T16:24:03.338Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14193` | Yes (`45bd85a4...`) |
+| `CYCLE-20261215-B76V` | `2026-12-15T16:36:05.287Z` | `urllib3/urllib3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/urllib3-urllib3-learnings.md` | Yes (`23d2952e...`) |
+| `CYCLE-20261215-B9P9` | `2026-12-15T16:36:08.541Z` | `superhighfives/pika` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14194` | Yes (`faec4446...`) |
+| `CYCLE-20261215-BE45` | `2026-12-15T16:36:14.261Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7938` | Yes (`8dbf7a91...`) |
+| `CYCLE-20261215-BH0V` | `2026-12-15T16:36:18.031Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14195` | Yes (`e2aea03d...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T16:36:56.640Z` | `urllib3-urllib3` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-EF5242EA` [Domain D] | Yes (`d000d98c...`) |

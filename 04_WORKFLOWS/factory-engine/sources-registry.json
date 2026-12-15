@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T16:24:07.472Z",
-    "lastVerified": "2026-12-15T16:24:07.472Z",
+    "lastChecked": "2026-12-15T16:36:21.846Z",
+    "lastVerified": "2026-12-15T16:36:21.846Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -142,8 +142,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T15:38:01.495Z",
-    "lastVerified": "2026-12-15T15:38:01.495Z",
+    "lastChecked": "2026-12-15T16:36:13.103Z",
+    "lastVerified": "2026-12-15T16:36:13.103Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -496,14 +496,14 @@
     "officialUrl": "https://github.com/milvus-io/milvus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T10:04:42.457Z",
-    "lastVerified": "2026-12-14T10:04:42.457Z",
+    "lastChecked": "2026-12-15T16:36:16.346Z",
+    "lastVerified": "2026-12-15T16:36:16.346Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "97c64d15019b215cb51c636a95ebf20655a1ff2bdb0288e67a5f0d907448b4a9",
+    "contentHash": "e2aea03d62a1c5c214df8d2153890946218b837ed64b5e4cc32042958dcd254a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1103,22 +1103,21 @@
     "lastVerified": "2026-12-15T12:42:03.807Z"
   },
   "provablehq-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T07:37:01.316Z",
-    "lastVerified": "2026-12-15T07:37:01.316Z",
+    "lastChecked": "2026-12-15T16:36:13.047Z",
+    "lastVerified": "2026-12-15T16:36:13.047Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "97777af191e262862dbd6a0440e0bbb917ea680acdd41461d76f18eecd00548c",
+    "contentHash": "8dbf7a9179cf9b4228159e588d7b18f3b223c660f9c3789e2a6910e6513cc4ca",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "03305a6e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "clockworklabs-spacetimedb": {
     "name": "SpacetimeDB",
@@ -2100,9 +2099,9 @@
   "kubeedge-kubeedge": {
     "name": "kubeedge",
     "officialUrl": "https://github.com/kubeedge/kubeedge",
-    "lastChecked": "2026-12-14T13:16:53.645Z",
+    "lastChecked": "2026-12-15T16:36:05.794Z",
     "revisionIdentifier": "116fd32b",
-    "lastVerified": "2026-12-14T13:16:53.645Z"
+    "lastVerified": "2026-12-15T16:36:05.794Z"
   },
   "mitmproxy-mitmproxy": {
     "name": "mitmproxy",
@@ -5770,9 +5769,9 @@
   "silasmarvin-lsp-ai": {
     "name": "lsp-ai",
     "officialUrl": "https://github.com/SilasMarvin/lsp-ai",
-    "lastChecked": "2026-12-14T02:25:52.108Z",
+    "lastChecked": "2026-12-15T16:35:58.031Z",
     "revisionIdentifier": "1e910a8c",
-    "lastVerified": "2026-12-14T02:25:52.108Z"
+    "lastVerified": "2026-12-15T16:35:58.031Z"
   },
   "hf-nomic-ai-nomic-embed-text-v1.5": {
     "name": "nomic-ai/nomic-embed-text-v1.5",
@@ -10258,6 +10257,40 @@
     "contentHash": "f4f6d238d1a7820b4b483f1d3b4c3fd641b2ffc63b4eb14b759fe84a15e75448",
     "promotedRulesCount": 1,
     "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "urllib3-urllib3": {
+    "name": "urllib3/urllib3",
+    "officialUrl": "https://github.com/urllib3/urllib3",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-15T16:36:04.294Z",
+    "lastVerified": "2026-12-15T16:36:04.294Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-urllib3-urllib3",
+    "contentHash": "23d2952eff1730ab30983f4f0be76dff5fd9fda26364de6c0dc8fab6b74efcc2",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "superhighfives-pika": {
+    "name": "superhighfives/pika",
+    "officialUrl": "https://github.com/superhighfives/pika",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-15T16:36:06.820Z",
+    "lastVerified": "2026-12-15T16:36:06.820Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-superhighfives-pika",
+    "contentHash": "faec4446419cb20db14301629f2f23eb815eff8ea7f8c0168495db33435b3d3a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

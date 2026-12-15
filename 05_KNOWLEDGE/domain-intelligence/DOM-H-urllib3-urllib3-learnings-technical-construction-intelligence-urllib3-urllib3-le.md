@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T05:03:53.124Z",
+  "timestamp": "2026-12-15T16:37:01.790Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-urllib3-urllib3-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [urllib3-urllib3-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T05:03:53.124Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T16:37:01.790Z`  
 > **Learning ID**: `LEARN-EVO-urllib3-urllib3-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from urllib3-urllib3-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/urllib3-urllib3-learnings.md`  
 > **Source**: github ([https://github.com/urllib3/urllib3](https://github.com/urllib3/urllib3))  
-> **Source Version**: `90afd7d8`  
+> **Source Version**: `2cb4be9e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T05:03:42.791Z  
+> **Timestamp**: 2026-12-15T16:36:04.436Z  
 > **Learning ID**: `learn-github-urllib3-urllib3`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/urllib3-urllib3-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/urllib3/urllib3](https://github.com/urllib3/urllib3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T05:03:42.698Z  
+> **Harvest Timestamp**: 2026-12-15T16:36:04.294Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: urllib3 is a user-friendly HTTP client library for Python
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4090 stars
+- **Stars / Engagement**: 4093 stars
 
 ---
 
@@ -1823,11 +1823,11 @@ class SSLTransport:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5407** (2026-12-01): **Bump the github-actions group with 5 updates**
-  *Symptoms*: Bumps the github-actions group with 5 updates:  | Package | From | To | | --- | --- | --- | | [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv) | `10.3.2` | `10.4.0` | | [github/codeql-action/init](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` | | [github/codeql-action/autobuild](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` | | [github/codeql-action/analyze](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` | | [ossf/scorecard-action](https://github.com/ossf/scorecard-action) | `2.5.0` | `2.6.0` |  Updates `astral-sh/setup-uv` from 10.3.2 to 10.4.0 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/astral-sh/setup-uv/releases">astral-sh/setup-uv's releases</a>.</em></p> <blockquote> <h2>v10.4.0 🌈 New input <code>require-checksums</code> and bug fixing</h2> <h2>Changes</h2> <p>This release adds the new input <code>require-checksums</code>. Its <code>false</code> by default and when you enable it, it will fail the action when no checksum is known for a release. This can happen when you use <code>version: latest</code> and the version of <code>astral-sh/setup-uv</code> that you are running does not bundle the known checksum for the uv version just released. In that case you can always supply the checksum yourself using the <code>checksum</code> input.</p> <p>It is also a second layer of defense when using <code>version: latest-known</code></p> <hr /> <p>Special thanks to <a href="h
+- **Issue #5438** (2026-12-15): **Release 2.8.1**
+  *Symptoms*: * [x]  Draft a social media announcement * [x]  See if all tests, including downstream, pass * [x]  Get the release pull request approved by a [CODEOWNER](https://github.com/urllib3/urllib3/blob/main/.github/CODEOWNERS) * [x]  Squash merge the release pull request with message "`Release <VERSION>`" * [x]  Tag with X.Y.Z, push tag on urllib3/urllib3 (not on your fork, update `<REMOTE>` accordingly)   * Notice that the `<VERSION>` shouldn't have a `v` prefix (Use `2.0.0` instead of `v2.0.0`)   * ```     # Ensure the release commit is the latest in the main branch.     export VERSION=<X.Y.Z>     export REMOTE=origin     git checkout main     git pull $REMOTE main     git tag -s -a "$VERSION" -m "Release: $VERSION"     git push $REMOTE --tags     ``` * [x]  The tag will trigger the `publish` GitHub workflow. This requires a review from a maintainer. * [x]  Ensure that all expected artifacts are added to the new GitHub release draft. Should        be one `.whl` and one `.tar.gz`. Publish the GitHub        release with the content of the release's changelog and any ongoing announcements. * [x]  Publish any advisories mentioned in release. * [x]  Announce on:   * [x]  Social media   * [x]  Discord   * [x]  Open Collective 
 
-- **Issue #5402** (2026-11-27): **Honor check_hostname=False in user-provided SSLContexts**
-  *Symptoms*: Fixes #3619.  When a caller provides an SSLContext with `check_hostname=False`, urllib3 still performed its own hostname verification because `assert_hostname` defaulted to `None`. The context setting therefore had no effect unless the caller also knew to pass `assert_hostname=False`.  Capture the user-provided context setting before urllib3 can mutate it. If hostname checking is disabled there and `assert_hostname` was not explicitly configured, treat it as `assert_hostname=False`. Explicit `assert_hostname` values still take precedence, certificate verification through `verify_mode` is unchanged, and urllib3-created contexts are unchanged.  pyOpenSSL behavior is unchanged. Its contexts use `check_hostname=False` internally rather than as a caller opt-out, so urllib3 continues to perform hostname verification for them.  I noticed #5335 was closed unmerged without review. This version additionally preserves pyOpenSSL hostname verification.  ## Validation  - `.venv/bin/python -m pytest test/test_connection.py -q` passed all 298 tests. - `uvx nox -s lint` passed, including pre-commit and mypy. - End-to-end localhost validation passed. The opt-out context completed a request with a mismatched certificate, explicit `assert_hostname` still rejected it, and a default context still rejected it. 
+- **Issue #5434** (2026-12-14): **Stop recommending orjson in docs**
+  *Symptoms*: https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1844,145 +1844,172 @@ class SSLTransport:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `90afd7d8` (2026-12-02)
-**Commit Message**: Speed up Hypercorn test server shutdown (#5389)
+### Incident Patch 1: `21cce5f2` (2026-12-14)
+**Commit Message**: Thank Tidelift and move security reporting to GitHub (#5430)
 
-Signed-off-by: Yshuro <[REDACTED_EMAIL]>
+Co-authored-by: Quentin Pradet <[REDACTED_EMAIL]>
 
-**File**: `changelog/5387.misc.rst` (added, +1/-0)
+**File**: `.github/FUNDING.yml` (modified, +0/-1)
+```diff
+@@ -1,3 +1,2 @@
+-tidelift: pypi/urllib3
+ github: urllib3
+ open_collective: urllib3
+```
+
+**File**: `.github/PULL_REQUEST_TEMPLATE/release.md` (modified, +0/-1)
+```diff
+@@ -22,4 +22,3 @@
+   * [ ]  Social media
+   * [ ]  Discord
+   * [ ]  Open Collective
+-* [ ]  Check [Tidelift security maintenance plan](https://tidelift.com/lifter/package/pypi/urllib3/tasks/packages_have_maintenance_plans>) is still correct
+```
+
+**File**: `README.md` (modified, +3/-14)
+```diff
+@@ -90,9 +90,9 @@ advance.
+ 
+ ## Security Disclosures
+ 
+-To report a security vulnerability, please use the
+-[Tidelift security contact](https://tidelift.com/security).
+-Tidelift will coordinate the fix and disclosure with maintainers.
++To report a security vulnerability privately, go to
++[GitHub Security Advisories](https://github.com/urllib3/urllib3/security/advisories)
++and select **Report a vulnerability**.
+ 
+ See the repository
+ [Security Policy](https://urllib3.readthedocs.io/en/latest/security.html)
+@@ -119,14 +119,3 @@ Meet our maintainers since 2008:
+ 
+ If your company benefits from this library, please consider [sponsoring its
+ development](https://urllib3.readthedocs.io/en/latest/sponsors.html).
+-
+-
+-## For Enterprise
+-
+-Professional support for urllib3 is available as part of the [Tidelift
+-Subscription][1]. Tidelift gives software development teams a single source for
+-purchasing and maintaining their software, with professional grade assurances
+-from the experts who know it best, while seamlessly integrating with existing
+-tools.
+-
+-[1]: https://tidelift.com/subscription/pkg/pypi-urllib3?utm_source=pypi-urllib3&utm_medium=referral&utm_campaign=readme
+```
+
+**File**: `SECURITY.md` (modified, +5/-8)
+```diff
+@@ -2,8 +2,9 @@
+ 
+ ## Reporting a Vulnerability
+ 
+-To report a security vulnerability, please use the [Tidelift security contact](https://tidelift.com/security).
+-Tidelift will coordinate the fix and disclosure with maintainers.
++To report a security vulnerability privately, go to
++[GitHub Security Advisories](https://github.com/urllib3/urllib3/security/advisories)
++and select **Report a vulnerability**.
+ 
+ > [!WARNING]
+ > Please do **not** file a public GitHub issue for security reports.
+@@ -46,12 +47,8 @@ urllib3 contains two experimental modules: `emscripten` and `http2`.
+ 
+ ## Our Process
+ 
+-We follow the [Tidelift security process](https://support.tidelift.com/hc/en-us/articles/4406287910036-Security-process)
+-for coordinated vulnerability disclosure. In brief:
+-- Intake and triage: Reports are received privately via Tidelift, validated,
+-  and scoped (affected versions, severity).
+-- Private coordination: Tidelift facilitates communication between the reporter
+-  and the urllib3 maintainers.
++- Intake and triage: We review private reports through GitHub Security Advisories
++  to confirm the issue, find affected versions, and assess severity.
+ - Fix and review: We develop, review, and prepare patches (including backports
+   to supported versions when appropriate) and mitigation guidance.
+ - Timeline and embargo: We agree on a reasonable disclosure timeline based on
+```
+
+**File**: `changelog/5430.misc.rst` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+Disabled graceful shutdown timeout on hypercorn test servers to avoid test teardown delays.
++Moved private vulnerability reporting from Tidelift to `GitHub Security Advisories <https://github.com/urllib3/urllib3/security/advisories>`__.
 ```
 
-**File**: `dummyserver/hypercornserver.py` (modified, +3/-0)
+**File**: `docs/index.rst` (modified, +0/-33)
 ```diff
-@@ -112,6 +112,9 @@ def run_hypercorn_in_thread(
-     host: str, certs: dict[str, typing.Any] | None, app: hypercorn.typing.ASGIFramework
- ) -> typing.Iterator[int]:
-     config = Config()
-+    # Test servers: on shutdown, do not wait for idle keep-alive or tunnel
-+    # connections to drain (hypercorn waits up to 3 s by default).
-+    config.graceful_timeout = 0
-     if certs:
-         config.certfile = certs["certfile"]
-         config.keyfile = certs["keyfile"]
-```
-
----
-
-### Incident Patch 2: `7f472743` (2026-12-01)
-**Commit Message**: Bump the github-actions group with 5 updates (#5407)
-
-Bumps the github-actions group with 5 updates:
-
-| Package | From | To |
-| --- | --- | --- |
-| [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv) | `10.3.2` | `10.4.0` |
-| [github/codeql-action/init](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` |
-| [github/codeql-action/autobuild](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` |
-| [github/codeql-action/analyze](https://github.com/github/codeql-action) | `4.39.1` | `4.39.5` |
-| [ossf/scorecard-action](https://github.com/ossf/scorecard-action) | `2.5.0` | `2.6.0` |
-
-
-Updates `astral-sh/setup-uv` from 10.3.2 to 10.4.0
-- [Release notes](https://github.com/astral-sh/setup-uv/releases)
-- [Commits](https://github.com/astral-sh/setup-uv/compare/07a047e608db84b3d8c06cd9a7c7dcc9c355c18e...1db35dd8eee11c5894872e0b383ae6c406cf738d)
-
-Updates `github/codeql-action/init` from 4.39.1 to 4.39.5
-- [Release notes](https://github.com/github/codeql-action/releases)
-- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/github/codeql-action/compare/9b3254085494b55a0f7c4c2b3d2d52cc712ce370...915412ff23e8b76
-
-**File**: `.github/workflows/ci.yml` (modified, +2/-2)
-```diff
-@@ -118,7 +118,7 @@ jobs:
-           check-latest: true
+@@ -5,7 +5,6 @@ urllib3
+    :hidden:
+    :maxdepth: 3
  
-       - name: "Install uv"
--        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
-+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-         with:
-           version: "0.13.7"
+-   For Enterprise <https://tidelift.com/subscription/pkg/pypi-urllib3?utm_source=pypi-urllib3&utm_medium=referral&utm_campaign=docs>
+    Community Discord <https://discord.gg/urllib3>
+    sponsors
+    user-guide
+@@ -42,38 +41,6 @@ urllib3 is powerful and easy to use:
+    >>> resp.data
+    b"User-agent: *\nDisallow: /deny\n"
  
-@@ -193,7 +193,7 @@ jobs:
-           python-version: "3.x"
- 
-       - name: "Install uv"
--        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
-+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-         with:
-           version: "0.13.7"
+-For Enterprise
+---------------
+-
+-.. |tideliftlogo| image:: https://nedbatchelder.com/pix/Tidelift_Logos_RGB_Tidelift_Shorthand_On-White_small.png
+-   :width: 75
+-   :alt: Tidelift
+-
+-.. list-table::
+-   :widths: 10 100
+-
+-   * - |tideliftlogo|_
+-     - Professional support for urllib3 is available as part of the `Tidelift
+-       Subscription`_.  Tidelift gives software development teams a single source for
+-       purchasing and maintaining their software, with professional grade assurances
+-       from the experts who know it best, while seamlessly integrating with existing
+-       tools.
+-
+-.. _Tidelift Subscription: https://tidelift.com/subscription/pkg/pypi-urllib3?utm_source=pypi-urllib3&utm_medium=referral&utm_campaign=docs
+-.. _tideliftlogo: https://tidelift.com/subscription/pkg/pypi-urllib3?utm_source=pypi-urllib3&utm_medium=referral&utm_campaign=docs
+-
+-|learn-more|_ |request-a-demo|_
+-
+-.. |learn-more| image:: https://raw.githubusercontent.com/urllib3/urllib3/master/docs/images/learn-more-button.png
+-   :width: 49%
+-   :alt: Learn more about Tidelift Subscription
+-.. _learn-more: https://tidelift.com/subscription/pkg/pypi-urllib3?utm_source=pypi-urllib3&utm_medium=referral&utm_campaign=docs
+-
+-.. |request-a-demo| image:: https://raw.githubusercontent.com/urllib3/urllib3/master/docs/images/demo-button.png
+-   :width: 49%
+-   :alt: Request a Demo for the Tidelift Subscription
+-.. _request-a-demo: https://tidelift.com/subscription/request-a-demo?utm_source=pypi-urllib3&utm_medium=referral&utm_campaign=docs
+-
+ Installing
+ ----------
  
 ```
 
-**File**: `.github/workflows/codeql.yml` (modified, +3/-3)
+**File**: `docs/sponsors.rst` (modified, +6/-0)
 ```diff
-@@ -28,13 +28,13 @@ jobs:
-         persist-credentials: false
+@@ -33,6 +33,12 @@ We also welcome sponsorship in the form of time. We greatly appreciate companies
+ who encourage employees to contribute on an ongoing basis during their work hours.
+ Let us know and we'll be glad to add you to our sponsors list.
  
-     - name: "Run CodeQL init"
--      uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
-+      uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-       with:
-         config-file: "./.github/codeql.yml"
-         languages: "python,javascript-typescript,actions"
++* `Tidelift <https://tidelift.com/subscription/pkg/pypi-urllib3?utm_source=pypi-urllib3&utm_medium=referral&utm_campaign=docs>`_
++  (2018–2026), sponsored
++  `@sethmlarson <https://github.com/sethmlarson>`_,
++  `@pquentin <https://github.com/pquentin>`_, and `@illia-v <https://github.com/illia-v>`_
++  monthly through its lifter program
++
+ * `Spotify <https://engineering.atspotify.com/opensource/>`_ (June 2nd, 2022)
  
-     - name: "Run CodeQL autobuild"
--      uses: github/codeql-action/autobuild@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
-+      uses: github/codeql-action/autobuild@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
- 
-     - name: "Run CodeQL analyze"
--      uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
-+      uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
-```
-
-**File**: `.github/workflows/downstream.yml` (modified, +1/-1)
-```diff
-@@ -31,7 +31,7 @@ jobs:
-           python-version: "3.14"
- 
-       - name: "Install uv"
--        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e  # v10.3.2
-+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
-         with:
-           version: "0.13.7"
- 
-```
-
-**File**: `.github/workflows/lint.yml` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ jobs:
-           python-version: "3.x"
- 
-       - name: "Install uv"
--        uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
-+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-         with:
-           version: "0.13.7"
- 
-```
-
-**File**: `.github/workflows/scorecards.yml` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ jobs:
-           persist-credentials: false
- 
-       - name: "Run Scorecard"
--        uses: ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e # v2.5.0
-+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
-         with:
-           results_file: results.sarif
-           results_format: sarif
+ * `GitCoin Grants <https://gitcoin.co/grants>`_ (2019-2020), sponsored `@sethmlarson <https://github.com/sethmlarson>`_
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5438** (2026-12-15): Release 2.8.1 (@illia-v)
+- **PR #5434** (2026-12-14): Stop recommending orjson in docs (@pquentin)
+- **PR #5430** (2026-12-14): Thank Tidelift and move security reporting to GitHub (@illia-v)
+- **PR #5427** (closed): Keep rootless paths rootless in parse_url and Url.url (@manav4u)
+- **PR #5417** (closed): Fix parse_url accepting an empty host inside a non-empty authority (@hakarrr)
 - **PR #5407** (2026-12-01): Bump the github-actions group with 5 updates (@dependabot[bot])
-- **PR #5402** (closed): Honor check_hostname=False in user-provided SSLContexts (@draarivpatel-ui)
-- **PR #5389** (2026-12-02): test: disable graceful timeout on hypercorn test servers to avoid shutdown lag (@Yshuro)
-- **PR #5386** (closed): Allow None as a multipart file tuple filename in typing (@ihamzatarar)
-- **PR #5376** (2026-11-13): Bump Ubuntu and macOS versions in CI and Read the Docs (@illia-v)
-- **PR #5372** (2026-11-11): Run dummyserver tests over both HTTP and HTTPS (@illia-v)
 
 ---
 
@@ -1996,37 +2023,6 @@ Updates `github/codeql-action/init` from 4.39.1 to 4.39.5
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Speed up Hypercorn test server shutdown
-
-**RULE**:
-When implementing operations in `changelog/5387.misc.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in urllib3/urllib3. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `90afd7d8`: Speed up Hypercorn test server shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/5387.misc.rst`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```python
-// Verified production-grade fix pattern:
-Disabled graceful shutdown timeout on hypercorn test servers to avoid test teardown delays.
-```
-
-**NEGATIVE CONSTRAINT**:
-```python
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `90afd7d8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

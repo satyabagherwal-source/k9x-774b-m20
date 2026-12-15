@@ -19188,3 +19188,8 @@ Every entry in this ledger must capture:
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `c90bdb36` | Multi-dimensional audit evidence | 2026-12-15T16:23:56.529Z |
 | `learn-github-run-llama-llama_index` | `https://github.com/run-llama/llama_index` | `50047554` | Multi-dimensional audit evidence | 2026-12-15T16:24:00.602Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `893f0615` | Multi-dimensional audit evidence | 2026-12-15T16:24:03.344Z |
+| `learn-github-urllib3-urllib3` | `https://github.com/urllib3/urllib3` | `2cb4be9e` | Multi-dimensional audit evidence | 2026-12-15T16:36:05.293Z |
+| `learn-github-superhighfives-pika` | `https://github.com/superhighfives/pika` | `180651dc` | Multi-dimensional audit evidence | 2026-12-15T16:36:08.548Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `a19c324f` | Multi-dimensional audit evidence | 2026-12-15T16:36:14.267Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `6fd9b847` | Multi-dimensional audit evidence | 2026-12-15T16:36:18.037Z |
+| `learn-dom-d-ef5242ea` | `project://urllib3-urllib3` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md` | 2026-12-15T16:36:56.640Z |

@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T16:24:12.245Z",
+  "updated_at": "2026-12-15T16:37:01.249Z",
   "stats": {
-    "total_discovered": 18784,
-    "approved_pending_harvest": 17875,
+    "total_discovered": 18801,
+    "approved_pending_harvest": 17892,
     "harvested_count": 0,
     "rejected_count": 909,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17813,
-      "OFFICIAL_DOCUMENTATION": 553,
+      "COMMUNITY_AND_EXPERT": 17827,
+      "OFFICIAL_DOCUMENTATION": 555,
       "STANDARDS_AND_SPECIFICATIONS": 235,
-      "ENGINEERING_BLOGS": 10,
+      "ENGINEERING_BLOGS": 11,
       "SECURITY_ADVISORIES": 153,
       "LEGAL_AND_REGULATORY": 3,
       "RESEARCH_AND_ACADEMIA": 17
@@ -406915,6 +406915,380 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
         "fileName": "chaos-mesh-chaos-mesh-learnings.md"
+      }
+    },
+    "SRC-3D61C3BD1C1B": {
+      "id": "SRC-3D61C3BD1C1B",
+      "url": "https://github.com/urllib3/urllib3/blob/main/.github/CODEOWNERS",
+      "title": "https://github.com/urllib3/urllib3/blob/main/.github/CODEOWNERS",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:36:58.509Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-50B711203015": {
+      "id": "SRC-50B711203015",
+      "url": "https://tidelift.com/lifter/package/pypi/urllib3/tasks/packages_have_maintenance_plans",
+      "title": "https://tidelift.com/lifter/package/pypi/urllib3/tasks/packages_have_maintenance_plans",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:36:58.776Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-2685257B870D": {
+      "id": "SRC-2685257B870D",
+      "url": "https://github.com/urllib3/urllib3/security/advisories",
+      "title": "https://github.com/urllib3/urllib3/security/advisories",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:36:59.009Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-8D3D8EAECD8E": {
+      "id": "SRC-8D3D8EAECD8E",
+      "url": "https://urllib3.readthedocs.io/en/latest/security.html",
+      "title": "https://urllib3.readthedocs.io/en/latest/security.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:36:59.196Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-8E21C4B5852A": {
+      "id": "SRC-8E21C4B5852A",
+      "url": "https://urllib3.readthedocs.io/en/latest/sponsors.html",
+      "title": "https://urllib3.readthedocs.io/en/latest/sponsors.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:36:59.354Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-0D83164BD27A": {
+      "id": "SRC-0D83164BD27A",
+      "url": "https://tidelift.com/subscription/pkg/pypi-urllib3",
+      "title": "https://tidelift.com/subscription/pkg/pypi-urllib3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:36:59.513Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-4774E62E62BF": {
+      "id": "SRC-4774E62E62BF",
+      "url": "https://support.tidelift.com/hc/en-us/articles/4406287910036-Security-process",
+      "title": "https://support.tidelift.com/hc/en-us/articles/4406287910036-Security-process",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:36:59.673Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-E3EDD4A449A8": {
+      "id": "SRC-E3EDD4A449A8",
+      "url": "https://discord.gg/urllib3",
+      "title": "https://discord.gg/urllib3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:36:59.831Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-D60D73014701": {
+      "id": "SRC-D60D73014701",
+      "url": "https://nedbatchelder.com/pix/Tidelift_Logos_RGB_Tidelift_Shorthand_On-White_small.png",
+      "title": "https://nedbatchelder.com/pix/Tidelift_Logos_RGB_Tidelift_Shorthand_On-White_small.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:36:59.988Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-151DA1A94BB9": {
+      "id": "SRC-151DA1A94BB9",
+      "url": "https://raw.githubusercontent.com/urllib3/urllib3/master/docs/images/learn-more-button.png",
+      "title": "https://raw.githubusercontent.com/urllib3/urllib3/master/docs/images/learn-more-button.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:37:00.147Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-52B3CE5CF735": {
+      "id": "SRC-52B3CE5CF735",
+      "url": "https://raw.githubusercontent.com/urllib3/urllib3/master/docs/images/demo-button.png",
+      "title": "https://raw.githubusercontent.com/urllib3/urllib3/master/docs/images/demo-button.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:37:00.306Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-FCD68AC6404B": {
+      "id": "SRC-FCD68AC6404B",
+      "url": "https://tidelift.com/subscription/request-a-demo",
+      "title": "https://tidelift.com/subscription/request-a-demo",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:37:00.465Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-3BCD9EAC4321": {
+      "id": "SRC-3BCD9EAC4321",
+      "url": "https://github.com/sethmlarson",
+      "title": "https://github.com/sethmlarson",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:37:00.623Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-B761E01420B9": {
+      "id": "SRC-B761E01420B9",
+      "url": "https://github.com/pquentin",
+      "title": "https://github.com/pquentin",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:37:00.782Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-3C3A5A471AC4": {
+      "id": "SRC-3C3A5A471AC4",
+      "url": "https://github.com/illia-v",
+      "title": "https://github.com/illia-v",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:37:00.937Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-4E0F5DD8EA7C": {
+      "id": "SRC-4E0F5DD8EA7C",
+      "url": "https://engineering.atspotify.com/opensource",
+      "title": "https://engineering.atspotify.com/opensource",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "ENGINEERING_BLOGS",
+      "authorityTier": "ENGINEERING_PEER",
+      "trustScore": 0.85,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:37:01.093Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
+      }
+    },
+    "SRC-CCEC4ECDC7B2": {
+      "id": "SRC-CCEC4ECDC7B2",
+      "url": "https://gitcoin.co/grants",
+      "title": "https://gitcoin.co/grants",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T16:37:01.249Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/urllib3-urllib3-learnings.md",
+        "fileName": "urllib3-urllib3-learnings.md"
       }
     }
   }

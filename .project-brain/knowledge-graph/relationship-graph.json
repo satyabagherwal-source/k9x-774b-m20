@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-15T13:51:16.417Z",
+  "updated_at": "2026-12-15T16:36:56.633Z",
   "statistics": {
-    "total_nodes": 994,
+    "total_nodes": 995,
     "total_edges": 356,
     "domain_distribution": {
-      "D": 505,
+      "D": 506,
       "M": 1,
       "H": 248,
       "J": 31,
@@ -22152,6 +22152,28 @@
       ],
       "created_at": "2026-12-15T13:51:16.417Z",
       "updated_at": "2026-12-15T13:51:16.417Z"
+    },
+    "DOM-D-EF5242EA": {
+      "id": "DOM-D-EF5242EA",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): urllib3/urllib3",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/urllib3-urllib3-learnings.md`  \n> **Source**: github ([https://github.com/urllib3/ur -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/urllib3-urllib3-learnings.md`  \n> **Source**: github ([https://github.com/urllib3/ur",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://urllib3-urllib3/urllib3-urllib3-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T16:36:22.030Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (urllib3-urllib3)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-15T16:36:56.633Z",
+      "updated_at": "2026-12-15T16:36:56.633Z"
     }
   },
   "edges": [

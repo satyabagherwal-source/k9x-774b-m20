@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T16:24:03.355Z",
+  "last_updated": "2026-12-15T16:36:18.048Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "9a11ef2e716ec09c0555301d3d49291b676fffdbaee0f8dbf63c1a3cdf6c7ec4",
-      "verified_at": "2026-12-14T22:56:06.891Z",
+      "content_hash": "8dbf7a9179cf9b4228159e588d7b18f3b223c660f9c3789e2a6910e6513cc4ca",
+      "verified_at": "2026-12-15T16:36:14.277Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T22:56:06.891Z"
+      "last_updated": "2026-12-15T16:36:14.277Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -10071,14 +10071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-milvus-io-milvus",
-      "content_hash": "97c64d15019b215cb51c636a95ebf20655a1ff2bdb0288e67a5f0d907448b4a9",
-      "verified_at": "2026-12-14T10:04:43.752Z",
+      "content_hash": "e2aea03d62a1c5c214df8d2153890946218b837ed64b5e4cc32042958dcd254a",
+      "verified_at": "2026-12-15T16:36:18.047Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T10:04:43.752Z"
+      "last_updated": "2026-12-15T16:36:18.047Z"
     },
     "ynqa/jnv": {
       "repository": "ynqa/jnv",
@@ -14346,14 +14346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-superhighfives-pika",
-      "content_hash": "fbce8d9401c6fc9b81b7f99cc388ece3e5d45b91f1110101f45f50052ff6f62d",
-      "verified_at": "2026-12-03T04:44:20.985Z",
+      "content_hash": "faec4446419cb20db14301629f2f23eb815eff8ea7f8c0168495db33435b3d3a",
+      "verified_at": "2026-12-15T16:36:08.558Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T04:44:20.985Z"
+      "last_updated": "2026-12-15T16:36:08.558Z"
     },
     "wooorm/parse-entities": {
       "repository": "wooorm/parse-entities",
@@ -14496,14 +14496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-urllib3-urllib3",
-      "content_hash": "20d408c08ab988fdbdc09bbb00ffb366263f711b49530f9a4aae815a1ccf9911",
-      "verified_at": "2026-12-03T05:03:44.177Z",
+      "content_hash": "23d2952eff1730ab30983f4f0be76dff5fd9fda26364de6c0dc8fab6b74efcc2",
+      "verified_at": "2026-12-15T16:36:05.303Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T05:03:44.177Z"
+      "last_updated": "2026-12-15T16:36:05.303Z"
     },
     "simibac/ConfettiSwiftUI": {
       "repository": "simibac/ConfettiSwiftUI",

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T16:24:15.252Z",
-  "total_records": 4128,
+  "last_updated": "2026-12-15T16:37:05.858Z",
+  "total_records": 4129,
   "domains": {
     "A": {
       "total": 40,
@@ -114,7 +114,7 @@
       ]
     },
     "D": {
-      "total": 1379,
+      "total": 1380,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1494,7 +1494,8 @@
         "domain_intelligence-research-knowledge-intelligence-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf-",
         "domain_intelligence-research-knowledge-intelligence-hf-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gg",
         "domain_intelligence-research-knowledge-intelligence-openuncensored-deepseek-v4-1-flash-1214-uncensor",
-        "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-deepseek-v4-1-flash-1214-uncen"
+        "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-deepseek-v4-1-flash-1214-uncen",
+        "DOM-D-EF5242EA"
       ]
     },
     "E": {
@@ -10232,10 +10233,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "34c91f1b6191c0f8a3f81607794590b8513d5ac01dc80097c4a7fd7fd770a852",
-      "created_at": "2026-12-14T22:56:07.787Z"
+      "content_hash": "8966ee9c5ad7f4f1c94c8236a2e87b570317e9825a1b8bd9b8f058729fd22e6c",
+      "created_at": "2026-12-15T16:36:14.953Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -11155,8 +11156,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "b3e62f6875a4902d35c382c6ac2ae9a5a3ab6122ce0f36ec3973ec521b3c8634",
-      "created_at": "2026-12-14T10:04:44.303Z"
+      "content_hash": "ecd535ba032efc01d670d78cb67d1518e2c993a57b261af74aeacb0a9db5dfa4",
+      "created_at": "2026-12-15T16:36:18.716Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -11467,8 +11468,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "1842d6c320551202f4a0a5397ca86ce662309a4051ff2dd1b569eff6e8c32712",
-      "created_at": "2026-12-14T19:39:24.801Z"
+      "content_hash": "ffd981900ddd0ebca1b1cfc7d46d8ecf26f08e839ec9d1f2793350297481c3d6",
+      "created_at": "2026-12-15T16:37:05.858Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -26593,8 +26594,8 @@
       "title": "Design Intelligence: superhighfives/pika Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-superhighfives-pika-design-intelligence-superhighfives-pika-core-invariants.md",
       "repository": "superhighfives/pika",
-      "content_hash": "868d56316d266bda724b07faf884aadd8e883ef8d07985968795273a94ec4075",
-      "created_at": "2026-12-03T04:44:21.491Z"
+      "content_hash": "bdba71422e438fd21e32fd1e00193d8dc64404fabd0f33808ec3a827047912c9",
+      "created_at": "2026-12-15T16:36:09.221Z"
     },
     "DOM-H-2A843A13": {
       "record_id": "DOM-H-2A843A13",
@@ -26653,8 +26654,8 @@
       "title": "Design Intelligence: superhighfives-pika-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-superhighfives-pika-learnings-design-intelligence-superhighfives-pika-learnings-.md",
       "repository": "superhighfives-pika-learnings",
-      "content_hash": "762096b68323490a19f104d05642a687595498bbcc2345886b367bfcec273a8f",
-      "created_at": "2026-12-03T04:44:38.493Z"
+      "content_hash": "86662861762c1f1e3f403768470ca11bb919492153230f2745e09be327dfd214",
+      "created_at": "2026-12-15T16:37:04.256Z"
     },
     "domain_intelligence-design-intelligence-sharkdp-bat-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-sharkdp-bat-core-invariants",
@@ -26905,8 +26906,8 @@
       "title": "Technical Construction Intelligence: urllib3/urllib3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-urllib3-urllib3-technical-construction-intelligence-urllib3-urllib3-core-invaria.md",
       "repository": "urllib3/urllib3",
-      "content_hash": "1c13aa8f50a3c41bc776c7095822dde24533a43293b4382717e85d342bc614bb",
-      "created_at": "2026-12-03T05:03:44.684Z"
+      "content_hash": "1ac285d0a0b6779797ed9f321f53302920df3f8dac422134f46443bf390bc5b4",
+      "created_at": "2026-12-15T16:36:05.686Z"
     },
     "domain_intelligence-content-information-intelligence-sigstore-cosign-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sigstore-cosign-core-invariants",
@@ -26923,8 +26924,8 @@
       "title": "Technical Construction Intelligence: urllib3-urllib3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-urllib3-urllib3-learnings-technical-construction-intelligence-urllib3-urllib3-le.md",
       "repository": "urllib3-urllib3-learnings",
-      "content_hash": "391218378d1fc57847341db5d7c73c17faa697209a5e9a76a2d6ebe7a51da2ee",
-      "created_at": "2026-12-03T05:03:53.506Z"
+      "content_hash": "79f0336b5d4fe4c41d26fdf637accb924ab0fe3032ec40f308435ec7ea507d5d",
+      "created_at": "2026-12-15T16:37:01.992Z"
     },
     "domain_intelligence-content-information-intelligence-sigstore-cosign-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sigstore-cosign-learnings-core-invariants",
@@ -73377,6 +73378,48 @@
       "repository": "hf-openuncensored-deepseek-v4.1-flash-1214-uncensored-learnings",
       "content_hash": "141276d960f6a1d8d94bb9b97b02dfc4693221ad46e18902c844662ea4444e4f",
       "created_at": "2026-12-15T16:05:34.616Z"
+    },
+    "DOM-D-EF5242EA": {
+      "record_id": "DOM-D-EF5242EA",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): urllib3/urllib3",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/urllib3-urllib3-learnings.md`  \n> **Source**: github ([https://github.com/urllib3/urllib3](https://github.com/urllib3/urllib3))  \n> **Source Version**: `2cb4be9e`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural-synthesizer",
+      "content_hash": "d000d98c6390f5bd9599ce1d8df012eb5a999f20d8edd2ef02740c07e5b3113b",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/urllib3-urllib3-learnings.md`  \n> **Source**: github ([https://github.com/urllib3/ur -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/urllib3-urllib3-learnings.md`  \n> **Source**: github ([https://github.com/urllib3/ur",
+      "provenance": {
+        "source_uri": "project://urllib3-urllib3/urllib3-urllib3-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T16:36:22.030Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (urllib3-urllib3)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of urllib3-urllib3"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T16:36:56.582Z"
     }
   }
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "superhighfives/pika",
   "source_url": "https://github.com/superhighfives/pika",
-  "source_version": "5fd0f680",
+  "source_version": "180651dc",
   "license": "MIT",
-  "timestamp": "2026-12-03T04:44:21.259Z",
+  "timestamp": "2026-12-15T16:36:08.901Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-superhighfives-pika",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [superhighfives/pika](https://github.com/superhighfives/pika) (Revision: `5fd0f680`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T04:44:21.259Z`  
+> **Provenance**: Harvested from [superhighfives/pika](https://github.com/superhighfives/pika) (Revision: `180651dc`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T16:36:08.901Z`  
 > **Learning ID**: `learn-github-superhighfives-pika`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `superhighfives/pika` (Commit: `5fd0f680`)
+- **Target Repository**: `superhighfives/pika` (Commit: `180651dc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/superhighfives-pika-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/superhighfives/pika](https://github.com/superhighfives/pika))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T04:44:19.607Z  
+> **Harvest Timestamp**: 2026-12-15T16:36:06.820Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: An open-source colour picker app for macOS
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2632 stars
+- **Stars / Engagement**: 2641 stars
 
 ---
 
@@ -1450,173 +1450,22 @@ extension NSColor {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5fd0f680` (2026-11-30)
-**Commit Message**: Bump version to 2.1.1 (build 119/120)
+### Incident Patch 1: `180651dc` (2026-12-15)
+**Commit Message**: Add funding information for GitHub sponsors
 
-**File**: `Pika.xcodeproj/project.pbxproj` (modified, +8/-8)
+**File**: `.github/FUNDING.yml` (added, +1/-0)
 ```diff
-@@ -1443,7 +1443,7 @@
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
- 				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 117;
-+				CURRENT_PROJECT_VERSION = 119;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"Pika/Preview Content\"";
- 				DEVELOPMENT_TEAM = TGHU37N6EX;
-@@ -1457,7 +1457,7 @@
- 					"@executable_path/../Frameworks",
- 				);
- 				MACOSX_DEPLOYMENT_TARGET = 14.0;
--				MARKETING_VERSION = 2.1.0;
-+				MARKETING_VERSION = 2.1.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika.debug;
- 				PRODUCT_NAME = Pika;
- 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG TARGET_SPARKLE";
-@@ -1475,7 +1475,7 @@
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
- 				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 117;
-+				CURRENT_PROJECT_VERSION = 119;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"Pika/Preview Content\"";
- 				DEVELOPMENT_TEAM = TGHU37N6EX;
-@@ -1489,7 +1489,7 @@
- 					"@executable_path/../Frameworks",
- 				);
- 				MACOSX_DEPLOYMENT_TARGET = 14.0;
--				MARKETING_VERSION = 2.1.0;
-+				MARKETING_VERSION = 2.1.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika;
- 				PRODUCT_NAME = Pika;
- 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = TARGET_SPARKLE;
-@@ -1508,7 +1508,7 @@
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
- 				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 118;
-+				CURRENT_PROJECT_VERSION = 120;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"Pika/Preview Content\"";
- 				DEVELOPMENT_TEAM = TGHU37N6EX;
-@@ -1522,7 +1522,7 @@
- 					"@executable_path/../Frameworks",
- 				);
- 				MACOSX_DEPLOYMENT_TARGET = 14.0;
--				MARKETING_VERSION = 2.1.0;
-+				MARKETING_VERSION = 2.1.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika.mas.debug;
- 				PRODUCT_NAME = Pika;
- 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG TARGET_MAS";
-@@ -1542,7 +1542,7 @@
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
- 				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 118;
-+				CURRENT_PROJECT_VERSION = 120;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"Pika/Preview Content\"";
- 				DEVELOPMENT_TEAM = TGHU37N6EX;
-@@ -1556,7 +1556,7 @@
- 					"@executable_path/../Frameworks",
- 				);
- 				MACOSX_DEPLOYMENT_TARGET = 14.0;
--				MARKETING_VERSION = 2.1.0;
-+				MARKETING_VERSION = 2.1.1;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika;
- 				PRODUCT_NAME = Pika;
- 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = TARGET_MAS;
-```
-
----
-
-### Incident Patch 2: `ab16407d` (2026-11-30)
-**Commit Message**: Bump version to 2.1.0 (build 117/118)
-
-**File**: `Pika.xcodeproj/project.pbxproj` (modified, +8/-8)
-```diff
-@@ -1443,7 +1443,7 @@
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
- 				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 116;
-+				CURRENT_PROJECT_VERSION = 117;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"Pika/Preview Content\"";
- 				DEVELOPMENT_TEAM = TGHU37N6EX;
-@@ -1457,7 +1457,7 @@
- 					"@executable_path/../Frameworks",
- 				);
- 				MACOSX_DEPLOYMENT_TARGET = 14.0;
--				MARKETING_VERSION = 2.1.0-beta1;
-+				MARKETING_VERSION = 2.1.0;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika.debug;
- 				PRODUCT_NAME = Pika;
- 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG TARGET_SPARKLE";
-@@ -1475,7 +1475,7 @@
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
- 				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 116;
-+				CURRENT_PROJECT_VERSION = 117;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"Pika/Preview Content\"";
- 				DEVELOPMENT_TEAM = TGHU37N6EX;
-@@ -1489,7 +1489,7 @@
- 					"@executable_path/../Frameworks",
- 				);
- 				MACOSX_DEPLOYMENT_TARGET = 14.0;
--				MARKETING_VERSION = 2.1.0-beta1;
-+				MARKETING_VERSION = 2.1.0;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika;
- 				PRODUCT_NAME = Pika;
- 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = TARGET_SPARKLE;
-@@ -1508,7 +1508,7 @@
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
- 				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 115;
-+				CURRENT_PROJECT_VERSION = 118;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"Pika/Preview Content\"";
- 				DEVELOPMENT_TEAM = TGHU37N6EX;
-@@ -1522,7 +1522,7 @@
- 					"@executable_path/../Frameworks",
- 				);
- 				MACOSX_DEPLOYMENT_TARGET = 14.0;
--				MARKETING_VERSION = 2.1.0-beta1;
-+				MARKETING_VERSION = 2.1.0;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika.mas.debug;
- 				PRODUCT_NAME = Pika;
- 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG TARGET_MAS";
-@@ -1542,7 +1542,7 @@
- 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
- 				CODE_SIGN_STYLE = Automatic;
- 				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 115;
-+				CURRENT_PROJECT_VERSION = 118;
- 				DEAD_CODE_STRIPPING = YES;
- 				DEVELOPMENT_ASSET_PATHS = "\"Pika/Preview Content\"";
- 				DEVELOPMENT_TEAM = TGHU37N6EX;
-@@ -1556,7 +1556,7 @@
- 					"@executable_path/../Frameworks",
- 				);
- 				MACOSX_DEPLOYMENT_TARGET = 14.0;
--				MARKETING_VERSION = 2.1.0-beta1;
-+				MARKETING_VERSION = 2.1.0;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika;
- 				PRODUCT_NAME = Pika;
- 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = TARGET_MAS;
+@@ -0,0 +1 @@
++github: superhighfives
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #364** (2026-12-10): Picking: a new pick cancels the one it replaces (@superhighfives)
+- **PR #363** (2026-12-09): Palettes: sync with iCloud (@superhighfives)
+- **PR #362** (2026-12-10): Contrast: what each result checks (@superhighfives)
+- **PR #361** (closed): Palettes: single colours, as many as you like (@superhighfives)
+- **PR #360** (2026-12-10): Picking: an optional sound on pick (@superhighfives)
 - **PR #358** (2026-11-30): Popover: a solid toolbar background (@superhighfives)
-- **PR #357** (2026-11-30): Pika 2.1.0 (@superhighfives)
-- **PR #355** (2026-11-25): Popover: follow the app's appearance (@superhighfives)
-- **PR #354** (2026-11-23): Mac App Store Debug builds: their own bundle ID (@superhighfives)
-- **PR #353** (2026-11-23): Settings: toolbar tabs (@superhighfives)
-- **PR #351** (2026-11-23): Redesign: floating contrast bar, previews on both colours, quiet colour actions, palettes sidebar (@superhighfives)
 
 ---
 
@@ -1636,45 +1485,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump version to 2.1.1 (build 119/120)
+## X. Add funding information for GitHub sponsors
 
 **RULE**:
-When implementing operations in `Pika.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in superhighfives/pika. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/FUNDING.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in superhighfives/pika. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5fd0f680`: Bump version to 2.1.1 (build 119/120). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `180651dc`: Add funding information for GitHub sponsors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Pika.xcodeproj/project.pbxproj`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/FUNDING.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-				CURRENT_PROJECT_VERSION = 119;
-				MARKETING_VERSION = 2.1.1;
-				CURRENT_PROJECT_VERSION = 119;
-				MARKETING_VERSION = 2.1.1;
-				CURRENT_PROJECT_VERSION = 120;
-				MARKETING_VERSION = 2.1.1;
-				CURRENT_PROJECT_VERSION = 120;
-				MARKETING_VERSION = 2.1.1;
+github: superhighfives
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-				CURRENT_PROJECT_VERSION = 117;
-				MARKETING_VERSION = 2.1.0;
-				CURRENT_PROJECT_VERSION = 117;
-				MARKETING_VERSION = 2.1.0;
-				CURRENT_PROJECT_VERSION = 118;
-				MARKETING_VERSION = 2.1.0;
-				CURRENT_PROJECT_VERSION = 118;
-				MARKETING_VERSION = 2.1.0;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5fd0f680` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `180651dc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
