@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-R718",
-    "timestamp": "2026-12-13T15:21:12.284Z",
-    "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
-    "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
-    "contentHash": "acfb27f06c4899aa0eb77b594c05da36c38922bc7646f4e687810081d92368f6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-RDIT",
-    "timestamp": "2026-12-13T15:21:20.693Z",
-    "repository": "software-mansion/react-native-reanimated",
-    "learningId": "learn-github-software-mansion-react-native-reanimated",
-    "contentHash": "8712285f52a16037a393782e4fdc69d48146bb13f433ba4f52396b8649183ff7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-9YZT",
-    "timestamp": "2026-12-13T15:35:48.329Z",
-    "repository": "Alissonerdx/BFS-Best-Face-Swap",
-    "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap",
-    "contentHash": "abb6d7b2f9669a27982d2660163cbe2f51385826fc82876533873fda14dfbd02",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-ACEE",
     "timestamp": "2026-12-13T15:36:05.702Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7445,51 @@
     "repository": "databendlabs/databend",
     "learningId": "learn-github-databendlabs-databend",
     "contentHash": "19146acc1bce409cc5638aebb901003fa6e0d3841409db338c50c6816a0131e8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-X5N3",
+    "timestamp": "2026-12-15T22:29:05.103Z",
+    "repository": "TanStack/router",
+    "learningId": "learn-github-tanstack-router",
+    "contentHash": "0cf08c3e3aa926f9cf2057f95877e56c469da778936281208bcf405ead1a689f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-XDBT",
+    "timestamp": "2026-12-15T22:29:15.065Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "54d03b58391326c6d7dea1fd6101f395f7681454531a36fc7164117be2f31c68",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-XF8L",
+    "timestamp": "2026-12-15T22:29:17.541Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "3479e5ce16a9d200480b0fc03326d09f550e262e0b8729067570b96cd79ef85f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

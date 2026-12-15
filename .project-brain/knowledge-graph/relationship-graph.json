@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-15T21:51:09.871Z",
+  "updated_at": "2026-12-15T22:30:02.625Z",
   "statistics": {
-    "total_nodes": 1004,
-    "total_edges": 357,
+    "total_nodes": 1005,
+    "total_edges": 358,
     "domain_distribution": {
       "D": 509,
       "M": 1,
       "H": 252,
       "J": 31,
-      "K": 86,
+      "K": 87,
       "L": 24,
       "G": 1,
       "F": 63,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 346,
+      "CONSTRAINED_BY_ARCHITECTURE": 347,
       "VERIFIED_BY_TEST": 7,
       "STYLED_BY_DESIGN": 4
     }
@@ -22373,6 +22373,29 @@
       ],
       "created_at": "2026-12-15T21:51:09.871Z",
       "updated_at": "2026-12-15T21:51:09.871Z"
+    },
+    "DOM-K-601DC360": {
+      "id": "DOM-K-601DC360",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test(router-core): stabilize the pending SSR serialization timeout test",
+      "summary": "Prevents defects observed in production commit `34dca491`: test(router-core): stabilize the pending SSR serialization timeout test. Unvalida -> When implementing operations in `packages/router-core/tests/transformStreamWithRouter.test.ts`, engineers MUST enforce rigorous boundary val",
+      "confidence": 0.7,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://tanstack-router/tanstack-router-learnings.md",
+        "source_version": "67f60a23",
+        "observed_at": "2026-12-15T22:29:02.997Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tanstack-router)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-15T22:30:02.624Z",
+      "updated_at": "2026-12-15T22:30:02.624Z"
     }
   },
   "edges": [
@@ -25945,6 +25968,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-5AEC24F8 [H] with Domain G",
       "created_at": "2026-12-15T17:56:46.232Z"
+    },
+    {
+      "id": "EDGE-5FBEED9309E2",
+      "sourceId": "DOM-K-601DC360",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-601DC360 [K] with Domain G",
+      "created_at": "2026-12-15T22:30:02.624Z"
     }
   ]
 }

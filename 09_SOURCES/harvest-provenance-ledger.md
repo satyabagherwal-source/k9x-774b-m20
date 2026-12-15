@@ -19251,3 +19251,7 @@ Every entry in this ledger must capture:
 | `learn-dom-f-6ebd3308` | `project://rollup-rollup` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rollup-rollup-learnings.md` | 2026-12-15T21:51:09.877Z |
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `110bed7f` | Multi-dimensional audit evidence | 2026-12-15T22:03:34.142Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `c1bf22f3` | Multi-dimensional audit evidence | 2026-12-15T22:15:27.347Z |
+| `learn-github-tanstack-router` | `https://github.com/TanStack/router` | `67f60a23` | Multi-dimensional audit evidence | 2026-12-15T22:29:05.109Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `46900454` | Multi-dimensional audit evidence | 2026-12-15T22:29:15.071Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `32db4420` | Multi-dimensional audit evidence | 2026-12-15T22:29:17.547Z |
+| `learn-dom-k-601dc360` | `project://tanstack-router` | `67f60a23` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-router-learnings.md` | 2026-12-15T22:30:02.631Z |

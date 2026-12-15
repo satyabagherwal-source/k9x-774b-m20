@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T22:15:36.232Z",
-  "total_records": 4146,
+  "last_updated": "2026-12-15T22:30:11.431Z",
+  "total_records": 4147,
   "domains": {
     "A": {
       "total": 44,
@@ -3804,7 +3804,7 @@
       ]
     },
     "K": {
-      "total": 330,
+      "total": 331,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4135,7 +4135,8 @@
         "domain_intelligence-quality-verification-intelligence-trufflesecurity-trufflehog-core-invariants",
         "domain_intelligence-quality-verification-intelligence-trufflesecurity-trufflehog-learnings-core-inva",
         "DOM-K-80E49DAD",
-        "DOM-K-55BE42C2"
+        "DOM-K-55BE42C2",
+        "DOM-K-601DC360"
       ]
     },
     "L": {
@@ -20424,8 +20425,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "5098d4d831d40846616028c10473900d334cef774056d43c4fca811ad012e2a7",
-      "created_at": "2026-12-15T17:41:58.371Z"
+      "content_hash": "3c474dc1c7f802b0d6a8b50e1138e736720543215ffcbd9cc16fa97c75146225",
+      "created_at": "2026-12-15T22:29:18.464Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -22962,8 +22963,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "e35a2c6fb2e07b36bb093bb89db97304626967fde6993dc81284541f859e446e",
-      "created_at": "2026-12-14T17:13:58.499Z"
+      "content_hash": "9f38579caa71729ceedae7e35a2fb619d793edc8378c88fa095b8c7fbef261fc",
+      "created_at": "2026-12-15T22:29:16.009Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -26734,8 +26735,8 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-learnings-architecture-intelligence-paradedb-paradedb-learning.md",
       "repository": "paradedb-paradedb-learnings",
-      "content_hash": "50fb9363e913134656cfd1759eda59ed737a8f95ac853d59cd98b77dc3aedbde",
-      "created_at": "2026-12-14T17:14:04.887Z"
+      "content_hash": "1f3ce9c8cc1da981501b15da5429e24171cf6dd2961195a1892c170005783633",
+      "created_at": "2026-12-15T22:30:09.155Z"
     },
     "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-cachix-devenv-core-invariants",
@@ -30036,8 +30037,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "b6eac5ba9caa5f3fa8b5515a1dc389c02f098e46ddc0804350c5b66b5b5bd1e2",
-      "created_at": "2026-12-15T17:42:09.437Z"
+      "content_hash": "f962e3d6d63ab755b7ea43a21817e596bee4f65ea3bb078bd277a0522ab85e75",
+      "created_at": "2026-12-15T22:30:11.431Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -50389,8 +50390,8 @@
       "title": "Technical Construction Intelligence: TanStack/router Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-router-technical-construction-intelligence-tanstack-router-core-invaria.md",
       "repository": "TanStack/router",
-      "content_hash": "7d3377a8154ca4db6f725ce7f68118f72c8ce377f93e08fafc7f6261c74bafa6",
-      "created_at": "2026-12-07T16:32:16.922Z"
+      "content_hash": "18bb13ea569c80f5ba03d177006609e3924411d1f5e8f84bd363941aae42bd7d",
+      "created_at": "2026-12-15T22:29:06.010Z"
     },
     "DOM-B-67232C2A": {
       "record_id": "DOM-B-67232C2A",
@@ -50441,8 +50442,8 @@
       "title": "Technical Construction Intelligence: tanstack-router-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-router-learnings-technical-construction-intelligence-tanstack-router-le.md",
       "repository": "tanstack-router-learnings",
-      "content_hash": "7cd140e56954585e9fe6e104d0e4944f500e458ec1e6492eb4f2ca040b66872d",
-      "created_at": "2026-12-07T16:32:23.240Z"
+      "content_hash": "a5cc6287d69527f414fa0f01fc7c4fecfdf8477615d78b0feeea40e0fdac379c",
+      "created_at": "2026-12-15T22:30:05.658Z"
     },
     "DOM-K-287B8757": {
       "record_id": "DOM-K-287B8757",
@@ -73855,6 +73856,48 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-15T21:51:09.788Z"
+    },
+    "DOM-K-601DC360": {
+      "record_id": "DOM-K-601DC360",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "test(router-core): stabilize the pending SSR serialization timeout test",
+      "content": "When implementing operations in `packages/router-core/tests/transformStreamWithRouter.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/router. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "b7eec267b3555969b2406a2849f07874af82dcbca0c46e4f4910d329b5a2c25b",
+      "summary": "Prevents defects observed in production commit `34dca491`: test(router-core): stabilize the pending SSR serialization timeout test. Unvalida -> When implementing operations in `packages/router-core/tests/transformStreamWithRouter.test.ts`, engineers MUST enforce rigorous boundary val",
+      "provenance": {
+        "source_uri": "project://tanstack-router/tanstack-router-learnings.md",
+        "source_version": "67f60a23",
+        "observed_at": "2026-12-15T22:29:02.997Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tanstack-router)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of tanstack-router"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.7,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T22:30:02.548Z"
     }
   }
 }

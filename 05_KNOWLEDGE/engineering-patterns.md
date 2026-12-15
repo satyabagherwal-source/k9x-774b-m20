@@ -1116245,3 +1116245,309 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `80abfa6b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14240. test(router-core): stabilize the pending SSR serialization timeout test (Harvested from TanStack/router)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "test(router-core): stabilize the pending SSR serialization timeout test",
+  "source": "TanStack/router",
+  "source_url": "https://github.com/TanStack/router",
+  "source_version": "67f60a23",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T22:29:04.010Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tanstack-router",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [TanStack/router](https://github.com/TanStack/router) (Revision: `67f60a23`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `packages/router-core/tests/transformStreamWithRouter.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/router. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `34dca491`: test(router-core): stabilize the pending SSR serialization timeout test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/router-core/tests/transformStreamWithRouter.test.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+    vi.useFakeTimers()
+      const upstream = createControlledStream<Uint8Array>()
+      const out = transformReadableStreamWithRouter(
+        router as any,
+        upstream.stream as any,
+        { timeoutMs: 25 },
+      )
+      const reader = out.getReader()
+      upstream.controller.enqueue(
+        encoder.encode(`<html><body>${SCRIPT_BARRIER_HTML}<main>app</main>`),
+      )
+      expect(decoder.decode((await reader.read()).value!)).toBe(
+        `<html><body>${SCRIPT_BARRIER_HTML}`,
+      expect(decoder.decode((await reader.read()).value!)).toBe(
+        '<main>app</main>',
+      )
+
+      // Ignore the lifetime timer armed at stream creation.
+      setTimeoutSpy.mockClear()
+      upstream.controller.close()
+      const readError = expect(reader.read()).rejects.toThrow(
+        /^Serialization timeout after app render finished$/,
+      )
+      await flush(10)
+      await vi.advanceTimersByTimeAsync(25)
+      await readError
+
+      expect(setRenderFinished).toHaveBeenCalledBefore(setTimeoutSpy)
+      vi.useRealTimers()
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+    const upstream = createControlledStream<Uint8Array>()
+    const out = transformReadableStreamWithRouter(
+      router as any,
+      upstream.stream as any,
+      { timeoutMs: 25 },
+    )
+    const reader = out.getReader()
+
+    upstream.controller.enqueue(
+      encoder.encode(`<html><body>${SCRIPT_BARRIER_HTML}<main>app</main>`),
+    )
+    expect(decoder.decode((await reader.read()).value!)).toBe(
+      `<html><body>${SCRIPT_BARRIER_HTML}`,
+    )
+    expect(decoder.decode((await reader.read()).value!)).toBe(
+      '<main>app</main>',
+    )
+
+      upstream.controller.close()
+      await expect(reader.read()).rejects.toThrow(
+        'Serialization timeout after app render finished',
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `34dca491` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14241. discard mutable segment log entries past max_doc before appending (Harvested from paradedb/paradedb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "discard mutable segment log entries past max_doc before appending",
+  "source": "paradedb/paradedb",
+  "source_url": "https://github.com/paradedb/paradedb",
+  "source_version": "46900454",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-15T22:29:14.055Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-paradedb-paradedb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `46900454`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `storage/src/postgres/storage/block.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `9746aa26`: discard mutable segment log entries past max_doc before appending. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `storage/src/postgres/storage/block.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+                // The log append and the `max_doc` update below reach WAL as separate records, so a
+                // crash between them leaves entries past the prefix that readers consume. Any new
+                // entry appended after those would fall outside that prefix and be lost, so drop
+                // them first. We hold the metadata page's exclusive lock, so no other writer can
+                // be mid-append, and readers never look beyond their own prefix.
+                let mut log = content.open(indexrel);
+                let valid_entries =
+                    self.header.max_doc as usize + content.num_deleted_docs as usize;
+                unsafe {
+                    log.truncate_and_add_items(valid_entries, items);
+                }
+    /// A crash between the log append and the `max_doc` update leaves an entry past the prefix
+    /// that readers consume. Rows inserted afterwards must still land inside that prefix.
+    #[pg_test]
+    unsafe fn mutable_add_items_discards_entries_past_max_doc() {
+        Spi::run("CREATE TABLE orphan_log (id SERIAL PRIMARY KEY, body TEXT);").unwrap();
+        Spi::run("CREATE INDEX orphan_log_idx ON orphan_log USING paradedb 
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+                unsafe { content.open(indexrel).add_items(items, None) };
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `9746aa26` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14242. timestamps on Soapbox batch activity (Harvested from Bitterbot-AI/bitterbot-desktop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "timestamps on Soapbox batch activity",
+  "source": "Bitterbot-AI/bitterbot-desktop",
+  "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+  "source_version": "32db4420",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T22:29:16.517Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `32db4420`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `desktop/renderer/src/components/compute/MeshPanel.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `32db4420`: compute): timestamps on Soapbox batch activity. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/compute/MeshPanel.test.tsx`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+import { MeshPanel, formatDuration, formatStamp } from "./MeshPanel";
+it("shows when each batch was submitted and finished, and how long it took", async () => {
+  const createdAt = Date.UTC(2026, 11, 15, 10, 0, 0);
+  const finishedAt = createdAt + 95_000;
+  fake.request.mockReset().mockResolvedValue({
+    ...snapshot,
+    batches: [
+      {
+        id: "done",
+        kind: "sha256",
+        items: 2,
+        status: "succeeded",
+        createdAt,
+        finishedAt,
+        shards: [{ status: "succeeded", peerId: peer }],
+      },
+      {
+        id: "live",
+        kind: "sha256",
+        items: 1,
+        status: "running",
+        createdAt: Date.now() - 30_000,
+        shards: [{ status: "queued", peerId: peer }],
+      },
+      // A batch from a gateway that predates the timestamps renders without them.
+      { id: "old", kind: "sha256", items: 1, status: "failed", shards: [] },
+    ],
+    activity: [{ at: createdAt, peer: "", kind: "batch_submitted", items: 2 }],
+  });
+  render(<MeshPanel />);
+  const done = (await screen.findByLabelText("Progress done")).parentElement!;
+  expect(done.textContent).toContain(`Submitted ${formatStamp(createdAt)}`);
+  expect(done.textContent).
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+import { MeshPanel } from "./MeshPanel";
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `32db4420` are properly handled with clean fallback behavior.

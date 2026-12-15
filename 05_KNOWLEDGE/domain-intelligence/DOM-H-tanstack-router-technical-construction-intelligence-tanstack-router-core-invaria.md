@@ -4,24 +4,24 @@
 {
   "source_repository": "TanStack/router",
   "source_url": "https://github.com/TanStack/router",
-  "source_version": "b8fbe034",
+  "source_version": "67f60a23",
   "license": "MIT",
-  "timestamp": "2026-12-07T16:32:16.657Z",
+  "timestamp": "2026-12-15T22:29:05.605Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tanstack-router",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [TanStack/router](https://github.com/TanStack/router) (Revision: `b8fbe034`).  
-> **License**: MIT | **Timestamp**: `2026-12-07T16:32:16.657Z`  
+> **Provenance**: Harvested from [TanStack/router](https://github.com/TanStack/router) (Revision: `67f60a23`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T22:29:05.605Z`  
 > **Learning ID**: `learn-github-tanstack-router`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from TanStack/router:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tanstack-router-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TanStack/router](https://github.com/TanStack/router))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T16:32:14.732Z  
+> **Harvest Timestamp**: 2026-12-15T22:29:02.804Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🤖 A client-first, server-capable, fully type-safe router and full-stack framework for the web (React and more).
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15490 stars
+- **Stars / Engagement**: 15453 stars
 
 ---
 
@@ -56,9 +56,9 @@ The following architectural invariants have been empirically discovered and reco
 import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
-import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { stopJob } from '../../machine.ts'
 
 export const harnessRoot = fileURLToPath(new URL('..', import.meta.url))
 export const repoRoot = path.resolve(harnessRoot, '../..')
@@ -67,9 +67,6 @@ export const resultsDir = path.join(harnessRoot, 'results')
 
 /** Errors in the command line itself (exit code 2). */
 export class UsageError extends Error {}
-
-/** The machine is too busy to measure reliably (exit code 4). */
-export class BusyMachineError extends Error {}
 
 export function log(message: string) {
   process.stderr.write(`${message}\n`)
@@ -99,16 +96,17 @@ export function exec(
   options: { cwd: string; env?: Record<string, string> },
 ): Promise<void> {
   return new Promise((resolve, reject) => {
-    // Own process group, so cleanup can stop the command and its children.
+    // Stay in an outer wrapper's group so cancellation reaches all workers.
+    const detached = !process.env.TSR_BENCHMARK_OWNER
     const child = spawn(command, args, {
       cwd: options.cwd,
       env: { ...process.env, ...options.env },
       stdio: ['ignore', 'pipe', 'pipe'],
-      detached: true,
+      detached,
     })
-    const stop = onCleanup(() => {
-      if (child.pid !== undefined && child.exitCode === null) {
-        process.kill(-child.pid, 'SIGTERM')
+    const stop = onCleanup(async () => {
+      if (child.pid !== undefined) {
+        await stopJob(detached ? -child.pid : child.pid)
       }
     })
     let output = ''
@@ -159,164 +157,12 @@ export function runCleanups() {
   return cleaning
 }
 
-const lockFile = path.join(os.tmpdir(), 'tanstack-router-browser-nav.lock')
-
-function isAlive(pid: number) {
-  try {
-    process.kill(pid, 0)
-    return true
-  } catch (error) {
-    return (error as NodeJS.ErrnoException).code === 'EPERM'
-  }
-}
-
-function readOwner() {
-  try {
-    return fs.readFileSync(lockFile, 'utf8')
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
-      return undefined
-    }
-    throw error
-  }
-}
-
-/** Serializes measuring commands on this machine, so concurrent runs cannot skew each other. */
-export async function acquireLock(timeoutMs: number) {
-  const deadline = Date.now() + timeoutMs
-  let announced = false
-  // The lock appears with its owner already written (link is atomic), so a
-  // crash can never leave an empty lock behind.
-  const mine = `${lockFile}.${process.pid}`
-  fs.writeFileSync(mine, String(process.pid))
-  onCleanup(() => fs.rmSync(mine, { force: true }))
-  try {
-    for (;;) {
-      try {
-        fs.linkSync(mine, lockFile)
-        onCleanup(() => {
-          if (readOwner() === String(process.pid)) {
-            fs.rmSync(lockFile, { force: true })
-          }
-        })
-        return
-      } catch (error) {
-        if ((error as NodeJS.ErrnoException).code !== 'EEXIST') {
-          throw error
-        }
-      }
-      const owner = readOwner()
-      if (owner === undefined) {
-        continue
-      }
-      const pid = Number(owner)
-      if (!(Number.isInteger(pid) && pid > 0 && isAlive(pid))) {
-        takeOver(owner)
-        continue
-      }
-      if (Date.now() > deadline) {
-        throw new Error(
-          `Another browser-nav benchmark (pid ${owner}) still holds ${lockFile}`,
-        )
-      }
-      if (!announced) {
-        log(
-          `Waiting for another browser-nav benchmark (pid ${owner}) to finish…`,
-        )
-        announced = true
-      }
-      await sleep(2000)
-    }
-  } finally {
-    fs.rmSync(mine, { force: true })
-  }
-}
-
-/** Removes a dead owner's lock; gives it back if another waiter already replaced it. */
-function takeOver(deadOwner: string) {
-  const stale = `${lockFile}.stale-${process.pid}`
-  try {
-    fs.renameSync(lockFile, stale)
-    if (fs.readFileSync(stale, 'utf8') !== deadOwner) {
-      fs.linkSync(stale, lockFile)
-    }
-  } catch (error) {
-    const code = (error as NodeJS.ErrnoException).code
-    if (code !== 'ENOENT' && code !== 'EEXIST') {
-      throw error
-    }
-  } finally {
-    fs.rmSync(stale, { force: true })
-  }
-}
-
 /** Short hash of the lockfile and Node major, so dependency or toolchain changes rebuild cached trees. */
 export function toolchainKey() {
   const lock = fs.readFileSync(path.join(repoRoot, 'pnpm-lock.yaml'))
   return sha256(
     Buffer.concat([lock, Buffer.from(process.versions.node.split('.')[0]!)]),
   ).slice(0, 10)
-}
-
-/** Cumulative CPU time over all cores (ms), for busy-fraction deltas. */
-export function cpuTimes() {
-  let busy = 0
-  let total = 0
-  for (const { times } of os.cpus()) {
-    const work = times.user + times.nice + times.sys + times.irq
-    busy += work
-    total += work + times.idle
-  }
-  return { busy, total }
-}
-
-/** Share of all CPU cores that was busy between two `cpuTimes()` snapshots. */
-export function busyBetween(
-  from: ReturnType<typeof cpuTimes>,
-  to: ReturnType<typeof cpuTimes>,
-) {
-  const total = to.total - from.total
-  return total > 0 ? (to.busy - from.busy) / total : 0
-}
-
-/** Samples how busy the machine's CPUs are, as a fraction of all cores. */
-export async function sampleBusy(ms = 1000) {
-  const from = cpuTimes()
-  await sleep(ms)
-  return busyBetween(from, cpuTimes())
-}
-
-/**
- * Waits until other work leaves at least half of the CPUs idle (by default),
- * so a measurement does not compete with builds or other benchmarks. Throws
- * BusyMachineError when the machine stays busy for the whole grace period.
- */
-export async function waitForQuietMachine(options: {
-  maxBusy: number
-  graceSeconds: number
-  allowLoad: boolean
-  label: string
-}) {
-  const deadline = Date.now() + options.graceSeconds * 1000
-  let announced = false
-  for (;;) {
-    const busy = await sampleBusy(1000)
-    if (busy <= options.maxBusy || options.allowLoad) {
-      return busy
-    }
-    if (Date.now() > deadline) {
-      throw new BusyMachineError(
-        `The CPUs are ${Math.round(busy * 100)}% busy (limit ${Math.round(options.maxBusy * 100)}%, load average ${os.loadavg()[0]!.toFixed(1)} on ${os.cpus().length} cores) ${options.label}. Measurements would be noise; retry when the machine is quieter, raise --max-busy, or pass --allow-load to measure anyway.`,
-      )
-    }
-    if (!announced) {
-      log(
-        `Waiting for the CPUs to calm down (${Math.round(busy * 100)}% busy, limit ${Math.round(options.maxBusy * 100)}%) ${options.label}…`,
-      )
-      announced = true
-    }
-    await sleep(Math.min(4000, Math.max(0, deadline - Date.now())))
-  }
 }
 
 ```
@@ -551,7 +397,7 @@ export async function drainMicrotasks() {
 
 ### Core Architecture Module: `benchmarks/memory/server/bench-utils.ts`
 ```
-export { memoryBenchHooks } from '../turn'
+export { memoryBenchHooks } from '../turn.ts'
 
 export interface StartRequestHandler {
   fetch: (request: Request) => Promise<Response> | Response
@@ -678,254 +524,345 @@ export async function settle() {
 
 ```
 
-### Core Architecture Module: `benchmarks/ssr/bench-utils.ts`
+### Core Architecture Module: `benchmarks/router-core/bench.ts`
 ```
-export interface StartRequestHandler {
-  fetch: (request: Request) => Promise<Response> | Response
+import { test } from 'vitest'
+import { cpuBenchmark } from '../cpu-simulation'
+
+export function coreBench(name: string, run: () => undefined) {
+  test(name, async ({ bench }) => {
+    const { label, options, fn } = cpuBenchmark('router-core', name, run)
+    await bench(label, fn).run(options)
+  })
 }
 
-export interface RunSsrRequestLoopOptions {
-  seed: number
-  iterations?: number
-}
+```
 
-export interface RunRequestLoopOptions {
-  seed: number
-  concurrency: number
-  totalRequests: number
-  buildRequest: (random: () => number, index: number) => Request
-  validateResponse?: (response: Response, request: Request) => void
-}
+### Core Architecture Module: `benchmarks/router-core/calibration.ts`
+```
+import { defaultParseSearch } from '@tanstack/router-core'
+import { coreBench } from './bench'
+import { consumeBenchValue } from './helpers'
 
-const requestInit = {
-  method: 'GET',
-  headers: {
-    accept: 'text/html',
-  },
-} satisfies RequestInit
-
-function createDeterministicRandom(seed: number) {
-  let state = seed >>> 0
-
-  return () => {
-    state = (state * 1664525 + 1013904223) >>> 0
-    return state / 0x100000000
+function parseBatch(): undefined {
+  let total = 0
+  for (let i = 0; i < 256; i++) {
+    const result = defaultParseSearch('?page=2&sort=newest&available=true')
+    total += Object.keys(result).length
   }
+  consumeBenchValue(total)
 }
 
-function randomSegment(random: () => number) {
-  return Math.floor(random() * 1_000_000_000).toString(36)
-}
-
-export { createDeterministicRandom, randomSegment }
-
-export async function drainResponse(response: Response) {
-  const reader = response.body?.getReader()
-
-  if (!reader) {
-    return
+const double = process.env.TSR_CPU_ARM === 'candidate'
+coreBench('A/A', parseBatch)
+coreBench('injected work', () => {
+  parseBatch()
+  if (double) {
+    parseBatch()
   }
+})
 
-  try {
-    while (true) {
-      const result = await reader.read()
+```
 
-      if (result.done) {
-        break
-      }
-    }
-  } finally {
-    reader.releaseLock()
-  }
-}
+### Core Architecture Module: `benchmarks/router-core/helpers.ts`
+```
+import { batch, createAtom } from '@tanstack/store'
+import { createMemoryHistory } from '@tanstack/history'
+import { BaseRootRoute, BaseRoute, RouterCore } from '@tanstack/router-core'
+import type { RouterHistory } from '@tanstack/history'
+import type {
+  AnyRoute,
+  GetStoreConfig,
+  RouterConstructorOptions,
+} from '@tanstack/router-core'
 
-function randomSearchValue(random: () => number) {
-  return `q-${randomSegment(random)}`
-}
+const getStoreConfig: GetStoreConfig = () => ({
+  createMutableStore: createAtom,
+  createReadonlyStore: createAtom,
+  batch,
+})
 
-function randomRequestUrl(random: () => number) {
-  const a = randomSegment(random)
-  const b = randomSegment(random)
-  const c = randomSegment(random)
-  const d = randomSegment(random)
-  const q = randomSearchValue(random)
-
-  return `http://localhost/${a}/${b}/${c}/${d}?q=${q}`
-}
-
-export async function runSsrRequestLoop(
-  handler: StartRequestHandler,
-  { seed, iterations = 10 }: RunSsrRequestLoopOptions,
+export function createCoreBenchRouter<TRouteTree extends AnyRoute>(
+  options: RouterConstructorOptions<
+    TRouteTree,
+    'never',
+    false,
+    RouterHistory,
+    Record<string, unknown>
+  >,
 ) {
-  const random = createDeterministicRandom(seed)
-  const pendingBodyReads: Array<Promise<void>> = []
+  return new RouterCore(
+    {
+      ...options,
+      origin: 'http://localhost',
+      scrollRestoration: false,
+    },
+    getStoreConfig,
+  )
+}
 
-  for (let index = 0; index < iterations; index++) {
-    const requestUrl = randomRequestUrl(random)
-    const response = await handler.fetch(new Request(requestUrl, requestInit))
+// Module-scoped sink prevents V8/TurboFan dead-code elimination of pure calls.
+let benchmarkSink = 0
 
-    if (response.status !== 200) {
-      await Promise.allSettled(pendingBodyReads)
+export function consumeBenchValue(value: number) {
+  benchmarkSink = (benchmarkSink + value) | 0
+  return benchmarkSink
+}
 
-      throw new Error(
-        `Request failed with non-200 status ${response.status} (${requestUrl})`,
+export function createMixedRouteTree(count = 100) {
+  const root = new BaseRootRoute({
+    validateSearch: (search: Record<string, unknown>) => ({
+      page: Number(search.page ?? 1),
+      filter: typeof search.filter === 'string' ? search.filter : 'all',
+    }),
+  })
+
+  const children: Array<AnyRoute> = []
+  for (let index = 0; index < count; index++) {
+    const bucket = index % 4
+    const path =
+      bucket === 0
+        ? `/static-${index}/overview`
+        : bucket === 1
+          ? `/orgs/$orgId/items-${index}/$itemId`
+          : bucket === 2
+            ? `/catalog-${index}/{-$locale}/pre{$slug}post`
+            : `/files-${index}/prefix{$}.txt`
+
+    children.push(
+      new BaseRoute({
+        getParentRoute: () => root,
+        path,
+      }),
+    )
+  }
+
+  return root.addChildren(children)
+}
+
+export function createNestedRouteTree(groups = 10, childrenPerGroup = 9) {
+  const root = new BaseRootRoute({})
+  const groupRoutes: Array<AnyRoute> = []
+
+  for (let group = 0; group < groups; group++) {
+    const parent = new BaseRoute({
+      getParentRoute: () => root,
+      path: `/orgs/group-${group}/$orgId`,
+    })
+    const leafRoutes: Array<AnyRoute> = []
+    for (let index = 0; index < childrenPerGroup; index++) {
+      leafRoutes.push(
+        new BaseRoute({
+          getParentRoute: () => parent,
+          path: `/items/section-${index}/$itemId`,
+        }),
       )
     }
-
-    pendingBodyReads.push(drainResponse(response))
+    groupRoutes.push(parent.addChildren(leafRoutes))
   }
 
-  await Promise.all(pendingBodyReads)
+  return root.addChildren(groupRoutes)
 }
 
-export async function runRequestLoop(
-  handler: StartRequestHandler,
-  {
-    seed,
-    concurrency,
-    totalRequests,
-    buildRequest,
-    validateResponse,
-  }: RunRequestLoopOptions,
-) {
-  const requestSequences = buildRequestSequences({
-    seed,
-    concurrency,
-    totalRequests,
-    buildRequest,
+export function createBenchHistory(initialEntry = '/') {
+  return createMemoryHistory({ initialEntries: [initialEntry] })
+}
+
+```
+
+### Core Architecture Module: `benchmarks/router-core/match-routes.bench.ts`
+```
+import { expect } from 'vitest'
+import { coreBench } from './bench'
+import {
+  consumeBenchValue,
+  createBenchHistory,
+  createCoreBenchRouter,
+  createMixedRouteTree,
+} from './helpers'
+
+const BATCH_SIZE = 64
+// `processedTree.matchCache` is a 1000-entry SIEVE cache; cycling 32 x 64 = 2048
+// distinct paths guarantees every cold-match call misses the cache and walks
+// the segment trie + param extraction instead of measuring cache hits.
+const COLD_POOL_BATCHES = 32
+const COLD_POOL_SIZE = BATCH_SIZE * COLD_POOL_BATCHES
+
+function createMatchRouter() {
+  const history = createBenchHistory('/static-0/overview')
+  const router = createCoreBenchRouter({
+    routeTree: createMixedRouteTree(100),
+    history,
   })
-  const validate =
-    validateResponse ??
-    ((response: Response, request: Request) => {
-      if (response.status !== 200) {
-        throw new Error(
-          `Request failed with non-200 status ${response.status} (${request.url})`,
-        )
-      }
-    })
-
-  let startWorkers = () => {}
-  const startBarrier = new Promise<void>((resolve) => {
-    startWorkers = resolve
-  })
-
-  const workers = requestSequences.map(async (requests) => {
-    await startBarrier
-
-    for (const request of requests) {
-      const response = await handler.fetch(request)
-      let validationFailure: { error: unknown } | undefined
-
-      try {
-        validate(response, request)
-      } catch (error) {
-        validationFailure = { error }
-      }
-
-      await drainResponse(response)
-
-      if (validationFailure) {
-        throw validationFailure.error
-      }
-    }
-  })
-
-  startWorkers()
-  const results = await Promise.allSettled(workers)
-  const failedWorker = results.find(
-    (result): result is PromiseRejectedResult => result.status === 'rejected',
-  )
-
-  if (failedWorker) {
-    throw failedWorker.reason
-  }
+  history.destroy()
+  return router
 }
 
-export type BuildRequestSequencesOptions = Pick<
-  RunRequestLoopOptions,
-  'seed' | 'concurrency' | 'totalRequests' | 'buildRequest'
->
+// Keep warm-cache and cold-miss routers separate so cold pools never evict
+// the warm paths regardless of test execution order.
+const warmRouter = createMatchRouter()
+const coldRouter = createMatchRouter()
 
-/**
- * Build the entire seeded workload before any request starts, then partition
- * it round-robin so completion timing can never change a worker's next input.
- */
-export function buildRequestSequences({
-  seed,
-  concurrency,
-  totalRequests,
-  buildRequest,
-}: BuildRequestSequencesOptions): Array<Array<Request>> {
-  assertPositiveInteger('concurrency', concurrency)
-  assertPositiveInteger('totalRequests', totalRequests)
+const emptySearch = {}
 
-  if (concurrency > totalRequests) {
-    throw new RangeError(
-      `concurrency (${concurrency}) cannot exceed totalRequests (${totalRequests})`,
-    )
+const warmPaths = Array.from({ length: BATCH_SIZE }, (_, index) => {
+  const slot = index % 25
+  if (index % 2 === 0) {
+    return `/static-${slot * 4}/overview`
   }
-
-  const random = createDeterministicRandom(seed)
-  const requestSequences = Array.from(
-    { length: concurrency },
-    () => new Array<Request>(),
-  )
-
-  for (let index = 0; index < totalRequests; index++) {
-    requestSequences[index % concurrency]!.push(buildRequest(random, index))
-  }
-
-  return requestSequences
-}
-
-function assertPositiveInteger(name: string, value: number) {
-  if (!Number.isSafeInteger(value) || value < 1) {
-    throw new RangeError(
-      `${name} must be a positive integer; received ${value}`,
-    )
-  }
-}
-
-```
-
-### Core Architecture Module: `e2e/e2e-utils/eslint.config.js`
-```
-// @ts-check
-
-import rootConfig from '../../eslint.config.js'
-
-export default [...rootConfig]
-
-```
-
-### Core Architecture Module: `e2e/e2e-utils/mock-api.mjs`
-```
-import { setupServer } from 'msw/node'
-import { apiHandlers } from './src/api-handlers.ts'
-
-setupServer(...apiHandlers).listen({ onUnhandledRequest: 'bypass' })
-
-```
-
-### Core Architecture Module: `e2e/e2e-utils/src/api-fixture.ts`
-```
-import { test as base } from '@playwright/test'
-import { defineNetworkFixture } from '@msw/playwright'
-import { apiHandlers } from './api-handlers'
-
-// Opt in only for suites that consume the canned API. Playwright routing
-// disables HTTP caching; other suites keep their normal browser behavior.
-export const apiTest = base.extend<{ mockApi: void }>({
-  mockApi: [
-    async ({ context }, use) => {
-      const network = defineNetworkFixture({ context, handlers: apiHandlers })
-      await network.enable()
-      await use()
-      await network.disable()
-    },
-    { auto: true },
-  ],
+  return `/orgs/acme-${index}/items-${slot * 4 + 1}/item-${index}`
 })
+
+const coldNestedBatches = Array.from(
+  { length: COLD_POOL_BATCHES },
+  (_, batch) =>
+    Array.from({ length: BATCH_SIZE }, (_, offset) => {
+      const id = batch * BATCH_SIZE + offset
+      const slot = (id % 25) * 4 + 1
+      return `/orgs/acme-${id}/items-${slot}/item-${id}`
+    }),
+)
+
+const coldOptionalAndAffixBatches = Array.from(
+  { length: COLD_POOL_BATCHES },
+  (_, batch) =>
+    Array.from({ length: BATCH_SIZE }, (_, offset) => {
+      const id = batch * BATCH_SIZE + offset
+      const slot = (id % 25) * 4 + 2
+      if (offset % 2 === 0) {
+        return `/catalog-${slot}/en-US/preitem-${id}post`
+      }
+      return `/catalog-${slot}/preitem-${id}post`
+    }),
+)
+
+const coldSplatAndNotFoundBatches = Array.from(
+  { length: COLD_POOL_BATCHES },
+  (_, batch) =>
+    Array.from({ length: BATCH_SIZE }, (_, offset) => {
+      const id = batch * BATCH_SIZE + offset
+      const slot = (id % 25) * 4 + 3
+      if (offset % 2 === 0) {
+        return `/files-${slot}/prefixdocs%2Fguide%20${id}.txt`
+      }
+      return `/missing-${id}/unknown/path`
+    }),
+)
+
+// Pre-warm the warm-cache router, verify match results on public APIs, and
+// pre-fill the cold router's 1000-entry SIEVE cache with throwaway paths so
+// every cold benchmark runs against a full cache (miss + eviction) regardless
+// of test order or mode.
+{
+  for (const path of warmPaths) {
+    warmRouter.matchRoutes(path, emptySearch)
+  }
+
+  const staticMatch = warmRouter.matchRoutes(warmPaths[0]!, emptySearch)
+  expect(staticMatch).toHaveLength(2)
+  expect(staticMatch[1]?.routeId).toBe('/static-0/overview')
+
+  const nestedMatch = coldRouter.matchRoutes(
+    coldNestedBatches[COLD_POOL_BATCHES - 1]![0]!,
+    emptySearch,
+  )
+  expect(nestedMatch).toHaveLength(2)
+  expect(nestedMatch[1]?.params).toEqual({
+    orgId: `acme-${COLD_POOL_SIZE - BATCH_SIZE}`,
+    itemId: `item-${COLD_POOL_SIZE - BATCH_SIZE}`,
+  })
+
+  const withLocale = coldRouter.matchRoutes(
+    coldOptionalAndAffixBatches[COLD_POOL_BATCHES - 1]![0]!,
+    emptySearch,
+  )
+  expect(withLocale[1]?.params).toEqual({
+    locale: 'en-US',
+    slug: `item-${COLD_POOL_SIZE - BATCH_SIZE}`,
+  })
+
+  const withoutLocale = coldRouter.matchRoutes(
+    coldOptionalAndAffixBatches[COLD_POOL_BATCHES - 1]![1]!,
+    emptySearch,
+  )
+  expect(withoutLocale[1]?.params.locale).toBe(undefined)
+  expect(withoutLocale[1]?.params.slug).toBe(
+    `item-${COLD_POOL_SIZE - BATCH_SIZE + 1}`,
+  )
+
+  const splatMatch = coldRouter.matchRoutes(
+    coldSplatAndNotFoundBatches[COLD_POOL_BATCHES - 1]![0]!,
+    emptySearch,
+  )
+  expect(splatMatch[1]?.params).toEqual({
+    '*': `docs/guide ${COLD_POOL_SIZE - BATCH_SIZE}`,
+    _splat: `docs/guide ${COLD_POOL_SIZE - BATCH_SIZE}`,
+  })
+
+  const missingMatch = coldRouter.matchRoutes(
+    coldSplatAndNotFoundBatches[COLD_POOL_BATCHES - 1]![1]!,
+    emptySearch,
+  )
+  expect(missingMatch).toHaveLength(1)
+  expect(missingMatch[0]?.routeId).toBe('__root__')
+  expect(missingMatch[0]?._notFound).toBe(true)
+
+  for (let i = 0; i < 1024; i++) {
+    coldRouter.matchRoutes(`/prefill-${i}/unknown`, emptySearch)
+  }
+}
+
+let nestedBatchCursor = 0
+let optionalBatchCursor = 0
+let splatBatchCursor = 0
+
+coreBench('matchRoutes: warm cache hits (64 paths)', () => {
+  let matchedCount = 0
+  for (const path of warmPaths) {
+    const matches = warmRouter.matchRoutes(path, emptySearch)
+    matchedCount += matches.length
+  }
+  consumeBenchValue(matchedCount)
+})
+
+coreBench('matchRoutes: cold nested params (64 paths)', () => {
+  const batch = coldNestedBatches[nestedBatchCursor]!
+  nestedBatchCursor = (nestedBatchCursor + 1) % COLD_POOL_BATCHES
+  let matchedCount = 0
+  for (const path of batch) {
+    const matches = coldRouter.matchRoutes(path, emptySearch)
+    matchedCount += matches.length
+  }
+  consumeBenchValue(matchedCount)
+})
+
+coreBench(
+  'matchRoutes: cold optional + prefixed/suffixed params (64 paths)',
+  () => {
+    const batch = coldOptionalAndAffixBatches[optionalBatchCursor]!
+    optionalBatchCursor = (optionalBatchCursor + 1) % COLD_POOL_BATCHES
+    let matchedCount = 0
+    for (const path of batch) {
+      const matches = coldRouter.matchRoutes(path, emptySearch)
+      matchedCount += matches.length
+    }
+    consumeBenchValue(matchedCount)
+  },
+)
+
+coreBench(
+  'matchRoutes: cold encoded splats + not-found fallback (64 paths)',
+  () => {
+    const batch = coldSplatAndNotFoundBatches[splatBatchCursor]!
+    splatBatchCursor = (splatBatchCursor + 1) % COLD_POOL_BATCHES
+    let matchedCount = 0
+    for (const path of batch) {
+      const matches = coldRouter.matchRoutes(path, emptySearch)
+      matchedCount += matches.length
+    }
+    consumeBenchValue(matchedCount)
+  },
+)
 
 ```
 
@@ -956,205 +893,356 @@ export const apiTest = base.extend<{ mockApi: void }>({
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43ade9fe` (2026-12-03)
-**Commit Message**: test(benchmarks): stabilize memory benchmark peaks (#9054)
+### Incident Patch 1: `34dca491` (2026-12-15)
+**Commit Message**: test(router-core): stabilize the pending SSR serialization timeout test (#9217)
 
-- Run memory workers with --minor-ms. The default Scavenger left GC
-  bookkeeping inside the measured call on one of several levels per process.
-- Send the error-paths redirect batch concurrently so its peak no longer
-  flips between two levels.
-- Document that the peak is native malloc memory and misses most JS-heap
-  retention.
+Control the lifetime and serialization timers from stream creation, then advance only to the serialization deadline after upstream closes.
 
 Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 
-**File**: `benchmarks/memory/README.md` (modified, +21/-0)
+**File**: `packages/router-core/tests/transformStreamWithRouter.test.ts` (modified, +29/-21)
 ```diff
-@@ -42,6 +42,12 @@ continuity). Never grow an existing scenario for a new case — add a scenario.
- - The bench function is warmed up, then **measured exactly once**, starting
-   after a forced GC. Under plain `vitest bench` the suites only smoke-test:
-   timing output is meaningless; real numbers come from CodSpeed.
-+- The reported peak is the highest amount of live native (`malloc`) memory in
-+  the process during that one call. Retained JS objects live in V8 heap pages
-+  and barely move it: in CI, retaining ~140 KiB of small JS objects per call
-+  raised the peak by more than 3% in only 12 of 39 benchmarks, and ~1.1 MiB
-+  raised it by a median of only 69 KiB. Check JS-heap leaks with heap
-+  snapshots, not with these benchmarks.
- - Under CodSpeed the bench fn runs several warmup invocations plus the
-   measured one. The bench's `beforeEach`/`afterEach` hooks
-   (`memoryBenchHooks`) run around every invocation, outside the measurement
-@@ -64,6 +70,10 @@ continuity). Never grow an existing scenario for a new case — add a scenario.
-   how much work to do. Both introduce allocator activity from the harness into
-   the measurement. Footprint scenarios run exactly one large request per
-   invocation; churn scenarios retain their fixed sequential request counts.
-+  `mem server error-paths redirect` is the exception: it sends its batch
-+  concurrently. Sent sequentially, CI runs of identical code put the React
-+  peak at either 13.0 or 14.3 KiB; sent concurrently, every run measured the
-+  same peak.
- - Error-path cases use separate isolated workers so one case's module and
-   allocator history cannot contaminate the next case.
- - Keep each bench under **~1.5M allocations** (instrument overhead grows past
-@@ -74,12 +84,23 @@ continuity). Never grow an existing scenario for a new case — add a scenario.
- All scenarios use [`memoryConfig`](./runtime.ts). It adds these flags only in
- memory mode:
- 
-+- `--minor-ms`
- - `--no-maglev`
- - `--no-flush-bytecode`
- - `--no-minor-gc-task`
- - `--no-incremental-marking`
- - `--initial-old-space-size=512`
- 
-+`--minor-ms` replaces V8's default young-generation Scavenger with mark-sweep.
-+With the Scavenger, CI runs of identical code put many peaks on one of a few
-+levels 4–27% apart (for example `mem server error-paths error (vue)` at 129.7
-+or 135.0 KiB, `mem client mount-unmount (solid)` between 100 and 127 KiB). The
-+level was picked per process, even on the same machine, and CodSpeed compares
-+one run against one baseline run, so unrelated PRs averaged about three false
-+memory flags each. With `--minor-ms` and the concurrent redirect batch, five CI
-+runs on six CPU models kept every peak within 1.3%. It also raises absolute
-+peaks, because the collector's marking state is malloc'd.
-+
- `--jitless` was removed after repeated CI comparisons. Ten unchanged-commit
- repetitions with the last four flags kept all 48 peak-memory results within 1%
- (worst spread: 0.834%). With JIT enabled, all 16 subsets of the four flags were
-```
-
-**File**: `benchmarks/memory/runtime.ts` (modified, +5/-1)
-```diff
-@@ -14,8 +14,12 @@ export function memoryExecArgv() {
-   // malloc'd Zone scratch (32 KiB segments) then dominates allocation metrics
-   // and depends on per-process feedback state.
-   // Limit variation from GC scheduling and bytecode reclamation; keep a
--  // fixed initial old-generation budget.
-+  // fixed initial old-generation budget. With the default Scavenger, the GC
-+  // bookkeeping malloc'd inside the measured call differed between processes
-+  // running identical code, so peaks jumped between levels 4-27% apart;
-+  // --minor-ms (mark-sweep young generation) keeps them within ~2%.
-   return [
-+    '--minor-ms',
-     '--no-maglev',
-     '--no-flush-bytecode',
-     '--no-minor-gc-task',
-```
-
-**File**: `benchmarks/memory/server/bench-utils.ts` (modified, +36/-11)
-```diff
-@@ -4,7 +4,7 @@ export interface StartRequestHandler {
-   fetch: (request: Request) => Promise<Response> | Response
- }
- 
--type RunSequentialRequestLoopRandomOptions =
-+type RequestLoopRandomOptions =
-   | {
-       seed: number
-       random?: never
-@@ -14,12 +14,11 @@ type RunSequentialRequestLoopRandomOptions =
-       seed?: never
+@@ -4207,40 +4207,48 @@ describe('transformReadableStreamWithRouter — hydration output ordering', () =
+       },
      }
  
--export type RunSequentialRequestLoopOptions =
--  RunSequentialRequestLoopRandomOptions & {
--    iterations?: number
--    buildRequest: (random: () => number, index: number) => Request
--    validateResponse?: (response: Response, request: Request) => void
--  }
-+export type RequestLoopOptions = RequestLoopRandomOptions & {
-+  iterations?: number
-+  buildRequest: (random: () => number, index: number) => Request
-+  validateResponse?: (response: Response, request: Request) => void
-+}
+-    const upstream = createControlledStream<Uint8Array>()
+-    const out = transformReadableStreamWithRouter(
+-      router as any,
+-      upstream.stream as any,
+-      { timeoutMs: 25 },
+-    )
+-    const reader = out.getReader()
+-
+-    upstream.controller.enqueue(
+-      encoder.encode(`<html><body>${SCRIPT_BARRIER_HTML}<main>app</main>`),
+-    )
+-    expect(decoder.decode((await reader.read()).value!)).toBe(
+-      `<html><body>${SCRIPT_BARRIER_HTML}`,
+-    )
+-    expect(decoder.decode((await reader.read()).value!)).toBe(
+-      '<main>app</main>',
+-    )
+-
++    vi.useFakeTimers()
+     const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+     const setTimeoutSpy = vi.spyOn(globalThis, 'setTimeout')
+     try {
+-      upstream.controller.close()
++      const upstream = createControlledStream<Uint8Array>()
++      const out = transformReadableStreamWithRouter(
++        router as any,
++        upstream.stream as any,
++        { timeoutMs: 25 },
++      )
++      const reader = out.getReader()
  
- export const memoryBenchOptions = {
-   iterations: 1,
-@@ -62,10 +61,7 @@ export async function drainResponse(response: Response) {
-   }
- }
- 
--export async function runSequentialRequestLoop(
--  handler: StartRequestHandler,
--  options: RunSequentialRequestLoopOptions,
--) {
-+function resolveRequestLoopOptions(options: RequestLoopOptions) {
-   const { iterations = 10, buildRequest, validateResponse } = options
-   const random =
-     options.seed !== undefined
-@@ -81,6 +77,16 @@ export async function runSequentialRequestLoop(
-       }
-     })
- 
-+  return { iterations, buildRequest, random, validate }
-+}
+-      await expect(reader.read()).rejects.toThrow(
+-        'Serialization timeout after app render finished',
++      upstream.controller.enqueue(
++        encoder.encode(`<html><body>${SCRIPT_BARRIER_HTML}<main>app</main>`),
++      )
++      expect(decoder.decode((await reader.read()).value!)).toBe(
++        `<html><body>${SCRIPT_BARRIER_HTML}`,
+       )
++      expect(decoder.decode((await reader.read()).value!)).toBe(
++        '<main>app</main>',
++      )
 +
-+export async function runSequentialRequestLoop(
-+  handler: StartRequestHandler,
-+  options: RequestLoopOptions,
-+) {
-+  const { iterations, buildRequest, random, validate } =
-+    resolveRequestLoopOptions(options)
++      // Ignore the lifetime timer armed at stream creation.
++      setTimeoutSpy.mockClear()
++      upstream.controller.close()
++      const readError = expect(reader.read()).rejects.toThrow(
++        /^Serialization timeout after app render finished$/,
++      )
++      await flush(10)
++      await vi.advanceTimersByTimeAsync(25)
++      await readError
 +
-   for (let index = 0; index < iterations; index++) {
-     const request = buildRequest(random, index)
-     const response = await handler.fetch(request)
-@@ -91,6 +97,25 @@ export async function runSequentialRequestLoop(
-   }
- }
- 
-+export async function runConcurrentRequestBatch(
-+  handler: StartRequestHandler,
-+  options: RequestLoopOptions,
-+) {
-+  const { iterations, buildRequest, random, validate } =
-+    resolveRequestLoopOptions(options)
-+  const requests = Array.from({ length: iterations }, (_, index) =>
-+    buildRequest(random, index),
-+  )
-+  const responses = await Promise.all(
-+    requests.map((request) => handler.fetch(request)),
-+  )
-+
-+  for (let index = 0; index < iterations; index++) {
-+    validate(responses[index]!, requests[index]!)
-+    await drainResponse(responses[index]!)
-+  }
-+}
-+
- // Cancellation can leave deferred loaders and renderer teardown queued.
- export async function settle() {
-   for (let turn = 0; turn < 16; turn++) {
+       expect(setRenderFinished).toHaveBeenCalledOnce()
++      expect(setRenderFinished).toHaveBeenCalledBefore(setTimeoutSpy)
+       expect(setTimeoutSpy).toHaveBeenCalledOnce()
+       expect(setTimeoutSpy).toHaveBeenCalledWith(expect.any(Function), 25)
+       expect(errorSpy).toHaveBeenCalledOnce()
+       expect(cleanup).toHaveBeenCalledTimes(1)
+     } finally {
+       setTimeoutSpy.mockRestore()
+       errorSpy.mockRestore()
++      vi.useRealTimers()
+     }
+   })
+ })
 ```
 
-**File**: `benchmarks/memory/server/scenarios/error-paths/shared.ts` (modified, +4/-1)
+---
+
+### Incident Patch 2: `59b7e473` (2026-12-15)
+**Commit Message**: perf(start-server-core): transform inline CSS in the request’s manifest clone (#9210)
+
+perf(start-server-core): transform CSS in the request manifest clone
+
+Skip cloning inline styles and templates for linked requests. For inline requests, transform only styles that have templates and replace their existing values without rebuilding the ordered record.
+
+Co-authored-by: Copilot App <[REDACTED_EMAIL]>
+
+**File**: `.changeset/bright-dingos-dress.md` (added, +5/-0)
 ```diff
-@@ -1,6 +1,7 @@
- import {
-   createDeterministicRandom,
-   randomSegment,
-+  runConcurrentRequestBatch,
-   runSequentialRequestLoop,
- } from '#memory-server/bench-utils'
- import type { StartRequestHandler } from '#memory-server/bench-utils'
-@@ -136,8 +137,10 @@ export function createWorkloadGroup(
-   framework: Framework,
-   handler: StartRequestHandler,
- ) {
-+  // Sequential redirects put this ~13 KiB peak on one of two levels 10% apart
-+  // from run to run; the concurrent batch measures the same peak every run.
-   const runRedirect = async () =>
--    runSequentialRequestLoop(handler, {
-+    runConcurrentRequestBatch(handler, {
-       random: redirectRandom,
-       iterations: errorPathsIterations,
-       buildRequest: buildRedirectRequest,
+@@ -0,0 +1,5 @@
++---
++'@tanstack/start-server-core': patch
++---
++
++Avoid copying inline CSS that a request opts out of and transform CSS URLs directly in the request's cloned manifest.
+```
+
+**File**: `packages/start-server-core/src/transformAssetUrls.ts` (modified, +24/-41)
+```diff
+@@ -180,6 +180,7 @@ function escapeCssString(value: string) {
+ }
+ 
+ async function transformInlineCssTemplate(options: {
++  styles: Record<string, string>
+   stylesheetHref: string
+   template: { strings: Array<string>; urls: Array<string> }
+   transformFn: TransformAssetsFn
+@@ -206,39 +207,8 @@ async function transformInlineCssTemplate(options: {
+     css += escapeCssString(transformed.href) + strings[index + 1]!
+   }
+ 
+-  return css
+-}
+-
+-async function transformInlineCssStyles(
+-  inlineCss: NonNullable<ServerManifest['inlineCss']>,
+-  transformFn: TransformAssetsFn,
+-) {
+-  const transformedStyles: Record<string, string> = {}
+-
+-  const transformedEntries = await Promise.all(
+-    Object.entries(inlineCss.styles).map(async ([stylesheetHref, css]) => {
+-      const template = inlineCss.templates?.[stylesheetHref]
+-      return [
+-        stylesheetHref,
+-        template
+-          ? await transformInlineCssTemplate({
+-              stylesheetHref,
+-              template,
+-              transformFn,
+-            })
+-          : css,
+-      ] as const
+-    }),
+-  )
+-
+-  for (const [stylesheetHref, css] of transformedEntries) {
+-    transformedStyles[stylesheetHref] = css
+-  }
+-
+-  return {
+-    styles: transformedStyles,
+-    ...(inlineCss.templates ? { templates: inlineCss.templates } : {}),
+-  }
++  // The request owns this clone. Replacing existing values preserves CSS order.
++  options.styles[options.stylesheetHref] = css
+ }
+ 
+ function resolveTransformAssetsCrossOrigin(
+@@ -359,8 +329,11 @@ export async function transformManifestAssets(
+     inlineCss?: boolean
+   },
+ ): Promise<ServerManifest> {
++  if (_opts?.inlineCss === false && source.inlineCss) {
++    source = { ...source }
++    delete source.inlineCss
++  }
+   const manifest = structuredClone(source)
+-  const inlineCssEnabled = _opts?.inlineCss !== false
+   const scriptTransforms = new Map<
+     string,
+     Promise<Exclude<TransformAssetResult, string>>
+@@ -381,13 +354,23 @@ export async function transformManifestAssets(
+     return transformed
+   }
+ 
+-  if (!inlineCssEnabled) {
+-    delete manifest.inlineCss
+-  } else if (manifest.inlineCss) {
+-    manifest.inlineCss = await transformInlineCssStyles(
+-      manifest.inlineCss,
+-      transformFn,
+-    )
++  if (manifest.inlineCss?.templates) {
++    const { styles, templates } = manifest.inlineCss
++    const pending: Array<Promise<void>> = []
++    for (const stylesheetHref of Object.keys(styles)) {
++      const template = templates[stylesheetHref]
++      if (template) {
++        pending.push(
++          transformInlineCssTemplate({
++            styles,
++            stylesheetHref,
++            template,
++            transformFn,
++          }),
++        )
++      }
++    }
++    await Promise.all(pending)
+   }
+ 
+   for (const route of Object.values(manifest.routes)) {
+```
+
+**File**: `packages/start-server-core/tests/transformAssets.test.ts` (modified, +31/-0)
+```diff
+@@ -379,6 +379,37 @@ describe('transformAssets', () => {
+     })
+   })
+ 
++  it('keeps inline and linked CSS transforms isolated across requests', async () => {
++    const source: ServerManifest = {
++      inlineCss: {
++        styles: { '/app.css': 'body{background:url(/bg.png)}' },
++        templates: {
++          '/app.css': {
++            strings: ['body{background:url("', '")}'],
++            urls: ['/bg.png'],
++          },
++        },
++      },
++      routes: { __root__: { css: ['/app.css'] } },
++    }
++
++    const [inline, linked] = await Promise.all([
++      transformManifestAssets(source, ({ url }) => `/inline${url}`),
++      transformManifestAssets(source, ({ url }) => `/linked${url}`, {
++        inlineCss: false,
++      }),
++    ])
++
++    expect(inline.inlineCss?.styles['/app.css']).toBe(
++      'body{background:url("/inline/bg.png")}',
++    )
++    expect(linked.inlineCss).toBeUndefined()
++    expect(linked.routes.__root__?.css).toEqual(['/linked/app.css'])
++    expect(source.inlineCss?.styles['/app.css']).toBe(
++      'body{background:url(/bg.png)}',
++    )
++  })
++
+   it('preserves inline CSS style order when template transforms resolve out of order', async () => {
+     const resolvers = new Map<string, (value: string) => void>()
+     const transformFn = vi.fn((context) => {
+```
+
+---
+
+### Incident Patch 3: `de1c093c` (2026-12-15)
+**Commit Message**: perf(router-core): derive script matches from split SSR close prefixes (#9205)
+
+Reuse the document-close overlap offset to recover a trailing < or </ without rescanning the withheld bytes.
+
+Co-authored-by: Copilot App <[REDACTED_EMAIL]>
+
+**File**: `.changeset/wide-pots-dream.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'@tanstack/router-core': patch
++---
++
++Avoid rescanning split HTML closing tags when tracking where to insert hydration scripts in React SSR streams.
+```
+
+**File**: `packages/router-core/src/ssr/transformStreamWithRouter.ts` (modified, +3/-1)
+```diff
+@@ -724,7 +724,9 @@ function makeMergeStream(
+       useScriptCloseSafePoints &&
+       hydrationOutput!.state !== HydrationScriptOutputState.Done
+     ) {
+-      advanceScriptCloseTail(getSafePointMatcher(), carry)
++      // After skipping any overlapping `</body>`, only `<` or `</` can start `</script>`.
++      const tailLength = carry.length - prefixLength
++      getSafePointMatcher().matched = tailLength <= 2 ? tailLength : 0
+     }
+     insertionBoundary = useRecordEndSafePoints && atRecordEnd
+     return enqueueAppBytes(carry)
+```
+
+**File**: `packages/router-core/tests/transformStreamWithRouter.test.ts` (modified, +56/-0)
+```diff
+@@ -1897,6 +1897,62 @@ describe('transformReadableStreamWithRouter — cleanup side-effects', () => {
+     },
+   )
+ 
++  test.each(
++    internalSplitOffsets(DOCUMENT_CLOSE).flatMap((length) =>
++      [true, false].map((readyFirst) => ({ length, readyFirst })),
++    ),
++  )(
++    'resumes a script after $length withheld bytes (ready first: $readyFirst)',
++    async ({ length, readyFirst }) => {
++      const late = createDeferred<string>()
++      const router = createRealSsrRouter({ late: late.promise })
++      const ssr = attachRouterServerSsrUtils({ router, manifest: undefined })
++      await router.load()
++      await ssr.dehydrate()
++      const shell = renderInitialScripts(ssr.takeInitialHydrationScriptTags()!)
++      const upstream = makeManualUpstream()
++      const stream = transformReadableStreamWithRouter(
++        router,
++        upstream.stream,
++        {
++          rendererSafePoint: 'script-close',
++        },
++      )
++      const reader = stream.getReader()
++      const opening = '<script>// </scr'
++      const carry = DOCUMENT_CLOSE.slice(0, length)
++      const suffix = carry.endsWith('</')
++        ? 'script>'
++        : carry.endsWith('<')
++          ? '/script>'
++          : 'ipt>more()</script>'
++
++      upstream.push(shell + opening + carry)
++      expect(decoder.decode((await reader.read()).value)).toBe(shell)
++      expect(decoder.decode((await reader.read()).value)).toBe(opening)
++      if (readyFirst) {
++        late.resolve('ready')
++        await flush(20)
++      }
++      upstream.push(suffix)
++      const bytes = (await reader.read()).value!
++      expect(
++        decoder.decode(structuredClone(bytes, { transfer: [bytes.buffer] })),
++      ).toBe(carry)
++      expect(decoder.decode((await reader.read()).value)).toBe(suffix)
++      if (!readyFirst) {
++        late.resolve('ready')
++        await flush(20)
++      }
++      upstream.push('<p>tail</p>' + DOCUMENT_CLOSE)
++      upstream.close()
++      reader.releaseLock()
++      const rest = await readAll(stream)
++      expect(rest).toMatch(/^<script>[\s\S]*ready/)
++      expect(rest.endsWith('</script><p>tail</p>' + DOCUMENT_CLOSE)).toBe(true)
++    },
++  )
++
+   test('does not join a script close across skipped close-carry bytes', async () => {
+     const { router, emitScriptBatch, finishSerialization } = makeRouter()
+     const upstream = makeManualUpstream()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9081** (2026-12-05): feat(react-router): add structuralSharing option to useRouteContext and clarify docs (@schiller-manuel)
-- **PR #9080** (2026-12-05): feat(eslint-plugin-router): add type-aware prefer-structural-sharing rule (@schiller-manuel)
-- **PR #9077** (2026-12-04): feat(eslint-plugin-router): add React-only no-unselected-router-state rule and React configs (@schiller-manuel)
-- **PR #9073** (2026-12-04): test(benchmarks): add local real-browser navigation benchmark harness (@schiller-manuel)
-- **PR #9058** (2026-12-03): chore(zizmor) version actions with changesets (@harry-whorlow)
-- **PR #9054** (2026-12-03): test(benchmarks): stabilize memory benchmark peaks (@schiller-manuel)
+- **PR #9244** (2026-12-15): chore(benchmarks): diagnose SSR object retention outside CodSpeed (@schiller-manuel)
+- **PR #9238** (2026-12-15): feat(benchmarks): count SSR load promises and reaction jobs locally (@schiller-manuel)
+- **PR #9225** (2026-12-15): perf(router-core): keep synchronous SSR route hooks synchronous (@schiller-manuel)
+- **PR #9217** (2026-12-15): test(router-core): stabilize the pending SSR serialization timeout test (@schiller-manuel)
+- **PR #9216** (2026-12-15): perf(router-core): reduce client code for manifest script preloads (@schiller-manuel)
+- **PR #9215** (2026-12-15): perf(start-server-core): only await asynchronous SSR asset transforms (@schiller-manuel)
 
 ---
 
@@ -1174,48 +1262,79 @@ Co-authored-by: Copilot App <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(benchmarks): stabilize memory benchmark peaks
+## X. test(router-core): stabilize the pending SSR serialization timeout test
 
 **RULE**:
-When implementing operations in `benchmarks/memory/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/router. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/router-core/tests/transformStreamWithRouter.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/router. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43ade9fe`: test(benchmarks): stabilize memory benchmark peaks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `34dca491`: test(router-core): stabilize the pending SSR serialization timeout test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/memory/README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/router-core/tests/transformStreamWithRouter.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- The reported peak is the highest amount of live native (`malloc`) memory in
-  the process during that one call. Retained JS objects live in V8 heap pages
-  and barely move it: in CI, retaining ~140 KiB of small JS objects per call
-  raised the peak by more than 3% in only 12 of 39 benchmarks, and ~1.1 MiB
-  raised it by a median of only 69 KiB. Check JS-heap leaks with heap
-  snapshots, not with these benchmarks.
-  `mem server error-paths redirect` is the exception: it sends its batch
-  concurrently. Sent sequentially, CI runs of identical code put the React
-  peak at either 13.0 or 14.3 KiB; sent concurrently, every run measured the
-  same peak.
-- `--minor-ms`
-`--minor-ms` replaces V8's default young-generation Scavenger with mark-sweep.
-With the Scavenger, CI runs of identical code put many peaks on one of a few
-levels 4–27% apart (for example `mem server error-paths error (vue)` at 129.7
-or 135.0 KiB, `mem client mount-unmount (solid)` between 100 and 127 KiB). The
-level was picked per process, even on the same machine, and CodSpeed compares
-one run against one baseline run, so unrelated PRs averaged about three false
-memory flags each. With `--minor-ms` and the concurrent red
+    vi.useFakeTimers()
+      const upstream = createControlledStream<Uint8Array>()
+      const out = transformReadableStreamWithRouter(
+        router as any,
+        upstream.stream as any,
+        { timeoutMs: 25 },
+      )
+      const reader = out.getReader()
+      upstream.controller.enqueue(
+        encoder.encode(`<html><body>${SCRIPT_BARRIER_HTML}<main>app</main>`),
+      )
+      expect(decoder.decode((await reader.read()).value!)).toBe(
+        `<html><body>${SCRIPT_BARRIER_HTML}`,
+      expect(decoder.decode((await reader.read()).value!)).toBe(
+        '<main>app</main>',
+      )
+
+      // Ignore the lifetime timer armed at stream creation.
+      setTimeoutSpy.mockClear()
+      upstream.controller.close()
+      const readError = expect(reader.read()).rejects.toThrow(
+        /^Serialization timeout after app render finished$/,
+      )
+      await flush(10)
+      await vi.advanceTimersByTimeAsync(25)
+      await readError
+
+      expect(setRenderFinished).toHaveBeenCalledBefore(setTimeoutSpy)
+      vi.useRealTimers()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    const upstream = createControlledStream<Uint8Array>()
+    const out = transformReadableStreamWithRouter(
+      router as any,
+      upstream.stream as any,
+      { timeoutMs: 25 },
+    )
+    const reader = out.getReader()
+
+    upstream.controller.enqueue(
+      encoder.encode(`<html><body>${SCRIPT_BARRIER_HTML}<main>app</main>`),
+    )
+    expect(decoder.decode((await reader.read()).value!)).toBe(
+      `<html><body>${SCRIPT_BARRIER_HTML}`,
+    )
+    expect(decoder.decode((await reader.read()).value!)).toBe(
+      '<main>app</main>',
+    )
+
+      upstream.controller.close()
+      await expect(reader.read()).rejects.toThrow(
+        'Serialization timeout after app render finished',
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43ade9fe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `34dca491` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

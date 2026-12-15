@@ -19218,3 +19218,7 @@
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T21:51:09.877Z` | `rollup-rollup` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-6EBD3308` [Domain F] | Yes (`b984b755...`) |
 | `CYCLE-20261215-0CC9` | `2026-12-15T22:03:34.137Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14238` | Yes (`90b8da5b...`) |
 | `CYCLE-20261215-FMNH` | `2026-12-15T22:15:27.341Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14239` | Yes (`19146acc...`) |
+| `CYCLE-20261215-X5N3` | `2026-12-15T22:29:05.103Z` | `TanStack/router` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14240` | Yes (`0cf08c3e...`) |
+| `CYCLE-20261215-XDBT` | `2026-12-15T22:29:15.065Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14241` | Yes (`54d03b58...`) |
+| `CYCLE-20261215-XF8L` | `2026-12-15T22:29:17.541Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14242` | Yes (`3479e5ce...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T22:30:02.631Z` | `tanstack-router` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-601DC360` [Domain K] | Yes (`b7eec267...`) |

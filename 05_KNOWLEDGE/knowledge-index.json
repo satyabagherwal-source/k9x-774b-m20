@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T22:15:36.520Z",
+  "last_updated": "2026-12-15T22:30:11.840Z",
   "total_verified_learnings": 9328,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36204,
+  "total_items": 36211,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220772,8 +220772,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "f72a0cef",
-      "content_hash": "a713c87040beb767bf61d0993183b7ebace5746588e4981826de3fd882248687",
+      "source_version": "46900454",
+      "content_hash": "54d03b58391326c6d7dea1fd6101f395f7681454531a36fc7164117be2f31c68",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -220906,6 +220906,11 @@
           "number": 14021,
           "title": "pass allow_init_plan at the MIN(distance) aggregate call",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14241,
+          "title": "discard mutable segment log entries past max_doc before appending",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220913,7 +220918,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T17:13:57.506Z",
+      "verified_at": "2026-12-15T22:29:14.623Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220967,10 +220972,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "f72a0cef",
-      "content_hash": "5adc9defdb8a4949d903a3785bf0be2a5e76e87c5ba31b39a77103a4501527aa",
+      "source_version": "46900454",
+      "content_hash": "087dd61579473a383fec257730c9a01ca80115c5bff9638059be29d916ddb354",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T17:13:58.771Z"
+      "persisted_at": "2026-12-15T22:29:16.503Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -221760,8 +221765,8 @@
       "slug": "bitterbot-ai-bitterbot-desktop",
       "platform": "github",
       "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-      "source_version": "893f0615",
-      "content_hash": "45bd85a43d8b5425b74fc985a35a89b13a4348bd65b39c2f9fbe25722e72474b",
+      "source_version": "32db4420",
+      "content_hash": "3479e5ce16a9d200480b0fc03326d09f550e262e0b8729067570b96cd79ef85f",
       "dossier_path": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
       "promoted_rules": [
@@ -221889,6 +221894,11 @@
           "number": 14193,
           "title": "Model Usage tab on the management dashboard",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14242,
+          "title": "timestamps on Soapbox batch activity",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221896,7 +221906,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T16:24:02.895Z",
+      "verified_at": "2026-12-15T22:29:17.087Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221951,9 +221961,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bitterbot-ai-bitterbot-desktop-learnings",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "368e297e069b07c79e0efa3a01bd089d0cb1b3b6c2038800682fc3feb2e9f8ed",
+      "content_hash": "a149d281ac85688e69c5b3cea8fb50847776818e67f282aa4d8083ae9e571093",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T17:42:09.919Z"
+      "persisted_at": "2026-12-15T22:30:11.840Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -251577,10 +251587,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "source_version": "496e93e0",
-      "content_hash": "5098d4d831d40846616028c10473900d334cef774056d43c4fca811ad012e2a7",
+      "source_version": "32db4420",
+      "content_hash": "3c474dc1c7f802b0d6a8b50e1138e736720543215ffcbd9cc16fa97c75146225",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T17:41:58.371Z"
+      "persisted_at": "2026-12-15T22:29:18.464Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -261165,10 +261175,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "f72a0cef",
-      "content_hash": "e35a2c6fb2e07b36bb093bb89db97304626967fde6993dc81284541f859e446e",
+      "source_version": "46900454",
+      "content_hash": "9f38579caa71729ceedae7e35a2fb619d793edc8378c88fa095b8c7fbef261fc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T17:13:58.499Z"
+      "persisted_at": "2026-12-15T22:29:16.009Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i",
@@ -278795,9 +278805,9 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "50fb9363e913134656cfd1759eda59ed737a8f95ac853d59cd98b77dc3aedbde",
+      "content_hash": "1f3ce9c8cc1da981501b15da5429e24171cf6dd2961195a1892c170005783633",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T17:14:04.887Z"
+      "persisted_at": "2026-12-15T22:30:09.155Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings",
@@ -278807,9 +278817,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for paradedb-paradedb-learnings",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "acc6f81c58af511ac233049fa995f94f4837aa6326fdc1522d030fbb56f2b2cf",
+      "content_hash": "2695174acc31233627370754e47337b1882df4fbb70d67a3d42640ad2e6f13f8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T17:14:05.153Z"
+      "persisted_at": "2026-12-15T22:30:09.569Z"
     },
     "rule-8794": {
       "learning_id": "rule-8794",
@@ -294677,9 +294687,9 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6eac5ba9caa5f3fa8b5515a1dc389c02f098e46ddc0804350c5b66b5b5bd1e2",
+      "content_hash": "f962e3d6d63ab755b7ea43a21817e596bee4f65ea3bb078bd277a0522ab85e75",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T17:42:09.437Z"
+      "persisted_at": "2026-12-15T22:30:11.431Z"
     },
     "learn-huggingface-lodestones-kromoss": {
       "learning_id": "learn-huggingface-lodestones-kromoss",
@@ -298441,8 +298451,8 @@
       "slug": "tanstack-router",
       "platform": "github",
       "source_url": "https://github.com/TanStack/router",
-      "source_version": "b8fbe034",
-      "content_hash": "34de9258799a6c50c02c08bd8b488ba2946b134cd1a0252d65f3e3466de03f9f",
+      "source_version": "67f60a23",
+      "content_hash": "0cf08c3e3aa926f9cf2057f95877e56c469da778936281208bcf405ead1a689f",
       "dossier_path": "07_PROJECT_LEARNING/tanstack-router-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tanstack-router-learnings.md",
       "promoted_rules": [
@@ -298470,6 +298480,11 @@
           "number": 12799,
           "title": "test(benchmarks): stabilize memory benchmark peaks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14240,
+          "title": "test(router-core): stabilize the pending SSR serialization timeout test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -298477,7 +298492,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T16:32:16.025Z",
+      "verified_at": "2026-12-15T22:29:04.575Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298531,10 +298546,10 @@
       "relative_path": "08_VERIFICATION/tanstack-router-verification-protocol-empirical-defect-shield-for-tanstack-route.md",
       "title": "Verification Protocol: Empirical Defect Shield for TanStack/router",
       "repository": "TanStack/router",
-      "source_version": "b8fbe034",
-      "content_hash": "02e0a8caf678c8c921156b17bb93546211df57cf4260252000059609dd9d0107",
+      "source_version": "67f60a23",
+      "content_hash": "89e75643c9937a09be2ebc27d090630d3f2cd923bd2b7ce59476363d38737c56",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T16:32:17.192Z"
+      "persisted_at": "2026-12-15T22:29:06.383Z"
     },
     "rule-9051": {
       "learning_id": "rule-9051",
@@ -298646,9 +298661,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tanstack-router-learnings",
       "repository": "tanstack-router-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f9fabfd151436d82d57389bd9063e70f4ca9219c7d18ec2be303f110c6f7931",
+      "content_hash": "ddc066507d045fbb52b2eea975830fc82b1de54ea625cbe9468bd62da4c5287a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T16:32:23.513Z"
+      "persisted_at": "2026-12-15T22:30:06.088Z"
     },
     "learn-huggingface-convaiinnovations-laya": {
       "learning_id": "learn-huggingface-convaiinnovations-laya",
@@ -387111,10 +387126,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-router-technical-construction-intelligence-tanstack-router-core-invaria.md",
       "title": "Technical Construction Intelligence: TanStack/router Core Invariants",
       "repository": "TanStack/router",
-      "source_version": "b8fbe034",
-      "content_hash": "7d3377a8154ca4db6f725ce7f68118f72c8ce377f93e08fafc7f6261c74bafa6",
+      "source_version": "67f60a23",
+      "content_hash": "18bb13ea569c80f5ba03d177006609e3924411d1f5e8f84bd363941aae42bd7d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T16:32:16.922Z"
+      "persisted_at": "2026-12-15T22:29:06.010Z"
     },
     "rule-11083": {
       "learning_id": "rule-11083",
@@ -387186,9 +387201,9 @@
       "title": "Technical Construction Intelligence: tanstack-router-learnings Core Invariants",
       "repository": "tanstack-router-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cd140e56954585e9fe6e104d0e4944f500e458ec1e6492eb4f2ca040b66872d",
+      "content_hash": "a5cc6287d69527f414fa0f01fc7c4fecfdf8477615d78b0feeea40e0fdac379c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T16:32:23.240Z"
+      "persisted_at": "2026-12-15T22:30:05.658Z"
     },
     "rule-11084": {
       "learning_id": "rule-11084",
@@ -506696,6 +506711,96 @@
       "content_hash": "8677969c409b9d49425f05e4d69a1f9499d4120b9510b77fe0ca4e818a52861e",
       "domain_letter": "G",
       "persisted_at": "2026-12-15T22:15:32.016Z"
+    },
+    "rule-14240": {
+      "learning_id": "rule-14240",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14240,
+      "title": "test(router-core): stabilize the pending SSR serialization timeout test",
+      "source_url": "https://github.com/TanStack/router",
+      "source_version": "67f60a23",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T22:29:04.575Z"
+    },
+    "candidate_directive-test-router-core-stabilize-the-pending-ssr-serialization-timeout-test": {
+      "item_id": "candidate_directive-test-router-core-stabilize-the-pending-ssr-serialization-timeout-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YEUO-test-router-core-stabilize-the-pending-ssr-serialization-timeout-test.md",
+      "title": "test(router-core): stabilize the pending SSR serialization timeout test",
+      "repository": "tanstack-router-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5841e47de940f1ca67aec6ea0ee9c3fb01df6856e1459dda580a493accff698a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T22:30:03.708Z"
+    },
+    "rule-14241": {
+      "learning_id": "rule-14241",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14241,
+      "title": "discard mutable segment log entries past max_doc before appending",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "46900454",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T22:29:14.623Z"
+    },
+    "candidate_directive-discard-mutable-segment-log-entries-past-max_doc-before-appending": {
+      "item_id": "candidate_directive-discard-mutable-segment-log-entries-past-max_doc-before-appending",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YIQ5-discard-mutable-segment-log-entries-past-max_doc-before-appending.md",
+      "title": "discard mutable segment log entries past max_doc before appending",
+      "repository": "paradedb-paradedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "55fabbf4018345414c82f35cce6cef3ccedd3f24d3a3a1af6f40b78951d2bb21",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T22:30:08.718Z"
+    },
+    "rule-14242": {
+      "learning_id": "rule-14242",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14242,
+      "title": "timestamps on Soapbox batch activity",
+      "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+      "source_version": "32db4420",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T22:29:17.087Z"
+    },
+    "candidate_directive-timestamps-on-soapbox-batch-activity": {
+      "item_id": "candidate_directive-timestamps-on-soapbox-batch-activity",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XFMO-timestamps-on-soapbox-batch-activity.md",
+      "title": "timestamps on Soapbox batch activity",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "source_version": "32db4420",
+      "content_hash": "48f5efb07c608d07b3f591750ac2c333ab348691ea21e55379a691b7c9ebad45",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T22:29:18.050Z"
+    },
+    "candidate_directive-compute-timestamps-on-soapbox-batch-activity": {
+      "item_id": "candidate_directive-compute-timestamps-on-soapbox-batch-activity",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YKHD-compute-timestamps-on-soapbox-batch-activity.md",
+      "title": "compute): timestamps on Soapbox batch activity",
+      "repository": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1fc3c01bda50be92b1e247cfe1e13c16889e2795246f6d31cf62847c0f5f69b4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T22:30:10.994Z"
     }
   },
   "ai-builder-brain": {

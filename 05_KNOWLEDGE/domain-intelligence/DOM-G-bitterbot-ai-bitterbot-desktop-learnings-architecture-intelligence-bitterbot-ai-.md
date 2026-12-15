@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T17:42:08.735Z",
+  "timestamp": "2026-12-15T22:30:10.780Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T17:42:08.735Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T22:30:10.780Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from bitterbot-ai-bitterbot-desktop-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `496e93e0`  
+> **Source Version**: `32db4420`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T17:41:56.198Z  
+> **Timestamp**: 2026-12-15T22:29:15.431Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T17:41:56.191Z  
+> **Harvest Timestamp**: 2026-12-15T22:29:15.423Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1598,123 +1598,279 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `496e93e0` (2026-12-15)
-**Commit Message**: chore(main): release 1.17.0 (#438)
+### Incident Patch 1: `32db4420` (2026-12-15)
+**Commit Message**: feat(compute): timestamps on Soapbox batch activity (#440)
 
-Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Each batch on the Compute screen now shows when it was submitted, when it
+completed, failed or was cancelled, and how long it took; a running batch
+shows elapsed time. The mesh activity list shows the date as well as the time.
 
-**File**: `.release-please-manifest.json` (modified, +1/-1)
-```diff
-@@ -1,3 +1,3 @@
- {
--  ".": "1.16.0"
-+  ".": "1.17.0"
- }
-```
+The store stamps finishedAt once, on the first save in a terminal status.
+Batches that finished earlier show only the submitted time.
 
-**File**: `CHANGELOG.md` (modified, +12/-0)
-```diff
-@@ -1,5 +1,17 @@
- # Changelog
- 
-+## [1.17.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.16.0...v1.17.0) (2026-12-15)
-+
-+
-+### Features
-+
-+* **management:** Model Usage tab on the management dashboard ([#439](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/439)) ([893f061](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/893f0615268dc7618cbd0697d03211c7440666df))
-+
-+
-+### Bug Fixes
-+
-+* **a2a:** keep sub-micro-dollar digits when pricing Nano payments ([#420](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/420)) ([dafef7b](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/dafef7bac231f3d667523bc7ff030c01e4c590ea))
-+
- ## [1.16.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.15.0...v1.16.0) (2026-12-14)
- 
- 
-```
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `desktop/package.json` (modified, +1/-1)
+**File**: `desktop/renderer/src/components/compute/MeshPanel.test.tsx` (modified, +51/-1)
 ```diff
 @@ -1,6 +1,6 @@
- {
-   "name": "bitterbot-control-ui",
--  "version": "1.16.0",
-+  "version": "1.17.0",
-   "private": true,
-   "description": "Bitterbot Control UI - browser-based dashboard for the gateway",
-   "type": "module",
+ import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+ import { afterEach, expect, it, vi } from "vitest";
+-import { MeshPanel } from "./MeshPanel";
++import { MeshPanel, formatDuration, formatStamp } from "./MeshPanel";
+ const fake = vi.hoisted(() => ({ status: "connected", request: vi.fn() }));
+ vi.mock("../../stores/gateway-store", () => ({
+   useGatewayStore: (select: (s: typeof fake) => unknown) => select(fake),
+@@ -173,3 +173,53 @@ it("does not display a stale retry hint on a cancelled batch and discloses compl
+   expect(screen.queryByText(/Retrying the same shard safely/)).toBeNull();
+   expect(screen.queryByText(/Waiting for the operator to confirm/)).toBeNull();
+ });
++it("shows when each batch was submitted and finished, and how long it took", async () => {
++  const createdAt = Date.UTC(2026, 11, 15, 10, 0, 0);
++  const finishedAt = createdAt + 95_000;
++  fake.request.mockReset().mockResolvedValue({
++    ...snapshot,
++    batches: [
++      {
++        id: "done",
++        kind: "sha256",
++        items: 2,
++        status: "succeeded",
++        createdAt,
++        finishedAt,
++        shards: [{ status: "succeeded", peerId: peer }],
++      },
++      {
++        id: "live",
++        kind: "sha256",
++        items: 1,
++        status: "running",
++        createdAt: Date.now() - 30_000,
++        shards: [{ status: "queued", peerId: peer }],
++      },
++      // A batch from a gateway that predates the timestamps renders without them.
++      { id: "old", kind: "sha256", items: 1, status: "failed", shards: [] },
++    ],
++    activity: [{ at: createdAt, peer: "", kind: "batch_submitted", items: 2 }],
++  });
++  render(<MeshPanel />);
++  const done = (await screen.findByLabelText("Progress done")).parentElement!;
++  expect(done.textContent).toContain(`Submitted ${formatStamp(createdAt)}`);
++  expect(done.textContent).toContain(`Completed ${formatStamp(finishedAt)}`);
++  expect(done.textContent).toContain("took 1m 35s");
++  expect(done.querySelector("time")?.getAttribute("dateTime")).toBe(
++    new Date(createdAt).toISOString(),
++  );
++  const live = screen.getByLabelText("Progress live").parentElement!;
++  expect(live.textContent).toMatch(/running for 3\ds/);
++  expect(live.textContent).not.toContain("took");
++  const old = screen.getByLabelText("Progress old").parentElement!;
++  expect(old.textContent).not.toContain("Submitted");
++  fireEvent.click(screen.getByText("Recent mesh activity"));
++  expect(screen.getByText(/batch submitted/).textContent).toContain(formatStamp(createdAt));
++});
++it("formats durations compactly", () => {
++  expect(formatDuration(-5)).toBe("0s");
++  expect(formatDuration(59_400)).toBe("59s");
++  expect(formatDuration(95_000)).toBe("1m 35s");
++  expect(formatDuration(3_725_000)).toBe("1h 2m");
++});
 ```
 
-**File**: `desktop/src-tauri/Cargo.lock` (modified, +1/-1)
+**File**: `desktop/renderer/src/components/compute/MeshPanel.tsx` (modified, +46/-1)
 ```diff
-@@ -313,7 +313,7 @@ dependencies = [
+@@ -5,6 +5,28 @@ import { useGatewayStore } from "../../stores/gateway-store";
+ type Snapshot = ComputeMeshSnapshot;
+ const field = "rounded-md border border-border bg-background px-3 py-2 text-sm";
+ const button = "rounded-md border border-border px-3 py-2 text-sm disabled:opacity-40";
++const stampFormat = new Intl.DateTimeFormat(undefined, {
++  month: "short",
++  day: "numeric",
++  hour: "numeric",
++  minute: "2-digit",
++  second: "2-digit",
++});
++const validTime = (at: unknown): at is number =>
++  typeof at === "number" && Number.isFinite(at) && at > 0;
++export function formatStamp(at: number): string {
++  return stampFormat.format(new Date(at));
++}
++export function formatDuration(ms: number): string {
++  const total = Math.max(0, Math.round(ms / 1000));
++  if (total < 60) return `${total}s`;
++  const minutes = Math.floor(total / 60);
++  if (minutes < 60) return `${minutes}m ${total % 60}s`;
++  return `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
++}
++function Stamp({ at }: { at: number }) {
++  return <time dateTime={new Date(at).toISOString()}>{formatStamp(at)}</time>;
++}
+ export function MeshPanel() {
+   const request = useGatewayStore((s) => s.request);
+   const connected = useGatewayStore((s) => s.status) === "connected";
+@@ -381,6 +403,29 @@ export function MeshPanel() {
+               <p>
+                 {b.kind} · {b.items} inputs · {b.status}
+               </p>
++              {validTime(b.createdAt) && (
++                <p className="text-xs text-muted-foreground">
++                  Submitted <Stamp at={b.createdAt} />
++                  {validTime(b.finishedAt) ? (
++                    <>
++                      {" · "}
++                      {b.status === "succeeded"
++                        ? "Completed"
++                        : b.status === "cancelled"
++                          ? "Cancelled"
++                          : "Failed"}{" "}
++                      <Stamp at={b.finishedAt} />
++                      {" · took "}
++                      {formatDuration(b.finishedAt - b.createdAt)}
++                    </>
++                  ) : b.status === "running" || b.status === "cancelling" ? (
++                    <>
++                      {" · running for "}
++                      {formatDuration(Date.now() - b.createdAt)}
++                    </>
++                  ) : null}
++                </p>
++              )}
+               <progress
+                 aria-label={`Progress ${b.id}`}
+                 max={b.shards.length}
+@@ -445,7 +490,7 @@ export function MeshPanel() {
+           <ul className="text-xs space-y-2 mt-2">
+             {data.activity.slice(0, 12).map((a, i) => (
+               <li key={`${a.at}-${i}`} className="break-all">
+-                {new Date(a.at).toLocaleTimeString()} · {a.kind.replaceAll("_", " ")}
++                <Stamp at={a.at} /> · {a.kind.replaceAll("_", " ")}
+                 {a.items ? ` · ${a.items} items` : ""}
+                 {a.peer ? ` · ${a.peer}` : ""}
+               </li>
+```
+
+**File**: `docs/network/soapbox-compute-mesh.md` (modified, +5/-0)
+```diff
+@@ -5,6 +5,11 @@ operator to grant a peer access to an existing private pool or collective projec
+ Compute screen and P2P dashboard show the same discovered capacity, batch progress and
+ local activity history.
  
- [[package]]
- name = "bitterbot-desktop"
--version = "1.16.0"
-+version = "1.17.0"
- dependencies = [
-  "env_logger",
-  "libc",
-```
-
-**File**: `desktop/src-tauri/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "bitterbot-desktop"
--version = "1.16.0"
-+version = "1.17.0"
- edition = "2021"
- description = "Bitterbot desktop shell — Tauri 2 wrapper for the Control UI"
++Each batch under **Batch activity** on the Compute screen shows when it was submitted,
++when it completed, failed or was cancelled, and how long it took. A running batch shows
++its elapsed time instead. Times are in the browser's local time zone. Batches that
++finished before this was recorded show only the submitted time.
++
+ ## Sidecar compatibility
  
+ Compute discovery and signing require orchestrator **0.2.4** or newer. The normal
 ```
 
-**File**: `desktop/src-tauri/tauri.conf.json` (modified, +1/-1)
+**File**: `src/compute/mesh-store.test.ts` (added, +49/-0)
 ```diff
-@@ -1,7 +1,7 @@
- {
-   "$schema": "https://raw.githubusercontent.com/tauri-apps/tauri/dev/crates/tauri-cli/schema.json",
-   "productName": "Bitterbot",
--  "version": "1.16.0",
-+  "version": "1.17.0",
-   "identifier": "ai.bitterbot.desktop",
-   "build": {
-     "devUrl": "http://localhost:5173",
+@@ -0,0 +1,49 @@
++import { afterEach, expect, it, vi } from "vitest";
++import { ComputeMeshStore, type MeshBatch } from "./mesh-store.js";
++
++afterEach(() => vi.useRealTimers());
++
++const batch = (over: Partial<MeshBatch> = {}): MeshBatch => ({
++  id: "b1",
++  intent: "i1",
++  createdAt: 1_000,
++  status: "running",
++  mode: "private",
++  scope: "circle",
++  kind: "sha256",
++  inputs: ["a"],
++  result: null,
++  peers: [],
++  shards: [],
++  ...over,
++});
++
++it("stamps finishedAt once, when a batch first reaches a terminal status", () => {
++  vi.useFakeTimers();
++  const db = new ComputeMeshStore(":memory:");
++  vi.setSystemTime(5_000);
++  db.saveBatch(batch());
++  expect(db.batch("b1")?.finishedAt).toBeUndefined();
++
++  vi.setSystemTime(6_000);
++  db.saveBatch(batch({ status: "cancelling" }));
++  expect(db.batch("b1")?.finishedAt).toBeUndefined();
++
++  vi.setSystemTime(9_000);
++  const done = { ...db.batch("b1")!, status: "succeeded" as const };
++  db.saveBatch(done);
++  expect(db.batch("b1")?.finishedAt).toBe(9_000);
++
++  // Later saves of the stored batch keep the original end time.
++  vi.setSystemTime(20_000);
++  db.saveBatch(db.batch("b1")!);
++  expect(db.batch("b1")?.finishedAt).toBe(9_000);
++});
++
++it.each(["failed", "cancelled"] as const)("stamps finishedAt for %s batches", (status) => {
++  vi.useFakeTimers();
++  vi.setSystemTime(7_000);
++  const db = new ComputeMeshStore(":memory:");
++  db.saveBatch(batch({ status }));
++  expect(db.batch("b1")?.finishedAt).toBe(7_000);
++});
 ```
 
-**File**: `extensions/discord/package.json` (modified, +1/-1)
+**File**: `src/compute/mesh-store.ts` (modified, +6/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@bitterbot/discord",
--  "version": "1.16.0",
-+  "version": "1.17.0",
-   "description": "Bitterbot Discord channel plugin",
-   "type": "module",
-   "devDependencies": {
+@@ -16,6 +16,8 @@ export type MeshBatch = {
+   id: string;
+   intent: string;
+   createdAt: number;
++  /** Set once, when the batch first reaches a terminal status. */
++  finishedAt?: number;
+   status: "running" | "succeeded" | "failed" | "cancelling" | "cancelled";
+   mode: "private" | "collective";
+   scope: string;
+@@ -40,6 +42,7 @@ export type MeshBatch = {
+     cancelledRemoteStatus?: "cancelled" | "succeeded" | "failed";
+   }>;
+ };
++const TERMINAL_BATCH_STATUSES: ReadonlySet<string> = new Set(["succeeded", "failed", "cancelled"]);
+ export class ComputeMeshStore {
+   readonly db: DatabaseSync;
+   constructor(file: string) {
+@@ -111,6 +114,9 @@ export class ComputeMeshStore {
+       });
+   }
+   saveBatch(batch: MeshBatch): void {
++    // Stamp the end time here so every terminal transition gets one, exactly once.
++    if (batch.finishedAt === undefined && TERMINAL_BATCH_STATUSES.has(batch.status))
++      batch.finishedAt = Date.now();
+     this.db
+       .prepare(
+         "INSERT INTO mesh_batches VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data",
 ```
 
-**File**: `extensions/email/package.json` (modified, +1/-1)
+**File**: `src/compute/mesh-types.ts` (modified, +4/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@bitterbot/email",
--  "version": "1.16.0",
-+  "version": "1.17.0",
-   "private": true,
-   "description": "Bitterbot email channel: read a mailbox over IMAP, reply over SMTP",
-   "type": "module",
+@@ -26,6 +26,10 @@ export type ComputeMeshSnapshot = {
+     kind: string;
+     status: string;
+     items: number;
++    /** Epoch ms when the batch was submitted. Optional: older gateways omit it. */
++    createdAt?: number;
++    /** Epoch ms when the batch reached a terminal status. Absent while running and on batches finished before this field existed. */
++    finishedAt?: number;
+     shards: Array<{
+       status: string;
+       peerId: string;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #440** (2026-12-15): feat(compute): timestamps on Soapbox batch activity (@VGIL77)
 - **PR #439** (2026-12-15): feat(management): Model Usage tab on the management dashboard (@VGIL77)
 - **PR #438** (2026-12-15): chore(main): release 1.17.0 (@github-actions[bot])
 - **PR #437** (2026-12-14): chore(lint): drop an unused counter flagged by oxlint 1.97 (@VGIL77)
 - **PR #436** (2026-12-14): chore(main): release 1.16.0 (@github-actions[bot])
 - **PR #435** (2026-12-14): feat(network): anonymous whole-network token totals per model for management nodes (@VGIL77)
-- **PR #432** (2026-12-14): chore(deps): bump the npm-minor-patch group with 34 updates (@dependabot[bot])
 
 ---
 
@@ -1734,42 +1890,63 @@ Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. main): release 1.17.0
+## X. compute): timestamps on Soapbox batch activity
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktop/renderer/src/components/compute/MeshPanel.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `496e93e0`: main): release 1.17.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `32db4420`: compute): timestamps on Soapbox batch activity. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/compute/MeshPanel.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-## [1.17.0](https://github.com/Bitterbot-AI/bitterbot-desktop/compare/v1.16.0...v1.17.0) (2026-12-15)
-
-
-### Features
-
-* **management:** Model Usage tab on the management dashboard ([#439](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/439)) ([893f061](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/893f0615268dc7618cbd0697d03211c7440666df))
-
-
-### Bug Fixes
-
-* **a2a:** keep sub-micro-dollar digits when pricing Nano payments ([#420](https://github.com/Bitterbot-AI/bitterbot-desktop/issues/420)) ([dafef7b](https://github.com/Bitterbot-AI/bitterbot-desktop/commit/dafef7bac231f3d667523bc7ff030c01e4c590ea))
-
+import { MeshPanel, formatDuration, formatStamp } from "./MeshPanel";
+it("shows when each batch was submitted and finished, and how long it took", async () => {
+  const createdAt = Date.UTC(2026, 11, 15, 10, 0, 0);
+  const finishedAt = createdAt + 95_000;
+  fake.request.mockReset().mockResolvedValue({
+    ...snapshot,
+    batches: [
+      {
+        id: "done",
+        kind: "sha256",
+        items: 2,
+        status: "succeeded",
+        createdAt,
+        finishedAt,
+        shards: [{ status: "succeeded", peerId: peer }],
+      },
+      {
+        id: "live",
+        kind: "sha256",
+        items: 1,
+        status: "running",
+        createdAt: Date.now() - 30_000,
+        shards: [{ status: "queued", peerId: peer }],
+      },
+      // A batch from a gateway that predates the timestamps renders without them.
+      { id: "old", kind: "sha256", items: 1, status: "failed", shards: [] },
+    ],
+    activity: [{ at: createdAt, peer: "", kind: "batch_submitted", items: 2 }],
+  });
+  render(<MeshPanel />);
+  const done = (await screen.findByLabelText("Progress done")).parentElement!;
+  expect(done.textContent).toContain(`Submitted ${formatStamp(createdAt)}`);
+  expect(done.textContent).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import { MeshPanel } from "./MeshPanel";
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `496e93e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `32db4420` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

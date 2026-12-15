@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "496e93e0",
+    "sourceVersion": "32db4420",
     "license": "MIT",
-    "contentHash": "cd505507b2bfa34ca3aa76dedb0842016e999e6863ed65aa4e0e282c1170369f",
-    "lastHarvestedAt": "2026-12-15T17:41:57.314Z",
+    "contentHash": "3479e5ce16a9d200480b0fc03326d09f550e262e0b8729067570b96cd79ef85f",
+    "lastHarvestedAt": "2026-12-15T22:29:17.547Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "f72a0cef",
+    "sourceVersion": "46900454",
     "license": "AGPL-3.0",
-    "contentHash": "a713c87040beb767bf61d0993183b7ebace5746588e4981826de3fd882248687",
-    "lastHarvestedAt": "2026-12-14T17:13:57.891Z",
+    "contentHash": "54d03b58391326c6d7dea1fd6101f395f7681454531a36fc7164117be2f31c68",
+    "lastHarvestedAt": "2026-12-15T22:29:15.071Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {
@@ -11383,10 +11383,10 @@
     "repository": "TanStack/router",
     "platform": "github",
     "sourceUrl": "https://github.com/TanStack/router",
-    "sourceVersion": "b8fbe034",
+    "sourceVersion": "67f60a23",
     "license": "MIT",
-    "contentHash": "34de9258799a6c50c02c08bd8b488ba2946b134cd1a0252d65f3e3466de03f9f",
-    "lastHarvestedAt": "2026-12-07T16:32:16.349Z",
+    "contentHash": "0cf08c3e3aa926f9cf2057f95877e56c469da778936281208bcf405ead1a689f",
+    "lastHarvestedAt": "2026-12-15T22:29:05.109Z",
     "learningId": "learn-github-tanstack-router"
   },
   "hf-tencent-hy-simulmt-30b-a3b-fp8": {

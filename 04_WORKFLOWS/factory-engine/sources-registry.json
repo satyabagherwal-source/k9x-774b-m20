@@ -17,30 +17,29 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-15T21:33:57.589Z",
-    "lastVerified": "2026-12-15T21:33:57.589Z",
+    "lastChecked": "2026-12-15T22:29:15.423Z",
+    "lastVerified": "2026-12-15T22:29:15.423Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "cd505507b2bfa34ca3aa76dedb0842016e999e6863ed65aa4e0e282c1170369f",
-    "promotedRulesCount": 0,
+    "contentHash": "3479e5ce16a9d200480b0fc03326d09f550e262e0b8729067570b96cd79ef85f",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "496e93e0"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T22:15:31.132Z",
-    "lastVerified": "2026-12-15T22:15:31.132Z",
+    "lastChecked": "2026-12-15T22:29:21.811Z",
+    "lastVerified": "2026-12-15T22:29:21.811Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -105,12 +104,12 @@
     "lastVerified": "2026-12-15T08:17:53.335Z"
   },
   "gravitl-netmaker": {
-    "name": "gravitl/netmaker",
+    "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T15:20:49.470Z",
-    "lastVerified": "2026-12-15T15:20:49.470Z",
+    "lastChecked": "2026-12-15T22:29:05.016Z",
+    "lastVerified": "2026-12-15T22:29:05.016Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
@@ -119,7 +118,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2912f3f0"
   },
   "mintplex-labs-anything-llm": {
     "name": "Mintplex-Labs/anything-llm",
@@ -2251,14 +2251,14 @@
     "officialUrl": "https://github.com/paradedb/paradedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T17:13:56.258Z",
-    "lastVerified": "2026-12-14T17:13:56.258Z",
+    "lastChecked": "2026-12-15T22:29:13.007Z",
+    "lastVerified": "2026-12-15T22:29:13.007Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "a713c87040beb767bf61d0993183b7ebace5746588e4981826de3fd882248687",
+    "contentHash": "54d03b58391326c6d7dea1fd6101f395f7681454531a36fc7164117be2f31c68",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3552,9 +3552,9 @@
   "alibaba-sentinel-golang": {
     "name": "sentinel-golang",
     "officialUrl": "https://github.com/alibaba/sentinel-golang",
-    "lastChecked": "2026-12-14T19:52:25.644Z",
+    "lastChecked": "2026-12-15T22:29:02.460Z",
     "revisionIdentifier": "f7a7f957",
-    "lastVerified": "2026-12-14T19:52:25.644Z"
+    "lastVerified": "2026-12-15T22:29:02.460Z"
   },
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
@@ -7151,9 +7151,9 @@
   "bahdotsh-wrkflw": {
     "name": "wrkflw",
     "officialUrl": "https://github.com/bahdotsh/wrkflw",
-    "lastChecked": "2026-12-14T07:09:15.967Z",
+    "lastChecked": "2026-12-15T22:28:54.969Z",
     "revisionIdentifier": "7234f173",
-    "lastVerified": "2026-12-14T07:09:15.967Z"
+    "lastVerified": "2026-12-15T22:28:54.969Z"
   },
   "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
     "name": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
@@ -10853,5 +10853,29 @@
     "lastChecked": "2026-12-15T22:15:13.489Z",
     "revisionIdentifier": "cad737af",
     "lastVerified": "2026-12-15T22:15:13.489Z"
+  },
+  "tanstack-router": {
+    "name": "TanStack/router",
+    "officialUrl": "https://github.com/TanStack/router",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-15T22:29:02.804Z",
+    "lastVerified": "2026-12-15T22:29:02.804Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tanstack-router",
+    "contentHash": "0cf08c3e3aa926f9cf2057f95877e56c469da778936281208bcf405ead1a689f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mikeroyal-apple-silicon-guide": {
+    "name": "Apple-Silicon-Guide",
+    "officialUrl": "https://github.com/mikeroyal/Apple-Silicon-Guide",
+    "lastChecked": "2026-12-15T22:28:59.995Z",
+    "revisionIdentifier": "7e58c7d7",
+    "lastVerified": "2026-12-15T22:28:59.995Z"
   }
 }
