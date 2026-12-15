@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T01:02:22.897Z",
+  "last_updated": "2026-12-15T01:12:58.471Z",
   "total_records": 4102,
   "domains": {
     "A": {
@@ -10085,8 +10085,8 @@
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "repository": "crossplane/crossplane",
-      "content_hash": "22f74e17c3f4d7355f4d9a91d2d356217a85f9d0db54af02169f34437ccf3d41",
-      "created_at": "2026-12-13T23:22:12.271Z"
+      "content_hash": "abdf372a1a459519a4362efc3b2bdd1bda188105120d2d3cb5d81f12fd7ce819",
+      "created_at": "2026-12-15T01:12:50.607Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants",
@@ -10163,8 +10163,8 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-learnings-content-information-intelligence-crossplane-cros.md",
       "repository": "crossplane-crossplane-learnings",
-      "content_hash": "24b5ab226383838e9c8917e9e3c76ba0768215676962f78ddf875ee4f52a9218",
-      "created_at": "2026-12-13T23:22:17.333Z"
+      "content_hash": "d614001a144f398e8af53b42ac12406eb9cf0505287d23889fb225337e9e480a",
+      "created_at": "2026-12-15T01:12:57.015Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -10835,8 +10835,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "13fa393687e7446b3024af208e585ebadf777ed1340f872ec815abbf410b4d21",
-      "created_at": "2026-12-15T00:22:35.681Z"
+      "content_hash": "898d57e374a55250c23748c30583385439a6764624a9882df80bd21e3d03d747",
+      "created_at": "2026-12-15T01:12:58.471Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -32061,8 +32061,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "bc0aa2299a0e1189d9ecff0790edaa1912ffdc5b3a07fb82b7b6615849240e3e",
-      "created_at": "2026-12-13T04:04:36.471Z"
+      "content_hash": "0b93ceac1bc6968bbe010390e09be4b7744d907e2bf3a4fd9180a3f9619f592e",
+      "created_at": "2026-12-15T01:12:43.434Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -32079,8 +32079,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "4fff484313733ceb1157b5d8401e265e040d7c739e871ebe049582400c14fde8",
-      "created_at": "2026-12-13T04:04:46.626Z"
+      "content_hash": "2f6c8372eeb138999381fb4dda21aca752a99d5b13ba656b04d35568578e86a7",
+      "created_at": "2026-12-15T01:12:55.475Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",

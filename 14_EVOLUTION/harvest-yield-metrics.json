@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T01:02:13.300Z",
-  "total_cycles_completed": 17921,
-  "total_learnings_persisted": 17921,
-  "total_rules_promoted": 15244,
+  "last_updated": "2026-12-15T01:12:50.018Z",
+  "total_cycles_completed": 17923,
+  "total_learnings_persisted": 17923,
+  "total_rules_promoted": 15246,
   "history": [
-    {
-      "timestamp": "2026-12-14T05:15:24.672Z",
-      "repository": "jialinyyzz/humanizer",
-      "learningId": "learn-huggingface-jialinyyzz-humanizer",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T05:15:40.402Z",
-      "repository": "ClickHouse/ClickHouse",
-      "learningId": "learn-github-clickhouse-clickhouse",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T05:26:56.054Z",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T01:02:13.300Z",
       "repository": "encoredev/encore",
       "learningId": "learn-github-encoredev-encore",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T01:12:42.847Z",
+      "repository": "Orange-OpenSource/hurl",
+      "learningId": "learn-github-orange-opensource-hurl",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T01:12:50.018Z",
+      "repository": "crossplane/crossplane",
+      "learningId": "learn-github-crossplane-crossplane",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

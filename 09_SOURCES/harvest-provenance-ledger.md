@@ -19058,3 +19058,5 @@ Every entry in this ledger must capture:
 | `learn-github-trailbaseio-trailbase` | `https://github.com/trailbaseio/trailbase` | `3ea899e4` | Multi-dimensional audit evidence | 2026-12-15T00:48:46.601Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `dafef7ba` | Multi-dimensional audit evidence | 2026-12-15T00:48:48.434Z |
 | `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `1d889fea` | Multi-dimensional audit evidence | 2026-12-15T01:02:13.293Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `1f22b523` | Multi-dimensional audit evidence | 2026-12-15T01:12:42.842Z |
+| `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `89174cca` | Multi-dimensional audit evidence | 2026-12-15T01:12:50.013Z |

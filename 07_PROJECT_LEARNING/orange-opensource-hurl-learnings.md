@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source**: github ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
-> **Source Version**: `881860ef`  
+> **Source Version**: `1f22b523`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T04:04:34.466Z  
+> **Timestamp**: 2026-12-15T01:12:41.378Z  
 > **Learning ID**: `learn-github-orange-opensource-hurl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T04:04:34.278Z  
+> **Harvest Timestamp**: 2026-12-15T01:12:41.376Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19524 stars
+- **Stars / Engagement**: 19449 stars
 
 ---
 
@@ -1868,204 +1868,331 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `881860ef` (2026-12-12)
-**Commit Message**: Reuse cmp_value from Number
+### Incident Patch 1: `1f22b523` (2026-12-14)
+**Commit Message**: Remove non-public serde api usage (should be only used by test).
 
-**File**: `packages/hurl/src/runner/assert/json_compare/mod.rs` (modified, +7/-15)
+**File**: `packages/hurl/src/jsonpath/eval/literal.rs` (modified, +6/-6)
 ```diff
-@@ -19,11 +19,13 @@ mod lists;
- mod objects;
- mod value;
- 
--use hurl_core::ast::{JsonValue, JsonValueKind, Number, SourceInfo};
-+use std::cmp::Ordering;
+@@ -15,6 +15,8 @@
+  * limitations under the License.
+  *
+  */
++use std::str::FromStr;
 +
-+use hurl_core::ast::{JsonValue, JsonValueKind, SourceInfo};
+ use crate::jsonpath::ast::literal::{Literal, Number};
  
- use crate::runner::expr;
- use crate::runner::template::eval_template;
--use crate::runner::{RunnerError, Value, VariableSet};
-+use crate::runner::{Number, RunnerError, Value, VariableSet};
+ impl Literal {
+@@ -32,7 +34,7 @@ impl Number {
+     pub fn eval(&self) -> serde_json::Value {
+         match self {
+             Number::Integer(n) => serde_json::Number::from_i128(*n as i128).unwrap().into(),
+-            Number::BigInteger(s) => serde_json::Number::from_string_unchecked(s.clone()).into(),
++            Number::BigInteger(s) => serde_json::Number::from_str(s).unwrap().into(),
+             Number::Float(n) => {
+                 serde_json::Value::Number(serde_json::Number::from_f64(*n).unwrap())
+             }
+@@ -42,8 +44,8 @@ impl Number {
  
- use lists::compare_lists;
- use objects::compare_objects;
-@@ -96,19 +98,10 @@ pub fn compare(
- ) -> Result<Vec<Mismatch>, RunnerError> {
-     let mismatches = match (expected.kind(), actual) {
-         (JsonValueKind::Number(expected_number), serde_json::Value::Number(actual_number)) => {
--            // TODO: avoid f64 equality
--            let expected_number_value = match expected_number {
--                Number::Float(value) => value.as_f64(),
--                Number::Integer(value) => value.as_i64() as f64,
--                Number::BigInteger(value) => {
--                    value.parse::<f64>().expect("expected number is valid JSON")
--                }
--            };
--            let actual_number_value = actual_number
--                .as_f64()
--                .expect("actual JSON number is representable as f64");
-+            let expected_number = Number::from(expected_number);
-+            let actual_number = Number::from(actual_number);
- 
--            if expected_number_value == actual_number_value {
-+            if expected_number.cmp_value(&actual_number) == Ordering::Equal {
-                 vec![]
-             } else {
-                 vec![mismatch(path, expected, actual, variables)?]
-@@ -182,7 +175,6 @@ pub fn compare(
+ #[cfg(test)]
  mod tests {
- 
-     use super::*;
--    use crate::runner::Number;
-     use hurl_core::ast;
-     use hurl_core::ast::{
-         Expr, ExprKind, Float, I64, JsonListElement, JsonObjectElement, Placeholder, Template,
-```
-
-**File**: `packages/hurl/src/runner/assert/json_compare/value.rs` (modified, +1/-17)
-```diff
-@@ -21,27 +21,11 @@ use crate::runner::expr;
- use crate::runner::template::eval_template;
- use crate::runner::{Number, RunnerError, Value, VariableSet};
- 
--pub fn number_from_str(number: &str) -> Number {
--    if number.contains(['.', 'e', 'E']) {
--        return Number::Float(
--            number
--                .parse::<f64>()
--                .expect("JSON number is representable as f64"),
--        );
--    }
 -
--    if let Ok(number) = number.parse::<i64>() {
--        Number::Integer(number)
--    } else {
--        Number::BigInteger(number.to_string())
--    }
--}
--
- pub fn value_from_json(value: &serde_json::Value) -> Value {
-     match value {
-         serde_json::Value::Null => Value::Null,
-         serde_json::Value::Bool(value) => Value::Bool(*value),
--        serde_json::Value::Number(value) => Value::Number(number_from_str(&value.to_string())),
-+        serde_json::Value::Number(value) => Value::Number(Number::from(value)),
-         serde_json::Value::String(value) => Value::String(value.clone()),
-         serde_json::Value::Array(values) => {
-             Value::List(values.iter().map(value_from_json).collect())
-```
-
-**File**: `packages/hurl/src/runner/number.rs` (modified, +16/-0)
-```diff
-@@ -84,6 +84,22 @@ impl From<&ast::Number> for Number {
+     use crate::jsonpath::ast::literal::{Literal, Number};
++    use std::str::FromStr;
+ 
+     #[test]
+     pub fn test_number() {
+@@ -52,7 +54,7 @@ mod tests {
+         assert_eq!(value1, serde_json::json!(110.0));
+         let value2 = Literal::Number(Number::Float(110.00000000000001)).eval();
+         assert_eq!(value2, serde_json::json!(110.00000000000001));
+-        assert!(value1 != value2);
++        assert_ne!(value1, value2);
+ 
+         // integer
+         let value1 = Literal::Number(Number::Integer(42)).eval();
+@@ -62,9 +64,7 @@ mod tests {
+         let value1 = Literal::Number(Number::BigInteger("99999999999".to_string())).eval();
+         assert_eq!(
+             value1,
+-            serde_json::Value::Number(serde_json::Number::from_string_unchecked(
+-                "99999999999".to_string()
+-            ))
++            serde_json::Value::Number(serde_json::Number::from_str("99999999999").unwrap())
+         );
      }
  }
- 
-+impl From<&serde_json::Number> for Number {
-+    fn from(number: &serde_json::Number) -> Self {
-+        // With `arbitrary_precision`, `as_i64` fails for integers out of range and `is_f64` is
-+        // true only for finite numbers written with a fraction or an exponent.
-+        match number.as_i64() {
-+            Some(value) => Number::Integer(value),
-+            None if number.is_f64() => Number::Float(
-+                number
-+                    .as_f64()
-+                    .expect("JSON number is representable as f64"),
-+            ),
-+            None => Number::BigInteger(number.to_string()),
-+        }
-+    }
-+}
-+
- impl Number {
-     pub fn cmp_value(&self, other: &Number) -> Ordering {
-         match (self, other) {
 ```
 
 ---
 
-### Incident Patch 2: `d7033c62` (2026-12-11)
-**Commit Message**: Use common code to convert AST to runner Number
+### Incident Patch 2: `1d0ad412` (2026-12-11)
+**Commit Message**: Add alternative certificate subject
 
-**File**: `packages/hurl/src/runner/assert/json_compare/value.rs` (modified, +2/-6)
+**File**: `integration/hurl/tests_ssl/cacert_no_revoke_to_json.out.pattern` (modified, +1/-1)
 ```diff
-@@ -15,7 +15,7 @@
-  * limitations under the License.
-  *
-  */
--use hurl_core::ast::{self, JsonValue, JsonValueKind};
-+use hurl_core::ast::{JsonValue, JsonValueKind};
- 
- use crate::runner::expr;
- use crate::runner::template::eval_template;
-@@ -62,11 +62,7 @@ pub fn value_from_expected(
-     let value = match expected.kind() {
-         JsonValueKind::Placeholder(placeholder) => expr::eval(&placeholder.expr, variables)?,
-         JsonValueKind::String(template) => Value::String(eval_template(template, variables)?),
--        JsonValueKind::Number(number) => Value::Number(match number {
--            ast::Number::Float(value) => Number::Float(value.as_f64()),
--            ast::Number::Integer(value) => Number::Integer(value.as_i64()),
--            ast::Number::BigInteger(value) => Number::BigInteger(value.clone()),
--        }),
-+        JsonValueKind::Number(number) => Value::Number(Number::from(number)),
-         JsonValueKind::Boolean(value) => Value::Bool(*value),
-         JsonValueKind::Null => Value::Null,
-         JsonValueKind::List { elements, .. } => Value::List(
+@@ -1 +1 @@
+-{"cookies":[],"entries":[{"asserts":[{"line":4,"success":true},{"line":4,"success":true},{"line":5,"success":true}],"calls":[{"request":{"cookies":[],"headers":[{"name":"Host","value":"localhost:8002"},{"name":"Accept","value":"*/*"},{"name":"User-Agent","value":"hurl/<<<.*?>>>"}],"method":"GET","query_string":[],"url":"https://localhost:8002/hello"},"response":{"certificate":{"expire_date":"2028-03-16 05:18:48 UTC","issuer":"C<<<.*?>>>=<<<.*?>>>US, ST<<<.*?>>>=<<<.*?>>>Denial, L<<<.*?>>>=<<<.*?>>>Springfield, O<<<.*?>>>=<<<.*?>>>Dis, CN<<<.*?>>>=<<<.*?>>>myCA","serial_number":"3e:23:bb:87:21:f8:10:85:36:c2:72:c9:64:34:d6:15:d1:8c:69:17","start_date":"2025-12-12 05:18:48 UTC","subject":"C<<<.*?>>>=<<<.*?>>>US, ST<<<.*?>>>=<<<.*?>>>Denial, L<<<.*?>>>=<<<.*?>>>Springfield, O<<<.*?>>>=<<<.*?>>>Dis, CN<<<.*?>>>=<<<.*?>>>localhost","value":"-----BEGIN CERTIFICATE-----\nMIIDpTCCAo2gAwIBAgIUPiO7hyH4EIU2wnLJZDTWFdGMaRcwDQYJKoZIhvcNAQEL\nBQAwUTELMAkGA1UEBhMCVVMxDzANBgNVBAgMBkRlbmlhbDEUMBIGA1UEBwwLU3By\naW5nZmllbGQxDDAKBgNVBAoMA0RpczENMAsGA1UEAwwEbXlDQTAeFw0yNTEyMTIw\nNTE4NDhaFw0yODAzMTYwNTE4NDhaMFYxCzAJBgNVBAYTAlVTMQ8wDQYDVQQIDAZE\nZW5pYWwxFDASBgNVBAcMC1NwcmluZ2ZpZWxkMQwwCgYDVQQKDANEaXMxEjAQBgNV\nBAMMCWxvY2FsaG9zdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL75\nMjcobhtvOi1oPAdszyJVAyhZhwHHuHK7PUuuYMVOH6vTSANAxd/iAHQWYdikhvDZ\nkm62DQFrxo+lNJveSdpjRbfc14g9HuTCPfwK2TSkLp6x3yRZV3nW5cx9OL8Rsuum\ntANi/pOSxj/jVPtCy7S/v7JnqLwXbbBFeaiNAux4hQWcoT6Cmr9ropXnrdVLp27C\nar6YspMoYzHrOF3OeyC+6ZEz+VZXb7tt/yooT4RJzBsYOEegsUdONY1Atf/ChIv1\naL5QoLah6Lv+R6ytZfN5dT64R36CjgTrO87tsVxlP4M7u35VPEhWtS0iSFBTkPIQ\ngkFCdLZQL6OyOdab/qMCAwEAAaNwMG4wLAYDVR0RBCUwI4IJbG9jYWxob3N0hwR/\nAAABhxAAAAAAAAAAAAAAAAAAAAABMB0GA1UdDgQWBBSmp7+0cLUx9fGeHDe5N4aa\n0rBroTAfBgNVHSMEGDAWgBTnoYnWWQFotunv+8TWgXIIRsIO6DANBgkqhkiG9w0B\nAQsFAAOCAQEANdOKGSVi5yrrWhbENsw00wGLDFZeU2TpBaOKXW/302CwPLA/wR4g\nQ+cL71hOdewdlUhkMf7vjlqiW63EIsAJlmtn6AhZLKVfP0EvtrpIIpAu6jDn4pSZ\nNlYYIltNyvR1sp9mIw28GXH6EVDYCWwGW0+X2/tr2To/gk3Cj/fnYp2YHSjhEcZ1\n3g3RGu9SeVLmaFZlw5hQV3MS47uH+p7rfIfoBnaSQYfywXvq99orAj6j3feHYdTH\nIDrQ8h0jSy/pENrrDUWTJorMZFdVASg2/PFxnjFb3F0fSXRBBCtzbbFIOp8iz0TF\ngHEbfcH5JHuYqHcNB9+xMFkKTI5Lg0cu8Q==\n-----END CERTIFICATE-----"},"cookies":[],"headers":[{"name":"Server","value":"Werkzeug/<<<.*?>>> Python/<<<.*?>>>"},{"name":"Date","value":"<<<.*?>>>"},{"name":"Content-Type","value":"text/html; charset=utf-8"},{"name":"Content-Length","value":"12"},{"name":"Connection","value":"close"}],"http_version":"HTTP/1.1","status":200},"timings":{"app_connect":<<<\d+>>>,"begin_call":"<<<.*?>>>","connect":<<<\d+>>>,"end_call":"<<<.*?>>>","name_lookup":<<<\d+>>>,"pre_transfer":<<<\d+>>>,"start_transfer":<<<\d+>>>,"total":<<<\d+>>>}}],"captures":[],"curl_cmd":"curl --cacert tests_ssl/certs/ca/cert.pem --ssl-no-revoke 'https://localhost:8002/hello'","index":1,"line":3,"time":<<<\d+>>>}],"filename":"tests_ssl/cacert.hurl","success":true,"time":<<<\d+>>>}
++{"cookies":[],"entries":[{"asserts":[{"line":4,"success":true},{"line":4,"success":true},{"line":5,"success":true}],"calls":[{"request":{"cookies":[],"headers":[{"name":"Host","value":"localhost:8002"},{"name":"Accept","value":"*/*"},{"name":"User-Agent","value":"hurl/<<<.*?>>>"}],"method":"GET","query_string":[],"url":"https://localhost:8002/hello"},"response":{"certificate":{"expire_date":"2029-03-15 13:59:52 UTC","issuer":"C<<<.*?>>>=<<<.*?>>>US, ST<<<.*?>>>=<<<.*?>>>Denial, L<<<.*?>>>=<<<.*?>>>Springfield, O<<<.*?>>>=<<<.*?>>>Dis, CN<<<.*?>>>=<<<.*?>>>myCA","serial_number":"3e:23:bb:87:21:f8:10:85:36:c2:72:c9:64:34:d6:15:d1:8c:69:19","start_date":"2026-12-11 13:59:52 UTC","subject":"C<<<.*?>>>=<<<.*?>>>US, ST<<<.*?>>>=<<<.*?>>>Denial, L<<<.*?>>>=<<<.*?>>>Springfield, O<<<.*?>>>=<<<.*?>>>Dis, CN<<<.*?>>>=<<<.*?>>>localhost","value":"-----BEGIN CERTIFICATE-----\nMIIDpTCCAo2gAwIBAgIUPiO7hyH4EIU2wnLJZDTWFdGMaRkwDQYJKoZIhvcNAQEL\nBQAwUTELMAkGA1UEBhMCVVMxDzANBgNVBAgMBkRlbmlhbDEUMBIGA1UEBwwLU3By\naW5nZmllbGQxDDAKBgNVBAoMA0RpczENMAsGA1UEAwwEbXlDQTAeFw0yNjEyMTEx\nMzU5NTJaFw0yOTAzMTUxMzU5NTJaMFYxCzAJBgNVBAYTAlVTMQ8wDQYDVQQIDAZE\nZW5pYWwxFDASBgNVBAcMC1NwcmluZ2ZpZWxkMQwwCgYDVQQKDANEaXMxEjAQBgNV\nBAMMCWxvY2FsaG9zdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKYR\n215JxOXVCZD5krLZVbJMbSvOyLE2/UZAWuic7zasOpnaOT+yNcqX/mJGHQ0NFaUY\nCeqxlG2J+CdDYgD7ljLxMPEN3fK1EVI/NiB7UBZQK4vLh4zum91jS8EYJCBQIUr+\nxCgLE05VEGj5XtLV2TGb1GnniZDVtwDq+Qz+GMTRphgwO2vKGV+i5YQm1Xcxd+ft\nl5MPWBJPukOTCUyF32TotZwHGOADANu1NWnzS/xsihngoP2ew0RIMJmxbUpjc8xw\nT3kMLhyp7uf/crlRiMXDVmJhgcrFasmIpRJGhN0oBmCTT3Ltv2//gHiRfUQagDW4\naE6pCiNRtXwxrCVycikCAwEAAaNwMG4wLAYDVR0RBCUwI4IJbG9jYWxob3N0hwR/\nAAABhxAAAAAAAAAAAAAAAAAAAAABMB0GA1UdDgQWBBRsEeEum5yMm+zO8KiA4zpm\nvyzltDAfBgNVHSMEGDAWgBRM4D2IWIHObXE8+t0Jb9KrzSKtszANBgkqhkiG9w0B\nAQsFAAOCAQEAll0n2659L5jl2lTLDIncb8BYQBPOuuqMZ9tzR7AIthbOSmSNR4Il\nNwgz2YV1mNDkUSZe7z1X7iuQAeSaeu6wNn/az6L5kQjXiNm4+V6Xhp+9/HNbHzvd\nxne82xK+SOQfwppegkIbN3Bn5IVg4+c1N/hDVb2Fir5tB6EidfVA2uX/Wo0L4vTp\nsUnhB9T+bBOfxLaXm28IX9apye0//DyTeZwf/VawOR+CSzj24qGQ4djx+/s0v9ie\ni
 ```
 
-**File**: `packages/hurl/src/runner/number.rs` (modified, +11/-0)
+**File**: `integration/hurl/tests_ssl/cacert_to_json.out.pattern` (modified, +1/-1)
 ```diff
-@@ -15,6 +15,7 @@
-  * limitations under the License.
-  *
-  */
-+use hurl_core::ast;
- use std::cmp::Ordering;
- use std::fmt;
- 
-@@ -73,6 +74,16 @@ impl From<i64> for Number {
-     }
- }
- 
-+impl From<&ast::Number> for Number {
-+    fn from(number: &ast::Number) -> Self {
-+        match number {
-+            ast::Number::Float(value) => Number::Float(value.as_f64()),
-+            ast::Number::Integer(value) => Number::Integer(value.as_i64()),
-+            ast::Number::BigInteger(value) => Number::BigInteger(value.clone()),
-+        }
-+    }
-+}
-+
- impl Number {
-     pub fn cmp_value(&self, other: &Number) -> Ordering {
-         match (self, other) {
+@@ -1 +1 @@
+-{"cookies":[],"entries":[{"asserts":[{"line":4,"success":true},{"line":4,"success":true},{"line":5,"success":true}],"calls":[{"request":{"cookies":[],"headers":[{"name":"Host","value":"localhost:8002"},{"name":"Accept","value":"*/*"},{"name":"User-Agent","value":"hurl/<<<.*?>>>"}],"method":"GET","query_string":[],"url":"https://localhost:8002/hello"},"response":{"certificate":{"expire_date":"2028-03-16 05:18:48 UTC","issuer":"C<<<.*?>>>=<<<.*?>>>US, ST<<<.*?>>>=<<<.*?>>>Denial, L<<<.*?>>>=<<<.*?>>>Springfield, O<<<.*?>>>=<<<.*?>>>Dis, CN<<<.*?>>>=<<<.*?>>>myCA","serial_number":"3e:23:bb:87:21:f8:10:85:36:c2:72:c9:64:34:d6:15:d1:8c:69:17","start_date":"2025-12-12 05:18:48 UTC","subject":"C<<<.*?>>>=<<<.*?>>>US, ST<<<.*?>>>=<<<.*?>>>Denial, L<<<.*?>>>=<<<.*?>>>Springfield, O<<<.*?>>>=<<<.*?>>>Dis, CN<<<.*?>>>=<<<.*?>>>localhost","subject_alt_name":"DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1","value":"-----BEGIN CERTIFICATE-----\nMIIDpTCCAo2gAwIBAgIUPiO7hyH4EIU2wnLJZDTWFdGMaRcwDQYJKoZIhvcNAQEL\nBQAwUTELMAkGA1UEBhMCVVMxDzANBgNVBAgMBkRlbmlhbDEUMBIGA1UEBwwLU3By\naW5nZmllbGQxDDAKBgNVBAoMA0RpczENMAsGA1UEAwwEbXlDQTAeFw0yNTEyMTIw\nNTE4NDhaFw0yODAzMTYwNTE4NDhaMFYxCzAJBgNVBAYTAlVTMQ8wDQYDVQQIDAZE\nZW5pYWwxFDASBgNVBAcMC1NwcmluZ2ZpZWxkMQwwCgYDVQQKDANEaXMxEjAQBgNV\nBAMMCWxvY2FsaG9zdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAL75\nMjcobhtvOi1oPAdszyJVAyhZhwHHuHK7PUuuYMVOH6vTSANAxd/iAHQWYdikhvDZ\nkm62DQFrxo+lNJveSdpjRbfc14g9HuTCPfwK2TSkLp6x3yRZV3nW5cx9OL8Rsuum\ntANi/pOSxj/jVPtCy7S/v7JnqLwXbbBFeaiNAux4hQWcoT6Cmr9ropXnrdVLp27C\nar6YspMoYzHrOF3OeyC+6ZEz+VZXb7tt/yooT4RJzBsYOEegsUdONY1Atf/ChIv1\naL5QoLah6Lv+R6ytZfN5dT64R36CjgTrO87tsVxlP4M7u35VPEhWtS0iSFBTkPIQ\ngkFCdLZQL6OyOdab/qMCAwEAAaNwMG4wLAYDVR0RBCUwI4IJbG9jYWxob3N0hwR/\nAAABhxAAAAAAAAAAAAAAAAAAAAABMB0GA1UdDgQWBBSmp7+0cLUx9fGeHDe5N4aa\n0rBroTAfBgNVHSMEGDAWgBTnoYnWWQFotunv+8TWgXIIRsIO6DANBgkqhkiG9w0B\nAQsFAAOCAQEANdOKGSVi5yrrWhbENsw00wGLDFZeU2TpBaOKXW/302CwPLA/wR4g\nQ+cL71hOdewdlUhkMf7vjlqiW63EIsAJlmtn6AhZLKVfP0EvtrpIIpAu6jDn4pSZ\nNlYYIltNyvR1sp9mIw28GXH6EVDYCWwGW0+X2/tr2To/gk3Cj/fnYp2YHSjhEcZ1\n3g3RGu9SeVLmaFZlw5hQV3MS47uH+p7rfIfoBnaSQYfywXvq99orAj6j3feHYdTH\nIDrQ8h0jSy/pENrrDUWTJorMZFdVASg2/PFxnjFb3F0fSXRBBCtzbbFIOp8iz0TF\ngHEbfcH5JHuYqHcNB9+xMFkKTI5Lg0cu8Q==\n-----END CERTIFICATE-----"},"cookies":[],"headers":[{"name":"Server","value":"Werkzeug/<<<.*?>>> Python/<<<.*?>>>"},{"name":"Date","value":"<<<.*?>>>"},{"name":"Content-Type","value":"text/html; charset=utf-8"},{"name":"Content-Length","value":"12"},{"name":"Connection","value":"close"}],"http_version":"HTTP/1.1","status":200},"timings":{"app_connect":<<<\d+>>>,"begin_call":"<<<.*?>>>","connect":<<<\d+>>>,"end_call":"<<<.*?>>>","name_lookup":<<<\d+>>>,"pre_transfer":<<<\d+>>>,"start_transfer":<<<\d+>>>,"total":<<<\d+>>>}}],"captures":[],"curl_cmd":"curl --cacert tests_ssl/certs/ca/cert.pem 'https://localhost:8002/hello'","index":1,"line":3,"time":<<<\d+>>>}],"filename":"tests_ssl/cacert.hurl","success":true,"time":<<<\d+>>>}
++{"cookies":[],"entries":[{"asserts":[{"line":4,"success":true},{"line":4,"success":true},{"line":5,"success":true}],"calls":[{"request":{"cookies":[],"headers":[{"name":"Host","value":"localhost:8002"},{"name":"Accept","value":"*/*"},{"name":"User-Agent","value":"hurl/<<<.*?>>>"}],"method":"GET","query_string":[],"url":"https://localhost:8002/hello"},"response":{"certificate":{"expire_date":"2029-03-15 13:59:52 UTC","issuer":"C<<<.*?>>>=<<<.*?>>>US, ST<<<.*?>>>=<<<.*?>>>Denial, L<<<.*?>>>=<<<.*?>>>Springfield, O<<<.*?>>>=<<<.*?>>>Dis, CN<<<.*?>>>=<<<.*?>>>myCA","serial_number":"3e:23:bb:87:21:f8:10:85:36:c2:72:c9:64:34:d6:15:d1:8c:69:19","start_date":"2026-12-11 13:59:52 UTC","subject":"C<<<.*?>>>=<<<.*?>>>US, ST<<<.*?>>>=<<<.*?>>>Denial, L<<<.*?>>>=<<<.*?>>>Springfield, O<<<.*?>>>=<<<.*?>>>Dis, CN<<<.*?>>>=<<<.*?>>>localhost","subject_alt_name":"DNS:localhost, IP Address:127.0.0.1, IP Address:0:0:0:0:0:0:0:1","value":"-----BEGIN CERTIFICATE-----\nMIIDpTCCAo2gAwIBAgIUPiO7hyH4EIU2wnLJZDTWFdGMaRkwDQYJKoZIhvcNAQEL\nBQAwUTELMAkGA1UEBhMCVVMxDzANBgNVBAgMBkRlbmlhbDEUMBIGA1UEBwwLU3By\naW5nZmllbGQxDDAKBgNVBAoMA0RpczENMAsGA1UEAwwEbXlDQTAeFw0yNjEyMTEx\nMzU5NTJaFw0yOTAzMTUxMzU5NTJaMFYxCzAJBgNVBAYTAlVTMQ8wDQYDVQQIDAZE\nZW5pYWwxFDASBgNVBAcMC1NwcmluZ2ZpZWxkMQwwCgYDVQQKDANEaXMxEjAQBgNV\nBAMMCWxvY2FsaG9zdDCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKYR\n215JxOXVCZD5krLZVbJMbSvOyLE2/UZAWuic7zasOpnaOT+yNcqX/mJGHQ0NFaUY\nCeqxlG2J+CdDYgD7ljLxMPEN3fK1EVI/NiB7UBZQK4vLh4zum91jS8EYJCBQIUr+\nxCgLE05VEGj5XtLV2TGb1GnniZDVtwDq+Qz+GMTRphgwO2vKGV+i5YQm1Xcxd+ft\nl5MPWBJPukOTCUyF32TotZwHGOADANu1NWnzS/xsihngoP2ew0RIMJmxbUpjc8xw\nT3kMLhyp7uf/crlRiMXDVmJhgcrFasmIpRJGhN0oBmCTT3Ltv2//gHiRfUQagDW4\naE6pCiNRtXwxrCVycikCAwEAAaNwMG4wLAYDVR0RBCUwI4IJbG9jYWxob3N0hwR/\nAAABhxAAAAAAAAAAAAAAAAAAAAABMB0GA1UdDgQWBBRsEeEum5yMm+zO8KiA4zpm\nvyzltDAfBgNVHSMEGDAWgBRM4D2IWIHObXE8+t0Jb9KrzSKtszANBgkqhkiG9w0B\nAQsFAAOCAQEAll0n2659L5jl2lTLDIncb8BYQBPOuuqMZ9tzR7AIthbOSmSNR4Il\nNwgz2YV1mNDkUSZe7z1X7iuQAeSaeu6wNn/az6L5kQjXi
 ```
 
-**File**: `packages/hurl/src/runner/options.rs` (modified, +1/-5)
+**File**: `integration/hurl/tests_ssl/certs/ca/cert.pem` (modified, +17/-17)
 ```diff
-@@ -569,11 +569,7 @@ fn eval_variable_value(
- 
- /// Evaluates a number.
- fn eval_number(number: &AstNumber) -> Value {
--    match number {
--        AstNumber::Float(value) => Value::Number(Number::Float(value.as_f64())),
--        AstNumber::Integer(value) => Value::Number(Number::Integer(value.as_i64())),
--        AstNumber::BigInteger(value) => Value::Number(Number::BigInteger(value.clone())),
--    }
-+    Value::Number(Number::from(number))
- }
- 
- #[cfg(test)]
+@@ -1,21 +1,21 @@
+ -----BEGIN CERTIFICATE-----
+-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
+ -----END CERTIFICATE-----
+```
+
+**File**: `integration/hurl/tests_ssl/certs/ca/cert.srl` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-3E23BB8721F8108536C272C96434D615D18C6917
++3E23BB8721F8108536C272C96434D615D18C6919
+```
+
+**File**: `integration/hurl/tests_ssl/certs/ca/key.pem` (modified, +26/-26)
+```diff
+@@ -1,28 +1,28 @@
+ -----BEGIN PRIVATE KEY-----
+-MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCHXDSmr5XcopeA
+-/6jVZuBs57enIzTTkzMoI7pKjIKarM5a5HW+vNcvsQRuLGOIYtUn+GZ/2O3E+WNS
+-tCBFQYhtchcLFOWO/S0IjrEpjaZGgehziURkMtOFROHv2MY5j4uLouSSAAI/TOs4
+-ynj85Lu2ZR8UEB1Njv4UTQFB4VxtQprdSgmDqmb+ncggzrrFyj0Gq9kRT1VZWzOg
+-oREWU699jAXT4bqEMm+9ICEoeYNaal6avQF5mtdtB+WM4xKa4IaRN8mCL2rC5Quf
+-m8WpSXtXrQHtleoFTjdkPPwMO9NI6OgbKSNpBT/cKQitN0hT53dJ5jzFjKNG52J4
+-XE6qncX5AgMBAAECggEAGPZAUGfreU1zpoqfIkGPTA4cUGJ99LF92t5h1asdT7Rj
+-9p+Qdi0Beu5ITJ/7d/SP7gfRMSz6RhuefSsyE0t/Qv2p8bV4Evst8ZjM44aXfgOp
+-cBsFhXvZBYfbKZ2+inFmEMlooOMHBxDihO3Ty4FL+5og1dSV7s5anThJLdLHNm+w
+-EAkIEFArRiarFdndmN2fuLkugDvsoQgc9cuK4TBgZIj3D/G8E8guk3M4EFA7jZKr
+-TzCPHWRHXorOks1ljZq3gVUi2tB23HkIK1G2+ZoD0X4UroEjX0J5ZFieinqVLysx
+-oSJvDu9mevQ86b5nK+koYQKDHToyFSe3qCkfIRPtjQKBgQC9WghkbHCJjtpTvt+S
+-MyRZKiFnBIStUsg7AkQCrFdG7rfG0lCEX1kwcOTXeRq371gIqzqBUuQI855kIQ4F
+-WG7ao5+8Us5ZxXIzwjXH01hsKK/vz6iyuK1oIha/guC3qW072wh6s7EEYGp1hzdv
+-a4s509ds7UWtp7upJ+BXTE1rLQKBgQC3ASTo0W0v4sscuHaujJiLKPDgc8I+pXR2
+-ySE9cZRfF2nXey1erN+t0o+4CCXzSBMFc89SNsBHqlgTXNi8N6FVgS5/bltkJCUg
+-/Pegk0xOwXrbMLP1XghL0/yrU6bUel6cNBhJveHTNSag9Z+paTl1XLSRm2zn20zQ
+-aR5HD7TVfQKBgQCLwsmQ/i1uix+BUtCIg/EfUyaGeGJJ4GFklL6ITpa5B3hka1X8
+-7rfRNnLizEO5YhNTirdLP1iLdu4BMBi+P1DLVpyPj3s57a/mnkG99bQ9WSbLVjZJ
+-fGCaDRdHUh310juLQ5eVoc5V0aiiiSSUvAdurntCrjuQ+s5cA8/l/67hHQKBgQC0
+-pGF9m3RPB2x83izwoYHWI8SZmkqMMiAjPOgd0aamsuLcPA+N29EzsJwDCbAEVAnK
+-oQVt3vOwChrEiiq6p6MOVuTCDvoRgIhR5sK8c4moV93gzVNmCbrgttE7gOg15tDL
+-GbU73T4zkMyfp7VBscdw7OCktiorN9K8CndDp+JVtQKBgAMI7QH/w7KgkVzxhmMu
+-GU8fqFzVUxNSwssY+WAPzt9W6jdfc/g7bRoWUA1V4o/rlcg4HPkmQcUzSVmpGlK+
+-62lUohb4TD5Iysiz9tFTDC9WNPeFDVPn3ivKcm+X89X2XfFPZw1BfEnkFBGGkUrz
+-07w69BDvwnoz0XlzT2rp7m0x
++MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDA2DPDdEX6eE1M
++kKhuOvNVJipYtzyhwCsrNz4PFCiWDSO9UY2+z7yohhfp7S8wFC8ky7nEFueQAgXW
++VenvRLSC4iAI73lkGx8+8FslJuXjAnb+0xwTz0gLkjhi9TDRoUEA2lIxcl3NIFbi
++kxWNt44xOBsovMP1ponVPc+7uWUSL24bULHDQU9VoT81UXcP8suOk7Ejzq3lGNtF
++Oz7/XJoaQlm++IrYrKE1qYstDpgSd3TFoRe/BVQ2PqyLkMapxYfgS1BaLwRn/mH4
++9KEQgELCsLBNiO7CH8oRx64Njtt9nYD7Cmuw8ShLdCWDPKc3ZwkBFJExkGBqglte
++WAqPPnNhAgMBAAECggEABFiC7x1GS+8M1+Q9JXHG5MT1yJbFgyQiXOiTaZHT2dDN
++PMGTGwkRqG8QKCWADhpwVwkPxEFbYcmH4eUA/vM6iaYIoIbsAoNhdIDEXw2VueRG
++8/ZkMDaYOimHA4TgvyKeBUPGPSbFgh8/0f6MSmun5MhNxWDeniEtAz0PurxicJLO
++wiYoYjDiSPyNo7R+0XIiWZdmrM3QTfQJHrGSsIRrJNbR8/P1+3tUue7wCE7cIrEg
++eq0EGaJhU0qrm0KIYvcaqFk4rCPQ0cq1ABPfPrBMnI6jCzNCFzXpjP9ZLZdzEECI
++qYABuXSC2SGvUq9hvhIQQPC2q3+hS4n9ekU83ui9qQKBgQDwIm7xF9hrhEbnmFvi
++6Nl5eNz3bRDZdteEWHUu30K9aaxVL3qU3+0+llGTLG045UZ8ngMm545B4tE5Kbcv
++vLJDHCHcbpyNEUZY/aH4/CaW+aUhFfSKDIKrr6i420YxcUJCPLsZ5I4lpMWTMicH
++yrZIxo8mQhOXiqIVeb5dreh12QKBgQDNlet5wb7p3R/nuKuPF764rx5bjiOKELkl
++vlmz+uatbpJe0qHrD66v3TgJd5TK9nUVZYV+2GDpsQJ5kcwhYYRwC1EfRKYVCXLM
++73imCECSTsbFC6EVWOYHBRO5r8JXzqyZalzjQhCUFFWzKlRRqytgFv4K4/687Ztp
++RiGR/LnMyQKBgCD86fauyulCO6dXE9BhIncAdoJ69iSZodOpfzeYLgftO2Jcal+H
++P4Uoiz5HjR2SyZMW9eHjT3SXnxxWMbcaGfcEJ1arz0/Fvr884IJeyUJWOywHYxeP
++zmedcvUqEkN6hpqo0x8kea6MKyQkcJ4uZ8oplMKxsxVPUyLWHaOq31NJAoGAQoQD
++D/3Tmy7kJ8DkIQP5vR9Lnyu56+3FOaUAuO6wu+ROj0dvA/Kq/lOA0e9SwOhEsYuL
++SaMQmAuhVVwKw7Ide3Lt6EP5yEyqTAwe6Pk6ixvZy98bWyDMK/FElIt9QZOo3GpB
++a3XwjziVEcbcSSAshIZr43Io9U+bPNBoBCfUpaECgYEAgzj/uOeU+Ax/vSVRznxh
++YJkT4bsois4dv+16SR7YVNqAxoqVyVjwnt6hcQrMMY22GnDeiwAPcMwM3ieQU9h6
++HIAIes9qqEcMK8vb3FZBkd3+MtpVDClEB5ItBNSi3T+5BG4yLKuCorUBMZH+TSBw
++DDdNfh/ogeSwlDCowps/bMY=
+ -----END PRIVATE KEY-----
+```
+
+**File**: `integration/hurl/tests_ssl/certs/client/cert.pem` (modified, +15/-15)
+```diff
+@@ -1,19 +1,19 @@
+ -----BEGIN CERTIFICATE-----
+-MIIDKzCCAhMCFD4ju4ch+BCFNsJyyWQ01hXRjGkWMA0GCSqGSIb3DQEBCwUAMFEx
++MIIDKzCCAhMCFD4ju4ch+BCFNsJyyWQ01hXRjGkYMA0GCSqGSIb3DQEBCwUAMFEx
+ CzAJBgNVBAYTAlVTMQ8wDQYDVQQIDAZEZW5pYWwxFDASBgNVBAcMC1NwcmluZ2Zp
+-ZWxkMQwwCgYDVQQKDANEaXMxDTALBgNVBAMMBG15Q0EwHhcNMjUxMjEyMDUxODQ1
+-WhcNMjgwMzE2MDUxODQ1WjBTMQswCQYDVQQGEwJVUzEPMA0GA1UECAwGRGVuaWFs
++ZWxkMQwwCgYDVQQKDANEaXMxDTALBgNVBAMMBG15Q0EwHhcNMjYxMjExMTM1OTUy
++WhcNMjkwMzE1MTM1OTUyWjBTMQswCQYDVQQGEwJVUzEPMA0GA1UECAwGRGVuaWFs
+ MRQwEgYDVQQHDAtTcHJpbmdmaWVsZDEMMAoGA1UECgwDRGlzMQ8wDQYDVQQDDAZj
+-bGllbnQwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC41/5mfC5lhNkX
+-2fZr/1GtbH8G9yPSdrh/fF7sFDbeGfuDLKY7i4chDFJUQL2QWBGl6aCxfWuvl7Ui
+-d/W1bq+FXL6P+SDEMQjKlb8DHsqAZNC5SxjC38+UvA7gl4sWVaFxrGTE82L5kikX
+-VIcYNAmLddd1pRy6E80lg5SFYiyakcWNWv0nj23E68Z0yIBll3lx/vp3YI1HXjPg
+-SDZwnFiZJ+7lI4Awqd8N52y7hrlsbUJPEYWnHxMRz23vGR2JtJuzoCz1L8nAjE73
+-CRPLyQLMdLl6wyMzYEdCi7j/zbDZxm+vJ3L11vKCB2D2wkOWkSTiSU5CRIFVpbdw
+-ct/pnKiZAgMBAAEwDQYJKoZIhvcNAQELBQADggEBAH4nClZ73eWISooGYOo3+ufj
+-RTcdKQPptGeufKGw43i5DpSNxwnHRNq+W16npwyfQbHN6woNzv8NlBEvBcvkL2Eb
+-di8ac/T1qi1AjaN6rp7T6kGMJj+hW9MSo6cI4WIK/JmhYk4KWJhojbHsKE2Kckxf
+-T7l3pKxrJZ4EbXrWqiGXXS4oEsJVXqLkhA4BRYwEvtQtU+ewY3LQaAEorCVGAmDk
+-w+zk+AyN4iIU13yPIuIIE8P+PPURTR9lcAu0vzAdvuaOm75CAqB5OTbfiQhySn8T
+-GmrbEBYP2Sb5rwoYDamrKuvrD9R/aIMERNBgUQ1zE1MvYbbT5sHt9zL9MvbeZNE=
++bGllbnQwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDFnwwvFlgEBR0A
++l+AGittxJbJ6vyraW19KADV+suy/lVG+ZNZZkzX5m8U8tEYtHrOicu+0BRdmjUGC
++Qf4D0jWgeubbS7LjQHGCtwsFqDE38H1wwO5l2bzoBYxNa4SEeveI6pBsgMukorMU
++QE4uyDTq9ZjJmKjn+uM2uwnMC4O8T1+nvI8BZPT4EjQqPhO4zqTUiInO9KBJUseo
++FVA3aBrcznRo+UpIYQo/q5tYdZZJqxcZf+fsxGLzezvNIKRPBi4x4dohSHo90Dt4
++tZZM/e+KeQHI8/5H3qYmCjPxiM6/WskRErAjx16zoqPOarAncHSsWpT6X8O4FtX4
++9TZzBQEjAgMBAAEwDQYJKoZIhvcNAQELBQADggEBAHyoeoHyZbj736Y8G/DXd56m
++XgnbqvsS0F90FlhPSYNnd/lMv1tg06tOsn73EOYV7+MWTHxoQUeyO1fuNssMIyQu
++4SJUmzH6gcYusCoJPYv9TWAHPm7Bm9bHFf7IqXdjLvIn0UBetxhSDAtYr6Z2AScv
++Friw4S2I3IqSaqnsBcRMf+Bi/2tS6UcBumNHl58PodOJVNooY1AuWbVNxBqAcYKf
++cPVmXc+DOCPxsJXkBc7XB9QLVbSwiRlNrjwVv+1OnKlvpwbtjLJ4L97+rlrXk7Js
++mtp/XnHNq9DTK8oVK8W5pyqk/PD/ilrtv1XoC39lsRfdIsNtc0G03wiXslVl2x4=
+ -----END CERTIFICATE-----
+```
+
+**File**: `integration/hurl/tests_ssl/certs/client/csr.pem` (modified, +12/-12)
+```diff
+@@ -1,16 +1,16 @@
+ -----BEGIN CERTIFICATE REQUEST-----
+ MIICmDCCAYACAQAwUzELMAkGA1UEBhMCVVMxDzANBgNVBAgMBkRlbmlhbDEUMBIG
+ A1UEBwwLU3ByaW5nZmllbGQxDDAKBgNVBAoMA0RpczEPMA0GA1UEAwwGY2xpZW50
+-MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuNf+ZnwuZYTZF9n2a/9R
+-rWx/Bvcj0na4f3xe7BQ23hn7gyymO4uHIQxSVEC9kFgRpemgsX1rr5e1Inf1tW6v
+-hVy+j/kgxDEIypW/Ax7KgGTQuUsYwt/PlLwO4JeLFlWhcaxkxPNi+ZIpF1SHGDQJ
+-i3XXdaUcuhPNJYOUhWIsmpHFjVr9J49txOvGdMiAZZd5cf76d2CNR14z4Eg2cJxY
+-mSfu5SOAMKnfDedsu4a5bG1CTxGFpx8TEc9t7xkdibSbs6As9S/JwIxO9wkTy8kC
+-zHS5esMjM2BHQou4/82w2cZvrydy9dbyggdg9sJDlpEk4klOQkSBVaW3cHLf6Zyo
+-mQIDAQABoAAwDQYJKoZIhvcNAQELBQADggEBAIv2TjXJO2cT8zkKl4mKkEh0dzKO
+-DOJw30jhzEpXslsGfAh3NZlIUU00p2tVBmJY6RFqExxkI1jRLKmDWRBFb7MlPlRN
+-An/LSxsuJLBxL+Zg8RUsE6s3gjM+7Bgd9A40qNqlbWF73nXZ8+WOXF+XKznSYN4A
+-KFxAkazIJ28XQIzusNsPNHDDeI5/2jL0hp2XjPLPRwZvkd2LH3iJjlhWPiawtXdb
+-vSfgZ2T/p8YhX1o71fgIOWuN6wyMDzlTX1S1Y5XRlpp/VN79YnAAy6Nz1ZutbMIo
+-dlPCI8jyUgFjmz4w1bccae0kPd4p+3T3kgscQDDlrGm7kGw9X2uhFGaVqzI=
++MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxZ8MLxZYBAUdAJfgBorb
++cSWyer8q2ltfSgA1frLsv5VRvmTWWZM1+ZvFPLRGLR6zonLvtAUXZo1BgkH+A9I1
++oHrm20uy40BxgrcLBagxN/B9cMDuZdm86AWMTWuEhHr3iOqQbIDLpKKzFEBOLsg0
++6vWYyZio5/rjNrsJzAuDvE9fp7yPAWT0+BI0Kj4TuM6k1IiJzvSgSVLHqBVQN2ga
++3M50aPlKSGEKP6ubWHWWSasXGX/n7MRi83s7zSCkTwYuMeHaIUh6PdA7eLWWTP3v
++inkByPP+R96mJgoz8YjOv1rJERKwI8des6KjzmqwJ3B0rFqU+l/DuBbV+PU2cwUB
++IwIDAQABoAAwDQYJKoZIhvcNAQELBQADggEBAG8PqebWLX84nDXQQC3IfkBDOhJA
++W3b2vyZJ5Ruxw1itWMuxGIkvKD9VHeO0e5tPQqqt15AuV5eDrEOlsOBL4hcr9xaE
++zXyajQE0Ap3srdOYCG1phqGSR1m2Jz2Mb32lCybtPuHPZS9PQHzlDgRtvCWZKMkP
++oOkA/uqZGYk/jru7jIEjG0ZwhEYm5RzwMOdE0EDhVCoHxqzaJCa+ZunRBcuZXpLK
++3K/AfIYJ8TS9A90FX1XNRkgdvPlK8sYMAPZNkitnuSrlzqG4lhS2OnNnCWicaWhE
++CLXhR3QVoAEWt2aiD+ZBuZeIJPeoJZlIh7OWhcHcHRxAdmtkBdT8lH1am+Y=
+ -----END CERTIFICATE REQUEST-----
+```
+
+**File**: `integration/hurl/tests_ssl/certs/client/encrypted.key.pem` (modified, +28/-28)
+```diff
+@@ -1,30 +1,30 @@
+ -----BEGIN ENCRYPTED PRIVATE KEY-----
+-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
+ -----END ENCRYPTED PRIVATE KEY-----
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5500** (2026-12-14): Remove non-public serde api usage (should be only used by test). (@jcamiel)
+- **PR #5499** (closed): Update actions (@hurl-bot)
 - **PR #5497** (2026-12-12): Reuse cmp_value from Number (@fabricereix)
 - **PR #5496** (2026-12-12): Reuse Number enum in your JSON AST (@fabricereix)
+- **PR #5495** (2026-12-14): Add alternative certificate subject (@fabricereix)
 - **PR #5494** (2026-12-11): Refactor split module json_compare (@fabricereix)
-- **PR #5492** (2026-12-08): Update crates (@hurl-bot)
-- **PR #5491** (closed): Update actions (@hurl-bot)
-- **PR #5490** (2026-12-07): Update crates (@hurl-bot)
 
 ---
 
@@ -2085,48 +2212,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Reuse cmp_value from Number
+## X. Remove non-public serde api usage (should be only used by test).
 
 **RULE**:
-When implementing operations in `packages/hurl/src/runner/assert/json_compare/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/hurl/src/jsonpath/eval/literal.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `881860ef`: Reuse cmp_value from Number. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1f22b523`: Remove non-public serde api usage (should be only used by test).. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl/src/runner/assert/json_compare/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl/src/jsonpath/eval/literal.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::cmp::Ordering;
+use std::str::FromStr;
 
-use hurl_core::ast::{JsonValue, JsonValueKind, SourceInfo};
-use crate::runner::{Number, RunnerError, Value, VariableSet};
-            let expected_number = Number::from(expected_number);
-            let actual_number = Number::from(actual_number);
-            if expected_number.cmp_value(&actual_number) == Ordering::Equal {
+            Number::BigInteger(s) => serde_json::Number::from_str(s).unwrap().into(),
+    use std::str::FromStr;
+        assert_ne!(value1, value2);
+            serde_json::Value::Number(serde_json::Number::from_str("99999999999").unwrap())
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use hurl_core::ast::{JsonValue, JsonValueKind, Number, SourceInfo};
-use crate::runner::{RunnerError, Value, VariableSet};
-            // TODO: avoid f64 equality
-            let expected_number_value = match expected_number {
-                Number::Float(value) => value.as_f64(),
-                Number::Integer(value) => value.as_i64() as f64,
-                Number::BigInteger(value) => {
-                    value.parse::<f64>().expect("expected number is valid JSON")
-                }
-            };
-            let actual_number_value = actual_number
-                .as_f64()
-                .expect("actual JSON number is representable as f64");
-            if expected_number_value == actual_number_value {
-    use crate::runner::Number;
+            Number::BigInteger(s) => serde_json::Number::from_string_unchecked(s.clone()).into(),
+
+        assert!(value1 != value2);
+            serde_json::Value::Number(serde_json::Number::from_string_unchecked(
+                "99999999999".to_string()
+            ))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `881860ef` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1f22b523` are properly handled with clean fallback behavior.

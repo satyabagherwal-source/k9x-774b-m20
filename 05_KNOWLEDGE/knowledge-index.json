@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T01:02:23.262Z",
+  "last_updated": "2026-12-15T01:12:58.711Z",
   "total_verified_learnings": 9320,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35766,
+  "total_items": 35768,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112574,10 +112574,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "repository": "crossplane/crossplane",
-      "source_version": "9212a89b",
-      "content_hash": "22f74e17c3f4d7355f4d9a91d2d356217a85f9d0db54af02169f34437ccf3d41",
+      "source_version": "89174cca",
+      "content_hash": "abdf372a1a459519a4362efc3b2bdd1bda188105120d2d3cb5d81f12fd7ce819",
       "domain_letter": "I",
-      "persisted_at": "2026-12-13T23:22:12.271Z"
+      "persisted_at": "2026-12-15T01:12:50.607Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane",
@@ -112586,10 +112586,10 @@
       "relative_path": "08_VERIFICATION/crossplane-crossplane-verification-protocol-empirical-defect-shield-for-crosspla.md",
       "title": "Verification Protocol: Empirical Defect Shield for crossplane/crossplane",
       "repository": "crossplane/crossplane",
-      "source_version": "9212a89b",
-      "content_hash": "17be6ac1d40ca1da3e49adebdd4cbe430e52903740a77499d3f4ed0ad37eb883",
+      "source_version": "89174cca",
+      "content_hash": "e01f674796cb05329e45cae1d526a12db1117b89f0818c9d528d9524d4a2f984",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T23:22:12.562Z"
+      "persisted_at": "2026-12-15T01:12:50.852Z"
     },
     "candidate_directive-handle-stop_sending-in-raw-quic-mode-8594": {
       "item_id": "candidate_directive-handle-stop_sending-in-raw-quic-mode-8594",
@@ -112695,9 +112695,9 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "repository": "crossplane-crossplane-learnings",
       "source_version": "HEAD",
-      "content_hash": "24b5ab226383838e9c8917e9e3c76ba0768215676962f78ddf875ee4f52a9218",
+      "content_hash": "d614001a144f398e8af53b42ac12406eb9cf0505287d23889fb225337e9e480a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-13T23:22:17.333Z"
+      "persisted_at": "2026-12-15T01:12:57.015Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane-learning",
@@ -112707,9 +112707,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crossplane-crossplane-learnings",
       "repository": "crossplane-crossplane-learnings",
       "source_version": "HEAD",
-      "content_hash": "df22d208b512d998a481d6f7a71f35fb88633414e2bed27099933921d40054e5",
+      "content_hash": "2994c77cbc361b225da41393a3b584fa6d8350cc7250aa0e2111f4156887d46a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T23:22:17.628Z"
+      "persisted_at": "2026-12-15T01:12:57.255Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "13fa393687e7446b3024af208e585ebadf777ed1340f872ec815abbf410b4d21",
+      "content_hash": "898d57e374a55250c23748c30583385439a6764624a9882df80bd21e3d03d747",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T00:22:35.681Z"
+      "persisted_at": "2026-12-15T01:12:58.471Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8e439ba3c5597166cb8f6afbbcda680119f67a4ea094343919688f28fc98436",
+      "content_hash": "247ea5a26652f0acd24001ab46196e917da3b0706cd3bcb60d1f147358b3435b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T00:22:36.010Z"
+      "persisted_at": "2026-12-15T01:12:58.711Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -257567,8 +257567,8 @@
       "slug": "orange-opensource-hurl",
       "platform": "github",
       "source_url": "https://github.com/Orange-OpenSource/hurl",
-      "source_version": "881860ef",
-      "content_hash": "6baccd5126049298d6a05355b71e4f52a0bf3e5c6343e76446633e7129017ed5",
+      "source_version": "1f22b523",
+      "content_hash": "68400ffc528c820354fdcb2d1568d21ba490bab69580f6df3d2eacbc420a1284",
       "dossier_path": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
       "promoted_rules": [
@@ -257661,6 +257661,11 @@
           "number": 13788,
           "title": "Reuse cmp_value from Number",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14083,
+          "title": "Remove non-public serde api usage (should be only used by test).",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257668,7 +257673,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T04:04:35.550Z",
+      "verified_at": "2026-12-15T01:12:42.488Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257722,10 +257727,10 @@
       "relative_path": "08_VERIFICATION/orange-opensource-hurl-verification-protocol-empirical-defect-shield-for-orange-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Orange-OpenSource/hurl",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "881860ef",
-      "content_hash": "abc1ac7a4bbebfe7741db5a06b7b5027131fbf4b5d7bee16f712d67904d6d7fe",
+      "source_version": "1f22b523",
+      "content_hash": "9168a73fdc21150c0b9fb43ae58b8e2da13f7415a5c8955aaea1085f32ddad35",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T04:04:36.723Z"
+      "persisted_at": "2026-12-15T01:12:43.797Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari",
@@ -257747,9 +257752,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for orange-opensource-hurl-learnings",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "c79f9028e2de9d2e49bc268deae679ab133c855610188f215da322be78675b89",
+      "content_hash": "8046626ed09d9049a7d65e8ab385ed8b56e3dae226ba7fb2048c103d1f11fcf7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T04:04:46.891Z"
+      "persisted_at": "2026-12-15T01:12:55.757Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-omni-2b-learnings-core-invarian",
@@ -269908,8 +269913,8 @@
       "slug": "crossplane-crossplane",
       "platform": "github",
       "source_url": "https://github.com/crossplane/crossplane",
-      "source_version": "9212a89b",
-      "content_hash": "ed9543bd51df4c7341cd70c65608c91dadc9cba167b6252374ce5da235fc697e",
+      "source_version": "89174cca",
+      "content_hash": "dd74f14585e4b357cdd1ee998dc7ef2f43f6f4d770d41fed8fe661e33a495e2a",
       "dossier_path": "07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
       "promoted_rules": [
@@ -269954,7 +269959,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T23:22:11.262Z",
+      "verified_at": "2026-12-15T01:12:49.658Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304415,10 +304420,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "repository": "Orange-OpenSource/hurl",
-      "source_version": "881860ef",
-      "content_hash": "bc0aa2299a0e1189d9ecff0790edaa1912ffdc5b3a07fb82b7b6615849240e3e",
+      "source_version": "1f22b523",
+      "content_hash": "0b93ceac1bc6968bbe010390e09be4b7744d907e2bf3a4fd9180a3f9619f592e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T04:04:36.471Z"
+      "persisted_at": "2026-12-15T01:12:43.434Z"
     },
     "rule-9147": {
       "learning_id": "rule-9147",
@@ -304466,9 +304471,9 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "repository": "orange-opensource-hurl-learnings",
       "source_version": "HEAD",
-      "content_hash": "4fff484313733ceb1157b5d8401e265e040d7c739e871ebe049582400c14fde8",
+      "content_hash": "2f6c8372eeb138999381fb4dda21aca752a99d5b13ba656b04d35568578e86a7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T04:04:46.626Z"
+      "persisted_at": "2026-12-15T01:12:55.475Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",
@@ -397505,25 +397510,25 @@
       "rule_number": 11374,
       "title": "Empirical Invariant Guard in renovate.yml",
       "source_url": "https://github.com/crossplane/crossplane",
-      "source_version": "ced9af6c",
+      "source_version": "89174cca",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-05T08:58:28.453Z"
+      "verified_at": "2026-12-15T01:12:49.658Z"
     },
     "candidate_directive-empirical-invariant-guard-in-renovate-yml": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-renovate-yml",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-L4ZR-empirical-invariant-guard-in-renovate-yml.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C137-empirical-invariant-guard-in-renovate-yml.md",
       "title": "Empirical Invariant Guard in renovate.yml",
       "repository": "crossplane-crossplane-learnings",
       "source_version": "HEAD",
-      "content_hash": "b284975ac496b7201374ab5ecde2b6574762052c0aff2ccb96fd101757a14221",
+      "content_hash": "d904316c314d60fada1a053855f6493ba39dded6427f52e444fa22c607367ba8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-05T08:59:12.904Z"
+      "persisted_at": "2026-12-15T01:12:56.708Z"
     },
     "rule-11375": {
       "learning_id": "rule-11375",
@@ -493095,13 +493100,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J9S1-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-C28A-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cceb2cfe3af13e46de3e4fe7fc47d604bf333d6034cdd34ff0b9602fe5ed5c4",
+      "content_hash": "36ecc31f20afa9f200b4223e1e1f32ff38399347100cb2e9ae59441aa3893f37",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T00:22:35.330Z"
+      "persisted_at": "2026-12-15T01:12:58.186Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -500218,6 +500223,32 @@
       "content_hash": "7378f8c531126c255c59eae439fd920e50a613be189a4e637a37b4545c733879",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T01:02:18.498Z"
+    },
+    "rule-14083": {
+      "learning_id": "rule-14083",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14083,
+      "title": "Remove non-public serde api usage (should be only used by test).",
+      "source_url": "https://github.com/Orange-OpenSource/hurl",
+      "source_version": "1f22b523",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T01:12:42.488Z"
+    },
+    "candidate_directive-remove-non-public-serde-api-usage-should-be-only-used-by-test": {
+      "item_id": "candidate_directive-remove-non-public-serde-api-usage-should-be-only-used-by-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BZVA-remove-non-public-serde-api-usage-should-be-only-used-by-test.md",
+      "title": "Remove non-public serde api usage (should be only used by test).",
+      "repository": "orange-opensource-hurl-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5fbcf2173edccbb9b08f4e1646ec33bb66f7caf75a7d7885b1b47e5b81b8d7d5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T01:12:55.129Z"
     }
   },
   "ai-builder-brain": {

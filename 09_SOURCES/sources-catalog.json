@@ -3733,10 +3733,10 @@
     "repository": "Orange-OpenSource/hurl",
     "platform": "github",
     "sourceUrl": "https://github.com/Orange-OpenSource/hurl",
-    "sourceVersion": "881860ef",
+    "sourceVersion": "1f22b523",
     "license": "Apache-2.0",
-    "contentHash": "6baccd5126049298d6a05355b71e4f52a0bf3e5c6343e76446633e7129017ed5",
-    "lastHarvestedAt": "2026-12-13T04:04:35.866Z",
+    "contentHash": "68400ffc528c820354fdcb2d1568d21ba490bab69580f6df3d2eacbc420a1284",
+    "lastHarvestedAt": "2026-12-15T01:12:42.842Z",
     "learningId": "learn-github-orange-opensource-hurl"
   },
   "gregberge-svgr": {
@@ -4963,10 +4963,10 @@
     "repository": "crossplane/crossplane",
     "platform": "github",
     "sourceUrl": "https://github.com/crossplane/crossplane",
-    "sourceVersion": "9212a89b",
+    "sourceVersion": "89174cca",
     "license": "Apache-2.0",
-    "contentHash": "ed9543bd51df4c7341cd70c65608c91dadc9cba167b6252374ce5da235fc697e",
-    "lastHarvestedAt": "2026-12-13T23:22:11.624Z",
+    "contentHash": "dd74f14585e4b357cdd1ee998dc7ef2f43f6f4d770d41fed8fe661e33a495e2a",
+    "lastHarvestedAt": "2026-12-15T01:12:50.013Z",
     "learningId": "learn-github-crossplane-crossplane"
   },
   "apple-foundationdb": {

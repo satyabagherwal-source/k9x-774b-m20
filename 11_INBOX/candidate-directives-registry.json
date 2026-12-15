@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T01:02:22.518Z",
+  "last_updated": "2026-12-15T01:12:58.186Z",
   "directives": [
     {
       "id": "CD-001",
@@ -84224,14 +84224,14 @@
       "staged_date": "2026-11-30"
     },
     {
-      "id": "CD-L4ZR",
+      "id": "CD-C137",
       "directive_title": "Empirical Invariant Guard in renovate.yml",
       "source_repo": "crossplane-crossplane-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-L4ZR-empirical-invariant-guard-in-renovate-yml.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-C137-empirical-invariant-guard-in-renovate-yml.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-05",
+      "date_staged": "2026-12-15",
       "domain_letter": "D"
     },
     {
@@ -144310,11 +144310,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-J9S1",
+      "id": "CD-C28A",
       "directive_title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-J9S1-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-C28A-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-15",
@@ -149023,6 +149023,44 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5D45A8-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-BZVA",
+      "directive_title": "Remove non-public serde api usage (should be only used by test).",
+      "source_repo": "orange-opensource-hurl-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BZVA-remove-non-public-serde-api-usage-should-be-only-used-by-test.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-EA2FEB",
+      "directive_title": "Remove non-public serde api usage (should be only used by test).",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "orange-opensource-hurl",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EA2FEB-remove-non-public-serde-api-usage-should.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-CB8AC0",
+      "directive_title": "Empirical Invariant Guard in renovate.yml",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crossplane-crossplane",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CB8AC0-empirical-invariant-guard-in-renovate-ym.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-4B5BB4",
+      "directive_title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4B5BB4-deps-pin-vendor-jian-8430e18-for-large-d.md",
       "staged_date": "2026-12-15"
     }
   ]

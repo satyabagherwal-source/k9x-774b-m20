@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T01:02:13.305Z",
+  "last_updated": "2026-12-15T01:12:50.021Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5721,14 +5721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-orange-opensource-hurl",
-      "content_hash": "6baccd5126049298d6a05355b71e4f52a0bf3e5c6343e76446633e7129017ed5",
-      "verified_at": "2026-12-13T04:04:35.874Z",
+      "content_hash": "68400ffc528c820354fdcb2d1568d21ba490bab69580f6df3d2eacbc420a1284",
+      "verified_at": "2026-12-15T01:12:42.850Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T04:04:35.874Z"
+      "last_updated": "2026-12-15T01:12:42.850Z"
     },
     "gregberge/svgr": {
       "repository": "gregberge/svgr",
@@ -7566,14 +7566,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crossplane-crossplane",
-      "content_hash": "ed9543bd51df4c7341cd70c65608c91dadc9cba167b6252374ce5da235fc697e",
-      "verified_at": "2026-12-13T23:22:11.634Z",
+      "content_hash": "dd74f14585e4b357cdd1ee998dc7ef2f43f6f4d770d41fed8fe661e33a495e2a",
+      "verified_at": "2026-12-15T01:12:50.020Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T23:22:11.634Z"
+      "last_updated": "2026-12-15T01:12:50.020Z"
     },
     "apple/foundationdb": {
       "repository": "apple/foundationdb",

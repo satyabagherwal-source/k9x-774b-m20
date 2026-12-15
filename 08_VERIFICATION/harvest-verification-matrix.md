@@ -19025,3 +19025,5 @@
 | `CYCLE-20261215-GY6C` | `2026-12-15T00:48:46.596Z` | `trailbaseio/trailbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14080` | Yes (`62570401...`) |
 | `CYCLE-20261215-GZL9` | `2026-12-15T00:48:48.429Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14081` | Yes (`cfdcaaf5...`) |
 | `CYCLE-20261215-Y8MF` | `2026-12-15T01:02:13.287Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14082` | Yes (`1dc58666...`) |
+| `CYCLE-20261215-BQDY` | `2026-12-15T01:12:42.838Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14083` | Yes (`68400ffc...`) |
+| `CYCLE-20261215-BVX5` | `2026-12-15T01:12:50.009Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11374` | Yes (`dd74f145...`) |

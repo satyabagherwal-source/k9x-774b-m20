@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T00:37:05.261Z",
+  "updated_at": "2026-12-15T01:12:54.708Z",
   "stats": {
-    "total_discovered": 18407,
-    "approved_pending_harvest": 17520,
+    "total_discovered": 18408,
+    "approved_pending_harvest": 17521,
     "harvested_count": 0,
     "rejected_count": 887,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17449,
+      "COMMUNITY_AND_EXPERT": 17450,
       "OFFICIAL_DOCUMENTATION": 545,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -398775,6 +398775,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
         "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-01C9DF4E9E8F": {
+      "id": "SRC-01C9DF4E9E8F",
+      "url": "https://localhost:8002/hello",
+      "title": "https://localhost:8002/hello",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T01:12:54.707Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md",
+        "fileName": "orange-opensource-hurl-learnings.md"
       }
     }
   }
