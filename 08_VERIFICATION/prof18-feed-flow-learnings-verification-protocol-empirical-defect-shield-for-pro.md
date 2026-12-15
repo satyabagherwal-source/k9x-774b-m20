@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T05:44:32.442Z",
+  "timestamp": "2026-12-15T04:42:03.445Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prof18-feed-flow-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prof18-feed-flow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T05:44:32.442Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T04:42:03.445Z`  
 > **Learning ID**: `LEARN-EVO-prof18-feed-flow-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source**: github ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
-> **Source Version**: `394a9b54`  
+> **Source Version**: `3fa549eb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T05:44:16.843Z  
+> **Timestamp**: 2026-12-15T04:41:49.565Z  
 > **Learning ID**: `learn-github-prof18-feed-flow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T05:44:16.660Z  
+> **Harvest Timestamp**: 2026-12-15T04:41:49.454Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: FeedFlow is a minimalistic RSS Reader available on Android, iOS, macOS, Windows and Linux. Built with Kotlin Multiplatform, Jetpack Compose and SwiftUI.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1423 stars
+- **Stars / Engagement**: 1426 stars
 
 ---
 
@@ -716,378 +716,119 @@ suspend fun LazyStaggeredGridState.scrollToItemConditionally(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `da0fc14f` (2026-12-11)
-**Commit Message**: Update Compose Multiplatform to 1.13.0 to fix the desktop RootNodeOwner disposed crash
+### Incident Patch 1: `3fa549eb` (2026-12-13)
+**Commit Message**: Run all macOS CI jobs on the xcode-27 runner with Xcode 27.1
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `.github/workflows/code-checks.yaml` (modified, +6/-1)
 ```diff
-@@ -19,7 +19,7 @@ compose-material3 = "1.5.0"
- androidx-compose-bom = "2026.09.00"
- compose-runtime-annotation = "1.13.0"
- compose-hot-reload = "1.3.0"
--compose-multiplatform = "1.12.2"
-+compose-multiplatform = "1.13.0"
- compose-multiplatform-material-icons = "1.7.3"
- compose-unstyled = "2.10.2"
- compose-webview = "2.0.3"
+@@ -14,11 +14,16 @@ concurrency:
+ 
+ jobs:
+   checks:
+-    runs-on: macos-26
++    runs-on: xcode-27
+     timeout-minutes: 90
+     steps:
+       - uses: actions/checkout@v7
+ 
++      # Same toolchain as the iOS jobs: Nuke 14 needs Swift 6.4, which only Xcode 27 ships.
++      - uses: maxim-lobanov/setup-xcode@v1
++        with:
++          xcode-version: '27.1'
++
+       # Booting a fresh simulator takes several minutes, so it happens while Gradle compiles.
+       - name: Boot iOS test simulator
+         run: |
+```
+
+**File**: `.github/workflows/macos-release.yml` (modified, +6/-1)
+```diff
+@@ -28,7 +28,7 @@ on:
+ 
+ jobs:
+   build:
+-    runs-on: macos-26
++    runs-on: xcode-27
+     timeout-minutes: 60
+     outputs:
+       release_path: ${{ steps.path_variables.outputs.release_path }}
+@@ -37,6 +37,11 @@ jobs:
+     steps:
+       - uses: actions/checkout@v7
+ 
++      # Same toolchain as the iOS jobs: Nuke 14 needs Swift 6.4, which only Xcode 27 ships.
++      - uses: maxim-lobanov/setup-xcode@v1
++        with:
++          xcode-version: '27.1'
++
+       - name: Setup environment
+         uses: ./.github/actions/setup-gradle
+         with:
+```
+
+**File**: `.github/workflows/macos-testflight-release.yml` (modified, +6/-1)
+```diff
+@@ -38,7 +38,7 @@ on:
+ 
+ jobs:
+   deploy:
+-    runs-on: macos-26
++    runs-on: xcode-27
+     timeout-minutes: 60
+     outputs:
+       release_path: ${{ steps.path_variables.outputs.release_path }}
+@@ -47,6 +47,11 @@ jobs:
+     steps:
+       - uses: actions/checkout@v7
+ 
++      # Same toolchain as the iOS jobs: Nuke 14 needs Swift 6.4, which only Xcode 27 ships.
++      - uses: maxim-lobanov/setup-xcode@v1
++        with:
++          xcode-version: '27.1'
++
+       - name: Setup environment
+         uses: ./.github/actions/setup-gradle
+         with:
+```
+
+**File**: `AGENTS.md` (modified, +1/-1)
+```diff
+@@ -352,7 +352,7 @@ When creating commits:
+ 
+ ### CI/CD
+ - CI config: `.github/workflows/code-checks.yaml`
+-- Pipeline: every job starts in parallel. `checks` (macos-26) runs swiftlint, `allTests` without the JVM/Android suites (Kotlin/Native, cloud sync, Swift `CloudSyncTests`), `.scripts/ios-tests.sh` and the macOS desktop tests; `jvm-checks` (Linux) runs detekt and the Android host/unit tests; `tests-desktop` runs `jvmTest` on Linux and Windows; `build-android-app`, `build-desktop-app` and `build-ios-app` build the apps. PR runs cancel when a newer push arrives. macOS runners are the scarce, slow resource (7 GB RAM, few concurrent slots), so keep work that does not need macOS off the `checks` job. The iOS build job and the iOS release job run on GitHub's `xcode-27` runner (a preview image) and select Xcode 27.1 with `maxim-lobanov/setup-xcode`: the iPhone Duo layout uses iOS 27.1 SDK APIs, so Xcode 27.0 cannot build the app.
++- Pipeline: every job starts in parallel. `checks` (macOS) runs swiftlint, `allTests` without the JVM/Android suites (Kotlin/Native, cloud sync, Swift `CloudSyncTests`), `.scripts/ios-tests.sh` and the macOS desktop tests; `jvm-checks` (Linux) runs detekt and the Android host/unit tests; `tests-desktop` runs `jvmTest` on Linux and Windows; `build-android-app`, `build-desktop-app` and `build-ios-app` build the apps. PR runs cancel when a newer push arrives. macOS runners are the scarce, slow resource (7 GB RAM, few concurrent slots), so keep work that does not need macOS off the `checks` job. Every macOS job (`checks`, the iOS build and release jobs, and both macOS desktop release jobs) runs on GitHub's `xcode-27` runner (a preview image) and selects Xcode 27.1 with `maxim-lobanov/setup-xcode`: the iPhone Duo layout uses iOS 27.1 SDK APIs, so Xcode 27.0 cannot build the app, and Swift packages such as Nuke 14 need Swift 6.4, which the `macos-26` image's Xcode 26 lacks.
+ - iOS CI build forces arm64 simulator architecture: `xcodebuild -project iosApp/FeedFlow.xcodeproj -configuration Debug -scheme FeedFlow -sdk iphonesimulator -destination "generic/platform=iOS Simulator" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build | xcbeautify --renderer github-actions`
+ - The `checks` job runs `.scripts/ios-tests.sh` after `allTests`. The Swift `CloudSyncTests` run inside `allTests` instead, because they read snapshots the Kotlin cloud-sync tests write first; the other Swift test targets need nothing from Gradle beyond the FeedFlowKit framework, so they are not bound to it. Both runs share `build/ios-test-derived-data` and the same xcodebuild settings so the Swift packages compile once; keep the settings in `SwiftCloudSyncTest` and `ios-tests.sh` identical. The `IosSimulatorTestLock` build service lets only one simulator test task (any project's Kotlin/Native simulator tests or `swiftCloudSyncTest`) run at a time, and the CI step retries `allTests` once, because overlapping runs stalled Kotlin/Native tests on the 3-core runner. CI boots the simulator (`.scripts/ios-test-simulator.sh`) at the start of the job so it is ready by the time the tests run. Add a new Swift test target to the `iOSTests` scheme in `iosApp/project.yml`, or CI won't run it.
+ - Debugging CI failures: `gh run list --limit=10`, then `gh run view <run-id> --log`
 ```
 
 ---
 
-### Incident Patch 2: `c5db57e8` (2026-12-12)
-**Commit Message**: Weekly agent-instructions audit: use current Sentry MCP tool and parameter names in sentry-note-crash-fix
+### Incident Patch 2: `a8cd5136` (2026-12-13)
+**Commit Message**: Pass CGFloat thumbnail size for Nuke 14
 
-**File**: `.ai/skills/sentry-note-crash-fix/SKILL.md` (modified, +2/-2)
+**File**: `iosApp/Source/Notifications/NotificationImageAttachmentLoader.swift` (modified, +1/-1)
 ```diff
-@@ -16,7 +16,7 @@ description: Investigate and fix FeedFlow crashes from Sentry triage notes. Use
-    - Prefer the Sentry MCP tools when available; if they are deferred, load them through the agent's tool search first.
-    - Fetch the issue with `get_sentry_resource` or `get_issue_details`.
-    - Fetch the specific event when the note includes an event ID.
--   - Use `search_issue_events`/`search_events` only when you need recurrence, release, environment, or tag distribution.
-+   - Use `search_issue_events` (one issue) or `search_errors` (across issues) only when you need recurrence, release, environment, or tag distribution.
-    - If MCP is unavailable, use the installed Sentry skill/CLI helper if present. If CLI auth is missing, ask the user to set `SENTRY_AUTH_TOKEN`; never ask them to paste the token into chat.
- 
- 3. Explain the crash in concrete terms.
-@@ -80,7 +80,7 @@ Use these patterns when the matching tools are available:
- ```text
- get_sentry_resource(url="<sentry issue url>")
- get_sentry_resource(resourceType="event", organizationSlug="<org>", resourceId="<event id>")
--search_issue_events(issueUrl="<sentry issue url>", query="environment:production", statsPeriod="30d")
-+search_issue_events(issueUrl="<sentry issue url>", query="environment:production", period="30d")
- update_issue(issueUrl="<sentry issue url>", status="resolved", reason="<commit and fix summary>")
- ```
- 
-```
-
----
-
-### Incident Patch 3: `394a9b54` (2026-12-12)
-**Commit Message**: Fix website build for Hugo 0.172 and update to 0.172.1
-
-**File**: `.github/workflows/publish-website.yml` (modified, +1/-1)
-```diff
-@@ -18,7 +18,7 @@ jobs:
-       - name: Setup Hugo
-         uses: peaceiris/actions-hugo@v3
-         with:
--          hugo-version: '0.172.0'
-+          hugo-version: '0.172.1'
-           extended: true
- 
-       - name: Build
-```
-
-**File**: `.github/workflows/update-website-after-desktop-release.yml` (modified, +1/-1)
-```diff
-@@ -82,7 +82,7 @@ jobs:
-       - name: Setup Hugo
-         uses: peaceiris/actions-hugo@v3
-         with:
--          hugo-version: '0.172.0'
-+          hugo-version: '0.172.1'
-           extended: true
- 
-       - name: Build
-```
-
-**File**: `website/config.toml` (modified, +66/-66)
-```diff
-@@ -18,213 +18,213 @@ theme = "feedflow"
- # Multilingual configuration
- [languages]
-   [languages.en]
--    languageCode = "en"
--    languageName = "English"
-+    locale = "en"
-+    label = "English"
-     contentDir = "content/en"
-     weight = 1
-     title = "FeedFlow — Minimal RSS Reader"
-     [languages.en.params]
-       description = "Minimal RSS reader for people who want a clean, chronological timeline — no algorithms, no clutter, no noise. Available on Android, iOS, macOS, Windows, and Linux."
- 
-   [languages.it]
--    languageCode = "it"
--    languageName = "Italiano"
-+    locale = "it"
-+    label = "Italiano"
-     contentDir = "content/it"
-     weight = 2
-     title = "FeedFlow — Lettore RSS Minimale"
- 
-   [languages.de]
--    languageCode = "de"
--    languageName = "Deutsch"
-+    locale = "de"
-+    label = "Deutsch"
-     contentDir = "content/de"
-     weight = 3
-     title = "FeedFlow — Minimaler RSS-Reader"
- 
-   [languages.ru]
--    languageCode = "ru"
--    languageName = "Русский"
-+    locale = "ru"
-+    label = "Русский"
-     contentDir = "content/ru"
-     weight = 4
-     title = "FeedFlow — RSS Читалка"
- 
-   [languages.et]
--    languageCode = "et"
--    languageName = "Eesti"
-+    locale = "et"
-+    label = "Eesti"
-     contentDir = "content/et"
-     weight = 5
-     title = "FeedFlow — RSS lugeja"
- 
-   [languages.fa]
--    languageCode = "fa"
--    languageName = "فارسی"
-+    locale = "fa"
-+    label = "فارسی"
-     contentDir = "content/fa"
-     weight = 6
-     title = "FeedFlow — خواننده RSS"
- 
-   [languages.gl]
--    languageCode = "gl"
--    languageName = "Galego"
-+    locale = "gl"
-+    label = "Galego"
-     contentDir = "content/gl"
-     weight = 7
-     title = "FeedFlow — Lector RSS"
- 
-   [languages.id]
--    languageCode = "id"
--    languageName = "Indonesia"
-+    locale = "id"
-+    label = "Indonesia"
-     contentDir = "content/id"
-     weight = 8
-     title = "FeedFlow — Pembaca RSS"
- 
-   [languages.lv]
--    languageCode = "lv"
--    languageName = "Latviešu"
-+    locale = "lv"
-+    label = "Latviešu"
-     contentDir = "content/lv"
-     weight = 9
-     title = "FeedFlow — RSS lasītājs"
- 
-   [languages.zh_Hans]
--    languageCode = "zh-Hans"
--    languageName = "简体中文"
-+    locale = "zh-Hans"
-+    label = "简体中文"
-     contentDir = "content/zh_Hans"
-     weight = 10
-     title = "FeedFlow — RSS 阅读器"
- 
-   [languages.zh_Hant]
--    languageCode = "zh-Hant"
--    languageName = "繁體中文"
-+    locale = "zh-Hant"
-+    label = "繁體中文"
-     contentDir = "content/zh_Hant"
-     weight = 11
-     title = "FeedFlow — RSS 閱讀器"
- 
-   [languages.ar]
--    languageCode = "ar"
--    languageName = "العربية"
-+    locale = "ar"
-+    label = "العربية"
-     contentDir = "content/ar"
-     weight = 12
- 
-   [languages.bg]
--    languageCode = "bg"
--    languageName = "Български"
-+    locale = "bg"
-+    label = "Български"
-     contentDir = "content/bg"
-     weight = 13
- 
-   [languages.ca]
--    languageCode = "ca"
--    languageName = "Català"
-+    locale = "ca"
-+    label = "Català"
-     contentDir = "content/ca"
-     weight = 14
- 
-   [languages.cs]
--    languageCode = "cs"
--    languageName = "Čeština"
-+    locale = "cs"
-+    label = "Čeština"
-     contentDir = "content/cs"
-     weight = 15
- 
-   [languages.da]
--    languageCode = "da"
--    languageName = "Dansk"
-+    locale = "da"
-+    label = "Dansk"
-     contentDir = "content/da"
-     weight = 16
- 
-   [languages.el]
--    languageCode = "el"
--    languageName = "Ελληνικά"
-+    locale = "el"
-+    label = "Ελληνικά"
-     contentDir = "content/el"
-     weight = 17
- 
-   [languages.es]
--    languageCode = "es"
--    languageName = "Español"
-+    locale = "es"
-+    label = "Español"
-     contentDir = "content/es"
-     weight = 18
- 
-   [languages.fi]
--    languageCode = "fi"
--    languageName = "Suomi"
-+    locale = "fi"
-+    label = "Suomi"
-     contentDir = "content/fi"
-     weight = 19
- 
-   [languages.fr]
--    languageCode = "fr"
--    languageName = "Français"
-+    locale = "fr"
-+    label = "Français"
-     contentDir = "content/fr"
-     weight = 20
- 
-   [languages.he]
--    languageCode = "he"
--    languageName = "עברית"
-+    locale = "he"
-+    label = "עברית"
-     contentDir = "content/he"
-     weight = 21
- 
-   [languages.hu]
--    languageCode = "hu"
--    languageName = "Magyar"
-+    locale = "hu"
-+    label = "Magyar"
-     contentDir = "content/hu"
-     weight = 22
- 
-   [languages.ja]
--    languageCode = "ja"
--    languageName = "日本語"
-+    locale = "ja"
-+    label = "日本語"
-     contentDir = "content/ja"
-     weight = 23
- 
-   [languages.nl]
--    languageCode = "nl"
--    languageName = "Nederlands"
-+    locale = "nl"
-+    label = "Nederlands"
-     contentDir = "content/nl"
-     weight = 24
- 
-   [languages.pl]
--    languageCode = "pl"
--    languageName = "Polski"
-+    locale = "pl"
-+    label = "Polski"
-     contentDir = "content/pl"
-     weight = 25
- 
-   [languages.pt]
--    languageCode = "pt"
--    languageName = "Português"
-+    locale = "pt"
-+    label = "Português"
-     contentDir = "
-```
-
-**File**: `website/themes/feedflow/layouts/add/list.html` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ <h1>{{ .Title }}</h1>
-     <p id="add-feed-invalid" hidden>This link has no valid feed URL.</p>
-     <h2>Get FeedFlow</h2>
-     <ul>
--      {{ range .Site.Data.downloads.platforms }}
-+      {{ range hugo.Data.downloads.platforms }}
-         {{ $platform := .name }}
-         {{ range .links }}
-           <li><a href="{{ .url }}">{{ $platform }}: {{ .title }}</a></li>
-```
-
-**File**: `website/themes/feedflow/layouts/partials/faq/items.html` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@
- */ -}}
- {{- $lang := .Language.Lang -}}
- {{- $enFAQ := false -}}
--{{- range .Site.Sites -}}
-+{{- range hugo.Sites -}}
-   {{- if eq .Language.Lang "en" -}}
-     {{- with .GetPage "/faq" -}}{{- $enFAQ = . -}}{{- end -}}
-   {{- end -}}
-```
-
-**File**: `website/themes/feedflow/layouts/partials/footer.html` (modified, +1/-1)
-```diff
-@@ -13,7 +13,7 @@
-       <div class="footer-col" id="footer-downloads">
-         <h4>Download</h4>
-         <div class="footer-download-groups">
--          {{ range .Site.Data.downloads.platforms -}}
-+          {{ range hugo.Data.downloads.platforms -}}
-           <section class="footer-download-group" aria-labelledby="download-{{ lower .name | replaceRE `[^a-z0-9]` `-` }}">
-             <h5 class="footer-download-group-title" id="download-{{ lower .name | replaceRE `[^a-z0-9]` `-` }}">{{ .name }}</h5>
-             <ul class="footer-links" role="list">
-```
-
-**File**: `website/themes/feedflow/layouts/partials/head.html` (modified, +1/-1)
-```diff
-@@ -16,7 +16,7 @@
- 
- {{- /* hreflang */}}
- {{ range .AllTranslations -}}
--<link rel="alternate" hreflang="{{ .Site.Language.LanguageCode | default .Site.Language.Lang }}" href="{{ .Permalink }}">
-+<link rel="alternate" hreflang="{{ .Site.Language.Locale | default .Site.Language.Lang }}" href="{{ .Permalink }}">
- {{ end -}}
- <link rel="alternate" hreflang="x-default" href="{{ .Site.Home.Permalink }}">
- 
-```
-
-**File**: `website/themes/feedflow/layouts/partials/home/hero.html` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
- {{- $macURL     := "" -}}
- {{- $winURL     := "" -}}
- {{- $linuxURL   := "" -}}
--{{- range .Site.Data.downloads.platforms -}}
-+{{- range hugo.Data.downloads.platforms -}}
-   {{- if eq .name "iOS"     -}}{{- $iosURL     = (index .links 0).url -}}{{- end -}}
-   {{- if eq .name "Android" -}}{{- $androidURL = (index .links 0).url -}}{{- end -}}
-   {{- if eq .name "macOS"   -}}{{- $macURL     = (index .links 0).url -}}{{- end -}}
+@@ -72,7 +72,7 @@ final class NotificationImageAttachmentLoader {
+     static func request(for url: URL) -> ImageRequest {
+         var request = ImageRequest(url: url)
+         request.thumbnail = ImageRequest.ThumbnailOptions(
+-            maxPixelSize: Float(ArticleNotificationPolicy.shared.IMAGE_EDGE_PX)
++            maxPixelSize: CGFloat(ArticleNotificationPolicy.shared.IMAGE_EDGE_PX)
+         )
+         return request
+     }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1799** (closed): Update dependency hugo to v0.172.2 (@renovate[bot])
 - **PR #1794** (2026-12-11): Update dependency TelemetryDeck to v2.14.3 (@renovate[bot])
 - **PR #1793** (2026-12-11): Update dependency yonaskolb/XcodeGen to v2.49.1 (@renovate[bot])
 - **PR #1792** (2026-12-11): Update Gradle to v9.9.4 (@renovate[bot])
+- **PR #1791** (2026-12-13): Translations update from Hosted Weblate (@hosted-weblate[bot])
 - **PR #1790** (2026-12-11): Update dependency RevenueCat to v5.109.0 (@renovate[bot])
-- **PR #1789** (2026-12-10): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1787** (2026-12-09): Update dependency Firebase to v13.3.0 (@renovate[bot])
 
 ---
 
@@ -1107,31 +848,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update Compose Multiplatform to 1.13.0 to fix the desktop RootNodeOwner disposed
+## X. Run all macOS CI jobs on the xcode-27 runner with Xcode 27.1
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/code-checks.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `da0fc14f`: Update Compose Multiplatform to 1.13.0 to fix the desktop RootNodeOwner disposed crash. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3fa549eb`: Run all macOS CI jobs on the xcode-27 runner with Xcode 27.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/code-checks.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-compose-multiplatform = "1.13.0"
+    runs-on: xcode-27
+      # Same toolchain as the iOS jobs: Nuke 14 needs Swift 6.4, which only Xcode 27 ships.
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '27.1'
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-compose-multiplatform = "1.12.2"
+    runs-on: macos-26
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `da0fc14f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3fa549eb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

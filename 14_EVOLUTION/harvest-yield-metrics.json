@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T04:29:31.133Z",
-  "total_cycles_completed": 17941,
-  "total_learnings_persisted": 17941,
-  "total_rules_promoted": 15265,
+  "last_updated": "2026-12-15T04:41:58.941Z",
+  "total_cycles_completed": 17943,
+  "total_learnings_persisted": 17943,
+  "total_rules_promoted": 15267,
   "history": [
-    {
-      "timestamp": "2026-12-14T07:09:19.704Z",
-      "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
-      "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T07:20:31.477Z",
-      "repository": "autotrust/GEV-26B-Decide-NVFP4",
-      "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T07:20:34.200Z",
       "repository": "agent-of-empires/agent-of-empires",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T04:29:31.133Z",
       "repository": "rqlite/rqlite",
       "learningId": "learn-github-rqlite-rqlite",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T04:41:51.266Z",
+      "repository": "prof18/feed-flow",
+      "learningId": "learn-github-prof18-feed-flow",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T04:41:58.941Z",
+      "repository": "apple/foundationdb",
+      "learningId": "learn-github-apple-foundationdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

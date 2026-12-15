@@ -4,23 +4,23 @@
 {
   "source_repository": "prof18/feed-flow",
   "source_url": "https://github.com/prof18/feed-flow",
-  "source_version": "bd4df02a",
+  "source_version": "3fa549eb",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-20T06:45:13.720Z",
+  "timestamp": "2026-12-15T04:41:51.609Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-prof18-feed-flow",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [prof18/feed-flow](https://github.com/prof18/feed-flow) (Revision: `bd4df02a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-20T06:45:13.720Z`  
+> **Provenance**: Harvested from [prof18/feed-flow](https://github.com/prof18/feed-flow) (Revision: `3fa549eb`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T04:41:51.609Z`  
 > **Learning ID**: `learn-github-prof18-feed-flow`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prof18-feed-flow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prof18/feed-flow](https://github.com/prof18/feed-flow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-20T06:45:12.973Z  
+> **Harvest Timestamp**: 2026-12-15T04:41:49.454Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: FeedFlow is a minimalistic RSS Reader available on Android, iOS, macOS, Windows and Linux. Built with Kotlin Multiplatform, Jetpack Compose and SwiftUI.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1356 stars
+- **Stars / Engagement**: 1426 stars
 
 ---
 
@@ -295,6 +295,82 @@ fun feedFlowStringsFor(
         language,
     )
     return candidates.firstNotNullOfOrNull { feedFlowStrings[it] } ?: EnFeedFlowStrings
+}
+
+```
+
+### Core Architecture Module: `androidApp/src/main/kotlin/com/prof18/feedflow/android/ui/utils/GradientUtils.kt`
+```
+package com.prof18.feedflow.android.ui.utils
+
+import androidx.compose.animation.core.EaseInOutSine
+import androidx.compose.animation.core.Easing
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.lerp
+
+private const val DEFAULT_INTERPOLATION_DEGREE = 16
+
+/**
+ * A vertical gradient whose transition between colors follows [easing], approximated with
+ * [interpolationDegree] evenly weighted samples (https://css-tricks.com/easing-linear-gradients/).
+ *
+ * The easing restarts in every segment between two consecutive colors, and each segment takes an
+ * equal share of the gradient.
+ */
+@Composable
+fun Brush.Companion.easedVerticalGradient(
+    colors: List<Color>,
+    easing: Easing = EaseInOutSine,
+    startY: Float = 0f,
+    endY: Float = Float.POSITIVE_INFINITY,
+    tileMode: TileMode = TileMode.Clamp,
+    interpolationDegree: Int = DEFAULT_INTERPOLATION_DEGREE,
+): Brush = Brush.verticalGradient(
+    colorStops = remember(colors) {
+        easedColorStops(easing, colors, interpolationDegree).toTypedArray()
+    },
+    startY = startY,
+    endY = endY,
+    tileMode = tileMode,
+)
+
+private fun easedColorStops(
+    easing: Easing,
+    colors: List<Color>,
+    interpolationDegree: Int,
+): List<Pair<Float, Color>> {
+    require(colors.size >= 2) { "At least 2 colors are required" }
+    val segmentCount = colors.size - 1
+    require(interpolationDegree >= segmentCount) {
+        "interpolationDegree must be at least the number of segments between colors"
+    }
+
+    val baseSteps = interpolationDegree / segmentCount
+    val remainder = interpolationDegree % segmentCount
+
+    return buildList {
+        colors.zipWithNext().forEachIndexed { segment, (startColor, endColor) ->
+            val steps = baseSteps + if (segment < remainder) 1 else 0
+            repeat(steps) { step ->
+                val t = step.toFloat() / steps
+                val eased = easing.transform(t).coerceIn(0f, 1f)
+                add((segment + t) / segmentCount to lerpKeepingHue(startColor, endColor, eased))
+            }
+        }
+        add(1f to colors.last())
+    }
+}
+
+// Compose's lerp is not alpha-premultiplied: fading to Color.Transparent (black, alpha 0) would pass
+// through grey. A fully transparent endpoint carries no color, so borrow the other endpoint's.
+private fun lerpKeepingHue(start: Color, end: Color, fraction: Float): Color = when {
+    start.alpha == 0f && end.alpha != 0f -> lerp(end.copy(alpha = 0f), end, fraction)
+    end.alpha == 0f && start.alpha != 0f -> lerp(start, start.copy(alpha = 0f), fraction)
+    else -> lerp(start, end, fraction)
 }
 
 ```
@@ -602,75 +678,6 @@ suspend fun LazyStaggeredGridState.scrollToItemConditionally(
 
 ```
 
-### Core Architecture Module: `androidApp/src/main/kotlin/com/prof18/feedflow/android/ui/utils/RevealItem.kt`
-```
-package com.prof18.feedflow.android.ui.utils
-
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.grid.LazyGridState
-import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
-import androidx.compose.runtime.snapshotFlow
-import com.prof18.feedflow.shared.presentation.model.isFullyVisibleInViewport
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.flow.first
-
-suspend fun LazyListState.revealItemConditionally(index: Int, reduceMotionEnabled: Boolean) {
-    snapshotFlow { layoutInfo.totalItemsCount > 0 }.first { it }
-    val info = layoutInfo
-    val item = info.visibleItemsInfo.firstOrNull { it.index == index }
-    val visible = item != null && isFullyVisibleInViewport(
-        itemStart = item.offset,
-        itemSize = item.size,
-        viewportEndOffset = info.viewportEndOffset,
-        afterContentPadding = info.afterContentPadding,
-    )
-    if (visible) return
-    revealInterruptibly { scrollToItemConditionally(index, reduceMotionEnabled = reduceMotionEnabled) }
-}
-
-suspend fun LazyStaggeredGridState.revealItemConditionally(index: Int, reduceMotionEnabled: Boolean) {
-    snapshotFlow { layoutInfo.totalItemsCount > 0 }.first { it }
-    val info = layoutInfo
-    val item = info.visibleItemsInfo.firstOrNull { it.index == index }
-    val visible = item != null && isFullyVisibleInViewport(
-        itemStart = item.offset.y,
-        itemSize = item.size.height,
-        viewportEndOffset = info.viewportEndOffset,
-        afterContentPadding = info.afterContentPadding,
-    )
-    if (visible) return
-    revealInterruptibly { scrollToItemConditionally(index, reduceMotionEnabled = reduceMotionEnabled) }
-}
-
-suspend fun LazyGridState.revealItemConditionally(index: Int, reduceMotionEnabled: Boolean) {
-    snapshotFlow { layoutInfo.totalItemsCount > 0 }.first { it }
-    val info = layoutInfo
-    val item = info.visibleItemsInfo.firstOrNull { it.index == index }
-    val visible = item != null && isFullyVisibleInViewport(
-        itemStart = item.offset.y,
-        itemSize = item.size.height,
-        viewportEndOffset = info.viewportEndOffset,
-        afterContentPadding = info.afterContentPadding,
-    )
-    if (visible) return
-    revealInterruptibly { scrollToItemConditionally(index, reduceMotionEnabled = reduceMotionEnabled) }
-}
-
-@Suppress("SwallowedException")
-private suspend fun revealInterruptibly(scroll: suspend () -> Unit) {
-    try {
-        scroll()
-    } catch (e: CancellationException) {
-        // A user scroll interrupts the animation; that still counts as revealed.
-        // When the caller itself is cancelled (the list left composition), keep propagating.
-        currentCoroutineContext().ensureActive()
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -698,92 +705,119 @@ private suspend fun revealInterruptibly(scroll: suspend () -> Unit) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9eaf5f8` (2026-11-19)
-**Commit Message**: Sign local Android release builds with secrets from 1Password
+### Incident Patch 1: `3fa549eb` (2026-12-13)
+**Commit Message**: Run all macOS CI jobs on the xcode-27 runner with Xcode 27.1
 
-**File**: `AGENTS.md` (modified, +4/-0)
+**File**: `.github/workflows/code-checks.yaml` (modified, +6/-1)
 ```diff
-@@ -344,6 +344,10 @@ When creating commits:
- - The `flatpak=true` property in `desktopApp/src/jvmMain/resources/props.properties` is used to disable platform-specific features (e.g., Google Drive sync) in Flatpak builds
- - HiDPI scaling for the JVM uses `sun.java2d.uiScale` JVM argument. For local testing: `./gradlew --quiet --console=plain desktopApp:run -PjvmArgs="-Dsun.java2d.uiScale=2.0"`
+@@ -14,11 +14,16 @@ concurrency:
  
-+### Local Android release build
-+- CI signs releases from repository secrets. For a signed release on a local machine, run `tools/signing/build-release.sh [gradle task ...]` (default `:androidApp:bundleGooglePlayRelease`). It reads the signing values from the 1Password item named by `FEEDFLOW_SIGNING_ITEM`, writes a temporary `keystore.properties` for the build and restores the previous one afterwards.
-+- Never keep signing values in `keystore.properties` or a keystore in the repo; the local file holds only the debug keys. If `FEEDFLOW_SIGNING_ITEM` is unset in an agent shell, read it with `zsh -ic 'printf %s "$FEEDFLOW_SIGNING_ITEM"'`, and stop and ask if it is still empty. Verify the bundle with `jarsigner -verify` before using it.
+ jobs:
+   checks:
+-    runs-on: macos-26
++    runs-on: xcode-27
+     timeout-minutes: 90
+     steps:
+       - uses: actions/checkout@v7
+ 
++      # Same toolchain as the iOS jobs: Nuke 14 needs Swift 6.4, which only Xcode 27 ships.
++      - uses: maxim-lobanov/setup-xcode@v1
++        with:
++          xcode-version: '27.1'
 +
- ### CI/CD
- - CI config: `.github/workflows/code-checks.yaml`
- - Pipeline: every job starts in parallel. `checks` (macos-26) runs swiftlint, `allTests` without the JVM/Android suites (Kotlin/Native, cloud sync, Swift `CloudSyncTests`), `.scripts/ios-tests.sh` and the macOS desktop tests; `jvm-checks` (Linux) runs detekt and the Android host/unit tests; `tests-desktop` runs `jvmTest` on Linux and Windows; `build-android-app`, `build-desktop-app` and `build-ios-app` build the apps. PR runs cancel when a newer push arrives. macOS runners are the scarce, slow resource (7 GB RAM, few concurrent slots), so keep work that does not need macOS off the `checks` job. The iOS build job and the iOS release job run on GitHub's `xcode-27` runner (a preview image) and select Xcode 27.1 with `maxim-lobanov/setup-xcode`: the iPhone Duo layout uses iOS 27.1 SDK APIs, so Xcode 27.0 cannot build the app.
+       # Booting a fresh simulator takes several minutes, so it happens while Gradle compiles.
+       - name: Boot iOS test simulator
+         run: |
 ```
 
-**File**: `tools/signing/build-release.sh` (added, +56/-0)
+**File**: `.github/workflows/macos-release.yml` (modified, +6/-1)
 ```diff
-@@ -0,0 +1,56 @@
-+#!/usr/bin/env bash
-+# Builds a signed release locally with the signing secrets read from 1Password.
-+# Usage: FEEDFLOW_SIGNING_ITEM=op://<vault>/<item> tools/signing/build-release.sh [gradle task ...]
-+set -euo pipefail
+@@ -28,7 +28,7 @@ on:
+ 
+ jobs:
+   build:
+-    runs-on: macos-26
++    runs-on: xcode-27
+     timeout-minutes: 60
+     outputs:
+       release_path: ${{ steps.path_variables.outputs.release_path }}
+@@ -37,6 +37,11 @@ jobs:
+     steps:
+       - uses: actions/checkout@v7
+ 
++      # Same toolchain as the iOS jobs: Nuke 14 needs Swift 6.4, which only Xcode 27 ships.
++      - uses: maxim-lobanov/setup-xcode@v1
++        with:
++          xcode-version: '27.1'
 +
-+: "${FEEDFLOW_SIGNING_ITEM:?set FEEDFLOW_SIGNING_ITEM to the 1Password item reference}"
-+command -v op >/dev/null 2>&1 || { echo "error: the 1Password CLI (op) is not installed." >&2; exit 1; }
+       - name: Setup environment
+         uses: ./.github/actions/setup-gradle
+         with:
+```
+
+**File**: `.github/workflows/macos-testflight-release.yml` (modified, +6/-1)
+```diff
+@@ -38,7 +38,7 @@ on:
+ 
+ jobs:
+   deploy:
+-    runs-on: macos-26
++    runs-on: xcode-27
+     timeout-minutes: 60
+     outputs:
+       release_path: ${{ steps.path_variables.outputs.release_path }}
+@@ -47,6 +47,11 @@ jobs:
+     steps:
+       - uses: actions/checkout@v7
+ 
++      # Same toolchain as the iOS jobs: Nuke 14 needs Swift 6.4, which only Xcode 27 ships.
++      - uses: maxim-lobanov/setup-xcode@v1
++        with:
++          xcode-version: '27.1'
 +
-+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-+PROPS="$REPO_ROOT/keystore.properties"
-+TASKS=("${@:-:androidApp:bundleGooglePlayRelease}")
-+
-+umask 077
-+WORK_DIR="$(mktemp -d)"
-+HAD_PROPS=false
-+
-+cleanup() {
-+  if [[ "$HAD_PROPS" == true && -f "$WORK_DIR/backup" ]]; then
-+    mv -f "$WORK_DIR/backup" "$PROPS"
-+  else
-+    rm -f "$PROPS"
-+  fi
-+  rm -rf "$WORK_DIR"
-+}
-+trap cleanup EXIT
-+trap 'exit 130' INT TERM
-+
-+if [[ -f "$PROPS" ]]; then
-+  cp -p "$PROPS" "$WORK_DIR/backup"
-+  HAD_PROPS=true
-+fi
-+
-+read_field() {
-+  local value
-+  value="$(op read "$FEEDFLOW_SIGNING_ITEM/$1")"
-+  printf '%s' "${value//\\/\\\\}"
-+}
-+
-+op read --force --out-file "$WORK_DIR/release.jks" "$FEEDFLOW_SIGNING_ITEM/release.jks" >/dev/null
-+KEY_ALIAS="$(read_field key_alias)"
-+STORE_PASSWORD="$(read_field store_password)"
-+KEY_PASSWORD="$(read_field key_password)"
-+DROPBOX_KEY="$(read_field dropbox_key)"
-+REVENUECAT_KEY="$(read_field revenuecat_android_api_key)"
-+
-+cat > "$WORK_DIR/keystore.properties" <<EOF
-+storeFile=$WORK_DIR/release.jks
-+keyAlias=$KEY_ALIAS
-+storePassword=$STORE_PASSWORD
-+keyPassword=$KEY_PASSWORD
-+dropbox_key=$DROPBOX_KEY
-+revenuecat_android_api_key=$REVENUECAT_KEY
-+EOF
-+mv -f "$WORK_DIR/keystore.properties" "$PROPS"
-+
-+(umask 022 && cd "$REPO_ROOT" && ./gradlew "${TASKS[@]}")
+       - name: Setup environment
+         uses: ./.github/actions/setup-gradle
+         with:
+```
+
+**File**: `AGENTS.md` (modified, +1/-1)
+```diff
+@@ -352,7 +352,7 @@ When creating commits:
+ 
+ ### CI/CD
+ - CI config: `.github/workflows/code-checks.yaml`
+-- Pipeline: every job starts in parallel. `checks` (macos-26) runs swiftlint, `allTests` without the JVM/Android suites (Kotlin/Native, cloud sync, Swift `CloudSyncTests`), `.scripts/ios-tests.sh` and the macOS desktop tests; `jvm-checks` (Linux) runs detekt and the Android host/unit tests; `tests-desktop` runs `jvmTest` on Linux and Windows; `build-android-app`, `build-desktop-app` and `build-ios-app` build the apps. PR runs cancel when a newer push arrives. macOS runners are the scarce, slow resource (7 GB RAM, few concurrent slots), so keep work that does not need macOS off the `checks` job. The iOS build job and the iOS release job run on GitHub's `xcode-27` runner (a preview image) and select Xcode 27.1 with `maxim-lobanov/setup-xcode`: the iPhone Duo layout uses iOS 27.1 SDK APIs, so Xcode 27.0 cannot build the app.
++- Pipeline: every job starts in parallel. `checks` (macOS) runs swiftlint, `allTests` without the JVM/Android suites (Kotlin/Native, cloud sync, Swift `CloudSyncTests`), `.scripts/ios-tests.sh` and the macOS desktop tests; `jvm-checks` (Linux) runs detekt and the Android host/unit tests; `tests-desktop` runs `jvmTest` on Linux and Windows; `build-android-app`, `build-desktop-app` and `build-ios-app` build the apps. PR runs cancel when a newer push arrives. macOS runners are the scarce, slow resource (7 GB RAM, few concurrent slots), so keep work that does not need macOS off the `checks` job. Every macOS job (`checks`, the iOS build and release jobs, and both macOS desktop release jobs) runs on GitHub's `xcode-27` runner (a preview image) and selects Xcode 27.1 with `maxim-lobanov/setup-xcode`: the iPhone Duo layout uses iOS 27.1 SDK APIs, so Xcode 27.0 cannot build the app, and Swift packages such as Nuke 14 need Swift 6.4, which the `macos-26` image's Xcode 26 lacks.
+ - iOS CI build forces arm64 simulator architecture: `xcodebuild -project iosApp/FeedFlow.xcodeproj -configuration Debug -scheme FeedFlow -sdk iphonesimulator -destination "generic/platform=iOS Simulator" ARCHS=arm64 ONLY_ACTIVE_ARCH=YES build | xcbeautify --renderer github-actions`
+ - The `checks` job runs `.scripts/ios-tests.sh` after `allTests`. The Swift `CloudSyncTests` run inside `allTests` instead, because they read snapshots the Kotlin cloud-sync tests write first; the other Swift test targets need nothing from Gradle beyond the FeedFlowKit framework, so they are not bound to it. Both runs share `build/ios-test-derived-data` and the same xcodebuild settings so the Swift packages compile once; keep the settings in `SwiftCloudSyncTest` and `ios-tests.sh` identical. The `IosSimulatorTestLock` build service lets only one simulator test task (any project's Kotlin/Native simulator tests or `swiftCloudSyncTest`) run at a time, and the CI step retries `allTests` once, because overlapping runs stalled Kotlin/Native tests on the 3-core runner. CI boots the simulator (`.scripts/ios-test-simulator.sh`) at the start of the job so it is ready by the time the tests run. Add a new Swift test target to the `iOSTests` scheme in `iosApp/project.yml`, or CI won't run it.
+ - Debugging CI failures: `gh run list --limit=10`, then `gh run view <run-id> --log`
+```
+
+---
+
+### Incident Patch 2: `a8cd5136` (2026-12-13)
+**Commit Message**: Pass CGFloat thumbnail size for Nuke 14
+
+**File**: `iosApp/Source/Notifications/NotificationImageAttachmentLoader.swift` (modified, +1/-1)
+```diff
+@@ -72,7 +72,7 @@ final class NotificationImageAttachmentLoader {
+     static func request(for url: URL) -> ImageRequest {
+         var request = ImageRequest(url: url)
+         request.thumbnail = ImageRequest.ThumbnailOptions(
+-            maxPixelSize: Float(ArticleNotificationPolicy.shared.IMAGE_EDGE_PX)
++            maxPixelSize: CGFloat(ArticleNotificationPolicy.shared.IMAGE_EDGE_PX)
+         )
+         return request
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1710** (2026-11-19): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1703** (2026-11-19): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1700** (2026-11-16): Translations update from Hosted Weblate (@hosted-weblate[bot])
-- **PR #1699** (2026-11-16): Update dependency SwiftDraw to v0.30.0 (@renovate[bot])
-- **PR #1698** (2026-11-15): Show the database error window instead of crashing when the desktop database stops working at runtime (@prof18)
-- **PR #1697** (2026-11-15): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1799** (closed): Update dependency hugo to v0.172.2 (@renovate[bot])
+- **PR #1794** (2026-12-11): Update dependency TelemetryDeck to v2.14.3 (@renovate[bot])
+- **PR #1793** (2026-12-11): Update dependency yonaskolb/XcodeGen to v2.49.1 (@renovate[bot])
+- **PR #1792** (2026-12-11): Update Gradle to v9.9.4 (@renovate[bot])
+- **PR #1791** (2026-12-13): Translations update from Hosted Weblate (@hosted-weblate[bot])
+- **PR #1790** (2026-12-11): Update dependency RevenueCat to v5.109.0 (@renovate[bot])
 
 ---
 
@@ -803,34 +837,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Sign local Android release builds with secrets from 1Password
+## X. Run all macOS CI jobs on the xcode-27 runner with Xcode 27.1
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/code-checks.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prof18/feed-flow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9eaf5f8`: Sign local Android release builds with secrets from 1Password. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3fa549eb`: Run all macOS CI jobs on the xcode-27 runner with Xcode 27.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/code-checks.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-### Local Android release build
-- CI signs releases from repository secrets. For a signed release on a local machine, run `tools/signing/build-release.sh [gradle task ...]` (default `:androidApp:bundleGooglePlayRelease`). It reads the signing values from the 1Password item named by `FEEDFLOW_SIGNING_ITEM`, writes a temporary `keystore.properties` for the build and restores the previous one afterwards.
-- Never keep signing values in `keystore.properties` or a keystore in the repo; the local file holds only the debug keys. If `FEEDFLOW_SIGNING_ITEM` is unset in an agent shell, read it with `zsh -ic 'printf %s "$FEEDFLOW_SIGNING_ITEM"'`, and stop and ask if it is still empty. Verify the bundle with `jarsigner -verify` before using it.
+    runs-on: xcode-27
+      # Same toolchain as the iOS jobs: Nuke 14 needs Swift 6.4, which only Xcode 27 ships.
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '27.1'
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    runs-on: macos-26
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9eaf5f8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3fa549eb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

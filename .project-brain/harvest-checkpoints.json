@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T04:29:31.138Z",
+  "last_updated": "2026-12-15T04:41:58.945Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7581,14 +7581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apple-foundationdb",
-      "content_hash": "0a4a523c9bc08fac82752a75d4cff50b44cdf5d38f388186d00e2bfd17daccd9",
-      "verified_at": "2026-12-12T04:36:53.650Z",
+      "content_hash": "d287c24f1067eb6cc80082281e2aaf0b96081d14ae7d46c96ad2bb584f9fc55d",
+      "verified_at": "2026-12-15T04:41:58.944Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T04:36:53.650Z"
+      "last_updated": "2026-12-15T04:41:58.944Z"
     },
     "kucherenko/jscpd": {
       "repository": "kucherenko/jscpd",
@@ -13041,14 +13041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prof18-feed-flow",
-      "content_hash": "9164692e6472b97f1b6629a599d1679f41f3bb349cad535e2bc8e0744af8f3de",
-      "verified_at": "2026-12-13T05:44:18.688Z",
+      "content_hash": "df7fbd6340fcd0939d7e39e662ea6c84c952745d300179c0aad9ed727f01de90",
+      "verified_at": "2026-12-15T04:41:51.269Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T05:44:18.688Z"
+      "last_updated": "2026-12-15T04:41:51.269Z"
     },
     "michaelbull/kotlin-result": {
       "repository": "michaelbull/kotlin-result",

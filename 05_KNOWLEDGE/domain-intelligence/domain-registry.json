@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T04:29:43.624Z",
+  "last_updated": "2026-12-15T04:42:07.348Z",
   "total_records": 4107,
   "domains": {
     "A": {
@@ -10840,8 +10840,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "b114c14760441f9401ce93e9f79c56dec1f1cf660e1288acf886fe6236fa6b57",
-      "created_at": "2026-12-15T04:29:43.624Z"
+      "content_hash": "e036cfbad4062bf306bb7638cecf8153bb5168b8327a5176a2618dc57dfca432",
+      "created_at": "2026-12-15T04:42:07.348Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -18131,8 +18131,8 @@
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "repository": "apple/foundationdb",
-      "content_hash": "645953ed4acbf11e34d39ec38336401d80f472d88d2a98805f0858ca31219c54",
-      "created_at": "2026-12-12T04:36:54.488Z"
+      "content_hash": "1f99a32905d81f3a52bcbb16e5f69f882b64cd32c85b8ee38fc41bdf3b1b6bf0",
+      "created_at": "2026-12-15T04:41:59.605Z"
     },
     "DOM-F-0C4992D6": {
       "record_id": "DOM-F-0C4992D6",
@@ -18233,8 +18233,8 @@
       "title": "Quality & Verification Intelligence: apple-foundationdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-learnings-quality-verification-intelligence-apple-foundationd.md",
       "repository": "apple-foundationdb-learnings",
-      "content_hash": "4d1ec4258c945e468eceb7afe99505bfb994f38c3d3db6ac6e05b37606f0ebe4",
-      "created_at": "2026-12-10T02:01:57.299Z"
+      "content_hash": "9d472ff04f48e22470598baf1d7d8cd3f24aa4d30d31211de5db40e01ba5ab90",
+      "created_at": "2026-12-15T04:42:05.632Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-large-en-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-large-en-v1-5-core-invariants",
@@ -25287,8 +25287,8 @@
       "title": "Technical Construction Intelligence: prof18/feed-flow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prof18-feed-flow-technical-construction-intelligence-prof18-feed-flow-core-invar.md",
       "repository": "prof18/feed-flow",
-      "content_hash": "b089d5bfb0196b10803ab276be62f4b2b6a041a63bd1001fa80b1f794f727bcf",
-      "created_at": "2026-11-20T06:45:13.881Z"
+      "content_hash": "84a84e7b74787e203d624227ec0234a20ef8d1c2ec4869aea1c8d05141b55c4f",
+      "created_at": "2026-12-15T04:41:51.919Z"
     },
     "DOM-H-78B796D1": {
       "record_id": "DOM-H-78B796D1",
@@ -25330,8 +25330,8 @@
       "title": "Technical Construction Intelligence: prof18-feed-flow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prof18-feed-flow-learnings-technical-construction-intelligence-prof18-feed-flow-.md",
       "repository": "prof18-feed-flow-learnings",
-      "content_hash": "2ef09c66294ba43e4cb97d9db8a56247629237e38a4d3f1e0db3f71bd8a8f182",
-      "created_at": "2026-11-20T06:46:03.965Z"
+      "content_hash": "09855e0ebd54071920e5cb8570a41d518b521e90a13529e4afd19774a4db901c",
+      "created_at": "2026-12-15T04:42:03.934Z"
     },
     "domain_intelligence-search-distribution-intelligence-crawlcove-robots-txt-tester-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-crawlcove-robots-txt-tester-core-invariants",

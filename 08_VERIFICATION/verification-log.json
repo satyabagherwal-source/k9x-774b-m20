@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-7ZT9",
-    "timestamp": "2026-12-12T19:02:32.973Z",
-    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
-    "contentHash": "6449cff29d245f50566a34f819340a9e8122a9ebb9f1a34b2698043561cbf733",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-832N",
-    "timestamp": "2026-12-12T19:02:37.199Z",
-    "repository": "tuist/tuist",
-    "learningId": "learn-github-tuist-tuist",
-    "contentHash": "4746cc99969a52fdddd46c7fb875c3c899e82e01248ee155e108cdbc2c73473f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-85OU",
     "timestamp": "2026-12-12T19:02:40.590Z",
     "repository": "momenbasel/PureMac",
@@ -7490,6 +7460,36 @@
     "repository": "rqlite/rqlite",
     "learningId": "learn-github-rqlite-rqlite",
     "contentHash": "78694f082703e3fbad88531221f242d015afdf242727ca22a545e0f04b055ac2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-SOT1",
+    "timestamp": "2026-12-15T04:41:51.253Z",
+    "repository": "prof18/feed-flow",
+    "learningId": "learn-github-prof18-feed-flow",
+    "contentHash": "df7fbd6340fcd0939d7e39e662ea6c84c952745d300179c0aad9ed727f01de90",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-SUQ9",
+    "timestamp": "2026-12-15T04:41:58.929Z",
+    "repository": "apple/foundationdb",
+    "learningId": "learn-github-apple-foundationdb",
+    "contentHash": "d287c24f1067eb6cc80082281e2aaf0b96081d14ae7d46c96ad2bb584f9fc55d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

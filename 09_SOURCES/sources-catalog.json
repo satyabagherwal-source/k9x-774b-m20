@@ -4973,10 +4973,10 @@
     "repository": "apple/foundationdb",
     "platform": "github",
     "sourceUrl": "https://github.com/apple/foundationdb",
-    "sourceVersion": "b054a49b",
+    "sourceVersion": "444d9e00",
     "license": "Apache-2.0",
-    "contentHash": "0a4a523c9bc08fac82752a75d4cff50b44cdf5d38f388186d00e2bfd17daccd9",
-    "lastHarvestedAt": "2026-12-12T04:36:53.638Z",
+    "contentHash": "d287c24f1067eb6cc80082281e2aaf0b96081d14ae7d46c96ad2bb584f9fc55d",
+    "lastHarvestedAt": "2026-12-15T04:41:58.935Z",
     "learningId": "learn-github-apple-foundationdb"
   },
   "kucherenko-jscpd": {
@@ -8663,10 +8663,10 @@
     "repository": "prof18/feed-flow",
     "platform": "github",
     "sourceUrl": "https://github.com/prof18/feed-flow",
-    "sourceVersion": "394a9b54",
+    "sourceVersion": "3fa549eb",
     "license": "Apache-2.0",
-    "contentHash": "9164692e6472b97f1b6629a599d1679f41f3bb349cad535e2bc8e0744af8f3de",
-    "lastHarvestedAt": "2026-12-13T05:44:18.678Z",
+    "contentHash": "df7fbd6340fcd0939d7e39e662ea6c84c952745d300179c0aad9ed727f01de90",
+    "lastHarvestedAt": "2026-12-15T04:41:51.259Z",
     "learningId": "learn-github-prof18-feed-flow"
   },
   "michaelbull-kotlin-result": {

@@ -19079,3 +19079,5 @@ Every entry in this ledger must capture:
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `ff5f38e0` | Multi-dimensional audit evidence | 2026-12-15T04:14:34.408Z |
 | `learn-github-beautifulrem-tdl-next` | `https://github.com/beautifulrem/tdl-next` | `650ff2ee` | Multi-dimensional audit evidence | 2026-12-15T04:29:18.819Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `a44fdaa9` | Multi-dimensional audit evidence | 2026-12-15T04:29:31.124Z |
+| `learn-github-prof18-feed-flow` | `https://github.com/prof18/feed-flow` | `3fa549eb` | Multi-dimensional audit evidence | 2026-12-15T04:41:51.259Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `444d9e00` | Multi-dimensional audit evidence | 2026-12-15T04:41:58.935Z |

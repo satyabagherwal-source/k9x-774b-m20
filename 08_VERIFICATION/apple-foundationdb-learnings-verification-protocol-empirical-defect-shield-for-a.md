@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T02:01:56.682Z",
+  "timestamp": "2026-12-15T04:42:05.126Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apple-foundationdb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apple-foundationdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T02:01:56.682Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T04:42:05.126Z`  
 > **Learning ID**: `LEARN-EVO-apple-foundationdb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source**: github ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
-> **Source Version**: `4df63341`  
+> **Source Version**: `444d9e00`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T02:01:45.464Z  
+> **Timestamp**: 2026-12-15T04:41:57.246Z  
 > **Learning ID**: `learn-github-apple-foundationdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T02:01:45.457Z  
+> **Harvest Timestamp**: 2026-12-15T04:41:57.240Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: FoundationDB - the open source, distributed, transactional key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16916 stars
+- **Stars / Engagement**: 16931 stars
 
 ---
 
@@ -1975,47 +1975,322 @@ constexpr std::string_view to_string(WaitState st) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f57b9095` (2026-12-09)
-**Commit Message**: Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project (#14769)
+### Incident Patch 1: `444d9e00` (2026-12-14)
+**Commit Message**: bindings/java: Protect Transaction.close in Database.runAsync from cancellation (#13754)
 
-* Point README build badge at the foundationdb-pr CodeBuild project
+FDBDatabase#runAsync returns a future on a complicated chain
+of retry and cleanup logic to create a transaction, run the
+user-supplied closure, commit the transaction, and close it.
+The final future actually returned was the result of
+CompletableFuture#whenComplete(/* close the open transaction */).
 
-The previous badge UUID no longer resolves to a badge-enabled project,
-so it renders as unknown.
+Unfortunately, this means that if the returned future is cancelled,
+the whenComplete callback is also not called, resulting in the
+last-opened transaction not being closed, and in turn
+Transaction not closed warnings appearing on stderr.
 
-* Point README build badge at foundationdb-nightly
+This change fixes that problem by swapping the order of
+CompletableFuture method calls, moving the whenComplete above
+a CompletableFuture#thenApply call that fixes up the return value
+to what runAsync's future is expected to supply. Cancelling that future
+is not a problem, since the fixed-up return value would be clobbered
+by the resulting CancellationException anyway, and CompletableFuture
+cancellation does not propagate to parent futures' tasks.
 
-foundationdb-pr only builds pull requests, so its branch=main badge did not reflect main.
-
-* Point README build badge at foundationdb-nightly-cluster-tests
-
-It is the only nightly project that builds main, release-7.4 and release-8.0.
-
-* Remove the build status badge from README
-
-The nightly badge reflects whichever run last finished, which does not show overall health.
-
-* Restore README badge for foundationdb-nightly-cluster-tests
-
-**File**: `README.md` (modified, +1/-1)
+**File**: `bindings/java/src/junit/com/apple/foundationdb/AsyncTransactionCloseTest.java` (added, +86/-0)
 ```diff
-@@ -1,6 +1,6 @@
- <img alt="FoundationDB logo" src="documentation/FDB_logo.png?raw=true" width="400">
+@@ -0,0 +1,86 @@
++/*
++ * AsyncTransactionCloseTest.java
++ *
++ * This source file is part of the FoundationDB open source project
++ *
++ * Copyright 2013-2026 Apple Inc. and the FoundationDB project authors
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package com.apple.foundationdb;
++
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++import java.util.List;
++import java.util.concurrent.CompletableFuture;
++import java.util.concurrent.Executor;
++import java.util.concurrent.atomic.AtomicBoolean;
++import java.util.concurrent.atomic.AtomicReference;
++
++import org.junit.jupiter.api.Test;
++
++/**
++ * Tests that transactions opened by `Database#runAsync` are always closed.
++ *
++ * These tests do _not_ require a running FDB server to function. Instead, we
++ * are operating on a good-faith "The underlying native library is correct"
++ * functionality. For end-to-end tests which require a running server, see the
++ * src/tests source folder.
++ */
++class AsyncTransactionCloseTest {
++	private static Executor EXECUTOR = new Executor() {
++			@Override
++			public void execute(Runnable command) {
++				command.run();
++			}
++		};
++
++	private static Database makeFakeDatabase(final AtomicBoolean transactionClosed) {
++		final AtomicReference<Database> db = new AtomicReference<>();
++
++		db.set(new FDBDatabase(0, EXECUTOR) {
++			@Override
++			public Transaction createTransaction(final Executor e) {
++				return new FakeFDBTransaction(List.<KeyValue>of(), 0, db.get(), e) {
++					@Override
++					public void close() {
++						transactionClosed.set(true);
++					}
++				};
++			}
++
++			@Override
++			public void setOption(int code, byte[] value) {
++			}
++
++			@Override
++			public void closeInternal(long ignored) {
++			}
++		});
++
++		return db.get();
++	}
++
++	@Test
++	public void asyncTransactionClose() {
++		final AtomicBoolean transactionClosed = new AtomicBoolean(false);
++
++		final Database db = makeFakeDatabase(transactionClosed);
++		final CompletableFuture<Void> someLongOperation = new CompletableFuture<>();
++		final CompletableFuture<Void> runFuture = db.runAsync(t -> someLongOperation);
++		runFuture.cancel(true);
++		someLongOperation.complete(null);
++
++		assertTrue(transactionClosed.get());
++	}
++}
+```
+
+**File**: `bindings/java/src/main/com/apple/foundationdb/FDBDatabase.java` (modified, +2/-2)
+```diff
+@@ -102,8 +102,8 @@ public <T> CompletableFuture<T> runAsync(final Function<? super Transaction, ? e
+ 					});
+ 				}, e);
+ 		}, e)
+-		.thenApply(o -> returnValue.get())
+-		.whenComplete((v, t) -> trRef.get().close());
++		.whenComplete((v, t) -> trRef.get().close())
++		.thenApply(o -> returnValue.get());
+ 	}
  
--![Build Status](https://codebuild.us-west-2.amazonaws.com/badges?uuid=eyJlbmNyeXB0ZWREYXRhIjoiVjVzb1RQNUZTaGxGNm9iUnk4OUZ1d09GdTMzZnVOT1YzaUU1RU1xR2o2TENRWFZjb3ZrTHJEcngrZVdnNE40bXJJVDErOGVwendIL3lFWFY3Y3oxQmdjPSIsIml2UGFyYW1ldGVyU3BlYyI6IlJUbWhnaUlJVXRORUNJTjQiLCJtYXRlcmlhbFNldFNlcmlhbCI6MX0%3D&branch=main)
-+![Build Status](https://codebuild.us-west-2.amazonaws.com/badges?uuid=eyJlbmNyeXB0ZWREYXRhIjoiUU5kUkRjdWQrVm9NM2Znd3FJVW1vRzVFd1Y1V1AwMU5BQ1kwLzJxODYrZXdramZWQTkvdEh2OTcvdUlXUkZKbkl0T250NTJ4bFdUUm9zb3FhVTkzbGZrPSIsIml2UGFyYW1ldGVyU3BlYyI6IlFTZ3EvMjRmWEthNG1GQjUiLCJtYXRlcmlhbFNldFNlcmlhbCI6MX0%3D&branch=main)
+ 	@Override
+```
+
+**File**: `bindings/java/src/main/com/apple/foundationdb/FDBTransaction.java` (modified, +2/-2)
+```diff
+@@ -738,11 +738,11 @@ public CompletableFuture<Transaction> onError(Throwable e) {
+ 			CompletableFuture<Void> f = new FutureVoid(Transaction_onError(getPtr(), ((FDBException) e).getCode()),
+ 					executor);
+ 			final Transaction tr = transfer();
+-			return f.thenApply(v -> tr).whenComplete((v, t) -> {
++			return f.whenComplete((v, t) -> {
+ 				if (t != null) {
+ 					tr.close();
+ 				}
+-			});
++			}).thenApply(v -> tr);
+ 		} finally {
+ 			pointerReadLock.unlock();
+ 			if(!transactionOwner) {
+```
+
+**File**: `bindings/java/src/main/com/apple/foundationdb/MappedRangeQuery.java` (modified, +3/-1)
+```diff
+@@ -89,7 +89,9 @@ public CompletableFuture<List<MappedKeyValue>> asList() {
+ 			FutureMappedResults range =
+ 			    tr.getMappedRange_internal(this.begin, this.end, this.mapper, this.rowLimit, 0,
+ 			                               StreamingMode.EXACT.code(), 1, this.snapshot, this.reverse);
+-			return range.thenApply(result -> result.get().values).whenComplete((result, e) -> range.close());
++			CompletableFuture<List<MappedKeyValue>> future = range.thenApply(result -> result.get().values);
++			future.whenComplete((result, e) -> range.close());
++			return future;
+ 		}
  
- FoundationDB is a distributed database designed to handle large volumes of structured data across clusters of commodity servers. It organizes data as an ordered key-value store and employs ACID transactions for all operations. It is especially well-suited for read/write workloads, but also has excellent performance for write-intensive workloads. Users interact with the database using API language bindings.
+ 		// If the streaming mode is not EXACT, simply collect the results of an
+```
+
+**File**: `bindings/java/src/main/com/apple/foundationdb/RangeQuery.java` (modified, +3/-2)
+```diff
+@@ -86,8 +86,9 @@ public CompletableFuture<List<KeyValue>> asList() {
+ 
+ 			FutureResults range = tr.getRange_internal(this.begin, this.end, this.rowLimit, 0,
+ 			                                           StreamingMode.EXACT.code(), 1, this.snapshot, this.reverse);
+-			return range.thenApply(result -> result.get().values)
+-					.whenComplete((result, e) -> range.close());
++			CompletableFuture<List<KeyValue>> future = range.thenApply(result -> result.get().values);
++			future.whenComplete((result, e) -> range.close());
++			return future;
+ 		}
+ 
+ 		// If the streaming mode is not EXACT, simply collect the results of an
+```
+
+**File**: `bindings/java/src/tests.cmake` (modified, +1/-0)
+```diff
+@@ -34,6 +34,7 @@ set(JAVA_JUNIT_TESTS
+   src/junit/com/apple/foundationdb/tuple/TupleSerializationTest.java
+   src/junit/com/apple/foundationdb/RangeQueryTest.java
+   src/junit/com/apple/foundationdb/EventKeeperTest.java
++  src/junit/com/apple/foundationdb/AsyncTransactionCloseTest.java
+   )
+ 
+ # Resources that are used in unit testing, but are not explicitly test files (JUnit rules, utility
+```
+
+---
+
+### Incident Patch 2: `9dbb94c9` (2026-12-14)
+**Commit Message**: bindings/go: return an error when MoveTo leaves a partition for a shorter path (#14806)
+
+moveTo sliced newAbsolutePath to the length of the partition path without
+checking that the new path was at least that long. Moving a directory that
+lives inside a partition to a shorter absolute path, such as the root,
+panicked with "slice bounds out of range" instead of returning the
+"cannot move between partitions" error. If the caller's slice had spare
+capacity, the check compared elements past its length and then panicked
+when slicing the remainder.
+
+Check the length before slicing, as the Java binding already does, and add
+a unit test for directorySubspace.MoveTo and directoryPartition.MoveTo.
+Build and run the directory package tests from CMake like the tuple tests.
+
+Co-authored-by: akhandagrwl-29 <[REDACTED_EMAIL]>
+
+**File**: `bindings/go/CMakeLists.txt` (modified, +2/-1)
+```diff
+@@ -6,6 +6,7 @@ set(SRCS
+   src/fdb/subspace/subspace.go
+   src/_stacktester/stacktester.go
+   src/fdb/directory/directory.go
++  src/fdb/directory/directory_test.go
+   src/fdb/doc.go
+   src/fdb/transaction.go
+   src/fdb/directory/directory_layer.go
+@@ -145,7 +146,7 @@ add_dependencies(tuple_go fdb_go)
+ build_go_package(LIBRARY NAME subspace_go PATH fdb/subspace)
+ add_dependencies(subspace_go tuple_go)
+ 
+-build_go_package(LIBRARY NAME directory_go PATH fdb/directory)
++build_go_package(LIBRARY NAME directory_go PATH fdb/directory INCLUDE_TEST)
+ add_dependencies(directory_go tuple_go)
+ 
+ build_go_package(EXECUTABLE NAME fdb_go_tester PATH _stacktester)
+```
+
+**File**: `bindings/go/src/fdb/directory/directory.go` (modified, +1/-1)
+```diff
+@@ -168,7 +168,7 @@ func stringsEqual(a, b []string) bool {
+ func moveTo(t fdb.Transactor, dl directoryLayer, path, newAbsolutePath []string) (DirectorySubspace, error) {
+ 	partition_len := len(dl.path)
+ 
+-	if !stringsEqual(newAbsolutePath[:partition_len], dl.path) {
++	if len(newAbsolutePath) < partition_len || !stringsEqual(newAbsolutePath[:partition_len], dl.path) {
+ 		return nil, errors.New("cannot move between partitions")
+ 	}
  
 ```
 
+**File**: `bindings/go/src/fdb/directory/directory_test.go` (added, +62/-0)
+```diff
+@@ -0,0 +1,62 @@
++/*
++ * directory_test.go
++ *
++ * This source file is part of the FoundationDB open source project
++ *
++ * Copyright 2013-2026 Apple Inc. and the FoundationDB project authors
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++// FoundationDB Go Directory Layer
++
++package directory
++
++import (
++	"testing"
++)
++
++// The partition check in moveTo happens before any database access, so these
++// cases need no transactor.
++func TestMoveToShorterPathThanPartition(t *testing.T) {
++	// A slice with spare capacity whose hidden elements match the partition path.
++	stale := []string{"org", "tenant"}[:1]
++
++	cases := []struct {
++		name            string
++		partitionPath   []string
++		newAbsolutePath []string
++	}{
++		{"root", []string{"p"}, nil},
++		{"empty", []string{"p"}, []string{}},
++		{"shorter", []string{"org", "tenant"}, []string{"users"}},
++		{"spare capacity", []string{"org", "tenant"}, stale},
++	}
++
++	for _, c := range cases {
++		dirPath := append(append([]string{}, c.partitionPath...), "child")
++
++		dirSubspace := directorySubspace{dl: directoryLayer{path: c.partitionPath}, path: dirPath}
++		if _, err := dirSubspace.MoveTo(nil, c.newAbsolutePath); err == nil || err.Error() != "cannot move between partitions" {
++			t.Errorf("%s: directorySubspace.MoveTo(%q) returned error %v, expected \"cannot move between partitions\"", c.name, c.newAbsolutePath, err)
++		}
++
++		partition := directoryPartition{
++			directoryLayer:       directoryLayer{path: dirPath},
++			parentDirectoryLayer: directoryLayer{path: c.partitionPath},
++		}
++		if _, err := partition.MoveTo(nil, c.newAbsolutePath); err == nil || err.Error() != "cannot move between partitions" {
++			t.Errorf("%s: directoryPartition.MoveTo(%q) returned error %v, expected \"cannot move between partitions\"", c.name, c.newAbsolutePath, err)
++		}
++	}
++}
+```
+
 #### Recent Merged Pull Requests:
+- **PR #14806** (2026-12-14): bindings/go: return an error when MoveTo leaves a partition for a shorter path (@akhandagrwl-29)
+- **PR #14788** (2026-12-11): fdb-k8s-monitor: fix races in tests of restore and monitor (@ploxiln)
+- **PR #14779** (2026-12-11): Redwood waits for in-flight operations  (@jmslocum16)
+- **PR #14775** (2026-12-11): [release-7.4] Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project (#14769) (@shreechaturvedi)
+- **PR #14774** (2026-12-10): [release-8.0] Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project (#14769) (@shreechaturvedi)
 - **PR #14770** (2026-12-09): [release-8.0] Rename fdbctl to fdbgrpc (@brownleej)
-- **PR #14769** (2026-12-09): Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project (@shreechaturvedi)
-- **PR #14767** (2026-12-08): fill out redwood documentation (@jmslocum16)
-- **PR #14766** (closed): Fix BACKUP_LOCAL_FILE_WRITE_BLOCK default: octal literal typo (@saintstack)
-- **PR #14765** (2026-12-08): Restore the 1 MiB local backup write block (@mengxu-oai)
-- **PR #14742** (2026-12-09): [main] Release notes 7.4.11 (@spraza)
 
 ---
 
@@ -2035,31 +2310,65 @@ The nightly badge reflects whichever run last finished, which does not show over
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project
+## X. bindings/java: Protect Transaction.close in Database.runAsync from cancellation
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bindings/java/src/junit/com/apple/foundationdb/AsyncTransactionCloseTest.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f57b9095`: Point README build badge at foundationdb-nightly-cluster-tests CodeBuild project. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `444d9e00`: bindings/java: Protect Transaction.close in Database.runAsync from cancellation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `bindings/java/src/junit/com/apple/foundationdb/AsyncTransactionCloseTest.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-![Build Status](https://codebuild.us-west-2.amazonaws.com/badges?uuid=eyJlbmNyeXB0ZWREYXRhIjoiUU5kUkRjdWQrVm9NM2Znd3FJVW1vRzVFd1Y1V1AwMU5BQ1kwLzJxODYrZXdramZWQTkvdEh2OTcvdUlXUkZKbkl0T250NTJ4bFdUUm9zb3FhVTkzbGZrPSIsIml2UGFyYW1ldGVyU3BlYyI6IlFTZ3EvMjRmWEthNG1GQjUiLCJtYXRlcmlhbFNldFNlcmlhbCI6MX0%3D&branch=main)
+/*
+ * AsyncTransactionCloseTest.java
+ *
+ * This source file is part of the FoundationDB open source project
+ *
+ * Copyright 2013-2026 Apple Inc. and the FoundationDB project authors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.apple.foundationdb;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
+
+import org.junit.jupiter.api.Test;
+
+/**
+ * Tests that transactions opened by `Database#runAsync` are always closed.
+ *
+ * These tests do _not_ require a
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-![Build Status](https://codebuild.us-west-2.amazonaws.com/badges?uuid=eyJlbmNyeXB0ZWREYXRhIjoiVjVzb1RQNUZTaGxGNm9iUnk4OUZ1d09GdTMzZnVOT1YzaUU1RU1xR2o2TENRWFZjb3ZrTHJEcngrZVdnNE40bXJJVDErOGVwendIL3lFWFY3Y3oxQmdjPSIsIml2UGFyYW1ldGVyU3BlYyI6IlJUbWhnaUlJVXRORUNJTjQiLCJtYXRlcmlhbFNldFNlcmlhbCI6MX0%3D&branch=main)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f57b9095` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `444d9e00` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
