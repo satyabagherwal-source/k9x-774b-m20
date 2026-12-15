@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T18:12:00.578Z",
+  "last_updated": "2026-12-15T18:29:22.983Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10341,14 +10341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-weaviate-weaviate",
-      "content_hash": "2cde2455428fb9a1a0df99c8252ca99d32650008d3568b2000e9b586d2ba60c2",
-      "verified_at": "2026-12-14T11:48:29.624Z",
+      "content_hash": "5ea7e5a780ebef1b035d4aebaa240bd50d24673c7a5d57207f3765bffbf54cfc",
+      "verified_at": "2026-12-15T18:29:22.983Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T11:48:29.624Z"
+      "last_updated": "2026-12-15T18:29:22.983Z"
     },
     "topgrade-rs/topgrade": {
       "repository": "topgrade-rs/topgrade",

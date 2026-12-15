@@ -4,24 +4,24 @@
 {
   "source_repository": "weaviate/weaviate",
   "source_url": "https://github.com/weaviate/weaviate",
-  "source_version": "4a62d01d",
+  "source_version": "d2e4c93d",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-14T11:48:29.966Z",
+  "timestamp": "2026-12-15T18:29:23.312Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-weaviate-weaviate",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `4a62d01d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-14T11:48:29.966Z`  
+> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `d2e4c93d`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-15T18:29:23.312Z`  
 > **Learning ID**: `learn-github-weaviate-weaviate`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from weaviate/weaviate:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T11:48:27.923Z  
+> **Harvest Timestamp**: 2026-12-15T18:29:21.126Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16998 stars
+- **Stars / Engagement**: 16999 stars
 
 ---
 
@@ -1747,559 +1747,486 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4a62d01d` (2026-12-14)
-**Commit Message**: fix(db): incoming reads skip the class-version wait on a node not ready (#14272)
+### Incident Patch 1: `0e7acfda` (2026-12-15)
+**Commit Message**: Restore the crash image right after the shut mark
 
-**File**: `adapters/handlers/rest/configure_api.go` (modified, +1/-0)
-```diff
-@@ -814,6 +814,7 @@ func MakeAppState(ctx, serverShutdownCtx context.Context, options *swag.CommandL
- 	repo.SetSchemaGetter(appState.SchemaManager)
- 	repo.SetTenantsActivityManager(appState.SchemaManager)
- 	repo.SetRaftMembership(appState.ClusterService.Raft)
-+	repo.SetNodeReady(appState.ClusterService.Ready)
- 
- 	// initialize needed services after all components are ready
- 	postInitModules(appState)
-```
+The teardown flushes each vector queue before the vector indexes, and a
+synchronous queue flushes its own index, so the row reached through the
+slot index's Flush was later than the old shut-marked point. A new row
+wraps the queue's index and takes the image once the shard is shut; the
+existing row is renamed to the point it reaches. Every armed row now
+asserts its image was taken inside the teardown.
 
-**File**: `adapters/repos/db/nodes.go` (modified, +8/-4)
+**File**: `adapters/repos/db/shard_lazyloader_unload_crash_integration_test.go` (modified, +35/-3)
 ```diff
-@@ -115,18 +115,19 @@ func unavailableNodeStatus(nodeName string) *models.NodeStatus {
- 	return &models.NodeStatus{Name: nodeName, Status: &unavailable}
+@@ -41,6 +41,32 @@ func (c crashImageVectorIndex) Shutdown(ctx context.Context) error {
+ 	return err
  }
  
--// IncomingGetNodeStatus first waits, as indexForIncoming does, so a node that
--// has not applied the class yet does not report it missing, and a class this
-+// IncomingGetNodeStatus first waits, as indexForSchemaVersion does, so a node
-+// that has not applied the class yet does not report it missing, and a class this
- // node has still answers when the wait fails. It reports this node as timed out
--// when the wait hits RAFT_CONSISTENCY_WAIT_TIMEOUT for a class it does not have.
-+// when the wait hits RAFT_CONSISTENCY_WAIT_TIMEOUT for a class it does not have,
-+// and as unavailable while it is not ready and does not have it.
- // A shard scan runs out of time only once the asker has given up, so its error
- // is returned.
- func (db *DB) IncomingGetNodeStatus(ctx context.Context, className, shardName, verbosity string,
- 	schemaVersion uint64,
- ) (*models.NodeStatus, error) {
- 	var err error
- 	if className != "" {
--		_, err = db.indexForIncoming(ctx, schema.ClassName(className), schemaVersion)
-+		_, err = db.indexForSchemaVersion(ctx, schema.ClassName(className), schemaVersion)
- 	}
- 	var status *models.NodeStatus
- 	if err == nil {
-@@ -135,6 +136,9 @@ func (db *DB) IncomingGetNodeStatus(ctx context.Context, className, shardName, v
- 	if errors.Is(err, types.ErrDeadlineExceeded) {
- 		return timedOutNodeStatus(db.localNodeName), nil
- 	}
-+	if errors.Is(err, errNodeNotReady) {
-+		return unavailableNodeStatus(db.localNodeName), nil
-+	}
- 	return status, err
- }
- 
-```
-
-**File**: `adapters/repos/db/replication.go` (modified, +2/-2)
-```diff
-@@ -334,10 +334,10 @@ func (db *DB) replicatedIndex(ctx context.Context, name string) (idx *Index, res
- }
- 
- // replicatedIndexForRead is replicatedIndex for a read another node sent: it
--// first waits for that node's class version, as indexForIncoming does.
-+// looks the index up as indexForSchemaVersion does.
- func (db *DB) replicatedIndexForRead(ctx context.Context, name string, schemaVersion uint64) (*Index, *replica.SimpleResponse) {
- 	return db.replicaIndex(name, func() (*Index, error) {
--		return db.indexForIncoming(ctx, schema.ClassName(name), schemaVersion)
-+		return db.indexForSchemaVersion(ctx, schema.ClassName(name), schemaVersion)
- 	})
- }
- 
-```
-
-**File**: `adapters/repos/db/repo.go` (modified, +32/-2)
-```diff
-@@ -146,6 +146,8 @@ type DB struct {
- 	tenantsManager schemaUC.TenantsActivityManager
- 	// membership reports RAFT statistics for the node status.
- 	membership cluster.RaftMembership
-+	// nodeReady is false while this node catches up with RAFT after a start. Nil means ready.
-+	nodeReady func() bool
- 
- 	// usageLimits is propagated to each Index when it is created, so
- 	// Shard.PutObject{,Batch} can call CheckObjects on the write path.
-@@ -765,7 +767,9 @@ func (db *DB) IndexForIncomingRead(ctx context.Context, className schema.ClassNa
- ) remote.IndexIncomingRepo {
- 	index, err := db.indexForIncoming(ctx, className, schemaVersion)
- 	if err != nil {
--		db.logger.WithField("class", className).Warnf("look up index for incoming request: %v", err)
-+		if !stderrors.Is(err, errNodeNotReady) {
-+			db.logger.WithField("class", className).Warnf("look up index for incoming request: %v", err)
-+		}
- 		return nil
- 	}
- 	if index == nil {
-@@ -774,16 +778,24 @@ func (db *DB) IndexForIncomingRead(ctx context.Context, className schema.ClassNa
- 	return index
- }
- 
-+// errNodeNotReady carries replica.NodeNotReadyMsg, which the finder skips a replica on.
-+var errNodeNotReady = stderrors.New(replica.NodeNotReadyMsg)
-+
- // indexForIncoming answers a read another node sent with the class as that node
- // has it: it waits for the asker's class version only, never for this node's
- // own, which may be an apply still in flight here that the asker has not seen.
- // Older nodes send no version and get no wait. If the wait fails, an index this
- // node has still answers; the wait error is returned only when it has none.
-+// A node not ready yet does not wait: the asker can try another replica.
- func (db *DB) indexForIncoming(ctx context.Context, className schema.ClassName,
- 	schemaVersion uint64,
- ) (*Index, error) {
- 	var waitErr error
--	if schemaVersion > 0 {
-+	switch {
-+	case schemaVersion == 0:
-+	case db.nodeReady != nil && !db.nodeReady():
-+		waitErr = errNodeNotReady
-+	default:
- 		waitErr = db.schemaReader.WaitForUpdate(ctx, schemaVersion)
- 	}
- 	if index := db.registeredIndex(className); index != nil {
-@@ -795,6 +807,20 @@ func (db *DB) indexForIncoming(ctx context.Context, className schema.ClassName,
- 	return nil, nil
- }
- 
-+// indexForSchemaVersion is indexForIncoming for reads that use no class
-+// property (replica fetch and digest, node status): once the local schema has
-+// the asker's class version, a registered index answers without waiting for the
-+// rest of that apply, e.g. a property add still creating buckets here.
-+func (db *DB) indexForSchemaVersion(ctx context.Context, className schema.ClassName,
-+	schemaVersion uint64,
-+) (*Index, error) {
-+	if index := db.registeredIndex(className); index != nil &&
-+		db.schemaReader.ReadOnlyVersionedClass(className.String()).Version >= schemaVersion {
-+		return index, nil
-+	}
-+	return db.indexForIncoming(ctx, className, schemaVersion)
++// shutFlushVectorIndex takes the crash image in Flush once the shard is marked shut, so a put's queue flush never takes it.
++type shutFlushVectorIndex struct {
++	VectorIndex
++	shard *Shard
++	image func()
 +}
 +
- // DropOrphanedClass removes the data of a class the schema already dropped.
- // Unlike DeleteIndex it removes files with no index loaded, the state a
- // schema-only delete leaves behind, so callers must know this node held it.
-@@ -1014,3 +1040,7 @@ func (db *DB) SetTenantsActivityManager(tenantsManager schemaUC.TenantsActivityM
- func (db *DB) SetRaftMembership(membership cluster.RaftMembership) {
- 	db.membership = membership
- }
-+
-+func (db *DB) SetNodeReady(nodeReady func() bool) {
-+	db.nodeReady = nodeReady
-+}
-```
-
-**File**: `adapters/repos/db/schema_version_wait_test.go` (modified, +212/-35)
-```diff
-@@ -36,6 +36,7 @@ import (
- 	"github.com/weaviate/weaviate/usecases/memwatch"
- 	"github.com/weaviate/weaviate/usecases/monitoring"
- 	"github.com/weaviate/weaviate/usecases/objects"
-+	"github.com/weaviate/weaviate/usecases/replica"
- 	replicaerrors "github.com/weaviate/weaviate/usecases/replica/errors"
- )
- 
-@@ -730,45 +731,46 @@ func TestIncomingNodeStatusWaitsOnceForAClassBeingCreated(t *testing.T) {
- 	require.Equal(t, 1, waits)
- }
- 
-+var replicaReads = []struct {
-+	name string
-+	read func(ctx context.Context, db *DB, shard string, version uint64) error
-+}{
-+	{
-+		name: "FetchObject",
-+		read: func(ctx context.Context, db *DB, shard string, version uint64) error {
-+			_, err := db.FetchObject(ctx, applyingClass, shard, applyingObjectID, version)
-+			return err
-+		},
-+	},
-+	{
-+		name: "FetchObjects",
-+		read: func(ctx context.Context, db *DB, shard string, version uint64) error {
-+			_, err := db.FetchObjects(ctx, applyingClass, shard, []strfmt.UUID{applyingObjectID}, version)
-+			return err
-+		},
-+	},
-+	{
-+		name: "DigestObjects",
-+		read: func(ctx context.Context, db *DB, shard string, version uint64) error {
-+			_, err := db.DigestObjects(ctx, applyingClass, shard, []strfmt.UUID{applyingObjectID}, version)
-+			return err
-+		},
-+	},
-+	{
-+		name: "DigestObjectsInRange",
-+		read: func(ctx context.Context, db *DB, shard string, version uint64) error {
-+			_, err := db.DigestObjectsInRange(ctx, applyingClass, shard,
-+				"00000000-0000-0000-0000-000000000000", "ffffffff-ffff-ffff-ffff-ffffffffffff", 10, version)
-+			return err
-+		},
-+	},
-+}
-+
- // TestReplicaReadsWaitForTheSendersClassVersion sends each replica read, with
- // the sending node's class version, to a node that has not applied the class.
- // It waits and finds the class; without a version it reports the class
- // missing, as before; a wait that times out fails, unless the node has the class.
- func TestReplicaReadsWaitForTheSendersClassVersion(t *testing.T) {
--	reads := []struct {
--		name string
--		read func(ctx context.Context, db *DB, shard string, version uint64) error
--	}{
--		{
--			name: "FetchObject",
--			read: func(ctx context.Context, db *DB, shard string, version uint64) error {
--				_, err := db.FetchObject(ctx, applyingClass, shard, applyingObjectID, version)
--				return err
--			},
--		},
--		{
--			name: "FetchObjects",
--			read: func(ctx context.Context, db *DB, shard string, version uint64) error {
--				_, err := db.FetchObjects(ctx, applyingClass, shard, []strfmt.UUID{applyingObjectID}, version)
--				return err
--			},
--		},
--		{
--			name: "DigestObjects",
--			read: func(ctx context.Context, db *DB, shard string, version uint64) error {
--				_, err := db.DigestObjects(ctx, applyingClass, shard, []strfmt.UUID{applyingObjectID}, version)
--				return err
--			},
--		},
--		{
--			name: "DigestObjectsInRange",
--			read: func(ctx context.Context, db *DB, shard string, version uint64) error {
--				_, err := db.DigestObjectsInRange(ctx, applyingClass, shard,
--					"00000000-0000-0000-0000-000000000000", "ffffffff-ffff-ffff-ffff-ffffffffffff", 10, version)
--				return err
--			},
--		},
--	}
- 	cases := []struct {
- 		name        string
- 		registered  bool
-@@ -799,7 +801,7 @@ func TestReplicaReadsWaitForTheSendersClassVersion(t *testing.T) {
- 			finishApply: func(register func()) error { register(); return types.ErrDeadlineExceeded },
- 		},
- 	}
--	for _, r := range reads {
-+	for _, r := range replicaReads {
- 		for _, tc := range cases {
- 			t.Run(r.name+"/"+tc.name, func(t *testing.T) {
- 				db := newApplyingDB(t, tc.finishApply)
-@@ -823,3 +825,178 @@ func TestReplicaReadsWaitForTheSendersClassVersion(t *testing.T) {
- 		}
- 	}
- }
-+
-+// TestIncomingReadsOnANodeNotReadyDoNotWait sends each incoming read, with the
-+// asker's class version, to a node still catching up with RAFT after a restart.
-+// It answers at once, so the asker can try another replica, instead of waiting
-+// up to RAFT_CONSISTENCY_WAIT_TIMEOUT for a version it cannot reach yet.
-+func TestIncomingReadsOnANodeNotReadyDoNotWait(t *testing.T) {
-+	cases := []struct {
-+		name        string
-+		ready       bool
-+		registered  bool
-+		wantWaits   int
-+		wantShard   bool // the shard read reaches the index
-+		wantStatus  string
-+		wantReplica string // "": the replica read answers
-+	}{
-+		{
-+			name:       "not ready",
-+			wantStatus: models.NodeStatusStatusUNAVAILABLE,
-+			// the finder skips a replica on this message
-+			wantReplica: replica.NodeNotReadyMsg,
-+		},
-+		{
-+			name:       "not ready, with the class registered",
-+			registered: true,
-+			wantShard:  true,
-+			wantStatus: models.NodeStatusStatusHEALTHY,
-+		},
-+		{
-+			name:        "ready",
-+			ready:       true,
-+			wantWaits:   1,
-+			wantStatus:  models.NodeStatusStatusTIMEOUT,
-+			wantReplica: types.ErrDeadlineExceeded.Error(),
-+		},
++func (s shutFlushVectorIndex) Flush() error {
++	if s.shard.shut.Load() {
++		s.image()
 +	}
++	return s.VectorIndex.Flush()
++}
 +
-+	setup := func(t *testing.T, ready, registered bool) (*DB, string, *int) {
-+		waits := 0
-+		db := newApplyingDB(t, func(register func()) error {
-+			waits++
-+			if registered {
-+				register()
++// onTeardownQueueFlush wraps the index the vector queue flushes itself, which the teardown flushes first.
++func onTeardownQueueFlush(t *testing.T, s *Shard, image func()) {
++	t.Helper()
++	slot, ok := s.vectors.get("")
++	require.True(t, ok)
++	q := slot.queue
++	require.False(t, q.asyncEnabled, "only a synchronous queue flushes its own index")
++	orig := q.vectorIndex
++	q.vectorIndex = shutFlushVectorIndex{VectorIndex: orig, shard: s, image: image}
++	t.Cleanup(func() { q.vectorIndex = orig })
++}
++
+ func openCrashImageShard(t *testing.T, root string, state *sharding.State, class *models.Class) (*LazyLoadShard, ShardLike, func()) {
+ 	t.Helper()
+ 	repo, migrator, schemaGetter, _ := newLazyLoadRepoWithConfig(t, state, true, -1,
+@@ -62,15 +88,18 @@ func TestLazyLoadShard_CrashImageDuringUnloadKeepsAcknowledgedWrites(t *testing.
+ 		name string
+ 		arm  func(t *testing.T, lazy *LazyLoadShard, image func())
+ 	}{
+-		{name: "before the vector index flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
++		{name: "shut marked, before the vector queue flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
++			onTeardownQueueFlush(t, lazy.currentShard(), image)
++		}},
++		{name: "after the vector queue flush, before the vector index flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
+ 			onTeardownFlush(t, lazy, image)
+ 		}},
+ 		{name: "vector index shut down before the store flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
+ 			replaceLegacyVectorIndex(t, lazy.currentShard(), func(v VectorIndex) VectorIndex {
+ 				return crashImageVectorIndex{VectorIndex: v, image: image}
+ 			})
+ 		}},
+-		{name: "teardown finished", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {}},
++		{name: "teardown finished"},
+ 	}
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+@@ -98,8 +127,11 @@ func TestLazyLoadShard_CrashImageDuringUnloadKeepsAcknowledgedWrites(t *testing.
+ 				imaged = true
+ 				copyDirTree(t, root, crashRoot)
+ 			}
+-			tt.arm(t, lazy, image)
++			if tt.arm != nil {
++				tt.arm(t, lazy, image)
 +			}
-
+ 			require.True(t, lazy.TryUnload(testCtx(), UnloadRequest{}))
++			require.Equal(t, tt.arm != nil, imaged, "the image is taken inside the teardown")
+ 			if !imaged {
+ 				image()
+ 			}
 ```
 
 ---
 
-### Incident Patch 2: `3448e738` (2026-12-14)
-**Commit Message**: fix(modules): send x-goog-api-client header on Google API requests (#14207)
+### Incident Patch 2: `96890c25` (2026-12-15)
+**Commit Message**: Merge pull request #14281 from weaviate/fix/reserved-name-case
 
-**File**: `modules/generative-google/clients/google.go` (modified, +9/-0)
+fix(schema): refuse reserved property names in any letter case
+
+**File**: `entities/schema/properties.go` (modified, +11/-7)
 ```diff
-@@ -28,6 +28,7 @@ import (
- 	"github.com/weaviate/weaviate/entities/moduletools"
- 	"github.com/weaviate/weaviate/modules/generative-google/config"
- 	googleparams "github.com/weaviate/weaviate/modules/generative-google/parameters"
-+	"github.com/weaviate/weaviate/usecases/build"
- 	"github.com/weaviate/weaviate/usecases/modulecomponents"
- 	"github.com/weaviate/weaviate/usecases/modulecomponents/apikey"
- 	"github.com/weaviate/weaviate/usecases/modulecomponents/generative"
-@@ -205,6 +206,7 @@ func (v *google) generate(ctx context.Context, cfg moduletools.ClassConfig, prom
- 		return nil, errors.Wrapf(err, "Google API Key")
- 	}
- 	req.Header.Add("Content-Type", "application/json")
-+	req.Header.Set("x-goog-api-client", googleAPIClientHeader())
- 	if useGenerativeAIEndpoint {
- 		req.Header.Add("x-goog-api-key", apiKey)
- 	} else {
-@@ -437,6 +439,13 @@ func (v *google) useGenerativeAIEndpoint(apiEndpoint string) bool {
- 	return apiEndpoint == "generativelanguage.googleapis.com"
- }
+@@ -11,24 +11,28 @@
  
-+func googleAPIClientHeader() string {
-+	if build.Version != "" {
-+		return fmt.Sprintf("weaviate/%s", build.Version)
-+	}
-+	return "weaviate"
-+}
+ package schema
+ 
+-import "github.com/weaviate/weaviate/entities/models"
++import (
++	"strings"
+ 
+-// DedupProperties removes from newProps slice properties already present in oldProps slice.
+-// If property of nested type (object/object[]) is present in both slices,
+-// diff is calculated to contain only those nested properties that are missing from
+-// old property model
++	"github.com/weaviate/weaviate/entities/models"
++)
 +
- func (v *google) getPayload(useGenerativeAI bool, prompt string, params googleparams.Params) any {
- 	if useGenerativeAI {
- 		if strings.HasPrefix(params.Model, "gemini") {
++// DedupProperties removes from newProps slice properties already present in oldProps slice,
++// matching names ignoring case as MergeProps does. If property of nested type (object/object[])
++// is present in both slices, diff is calculated to contain only those nested properties
++// that are missing from old property model.
+ func DedupProperties(oldProps, newProps []*models.Property) []*models.Property {
+ 	uniqueProps := make([]*models.Property, 0, len(newProps))
+ 
+ 	oldPropsByName := make(map[string]int, len(oldProps))
+ 	for idx := range oldProps {
+-		oldPropsByName[oldProps[idx].Name] = idx
++		oldPropsByName[strings.ToLower(oldProps[idx].Name)] = idx
+ 	}
+ 	uniquePropsByName := make(map[string]int, len(newProps))
+ 	markedToDiff := make([]string, 0, len(newProps))
+ 
+ 	for _, newProp := range newProps {
+-		propName := LowercaseFirstLetter(newProp.Name)
++		propName := strings.ToLower(newProp.Name)
+ 
+ 		uniqueIdx, uniqueExists := uniquePropsByName[propName]
+ 		if !uniqueExists {
 ```
 
-**File**: `modules/generative-google/clients/google_test.go` (modified, +22/-0)
+**File**: `entities/schema/properties_test.go` (modified, +43/-0)
 ```diff
-@@ -26,6 +26,7 @@ import (
- 	"github.com/weaviate/weaviate/entities/modulecapabilities"
- 	"github.com/weaviate/weaviate/entities/schema"
- 	googleparams "github.com/weaviate/weaviate/modules/generative-google/parameters"
-+	"github.com/weaviate/weaviate/usecases/build"
- 	"github.com/weaviate/weaviate/usecases/config"
- 	"github.com/weaviate/weaviate/usecases/modulecomponents/apikey"
- )
-@@ -245,6 +246,7 @@ type testAnswerHandler struct {
- 
- func (f *testAnswerHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
- 	assert.Equal(f.t, http.MethodPost, r.Method)
-+	assert.Equal(f.t, "weaviate", r.Header.Get("x-goog-api-client"))
- 
- 	if f.answer.Error != nil && f.answer.Error.Message != "" {
- 		outBytes, err := json.Marshal(f.answer)
-@@ -309,3 +311,23 @@ func TestBuildURLEscapesPathSegments(t *testing.T) {
+@@ -628,4 +628,47 @@ func Test_DedupProperties(t *testing.T) {
+ 			},
  		})
+ 	})
++
++	t.Run("names differing only in case are the same property", func(t *testing.T) {
++		text := func(name string) *models.Property {
++			return &models.Property{Name: name, DataType: schema.DataTypeText.PropString()}
++		}
++		object := func(name string, nested ...string) *models.Property {
++			p := &models.Property{Name: name, DataType: schema.DataTypeObject.PropString()}
++			for _, n := range nested {
++				p.NestedProperties = append(p.NestedProperties,
++					&models.NestedProperty{Name: n, DataType: schema.DataTypeInt.PropString()})
++			}
++			return p
++		}
++
++		for _, tt := range []struct {
++			name     string
++			oldProps []*models.Property
++			newProps []*models.Property
++			want     []*models.Property
++		}{
++			{
++				name:     "case variant of existing property is dropped",
++				oldProps: []*models.Property{text("title")},
++				newProps: []*models.Property{text("tITLE")},
++				want:     []*models.Property{},
++			},
++			{
++				name:     "case variant of existing object keeps the stored name",
++				oldProps: []*models.Property{object("meta", "a")},
++				newProps: []*models.Property{object("mETA", "a", "b")},
++				want:     []*models.Property{object("meta", "b")},
++			},
++			{
++				name:     "case variants among new properties collapse to the first",
++				newProps: []*models.Property{text("title"), text("tITLE")},
++				want:     []*models.Property{text("title")},
++			},
++		} {
++			t.Run(tt.name, func(t *testing.T) {
++				test_utils.AssertPropsMatch(t, schema.DedupProperties(tt.oldProps, tt.newProps), tt.want)
++			})
++		}
++	})
+ }
+```
+
+**File**: `entities/schema/validation.go` (modified, +12/-0)
+```diff
+@@ -332,6 +332,18 @@ func ValidateReservedPropertyName(name string) error {
+ 	return nil
+ }
+ 
++// ValidateReservedPropertyNameIgnoringCase rejects a reserved name in any letter
++// case, as "_ID" shares the "_id" bucket directory on a case-insensitive
++// filesystem. "id" and "_additional" are refused too, for consistency.
++func ValidateReservedPropertyNameIgnoringCase(name string) error {
++	for _, reserved := range reservedPropertyNames {
++		if strings.EqualFold(name, reserved) {
++			return fmt.Errorf("'%s' is a reserved property name", name)
++		}
++	}
++	return nil
++}
++
+ // ValidateReservedPropertyNameSuffix rejects a property name whose bucket could
+ // share a directory with one derived from another property, through a reserved
+ // suffix or a migration's working-directory shape ([PropertyNameIsSidecarShaped]).
+```
+
+**File**: `entities/schema/validation_test.go` (modified, +33/-0)
+```diff
+@@ -12,6 +12,7 @@
+ package schema
+ 
+ import (
++	"fmt"
+ 	"regexp"
+ 	"regexp/syntax"
+ 	"strings"
+@@ -139,6 +140,38 @@ func TestValidateReservedPropertyName(t *testing.T) {
  	}
  }
-+
-+func TestGoogleAPIClientHeader(t *testing.T) {
-+	orig := build.Version
-+	t.Cleanup(func() { build.Version = orig })
-+
+ 
++func TestValidateReservedPropertyNameIgnoringCase(t *testing.T) {
 +	tests := []struct {
-+		name    string
-+		version string
-+		want    string
++		input   string
++		wantErr bool
 +	}{
-+		{name: "empty version", version: "", want: "weaviate"},
-+		{name: "nonempty version", version: "1.2.3", want: "weaviate/1.2.3"},
++		{input: "_additional", wantErr: true},
++		{input: "_id", wantErr: true},
++		{input: "id", wantErr: true},
++		{input: "_ID", wantErr: true},
++		{input: "_Id", wantErr: true},
++		{input: "_iD", wantErr: true},
++		{input: "ID", wantErr: true},
++		{input: "Id", wantErr: true},
++		{input: "iD", wantErr: true},
++		{input: "_ADDITIONAL", wantErr: true},
++		{input: "_Additional", wantErr: true},
++		{input: "_idx", wantErr: false},
++		{input: "my_id", wantErr: false},
++		{input: "identifier", wantErr: false},
 +	}
 +	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			build.Version = tt.version
-+			assert.Equal(t, tt.want, googleAPIClientHeader())
++		t.Run(tt.input, func(t *testing.T) {
++			err := ValidateReservedPropertyNameIgnoringCase(tt.input)
++			if tt.wantErr {
++				require.EqualError(t, err, fmt.Sprintf("'%s' is a reserved property name", tt.input))
++			} else {
++				require.NoError(t, err)
++			}
 +		})
 +	}
 +}
++
+ func TestValidateReservedPropertyNameSuffix(t *testing.T) {
+ 	tests := []struct {
+ 		name    string
 ```
 
-**File**: `modules/multi2vec-google/clients/google.go` (modified, +9/-0)
+**File**: `usecases/schema/class.go` (modified, +3/-0)
 ```diff
-@@ -27,6 +27,7 @@ import (
- 	"github.com/pkg/errors"
- 	"github.com/sirupsen/logrus"
- 	"github.com/weaviate/weaviate/modules/multi2vec-google/ent"
-+	"github.com/weaviate/weaviate/usecases/build"
- 	"github.com/weaviate/weaviate/usecases/modulecomponents"
- 	libvectorizer "github.com/weaviate/weaviate/usecases/vectorizer"
- )
-@@ -236,6 +237,7 @@ func (v *google) sendRequest(ctx context.Context,
- 		return 0, nil, errors.Wrapf(err, "Google API Key")
+@@ -154,6 +154,9 @@ func (h *Handler) AddClass(ctx context.Context, principal *models.Principal,
  	}
- 	req.Header.Add("Content-Type", "application/json; charset=utf-8")
-+	req.Header.Set("x-goog-api-client", googleAPIClientHeader())
- 	if v.useGeminiApi(config) {
- 		req.Header.Add("x-goog-api-key", apiKey)
- 	} else {
-@@ -264,6 +266,13 @@ func (v *google) useGeminiApi(config ent.VectorizationConfig) bool {
- 	return config.ApiEndpoint == "generativelanguage.googleapis.com"
+ 
+ 	for _, prop := range cls.Properties {
++		if err := schema.ValidateReservedPropertyNameIgnoringCase(prop.Name); err != nil {
++			return nil, 0, err
++		}
+ 		if err := schema.ValidateReservedPropertyNameSuffix(prop.Name); err != nil {
+ 			return nil, 0, err
+ 		}
+```
+
+**File**: `usecases/schema/class_test.go` (modified, +38/-13)
+```diff
+@@ -202,28 +202,28 @@ func Test_AddClass(t *testing.T) {
+ 		assert.EqualError(t, err, fmt.Sprintf("parse class name: class name `%s` is reserved", config.DefaultRaftDir))
+ 	})
+ 
+-	t.Run("with property name ending in reserved index suffix", func(t *testing.T) {
+-		suffixes := []string{
+-			"foo_searchable",
+-			"foo_rangeable",
+-			"foo_temp",
+-			"foo__meta_count",
+-			"foo_propertyLength",
+-			"foo_nullState",
+-		}
+-		for _, propName := range suffixes {
+-			t.Run(propName, func(t *testing.T) {
++	t.Run("with reserved property name or suffix", func(t *testing.T) {
++		for _, tt := range []struct{ propName, wantErr string }{
++			{propName: "foo_searchable", wantErr: "reserved for internal indices"},
++			{propName: "foo_rangeable", wantErr: "reserved for internal indices"},
++			{propName: "foo_temp", wantErr: "reserved for internal indices"},
++			{propName: "foo__meta_count", wantErr: "reserved for internal indices"},
++			{propName: "foo_propertyLength", wantErr: "reserved for internal indices"},
++			{propName: "foo_nullState", wantErr: "reserved for internal indices"},
++			{propName: "_ID", wantErr: "'_ID' is a reserved property name"},
++		} {
++			t.Run(tt.propName, func(t *testing.T) {
+ 				handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
+ 				class := &models.Class{
+ 					Class: "NewClass",
+ 					Properties: []*models.Property{
+-						{DataType: []string{"text"}, Name: propName},
++						{DataType: []string{"text"}, Name: tt.propName},
+ 					},
+ 					Vectorizer:        "none",
+ 					ReplicationConfig: &models.ReplicationConfig{Factor: 1},
+ 				}
+ 				_, _, err := handler.AddClass(ctx, nil, class)
+-				require.ErrorContains(t, err, "reserved for internal indices")
++				require.ErrorContains(t, err, tt.wantErr)
+ 				fakeSchemaManager.AssertNotCalled(t, "AddClass", mock.Anything, mock.Anything)
+ 			})
+ 		}
+@@ -2740,6 +2740,31 @@ func TestRestoreClass_KeepsBackedUpVectorConfig(t *testing.T) {
+ 	}
  }
  
-+func googleAPIClientHeader() string {
-+	if build.Version != "" {
-+		return fmt.Sprintf("weaviate/%s", build.Version)
++// A backed-up property differing from a reserved name only in case still restores.
++func TestRestoreClass_KeepsReservedNameInOtherCase(t *testing.T) {
++	handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
++	backedUp := &models.Class{
++		Class:      "Movies",
++		Properties: []*models.Property{{Name: "_ID", DataType: schema.DataTypeText.PropString()}},
 +	}
-+	return "weaviate"
++	schemaBytes, err := json.Marshal(backedUp)
++	require.NoError(t, err)
++	shardingCfg, err := shardingConfig.ParseConfig(nil, 1)
++	require.NoError(t, err)
++	nodes := mocks.NewMockNodeSelector("node1")
++	shardingState, err := sharding.InitState(backedUp.Class, shardingCfg, nodes.LocalName(), nodes.StorageCandidates(), 1, false)
++	require.NoError(t, err)
++	shardingBytes, err := shardingState.JSON()
++	require.NoError(t, err)
++
++	fakeSchemaManager.On("ReadOnlyClass", mock.Anything).Return((*models.Class)(nil)).Maybe()
++	fakeSchemaManager.On("RestoreClass", mock.Anything, mock.Anything).Return(nil)
++
++	descriptor := backup.ClassDescriptor{Name: backedUp.Class, Schema: schemaBytes, ShardingState: shardingBytes}
++	require.NoError(t, handler.RestoreClass(context.Background(), &descriptor, map[string]string{}, false, false))
++	fakeSchemaManager.AssertCalled(t, "RestoreClass", mock.Anything, mock.Anything)
 +}
 +
- func (v *google) getVertexPayload(text, img, vid string, config ent.VectorizationConfig) embeddingsRequest {
- 	inst := instance{}
- 	if text != "" {
+ // TestRestoreClass_StripNamespaces asserts graduation restore strips cross-ref
+ // DataTypes, not just the class name. The assertion captures the class handed
+ // to schemaManager.RestoreClass, so the call wiring is pinned too.
 ```
 
-**File**: `modules/multi2vec-google/clients/google_test.go` (modified, +23/-0)
+**File**: `usecases/schema/property.go` (modified, +5/-2)
 ```diff
-@@ -26,6 +26,7 @@ import (
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 	"github.com/weaviate/weaviate/modules/multi2vec-google/ent"
-+	"github.com/weaviate/weaviate/usecases/build"
- 	"github.com/weaviate/weaviate/usecases/modulecomponents/apikey"
- )
- 
-@@ -487,6 +488,7 @@ type fakeHandler struct {
- 
- func (f *fakeHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
- 	assert.Equal(f.t, http.MethodPost, r.Method)
-+	assert.Equal(f.t, "weaviate", r.Header.Get("x-goog-api-client"))
- 
- 	if f.serverError != nil {
- 		embeddingResponse := &embeddingsResponse{
-@@ -552,6 +554,7 @@ type fakeGeminiHandler struct {
- 
- func (f *fakeGeminiHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
- 	assert.Equal(f.t, http.MethodPost, r.Method)
-+	assert.Equal(f.t, "weaviate", r.Header.Get("x-goog-api-client"))
- 
- 	if f.serverError != nil {
- 		resp := &batchEmbedResponse{
-@@ -841,3 +844,23 @@ func newTestClient(serverURL string) *google {
- 		logger: nullLogger(),
- 	}
- }
-+
-+func TestGoogleAPIClientHeader(t *testing.T) {
-+	orig := build.Version
-+	t.Cleanup(func() { build.Version = orig })
-+
-+	tests := []struct {
-+		name    string
-+		version string
-+		want    string
-+	}{
-+		{name: "empty version", version: "", want: "weaviate"},
-+		{name: "nonempty version", version: "1.2.3", want: "weaviate/1.2.3"},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			build.Version = tt.version
-+			assert.Equal(t, tt.want, googleAPIClientHeader())
-+		})
-+	}
-+}
+@@ -79,11 +79,14 @@ func (h *Handler) AddClassProperty(ctx context.Context, principal *models.Princi
+ 		if prop.DataType == nil {
+ 			return nil, 0, fmt.Errorf("property must contain dataType")
+ 		}
+-		// Skip the suffix check when merging an already-existing property so
+-		// legacy schemas created before the restriction remain upsert-able.
++		// Skip the creation-only name checks when merging an already-existing
++		// property, so schemas holding such names stay upsert-able.
+ 		if merge && existingLowerNames[strings.ToLower(prop.Name)] {
+ 			continue
+ 		}
++		if err := schema.ValidateReservedPropertyNameIgnoringCase(prop.Name); err != nil {
++			return nil, 0, err
++		}
+ 		if err := schema.ValidateReservedPropertyNameSuffix(prop.Name); err != nil {
+ 			return nil, 0, err
+ 		}
 ```
 
-**File**: `modules/text2vec-google/clients/google.go` (modified, +9/-0)
+**File**: `usecases/schema/property_test.go` (modified, +37/-34)
 ```diff
-@@ -23,6 +23,7 @@ import (
- 	"time"
+@@ -134,49 +134,50 @@ func TestHandler_AddProperty(t *testing.T) {
+ func TestHandler_AddProperty_ReservedSuffix(t *testing.T) {
+ 	ctx := context.Background()
  
- 	"github.com/weaviate/weaviate/entities/moduletools"
-+	"github.com/weaviate/weaviate/usecases/build"
- 	"github.com/weaviate/weaviate/usecases/modulecomponents"
- 	"github.com/weaviate/weaviate/usecases/modulecomponents/apikey"
- 	"github.com/weaviate/weaviate/usecases/monitoring"
-@@ -199,6 +200,7 @@ func (v *google) vectorize(ctx context.Context, input []string, taskType taskTyp
- 		return nil, errors.Wrapf(err, "Google API Key")
- 	}
- 	req.Header.Add("Content-Type", "application/json")
-+	req.Header.Set("x-goog-api-client", googleAPIClientHeader())
- 	if useGenerativeAIEndpoint {
- 		req.Header.Add("x-goog-api-key", apiKey)
- 	} else {
-@@ -234,6 +236,13 @@ func (v *google) useGenerativeAIEndpoint(config settings) (bool, string) {
- 	return false, fmt.Sprintf("vertex_ai:%s:%s", config.Location, config.Model)
- }
+-	suffixes := []string{
+-		"foo_searchable",
+-		"foo_rangeable",
+-		"foo_temp",
+-		"foo__meta_count",
+-		"foo_propertyLength",
+-		"foo_nullState",
+-		"foo_Rangeable",
+-	}
+-
+-	t.Run("rejects new property with reserved suffix", func(t *testing.T) {
+-		for _, propName := range suffixes {
+-			t.Run(propName, func(t *testing.T) {
+-				handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
+-				class := &models.Class{
+-					Class:             "NewClass",
+-					Vectorizer:        "none",
+-					ReplicationConfig: &models.ReplicationConfig{Factor: 1},
+-				}
+-				fakeSchemaManager.On("AddClass", mock.Anything, mock.Anything).Return(nil)
+-				fakeSchemaManager.On("ReadOnlyClass", class.Class).Return(class)
+-				_, _, err := handler.AddClass(ctx, nil, class)
+-				require.NoError(t, err)
++	t.Run("rejects new property with reserved name or suffix", func(t *testing.T) {
++		for _, tt := range []struct{ propName, wantErr string }{
++			{propName: "foo_searchable", wantErr: "reserved for internal indices"},
++			{propName: "foo_rangeable", wantErr: "reserved for internal indices"},
++			{propName: "foo_temp", wantErr: "reserved for internal indices"},
++			{propName: "foo__meta_count", wantErr: "reserved for internal indices"},
++			{propName: "foo_propertyLength", wantErr: "reserved for internal indices"},
++			{propName: "foo_nullState", wantErr: "reserved for internal indices"},
++			{propName: "foo_Rangeable", wantErr: "reserved for internal indices"},
++			{propName: "_ID", wantErr: "'_ID' is a reserved property name"},
++		} {
++			for _, merge := range []bool{false, true} {
++				t.Run(fmt.Sprintf("%s/merge=%t", tt.propName, merge), func(t *testing.T) {
++					handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
++					class := &models.Class{
++						Class:             "NewClass",
++						Vectorizer:        "none",
++						ReplicationConfig: &models.ReplicationConfig{Factor: 1},
++					}
++					fakeSchemaManager.On("AddClass", mock.Anything, mock.Anything).Return(nil)
++					fakeSchemaManager.On("ReadOnlyClass", class.Class).Return(class)
++					_, _, err := handler.AddClass(ctx, nil, class)
++					require.NoError(t, err)
  
-+func googleAPIClientHeader() string {
-+	if build.Version != "" {
-+		return fmt.Sprintf("weaviate/%s", build.Version)
-+	}
-+	return "weaviate"
-+}
-+
- func (v *google) getPayload(useGenerativeAI bool, input []string,
- 	taskType taskType, title string, config settings,
- ) any {
-```
-
-**File**: `modules/text2vec-google/clients/google_test.go` (modified, +22/-0)
-```diff
-@@ -28,6 +28,7 @@ import (
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 	"github.com/weaviate/weaviate/entities/schema"
-+	"github.com/weaviate/weaviate/usecases/build"
- 	"github.com/weaviate/weaviate/usecases/config"
- 	"github.com/weaviate/weaviate/usecases/modulecomponents"
- 	"github.com/weaviate/weaviate/usecases/modulecomponents/apikey"
-@@ -291,6 +292,7 @@ type fakeHandler struct {
+-				prop := &models.Property{
+-					Name:     propName,
+-					DataType: schema.DataTypeText.PropString(),
+-				}
+-				_, _, err = handler.AddClassProperty(ctx, nil, class.Class, false, prop)
+-				require.ErrorContains(t, err, "reserved for internal indices")
+-				fakeSchemaManager.AssertNotCalled(t, "AddProperty", mock.Anything, mock.Anything)
+-			})
++					prop := &models.Property{
++						Name:     tt.propName,
++						DataType: schema.DataTypeText.PropString(),
++					}
++					_, _, err = handler.AddClassProperty(ctx, nil, class.Class, merge, prop)
++					require.ErrorContains(t, err, tt.wantErr)
++					fakeSchemaManager.AssertNotCalled(t, "AddProperty", mock.Anything, mock.Anything)
++				})
++			}
+ 		}
+ 	})
  
- func (f *fakeHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
- 	assert.Equal(f.t, http.MethodPost, r.Method)
-+	assert.Equal(f.t, "weaviate", r.Header.Get("x-goog-api-client"))
+ 	t.Run("allows merge upsert of already-existing legacy property", func(t *testing.T) {
+ 		for _, tt := range []struct{ legacy, upsert string }{
+ 			{legacy: "foo_searchable", upsert: "Foo_searchable"},
+ 			{legacy: "foo_Rangeable", upsert: "foo_RANGEABLE"},
++			{legacy: "_ID", upsert: "_ID"},
+ 		} {
+ 			t.Run(tt.legacy, func(t *testing.T) {
+-				// Simulate a legacy schema that predates the suffix restriction by
+-				// placing the property directly into class.Properties, bypassing AddClass.
++				// The property goes straight into class.Properties, bypassing AddClass's name checks.
+ 				handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
+ 				legacyProp := &models.Property{
+ 					Name:     tt.legacy,
+@@ -190,7 +191,7 @@ func TestHandler_AddProperty_ReservedSuffix(t *testing.T) {
+ 				}
  
- 	if f.writeError(w) {
- 		return
-@@ -482,3 +484,23 @@ func (f fakeClassConfig) Tenant() string                                  { retu
- func (f fakeClassConfig) TargetVector() string                            { return "" }
- func (f fakeClassConfig) PropertiesDataTypes() map[string]schema.DataType { return nil }
- func (f fakeClassConfig) Config() *config.Config                          { return nil }
-+
-+func TestGoogleAPIClientHeader(t *testing.T) {
-+	orig := build.Version
-+	t.Cleanup(func() { build.Version = orig })
-+
-+	tests := []struct {
-+		name    string
-+		version string
-+		want    string
-+	}{
-+		{name: "empty version", version: "", want: "weaviate"},
-+		{name: "nonempty version", version: "1.2.3", want: "weaviate/1.2.3"},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			build.Version = tt.version
-+			assert.Equal(t, tt.want, googleAPIClientHeader())
-+		})
-+	}
-+}
+ 				// merge=true with a name matching an existing property must skip the
+-				// suffix check (case-insensitively) so legacy schemas stay upsert-able.
++				// creation-only name checks (case-insensitively) so such schemas stay upsert-able.
+ 				fakeSchemaManager.On("ReadOnlyClass", class.Class).Return(class)
+ 				fakeSchemaManager.On("ReadOnlyVersionedClass", class.Class).
+ 					Return(versioned.Class{Class: class, Version: 1}).Maybe()
+@@ -201,6 +202,8 @@ func TestHandler_AddProperty_ReservedSuffix(t *testing.T) {
+ 				}
+ 				_, _, err := handler.AddClassProperty(ctx, nil, class.Class, true, upsert)
+ 				require.NoError(t, err)
++				// A case variant reaching AddProperty overwrites the existing property's index settings.
++				fakeSchemaManager.AssertNotCalled(t, "AddProperty", mock.Anything, mock.Anything)
+ 			})
+ 		}
+ 	})
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14277** (2026-12-14): Warn about data-root directories no collection owns (@amourao)
-- **PR #14272** (2026-12-14): fix(db): incoming reads skip the class-version wait on a node not ready (@moogacs)
-- **PR #14271** (2026-12-14): backport: fix(modules): send x-goog-api-client header on Google API requests (@antas-marcin)
-- **PR #14270** (closed): dependencies(update): bump github.com/klauspost/compress from 1.19.2 to 1.20.2 in /test/acceptance_with_go_client (@dependabot[bot])
-- **PR #14269** (2026-12-14): security: bump go-openapi/swag/yamlutils to v0.27.1 (@antas-marcin)
-- **PR #14268** (2026-12-14): chore(deps): bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6 (@dependabot[bot])
+- **PR #14299** (2026-12-15): Merge stable/v1.41 into main (@antas-marcin)
+- **PR #14298** (2026-12-15): Merge stable/v1.40 into stable/v1.41 (@antas-marcin)
+- **PR #14296** (2026-12-15): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
+- **PR #14295** (2026-12-15): deps: bump go.opentelemetry.io/otel libraries to v1.48.0 (@antas-marcin)
+- **PR #14294** (2026-12-15): Merge stable/v1.41 into main (@antas-marcin)
+- **PR #14293** (2026-12-15): feat(monitoring): add usage counter for featureProjection (@antas-marcin)
 
 ---
 
@@ -2319,31 +2246,65 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. db): incoming reads skip the class-version wait on a node not ready
+## X. Restore the crash image right after the shut mark
 
 **RULE**:
-When implementing operations in `adapters/handlers/rest/configure_api.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `adapters/repos/db/shard_lazyloader_unload_crash_integration_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4a62d01d`: db): incoming reads skip the class-version wait on a node not ready. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0e7acfda`: Restore the crash image right after the shut mark. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/handlers/rest/configure_api.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/shard_lazyloader_unload_crash_integration_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	repo.SetNodeReady(appState.ClusterService.Ready)
+// shutFlushVectorIndex takes the crash image in Flush once the shard is marked shut, so a put's queue flush never takes it.
+type shutFlushVectorIndex struct {
+	VectorIndex
+	shard *Shard
+	image func()
+}
+
+func (s shutFlushVectorIndex) Flush() error {
+	if s.shard.shut.Load() {
+		s.image()
+	}
+	return s.VectorIndex.Flush()
+}
+
+// onTeardownQueueFlush wraps the index the vector queue flushes itself, which the teardown flushes first.
+func onTeardownQueueFlush(t *testing.T, s *Shard, image func()) {
+	t.Helper()
+	slot, ok := s.vectors.get("")
+	require.True(t, ok)
+	q := slot.queue
+	require.False(t, q.asyncEnabled, "only a synchronous queue flushes its own index")
+	orig := q.vectorIndex
+	q.vectorIndex = shutFlushVectorIndex{VectorIndex: orig, shard: s, image: image}
+	t.Cleanup(func() { q.vectorIndex = orig })
+}
+
+		{name: "shut marked, before the vector queue flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
+			onTeardownQueueFlush(t, lazy.currentShard(), image)
+		}},
+		{name: "after the vector queue flush, before the vector index flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
+		{name: "teardown finished"},
+			if tt.arm != nil {
+				tt.arm(t, lazy, imag
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		{name: "before the vector index flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
+		{name: "teardown finished", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {}},
+			tt.arm(t, lazy, image)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4a62d01d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0e7acfda` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

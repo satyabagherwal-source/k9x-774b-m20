@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T14:37:34.507Z",
+  "timestamp": "2026-12-15T18:29:27.172Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-weaviate-weaviate-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [weaviate-weaviate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T14:37:34.507Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T18:29:27.172Z`  
 > **Learning ID**: `LEARN-EVO-weaviate-weaviate-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from weaviate-weaviate-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source**: github ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
-> **Source Version**: `fabca5b1`  
+> **Source Version**: `d2e4c93d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T14:37:28.486Z  
+> **Timestamp**: 2026-12-15T18:29:21.335Z  
 > **Learning ID**: `learn-github-weaviate-weaviate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T14:37:28.481Z  
+> **Harvest Timestamp**: 2026-12-15T18:29:21.126Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16994 stars
+- **Stars / Engagement**: 16999 stars
 
 ---
 
@@ -1761,743 +1761,486 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fabca5b1` (2026-12-11)
-**Commit Message**: chore: remove unused LaunchDarkly integration (#14235)
+### Incident Patch 1: `0e7acfda` (2026-12-15)
+**Commit Message**: Restore the crash image right after the shut mark
 
-* chore: remove unused LaunchDarkly integration
+The teardown flushes each vector queue before the vector indexes, and a
+synchronous queue flushes its own index, so the row reached through the
+slot index's Flush was later than the old shut-marked point. A new row
+wraps the queue's index and takes the image once the shard is shut; the
+existing row is renamed to the point it reaches. Every armed row now
+asserts its image was taken inside the teardown.
 
-* remove ptr func
-
-**File**: `adapters/handlers/rest/configure_api.go` (modified, +2/-15)
+**File**: `adapters/repos/db/shard_lazyloader_unload_crash_integration_test.go` (modified, +35/-3)
 ```diff
-@@ -766,14 +766,6 @@ func MakeAppState(ctx, serverShutdownCtx context.Context, options *swag.CommandL
+@@ -41,6 +41,32 @@ func (c crashImageVectorIndex) Shutdown(ctx context.Context) error {
+ 	return err
+ }
  
- 	offloadmod, _ := appState.Modules.OffloadBackend("offload-s3")
- 
--	collectionRetrievalStrategyConfigFlag := configRuntime.NewFeatureFlag(
--		configRuntime.CollectionRetrievalStrategyLDKey,
--		string(configRuntime.LeaderOnly),
--		appState.LDIntegration,
--		configRuntime.CollectionRetrievalStrategyEnvVariable,
--		appState.Logger,
--	)
--
- 	// Created here (not in the DTM wiring) so it can be injected into the schema
- 	// manager at construction, and so the edit-op liveness provider is installed
- 	// before ClusterService.Open drives restore-time shard loads.
-@@ -791,7 +783,7 @@ func MakeAppState(ctx, serverShutdownCtx context.Context, options *swag.CommandL
- 		vectorIndex.ParseAndValidateConfig, appState.Modules, inverted.ValidateConfig,
- 		appState.Modules, appState.Cluster,
- 		offloadmod, *schemaParser,
--		collectionRetrievalStrategyConfigFlag,
-+		configRuntime.CollectionRetrievalStrategyFromEnv(appState.Logger),
- 		appState.NamespacesController,
- 		dropVectorEnqueuer,
- 		appState.NamespaceQualifier,
-@@ -1818,15 +1810,10 @@ func startupRoutine(ctx, serverShutdownCtx context.Context, options *swag.Comman
- 	logger.WithField("action", "startup").WithField("startup_time_left", timeTillDeadline(ctx)).
- 		Debug("created startup context, nothing done so far")
- 
--	ldInteg, err := configRuntime.ConfigureLDIntegration()
--	if err != nil {
--		logger.WithField("action", "startup").Infof("Feature flag LD integration disabled: %s", err)
--	}
--	appState.LDIntegration = ldInteg
- 	// Load the config using the flags
- 	serverConfig := &config.WeaviateConfig{}
- 	appState.ServerConfig = serverConfig
--	err = serverConfig.LoadConfig(options, logger)
-+	err := serverConfig.LoadConfig(options, logger)
- 	if err != nil {
- 		logger.WithField("action", "startup").Errorf("could not load config: %v", err)
- 		logger.Exit(1)
-```
-
-**File**: `adapters/handlers/rest/state/state.go` (modified, +0/-2)
-```diff
-@@ -34,7 +34,6 @@ import (
- 	"github.com/weaviate/weaviate/usecases/backup"
- 	"github.com/weaviate/weaviate/usecases/cluster"
- 	"github.com/weaviate/weaviate/usecases/config"
--	configRuntime "github.com/weaviate/weaviate/usecases/config/runtime"
- 	exportUsecase "github.com/weaviate/weaviate/usecases/export"
- 	"github.com/weaviate/weaviate/usecases/license"
- 	"github.com/weaviate/weaviate/usecases/memwatch"
-@@ -68,7 +67,6 @@ type State struct {
- 
- 	ServerConfig  *config.WeaviateConfig
- 	License       *license.State
--	LDIntegration *configRuntime.LDIntegration
- 	Logger        *logrus.Logger
- 	gqlMutex      sync.Mutex
- 	GraphQL       graphql.GraphQL
-```
-
-**File**: `go.mod` (modified, +0/-10)
-```diff
-@@ -58,8 +58,6 @@ require (
- 	github.com/jessevdk/go-flags v1.6.1
- 	github.com/jonboulle/clockwork v0.5.0
- 	github.com/klauspost/compress v1.19.2
--	github.com/launchdarkly/go-sdk-common/v3 v3.5.0
--	github.com/launchdarkly/go-server-sdk/v7 v7.15.4
- 	github.com/mark3labs/mcp-go v1.0.0
- 	github.com/maypok86/otter/v2 v2.2.1
- 	github.com/minio/minio-go/v7 v7.2.1
-@@ -195,7 +193,6 @@ require (
- 	github.com/google/pprof v0.0.0-20240625030939-27f56978b8b0 // indirect
- 	github.com/google/s2a-go v0.1.9 // indirect
- 	github.com/googleapis/enterprise-certificate-proxy v0.3.20 // indirect
--	github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f // indirect
- 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0 // indirect
- 	github.com/hashicorp/errwrap v1.1.0 // indirect
- 	github.com/hashicorp/go-immutable-radix v1.3.1 // indirect
-@@ -212,12 +209,6 @@ require (
- 	github.com/klauspost/crc32 v1.3.0 // indirect
- 	github.com/kylelemons/godebug v1.1.0 // indirect
- 	github.com/lanrat/extsort v1.0.2 // indirect
--	github.com/launchdarkly/ccache v1.1.0 // indirect
--	github.com/launchdarkly/eventsource v1.10.0 // indirect
--	github.com/launchdarkly/go-jsonstream/v3 v3.1.1 // indirect
--	github.com/launchdarkly/go-sdk-events/v3 v3.6.2 // indirect
--	github.com/launchdarkly/go-semver v1.0.3 // indirect
--	github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1 // indirect
- 	github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e // indirect
- 	github.com/magiconair/properties v1.8.10 // indirect
- 	github.com/mailru/easyjson v0.7.7 // indirect
-@@ -241,7 +232,6 @@ require (
- 	github.com/opencontainers/image-spec v1.1.1 // indirect
- 	github.com/parquet-go/bitpack v1.0.0 // indirect
- 	github.com/parquet-go/jsonlite v1.0.0 // indirect
--	github.com/patrickmn/go-cache v2.1.0+incompatible // indirect
- 	github.com/philhofer/fwd v1.2.0 // indirect
- 	github.com/pierrec/lz4/v4 v4.1.28 // indirect
- 	github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 // indirect
-```
-
-**File**: `go.sum` (modified, +0/-28)
-```diff
-@@ -360,8 +360,6 @@ github.com/googleapis/enterprise-certificate-proxy v0.3.20 h1:t/xL64VUoN69MuMRQu
- github.com/googleapis/enterprise-certificate-proxy v0.3.20/go.mod h1:L3D/IQExI6LqEjBdXcZQ1WluSgigQmSwBboFstVPM4w=
- github.com/googleapis/gax-go/v2 v2.24.0 h1:myMaPYyF9MecEmvQqMqomIwn9t/4KCZN9qnwsS76wlg=
- github.com/googleapis/gax-go/v2 v2.24.0/go.mod h1:IaTHBDd7NHxSCiu0vEs8pQZu4dGZrWwuSoxCnk16OFM=
--github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f h1:kOkUP6rcVVqC+KlKKENKtgfFfJyDySYhqL9srXooghY=
--github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f/go.mod h1:FecbI9+v66THATjSRHfNgh1IVFe/9kFxbXtjV0ctIMA=
- github.com/grpc-ecosystem/go-grpc-middleware v1.4.0 h1:UH//fgunKIs4JdUbpDl1VZCDaL56wXCB/5+wF6uHfaI=
- github.com/grpc-ecosystem/go-grpc-middleware v1.4.0/go.mod h1:g5qyo/la0ALbONm6Vbp88Yd8NsDy6rZz+RcrMPxvld8=
- github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0 h1:5VipnvEpbqr2gA2VbM+nYVbkIF28c5ZQfqCBQ5g2xfk=
-@@ -431,8 +429,6 @@ github.com/json-iterator/go v1.1.10/go.mod h1:KdQUCv79m/52Kvf8AW2vK1V8akMuk1QjK/
- github.com/json-iterator/go v1.1.11/go.mod h1:KdQUCv79m/52Kvf8AW2vK1V8akMuk1QjK/uOdHXbAo4=
- github.com/julienschmidt/httprouter v1.2.0/go.mod h1:SYymIcj16QtmaHHD7aYtjjsJG7VTCxuUUipMqKk8s4w=
- github.com/julienschmidt/httprouter v1.3.0/go.mod h1:JR6WtHb+2LUe8TCKY3cZOxFyyO8IZAc4RVcycCCAKdM=
--github.com/karlseguin/expect v1.0.2-0.20190806010014-778a5f0c6003 h1:vJ0Snvo+SLMY72r5J4sEfkuE7AFbixEP2qRbEcum/wA=
--github.com/karlseguin/expect v1.0.2-0.20190806010014-778a5f0c6003/go.mod h1:zNBxMY8P21owkeogJELCLeHIt+voOSduHYTFUbwRAV8=
- github.com/karrick/godirwalk v1.15.3 h1:0a2pXOgtB16CqIqXTiT7+K9L73f74n/aNQUnH6Ortew=
- github.com/karrick/godirwalk v1.15.3/go.mod h1:j4mkqPuvaLI8mp1DroR3P6ad7cyYd4c1qeJ3RV7ULlk=
- github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51 h1:Z9n2FFNUXsshfwJMBgNA0RU6/i7WVaAegv3PtuIHPMs=
-@@ -460,24 +456,6 @@ github.com/kylelemons/godebug v1.1.0 h1:RPNrshWIDI6G2gRW9EHilWtl7Z6Sb1BR0xunSBf0
- github.com/kylelemons/godebug v1.1.0/go.mod h1:9/0rRGxNHcop5bhtWyNeEfOS8JIWk580+fNqagV/RAw=
- github.com/lanrat/extsort v1.0.2 h1:p3MLVpQEPwEGPzeLBb+1eSErzRl6Bgjgr+qnIs2RxrU=
- github.com/lanrat/extsort v1.0.2/go.mod h1:ivzsdLm8Tv+88qbdpMElV6Z15StlzPUtZSKsGb51hnQ=
--github.com/launchdarkly/ccache v1.1.0 h1:voD1M+ZJXR3MREOKtBwgTF9hYHl1jg+vFKS/+VAkR2k=
--github.com/launchdarkly/ccache v1.1.0/go.mod h1:TlxzrlnzvYeXiLHmesMuvoZetu4Z97cV1SsdqqBJi1Q=
--github.com/launchdarkly/eventsource v1.10.0 h1:H9Tp6AfGu/G2qzBJC26iperrvwhzdbiA/gx7qE2nDFI=
--github.com/launchdarkly/eventsource v1.10.0/go.mod h1:J3oa50bPvJesZqNAJtb5btSIo5N6roDWhiAS3IpsKck=
--github.com/launchdarkly/go-jsonstream/v3 v3.1.1 h1:ugupp2eNtwVbr69KCdeUrm1vUf1/3ju4Wdliaob95uY=
--github.com/launchdarkly/go-jsonstream/v3 v3.1.1/go.mod h1:ZBjhKq8mhArCtqotGRGnteY6eXpNm1GaOdUSZHh+ZjM=
--github.com/launchdarkly/go-sdk-common/v3 v3.5.0 h1:DsfTimg4BZO2hQPeeeEZYZVsP25pAWEdq/rKv/b7HJU=
--github.com/launchdarkly/go-sdk-common/v3 v3.5.0/go.mod h1:6MNeeP8b2VtsM6I3TbShCHW/+tYh2c+p5dB+ilS69sg=
--github.com/launchdarkly/go-sdk-events/v3 v3.6.2 h1:X5sxi1Hz5Cj8wOyXiNnJzCcCGiGIy9IOSEk31lCfDXM=
--github.com/launchdarkly/go-sdk-events/v3 v3.6.2/go.mod h1:s86HRgbVAHjoQjQEOzgOB+ZKWlU4wwHAeDa/5N6MwO0=
--github.com/launchdarkly/go-semver v1.0.3 h1:agIy/RN3SqeQDIfKkl+oFslEdeIs7pgsJBs3CdCcGQM=
--github.com/launchdarkly/go-semver v1.0.3/go.mod h1:xFmMwXba5Mb+3h72Z+VeSs9ahCvKo2QFUTHRNHVqR28=
--github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1 h1:rTgcYAFraGFj7sBMB2b7JCYCm0b9kph4FaMX02t4osQ=
--github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1/go.mod h1:fPS5d+zOsgFnMunj+Ki6jjlZtFvo4h9iNbtNXxzYn58=
--github.com/launchdarkly/go-server-sdk/v7 v7.15.4 h1:Mp0P1Kqds6ekOdre6+PBhPV2wNhjDnf0GzGAyq4ugSg=
--github.com/launchdarkly/go-server-sdk/v7 v7.15.4/go.mod h1:oRUugzU7uSGm2vg7iLdJg2R/aZbqgrt07layMPLyVsw=
--github.com/launchdarkly/go-test-helpers/v3 v3.1.0 h1:E3bxJMzMoA+cJSF3xxtk2/chr1zshl1ZWa0/oR+8bvg=
--github.com/launchdarkly/go-test-helpers/v3 v3.1.0/go.mod h1:Ake5+hZFS/DmIGKx/cizhn5W9pGA7pplcR7xCxWiLIo=
- github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e h1:Q6MvJtQK/iRcRtzAscm/zF23XxJlbECiGPyRicsX+Ak=
- github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e/go.mod h1:autxFIvghDt3jPTLoqZ9OZ7s9qTGNAWmYCjVFWPX/zg=
- github.com/magiconair/properties v1.8.10 h1:s31yESBquKXCV9a/ScB3ESkOjUYYv+X0rg8SYxI99mE=
-@@ -562,8 +540,6 @@ github.com/parquet-go/parquet-go v0.32.0 h1:NWDqTUHfrCS4cJP/Fj2HlxvqsrVedWG3sayM
- github.com/parquet-go/parquet-go v0.32.0/go.mod h1:navtkAYr2LGoJVp141oXPlO/sxLvaOe3la2JEoD8+rg=
- github.com/pascaldekloe/goe v0.1.0 h1:cBOtyMzM9HTpWjXfbbunk26uA6nG3a8n06Wieeh0MwY=
- github.com/pascaldekloe/goe v0.1.0/go.mod h1:lzWF7FIEvWOWxwDKqyGYQf6ZUaNfKdP144TG7ZOy1lc=
--github.com/patrickmn/go-cache v2.1.0+incompatible h1:HRMgzkcYKYpi3C8ajMPV8OFXaaRUnok+kx1WdO15EQc=
--github.com/patrickmn/go-cache v2.1.0+incompatible/go.mod h1:3Qf8kWWT7OJRJbdiICTKqZju1ZixQ/KpMGzzAfe6+WQ=
- github.com/pbnjay/memory v0.0.0-20210728143218-7b4eea64cf58 h1:onHth
-```
-
-**File**: `test/acceptance_with_go_client/go.mod` (modified, +0/-10)
-```diff
-@@ -120,7 +120,6 @@ require (
- 	github.com/google/s2a-go v0.1.11 // indirect
- 	github.com/googleapis/enterprise-certificate-proxy v0.3.24 // indirect
- 	github.com/googleapis/gax-go/v2 v2.27.0 // indirect
--	github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f // indirect
- 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0 // indirect
- 	github.com/hashicorp/errwrap v1.1.0 // indirect
- 	github.com/hashicorp/go-hclog v1.6.3 // indirect
-@@ -140,14 +139,6 @@ require (
- 	github.com/klauspost/cpuid/v2 v2.4.0 // indirect
- 	github.com/klauspost/crc32 v1.3.0 // indirect
- 	github.com/lanrat/extsort v1.0.2 // indirect
--	github.com/launchdarkly/ccache v1.1.0 // indirect
--	github.com/launchdarkly/eventsource v1.10.0 // indirect
--	github.com/launchdarkly/go-jsonstream/v3 v3.1.1 // indirect
--	github.com/launchdarkly/go-sdk-common/v3 v3.5.0 // indirect
--	github.com/launchdarkly/go-sdk-events/v3 v3.6.2 // indirect
--	github.com/launchdarkly/go-semver v1.0.3 // indirect
--	github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1 // indirect
--	github.com/launchdarkly/go-server-sdk/v7 v7.15.4 // indirect
- 	github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e // indirect
- 	github.com/magiconair/properties v1.8.10 // indirect
- 	github.com/mailru/easyjson v0.9.2 // indirect
-@@ -175,7 +166,6 @@ require (
- 	github.com/oklog/ulid v1.3.1 // indirect
- 	github.com/opencontainers/go-digest v1.0.0 // indirect
- 	github.com/opencontainers/image-spec v1.1.1 // indirect
--	github.com/patrickmn/go-cache v2.1.0+incompatible // indirect
- 	github.com/philhofer/fwd v1.2.0 // indirect
- 	github.com/pierrec/lz4/v4 v4.1.28 // indirect
- 	github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 // indirect
-```
-
-**File**: `test/acceptance_with_go_client/go.sum` (modified, +0/-29)
-```diff
-@@ -295,8 +295,6 @@ github.com/googleapis/enterprise-certificate-proxy v0.3.24 h1:G9iCJIY+AYVmUskKdj
- github.com/googleapis/enterprise-certificate-proxy v0.3.24/go.mod h1:hEjCmnoakQzv5ImLUp6alkY7XgLlNoAxwTXmhHHNIsI=
- github.com/googleapis/gax-go/v2 v2.27.0 h1:qe2iQOUzxb3fd6x6ewpIEixPQhJ+0Ihc/RRZhKA/2g0=
- github.com/googleapis/gax-go/v2 v2.27.0/go.mod h1:RofiqDw3ehcG4L0H1zO3D2Itpwd3/uS/7wdmbNDF1DE=
--github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f h1:kOkUP6rcVVqC+KlKKENKtgfFfJyDySYhqL9srXooghY=
--github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f/go.mod h1:FecbI9+v66THATjSRHfNgh1IVFe/9kFxbXtjV0ctIMA=
- github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0 h1:5VipnvEpbqr2gA2VbM+nYVbkIF28c5ZQfqCBQ5g2xfk=
- github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0/go.mod h1:Hyl3n6Twe1hvtd9XUXDec4pTvgMSEixRuQKPTMH2bNs=
- github.com/hashicorp/errwrap v1.0.0/go.mod h1:YH+1FKiLXxHSkmPseP+kNlulaMuP3n2brvKWEqk/Jc4=
-@@ -340,8 +338,6 @@ github.com/json-iterator/go v1.1.10/go.mod h1:KdQUCv79m/52Kvf8AW2vK1V8akMuk1QjK/
- github.com/json-iterator/go v1.1.11/go.mod h1:KdQUCv79m/52Kvf8AW2vK1V8akMuk1QjK/uOdHXbAo4=
- github.com/julienschmidt/httprouter v1.2.0/go.mod h1:SYymIcj16QtmaHHD7aYtjjsJG7VTCxuUUipMqKk8s4w=
- github.com/julienschmidt/httprouter v1.3.0/go.mod h1:JR6WtHb+2LUe8TCKY3cZOxFyyO8IZAc4RVcycCCAKdM=
--github.com/karlseguin/expect v1.0.2-0.20190806010014-778a5f0c6003 h1:vJ0Snvo+SLMY72r5J4sEfkuE7AFbixEP2qRbEcum/wA=
--github.com/karlseguin/expect v1.0.2-0.20190806010014-778a5f0c6003/go.mod h1:zNBxMY8P21owkeogJELCLeHIt+voOSduHYTFUbwRAV8=
- github.com/karrick/godirwalk v1.15.3 h1:0a2pXOgtB16CqIqXTiT7+K9L73f74n/aNQUnH6Ortew=
- github.com/karrick/godirwalk v1.15.3/go.mod h1:j4mkqPuvaLI8mp1DroR3P6ad7cyYd4c1qeJ3RV7ULlk=
- github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51 h1:Z9n2FFNUXsshfwJMBgNA0RU6/i7WVaAegv3PtuIHPMs=
-@@ -367,24 +363,6 @@ github.com/kylelemons/godebug v1.1.0 h1:RPNrshWIDI6G2gRW9EHilWtl7Z6Sb1BR0xunSBf0
- github.com/kylelemons/godebug v1.1.0/go.mod h1:9/0rRGxNHcop5bhtWyNeEfOS8JIWk580+fNqagV/RAw=
- github.com/lanrat/extsort v1.0.2 h1:p3MLVpQEPwEGPzeLBb+1eSErzRl6Bgjgr+qnIs2RxrU=
- github.com/lanrat/extsort v1.0.2/go.mod h1:ivzsdLm8Tv+88qbdpMElV6Z15StlzPUtZSKsGb51hnQ=
--github.com/launchdarkly/ccache v1.1.0 h1:voD1M+ZJXR3MREOKtBwgTF9hYHl1jg+vFKS/+VAkR2k=
--github.com/launchdarkly/ccache v1.1.0/go.mod h1:TlxzrlnzvYeXiLHmesMuvoZetu4Z97cV1SsdqqBJi1Q=
--github.com/launchdarkly/eventsource v1.10.0 h1:H9Tp6AfGu/G2qzBJC26iperrvwhzdbiA/gx7qE2nDFI=
--github.com/launchdarkly/eventsource v1.10.0/go.mod h1:J3oa50bPvJesZqNAJtb5btSIo5N6roDWhiAS3IpsKck=
--github.com/launchdarkly/go-jsonstream/v3 v3.1.1 h1:ugupp2eNtwVbr69KCdeUrm1vUf1/3ju4Wdliaob95uY=
--github.com/launchdarkly/go-jsonstream/v3 v3.1.1/go.mod h1:ZBjhKq8mhArCtqotGRGnteY6eXpNm1GaOdUSZHh+ZjM=
--github.com/launchdarkly/go-sdk-common/v3 v3.5.0 h1:DsfTimg4BZO2hQPeeeEZYZVsP25pAWEdq/rKv/b7HJU=
--github.com/launchdarkly/go-sdk-common/v3 v3.5.0/go.mod h1:6MNeeP8b2VtsM6I3TbShCHW/+tYh2c+p5dB+ilS69sg=
--github.com/launchdarkly/go-sdk-events/v3 v3.6.2 h1:X5sxi1Hz5Cj8wOyXiNnJzCcCGiGIy9IOSEk31lCfDXM=
--github.com/launchdarkly/go-sdk-events/v3 v3.6.2/go.mod h1:s86HRgbVAHjoQjQEOzgOB+ZKWlU4wwHAeDa/5N6MwO0=
--github.com/launchdarkly/go-semver v1.0.3 h1:agIy/RN3SqeQDIfKkl+oFslEdeIs7pgsJBs3CdCcGQM=
--github.com/launchdarkly/go-semver v1.0.3/go.mod h1:xFmMwXba5Mb+3h72Z+VeSs9ahCvKo2QFUTHRNHVqR28=
--github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1 h1:rTgcYAFraGFj7sBMB2b7JCYCm0b9kph4FaMX02t4osQ=
--github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1/go.mod h1:fPS5d+zOsgFnMunj+Ki6jjlZtFvo4h9iNbtNXxzYn58=
--github.com/launchdarkly/go-server-sdk/v7 v7.15.4 h1:Mp0P1Kqds6ekOdre6+PBhPV2wNhjDnf0GzGAyq4ugSg=
--github.com/launchdarkly/go-server-sdk/v7 v7.15.4/go.mod h1:oRUugzU7uSGm2vg7iLdJg2R/aZbqgrt07layMPLyVsw=
--github.com/launchdarkly/go-test-helpers/v3 v3.1.0 h1:E3bxJMzMoA+cJSF3xxtk2/chr1zshl1ZWa0/oR+8bvg=
--github.com/launchdarkly/go-test-helpers/v3 v3.1.0/go.mod h1:Ake5+hZFS/DmIGKx/cizhn5W9pGA7pplcR7xCxWiLIo=
- github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e h1:Q6MvJtQK/iRcRtzAscm/zF23XxJlbECiGPyRicsX+Ak=
- github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e/go.mod h1:autxFIvghDt3jPTLoqZ9OZ7s9qTGNAWmYCjVFWPX/zg=
- github.com/magiconair/properties v1.8.10 h1:s31yESBquKXCV9a/ScB3ESkOjUYYv+X0rg8SYxI99mE=
-@@ -460,8 +438,6 @@ github.com/opencontainers/image-spec v1.1.1 h1:y0fUlFfIZhPF1W537XOLg0/fcx6zcHCJw
- github.com/opencontainers/image-spec v1.1.1/go.mod h1:qpqAh3Dmcf36wStyyWU+kCeDgrGnAve2nCC8+7h8Q0M=
- github.com/pascaldekloe/goe v0.1.0 h1:cBOtyMzM9HTpWjXfbbunk26uA6nG3a8n06Wieeh0MwY=
- github.com/pascaldekloe/goe v0.1.0/go.mod h1:lzWF7FIEvWOWxwDKqyGYQf6ZUaNfKdP144TG7ZOy1lc=
--github.com/patrickmn/go-cache v2.1.0+incompatible h1:HRMgzkcYKYpi3C8ajMPV8OFXaaRUnok+kx1WdO15EQc=
--github.com/patrickmn/go-cache v2.1.0+incompatible/go.mod h1:3Qf8kWWT7OJRJbdiICTKqZju1ZixQ/KpMGzzAfe6+WQ=
- github.com/philhofer/fwd v1.2.0 h1:e6DnBTl7vGY+Gz322/ASL4Gyp1FspeMvx1RNDoToZ
-```
-
-**File**: `test/benchmark_bm25/go.mod` (modified, +0/-10)
-```diff
-@@ -47,7 +47,6 @@ require (
- 	github.com/go-openapi/validate v0.25.1 // indirect
- 	github.com/go-viper/mapstructure/v2 v2.5.0 // indirect
- 	github.com/google/btree v1.1.3 // indirect
--	github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f // indirect
- 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0 // indirect
- 	github.com/hashicorp/errwrap v1.1.0 // indirect
- 	github.com/hashicorp/go-immutable-radix v1.3.1 // indirect
-@@ -59,20 +58,11 @@ require (
- 	github.com/hashicorp/memberlist v0.5.4 // indirect
- 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
- 	github.com/josharian/intern v1.0.0 // indirect
--	github.com/launchdarkly/ccache v1.1.0 // indirect
--	github.com/launchdarkly/eventsource v1.10.0 // indirect
--	github.com/launchdarkly/go-jsonstream/v3 v3.1.1 // indirect
--	github.com/launchdarkly/go-sdk-common/v3 v3.5.0 // indirect
--	github.com/launchdarkly/go-sdk-events/v3 v3.6.2 // indirect
--	github.com/launchdarkly/go-semver v1.0.3 // indirect
--	github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1 // indirect
--	github.com/launchdarkly/go-server-sdk/v7 v7.15.4 // indirect
- 	github.com/mailru/easyjson v0.7.7 // indirect
- 	github.com/miekg/dns v1.1.68 // indirect
- 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
- 	github.com/netresearch/go-cron v0.15.1 // indirect
- 	github.com/oklog/ulid v1.3.1 // indirect
--	github.com/patrickmn/go-cache v2.1.0+incompatible // indirect
- 	github.com/pkg/errors v0.9.1 // indirect
- 	github.com/prometheus/client_golang v1.20.5 // indirect
- 	github.com/prometheus/client_model v0.6.2 // indirect
-```
-
-**File**: `test/benchmark_bm25/go.sum` (modified, +0/-32)
-```diff
-@@ -125,8 +125,6 @@ github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX
- github.com/google/gofuzz v1.0.0/go.mod h1:dBl0BpW6vV/+mYPU4Po3pmUjxk6FQPldtuIdl/M65Eg=
- github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
- github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
--github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f h1:kOkUP6rcVVqC+KlKKENKtgfFfJyDySYhqL9srXooghY=
--github.com/gregjones/httpcache v0.0.0-20171119193500-2bcd89a1743f/go.mod h1:FecbI9+v66THATjSRHfNgh1IVFe/9kFxbXtjV0ctIMA=
- github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0 h1:5VipnvEpbqr2gA2VbM+nYVbkIF28c5ZQfqCBQ5g2xfk=
- github.com/grpc-ecosystem/grpc-gateway/v2 v2.29.0/go.mod h1:Hyl3n6Twe1hvtd9XUXDec4pTvgMSEixRuQKPTMH2bNs=
- github.com/hashicorp/errwrap v1.0.0/go.mod h1:YH+1FKiLXxHSkmPseP+kNlulaMuP3n2brvKWEqk/Jc4=
-@@ -164,8 +162,6 @@ github.com/json-iterator/go v1.1.10/go.mod h1:KdQUCv79m/52Kvf8AW2vK1V8akMuk1QjK/
- github.com/json-iterator/go v1.1.11/go.mod h1:KdQUCv79m/52Kvf8AW2vK1V8akMuk1QjK/uOdHXbAo4=
- github.com/julienschmidt/httprouter v1.2.0/go.mod h1:SYymIcj16QtmaHHD7aYtjjsJG7VTCxuUUipMqKk8s4w=
- github.com/julienschmidt/httprouter v1.3.0/go.mod h1:JR6WtHb+2LUe8TCKY3cZOxFyyO8IZAc4RVcycCCAKdM=
--github.com/karlseguin/expect v1.0.2-0.20190806010014-778a5f0c6003 h1:vJ0Snvo+SLMY72r5J4sEfkuE7AFbixEP2qRbEcum/wA=
--github.com/karlseguin/expect v1.0.2-0.20190806010014-778a5f0c6003/go.mod h1:zNBxMY8P21owkeogJELCLeHIt+voOSduHYTFUbwRAV8=
- github.com/klauspost/compress v1.19.2 h1:hMRETovs/pu/dVWN7zIT1PGG8t509MwT6bO7XSi26R8=
- github.com/klauspost/compress v1.19.2/go.mod h1:cwPg85FWrGar70rWktvGQj8/hthj3wpl0PGDogxkrSQ=
- github.com/konsorten/go-windows-terminal-sequences v1.0.1/go.mod h1:T0+1ngSBFLxvqU3pZ+m/2kptfBszLMUkC4ZK/EgS/cQ=
-@@ -180,24 +176,6 @@ github.com/kr/text v0.2.0 h1:5Nx0Ya0ZqY2ygV366QzturHI13Jq95ApcVaJBhpS+AY=
- github.com/kr/text v0.2.0/go.mod h1:eLer722TekiGuMkidMxC/pM04lWEeraHUUmBw8l2grE=
- github.com/kylelemons/godebug v1.1.0 h1:RPNrshWIDI6G2gRW9EHilWtl7Z6Sb1BR0xunSBf0SNc=
- github.com/kylelemons/godebug v1.1.0/go.mod h1:9/0rRGxNHcop5bhtWyNeEfOS8JIWk580+fNqagV/RAw=
--github.com/launchdarkly/ccache v1.1.0 h1:voD1M+ZJXR3MREOKtBwgTF9hYHl1jg+vFKS/+VAkR2k=
--github.com/launchdarkly/ccache v1.1.0/go.mod h1:TlxzrlnzvYeXiLHmesMuvoZetu4Z97cV1SsdqqBJi1Q=
--github.com/launchdarkly/eventsource v1.10.0 h1:H9Tp6AfGu/G2qzBJC26iperrvwhzdbiA/gx7qE2nDFI=
--github.com/launchdarkly/eventsource v1.10.0/go.mod h1:J3oa50bPvJesZqNAJtb5btSIo5N6roDWhiAS3IpsKck=
--github.com/launchdarkly/go-jsonstream/v3 v3.1.1 h1:ugupp2eNtwVbr69KCdeUrm1vUf1/3ju4Wdliaob95uY=
--github.com/launchdarkly/go-jsonstream/v3 v3.1.1/go.mod h1:ZBjhKq8mhArCtqotGRGnteY6eXpNm1GaOdUSZHh+ZjM=
--github.com/launchdarkly/go-sdk-common/v3 v3.5.0 h1:DsfTimg4BZO2hQPeeeEZYZVsP25pAWEdq/rKv/b7HJU=
--github.com/launchdarkly/go-sdk-common/v3 v3.5.0/go.mod h1:6MNeeP8b2VtsM6I3TbShCHW/+tYh2c+p5dB+ilS69sg=
--github.com/launchdarkly/go-sdk-events/v3 v3.6.2 h1:X5sxi1Hz5Cj8wOyXiNnJzCcCGiGIy9IOSEk31lCfDXM=
--github.com/launchdarkly/go-sdk-events/v3 v3.6.2/go.mod h1:s86HRgbVAHjoQjQEOzgOB+ZKWlU4wwHAeDa/5N6MwO0=
--github.com/launchdarkly/go-semver v1.0.3 h1:agIy/RN3SqeQDIfKkl+oFslEdeIs7pgsJBs3CdCcGQM=
--github.com/launchdarkly/go-semver v1.0.3/go.mod h1:xFmMwXba5Mb+3h72Z+VeSs9ahCvKo2QFUTHRNHVqR28=
--github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1 h1:rTgcYAFraGFj7sBMB2b7JCYCm0b9kph4FaMX02t4osQ=
--github.com/launchdarkly/go-server-sdk-evaluation/v3 v3.0.1/go.mod h1:fPS5d+zOsgFnMunj+Ki6jjlZtFvo4h9iNbtNXxzYn58=
--github.com/launchdarkly/go-server-sdk/v7 v7.15.4 h1:Mp0P1Kqds6ekOdre6+PBhPV2wNhjDnf0GzGAyq4ugSg=
--github.com/launchdarkly/go-server-sdk/v7 v7.15.4/go.mod h1:oRUugzU7uSGm2vg7iLdJg2R/aZbqgrt07layMPLyVsw=
--github.com/launchdarkly/go-test-helpers/v3 v3.1.0 h1:E3bxJMzMoA+cJSF3xxtk2/chr1zshl1ZWa0/oR+8bvg=
--github.com/launchdarkly/go-test-helpers/v3 v3.1.0/go.mod h1:Ake5+hZFS/DmIGKx/cizhn5W9pGA7pplcR7xCxWiLIo=
- github.com/mailru/easyjson v0.7.7 h1:UGYAvKxe3sBsEDzO8ZeWOSlIQfWFlxbzLZe7hwFURr0=
- github.com/mailru/easyjson v0.7.7/go.mod h1:xzfreul335JAWq5oZzymOObrkdz5UnU4kGfJJLY9Nlc=
- github.com/matttproud/golang_protobuf_extensions v1.0.1/go.mod h1:D8He9yQNgCq6Z5Ld7szi9bcBfOoFv/3dc6xSMkL2PC0=
-@@ -219,8 +197,6 @@ github.com/oklog/ulid v1.3.1 h1:EGfNDEx6MqHz8B3uNV6QAib1UR2Lm97sHi3ocA6ESJ4=
- github.com/oklog/ulid v1.3.1/go.mod h1:CirwcVhetQ6Lv90oh/F+FBtV6XMibvdAFo93nm5qn4U=
- github.com/pascaldekloe/goe v0.1.0 h1:cBOtyMzM9HTpWjXfbbunk26uA6nG3a8n06Wieeh0MwY=
- github.com/pascaldekloe/goe v0.1.0/go.mod h1:lzWF7FIEvWOWxwDKqyGYQf6ZUaNfKdP144TG7ZOy1lc=
--github.com/patrickmn/go-cache v2.1.0+incompatible h1:HRMgzkcYKYpi3C8ajMPV8OFXaaRUnok+kx1WdO15EQc=
--github.com/patrickmn/go-cache v2.1.0+incompatible/go.mod h1:3Qf8kWWT7OJRJbdiICTKqZju1ZixQ/KpMGzzAfe6+WQ=
- github.com/pkg/errors v0.8.0/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0=
- github.com/pkg/errors v0.8.1/go.mod h1:bwawxfHBFNV+L2hUp1rHADufV3IMtnDRdf1r5NINEl0=
- github.com/pkg/error
++// shutFlushVectorIndex takes the crash image in Flush once the shard is marked shut, so a put's queue flush never takes it.
++type shutFlushVectorIndex struct {
++	VectorIndex
++	shard *Shard
++	image func()
++}
++
++func (s shutFlushVectorIndex) Flush() error {
++	if s.shard.shut.Load() {
++		s.image()
++	}
++	return s.VectorIndex.Flush()
++}
++
++// onTeardownQueueFlush wraps the index the vector queue flushes itself, which the teardown flushes first.
++func onTeardownQueueFlush(t *testing.T, s *Shard, image func()) {
++	t.Helper()
++	slot, ok := s.vectors.get("")
++	require.True(t, ok)
++	q := slot.queue
++	require.False(t, q.asyncEnabled, "only a synchronous queue flushes its own index")
++	orig := q.vectorIndex
++	q.vectorIndex = shutFlushVectorIndex{VectorIndex: orig, shard: s, image: image}
++	t.Cleanup(func() { q.vectorIndex = orig })
++}
++
+ func openCrashImageShard(t *testing.T, root string, state *sharding.State, class *models.Class) (*LazyLoadShard, ShardLike, func()) {
+ 	t.Helper()
+ 	repo, migrator, schemaGetter, _ := newLazyLoadRepoWithConfig(t, state, true, -1,
+@@ -62,15 +88,18 @@ func TestLazyLoadShard_CrashImageDuringUnloadKeepsAcknowledgedWrites(t *testing.
+ 		name string
+ 		arm  func(t *testing.T, lazy *LazyLoadShard, image func())
+ 	}{
+-		{name: "before the vector index flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
++		{name: "shut marked, before the vector queue flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
++			onTeardownQueueFlush(t, lazy.currentShard(), image)
++		}},
++		{name: "after the vector queue flush, before the vector index flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
+ 			onTeardownFlush(t, lazy, image)
+ 		}},
+ 		{name: "vector index shut down before the store flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
+ 			replaceLegacyVectorIndex(t, lazy.currentShard(), func(v VectorIndex) VectorIndex {
+ 				return crashImageVectorIndex{VectorIndex: v, image: image}
+ 			})
+ 		}},
+-		{name: "teardown finished", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {}},
++		{name: "teardown finished"},
+ 	}
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+@@ -98,8 +127,11 @@ func TestLazyLoadShard_CrashImageDuringUnloadKeepsAcknowledgedWrites(t *testing.
+ 				imaged = true
+ 				copyDirTree(t, root, crashRoot)
+ 			}
+-			tt.arm(t, lazy, image)
++			if tt.arm != nil {
++				tt.arm(t, lazy, image)
++			}
+ 			require.True(t, lazy.TryUnload(testCtx(), UnloadRequest{}))
++			require.Equal(t, tt.arm != nil, imaged, "the image is taken inside the teardown")
+ 			if !imaged {
+ 				image()
+ 			}
 ```
 
 ---
 
-### Incident Patch 2: `a5476052` (2026-12-11)
-**Commit Message**: Merge pull request #14119 from weaviate/hnsw-shrink-vertex-32b
+### Incident Patch 2: `96890c25` (2026-12-15)
+**Commit Message**: Merge pull request #14281 from weaviate/fix/reserved-name-case
 
-hnsw: shrink the vertex from 64 to 32 bytes
+fix(schema): refuse reserved property names in any letter case
 
-**File**: `adapters/repos/db/shard_init_vector_mapping_test.go` (modified, +1/-1)
+**File**: `entities/schema/properties.go` (modified, +11/-7)
 ```diff
-@@ -950,7 +950,7 @@ func waitForQueueToDrain(t *testing.T, s *Shard, targetVector string) {
- 	t.Helper()
- 	require.Eventually(t, func() bool {
- 		return queuedVectorCount(t, s, targetVector) == 0
--	}, 30*time.Second, 50*time.Millisecond, "the queue drains")
-+	}, 2*time.Minute, 50*time.Millisecond, "the queue drains")
- }
+@@ -11,24 +11,28 @@
  
- func queuedVectorCount(t *testing.T, s *Shard, targetVector string) int64 {
+ package schema
+ 
+-import "github.com/weaviate/weaviate/entities/models"
++import (
++	"strings"
+ 
+-// DedupProperties removes from newProps slice properties already present in oldProps slice.
+-// If property of nested type (object/object[]) is present in both slices,
+-// diff is calculated to contain only those nested properties that are missing from
+-// old property model
++	"github.com/weaviate/weaviate/entities/models"
++)
++
++// DedupProperties removes from newProps slice properties already present in oldProps slice,
++// matching names ignoring case as MergeProps does. If property of nested type (object/object[])
++// is present in both slices, diff is calculated to contain only those nested properties
++// that are missing from old property model.
+ func DedupProperties(oldProps, newProps []*models.Property) []*models.Property {
+ 	uniqueProps := make([]*models.Property, 0, len(newProps))
+ 
+ 	oldPropsByName := make(map[string]int, len(oldProps))
+ 	for idx := range oldProps {
+-		oldPropsByName[oldProps[idx].Name] = idx
++		oldPropsByName[strings.ToLower(oldProps[idx].Name)] = idx
+ 	}
+ 	uniquePropsByName := make(map[string]int, len(newProps))
+ 	markedToDiff := make([]string, 0, len(newProps))
+ 
+ 	for _, newProp := range newProps {
+-		propName := LowercaseFirstLetter(newProp.Name)
++		propName := strings.ToLower(newProp.Name)
+ 
+ 		uniqueIdx, uniqueExists := uniquePropsByName[propName]
+ 		if !uniqueExists {
 ```
 
-**File**: `adapters/repos/db/vector/hnsw/compact/in_memory_reader.go` (modified, +1/-12)
+**File**: `entities/schema/properties_test.go` (modified, +43/-0)
 ```diff
-@@ -30,8 +30,7 @@ import (
- var errInvalidNodeID = fmt.Errorf("node ID exceeds maximum (%d), likely corrupt WAL data", maxNodeID)
- 
- const (
--	maxConnectionsPerNodeInMemory = 4096
--	indexGrowthRate               = 1.2
-+	indexGrowthRate = 1.2
- 	// maxNodeID is the theoretical maximum node ID supported by the HNSW index.
- 	// 100 billion should give us a node ID space of approximately 750 GB.
- 	// This matches the legacy deserializer constant.
-@@ -322,11 +321,6 @@ func (r *InMemoryReader) readAddLinks(c *AddLinksAtLevelCommit, res *ent.Deseria
- 	}
- 
- 	targets := c.Targets
--	if len(targets) >= maxConnectionsPerNodeInMemory {
--		r.logger.Warnf("read AddLinksAtLevel with %v (>= %d) connections for node %d at level %d, truncating to %d",
--			len(targets), maxConnectionsPerNodeInMemory, c.Source, c.Level, maxConnectionsPerNodeInMemory)
--		targets = targets[:maxConnectionsPerNodeInMemory]
--	}
- 
- 	newNodes, changed, err := growIndexToAccommodateNode(res.Graph.Nodes, c.Source, r.logger)
- 	if errors.Is(err, errInvalidNodeID) {
-@@ -370,11 +364,6 @@ func (r *InMemoryReader) readReplaceLinks(c *ReplaceLinksAtLevelCommit, res *ent
- 	}
- 
- 	targets := c.Targets
--	if len(targets) >= maxConnectionsPerNodeInMemory {
--		r.logger.Warnf("read ReplaceLinksAtLevel with %v (>= %d) connections for node %d at level %d, truncating to %d",
--			len(targets), maxConnectionsPerNodeInMemory, c.Source, c.Level, maxConnectionsPerNodeInMemory)
--		targets = targets[:maxConnectionsPerNodeInMemory]
--	}
- 
- 	newNodes, changed, err := growIndexToAccommodateNode(res.Graph.Nodes, c.Source, r.logger)
- 	if errors.Is(err, errInvalidNodeID) {
-```
-
-**File**: `adapters/repos/db/vector/hnsw/compact/loader_test.go` (modified, +86/-0)
-```diff
-@@ -823,3 +823,89 @@ func TestLoader_NodeIDLimit(t *testing.T) {
+@@ -628,4 +628,47 @@ func Test_DedupProperties(t *testing.T) {
+ 			},
  		})
+ 	})
++
++	t.Run("names differing only in case are the same property", func(t *testing.T) {
++		text := func(name string) *models.Property {
++			return &models.Property{Name: name, DataType: schema.DataTypeText.PropString()}
++		}
++		object := func(name string, nested ...string) *models.Property {
++			p := &models.Property{Name: name, DataType: schema.DataTypeObject.PropString()}
++			for _, n := range nested {
++				p.NestedProperties = append(p.NestedProperties,
++					&models.NestedProperty{Name: n, DataType: schema.DataTypeInt.PropString()})
++			}
++			return p
++		}
++
++		for _, tt := range []struct {
++			name     string
++			oldProps []*models.Property
++			newProps []*models.Property
++			want     []*models.Property
++		}{
++			{
++				name:     "case variant of existing property is dropped",
++				oldProps: []*models.Property{text("title")},
++				newProps: []*models.Property{text("tITLE")},
++				want:     []*models.Property{},
++			},
++			{
++				name:     "case variant of existing object keeps the stored name",
++				oldProps: []*models.Property{object("meta", "a")},
++				newProps: []*models.Property{object("mETA", "a", "b")},
++				want:     []*models.Property{object("meta", "b")},
++			},
++			{
++				name:     "case variants among new properties collapse to the first",
++				newProps: []*models.Property{text("title"), text("tITLE")},
++				want:     []*models.Property{text("title")},
++			},
++		} {
++			t.Run(tt.name, func(t *testing.T) {
++				test_utils.AssertPropsMatch(t, schema.DedupProperties(tt.oldProps, tt.newProps), tt.want)
++			})
++		}
++	})
+ }
+```
+
+**File**: `entities/schema/validation.go` (modified, +12/-0)
+```diff
+@@ -332,6 +332,18 @@ func ValidateReservedPropertyName(name string) error {
+ 	return nil
+ }
+ 
++// ValidateReservedPropertyNameIgnoringCase rejects a reserved name in any letter
++// case, as "_ID" shares the "_id" bucket directory on a case-insensitive
++// filesystem. "id" and "_additional" are refused too, for consistency.
++func ValidateReservedPropertyNameIgnoringCase(name string) error {
++	for _, reserved := range reservedPropertyNames {
++		if strings.EqualFold(name, reserved) {
++			return fmt.Errorf("'%s' is a reserved property name", name)
++		}
++	}
++	return nil
++}
++
+ // ValidateReservedPropertyNameSuffix rejects a property name whose bucket could
+ // share a directory with one derived from another property, through a reserved
+ // suffix or a migration's working-directory shape ([PropertyNameIsSidecarShaped]).
+```
+
+**File**: `entities/schema/validation_test.go` (modified, +33/-0)
+```diff
+@@ -12,6 +12,7 @@
+ package schema
+ 
+ import (
++	"fmt"
+ 	"regexp"
+ 	"regexp/syntax"
+ 	"strings"
+@@ -139,6 +140,38 @@ func TestValidateReservedPropertyName(t *testing.T) {
  	}
  }
-+
-+func TestLoader_LayerPastMaxLinks(t *testing.T) {
-+	// a layer's count holds 4095 links: more in a log or snapshot load as the first 4095
-+	const (
-+		maxLinks = 4095
-+		base     = uint64(1) << 24 // four bytes per link
-+	)
-+	ids := func(from, n int) []uint64 {
-+		out := make([]uint64, n)
-+		for i := range out {
-+			out[i] = base + uint64(from+i)
-+		}
-+		return out
-+	}
-+	want := ids(0, maxLinks)
-+
+ 
++func TestValidateReservedPropertyNameIgnoringCase(t *testing.T) {
 +	tests := []struct {
-+		name  string
-+		write func(t *testing.T, dir string)
++		input   string
++		wantErr bool
 +	}{
-+		{
-+			name: "commit log: four AddLinksAtLevel records of 4096 links",
-+			write: func(t *testing.T, dir string) {
-+				createTestWALFile(t, filepath.Join(dir, "1000"), func(w *WALWriter) {
-+					require.NoError(t, w.WriteAddNode(0, 0))
-+					for i := 0; i < 4; i++ {
-+						require.NoError(t, w.WriteAddLinksAtLevel(0, 0, ids(i*4096, 4096)))
-+					}
-+				})
-+			},
-+		},
-+		{
-+			name: "commit log: 16384 AddLinkAtLevel records",
-+			write: func(t *testing.T, dir string) {
-+				createTestWALFile(t, filepath.Join(dir, "1000"), func(w *WALWriter) {
-+					require.NoError(t, w.WriteAddNode(0, 0))
-+					for _, id := range ids(0, 16384) {
-+						require.NoError(t, w.WriteAddLinkAtLevel(0, 0, id))
-+					}
-+				})
-+			},
-+		},
-+		{
-+			name: "commit log: ReplaceLinksAtLevel of 4096 links, then 12288 AddLinkAtLevel records",
-+			write: func(t *testing.T, dir string) {
-+				createTestWALFile(t, filepath.Join(dir, "1000"), func(w *WALWriter) {
-+					require.NoError(t, w.WriteAddNode(0, 0))
-+					require.NoError(t, w.WriteReplaceLinksAtLevel(0, 0, ids(0, 4096)))
-+					for _, id := range ids(4096, 12288) {
-+						require.NoError(t, w.WriteAddLinkAtLevel(0, 0, id))
-+					}
-+				})
-+			},
-+		},
-+		{
-+			name: "snapshot: a node with 16384 links",
-+			write: func(t *testing.T, dir string) {
-+				// default block size: the helper's 1024-byte blocks cannot hold this node
-+				f, err := os.Create(filepath.Join(dir, "1000.snapshot"))
++		{input: "_additional", wantErr: true},
++		{input: "_id", wantErr: true},
++		{input: "id", wantErr: true},
++		{input: "_ID", wantErr: true},
++		{input: "_Id", wantErr: true},
++		{input: "_iD", wantErr: true},
++		{input: "ID", wantErr: true},
++		{input: "Id", wantErr: true},
++		{input: "iD", wantErr: true},
++		{input: "_ADDITIONAL", wantErr: true},
++		{input: "_Additional", wantErr: true},
++		{input: "_idx", wantErr: false},
++		{input: "my_id", wantErr: false},
++		{input: "identifier", wantErr: false},
++	}
++	for _, tt := range tests {
++		t.Run(tt.input, func(t *testing.T) {
++			err := ValidateReservedPropertyNameIgnoringCase(tt.input)
++			if tt.wantErr {
++				require.EqualError(t, err, fmt.Sprintf("'%s' is a reserved property name", tt.input))
++			} else {
 +				require.NoError(t, err)
-+				defer f.Close()
-+
-+				sw := NewSnapshotWriter(f)
-+				sw.SetEntrypoint(0, 0)
-+				sw.AddNode(0, 0, [][]uint64{ids(0, 16384)}, false)
-+				require.NoError(t, sw.Flush())
-+			},
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			dir := t.TempDir()
-+			tt.write(t, dir)
-+
-+			result, err := NewLoader(LoaderConfig{Dir: dir, Logger: loaderTestLogger()}).Load()
-+			require.NoError(t, err)
-+			require.NotNil(t, result)
-+
-+			node := result.State.Graph.Nodes[0]
-+			require.NotNil(t, node)
-+			require.Equal(t, maxLinks, node.Connections.LenAtLayer(0))
-+			require.Equal(t, want, node.Connections.GetLayer(0))
++			}
 +		})
 +	}
 +}
-```
-
-**File**: `adapters/repos/db/vector/hnsw/compact/wal_reader.go` (modified, +5/-7)
-```diff
-@@ -22,11 +22,9 @@ import (
- 	"github.com/weaviate/weaviate/adapters/repos/db/vector/compressionhelpers"
- 	"github.com/weaviate/weaviate/adapters/repos/db/vector/multivector"
- 	"github.com/weaviate/weaviate/entities/vectorindex/compression"
-+	"github.com/weaviate/weaviate/entities/vectorindex/hnsw/packedconn"
- )
- 
--// Use the same logical limit as the stateful deserializer, but local to this file.
--const maxConnectionsPerNodeReader = 4096
--
- // ---------------------------------------------------------------------------
- // Commit interface + concrete commit types
- // ---------------------------------------------------------------------------
-@@ -540,10 +538,10 @@ func (w *WALCommitReader) readLinksHeaderAndTargets() (source uint64, level uint
- 		return 0, 0, nil, err
- 	}
- 
--	if len(rawTargets) >= maxConnectionsPerNodeReader {
--		w.logger.Warnf("read links with %v (>= %d) connections for node %d at level %d, truncating to %d",
--			len(rawTargets), maxConnectionsPerNodeReader, source, level, maxConnectionsPerNodeReader)
--		rawTargets = rawTargets[:maxConnectionsPerNodeReader]
-+	if len(rawTargets) > packedconn.MaxLayerLinks {
-+		w.logger.Warnf("read links with %v (> %d) connections for node %d at level %d, truncating to %d",
-+			len(rawTargets), packedconn.MaxLayerLinks, source, level, packedconn.MaxLayerLinks)
-+		rawTargets = rawTargets[:packedconn.MaxLayerLinks]
- 	}
- 
- 	// copy into commit-owned slice so it remains valid after next call
-```
-
-**File**: `adapters/repos/db/vector/hnsw/compact/wal_roundtrip_test.go` (modified, +58/-3)
-```diff
-@@ -18,11 +18,13 @@ import (
- 	"testing"
- 
- 	"github.com/sirupsen/logrus"
-+	logtest "github.com/sirupsen/logrus/hooks/test"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 	"github.com/weaviate/weaviate/adapters/repos/db/vector/compressionhelpers"
- 	"github.com/weaviate/weaviate/adapters/repos/db/vector/multivector"
- 	"github.com/weaviate/weaviate/entities/vectorindex/compression"
-+	"github.com/weaviate/weaviate/entities/vectorindex/hnsw/packedconn"
- )
- 
- func testLogger() logrus.FieldLogger {
-@@ -885,9 +887,8 @@ func TestWALRoundTrip_ReplaceLinksAtLevel_MaxUint16Truncation(t *testing.T) {
- 
- 	replaceLinks, ok := commit.(*ReplaceLinksAtLevelCommit)
- 	require.True(t, ok)
--	// Writer truncates to MaxUint16, reader further truncates to maxConnectionsPerNodeReader (4096)
--	// So we check that the length is the reader's max (4096)
--	assert.Equal(t, maxConnectionsPerNodeReader, len(replaceLinks.Targets))
-+	// the writer truncates to MaxUint16, the reader to what a layer can hold
-+	assert.Equal(t, packedconn.MaxLayerLinks, len(replaceLinks.Targets))
- }
- 
- // A crash can cut the last commit of a raw log anywhere, including exactly
-@@ -964,3 +965,57 @@ func TestWALReader_TornTailAtEveryOffset(t *testing.T) {
- 		require.Equal(t, int64(lastBoundary), r.LastValidOffset(), "cut at %d", cut)
- 	}
- }
 +
-+func TestWALCommitReader_LinksPastLayerLimitAreLogged(t *testing.T) {
-+	// a layer holds 4095 links; a log record with more keeps the first 4095,
-+	// and the warning must say how many were kept
-+	ids := func(n int) []uint64 {
-+		out := make([]uint64, n)
-+		for i := range out {
-+			out[i] = uint64(i + 1)
+ func TestValidateReservedPropertyNameSuffix(t *testing.T) {
+ 	tests := []struct {
+ 		name    string
+```
+
+**File**: `usecases/schema/class.go` (modified, +3/-0)
+```diff
+@@ -154,6 +154,9 @@ func (h *Handler) AddClass(ctx context.Context, principal *models.Principal,
+ 	}
+ 
+ 	for _, prop := range cls.Properties {
++		if err := schema.ValidateReservedPropertyNameIgnoringCase(prop.Name); err != nil {
++			return nil, 0, err
 +		}
-+		return out
+ 		if err := schema.ValidateReservedPropertyNameSuffix(prop.Name); err != nil {
+ 			return nil, 0, err
+ 		}
+```
+
+**File**: `usecases/schema/class_test.go` (modified, +38/-13)
+```diff
+@@ -202,28 +202,28 @@ func Test_AddClass(t *testing.T) {
+ 		assert.EqualError(t, err, fmt.Sprintf("parse class name: class name `%s` is reserved", config.DefaultRaftDir))
+ 	})
+ 
+-	t.Run("with property name ending in reserved index suffix", func(t *testing.T) {
+-		suffixes := []string{
+-			"foo_searchable",
+-			"foo_rangeable",
+-			"foo_temp",
+-			"foo__meta_count",
+-			"foo_propertyLength",
+-			"foo_nullState",
+-		}
+-		for _, propName := range suffixes {
+-			t.Run(propName, func(t *testing.T) {
++	t.Run("with reserved property name or suffix", func(t *testing.T) {
++		for _, tt := range []struct{ propName, wantErr string }{
++			{propName: "foo_searchable", wantErr: "reserved for internal indices"},
++			{propName: "foo_rangeable", wantErr: "reserved for internal indices"},
++			{propName: "foo_temp", wantErr: "reserved for internal indices"},
++			{propName: "foo__meta_count", wantErr: "reserved for internal indices"},
++			{propName: "foo_propertyLength", wantErr: "reserved for internal indices"},
++			{propName: "foo_nullState", wantErr: "reserved for internal indices"},
++			{propName: "_ID", wantErr: "'_ID' is a reserved property name"},
++		} {
++			t.Run(tt.propName, func(t *testing.T) {
+ 				handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
+ 				class := &models.Class{
+ 					Class: "NewClass",
+ 					Properties: []*models.Property{
+-						{DataType: []string{"text"}, Name: propName},
++						{DataType: []string{"text"}, Name: tt.propName},
+ 					},
+ 					Vectorizer:        "none",
+ 					ReplicationConfig: &models.ReplicationConfig{Factor: 1},
+ 				}
+ 				_, _, err := handler.AddClass(ctx, nil, class)
+-				require.ErrorContains(t, err, "reserved for internal indices")
++				require.ErrorContains(t, err, tt.wantErr)
+ 				fakeSchemaManager.AssertNotCalled(t, "AddClass", mock.Anything, mock.Anything)
+ 			})
+ 		}
+@@ -2740,6 +2740,31 @@ func TestRestoreClass_KeepsBackedUpVectorConfig(t *testing.T) {
+ 	}
+ }
+ 
++// A backed-up property differing from a reserved name only in case still restores.
++func TestRestoreClass_KeepsReservedNameInOtherCase(t *testing.T) {
++	handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
++	backedUp := &models.Class{
++		Class:      "Movies",
++		Properties: []*models.Property{{Name: "_ID", DataType: schema.DataTypeText.PropString()}},
 +	}
++	schemaBytes, err := json.Marshal(backedUp)
++	require.NoError(t, err)
++	shardingCfg, err := shardingConfig.ParseConfig(nil, 1)
++	require.NoError(t, err)
++	nodes := mocks.NewMockNodeSelector("node1")
++	shardingState, err := sharding.InitState(backedUp.Class, shardingCfg, nodes.LocalName(), nodes.StorageCandidates(), 1, false)
++	require.NoError(t, err)
++	shardingBytes, err := shardingState.JSON()
++	require.NoError(t, err)
 +
-+	tests := []struct {
-+		name     string
-+		write    func(w *WALWriter, links []uint64) error
-+		links    int
-+		wantWarn bool
-+	}{
-+		{name: "AddLinksAtLevel at the limit", write: func(w *WALWriter, l []uint64) error { return w.WriteAddLinksAtLevel(0, 0, l) }, links: 4095},
-+		{name: "AddLinksAtLevel past the limit", write: func(w *WALWriter, l []uint64) error { return w.WriteAddLinksAtLevel(0, 0, l) }, links: 4096, wantWarn: true},
-+		{name: "ReplaceLinksAtLevel at the limit", write: func(w *WALWriter, l []uint64) error { return w.WriteReplaceLinksAtLevel(0, 0, l) }, links: 4095},
-+		{name: "ReplaceLinksAtLevel past the limit", write: func(w *WALWriter, l []uint64) error { return w.WriteReplaceLinksAtLevel(0, 0, l) }, links: 5000, wantWarn: true},
-+	}
++	fakeSchemaManager.On("ReadOnlyClass", mock.Anything).Return((*models.Class)(nil)).Maybe()
++	fakeSchemaManager.On("RestoreClass", mock.Anything, mock.Anything).Return(nil)
 +
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			var buf bytes.Buffer
-+			w := NewWALWriter(&buf)
-+			require.NoError(t, w.WriteAddNode(0, 0))
-+			require.NoError(t, tt.write(w, ids(tt.links)))
-+
-+			logger, hook := logtest.NewNullLogger()
-+			result, err := NewInMemoryReader(NewWALCommitReader(&buf, logger), logger).Do(nil, false)
-+			require.NoError(t, err)
-+			require.Equal(t, 4095, result.Graph.Nodes[0].Connections.LenAtLayer(0))
-+
-+			var warnings []string
-+			for _, e := range hook.AllEntries() {
-+				if e.Level == logrus.WarnLevel {
-+					warnings = append(warnings, e.Message)
-+				}
-+			}
-+			if !tt.wantWarn {
-+				assert.Empty(t, warnings)
-+				return
-+			}
-+			require.NotEmpty(t, warnings)
-+			for _, msg := range warnings {
-+				assert.Contains(t, msg, "read links with")
-+				assert.Contains(t, msg, "truncating to 4095")
-+			}
-+		})
-+	}
++	descriptor := backup.ClassDescriptor{Name: backedUp.Class, Schema: schemaBytes, ShardingState: shardingBytes}
++	require.NoError(t, handler.RestoreClass(context.Background(), &descriptor, map[string]string{}, false, false))
++	fakeSchemaManager.AssertCalled(t, "RestoreClass", mock.Anything, mock.Anything)
 +}
++
+ // TestRestoreClass_StripNamespaces asserts graduation restore strips cross-ref
+ // DataTypes, not just the class name. The assertion captures the class handed
+ // to schemaManager.RestoreClass, so the call wiring is pinned too.
 ```
 
-**File**: `adapters/repos/db/vector/hnsw/debug.go` (modified, +8/-19)
+**File**: `usecases/schema/property.go` (modified, +5/-2)
 ```diff
-@@ -40,11 +40,10 @@ func (h *hnsw) Dump(labels ...string) {
+@@ -79,11 +79,14 @@ func (h *Handler) AddClassProperty(ctx context.Context, principal *models.Princi
+ 		if prop.DataType == nil {
+ 			return nil, 0, fmt.Errorf("property must contain dataType")
+ 		}
+-		// Skip the suffix check when merging an already-existing property so
+-		// legacy schemas created before the restriction remain upsert-able.
++		// Skip the creation-only name checks when merging an already-existing
++		// property, so schemas holding such names stay upsert-able.
+ 		if merge && existingLowerNames[strings.ToLower(prop.Name)] {
  			continue
  		}
- 
--		fmt.Printf("  Node %d (level %d)\n", i, int(node.level))
--		iter := node.connections.Iterator()
--		for iter.Next() {
--			level, conns := iter.Current()
--			fmt.Printf("    Level %d: Connections: %v\n", level, conns)
-+		level, layers := node.levelAndLayers()
-+		fmt.Printf("  Node %d (level %d)\n", i, level)
-+		for layer, conns := range layers {
-+			fmt.Printf("    Level %d: Connections: %v\n", layer, conns)
- 		}
- 	}
- 
-@@ -65,12 +64,8 @@ func (h *hnsw) DumpJSON(labels ...string) {
- 			continue
- 		}
- 
--		dumpNode := JSONDumpNode{
--			ID:          uint64(i),
--			Level:       int(node.level),
--			Connections: node.connections.GetAllLayers(),
--		}
--		dump.Nodes = append(dump.Nodes, dumpNode)
-+		level, layers := node.levelAndLayers()
-+		dump.Nodes = append(dump.Nodes, JSONDumpNode{ID: uint64(i), Level: level, Connections: layers})
- 	}
- 
- 	out, err := json.Marshal(dump)
-@@ -141,10 +136,7 @@ func NewFromJSONDump(dumpBytes []byte, vecForID common.VectorForID[float32]) (*h
- 		if err != nil {
- 			return nil, err
- 		}
--		index.nodes[n.ID] = &vertex{
--			level:       uint16(n.Level),
--			connections: *connections,
--		}
-+		index.nodes[n.ID] = vertexWithConnections(n.Level, connections)
- 	}
- 
- 	return index, nil
-@@ -181,10 +173,7 @@ func NewFromJSONDumpMap(dumpBytes []byte, vecForID common.VectorForID[float32])
- 		if err != nil {
- 			return nil, err
- 		}
--		index.nodes[n.ID] = &vertex{
--			level:       uint16(n.Level),
--			connections: *connections,
--		}
-+		index.nodes[n.ID] = vertexWithConnections(n.Level, connections)
- 		for level, conns := range n.Connections {
- 			index.nodes[n.ID].connections.ReplaceLayer(uint8(level), conns)
++		if err := schema.ValidateReservedPropertyNameIgnoringCase(prop.Name); err != nil {
++			return nil, 0, err
++		}
+ 		if err := schema.ValidateReservedPropertyNameSuffix(prop.Name); err != nil {
+ 			return nil, 0, err
  		}
 ```
 
-**File**: `adapters/repos/db/vector/hnsw/delete.go` (modified, +3/-3)
+**File**: `usecases/schema/property_test.go` (modified, +37/-34)
 ```diff
-@@ -637,7 +637,7 @@ func (h *hnsw) reassignNeighbor(
- 	}
+@@ -134,49 +134,50 @@ func TestHandler_AddProperty(t *testing.T) {
+ func TestHandler_AddProperty_ReservedSuffix(t *testing.T) {
+ 	ctx := context.Background()
  
- 	neighborNode.Lock()
--	neighborLevel := int(neighborNode.level)
-+	neighborLevel := neighborNode.levelNoLock()
- 	if !connectionsPointTo(&neighborNode.connections, deleteList) {
- 		// nothing needs to be changed, skip
- 		neighborNode.Unlock()
-@@ -769,7 +769,7 @@ func (h *hnsw) bootstrapEntrypoint(id uint64, node *vertex, vec []float32) (bool
- 	}
+-	suffixes := []string{
+-		"foo_searchable",
+-		"foo_rangeable",
+-		"foo_temp",
+-		"foo__meta_count",
+-		"foo_propertyLength",
+-		"foo_nullState",
+-		"foo_Rangeable",
+-	}
+-
+-	t.Run("rejects new property with reserved suffix", func(t *testing.T) {
+-		for _, propName := range suffixes {
+-			t.Run(propName, func(t *testing.T) {
+-				handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
+-				class := &models.Class{
+-					Class:             "NewClass",
+-					Vectorizer:        "none",
+-					ReplicationConfig: &models.ReplicationConfig{Factor: 1},
+-				}
+-				fakeSchemaManager.On("AddClass", mock.Anything, mock.Anything).Return(nil)
+-				fakeSchemaManager.On("ReadOnlyClass", class.Class).Return(class)
+-				_, _, err := handler.AddClass(ctx, nil, class)
+-				require.NoError(t, err)
++	t.Run("rejects new property with reserved name or suffix", func(t *testing.T) {
++		for _, tt := range []struct{ propName, wantErr string }{
++			{propName: "foo_searchable", wantErr: "reserved for internal indices"},
++			{propName: "foo_rangeable", wantErr: "reserved for internal indices"},
++			{propName: "foo_temp", wantErr: "reserved for internal indices"},
++			{propName: "foo__meta_count", wantErr: "reserved for internal indices"},
++			{propName: "foo_propertyLength", wantErr: "reserved for internal indices"},
++			{propName: "foo_nullState", wantErr: "reserved for internal indices"},
++			{propName: "foo_Rangeable", wantErr: "reserved for internal indices"},
++			{propName: "_ID", wantErr: "'_ID' is a reserved property name"},
++		} {
++			for _, merge := range []bool{false, true} {
++				t.Run(fmt.Sprintf("%s/merge=%t", tt.propName, merge), func(t *testing.T) {
++					handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
++					class := &models.Class{
++						Class:             "NewClass",
++						Vectorizer:        "none",
++						ReplicationConfig: &models.ReplicationConfig{Factor: 1},
++					}
++					fakeSchemaManager.On("AddClass", mock.Anything, mock.Anything).Return(nil)
++					fakeSchemaManager.On("ReadOnlyClass", class.Class).Return(class)
++					_, _, err := handler.AddClass(ctx, nil, class)
++					require.NoError(t, err)
  
- 	node.Lock()
--	level := int(node.level)
-+	level := node.levelNoLock()
- 	node.Unlock()
- 
- 	// nodeByID would take h.RLock under h.Lock
-@@ -868,7 +868,7 @@ func (h *hnsw) findNewGlobalEntrypoint(denyList helpers.AllowList,
+-				prop := &models.Property{
+-					Name:     propName,
+-					DataType: schema.DataTypeText.PropString(),
+-				}
+-				_, _, err = handler.AddClassProperty(ctx, nil, class.Class, false, prop)
+-				require.ErrorContains(t, err, "reserved for internal indices")
+-				fakeSchemaManager.AssertNotCalled(t, "AddProperty", mock.Anything, mock.Anything)
+-			})
++					prop := &models.Property{
++						Name:     tt.propName,
++						DataType: schema.DataTypeText.PropString(),
++					}
++					_, _, err = handler.AddClassProperty(ctx, nil, class.Class, merge, prop)
++					require.ErrorContains(t, err, tt.wantErr)
++					fakeSchemaManager.AssertNotCalled(t, "AddProperty", mock.Anything, mock.Anything)
++				})
++			}
  		}
+ 	})
  
- 		candidate.Lock()
--		candidateLevel := int(candidate.level)
-+		candidateLevel := candidate.levelNoLock()
- 		candidate.Unlock()
+ 	t.Run("allows merge upsert of already-existing legacy property", func(t *testing.T) {
+ 		for _, tt := range []struct{ legacy, upsert string }{
+ 			{legacy: "foo_searchable", upsert: "Foo_searchable"},
+ 			{legacy: "foo_Rangeable", upsert: "foo_RANGEABLE"},
++			{legacy: "_ID", upsert: "_ID"},
+ 		} {
+ 			t.Run(tt.legacy, func(t *testing.T) {
+-				// Simulate a legacy schema that predates the suffix restriction by
+-				// placing the property directly into class.Properties, bypassing AddClass.
++				// The property goes straight into class.Properties, bypassing AddClass's name checks.
+ 				handler, fakeSchemaManager := newTestHandler(t, &fakeDB{})
+ 				legacyProp := &models.Property{
+ 					Name:     tt.legacy,
+@@ -190,7 +191,7 @@ func TestHandler_AddProperty_ReservedSuffix(t *testing.T) {
+ 				}
  
- 		if h.hasTombstone(uint64(i)) {
-```
-
-**File**: `adapters/repos/db/vector/hnsw/delete_entrypoint_test.go` (modified, +2/-2)
-```diff
-@@ -45,7 +45,7 @@ func TestDeleteEntrypoint_KeepsConcurrentPromotion(t *testing.T) {
- 	f.index.RUnlock()
- 
- 	deny := &onContainsAllowList{AllowList: helpers.NewAllowList(ep), trigger: lastSlot, hook: func() {
--		node := &vertex{level: 2}
-+		node := newVertex(2)
- 		node.connections.GrowLayersTo(2)
- 		require.NoError(t, f.index.publishNode(4, node, f.vectors[4]))
- 		f.index.Lock()
-@@ -104,7 +104,7 @@ func TestPickEntrypoint_SkipsUnlinkedNodeUnderMaintenance(t *testing.T) {
- 		t.Run(tc.name, func(t *testing.T) {
- 			f := newBootstrapFixture(t, false)
- 			ep := f.index.getEntrypoint()
--			node := &vertex{level: 1}
-+			node := newVertex(1)
- 			node.connections.GrowLayersTo(1)
- 			require.NoError(t, f.index.publishNode(4, node, f.vectors[4]))
- 			for _, level := range tc.linksAt {
+ 				// merge=true with a name matching an existing property must skip the
+-				// suffix check (case-insensitively) so legacy schemas stay upsert-able.
++				// creation-only name checks (case-insensitively) so such schemas stay upsert-able.
+ 				fakeSchemaManager.On("ReadOnlyClass", class.Class).Return(class)
+ 				fakeSchemaManager.On("ReadOnlyVersionedClass", class.Class).
+ 					Return(versioned.Class{Class: class, Version: 1}).Maybe()
+@@ -201,6 +202,8 @@ func TestHandler_AddProperty_ReservedSuffix(t *testing.T) {
+ 				}
+ 				_, _, err := handler.AddClassProperty(ctx, nil, class.Class, true, upsert)
+ 				require.NoError(t, err)
++				// A case variant reaching AddProperty overwrites the existing property's index settings.
++				fakeSchemaManager.AssertNotCalled(t, "AddProperty", mock.Anything, mock.Anything)
+ 			})
+ 		}
+ 	})
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14248** (2026-12-11): chore(deps): bump klauspost/compress to v1.20.2 (@g-despot)
-- **PR #14241** (2026-12-11): fix(schema): reject an empty tenant delete instead of dropping every tenant (@amourao)
-- **PR #14235** (2026-12-11): chore: remove unused LaunchDarkly integration (@moogacs)
-- **PR #14229** (2026-12-10): Stop failing a suspend test when its polls miss the copy target's shard (@dirkkul)
-- **PR #14228** (2026-12-10): test: no equally distant vectors in the hnsw rescore tests (@amourao)
-- **PR #14226** (2026-12-10): prepare release v1.41.3 (@antas-marcin)
+- **PR #14299** (2026-12-15): Merge stable/v1.41 into main (@antas-marcin)
+- **PR #14298** (2026-12-15): Merge stable/v1.40 into stable/v1.41 (@antas-marcin)
+- **PR #14296** (2026-12-15): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
+- **PR #14295** (2026-12-15): deps: bump go.opentelemetry.io/otel libraries to v1.48.0 (@antas-marcin)
+- **PR #14294** (2026-12-15): Merge stable/v1.41 into main (@antas-marcin)
+- **PR #14293** (2026-12-15): feat(monitoring): add usage counter for featureProjection (@antas-marcin)
 
 ---
 
@@ -2517,46 +2260,65 @@ hnsw: shrink the vertex from 64 to 32 bytes
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. remove unused LaunchDarkly integration
+## X. Restore the crash image right after the shut mark
 
 **RULE**:
-When implementing operations in `adapters/handlers/rest/configure_api.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `adapters/repos/db/shard_lazyloader_unload_crash_integration_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fabca5b1`: remove unused LaunchDarkly integration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0e7acfda`: Restore the crash image right after the shut mark. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/handlers/rest/configure_api.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/shard_lazyloader_unload_crash_integration_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		configRuntime.CollectionRetrievalStrategyFromEnv(appState.Logger),
-	err := serverConfig.LoadConfig(options, logger)
+// shutFlushVectorIndex takes the crash image in Flush once the shard is marked shut, so a put's queue flush never takes it.
+type shutFlushVectorIndex struct {
+	VectorIndex
+	shard *Shard
+	image func()
+}
+
+func (s shutFlushVectorIndex) Flush() error {
+	if s.shard.shut.Load() {
+		s.image()
+	}
+	return s.VectorIndex.Flush()
+}
+
+// onTeardownQueueFlush wraps the index the vector queue flushes itself, which the teardown flushes first.
+func onTeardownQueueFlush(t *testing.T, s *Shard, image func()) {
+	t.Helper()
+	slot, ok := s.vectors.get("")
+	require.True(t, ok)
+	q := slot.queue
+	require.False(t, q.asyncEnabled, "only a synchronous queue flushes its own index")
+	orig := q.vectorIndex
+	q.vectorIndex = shutFlushVectorIndex{VectorIndex: orig, shard: s, image: image}
+	t.Cleanup(func() { q.vectorIndex = orig })
+}
+
+		{name: "shut marked, before the vector queue flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
+			onTeardownQueueFlush(t, lazy.currentShard(), image)
+		}},
+		{name: "after the vector queue flush, before the vector index flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
+		{name: "teardown finished"},
+			if tt.arm != nil {
+				tt.arm(t, lazy, imag
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	collectionRetrievalStrategyConfigFlag := configRuntime.NewFeatureFlag(
-		configRuntime.CollectionRetrievalStrategyLDKey,
-		string(configRuntime.LeaderOnly),
-		appState.LDIntegration,
-		configRuntime.CollectionRetrievalStrategyEnvVariable,
-		appState.Logger,
-	)
-
-		collectionRetrievalStrategyConfigFlag,
-	ldInteg, err := configRuntime.ConfigureLDIntegration()
-	if err != nil {
-		logger.WithField("action", "startup").Infof("Feature flag LD integration disabled: %s", err)
-	}
-	appState.LDIntegration = ldInteg
-	err = serverConfig.LoadConfig(options, logger)
+		{name: "before the vector index flush", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {
+		{name: "teardown finished", arm: func(t *testing.T, lazy *LazyLoadShard, image func()) {}},
+			tt.arm(t, lazy, image)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fabca5b1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0e7acfda` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

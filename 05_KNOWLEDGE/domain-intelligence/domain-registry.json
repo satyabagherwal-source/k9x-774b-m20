@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T18:12:11.569Z",
+  "last_updated": "2026-12-15T18:29:31.384Z",
   "total_records": 4137,
   "domains": {
     "A": {
@@ -11671,8 +11671,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "da9f2c4f4c12fbfdddbfc11efe7188d083d110328625b7a84eac0f3ed2af9a47",
-      "created_at": "2026-12-14T11:48:30.266Z"
+      "content_hash": "e9f9e54a24f1406c9864776bb66d3c3c9a0a32463e4f18e16d6b4eac1a6fb254",
+      "created_at": "2026-12-15T18:29:23.602Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -16928,8 +16928,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "c8733a594b842935dd509ad8c0dd6d14c64260108f4495504e934fe251f1a717",
-      "created_at": "2026-12-15T16:54:05.778Z"
+      "content_hash": "7ab792b3bfb5984ead3bc9eae665caa3a0ceb8c45076eaa996df51c36bf39001",
+      "created_at": "2026-12-15T18:29:31.384Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19787,8 +19787,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "3e811492002aa6188df33a94d40518ddd368644f981c19d0ee147a7fc06a1cae",
-      "created_at": "2026-12-15T16:54:04.460Z"
+      "content_hash": "aa2541164f52fb3dd550cad3acabe26d5042b94c4a760693ea622e886a7ae16f",
+      "created_at": "2026-12-15T18:29:30.101Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -30357,8 +30357,8 @@
       "title": "Architecture Intelligence: weaviate-weaviate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-learnings-architecture-intelligence-weaviate-weaviate-learning.md",
       "repository": "weaviate-weaviate-learnings",
-      "content_hash": "5119be0ad708bf0c26095f6e0a385e61e14ec61b090cfbc6b4ec636b49d112db",
-      "created_at": "2026-12-11T14:37:34.926Z"
+      "content_hash": "3d3fb0e038e936d219c60ae7fd72932ad2376ac0c15252c7f9e394842d0ffa22",
+      "created_at": "2026-12-15T18:29:27.655Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-fibo-2-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-fibo-2-0-core-invariants",

@@ -19205,3 +19205,4 @@ Every entry in this ledger must capture:
 | `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `7b4d0345` | Multi-dimensional audit evidence | 2026-12-15T17:56:13.182Z |
 | `learn-dom-h-5aec24f8` | `project://goodrain-rainbond` | `ff3302e3` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goodrain-rainbond-learnings.md` | 2026-12-15T17:56:46.237Z |
 | `learn-github-rdflib-rdflib` | `https://github.com/RDFLib/rdflib` | `63019aeb` | Multi-dimensional audit evidence | 2026-12-15T18:12:00.568Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `d2e4c93d` | Multi-dimensional audit evidence | 2026-12-15T18:29:22.974Z |

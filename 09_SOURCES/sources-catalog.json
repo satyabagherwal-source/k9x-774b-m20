@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "4a62d01d",
+    "sourceVersion": "d2e4c93d",
     "license": "NOASSERTION",
-    "contentHash": "2cde2455428fb9a1a0df99c8252ca99d32650008d3568b2000e9b586d2ba60c2",
-    "lastHarvestedAt": "2026-12-14T11:48:29.615Z",
+    "contentHash": "5ea7e5a780ebef1b035d4aebaa240bd50d24673c7a5d57207f3765bffbf54cfc",
+    "lastHarvestedAt": "2026-12-15T18:29:22.974Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {

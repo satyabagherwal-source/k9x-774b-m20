@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T18:12:00.574Z",
-  "total_cycles_completed": 18055,
-  "total_learnings_persisted": 18055,
-  "total_rules_promoted": 15380,
+  "last_updated": "2026-12-15T18:29:22.980Z",
+  "total_cycles_completed": 18056,
+  "total_learnings_persisted": 18056,
+  "total_rules_promoted": 15381,
   "history": [
-    {
-      "timestamp": "2026-12-14T18:34:12.215Z",
-      "repository": "Ontos-AI/knowhere",
-      "learningId": "learn-github-ontos-ai-knowhere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T18:50:09.617Z",
       "repository": "lapce/lapce",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-15T18:12:00.574Z",
       "repository": "RDFLib/rdflib",
       "learningId": "learn-github-rdflib-rdflib",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T18:29:22.980Z",
+      "repository": "weaviate/weaviate",
+      "learningId": "learn-github-weaviate-weaviate",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

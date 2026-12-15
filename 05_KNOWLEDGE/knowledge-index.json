@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T18:12:12.788Z",
+  "last_updated": "2026-12-15T18:29:31.661Z",
   "total_verified_learnings": 9327,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36117,
+  "total_items": 36119,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -115022,10 +115022,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "repository": "weaviate/weaviate",
-      "source_version": "4a62d01d",
-      "content_hash": "da9f2c4f4c12fbfdddbfc11efe7188d083d110328625b7a84eac0f3ed2af9a47",
+      "source_version": "d2e4c93d",
+      "content_hash": "e9f9e54a24f1406c9864776bb66d3c3c9a0a32463e4f18e16d6b4eac1a6fb254",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T11:48:30.266Z"
+      "persisted_at": "2026-12-15T18:29:23.602Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate",
@@ -115034,10 +115034,10 @@
       "relative_path": "08_VERIFICATION/weaviate-weaviate-verification-protocol-empirical-defect-shield-for-weaviate-wea.md",
       "title": "Verification Protocol: Empirical Defect Shield for weaviate/weaviate",
       "repository": "weaviate/weaviate",
-      "source_version": "4a62d01d",
-      "content_hash": "3033ba89a3306b006610a57dd35cb01f711dde6b7d0f1769b278eb4d811ce536",
+      "source_version": "d2e4c93d",
+      "content_hash": "dea50890072d05713c7437ec5d146a208f7b46ca386f6e8e60ddfc5126173f27",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T11:48:30.601Z"
+      "persisted_at": "2026-12-15T18:29:23.935Z"
     },
     "domain_intelligence-technical-construction-intelligence-actix-actix-web-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-actix-actix-web-learnings-core-invariants",
@@ -235570,9 +235570,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8733a594b842935dd509ad8c0dd6d14c64260108f4495504e934fe251f1a717",
+      "content_hash": "7ab792b3bfb5984ead3bc9eae665caa3a0ceb8c45076eaa996df51c36bf39001",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T16:54:05.778Z"
+      "persisted_at": "2026-12-15T18:29:31.384Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235582,9 +235582,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ae2437b093fe342b4d67e084c8bd60520a800736b5e973fb72eda81aa3f7e39",
+      "content_hash": "c8f27986ac7aa5f5589be21b5a77150bc521663def9c474b4913b16481ff501b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T16:54:06.051Z"
+      "persisted_at": "2026-12-15T18:29:31.661Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -247914,9 +247914,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e811492002aa6188df33a94d40518ddd368644f981c19d0ee147a7fc06a1cae",
+      "content_hash": "aa2541164f52fb3dd550cad3acabe26d5042b94c4a760693ea622e886a7ae16f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T16:54:04.460Z"
+      "persisted_at": "2026-12-15T18:29:30.101Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -274856,8 +274856,8 @@
       "slug": "weaviate-weaviate",
       "platform": "github",
       "source_url": "https://github.com/weaviate/weaviate",
-      "source_version": "4a62d01d",
-      "content_hash": "2cde2455428fb9a1a0df99c8252ca99d32650008d3568b2000e9b586d2ba60c2",
+      "source_version": "d2e4c93d",
+      "content_hash": "5ea7e5a780ebef1b035d4aebaa240bd50d24673c7a5d57207f3765bffbf54cfc",
       "dossier_path": "07_PROJECT_LEARNING/weaviate-weaviate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/weaviate-weaviate-learnings.md",
       "promoted_rules": [
@@ -274960,6 +274960,11 @@
           "number": 13985,
           "title": "incoming reads skip the class-version wait on a node not ready",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14207,
+          "title": "Restore the crash image right after the shut mark",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274967,7 +274972,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T11:48:29.266Z",
+      "verified_at": "2026-12-15T18:29:22.619Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296287,9 +296292,9 @@
       "title": "Architecture Intelligence: weaviate-weaviate-learnings Core Invariants",
       "repository": "weaviate-weaviate-learnings",
       "source_version": "HEAD",
-      "content_hash": "5119be0ad708bf0c26095f6e0a385e61e14ec61b090cfbc6b4ec636b49d112db",
+      "content_hash": "3d3fb0e038e936d219c60ae7fd72932ad2376ac0c15252c7f9e394842d0ffa22",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T14:37:34.926Z"
+      "persisted_at": "2026-12-15T18:29:27.655Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate-learnings",
@@ -296299,9 +296304,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for weaviate-weaviate-learnings",
       "repository": "weaviate-weaviate-learnings",
       "source_version": "HEAD",
-      "content_hash": "663e96990a61d08c1ef5af65ba206d2d1d591a120978a9154adf2f8a4515f536",
+      "content_hash": "359319de8a4bfabf021e1f0bd6dd0b7516d24b2a7239373c7b009c9c41c82de0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T14:37:35.192Z"
+      "persisted_at": "2026-12-15T18:29:27.935Z"
     },
     "learn-huggingface-comfy-org-fibo-2-0": {
       "learning_id": "learn-huggingface-comfy-org-fibo-2-0",
@@ -456175,13 +456180,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YCO6-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-D2L2-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a9db9c8f4ca7128875ff4c1de3b859f38e5f5e584f9cc980b193549224d3984f",
+      "content_hash": "8c9a3efd0819b177ae3f9a92ea1bed33e95ba214ab15b502d790cfd0070dd7a8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T16:54:05.478Z"
+      "persisted_at": "2026-12-15T18:29:31.094Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -505420,6 +505425,32 @@
       "content_hash": "e02e460360503bcfc7efd3c4a6ec5bd7d1d2d3a41d13a5ca10921aac69ffa646",
       "domain_letter": "J",
       "persisted_at": "2026-12-15T18:12:09.733Z"
+    },
+    "rule-14207": {
+      "learning_id": "rule-14207",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14207,
+      "title": "Restore the crash image right after the shut mark",
+      "source_url": "https://github.com/weaviate/weaviate",
+      "source_version": "d2e4c93d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T18:29:22.619Z"
+    },
+    "candidate_directive-restore-the-crash-image-right-after-the-shut-mark": {
+      "item_id": "candidate_directive-restore-the-crash-image-right-after-the-shut-mark",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CZPH-restore-the-crash-image-right-after-the-shut-mark.md",
+      "title": "Restore the crash image right after the shut mark",
+      "repository": "weaviate-weaviate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cdf0328a540e7b2cdde1efbb3d465eec51d5b0f77223461f44be7a6d83ce63e5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T18:29:27.366Z"
     }
   },
   "ai-builder-brain": {
