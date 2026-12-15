@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T08:50:20.237Z",
-  "total_cycles_completed": 17976,
-  "total_learnings_persisted": 17976,
-  "total_rules_promoted": 15306,
+  "last_updated": "2026-12-15T09:11:28.513Z",
+  "total_cycles_completed": 17978,
+  "total_learnings_persisted": 17978,
+  "total_rules_promoted": 15308,
   "history": [
-    {
-      "timestamp": "2026-12-14T10:47:35.719Z",
-      "repository": "VectifyAI/PageIndex",
-      "learningId": "learn-github-vectifyai-pageindex",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T10:47:40.140Z",
-      "repository": "speridlabs/iris-3b",
-      "learningId": "learn-huggingface-speridlabs-iris-3b",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T11:05:53.516Z",
       "repository": "oven-sh/bun",
@@ -1403,6 +1389,20 @@
       "repository": "oblador/hush",
       "learningId": "learn-github-oblador-hush",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T09:11:21.291Z",
+      "repository": "genkit-ai/genkit",
+      "learningId": "learn-github-genkit-ai-genkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T09:11:28.513Z",
+      "repository": "actions/actions-runner-controller",
+      "learningId": "learn-github-actions-actions-runner-controller",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

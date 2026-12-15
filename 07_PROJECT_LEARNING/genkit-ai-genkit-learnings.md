@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source**: github ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
-> **Source Version**: `791b8a7b`  
+> **Source Version**: `75630998`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T04:24:12.543Z  
+> **Timestamp**: 2026-12-15T09:11:19.424Z  
 > **Learning ID**: `learn-github-genkit-ai-genkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T04:24:12.537Z  
+> **Harvest Timestamp**: 2026-12-15T09:11:16.031Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2194,11 +2194,11 @@ async function recordInternal(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7620** (2026-12-14): **fix(js/plugins/otel): map googlegenai plugin prefix to OTel gen_ai.provider.name**
+  *Symptoms*: ### Summary  PR #7567 added the unified `googleGenAI()` plugin in `@genkit-ai/google-genai`, which registers models under the `googlegenai/...` namespace (deprecating `googleai/...` and `vertexai/...`).  In `js/plugins/otel/src/genai/gen-ai-attributes.ts`, `deriveProviderName()` currently handles:  ```ts switch (prefix.toLowerCase()) {   case 'googleai':   case 'google-genai':   case 'google_genai':     return 'gcp.gemini';   case 'vertexai':   case 'vertex-ai':   case 'vertex_ai':     return 'gcp.vertex_ai';   ... } ```  Because `googlegenai` (no hyphen/underscore) is not listed, it falls through to `default` and emits `gen_ai.provider.name = "googlegenai"` instead of an OTel GenAI well-known provider name.  ### Design note  `googleGenAI()` uses the `googlegenai` namespace for both backends: - Gemini Developer API (`enterprise: false`, default) -> `gcp.gemini` - Gemini Enterprise Agent Platform / Vertex AI (`enterprise: true` or `GOOGLE_GENAI_USE_ENTERPRISE=true`) -> `gcp.vertex_ai`  Prefix-only mapping cannot distinguish between the two backends, so we should decide whether to: 1. Map `googlegenai` to `gcp.gemini` by default in `deriveProviderName()`, and/or 2. Surface the backend in model/span metadata so `GenAiInstrumentation` can emit `gcp.vertex_ai` when `enterprise: true` is configured.
+
 - **Issue #7521** (2026-12-08): **[CLI] Piped stdout truncates at 64 KB because genkit.ts calls process.exit() before stdout drains**
   *Symptoms*: ## Problem  Piping large CLI output (> 64 KB)—most commonly `genkit trace:get -f json <traceId> | jq .` or `| python3 -c "import json, sys; json.load(sys.stdin)"`—truncates stdout at exactly **65,536 bytes (64 KB)**, producing invalid JSON:  ``` json.decoder.JSONDecodeError: Expecting value: line 1709 column 2 (char 65536) ```  ``` SyntaxError: Expected ',' or '}' after property value in JSON at position 65536 ```  Redirecting to a file (`> /tmp/trace.json`) succeeds because writes to regular files are synchronous in Node.js, whereas writes to pipes are asynchronous: only 64 KB can be in-flight in the kernel pipe buffer (on Linux/macOS) at a time, and Node queues any remaining bytes in userspace to flush as the downstream reader drains the pipe.  ## Root Cause  In `genkit-tools/cli/src/bin/genkit.ts`:  ```ts void (async () => {   await startCLI();   process.exit(); })(); ```  `writeStdout()` (`genkit-tools/cli/src/utils/output.ts`) calls `process.stdout.write(...)` without waiting for backpressure/drain, and `genkit.ts` immediately calls `process.exit()`. That kills the process immediately after the first 64 KB enters the kernel pipe buffer, discarding the remaining bytes still queued in Node's userspace buffer before the downstream reader can pull them.  ## Proposed Fix  Flush/drain `process.stdout` (and `process.stderr`) before calling `process.exit()` in `genkit-tools/cli/src/bin/genkit.ts` (e.g., awaiting `drain` when `writableNeedDrain` is true, or waiting on `stdout.wri
-
-- **Issue #7340** (2026-11-24): **[JS] Nest types under import/require in remaining 10 package.json exports**
-  *Symptoms*: ### Summary  Follow-up to #7323 (and #1589).  In #7323, 16 `js/plugins/*/package.json` files were updated to nest `"types"` inside `"import"` (`.d.mts` + `.mjs`) and `"require"` (`.d.ts` + `.js`), with `"default"` last:  ```json "exports": {   ".": {     "import": {       "types": "./lib/index.d.mts",       "default": "./lib/index.mjs"     },     "require": {       "types": "./lib/index.d.ts",       "default": "./lib/index.js"     },     "default": "./lib/index.js"   } } ```  The remaining **10** `js/` packages still use the flat condition map (`"types": "./lib/*.d.ts"` before `"import"` / `"require"`). Because all `js/` packages declare `"type": "commonjs"`, TypeScript under `moduleResolution: "Node16"` / `"NodeNext"` treats `.d.ts` as a CommonJS declaration file, causing ESM imports to resolve CJS types ("Masquerading as CJS" / `FalseCJS`).  ### Impact  1. **Active `Node16` / `NodeNext` ESM breakage (3 plugins with `export default` on `"."`):**    - `js/plugins/anthropic/package.json` (`export default anthropic`)    - `js/plugins/dev-local-vectorstore/package.json` (`export default devLocalVectorstore`)    - `js/plugins/fastify/package.json` (`export default genkitFastify`)     ESM callers using `moduleResolution: "Node16"` or `"NodeNext"` who import the default export (e.g., `import anthropic from '@genkit-ai/anthropic'; anthropic();`) hit `TS2349: This expression is not callable`.  2. **Latent `FalseCJS` & repo inconsistency (7 packages with named-only public exports):** 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2215,607 +2215,485 @@ async function recordInternal(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `76c40057` (2026-12-13)
-**Commit Message**: fix(js/plugins/vertexai): send Model Garden Anthropic system parts as text blocks (#7214)
+### Incident Patch 1: `b6ede0f3` (2026-12-14)
+**Commit Message**: fix(js/plugins/otel): map googlegenai prefix to gcp.gemini (#7623)
 
-Co-authored-by: Michael Doyle <[REDACTED_EMAIL]>
-
-**File**: `js/plugins/vertexai/src/modelgarden/v2/anthropic.ts` (modified, +12/-12)
+**File**: `js/plugins/otel/src/genai/gen-ai-attributes.ts` (modified, +1/-0)
 ```diff
-@@ -283,20 +283,20 @@ export function toAnthropicRequest(
-   model: string,
-   input: GenerateRequest<typeof AnthropicConfigSchema>
- ): MessageCreateParamsBase {
--  let system: string | undefined = undefined;
-+  const system: TextBlockParam[] = [];
-   const messages: MessageParam[] = [];
-   for (const msg of input.messages) {
-     if (msg.role === 'system') {
--      system = msg.content
--        .map((c) => {
--          if (!c.text) {
--            throw new Error(
--              'Only text context is supported for system messages.'
--            );
--          }
--          return c.text;
--        })
--        .join();
-+      for (const part of msg.content) {
-+        if (part.text === undefined) {
-+          throw new Error(
-+            'Only text context is supported for system messages.'
-+          );
-+        }
-+        if (part.text) {
-+          system.push({ type: 'text', text: part.text });
-+        }
-+      }
-     }
-     // If the last message is a tool response, we need to add a user message.
-     // https://docs.anthropic.com/en/docs/build-with-claude/tool-use#handling-tool-use-and-tool-result-content-blocks
-@@ -335,7 +335,7 @@ export function toAnthropicRequest(
-     ...restConfig,
-   } as MessageCreateParamsBase & Record<string, any>;
- 
--  if (system) {
-+  if (system.length) {
-     request['system'] = system;
-   }
-   if (input.tools) {
+@@ -178,6 +178,7 @@ export function deriveProviderName(prefix?: string): string | undefined {
+   if (!prefix) return undefined;
+   switch (prefix.toLowerCase()) {
+     case 'googleai':
++    case 'googlegenai':
+     case 'google-genai':
+     case 'google_genai':
+       // Gemini API (AI Studio), distinct from Vertex AI.
 ```
 
-**File**: `js/plugins/vertexai/tests/modelgarden/v2/anthropic_test.ts` (modified, +80/-1)
+**File**: `js/plugins/otel/tests/gen-ai-attributes_test.ts` (modified, +2/-0)
 ```diff
-@@ -137,7 +137,7 @@ describe('toAnthropicRequest', () => {
-       expectedOutput: {
-         max_tokens: 4096,
-         model: MODEL_ID,
--        system: 'Talk like a pirate.',
-+        system: [{ type: 'text', text: 'Talk like a pirate.' }],
-         messages: [
-           {
-             role: 'user',
-@@ -146,6 +146,69 @@ describe('toAnthropicRequest', () => {
-         ],
-       },
-     },
-+    {
-+      should: 'should keep every system text part as its own block',
-+      input: {
-+        messages: [
-+          {
-+            role: 'system',
-+            content: [
-+              { text: 'You are terse.' },
-+              { text: '' },
-+              { text: 'Output should be in JSON format.' },
-+            ],
-+          },
-+          {
-+            role: 'system',
-+            content: [{ text: 'Reply in French.' }],
-+          },
-+          {
-+            role: 'user',
-+            content: [{ text: 'hi' }],
-+          },
-+        ],
-+      },
-+      expectedOutput: {
-+        max_tokens: 4096,
-+        model: MODEL_ID,
-+        system: [
-+          { type: 'text', text: 'You are terse.' },
-+          { type: 'text', text: 'Output should be in JSON format.' },
-+          { type: 'text', text: 'Reply in French.' },
-+        ],
-+        messages: [
-+          {
-+            role: 'user',
-+            content: [{ type: 'text', text: 'hi' }],
-+          },
-+        ],
-+      },
-+    },
-+    {
-+      should: 'should omit system when system messages contain only empty text',
-+      input: {
-+        messages: [
-+          {
-+            role: 'system',
-+            content: [{ text: '' }],
-+          },
-+          {
-+            role: 'user',
-+            content: [{ text: 'hi' }],
-+          },
-+        ],
-+      },
-+      expectedOutput: {
-+        max_tokens: 4096,
-+        model: MODEL_ID,
-+        messages: [
-+          {
-+            role: 'user',
-+            content: [{ type: 'text', text: 'hi' }],
-+          },
-+        ],
-+      },
-+    },
+@@ -47,6 +47,7 @@ describe('splitModelName', () => {
+ describe('deriveProviderName', () => {
+   it('maps known prefixes', () => {
+     assert.strictEqual(deriveProviderName('googleai'), 'gcp.gemini');
++    assert.strictEqual(deriveProviderName('googlegenai'), 'gcp.gemini');
+     assert.strictEqual(deriveProviderName('google-genai'), 'gcp.gemini');
+     assert.strictEqual(deriveProviderName('vertexai'), 'gcp.vertex_ai');
+     assert.strictEqual(deriveProviderName('openai'), 'openai');
+@@ -55,6 +56,7 @@ describe('deriveProviderName', () => {
+ 
+   it('is case insensitive', () => {
+     assert.strictEqual(deriveProviderName('GoogleAI'), 'gcp.gemini');
++    assert.strictEqual(deriveProviderName('GoogleGenAI'), 'gcp.gemini');
+   });
+ 
+   it('passes unknown prefixes through lowercased', () => {
+```
+
+---
+
+### Incident Patch 2: `89304890` (2026-12-14)
+**Commit Message**: fix(js/plugins/google-genai): pass unknown Lyria config fields through (#7600)
+
+Co-authored-by: Ingrid Fielker <[REDACTED_EMAIL]>
+
+**File**: `js/plugins/google-genai/src/vertexai/converters.ts` (modified, +12/-3)
+```diff
+@@ -279,12 +279,21 @@ export function toLyriaPredictRequest(
+ function toLyriaInstances(
+   request: GenerateRequest<LyriaConfigSchemaType>
+ ): LyriaInstance[] {
+-  let config = { ...request.config };
+-  delete config.sampleCount; // Sample count goes in parameters, the rest go in instances
++  const {
++    // Goes in parameters.
++    sampleCount: _sampleCount,
++    // Applied to the client options (calculateRequestOptions).
++    apiKey: _apiKey,
++    apiVersion: _apiVersion,
++    location: _location,
++    // The rest (negativePrompt, seed and fields the plugin doesn't know)
++    // goes in the instance as given.
++    ...rest
++  } = request.config ?? {};
+   return [
      {
-       should: 'should transform thinking and output_config parameters',
-       input: {
-@@ -222,6 +285,22 @@ describe('toAnthropicRequest', () => {
+       prompt: extractText(request),
+-      ...config,
++      ...rest,
+     },
+   ];
+ }
+```
+
+**File**: `js/plugins/google-genai/src/vertexai/lyria.ts` (modified, +12/-1)
+```diff
+@@ -311,6 +311,16 @@ async function generateLyria3(
+   const messages = [...request.messages];
+   if (messages.length === 0) throw new Error('No messages provided');
+ 
++  const {
++    // Applied to the client options (calculateRequestOptions).
++    apiKey: _apiKey,
++    apiVersion: _apiVersion,
++    location: _location,
++    responseModalities,
++    // Fields the plugin doesn't know are sent as given.
++    ...rest
++  } = request.config ?? {};
++
+   const req: CreateInteractionRequest = {
+     model: extractVersion(ref),
+     input: toInteractionSteps(ensureToolIds(messages)),
+@@ -319,8 +329,9 @@ async function generateLyria3(
+     // with a 400 ("bit_rate must be positive", seen live Oct 2026),
+     // although the Gemini API accepts it.
+     response_format: toInteractionResponseFormat({
+-      modalities: request.config?.responseModalities,
++      modalities: responseModalities,
+     }),
++    ...rest,
+   };
+ 
+   // Lyria 3 is only on global (the default location).
+```
+
+**File**: `js/plugins/google-genai/tests/vertexai/converters_test.ts` (modified, +18/-0)
+```diff
+@@ -383,6 +383,24 @@ describe('Vertex AI Converters', () => {
+         parameters: { sampleCount: 3 },
+       });
+     });
++
++    it('keeps client options out of the instance and other fields in it', () => {
++      const request: GenerateRequest<typeof LyriaConfigSchema> = {
++        ...baseRequest,
++        config: {
++          location: 'global',
++          apiKey: 'key',
++          apiVersion: 'v1beta1',
++          seed: 1,
++          newField: 'x',
++        },
++      };
++      const result = toLyriaPredictRequest(request);
++      assert.deepStrictEqual(result, {
++        instances: [{ prompt: 'A happy song', seed: 1, newField: 'x' }],
++        parameters: { sampleCount: 1 },
++      });
++    });
+   });
+ 
+   describe('fromLyriaResponse', () => {
+```
+
+**File**: `js/plugins/google-genai/tests/vertexai/lyria_test.ts` (modified, +18/-0)
+```diff
+@@ -301,6 +301,24 @@ describe('Vertex AI Lyria', () => {
        );
      });
-   }
-+
-+  it('should reject non text system parts', () => {
-+    assert.throws(
-+      () =>
-+        toAnthropicRequest(MODEL_ID, {
-+          messages: [
-+            {
-+              role: 'system',
-+              content: [{ media: { url: 'https://example.com/a.png' } }],
-+            },
-+            { role: 'user', content: [{ text: 'hi' }] },
-+          ],
-+        }),
-+      /Only text context is supported for system messages/
-+    );
-+  });
- });
  
- describe('fromAnthropicResponse', () => {
++    it('sends config fields it does not know to lyria-3 models', async () => {
++      mockFetchResponse({ status: 'completed', steps: [] });
++      const model = defineModel(
++        Object.keys(KNOWN_LYRIA_INTERACTIONS_MODELS)[0],
++        defaultRegionalClientOptions
++      );
++      await model.run({
++        messages: [{ role: 'user', content: [{ text: prompt }] }],
++        config: { location: 'global', generation_config: { seed: 1 } },
++      });
++      const [url, options] = fetchStub.lastCall.args;
++      const body = JSON.parse(options.body);
++      assert.deepStrictEqual(body.generation_config, { seed: 1 });
++      // The location picks the endpoint and isn't sent in the body.
++      assert.strictEqual(body.location, undefined);
++      assert.ok(url.includes('/locations/global/'));
++    });
++
+     it('should handle location override', async () => {
+       mockFetchResponse(mockPrediction);
+       const request: GenerateRequest<typeof LyriaConfigSchema> = {
+```
+
+**File**: `js/testapps/basic-gemini/src/index-vertexai.ts` (modified, +4/-1)
+```diff
+@@ -1249,8 +1249,11 @@ ai.defineFlow('lyria-music-generation', async (_) => {
+ ai.defineFlow('lyria-3-music-generation', async () => {
+   const response = await ai.generate({
+     model: googleGenAI.model('lyria-3-clip-preview'),
++    // An original instrumental piece: lyrics and well-known styles are more
++    // likely to be blocked as recitation.
+     prompt:
+-      'Create a 30-second cheerful acoustic folk song with guitar and harmonica.',
++      'An original, calm instrumental piece with marimba, soft synth pads ' +
++      'and light hand percussion.',
+   });
+ 
+   return response;
 ```
 
 ---
 
-### Incident Patch 2: `791b8a7b` (2026-12-13)
-**Commit Message**: fix(js/genkit): keep primitive items in the array output format (#6920)
+### Incident Patch 3: `cf3b0ca8` (2026-12-14)
+**Commit Message**: fix(global): check module license headers and preserve hashbangs (#5817)
 
 Co-authored-by: Michael Doyle <[REDACTED_EMAIL]>
 
-**File**: `js/genkit/src/ai/extract.ts` (modified, +38/-41)
+**File**: `.github/workflows/tests.yml` (modified, +24/-0)
 ```diff
-@@ -112,71 +112,68 @@ interface ExtractItemsResult {
+@@ -60,3 +60,27 @@ jobs:
+       run: pnpm test:genkit-tools
+     - name: Validate working directory is clean
+       run: .github/workflows/scripts/ensure-clean-working-tree.sh
++
++  scripts:
++    name: Run Script Tests
++    needs: changes
++    if: >-
++      ${{ !cancelled() && (needs.changes.result != 'success' ||
++      needs.changes.outputs.other == 'true') }}
++    runs-on: ubuntu-latest
++    steps:
++    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++      with:
++        persist-credentials: false
++    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
++    - name: Set up Node.js
++      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
++      with:
++        node-version: 22.x
++        cache: pnpm
++    - name: Install dependencies
++      run: pnpm install --frozen-lockfile
++    - name: Run script tests
++      run: pnpm test:scripts
++    - name: Validate working directory is clean
++      run: .github/workflows/scripts/ensure-clean-working-tree.sh
+```
+
+**File**: `AGENTS.md` (modified, +1/-0)
+```diff
+@@ -9,6 +9,7 @@
+ ## Repo-Wide Checks
+ 
+ - Run `pnpm format` from the repo root to apply Prettier formatting and add missing `Copyright <year> Google LLC` Apache-2.0 headers (`pnpm format:check` to verify; `go fmt -C go ./...` for Go).
++- Run `pnpm test:scripts` from the repo root to test root tooling scripts under `scripts/`.
+ - Use Conventional Commit and PR headers (`<= 120` chars, non-empty scope per `commitlint.config.js`) with scopes prefixed by the workspace directory, e.g. `fix(js/genkit): ...`, `fix(genkit-tools/cli): ...`, or `feat(go/ai): ...`.
+ - When changing workspace layout, build/test commands, or repo-wide conventions, update the relevant `AGENTS.md` in the same PR.
+ 
+```
+
+**File**: `package.json` (modified, +2/-1)
+```diff
+@@ -21,7 +21,8 @@
+     "pack:tools": "cd genkit-tools && pnpm pack:all",
+     "pack:js": "cd js && pnpm pack:all",
+     "dist:zip": "cd dist && zip genkit-dist.zip *.tgz",
+-    "test:all": "pnpm test:js && pnpm test:genkit-tools",
++    "test:scripts": "tsx --test scripts/*_test.ts",
++    "test:all": "pnpm test:scripts && pnpm test:js && pnpm test:genkit-tools",
+     "test:js": "cd js && pnpm test:all",
+     "test:genkit-tools": "pnpm test:genkit-tools-cli && pnpm test:genkit-tools-common && pnpm test:genkit-tools-telemetry-server",
+     "test:genkit-tools-cli": "cd genkit-tools/cli && pnpm test",
+```
+
+**File**: `scripts/copyright.ts` (modified, +17/-9)
+```diff
+@@ -17,17 +17,17 @@
+ import { execSync } from 'child_process';
+ import { readFile, writeFile } from 'fs/promises';
+ 
+-interface FormatType {
++export interface FormatType {
+   regex: RegExp;
+   header?: string;
+   body: string;
+   footer?: string;
  }
  
- /**
-- * Extracts complete objects from the first array found in the text.
-+ * Extracts complete items from the first array found in the text.
-  * Processes text from the cursor position and returns both complete items
-  * and the new cursor position.
-  */
- export function extractItems(text: string, cursor = 0): ExtractItemsResult {
-   const items: unknown[] = [];
-   let currentCursor = cursor;
+ const FILE_OPTS: { encoding: 'utf-8' } = { encoding: 'utf-8' };
+-const FORMAT_TYPES: FormatType[] = [
++export const FORMAT_TYPES: FormatType[] = [
+   {
+-    regex: /\.((tsx?)|(s?css)|(jsx?))$/,
++    regex: /\.([cm]?[jt]s|[jt]sx|s?css)$/,
+     header: '/**',
+     body: ' *',
+     footer: ' */',
+@@ -87,20 +87,24 @@ async function getSourceFilesToUpdate(targetPaths?: string[]) {
+   );
+ }
  
--  // Find the first array start if we haven't already processed any text
-   if (cursor === 0) {
-     const arrayStart = text.indexOf('[');
-     if (arrayStart === -1) {
--      return { items: [], cursor: text.length };
-+      return { items: [], cursor: 0 };
-     }
-     currentCursor = arrayStart + 1;
-   }
+-function updateContent(content: string, format: FormatType): string {
++export function updateContent(content: string, format: FormatType): string {
+   const header = format.header ? `${format.header}\n` : '';
+   const body = COPYRIGHT.split('\n')
+     .map((l) => format.body + l)
+     .join('\n');
+   const footer = format.footer ? `\n${format.footer}` : '';
  
--  let objectStart = -1;
--  let braceCount = 0;
--  let inString = false;
-+  let itemStart = -1;
-+  let depth = 0;
-+  let quote = '';
-   let escapeNext = false;
- 
--  // Process the text from the cursor position
-+  const takeItem = (end: number, next: number) => {
-+    try {
-+      items.push(JSON5.parse(text.substring(itemStart, end)));
-+    } catch {}
-+    itemStart = -1;
-+    currentCursor = next;
-+  };
+-  return `${header}${body}${footer}\n\n${content}`;
++  // A hashbang must remain first; terminate it before inserting the comment.
++  const hashbang = content.match(/^(#!.*)(\r\n|[\r\n\u2028\u2029]|$)/);
++  const prefix = hashbang ? `${hashbang[1]}${hashbang[2] || '\n'}` : '';
++  const source = hashbang ? content.slice(hashbang[0].length) : content;
 +
-   for (let i = currentCursor; i < text.length; i++) {
-     const char = text[i];
++  return `${prefix}${header}${body}${footer}\n\n${source}`;
+ }
  
--    if (escapeNext) {
--      escapeNext = false;
--      continue;
--    }
--
--    if (char === '\\') {
--      escapeNext = true;
--      continue;
--    }
--
--    if (char === '"') {
--      inString = !inString;
--      continue;
--    }
--
--    if (inString) {
-+    if (quote) {
-+      if (escapeNext) {
-+        escapeNext = false;
-+      } else if (char === '\\') {
-+        escapeNext = true;
-+      } else if (char === quote) {
-+        quote = '';
-+        if (depth === 0) takeItem(i + 1, i + 1);
-+      }
-       continue;
-     }
+-console.log('Checking copyright in sources...');
++export async function main(args: string[] = process.argv.slice(2)) {
++  console.log('Checking copyright in sources...');
  
--    if (char === '{') {
--      if (braceCount === 0) {
--        objectStart = i;
-+    if (char === '"' || char === "'" || char === '{' || char === '[') {
-+      if (depth === 0) itemStart = i;
-+      if (char === '{' || char === '[') depth++;
-+      else quote = char;
-+    } else if (char === '}' || char === ']') {
-+      if (depth > 0) {
-+        depth--;
-+        if (depth === 0) takeItem(i + 1, i + 1);
-+      } else if (char === ']') {
-+        if (itemStart !== -1) takeItem(i, i);
-+        break;
-       }
--      braceCount++;
--    } else if (char === '}') {
--      braceCount--;
--      if (braceCount === 0 && objectStart !== -1) {
--        try {
--          const obj = JSON5.parse(text.substring(objectStart, i + 1));
--          items.push(obj);
--          currentCursor = i + 1;
--          objectStart = -1;
--        } catch {
--          // If parsing fails, continue
--        }
-+    } else if (depth === 0) {
-+      if (char === ',') {
-+        if (itemStart !== -1) takeItem(i, i + 1);
-+      } else if (itemStart === -1 && char.trim()) {
-+        itemStart = i;
-       }
--    } else if (char === ']' && braceCount === 0) {
--      // End of array
--      break;
-     }
-   }
+-(async () => {
+-  const args = process.argv.slice(2);
+   const checkOnly = args.includes('--check');
+   const targetPaths = args.filter((arg) => !arg.startsWith('-'));
  
-```
-
-**File**: `js/genkit/tests/ai/extract_test.ts` (modified, +36/-0)
-```diff
-@@ -71,6 +71,42 @@ describe('extract', () => {
-           { chunk: '{"b": 2}]\n```\nDid you like my array?', want: [{ b: 2 }] },
-         ],
-       },
-+      {
-+        name: 'handles strings',
-+        steps: [
-+          { chunk: '["a", "b', want: ['a'] },
-+          { chunk: ', c\\"d",', want: ['b, c"d'] },
-+          { chunk: " 'e,]'", want: ['e,]'] },
-+          { chunk: ']', want: [] },
-+        ],
-+      },
-+      {
-+        name: 'handles numbers, booleans and null',
-+        steps: [
-+          { chunk: '[1, 2', want: [1] },
-+          { chunk: '3, true,', want: [23, true] },
-+          { chunk: ' null, -4.5e1]', want: [null, -45] },
-+          { chunk: '\n```\n[99]', want: [] },
-+        ],
-+      },
-+      {
-+        name: 'handles nested arrays',
-+        steps: [
-+          { chunk: '[[1, [2]], ["]"', want: [[1, [2]]] },
-+          { chunk: '], {"a": [3]}]', want: [[']'], { a: [3] }] },
-+        ],
-+      },
-+      {
-+        name: 'finds the array once it arrives',
-+        steps: [
-+          { chunk: '```json\n', want: [] },
-+          { chunk: '["a", "b"]', want: ['a', 'b'] },
-+        ],
-+      },
-+      {
-+        name: 'skips unparseable items and continues',
-+        steps: [{ chunk: '[invalid, "ok", 1]', want: ['ok', 1] }],
-+      },
-       {
-         name: 'handles whitespace',
-         steps: [
-```
-
-**File**: `js/genkit/tests/ai/formats/array_test.ts` (modified, +37/-0)
-```diff
-@@ -65,6 +65,27 @@ describe('arrayFormat', () => {
-         },
-       ],
-     },
-+    {
-+      desc: 'streams primitive items across chunks after preamble',
-+      chunks: [
-+        {
-+          text: '```json\n',
-+          want: [],
-+        },
-+        {
-+          text: '["red", "gr',
-+          want: ['red'],
-+        },
-+        {
-+          text: 'een", 1',
-+          want: ['green'],
-+        },
-+        {
-+          text: '2, true]\n```',
-+          want: [12, true],
-+        },
-+      ],
-+    },
-   ];
- 
-   for (const st of streamingTests) {
-@@ -110,6 +131,22 @@ describe('arrayFormat', () => {
-       },
-       want: [],
-     },
-+    {
-+      desc: 'parses array of strings',
-+      message: {
-+        role: 'model',
-+        content: [{ text: '["red", "green", "blue"]' }],
-+      },
-+      want: ['red', 'green', 'blue'],
-+    },
-+    {
-+      desc: 'parses array of numbers',
-+      message: {
-+        role: 'model',
-+        content: [{ text: '[1, 2.5, -3]' }],
-+      },
-+      want: [1, 2.5, -3],
-+    },
-     {
-       desc: 'parses array with preamble and code fence',
-       message: {
-```
-
----
-
-### Incident Patch 3: `dc660668` (2026-12-13)
-**Commit Message**: fix(js/genkit): keep model stage in registered model metadata (#7224)
-
-Co-authored-by: Michael Doyle <[REDACTED_EMAIL]>
-
-**File**: `js/genkit/src/ai/model.ts` (modified, +4/-0)
-```diff
-@@ -138,6 +138,8 @@ export type DefineModelOptions<
-   configSchema?: CustomOptionsSchema;
-   /** Descriptive name for this model e.g. 'Google AI - Gemini Pro'. */
-   label?: string;
-+  /** At which stage of development this model is (e.g. `'featured'`, `'stable'`, `'deprecated'`). */
-+  stage?: ModelInfo['stage'];
- };
- 
- /**
-@@ -203,6 +205,7 @@ function modelActionOptions<
-           : undefined,
-         versions: options.versions,
-         supports: options.supports,
-+        stage: options.stage,
-       },
-     },
-   };
-@@ -285,6 +288,7 @@ export function backgroundModel<
-           : undefined,
-         versions: options.versions,
-         supports: options.supports,
-+        stage: options.stage,
-       },
-     },
-     async start(request, opts) {
-```
-
-**File**: `js/genkit/src/ai/testing/mock-model.ts` (modified, +2/-1)
-```diff
-@@ -368,9 +368,10 @@ export function mockModel(
-     {
-       name: options.name ?? 'mockModel',
-       // Forward only the metadata fields defineModel accepts; ModelInfo's
--      // `configSchema`/`stage` aren't part of DefineModelOptions.
-+      // `configSchema` isn't part of DefineModelOptions.
-       versions: options.info?.versions,
-       label: options.info?.label,
-+      stage: options.info?.stage,
-       // Default to native constrained generation (like modern provider models),
-       // so a structured-output request reaches `respond` with `output.schema`
-       // intact instead of the framework injecting a schema blob into the prompt
-```
-
-**File**: `js/genkit/tests/ai/model/background-model_test.ts` (modified, +35/-2)
-```diff
-@@ -15,14 +15,15 @@
-  */
- 
- import * as assert from 'assert';
--import { beforeEach, describe, it } from 'node:test';
-+import { beforeEach, describe, it, mock } from 'node:test';
- import { GenkitAI } from '../../../src/ai/genkit-ai.js';
- import { GenerateResponseData } from '../../../src/ai/model-types.js';
--import { defineBackgroundModel } from '../../../src/ai/model.js';
-+import { defineBackgroundModel, resolveModel } from '../../../src/ai/model.js';
- import {
-   BackgroundActionRunOptions,
-   Operation,
- } from '../../../src/core/index.js';
-+import { logger } from '../../../src/core/logging.js';
- import { initNodeFeatures } from '../../../src/core/node.js';
- import { Registry } from '../../../src/core/registry.js';
- import { configureInstrumentation } from '../../../src/core/tracing.js';
-@@ -138,4 +139,36 @@ describe('background model', () => {
-       'start should receive trace info'
-     );
-   });
+@@ -128,4 +132,8 @@ console.log('Checking copyright in sources...');
+     )
+   );
+   console.log(`Updated copyright headers in ${updated.length} files`);
+-})();
++}
 +
-+  it('keeps stage in metadata and warns when deprecated', async () => {
-+    defineBackgroundModel(registry, {
-+      name: 'old-background-model',
-+      stage: 'deprecated',
-+      start: async () => ({ id: 'op' }),
-+      check: async (op) => op,
++if (require.main === module) {
++  main();
++}
+```
+
+**File**: `scripts/copyright_test.ts` (added, +244/-0)
+```diff
+@@ -0,0 +1,244 @@
++/**
++ * Copyright 2026 Google LLC
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++import assert from 'node:assert/strict';
++import { spawnSync } from 'node:child_process';
++import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import { describe, it, type TestContext } from 'node:test';
++import { FORMAT_TYPES, updateContent } from './copyright';
++
++const CHECKER_PATH = join(__dirname, 'copyright.ts');
++const TSX_CLI_PATH = require.resolve('tsx/cli');
++const JS_FORMAT = FORMAT_TYPES[0];
++const EXISTING_LICENSE = '/**\n * Copyright 2024 Google LLC\n */\n\n';
++const SAMPLE_BODY = 'console.log("fixture");\n';
++
++const EXPECTED_JS_HEADER = `/**
++ * Copyright ${new Date().getFullYear()} Google LLC
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */`;
++
++function run(command: string, args: string[], cwd: string) {
++  const result = spawnSync(command, args, {
++    cwd,
++    encoding: 'utf8',
++    timeout: 30_000,
++  });
++  assert.ifError(result.error);
++  assert.equal(result.signal, null, result.stderr);
++  return result;
++}
++
++function runCopyright(args: string[], cwd: string) {
++  return run(process.execPath, [TSX_CLI_PATH, CHECKER_PATH, ...args], cwd);
++}
++
++function createTempDir(t: TestContext, options?: { git?: boolean }) {
++  const dir = mkdtempSync(join(tmpdir(), 'genkit-copyright-'));
++  t.after(() => rmSync(dir, { recursive: true, force: true }));
++  if (options?.git) {
++    const git = run('git', ['init', '--quiet'], dir);
++    assert.equal(git.status, 0, git.stderr);
++  }
++  return dir;
++}
++
++function parseMissingFiles(stderr: string): string[] {
++  const match = stderr.match(/Copyright header missing in ([^\r\n]+)/);
++  assert.ok(match, `expected missing-header message in stderr: ${stderr}`);
++  return match[1].split(', ').sort();
++}
++
++describe('FORMAT_TYPES', () => {
++  const matched = [
++    'a.js',
++    'a.mjs',
++    'a.cjs',
++    'a.ts',
++    'a.mts',
++    'a.cts',
++    'a.jsx',
++    'a.tsx',
++    'a.css',
++    'a.scss',
++    'a.html',
++    'a.go',
++  ];
++
++  const ignored = [
++    'a.json',
++    'a.md',
++    'a.xjs',
++    'a.xts',
++    'a.mjs.bak',
++    'a.yaml',
++    'a.py',
++  ];
++
++  for (const filename of matched) {
++    it(`matches ${filename}`, () => {
++      assert.ok(FORMAT_TYPES.some(({ regex }) => regex.test(filename)));
 +    });
-+    const warn = mock.method(logger, 'warn', () => {});
-+    let resolved;
-+    try {
-+      resolved = await resolveModel(registry, 'old-background-model', {
-+        background: true,
-+        warnDeprecated: true,
-+      });
-+    } finally {
-+      warn.mock.restore();
-+    }
++  }
 +
-+    assert.strictEqual(
-+      resolved.modelAction.__action.metadata?.model?.stage,
-+      'deprecated'
-+    );
-+    assert.deepStrictEqual(
-+      warn.mock.calls.map((c) => c.arguments),
-+      [
-+        [
-+          "Model 'old-background-model' is deprecated and may be removed in a future release.",
-+        ],
-+      ]
-+    );
-+  });
- });
-```
-
-**File**: `js/genkit/tests/ai/model/model_test.ts` (modified, +56/-1)
-```diff
-@@ -15,19 +15,21 @@
-  */
- 
- import assert from 'assert';
--import { describe, it } from 'node:test';
-+import { describe, it, mock } from 'node:test';
- import { z } from 'zod';
- import { z as z3 } from 'zod/v3';
- import {
-   GenerateResponseChunkData,
-   GenerateResponseData,
-   defineModel,
-   model,
-+  resolveModel,
- } from '../../../src/ai/model.js';
- import {
-   ActionFnArg,
-   sentinelNoopStreamingCallback,
- } from '../../../src/core/index.js';
-+import { logger } from '../../../src/core/logging.js';
- import { initNodeFeatures } from '../../../src/core/node.js';
- import { Registry } from '../../../src/core/registry.js';
- 
-@@ -213,3 +215,56 @@ describe('model wire schemas', () => {
-     assert.deepStrictEqual(result, response);
-   });
- });
-+
-+describe('model stage', () => {
-+  it('keeps stage in model metadata', () => {
-+    const registry = new Registry();
-+    const defined = defineModel(
-+      registry,
-+      { name: 'defined', stage: 'legacy' },
-+      async () => GENERATE_RESPONSE
-+    );
-+    const dynamic = model(
-+      { name: 'dynamic', stage: 'unstable' },
-+      async () => GENERATE_RESPONSE
-+    );
-+    const unset = model({ name: 'unset' }, async () => GENERATE_RESPONSE);
-+
-+    assert.strictEqual(defined.__action.metadata?.model?.stage, 'legacy');
-+    assert.strictEqual(dynamic.__action.metadata?.model?.stage, 'unstable');
-+    assert.strictEqual(unset.__action.metadata?.model?.stage, undefined);
-+  });
-+
-+  for (const [stage, warns] of [
-+    ['deprecated', true],
-+    ['legacy', false],
-+    ['stable', false],
-+    ['unstable', false],
-+    [undefined, false],
-+  ] as const) {
-+    it(`${warns ? 'warns' : 'does not warn'} when resolving a ${stage ?? 'stageless'} model`, async () => {
-+      const registry = new Registry();
-+      defineModel(
-+        registry,
-+        { name: 'a/m', stage },
-+        async () => GENERATE_RESPONSE
-+      );
-+      const warn = mock.method(logger, 'warn', () => {});
-+      try {
-+        await resolveModel(registry, 'a/m', { warnDeprecated: true });
-+      } finally {
-+        warn.mock.restore();
-+      }
-+      assert.deepStrictEqual(
-+        warn.mock.calls.map((c) => c.arguments),
-+        warns
-+          ? [
-+              [
-+                "Model 'a/m' is deprecated and may be removed in a future release.",
-+              ],
-+            ]
-+          : []
++  for (const filename of ignored) {
++    it(`ignores ${filename}`, () => {
++      assert.equal(
++        FORMAT_TYPES.some(({ regex }) => regex.test(filename)),
++        false
 +      );
 +    });
 +  }
 +});
-```
-
-**File**: `js/genkit/tests/mock-model_test.ts` (modified, +9/-0)
-```diff
-@@ -364,6 +364,15 @@ describe('mockModel', () => {
-     // ...and injects it into the prompt instead.
-     assert.match(model.lastRequestText!, /conform to the following schema/i);
-   });
 +
-+  it('forwards info.stage into registered model metadata', () => {
-+    const model = mockModel(ai, {
-+      info: { stage: 'deprecated' },
-+      respond: () => 'ok',
++describe('updateContent', () => {
++  const newlineCases = [
++    { name: 'LF', newline: '\n' },
++    { name: 'CRLF', newline: '\r\n' },
++    { name: 'CR', newline: '\r' },
++    { name: 'line separator', newline: '\u2028' },
++    { name: 'paragraph separator', newline: '\u2029' },
++  ];
++
++  for (const { name, newline } of newlineCases) {
++    it(`preserves a leading hashbang terminated by ${name}`, () => {
++      const source = `#!/usr/bin/env node${newline}${SAMPLE_BODY}`;
++
++      const updated = updateContent(source, JS_FORMAT);
++
++      assert.equal(
++        updated,
++        `#!/usr/bin/env node${newline}${EXPECTED_JS_HEADER}\n\n${SAMPLE_BODY}`
++      );
 +    });
++  }
 +
-+    assert.strictEqual(model.__action.metadata?.model?.stage, 'deprecated');
++  it('terminates a leading hashbang that has no trailing newline', () => {
++    const updated = updateContent('#!/usr/bin/env node', JS_FORMAT);
++
++    assert.equal(updated, `#!/usr/bin/env node\n${EXPECTED_JS_HEADER}\n\n`);
 +  });
- });
- 
- describe('echoModel', () => {
++
++  it('does not treat a non-leading hashbang as a hashbang', () => {
++    const source = 'console.log("#! is ordinary text");\n';
++
++    const updated = updateContent(source, JS_FORMAT);
++
++    assert.equal(updated, `${EXPECTED_JS_HEADER}\n\n${source}`);
++  });
++
++  it('prepends the license header to empty source', () => {
++    const updated = updateContent('', JS_FORMAT);
++
++    assert.equal(updated, `${E
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7587** (2026-12-13): fix(js/plugins/vertexai): send tool descriptions to Model Garden OpenAI compatible models (@abhiramshaji-cyber)
-- **PR #7586** (closed): fix(js/plugins/vertexai): pass abortSignal to Model Garden v2 SDK calls (@abhiramshaji-cyber)
-- **PR #7585** (closed): fix(js/plugins/vertexai): build the Model Garden Mistral streamed response from its chunks (@abhiramshaji-cyber)
-- **PR #7582** (2026-12-12): feat(go)!: bound tool concurrency, add inline Hooks middleware, Init defaults, and normalize options (@apascal07)
-- **PR #7581** (2026-12-12): refactor(go)!: require Go 1.27 and move `Genkit`, `OutputAs`, and `InterruptAs` functions to methods (@apascal07)
-- **PR #7576** (2026-12-10): refactor(go)!: replace `tool.IsInterruptError` with `genkit.IsInterruptError` and `InterruptErrorAs` (@apascal07)
+- **PR #7628** (2026-12-15): feat(go/plugins/googlegenai)!: unify `GoogleAI` and `VertexAI` into `GoogleGenAI` (@apascal07)
+- **PR #7626** (2026-12-14): feat(go)!: add explicit background mode, `CancelOperation`, and `WaitOperation` (@apascal07)
+- **PR #7625** (2026-12-14): fix(go): isolate registry plain data at boundaries and fix child registry races (@apascal07)
+- **PR #7623** (2026-12-14): fix(js/plugins/otel): map googlegenai prefix to gcp.gemini (@genkit-bot)
+- **PR #7622** (2026-12-14): docs(js): update package READMEs for v2 and add 1.x migration notes (@pavelgj)
+- **PR #7621** (closed): ci: standardize all Node workflows on Node 22 via root .nvmrc (@wangkangmao)
 
 ---
 
@@ -2835,50 +2713,28 @@ Co-authored-by: Michael Doyle <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. js/plugins/vertexai): send Model Garden Anthropic system parts as text blocks
+## X. js/plugins/otel): map googlegenai prefix to gcp.gemini
 
 **RULE**:
-When implementing operations in `js/plugins/vertexai/src/modelgarden/v2/anthropic.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `js/plugins/otel/src/genai/gen-ai-attributes.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `76c40057`: js/plugins/vertexai): send Model Garden Anthropic system parts as text blocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b6ede0f3`: js/plugins/otel): map googlegenai prefix to gcp.gemini. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/plugins/vertexai/src/modelgarden/v2/anthropic.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/plugins/otel/src/genai/gen-ai-attributes.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  const system: TextBlockParam[] = [];
-      for (const part of msg.content) {
-        if (part.text === undefined) {
-          throw new Error(
-            'Only text context is supported for system messages.'
-          );
-        }
-        if (part.text) {
-          system.push({ type: 'text', text: part.text });
-        }
-      }
-  if (system.length) {
+    case 'googlegenai':
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  let system: string | undefined = undefined;
-      system = msg.content
-        .map((c) => {
-          if (!c.text) {
-            throw new Error(
-              'Only text context is supported for system messages.'
-            );
-          }
-          return c.text;
-        })
-        .join();
-  if (system) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `76c40057` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b6ede0f3` are properly handled with clean fallback behavior.

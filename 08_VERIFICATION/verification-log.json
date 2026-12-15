@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-UV6U",
-    "timestamp": "2026-12-12T23:04:16.998Z",
-    "repository": "modelcontextprotocol/kotlin-sdk",
-    "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
-    "contentHash": "27ee7088d510b728ab8ba9eab0d1756348b4379670b57224aabfa04fd065e736",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-MS1V",
-    "timestamp": "2026-12-12T23:25:59.299Z",
-    "repository": "sharkdp/bat",
-    "learningId": "learn-github-sharkdp-bat",
-    "contentHash": "8d6b733db65c14bc63f731bbb7273124b47384cb231a3cdfb9b2f9e97b388c01",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-N08W",
     "timestamp": "2026-12-12T23:26:09.920Z",
     "repository": "tailscale/tailscale",
@@ -7492,6 +7462,36 @@
     "contentHash": "a0ecb34fa13156b20cae21cff70f0343387137a0e84aa1b778ae8075327fdf34",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-F9OE",
+    "timestamp": "2026-12-15T09:11:21.278Z",
+    "repository": "genkit-ai/genkit",
+    "learningId": "learn-github-genkit-ai-genkit",
+    "contentHash": "0fc4e147bb7c8308a4a66cafc26087769e76e8f699ce5574ef38e4e76778282b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-FF90",
+    "timestamp": "2026-12-15T09:11:28.500Z",
+    "repository": "actions/actions-runner-controller",
+    "learningId": "learn-github-actions-actions-runner-controller",
+    "contentHash": "ba1fe35dc0e41ad21e1204ae056fb1a6af858a651f936ed15611b656080c17e9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T08:50:33.113Z",
+  "last_updated": "2026-12-15T09:11:40.011Z",
   "total_verified_learnings": 9323,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35925,
+  "total_items": 35930,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -247814,9 +247814,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "342381f444d5472f548897f1c8773f515d57305bb8781fa21342fe3c75d48fde",
+      "content_hash": "87842bd31ddfbf7ed7865900557022a3597b162f81cc8fd823fc76774b243103",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T08:05:46.202Z"
+      "persisted_at": "2026-12-15T09:11:40.011Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -249345,8 +249345,8 @@
       "slug": "genkit-ai-genkit",
       "platform": "github",
       "source_url": "https://github.com/genkit-ai/genkit",
-      "source_version": "791b8a7b",
-      "content_hash": "5151c3a16851ba68a0473f007f6b5847ead78691bbb5290d85e755954e7c9114",
+      "source_version": "75630998",
+      "content_hash": "0fc4e147bb7c8308a4a66cafc26087769e76e8f699ce5574ef38e4e76778282b",
       "dossier_path": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "promoted_rules": [
@@ -249454,6 +249454,11 @@
           "number": 13915,
           "title": "js/plugins/vertexai): send Model Garden Anthropic system parts as text blocks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14142,
+          "title": "js/plugins/otel): map googlegenai prefix to gcp.gemini",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249461,7 +249466,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T04:24:13.838Z",
+      "verified_at": "2026-12-15T09:11:20.754Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249503,10 +249508,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "repository": "genkit-ai/genkit",
-      "source_version": "791b8a7b",
-      "content_hash": "251b1530d9338f54e8a870dc237210a117eef0c29b98fc196578db383bf44b7c",
+      "source_version": "75630998",
+      "content_hash": "3872e32b1d16154f5bd095a9ba188c9e5ec0e4dfa6e6b09e15581dd0ba389fec",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T04:24:15.235Z"
+      "persisted_at": "2026-12-15T09:11:22.118Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit",
@@ -249515,10 +249520,10 @@
       "relative_path": "08_VERIFICATION/genkit-ai-genkit-verification-protocol-empirical-defect-shield-for-genkit-ai-gen.md",
       "title": "Verification Protocol: Empirical Defect Shield for genkit-ai/genkit",
       "repository": "genkit-ai/genkit",
-      "source_version": "791b8a7b",
-      "content_hash": "5827ccad28738607898c186fbaab1be6e53b88a21feaaf3711f335998181502d",
+      "source_version": "75630998",
+      "content_hash": "d7425d85a1500c05729027bd8050accb9aa706642448ac88bec22ee6c5b20a3e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T04:24:15.603Z"
+      "persisted_at": "2026-12-15T09:11:22.428Z"
     },
     "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they": {
       "item_id": "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they",
@@ -313689,9 +313694,9 @@
       "title": "Technical Construction Intelligence: genkit-ai-genkit-learnings Core Invariants",
       "repository": "genkit-ai-genkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4cada0319ace710cc5eb8ccc28ad70871b8fe73674519438d50e1a6585c9e7c",
+      "content_hash": "d513bbdb0900c3557dc6e29701ffc1a24964ac6971f61796e84517567398e0b0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T04:24:20.760Z"
+      "persisted_at": "2026-12-15T09:11:37.166Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit-learnings",
@@ -313701,9 +313706,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for genkit-ai-genkit-learnings",
       "repository": "genkit-ai-genkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b23f6e7e7076e4e232e5849f8763ca1f1063ca90ad58289b5607c496021900f",
+      "content_hash": "d7f9fa52da2ba6020f676dcb032fc3fe805991e180387bc3a9b19eb3b46d4f56",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T04:24:21.062Z"
+      "persisted_at": "2026-12-15T09:11:37.474Z"
     },
     "rule-9334": {
       "learning_id": "rule-9334",
@@ -324343,8 +324348,8 @@
       "slug": "actions-actions-runner-controller",
       "platform": "github",
       "source_url": "https://github.com/actions/actions-runner-controller",
-      "source_version": "eca1a62a",
-      "content_hash": "20c421dcba8a163d6c887b4bc5ff1714f7a302ccba895fd962ed0c1fc4e4f1c1",
+      "source_version": "7010989b",
+      "content_hash": "ba1fe35dc0e41ad21e1204ae056fb1a6af858a651f936ed15611b656080c17e9",
       "dossier_path": "07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md",
       "promoted_rules": [
@@ -324357,6 +324362,11 @@
           "number": 10621,
           "title": "Exit the listener with code 0 when it is stopped by a termination signal",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14143,
+          "title": "container-hooks to v0.9.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -324364,7 +324374,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T07:10:25.146Z",
+      "verified_at": "2026-12-15T09:11:27.968Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -324406,22 +324416,22 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-actions-actions-runner-controller-architecture-intelligence-actions-actions-runn.md",
       "title": "Architecture Intelligence: actions/actions-runner-controller Core Invariants",
       "repository": "actions/actions-runner-controller",
-      "source_version": "eca1a62a",
-      "content_hash": "488e6294e343250dc4884d8e1da7f354415993dabcdc21fcdb9e050e9bbd3439",
+      "source_version": "7010989b",
+      "content_hash": "392ff6cfb2987371c3756e5102244a7f20ce1d9039d8e2b2be22a7902bb58270",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T07:10:26.136Z"
+      "persisted_at": "2026-12-15T09:11:29.322Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actions-actions-runner-control": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actions-actions-runner-control",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/actions-actions-runner-controller-verification-protocol-empirical-defect-shield-.md",
-      "title": "Verification Protocol: Empirical Defect Shield for actions/actions-runner-controller",
-      "repository": "actions/actions-runner-controller",
-      "source_version": "eca1a62a",
-      "content_hash": "d6043510f99abed5e92c2a601ba2136f8bad3b7255cf457cc777617cf22e72b7",
+      "relative_path": "08_VERIFICATION/actions-actions-runner-controller-learnings-verification-protocol-empirical-defe.md",
+      "title": "Verification Protocol: Empirical Defect Shield for actions-actions-runner-controller-learnings",
+      "repository": "actions-actions-runner-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f00c4da64878eb0786ff54008e84d6e643b97a347c9fdf6768555a3c6103d406",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T07:10:26.478Z"
+      "persisted_at": "2026-12-15T09:11:35.146Z"
     },
     "rule-9572": {
       "learning_id": "rule-9572",
@@ -324509,9 +324519,9 @@
       "title": "Architecture Intelligence: actions-actions-runner-controller-learnings Core Invariants",
       "repository": "actions-actions-runner-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "80a6d2e5d2bf4c8a5befc62aab35b177d558cadbdce3d4745d4a469bc1de4e80",
+      "content_hash": "f0b865ac3430fea4200347948f08a086540df9c994680f89a7a404bddeb23870",
       "domain_letter": "G",
-      "persisted_at": "2026-11-20T13:13:23.876Z"
+      "persisted_at": "2026-12-15T09:11:34.799Z"
     },
     "learn-github-itsdecodingai-llm-twin-course": {
       "learning_id": "learn-github-itsdecodingai-llm-twin-course",
@@ -502584,6 +502594,70 @@
       "content_hash": "f172d4c6e0b4dffad7917326f3ba0fd7c2f981d360ebc1587a24a045843c3a10",
       "domain_letter": "K",
       "persisted_at": "2026-12-15T08:50:28.517Z"
+    },
+    "rule-14142": {
+      "learning_id": "rule-14142",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14142,
+      "title": "js/plugins/otel): map googlegenai prefix to gcp.gemini",
+      "source_url": "https://github.com/genkit-ai/genkit",
+      "source_version": "75630998",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T09:11:20.754Z"
+    },
+    "candidate_directive-js-plugins-otel-map-googlegenai-prefix-to-gcp-gemini": {
+      "item_id": "candidate_directive-js-plugins-otel-map-googlegenai-prefix-to-gcp-gemini",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FLMC-js-plugins-otel-map-googlegenai-prefix-to-gcp-gemini.md",
+      "title": "js/plugins/otel): map googlegenai prefix to gcp.gemini",
+      "repository": "genkit-ai-genkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "19a06d55d6b627d521645b485e6fffcf48d86589e913ddd7d91bb58942171bc6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T09:11:36.757Z"
+    },
+    "rule-14143": {
+      "learning_id": "rule-14143",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14143,
+      "title": "container-hooks to v0.9.0",
+      "source_url": "https://github.com/actions/actions-runner-controller",
+      "source_version": "7010989b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T09:11:27.968Z"
+    },
+    "candidate_directive-container-hooks-to-v0-9-0": {
+      "item_id": "candidate_directive-container-hooks-to-v0-9-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FFKN-container-hooks-to-v0-9-0.md",
+      "title": "container-hooks to v0.9.0",
+      "repository": "actions/actions-runner-controller",
+      "source_version": "7010989b",
+      "content_hash": "da0ba0a52e778f8c400b32efb24c6f282076e77887426bcda537930e235d7cd3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T09:11:28.920Z"
+    },
+    "candidate_directive-updates-container-hooks-to-v0-9-0": {
+      "item_id": "candidate_directive-updates-container-hooks-to-v0-9-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FJST-updates-container-hooks-to-v0-9-0.md",
+      "title": "Updates: container-hooks to v0.9.0",
+      "repository": "actions-actions-runner-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d336c06d577161131f8f4b57e6a403ec644cd292ac2450761dd22deb68de58b7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T09:11:34.398Z"
     }
   },
   "ai-builder-brain": {

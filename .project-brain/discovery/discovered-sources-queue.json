@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T08:50:25.956Z",
+  "updated_at": "2026-12-15T09:11:33.777Z",
   "stats": {
-    "total_discovered": 18537,
-    "approved_pending_harvest": 17635,
+    "total_discovered": 18538,
+    "approved_pending_harvest": 17636,
     "harvested_count": 0,
     "rejected_count": 902,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17569,
+      "COMMUNITY_AND_EXPERT": 17570,
       "OFFICIAL_DOCUMENTATION": 551,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
@@ -401530,6 +401530,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oblador-hush-learnings.md",
         "fileName": "oblador-hush-learnings.md"
+      }
+    },
+    "SRC-3F931FCF82AE": {
+      "id": "SRC-3F931FCF82AE",
+      "url": "https://github.com/kubernetes-sigs/controller-tools/issues/448",
+      "title": "https://github.com/kubernetes-sigs/controller-tools/issues/448",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T09:11:33.776Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md",
+        "fileName": "actions-actions-runner-controller-learnings.md"
       }
     }
   }

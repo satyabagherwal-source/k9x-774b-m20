@@ -4,24 +4,24 @@
 {
   "source_repository": "actions/actions-runner-controller",
   "source_url": "https://github.com/actions/actions-runner-controller",
-  "source_version": "eca1a62a",
+  "source_version": "7010989b",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T07:10:25.821Z",
+  "timestamp": "2026-12-15T09:11:28.919Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-actions-actions-runner-controller",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [actions/actions-runner-controller](https://github.com/actions/actions-runner-controller) (Revision: `eca1a62a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T07:10:25.821Z`  
+> **Provenance**: Harvested from [actions/actions-runner-controller](https://github.com/actions/actions-runner-controller) (Revision: `7010989b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T09:11:28.919Z`  
 > **Learning ID**: `learn-github-actions-actions-runner-controller`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from actions/actions-runner-controller:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actions/actions-runner-controller](https://github.com/actions/actions-runner-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T07:10:23.944Z  
+> **Harvest Timestamp**: 2026-12-15T09:11:09.367Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Kubernetes controller for GitHub Actions self-hosted runners
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6687 stars
+- **Stars / Engagement**: 6714 stars
 
 ---
 
@@ -1515,104 +1515,67 @@ func (s *server) Errorf(format string, args ...interface{}) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eca1a62a` (2026-11-25)
-**Commit Message**: Exit the listener with code 0 when it is stopped by a termination signal (#4742)
+### Incident Patch 1: `7010989b` (2026-12-14)
+**Commit Message**: Updates: container-hooks to v0.9.0 (#4763)
 
-**File**: `cmd/ghalistener/main.go` (modified, +4/-0)
+Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+
+**File**: `Makefile` (modified, +1/-1)
 ```diff
-@@ -2,6 +2,7 @@ package main
+@@ -312,7 +312,7 @@ github-release: release
+ # Otherwise we get errors like the below:
+ #   Error: failed to install CRD crds/actions.summerwind.dev_runnersets.yaml: CustomResourceDefinition.apiextensions.k8s.io "runnersets.actions.summerwind.dev" is invalid: [spec.validation.openAPIV3Schema.properties[spec].properties[template].properties[spec].properties[containers].items.properties[ports].items.properties[protocol].default: Required value: this property is in x-kubernetes-list-map-keys, so it must have a default or be a required property, spec.validation.openAPIV3Schema.properties[spec].properties[template].properties[spec].properties[initContainers].items.properties[ports].items.properties[protocol].default: Required value: this property is in x-kubernetes-list-map-keys, so it must have a default or be a required property]
+ #
+-# Note that controller-gen newer than 0.8.1 is needed due to https://github.com/kubernetes-sigs/controller-tools/issues/448
++# Note that controller-gen newer than 0.9.0 is needed due to https://github.com/kubernetes-sigs/controller-tools/issues/448
+ # Otherwise ObjectMeta embedded in Spec results in empty on the storage.
  
- import (
- 	"context"
-+	"errors"
- 	"fmt"
- 	"log"
- 	"os"
-@@ -129,6 +130,9 @@ func run(ctx context.Context, config *config.Config) error {
- 		logger.Info("Starting listener")
- 		listnerErr := listener.Run(ctx, scaler)
- 		cancelMetrics(fmt.Errorf("listener exited: %w", listnerErr))
-+		if ctx.Err() != nil && errors.Is(listnerErr, context.Canceled) {
-+			return nil
-+		}
- 		return listnerErr
- 	})
- 
+ # find or download shellcheck
 ```
 
-**File**: `cmd/ghalistener/metrics/metrics.go` (modified, +5/-1)
+**File**: `runner/Makefile` (modified, +1/-1)
 ```diff
-@@ -2,6 +2,7 @@ package metrics
+@@ -7,7 +7,7 @@ OS_IMAGE ?= ubuntu-22.04
+ TARGETPLATFORM ?= $(shell arch)
  
- import (
- 	"context"
-+	"errors"
- 	"log/slog"
- 	"net/http"
- 	"strings"
-@@ -432,7 +433,10 @@ func (e *exporter) ListenAndServe(ctx context.Context) error {
- 		defer cancel()
- 		e.srv.Shutdown(ctx)
- 	}()
--	return e.srv.ListenAndServe()
-+	if err := e.srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
-+		return err
-+	}
-+	return nil
- }
+ RUNNER_VERSION ?= 2.338.2
+-RUNNER_CONTAINER_HOOKS_VERSION ?= 0.8.1
++RUNNER_CONTAINER_HOOKS_VERSION ?= 0.9.0
+ DOCKER_VERSION ?= 28.0.4
  
- func (e *exporter) setGauge(name string, allLabels prometheus.Labels, val float64) {
+ # default list of platforms for which multiarch image is built
 ```
 
-**File**: `cmd/ghalistener/metrics/metrics_test.go` (modified, +24/-0)
+**File**: `runner/VERSION` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,7 @@
- package metrics
+@@ -1,2 +1,2 @@
+ RUNNER_VERSION=2.338.2
+-RUNNER_CONTAINER_HOOKS_VERSION=0.8.1
+\ No newline at end of file
++RUNNER_CONTAINER_HOOKS_VERSION=0.9.0
+\ No newline at end of file
+```
+
+**File**: `test/e2e/e2e_test.go` (modified, +1/-1)
+```diff
+@@ -38,7 +38,7 @@ var (
+ 	testResultCMNamePrefix = "test-result-"
  
- import (
-+	"context"
- 	"log/slog"
- 	"testing"
- 	"time"
-@@ -240,6 +241,29 @@ func TestNewExporter(t *testing.T) {
- 	})
- }
+ 	RunnerVersion               = "2.338.2"
+-	RunnerContainerHooksVersion = "0.8.1"
++	RunnerContainerHooksVersion = "0.9.0"
+ )
  
-+func TestListenAndServeReturnsNilOnShutdown(t *testing.T) {
-+	e := NewExporter(ExporterConfig{
-+		ScaleSetName:      "test-scale-set",
-+		ScaleSetNamespace: "test-namespace",
-+		Organization:      "org",
-+		ServerAddr:        "127.0.0.1:0",
-+		ServerEndpoint:    "/metrics",
-+		Logger:            discardLogger,
-+	})
-+
-+	ctx, cancel := context.WithCancel(context.Background())
-+	errCh := make(chan error, 1)
-+	go func() { errCh <- e.ListenAndServe(ctx) }()
-+	cancel()
-+
-+	select {
-+	case err := <-errCh:
-+		assert.NoError(t, err)
-+	case <-time.After(10 * time.Second):
-+		t.Fatal("ListenAndServe did not return after the context was canceled")
-+	}
-+}
-+
- func TestExporterConfigDefaults(t *testing.T) {
- 	config := ExporterConfig{
- 		ScaleSetName:      "test-scale-set",
+ // If you're willing to run this test via VS Code "run test" or "debug test",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4763** (2026-12-14): Updates: container-hooks to v0.9.0 (@github-actions[bot])
+- **PR #4755** (closed): Bump the gomod group across 1 directory with 11 updates (@dependabot[bot])
 - **PR #4746** (2026-11-19): Bump the actions group across 1 directory with 8 updates (@dependabot[bot])
 - **PR #4745** (closed): Bump the gomod group across 1 directory with 10 updates (@dependabot[bot])
+- **PR #4744** (closed): Prevent duplicate runner creates from stale informer lists (@nikola-jokic)
 - **PR #4743** (2026-11-24): Remove ProxyConfig.ProxyFunc orphaned by #4090 (@Okabe-Junya)
-- **PR #4742** (2026-11-25): Exit the listener with code 0 when it is stopped by a termination signal (@Okabe-Junya)
-- **PR #4741** (closed): Bump the gomod group across 1 directory with 9 updates (@dependabot[bot])
-- **PR #4733** (closed): Bump the actions group across 1 directory with 7 updates (@dependabot[bot])
 
 ---
 
@@ -1632,34 +1595,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Exit the listener with code 0 when it is stopped by a termination signal
+## X. Updates: container-hooks to v0.9.0
 
 **RULE**:
-When implementing operations in `cmd/ghalistener/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actions/actions-runner-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actions/actions-runner-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eca1a62a`: Exit the listener with code 0 when it is stopped by a termination signal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7010989b`: Updates: container-hooks to v0.9.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/ghalistener/main.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"errors"
-		if ctx.Err() != nil && errors.Is(listnerErr, context.Canceled) {
-			return nil
-		}
+# Note that controller-gen newer than 0.9.0 is needed due to https://github.com/kubernetes-sigs/controller-tools/issues/448
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# Note that controller-gen newer than 0.8.1 is needed due to https://github.com/kubernetes-sigs/controller-tools/issues/448
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eca1a62a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7010989b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

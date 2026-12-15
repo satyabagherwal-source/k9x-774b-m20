@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T08:50:25.529Z",
-    "lastVerified": "2026-12-15T08:50:25.529Z",
+    "lastChecked": "2026-12-15T09:11:32.469Z",
+    "lastVerified": "2026-12-15T09:11:32.469Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -211,9 +211,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-15T07:49:11.048Z",
+    "lastChecked": "2026-12-15T09:11:10.281Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-15T07:49:11.048Z"
+    "lastVerified": "2026-12-15T09:11:10.281Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -257,11 +257,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "actions-actions-runner-controller": {
-    "name": "actions-runner-controller",
+    "name": "actions/actions-runner-controller",
     "officialUrl": "https://github.com/actions/actions-runner-controller",
-    "lastChecked": "2026-12-14T06:45:52.542Z",
-    "revisionIdentifier": "eca1a62a",
-    "lastVerified": "2026-12-14T06:45:52.542Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-15T09:11:09.367Z",
+    "lastVerified": "2026-12-15T09:11:09.367Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-actions-actions-runner-controller",
+    "contentHash": "ba1fe35dc0e41ad21e1204ae056fb1a6af858a651f936ed15611b656080c17e9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
@@ -1433,9 +1443,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-15T02:48:20.873Z",
+    "lastChecked": "2026-12-15T09:11:05.263Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-15T02:48:20.873Z"
+    "lastVerified": "2026-12-15T09:11:05.263Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -4461,9 +4471,9 @@
   "tokio-rs-console": {
     "name": "console",
     "officialUrl": "https://github.com/tokio-rs/console",
-    "lastChecked": "2026-12-13T22:22:48.888Z",
+    "lastChecked": "2026-12-15T09:10:55.259Z",
     "revisionIdentifier": "b59758e5",
-    "lastVerified": "2026-12-13T22:22:48.888Z"
+    "lastVerified": "2026-12-15T09:10:55.259Z"
   },
   "hf-bigscience-bloom": {
     "name": "bigscience/bloom",
@@ -6254,14 +6264,14 @@
     "officialUrl": "https://github.com/genkit-ai/genkit",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-14T04:24:12.537Z",
-    "lastVerified": "2026-12-14T04:24:12.537Z",
+    "lastChecked": "2026-12-15T09:11:16.031Z",
+    "lastVerified": "2026-12-15T09:11:16.031Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-genkit-ai-genkit",
-    "contentHash": "5151c3a16851ba68a0473f007f6b5847ead78691bbb5290d85e755954e7c9114",
+    "contentHash": "0fc4e147bb7c8308a4a66cafc26087769e76e8f699ce5574ef38e4e76778282b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9592,5 +9602,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "scrapy-plugins-scrapy-deltafetch": {
+    "name": "scrapy-deltafetch",
+    "officialUrl": "https://github.com/scrapy-plugins/scrapy-deltafetch",
+    "lastChecked": "2026-12-15T09:10:57.765Z",
+    "revisionIdentifier": "a8caf39d",
+    "lastVerified": "2026-12-15T09:10:57.765Z"
+  },
+  "lessica-trollfools": {
+    "name": "TrollFools",
+    "officialUrl": "https://github.com/Lessica/TrollFools",
+    "lastChecked": "2026-12-15T09:11:00.268Z",
+    "revisionIdentifier": "c5c87b85",
+    "lastVerified": "2026-12-15T09:11:00.268Z"
   }
 }

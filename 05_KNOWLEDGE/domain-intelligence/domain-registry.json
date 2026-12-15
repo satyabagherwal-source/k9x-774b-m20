@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T08:50:32.420Z",
+  "last_updated": "2026-12-15T09:11:40.011Z",
   "total_records": 4114,
   "domains": {
     "A": {
@@ -19764,8 +19764,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "342381f444d5472f548897f1c8773f515d57305bb8781fa21342fe3c75d48fde",
-      "created_at": "2026-12-15T08:05:46.202Z"
+      "content_hash": "87842bd31ddfbf7ed7865900557022a3597b162f81cc8fd823fc76774b243103",
+      "created_at": "2026-12-15T09:11:40.011Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -19984,8 +19984,8 @@
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "repository": "genkit-ai/genkit",
-      "content_hash": "251b1530d9338f54e8a870dc237210a117eef0c29b98fc196578db383bf44b7c",
-      "created_at": "2026-12-14T04:24:15.235Z"
+      "content_hash": "3872e32b1d16154f5bd095a9ba188c9e5ec0e4dfa6e6b09e15581dd0ba389fec",
+      "created_at": "2026-12-15T09:11:22.118Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants",
@@ -34794,8 +34794,8 @@
       "title": "Technical Construction Intelligence: genkit-ai-genkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-learnings-technical-construction-intelligence-genkit-ai-genkit-.md",
       "repository": "genkit-ai-genkit-learnings",
-      "content_hash": "f4cada0319ace710cc5eb8ccc28ad70871b8fe73674519438d50e1a6585c9e7c",
-      "created_at": "2026-12-14T04:24:20.760Z"
+      "content_hash": "d513bbdb0900c3557dc6e29701ffc1a24964ac6971f61796e84517567398e0b0",
+      "created_at": "2026-12-15T09:11:37.166Z"
     },
     "domain_intelligence-technical-construction-intelligence-onejs-one-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onejs-one-core-invariants",
@@ -37859,8 +37859,8 @@
       "title": "Architecture Intelligence: actions/actions-runner-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-actions-actions-runner-controller-architecture-intelligence-actions-actions-runn.md",
       "repository": "actions/actions-runner-controller",
-      "content_hash": "488e6294e343250dc4884d8e1da7f354415993dabcdc21fcdb9e050e9bbd3439",
-      "created_at": "2026-11-26T07:10:26.136Z"
+      "content_hash": "392ff6cfb2987371c3756e5102244a7f20ce1d9039d8e2b2be22a7902bb58270",
+      "created_at": "2026-12-15T09:11:29.322Z"
     },
     "domain_intelligence-architecture-intelligence-actions-actions-runner-controller-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-actions-actions-runner-controller-learnings-core-invar",
@@ -37868,8 +37868,8 @@
       "title": "Architecture Intelligence: actions-actions-runner-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-actions-actions-runner-controller-learnings-architecture-intelligence-actions-ac.md",
       "repository": "actions-actions-runner-controller-learnings",
-      "content_hash": "80a6d2e5d2bf4c8a5befc62aab35b177d558cadbdce3d4745d4a469bc1de4e80",
-      "created_at": "2026-11-20T13:13:23.876Z"
+      "content_hash": "f0b865ac3430fea4200347948f08a086540df9c994680f89a7a404bddeb23870",
+      "created_at": "2026-12-15T09:11:34.799Z"
     },
     "domain_intelligence-content-information-intelligence-itsdecodingai-llm-twin-course-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-itsdecodingai-llm-twin-course-core-invariants",
