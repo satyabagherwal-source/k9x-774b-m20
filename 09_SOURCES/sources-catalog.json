@@ -6013,10 +6013,10 @@
     "repository": "juicedata/juicefs",
     "platform": "github",
     "sourceUrl": "https://github.com/juicedata/juicefs",
-    "sourceVersion": "85df3c18",
+    "sourceVersion": "39f5afb5",
     "license": "Apache-2.0",
-    "contentHash": "2834c0659e5108bacde6b39d84a983adf9800b4213a8e93655721e7feb088454",
-    "lastHarvestedAt": "2026-12-12T07:18:22.564Z",
+    "contentHash": "9ca2e1d16bea0bd1311dc5db5c7bbe662d2adc11c7cdfbf657d7ed2ff45a57eb",
+    "lastHarvestedAt": "2026-12-15T05:26:34.791Z",
     "learningId": "learn-github-juicedata-juicefs"
   },
   "redisearch-redisearch": {

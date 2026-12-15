@@ -19051,3 +19051,4 @@
 | `CYCLE-20261215-7U4O` | `2026-12-15T04:53:37.992Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14105` | Yes (`81492b50...`) |
 | `CYCLE-20261215-SG6O` | `2026-12-15T05:09:39.696Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14106` | Yes (`28b1d617...`) |
 | `CYCLE-20261215-SJTB` | `2026-12-15T05:09:44.399Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14107` | Yes (`7459676b...`) |
+| `CYCLE-20261215-E7FL` | `2026-12-15T05:26:34.785Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14108` | Yes (`9ca2e1d1...`) |

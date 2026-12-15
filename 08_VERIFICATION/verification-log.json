@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-OKA3",
-    "timestamp": "2026-12-12T19:15:25.995Z",
-    "repository": "datalab-to/indra-ocr",
-    "learningId": "learn-huggingface-datalab-to-indra-ocr",
-    "contentHash": "ac1fa523b1b27978ee9090c1622d51f621bbdda23dcad53247ea0c8c20d05d22",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-33QJ",
     "timestamp": "2026-12-12T19:26:44.395Z",
     "repository": "tencent/Hy-Memory-30B-A3B",
@@ -7490,6 +7475,21 @@
     "repository": "trinodb/trino",
     "learningId": "learn-github-trinodb-trino",
     "contentHash": "7459676bbfd9c692118abcee21ba9551e1d17d1ab058ff464f62edb4e94c4ffa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-E7FL",
+    "timestamp": "2026-12-15T05:26:34.785Z",
+    "repository": "juicedata/juicefs",
+    "learningId": "learn-github-juicedata-juicefs",
+    "contentHash": "9ca2e1d16bea0bd1311dc5db5c7bbe662d2adc11c7cdfbf657d7ed2ff45a57eb",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

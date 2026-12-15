@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T05:09:56.538Z",
+  "last_updated": "2026-12-15T05:26:44.325Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121750,11 +121750,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-ST6I",
+      "id": "CD-EDBD",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-ST6I-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-EDBD-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-15",
@@ -134382,11 +134382,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-MUZT",
+      "id": "CD-EESK",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-MUZT-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-EESK-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-15",
@@ -149856,6 +149856,46 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-58F349-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-E7ST",
+      "directive_title": "avoid deadlock when temporary file creation fails",
+      "source_repo": "juicedata/juicefs",
+      "source_commit": "39f5afb5",
+      "staged_file": "11_INBOX/candidate-directives/CD-E7ST-avoid-deadlock-when-temporary-file-creation-fails.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-EBPH",
+      "directive_title": "sync: avoid deadlock when temporary file creation fails",
+      "source_repo": "juicedata-juicefs-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EBPH-sync-avoid-deadlock-when-temporary-file-creation-fails.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-DDF0B1",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DDF0B1-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-EB0E60",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EB0E60-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-15"
     }
   ]

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T05:09:57.067Z",
+  "last_updated": "2026-12-15T05:26:45.066Z",
   "total_verified_learnings": 9322,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35833,
+  "total_items": 35836,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213018,8 +213018,8 @@
       "slug": "juicedata-juicefs",
       "platform": "github",
       "source_url": "https://github.com/juicedata/juicefs",
-      "source_version": "85df3c18",
-      "content_hash": "2834c0659e5108bacde6b39d84a983adf9800b4213a8e93655721e7feb088454",
+      "source_version": "39f5afb5",
+      "content_hash": "9ca2e1d16bea0bd1311dc5db5c7bbe662d2adc11c7cdfbf657d7ed2ff45a57eb",
       "dossier_path": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "promoted_rules": [
@@ -213132,6 +213132,11 @@
           "number": 13626,
           "title": "block reserved system prefixes in single-bucket mode",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14108,
+          "title": "avoid deadlock when temporary file creation fails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213139,7 +213144,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T07:18:22.232Z",
+      "verified_at": "2026-12-15T05:26:34.352Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213167,10 +213172,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "repository": "juicedata/juicefs",
-      "source_version": "85df3c18",
-      "content_hash": "4ef891e2d186f54850a283d507437595117bb6d1c33ce27b2f1ebb809528e451",
+      "source_version": "39f5afb5",
+      "content_hash": "27def219fb1e1e255bb59a754d37104658895ba775c91bcb10d5078b158e5f17",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T07:18:23.154Z"
+      "persisted_at": "2026-12-15T05:26:35.655Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs",
@@ -213191,10 +213196,10 @@
       "relative_path": "08_VERIFICATION/juicedata-juicefs-verification-protocol-empirical-defect-shield-for-juicedata-ju.md",
       "title": "Verification Protocol: Empirical Defect Shield for juicedata/juicefs",
       "repository": "juicedata/juicefs",
-      "source_version": "85df3c18",
-      "content_hash": "3378817269583dcb8ffaeaaec9287763d9a735f50ba221b02eac07f593600ec7",
+      "source_version": "39f5afb5",
+      "content_hash": "c2e81bd57b6ae6b566b131124ffd8a5cb6e080913fb7cb270cce84a782127dd8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T07:18:23.410Z"
+      "persisted_at": "2026-12-15T05:26:36.103Z"
     },
     "learn-github-clockworklabs-spacetimedb": {
       "learning_id": "learn-github-clockworklabs-spacetimedb",
@@ -222079,9 +222084,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "dccc0bdf9b031bee418387cd8059d9bb7367483090b245d641eadafc3842601e",
+      "content_hash": "97bd6bb10f5cf31579e6bb089482816b82ddfe1ced39c1f95af9910a342706d2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T03:13:20.784Z"
+      "persisted_at": "2026-12-15T05:26:44.707Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222091,9 +222096,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc68a470a7f8a0fde7dded3882dd26802d2388fbe4d77baa926a01f4996cabc2",
+      "content_hash": "ef650322196f06eca39d6216392505901a60ea6cf8147ec1fcac5ccda454b81d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T03:13:21.068Z"
+      "persisted_at": "2026-12-15T05:26:45.066Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -235435,9 +235440,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2729af1fe24642b2a86852bfa049b338db0c67cd488d24e960b0b287e68c1ef",
+      "content_hash": "3682de87cda77c824724173366121fb90e0a8166da6890b722b3f5159eeecc2f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T05:09:56.814Z"
+      "persisted_at": "2026-12-15T05:26:42.820Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235447,9 +235452,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "04ca9546ab7616bdffe21ead90ee3a1f5732adc3528f66d4c420315439ba5e4b",
+      "content_hash": "00238dedcfedfcb5bb3a3a009b4690bb255c7d9f9376254766461ce7d358a3c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T05:09:57.067Z"
+      "persisted_at": "2026-12-15T05:26:43.183Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -272801,9 +272806,9 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "1806f61a71e897bf5fcab4394f81007290e04f32e3c223fa3e8fc4edb3fe6fec",
+      "content_hash": "37ef466350a9f75fa711d4fb2a6088aa94f3c06189f341497ff63b631703c6d8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T07:18:27.747Z"
+      "persisted_at": "2026-12-15T05:26:40.706Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings",
@@ -272825,9 +272830,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for juicedata-juicefs-learnings",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1fbc89fab6cf1d0747998d5bffc7fabc2c0ef36729c1e790a0b57044de602d1",
+      "content_hash": "89c1e4773e5064cc5f2738f54cd3eb02001c3b73b44f1b6d17af0d8702907445",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T07:18:28.008Z"
+      "persisted_at": "2026-12-15T05:26:41.065Z"
     },
     "learn-huggingface-pika-labs-pika-h3-flex": {
       "learning_id": "learn-huggingface-pika-labs-pika-h3-flex",
@@ -455695,13 +455700,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ST6I-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-EDBD-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "2dd8657b824c8e196c93bdd9448ff8b8031b24abc6100c9afe390be8378219b5",
+      "content_hash": "968c7c77f103f12761a417b2c4f893a520eb30dc9edb0b02de758f96cbe982b3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T05:09:56.538Z"
+      "persisted_at": "2026-12-15T05:26:42.409Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -477306,13 +477311,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MUZT-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-EESK-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8b0f7f146a17a908f5b14b692a104aa0292f4a2e5c60e4968ea7801a8a8e52f",
+      "content_hash": "1df9396abc60ff2ff33bbe24e8ce87202b5c2cee770be1d96c7c0b6d54a26895",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T03:13:20.493Z"
+      "persisted_at": "2026-12-15T05:26:44.325Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -501221,6 +501226,44 @@
       "content_hash": "c9964934b29ecebdbb20356c795f0ab689feb673ee1487b3ff9e3ff402c9e4f4",
       "domain_letter": "K",
       "persisted_at": "2026-12-15T05:09:53.566Z"
+    },
+    "rule-14108": {
+      "learning_id": "rule-14108",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14108,
+      "title": "avoid deadlock when temporary file creation fails",
+      "source_url": "https://github.com/juicedata/juicefs",
+      "source_version": "39f5afb5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T05:26:34.352Z"
+    },
+    "candidate_directive-avoid-deadlock-when-temporary-file-creation-fails": {
+      "item_id": "candidate_directive-avoid-deadlock-when-temporary-file-creation-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E7ST-avoid-deadlock-when-temporary-file-creation-fails.md",
+      "title": "avoid deadlock when temporary file creation fails",
+      "repository": "juicedata/juicefs",
+      "source_version": "39f5afb5",
+      "content_hash": "32302592211a93e2b900c9b84659ecf355e9fa9c22a29339f12d22b2a17df227",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T05:26:35.262Z"
+    },
+    "candidate_directive-sync-avoid-deadlock-when-temporary-file-creation-fails": {
+      "item_id": "candidate_directive-sync-avoid-deadlock-when-temporary-file-creation-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EBPH-sync-avoid-deadlock-when-temporary-file-creation-fails.md",
+      "title": "sync: avoid deadlock when temporary file creation fails",
+      "repository": "juicedata-juicefs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4f59ad2206ca1967f4d2e84f04d50385d5755b1ccc6dc1af5a2dbf8d93ef6319",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T05:26:40.326Z"
     }
   },
   "ai-builder-brain": {

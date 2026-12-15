@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T07:18:27.290Z",
+  "timestamp": "2026-12-15T05:26:40.122Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-juicedata-juicefs-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [juicedata-juicefs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T07:18:27.290Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T05:26:40.122Z`  
 > **Learning ID**: `LEARN-EVO-juicedata-juicefs-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from juicedata-juicefs-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source**: github ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
-> **Source Version**: `85df3c18`  
+> **Source Version**: `39f5afb5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T07:18:20.996Z  
+> **Timestamp**: 2026-12-15T05:26:32.757Z  
 > **Learning ID**: `learn-github-juicedata-juicefs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T07:18:20.992Z  
+> **Harvest Timestamp**: 2026-12-15T05:26:32.632Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14833 stars
+- **Stars / Engagement**: 14846 stars
 
 ---
 
@@ -1187,11 +1187,13 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8011** (2026-12-11): **sync: rewrite parallelDownloader as an ordered queue of futures**
-  *Symptoms*: Alternative to #7989.  ## Problem  Each prefetched block holds a slot of the shared `concurrent` limit until `Read` consumes it. The same limit is used by `doCopySingle0`, `doCopyRange` and checksum comparisons, so unread blocks also stall those tasks. `Close()` returned unread buffers to the pool without releasing their slots, and the scheduler blocked unconditionally on `concurrent <- 1`. A failed copy could exhaust the limit and block retries and other copies forever.  The root cause is that slot ownership is spread across the worker, the `buffers` map and `Read` (copying outside the lock), coordinated by a `sync.Cond`. Patching `Close()` on top of that leaves Read/Close races (double release, recycling a buffer being copied, `Wait` never woken).  ## Change  Replace the map + `Cond` with an ordered queue of one-shot result channels (`chan chan block`), and split the two limits:  - `concurrent` is held only while a block is being downloaded. - Prefetched memory is bounded by a separate `downloadBufs` limit (`Threads` blocks, same total as before), held until the block is consumed. - The scheduler acquires both in file order, enqueues a result channel, then starts the download. - Whoever receives a block from the queue owns its buffer slot: `Read` releases it after consuming the block; after the downloader is closed or fails, the scheduler discards the blocks `Read` did not take, so each slot is released exactly once. - The first download error cancels the downloader with th
+- **Issue #8050** (2026-12-15): **refactor/object: split helpers into list.go, tier.go and file.go**
+  *Symptoms*: `object_storage.go` has grown into a catch-all file. This moves self-contained groups into their own files:  - `list.go`: `ListAll`/`maxResults` (from `sharding.go`), `ListAllWithDelimiter`, `listThread`, `WithOnPermissionError`, `genNextKey`, `generateListResult` - `tier.go`: `Tier`/`Tiers`/`NewTiers`, `TierKey`, `DefaultRestoreDays`, `SupportTier`, `InitStorageTiers`, `tierStorage`, `ValidateTag`/`encodeTag`, `getOrDefaultScValue` - `file.go`: path-based storage helpers `CheckKey`, `TmpFilePath`, `onlyWriter`  `(*sharded).ListAll` stays in `sharding.go`.  Pure code move within the same package: no logic, signature or API change (review with `git diff --color-moved`).
+  **Post-Mortem & Fix Analysis**:
+  > [![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/juicedata/juicefs?pullRequest=8050) <br/>All committers have signed the CLA.
 
-- **Issue #8010** (2026-12-11): **ci: run govulncheck only on schedule**
-  *Symptoms*: `govulncheck` can report newly disclosed vulnerabilities in the existing Go toolchain or dependencies independently of PR changes, causing unrelated PR checks to fail.  Run it only in the daily scheduled security workflow. Keep the scan, report upload, and failure notification unchanged. Other security jobs retain their existing triggers.
+- **Issue #8049** (2026-12-15): **gateway,webdav: block access to internal .trash directory**
+  *Symptoms*: ## Problem  Fixes #8028.  In single-bucket S3 Gateway mode, `isReservedObject()` blocked `.sys` and `.minio.sys`, but did not block `meta.TrashName` (`.trash` by default). Similarly, WebDAV (`pkg/fs/http.go`) passed `/.trash/...` directly to `FileSystem` path resolution. When trash is enabled (`TrashDays > 0`), an authenticated S3 Gateway or WebDAV user could list `.trash/` and read deleted files' contents and metadata.  ## Change  - **`pkg/gateway/gateway.go`**:   - Add `meta.TrashName` to the reserved prefix list in `isReservedObject()` so single-bucket S3 operations (`GetObject*`, `PutObject`, `CopyObject*`, `DeleteObject*`, multipart uploads, object tags, and `listDirFactory`) deny `.trash` and normalization variants (e.g. `/.trash/...`, `a/../.trash/...`) with `PrefixAccessDenied`.   - Skip `meta.TrashName` at the root directory in `listDirFactory()`, guard `ListObjects`'s `getObjectInfo` callback against reserved objects, and include `meta.TrashName` in `isReservedOrInvalidBucket()`.   - Lookalike keys (`.trash2/...`), nested keys (`sub/.trash/...`), and multi-bucket object keys (`<bucket>/.trash/...`) remain allowed. - **`pkg/fs/http.go`**:   - Add `isTrashPath()` using `path.Clean("/" + removeNewLine(name))` against `meta.TrashName` and return `os.ErrPermission` in `webdavFS.Mkdir`, `OpenFile`, `RemoveAll`, `Rename`, and `Stat`.  ## Validation  Ran inside `golang:1.24-bookworm` (Go `1.25.10`, `memkv` + `mem` object store, and `sqlite3` for `-tags security`): - `gofmt 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1208,267 +1210,195 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `299e2e43` (2026-12-11)
-**Commit Message**: gateway: block reserved system prefixes in single-bucket mode (#7982)
+### Incident Patch 1: `8e351483` (2026-12-14)
+**Commit Message**: sync: avoid deadlock when temporary file creation fails (#8025)
 
-**File**: `pkg/gateway/gateway.go` (modified, +48/-11)
+**File**: `pkg/sync/sync.go` (modified, +9/-8)
 ```diff
-@@ -259,6 +259,30 @@ func (n *jfsObjects) path(p ...string) string {
- 	return sep + minio.PathJoin(p...)
- }
- 
-+func (n *jfsObjects) isReservedObject(bucket, object string) bool {
-+	if n.gConf.MultiBucket || bucket != n.gConf.Bucket {
-+		return false
-+	}
-+	clean := path.Clean(sep + object)
-+	for _, reserved := range []string{metaBucket, minio.MinioMetaBucket} {
-+		prefix := sep + reserved
-+		if clean == prefix || strings.HasPrefix(clean, prefix+sep) {
-+			return true
-+		}
-+	}
-+	return false
-+}
-+
-+func (n *jfsObjects) checkObject(ctx context.Context, bucket, object string) error {
-+	if err := n.checkBucket(ctx, bucket); err != nil {
-+		return err
-+	}
-+	if n.isReservedObject(bucket, object) {
-+		return minio.PrefixAccessDenied{Bucket: bucket, Object: object}
-+	}
-+	return nil
-+}
-+
- func (n *jfsObjects) tpath(p ...string) string {
- 	return sep + metaBucket + n.path(p...)
- }
-@@ -415,6 +439,9 @@ func (n *jfsObjects) isLeaf(bucket, leafPath string) bool {
- 
- func (n *jfsObjects) listDirFactory() minio.ListDirFunc {
- 	return func(bucket, prefixDir, prefixEntry string) (emptyDir bool, entries []*minio.Entry, delayIsLeaf bool) {
-+		if n.isReservedObject(bucket, prefixDir) {
-+			return true, nil, false
-+		}
- 		f, eno := n.fs.Open(mctx, n.path(bucket, prefixDir), 0)
- 		if eno != 0 {
- 			return fs.IsNotExist(eno), nil, false
-@@ -430,7 +457,7 @@ func (n *jfsObjects) listDirFactory() minio.ListDirFunc {
- 		if eno != 0 {
- 			return
- 		}
--		root := n.path(bucket, prefixDir) == "/"
-+		root := path.Clean(n.path(bucket, prefixDir)) == sep
- 		for _, fi := range fis {
- 			if root && (fi.Name() == metaBucket || fi.Name() == minio.MinioMetaBucket) {
- 				continue
-@@ -579,7 +606,7 @@ func (n *jfsObjects) setFileAtime(p string, atime int64) {
- }
- 
- func (n *jfsObjects) DeleteObject(ctx context.Context, bucket, object string, options minio.ObjectOptions) (info minio.ObjectInfo, err error) {
--	if err = n.checkBucket(ctx, bucket); err != nil {
-+	if err = n.checkObject(ctx, bucket, object); err != nil {
- 		return
- 	}
- 	err = n.delObj(bucket, object)
-@@ -669,6 +696,10 @@ func (n *jfsObjects) DeleteObjects(ctx context.Context, bucket string, objects [
- 	}
- 	delMap := make(map[string][]int)
- 	for idx, o := range objects {
-+		if n.isReservedObject(bucket, o.ObjectName) {
-+			errs[idx] = minio.PrefixAccessDenied{Bucket: bucket, Object: o.ObjectName}
-+			continue
-+		}
- 		if strings.HasSuffix(o.ObjectName, sep) {
- 			continue
- 		}
-@@ -705,7 +736,7 @@ func (n *jfsObjects) DeleteObjects(ctx context.Context, bucket string, objects [
- 	_ = g.Wait()
- 	// A directory emptied by the file batch needs no marker update.
- 	for idx, o := range objects {
--		if strings.HasSuffix(o.ObjectName, sep) {
-+		if errs[idx] == nil && strings.HasSuffix(o.ObjectName, sep) {
- 			errs[idx] = jfsToObjectErr(ctx, n.delObj(bucket, o.ObjectName), bucket, o.ObjectName)
- 		}
- 	}
-@@ -745,10 +776,10 @@ func (n *jfsObjects) CopyObject(ctx context.Context, srcBucket, srcObject, dstBu
- 	unlock := n.writeLocks.lock(dstBucket, dstObject)
- 	defer unlock()
- 
--	if err = n.checkBucket(ctx, srcBucket); err != nil {
-+	if err = n.checkObject(ctx, srcBucket, srcObject); err != nil {
- 		return
- 	}
--	if err = n.checkBucket(ctx, dstBucket); err != nil {
-+	if err = n.checkObject(ctx, dstBucket, dstObject); err != nil {
- 		return
- 	}
- 	dst := n.path(dstBucket, dstObject)
-@@ -857,7 +888,7 @@ var buffPool = sync.Pool{
- }
- 
- func (n *jfsObjects) GetObjectInfo(ctx context.Context, bucket, object string, opts minio.ObjectOptions) (objInfo minio.ObjectInfo, err error) {
--	if err = n.checkBucket(ctx, bucket); err != nil {
-+	if err = n.checkObject(ctx, bucket, object); err != nil {
- 		return
- 	}
- 	fi, eno := n.fs.Stat(mctx, n.path(bucket, object))
-@@ -1047,7 +1078,7 @@ func (n *jfsObjects) PutObject(ctx context.Context, bucket string, object string
- 	unlock := n.writeLocks.lock(bucket, object)
- 	defer unlock()
- 
--	if err = n.checkBucket(ctx, bucket); err != nil {
-+	if err = n.checkObject(ctx, bucket, object); err != nil {
- 		return
- 	}
- 	var tagStr string
-@@ -1114,7 +1145,7 @@ func (n *jfsObjects) PutObject(ctx context.Context, bucket string, object string
- }
- 
- func (n *jfsObjects) NewMultipartUpload(ctx context.Context, bucket string, object string, opts minio.ObjectOptions) (uploadID string, err error) {
--	if err = n.checkBucket(ctx, bucket); err != nil {
-+	if err = n.checkObject(ctx, bucket, object); err != nil {
- 		return
- 	}
- 	uploadID = minio.MustGetUUID()
-@@ -1256,7 +1287,7 @@ func (n *jfsObjects) ListMultipartUploads(ctx context.Context, bucket string, pr
- 				continue
+@@ -704,20 +704,21 @@ func inMap(obj object.ObjectStorage, m map[string]struct{}) bool {
+ func doCopySingle(src, dst object.ObjectStorage, key string, size int64, calChksum bool) (uint32, error) {
+ 	if size > maxBlock && !inMap(dst, readInMem) && !inMap(src, fastStreamRead) {
+ 		var err error
+-		var in io.Reader
+-		downer := newParallelDownloader(src, key, size, downloadBufSize, concurrent)
+-		defer downer.Close()
+-		if inMap(dst, streamWrite) {
+-			in = downer
+-		} else {
+-			var f *os.File
+-			// download the object into disk
++		var f *os.File
++		if !inMap(dst, streamWrite) {
++			// Prefetch can take all the slots needed by the fallback.
+ 			if f, err = os.CreateTemp("", "rep"); err != nil {
+ 				logger.Warnf("create temp file: %s", err)
+ 				return doCopySingle0(src, dst, key, size, calChksum)
  			}
- 			object := string(object_)
--			if !strings.HasPrefix(object, prefix) {
-+			if n.isReservedObject(bucket, object) || !strings.HasPrefix(object, prefix) {
- 				continue
- 			}
- 			if keyMarker != "" && (object < keyMarker || (object == keyMarker && (uploadIDMarker == "" || uploadID <= uploadIDMarker))) {
-@@ -1336,7 +1367,7 @@ func (n *jfsObjects) checkUploadIDExists(ctx context.Context, bucket, object, up
- 	if id, parseErr :
+ 			_ = os.Remove(f.Name()) // will be deleted after Close()
+ 			defer f.Close()
++		}
++
++		downer := newParallelDownloader(src, key, size, downloadBufSize, concurrent)
++		defer downer.Close()
++		var in io.Reader = downer
++		if f != nil {
+ 			buf := bufPool.Get().(*[]byte)
+ 			defer bufPool.Put(buf)
+ 			// hide f.ReadFrom to avoid discarding buf
 ```
 
-**File**: `pkg/gateway/gateway_test.go` (modified, +220/-0)
+**File**: `pkg/sync/sync_test.go` (modified, +39/-0)
 ```diff
-@@ -1391,3 +1391,223 @@ func TestMultipartListing(t *testing.T) {
- 		}
+@@ -35,6 +35,7 @@ import (
+ 	"strings"
+ 	"sync/atomic"
+ 	"testing"
++	"testing/synctest"
+ 	"time"
+ 
+ 	"github.com/juicedata/juicefs/pkg/object"
+@@ -1547,6 +1548,44 @@ func TestGlobalLimitDrainWaitersOnFailure(t *testing.T) {
  	}
  }
+ 
++func TestCopyDataTempFileFallback(t *testing.T) {
++	missing := t.TempDir() + "/missing"
++	t.Setenv("TMPDIR", missing)
++	t.Setenv("TMP", missing) // Windows
 +
-+func TestSingleBucketReservedPrefixes(t *testing.T) {
-+	ctx := context.Background()
-+	opts := minio.ObjectOptions{}
-+	jfsObj, jfs, bucket := newTestGateway(t, Config{ObjTag: true})
-+
-+	if err := jfsObj.MakeBucketWithLocation(ctx, minio.MinioMetaBucket, minio.BucketOptions{}); err != nil {
-+		t.Fatalf("create meta bucket: %v", err)
-+	}
-+	iamKey := "config/iam/users/alice/identity.json"
-+	iamData := []byte(`{"secretKey":"top-secret"}`)
-+	if _, err := jfsObj.PutObject(ctx, minio.MinioMetaBucket, iamKey, newTestPutObjReader(t, bytes.NewReader(iamData), iamData), opts); err != nil {
-+		t.Fatalf("put internal iam config: %v", err)
-+	}
-+
-+	uploadID, err := jfsObj.NewMultipartUpload(ctx, bucket, "in-progress.bin", opts)
++	// A sharded store takes the temporary file path even with in-memory shards.
++	store, err := object.NewSharded("mem", "dst-%d", "", "", "", 2)
 +	if err != nil {
-+		t.Fatalf("start multipart upload: %v", err)
++		t.Fatal(err)
 +	}
-+	partData := []byte("secret-part")
-+	if _, err := jfsObj.PutObjectPart(ctx, bucket, "in-progress.bin", uploadID, 1, newTestPutObjReader(t, bytes.NewReader(partData), partData), opts); err != nil {
-+		t.Fatalf("put part: %v", err)
-+	}
-+	partKey := path.Join(metaBucket, "uploads", uploadID[:subDirPrefix], uploadID, "1")
++	oldConcurrent, oldCopiedBytes := concurrent, copiedBytes
++	t.Cleanup(func() { concurrent, copiedBytes = oldConcurrent, oldCopiedBytes })
++	copiedBytes = nil
 +
-+	allowedKeys := []string{"normal.txt", ".system/ok", ".minio.sys2/ok", "sub/.sys/ok"}
-+	for _, key := range allowedKeys {
-+		data := []byte("ok-" + key)
-+		if _, err := jfsObj.PutObject(ctx, bucket, key, newTestPutObjReader(t, bytes.NewReader(data), data), opts); err != nil {
-+			t.Fatalf("put allowed key %q: %v", key, err)
++	synctest.Test(t, func(t *testing.T) {
++		// Leave room for both prefetched blocks so a regression fails without hanging.
++		concurrent = make(chan int, 3)
++		src := &zeroStore{store}
++		dst := &hookPutStore{ObjectStorage: store, onPut: func(string) {
++			synctest.Wait()
++			if n := len(concurrent); n != 1 {
++				t.Errorf("fallback holds %d slots, want 1", n)
++			}
++		}}
++		const size = maxBlock + 1
++		if _, err := CopyData(src, dst, "key", size, false); err != nil {
++			t.Fatal(err)
 +		}
-+	}
-+
-+	assertDenied := func(t *testing.T, op, key string, err error) {
-+		t.Helper()
-+		var denied minio.PrefixAccessDenied
-+		if !errors.As(err, &denied) {
-+			t.Fatalf("%s(%q): got err %v, want PrefixAccessDenied", op, key, err)
++		if n := len(concurrent); n != 0 {
++			t.Fatalf("fallback retained %d slots", n)
 +		}
-+	}
++		obj, err := dst.Head(ctx, "key")
++		if err != nil || obj.Size() != size {
++			t.Fatalf("copied object: %v, error: %v", obj, err)
++		}
++	})
++}
 +
-+	reservedKeys := []string{
-+		minio.MinioMetaBucket,
-+		minio.MinioMetaBucket + "/",
-+		minio.MinioMetaBucket + "/" + iamKey,
-+		"/" + minio.MinioMetaBucket + "/" + iamKey,
-+		"//" + minio.MinioMetaBucket + "/" + iamKey,
-+		"./" + minio.MinioMetaBucket + "/" + iamKey,
-+		"a/../" + minio.MinioMetaBucket + "/" + iamKey,
-+		metaBucket,
-+		metaBucket + "/",
-+		partKey,
-+		"/" + partKey,
-+		"//" + partKey,
-+		"a/../" + partKey,
-+	}
+ func TestCopyDataWithoutProgress(t *testing.T) {
+ 	savedCopied, savedCopiedBytes := copied, copiedBytes
+ 	copied, copiedBytes = nil, nil
+```
+
+---
+
+### Incident Patch 2: `a326094f` (2026-12-14)
+**Commit Message**: object: filter pending uploads by prefix in ListUploads (#8020)
+
+Co-authored-by: yyywah <[REDACTED_EMAIL]>
+
+**File**: `pkg/object/prefix.go` (modified, +6/-2)
+```diff
+@@ -200,10 +200,14 @@ func (p *withPrefix) CompleteUpload(ctx context.Context, key string, uploadID st
+ 
+ func (p *withPrefix) ListUploads(ctx context.Context, marker string) ([]*PendingPart, string, error) {
+ 	parts, nextMarker, err := p.os.ListUploads(ctx, marker)
++	filtered := parts[:0]
+ 	for _, part := range parts {
+-		part.Key = part.Key[len(p.prefix):]
++		if key, ok := strings.CutPrefix(part.Key, p.prefix); ok {
++			part.Key = key
++			filtered = append(filtered, part)
++		}
+ 	}
+-	return parts, nextMarker, err
++	return filtered, nextMarker, err
+ }
+ 
+ func (p *withPrefix) Restore(ctx context.Context, key string, days int32) error {
+```
+
+**File**: `pkg/object/prefix_test.go` (modified, +46/-0)
+```diff
+@@ -17,9 +17,55 @@
+ package object
+ 
+ import (
++	"context"
+ 	"testing"
++	"time"
 +
-+	srcInfo, err := jfsObj.GetObjectInfo(ctx, bucket, "normal.txt", opts)
-+	if err != nil {
-+		t.Fatalf("stat normal.txt: %v", err)
-+	}
++	"github.com/stretchr/testify/require"
+ )
+ 
++type uploadListStore struct {
++	ObjectStorage
++}
 +
-+	for _, key := range reservedKeys {
-+		payload := []byte("evil")
-+		_, err = jfsObj.GetObjectInfo(ctx, bucket, key, opts)
-+		assertDenied(t, "GetObjectInfo", key, err)
-+		_, err = jfsObj.GetObjectNInfo(ctx, bucket, key, nil, nil, 0, opts)
-+		assertDenied(t, "GetObjectNInfo", key, err)
-+		_, err = jfsObj.PutObject(ctx, bucket, key, newTestPutObjReader(t, bytes.NewReader(payload), payload), opts)
-+		assertDenied(t, "PutObject", key, err)
-+		_, err = jfsObj.CopyObject(ctx, bucket, key, bucket, "leak.txt", srcInfo, opts, opts)
-+		assertDenied(t, "CopyObject(src)", key, err)
-+		_, err = jfsObj.CopyObject(ctx, bucket, "normal.txt", bucket, key, srcInfo, opts, opts)
-+		assertDenied(t, "CopyObject(dst)", key, err)
-+		_, err = jfsObj.DeleteObject(ctx, bucket, key, opts)
-+		assertDenied(t, "DeleteObject", key, err)
-+		_, err = jfsObj.NewMultipartUpload(ctx, bucket, key, opts)
-+		assertDenied(t, "NewMultipartUpload", key, err)
-+		_, err = jfsObj.PutObjectPart(ctx, bucket, key, uploadID, 2, newTestPutObjReader(t, bytes.NewReader(payload), payload), opts)
-+		assertDenied(t, "PutObjectPart", key, err)
-+		_, err = jfsObj.CopyObjectPart(ctx, bucket, key, bucket, "in-progress.bin", uploadID, 2, 0, int64(len(payload)), srcInfo, opts, opts)
-+		assertDenied(t, "CopyObjectPart(src)", key, err)
-+		_, err = jfsObj.CopyObjectPart(ctx, bucket, "normal.txt", bucket, key, uploadID, 2, 0, int64(len(payload)), srcInfo, opts, opts)
-+		assertDenied(t, "CopyObjectPart(dst)", key, err)
-+		_, err = jfsObj.CompleteMultipartUpload(ctx, bucket, key, uploadID, nil, opts)
-+		assertDenied(t, "CompleteMultipartUpload", key, err)
-+		_, err = jfsObj.GetMultipartInfo(ctx, bucket, key, uploadID, opts)
-+		assertDenied(t, "GetMultipartInfo", key, err)
-+		_, err = jfsObj.ListObjectParts(ctx, bucket, key, uploadID, 0, 10, opts)
-+		assertDenied(t, "ListObjectParts", key, err)
-+		err = jfsObj.AbortMultipartUpload(ctx, bucket, key, uploadID, opts)
-+		assertDenied(t, "AbortMultipartUpload", key, err)
-+		_, err = jfsObj.PutObjectTags(ctx, bucket, key, "k=v", opts)
-+		assertDenied(t, "PutObjectTags", key, err)
-+		_, err = jfsObj.GetObjectTags(ctx, bucket, key, opts)
-+		assertDenied(t, "GetObjectTags", key, err)
-+		_, err = jfsObj.DeleteObjectTags(ctx, bucket, key, opts)
-+		assertDenied(t, "DeleteObjectTags", key, err)
++func (uploadListStore) ListUploads(_ context.Context, marker string) ([]*PendingPart, string, error) {
++	switch marker {
++	case "":
++		return []*PendingPart{{Key: "a"}, {Key: "other/file"}}, "other/file", nil
++	case "other/file":
++		return []*PendingPart{
++			{Key: "vol/file", UploadID: "id", Created: time.Unix(1, 0)},
++			{Key: "vol/sub/file"},
++			{Key: "vol2/file"},
++		}, "", nil
++	default:
++		return nil, "", context.Canceled
 +	}
++}
 +
-+	// Batch DeleteObjects rejects reserved files and directories while deleting normal keys.
-+	deleteBatch := []minio.ObjectToDelete{
-+		{ObjectName: "normal.txt"},
-+		{ObjectName: minio.MinioMetaBucket + "/" + iamKey},
-+		{ObjectName: minio.MinioMetaBucket + "/"},
-+		{ObjectName: partKey},
-+		{ObjectName: metaBucket + "/"},
-+	}
-+	_, errs := jfsOb
++func TestPrefixListUploads(t *testing.T) {
++	store := WithPrefix(uploadListStore{}, "vol/")
++	parts, marker, err := store.ListUploads(t.Context(), "")
++	require.NoError(t, err)
++	require.Empty(t, parts)
++	require.Equal(t, "other/file", marker)
++
++	parts, marker, err = store.ListUploads(t.Context(), marker)
++	require.NoError(t, err)
++	require.Equal(t, []*PendingPart{
++		{Key: "file", UploadID: "id", Created: time.Unix(1, 0)},
++		{Key: "sub/file"},
++	}, parts)
++	require.Empty(t, marker)
++
++	_, _, err = store.ListUploads(t.Context(), "invalid")
++	require.ErrorIs(t, err, context.Canceled)
++
++	parts, _, err = WithPrefix(uploadListStore{}, "").ListUploads(t.Context(), "")
++	require.NoError(t, err)
++	require.Equal(t, []*PendingPart{{Key: "a"}, {Key: "other/file"}}, parts)
++}
++
+ func TestDirStorage(t *testing.T) {
+ 	base, _ := CreateStorage("mem", "bucket", "", "", "")
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8011** (closed): sync: rewrite parallelDownloader as an ordered queue of futures (@jiefenghuang)
-- **PR #8010** (2026-12-11): ci: run govulncheck only on schedule (@jiefenghuang)
-- **PR #8009** (2026-12-11): chunk: hand off a shared fetch when its owner is canceled (@jiefenghuang)
-- **PR #8003** (2026-12-11): deps: update minio for CRC32, CRC32C, SHA1 and SHA256 trailers (@myangitzh)
-- **PR #8000** (closed): chunk: retry a shared block fetch cancelled by another reader (@imssurya)
-- **PR #7996** (2026-12-09): object/storj: remove storjBackoff retry wrapper (@zxh326)
+- **PR #8050** (2026-12-15): refactor/object: split helpers into list.go, tier.go and file.go (@jiefenghuang)
+- **PR #8049** (closed): gateway,webdav: block access to internal .trash directory (@wangyajundoc)
+- **PR #8042** (2026-12-15): mount: log cleanup errors and exit normally after unmount (@jiefenghuang)
+- **PR #8026** (2026-12-14): test: avoid assuming slice ID 1 in TestWarmup (@jiefenghuang)
+- **PR #8025** (2026-12-14): sync: avoid deadlock when temporary file creation fails (@jiefenghuang)
+- **PR #8020** (2026-12-14): object: filter pending uploads by prefix in ListUploads (@yyywah)
 
 ---
 
@@ -1488,75 +1418,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gateway: block reserved system prefixes in single-bucket mode
+## X. sync: avoid deadlock when temporary file creation fails
 
 **RULE**:
-When implementing operations in `pkg/gateway/gateway.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/sync/sync.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `299e2e43`: gateway: block reserved system prefixes in single-bucket mode. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8e351483`: sync: avoid deadlock when temporary file creation fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/gateway/gateway.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sync/sync.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-func (n *jfsObjects) isReservedObject(bucket, object string) bool {
-	if n.gConf.MultiBucket || bucket != n.gConf.Bucket {
-		return false
-	}
-	clean := path.Clean(sep + object)
-	for _, reserved := range []string{metaBucket, minio.MinioMetaBucket} {
-		prefix := sep + reserved
-		if clean == prefix || strings.HasPrefix(clean, prefix+sep) {
-			return true
+		var f *os.File
+		if !inMap(dst, streamWrite) {
+			// Prefetch can take all the slots needed by the fallback.
 		}
-	}
-	return false
-}
 
-func (n *jfsObjects) checkObject(ctx context.Context, bucket, object string) error {
-	if err := n.checkBucket(ctx, bucket); err != nil {
-		return err
-	}
-	if n.isReservedObject(bucket, object) {
-		return minio.PrefixAccessDenied{Bucket: bucket, Object: object}
-	}
-	return nil
-}
-
-		if n.isReservedObject(bucket, prefixDir) {
-			return true, nil, false
-		}
-		root := path.Clean(n.path(bucket, prefixDir)) == sep
-	if err = n.checkObject(ctx, bucket, object); err != nil {
-		if n.isReservedObject(bucket, o.ObjectName) {
-			errs[idx] = minio.PrefixAccessDenied{Bucket: bucket, Object: o.ObjectName}
-			continue
-		}
-		if errs[idx] == nil && strings.HasSuffix(o.ObjectName, sep) {
-	if err = n.checkObject(ctx, srcBucket, srcObject); err != nil {
-	if err = n.checkObject(ctx, dstBucket, dstObject); err != nil {
-	if err = n.checkObj
+		downer := newParallelDownloader(src, key, size, downloadBufSize, concurrent)
+		defer downer.Close()
+		var in io.Reader = downer
+		if f != nil {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		root := n.path(bucket, prefixDir) == "/"
-	if err = n.checkBucket(ctx, bucket); err != nil {
-		if strings.HasSuffix(o.ObjectName, sep) {
-	if err = n.checkBucket(ctx, srcBucket); err != nil {
-	if err = n.checkBucket(ctx, dstBucket); err != nil {
-	if err = n.checkBucket(ctx, bucket); err != nil {
-	if err = n.checkBucket(ctx, bucket); err != nil {
-	if err = n.checkBucket(ctx, bucket); err != nil {
-			if !strings.HasPrefix(object, prefix) {
+		var in io.Reader
+		downer := newParallelDownloader(src, key, size, downloadBufSize, concurrent)
+		defer downer.Close()
+		if inMap(dst, streamWrite) {
+			in = downer
+		} else {
+			var f *os.File
+			// download the object into disk
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `299e2e43` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8e351483` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

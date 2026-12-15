@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T05:09:44.410Z",
-  "total_cycles_completed": 17946,
-  "total_learnings_persisted": 17946,
-  "total_rules_promoted": 15270,
+  "last_updated": "2026-12-15T05:26:34.798Z",
+  "total_cycles_completed": 17947,
+  "total_learnings_persisted": 17947,
+  "total_rules_promoted": 15271,
   "history": [
-    {
-      "timestamp": "2026-12-14T07:30:38.325Z",
-      "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
-      "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T07:44:05.543Z",
       "repository": "Qwen/Qwen3-4B",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-15T05:09:44.410Z",
       "repository": "trinodb/trino",
       "learningId": "learn-github-trinodb-trino",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T05:26:34.798Z",
+      "repository": "juicedata/juicefs",
+      "learningId": "learn-github-juicedata-juicefs",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

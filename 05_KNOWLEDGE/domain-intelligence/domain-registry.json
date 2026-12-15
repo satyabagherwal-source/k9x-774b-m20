@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T05:09:56.814Z",
+  "last_updated": "2026-12-15T05:26:44.707Z",
   "total_records": 4107,
   "domains": {
     "A": {
@@ -11875,8 +11875,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "4ef891e2d186f54850a283d507437595117bb6d1c33ce27b2f1ebb809528e451",
-      "created_at": "2026-12-12T07:18:23.154Z"
+      "content_hash": "27def219fb1e1e255bb59a754d37104658895ba775c91bcb10d5078b158e5f17",
+      "created_at": "2026-12-15T05:26:35.655Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -13498,8 +13498,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "dccc0bdf9b031bee418387cd8059d9bb7367483090b245d641eadafc3842601e",
-      "created_at": "2026-12-15T03:13:20.784Z"
+      "content_hash": "97bd6bb10f5cf31579e6bb089482816b82ddfe1ced39c1f95af9910a342706d2",
+      "created_at": "2026-12-15T05:26:44.707Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -16898,8 +16898,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "b2729af1fe24642b2a86852bfa049b338db0c67cd488d24e960b0b287e68c1ef",
-      "created_at": "2026-12-15T05:09:56.814Z"
+      "content_hash": "3682de87cda77c824724173366121fb90e0a8166da6890b722b3f5159eeecc2f",
+      "created_at": "2026-12-15T05:26:42.820Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -25842,8 +25842,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "1806f61a71e897bf5fcab4394f81007290e04f32e3c223fa3e8fc4edb3fe6fec",
-      "created_at": "2026-12-12T07:18:27.747Z"
+      "content_hash": "37ef466350a9f75fa711d4fb2a6088aa94f3c06189f341497ff63b631703c6d8",
+      "created_at": "2026-12-15T05:26:40.706Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T05:09:44.413Z",
+  "last_updated": "2026-12-15T05:26:34.803Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "2834c0659e5108bacde6b39d84a983adf9800b4213a8e93655721e7feb088454",
-      "verified_at": "2026-12-12T07:18:22.573Z",
+      "content_hash": "9ca2e1d16bea0bd1311dc5db5c7bbe662d2adc11c7cdfbf657d7ed2ff45a57eb",
+      "verified_at": "2026-12-15T05:26:34.802Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T07:18:22.573Z"
+      "last_updated": "2026-12-15T05:26:34.802Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",

@@ -19084,3 +19084,4 @@ Every entry in this ledger must capture:
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `2a2486fb` | Multi-dimensional audit evidence | 2026-12-15T04:53:37.998Z |
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `0cf65ed2` | Multi-dimensional audit evidence | 2026-12-15T05:09:39.701Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `36ecb862` | Multi-dimensional audit evidence | 2026-12-15T05:09:44.404Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `39f5afb5` | Multi-dimensional audit evidence | 2026-12-15T05:26:34.791Z |

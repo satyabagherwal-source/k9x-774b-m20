@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T05:09:53.126Z",
+  "updated_at": "2026-12-15T05:26:39.736Z",
   "stats": {
-    "total_discovered": 18488,
-    "approved_pending_harvest": 17600,
+    "total_discovered": 18490,
+    "approved_pending_harvest": 17602,
     "harvested_count": 0,
     "rejected_count": 888,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17521,
+      "COMMUNITY_AND_EXPERT": 17523,
       "OFFICIAL_DOCUMENTATION": 551,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 10,
@@ -400550,6 +400550,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
         "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-3F85C79823FC": {
+      "id": "SRC-3F85C79823FC",
+      "url": "https://cla-assistant.io/pull/badge/signed",
+      "title": "https://cla-assistant.io/pull/badge/signed",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T05:26:39.540Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
+        "fileName": "juicedata-juicefs-learnings.md"
+      }
+    },
+    "SRC-308B7499658D": {
+      "id": "SRC-308B7499658D",
+      "url": "https://cla-assistant.io/juicedata/juicefs?pullRequest=8050",
+      "title": "https://cla-assistant.io/juicedata/juicefs?pullRequest=8050",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T05:26:39.736Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
+        "fileName": "juicedata-juicefs-learnings.md"
       }
     }
   }
