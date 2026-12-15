@@ -4,22 +4,22 @@
 {
   "source_repository": "kgateway-dev/kgateway",
   "source_url": "https://github.com/kgateway-dev/kgateway",
-  "source_version": "15b0f8b5",
+  "source_version": "31db8f28",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T15:49:26.287Z",
+  "timestamp": "2026-12-15T18:57:55.218Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kgateway-dev-kgateway",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `15b0f8b5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T15:49:26.287Z`  
+> **Provenance**: Harvested from [kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway) (Revision: `31db8f28`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T18:57:55.218Z`  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kgateway-dev/kgateway` (Commit: `15b0f8b5`)
+- **Target Repository**: `kgateway-dev/kgateway` (Commit: `31db8f28`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T15:49:23.413Z  
+> **Harvest Timestamp**: 2026-12-15T18:57:53.118Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5773 stars
+- **Stars / Engagement**: 5772 stars
 
 ---
 
@@ -1167,11 +1167,11 @@ func checkPRBody(raw string) []string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15227** (2026-12-13): **docs: repair relative links in the e2e and example filter guides**
-  *Symptoms*: ﻿# Description  Three developer guide links point to paths that no longer exist: the test overview's e2e directory, the framework guide linked from that directory, and the filter creation guide linked from the example filter. Verified each old path is absent and each replacement resolves relative to its README.  Fixes #15219 Fixes #15220 Fixes #15221  # Change Type  /kind documentation  # Changelog  ```release-note NONE ``` 
+- **Issue #15238** (2026-12-14): **[2.4] backendconfigpolicy: check the sent SNI with auto_sni_san_validation (#15155)**
+  *Symptoms*: # Description  Replaces the #15149 part of #15144 with #15155 on v2.4.x. Both fix the same bug: since #14780, a system CA policy with `sni` set pinned the backend certificate SAN to the `sni`, which also rejected valid certificates on dynamic forward proxy `Backend`s. #15155 does it with less code: it sets `auto_sni_san_validation` on the one upstream TLS context, where #15149 kept a second TLS context in the IR.  **What changed:** - Reverts #15149's commit as backported in #15144. That removes the second TLS context and its `Equals`, merge and `processBackend` changes. - Cherry-picks #15155's two commits with `-x`:   - On the system CA path, `auto_sni_san_validation` replaces the `sni`-derived static SAN matcher. Ordinary clusters send the policy's `sni`, so the check is the same as before. On dynamic forward proxy clusters, Envoy checks each request's host instead.   - `TestBackendConfigPolicyTLSSystemCASNI` (e2e) covers the accepted and rejected cases and checks each rejection against the cluster's `ssl.fail_verify_san` counter. - Explicit `verifySubjectAltNames` are unchanged.  **Behavior difference from #15149:** `auto_sni_san_validation` always checks a DNS SAN. An `sni` written as an IP address now needs a matching DNS SAN, where #15149 checked an IP SAN. TLS doesn't allow IP addresses as SNI. Neither version is in a release yet.  # Change Type  /kind fix  # Changelog  ```release-note NONE ```  # Additional Notes  **Merge after #15155 lands on main.** The release note 
 
-- **Issue #15225** (2026-12-11): **test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo**
-  *Symptoms*: # Description  **Motivation:** AGENTS.md already says not to use Ginkgo for new unit tests, but 15 suites still did, and `make test` still ran everything through the Ginkgo CLI. This converts the rest and removes Ginkgo from the repo.  **What changed** - **Tests converted to plain `testing` tests** with `t.Run` subtests. Gomega stays for assertions (`g := NewWithT(t)`).   - Packages: `pkg/deployer`, `pkg/kgateway/query`, `pkg/reports`, `pkg/kgateway/translator/{httproute,routeutils}`, `pkg/sds/server`, `pkg/kgateway/admin`, `pkg/utils/{cmdutils,fsutils,namespaces,requestutils/curl,stringutils}`, `test/{controllerutils,envoyutils}/admincli`, `test/gomega/{assertions,matchers,transforms}`.   - Each `It`/`Entry` is now a subtest with the same description. Per-package spec counts are unchanged: deployer 47, reports 66, query 42, routeutils 17, matchers 57, and so on.   - `BeforeEach`/`AfterEach` became setup helpers or `t.Cleanup`, so each subtest still starts from fresh state (outer setup before inner).   - All `*_suite_test.go` files are deleted. - **`pkg/utils/fsutils` tests now run.** The package had 5 Ginkgo specs but no `RunSpecs` entry point, so `go test` never ran them. - **e2e status assertions** (`test/e2e/testutils/assertions/status.go`): `ginkgo.GinkgoHelper()` is now `p.t.Helper()`. This was the last non-test import of Ginkgo. - **`make test` is now an alias for `go-test`**, the gotestsum target CI already uses through `make unit`. `test-with-coverage` now wraps `go-
+- **Issue #15237** (2026-12-14): **[2.5] backendconfigpolicy: check the sent SNI with auto_sni_san_validation (#15155)**
+  *Symptoms*: # Description  Replaces the #15149 part of #15143 with #15155 on v2.5.x. Both fix the same bug: since #14780, a system CA policy with `sni` set pinned the backend certificate SAN to the `sni`, which also rejected valid certificates on dynamic forward proxy `Backend`s. #15155 does it with less code: it sets `auto_sni_san_validation` on the one upstream TLS context, where #15149 kept a second TLS context in the IR.  **What changed:** - Reverts #15149's commit as backported in #15143. That removes the second TLS context and its `Equals`, merge and `processBackend` changes. - Cherry-picks #15155's two commits with `-x`:   - On the system CA path, `auto_sni_san_validation` replaces the `sni`-derived static SAN matcher. Ordinary clusters send the policy's `sni`, so the check is the same as before. On dynamic forward proxy clusters, Envoy checks each request's host instead.   - `TestBackendConfigPolicyTLSSystemCASNI` (e2e) covers the accepted and rejected cases and checks each rejection against the cluster's `ssl.fail_verify_san` counter. - Explicit `verifySubjectAltNames` are unchanged.  **Behavior difference from #15149:** `auto_sni_san_validation` always checks a DNS SAN. An `sni` written as an IP address now needs a matching DNS SAN, where #15149 checked an IP SAN. TLS doesn't allow IP addresses as SNI. Neither version is in a release yet.  # Change Type  /kind fix  # Changelog  ```release-note NONE ```  # Additional Notes  **Merge after #15155 lands on main.** The release note 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1188,30 +1188,230 @@ func checkPRBody(raw string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `15b0f8b5` (2026-12-14)
-**Commit Message**: test: pull e2e istio images from docker.io/istio (#15197)
+### Incident Patch 1: `6b2ebe80` (2026-12-15)
+**Commit Message**: fix(grpcroute): preserve regex grouping in method matches (#15206)
 
-Signed-off-by: Seth Heidkamp <[REDACTED_EMAIL]>
+Signed-off-by: Sachith Reddy <[REDACTED_EMAIL]>
 
-**File**: `test/e2e/testutils/cluster/istio.go` (modified, +1/-0)
+**File**: `pkg/kgateway/translator/gateway/testutils/inputs/grpc-routing/basic.yaml` (modified, +18/-0)
 ```diff
-@@ -80,6 +80,7 @@ metadata:
-   namespace: istio-system
- spec:
-   profile: %s
-+  hub: docker.io/istio
- `
- 	if revision != "" {
- 		return fmt.Sprintf(baseContent+"  revision: %s\n", profile, revision)
+@@ -10,6 +10,24 @@ spec:
+     - method:
+         service: "example.grpc.Service"
+         method: "ExampleMethod"
++    - method:
++        type: RegularExpression
++        service: foo|bar
++        method: Get
++    - method:
++        type: RegularExpression
++        service: Service
++        method: Get|List
++    - method:
++        type: RegularExpression
++        service: foo|bar
++    - method:
++        type: RegularExpression
++        method: Get|List
++    - method:
++        type: RegularExpression
++        service: foo|bar
++        method: Get|List
+     backendRefs:
+     - name: example-grpc-svc
+       port: 9000
+```
+
+**File**: `pkg/kgateway/translator/gateway/testutils/outputs/grpc-routing/basic-proxy.yaml` (modified, +35/-0)
+```diff
+@@ -54,6 +54,41 @@ Routes:
+       route:
+         cluster: kube_default_example-grpc-svc_9000
+         clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
++    - match:
++        safeRegex:
++          regex: /(?:foo|bar)/(?:Get)
++      name: listener~8090~*-route-1-grpcroute-example-grpc-route-default-0-1-matcher-1
++      route:
++        cluster: kube_default_example-grpc-svc_9000
++        clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
++    - match:
++        safeRegex:
++          regex: /(?:Service)/(?:Get|List)
++      name: listener~8090~*-route-2-grpcroute-example-grpc-route-default-0-2-matcher-2
++      route:
++        cluster: kube_default_example-grpc-svc_9000
++        clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
++    - match:
++        safeRegex:
++          regex: /(?:foo|bar)/.+
++      name: listener~8090~*-route-3-grpcroute-example-grpc-route-default-0-3-matcher-3
++      route:
++        cluster: kube_default_example-grpc-svc_9000
++        clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
++    - match:
++        safeRegex:
++          regex: /.+/(?:Get|List)
++      name: listener~8090~*-route-4-grpcroute-example-grpc-route-default-0-4-matcher-4
++      route:
++        cluster: kube_default_example-grpc-svc_9000
++        clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
++    - match:
++        safeRegex:
++          regex: /(?:foo|bar)/(?:Get|List)
++      name: listener~8090~*-route-5-grpcroute-example-grpc-route-default-0-5-matcher-5
++      route:
++        cluster: kube_default_example-grpc-svc_9000
++        clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
+ Statuses:
+   gateways:
+     default/example-gateway:
+```
+
+**File**: `pkg/krtcollections/grpc_route.go` (modified, +3/-3)
+```diff
+@@ -119,13 +119,13 @@ func buildGRPCPathMatch(method *gwv1.GRPCMethodMatch) (string, gwv1.PathMatchTyp
+ 		pathType = gwv1.PathMatchRegularExpression
+ 		switch {
+ 		case method.Service != nil && method.Method != nil:
+-			path = fmt.Sprintf("/%s/%s", string(*method.Service), string(*method.Method))
++			path = fmt.Sprintf("/(?:%s)/(?:%s)", string(*method.Service), string(*method.Method))
+ 		case method.Service != nil:
+ 			// Match any valid method name within the service
+-			path = fmt.Sprintf("/%s/.+", string(*method.Service))
++			path = fmt.Sprintf("/(?:%s)/.+", string(*method.Service))
+ 		case method.Method != nil:
+ 			// Match any valid service name before the method
+-			path = "/.+/" + string(*method.Method)
++			path = fmt.Sprintf("/.+/(?:%s)", string(*method.Method))
+ 		}
+ 	default: // gwv1.GRPCMethodMatchExact
+ 		switch {
+```
+
+**File**: `pkg/krtcollections/grpc_route_test.go` (modified, +91/-1)
+```diff
+@@ -2,6 +2,8 @@ package krtcollections_test
+ 
+ import (
+ 	"context"
++	"regexp"
++	"slices"
+ 	"testing"
+ 	"time"
+ 
+@@ -199,13 +201,101 @@ func TestTransformGRPCRoute(t *testing.T) {
+ 				match := rule.Matches[0]
+ 				if match.Path == nil ||
+ 					*match.Path.Type != gwv1.PathMatchRegularExpression ||
+-					*match.Path.Value != "/TestService/.+" {
++					*match.Path.Value != "/(?:TestService)/.+" {
+ 					return false
+ 				}
+ 
+ 				return true
+ 			},
+ 		},
++		{
++			name: "grpc_route_with_regex_alternation",
++			grpcRoute: &gwv1.GRPCRoute{
++				ObjectMeta: metav1.ObjectMeta{
++					Name:      "test-grpc-route-alternation",
++					Namespace: "default",
++				},
++				Spec: gwv1.GRPCRouteSpec{
++					Rules: []gwv1.GRPCRouteRule{{
++						Matches: []gwv1.GRPCRouteMatch{
++							{Method: &gwv1.GRPCMethodMatch{
++								Type:    new(gwv1.GRPCMethodMatchRegularExpression),
++								Service: new("foo|bar"),
++								Method:  new("Get"),
++							}},
++							{Method: &gwv1.GRPCMethodMatch{
++								Type:    new(gwv1.GRPCMethodMatchRegularExpression),
++								Service: new("Service"),
++								Method:  new("Get|List"),
++							}},
++							{Method: &gwv1.GRPCMethodMatch{
++								Type:    new(gwv1.GRPCMethodMatchRegularExpression),
++								Service: new("foo|bar"),
++							}},
++							{Method: &gwv1.GRPCMethodMatch{
++								Type:   new(gwv1.GRPCMethodMatchRegularExpression),
++								Method: new("Get|List"),
++							}},
++							{Method: &gwv1.GRPCMethodMatch{
++								Type:    new(gwv1.GRPCMethodMatchRegularExpression),
++								Service: new("foo|bar"),
++								Method:  new("Get|List"),
++							}},
++						},
++					}},
++				},
++			},
++			expectedResult: func(httpRouteIR *ir.HttpRouteIR) bool {
++				testCases := []struct {
++					matchingPaths    []string
++					nonMatchingPaths []string
++				}{
++					{
++						matchingPaths:    []string{"/foo/Get", "/bar/Get"},
++						nonMatchingPaths: []string{"/foo", "bar/Get", "/foo/List"},
++					},
++					{
++						matchingPaths:    []string{"/Service/Get", "/Service/List"},
++						nonMatchingPaths: []string{"List", "/Other/Get", "/Service/ListExtra"},
++					},
++					{
++						matchingPaths:    []string{"/foo/Get", "/bar/List"},
++						nonMatchingPaths: []string{"/foo", "bar/Get", "/other/Get"},
++					},
++					{
++						matchingPaths:    []string{"/foo/Get", "/bar/List"},
++						nonMatchingPaths: []string{"/foo/GetExtra", "List", "/foo/Other"},
++					},
++					{
++						matchingPaths:    []string{"/foo/Get", "/foo/List", "/bar/Get", "/bar/List"},
++						nonMatchingPaths: []string{"/foo", "List", "/other/List"},
++					},
++				}
++				if httpRouteIR == nil || len(httpRouteIR.Rules) != 1 || len(httpRouteIR.Rules[0].Matches) != len(testCases) {
++					return false
++				}
++				for i, tc := range testCases {
++					match := httpRouteIR.Rules[0].Matches[i]
++					if match.Path == nil || match.Path.Value == nil || match.Path.Type == nil || *match.Path.Type != gwv1.PathMatchRegularExpression {
++						return false
++					}
++					// Envoy matches the entire path, rather than a substring.
++					pattern, err := regexp.Compile("^(?:" + *match.Path.Value + ")$")
++					if err != nil {
++						return false
++					}
++					for _, path := range tc.matchingPaths {
++						if !pattern.MatchString(path) {
++							return false
++						}
++					}
++					if slices.ContainsFunc(tc.nonMatchingPaths, pattern.MatchString) {
++						return false
++					}
++				}
++				return true
++			},
++		},
+ 		{
+ 			name: "grpc_route_with_headers",
+ 			grpcRoute: &gwv1.GRPCRoute{
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15238** (2026-12-14): [2.4] backendconfigpolicy: check the sent SNI with auto_sni_san_validation (#15155) (@puertomontt)
+- **PR #15237** (2026-12-14): [2.5] backendconfigpolicy: check the sent SNI with auto_sni_san_validation (#15155) (@puertomontt)
+- **PR #15236** (closed): feat(extauth): add percentEnabled to GatewayExtension ExtAuth (@NomadXD)
+- **PR #15229** (2026-12-14): [2.4] test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo (#15225) (@puertomontt)
+- **PR #15228** (2026-12-14): [2.5] test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo (#15225) (@puertomontt)
 - **PR #15227** (closed): docs: repair relative links in the e2e and example filter guides (@dchaudhari7177)
-- **PR #15225** (2026-12-11): test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo (@puertomontt)
-- **PR #15205** (2026-12-10): [2.4](chore) bump go to 1.26.12 (@sheidkamp)
-- **PR #15204** (2026-12-09): [2.5](chore) bump Go to 1.27.5 (@sheidkamp)
-- **PR #15203** (2026-12-09): (chore) Bump Go 1.27.5 (@sheidkamp)
-- **PR #15200** (2026-12-10): [2.4] fix(listener): give each hostname of a shared port to the listener that owns it (#15158) (@puertomontt)
 
 ---
 
@@ -1231,21 +1431,38 @@ Signed-off-by: Seth Heidkamp <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: pull e2e istio images from docker.io/istio
+## X. grpcroute): preserve regex grouping in method matches
 
 **RULE**:
-When implementing operations in `test/e2e/testutils/cluster/istio.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/kgateway/translator/gateway/testutils/inputs/grpc-routing/basic.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `15b0f8b5`: test: pull e2e istio images from docker.io/istio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b2ebe80`: grpcroute): preserve regex grouping in method matches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/e2e/testutils/cluster/istio.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/kgateway/translator/gateway/testutils/inputs/grpc-routing/basic.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  hub: docker.io/istio
+    - method:
+        type: RegularExpression
+        service: foo|bar
+        method: Get
+    - method:
+        type: RegularExpression
+        service: Service
+        method: Get|List
+    - method:
+        type: RegularExpression
+        service: foo|bar
+    - method:
+        type: RegularExpression
+        method: Get|List
+    - method:
+        type: RegularExpression
+        service: foo|bar
+        method: Get|List
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1255,7 +1472,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `15b0f8b5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b2ebe80` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

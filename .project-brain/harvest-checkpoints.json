@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T18:41:24.480Z",
+  "last_updated": "2026-12-15T18:57:57.418Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4401,14 +4401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kgateway-dev-kgateway",
-      "content_hash": "1c5690430806d91179c09010e0847504e2a2509791ccdaca0094ed64c7ec3f68",
-      "verified_at": "2026-12-14T15:49:25.680Z",
+      "content_hash": "362c9de507d4f5387c7918d6449e8bfd986440e92a82ce16d0244aa2012968d5",
+      "verified_at": "2026-12-15T18:57:54.873Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T15:49:25.680Z"
+      "last_updated": "2026-12-15T18:57:54.873Z"
     },
     "freenet/freenet-core": {
       "repository": "freenet/freenet-core",
@@ -5406,14 +5406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sigstore-cosign",
-      "content_hash": "7d667ea2e0ae0a33dcf16685b311ea4d496bbdcb710cac184099fe55a119a365",
-      "verified_at": "2026-12-11T05:07:55.339Z",
+      "content_hash": "05965ddf67c730f3109076d11f2ac29be990c15acb2d7242ec43342759867fc5",
+      "verified_at": "2026-12-15T18:57:57.418Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T05:07:55.339Z"
+      "last_updated": "2026-12-15T18:57:57.418Z"
     },
     "LLPhant/LLPhant": {
       "repository": "LLPhant/LLPhant",
@@ -14571,14 +14571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iplug2-iplug2",
-      "content_hash": "a11cecc59499452bdb186ee6447d1e2d7dfcb1f9aa0b88c686f8d006bef0b32e",
-      "verified_at": "2026-12-08T21:24:52.153Z",
+      "content_hash": "74379f13bfa8fb8677ece93a95732ecc3f03f1f1f555a94453bf864f87b1dd87",
+      "verified_at": "2026-12-15T18:57:53.554Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T21:24:52.153Z"
+      "last_updated": "2026-12-15T18:57:53.554Z"
     },
     "digitalbazaar/jsonld.js": {
       "repository": "digitalbazaar/jsonld.js",
@@ -14736,14 +14736,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-digitalbazaar-pyld",
-      "content_hash": "666ac3b02ffb448b022555e7d846ab335cbf31f24988692fc34cc1e9103b6b20",
-      "verified_at": "2026-12-03T06:24:24.904Z",
+      "content_hash": "338c9cda9a6a7093026e8a9c8d4636265bae26dd3555debf21c0b3a7813a8738",
+      "verified_at": "2026-12-15T18:57:49.885Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T06:24:24.904Z"
+      "last_updated": "2026-12-15T18:57:49.885Z"
     },
     "aheze/Popovers": {
       "repository": "aheze/Popovers",

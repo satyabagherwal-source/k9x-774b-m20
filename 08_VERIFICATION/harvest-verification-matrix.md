@@ -19176,3 +19176,7 @@
 | `CYCLE-20261215-S1UN` | `2026-12-15T18:41:09.983Z` | `unsloth/DeepSeek-V4.1-Flash-1214-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings.md` | Yes (`8353fb24...`) |
 | `CYCLE-20261215-SD0V` | `2026-12-15T18:41:24.463Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14208` | Yes (`0954450c...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T18:42:00.649Z` | `hf-unsloth-deepseek-v4.1-flash-1214-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C5F0289C` [Domain D] | Yes (`69ff491e...`) |
+| `CYCLE-20261215-DHD9` | `2026-12-15T18:57:49.869Z` | `digitalbazaar/pyld` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14209` | Yes (`338c9cda...`) |
+| `CYCLE-20261215-DK77` | `2026-12-15T18:57:53.539Z` | `iPlug2/iPlug2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14210` | Yes (`74379f13...`) |
+| `CYCLE-20261215-DL7W` | `2026-12-15T18:57:54.860Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14211` | Yes (`362c9de5...`) |
+| `CYCLE-20261215-DN6K` | `2026-12-15T18:57:57.404Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14212` | Yes (`05965ddf...`) |

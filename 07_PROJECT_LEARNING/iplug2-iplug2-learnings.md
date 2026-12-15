@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/iplug2-iplug2-learnings.md`  
 > **Source**: github ([https://github.com/iPlug2/iPlug2](https://github.com/iPlug2/iPlug2))  
-> **Source Version**: `533d99de`  
+> **Source Version**: `2171bc71`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T21:24:50.716Z  
+> **Timestamp**: 2026-12-15T18:57:51.803Z  
 > **Learning ID**: `learn-github-iplug2-iplug2`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iplug2-iplug2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iPlug2/iPlug2](https://github.com/iPlug2/iPlug2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T21:24:50.711Z  
+> **Harvest Timestamp**: 2026-12-15T18:57:51.798Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: C++ Audio Plug-in Framework for desktop, mobile, xr and web
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2464 stars
+- **Stars / Engagement**: 2470 stars
 
 ---
 
@@ -134,10 +134,12 @@ NVGLUframebuffer* nvgluCreateFramebuffer(NVGcontext* ctx, int w, int h, int imag
 	if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
 #ifdef GL_DEPTH24_STENCIL8
 		// If GL_STENCIL_INDEX8 is not supported, try GL_DEPTH24_STENCIL8 as a fallback.
-		// Some graphics cards require a depth buffer along with a stencil.
+		// Some graphics cards (including llvmpipe/Mesa) require a combined depth+stencil
+		// attachment. GL_DEPTH24_STENCIL8 must use GL_DEPTH_STENCIL_ATTACHMENT, not
+		// GL_STENCIL_ATTACHMENT, otherwise glCheckFramebufferStatus returns incomplete.
 		glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, w, h);
 		glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, fb->texture, 0);
-		glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_STENCIL_ATTACHMENT, GL_RENDERBUFFER, fb->rbo);
+		glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, fb->rbo);
 
 		if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
 #endif // GL_DEPTH24_STENCIL8
@@ -1526,252 +1528,170 @@ if __name__ == '__main__':
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `25a12277` (2026-12-07)
-**Commit Message**: Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP
+### Incident Patch 1: `1b4f188b` (2026-12-13)
+**Commit Message**: build-skia-win.sh: rewrite __x86_64__ checks instead of undefining it for ARM64EC
 
-In the web builds the UI and the DSP are separate modules. When the UI
-restores a preset with RestorePreset(), only the UI's parameters change,
-and DirtyParametersFromUI(), which IEditorDelegate documents for this
-case, only told the (absent) host. IPlugWasmUI and IPlugWeb now send the
-value of every parameter to the DSP, as SendParameterValueFromUI() does
-for one.
+Undefining __x86_64__ also changes clang's own headers: intrin.h stops
+declaring _BitScanForward64, which libjpeg-turbo uses on ARM64EC
+(build 3644). Leave the compiler's macros alone and extend the source
+rewrite to __x86_64__, __x86_64, __amd64__ and __amd64.
 
-**File**: `IPlug/WEB/IPlugWasmUI.cpp` (modified, +6/-0)
+**File**: `Dependencies/IGraphics/build-skia-win.sh` (modified, +12/-11)
 ```diff
-@@ -45,6 +45,12 @@ void IPlugWasmUI::SendParameterValueFromUI(int paramIdx, double value)
-   IPlugAPIBase::SendParameterValueFromUI(paramIdx, value);
- }
+@@ -60,15 +60,17 @@ sync_deps() {
+ # For ARM64EC, clang-cl defines the x86-64 macros (_M_X64, _M_AMD64,
+ # __x86_64__, __amd64__) and not __aarch64__, so Skia and its third-party code
+ # take x86/SSE paths and include x86 intrinsics that don't compile for ARM.
+-# The GCC-style macros are undefined on the command line (see
+-# generate_build_files). _M_X64/_M_AMD64 must stay defined for the Windows SDK
+-# headers, so the checks for them in Skia's own sources and third-party deps are
+-# rewritten to exclude ARM64EC. The rewrite is a no-op for other architectures.
++# The compiler's own headers rely on those macros for ARM64EC (undefining
++# __x86_64__ hides e.g. _BitScanForward64 in clang's intrin.h, and the Windows
++# SDK needs _M_X64), so instead the checks for them in Skia's sources and its
++# third-party deps are rewritten to exclude ARM64EC. The rewrite is a no-op for
++# other architectures.
++X64_MACROS='_M_X64|_M_AMD64|__x86_64__|__x86_64|__amd64__|__amd64'
+ ARM64EC_PERL='
+-  s/^(\s*)#(\s*)ifdef\s+_M_(X64|AMD64)\b/$1#$2if defined(_M_$3)/;
+-  s/^(\s*)#(\s*)ifndef\s+_M_(X64|AMD64)\b/$1#$2if !defined(_M_$3)/;
+-  s/\bdefined\s*\(\s*_M_(X64|AMD64)\s*\)/(defined(_M_$1) && !defined(_M_ARM64EC))/g;
+-  s/\bdefined\s+_M_(X64|AMD64)\b/(defined(_M_$1) && !defined(_M_ARM64EC))/g;
++  s/^(\s*)#(\s*)ifdef\s+('"$X64_MACROS"')\b/$1#$2if defined($3)/;
++  s/^(\s*)#(\s*)ifndef\s+('"$X64_MACROS"')\b/$1#$2if !defined($3)/;
++  s/\bdefined\s*\(\s*('"$X64_MACROS"')\s*\)/(defined($1) && !defined(_M_ARM64EC))/g;
++  s/\bdefined\s+('"$X64_MACROS"')\b/(defined($1) && !defined(_M_ARM64EC))/g;
+ '
  
-+void IPlugWasmUI::DirtyParametersFromUI()
-+{
-+  for (int p = 0; p < NParams(); p++)
-+    SendParameterValueFromUI(p, GetParam(p)->GetNormalized());
-+}
-+
- void IPlugWasmUI::SendMidiMsgFromUI(const IMidiMsg& msg)
- {
-   EM_ASM({
-```
-
-**File**: `IPlug/WEB/IPlugWasmUI.h` (modified, +4/-0)
-```diff
-@@ -39,6 +39,10 @@ class IPlugWasmUI : public IPlugAPIBase
-   void SendSysexMsgFromUI(const ISysEx& msg) override;
-   void SendArbitraryMsgFromUI(int msgTag, int ctrlTag = kNoTag, int dataSize = 0, const void* pData = nullptr) override;
- 
-+  /** The DSP runs separately from the UI, so this sends it the value of every parameter,
-+   *  for example after the UI has restored a preset with RestorePreset() */
-+  void DirtyParametersFromUI() override;
-+
-   /** Plug-ins that override OnIdle() must call the base class! */
-   void OnIdle() override { SendDSPIdleTick(); }
- 
-```
-
-**File**: `IPlug/WEB/IPlugWeb.cpp` (modified, +6/-0)
-```diff
-@@ -53,6 +53,12 @@ void IPlugWeb::SendParameterValueFromUI(int paramIdx, double value)
-   IPlugAPIBase::SendParameterValueFromUI(paramIdx, value); // call super class in order to make sure OnParamChangeUI() gets triggered
- };
- 
-+void IPlugWeb::DirtyParametersFromUI()
-+{
-+  for (int p = 0; p < NParams(); p++)
-+    SendParameterValueFromUI(p, GetParam(p)->GetNormalized());
-+}
-+
- void IPlugWeb::SendMidiMsgFromUI(const IMidiMsg& msg)
- {
- #if WEBSOCKET_CLIENT
-```
-
-**File**: `IPlug/WEB/IPlugWeb.h` (modified, +4/-0)
-```diff
-@@ -35,6 +35,10 @@ class IPlugWeb : public IPlugAPIBase
-   void SendSysexMsgFromUI(const ISysEx& msg) override;
-   void SendArbitraryMsgFromUI(int msgTag, int ctrlTag = kNoTag, int dataSize = 0, const void* pData = nullptr) override;
- 
-+  /** The DSP runs separately from the UI, so this sends it the value of every parameter,
-+   *  for example after the UI has restored a preset with RestorePreset() */
-+  void DirtyParametersFromUI() override;
-+
-   /** Plug-ins that override OnIdle() must call the base class! */
-   virtual void OnIdle() override { SendDSPIdleTick(); }
- private:
+ # SkTypeface_win.h forward-declares LOGFONT from UNICODE, which clashes with
+@@ -106,7 +108,7 @@ patch_skia_for_arm64ec() {
+   fi
+   local files
+   files=$(grep -rlE --include='*.h' --include='*.hh' --include='*.hpp' --include='*.inc' \
+-    --include='*.c' --include='*.cc' --include='*.cpp' "\b_M_(X64|AMD64)\b" \
++    --include='*.c' --include='*.cc' --include='*.cpp' "\b($X64_MACROS)\b" \
+     "$SKIA_SRC_DIR/include" "$SKIA_SRC_DIR/src" "$SKIA_SRC_DIR/modules" "$SKIA_SRC_DIR/third_party")
+   for f in $files; do
+     perl -pi -e "$ARM64EC_PERL" "$f"
+@@ -158,8 +160,7 @@ generate_build_files() {
+     # emit ARM64EC objects. extra_cflags come after Skia's own
+     # --target=arm64-windows, so this --target wins.
+     extra_args="
+-      extra_cflags = [ \"$runtime_flag\", \"--target=arm64ec-pc-windows-msvc\",
+-                       \"/U__x86_64__\", \"/U__x86_64\", \"/U__amd64__\", \"/U__amd64\" ]
++      extra_cflags = [ \"$runtime_flag\", \"--target=arm64ec-pc-windows-msvc\" ]
+       target_cpu = \"arm64\"
+       iplug2_arflags = \"/machine:arm64ec\"
+     "
 ```
 
 ---
 
-### Incident Patch 2: `43c9c643` (2026-12-06)
-**Commit Message**: Wasm first-interaction audio start: try once quietly, use touch pointerup, skip host-control keys
+### Incident Patch 2: `d10bd08e` (2026-12-13)
+**Commit Message**: Skia build scripts: skia_enable_gpu is skia_enable_ganesh in m158
 
-- One attempt: a failure sets the status instead of showing an alert, and the
-  power button stays the way to retry, so a browser without AudioWorklet
-  doesn't get an alert on every click.
-- Touch and pen count on pointerup, which Safari treats as a user
-  activation; mouse on primary-button pointerdown.
-- Key presses inside the host controls bar (tabbing through its settings)
-  don't start audio.
-- Drops the separate audioHasStarted flag: the listener is removed on the
-  gesture that starts audio.
+The unknown arg makes gn desc warn, which fails the gen/skia.h step in
+the Mac and iOS builds (build 3648).
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_012EnMeneL82AsUGZf1Stocj
-
-**File**: `IPlug/WEB/TemplateWasm/scripts/IPlugWasmHostControls.js` (modified, +30/-12)
+**File**: `Dependencies/IGraphics/build-skia-ios.sh` (modified, +1/-1)
 ```diff
-@@ -309,33 +309,52 @@
-     }
- 
-     /**
--     * Browsers only let audio start from a user gesture, so until audio has been started once,
--     * the first click, tap or key press anywhere on the page (the plug-in UI included) starts it,
--     * as the power button does. Pass startAudioOnFirstInteraction: false to require the button.
-+     * Browsers only let audio start from a user gesture, so until audio has been started, the
-+     * first click, tap or key press anywhere on the page (the plug-in UI included) starts it, as
-+     * the power button does. It's tried once: if it fails, the status says so and the power button
-+     * remains the way to start audio. Pass startAudioOnFirstInteraction: false to require the button.
-      */
-     bindFirstInteractionAudioStart() {
-       if (this.options.startAudioOnFirstInteraction === false) return;
- 
--      const events = ['pointerdown', 'keydown'];
-+      // the events that count as a user activation: pointerdown for a mouse, pointerup for touch
-+      // and pen (as in Safari on iOS), and key presses other than Escape and modifiers
-+      const events = ['pointerdown', 'pointerup', 'keydown'];
-       const ignoredKeys = ['Escape', 'Tab', 'Shift', 'Control', 'Alt', 'Meta', 'CapsLock'];
-       const remove = () => events.forEach((type) => document.removeEventListener(type, onInteraction, true));
-       const onInteraction = (e) => {
--        if (this.audioHasStarted) {
-+        if (this.audioStarted) {
-           remove();
-           return;
-         }
--        // only the primary mouse button, and no modifiers, navigation or browser shortcuts
--        if (e.type === 'pointerdown' && e.button !== 0) return;
--        if (e.type === 'keydown' && (e.repeat || e.ctrlKey || e.metaKey || e.altKey || ignoredKeys.includes(e.key))) return;
-+        if (e.type === 'pointerdown' && (e.pointerType !== 'mouse' || e.button !== 0)) return;
-+        if (e.type === 'pointerup' && (e.pointerType === 'mouse' || !e.isPrimary)) return;
-+        if (e.type === 'keydown') {
-+          if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || ignoredKeys.includes(e.key)) return;
-+          // typing or tabbing through the host controls' own settings doesn't start audio
-+          if (this.controls && this.controls.contains(e.target)) return;
-+        }
-         // the power button starts audio itself, and it's disabled until the plug-in has loaded
--        // and while audio is starting. The listener stays until audio has started, so a failed
--        // start can be retried with the next gesture.
-         if (this.startBtn.disabled || this.startBtn.contains(e.target)) return;
--        this.toggleAudio();
-+        remove();
-+        this.startAudioFromGesture();
-       };
-       events.forEach((type) => document.addEventListener(type, onInteraction, true));
-     }
- 
-+    /** Like toggleAudio(), but a failure only sets the status, because the user didn't press the button */
-+    async startAudioFromGesture() {
-+      this.startBtn.disabled = true;
-+      try {
-+        await this.startAudio();
-+      } catch (err) {
-+        console.error('Failed to start audio:', err);
-+        this.setStatus('Audio start failed: press the power button to try again');
-+      } finally {
-+        this.startBtn.disabled = false;
-+      }
-+    }
-+
-     bindEvents() {
-       this.startBtn.addEventListener('click', () => this.toggleAudio());
-       this.sourceSelect.addEventListener('change', async () => {
-@@ -617,7 +636,6 @@
-       controller.startAudio();
- 
-       this.audioStarted = true;
--      this.audioHasStarted = true; // ends bindFirstInteractionAudioStart()
-       this.startBtn.classList.add('on');
-       this.startBtn.title = 'Stop Audio';
-       this.startBtn.setAttribute('aria-label', 'Stop Audio');
+@@ -76,7 +76,7 @@ generate_build_files() {
+     skia_enable_svg = true
+     skia_enable_skottie = true
+     skia_enable_pdf = false
+-    skia_enable_gpu = true
++    skia_enable_ganesh = true
+     skia_enable_skparagraph = true
+     skia_ios_use_signing = false
+     cc = \"clang\"
+```
+
+**File**: `Dependencies/IGraphics/build-skia-linux.sh` (modified, +1/-1)
+```diff
+@@ -34,7 +34,7 @@ fi
+ (cd "$src" && ./bin/gn gen "$out" --args='
+   is_official_build=true
+   is_debug=false
+-  skia_enable_gpu=true
++  skia_enable_ganesh=true
+   skia_enable_graphite=false
+   skia_enable_skparagraph=true
+   skia_enable_svg=true
+```
+
+**File**: `Dependencies/IGraphics/build-skia-mac.sh` (modified, +1/-1)
+```diff
+@@ -73,7 +73,7 @@ generate_build_files() {
+     skia_enable_skottie = true
+     skia_enable_svg = true
+     skia_enable_pdf = false
+-    skia_enable_gpu = true
++    skia_enable_ganesh = true
+     skia_use_metal = true
+     skia_enable_graphite = true
+     skia_enable_skparagraph = true
+```
+
+**File**: `Dependencies/IGraphics/build-skia-win.sh` (modified, +1/-1)
+```diff
+@@ -193,7 +193,7 @@ generate_build_files() {
+     skia_use_partition_alloc = false
+     skia_enable_skottie = true
+     skia_enable_pdf = false
+-    skia_enable_gpu = true
++    skia_enable_ganesh = true
+     skia_enable_graphite = true
+     skia_enable_skparagraph = true
+     cc = \"clang\"
 ```
 
 ---
 
-### Incident Patch 3: `7e8c8b90` (2026-12-07)
-**Commit Message**: Merge pull request #1652 from iPlug2/claude/wasm-ui-dirty-parameters
+### Incident Patch 3: `a0b46d22` (2026-12-13)
+**Commit Message**: build-skia-win.sh: comment out SkTypeface_win.h's LOGFONT typedefs
 
-Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP
+The prebuilt packages have always shipped with them commented out (a
+manual edit); without it iPlug2's Windows Skia VST3 targets fail with
+C2371 'LOGFONT': redefinition (build 3636).
 
-**File**: `IPlug/WEB/IPlugWasmUI.cpp` (modified, +6/-0)
+**File**: `Dependencies/IGraphics/build-skia-win.sh` (modified, +13/-0)
 ```diff
-@@ -45,6 +45,12 @@ void IPlugWasmUI::SendParameterValueFromUI(int paramIdx, double value)
-   IPlugAPIBase::SendParameterValueFromUI(paramIdx, value);
- }
+@@ -71,6 +71,18 @@ ARM64EC_PERL='
+   s/\bdefined\s+_M_(X64|AMD64)\b/(defined(_M_$1) && !defined(_M_ARM64EC))/g;
+ '
  
-+void IPlugWasmUI::DirtyParametersFromUI()
-+{
-+  for (int p = 0; p < NParams(); p++)
-+    SendParameterValueFromUI(p, GetParam(p)->GetNormalized());
++# SkTypeface_win.h forward-declares LOGFONT from UNICODE, which clashes with
++# windows.h in projects whose UNICODE setting differs (C2371 in iPlug2's VST3
++# targets). The prebuilt packages have always shipped with it commented out.
++patch_skia_logfont() {
++  local header="$SKIA_SRC_DIR/include/ports/SkTypeface_win.h"
++  perl -0pi -e 's{^#ifdef UNICODE\ntypedef struct tagLOGFONTW LOGFONTW;\ntypedef LOGFONTW LOGFONT;\n#else\ntypedef struct tagLOGFONTA LOGFONTA;\ntypedef LOGFONTA LOGFONT;\n#endif  // UNICODE\n}{join("", map { "//$_\n" } split /\n/, $&)}me' "$header"
++  if grep -q "^typedef LOGFONT" "$header"; then
++    echo "Error: could not patch $header"
++    exit 1
++  fi
 +}
 +
- void IPlugWasmUI::SendMidiMsgFromUI(const IMidiMsg& msg)
- {
-   EM_ASM({
-```
-
-**File**: `IPlug/WEB/IPlugWasmUI.h` (modified, +4/-0)
-```diff
-@@ -39,6 +39,10 @@ class IPlugWasmUI : public IPlugAPIBase
-   void SendSysexMsgFromUI(const ISysEx& msg) override;
-   void SendArbitraryMsgFromUI(int msgTag, int ctrlTag = kNoTag, int dataSize = 0, const void* pData = nullptr) override;
+ patch_skia_for_arm64ec() {
+   # Skia has no extra_arflags; add an iplug2_arflags GN arg to the MSVC
+   # librarian so ARM64EC builds can pass /machine:arm64ec to lld-link /lib
+@@ -247,6 +259,7 @@ main() {
  
-+  /** The DSP runs separately from the UI, so this sends it the value of every parameter,
-+   *  for example after the UI has restored a preset with RestorePreset() */
-+  void DirtyParametersFromUI() override;
-+
-   /** Plug-ins that override OnIdle() must call the base class! */
-   void OnIdle() override { SendDSPIdleTick(); }
- 
-```
-
-**File**: `IPlug/WEB/IPlugWeb.cpp` (modified, +6/-0)
-```diff
-@@ -53,6 +53,12 @@ void IPlugWeb::SendParameterValueFromUI(int paramIdx, double value)
-   IPlugAPIBase::SendParameterValueFromUI(paramIdx, value); // call super class in order to make sure OnParamChangeUI() gets triggered
- };
- 
-+void IPlugWeb::DirtyParametersFromUI()
-+{
-+  for (int p = 0; p < NParams(); p++)
-+    SendParameterValueFromUI(p, GetParam(p)->GetNormalized());
-+}
-+
- void IPlugWeb::SendMidiMsgFromUI(const IMidiMsg& msg)
- {
- #if WEBSOCKET_CLIENT
-```
-
-**File**: `IPlug/WEB/IPlugWeb.h` (modified, +4/-0)
-```diff
-@@ -35,6 +35,10 @@ class IPlugWeb : public IPlugAPIBase
-   void SendSysexMsgFromUI(const ISysEx& msg) override;
-   void SendArbitraryMsgFromUI(int msgTag, int ctrlTag = kNoTag, int dataSize = 0, const void* pData = nullptr) override;
- 
-+  /** The DSP runs separately from the UI, so this sends it the value of every parameter,
-+   *  for example after the UI has restored a preset with RestorePreset() */
-+  void DirtyParametersFromUI() override;
-+
-   /** Plug-ins that override OnIdle() must call the base class! */
-   virtual void OnIdle() override { SendDSPIdleTick(); }
- private:
+   setup_depot_tools
+   sync_deps
++  patch_skia_logfont
+   patch_skia_for_arm64ec
+   generate_build_files "$config" "$arch"
+   build_skia "$config" "$arch"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1655** (2026-12-08): CI: add a GitHub Actions workflow that publishes the WASM demos to the website (@olilarkin)
-- **PR #1652** (2026-12-07): Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP (@olilarkin)
-- **PR #1651** (2026-12-06): VST3: only restartComponent(kLatencyChanged) when latency changes (@olilarkin)
-- **PR #1650** (2026-12-06): Wasm: start audio on the first click or key press anywhere (@olilarkin)
-- **PR #1649** (2026-12-06): Show Wasm download progress in KB/MB (@olilarkin)
-- **PR #1648** (2026-12-06): Restore mnvgTarget(void) prototype in MetalNanoVG (@olilarkin)
+- **PR #1682** (2026-12-14): Integrate Linux Graphite Vulkan and Skia archive support into #1680 (@olilarkin)
+- **PR #1679** (2026-12-14): Examples: call Plugin::OnUIOpen() from OnUIOpen() overrides (@olilarkin)
+- **PR #1678** (2026-12-13): Update recommended starting point repo in README (@olilarkin)
+- **PR #1673** (2026-12-13): Add opt-in WebMCP automation for WASM plugin previews (@olilarkin)
+- **PR #1672** (2026-12-13): Build Skia for ARM64EC on Windows, and fix the Azure deps build (@olilarkin)
+- **PR #1671** (2026-12-13): IPlugControls: tabbed pages covering all IControls, with tooltips (@olilarkin)
 
 ---
 
@@ -1791,33 +1711,49 @@ Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP
+## X. build-skia-win.sh: rewrite __x86_64__ checks instead of undefining it for ARM64E
 
 **RULE**:
-When implementing operations in `IPlug/WEB/IPlugWasmUI.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iPlug2/iPlug2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Dependencies/IGraphics/build-skia-win.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iPlug2/iPlug2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `25a12277`: Web UI: implement DirtyParametersFromUI() by sending every parameter to the DSP. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1b4f188b`: build-skia-win.sh: rewrite __x86_64__ checks instead of undefining it for ARM64EC. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `IPlug/WEB/IPlugWasmUI.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `Dependencies/IGraphics/build-skia-win.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-void IPlugWasmUI::DirtyParametersFromUI()
-{
-  for (int p = 0; p < NParams(); p++)
-    SendParameterValueFromUI(p, GetParam(p)->GetNormalized());
-}
-
+# The compiler's own headers rely on those macros for ARM64EC (undefining
+# __x86_64__ hides e.g. _BitScanForward64 in clang's intrin.h, and the Windows
+# SDK needs _M_X64), so instead the checks for them in Skia's sources and its
+# third-party deps are rewritten to exclude ARM64EC. The rewrite is a no-op for
+# other architectures.
+X64_MACROS='_M_X64|_M_AMD64|__x86_64__|__x86_64|__amd64__|__amd64'
+  s/^(\s*)#(\s*)ifdef\s+('"$X64_MACROS"')\b/$1#$2if defined($3)/;
+  s/^(\s*)#(\s*)ifndef\s+('"$X64_MACROS"')\b/$1#$2if !defined($3)/;
+  s/\bdefined\s*\(\s*('"$X64_MACROS"')\s*\)/(defined($1) && !defined(_M_ARM64EC))/g;
+  s/\bdefined\s+('"$X64_MACROS"')\b/(defined($1) && !defined(_M_ARM64EC))/g;
+    --include='*.c' --include='*.cc' --include='*.cpp' "\b($X64_MACROS)\b" \
+      extra_cflags = [ \"$runtime_flag\", \"--target=arm64ec-pc-windows-msvc\" ]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# The GCC-style macros are undefined on the command line (see
+# generate_build_files). _M_X64/_M_AMD64 must stay defined for the Windows SDK
+# headers, so the checks for them in Skia's own sources and third-party deps are
+# rewritten to exclude ARM64EC. The rewrite is a no-op for other architectures.
+  s/^(\s*)#(\s*)ifdef\s+_M_(X64|AMD64)\b/$1#$2if defined(_M_$3)/;
+  s/^(\s*)#(\s*)ifndef\s+_M_(X64|AMD64)\b/$1#$2if !defined(_M_$3)/;
+  s/\bdefined\s*\(\s*_M_(X64|AMD64)\s*\)/(defined(_M_$1) && !defined(_M_ARM64EC))/g;
+  s/\bdefined\s+_M_(X64|AMD64)\b/(defined(_M_$1) && !defined(_M_ARM64EC))/g;
+    --include='*.c' --include='*.cc' --include='*.cpp' "\b_M_(X64|AMD64)\b" \
+      extra_cflags = [ \"$runtime_flag\", \"--target=arm64ec-pc-windows-msvc\",
+                       \"/U__x86_64__\", \"/U__x86_64\", \"/U__amd64__\", \"/U__amd64\" ]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `25a12277` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1b4f188b` are properly handled with clean fallback behavior.

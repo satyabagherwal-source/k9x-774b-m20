@@ -19209,3 +19209,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-deepseek-v4-1-flash-1214-gguf` | `https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-15T18:41:09.990Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `cc318c14` | Multi-dimensional audit evidence | 2026-12-15T18:41:24.470Z |
 | `learn-dom-d-c5f0289c` | `project://hf-unsloth-deepseek-v4.1-flash-1214-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1214-gguf-learnings.md` | 2026-12-15T18:42:00.649Z |
+| `learn-github-digitalbazaar-pyld` | `https://github.com/digitalbazaar/pyld` | `06315c2c` | Multi-dimensional audit evidence | 2026-12-15T18:57:49.875Z |
+| `learn-github-iplug2-iplug2` | `https://github.com/iPlug2/iPlug2` | `2171bc71` | Multi-dimensional audit evidence | 2026-12-15T18:57:53.545Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `31db8f28` | Multi-dimensional audit evidence | 2026-12-15T18:57:54.865Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `ee6e3c1f` | Multi-dimensional audit evidence | 2026-12-15T18:57:57.409Z |

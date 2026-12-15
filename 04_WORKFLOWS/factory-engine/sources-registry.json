@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T18:41:28.224Z",
-    "lastVerified": "2026-12-15T18:41:28.224Z",
+    "lastChecked": "2026-12-15T18:58:01.104Z",
+    "lastVerified": "2026-12-15T18:58:01.104Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,8 +143,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T17:56:10.457Z",
-    "lastVerified": "2026-12-15T17:56:10.457Z",
+    "lastChecked": "2026-12-15T18:57:55.621Z",
+    "lastVerified": "2026-12-15T18:57:55.621Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1061,9 +1061,9 @@
   "chroma-core-chroma": {
     "name": "chroma",
     "officialUrl": "https://github.com/chroma-core/chroma",
-    "lastChecked": "2026-12-14T12:21:07.825Z",
+    "lastChecked": "2026-12-15T18:57:53.110Z",
     "revisionIdentifier": "de23e663",
-    "lastVerified": "2026-12-14T12:21:07.825Z"
+    "lastVerified": "2026-12-15T18:57:53.110Z"
   },
   "sharkdp-fd": {
     "name": "fd",
@@ -1744,11 +1744,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
-    "name": "cosign",
+    "name": "sigstore/cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
-    "lastChecked": "2026-12-15T10:10:03.538Z",
-    "revisionIdentifier": "0958676c",
-    "lastVerified": "2026-12-15T10:10:03.538Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-15T18:57:55.765Z",
+    "lastVerified": "2026-12-15T18:57:55.765Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sigstore-cosign",
+    "contentHash": "05965ddf67c730f3109076d11f2ac29be990c15acb2d7242ec43342759867fc5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -2669,14 +2679,14 @@
     "officialUrl": "https://github.com/kgateway-dev/kgateway",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T15:49:23.413Z",
-    "lastVerified": "2026-12-14T15:49:23.413Z",
+    "lastChecked": "2026-12-15T18:57:53.118Z",
+    "lastVerified": "2026-12-15T18:57:53.118Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kgateway-dev-kgateway",
-    "contentHash": "1c5690430806d91179c09010e0847504e2a2509791ccdaca0094ed64c7ec3f68",
+    "contentHash": "362c9de507d4f5387c7918d6449e8bfd986440e92a82ce16d0244aa2012968d5",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6158,9 +6168,9 @@
   "sachaos-viddy": {
     "name": "viddy",
     "officialUrl": "https://github.com/sachaos/viddy",
-    "lastChecked": "2026-12-14T03:47:29.316Z",
+    "lastChecked": "2026-12-15T18:57:40.363Z",
     "revisionIdentifier": "b56efe08",
-    "lastVerified": "2026-12-14T03:47:29.316Z"
+    "lastVerified": "2026-12-15T18:57:40.363Z"
   },
   "hf-google-gemma-4-31b-it": {
     "name": "google/gemma-4-31B-it",
@@ -10453,5 +10463,39 @@
     "lastChecked": "2026-12-15T18:41:13.989Z",
     "revisionIdentifier": "76a1c179",
     "lastVerified": "2026-12-15T18:41:13.989Z"
+  },
+  "digitalbazaar-pyld": {
+    "name": "digitalbazaar/pyld",
+    "officialUrl": "https://github.com/digitalbazaar/pyld",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-15T18:57:48.030Z",
+    "lastVerified": "2026-12-15T18:57:48.030Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-digitalbazaar-pyld",
+    "contentHash": "338c9cda9a6a7093026e8a9c8d4636265bae26dd3555debf21c0b3a7813a8738",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "iplug2-iplug2": {
+    "name": "iPlug2/iPlug2",
+    "officialUrl": "https://github.com/iPlug2/iPlug2",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-15T18:57:51.798Z",
+    "lastVerified": "2026-12-15T18:57:51.798Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-iplug2-iplug2",
+    "contentHash": "74379f13bfa8fb8677ece93a95732ecc3f03f1f1f555a94453bf864f87b1dd87",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 12,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

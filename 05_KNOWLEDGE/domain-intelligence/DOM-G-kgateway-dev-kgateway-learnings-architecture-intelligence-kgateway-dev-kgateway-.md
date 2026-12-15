@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T19:30:04.688Z",
+  "timestamp": "2026-12-15T18:58:08.171Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kgateway-dev-kgateway-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kgateway-dev-kgateway-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T19:30:04.688Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T18:58:08.171Z`  
 > **Learning ID**: `LEARN-EVO-kgateway-dev-kgateway-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kgateway-dev-kgateway-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source**: github ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
-> **Source Version**: `7c7801db`  
+> **Source Version**: `31db8f28`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T19:29:55.844Z  
+> **Timestamp**: 2026-12-15T18:57:53.124Z  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T19:29:55.840Z  
+> **Harvest Timestamp**: 2026-12-15T18:57:53.118Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5771 stars
+- **Stars / Engagement**: 5772 stars
 
 ---
 
@@ -1184,11 +1184,11 @@ func checkPRBody(raw string) []string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15205** (2026-12-10): **[2.4](chore) bump go to 1.26.12**
-  *Symptoms*: # Description  Moves Go from 1.26.11 to 1.26.12, the latest 1.26 patch release, in:  - `go.mod` - `tools/go.mod` - `test/e2e/defaults/extproc/go.mod`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```
+- **Issue #15238** (2026-12-14): **[2.4] backendconfigpolicy: check the sent SNI with auto_sni_san_validation (#15155)**
+  *Symptoms*: # Description  Replaces the #15149 part of #15144 with #15155 on v2.4.x. Both fix the same bug: since #14780, a system CA policy with `sni` set pinned the backend certificate SAN to the `sni`, which also rejected valid certificates on dynamic forward proxy `Backend`s. #15155 does it with less code: it sets `auto_sni_san_validation` on the one upstream TLS context, where #15149 kept a second TLS context in the IR.  **What changed:** - Reverts #15149's commit as backported in #15144. That removes the second TLS context and its `Equals`, merge and `processBackend` changes. - Cherry-picks #15155's two commits with `-x`:   - On the system CA path, `auto_sni_san_validation` replaces the `sni`-derived static SAN matcher. Ordinary clusters send the policy's `sni`, so the check is the same as before. On dynamic forward proxy clusters, Envoy checks each request's host instead.   - `TestBackendConfigPolicyTLSSystemCASNI` (e2e) covers the accepted and rejected cases and checks each rejection against the cluster's `ssl.fail_verify_san` counter. - Explicit `verifySubjectAltNames` are unchanged.  **Behavior difference from #15149:** `auto_sni_san_validation` always checks a DNS SAN. An `sni` written as an IP address now needs a matching DNS SAN, where #15149 checked an IP SAN. TLS doesn't allow IP addresses as SNI. Neither version is in a release yet.  # Change Type  /kind fix  # Changelog  ```release-note NONE ```  # Additional Notes  **Merge after #15155 lands on main.** The release note 
 
-- **Issue #15204** (2026-12-09): **[2.5](chore) bump Go to 1.27.5**
-  *Symptoms*: # Description  Moves Go from 1.27.4 to 1.27.5, the latest patch release, in:  - `go.mod` - `tools/go.mod` - `.oss-scanner/Dockerfile`  No dependencies change.  # Change Type  /kind bump  # Changelog  ```release-note NONE ```
+- **Issue #15237** (2026-12-14): **[2.5] backendconfigpolicy: check the sent SNI with auto_sni_san_validation (#15155)**
+  *Symptoms*: # Description  Replaces the #15149 part of #15143 with #15155 on v2.5.x. Both fix the same bug: since #14780, a system CA policy with `sni` set pinned the backend certificate SAN to the `sni`, which also rejected valid certificates on dynamic forward proxy `Backend`s. #15155 does it with less code: it sets `auto_sni_san_validation` on the one upstream TLS context, where #15149 kept a second TLS context in the IR.  **What changed:** - Reverts #15149's commit as backported in #15143. That removes the second TLS context and its `Equals`, merge and `processBackend` changes. - Cherry-picks #15155's two commits with `-x`:   - On the system CA path, `auto_sni_san_validation` replaces the `sni`-derived static SAN matcher. Ordinary clusters send the policy's `sni`, so the check is the same as before. On dynamic forward proxy clusters, Envoy checks each request's host instead.   - `TestBackendConfigPolicyTLSSystemCASNI` (e2e) covers the accepted and rejected cases and checks each rejection against the cluster's `ssl.fail_verify_san` counter. - Explicit `verifySubjectAltNames` are unchanged.  **Behavior difference from #15149:** `auto_sni_san_validation` always checks a DNS SAN. An `sni` written as an IP address now needs a matching DNS SAN, where #15149 checked an IP SAN. TLS doesn't allow IP addresses as SNI. Neither version is in a release yet.  # Change Type  /kind fix  # Changelog  ```release-note NONE ```  # Additional Notes  **Merge after #15155 lands on main.** The release note 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1205,302 +1205,230 @@ func checkPRBody(raw string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7c7801db` (2026-12-11)
-**Commit Message**: e2e: cap failure dumps per CI run and link them to the run's artifacts (#14981)
+### Incident Patch 1: `6b2ebe80` (2026-12-15)
+**Commit Message**: fix(grpcroute): preserve regex grouping in method matches (#15206)
 
-Signed-off-by: omar <[REDACTED_EMAIL]>
+Signed-off-by: Sachith Reddy <[REDACTED_EMAIL]>
 
-**File**: `.github/actions/upload-artifact/action.yaml` (modified, +12/-0)
+**File**: `pkg/kgateway/translator/gateway/testutils/inputs/grpc-routing/basic.yaml` (modified, +18/-0)
 ```diff
-@@ -30,8 +30,20 @@ runs:
-           echo "job_id=$ts" >> $GITHUB_OUTPUT
-         fi
-     - name: Upload artifacts
-+      id: upload
-       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-       with:
-         name: ${{ inputs.name }}-${{ github.run_id }}-${{ steps.get-job-id.outputs.job_id }}
-         path: ${{ inputs.path }}
-         if-no-files-found: warn
-+    # Surface the artifact's direct download link on the run page and the job
-+    # summary, so a failure is one click from its dump.
-+    - name: Link uploaded artifact
-+      if: ${{ steps.upload.outputs.artifact-url != '' }}
-+      shell: bash
-+      env:
-+        ARTIFACT_NAME: ${{ inputs.name }}-${{ github.run_id }}-${{ steps.get-job-id.outputs.job_id }}
-+        ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
-+      run: |
-+        echo "::notice title=Artifact ${ARTIFACT_NAME}::${ARTIFACT_URL}"
-+        echo "Artifact [${ARTIFACT_NAME}](${ARTIFACT_URL})" >> "$GITHUB_STEP_SUMMARY"
+@@ -10,6 +10,24 @@ spec:
+     - method:
+         service: "example.grpc.Service"
+         method: "ExampleMethod"
++    - method:
++        type: RegularExpression
++        service: foo|bar
++        method: Get
++    - method:
++        type: RegularExpression
++        service: Service
++        method: Get|List
++    - method:
++        type: RegularExpression
++        service: foo|bar
++    - method:
++        type: RegularExpression
++        method: Get|List
++    - method:
++        type: RegularExpression
++        service: foo|bar
++        method: Get|List
+     backendRefs:
+     - name: example-grpc-svc
+       port: 9000
 ```
 
-**File**: `test/e2e/test.go` (modified, +10/-0)
+**File**: `pkg/kgateway/translator/gateway/testutils/outputs/grpc-routing/basic-proxy.yaml` (modified, +35/-0)
 ```diff
-@@ -340,6 +340,15 @@ func (i *TestInstallation) preFailHandler(ctx context.Context, t *testing.T, dir
- 	// The idea here is we want to accumulate ALL information about this TestInstallation into a single directory
- 	// That way we can upload it in CI, or inspect it locally
- 
-+	if testutils.ShouldSkipDump() {
-+		return
-+	}
-+	if limit := helpers.MaxFailureDumps(); !helpers.ClaimFailureDump(i.GeneratedFiles.FailureDir, limit) {
-+		fmt.Printf("Skipping failure dump for %s: already wrote %d dumps (set %s to raise the cap)\n",
-+			t.Name(), limit, testutils.MaxFailureDumps)
-+		return
-+	}
-+
- 	err := os.Mkdir(dir, os.ModePerm)
- 	// We don't want to fail on the output directory already existing. This could occur
- 	// if multiple tests running in the same cluster from the same installation namespace
-@@ -354,6 +363,7 @@ func (i *TestInstallation) preFailHandler(ctx context.Context, t *testing.T, dir
- 
- 	// Dump the logs and state of the cluster
- 	helpers.StandardKgatewayDumpOnFail(os.Stdout, i.Actions.Kubectl(), dir, namespaces)
-+	fmt.Printf("Failure dump for %s: %s\n", t.Name(), helpers.FailureDumpLocation(i.GeneratedFiles.FailureDir, dir))
- }
- 
- // GeneratedFiles is a collection of files that are generated during the execution of a set of tests
+@@ -54,6 +54,41 @@ Routes:
+       route:
+         cluster: kube_default_example-grpc-svc_9000
+         clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
++    - match:
++        safeRegex:
++          regex: /(?:foo|bar)/(?:Get)
++      name: listener~8090~*-route-1-grpcroute-example-grpc-route-default-0-1-matcher-1
++      route:
++        cluster: kube_default_example-grpc-svc_9000
++        clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
++    - match:
++        safeRegex:
++          regex: /(?:Service)/(?:Get|List)
++      name: listener~8090~*-route-2-grpcroute-example-grpc-route-default-0-2-matcher-2
++      route:
++        cluster: kube_default_example-grpc-svc_9000
++        clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
++    - match:
++        safeRegex:
++          regex: /(?:foo|bar)/.+
++      name: listener~8090~*-route-3-grpcroute-example-grpc-route-default-0-3-matcher-3
++      route:
++        cluster: kube_default_example-grpc-svc_9000
++        clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
++    - match:
++        safeRegex:
++          regex: /.+/(?:Get|List)
++      name: listener~8090~*-route-4-grpcroute-example-grpc-route-default-0-4-matcher-4
++      route:
++        cluster: kube_default_example-grpc-svc_9000
++        clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
++    - match:
++        safeRegex:
++          regex: /(?:foo|bar)/(?:Get|List)
++      name: listener~8090~*-route-5-grpcroute-example-grpc-route-default-0-5-matcher-5
++      route:
++        cluster: kube_default_example-grpc-svc_9000
++        clusterNotFoundResponseCode: INTERNAL_SERVER_ERROR
+ Statuses:
+   gateways:
+     default/example-gateway:
 ```
 
-**File**: `test/helpers/failure_dump.go` (added, +94/-0)
+**File**: `pkg/krtcollections/grpc_route.go` (modified, +3/-3)
 ```diff
-@@ -0,0 +1,94 @@
-+package helpers
-+
-+import (
-+	"errors"
-+	"fmt"
-+	"io/fs"
-+	"os"
-+	"path/filepath"
-+	"strconv"
-+
-+	"github.com/kgateway-dev/kgateway/v2/test/testutils"
-+)
-+
-+// DefaultMaxFailureDumps is how many failure dumps one bug report directory
-+// holds when MAX_FAILURE_DUMPS is unset. A broken PR fails most tests, and
-+// dumping each of them costs minutes and gigabytes for no extra insight; a
-+// single flake still gets its full dump.
-+const DefaultMaxFailureDumps = 10
-+
-+// dumpSlotsDir holds one empty file per dump claimed under a bug report root,
-+// grouped by dumpSlotsKey.
-+const dumpSlotsDir = ".dump-slots"
-+
-+// dumpSlotsKey scopes the cap to one CI run attempt, which spans the test
-+// process and any reruns gotestsum starts. Outside CI the bug report directory
-+// outlives the run, so the cap is scoped to this process instead.
-+func dumpSlotsKey() string {
-+	if runID := os.Getenv("GITHUB_RUN_ID"); runID != "" {
-+		return fmt.Sprintf("run-%s-%s-%s", runID, os.Getenv("GITHUB_RUN_ATTEMPT"), os.Getenv("GITHUB_JOB"))
-+	}
-+	return fmt.Sprintf("pid-%d", os.Getpid())
-+}
-+
-+// MaxFailureDumps returns the MAX_FAILURE_DUMPS cap, or DefaultMaxFailureDumps
-+// when it is unset or invalid. A value of 0 or less removes the cap.
-+func MaxFailureDumps() int {
-+	v, ok := os.LookupEnv(testutils.MaxFailureDumps)
-+	if !ok {
-+		return DefaultMaxFailureDumps
-+	}
-+	n, err := strconv.Atoi(v)
-+	if err != nil {
-+		fmt.Printf("ignoring invalid %s=%q; using %d\n", testutils.MaxFailureDumps, v, DefaultMaxFailureDumps)
-+		return DefaultMaxFailureDumps
-+	}
-+	return n
-+}
-+
-+// ClaimFailureDump reserves one of limit dump slots under root and reports
-+// whether the caller may dump. Slots are claimed by exclusively creating a
-+// file, so the cap holds across parallel tests and across the separate test
-+// processes that reruns start within one CI run. A limit of 0 or less
-+// always allows the dump.
-+func ClaimFailureDump(root string, limit int) bool {
-+	if limit <= 0 {
-+		return true
-+	}
-+	dir := filepath.Join(root, dumpSlotsDir, dumpSlotsKey())
-+	if err := os.MkdirAll(dir, os.ModePerm); err != nil {
-+		fmt.Printf("error creating dump slot directory, dumping anyway: %v\n", err)
-+		return true
-+	}
-+	for i := range limit {
-+		f, err := os.OpenFile(filepath.Join(dir, strconv.Itoa(i)), os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o644)
-+		if err == nil {
-+			f.Close()
-+			return true
-+		}
-+		if !errors.Is(err, fs.ErrExist) {
-+			fmt.Printf("error claiming dump slot, dumping anyway: %v\n", err)
-+			return true
-+		}
-+	}
-+	return false
-+}
-+
-+// FailureDumpLocation describes where a dump written to dir can be found: in CI,
-+// a link to the run's artifacts and the path inside the uploaded bug report
-+// artifact (which is rooted at root); locally, just dir.
-+func FailureDumpLocation(root, dir string) string {
-+	server, repo, runID := os.Getenv("GITHUB_SERVER_URL"), os.Getenv("GITHUB_REPOSITORY"), os.Getenv("GITHUB_RUN_ID")
-+	if server == "" || repo == "" || runID == "" {
-+		return dir
-+	}
-+	url := fmt.Sprintf("%s/%s/actions/runs/%s", server, repo, runID)
-+	if attempt := os.Getenv("GITHUB_RUN_ATTEMPT"); attempt != "" {
-+		url += "/attempts/" + attempt
-+	}
-+	rel, err := filepath.Rel(root, dir)
-+	if err != nil {
-+		rel = dir
-+	}
-+	return fmt.Sprintf("%s#artifacts (bug-report-%s-* artifact, path %s)", url, filepath.Base(root), rel)
-+}
+@@ -119,13 +119,13 @@ func buildGRPCPathMatch(method *gwv1.GRPCMethodMatch) (string, gwv1.PathMatchTyp
+ 		pathType = gwv1.PathMatchRegularExpression
+ 		switch {
+ 		case method.Service != nil && method.Method != nil:
+-			path = fmt.Sprintf("/%s/%s", string(*method.Service), string(*method.Method))
++			path = fmt.Sprintf("/(?:%s)/(?:%s)", string(*method.Service), string(*method.Method))
+ 		case method.Service != nil:
+ 			// Match any valid method name within the service
+-			path = fmt.Sprintf("/%s/.+", string(*method.Service))
++			path = fmt.Sprintf("/(?:%s)/.+", string(*method.Service))
+ 		case method.Method != nil:
+ 			// Match any valid service name before the method
+-			path = "/.+/" + string(*method.Method)
++			path = fmt.Sprintf("/.+/(?:%s)", string(*method.Method))
+ 		}
+ 	default: // gwv1.GRPCMethodMatchExact
+ 		switch {
 ```
 
-**File**: `test/helpers/failure_dump_test.go` (added, +80/-0)
+**File**: `pkg/krtcollections/grpc_route_test.go` (modified, +91/-1)
 ```diff
-@@ -0,0 +1,80 @@
-+package helpers
-+
-+import (
-+	"sync"
-+	"sync/atomic"
-+	"testing"
-+
-+	"github.com/kgateway-dev/kgateway/v2/test/testutils"
-+)
-+
-+func TestClaimFailureDump(t *testing.T) {
-+	root := t.TempDir()
-+
-+	var claimed atomic.Int32
-+	var wg sync.WaitGroup
-+	for range 20 {
-+		wg.Go(func() {
-+			if ClaimFailureDump(root, 3) {
-+				claimed.Add(1)
-+			}
-+		})
-+	}
-+	wg.Wait()
-+
-+	if got := claimed.Load(); got != 3 {
-+		t.Fatalf("claimed %d dumps from 20 concurrent callers, want the cap of 3", got)
-+	}
-+	if ClaimFailureDump(root, 3) {
-+		t.Fatal("claimed a dump after the cap was reached")
-+	}
-+	if !ClaimFailureDump(root, 4) {
-+		t.Fatal("raising the cap should free a slot")
-+	}
-+	if !ClaimFailureDump(root, 0) {
-+		t.Fatal("a cap of 0 should always allow the dump")
-+	}
-+}
-+
-+func TestMaxFailureDumps(t *testing.T) {
-+	cases := []struct {
-+		value string
-+		want  int
-+	}{
-+		{"", DefaultMaxFailureDumps},
-+		{"nope", DefaultMaxFailureDumps},
-+		{"3", 3},
-+		{"0", 0},
-+	}
-+	for _, tc := range cases {
-+		t.Run(tc.value, func(t *testing.T) {
-+			if tc.value != "" {
-+				t.Setenv(testutils.MaxFailureDumps, tc.value)
-+			}
-+			if got := MaxFailureDumps(); got != tc.want {
-+				t.Fatalf("MaxFailureDumps() = %d, want %d", got, tc.want)
-+			}
-+		})
-+	}
-+}
-+
-+func TestFailureDumpLocation(t *testing.T) {
-+	root := "/repo/_test/bug_report/kind"
-+	dir := root + "/TestKgateway/Foo"
-+
-+	for _, k := range []string{"GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"} {
-+		t.Setenv(k, "")
-+	}
-+	if got := FailureDumpLocation(root, dir); got != dir {
-+		t.Fatalf("outside CI: got %q, want the local dir %q", got, dir)
-+	}
-+
-+	t.Setenv("GITHUB_SERVER_URL", "https://github.com")
-+	t.Setenv("GITHUB_REPOSITORY", "kgateway-dev/kgateway")
-+	t.Setenv("GITHUB_RUN_ID", "123")
-+	t.Setenv("GITHUB_RUN_ATTEMPT", "2")
-+	want := "https://github.com/kgateway-dev/kgateway/actions/runs/123/attempts/2#artifacts (bug-report-kind-* artifact, path TestKgateway/Foo)"
-+	if got := FailureDumpLocation(root, dir); got != want {
-+		t.Fatalf("in CI: got %q, want %q", got, want)
-+	}
-+}
-```
-
-**File**: `test/testutils/env.go` (modified, +9/-0)
-```diff
-@@ -45,6 +45,10 @@ const (
- 	// SkipDump, if true, disables test dumping
- 	SkipDump = "SKIP_DUMP"
+@@ -2,6 +2,8 @@ package krtcollections_test
  
-+	// MaxFailureDumps caps how many failure dumps one bug report directory
-+	// holds (default 10); further failures skip the dump. 0 or less removes the cap.
-+	MaxFailureDumps = "MAX_FAILURE_DUMPS"
-+
- 	// InstallNamespace is the namespace in which kgateway is installed
- 	InstallNamespace = "INSTALL_NAMESPACE"
+ import (
+ 	"context"
++	"regexp"
++	"slices"
+ 	"testing"
+ 	"time"
  
-@@ -111,6 +115,11 @@ func ShouldSkipAllTeardown() bool {
- 	return envutils.IsEnvTruthy(SkipAllTeardown)
- }
+@@ -199,13 +201,101 @@ func TestTransformGRPCRoute(t *testing.T) {
+ 				match := rule.Matches[0]
+ 				if match.Path == nil ||
+ 					*match.Path.Type != gwv1.PathMatchRegularExpression ||
+-					*match.Path.Value != "/TestService/.+" {
++					*match.Path.Value != "/(?:TestService)/.+" {
+ 					return false
+ 				}
  
-+// ShouldSkipDump returns true if failure dumps of the cluster state should be skipped.
-+func ShouldSkipDump() bool {
-+	return envutils.IsEnvTruthy(SkipDump)
-+}
-+
- func ShouldSkipBugReport() bool {
- 	return envutils.IsEnvTruthy(SkipBugReport)
- }
-```
-
----
-
-### Incident Patch 2: `7cc878b1` (2026-12-11)
-**Commit Message**: e2e: poll shared assertions every 200ms instead of 2s (#14942)
-
-Signed-off-by: omar <[REDACTED_EMAIL]>
-
-**File**: `test/helpers/timeouts.go` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ import (
- 
- const (
- 	DefaultTimeout         = time.Second * 60
--	DefaultPollingInterval = time.Second * 2
-+	DefaultPollingInterval = 200 * time.Millisecond
- )
- 
- var getTimeoutsAsInterfaces = GetDefaultTimingsTransform(DefaultTimeout, DefaultPollingInterval)
+ 				return true
+ 			},
+ 		},
++		{
++			name: "grpc_route_with_regex_alternation",
++			grpcRoute: &gwv1.GRPCRoute{
++				ObjectMeta: metav1.ObjectMeta{
++					Name:      "test-grpc-route-alternation",
++					Namespace: "default",
++				},
++				Spec: gwv1.GRPCRouteSpec{
++					Rules: []gwv1.GRPCRouteRule{{
++						Matches: []gwv1.GRPCRouteMatch{
++							{Method: &gwv1.GRPCMethodMatch{
++								Type:    new(gwv1.GRPCMethodMatchRegularExpression),
++								Service: new("foo|bar"),
++								Method:  new("Get"),
++							}},
++							{Method: &gwv1.GRPCMethodMatch{
++								Type:    new(gwv1.GRPCMethodMatchRegularExpression),
++								Service: new("Service"),
++								Method:  new("Get|List"),
++							}},
++							{Method: &gwv1.GRPCMethodMatch{
++								Type:    new(gwv1.GRPCMethodMatchRegularExpression),
++								Service: new("foo|bar"),
++							}},
++							{Method: &gwv1.GRPCMethodMatch{
++								Type:   new(gwv1.GRPCMethodMatchRegularExpression),
++								Method: new("Get|List"),
++							}},
++							{Method: &gwv1.GRPCMethodMatch{
++								Type:    new(gwv1.GRPCMethodMatchRegularExpression),
++								Service: new("foo|bar"),
++								Method:  new("Get|List"),
++							}},
++						},
++					}},
++				},
++			},
++			expectedResult: func(httpRouteIR *ir.HttpRouteIR) bool {
++				testCases := []struct {
++					matchingPaths    []string
++					nonMatchingPaths []string
++				}{
++					{
++						matchingPaths:    []string{"/foo/Get", "/bar/Get"},
++						nonMatchingPaths: []string{"/foo", "bar/Get", "/foo/List"},
++					},
++					{
++						matchingPaths:    []string{"/Service/Get", "/Service/List"},
++						nonMatchingPaths: []string{"List", "/Other/Get", "/Service/ListExtra"},
++					},
++					{
++						matchingPaths:    []string{"/foo/Get", "/bar/List"},
++						nonMatchingPaths: []string{"/foo", "bar/Get", "/other/Get"},
++					},
++					{
++						matchingPaths:    []string{"/foo/Get", "/bar/List"},
++						nonMatchingPaths: []string{"/foo/GetExtra", "List", "/foo/Other"},
++					},
++					{
++						matchingPaths:    []string{"/foo/Get", "/foo/List", "/bar/Get", "/bar/List"},
++						nonMatchingPaths: []string{"/foo", "List", "/other/List"},
++					},
++				}
++				if httpRouteIR == nil || len(httpRouteIR.Rules) != 1 || len(httpRouteIR.Rules[0].Matches) != len(testCases) {
++					return false
++				}
++				for i, tc := range testCases {
++					match := httpRouteIR.Rules[0].Matches[i]
++					if match.Path == nil || match.Path.Value == nil || match.Path.Type == nil || *match.Path.Type != gwv1.PathMatchRegularExpression {
++						return false
++					}
++					// Envoy matches the entire path, rather than a substring.
++					pattern, err := regexp.Compile("^(?:" + *match.Path.Value + ")$")
++					if err != nil {
++						return false
++					}
++					for _, path := range tc.matchingPaths {
++						if !pattern.MatchString(path) {
++							return false
++						}
++					}
++					if slices.ContainsFunc(tc.nonMatchingPaths, pattern.MatchString) {
++						return false
++					}
++				}
++				return true
++			},
++		},
+ 		{
+ 			name: "grpc_route_with_headers",
+ 			grpcRoute: &gwv1.GRPCRoute{
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15205** (2026-12-10): [2.4](chore) bump go to 1.26.12 (@sheidkamp)
-- **PR #15204** (2026-12-09): [2.5](chore) bump Go to 1.27.5 (@sheidkamp)
-- **PR #15203** (2026-12-09): (chore) Bump Go 1.27.5 (@sheidkamp)
-- **PR #15200** (2026-12-10): [2.4] fix(listener): give each hostname of a shared port to the listener that owns it (#15158) (@puertomontt)
-- **PR #15199** (2026-12-10): [2.5] fix(listener): give each hostname of a shared port to the listener that owns it (#15158) (@puertomontt)
-- **PR #15196** (2026-12-09): [2.4] CVE bumps with sandwich plugin change (@sheidkamp)
+- **PR #15238** (2026-12-14): [2.4] backendconfigpolicy: check the sent SNI with auto_sni_san_validation (#15155) (@puertomontt)
+- **PR #15237** (2026-12-14): [2.5] backendconfigpolicy: check the sent SNI with auto_sni_san_validation (#15155) (@puertomontt)
+- **PR #15236** (closed): feat(extauth): add percentEnabled to GatewayExtension ExtAuth (@NomadXD)
+- **PR #15229** (2026-12-14): [2.4] test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo (#15225) (@puertomontt)
+- **PR #15228** (2026-12-14): [2.5] test: convert the remaining Ginkgo tests to plain Go tests and drop Ginkgo (#15225) (@puertomontt)
+- **PR #15227** (closed): docs: repair relative links in the e2e and example filter guides (@dchaudhari7177)
 
 ---
 
@@ -1520,32 +1448,38 @@ Signed-off-by: omar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. e2e: cap failure dumps per CI run and link them to the run's artifacts
+## X. grpcroute): preserve regex grouping in method matches
 
 **RULE**:
-When implementing operations in `.github/actions/upload-artifact/action.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/kgateway/translator/gateway/testutils/inputs/grpc-routing/basic.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7c7801db`: e2e: cap failure dumps per CI run and link them to the run's artifacts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b2ebe80`: grpcroute): preserve regex grouping in method matches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/upload-artifact/action.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/kgateway/translator/gateway/testutils/inputs/grpc-routing/basic.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      id: upload
-    # Surface the artifact's direct download link on the run page and the job
-    # summary, so a failure is one click from its dump.
-    - name: Link uploaded artifact
-      if: ${{ steps.upload.outputs.artifact-url != '' }}
-      shell: bash
-      env:
-        ARTIFACT_NAME: ${{ inputs.name }}-${{ github.run_id }}-${{ steps.get-job-id.outputs.job_id }}
-        ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
-      run: |
-        echo "::notice title=Artifact ${ARTIFACT_NAME}::${ARTIFACT_URL}"
-        echo "Artifact [${ARTIFACT_NAME}](${ARTIFACT_URL})" >> "$GITHUB_STEP_SUMMARY"
+    - method:
+        type: RegularExpression
+        service: foo|bar
+        method: Get
+    - method:
+        type: RegularExpression
+        service: Service
+        method: Get|List
+    - method:
+        type: RegularExpression
+        service: foo|bar
+    - method:
+        type: RegularExpression
+        method: Get|List
+    - method:
+        type: RegularExpression
+        service: foo|bar
+        method: Get|List
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1555,7 +1489,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7c7801db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b2ebe80` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

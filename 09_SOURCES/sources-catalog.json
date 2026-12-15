@@ -2843,10 +2843,10 @@
     "repository": "kgateway-dev/kgateway",
     "platform": "github",
     "sourceUrl": "https://github.com/kgateway-dev/kgateway",
-    "sourceVersion": "15b0f8b5",
+    "sourceVersion": "31db8f28",
     "license": "Apache-2.0",
-    "contentHash": "1c5690430806d91179c09010e0847504e2a2509791ccdaca0094ed64c7ec3f68",
-    "lastHarvestedAt": "2026-12-14T15:49:25.665Z",
+    "contentHash": "362c9de507d4f5387c7918d6449e8bfd986440e92a82ce16d0244aa2012968d5",
+    "lastHarvestedAt": "2026-12-15T18:57:54.865Z",
     "learningId": "learn-github-kgateway-dev-kgateway"
   },
   "freenet-freenet-core": {
@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "0958676c",
+    "sourceVersion": "ee6e3c1f",
     "license": "Apache-2.0",
-    "contentHash": "7d667ea2e0ae0a33dcf16685b311ea4d496bbdcb710cac184099fe55a119a365",
-    "lastHarvestedAt": "2026-12-11T05:07:55.331Z",
+    "contentHash": "05965ddf67c730f3109076d11f2ac29be990c15acb2d7242ec43342759867fc5",
+    "lastHarvestedAt": "2026-12-15T18:57:57.409Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {
@@ -9683,10 +9683,10 @@
     "repository": "iPlug2/iPlug2",
     "platform": "github",
     "sourceUrl": "https://github.com/iPlug2/iPlug2",
-    "sourceVersion": "533d99de",
+    "sourceVersion": "2171bc71",
     "license": "NOASSERTION",
-    "contentHash": "a11cecc59499452bdb186ee6447d1e2d7dfcb1f9aa0b88c686f8d006bef0b32e",
-    "lastHarvestedAt": "2026-12-08T21:24:52.145Z",
+    "contentHash": "74379f13bfa8fb8677ece93a95732ecc3f03f1f1f555a94453bf864f87b1dd87",
+    "lastHarvestedAt": "2026-12-15T18:57:53.545Z",
     "learningId": "learn-github-iplug2-iplug2"
   },
   "digitalbazaar-jsonld.js": {
@@ -9793,10 +9793,10 @@
     "repository": "digitalbazaar/pyld",
     "platform": "github",
     "sourceUrl": "https://github.com/digitalbazaar/pyld",
-    "sourceVersion": "d1aa2def",
+    "sourceVersion": "06315c2c",
     "license": "BSD-3-Clause",
-    "contentHash": "666ac3b02ffb448b022555e7d846ab335cbf31f24988692fc34cc1e9103b6b20",
-    "lastHarvestedAt": "2026-12-03T06:24:24.896Z",
+    "contentHash": "338c9cda9a6a7093026e8a9c8d4636265bae26dd3555debf21c0b3a7813a8738",
+    "lastHarvestedAt": "2026-12-15T18:57:49.875Z",
     "learningId": "learn-github-digitalbazaar-pyld"
   },
   "aheze-popovers": {

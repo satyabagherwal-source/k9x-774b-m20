@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T18:42:05.667Z",
+  "last_updated": "2026-12-15T18:58:08.650Z",
   "total_records": 4140,
   "domains": {
     "A": {
@@ -26791,8 +26791,8 @@
       "title": "Architecture Intelligence: iPlug2/iPlug2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iplug2-iplug2-architecture-intelligence-iplug2-iplug2-core-invariants.md",
       "repository": "iPlug2/iPlug2",
-      "content_hash": "56e21e3278438c9ecc15b4be23d7d37dc7904524a2d84745d1aa39d2c1d5dafd",
-      "created_at": "2026-12-08T21:24:52.686Z"
+      "content_hash": "8986480b610149b29f5ff46d3da4a1ce91c4bbc63a545a05db309a75082fa73a",
+      "created_at": "2026-12-15T18:57:54.202Z"
     },
     "domain_intelligence-quality-verification-intelligence-crate-crate-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-crate-crate-core-invariants",
@@ -26827,8 +26827,8 @@
       "title": "Architecture Intelligence: iplug2-iplug2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iplug2-iplug2-learnings-architecture-intelligence-iplug2-iplug2-learnings-core-i.md",
       "repository": "iplug2-iplug2-learnings",
-      "content_hash": "7f2b8884bcc6b8dd0a7369ce9486903165f54ce34d96e41bd3a1ca2266e71a50",
-      "created_at": "2026-12-08T21:24:57.362Z"
+      "content_hash": "da90a7c806038a5253c35ed1366078599f49a472e7f0f2031f814d64ea0c7d12",
+      "created_at": "2026-12-15T18:58:07.300Z"
     },
     "domain_intelligence-technical-construction-intelligence-nodejs-undici-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nodejs-undici-core-invariants",
@@ -26926,8 +26926,8 @@
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "repository": "sigstore/cosign",
-      "content_hash": "a877b2074edcbba62027c26e34084b322548a32b8f6ba1a08f352fbfc47e2f92",
-      "created_at": "2026-12-11T05:07:55.910Z"
+      "content_hash": "f470e4cc1d6c7803cbfbf7a0db09c3c8cc9c4400aba88753dbd5745fa00ea75f",
+      "created_at": "2026-12-15T18:57:58.040Z"
     },
     "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants",
@@ -27265,8 +27265,8 @@
       "title": "Architecture Intelligence: digitalbazaar/pyld Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-digitalbazaar-pyld-architecture-intelligence-digitalbazaar-pyld-core-invariants.md",
       "repository": "digitalbazaar/pyld",
-      "content_hash": "853811d80d2f14d9cfffefa97bb8d57e934e87549aeef2fcafa882bcd14e5808",
-      "created_at": "2026-12-03T06:24:25.419Z"
+      "content_hash": "bf74b0dbfbae5fc6a44a6001a831358482cf6ba8318174714fa851806324d0d6",
+      "created_at": "2026-12-15T18:57:50.538Z"
     },
     "domain_intelligence-architecture-intelligence-digitalbazaar-pyld-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-digitalbazaar-pyld-learnings-core-invariants",
@@ -27274,8 +27274,8 @@
       "title": "Architecture Intelligence: digitalbazaar-pyld-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-digitalbazaar-pyld-learnings-architecture-intelligence-digitalbazaar-pyld-learni.md",
       "repository": "digitalbazaar-pyld-learnings",
-      "content_hash": "ebc297e1c9afae47bc94bd55ca2e99c8aedcf157f29dbac36839ea15f5de6527",
-      "created_at": "2026-12-03T06:24:40.918Z"
+      "content_hash": "884631e9046643e7d3ea46d3c26d15bc653f626e9910c035a39530221c0bc21f",
+      "created_at": "2026-12-15T18:58:05.773Z"
     },
     "domain_intelligence-research-knowledge-intelligence-oliviarossi-minimax-h3_singularity-x-10eros-max_": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-oliviarossi-minimax-h3_singularity-x-10eros-max_",
@@ -44642,8 +44642,8 @@
       "title": "Architecture Intelligence: kgateway-dev/kgateway Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kgateway-dev-kgateway-architecture-intelligence-kgateway-dev-kgateway-core-invar.md",
       "repository": "kgateway-dev/kgateway",
-      "content_hash": "9190591fe04e4f97a7d8a0b0c2b0a88e66adc06fe3c97ccbfa3492fd10d67210",
-      "created_at": "2026-12-11T19:29:58.036Z"
+      "content_hash": "e5314e6e6fe1811cb1c876fde00e4bf606b8034c442833c59233278e8a2a14b6",
+      "created_at": "2026-12-15T18:57:55.509Z"
     },
     "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kgateway-dev-kgateway-learnings-core-invariants",
@@ -44651,8 +44651,8 @@
       "title": "Architecture Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kgateway-dev-kgateway-learnings-architecture-intelligence-kgateway-dev-kgateway-.md",
       "repository": "kgateway-dev-kgateway-learnings",
-      "content_hash": "acd670df7bc2d4fef02cb75cbcd79b28c5183afceeb5156c73a279dacc637d5a",
-      "created_at": "2026-12-11T19:30:05.150Z"
+      "content_hash": "08887d194da083166357cea6a9162e42f2b9a58c1a3b1f4b03b19c49d1df0df6",
+      "created_at": "2026-12-15T18:58:08.650Z"
     },
     "DOM-C-AF8B1B7F": {
       "record_id": "DOM-C-AF8B1B7F",

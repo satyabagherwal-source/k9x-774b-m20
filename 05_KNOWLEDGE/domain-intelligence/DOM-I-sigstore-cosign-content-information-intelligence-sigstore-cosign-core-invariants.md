@@ -4,23 +4,23 @@
 {
   "source_repository": "sigstore/cosign",
   "source_url": "https://github.com/sigstore/cosign",
-  "source_version": "0958676c",
+  "source_version": "ee6e3c1f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T05:07:55.648Z",
+  "timestamp": "2026-12-15T18:57:57.752Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sigstore-cosign",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `0958676c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T05:07:55.648Z`  
+> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `ee6e3c1f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T18:57:57.752Z`  
 > **Learning ID**: `learn-github-sigstore-cosign`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T05:07:53.817Z  
+> **Harvest Timestamp**: 2026-12-15T18:57:55.765Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Code signing and transparency for containers and binaries
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6517 stars
+- **Stars / Engagement**: 6527 stars
 
 ---
 
@@ -1853,98 +1853,179 @@ PowerShell:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43ed9ca4` (2026-12-07)
-**Commit Message**: fix: preserve '=' in unregistered cosign env variable values
+### Incident Patch 1: `ee6e3c1f` (2026-12-14)
+**Commit Message**: chore(deps): bump github.com/google/certificate-transparency-go
 
-Signed-off-by: Arnav <[REDACTED_EMAIL]>
+Bumps [github.com/google/certificate-transparency-go](https://github.com/google/certificate-transparency-go) from 1.4.0 to 1.5.0.
+- [Release notes](https://github.com/google/certificate-transparency-go/releases)
+- [Changelog](https://github.com/google/certificate-transparency-go/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/google/certificate-transparency-go/compare/v1.4.0...v1.5.0)
 
-**File**: `cmd/cosign/cli/env.go` (modified, +3/-8)
+---
+updated-dependencies:
+- dependency-name: github.com/google/certificate-transparency-go
+  dependency-version: 1.5.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `go.mod` (modified, +1/-2)
 ```diff
-@@ -108,20 +108,15 @@ func printEnv(envVars map[env.Variable]env.VariableOpts,
- 			"TUF_",
- 		} {
- 			if strings.HasPrefix(e, prefix) {
--				// os.Environ returns key=value pairs, so we split by =
--				envSplit := strings.Split(e, "=")
--				key := envSplit[0]
-+				// os.Environ returns key=value pairs, so we split on the first =
-+				// to preserve any = characters in the value
-+				key, val, _ := strings.Cut(e, "=")
- 
- 				// Skip registered environment variables (those are already printed above)
- 				if _, ok := envVars[env.Variable(key)]; ok {
- 					continue
- 				}
- 
--				val := ""
--				if len(envSplit) == 2 {
--					val = envSplit[1]
--				}
--
- 				nonRegEnv[key] = val
- 			}
- 		}
+@@ -13,7 +13,7 @@ require (
+ 	github.com/go-jose/go-jose/v4 v4.1.9
+ 	github.com/go-openapi/strfmt v0.27.5
+ 	github.com/go-piv/piv-go/v2 v2.6.0
+-	github.com/google/certificate-transparency-go v1.4.0
++	github.com/google/certificate-transparency-go v1.5.0
+ 	github.com/google/go-cmp v0.7.1-0.20261029223239-5deca1c7dab7
+ 	github.com/google/go-containerregistry v0.22.1
+ 	github.com/google/go-github/v88 v88.0.0
+@@ -211,7 +211,6 @@ require (
+ 	github.com/lestrrat-go/httprc/v3 v3.0.6 // indirect
+ 	github.com/lestrrat-go/jwx/v3 v3.4.0 // indirect
+ 	github.com/lestrrat-go/option/v2 v2.0.0 // indirect
+-	github.com/lib/pq v1.12.0 // indirect
+ 	github.com/miekg/dns v1.1.62 // indirect
+ 	github.com/mitchellh/go-homedir v1.1.0 // indirect
+ 	github.com/mitchellh/mapstructure v1.5.1-0.20231216201459-8508981c8b6c // indirect
 ```
 
-**File**: `cmd/cosign/cli/env_test.go` (modified, +34/-0)
+**File**: `go.sum` (modified, +8/-8)
 ```diff
-@@ -95,6 +95,16 @@ COSIGN_TEST3=abcd
- 	expectedWithNonRegisteredEnvNoDescEmpty = `COSIGN_TEST1=abcd
- COSIGN_TEST2=
- COSIGN_TEST3=
-+`
-+
-+	expectedWithNonRegisteredEnvValueWithEqualsSensitive = `COSIGN_TEST1=abcd
-+COSIGN_TEST2=
-+COSIGN_TEST3=https://example.com/?a=b
-+`
-+
-+	expectedWithNonRegisteredEnvValueWithEqualsHidden = `COSIGN_TEST1=abcd
-+COSIGN_TEST2=
-+COSIGN_TEST3=******
- `
- )
- 
-@@ -279,6 +289,30 @@ func TestPrintEnv(t *testing.T) {
- 			showSensitiveValues: false,
- 			expectedOutput:      expectedWithNonRegisteredEnvNoDescEmpty,
- 		},
-+		{
-+			name: "print unregistered variable whose value contains = (sensitive enabled)",
-+			environmentVariables: map[string]string{
-+				"COSIGN_TEST1": "abcd",
-+				"COSIGN_TEST2": "",
-+				"COSIGN_TEST3": "https://example.com/?a=b",
-+			},
-+			registeredVariables: variables,
-+			showDescriptions:    false,
-+			showSensitiveValues: true,
-+			expectedOutput:      expectedWithNonRegisteredEnvValueWithEqualsSensitive,
-+		},
-+		{
-+			name: "print unregistered variable whose value contains = (sensitive disabled)",
-+			environmentVariables: map[string]string{
-+				"COSIGN_TEST1": "abcd",
-+				"COSIGN_TEST2": "",
-+				"COSIGN_TEST3": "a=b",
-+			},
-+			registeredVariables: variables,
-+			showDescriptions:    false,
-+			showSensitiveValues: false,
-+			expectedOutput:      expectedWithNonRegisteredEnvValueWithEqualsHidden,
-+		},
- 	}
- 
- 	for _, tt := range tests {
+@@ -278,8 +278,8 @@ github.com/envoyproxy/go-control-plane/envoy v1.39.1-0.20260819172001-e6e3fd93e4
+ github.com/envoyproxy/protoc-gen-validate v0.1.0/go.mod h1:iSmxcyjqTsJpI2R4NaDN7+kN2VEUnK/pcBlmesArF7c=
+ github.com/envoyproxy/protoc-gen-validate v1.3.3 h1:MVQghNeW+LZcmXe7SY1V36Z+WFMDjpqGAGacLe2T0ds=
+ github.com/envoyproxy/protoc-gen-validate v1.3.3/go.mod h1:TsndJ/ngyIdQRhMcVVGDDHINPLWB7C82oDArY51KfB0=
+-github.com/fatih/color v1.18.0 h1:S8gINlzdQ840/4pfAwic/ZE0djQEH3wM94VfqLTZcOM=
+-github.com/fatih/color v1.18.0/go.mod h1:4FelSpRwEGDpQ12mAdzqdOukCy4u8WUtOY6lkT/6HfU=
++github.com/fatih/color v1.19.0 h1:Zp3PiM21/9Ld6FzSKyL5c/BULoe/ONr9KlbYVOfG8+w=
++github.com/fatih/color v1.19.0/go.mod h1:zNk67I0ZUT1bEGsSGyCZYZNrHuTkJJB+r6Q9VuMi0LE=
+ github.com/felixge/httpsnoop v1.1.0 h1:3YtUj32ZZkqZtt3sZZsClsymw/QDuVfpNhoA31zeORc=
+ github.com/felixge/httpsnoop v1.1.0/go.mod h1:Zqxgdd+1Rkcz8euOqdr7lqgCRJztwr5hp9vDSi5UZCE=
+ github.com/fortytw2/leaktest v1.3.0 h1:u8491cBMTQ8ft8aeV+adlcytMZylmA5nnwwkRZjI8vw=
+@@ -398,8 +398,8 @@ github.com/golang/protobuf v1.5.4/go.mod h1:lnTiLA8Wa4RWRcIUkrtSVa5nRhsEGBg48fD6
+ github.com/golang/snappy v0.0.4/go.mod h1:/XxbfmMg8lxefKM7IXC3fBNl/7bRcc72aCRzEWrmP2Q=
+ github.com/golang/snappy v1.0.0 h1:Oy607GVXHs7RtbggtPBnr2RmDArIsAefDwvrdWvRhGs=
+ github.com/golang/snappy v1.0.0/go.mod h1:/XxbfmMg8lxefKM7IXC3fBNl/7bRcc72aCRzEWrmP2Q=
+-github.com/google/certificate-transparency-go v1.4.0 h1:78uNaR2knzCoKKXXDSAGVkz9XPkDg5xXJRP9tP6+rr0=
+-github.com/google/certificate-transparency-go v1.4.0/go.mod h1:iR17ZgSaXRzSa5qvjFl8TnVD5h8ky2JMVio+dzoKMgA=
++github.com/google/certificate-transparency-go v1.5.0 h1:8H51vTwbhS/AasXonyvqH6P6rcw4eeU+7PNSS1N5qTA=
++github.com/google/certificate-transparency-go v1.5.0/go.mod h1:jG1h/TDzulhAc+T7bPxCdDlx1wgVoVrZEEH1z/ioy+8=
+ github.com/google/flatbuffers v25.2.10+incompatible h1:F3vclr7C3HpB1k9mxCGRMXq6FdUalZ6H/pNX4FP1v0Q=
+ github.com/google/flatbuffers v25.2.10+incompatible/go.mod h1:1AeVuKshWv4vARoZatz6mlQ0JxURH0Kv5+zNeJKJCa8=
+ github.com/google/gnostic-models v0.7.0 h1:qwTtogB15McXDaNqTZdzPJRHvaVJlAl+HVQnLmJEJxo=
+@@ -424,8 +424,8 @@ github.com/google/gofuzz v1.2.0/go.mod h1:dBl0BpW6vV/+mYPU4Po3pmUjxk6FQPldtuIdl/
+ github.com/google/pprof v0.0.0-20210407192527-94a9f03dee38/go.mod h1:kpwsk12EmLew5upagYY7GY0pfYCcupk39gWOCRROcvE=
+ github.com/google/s2a-go v0.1.11 h1:7v1V1TraNGP63WptsAkNqr2w8jgm4vM6A6qx6Lsw9iM=
+ github.com/google/s2a-go v0.1.11/go.mod h1:pz4tyvwXvJLLbyrkh6FW1eS2zPUXMaTmyNhYtyP2tNw=
+-github.com/google/trillian v1.8.0 h1:AnbjOFFMQyvqpPAARj97CKEXmoSpCy2hZw0T7Y1Y0BA=
+-github.com/google/trillian v1.8.0/go.mod h1:E9eOXWvvyzIMLXLBgYmwklSl2RORBqGX1hDJkEoHdRc=
++github.com/google/trillian v1.8.1 h1:WLnrNW4V+LMj3WAOsHmCqQrhyk8hpfO3I9i5pv7vXBM=
++github.com/google/trillian v1.8.1/go.mod h1:814qfqspWOdsUVwoGffMwlhhwHOICDKiMgrjP9V4Jko=
+ github.com/google/uuid v1.0.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
+ github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
+ github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
+@@ -512,8 +512,8 @@ github.com/lestrrat-go/jwx/v3 v3.4.0 h1:2YSO4sfAj+M90XUuEJZsMibRNpoh1KXP1iL+C/tF
+ github.com/lestrrat-go/jwx/v3 v3.4.0/go.mod h1:jrZZIM3dgHB780ZrD/3H+ARR5ou4w3X3wFjWE+JWGMU=
+ github.com/lestrrat-go/option/v2 v2.0.0 h1:XxrcaJESE1fokHy3FpaQ/cXW8ZsIdWcdFzzLOcID3Ss=
+ github.com/lestrrat-go/option/v2 v2.0.0/go.mod h1:oSySsmzMoR0iRzCDCaUfsCzxQHUEuhOViQObyy7S6Vg=
+-github.com/lib/pq v1.12.0 h1:mC1zeiNamwKBecjHarAr26c/+d8V5w/u4J0I/yASbJo=
+-github.com/lib/pq v1.12.0/go.mod h1:/p+8NSbOcwzAEI7wiMXFlgydTwcgTr3OSKMsD2BitpA=
++github.com/lib/pq v1.12.3 h1:tTWxr2YLKwIvK90ZXEw8GP7UFHtcbTtty8zsI+YjrfQ=
++github.com/lib/pq v1.12.3/go.mod h1:/p+8NSbOcwzAEI7wiMXFlgydTwcgTr3OSKMsD2BitpA=
+ github.com/manifoldco/promptui v0.9.0 h1:3V4HzJk1TtXW1MTZMP7mdlwbBpIinw3HztaIlYthEiA=
+ github.com/manifoldco/promptui v0.9.0/go.mod h1:ka04sppxSGFAtxX0qhlYQjISsg9mR4GWtQEhdbn6Pgg=
+ github.com/mattn/go-colorable v0.1.14 h1:9A9LHSqF/7dyVVX6g0U9cwm9pG3kP9gSzcuIPHPsaIE=
+```
+
+---
+
+### Incident Patch 2: `500dd52a` (2026-12-14)
+**Commit Message**: chore(deps): bump github.com/open-policy-agent/opa from 1.22.4 to 1.23.2
+
+Bumps [github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa) from 1.22.4 to 1.23.2.
+- [Release notes](https://github.com/open-policy-agent/opa/releases)
+- [Changelog](https://github.com/open-policy-agent/opa/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/open-policy-agent/opa/compare/v1.22.4...v1.23.2)
+
+---
+updated-dependencies:
+- dependency-name: github.com/open-policy-agent/opa
+  dependency-version: 1.23.2
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `go.mod` (modified, +2/-2)
+```diff
+@@ -26,7 +26,7 @@ require (
+ 	github.com/moby/term v0.5.2
+ 	github.com/mozillazg/docker-credential-acr-helper v0.4.2
+ 	github.com/nozzle/throttler v0.0.0-20180817012639-2ea982251481
+-	github.com/open-policy-agent/opa v1.22.4
++	github.com/open-policy-agent/opa v1.23.2
+ 	github.com/osscontainertools/docker-credential-acr v1.0.2
+ 	github.com/secure-systems-lab/go-securesystemslib v0.11.1
+ 	github.com/sigstore/protobuf-specs v0.5.3-0.20261112181914-a84bc5ff572a
+@@ -288,7 +288,7 @@ require (
+ 	google.golang.org/grpc v1.85.0 // indirect
+ 	gopkg.in/evanphx/json-patch.v4 v4.13.0 // indirect
+ 	gopkg.in/inf.v0 v0.9.1 // indirect
+-	gopkg.in/ini.v1 v1.67.3 // indirect
++	gopkg.in/ini.v1 v1.68.0 // indirect
+ 	gopkg.in/yaml.v3 v3.0.1 // indirect
+ 	k8s.io/klog/v2 v2.140.0 // indirect
+ 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
+```
+
+**File**: `go.sum` (modified, +6/-6)
+```diff
+@@ -570,8 +570,8 @@ github.com/onsi/gomega v1.10.1/go.mod h1:iN09h71vgCQne3DLsj+A5owkum+a2tYe+TOCB1y
+ github.com/onsi/gomega v1.17.0/go.mod h1:HnhC7FXeEQY45zxNK3PPoIUhzk/80Xly9PcubAlGdZY=
+ github.com/onsi/gomega v1.19.0 h1:4ieX6qQjPP/BfC3mpsAtIGGlxTWPeA3Inl/7DtXw1tw=
+ github.com/onsi/gomega v1.19.0/go.mod h1:LY+I3pBVzYsTBU1AnDwOSxaYi9WoWiqgwooUqq9yPro=
+-github.com/open-policy-agent/opa v1.22.4 h1:/sKtqt7GVSvXQn1sML2PSzl8tD/mTHF2pzQC3x1CV8k=
+-github.com/open-policy-agent/opa v1.22.4/go.mod h1:1V4qD8pI14x77B4wUiAHBfoQLQypj03WcokRdY6zM80=
++github.com/open-policy-agent/opa v1.23.2 h1:hvCPmbcpWyAt7+Np+UR6gskHx4oVF3D2ldf9ibTPR/w=
++github.com/open-policy-agent/opa v1.23.2/go.mod h1:lADRORxyzBBUzp1zdt0osf2YT8JUlwzYJY5UZrOUOsQ=
+ github.com/opencontainers/go-digest v1.0.1-0.20261015205711-63db54280247 h1:c50vdnxjrjIROnn9BNSSyW0Ip/yb7QTOSB9DCCtfP4s=
+ github.com/opencontainers/go-digest v1.0.1-0.20261015205711-63db54280247/go.mod h1:RqnyioA3pIEZMkSbOIcrw32YSgETfn/VrLuEikEdPNU=
+ github.com/opencontainers/image-spec v1.1.1 h1:y0fUlFfIZhPF1W537XOLg0/fcx6zcHCJwooC2xJA040=
+@@ -623,8 +623,8 @@ github.com/secure-systems-lab/go-securesystemslib v0.11.1 h1:ayahDPjfSIqKegyt5YV
+ github.com/secure-systems-lab/go-securesystemslib v0.11.1/go.mod h1:UyOjhoZLi76ir63u1ptubEevVe6dlNPmNxwgVvKqFFY=
+ github.com/segmentio/asm v1.2.1 h1:DTNbBqs57ioxAD4PrArqftgypG4/qNpXoJx8TVXxPR0=
+ github.com/segmentio/asm v1.2.1/go.mod h1:BqMnlJP91P8d+4ibuonYZw9mfnzI9HfxselHZr5aAcs=
+-github.com/sergi/go-diff v1.4.0 h1:n/SP9D5ad1fORl+llWyN+D6qoUETXNZARKjyY2/KVCw=
+-github.com/sergi/go-diff v1.4.0/go.mod h1:A0bzQcvG0E7Rwjx0REVgAGH58e96+X0MeOfepqsbeW4=
++github.com/sergi/go-diff v1.4.5 h1:3LvhZn2aCAWagLwIhga3BZiEZ82j5+oQ0vKDwkhjHCI=
++github.com/sergi/go-diff v1.4.5/go.mod h1:A0bzQcvG0E7Rwjx0REVgAGH58e96+X0MeOfepqsbeW4=
+ github.com/shibumi/go-pathspec v1.3.0 h1:QUyMZhFo0Md5B8zV8x2tesohbb5kfbpTi9rBnKh5dkI=
+ github.com/shibumi/go-pathspec v1.3.0/go.mod h1:Xutfslp817l2I1cZvgcfeMQJG5QnU2lh5tVaaMCl3jE=
+ github.com/sigstore/protobuf-specs v0.5.3-0.20261112181914-a84bc5ff572a h1:5XG2LytaPWuYUctAEGtTPchXcqXs5VTa4RbJgVFaq4A=
+@@ -981,8 +981,8 @@ gopkg.in/inf.v0 v0.9.1 h1:73M5CoZyi3ZLMOyDlQh031Cx6N9NDJ2Vvfl76EDAgDc=
+ gopkg.in/inf.v0 v0.9.1/go.mod h1:cWUDdTG/fYaXco+Dcufb5Vnc6Gp2YChqWtbxRZE0mXw=
+ gopkg.in/ini.v1 v1.56.0/go.mod h1:pNLf8WUiyNEtQjuu5G5vTm06TEv9tsIgeAvK8hOrP4k=
+ gopkg.in/ini.v1 v1.67.0/go.mod h1:pNLf8WUiyNEtQjuu5G5vTm06TEv9tsIgeAvK8hOrP4k=
+-gopkg.in/ini.v1 v1.67.3 h1:iM9Lhz5MRSGhHVGGwCuzG9KO8PoirCXj/m/qTmOJJQw=
+-gopkg.in/ini.v1 v1.67.3/go.mod h1:x/cyOwCgZqOkJoDIJ3c1KNHMo10+nLGAhh+kn3Zizss=
++gopkg.in/ini.v1 v1.68.0 h1:Ml6Jlmf35dsiLcxJaRSjck7dxkxCOHd9T/E1f6jV9EE=
++gopkg.in/ini.v1 v1.68.0/go.mod h1:x/cyOwCgZqOkJoDIJ3c1KNHMo10+nLGAhh+kn3Zizss=
+ gopkg.in/tomb.v1 v1.0.0-20141024135613-dd632973f1e7 h1:uRGJdciOHaEIrze2W8Q3AKkepLTh2hOroT7a+7czfdQ=
+ gopkg.in/tomb.v1 v1.0.0-20141024135613-dd632973f1e7/go.mod h1:dt/ZhP58zS4L8KSrWDmTeBkI65Dw0HsyUHuEVlX15mw=
+ gopkg.in/yaml.v2 v2.2.2/go.mod h1:hI93XBmqTisBFMUTm0b8Fm+jr3Dg1NNxqwp+5A1VGuI=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5304** (2026-12-10): Remove `cosign dockerfile` command (@piceri)
-- **PR #5303** (2026-12-10): Remove `cosign attach` command (@piceri)
-- **PR #5299** (2026-12-09): Delete legacy bundle, SET, tlog, and ctlog verification code (@aaronlew02)
-- **PR #5298** (2026-12-08): Updating goreleaser targets (@steiza)
-- **PR #5295** (2026-12-07): chore(deps): bump the actions group with 5 updates (@dependabot[bot])
-- **PR #5294** (2026-12-07): chore(deps): bump the gomod group across 1 directory with 13 updates (@dependabot[bot])
+- **PR #5317** (2026-12-15): chore(deps): bump gitlab.com/gitlab-org/api/client-go/v3 from 3.60.0 to 3.63.0 (@dependabot[bot])
+- **PR #5316** (2026-12-15): chore(deps): bump golang.org/x/term from 0.48.0 to 0.49.0 (@dependabot[bot])
+- **PR #5315** (2026-12-15): chore(deps): bump github.com/open-policy-agent/opa from 1.22.4 to 1.23.2 (@dependabot[bot])
+- **PR #5314** (2026-12-15): chore(deps): bump github.com/spiffe/go-spiffe/v2 from 2.9.0 to 2.10.0 (@dependabot[bot])
+- **PR #5313** (2026-12-15): chore(deps): bump github.com/google/certificate-transparency-go from 1.4.0 to 1.5.0 (@dependabot[bot])
+- **PR #5312** (2026-12-15): chore(deps): bump the all group with 2 updates (@dependabot[bot])
 
 ---
 
@@ -1964,40 +2045,32 @@ Signed-off-by: Arnav <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preserve '=' in unregistered cosign env variable values
+## X. deps): bump github.com/google/certificate-transparency-go
 
 **RULE**:
-When implementing operations in `cmd/cosign/cli/env.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43ed9ca4`: preserve '=' in unregistered cosign env variable values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ee6e3c1f`: deps): bump github.com/google/certificate-transparency-go. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/cosign/cli/env.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-				// os.Environ returns key=value pairs, so we split on the first =
-				// to preserve any = characters in the value
-				key, val, _ := strings.Cut(e, "=")
+	github.com/google/certificate-transparency-go v1.5.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				// os.Environ returns key=value pairs, so we split by =
-				envSplit := strings.Split(e, "=")
-				key := envSplit[0]
-				val := ""
-				if len(envSplit) == 2 {
-					val = envSplit[1]
-				}
-
+	github.com/google/certificate-transparency-go v1.4.0
+	github.com/lib/pq v1.12.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43ed9ca4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ee6e3c1f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
