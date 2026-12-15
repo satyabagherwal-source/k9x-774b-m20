@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-3FGV",
-    "timestamp": "2026-12-12T19:26:59.599Z",
-    "repository": "infiniflow/infinity",
-    "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "a366a11ee999dcb69e72061bf2a3b061c016f21b299ba1ecb016d3117c4b1543",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-LYLU",
-    "timestamp": "2026-12-12T19:41:24.210Z",
-    "repository": "xevrion/hatchzip",
-    "learningId": "learn-github-xevrion-hatchzip",
-    "contentHash": "0a1e400aa921aedbaea0a985eaba04117761c880b7c05602552e128cb6a370d7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-M4JD",
     "timestamp": "2026-12-12T19:41:31.897Z",
     "repository": "CaviraOSS/LongMemory",
@@ -7490,6 +7460,36 @@
     "repository": "citusdata/citus",
     "learningId": "learn-github-citusdata-citus",
     "contentHash": "78152331d5050ae1ec1f007f56400a7fd1f88fbd473e5a76692d2395c66ed05f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-MUW7",
+    "timestamp": "2026-12-15T06:01:18.055Z",
+    "repository": "open-policy-agent/opa",
+    "learningId": "learn-github-open-policy-agent-opa",
+    "contentHash": "d119ad903cccc9ab69cf4b8e3140d8ba7bb8382f821a9f2d77521cf3375f07d7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-MZ7L",
+    "timestamp": "2026-12-15T06:01:23.649Z",
+    "repository": "yugabyte/yugabyte-db",
+    "learningId": "learn-github-yugabyte-yugabyte-db",
+    "contentHash": "9b022762dbfe130d71d7b844e25331b6ba3352c3a096c3238428f69d573199f2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

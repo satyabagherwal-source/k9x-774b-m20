@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "c6680ca7",
+    "sourceVersion": "f1b6c13d",
     "license": "NOASSERTION",
-    "contentHash": "0a0bfcd1b1c0de10e201afd2a08c8035274b95ba6956c559d5923b25785a0067",
-    "lastHarvestedAt": "2026-12-12T05:57:41.300Z",
+    "contentHash": "9b022762dbfe130d71d7b844e25331b6ba3352c3a096c3238428f69d573199f2",
+    "lastHarvestedAt": "2026-12-15T06:01:23.654Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
@@ -6113,10 +6113,10 @@
     "repository": "open-policy-agent/opa",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/opa",
-    "sourceVersion": "2a9196d1",
+    "sourceVersion": "1721d07a",
     "license": "Apache-2.0",
-    "contentHash": "3f9657b231039db7ac64cee80ab28ba5c88bcc4ffea3f8b299b84dc87f7d7068",
-    "lastHarvestedAt": "2026-12-12T07:53:56.991Z",
+    "contentHash": "d119ad903cccc9ab69cf4b8e3140d8ba7bb8382f821a9f2d77521cf3375f07d7",
+    "lastHarvestedAt": "2026-12-15T06:01:18.060Z",
     "learningId": "learn-github-open-policy-agent-opa"
   },
   "dragonflydb-dragonfly": {

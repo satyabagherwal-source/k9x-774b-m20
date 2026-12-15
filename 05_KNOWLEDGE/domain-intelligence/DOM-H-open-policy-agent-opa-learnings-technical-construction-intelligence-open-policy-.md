@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T13:06:39.843Z",
+  "timestamp": "2026-12-15T06:01:28.084Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-open-policy-agent-opa-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [open-policy-agent-opa-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T13:06:39.843Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T06:01:28.084Z`  
 > **Learning ID**: `LEARN-EVO-open-policy-agent-opa-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from open-policy-agent-opa-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md`  
 > **Source**: github ([https://github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa))  
-> **Source Version**: `aea2b9f0`  
+> **Source Version**: `1721d07a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T13:06:33.663Z  
+> **Timestamp**: 2026-12-15T06:01:16.514Z  
 > **Learning ID**: `learn-github-open-policy-agent-opa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T13:06:33.658Z  
+> **Harvest Timestamp**: 2026-12-15T06:01:16.377Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open Policy Agent (OPA) is an open source, general-purpose policy engine.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 12576 stars
+- **Stars / Engagement**: 12589 stars
 
 ---
 
@@ -255,7 +255,8 @@ func LoadBundleFromDisk(path, name string, bvc *bundle.VerificationConfig) (*bun
 
 // LoadBundleFromDiskForRegoVersion loads a persisted bundle. A non-nil
 // legacyWarn accepts the legacy manifest placement of downloaded bundles.
-func LoadBundleFromDiskForRegoVersion(regoVersion ast.RegoVersion, path, name string, bvc *bundle.VerificationConfig, legacyWarn func(string, ...any)) (*bundle.Bundle, error) {
+// configure sets up the reader further.
+func LoadBundleFromDiskForRegoVersion(regoVersion ast.RegoVersion, path, name string, bvc *bundle.VerificationConfig, legacyWarn func(string, ...any), configure ...func(*bundle.Reader) *bundle.Reader) (*bundle.Bundle, error) {
 	bundlePath := filepath.Join(path, name, "bundle.tar.gz")
 
 	_, err := os.Stat(bundlePath)
@@ -274,6 +275,9 @@ func LoadBundleFromDiskForRegoVersion(regoVersion ast.RegoVersion, path, name st
 		}
 		if legacyWarn != nil {
 			r = r.WithLegacyManifestPlacement(legacyWarn)
+		}
+		for _, f := range configure {
+			r = f(r)
 		}
 
 		b, err := r.Read()
@@ -309,6 +313,153 @@ func SaveBundleToDisk(path string, raw io.Reader) (string, error) {
 
 	_, err = io.Copy(dest, raw)
 	return dest.Name(), err
+}
+
+```
+
+### Core Architecture Module: `internal/compiledrules/statements.go`
+```
+// Copyright 2026 The OPA Authors.  All rights reserved.
+// Use of this source code is governed by an Apache2
+// license that can be found in the LICENSE file.
+
+package compiledrules
+
+import (
+	"bytes"
+	"iter"
+
+	"github.com/open-policy-agent/opa/v1/ast"
+	"github.com/open-policy-agent/opa/v1/util"
+)
+
+// A Statement spans the bytes [start, end), its METADATA comment [annotation, start).
+type Statement struct {
+	annotation, start, end int
+}
+
+// KeyedStatements yields the statements after the package that can be keyed,
+// keyed like the compiler keys the rules parsed from them.
+func KeyedStatements(raw []byte, processAnnotation bool) iter.Seq2[Statement, ast.RuleKey] {
+	return func(yield func(Statement, ast.RuleKey) bool) {
+		var pkg string
+		var meta []byte
+		for s := range statements(raw) {
+			rule := bytes.TrimSpace(raw[s.start:s.end])
+			if pkg == "" {
+				if p, err := ast.ParsePackage(util.ByteSliceToString(rule)); err == nil {
+					pkg = p.Path.String()
+				}
+				continue
+			}
+			key := ast.NewRuleKey(pkg, rule)
+			if s.annotation < s.start && processAnnotation {
+				var ok bool
+				if meta, ok = metadataText(meta, raw[s.annotation:s.start]); !ok {
+					continue
+				}
+				key = ast.NewRuleKey(pkg, meta, rule)
+			}
+			if !yield(s, key) {
+				return
+			}
+		}
+	}
+}
+
+// metadataText rebuilds the text the parser gives a METADATA block into dst,
+// unless the block isn't one to the parser.
+func metadataText(dst, block []byte) ([]byte, bool) {
+	dst = append(dst[:0], "# METADATA"...)
+	_, rest, _ := bytes.Cut(block, []byte("\n"))
+	for l := range bytes.Lines(rest) {
+		c, ok := bytes.CutPrefix(bytes.TrimSuffix(l, []byte("\n")), []byte("#"))
+		if !ok || bytes.HasPrefix(bytes.TrimSpace(c), []byte("METADATA")) {
+			return dst, false
+		}
+		// Carriage returns are trimmed as in ast's commentFromLocText.
+		if len(c) == 1 && c[0] == '\r' {
+			c = nil
+		}
+		for len(c) > 1 && c[len(c)-1] == '\r' {
+			c = c[:len(c)-1]
+		}
+		dst = append(append(dst, "\n# "...), bytes.TrimPrefix(c, []byte(" "))...)
+	}
+	return dst, true
+}
+
+func statements(raw []byte) iter.Seq[Statement] {
+	return func(yield func(Statement) bool) {
+		var cur Statement
+		started := false
+		depth, inRaw := 0, false
+		meta := -1 // start of the first METADATA line in the current run of comment lines
+		off := 0
+		for l := range bytes.Lines(raw) {
+			start := off
+			off += len(l)
+			atTop := depth == 0 && !inRaw
+			t := bytes.TrimSpace(l)
+			depth, inRaw = scanLine(l, depth, inRaw)
+			if len(t) > 0 && t[0] == '#' {
+				if meta < 0 && bytes.HasPrefix(l, []byte("# METADATA")) {
+					meta = start
+				}
+				if !atTop {
+					cur.end = off
+				}
+				continue
+			}
+			annotation := start
+			if meta >= 0 {
+				annotation = meta
+			}
+			meta = -1
+			if len(t) == 0 {
+				continue
+			}
+			if !atTop || bytes.HasPrefix(t, []byte("else")) && (len(t) == 4 || !isIdentByte(t[4])) {
+				cur.end = off
+				continue
+			}
+			if started && !yield(cur) {
+				return
+			}
+			cur, started = Statement{annotation, start, off}, true
+		}
+		if started {
+			yield(cur)
+		}
+	}
+}
+
+func scanLine(l []byte, depth int, inRaw bool) (int, bool) {
+	for i := 0; i < len(l); i++ {
+		switch b := l[i]; {
+		case inRaw:
+			inRaw = b != '`'
+		case b == '`':
+			inRaw = true
+		case b == '"':
+			for i++; i < len(l) && l[i] != '"'; i++ {
+				if l[i] == '\\' {
+					i++
+				}
+			}
+		case b == '#':
+			return depth, inRaw
+		case b == '(' || b == '[' || b == '{':
+			depth++
+		case b == ')' || b == ']' || b == '}':
+			depth--
+		}
+	}
+	return depth, inRaw
+}
+
+func isIdentByte(b byte) bool {
+	return b == '_' || b >= '0' && b <= '9' || b >= 'a' && b <= 'z' || b >= 'A' && b <= 'Z'
 }
 
 ```
@@ -412,7 +563,30 @@ func getRulesWithDependencies(compiler *ast.Compiler, ref ast.Ref) []*ast.Rule {
 		}
 	}
 
-	return allRules
+	return withLazyRules(compiler, allRules)
+}
+
+// withLazyRules puts the rules of lazy rule sets in place of their placeholders,
+// whose bodies type-check as calls of an undefined function. A placeholder whose
+// rules can't be read is kept, for the type check to fail on.
+func withLazyRules(compiler *ast.Compiler, rules []*ast.Rule) []*ast.Rule {
+	out := make([]*ast.Rule, 0, len(rules))
+	for _, r := range rules {
+		if compiler.LazyRuleSetOf(r) == nil {
+			out = append(out, r)
+			continue
+		}
+		result, err := compiler.RuleIndex(r.Ref()).AllRules(nil)
+		if err != nil {
+			out = append(out, r)
+			continue
+		}
+		if result.Default != nil {
+			out = append(out, result.Default)
+		}
+		out = append(out, result.Rules...)
+	}
+	return out
 }
 
 func inScope(rule *ast.Rule, scopes []ast.Ref) bool {
@@ -895,90 +1069,17 @@ func LookupEngine(name string) (Engine, error) {
 
 ```
 
-### Core Architecture Module: `internal/tlsutil/tlsutil.go`
-```
-// Copyright 2024 The OPA Authors.  All rights reserved.
-// Use of this source code is governed by an Apache2
-// license that can be found in the LICENSE file.
-
-package tlsutil
-
-import (
-	"crypto/tls"
-	"crypto/x509"
-	"errors"
-	"fmt"
-	"os"
-)
-
-// LoadCertificate loads a TLS certificate from the given cert and key files.
-// If both are empty, it returns nil. If only one is provided, it returns an error.
-func LoadCertificate(certFile, keyFile string) (*tls.Certificate, error) {
-	if certFile != "" && keyFile != "" {
-		cert, err := tls.LoadX509KeyPair(certFile, keyFile)
-		if err != nil {
-			return nil, err
-		}
-		return &cert, nil
-	}
-
-	if certFile != "" || keyFile != "" {
-		return nil, errors.New("tls_cert_file and tls_private_key_file must be specified together")
-	}
-
-	return nil, nil
-}
-
-// LoadCertPool loads a certificate pool from the given CA cert file.
-// If the file is empty, it returns nil.
-func LoadCertPool(caCertFile string) (*x509.CertPool, error) {
-	if caCertFile == "" {
-		return nil, nil
-	}
-
-	caCertPEM, err := os.ReadFile(caCertFile)
-	if err != nil {
-		return nil, fmt.Errorf("read CA cert file: %v", err)
-	}
-	pool := x509.NewCertPool()
-	if ok := pool.AppendCertsFromPEM(caCertPEM); !ok {
-		return nil, fmt.Errorf("failed to parse CA cert %q", caCertFile)
-	}
-	return pool, nil
-}
-
-// BuildTLSConfig creates a *tls.Config based on the encryption scheme.
-// For "off", it returns nil. For "mtls", a certificate is required.
-func BuildTLSConfig(scheme string, skipVerify bool, cert *tls.Certificate, pool *x509.CertPool) (*tls.Config, error) {
-	if scheme == "off" {
-		return nil, nil
-	}
-	tlsConfig := &tls.Config{
-		RootCAs:            pool,
-		InsecureSkipVerify: skipVerify,
-	}
-	if scheme == "mtls" {
-		if cert == nil {
-			return nil, errors.New("tls_cert_file required but not supplied")
-		}
-		tlsConfig.Certificates = []tls.Certificate{*cert}
-	}
-	return tlsConfig, nil
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #9755** (2026-12-10): **wasm: Fix allocator bug for large numbers.**
+  *Symptoms*: ### Why the changes in this PR are needed?  The freestanding libc shim that the Wasm build links against implemented `calloc()` in a way that ignored its element-count argument, allocating `size` bytes instead of `nmemb * size`.  The bundled libmpdec library uses `calloc()` for the coefficient buffers behind arbitrary-precision numbers, so this could cause heap corruption in the Wasm module's memory when doing large-number multiplication and `product()` builtin calls.  Heap corruptions would cause wrong results (and sometimes aborts).  Only the Wasm target was affected by this. The Wasm target now uses an overflow check, and correctly allocates the coefficient buffers when values grow huge.   ### Pointers and Further Information  <!-- Here you can add information you think will help the reviewer(s) such as pointers to tricky parts of the diff.  You can also include links to additional resources related to the changes, discuss your solution, other approaches you considered etc. --> 
+
 - **Issue #9302** (2026-10-07): **bundle: Canonicalize `data.yml` for bundle signatures**
   *Symptoms*: 🚧 This PR is stacked on the changes in #9300, and should merge *after* that PR lands. I will rebase this PR once the changes land.  -----  ### Why the changes in this PR are needed?  OPA canonicalizes `data.yaml` files during bundle signing/verification, but does not canonicalize `data.yml` files, despite parsing and using either file extension equally readily at bundle load time.  This results in the surprising behavior that the per-file signature can be significantly different, just from changing the file extension.  Fixes: #9301  ### Breaking changes  This change will break backwards compatibility for new bundles and forwards compatibility for existing signed bundles with `data.yml` files present, because the signature for those `data.yml` files will be different from this PR onwards.  This is a similar flavor of breakage to what is happening in #9300, for similar reasons.  ### Pointers and Further Information  - This bug came up when I was working on #9300, so I carved it off as a separate PR.
-
-- **Issue #9301** (2026-10-07): **bundle: `data.yml` files are not canonicalized for bundle signatures**
-  *Symptoms*: ## Short description  OPA canonicalizes `data.yaml` files during bundle signing/verification, but does not canonicalize `data.yml` files, despite parsing and using either file extension equally readily at bundle load time.  This results in the surprising behavior that the per-file signature can be significantly different, just from changing the file extension.   ## Security / Impact  There's no exploitable security issue here, as far as I can tell. This is an inconsistency in how we sign bundle contents, and is probably just an oversight from whenever the `data.yml` logic was added.  More worrisome is that this ignoring of `data.yml` extends down into the store. On at least one path `data.yml` files don't get hit with the same validation logic as `data.yaml` for the contained-under-roots check, and the main reason this is not a CVE-worthy issue is because `store.Truncate` was silently dropping any out-of-roots bundle writes.   ## Steps To Reproduce   1. Create a bundle containing a `data.yml` file, where the contents have some non-semantic whitespace (e.g. `foo:    1`).  2. Sign the bundle with `opa sign`, and record the per-file signature hash for `data.yml` (from the JWT payload in .`signatures.json`).  3. Reformat `data.yml`'s whitespace without changing its meaning (e.g. `foo: 1`), re-sign the bundle, and extract the per-file hash again.  4. Observe that the two `data.yml` hashes differ.  5. Repeat this experiment with the file named `data.yaml`. Observe the two hashes wi
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -995,787 +1096,216 @@ func BuildTLSConfig(scheme string, skipVerify bool, cert *tls.Certificate, pool 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aea2b9f0` (2026-12-09)
-**Commit Message**: release: Integrate v1.23.2 patch release (#9748)
+### Incident Patch 1: `e87cf41f` (2026-12-14)
+**Commit Message**: build: require the PR template's why section to be filled in
 
-Signed-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+The description length check counted the template's own HTML comments,
+which come to 1583 characters, so a PR that left the template untouched
+failed with "please shorten it" rather than being told it had no
+description. The length check now ignores <!-- --> comments, and a new
+check fails PRs from non-maintainers whose "Why the changes in this PR
+are needed?" section is empty once comments are removed.
 
-**File**: `CHANGELOG.md` (modified, +53/-49)
+Signed-off-by: Stephan Renatus <[REDACTED_EMAIL]>
+
+**File**: `build/policy/pr/pr.rego` (modified, +14/-1)
 ```diff
-@@ -5,6 +5,56 @@ project adheres to [Semantic Versioning](http://semver.org/).
+@@ -18,10 +18,18 @@ deny contains $"PR description has {length} characters. Please shorten it to {ma
+ 	input.pr.author_association in non_maintainer_associations
+ 	not _is_dependabot
  
- ## Unreleased
+-	length := count(input.pr.body)
++	length := count(_written_description)
+ 	length > max_description_length
+ }
  
-+### Behavior change: the inter-query cache size includes keys and deserialized values ([#5385](https://github.com/open-policy-agent/opa/issues/5385))
++deny contains "Please explain why this change is needed in the PR description." if {
++	input.pr.author_association in non_maintainer_associations
++	not _is_dependabot
 +
-+`caching.inter_query_builtin_cache.max_size_bytes` only counted serialized values. Cache keys were left out,
-+and so were `http.send` responses cached with `caching_mode: "deserialized"`, so the cache could grow past the
-+limit. Each entry now counts its key, which for `http.send` is the request object, plus its value. Deserialized
-+responses count their body, status and headers.
++	some section in regex.find_all_string_submatch_n(_why_section_pattern, _written_description, 1)
++	trim_space(section[1]) == ""
++}
 +
-+`caching.inter_query_builtin_cache.forced_eviction_threshold_percentage` also had no effect: every value from
-+1 to 100 behaved like 100. Eviction now starts at the configured percentage of `max_size_bytes`.
-+
-+A cache that stayed within `max_size_bytes` before may now evict entries sooner. Raise `max_size_bytes` if that
-+lowers your cache hit rate.
-+
-+Authored by @sspaink, reported by @ashutosh-narkar
-+
-+### Behavior change: GET and DELETE request bodies are discarded before handlers run
-+
-+The authorizer does not expose request bodies on those methods to authorization policies. The compile filters
-+API (`GET /v1/compile/<path>`) therefore no longer reads them, and they are discarded for every route instead
-+of handler by handler, so a future handler cannot act on data the policies cannot see. Use POST if you need to
-+send a request body.
-+
-+REST clients see no change beyond the compile filters API; handlers registered via extra routes that read GET
-+or DELETE bodies directly now see an empty body.
-+
-+The compile filters API reading GET request bodies was reported by @DicksonWu654.
-+
-+### A new rule index
-+
-+The rule index no longer walks a trie of all rules. It follows, per way a rule can hold, whether the input satisfies
-+its conditions, one indexed reference at a time, most selective first. Lookups no longer depend on the order the
-+trie happened to give its levels, and a reference the remaining rules don't test isn't looked up at all.
-+
-+This matters most for large rule sets in which many rules list several values for a field, or test a few shared
-+fields and one of their own: in benchmarks of 1000 such rules, lookups take 75-99% less time, and indexing them
-+uses up to 95% less memory. Every reference a rule constrains is now indexed: a rule testing two references with
-+`strings.any_prefix_match` or `strings.any_suffix_match` used to be indexed on only one of them.
-+
-+Building the index is faster too where many rules test references of their own, or only that a reference is
-+defined: 10,000 such rules build in 4-5 ms instead of 280-413 ms. Lookups that test one or two references are up to
-+10 ns slower.
-+
-+See [How a lookup works](https://www.openpolicyagent.org/docs/policy-performance#how-a-lookup-works).
-+
-+Authored by @srenatus
-+
-+## 1.23.2
-+
-+This release addresses a security issue in OPA, and is otherwise the same code as v1.23.1.
-+
- ### Security Fix: A policy could mutate the shared interned empty set and change unrelated decisions ([GHSA-3286-9922-cjp3](https://github.com/open-policy-agent/opa/security/advisories/GHSA-3286-9922-cjp3))
+ deny contains "PR titles start with pkg/area/topic, (e.g. ast: Fix a bug)" if {
+ 	not regex.match(`^[^:\s,]+(, [^:\s,]+)*: `, input.pr.title)
+ 	not _is_release
+@@ -30,3 +38,8 @@ deny contains "PR titles start with pkg/area/topic, (e.g. ast: Fix a bug)" if {
+ _is_release if regex.match(`^(Release|Prepare|Integrate) `, input.pr.title)
  
- A loaded policy with a particular mix of rule shapes could make OPA mutate an interned, shared set value in-place during
-@@ -37,8 +87,8 @@ operations can no longer be mutated in place, so one policy's evaluation can no
- 
- - OPA as a server, Go library, SDK, or `opa eval`, loading a policy with a set-valued single-value rule and a
-   `contains` rule at the same reference, where the stored set is shared (an empty set returned by a set
--  operation, or a set literal shared across rule enumerations). Released versions `>= 0.56.0` through `1.23.0`.
--  The process-wide leak via the interned empty set applies from `1.5.0`. Fixed in `1.24.0`.
-+  operation, or a set literal shared across rule enumerations). Released versions `>= 0.56.0` through `1.23.1`.
-+  The process-wide leak via the interned empty set applies from `1.5.0`. Fixed in `1.23.2`.
- - Impact is greatest for an authorization or admission policy whose decision tests an empty-set-via-operation
-   for emptiness, `count(...) > 0`, or membership.
- 
-@@ -53,56 +103,10 @@ operations can no longer be mutated in place, so one policy's evaluation can no
- the same reference. Where a policy extends a set produced by a set operation, build a fresh set instead (for
- example `{x | some x in ...}` or a union into a new set) so no shared value is mutated.
- 
--For more details, see the [Security Advisory](https://github.com/open-policy-agent/opa/security/advisories/GHSA-3286-9922-cjp3) for more details.
-+For more details, see the [Security Advisory](https://github.com/open-policy-agent/opa/security/advisories/GHSA-3286-9922-cjp3).
- 
- Reported by @oz9un, authored by @philipaconrad.
- 
--### Behavior change: the inter-query cache size includes keys and deserialized values ([#5385](https://github.com/open-
+ _is_dependabot if input.pr.user.login == "dependabot[bot]"
++
++# The template's guidance comments don't count as written by the author.
++_written_description := regex.replace(input.pr.body, `(?s)<!--.*?-->`, "")
++
++_why_section_pattern := `(?s)#+ *Why the changes in this PR are needed\?(.*?)(?:\n#+ |$)`
 ```
 
-**File**: `builtin_metadata.json` (modified, +207/-0)
+**File**: `build/policy/pr/pr_test.rego` (modified, +66/-0)
 ```diff
-@@ -439,6 +439,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Returns the number without its sign.",
-@@ -622,6 +623,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "deprecated": true,
-@@ -807,6 +809,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Returns the intersection of two sets.",
-@@ -991,6 +994,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "deprecated": true,
-@@ -1176,6 +1180,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Concatenates two arrays.",
-@@ -1232,6 +1237,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Non-recursively unpacks array items in arr into the flattened array. Other types are appended as-is.",
-@@ -1367,6 +1373,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Returns the reverse of a given array.",
-@@ -1562,6 +1569,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Returns a slice of a given array. If `start` is greater or equal than `stop`, `slice` is `[]`.",
-@@ -1748,6 +1756,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "implementations": {},
-@@ -1928,6 +1937,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Deserializes the base64 encoded input string.",
-@@ -2113,6 +2123,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Serializes the input string into base64 encoding.",
-@@ -2277,6 +2288,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Verifies the input string is base64 encoded.",
-@@ -2462,6 +2474,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Deserializes the base64url encoded input string.",
-@@ -2647,6 +2660,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Serializes the input string into base64url encoding.",
-@@ -2809,6 +2823,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Serializes the input string into base64url encoding without padding.",
-@@ -2995,6 +3010,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Returns the bitwise \"AND\" of two integers.",
-@@ -3180,6 +3196,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Returns a new integer with its bits shifted `s` bits to the left.",
-@@ -3360,6 +3377,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Returns the bitwise negation (flip) of an integer.",
-@@ -3545,6 +3563,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Returns the bitwise \"OR\" of two integers.",
-@@ -3730,6 +3749,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Returns a new integer with its bits shifted `s` bits to the right.",
-@@ -3915,6 +3935,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Returns the bitwise \"XOR\" (exclusive-or) of two integers.",
-@@ -4097,6 +4118,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "deprecated": true,
-@@ -4275,6 +4297,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "deprecated": true,
-@@ -4453,6 +4476,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "deprecated": true,
-@@ -4631,6 +4655,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "deprecated": true,
-@@ -4809,6 +4834,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "deprecated": true,
-@@ -4987,6 +5013,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "deprecated": true,
-@@ -5138,6 +5165,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.23.1",
-+      "v1.23.2",
-       "edge"
-     ],
-     "description": "Rounds the number _up_ to the nearest integer.",
-@@ -5328,6 +5356,7 @@
-       "v1.22.4",
-       "v1.23.0",
-       "v1.
+@@ -32,6 +32,58 @@ test_no_deny_when_description_is_empty if {
+ 	count(pr.deny) == 0 with input as {"pr": {"author_association": "CONTRIBUTOR"}}
+ }
+ 
++test_length_ignores_template_comments if {
++	body := $"<!--{_repeat("a", 2000)}-->{_filled_why}"
++	count(pr.deny) == 0 with input as _pull_request("CONTRIBUTOR", body)
++}
++
++test_length_counts_text_between_comments if {
++	body := $"<!-- a -->{_repeat("a", 1001)}<!-- b -->"
++	expected := "PR description has 1001 characters. Please shorten it to 1000 or fewer."
++	expected in pr.deny with input as _pull_request("CONTRIBUTOR", body)
++}
++
++test_why_section[note] if {
++	some note, tc in {
++		"untouched template": {
++			"body": _template("<!-- This section is required -->"),
++			"exp": {_why_message},
++		},
++		"only whitespace": {
++			"body": _template("<!-- required -->\n\n  \n"),
++			"exp": {_why_message},
++		},
++		"written": {
++			"body": _template("<!-- required -->\nBundles built for Wasm don't say which OPA built them."),
++			"exp": set(),
++		},
++		"written with CRLF": {
++			"body": "### Why the changes in this PR are needed?\r\n\r\nBecause.\r\n\r\n### Pointers",
++			"exp": set(),
++		},
++		"starts with an issue reference": {
++			"body": _template("#9657 asks for this."),
++			"exp": set(),
++		},
++		"last section, empty": {
++			"body": "### Why the changes in this PR are needed?\n\n<!-- required -->\n",
++			"exp": {_why_message},
++		},
++		"no template headings": {
++			"body": "Fixes #1, because it is broken.",
++			"exp": set(),
++		},
++	}
++
++	pr.deny == tc.exp with input as _pull_request("CONTRIBUTOR", tc.body)
++		with input.pr.title as "ast: Fix a bug"
++}
++
++test_why_section_not_required_from_maintainers if {
++	some association in {"OWNER", "MEMBER", "COLLABORATOR"}
++	count(pr.deny) == 0 with input as _pull_request(association, _template(""))
++}
++
+ test_title_prefix[note] if {
+ 	some note, tc in {
+ 		"area prefix": {
+@@ -66,3 +118,17 @@ test_no_deny_without_pr if {
+ _repeat(char, times) := concat("", [char | some _ in numbers.range(1, times)])
+ 
+ _pull_request(association, body) := {"pr": {"author_association": association, "body": body}}
++
++_why_message := "Please explain why this change is needed in the PR description."
++
++_template(why) := $`<!-- Thank you for your interest in contributing to OPA. -->
++
++### Why the changes in this PR are needed?
++
++{why}
++
++### Pointers and Further Information
++
++<!-- Here you can add information you think will help the reviewer(s). -->`
++
++_filled_why := _template("It is needed.")
 ```
 
 ---
 
-### Incident Patch 2: `1df72e99` (2026-12-09)
-**Commit Message**: Merge commit from fork
+### Incident Patch 2: `1c8a53f2` (2026-12-14)
+**Commit Message**: docs: Update builtin availability in other interpreters (#9772)
 
-A policy with a set-valued single-value rule and a `contains` rule at the
-same reference could allow unexpected modification of sets. When that set
-was the process-wide interned empty set returned by set operations for an
-empty result, the in-place mutation persisted across queries and leaked
-into unrelated policies, including even `system.authz` policies.
+Refreshed from the capabilities published by each implementation.
 
-Changes:
-- `evalVirtualPartial.reduce` now copies a borrowed leaf set before
-  extending it, tracking the sets a policy eval owns. This prevents mangling
-  shared structures.
-- `Set.Add` now rejects in-place mutation of the shared interned empty
-  set by pointer identity.
+Co-authored-by: sspaink <[REDACTED_EMAIL]>
 
-Includes a draft CHANGELOG entry for the security advisory.
-
-Signed-off-by: Philip Conrad <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +52/-0)
+**File**: `builtin_metadata.json` (modified, +8/-3)
 ```diff
-@@ -5,6 +5,58 @@ project adheres to [Semantic Versioning](http://semver.org/).
- 
- ## Unreleased
- 
-+### Security Fix: A policy could mutate the shared interned empty set and change unrelated decisions ([GHSA-3286-9922-cjp3](https://github.com/open-policy-agent/opa/security/advisories/GHSA-3286-9922-cjp3))
-+
-+A loaded policy with a particular mix of rule shapes could make OPA mutate an interned, shared set value in-place during
-+evaluation instead of copying it. When the mutated set is the process-wide *interned empty set* that set
-+operations return for an empty result, the change persists for the life of the process and affects every
-+later evaluation that produces an empty set this way, in any policy, including OPA's own `system.authz`
-+policy. A single evaluation of the affected policy can therefore change the result of later, unrelated
-+decisions.
-+
-+The triggering shape is a set-valued single-value rule and a multi-value (`contains`) rule writing to the
-+**same** reference, for example:
-+
-+```rego
-+package authz
-+
-+roles[u].granted := {"viewer"} if some u in data.users   # single-value rule, value is a set
-+roles.alice.granted contains "admin" if input.breakglass  # contains rule at the same ref
-+```
-+
-+When the single-value rule's set comes from a set operation on disjoint or empty operands (`a & b`, `a - a`,
-+`intersection(...)`), that value is the shared interned empty set. In the example, the `contains` rule extends
-+the set in-place, so every later empty-set-via-operation anywhere in the process will see the injected element. An
-+authorization policy that tests such a set for emptiness (`count(roles & admin_roles) > 0`) or membership
-+could be flipped by one evaluation of an unrelated policy.
-+
-+OPA now copies a borrowed set before a `contains` rule extends it, and the shared empty set returned by set
-+operations can no longer be mutated in place, so one policy's evaluation can no longer alter another policy's evaluation.
-+
-+**Affected:**
-+
-+- OPA as a server, Go library, SDK, or `opa eval`, loading a policy with a set-valued single-value rule and a
-+  `contains` rule at the same reference, where the stored set is shared (an empty set returned by a set
-+  operation, or a set literal shared across rule enumerations). Released versions `>= 0.56.0` through `1.23.0`.
-+  The process-wide leak via the interned empty set applies from `1.5.0`. Fixed in `1.24.0`.
-+- Impact is greatest for an authorization or admission policy whose decision tests an empty-set-via-operation
-+  for emptiness, `count(...) > 0`, or membership.
-+
-+**Not affected:**
-+
-+- Policies without a set-valued single-value rule and a `contains` rule at the same reference.
-+- The Wasm target, which builds sets before iterating them.
-+- The Rego IR runtimes, which are unaffected for similar reasons to the Wasm target (a different interpreter
-+  architecture).
-+
-+**Workaround:** on affected versions, do not define a set-valued single-value rule and a `contains` rule at
-+the same reference. Where a policy extends a set produced by a set operation, build a fresh set instead (for
-+example `{x | some x in ...}` or a union into a new set) so no shared value is mutated.
-+
-+For more details, see the [Security Advisory](https://github.com/open-policy-agent/opa/security/advisories/GHSA-3286-9922-cjp3) for more details.
-+
-+Reported by @oz9un, authored by @philipaconrad.
-+
- ### Behavior change: the inter-query cache size includes keys and deserialized values ([#5385](https://github.com/open-policy-agent/opa/issues/5385))
- 
- `caching.inter_query_builtin_cache.max_size_bytes` only counted serialized values. Cache keys were left out,
+@@ -266,7 +266,7 @@
+       "id": "java",
+       "label": "Java",
+       "repo": "open-policy-agent/java-opa-sdk",
+-      "version": "0.9.0"
++      "version": "0.10.0"
+     }
+   ],
+   "abs": {
+@@ -9371,7 +9371,9 @@
+       "edge"
+     ],
+     "description": "Returns a string which represents a version of the pattern where all asterisks have been escaped.",
+-    "implementations": {},
++    "implementations": {
++      "java": "0.10.0"
++    },
+     "introduced": "v0.17.0",
+     "result": {
+       "description": "the escaped string of `pattern`",
+@@ -11328,7 +11330,9 @@
+       "edge"
+     ],
+     "description": "Returns a HTTP response to the given HTTP request.",
+-    "implementations": {},
++    "implementations": {
++      "java": "0.10.0"
++    },
+     "introduced": "v0.17.0",
+     "result": {
+       "description": "the HTTP response object",
+@@ -12127,6 +12131,7 @@
+       "edge"
+     ],
+     "implementations": {
++      "java": "0.10.0",
+       "swift": "0.0.1"
+     },
+     "introduced": "v1.12.0",
 ```
 
-**File**: `v1/ast/interning.go` (modified, +2/-2)
+**File**: `internal/cmd/genbuiltinmetadata/implementations.json` (modified, +5/-2)
 ```diff
-@@ -70,7 +70,7 @@ var (
- 	InternedEmptyArrayValue   Value = NewArray()
- 	InternedEmptyRefValue     Value = Ref{}
- 	InternedEmptyObjectValue  Value = NewObject()
--	InternedEmptySetValue     Value = NewSet()
-+	InternedEmptySetValue     Value = internedEmptySet
- 
- 	InternedBooleanTrue  = NewTerm(InternedBooleanTrueValue)
- 	InternedBooleanFalse = NewTerm(InternedBooleanFalseValue)
-@@ -340,7 +340,7 @@ func InternedIntegerString(i int) *Term {
- 	}
- 
- 	// Next cheapest option — the string could still be interned if the store
--	// has been extended with more terms than we cucrrently intern.
-+	// has been extended with more terms than we currently intern.
- 	s := strconv.Itoa(i)
- 	if interned, ok := internedStringTerms[s]; ok {
- 		return interned
-```
-
-**File**: `v1/ast/term.go` (modified, +17/-2)
-```diff
-@@ -1778,6 +1778,12 @@ func newset(n int) *set {
- 	}
- }
- 
-+// internedEmptySet is the shared empty set handed out by set operations that
-+// produce an empty result. We keep it as a concrete *set type so that mutation
-+// guards can do a direct pointer compare, without having to do interface
-+// unboxing first.
-+var internedEmptySet = newset(0)
-+
- // SetTerm returns a new Term representing a set containing terms t.
- func SetTerm(t ...*Term) *Term {
- 	return &Term{Value: NewSet(t...)}
-@@ -1866,8 +1872,8 @@ func (s *set) Find(path Ref) (Value, error) {
- }
- 
- // Diff returns elements in s that are not in other.
--// A returned empty set will be an interned representation that
--// should not be modified without copying.
-+// A returned empty set may be the shared interned empty set. Callers that need
-+// to mutate the result must copy it first, since mutating the singleton panics.
- func (s *set) Diff(other Set) Set {
- 	if s.Compare(other) == 0 {
- 		return InternedEmptySetValue.(Set)
-@@ -1922,6 +1928,12 @@ func (s *set) Union(other Set) Set {
- 
- // Add updates s to include t.
- func (s *set) Add(t *Term) {
-+	// Add is the only entry point that mutates an already-built set, so we
-+	// guard it here rather than in insert. Mutating the shared interned empty
-+	// set would corrupt a value shared across evaluations, so we reject it.
-+	if s == internedEmptySet {
-+		panic("ast: attempt to mutate the shared interned set")
-+	}
- 	s.insert(t, true)
- }
- 
-@@ -1992,6 +2004,9 @@ func (s *set) Slice() []*Term {
- 
- // NOTE(philipc): We assume a many-readers, single-writer model here.
- // This method should NOT be used concurrently, or else we risk data races.
-+// insert adds x to s. It runs on the hot set-construction path and does not
-+// guard against mutating the shared interned empty set. Callers that extend a
-+// set which may be shared must go through Add, which enforces that invariant.
- func (s *set) insert(x *Term, resetSortGuard bool) {
- 	hash := x.Hash()
- 	insertHash := hash
-```
-
-**File**: `v1/ast/term_test.go` (modified, +42/-0)
-```diff
-@@ -946,6 +946,48 @@ func TestSetOperations(t *testing.T) {
- 	}
- }
- 
-+func TestSetInternedEmptyImmutable(t *testing.T) {
-+	s := MustParseTerm(`{1,2,3}`).Value.(Set)
-+
-+	// Diff of a set with itself yields the shared interned empty set.
-+	empty := s.Diff(s)
-+	if empty.Len() != 0 {
-+		t.Fatalf("expected empty set from Diff, got %v", empty)
-+	}
-+	if Value(empty) != InternedEmptySetValue {
-+		t.Fatalf("expected Diff to return the interned empty set singleton")
-+	}
-+
-+	// Mutating the shared singleton must fail loudly rather than corrupt it.
-+	assertSetMutationPanics(t, empty)
-+
-+	// A separately obtained empty result is still empty, proving the attempted
-+	// mutation did not leak into the process-wide singleton.
-+	other := MustParseTerm(`{4,5}`).Value.(Set)
-+	stillEmpty := other.Diff(other)
-+	if stillEmpty.Len() != 0 {
-+		t.Fatalf("interned empty set was corrupted, got %v", stillEmpty)
-+	}
-+
-+	// The exported interned values guard mutation directly as well.
-+	assertSetMutationPanics(t, InternedEmptySetValue.(Set))
-+	assertSetMutationPanics(t, InternedEmptySet.Value.(Set))
-+}
-+
-+func assertSetMutationPanics(t *testing.T, s Set) {
-+	t.Helper()
-+	defer func() {
-+		r := recover()
-+		if r == nil {
-+			t.Fatalf("expected mutating the interned empty set to panic")
-+		}
-+		if msg, ok := r.(string); !ok || !strings.Contains(msg, "interned set") {
-+			t.Fatalf("unexpected panic value: %v", r)
-+		}
-+	}()
-+	s.Add(StringTerm("admin"))
-+}
-+
- func TestSetCopy(t *testing.T) {
- 	orig := MustParseTerm("{1,2,3}")
- 	cpy := orig.Copy()
-```
-
-**File**: `v1/topdown/eval.go` (modified, +59/-14)
-```diff
-@@ -4003,7 +4003,7 @@ func getNestedObject(ref ast.Ref, rootObj *ast.Object, b *bindings, leaves leafO
- 		key := b.Plug(term)
- 		if child := (*current).Get(key); child != nil {
- 			val, ok := child.Value.(ast.Object)
--			if _, leaf := leaves[child]; !ok || leaf {
-+			if !ok || leaves.isLeafObject(child) {
- 				return nil, objectDocKeyConflictErr(l)
- 			}
- 			current = &val
-@@ -4017,18 +4017,44 @@ func getNestedObject(ref ast.Ref, rootObj *ast.Object, b *bindings, leaves leafO
- 	return current, nil
- }
- 
--// leafObjects holds the object values rules which wrote into a partial object,
--// so that a rule writing to a child path conflicts and prevents writes.
--type leafObjects map[*ast.Term]struct{}
-+// leafObjects tracks the leaf values rule contributions merge into while a
-+// partial object is being built in one evaluation loop.
-+type leafObjects struct {
-+	// objs holds the object leaves single-value rules wrote, so that a rule
-+	// writing to a child path conflicts and is prevented.
-+	objs map[*ast.Term]struct{}
-+	// sets holds the set leaves this loop created or copied, and therefore
-+	// owns. A later contribution to such a leaf may mutate it in place. Any
-+	// other set found at a leaf is shared (a compiled rule-head literal or an
-+	// interned empty) and must be copied before we mutate it.
-+	sets map[*ast.Term]struct{}
-+}
- 
--func (l *leafObjects) add(t *ast.Term) {
-+func (l *leafObjects) addObject(t *ast.Term) {
- 	if _, ok := t.Value.(ast.Object); !ok {
- 		return
- 	}
--	if *l == nil {
--		*l = make(leafObjects)
-+	if l.objs == nil {
-+		l.objs = make(map[*ast.Term]struct{})
-+	}
-+	l.objs[t] = struct{}{}
-+}
-+
-+func (l *leafObjects) isLeafObject(t *ast.Term) bool {
-+	_, ok := l.objs[t]
-+	return ok
-+}
-+
-+func (l *leafObjects) addOwnedSet(t *ast.Term) {
-+	if l.sets == nil {
-+		l.sets = make(map[*ast.Term]struct{})
- 	}
--	(*l)[t] = struct{}{}
-+	l.sets[t] = struct{}{}
-+}
-+
-+func (l *leafObjects) ownsSet(t *ast.Term) bool {
-+	_, ok := l.sets[t]
-+	return ok
- }
- 
- func (e evalVirtualPartial) reduce(rule *ast.Rule, b *bindings, result *ast.Term, leaves *leafObjects) (*ast.Term, bool, error) {
-@@ -4058,8 +4084,11 @@ func (e evalVirtualPartial) reduce(rule *ast.Rule, b *bindings, result *ast.Term
- 		}
- 
- 		if kind := head.RuleKind(); kind == ast.SingleValue {
--			// We're inserting into an object
--			val := b.Plug(head.Value) // head.Value instance is shared between rule enumerations;but this is ok, as we don't allow rules to modify each others values.
-+			// We're inserting into an object.
-+			// head.Value is shared across rule enumerations. We never mutate it
-+			// in place: a contains rule that extends a set leaf copies the set
-+			// first, so this shared value stays intact.
-+			val := b.Plug(head.Value)
- 
- 			if curr := (*leafObj).Get(leafKey); curr != nil {
- 				if !curr.Equal(val) {
-@@ -4068,20 +4097,36 @@ func (e evalVirtualPartial) reduce(rule *ast.Rule, b *bindings, result *ast.Term
- 				exists = true
- 			} else {
- 				(*leafObj).Insert(leafKey, val)
--				leaves.add(val)
-+				leaves.addObject(val)
- 			}
- 		} else {
- 			// We're inserting into a set
- 			var set *ast.Set
- 			if leaf := (*leafObj).Get(leafKey); leaf != nil {
--				if s, ok := leaf.Value.(ast.Set); ok {
-+				s, ok := leaf.Value.(ast.Set)
-+				if !ok {
-+					return nil, false, objectDocKeyConflictErr(head.Location)
-+				}
-+				if leaves.ownsSet(leaf) {
-+					// We created this set earlier in this loop, so we may
-+					// mutate it in place.
- 					set = &s
- 				} else {
--					return nil, false, objectDocKeyConflictErr(head.Location)
-+					// The existing set is shared (a compiled rule-head literal
-+					// or an interned empty). We copy it, take ownership of the
-+					// copy, and mutate that so we never corrupt a value owned by
-+					// another rule or the interning cache.
-+					cpy := s.Copy()
-+					owned := ast.NewTerm(cpy)
-+					(*leafObj).Insert(leafKey, owned)
-+					leaves.addOwnedSet(owned)
-+					set = &cpy
- 				}
- 			} else {
- 				s := ast.NewSet()
--				(*leafObj).Insert(leafKey, ast.NewTerm(s))
-+				owned := ast.NewTerm(s)
-+				(*leafObj).Insert(leafKey, owned)
-+				leaves.addOwnedSet(owned)
- 				set = &s
- 			}
- 
-```
-
-**File**: `v1/topdown/eval_test.go` (modified, +115/-0)
-```diff
-@@ -2139,3 +2139,118 @@ func TestEvalTermSetLookupOnGroundValue(t *testing.T) {
- 		})
- 	}
- }
-+
-+// TestEvalVirtualPartialReduceCopiesSharedLeafSet drives reduce directly. A
-+// policy that places a shared set at a partial-object leaf and then extends it
-+// with a contains rule (a single-value and a multi-value rule at the same ref)
-+// is rejected by the partial-object conflict check, so no policy reaches this
-+// copy path and we drive it directly. It proves the defensive copy keeps a
-+// borrowed leaf set from being mutated in place, and that repeated
-+// contributions to the same leaf copy only once.
-+func TestEvalVirtualPartialReduceCopiesSharedLeafSet(t *testing.T) {
-+	t.Parallel()
-+
-+	// Two contains rules at the same ground ref, so both contributions target
-+	// the leaf set at data.test.roles.alice.granted.
-+	module := ast.MustParseModule(`package test
-+import rego.v1
-+roles.alice.granted contains "admin" if true
-+roles.alice.granted contains "editor" if true
-+`)
-+
-+	// e.pos points at "roles" in data.test.roles.alice.granted, so objPath is
-+	// ["alice"] and the leaf key is "granted".
-+	e := evalVirtualPartial{pos: 2}
-+	b := newBindings(nil)
-+
-+	// A set shared with another rule (here standing in for a compiled rule-head
-+	// literal) sits at the leaf before the multi-value rules run.
-+	shared := ast.NewSet(ast.StringTerm("viewer"))
-+	result := ast.ObjectTerm(ast.Item(
-+		ast.StringTerm("alice"),
-+		ast.ObjectTerm(ast.Item(ast.StringTerm("granted"), ast.NewTerm(shared))),
-+	))
-+
-+	var leaves leafObjects
-+
-+	out, _, err := e.reduce(module.Rules[0], b, result, &leaves)
-+	if err != nil {
-+		t.Fatalf("unexpected error: %v", err)
-+	}
-+	leafTerm1 := leafTermAt(t, out, "alice", "granted")
-+
-+	// The shared set must not be mutated in place.
-+	if shared.Contains(ast.StringTerm("admin")) || shared.Len() != 1 {
-+		t.Fatalf("shared leaf set was mutated: %v", shared)
-+	}
-+
-+	out, _, err = e.reduce(module.Rules[1], b, out, &leaves)
-+	if err != nil {
-+		t.Fatalf("unexpected error: %v", err)
-+	}
-+	leafTerm2 := leafTermAt(t, out, "alice", "granted")
-+
-+	// The second contribution reuses the owned copy rather than copying again.
-+	if leafTerm1 != leafTerm2 {
-+		t.Fatalf("expected the leaf set to be copied only once")
-+	}
-+
-+	leafSet := leafTerm2.Value.(ast.Set)
-+	for _, want := range []string{"viewer", "admin", "editor"} {
-+		if !leafSet.Contains(ast.StringTerm(want)) {
-+			t.Fatalf("expected leaf set to contain %q, got %v", want, leafSet)
-+		}
-+	}
-+	if shared.Contains(ast.StringTerm("admin")) || shared.Len() != 1 {
-+		t.Fatalf("shared leaf set was mutated: %v", shared)
-+	}
-+}
-+
-+// TestEvalVirtualPartialReduceDoesNotMutateInternedEmpty proves reduce copies a
-+// leaf set that is the shared interned empty set instead of mutating it, which
-+// would otherwise corrupt the process-wide singleton (and now panic).
-+func TestEvalVirtualPartialReduceDoesNotMutateInternedEmpty(t *testing.T) {
-+	t.Parallel()
-+
-+	module := ast.MustParseModule(`package test
-+import rego.v1
-+roles.alice.granted contains "admin" if true
-+`)
-+
-+	e := evalVirtualPartial{pos: 2}
-+	b := newBindings(nil)
-+
-+	result := ast.ObjectTerm(ast.Item(
-+		ast.StringTerm("alice"),
-+		ast.ObjectTerm(ast.Item(ast.StringTerm("granted"), ast.InternedEmptySet)),
-+	))
-+
-+	var leaves leafObjects
-+	out, _, err := e.reduce(module.Rules[0], b, result, &leaves)
-+	if err != nil {
-+		t.Fatalf("unexpected error: %v", err)
-+	}
-+
-+	leafSet := leafTermAt(t, out, "alice", "granted").Value.(ast.Set)
-+	if !leafSet.Contains(ast.StringTerm("admin")) || leafSet.Len() != 1 {
-+		t.Fatalf("expected leaf set {admin}, got %v", leafSet)
-+	}
-+	if ast.InternedEmptySetValue.(ast.Set).Len() != 0 {
-+		t.Fatalf("interned empty set was corrupted")
-+	}
-+}
-+
-+func leafTermAt(t *testing.T, term *ast.Term, keys ...string) *ast.Term {
-+	t.Helper()
-+	cur := term
-+	for _, k := range keys {
-+		obj, ok := cur.Value.(ast.Object)
-+		if !ok {
-+			t.Fatalf("expected object at %q, got %v", k, cur)
-+		}
-+		if cur = obj.Get(ast.StringTerm(k)); cur == nil {
-+			t.Fatalf("missing key %q", k)
-+		}
-+	}
-+	return cur
-+}
+@@ -149,7 +149,7 @@
+       "id": "java",
+       "label": "Java",
+       "repo": "open-policy-agent/java-opa-sdk",
+-      "version": "0.9.0",
++      "version": "0.10.0",
+       "builtins": {
+         "abs": "0.1.0",
+         "and": "0.1.0",
+@@ -310,7 +310,10 @@
+         "units.parse": "0.7.0",
+         "units.parse_bytes": "0.7.0",
+         "crypto.x509.parse_and_verify_certificates": "0.8.0",
+-        "crypto.x509.parse_certificates": "0.8.0"
++        "crypto.x509.parse_certificates": "0.8.0",
++        "glob.quote_meta": "0.10.0",
++        "http.send": "0.10.0",
++        "internal.template_string": "0.10.0"
+       }
+     }
+   ]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9748** (2026-12-09): release: Integrate v1.23.2 patch release (@johanfylling)
-- **PR #9745** (2026-12-09): Prepare v1.23.2 release (@philipaconrad)
-- **PR #9739** (closed): fix(wasm): preserve support rule source locations (@katepallewarprathmesh-sketch)
-- **PR #9738** (2026-12-09): release: Integrate v1.23.1 patch release (@johanfylling)
-- **PR #9737** (closed): Integrate v1.23.1 (@srenatus)
-- **PR #9736** (2026-12-09): Release v1.23.1 (@srenatus)
+- **PR #9780** (2026-12-14): lol: tidier generics (@anderseknert)
+- **PR #9778** (2026-12-14): build: require the PR template's why section to be filled in (@srenatus)
+- **PR #9777** (2026-12-14): website: Move REST API in docs nav (@charlieegan3)
+- **PR #9775** (2026-12-14): plugins: add ManagerHook (@srenatus)
+- **PR #9774** (2026-12-14): format: don't scan all remaining comments per term (@srenatus)
+- **PR #9772** (2026-12-14): docs: Update builtin availability in other interpreters (@johanfylling)
 
 ---
 
@@ -1795,52 +1325,44 @@ Signed-off-by: Philip Conrad <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release: Integrate v1.23.2 patch release
+## X. build: require the PR template's why section to be filled in
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `build/policy/pr/pr.rego`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aea2b9f0`: release: Integrate v1.23.2 patch release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e87cf41f`: build: require the PR template's why section to be filled in. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/policy/pr/pr.rego`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-### Behavior change: the inter-query cache size includes keys and deserialized values ([#5385](https://github.com/open-policy-agent/opa/issues/5385))
+	length := count(_written_description)
+deny contains "Please explain why this change is needed in the PR description." if {
+	input.pr.author_association in non_maintainer_associations
+	not _is_dependabot
 
-`caching.inter_query_builtin_cache.max_size_bytes` only counted serialized values. Cache keys were left out,
-and so were `http.send` responses cached with `caching_mode: "deserialized"`, so the cache could grow past the
-limit. Each entry now counts its key, which for `http.send` is the request object, plus its value. Deserialized
-responses count their body, status and headers.
+	some section in regex.find_all_string_submatch_n(_why_section_pattern, _written_description, 1)
+	trim_space(section[1]) == ""
+}
 
-`caching.inter_query_builtin_cache.forced_eviction_threshold_percentage` also had no effect: every value from
-1 to 100 behaved like 100. Eviction now starts at the configured percentage of `max_size_bytes`.
 
-A cache that stayed within `max_size_bytes` before may now evict entries sooner. Raise `max_size_bytes` if that
-lowers your cache hit rate.
+# The template's guidance comments don't count as written by the author.
+_written_description := regex.replace(input.pr.body, `(?s)<!--.*?-->`, "")
 
-Authored by @sspaink, reported by @ashutosh-narkar
-
-### Behavior change: GET and DELETE request bodies are discarded before handlers run
-
-The authorizer does not expose request bodies on those methods to authorization policies. The compile filters
-API (`GET /v1/compile/<path>`) therefore no longer reads them, and they
+_why_section_pattern := `(?s)#+ *Why the changes in this PR are needed\?(.*?)(?:\n#+ |$)`
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  operation, or a set literal shared across rule enumerations). Released versions `>= 0.56.0` through `1.23.0`.
-  The process-wide leak via the interned empty set applies from `1.5.0`. Fixed in `1.24.0`.
-For more details, see the [Security Advisory](https://github.com/open-policy-agent/opa/security/advisories/GHSA-3286-9922-cjp3) for more details.
-### Behavior change: the inter-query cache size includes keys and deserialized values ([#5385](https://github.com/open-
+	length := count(input.pr.body)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aea2b9f0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e87cf41f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

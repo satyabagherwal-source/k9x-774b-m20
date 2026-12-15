@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T05:38:11.967Z",
-  "total_cycles_completed": 17949,
-  "total_learnings_persisted": 17949,
-  "total_rules_promoted": 15273,
+  "last_updated": "2026-12-15T06:01:23.660Z",
+  "total_cycles_completed": 17951,
+  "total_learnings_persisted": 17951,
+  "total_rules_promoted": 15275,
   "history": [
-    {
-      "timestamp": "2026-12-14T07:44:12.953Z",
-      "repository": "NativeScript/NativeScript",
-      "learningId": "learn-github-nativescript-nativescript",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T07:44:20.961Z",
-      "repository": "rerun-io/rerun",
-      "learningId": "learn-github-rerun-io-rerun",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T07:57:24.761Z",
       "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T05:38:11.967Z",
       "repository": "citusdata/citus",
       "learningId": "learn-github-citusdata-citus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T06:01:18.065Z",
+      "repository": "open-policy-agent/opa",
+      "learningId": "learn-github-open-policy-agent-opa",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T06:01:23.660Z",
+      "repository": "yugabyte/yugabyte-db",
+      "learningId": "learn-github-yugabyte-yugabyte-db",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

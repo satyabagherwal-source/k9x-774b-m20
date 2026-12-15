@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T05:49:51.409Z",
+  "last_updated": "2026-12-15T06:01:32.026Z",
   "total_records": 4107,
   "domains": {
     "A": {
@@ -10840,8 +10840,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "e036cfbad4062bf306bb7638cecf8153bb5168b8327a5176a2618dc57dfca432",
-      "created_at": "2026-12-15T04:42:07.348Z"
+      "content_hash": "eb808c0b606a2fe774f8b5949374feb1afc7690f9492047cc5b1dd66f0107fb5",
+      "created_at": "2026-12-15T06:01:32.026Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12139,8 +12139,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "repository": "open-policy-agent/opa",
-      "content_hash": "8c13f4158396f959cfa5da7d6ea4b89ea8efba97ddf53dc4acb5b8d708868849",
-      "created_at": "2026-12-12T07:53:57.667Z"
+      "content_hash": "a62922a695996f8156262b0e41ea3533b5d4fd0a39cf76edf0db1d34ffe98728",
+      "created_at": "2026-12-15T06:01:18.675Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants",
@@ -12208,8 +12208,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-learnings-technical-construction-intelligence-open-policy-.md",
       "repository": "open-policy-agent-opa-learnings",
-      "content_hash": "292563f251041f355ee457563b8318353516e925af10f879c6b106ad568db98d",
-      "created_at": "2026-12-10T13:06:40.252Z"
+      "content_hash": "b00c90c426e467046b06f458b7632ec325a26b95f4cc1ed141b754e4af729a8b",
+      "created_at": "2026-12-15T06:01:28.526Z"
     },
     "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-",
@@ -46011,8 +46011,8 @@
       "title": "Technical Construction Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yugabyte-yugabyte-db-technical-construction-intelligence-yugabyte-yugabyte-db-co.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "0a3369273916bacf6a2bf4d106b4ea3dfcf45e8f14b6538ea3cec2fd29859354",
-      "created_at": "2026-12-10T03:22:41.402Z"
+      "content_hash": "4db37f712283ad8ac32d501e3f6f0451865fe60856a59d4701c8cb5756894942",
+      "created_at": "2026-12-15T06:01:24.260Z"
     },
     "domain_intelligence-technical-construction-intelligence-atomicchat-inkling-2-mini-uncensored-gguf-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-atomicchat-inkling-2-mini-uncensored-gguf-co",
@@ -46106,8 +46106,8 @@
       "title": "Technical Construction Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yugabyte-yugabyte-db-learnings-technical-construction-intelligence-yugabyte-yuga.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "d1c395b3d0fa49a7d518ef1d5442987bf10d5d80d20421c50dc884701f2d7905",
-      "created_at": "2026-12-10T03:22:48.488Z"
+      "content_hash": "b7a4eda5e8e7b6e3e7d6c3cd2400a7f44e41f2c9e2718db82a3bdfbbf178bf9d",
+      "created_at": "2026-12-15T06:01:30.547Z"
     },
     "domain_intelligence-technical-construction-intelligence-ratatui-ratatui-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ratatui-ratatui-core-invariants",

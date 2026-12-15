@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `c6680ca7`  
+> **Source Version**: `f1b6c13d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T05:57:40.658Z  
+> **Timestamp**: 2026-12-15T06:01:22.154Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T05:57:40.654Z  
+> **Harvest Timestamp**: 2026-12-15T06:01:22.149Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10692 stars
+- **Stars / Engagement**: 10695 stars
 
 ---
 
@@ -2243,13 +2243,14 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40871** (2026-12-11): **[YSQL] Derive key access conditions from simple integer CASE filters**
-  *Symptoms*: Jira Link: [DB-27644](https://yugabyte.atlassian.net/browse/DB-27644) ### Description  ## Version  Tested on YugabyteDB 2026.1.3.2-b0, using the official `yugabytedb/yugabyte:2026.1.3.2-b1` image, on a three-node RF3 cluster. The table has four tablets. This is an optimization enhancement; results are correct.  ## Reproduction  ```sql CREATE TABLE yh_a (     id INT NOT NULL,     k SMALLINT NOT NULL CHECK (k BETWEEN 0 AND 255),     j INT,     v INT,     PRIMARY KEY (k HASH, id ASC) ) SPLIT INTO 4 TABLETS;  INSERT INTO yh_a SELECT k + 1,        k::smallint,        CASE WHEN k % 7 = 0 THEN NULL ELSE k % 3 END,        k % 5 FROM generate_series(0, 255) AS g(k);  ANALYZE yh_a;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE CASE WHEN k = 10 THEN 1 ELSE 0 END = 1;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE CASE k WHEN 10 THEN 1 ELSE 0 END = 1;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE CASE WHEN k = 10 THEN 1 END = 1;  -- Retain the original expression and add its necessary key condition. EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE CASE WHEN k = 10 THEN 1 ELSE 0 END = 1   AND k = 10; ```  Each query returns `(11, 10)`. The first three scan all four tablets. For the first query:  ```text Seq Scan on yh_a (actual rows=1 loops=1)   Storage Filter: (CASE WHEN (k = 10) THEN 1 ELSE 0 END = 1)   Storage Table 
+- **Issue #40958** (2026-12-14): **[#40866] Agents: Add an AutoFlag timing rule to REVIEW.md**
+  *Symptoms*: ## Summary  REVIEW.md asks for an AutoFlag in front of new disk and wire formats, but says nothing about when the AutoFlag should land. An AutoFlag that a release promotes while its feature is still off by default gates nothing on upgrades from that release. The later release that turns the feature on then starts it before upgrade finalization, while rollback is still allowed. #40866 is an example: `enable_quiescent_tablets` was promoted in 2026.2 while quiescent tablets were off there.  This adds one rule under "Persisted data and metadata": - A feature that is off by default keeps a plain or preview flag, and gets its AutoFlag in the release that turns it on. - Reviewers flag a change that turns a feature on behind an AutoFlag already listed in `src/yb/previous_auto_flags.json`, since an earlier release has promoted it.  ## Test plan  Review-guide change only (one line in REVIEW.md); no code or tests affected.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
   **Post-Mortem & Fix Analysis**:
-  > ai-spam, see https://github.com/yugabyte/yugabyte-db/issues/40870#issuecomment-7615364815
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40958) <!-- Reviewable:end --> 
+  > This is actually by design. `enable_quiescent_tablets` gates the infra of the feature. When its enabled it means the infra to use the feature is available.  The feature can still be unused or turned on/off on demand in later release or even with gFlag updates.  Also, an FYI `yb/previous_auto_flags.json` by itself is not sufficient since it does not track backports.
 
-- **Issue #40870** (2026-12-11): **[YSQL] Derive hash-key equality from identical inclusive bounds**
-  *Symptoms*: Jira Link: [DB-27643](https://yugabyte.atlassian.net/browse/DB-27643) ### Description  ## Version  Tested on YugabyteDB 2026.1.3.2-b0, using the official `yugabytedb/yugabyte:2026.1.3.2-b1` image, on a three-node RF3 cluster. The table has four tablets. This is an optimization enhancement; results are correct.  ## Reproduction  ```sql CREATE TABLE yh_a (     id INT NOT NULL,     k SMALLINT NOT NULL CHECK (k BETWEEN 0 AND 255),     j INT,     v INT,     PRIMARY KEY (k HASH, id ASC) ) SPLIT INTO 4 TABLETS;  INSERT INTO yh_a SELECT k + 1,        k::smallint,        CASE WHEN k % 7 = 0 THEN NULL ELSE k % 3 END,        k % 5 FROM generate_series(0, 255) AS g(k);  ANALYZE yh_a;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE k BETWEEN 10 AND 10;  EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE k >= 10   AND k <= 10;  -- Equivalent control. EXPLAIN (ANALYZE, DIST, COSTS OFF, TIMING OFF, SUMMARY OFF) SELECT id, k FROM yh_a WHERE k = 10; ```  All three return `(11, 10)`. The BETWEEN plan is:  ```text Seq Scan on yh_a (actual rows=1 loops=1)   Storage Filter: ((k >= 10) AND (k <= 10))   Storage Table Read Requests: 1   Storage Table Read Ops: 4   Storage Table Rows Scanned: 256 ```  The equality control is:  ```text Index Scan using yh_a_pkey on yh_a (actual rows=1 loops=1)   Index Cond: (k = 10)   Storage Table Read Requests: 1   Storage Table Read Ops: 1   Storage Table Rows Scanned: 1 ```  The explic
+- **Issue #40946** (2026-12-14): **[YSQL] count(*) filtered by a jsonb expression index fetches every matching document from the main table**
+  *Symptoms*: Jira Link: [DB-27696](https://yugabyte.atlassian.net/browse/DB-27696) ### Description  **Summary**  On a document table `(id bigint PRIMARY KEY, document jsonb)`, a `count(*)` filtered by an expression that an index covers still fetches every matching row from the main table. The index finds the rows in milliseconds; fetching the documents, which are only counted, takes 95% of the time. On a hash-distributed table that fetch touches every tablet, so the cost is much higher than the same plan in PostgreSQL.  Related: #23446 (index-only scan not used for index expressions), #34460 (same, for join keys). This issue is the `count(*)` / aggregate case on jsonb, with measurements.  **Version:** 2026.1.3.2, 4 tservers, RF 3.  **Schema**  ```sql CREATE TABLE docs (id bigint NOT NULL, document jsonb NOT NULL, PRIMARY KEY (id HASH)); CREATE UNIQUE INDEX docs_parent_key ON docs (((document->>'parentId')::bigint) HASH, (document->>'key') ASC); CREATE INDEX docs_parent_ts ON docs (((document->>'parentId')::bigint) HASH, (document->>'ts') DESC NULLS LAST, id DESC); ```  About 20 M rows, documents about 1.6 KB, parents with 1 to about 90 k documents each.  **Query**  ```sql SELECT count(*) FROM docs WHERE ((document->>'parentId')::bigint) = $1; ```  **Plan (parent with 6233 documents, cold)**  ``` Aggregate (actual time=266.368..266.369 rows=1 loops=1)   ->  YB Bitmap Table Scan on docs (actual time=50.077..265.487 rows=6233 loops=1)         Storage Table Read Requests: 7         Storage T
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2266,521 +2267,809 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb19b59d` (2026-12-11)
-**Commit Message**: [#37096,#39376] Docs: Revert AES-256 encryption at rest docs not yet in a release (#40824)
+### Incident Patch 1: `f1b6c13d` (2026-12-15)
+**Commit Message**: [PLAT-24427] YBA: Keep federated IAM cloud pairs in one list (#40713)
 
 ## Summary
 
-Reverts the documentation part of eaa2d75f7bd ([#37096,#39376]). The
-code is unchanged.
+Cross-cloud federated IAM decides in several places which node cloud can
+reach which storage cloud. Each place hard-coded "AWS or GCP". This
+change keeps the supported (node cloud → storage cloud) pairs in one
+list, `CrossCloudFederationDirections`, and makes every one of those
+places read it:
 
-The stable docs describe the latest release, but AES-256 data keys,
-`yb-admin set_encryption_algorithm`, and the
-`/api/v1/encryption-key-report` endpoint are not in any current release.
-So the stable encryption at rest page currently describes behavior users
-don't have.
+- Provider save: a cloud provider may name only targets its own cloud
+can reach (plus its own cloud, which only YBA reads); an on-prem
+provider may name any target.
+- Universe tasks: which providers get the federation subtask.
+- `ManageCloudFederation`: which target each node takes (`selectTarget`,
+now static and unit-tested).
+- `NodeAgentRpcPayload`: refuses to send node-agent an unsupported pair.
+- Backup preflight: which nodes need federation for a bucket, and which
+recorded node clouds to trust.
 
-- `secure/encryption-at-rest.md`: removes the AES-256 introduction and
-the "Migrate an existing cluster to AES-256" section, and puts the
-universe key instructions back to the 32/40/48-byte wording.
-- `admin/yb-admin.md`: removes `set_encryption_algorithm`.
+Node-agent gets the same list (`validateFederationDirection`) and
+refuses a pair it has no credentials for before writing anything.
 
-The docs can be restored in a separate PR, by reapplying the docs part
-of eaa2d75f7bd, when the feature is in a release (ie, 2027.1)
+The supported pairs are unchanged: AWS → GCS and GCP → S3. The list
+opens the checks; it does not carry a pair alone. A new node cloud also
+needs its `CloudProvider` value in node-ag
 
-## Test plan
-
-- [x] Docs-only. The reverse patch applied cleanly, and no other docs
-page links to the removed section or command (checked with grep).
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `docs/content/stable/admin/yb-admin.md` (modified, +0/-16)
+**File**: `managed/node-agent/app/task/configure_cloud_federation.go` (modified, +30/-1)
 ```diff
-@@ -2097,22 +2097,6 @@ yb-admin \
- * *master-addresses*: Comma-separated list of YB-Master hosts and ports. Default is `localhost:7100`.
- * *key-id*: Universe-unique identifier (can be any string, such as a string of a UUID) that will be associated to the universe key contained in the contents of *key-path* as a byte[].
- 
--#### set_encryption_algorithm
--
--Sets the encryption algorithm for newly written data files. With `AES_256_CTR`, new data files use 256-bit (AES-256) data keys. Existing files keep their keys until compaction rewrites them. Encryption at rest must be enabled, and any upgrade of the cluster must be finalized.
--
--Clusters that enable encryption at rest for the first time already use `AES_256_CTR`. Use this command to [migrate a cluster](../../secure/encryption-at-rest/#migrate-an-existing-cluster-to-aes-256) that enabled encryption at rest earlier.
--
--**Syntax**
--
--```sh
--yb-admin \
--    --master_addresses <master-addresses> set_encryption_algorithm <algorithm>
--```
--
--* *master-addresses*: Comma-separated list of YB-Master hosts and ports. Default is `localhost:7100`.
--* *algorithm*: `AES_256_CTR` or `AES_128_CTR`.
--
- #### disable_encryption_in_memory
- 
- Disables the in-memory encryption at rest for newly-written data files.
-```
-
-**File**: `docs/content/stable/secure/encryption-at-rest.md` (modified, +5/-49)
-```diff
-@@ -22,10 +22,6 @@ type: docs
- 
- You can enable and disable encryption at rest in a YugabyteDB cluster with a self-generated key.
- 
--YugabyteDB uses two layers of keys. Each data file (SST file or WAL segment) is encrypted with its own randomly generated data key, using AES in CTR mode. The data key is stored in the file header, encrypted with the cluster-wide _universe key_ that you supply. The strength of the universe key depends on the length of the key file you generate, as described in the following section.
--
--The data key size is recorded when encryption at rest is enabled for the first time. Clusters that enable encryption at rest for the first time use 256-bit (AES-256) data keys. Clusters that enabled it earlier keep 128-bit (AES-128) data keys, including after an upgrade, until you [migrate them to AES-256](#migrate-an-existing-cluster-to-aes-256).
--
- Note that encryption can be applied at the following levels:
- 
- - At the database layer, in which case the encryption process and its associated capabilities, such as key rotation, are cluster-wide.
-@@ -39,13 +35,13 @@ Note that encryption can be applied at the following levels:
- 
- You enable encryption as follows:
- 
--1. Generate a 48-byte universe key by executing the following command on your local file system:
-+1. Generate the universe key data of length 32, 40, or 48 by executing the following command on your local file system:
- 
-     ```sh
--    openssl rand -out /path/to/universe_key 48
-+    openssl rand -out /path/to/universe_key [ 32 | 40 | 48 ]
-     ```
- 
--    The first 16 bytes of the key file are used as the nonce and counter, and the rest is the AES key. A 48-byte file is therefore an AES-256 key. Key files of 32 and 40 bytes are also accepted, and give AES-128 and AES-192 respectively.
-+    Note that larger keys are more secure with slightly worse performance.
- 
- 1. Copy the key to master nodes. In the following example, assume a 3-node RF=3 cluster with `MASTER_ADDRESSES=ip1:7100,ip2:7100,ip3:7100`. Choose any string `<key_id>` for this key and use yb-admin to copy the key to each of the masters:
- 
-@@ -88,7 +84,7 @@ You can rotate the new key as follows:
- 1. Create the key to be rotated by executing the following command:
- 
-     ```sh
--    openssl rand -out /path_to_universe_key_2 48
-+    openssl rand -out /path_to_universe_key_2 [ 32 | 40 | 48 ]
-     ```
- 
-     Make sure to use a different key path to avoid overwriting the previous key file.
-@@ -108,7 +104,7 @@ You can rotate the new key as follows:
-     yb-admin --master_addresses $MASTER_ADDRESSES rotate_universe_key_in_memory <key_id_2>
-     ```
- 
--    The new universe key encrypts new data. Existing files stay under the previous universe key until compaction rewrites them. The [encryption key report](#migrate-an-existing-cluster-to-aes-256) on each YB-TServer shows how many files are still under each universe key. Keep every rotated universe key; the cluster needs it to read that data.
-+    The new universe key encrypts new data. Existing files stay under the previous universe key until compaction rewrites them. There is no indicator of how much data is still under an earlier universe key. Keep every rotated universe key; the cluster needs it to read that data.
- 
- 1. Verify the new key. To do this, check that the new key is encrypting the cluster, as follows:
- 
-@@ -124,46 +120,6 @@ You can rotate the new key as follows:
- 
-     `<key_id_2>` must be different from the previous `<key_id>`.
- 
--## Migrate an existing cluster to AES-256
--
--Clusters that enabled encryption at rest before AES-256 became the default, or with a 32-byte universe key, have data protected by 128-bit keys. They remain supported. You can move such a cluster to AES-256 in place, without downtime, as follows. If you are upgrading the cluster, finalize the upgrade first.
--
--1. Rotate to a 48-byte universe key by following the steps in [Rotate new key](#rotate-new-key).
--
--1. Switch new data files to 256-bit data keys:
--
--    ```sh
--    yb-admin --master_addresses $MASTER_ADDRESSES set_encryption_algorithm AES_256_CTR
--    ```
--
--    YB-TServers pick up the change on their next heartbeat to the YB-Master leader.
--
--1. Perform a rolling restart of the YB-TServers, one node at a time.
--
--    The restart is not needed for the new key size: after the previous step, new data files, including those written by compaction, already use 256-bit keys. It is needed for each tablet's RocksDB `MANIFEST` file, which records the key range of every data file. A tablet keeps appending to the same `MANIFEST`, under the key it was created with, until the tablet is reopened, so without a restart the `MANIFEST` stays on its 128-bit key after every data file has been rewritten.
--
--1. Rewrite existing data by running a full compaction of every table, including indexes. For example:
--
--    ```sh
--    yb-admin --master_addresses $MASTER_ADDRESSES compact_table ysql.yugabyte table_name 3600
--    ```
--
--    Compaction rewrites every data file u
-```
-
----
-
-### Incident Patch 2: `88f9b4f2` (2026-12-10)
-**Commit Message**: [PLAT-24438] YBA: Gate the multi-provider create-universe UI behind a runtime config (#40712)
-
-The multi-provider create-universe UI was gated by a source constant,
-`ENABLE_MULTI_PROVIDER_CREATE = false`, so enabling it meant editing
-code and rebuilding. This moves the gate to a runtime config, so it can
-be turned on per YBA while the feature is in development.
-
-## What changed
-
-- New runtime config `yb.ui.feature_flags.enable_multi_provider_ui`:
-GLOBAL scope, `INTERNAL` tag (so it is not listed in
-`RUNTIME-FLAGS.md`), default `false` in `reference.conf`. It gates
-display only; the universe API is unaffected.
-- `useRuntimeConfigValues` returns a new `enableMultiProviderUi`. The
-customer-scope fetch it already does uses `includeInherited=true`, which
-also returns GLOBAL keys, so no new request is added.
-- The nine components and hooks that read `ENABLE_MULTI_PROVIDER_CREATE`
-now read that value, and the constant is deleted rather than kept as a
-second gate.
-- `isMultiProviderPlacement` (and its deprecated alias
-`isMultiProviderGuided`) is a plain function, so it takes the flag as an
-explicit first argument. Its two callers, `ResilienceAndRegions` and
-`RegionSelection`, pass the hook
-
-**File**: `managed/src/main/java/com/yugabyte/yw/common/config/GlobalConfKeys.java` (modified, +9/-0)
-```diff
-@@ -2247,6 +2247,15 @@ public class GlobalConfKeys extends RuntimeConfigKeysModule {
-               + " or storage config that already has it set keeps working regardless.",
-           ConfDataType.BooleanType,
-           ImmutableList.of(ConfKeyTags.PUBLIC));
-+  public static final ConfKeyInfo<Boolean> enableMultiProviderUi =
-+      new ConfKeyInfo<>(
-+          "yb.ui.feature_flags.enable_multi_provider_ui",
-+          ScopeType.GLOBAL,
-+          "Enable Multi-Provider Universe Creation UI",
-+          "Shows the multi-provider selection and per-provider placement and hardware steps in the"
-+              + " create universe wizard. Display only; the universe API is unaffected.",
-+          ConfDataType.BooleanType,
-+          ImmutableList.of(ConfKeyTags.INTERNAL));
-   public static final ConfKeyInfo<Boolean> enableS3BackupProxy =
-       new ConfKeyInfo<>(
-           "yb.ui.feature_flags.enable_s3_backup_proxy",
-```
-
-**File**: `managed/src/main/resources/reference.conf` (modified, +2/-0)
-```diff
-@@ -295,6 +295,8 @@ yb {
-       enable_signing_region=false
-       # Cross-cloud federated IAM is in preview; hide its fields until explicitly enabled.
-       enable_cross_cloud_federated_iam=false
-+      # Multi-provider create-universe UI is in development; hidden until explicitly enabled.
-+      enable_multi_provider_ui=false
-       enable_s3_backup_proxy=false
-       enable_new_perf_advisor_ui=true
-       enable_new_universe_experience=true
-```
-
-**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/CreateUniverse.tsx` (modified, +3/-2)
-```diff
-@@ -7,6 +7,7 @@
-  * http://github.com/YugaByte/yugabyte-db/blob/master/licenses/POLYFORM-FREE-TRIAL-LICENSE-1.0.0.txt
-  */
- 
-+import { useRuntimeConfigValues } from './helpers/utils';
- import { useEffect, useMemo, useRef, useState } from 'react';
- import { useSelector } from 'react-redux';
- import { useMethods } from 'react-use';
-@@ -42,7 +43,6 @@ import YBLogo from '../../../assets/yb_logo.svg';
- import Close from '../../../assets/close rounded.svg';
- import { CircularProgress } from '@material-ui/core';
- import {
--  ENABLE_MULTI_PROVIDER_CREATE,
-   getPrimaryProvider,
-   isMultiProvider
- } from './helpers/providerConfigurations';
-@@ -111,9 +111,10 @@ export function CreateUniverse() {
-   const isK8s =
-     generalSettings?.cloud === CloudType.kubernetes ||
-     getPrimaryProvider(generalSettings)?.code === CloudType.kubernetes;
-+  const { enableMultiProviderUi } = useRuntimeConfigValues();
-   const multiHardwareIncomplete =
-     activeStep === CreateUniverseSteps.INSTANCE &&
--    ENABLE_MULTI_PROVIDER_CREATE &&
-+    enableMultiProviderUi &&
-     isMultiProvider(generalSettings) &&
-     !areAllProvidersInstanceConfigured(
-       generalSettings?.providerConfigurations ?? [],
-```
-
-**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/helpers/placementsByProvider.test.ts` (modified, +9/-9)
-```diff
-@@ -13,7 +13,6 @@ import {
-   stampRegionProviderUuid
- } from './placementsByProvider';
- import { ResilienceFormMode } from '../steps/resilence-regions/dtos';
--import { ENABLE_MULTI_PROVIDER_CREATE } from './providerConfigurations';
- 
- function provider(uuid: string, code: CloudType = CloudType.aws): ProviderType {
-   return { uuid, code } as ProviderType;
-@@ -80,16 +79,17 @@ describe('placementsByProvider helpers', () => {
-     expect(stampRegionProviderUuid(region('r1'), 'p1').providerUuid).toBe('p1');
-   });
- 
--  it('isMultiProviderPlacement includes Guided and Expert when flag on and count >= 2', () => {
-+  it('isMultiProviderPlacement includes Guided and Expert only when enabled and count >= 2', () => {
-     const multi = { providerConfigurations: [provider('a'), provider('b')] };
--    expect(isMultiProviderPlacement(multi, ResilienceFormMode.GUIDED)).toBe(
--      ENABLE_MULTI_PROVIDER_CREATE
--    );
--    expect(isMultiProviderPlacement(multi, ResilienceFormMode.EXPERT_MODE)).toBe(
--      ENABLE_MULTI_PROVIDER_CREATE
--    );
-+    expect(isMultiProviderPlacement(true, multi, ResilienceFormMode.GUIDED)).toBe(true);
-+    expect(isMultiProviderPlacement(true, multi, ResilienceFormMode.EXPERT_MODE)).toBe(true);
-+    expect(isMultiProviderPlacement(false, multi, ResilienceFormMode.GUIDED)).toBe(false);
-     expect(
--      isMultiProviderPlacement({ providerConfigurations: [provider('a')] }, ResilienceFormMode.EXPERT_MODE)
-+      isMultiProviderPlacement(
-+        true,
-+        { providerConfigurations: [provider('a')] },
-+        ResilienceFormMode.EXPERT_MODE
-+      )
-     ).toBe(false);
-   });
- });
-```
-
-**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/helpers/placementsByProvider.ts` (modified, +5/-3)
-```diff
-@@ -14,7 +14,7 @@ import {
-   RESILIENCE_FORM_MODE,
-   RESILIENCE_TYPE
- } from '../fields/FieldNames';
--import { ENABLE_MULTI_PROVIDER_CREATE, isMultiProvider } from './providerConfigurations';
-+import { isMultiProvider } from './providerConfigurations';
- 
- /** Form/context map: provider uuid → selected regions (stamped with providerUuid). */
- export type RegionsByProvider = Record<string, Region[]>;
-@@ -33,11 +33,12 @@ const emptyPlacementSlice = (): ResilienceAndRegionsProps => ({
-  * Guided: PLAT-22500. Expert: PLAT-22501.
-  */
- export function isMultiProviderPlacement(
-+  enabled: boolean,
-   generalSettings?: Pick<GeneralSettingsProps, 'providerConfigurations'> | null,
-   formMode?: ResilienceFormMode | null
- ): boolean {
-   return (
--    ENABLE_MULTI_PROVIDER_CREATE &&
-+    enabled &&
-     isMultiProvider(generalSettings) &&
-     (formMode == null ||
-       formMode === ResilienceFormMode.GUIDED ||
-@@ -47,10 +48,11 @@ export function isMultiProviderPlacement(
- 
- /** @deprecated Prefer {@link isMultiProviderPlacement} (includes Expert multi). */
- export function isMultiProviderGuided(
-+  enabled: boolean,
-   generalSettings?: Pick<GeneralSettingsProps, 'providerConfigurations'> | null,
-   formMode?: ResilienceFormMode | null
- ): boolean {
--  return isMultiProviderPlacement(generalSettings, formMode);
-+  return isMultiProviderPlacement(enabled, generalSettings, formMode);
+@@ -185,6 +185,9 @@ func (h *ConfigureCloudFederation) restartYbc(ctx context.Context) error {
+ // Templates are deterministic, so identical inputs render identical files; comparing the hash to
+ // the applied stamp is equivalent to comparing rendered content, without re-rendering here.
+ func (h *ConfigureCloudFederation) desiredStateHash(ybHome string) (string, error) {
++	if err := validateFederationDirection(h.param.GetSourceCloud(), h.param.GetTargetCloud()); err != nil {
++		return "", err
++	}
+ 	var canonical string
+ 	switch h.param.GetTargetCloud() {
+ 	case pb.ConfigureCloudFederationInput_GCP:
+@@ -483,7 +486,33 @@ func (h *ConfigureCloudFederation) dropInDir() (string, bool, error) {
+ 	return filepath.Join(systemSystemdUnitDir, ybcServiceDropInDirName), false, nil
  }
  
- export function stampRegionProviderUuid(region: Region, providerUuid: string): Region {
-```
-
-**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/helpers/providerConfigurations.ts` (modified, +0/-6)
-```diff
-@@ -4,12 +4,6 @@ import { GeneralSettingsProps, ProviderType } from '../steps/general-settings/dt
- /** Max selected provider configs in create-universe (multi-provider). */
- export const MAX_PROVIDER_CONFIGURATIONS = 3;
- 
--/**
-- * Code-only gate for General Settings multi-provider UI (PLAT-22499).
-- * Flip to true in source to enable; not an ops runtime config.
-- */
--export const ENABLE_MULTI_PROVIDER_CREATE = false;
--
- /**
-  * Code-only gate for Add / Edit / Remove Infrastructure Provider on the Edit Universe
-  * Placement tab. Stays false until the backend can (a) add provider_specs to a legacy
-```
-
-**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/helpers/utils.ts` (modified, +4/-0)
-```diff
-@@ -40,6 +40,9 @@ export const useRuntimeConfigValues = (providerUUID?: string) => {
- 
-   const enableAzOverridesK8s = getConfigValue(RuntimeConfigKey.ENABLE_AZ_OVERRIDES_K8S) === 'true';
- 
-+  const enableMultiProviderUi =
-+    getConfigValue(RuntimeConfigKey.ENABLE_MULTI_PROVIDER_UI) === 'true';
+-// Audience allowlist for GCS-on-AWS: interpolated into the external_account JSON
++type federationDirection struct {
++	source, target pb.ConfigureCloudFederationInput_CloudProvider
++}
 +
-   const enablePrimaryRf9 = getConfigValue(RuntimeConfigKey.ENABLE_PRIMARY_RF_9) === 'true';
++// federationDirections lists the (node cloud -> storage cloud) pairs this node-agent can
++// configure. Keep in step with YBA's CrossCloudFederationDirections.
++var federationDirections = map[federationDirection]bool{
++	// GCS-on-AWS: the node presents its AWS identity to GCP Workload Identity Federation.
++	{pb.ConfigureCloudFederationInput_AWS, pb.ConfigureCloudFederationInput_GCP}: true,
++	// S3-on-GCP: the node exchanges its GCE token for AWS credentials.
++	{pb.ConfigureCloudFederationInput_GCP, pb.ConfigureCloudFederationInput_AWS}: true,
++}
++
++// validateFederationDirection rejects a pair this node-agent has no artifacts for, rather than
++// writing credentials that cannot work. A YBA that predates the source field sends none, and
++// the target alone decides.
++func validateFederationDirection(source, target pb.ConfigureCloudFederationInput_CloudProvider) error {
++	if source == pb.ConfigureCloudFederationInput_CLOUD_PROVIDER_UNSPECIFIED {
++		return nil
++	}
++	if !federationDirections[federationDirection{source, target}] {
++		return fmt.Errorf("federation from %s to %s is not supported", source, target)
++	}
++	return nil
++}
++
++// Audience allowlist for GCS federation: interpolated into the external_account JSON
+ // template, so the charset excludes quotes/backslashes/whitespace (JSON-safe).
+ var gcpAudienceRegex = regexp.MustCompile(`^[A-Za-z0-9._:/-]{1,512}$`)
  
-   // Memoized so effects depending on it run only when the config changes.
-@@ -64,6 +67,7 @@ export const useRuntimeConfigValues = (providerUUID?: string) => {
-     ebsVolumeEnabled,
-     enableAzOverridesK8s,
-     enablePrimaryRf9,
-+    enableMultiProviderUi,
-     devUserTags
-   };
- };
 ```
 
-**File**: `managed/ui/src/redesign/features-v2/universe/create-universe/steps/general-settings/GeneralSettings.tsx` (modified, +4/-3)
+**File**: `managed/node-agent/app/task/configure_cloud_federation_test.go` (modified, +21/-0)
 ```diff
-@@ -8,6 +8,7 @@
-  * http://github.com/YugaByte/yugabyte-db/blob/master/licenses/POLYFORM-FREE-TRIAL-LICENSE-1.0.0.txt
-  */
+@@ -134,3 +134,24 @@ func TestValidateS3Inputs(t *testing.T) {
+ 		}
+ 	}
+ }
++
++// Every (source, target) pair: a node configured for any other would get credentials that cannot
++// work.
++func TestValidateFederationDirection(t *testing.T) {
++	const none, aws, gcp = pb.ConfigureCloudFederationInput_CLOUD_PROVIDER_UNSPECIFIED,
++		pb.ConfigureCloudFederationInput_AWS, pb.ConfigureCloudFederationInput_GCP
++	for pair, ok := range map[[2]pb.ConfigureCloudFederationInput_CloudProvider]bool{
++		{aws, gcp}: true, {gcp, aws}: true, {none, gcp}: true, {none, aws}: true,
++		{aws, aws}: false, {gcp, gcp}: false, {aws, none}: false, {gcp, none}: false,
++	} {
++		if err := validateFederationDirection(pair[0], pair[1]); (err == nil) != ok {
++			t.Errorf("%s -> %s: want supported=%t, got %v", pair[0], pair[1], ok, err)
++		}
++	}
++	// The check runs before any artifact is rendered.
++	h := gcsHandler("//iam.googleapis.com/projects/1/providers/a")
++	h.param.SourceCloud = gcp
++	if _, err := h.desiredStateHash("/home/yugabyte"); err == nil {
++		t.Error("GCP -> GCS hashed, want an unsupported-direction error")
++	}
++}
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/UniverseDefinitionTaskBase.java` (modified, +4/-3)
+```diff
+@@ -134,6 +134,7 @@
+ import com.yugabyte.yw.models.configs.CustomerConfig;
+ import com.yugabyte.yw.models.helpers.CloudInfoInterface;
+ import com.yugabyte.yw.models.helpers.CloudSpecificInfo;
++import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
+ import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
+ import com.yugabyte.yw.models.helpers.DeviceInfo;
+ import com.yugabyte.yw.models.helpers.ManagedLoadBalancer;
+@@ -1584,9 +1585,9 @@ protected void createConfigureCloudFederationTasks(
+       return;
+     }
+     Common.CloudType providerCloud = userIntent.providerType;
+-    if ((providerCloud != Common.CloudType.aws
+-            && providerCloud != Common.CloudType.onprem
+-            && providerCloud != Common.CloudType.gcp)
++    // On-prem nodes may run on any cloud; other providers must be a federation source.
++    if ((providerCloud != Common.CloudType.onprem
++            && !CrossCloudFederationDirections.isSource(providerCloud))
+         || !NodeAgentClient.isCloudTypeSupported(providerCloud)) {
+       return;
+     }
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/payload/NodeAgentRpcPayload.java` (modified, +7/-0)
+```diff
+@@ -48,6 +48,7 @@
+ import com.yugabyte.yw.models.TelemetryProvider;
+ import com.yugabyte.yw.models.Universe;
+ import com.yugabyte.yw.models.helpers.CloudInfoInterface;
++import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
+ import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
+ import com.yugabyte.yw.models.helpers.DeviceInfo;
+ import com.yugabyte.yw.models.helpers.NodeDetails;
+@@ -746,6 +747,12 @@ public ConfigureCloudFederationInput setupConfigureCloudFederationBits(
+       throw new RuntimeException(
+           "Source and target cloud are required to configure cross-cloud federation");
+     }
++    if (!CrossCloudFederationDirections.isSupported(sourceCloud, target.targetCloud)) {
++      throw new RuntimeException(
++          String.format(
++              "Cross-cloud federation from %s to %s is not supported",
++              sourceCloud, target.targetCloud));
++    }
+     builder.setSourceCloud(toProto(sourceCloud));
+     builder.setTargetCloud(toProto(target.targetCloud));
  
-+import { useRuntimeConfigValues } from '../../helpers/utils';
- import { forwardRef, useContext, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
- import { FormProvider, useForm } from 'react-hook-form';
- import { useQuery } from 'react-query';
-@@ -53,7 +54,6 @@ import { Box } from '@material-ui/core';
- import {
-   cloudCodes,
-   crossedProviderCountBoundary,
--  ENABLE_MULTI_PROVIDER_CREATE,
-   includesKubernetesCloud
- } from '../../helpers/providerConfigurations';
- import { providerUuidSetKey } from '../../helpers/instanceByProvider';
-@@ -118,7 +118,8 @@ export const GeneralSettings = forwardRef<StepsRef>((_, forwardRef) => {
-   const { errors } = methods.formState;
-   const cloud = methods.watch(CLOUD);
-   // Library toggle stores multi mode as a cloud array.
--  const multiUi = ENABLE_MULTI_PROVIDER_CREATE && Array.isArray(cloud);
-+  const { enableMultiProviderUi } = useRuntimeConfigValues();
-+  const multiUi = enableMultiProviderUi && Array.isArray(cloud);
-   const selectedClouds = cloudCodes(cloud);
-   const providerConfigurations = methods.watch(PROVIDER_CONFIGURATIONS);
-   const primaryProviderUuid = providerConfigurations?.[0]?.uuid;
-@@ -205,7 +206,7 @@ export const GeneralSettings = forwardRef<StepsRef>((_, forwardRef) => {
-             <CloudField<GeneralSettingsProps>
-               name={CLOUD}
-               label={t('cloudProvider')}
--              showMultiToggle={ENABLE_MULTI_PROVIDER_CREATE}
-+              showMultiToggle={enableMultiProviderUi}
-               multiToggleLabel={t('spanAcrossProviders')}
-               disableKubernetes={multiUi}
-             />
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/subtasks/ManageCloudFederation.java` (modified, +66/-29)
+```diff
+@@ -12,6 +12,7 @@
+ import com.yugabyte.yw.forms.UniverseDefinitionTaskParams.Cluster;
+ import com.yugabyte.yw.models.NodeAgent;
+ import com.yugabyte.yw.models.Universe;
++import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
+ import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
+ import com.yugabyte.yw.models.helpers.NodeDetails;
+ import java.util.Collections;
+@@ -89,22 +90,28 @@ universe, node, taskParams(), null, null, nodeAgent),
+       return;
+     }
+ 
+-    // For aws/gcp the provider already names the cloud every node runs on. For on-prem it does
++    // A cloud provider already names the cloud every node runs on. For on-prem it does
+     // not, so the node's own metadata service is what decides.
+     CloudType sourceCloud =
+         providerCloud == CloudType.onprem
+             ? detectAndPersistPhysicalCloud(universe, node)
+             : providerCloud;
+-    CrossCloudFederationTarget target = resolveTarget(sourceCloud);
++    CrossCloudFederationTarget target =
++        selectTarget(
++            taskParams().nodeName,
++            sourceCloud,
++            providerCloud != CloudType.onprem,
++            taskParams().targets);
+     if (target == null) {
+       // Nothing for this node to do: every cloud its provider configures is one it reaches
+       // natively, or it is not a cloud VM at all. Skipping keeps a provider that carries a single
+-      // target usable by a universe whose nodes span both clouds.
++      // target usable by a universe whose nodes span several clouds.
+       log.info(
+-          "Skipping cloud federation on {}: it runs on {} and its provider configures only {}",
++          "Skipping cloud federation on {}: it runs on {} and none of what its provider"
++              + " configures ({}) needs federation from there",
+           taskParams().nodeName,
+           sourceCloud,
+-          configuredTargetClouds());
++          configuredTargetClouds(taskParams().targets));
+       return;
+     }
+ 
+@@ -121,57 +128,87 @@ universe, node, taskParams(), sourceCloud, target, nodeAgent),
+   }
+ 
+   /**
+-   * The one target this node needs, or null when it needs none.
++   * The one target a node on {@code sourceCloud} needs, or null when it needs none.
+    *
+-   * <p>Fails only when the node's cloud could not be determined - configuring a guess would write
+-   * credentials that cannot work, and would hide a node that should have been federated. A node
+-   * whose cloud IS known but has no foreign target simply has nothing to do: it reaches every cloud
+-   * its provider configures natively, or it is not a cloud VM at all. That is a legitimate
+-   * configuration, not an error, and skipping it is what lets one provider carry a single target
+-   * while its universe spans both clouds.
++   * <p>Fails when the node's cloud could not be determined - configuring a guess would write
++   * credentials that cannot work, and would hide a node that should have been federated. Also fails
++   * when the provider names the node's cloud ({@code sourceFixedByProvider}) yet configures a
++   * target that cloud cannot federate to. A node whose cloud is known but has no reachable foreign
++   * target simply has nothing to do: it reaches every cloud its provider configures natively, or it
++   * is not a cloud VM at all. Skipping it is what lets one provider carry a single target while its
++   * universe spans several clouds.
+    */
+   @Nullable
+-  private CrossCloudFederationTarget resolveTarget(@Nullable CloudType sourceCloud) {
++  static CrossCloudFederationTarget selectTarget(
++      String nodeName,
++      @Nullable CloudType sourceCloud,
++      boolean sourceFixedByProvider,
++      @Nullable List<CrossCloudFederationTarget> targets) {
+     if (sourceCloud == null) {
+       throw new IllegalStateException(
+           String.format(
+               "Cannot configure federated IAM on %s: the cloud it runs on could not be determined,"
+                   + " so any direction chosen for it would be a guess. Check that the node can"
+                   + " reach its instance metadata service.",
+-              taskParams().nodeName));
++              nodeName));
+     }
+     // Real hardware cannot present a cloud identity, so there is no federation to set up.
+-    if (sourceCloud != CloudType.aws && sourceCloud != CloudType.gcp) {
++    if (!CrossCloudFederationDirections.isSource(sourceCloud)) {
+       return null;
+     }
+     // A node needs federation only for the clouds it is not running on; same-cloud access is
+     // native and must not be replaced with federated credentials.
+     List<CrossCloudFederationTarget> foreign =
+-        taskParams().targets == null
++        targets == null
+             ? Collections.emptyList()
+-            : taskParams().targets.stream()
++            : targets.stream()
+                 .filter(t -> t != null && t.isUsable() && t.targetCloud != sourceCloud)
+                 .collect(Collectors.toList());
+-    if (foreign.isEmpty()) {
++    List<CrossCl
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/common/backuprestore/BackupHelper.java` (modified, +17/-13)
+```diff
+@@ -80,6 +80,7 @@
+ import com.yugabyte.yw.models.configs.data.CustomerConfigStorageS3Data;
+ import com.yugabyte.yw.models.helpers.CloudInfoInterface;
+ import com.yugabyte.yw.models.helpers.CommonUtils;
++import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
+ import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
+ import com.yugabyte.yw.models.helpers.CustomerConfigConsts;
+ import com.yugabyte.yw.models.helpers.NodeDetails;
+@@ -106,6 +107,7 @@
+ import org.apache.commons.collections4.CollectionUtils;
+ import org.apache.commons.collections4.MapUtils;
+ import org.apache.commons.collections4.Predicate;
++import org.apache.commons.lang3.EnumUtils;
+ import org.apache.commons.lang3.StringUtils;
+ import org.apache.pekko.Done;
+ import org.apache.pekko.actor.CoordinatedShutdown;
+@@ -1409,10 +1411,11 @@ private void validateCrossCloudFederationConfigured(
+       }
+       for (NodeDetails node : universe.getRunningTserversinCluster(cluster.uuid)) {
+         CloudType nodeCloud = nodeCloud(universe, cluster, node, probeNodes);
+-        // Only a VM on the other cloud can be federated; a node on the bucket's cloud reaches it
+-        // natively, and one whose cloud is unknown is left to the YBC check.
+-        if ((nodeCloud == CloudType.aws || nodeCloud == CloudType.gcp)
+-            && nodeCloud != bucketCloud) {
++        // Only a node whose cloud can federate to the bucket's cloud needs it; a node on the
++        // bucket's cloud reaches it natively, and one whose cloud is unknown is left to the YBC
++        // check.
++        if (nodeCloud != null
++            && CrossCloudFederationDirections.isSupported(nodeCloud, bucketCloud)) {
+           throw new PlatformServiceException(
+               BAD_REQUEST,
+               String.format(
+@@ -1435,12 +1438,12 @@ private void validateCrossCloudFederationConfigured(
+ 
+   /**
+    * The cloud a node runs on, or null when it cannot be told. An on-prem node's cloud is recorded
+-   * when federation is configured on it; until then it is probed here. An AWS or GCP answer is
+-   * recorded the same way, so later prechecks do not probe that node again. Any other answer is
+-   * not: a metadata service that was only slow to answer looks the same as a physical machine. For
+-   * the same reason a recorded {@code onprem} is not trusted and the node is probed again: {@code
+-   * ManageCloudFederation} records whatever its probe answered. Without {@code probe}, a node that
+-   * would need a probe is unknown.
++   * when federation is configured on it; until then it is probed here. An answer naming a cloud
++   * that can federate is recorded the same way, so later prechecks do not probe that node again.
++   * Any other answer is not: a metadata service that was only slow to answer looks the same as a
++   * physical machine. For the same reason a recorded {@code onprem} is not trusted and the node is
++   * probed again: {@code ManageCloudFederation} records whatever its probe answered. Without {@code
++   * probe}, a node that would need a probe is unknown.
+    */
+   @Nullable
+   private CloudType nodeCloud(Universe universe, Cluster cluster, NodeDetails node, boolean probe) {
+@@ -1449,8 +1452,9 @@ private CloudType nodeCloud(Universe universe, Cluster cluster, NodeDetails node
+       return providerCloud;
+     }
+     String physicalCloud = node.cloudInfo == null ? null : node.cloudInfo.physicalCloud;
+-    if (CloudType.aws.name().equals(physicalCloud) || CloudType.gcp.name().equals(physicalCloud)) {
+-      return CloudType.valueOf(physicalCloud);
++    CloudType recorded = EnumUtils.getEnum(CloudType.class, physicalCloud);
++    if (recorded != null && CrossCloudFederationDirections.isSource(recorded)) {
++      return recorded;
+     }
+     if (!probe) {
+       return null;
+@@ -1460,7 +1464,7 @@ private CloudType nodeCloud(Universe universe, Cluster cluster, NodeDetails node
+             universe,
+             node,
+             confGetter.getConfForScope(universe, UniverseConfKeys.nodeCloudDetectionTimeout));
+-    if (detected == CloudType.aws || detected == CloudType.gcp) {
++    if (detected != null && CrossCloudFederationDirections.isSource(detected)) {
+       String nodeName = node.nodeName;
+       String probedIp = node.cloudInfo.private_ip;
+       Universe.saveDetails(
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/models/configs/validators/ProviderFieldsValidator.java` (modified, +11/-11)
+```diff
+@@ -6,7 +6,6 @@
+ 
+ import com.fasterxml.jackson.databind.JsonNode;
+ import com.fasterxml.jackson.databind.node.ArrayNode;
+-import com.google.common.collect.ImmutableSet;
+ import com.google.common.collect.SetMultimap;
+ import com.google.inject.Inject;
+ import com.yugabyte.yw.commissioner.Common.CloudType;
+@@ -19,6 +18,7 @@
+ import com.yugabyte.yw.models.Provider;
+ import com.yugabyte.yw.models.helpers.BaseBeanValidator;
+ import com.yugabyte.yw.models.helpers.CloudInfoInterface;
++import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
+ import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
+ import java.util.HashSet;
+ import java.util.List;
+@@ -55,16 +55,12 @@ protected void throwMultipleProviderValidatorError(
+     throwMultipleBeanValidatorError(errorsMap, VALIDATION_ERROR_SOURCE, requestJson);
+   }
+ 
+-  /** Storage clouds federation can currently reach. */
+-  private static final Set<CloudType> SUPPORTED_TARGET_CLOUDS =
+-      ImmutableSet.of(CloudType.aws, CloudType.gcp);
+-
+   /**
+    * Validates every configured cross-cloud federation target on its own: a provider may carry
+    * several, and having one usable entry does not excuse a malformed other. Shared by every
+-   * provider type so the same payload is accepted or rejected identically whichever cloud it is
+-   * attached to. Validating at save keeps a malformed value from failing later on every node in
+-   * ManageCloudFederation.
++   * provider type, so an entry's format is judged the same on each; its target cloud must be one
++   * the provider's cloud can reach. Validating at save keeps a bad value from failing later on
++   * every node in ManageCloudFederation.
+    *
+    * <p>Reads the raw configured targets rather than {@link
+    * CloudInfoInterface#getCrossCloudFederationTargets}, which filters unusable entries out - that
+@@ -83,14 +79,18 @@ protected void validateCrossCloudFederationTargets(Provider provider) {
+               + " entry per storage cloud this provider's nodes must reach.",
+           null);
+     }
++    CloudType providerCloud = provider.getCloudCode();
++    Set<CloudType> supportedTargets =
++        CrossCloudFederationDirections.configurableTargets(providerCloud);
+     Set<CloudType> seen = new HashSet<>();
+     for (CrossCloudFederationTarget target : targets) {
+-      if (target.targetCloud == null || !SUPPORTED_TARGET_CLOUDS.contains(target.targetCloud)) {
++      if (target.targetCloud == null || !supportedTargets.contains(target.targetCloud)) {
+         throwBeanProviderValidatorError(
+             "FEDERATED_IAM_TARGET_CLOUD",
+             String.format(
+-                "Unsupported federated IAM target cloud %s. Supported: %s.",
+-                target.targetCloud, SUPPORTED_TARGET_CLOUDS),
++                "Unsupported federated IAM target cloud %s on a provider for cloud %s. Supported:"
++                    + " %s.",
++                target.targetCloud, providerCloud, supportedTargets),
+             null);
+       }
+       // One entry per cloud: two would make "the settings for reaching S3" ambiguous, and the
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/models/helpers/CrossCloudFederationDirections.java` (added, +74/-0)
+```diff
+@@ -0,0 +1,74 @@
++// Copyright (c) YugabyteDB, Inc.
++
++package com.yugabyte.yw.models.helpers;
++
++import com.google.common.collect.ImmutableMap;
++import com.google.common.collect.ImmutableSet;
++import com.google.common.collect.Sets;
++import com.yugabyte.yw.commissioner.Common.CloudType;
++import java.util.Collection;
++import java.util.Collections;
++import java.util.Map;
++import java.util.Set;
++
++/**
++ * The (node cloud -> storage cloud) pairs cross-cloud federated IAM can serve on DB nodes. Every
++ * node-side check of which clouds can federate reads this; node-agent mirrors it in
++ * validateFederationDirection. YBA's own access to a bucket (its host cloud to the bucket's cloud,
++ * BackupHelper.canPresentFederatedIdentity) is a separate check that this list does not cover.
++ *
++ * <p>An entry here only opens the checks. A new node cloud also needs its CloudProvider value in
++ * node-agent's yb.proto and NodeAgentRpcPayload.toProto, and detection in NodeCloudDetector for
++ * on-prem nodes. A new storage cloud also needs its credential cases in NodeAgentRpcPayload and in
++ * node-agent's configure_cloud_federation.go, and BackupHelper's checks for YBA's own access.
++ */
++public final class CrossCloudFederationDirections {
++
++  private static final Map<CloudType, Set<CloudType>> DIRECTIONS =
++      ImmutableMap.of(
++          // GCS-on-AWS: the node presents its AWS identity to GCP Workload Identity Federation.
++          CloudType.aws, ImmutableSet.of(CloudType.gcp),
++          // S3-on-GCP: the node exchanges its GCE token for AWS credentials.
++          CloudType.gcp, ImmutableSet.of(CloudType.aws));
++
++  private static final Set<CloudType> ALL_TARGETS =
++      DIRECTIONS.values().stream()
++          .flatMap(Collection::stream)
++          .collect(ImmutableSet.toImmutableSet());
++
++  private CrossCloudFederationDirections() {}
++
++  /** Whether a node on {@code source} can federate to a bucket on {@code target}. */
++  public static boolean isSupported(CloudType source, CloudType target) {
++    return supportedTargets(source).contains(target);
++  }
++
++  /** Whether {@code cloud} can be the source of any federation direction. */
++  public static boolean isSource(CloudType cloud) {
++    return DIRECTIONS.containsKey(cloud);
++  }
++
++  /** The storage clouds a node on {@code source} can reach by federation; empty when none. */
++  public static Set<CloudType> supportedTargets(CloudType source) {
++    return DIRECTIONS.getOrDefault(source, Collections.emptySet());
++  }
++
++  /** Every storage cloud some node cloud can reach by federation. */
++  public static Set<CloudType> allTargets() {
++    return ALL_TARGETS;
++  }
++
++  /**
++   * The target clouds a provider of {@code providerCloud} may configure. An on-prem provider's
++   * nodes may run on any cloud, so it may name any target. A cloud provider's nodes run on its own
++   * cloud, so it may name only what that cloud reaches, plus its own cloud, whose entry only YBA
++   * reads.
++   */
++  public static Set<CloudType> configurableTargets(CloudType providerCloud) {
++    if (providerCloud == CloudType.onprem) {
++      return ALL_TARGETS;
++    }
++    return Sets.union(supportedTargets(providerCloud), ImmutableSet.of(providerCloud))
++        .immutableCopy();
++  }
++}
 ```
 
 ---
 
-### Incident Patch 3: `986f0fb2` (2026-12-11)
-**Commit Message**: [docs] GUI Client: Draxlr (#39484)
+### Incident Patch 2: `0cc19ee2` (2026-12-14)
+**Commit Message**: [PLAT-24313] YBA: Moved instance-type disk limits fetches to the background (#40463)
 
-[docs] GUI Client: Draxlr
+## Summary
+When `yb.provider.store_instance_type_disk_limits` is on (default off
+for now), YBA stores baseline disk IOPS and throughput on each instance
+type. AWS/Azure use cloud APIs and GCP uses bundled
+`gcp_disk_limits.json`. The flag is provider-scoped and public. It can
+be turned off to skip lookups if refresh fails.
 
-Adds a page for Draxlr to the GUI clients tools index, plus the matching
-pill entry and the row in the GUI clients compatibility table.
+Universe creation queues a deduplicated per-provider backfill on a
+single background thread so create tasks are not blocked on AWS/Azure
+calls. Backfill runs only for `READY` providers, honors
+`allow_unsupported_instances`, and never throws to the caller.
 
-Draxlr is a hosted business intelligence tool for building queries and
-dashboards, asking questions about data with AI, setting up automations,
-and embedding dashboards in other applications. It has a built-in
-YugabyteDB connector for YSQL: users pick YugabyteDB from its data
-source
-list rather than PostgreSQL. I work on Draxlr.
+AWS pricing refresh runs limit fetches synchronously at the end of
+`AWSInitializer.initialize` via updateAws`. If a region errors and some
+types still don't have limits, refresh fails (PlatformServiceException /
+HTTP 500) so operators are not left with a successful refresh and
+missing limits. After three consecutive failed attempts per provider
+(refresh or backfill), further lookups for that provider are skipped
+until YBA restarts, so obsolete or broken providers are not hammered.
 
-The page follows libredb-studio.md as its template (before you begin,
-connection steps, what's next), with a sign-up line in place of an
-install
-section since Draxlr is hosted. Two things differ from the desktop
-clients:
+AWS/Azure save logic walks regions until each
 
-- Draxlr connects from its own servers, so the page says the cluster
-must
-accept connections from Draxlr's IP (54.205.255.226), through the Aeon
-IP
-allow list or a firewall rule or SSH tunnel for self-managed clusters.
-It
-also says a local cluster that listens only on localhost is not
-reachable.
-- Draxlr only runs read queries, so the page recommends a read-only
-  database user.
-
-The connection steps and field names match Draxlr's YugabyteDB 
-
-**File**: `docs/content/stable/integrations/_index.md` (modified, +1/-0)
+**File**: `managed/RUNTIME-FLAGS.md` (modified, +1/-1)
 ```diff
-@@ -82,6 +82,7 @@ Version refers to the latest tested version of the integration.
- | DBeaver         | 23.2.2  | Full    | [DBeaver](tools/dbeaver-ysql/) |
- | DBine           |         | Community | [DBine](tools/dbine/) |
- | DbSchema        |         | Full    | [DbSchema](tools/dbschema/) |
-+| Draxlr          |         | Community | [Draxlr](tools/draxlr/) |
- | LibreDB Studio  |         | Community | [LibreDB Studio](tools/libredb-studio/) |
- | Metabase        |         | Full    | [Metabase](tools/metabase/) |
- | pgAdmin         |         | Full    | [pgAdmin](tools/pgadmin/) |
+@@ -66,7 +66,7 @@
+ | "YNP provisioning timeout" | "yb.node_agent.ynp_provision_timeout" | "PROVIDER" | "Maximum time the YNP provisioning command may run on a node before it is aborted. Without a bound, a provisioning step that hangs on the node (a package manager waiting on a lock, an unanswered metadata request) holds the whole universe task open indefinitely. Raise it for slow images or air-gapped repositories." | "Duration" |
+ | "YNP setup timeout" | "yb.node_agent.ynp_setup_timeout" | "PROVIDER" | "Maximum time the YNP setup step (uploading and extracting the node-agent package) may run on a node before it is aborted." | "Duration" |
+ | "Use Universe Certificates in Node Agent Installation" | "yb.node_agent.use_universe_certificates_on_install" | "PROVIDER" | "Use universe certificates in new node agent installation instead of the default certificates. Existing node agents will not be affected until they are reinstalled during tasks like OS Image Upgrade, Reprovisioning node etc" | "Boolean" |
+-| "Store Disk Limits of Instance Types" | "yb.provider.store_instance_type_disk_limits" | "PROVIDER" | "Store the baseline disk IOPS and throughput of each instance type. They are looked up when instance types are refreshed, and again on universe creation for types that have none. On AWS and Azure this makes extra cloud API calls, which can slow down refresh and universe creation. GCP makes no API calls." | "Boolean" |
++| "Store Disk Limits of Instance Types" | "yb.provider.store_instance_type_disk_limits" | "PROVIDER" | "Store the baseline disk IOPS and throughput of each instance type. They are looked up when instance types are refreshed, and again on universe creation for types that have none. On AWS and Azure this makes extra cloud API calls, which can slow down refresh. On AWS a refresh fails if the lookup fails, turn this off to skip it. On universe creation they run in the background. GCP makes no API calls." | "Boolean" |
+ | "Max Number of Parallel Node Checks" | "yb.health.max_num_parallel_node_checks" | "GLOBAL" | "Number of parallel node checks, spawned as part of universes health check process" | "Integer" |
+ | "Log Script Output For YBA HA Feature" | "yb.ha.logScriptOutput" | "GLOBAL" | "To log backup restore script output for debugging issues" | "Boolean" |
+ | "Use Kubectl" | "yb.use_kubectl" | "GLOBAL" | "Use java library instead of spinning up kubectl process." | "Boolean" |
 ```
 
-**File**: `docs/content/stable/integrations/tools/_index.md` (modified, +7/-0)
+**File**: `managed/src/main/java/com/yugabyte/yw/cloud/InstanceTypeDiskLimitsUpdater.java` (modified, +245/-80)
 ```diff
-@@ -93,6 +93,13 @@ The following integration guides were contributed by members of the YugabyteDB c
-     </a>
-   </li>
+@@ -1,183 +1,348 @@
+ // Copyright (c) YugabyteDB, Inc.
+ package com.yugabyte.yw.cloud;
  
-+  <li>
-+    <a href="draxlr/">
-+      <img src="/images/develop/tools/draxlr/draxlr-icon.png">
-+      Draxlr
-+    </a>
-+  </li>
++import static play.mvc.Http.Status.INTERNAL_SERVER_ERROR;
 +
-   <li>
-     <a href="libredb-studio/">
-       <img src="/images/develop/tools/libredb-studio/libredb-studio-icon.png">
++import com.google.common.annotations.VisibleForTesting;
++import com.google.common.util.concurrent.ThreadFactoryBuilder;
+ import com.yugabyte.yw.cloud.aws.AWSCloudImpl;
+ import com.yugabyte.yw.cloud.azu.AZUCloudImpl;
+ import com.yugabyte.yw.cloud.gcp.GCPDiskLimits;
+ import com.yugabyte.yw.commissioner.Common.CloudType;
++import com.yugabyte.yw.common.PlatformExecutorFactory;
++import com.yugabyte.yw.common.PlatformServiceException;
++import com.yugabyte.yw.common.config.ProviderConfKeys;
+ import com.yugabyte.yw.common.config.RuntimeConfGetter;
+ import com.yugabyte.yw.models.InstanceType;
+ import com.yugabyte.yw.models.InstanceType.BaselineDiskLimit;
+ import com.yugabyte.yw.models.InstanceType.InstanceTypeDetails;
+ import com.yugabyte.yw.models.Provider;
+ import com.yugabyte.yw.models.Region;
+ import java.util.Collections;
+-import java.util.HashMap;
+ import java.util.HashSet;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Set;
+ import java.util.UUID;
+ import java.util.concurrent.ConcurrentHashMap;
++import java.util.concurrent.ExecutorService;
++import java.util.concurrent.RejectedExecutionException;
++import java.util.concurrent.TimeUnit;
+ import java.util.stream.Collectors;
+ import javax.inject.Inject;
+ import javax.inject.Singleton;
+ import lombok.extern.slf4j.Slf4j;
+-import org.apache.commons.collections4.CollectionUtils;
+ 
+-/** Fetches baseline disk limits of instance types and saves them. Never throws. */
++/**
++ * Fetches baseline disk limits of instance types and saves them. {@link #updateAws} throws when it
++ * could not look up every type; the backfill never throws.
++ */
+ @Slf4j
+ @Singleton
+ public class InstanceTypeDiskLimitsUpdater {
+ 
++  // Failed lookups in a row after which a provider is skipped until YBA restarts, whatever
++  // triggered them, so obsolete providers are not queried forever.
++  @VisibleForTesting static final int MAX_FAILED_ATTEMPTS = 3;
++
+   private final RuntimeConfGetter confGetter;
+   private final AZUCloudImpl azuCloudImpl;
+   private final AWSCloudImpl awsCloudImpl;
+ 
+-  // Providers whose backfill finished. A failed cloud call is not recorded, so the next universe
+-  // creation tries again. A type with no published limits still counts as finished.
++  // One thread, so backfills for several providers do not hit the cloud APIs at the same time.
++  private final ExecutorService executor;
++
++  // Providers whose backfill finished. A backfill that left types unanswered because a region
++  // failed
++  // is not recorded, so the next universe creation tries again for those types.
+   private final Set<UUID> backfillAttempted = ConcurrentHashMap.newKeySet();
+ 
++  // Providers with a backfill waiting or running, so a burst of creates queues only one.
++  private final Set<UUID> backfillQueued = ConcurrentHashMap.newKeySet();
++
++  // Failed lookups in a row per provider. A lookup that answers for every type resets it.
++  private final Map<UUID, Integer> failedAttempts = new ConcurrentHashMap<>();
++
+   @Inject
+   public InstanceTypeDiskLimitsUpdater(
+-      RuntimeConfGetter confGetter, AZUCloudImpl azuCloudImpl, AWSCloudImpl awsCloudImpl) {
++      RuntimeConfGetter confGetter,
++      AZUCloudImpl azuCloudImpl,
++      AWSCloudImpl awsCloudImpl,
++      PlatformExecutorFactory platformExecutorFactory) {
+     this.confGetter = confGetter;
+     this.azuCloudImpl = azuCloudImpl;
+     this.awsCloudImpl = awsCloudImpl;
++    this.executor =
++        platformExecutorFactory.createFixedExecutor(
++            "InstanceTypeDiskLimits",
++            1,
++            new ThreadFactoryBuilder().setNameFormat("InstanceTypeDiskLimits-%d").build());
+   }
+ 
++  /**
++   * Fetches and saves the limits of the given AWS instance types. Throws if a region failed and
++   * some types are still unanswered, unless the provider failed too many times in a row. Callers
++   * check {@link ProviderConfKeys#storeInstanceTypeDiskLimits} first.
++   */
+   public void updateAws(Provider provider, Set<String> instanceTypeCodes) {
++    UUID providerUuid = provider.getUuid();
++    if (instanceTypeCodes.isEmpty()
++        || failedAttempts.getOrDefault(providerUuid, 0) >= MAX_FAILED_ATTEMPTS) {
++      return;
++    }
++    boolean fetchCompleted;
+     try {
+-      saveAwsLimits(provider, InstanceType.getInstanceTypes(provider.getUuid(), instanceTypeCodes));
+-    } catch (Exception e) {
+-      log.warn(
+-          "Failed to fetch disk limits of instance types for provider {}", provider.getUuid(), e);
++      fetchCompleted =
++          saveAwsLimits(provider, InstanceType.getInstanceTypes(providerUuid, instanceTypeCodes));
++    } catch (RuntimeException e) {
++      recordFailure(providerUuid);
++      throw e;
+     }
++    if (!fetchCompleted) {
++      recordFailure(providerUuid);
++      throw new PlatformServiceException(
++          INTERNAL_SERVER_ERROR,
++          "F
 ```
 
-**File**: `docs/content/stable/integrations/tools/draxlr.md` (added, +54/-0)
+**File**: `managed/src/main/java/com/yugabyte/yw/cloud/aws/AWSInitializer.java` (modified, +6/-12)
 ```diff
-@@ -0,0 +1,54 @@
-+---
-+title: Use Draxlr with YugabyteDB YSQL
-+headerTitle: Draxlr
-+linkTitle: Draxlr
-+description: Use Draxlr to explore YugabyteDB YSQL data and build dashboards.
-+menu:
-+  stable_integrations:
-+    identifier: draxlr
-+    parent: tools
-+    weight: 62
-+tags:
-+  feature: community
-+type: docs
-+---
+@@ -159,18 +159,12 @@ public void initialize(UUID customerUUID, UUID providerUUID) {
+     }
+     LOG.info("Successfully finished parsing pricing info.");
+ 
+-    try {
+-      if (runtimeConfGetter.getConfForScope(
+-          provider, ProviderConfKeys.storeInstanceTypeDiskLimits)) {
+-        instanceTypeDiskLimitsUpdater.updateAws(
+-            provider,
+-            context.getAvailableInstances().stream()
+-                .map(productAttrs -> productAttrs.get("instanceType"))
+-                .collect(Collectors.toSet()));
+-      }
+-    } catch (Exception e) {
+-      LOG.warn(
+-          "Failed to update disk limits of instance types for provider {}", provider.getUuid(), e);
++    if (runtimeConfGetter.getConfForScope(provider, ProviderConfKeys.storeInstanceTypeDiskLimits)) {
++      instanceTypeDiskLimitsUpdater.updateAws(
++          provider,
++          context.getAvailableInstances().stream()
++              .map(productAttrs -> productAttrs.get("instanceType"))
++              .collect(Collectors.toSet()));
+     }
+   }
+ 
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/cloud/gcp/GCPDiskLimits.java` (modified, +5/-4)
+```diff
+@@ -90,12 +90,13 @@ public final class GCPDiskLimits {
+ 
+   private GCPDiskLimits() {}
+ 
+-  public static List<BaselineDiskLimit> forAllStorageTypes(String instanceTypeCode, int numCores) {
+-    return forAllStorageTypes(TABLES, instanceTypeCode, numCores);
++  public static List<BaselineDiskLimit> getBaselineDiskLimits(
++      String instanceTypeCode, int numCores) {
++    return getBaselineDiskLimits(TABLES, instanceTypeCode, numCores);
+   }
+ 
+   @VisibleForTesting
+-  static List<BaselineDiskLimit> forAllStorageTypes(
++  static List<BaselineDiskLimit> getBaselineDiskLimits(
+       Tables tables, String instanceTypeCode, int numCores) {
+     List<BaselineDiskLimit> result = new ArrayList<>();
+     if (StringUtils.isBlank(instanceTypeCode)) {
+@@ -150,7 +151,7 @@ private static Limit inRow(NavigableMap<Integer, Tier> rows, int numCores) {
+   public static boolean setLimits(
+       InstanceTypeDetails details, String instanceTypeCode, int numCores) {
+     try {
+-      List<BaselineDiskLimit> limits = forAllStorageTypes(instanceTypeCode, numCores);
++      List<BaselineDiskLimit> limits = getBaselineDiskLimits(instanceTypeCode, numCores);
+       details.baselineDiskLimits = limits.isEmpty() ? null : limits;
+       return !limits.isEmpty();
+     } catch (Exception e) {
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/CreateUniverse.java` (modified, +1/-1)
+```diff
+@@ -138,7 +138,7 @@ private void backfillInstanceTypeDiskLimits() {
+                 provider ->
+                     confGetter.getConfForScope(
+                         provider, ProviderConfKeys.storeInstanceTypeDiskLimits))
+-            .ifPresent(instanceTypeDiskLimitsUpdater::backfillMissing);
++            .ifPresent(instanceTypeDiskLimitsUpdater::backfillMissingInBackground);
+       }
+     } catch (Exception e) {
+       log.warn("Failed to backfill disk limits of instance types", e);
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/common/config/ProviderConfKeys.java` (modified, +2/-1)
+```diff
+@@ -674,7 +674,8 @@ public class ProviderConfKeys extends RuntimeConfigKeysModule {
+           "Store the baseline disk IOPS and throughput of each instance type. They are looked up"
+               + " when instance types are refreshed, and again on universe creation for types that"
+               + " have none. On AWS and Azure this makes extra cloud API calls, which can slow down"
+-              + " refresh and universe creation. GCP makes no API calls.",
++              + " refresh. On AWS a refresh fails if the lookup fails, turn this off to skip it. On"
++              + " universe creation they run in the background. GCP makes no API calls.",
+           ConfDataType.BooleanType,
+           ImmutableList.of(ConfKeyTags.PUBLIC));
+ }
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/models/InstanceType.java` (modified, +30/-3)
+```diff
+@@ -17,6 +17,7 @@
+ import com.yugabyte.yw.common.PlatformServiceException;
+ import com.yugabyte.yw.common.config.CustomerConfKeys;
+ import com.yugabyte.yw.common.config.RuntimeConfGetter;
++import io.ebean.DB;
+ import io.ebean.ExpressionList;
+ import io.ebean.Finder;
+ import io.ebean.Junction;
+@@ -224,6 +225,30 @@ public static InstanceType upsert(
+     return instanceType;
+   }
+ 
++  /**
++   * Sets baselineDiskLimits in the stored details without writing the rest of the details, so a
++   * change made to the row by another writer is kept. The read and the write happen in one
++   * statement.
++   *
++   * @return false if no row was updated: the row is gone or has no details
++   */
++  public static boolean updateBaselineDiskLimits(
++      UUID providerUuid, String instanceTypeCode, List<BaselineDiskLimit> limits) {
++    // instance_type_details is json, and jsonb_set needs jsonb.
++    String sql =
++        "UPDATE instance_type SET instance_type_details = cast(jsonb_set("
++            + "cast(instance_type_details as jsonb), '{baselineDiskLimits}',"
++            + " cast(:limits as jsonb)) as json)"
++            + " WHERE provider_uuid = :providerUuid AND instance_type_code = :code"
++            + " AND jsonb_typeof(cast(instance_type_details as jsonb)) = 'object'";
++    return DB.sqlUpdate(sql)
++            .setParameter("limits", Json.toJson(limits).toString())
++            .setParameter("providerUuid", providerUuid)
++            .setParameter("code", instanceTypeCode)
++            .execute()
++        > 0;
++  }
 +
-+{{< readfile "/stable/integrations/tools/include-community-note.md" >}}
-+
-+[Draxlr](https://www.draxlr.com/databases/yugabytedb/) is a hosted business intelligence tool. You can browse and filter tables, build queries and dashboards, ask questions about your data with AI, set up automations, and embed dashboards in your own application. Draxlr has a built-in YugabyteDB connector that uses the YSQL API.
-+
-+![Draxlr dashboard with charts, a pivot table, and filters](/images/develop/tools/draxlr/draxlr-dashboard.png)
-+
-+## Before you begin
-+
-+Your YugabyteDB cluster should be up and running. Refer to [YugabyteDB prerequisites](../#yugabytedb-prerequisites).
-+
-+Draxlr runs in the cloud, so your cluster must accept connections from Draxlr's IP address. For the current address, refer to [Allow Draxlr's IP Address](https://docs.draxlr.com/docs/database-credentials/yugabyte#allow-draxlrs-ip-address) in the Draxlr documentation.
-+
-+- For YugabyteDB Aeon clusters, add the address to the [cluster IP allow list](/stable/yugabyte-cloud/cloud-secure-clusters/add-connections/).
-+- For self-managed clusters, allow the address on port 5433 in your firewall, or connect through an SSH tunnel.
-+
-+A cluster that listens only on `localhost` is not reachable from Draxlr.
-+
-+Draxlr needs only read access, so connect with a read-only database user rather than an administrator.
-+
-+## Create a connection
-+
-+Sign up at [app.draxlr.com](https://app.draxlr.com). There is nothing to install.
-+
-+To connect Draxlr to a YugabyteDB cluster:
-+
-+1. On the **Add Database** page, click **Connect Database**.
-+1. Under **Select Data Source**, select **YugabyteDB**.
-+1. Under **Database Credentials**, enter a **Connection Name**, and fill in **Host**, **Port**, **User**, **Password**, and **Database** using the [connection parameters](../#connection-parameters). Use port 5433 for YSQL, not the PostgreSQL default of 5432. Draxlr connects over TLS automatically and doesn't need the cluster CA certificate, so there is no SSL mode or certificate to set.
-+1. To connect through a bastion host, turn on **Connect with SSH** and enter the SSH host, port, user, and key file.
-+1. Click **Next**. Draxlr tests the connection.
-+1. Under **Select Schemas**, choose the schemas to use and click **Next**.
-+
-+Draxlr syncs the tables and columns of the selected schemas. You can then browse tables, build queries and dashboards, and ask questions with AI.
-+
-+## What's next
-+
-+For details on using Draxlr, refer to the [Draxlr documentation](https://docs.draxlr.com/docs/database-credentials/yugabyte).
-+
-+YugabyteDB includes sample databases for you to explore. Refer to [Sample datasets](/stable/develop/sample-data/).
+   /**
+    * Reset the 'instance_type_details_json' of all rows belonging to a specific provider in this
+    * table.
+@@ -545,15 +570,17 @@ public static class InstanceTypeDetails {
+     @ApiModelProperty(value = "Architecture for the instance.")
+     public Architecture arch;
+ 
+-    // Empty when unknown, e.g. the cloud lookup failed or the instance type has no published limit.
++    // Null when not looked up yet or the lookup failed, so the backfill tries again. Empty when an
++    // AWS or Azure lookup found no published limits, or no region of the provider offers the type,
++    // so the backfill does not call the cloud again; a refresh of the instance types clears it.
+     // AWS and Azure store one entry with no storage type. GCP limits also depend on the disk type,
+     // so GCP stores one entry per storage type that has published limits for the instance, and
+     // none for the rest.
+     @ApiModelProperty(
+         value =
+             "Baseline disk limits of the instance. An entry with no storage type applies to every"
+-                + " storage type.")
+-    @JsonInclude(Include.NON_EMPTY)
++                + " storage type. Empty when the cloud publishes no limits for the instance type.")
++    @JsonInclude(Include.NON_NULL)
+     public List<BaselineDiskLimit> baselineDiskLimits;
+ 
+     public void setVolumeDetailsList(int volumeCount, int volumeSizeGB, VolumeType volumeType) {
+```
+
+**File**: `managed/src/main/resources/swagger-strict.json` (modified, +1/-1)
+```diff
+@@ -10871,7 +10871,7 @@
+           "type" : "string"
+         },
+         "baselineDiskLimits" : {
+-          "description" : "Baseline disk limits of the instance. An entry with no storage type applies to every storage type.",
++          "description" : "Baseline disk limits of the instance. An entry with no storage type applies to every storage type. Empty when the cloud publishes no limits for the instance type.",
+           "items" : {
+             "$ref" : "#/definitions/BaselineDiskLimit"
+           },
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #40958** (closed): [#40866] Agents: Add an AutoFlag timing rule to REVIEW.md (@shamanthchandra-yb)
+- **PR #40926** (closed): [DOC-1616] Docs: YBA DR on-demand snapshot failover without PITR schedules (@ddhodge)
 - **PR #40864** (closed): [#30737] YSQL: Estimate the rows that a ybgin index scan fetches for a text search prefix (@mtakahar)
 - **PR #40837** (2026-12-10): [DOC-1612] Docs: Correct yb_parallel_range_size default to 16MB in stable docs (@ddhodge)
 - **PR #40824** (2026-12-11): [#37096,#39376] Docs: Revert AES-256 encryption at rest docs not yet in a release (@ddhodge)
 - **PR #40817** (2026-12-11): [BACKPORT 2026.2][PLAT-24356] YBA: Persist per-process disk size on Kubernetes disk-only resize (#40790) (@kv83821-yb)
-- **PR #40790** (2026-12-10): [PLAT-24356] YBA: Persist per-process disk size on Kubernetes disk-only resize (@kv83821-yb)
-- **PR #40784** (2026-12-10): [BACKPORT 2024.2.12][PLAT-17963] YBA: Identify whether to use use_sudo to run ansible runbooks from a more deterministic way (@ankit-yb)
 
 ---
 
@@ -2794,3 +3083,57 @@ The connection steps and field names match Draxlr's YugabyteDB
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. [PLAT-24427] YBA: Keep federated IAM cloud pairs in one list
+
+**RULE**:
+When implementing operations in `managed/node-agent/app/task/configure_cloud_federation.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f1b6c13d`: [PLAT-24427] YBA: Keep federated IAM cloud pairs in one list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `managed/node-agent/app/task/configure_cloud_federation.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c
+// Verified production-grade fix pattern:
+	if err := validateFederationDirection(h.param.GetSourceCloud(), h.param.GetTargetCloud()); err != nil {
+		return "", err
+	}
+type federationDirection struct {
+	source, target pb.ConfigureCloudFederationInput_CloudProvider
+}
+
+// federationDirections lists the (node cloud -> storage cloud) pairs this node-agent can
+// configure. Keep in step with YBA's CrossCloudFederationDirections.
+var federationDirections = map[federationDirection]bool{
+	// GCS-on-AWS: the node presents its AWS identity to GCP Workload Identity Federation.
+	{pb.ConfigureCloudFederationInput_AWS, pb.ConfigureCloudFederationInput_GCP}: true,
+	// S3-on-GCP: the node exchanges its GCE token for AWS credentials.
+	{pb.ConfigureCloudFederationInput_GCP, pb.ConfigureCloudFederationInput_AWS}: true,
+}
+
+// validateFederationDirection rejects a pair this node-agent has no artifacts for, rather than
+// writing credentials that cannot work. A YBA that predates the source field sends none, and
+// the target alone decides.
+func validateFederationDirection(source, target pb.ConfigureCloudFederationInput_CloudProvider) error {
+	if source == pb.ConfigureCloudFederationInput_CLOUD_PROVIDER_UNSPECIFIED {
+		return nil
+	}
+	if !federati
+```
+
+**NEGATIVE CONSTRAINT**:
+```c
+// Induced defect failure mode:
+// Audience allowlist for GCS-on-AWS: interpolated into the external_account JSON
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f1b6c13d` are properly handled with clean fallback behavior.

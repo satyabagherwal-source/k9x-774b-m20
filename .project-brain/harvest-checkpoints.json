@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T05:38:11.970Z",
+  "last_updated": "2026-12-15T06:01:23.664Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8106,14 +8106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "0a0bfcd1b1c0de10e201afd2a08c8035274b95ba6956c559d5923b25785a0067",
-      "verified_at": "2026-12-12T05:57:41.307Z",
+      "content_hash": "9b022762dbfe130d71d7b844e25331b6ba3352c3a096c3238428f69d573199f2",
+      "verified_at": "2026-12-15T06:01:23.663Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T05:57:41.307Z"
+      "last_updated": "2026-12-15T06:01:23.663Z"
     },
     "React95/React95": {
       "repository": "React95/React95",
@@ -9291,14 +9291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-opa",
-      "content_hash": "3f9657b231039db7ac64cee80ab28ba5c88bcc4ffea3f8b299b84dc87f7d7068",
-      "verified_at": "2026-12-12T07:53:57.000Z",
+      "content_hash": "d119ad903cccc9ab69cf4b8e3140d8ba7bb8382f821a9f2d77521cf3375f07d7",
+      "verified_at": "2026-12-15T06:01:18.068Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T07:53:57.000Z"
+      "last_updated": "2026-12-15T06:01:18.068Z"
     },
     "dragonflydb/dragonfly": {
       "repository": "dragonflydb/dragonfly",

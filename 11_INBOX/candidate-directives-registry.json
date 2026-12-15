@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T05:49:51.094Z",
+  "last_updated": "2026-12-15T06:01:31.748Z",
   "directives": [
     {
       "id": "CD-001",
@@ -144310,11 +144310,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-T0Z3",
+      "id": "CD-N5GJ",
       "directive_title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-T0Z3-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-N5GJ-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-15",
@@ -149972,6 +149972,57 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7421AD-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-MV5P",
+      "directive_title": "require the PR template's why section to be filled in",
+      "source_repo": "open-policy-agent/opa",
+      "source_commit": "1721d07a",
+      "staged_file": "11_INBOX/candidate-directives/CD-MV5P-require-the-pr-template-s-why-section-to-be-filled-in.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-N4BX",
+      "directive_title": "[PLAT-24427] YBA: Keep federated IAM cloud pairs in one list",
+      "source_repo": "yugabyte-yugabyte-db-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-N4BX-plat-24427-yba-keep-federated-iam-cloud-pairs-in-one-list.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-N2RA",
+      "directive_title": "build: require the PR template's why section to be filled in",
+      "source_repo": "open-policy-agent-opa-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-N2RA-build-require-the-pr-template-s-why-section-to-be-filled-in.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-086996",
+      "directive_title": "[PLAT-24427] YBA: Keep federated IAM cloud pairs in one list",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "yugabyte-yugabyte-db",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-086996--plat-24427-yba-keep-federated-iam-cloud.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-DD4012",
+      "directive_title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DD4012-deps-pin-vendor-jian-8430e18-for-large-d.md",
       "staged_date": "2026-12-15"
     }
   ]

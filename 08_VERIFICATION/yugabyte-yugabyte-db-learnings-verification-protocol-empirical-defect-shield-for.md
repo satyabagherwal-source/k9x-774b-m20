@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T03:22:48.004Z",
+  "timestamp": "2026-12-15T06:01:30.116Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yugabyte-yugabyte-db-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yugabyte-yugabyte-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T03:22:48.004Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T06:01:30.116Z`  
 > **Learning ID**: `LEARN-EVO-yugabyte-yugabyte-db-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `6bd64a90`  
+> **Source Version**: `f1b6c13d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T03:22:39.044Z  
+> **Timestamp**: 2026-12-15T06:01:22.154Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T03:22:39.038Z  
+> **Harvest Timestamp**: 2026-12-15T06:01:22.149Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10689 stars
+- **Stars / Engagement**: 10695 stars
 
 ---
 
@@ -2268,13 +2268,14 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40755** (2026-12-09): **[BACKPORT 2026.2.0][PLAT-24453] YBA: Universe create fails on providers with a custom software home**
-  *Symptoms*: Original commit: 879696c6 / #40739  ## Summary **Disabling the earlyoom feature by default, it could still be turned on manually**  Every universe create on a provider whose software home (ybHomeDir) is not /home/yugabyte fails at node provisioning (YNPProvisioning). The earlyoom config is written under /home/yugabyte instead of the provider's home, and the YNP precheck then cannot find it. The installer runs the config script as the yugabyte user without passing the home (managed/node-agent/resources/earlyoom-installer.sh): ``` su - yugabyte -c "DBUS_SESSION_BUS_ADDRESS=... $BIN_DIR/configure_earlyoom_service.sh -a $ACTION -c \"$EARLYOOM_ARGS\"" ``` YB_HOME_DIR is not exported, and su - resets the environment anyway.  ## Changes When `YB_HOME_DIR` isn't set, the script now works out the home dir from its own location. It is always installed in `<home dir>/bin`. A `YB_HOME_DIR` that is set still wins.   ## Test plan: Create a universe with custom home dir Verify that earlyoom installation is successful
+- **Issue #40958** (2026-12-14): **[#40866] Agents: Add an AutoFlag timing rule to REVIEW.md**
+  *Symptoms*: ## Summary  REVIEW.md asks for an AutoFlag in front of new disk and wire formats, but says nothing about when the AutoFlag should land. An AutoFlag that a release promotes while its feature is still off by default gates nothing on upgrades from that release. The later release that turns the feature on then starts it before upgrade finalization, while rollback is still allowed. #40866 is an example: `enable_quiescent_tablets` was promoted in 2026.2 while quiescent tablets were off there.  This adds one rule under "Persisted data and metadata": - A feature that is off by default keeps a plain or preview flag, and gets its AutoFlag in the release that turns it on. - Reviewers flag a change that turns a feature on behind an AutoFlag already listed in `src/yb/previous_auto_flags.json`, since an earlier release has promoted it.  ## Test plan  Review-guide change only (one line in REVIEW.md); no code or tests affected.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
   **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40755) <!-- Reviewable:end --> 
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40958) <!-- Reviewable:end --> 
+  > This is actually by design. `enable_quiescent_tablets` gates the infra of the feature. When its enabled it means the infra to use the feature is available.  The feature can still be unused or turned on/off on demand in later release or even with gFlag updates.  Also, an FYI `yb/previous_auto_flags.json` by itself is not sufficient since it does not track backports.
 
-- **Issue #40743** (2026-12-09): **[#35387] YSQL: Scale connect rate to build type in org.yb.pgsql.TestRelcacheUpdate#testPreloadConnectionStress**
-  *Symptoms*: ## Summary  The default `YB_STRESS_CONNECT_RATE` of 4 connections/s was calibrated on release builds. On gcc15-fastdebug each full-catalog preload takes about a second, and catalog reads slow further under DDL churn, so the cluster sets up only 1-2 connections/s. Live backends therefore reached the `8 * connectRate` ceiling of 32 even though the master prefetch admission bound never engaged (0 rejections), so the ceiling measured build speed rather than the leader. The default rate is now 4/s only when `BuildTypeUtil.isRelease()` and 1/s on every other build, as sanitizer builds already used; the 8x ceiling check is unchanged, and the separate mac release startup timeouts in `waitForAllTServerPgWebservers` that CSI also recorded are not addressed.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._  ## Test plan  ./yb_build.sh fastdebug --gcc15 --java-test 'org.yb.pgsql.TestRelcacheUpdate#testPreloadConnectionStress' -n 100 YB_TEST_YB_CONTROLLER=0 YB_ENABLE_YSQL_CONN_MGR_IN_JAVA_TESTS=true --stop-at-failure -- -p 6 Ran the above locally with no failures. Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-at-failure) -- with the CSI dashboard rate for reference: - gcc15-fastdebug: 6/8 iterations failed locally; CSI 1/49 Machine: GCP n2-standard-16, AlmaLinux 8.10 (Cerulean Leopard) x86_64, 16 vCPU, 63 GiB RAM, Intel(R) Xeon(R) CPU @ 2.80GHz 
+- **Issue #40946** (2026-12-14): **[YSQL] count(*) filtered by a jsonb expression index fetches every matching document from the main table**
+  *Symptoms*: Jira Link: [DB-27696](https://yugabyte.atlassian.net/browse/DB-27696) ### Description  **Summary**  On a document table `(id bigint PRIMARY KEY, document jsonb)`, a `count(*)` filtered by an expression that an index covers still fetches every matching row from the main table. The index finds the rows in milliseconds; fetching the documents, which are only counted, takes 95% of the time. On a hash-distributed table that fetch touches every tablet, so the cost is much higher than the same plan in PostgreSQL.  Related: #23446 (index-only scan not used for index expressions), #34460 (same, for join keys). This issue is the `count(*)` / aggregate case on jsonb, with measurements.  **Version:** 2026.1.3.2, 4 tservers, RF 3.  **Schema**  ```sql CREATE TABLE docs (id bigint NOT NULL, document jsonb NOT NULL, PRIMARY KEY (id HASH)); CREATE UNIQUE INDEX docs_parent_key ON docs (((document->>'parentId')::bigint) HASH, (document->>'key') ASC); CREATE INDEX docs_parent_ts ON docs (((document->>'parentId')::bigint) HASH, (document->>'ts') DESC NULLS LAST, id DESC); ```  About 20 M rows, documents about 1.6 KB, parents with 1 to about 90 k documents each.  **Query**  ```sql SELECT count(*) FROM docs WHERE ((document->>'parentId')::bigint) = $1; ```  **Plan (parent with 6233 documents, cold)**  ``` Aggregate (actual time=266.368..266.369 rows=1 loops=1)   ->  YB Bitmap Table Scan on docs (actual time=50.077..265.487 rows=6233 loops=1)         Storage Table Read Requests: 7         Storage T
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2291,689 +2292,809 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b006d5d` (2026-12-09)
-**Commit Message**: [PLAT-23968] YBA: Keep the output of slow query commands in memory instead of in files (#38453)
+### Incident Patch 1: `f1b6c13d` (2026-12-15)
+**Commit Message**: [PLAT-24427] YBA: Keep federated IAM cloud pairs in one list (#40713)
 
 ## Summary
 
-`ShellProcessHandler` writes every command's stdout and stderr to
-`shell_process_out*tmp` and `shell_process_err*tmp` files. By default
-YBA keeps them for an hour (`yb.logs.shell.output_retention_hours = 1`).
-With `yb.query_stats.slow_queries.disable_command_logging` on, the
-output of the slow query commands is not logged; this change also keeps
-it out of these files, by reading it into memory instead.
+Cross-cloud federated IAM decides in several places which node cloud can
+reach which storage cloud. Each place hard-coded "AWS or GCP". This
+change keeps the supported (node cloud → storage cloud) pairs in one
+list, `CrossCloudFederationDirections`, and makes every one of those
+places read it:
 
-- `ShellProcessContext` has a new `sensitiveOutput` field.
-`NodeUniverseManager.buildYsqlShellContext` sets it when the caller runs
-a YSQL command with `logCmdOutput` false, which only the slow query code
-(`QueryHelper` and `SlowQueriesAggregator`) does.
-- For commands with `sensitiveOutput`, `ShellProcessHandler`:
-- logs none of the output, `[app]` lines included, even if
-`logCmdOutput` is set;
-- reads stdout and stderr from pipes into memory, in the loop that waits
-for the process. No output file is created, whatever
-`yb.logs.cmdOutputDelete` and the retention settings are. The new global
-key `yb.logs.shell.keep_sensitive_output_in_memory` (internal, default
-true) turns thi
+- Provider save: a cloud provider may name only targets its own cloud
+can reach (plus its own cloud, which only YBA reads); an on-prem
+provider may name any target.
+- Universe tasks: which providers get the federation subtask.
+- `ManageCloudFederation`: which target each node takes (`selectTarget`,
+now static and unit-tested).
+- `NodeAgentRpcPayload`: refuses to send node-agent an unsupported pair.
+- Backup preflight: which nodes need federation for a bucket, and which
+recorded node clouds to trust.
 
-**File**: `managed/src/main/java/com/yugabyte/yw/common/NodeUniverseManager.java` (modified, +1/-0)
+Node-agent gets the same list (`validateFederationDirection`) and
+refuses a pair it has no credentials for before writing anything.
+
+The supported pairs are unchanged: AWS → GCS and GCP → S3. The list
+opens the checks; it does not carry a pair alone. A new node cloud also
+needs its `CloudProvider` value in node-ag
+
+**File**: `managed/node-agent/app/task/configure_cloud_federation.go` (modified, +30/-1)
 ```diff
-@@ -841,6 +841,7 @@ private ShellProcessContext buildYsqlShellContext(
+@@ -185,6 +185,9 @@ func (h *ConfigureCloudFederation) restartYbc(ctx context.Context) error {
+ // Templates are deterministic, so identical inputs render identical files; comparing the hash to
+ // the applied stamp is equivalent to comparing rendered content, without re-rendering here.
+ func (h *ConfigureCloudFederation) desiredStateHash(ybHome string) (string, error) {
++	if err := validateFederationDirection(h.param.GetSourceCloud(), h.param.GetTargetCloud()); err != nil {
++		return "", err
++	}
+ 	var canonical string
+ 	switch h.param.GetTargetCloud() {
+ 	case pb.ConfigureCloudFederationInput_GCP:
+@@ -483,7 +486,33 @@ func (h *ConfigureCloudFederation) dropInDir() (string, bool, error) {
+ 	return filepath.Join(systemSystemdUnitDir, ybcServiceDropInDirName), false, nil
+ }
+ 
+-// Audience allowlist for GCS-on-AWS: interpolated into the external_account JSON
++type federationDirection struct {
++	source, target pb.ConfigureCloudFederationInput_CloudProvider
++}
++
++// federationDirections lists the (node cloud -> storage cloud) pairs this node-agent can
++// configure. Keep in step with YBA's CrossCloudFederationDirections.
++var federationDirections = map[federationDirection]bool{
++	// GCS-on-AWS: the node presents its AWS identity to GCP Workload Identity Federation.
++	{pb.ConfigureCloudFederationInput_AWS, pb.ConfigureCloudFederationInput_GCP}: true,
++	// S3-on-GCP: the node exchanges its GCE token for AWS credentials.
++	{pb.ConfigureCloudFederationInput_GCP, pb.ConfigureCloudFederationInput_AWS}: true,
++}
++
++// validateFederationDirection rejects a pair this node-agent has no artifacts for, rather than
++// writing credentials that cannot work. A YBA that predates the source field sends none, and
++// the target alone decides.
++func validateFederationDirection(source, target pb.ConfigureCloudFederationInput_CloudProvider) error {
++	if source == pb.ConfigureCloudFederationInput_CLOUD_PROVIDER_UNSPECIFIED {
++		return nil
++	}
++	if !federationDirections[federationDirection{source, target}] {
++		return fmt.Errorf("federation from %s to %s is not supported", source, target)
++	}
++	return nil
++}
++
++// Audience allowlist for GCS federation: interpolated into the external_account JSON
+ // template, so the charset excludes quotes/backslashes/whitespace (JSON-safe).
+ var gcpAudienceRegex = regexp.MustCompile(`^[A-Za-z0-9._:/-]{1,512}$`)
+ 
+```
+
+**File**: `managed/node-agent/app/task/configure_cloud_federation_test.go` (modified, +21/-0)
+```diff
+@@ -134,3 +134,24 @@ func TestValidateS3Inputs(t *testing.T) {
+ 		}
+ 	}
+ }
++
++// Every (source, target) pair: a node configured for any other would get credentials that cannot
++// work.
++func TestValidateFederationDirection(t *testing.T) {
++	const none, aws, gcp = pb.ConfigureCloudFederationInput_CLOUD_PROVIDER_UNSPECIFIED,
++		pb.ConfigureCloudFederationInput_AWS, pb.ConfigureCloudFederationInput_GCP
++	for pair, ok := range map[[2]pb.ConfigureCloudFederationInput_CloudProvider]bool{
++		{aws, gcp}: true, {gcp, aws}: true, {none, gcp}: true, {none, aws}: true,
++		{aws, aws}: false, {gcp, gcp}: false, {aws, none}: false, {gcp, none}: false,
++	} {
++		if err := validateFederationDirection(pair[0], pair[1]); (err == nil) != ok {
++			t.Errorf("%s -> %s: want supported=%t, got %v", pair[0], pair[1], ok, err)
++		}
++	}
++	// The check runs before any artifact is rendered.
++	h := gcsHandler("//iam.googleapis.com/projects/1/providers/a")
++	h.param.SourceCloud = gcp
++	if _, err := h.desiredStateHash("/home/yugabyte"); err == nil {
++		t.Error("GCP -> GCS hashed, want an unsupported-direction error")
++	}
++}
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/UniverseDefinitionTaskBase.java` (modified, +4/-3)
+```diff
+@@ -134,6 +134,7 @@
+ import com.yugabyte.yw.models.configs.CustomerConfig;
+ import com.yugabyte.yw.models.helpers.CloudInfoInterface;
+ import com.yugabyte.yw.models.helpers.CloudSpecificInfo;
++import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
+ import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
+ import com.yugabyte.yw.models.helpers.DeviceInfo;
+ import com.yugabyte.yw.models.helpers.ManagedLoadBalancer;
+@@ -1584,9 +1585,9 @@ protected void createConfigureCloudFederationTasks(
+       return;
      }
-     return ShellProcessContext.builder()
-         .logCmdOutput(logCmdOutput && valsToRedact.isEmpty())
-+        .sensitiveOutput(!logCmdOutput)
-         .timeoutSecs(timeoutSec)
-         .redactedVals(valsToRedact)
-         .build();
+     Common.CloudType providerCloud = userIntent.providerType;
+-    if ((providerCloud != Common.CloudType.aws
+-            && providerCloud != Common.CloudType.onprem
+-            && providerCloud != Common.CloudType.gcp)
++    // On-prem nodes may run on any cloud; other providers must be a federation source.
++    if ((providerCloud != Common.CloudType.onprem
++            && !CrossCloudFederationDirections.isSource(providerCloud))
+         || !NodeAgentClient.isCloudTypeSupported(providerCloud)) {
+       return;
+     }
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/common/ShellProcessContext.java` (modified, +5/-0)
+**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/payload/NodeAgentRpcPayload.java` (modified, +7/-0)
 ```diff
-@@ -31,6 +31,11 @@ public class ShellProcessContext {
-   @Builder.Default boolean useDefaultUser = true;
-   // Whether to log stdout&stderr to application.log or not.
-   boolean logCmdOutput;
-+  // The output holds data such as users' query text. ShellProcessHandler logs none of it, whatever
-+  // logCmdOutput is, and keeps it in memory instead of in output files unless
-+  // yb.logs.shell.keep_sensitive_output_in_memory is off. When the command fails, the response's
-+  // message still holds the output, so a caller that logs a failed response logs it.
-+  boolean sensitiveOutput;
-   // Executed command is logged with trace level, in case it's set to true. Otherwise info.
-   boolean traceLogging;
-   // Use SSH connection only ignoring other connection types.
+@@ -48,6 +48,7 @@
+ import com.yugabyte.yw.models.TelemetryProvider;
+ import com.yugabyte.yw.models.Universe;
+ import com.yugabyte.yw.models.helpers.CloudInfoInterface;
++import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
+ import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
+ import com.yugabyte.yw.models.helpers.DeviceInfo;
+ import com.yugabyte.yw.models.helpers.NodeDetails;
+@@ -746,6 +747,12 @@ public ConfigureCloudFederationInput setupConfigureCloudFederationBits(
+       throw new RuntimeException(
+           "Source and target cloud are required to configure cross-cloud federation");
+     }
++    if (!CrossCloudFederationDirections.isSupported(sourceCloud, target.targetCloud)) {
++      throw new RuntimeException(
++          String.format(
++              "Cross-cloud federation from %s to %s is not supported",
++              sourceCloud, target.targetCloud));
++    }
+     builder.setSourceCloud(toProto(sourceCloud));
+     builder.setTargetCloud(toProto(target.targetCloud));
+ 
 ```
 
-**File**: `managed/src/main/java/com/yugabyte/yw/common/ShellProcessHandler.java` (modified, +196/-24)
+**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/subtasks/ManageCloudFederation.java` (modified, +66/-29)
 ```diff
-@@ -24,12 +24,19 @@
+@@ -12,6 +12,7 @@
+ import com.yugabyte.yw.forms.UniverseDefinitionTaskParams.Cluster;
+ import com.yugabyte.yw.models.NodeAgent;
+ import com.yugabyte.yw.models.Universe;
++import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
+ import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
+ import com.yugabyte.yw.models.helpers.NodeDetails;
+ import java.util.Collections;
+@@ -89,22 +90,28 @@ universe, node, taskParams(), null, null, nodeAgent),
+       return;
+     }
+ 
+-    // For aws/gcp the provider already names the cloud every node runs on. For on-prem it does
++    // A cloud provider already names the cloud every node runs on. For on-prem it does
+     // not, so the node's own metadata service is what decides.
+     CloudType sourceCloud =
+         providerCloud == CloudType.onprem
+             ? detectAndPersistPhysicalCloud(universe, node)
+             : providerCloud;
+-    CrossCloudFederationTarget target = resolveTarget(sourceCloud);
++    CrossCloudFederationTarget target =
++        selectTarget(
++            taskParams().nodeName,
++            sourceCloud,
++            providerCloud != CloudType.onprem,
++            taskParams().targets);
+     if (target == null) {
+       // Nothing for this node to do: every cloud its provider configures is one it reaches
+       // natively, or it is not a cloud VM at all. Skipping keeps a provider that carries a single
+-      // target usable by a universe whose nodes span both clouds.
++      // target usable by a universe whose nodes span several clouds.
+       log.info(
+-          "Skipping cloud federation on {}: it runs on {} and its provider configures only {}",
++          "Skipping cloud federation on {}: it runs on {} and none of what its provider"
++              + " configures ({}) needs federation from there",
+           taskParams().nodeName,
+           sourceCloud,
+-          configuredTargetClouds());
++          configuredTargetClouds(taskParams().targets));
+       return;
+     }
+ 
+@@ -121,57 +128,87 @@ universe, node, taskParams(), sourceCloud, target, nodeAgent),
+   }
+ 
+   /**
+-   * The one target this node needs, or null when it needs none.
++   * The one target a node on {@code sourceCloud} needs, or null when it needs none.
+    *
+-   * <p>Fails only when the node's cloud could not be determined - configuring a guess would write
+-   * credentials that cannot work, and would hide a node that should have been federated. A node
+-   * whose cloud IS known but has no foreign target simply has nothing to do: it reaches every cloud
+-   * its provider configures natively, or it is not a cloud VM at all. That is a legitimate
+-   * configuration, not an error, and skipping it is what lets one provider carry a single target
+-   * while its universe spans both clouds.
++   * <p>Fails when the node's cloud could not be determined - configuring a guess would write
++   * credentials that cannot work, and would hide a node that should have been federated. Also fails
++   * when the provider names the node's cloud ({@code sourceFixedByProvider}) yet configures a
++   * target that cloud cannot federate to. A node whose cloud is known but has no reachable foreign
++   * target simply has nothing to do: it reaches every cloud its provider configures natively, or it
++   * is not a cloud VM at all. Skipping it is what lets one provider carry a single target while its
++   * universe spans several clouds.
+    */
+   @Nullable
+-  private CrossCloudFederationTarget resolveTarget(@Nullable CloudType sourceCloud) {
++  static CrossCloudFederationTarget selectTarget(
++      String nodeName,
++      @Nullable CloudType sourceCloud,
++      boolean sourceFixedByProvider,
++      @Nullable List<CrossCloudFederationTarget> targets) {
+     if (sourceCloud == null) {
+       throw new IllegalStateException(
+           String.format(
+               "Cannot configure federated IAM on %s: the cloud it runs on could not be determined,"
+                   + " so any direction chosen for it would be a guess. Check that the node can"
+                   + " reach its instance metadata service.",
+-              taskParams().nodeName));
++              nodeName));
+     }
+     // Real hardware cannot present a cloud identity, so there is no federation to set up.
+-    if (sourceCloud != CloudType.aws && sourceCloud != CloudType.gcp) {
++    if (!CrossCloudFederationDirections.isSource(sourceCloud)) {
+       return null;
+     }
+     // A node needs federation only for the clouds it is not running on; same-cloud access is
+     // native and must not be replaced with federated credentials.
+     List<CrossCloudFederationTarget> foreign =
+-        taskParams().targets == null
++        targets == null
+             ? Collections.emptyList()
+-            : taskParams().targets.stream()
++            : targets.stream()
+                 .filter(t -> t != null && t.isUsable() && t.targetCloud != sourceCloud)
+                 .collect(Collectors.toList());
+-    if (foreign.isEmpty()) {
++    List<CrossCl
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/common/backuprestore/BackupHelper.java` (modified, +17/-13)
+```diff
+@@ -80,6 +80,7 @@
+ import com.yugabyte.yw.models.configs.data.CustomerConfigStorageS3Data;
+ import com.yugabyte.yw.models.helpers.CloudInfoInterface;
+ import com.yugabyte.yw.models.helpers.CommonUtils;
++import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
+ import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
+ import com.yugabyte.yw.models.helpers.CustomerConfigConsts;
+ import com.yugabyte.yw.models.helpers.NodeDetails;
+@@ -106,6 +107,7 @@
+ import org.apache.commons.collections4.CollectionUtils;
+ import org.apache.commons.collections4.MapUtils;
+ import org.apache.commons.collections4.Predicate;
++import org.apache.commons.lang3.EnumUtils;
+ import org.apache.commons.lang3.StringUtils;
+ import org.apache.pekko.Done;
+ import org.apache.pekko.actor.CoordinatedShutdown;
+@@ -1409,10 +1411,11 @@ private void validateCrossCloudFederationConfigured(
+       }
+       for (NodeDetails node : universe.getRunningTserversinCluster(cluster.uuid)) {
+         CloudType nodeCloud = nodeCloud(universe, cluster, node, probeNodes);
+-        // Only a VM on the other cloud can be federated; a node on the bucket's cloud reaches it
+-        // natively, and one whose cloud is unknown is left to the YBC check.
+-        if ((nodeCloud == CloudType.aws || nodeCloud == CloudType.gcp)
+-            && nodeCloud != bucketCloud) {
++        // Only a node whose cloud can federate to the bucket's cloud needs it; a node on the
++        // bucket's cloud reaches it natively, and one whose cloud is unknown is left to the YBC
++        // check.
++        if (nodeCloud != null
++            && CrossCloudFederationDirections.isSupported(nodeCloud, bucketCloud)) {
+           throw new PlatformServiceException(
+               BAD_REQUEST,
+               String.format(
+@@ -1435,12 +1438,12 @@ private void validateCrossCloudFederationConfigured(
+ 
+   /**
+    * The cloud a node runs on, or null when it cannot be told. An on-prem node's cloud is recorded
+-   * when federation is configured on it; until then it is probed here. An AWS or GCP answer is
+-   * recorded the same way, so later prechecks do not probe that node again. Any other answer is
+-   * not: a metadata service that was only slow to answer looks the same as a physical machine. For
+-   * the same reason a recorded {@code onprem} is not trusted and the node is probed again: {@code
+-   * ManageCloudFederation} records whatever its probe answered. Without {@code probe}, a node that
+-   * would need a probe is unknown.
++   * when federation is configured on it; until then it is probed here. An answer naming a cloud
++   * that can federate is recorded the same way, so later prechecks do not probe that node again.
++   * Any other answer is not: a metadata service that was only slow to answer looks the same as a
++   * physical machine. For the same reason a recorded {@code onprem} is not trusted and the node is
++   * probed again: {@code ManageCloudFederation} records whatever its probe answered. Without {@code
++   * probe}, a node that would need a probe is unknown.
+    */
+   @Nullable
+   private CloudType nodeCloud(Universe universe, Cluster cluster, NodeDetails node, boolean probe) {
+@@ -1449,8 +1452,9 @@ private CloudType nodeCloud(Universe universe, Cluster cluster, NodeDetails node
+       return providerCloud;
+     }
+     String physicalCloud = node.cloudInfo == null ? null : node.cloudInfo.physicalCloud;
+-    if (CloudType.aws.name().equals(physicalCloud) || CloudType.gcp.name().equals(physicalCloud)) {
+-      return CloudType.valueOf(physicalCloud);
++    CloudType recorded = EnumUtils.getEnum(CloudType.class, physicalCloud);
++    if (recorded != null && CrossCloudFederationDirections.isSource(recorded)) {
++      return recorded;
+     }
+     if (!probe) {
+       return null;
+@@ -1460,7 +1464,7 @@ private CloudType nodeCloud(Universe universe, Cluster cluster, NodeDetails node
+             universe,
+             node,
+             confGetter.getConfForScope(universe, UniverseConfKeys.nodeCloudDetectionTimeout));
+-    if (detected == CloudType.aws || detected == CloudType.gcp) {
++    if (detected != null && CrossCloudFederationDirections.isSource(detected)) {
+       String nodeName = node.nodeName;
+       String probedIp = node.cloudInfo.private_ip;
+       Universe.saveDetails(
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/models/configs/validators/ProviderFieldsValidator.java` (modified, +11/-11)
+```diff
+@@ -6,7 +6,6 @@
+ 
+ import com.fasterxml.jackson.databind.JsonNode;
+ import com.fasterxml.jackson.databind.node.ArrayNode;
+-import com.google.common.collect.ImmutableSet;
+ import com.google.common.collect.SetMultimap;
+ import com.google.inject.Inject;
+ import com.yugabyte.yw.commissioner.Common.CloudType;
+@@ -19,6 +18,7 @@
+ import com.yugabyte.yw.models.Provider;
+ import com.yugabyte.yw.models.helpers.BaseBeanValidator;
+ import com.yugabyte.yw.models.helpers.CloudInfoInterface;
++import com.yugabyte.yw.models.helpers.CrossCloudFederationDirections;
+ import com.yugabyte.yw.models.helpers.CrossCloudFederationTarget;
+ import java.util.HashSet;
+ import java.util.List;
+@@ -55,16 +55,12 @@ protected void throwMultipleProviderValidatorError(
+     throwMultipleBeanValidatorError(errorsMap, VALIDATION_ERROR_SOURCE, requestJson);
+   }
+ 
+-  /** Storage clouds federation can currently reach. */
+-  private static final Set<CloudType> SUPPORTED_TARGET_CLOUDS =
+-      ImmutableSet.of(CloudType.aws, CloudType.gcp);
+-
+   /**
+    * Validates every configured cross-cloud federation target on its own: a provider may carry
+    * several, and having one usable entry does not excuse a malformed other. Shared by every
+-   * provider type so the same payload is accepted or rejected identically whichever cloud it is
+-   * attached to. Validating at save keeps a malformed value from failing later on every node in
+-   * ManageCloudFederation.
++   * provider type, so an entry's format is judged the same on each; its target cloud must be one
++   * the provider's cloud can reach. Validating at save keeps a bad value from failing later on
++   * every node in ManageCloudFederation.
+    *
+    * <p>Reads the raw configured targets rather than {@link
+    * CloudInfoInterface#getCrossCloudFederationTargets}, which filters unusable entries out - that
+@@ -83,14 +79,18 @@ protected void validateCrossCloudFederationTargets(Provider provider) {
+               + " entry per storage cloud this provider's nodes must reach.",
+           null);
+     }
++    CloudType providerCloud = provider.getCloudCode();
++    Set<CloudType> supportedTargets =
++        CrossCloudFederationDirections.configurableTargets(providerCloud);
+     Set<CloudType> seen = new HashSet<>();
+     for (CrossCloudFederationTarget target : targets) {
+-      if (target.targetCloud == null || !SUPPORTED_TARGET_CLOUDS.contains(target.targetCloud)) {
++      if (target.targetCloud == null || !supportedTargets.contains(target.targetCloud)) {
+         throwBeanProviderValidatorError(
+             "FEDERATED_IAM_TARGET_CLOUD",
+             String.format(
+-                "Unsupported federated IAM target cloud %s. Supported: %s.",
+-                target.targetCloud, SUPPORTED_TARGET_CLOUDS),
++                "Unsupported federated IAM target cloud %s on a provider for cloud %s. Supported:"
++                    + " %s.",
++                target.targetCloud, providerCloud, supportedTargets),
+             null);
+       }
+       // One entry per cloud: two would make "the settings for reaching S3" ambiguous, and the
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/models/helpers/CrossCloudFederationDirections.java` (added, +74/-0)
+```diff
+@@ -0,0 +1,74 @@
++// Copyright (c) YugabyteDB, Inc.
++
++package com.yugabyte.yw.models.helpers;
++
++import com.google.common.collect.ImmutableMap;
++import com.google.common.collect.ImmutableSet;
++import com.google.common.collect.Sets;
++import com.yugabyte.yw.commissioner.Common.CloudType;
++import java.util.Collection;
++import java.util.Collections;
++import java.util.Map;
++import java.util.Set;
++
++/**
++ * The (node cloud -> storage cloud) pairs cross-cloud federated IAM can serve on DB nodes. Every
++ * node-side check of which clouds can federate reads this; node-agent mirrors it in
++ * validateFederationDirection. YBA's own access to a bucket (its host cloud to the bucket's cloud,
++ * BackupHelper.canPresentFederatedIdentity) is a separate check that this list does not cover.
++ *
++ * <p>An entry here only opens the checks. A new node cloud also needs its CloudProvider value in
++ * node-agent's yb.proto and NodeAgentRpcPayload.toProto, and detection in NodeCloudDetector for
++ * on-prem nodes. A new storage cloud also needs its credential cases in NodeAgentRpcPayload and in
++ * node-agent's configure_cloud_federation.go, and BackupHelper's checks for YBA's own access.
++ */
++public final class CrossCloudFederationDirections {
++
++  private static final Map<CloudType, Set<CloudType>> DIRECTIONS =
++      ImmutableMap.of(
++          // GCS-on-AWS: the node presents its AWS identity to GCP Workload Identity Federation.
++          CloudType.aws, ImmutableSet.of(CloudType.gcp),
++          // S3-on-GCP: the node exchanges its GCE token for AWS credentials.
++          CloudType.gcp, ImmutableSet.of(CloudType.aws));
++
++  private static final Set<CloudType> ALL_TARGETS =
++      DIRECTIONS.values().stream()
++          .flatMap(Collection::stream)
++          .collect(ImmutableSet.toImmutableSet());
++
++  private CrossCloudFederationDirections() {}
++
++  /** Whether a node on {@code source} can federate to a bucket on {@code target}. */
++  public static boolean isSupported(CloudType source, CloudType target) {
++    return supportedTargets(source).contains(target);
++  }
++
++  /** Whether {@code cloud} can be the source of any federation direction. */
++  public static boolean isSource(CloudType cloud) {
++    return DIRECTIONS.containsKey(cloud);
++  }
++
++  /** The storage clouds a node on {@code source} can reach by federation; empty when none. */
++  public static Set<CloudType> supportedTargets(CloudType source) {
++    return DIRECTIONS.getOrDefault(source, Collections.emptySet());
++  }
++
++  /** Every storage cloud some node cloud can reach by federation. */
++  public static Set<CloudType> allTargets() {
++    return ALL_TARGETS;
++  }
++
++  /**
++   * The target clouds a provider of {@code providerCloud} may configure. An on-prem provider's
++   * nodes may run on any cloud, so it may name any target. A cloud provider's nodes run on its own
++   * cloud, so it may name only what that cloud reaches, plus its own cloud, whose entry only YBA
++   * reads.
++   */
++  public static Set<CloudType> configurableTargets(CloudType providerCloud) {
++    if (providerCloud == CloudType.onprem) {
++      return ALL_TARGETS;
++    }
++    return Sets.union(supportedTargets(providerCloud), ImmutableSet.of(providerCloud))
++        .immutableCopy();
++  }
++}
+```
+
+---
+
+### Incident Patch 2: `0cc19ee2` (2026-12-14)
+**Commit Message**: [PLAT-24313] YBA: Moved instance-type disk limits fetches to the background (#40463)
+
+## Summary
+When `yb.provider.store_instance_type_disk_limits` is on (default off
+for now), YBA stores baseline disk IOPS and throughput on each instance
+type. AWS/Azure use cloud APIs and GCP uses bundled
+`gcp_disk_limits.json`. The flag is provider-scoped and public. It can
+be turned off to skip lookups if refresh fails.
+
+Universe creation queues a deduplicated per-provider backfill on a
+single background thread so create tasks are not blocked on AWS/Azure
+calls. Backfill runs only for `READY` providers, honors
+`allow_unsupported_instances`, and never throws to the caller.
+
+AWS pricing refresh runs limit fetches synchronously at the end of
+`AWSInitializer.initialize` via updateAws`. If a region errors and some
+types still don't have limits, refresh fails (PlatformServiceException /
+HTTP 500) so operators are not left with a successful refresh and
+missing limits. After three consecutive failed attempts per provider
+(refresh or backfill), further lookups for that provider are skipped
+until YBA restarts, so obsolete or broken providers are not hammered.
+
+AWS/Azure save logic walks regions until each
+
+**File**: `managed/RUNTIME-FLAGS.md` (modified, +1/-1)
+```diff
+@@ -66,7 +66,7 @@
+ | "YNP provisioning timeout" | "yb.node_agent.ynp_provision_timeout" | "PROVIDER" | "Maximum time the YNP provisioning command may run on a node before it is aborted. Without a bound, a provisioning step that hangs on the node (a package manager waiting on a lock, an unanswered metadata request) holds the whole universe task open indefinitely. Raise it for slow images or air-gapped repositories." | "Duration" |
+ | "YNP setup timeout" | "yb.node_agent.ynp_setup_timeout" | "PROVIDER" | "Maximum time the YNP setup step (uploading and extracting the node-agent package) may run on a node before it is aborted." | "Duration" |
+ | "Use Universe Certificates in Node Agent Installation" | "yb.node_agent.use_universe_certificates_on_install" | "PROVIDER" | "Use universe certificates in new node agent installation instead of the default certificates. Existing node agents will not be affected until they are reinstalled during tasks like OS Image Upgrade, Reprovisioning node etc" | "Boolean" |
+-| "Store Disk Limits of Instance Types" | "yb.provider.store_instance_type_disk_limits" | "PROVIDER" | "Store the baseline disk IOPS and throughput of each instance type. They are looked up when instance types are refreshed, and again on universe creation for types that have none. On AWS and Azure this makes extra cloud API calls, which can slow down refresh and universe creation. GCP makes no API calls." | "Boolean" |
++| "Store Disk Limits of Instance Types" | "yb.provider.store_instance_type_disk_limits" | "PROVIDER" | "Store the baseline disk IOPS and throughput of each instance type. They are looked up when instance types are refreshed, and again on universe creation for types that have none. On AWS and Azure this makes extra cloud API calls, which can slow down refresh. On AWS a refresh fails if the lookup fails, turn this off to skip it. On universe creation they run in the background. GCP makes no API calls." | "Boolean" |
+ | "Max Number of Parallel Node Checks" | "yb.health.max_num_parallel_node_checks" | "GLOBAL" | "Number of parallel node checks, spawned as part of universes health check process" | "Integer" |
+ | "Log Script Output For YBA HA Feature" | "yb.ha.logScriptOutput" | "GLOBAL" | "To log backup restore script output for debugging issues" | "Boolean" |
+ | "Use Kubectl" | "yb.use_kubectl" | "GLOBAL" | "Use java library instead of spinning up kubectl process." | "Boolean" |
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/cloud/InstanceTypeDiskLimitsUpdater.java` (modified, +245/-80)
+```diff
+@@ -1,183 +1,348 @@
+ // Copyright (c) YugabyteDB, Inc.
+ package com.yugabyte.yw.cloud;
+ 
++import static play.mvc.Http.Status.INTERNAL_SERVER_ERROR;
++
++import com.google.common.annotations.VisibleForTesting;
++import com.google.common.util.concurrent.ThreadFactoryBuilder;
+ import com.yugabyte.yw.cloud.aws.AWSCloudImpl;
+ import com.yugabyte.yw.cloud.azu.AZUCloudImpl;
+ import com.yugabyte.yw.cloud.gcp.GCPDiskLimits;
+ import com.yugabyte.yw.commissioner.Common.CloudType;
++import com.yugabyte.yw.common.PlatformExecutorFactory;
++import com.yugabyte.yw.common.PlatformServiceException;
++import com.yugabyte.yw.common.config.ProviderConfKeys;
  import com.yugabyte.yw.common.config.RuntimeConfGetter;
- import com.yugabyte.yw.common.logging.LogUtil;
- import java.io.BufferedReader;
-+import java.io.ByteArrayInputStream;
- import java.io.File;
- import java.io.FileInputStream;
- import java.io.FileNotFoundException;
- import java.io.IOException;
-+import java.io.InputStream;
- import java.io.InputStreamReader;
-+import java.io.SequenceInputStream;
- import java.time.Duration;
-+import java.util.ArrayDeque;
-+import java.util.Arrays;
-+import java.util.Deque;
-+import java.util.Enumeration;
- import java.util.HashMap;
- import java.util.List;
- import java.util.Map;
-@@ -53,6 +60,11 @@
- public class ShellProcessHandler {
- 
-   private static final Duration DESTROY_GRACE_TIMEOUT = Duration.ofMinutes(5);
-+  // How long to wait before reading output kept in memory again when a pass found none. A process
-+  // that fills a pipe (64 KB) waits until it is read, and one writing fast fills it in well under
-+  // a millisecond, so the wait starts short after output was read and doubles while none comes.
-+  private static final long MIN_OUTPUT_POLL_MS = 1;
-+  private static final long MAX_OUTPUT_POLL_MS = 20;
- 
-   private final Config appConfig;
-   private final RuntimeConfGetter confGetter;
-@@ -173,17 +185,26 @@ public ShellResponse run(List<String> command, ShellProcessContext context) {
-             : context.getDescription();
-     response.description = description;
- 
-+    // Sensitive output is kept in memory, so that no shell_process file holds it, unless that is
-+    // turned off. Either way this handler logs none of it: a line of it, such as query text, can
-+    // contain "[app]".
-+    boolean sensitiveOutput = context.isSensitiveOutput();
-+    boolean outputInMemory =
-+        sensitiveOutput
-+            && confGetter.getGlobalConf(GlobalConfKeys.keepSensitiveShellOutputInMemory);
-     File tempOutputFile = null;
-     File tempErrorFile = null;
-     long startMs = 0;
-     Process process = null;
-     UUID processUUID = context.getUuid() != null ? context.getUuid() : UUID.randomUUID();
-     try {
--      Pair<File, File> logFiles = shellLogsManager.createFilesForProcess(processUUID);
--      tempOutputFile = logFiles.getLeft();
--      tempErrorFile = logFiles.getRight();
--      pb.redirectOutput(tempOutputFile);
--      pb.redirectError(tempErrorFile);
-+      if (!outputInMemory) {
-+        Pair<File, File> logFiles = shellLogsManager.createFilesForProcess(processUUID);
-+        tempOutputFile = logFiles.getLeft();
-+        tempErrorFile = logFiles.getRight();
-+        pb.redirectOutput(tempOutputFile);
-+        pb.redirectError(tempErrorFile);
-+      }
-       startMs = System.currentTimeMillis();
-       String logMsg = String.format("Starting proc (abbrev cmd) - %s", response.description);
-       if (context.isTraceLogging()) {
-@@ -198,9 +219,11 @@ public ShellResponse run(List<String> command, ShellProcessContext context) {
-                 + fullCommand;
-       }
-       logMsg =
--          String.format(
--              "Starting proc (full cmd) - %s - logging stdout=%s, stderr=%s",
--              fullCommand, tempOutputFile.getAbsolutePath(), tempErrorFile.getAbsolutePath());
-+          outputInMemory
-+              ? String.format("Starting proc (full cmd) - %s - output kept in memory", fullCommand)
-+              : String.format(
-+                  "Starting proc (full cmd) - %s - logging stdout=%s, stderr=%s",
-+                  fullCommand, tempOutputFile.getAbsolutePath(), tempErrorFile.getAbsolutePath());
-       if (context.isTraceLogging()) {
-         log.trace(logMsg);
-       } else {
-@@ -215,13 +238,30 @@ public ShellResponse run(List<String> command, ShellProcessContext context) {
-       if (context.getUuid() != null) {
-         Util.setPID(context.getUuid(), process);
-       }
--      boolean timedOut =
--          waitForProcessExit(process, description, tempOutputFile, tempErrorFile, endTimeMs);
--      // We will only read last 20MB of process stderr file.
-+      // We only read the last yb.logs.max_msg_size of stderr.
-       // stdout has `data` so we wont limit that.
--      boolean logCmdOutput = context.isLogCmdOutput();
--      try (BufferedReader outputStream = getLastNReader(tempOutputFile, Long.MAX_VALUE);
--          BufferedReader errorStream = getLastNReader(tempErrorFile, getMaxLogMsgSize())) {
-+      OutputCollector outputCollector = null;
-+      OutputCollector errorCollector = null;
-+      boolean timedOut;
-+      if (outputInMemory) {
-+        outputCollector = new OutputCollector(process.getInputStream(), Long.MAX_VALUE);
-+        errorCollector = new OutputCollector(process.getErrorStream(), getMaxLogMsgSize());
-+        timedOut =
-+            waitForProcessExit(process, description, outputCollector, errorCollector, endTimeMs);
-+      } else {
-+        timedOut =
-+            waitForProcessExit(
-+                process, description, tempOutputFile, tempErrorFile, !sensitiveOutput, endTimeMs);
-+      }
-+      boolean logCm
-```
-
-**File**: `managed/src/main/java/com/yugabyte/yw/common/config/GlobalConfKeys.java` (modified, +11/-0)
-```diff
-@@ -609,6 +609,17 @@ public class GlobalConfKeys extends RuntimeConfigKeysModule {
-               + "getting truncated in application log then increase this limit",
-           ConfDataType.BytesType,
-           ImmutableList.of(ConfKeyTags.PUBLIC));
-+  public static final ConfKeyInfo<Boolean> keepSensitiveShellOutputInMemory =
-+      new ConfKeyInfo<>(
-+          "yb.logs.shell.keep_sensitive_output_in_memory",
-+          ScopeType.GLOBAL,
-+          "Keep Sensitive Shell Output In Memory",
-+          "Read the output of the slow query YSQL commands, run while"
-+              + " yb.query_stats.slow_queries.disable_command_logging is on, into memory instead"
-+              + " of writing it to output files in the tmp folder. When off, it is written to"
-+              + " those files, as the output of other commands is.",
-+          ConfDataType.BooleanType,
-+          ImmutableList.of(ConfKeyTags.INTERNAL));
-   public static final ConfKeyInfo<Duration> kmsRefreshInterval =
-       new ConfKeyInfo<>(
-           "yb.kms.refresh_interval",
-```
-
-**File**: `managed/src/main/resources/reference.conf` (modified, +1/-0)
-```diff
-@@ -1450,6 +1450,7 @@ yb {
-     max_msg_size = 2M
-     shell.output_retention_hours = 1
-     shell.output_dir_max_size = 10K
-+    shell.keep_sensitive_output_in_memory = true
-   }
- 
-   audit {
-```
-
-**File**: `managed/src/test/java/com/yugabyte/yw/common/NodeUniverseManagerTest.java` (modified, +20/-0)
-```diff
-@@ -95,6 +95,7 @@ public void testRunYsqlBatchCommandsDisablesCommandLogging() {
-     verify(shellProcessHandler).run(commandCaptor.capture(), shellProcessContextCaptor.capture());
-     ShellProcessContext context = shellProcessContextCaptor.getValue();
-     assertFalse(context.isLogCmdOutput());
-+    assertTrue(context.isSensitiveOutput());
-     assertTrue(context.getRedactedVals().containsValue(Util.REDACTED_YSQL_QUERY));
-     assertTrue(
-         context.getRedactedVals().keySet().stream()
-@@ -117,9 +118,28 @@ public void testRunYsqlBatchCommandsLogsCommandByDefault() {
-     verify(shellProcessHandler).run(commandCaptor.capture(), shellProcessContextCaptor.capture());
-     ShellProcessContext context = shellProcessContextCaptor.getValue();
-     assertTrue(context.isLogCmdOutput());
-+    assertFalse(context.isSensitiveOutput());
-     assertTrue(context.getRedactedVals().isEmpty());
-   }
- 
-+  @Test
-+  public void testRunYsqlBatchCommandsWithPasswordIsNotSensitiveOutput() {
-+    Universe universe =
-+        ModelFactory.createFromConfig(defaultProvider, "slow-query-test-3", "r1-az1-1-1");
-+    NodeDetails node = universe.getUniverseDetails().nodeDetailsSet.iterator().next();
-+
-+    when(shellProcessHandler.run(anyList(), any(ShellProcessContext.class)))
-+        .thenReturn(ShellResponse.create(0, "ok"));
-+
-+    nodeUniverseManager.runYsqlBatchCommands(
-+        node, universe, "postgres", List.of("ALTER USER u PASSWORD 'p'"), 180L, false, false, true);
-+
-+    verify(shellProcessHandler).run(commandCaptor.capture(), shellProcessContextCaptor.capture());
-+    ShellProcessContext context = shellProcessContextCaptor.getValue();
-+    assertFalse(context.isLogCmdOutput());
-+    assertFalse(context.isSensitiveOutput());
-+  }
-+
-   @Test
-   public void testDownloadRootFilesToleratesFileChangedDuringRead() {
-     Universe universe =
-```
-
-**File**: `managed/src/test/java/com/yugabyte/yw/common/ShellProcessHandlerTest.java` (modified, +224/-3)
-```diff
-@@ -9,6 +9,7 @@
- import static org.hamcrest.CoreMatchers.notNullValue;
- import static org.junit.Assert.assertNotEquals;
- import static org.junit.Assert.assertThat;
-+import static org.junit.Assert.assertThrows;
- import static org.mockito.ArgumentMatchers.eq;
- import static org.mockito.Mockito.when;
- 
-@@ -22,11 +23,13 @@
- import com.yugabyte.yw.common.config.RuntimeConfigFactory;
- import java.io.File;
- import java.io.IOException;
-+import java.io.InputStream;
- import java.nio.file.Files;
- import java.nio.file.Path;
- import java.nio.file.Paths;
- import java.time.Duration;
- import java.util.ArrayList;
-+import java.util.Arrays;
+ import com.yugabyte.yw.models.InstanceType;
+ import com.yugabyte.yw.models.InstanceType.BaselineDiskLimit;
+ import com.yugabyte.yw.models.InstanceType.InstanceTypeDetails;
+ import com.yugabyte.yw.models.Provider;
+ import com.yugabyte.yw.models.Region;
  import java.util.Collections;
- import java.util.HashMap;
- import java.util.List;
-@@ -75,6 +78,8 @@ public void beforeTest() {
-         .thenReturn(Duration.ofSeconds(2));
-     when(runtimeConfGetter.getGlobalConf(eq(GlobalConfKeys.nodeAgentServerRequestLogLevel)))
-         .thenReturn(-1);
-+    when(runtimeConfGetter.getGlobalConf(eq(GlobalConfKeys.keepSensitiveShellOutputInMemory)))
-+        .thenReturn(true);
-     ShellLogsManager shellLogsManager =
-         new ShellLogsManager(mockPlatformScheduler, mockRuntimeConfigFactory, runtimeConfGetter);
-     shellProcessHandler = new ShellProcessHandler(mockConfig, runtimeConfGetter, shellLogsManager);
-@@ -164,6 +169,18 @@ public void testLongCommand() throws IOException {
- 
-   @Test
-   public void testTimeoutKillsForkedChildren() throws IOException, InterruptedException {
-+    assertTimeoutKillsForkedChildren(ShellProcessContext.builder().logCmdOutput(true));
-+  }
-+
-+  @Test
-+  public void testTimeoutOfSensitiveOutputKillsForkedChildren()
-+      throws IOException, InterruptedException {
-+    assertTimeoutKillsForkedChildren(ShellProcessContext.builder().sensitiveOutput(true));
-+  }
-+
-+  private void assertTimeoutKillsForkedChildren(
-+      ShellProcessContext.ShellProcessContextBuilder context)
-+      throws IOException, InterruptedException {
-     // The timeout path relies on destroyForcibly() reaping the whole tree: a child that outlives
-     // the aborted parent keeps holding its resources - for YNP provisioning that is an ssh client
-     // keeping the remote session open. Pin that, since nothing covered it before.
-@@ -172,9 +189,7 @@ public void testTimeoutKillsForkedChildren() throws IOException, InterruptedExce
-     List<String> command = new ArrayList<>();
-     command.add(createTestShellScript(testCmd));
- 
--    ShellResponse response =
--        shellProcessHandler.run(
--            command, ShellProcessContext.builder().logCmdOutput(true).timeoutSecs(2).build());
-+    ShellResponse response = shellProcessHandler.run(command, context.timeoutSecs(2).build());
-     assertNotEquals(0, response.code);
- 
-     long childPid = Long.parseLong(new String(Files.readAllBytes(pidFile)).trim());
-@@ -235,6 +250,212 @@ public void testLoggedOutputRedactsYamlValuesBelowTheirKey() throws IOException
-     }
-   }
- 
-+  @Test
-+  public void testSensitiveOutputLeavesNoOutputFiles() throws IOException {
-+    File logsDir = new File(TMP_STORAGE_PATH, "shell_logs");
-+    when(runtimeConfGetter.getGlobalConf(eq(GlobalConfKeys.ybTmpDirectoryPath)))
-+        .thenReturn(logsDir.getAbsolutePath());
-+    when(mockConfig.hasPath(ShellLogsManager.YB_LOGS_SHELL_OUTPUT_RETENTION_HOURS_KEY))
-+        .thenReturn(true);
-+    when(mockConfig.getInt(ShellLogsManager.YB_LOGS_SHELL_OUTPUT_RETENTION_HOURS_KEY))
-+        .thenReturn(1);
-+
-+    shellProcessHandler.run(
-+        List.of("echo", "logged"), ShellProcessContext.builder().logCmdOutput(true).build());
-+    assertEquals(2, logsDir.list().length);
-+
-+    shellProcessHandler.run(
-+        List.of("echo", "not logged"), ShellProcessContext.builder().logCmdOutput(false).build());
-+    assertEquals(4, logsDir.list().length);
-+
-+    // The command counts the files while it runs: none is created for it.
-+    ShellResponse response =
-+        shellProcessHandler.run(
-+            List.of(createTestShellScript("ls -A " + logsDir + " | wc -l")),
-+            ShellProcessContext.builder().sensitiveOutput(true).build());
-+    assertEquals(0, response.code);
-+    assertEquals("4", response.message);
-+    assertEquals(4, logsDir.list().length);
-+  }
-+
-+  @Test
-+  public void testSensitiveOutputKeepsOnlyTheEndOfLongStderr() throws IOException {
-+    // 3000 lines of 5 bytes on each stream; max_msg_size is 2000 bytes, and applies to stderr only.
-+    String testCmd = "for i in $(seq 1000 3999); do echo $i; >&2 echo $i; done";
-+    ShellProcessContext sensitive = ShellProcessContext.builder().sensitiveOutput(true).build();
-+
-+    ShellResponse response =
-+        shellProcessHandler.run(List.of(createTestShellScript(testCmd + "; exit 0")), sensitive);
-+    assertEquals(0, response.code);
-+    assertEquals(3000, response.message.lines().count());
-+
-+    response =
-+        shellProcessHandler.run(List.of(createTestShellScript(testCmd + "; exit 1")), sensitive);
-+    assertEquals(1, response.code);
-+    assertTrue(response.message.l
-```
-
----
-
-### Incident Patch 2: `879696c6` (2026-12-09)
-**Commit Message**: [PLAT-24446] YBA: Fix earlyoom installation for custom yb home directory (#40739)
-
-## Summary
-Every universe create on a provider whose software home (ybHomeDir) is
-not /home/yugabyte fails at node provisioning (YNPProvisioning). The
-earlyoom config is written under /home/yugabyte instead of the
-provider's home, and the YNP precheck then cannot find it.
-The installer runs the config script as the yugabyte user without
-passing the home (managed/node-agent/resources/earlyoom-installer.sh):
-```
-su - yugabyte -c "DBUS_SESSION_BUS_ADDRESS=... $BIN_DIR/configure_earlyoom_service.sh -a $ACTION -c \"$EARLYOOM_ARGS\""
-```
-YB_HOME_DIR is not exported, and su - resets the environment anyway.
-
-## Changes
-When `YB_HOME_DIR` isn't set, the script now works out the home dir from
-its own location. It is always installed in `<home dir>/bin`. A
-`YB_HOME_DIR` that is set still wins.
-
-## Test plan:
-Create a universe with custom home dir
-Verify that earlyoom installation is successful
-
-**File**: `managed/node-agent/resources/configure_earlyoom_service.sh` (modified, +3/-2)
-```diff
-@@ -57,8 +57,9 @@ while [[ $# -gt 0 ]]; do
-   shift
- done
- 
--if [ -z ${YB_HOME_DIR+x} ]; then
--  YB_HOME_DIR="/home/yugabyte"
-+if [ -z "${YB_HOME_DIR:-}" ]; then
-+  # The script is installed in $YB_HOME_DIR/bin, which can differ from /home/yugabyte.
-+  YB_HOME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
- fi
- 
- systemctl --user status earlyoom && systemctl --user disable earlyoom --now
-```
-
----
-
-### Incident Patch 3: `9c7c2733` (2026-12-09)
-**Commit Message**: [#35459] YSQL: Keep built-in yb role attributes across major upgrade (#39038)
-
-## Summary
-
-A YSQL major upgrade moves roles from the old cluster to the new one.
-`pg_dumpall --binary-upgrade` dumps global objects, and the restore
-applies them with `ON_ERROR_STOP`.
-
-The problem shows up in that move. `dumpRoles()` did not write these
-properties of the built-in roles `yb_db_admin`, `yb_extension`, and `yb_fdw`: `SUPERUSER`, `INHERIT`, `CREATEROLE`, `CREATEDB`, `LOGIN`,
-`REPLICATION`, `BYPASSRLS`, `CONNECTION LIMIT`, `PASSWORD`,
-`VALID UNTIL`, `COMMENT ON ROLE`, and security labels.
-On the new cluster those roles therefore came out as `initdb` creates them.
-
-**[1] `yb_*` roles** (`yb_db_admin`, `yb_extension`, `yb_fdw`,
-`yb_any_other_user_role`).
-Before the fix, the role entry was skipped entirely.
-A separate pass still wrote `ALTER ROLE ... SET` and `GRANT`.
-
-After the fix, the dump writes `ALTER ROLE`, `COMMENT ON ROLE`, and
-security labels.
-Still written: `ALTER ROLE ... SET` and `GRANT`.
-Still not written: `binary_upgrade_set_next_pg_authid_oid` and `CREATE
-ROLE`.
-
-**[2] `postgres` and `yugabyte` roles.**
-Before the fix, the dump wrote `binary_upgrade_set_next_pg_authid_oid`,
-`ALTE
-
-**File**: `java/yb-pgsql/src/test/java/org/yb/pgsql/TestYsqlDump.java` (modified, +161/-0)
-```diff
-@@ -27,6 +27,7 @@
- import java.util.ArrayList;
- import java.util.Arrays;
- import java.util.Collections;
-+import java.util.HashMap;
+-import java.util.HashMap;
+ import java.util.HashSet;
  import java.util.List;
  import java.util.Map;
  import java.util.Set;
-@@ -448,6 +449,166 @@ public void ysqlDumpAllSkipsYbSystem() throws Exception {
-     assertTrue("missing CREATE of " + userDb, dump.contains("CREATE DATABASE " + userDb + " "));
+ import java.util.UUID;
+ import java.util.concurrent.ConcurrentHashMap;
++import java.util.concurrent.ExecutorService;
++import java.util.concurrent.RejectedExecutionException;
++import java.util.concurrent.TimeUnit;
+ import java.util.stream.Collectors;
+ import javax.inject.Inject;
+ import javax.inject.Singleton;
+ import lombok.extern.slf4j.Slf4j;
+-import org.apache.commons.collections4.CollectionUtils;
+ 
+-/** Fetches baseline disk limits of instance types and saves them. Never throws. */
++/**
++ * Fetches baseline disk limits of instance types and saves them. {@link #updateAws} throws when it
++ * could not look up every type; the backfill never throws.
++ */
+ @Slf4j
+ @Singleton
+ public class InstanceTypeDiskLimitsUpdater {
+ 
++  // Failed lookups in a row after which a provider is skipped until YBA restarts, whatever
++  // triggered them, so obsolete providers are not queried forever.
++  @VisibleForTesting static final int MAX_FAILED_ATTEMPTS = 3;
++
+   private final RuntimeConfGetter confGetter;
+   private final AZUCloudImpl azuCloudImpl;
+   private final AWSCloudImpl awsCloudImpl;
+ 
+-  // Providers whose backfill finished. A failed cloud call is not recorded, so the next universe
+-  // creation tries again. A type with no published limits still counts as finished.
++  // One thread, so backfills for several providers do not hit the cloud APIs at the same time.
++  private final ExecutorService executor;
++
++  // Providers whose backfill finished. A backfill that left types unanswered because a region
++  // failed
++  // is not recorded, so the next universe creation tries again for those types.
+   private final Set<UUID> backfillAttempted = ConcurrentHashMap.newKeySet();
+ 
++  // Providers with a backfill waiting or running, so a burst of creates queues only one.
++  private final Set<UUID> backfillQueued = ConcurrentHashMap.newKeySet();
++
++  // Failed lookups in a row per provider. A lookup that answers for every type resets it.
++  private final Map<UUID, Integer> failedAttempts = new ConcurrentHashMap<>();
++
+   @Inject
+   public InstanceTypeDiskLimitsUpdater(
+-      RuntimeConfGetter confGetter, AZUCloudImpl azuCloudImpl, AWSCloudImpl awsCloudImpl) {
++      RuntimeConfGetter confGetter,
++      AZUCloudImpl azuCloudImpl,
++      AWSCloudImpl awsCloudImpl,
++      PlatformExecutorFactory platformExecutorFactory) {
+     this.confGetter = confGetter;
+     this.azuCloudImpl = azuCloudImpl;
+     this.awsCloudImpl = awsCloudImpl;
++    this.executor =
++        platformExecutorFactory.createFixedExecutor(
++            "InstanceTypeDiskLimits",
++            1,
++            new ThreadFactoryBuilder().setNameFormat("InstanceTypeDiskLimits-%d").build());
    }
  
-+  private static String roleStmt(String dump, String verb, String role) {
-+    String prefix = verb + " \"" + role + "\"";
-+    for (String line : dump.split("\n", -1)) {
-+      String trimmed = line.trim();
-+      if (trimmed.startsWith(prefix))
-+        return trimmed;
++  /**
++   * Fetches and saves the limits of the given AWS instance types. Throws if a region failed and
++   * some types are still unanswered, unless the provider failed too many times in a row. Callers
++   * check {@link ProviderConfKeys#storeInstanceTypeDiskLimits} first.
++   */
+   public void updateAws(Provider provider, Set<String> instanceTypeCodes) {
++    UUID providerUuid = provider.getUuid();
++    if (instanceTypeCodes.isEmpty()
++        || failedAttempts.getOrDefault(providerUuid, 0) >= MAX_FAILED_ATTEMPTS) {
++      return;
 +    }
-+    return null;
++    boolean fetchCompleted;
+     try {
+-      saveAwsLimits(provider, InstanceType.getInstanceTypes(provider.getUuid(), instanceTypeCodes));
+-    } catch (Exception e) {
+-      log.warn(
+-          "Failed to fetch disk limits of instance types for provider {}", provider.getUuid(), e);
++      fetchCompleted =
++          saveAwsLimits(provider, InstanceType.getInstanceTypes(providerUuid, instanceTypeCodes));
++    } catch (RuntimeException e) {
++      recordFailure(providerUuid);
++      throw e;
+     }
++    if (!fetchCompleted) {
++      recordFailure(providerUuid);
++      throw new PlatformServiceException(
++          INTERNAL_SERVER_ERROR,
++          "F
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/cloud/aws/AWSInitializer.java` (modified, +6/-12)
+```diff
+@@ -159,18 +159,12 @@ public void initialize(UUID customerUUID, UUID providerUUID) {
+     }
+     LOG.info("Successfully finished parsing pricing info.");
+ 
+-    try {
+-      if (runtimeConfGetter.getConfForScope(
+-          provider, ProviderConfKeys.storeInstanceTypeDiskLimits)) {
+-        instanceTypeDiskLimitsUpdater.updateAws(
+-            provider,
+-            context.getAvailableInstances().stream()
+-                .map(productAttrs -> productAttrs.get("instanceType"))
+-                .collect(Collectors.toSet()));
+-      }
+-    } catch (Exception e) {
+-      LOG.warn(
+-          "Failed to update disk limits of instance types for provider {}", provider.getUuid(), e);
++    if (runtimeConfGetter.getConfForScope(provider, ProviderConfKeys.storeInstanceTypeDiskLimits)) {
++      instanceTypeDiskLimitsUpdater.updateAws(
++          provider,
++          context.getAvailableInstances().stream()
++              .map(productAttrs -> productAttrs.get("instanceType"))
++              .collect(Collectors.toSet()));
+     }
+   }
+ 
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/cloud/gcp/GCPDiskLimits.java` (modified, +5/-4)
+```diff
+@@ -90,12 +90,13 @@ public final class GCPDiskLimits {
+ 
+   private GCPDiskLimits() {}
+ 
+-  public static List<BaselineDiskLimit> forAllStorageTypes(String instanceTypeCode, int numCores) {
+-    return forAllStorageTypes(TABLES, instanceTypeCode, numCores);
++  public static List<BaselineDiskLimit> getBaselineDiskLimits(
++      String instanceTypeCode, int numCores) {
++    return getBaselineDiskLimits(TABLES, instanceTypeCode, numCores);
+   }
+ 
+   @VisibleForTesting
+-  static List<BaselineDiskLimit> forAllStorageTypes(
++  static List<BaselineDiskLimit> getBaselineDiskLimits(
+       Tables tables, String instanceTypeCode, int numCores) {
+     List<BaselineDiskLimit> result = new ArrayList<>();
+     if (StringUtils.isBlank(instanceTypeCode)) {
+@@ -150,7 +151,7 @@ private static Limit inRow(NavigableMap<Integer, Tier> rows, int numCores) {
+   public static boolean setLimits(
+       InstanceTypeDetails details, String instanceTypeCode, int numCores) {
+     try {
+-      List<BaselineDiskLimit> limits = forAllStorageTypes(instanceTypeCode, numCores);
++      List<BaselineDiskLimit> limits = getBaselineDiskLimits(instanceTypeCode, numCores);
+       details.baselineDiskLimits = limits.isEmpty() ? null : limits;
+       return !limits.isEmpty();
+     } catch (Exception e) {
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/CreateUniverse.java` (modified, +1/-1)
+```diff
+@@ -138,7 +138,7 @@ private void backfillInstanceTypeDiskLimits() {
+                 provider ->
+                     confGetter.getConfForScope(
+                         provider, ProviderConfKeys.storeInstanceTypeDiskLimits))
+-            .ifPresent(instanceTypeDiskLimitsUpdater::backfillMissing);
++            .ifPresent(instanceTypeDiskLimitsUpdater::backfillMissingInBackground);
+       }
+     } catch (Exception e) {
+       log.warn("Failed to backfill disk limits of instance types", e);
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/common/config/ProviderConfKeys.java` (modified, +2/-1)
+```diff
+@@ -674,7 +674,8 @@ public class ProviderConfKeys extends RuntimeConfigKeysModule {
+           "Store the baseline disk IOPS and throughput of each instance type. They are looked up"
+               + " when instance types are refreshed, and again on universe creation for types that"
+               + " have none. On AWS and Azure this makes extra cloud API calls, which can slow down"
+-              + " refresh and universe creation. GCP makes no API calls.",
++              + " refresh. On AWS a refresh fails if the lookup fails, turn this off to skip it. On"
++              + " universe creation they run in the background. GCP makes no API calls.",
+           ConfDataType.BooleanType,
+           ImmutableList.of(ConfKeyTags.PUBLIC));
+ }
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/models/InstanceType.java` (modified, +30/-3)
+```diff
+@@ -17,6 +17,7 @@
+ import com.yugabyte.yw.common.PlatformServiceException;
+ import com.yugabyte.yw.common.config.CustomerConfKeys;
+ import com.yugabyte.yw.common.config.RuntimeConfGetter;
++import io.ebean.DB;
+ import io.ebean.ExpressionList;
+ import io.ebean.Finder;
+ import io.ebean.Junction;
+@@ -224,6 +225,30 @@ public static InstanceType upsert(
+     return instanceType;
+   }
+ 
++  /**
++   * Sets baselineDiskLimits in the stored details without writing the rest of the details, so a
++   * change made to the row by another writer is kept. The read and the write happen in one
++   * statement.
++   *
++   * @return false if no row was updated: the row is gone or has no details
++   */
++  public static boolean updateBaselineDiskLimits(
++      UUID providerUuid, String instanceTypeCode, List<BaselineDiskLimit> limits) {
++    // instance_type_details is json, and jsonb_set needs jsonb.
++    String sql =
++        "UPDATE instance_type SET instance_type_details = cast(jsonb_set("
++            + "cast(instance_type_details as jsonb), '{baselineDiskLimits}',"
++            + " cast(:limits as jsonb)) as json)"
++            + " WHERE provider_uuid = :providerUuid AND instance_type_code = :code"
++            + " AND jsonb_typeof(cast(instance_type_details as jsonb)) = 'object'";
++    return DB.sqlUpdate(sql)
++            .setParameter("limits", Json.toJson(limits).toString())
++            .setParameter("providerUuid", providerUuid)
++            .setParameter("code", instanceTypeCode)
++            .execute()
++        > 0;
 +  }
 +
-+  @Test
-+  public void ysqlDumpAllBinaryUpgradeBuiltinYbRoles() throws Exception {
-+    // Binary upgrade restores globals with ON_ERROR_STOP. Built-in yb_* roles
-+    // already exist, so the dump must alter them in place. yb_superuser is
-+    // created outside initdb and is dumped in full.
-+    restartCluster();
-+    try (Statement stmt = connection.createStatement()) {
-+      stmt.execute("ALTER ROLE yb_db_admin INHERIT CONNECTION LIMIT 5 VALID UNTIL '2030-01-01'");
-+      stmt.execute("COMMENT ON ROLE yb_db_admin IS 'hardened by DBA'");
-+      stmt.execute("ALTER ROLE yb_extension NOINHERIT");
-+      stmt.execute("ALTER ROLE yb_fdw LOGIN PASSWORD 'dummy_password'");
-+      stmt.execute("CREATE ROLE yb_superuser INHERIT CREATEROLE CREATEDB BYPASSRLS");
-+      stmt.execute("CREATE ROLE yb_superuser_extra NOINHERIT CONNECTION LIMIT 7");
-+      stmt.execute("CREATE ROLE app_admin NOINHERIT CONNECTION LIMIT 5");
-+    }
-+
-+    File ysqlDumpAllExec = new File(PgRegressBuilder.getPgBinDir(), "ysql_dumpall");
-+    File dumpFile = new File(TestUtils.getClassResourceDir(getClass()),
-+        "results/yb.orig.ysql_dumpall_binary_upgrade_roles.out");
-+    dumpFile.getParentFile().mkdirs();
-+    ProcessUtil.executeSimple(Arrays.asList(
-+        ysqlDumpAllExec.toString(),
-+        "-h", getPgHost(0),
-+        "-p", Integer.toString(getPgPort(0)),
-+        "-U", DEFAULT_PG_USER,
-+        "--globals-only",
-+        "--quote-all-identifiers",
-+        "--binary-upgrade",
-+        "-f", dumpFile.toString()
-+    ), "ysql_dumpall");
-+
-+    String dump = FileUtils.readFileToString(dumpFile, StandardCharsets.UTF_8);
-+    Map<String, String> roleOids = new HashMap<>();
-+    try (Statement stmt = connection.createStatement()) {
-+      for (Row row : getRowList(stmt,
-+          "SELECT rolname, oid::text FROM pg_authid WHERE rolname LIKE 'yb\\_%' "
-+              + "OR rolname IN ('app_admin', 'yugabyte', 'postgres')")) {
-+        roleOids.put(row.getString(0), row.getString(1));
-+      }
-+    }
-+
-+    assertTrue(roleOids.containsKey("yb_superuser"));
-+    assertTrue(roleOids.containsKey("yb_superuser_extra"));
-+    assertTrue(roleOids.containsKey("yb_db_admin"));
-+    assertTrue(roleOids.containsKey("yb_extension"));
-+    assertTrue(roleOids.containsKey("yb_fdw"));
-+    assertTrue(roleOids.containsKey("yugabyte"));
-+    assertTrue(roleOids.containsKey("postgres"));
-+    assertTrue(roleOids.containsKey("app_admin"));
-+
-+    // FIRST_NORMAL_OID = 16384 (FirstNormalObjectId in PG).
-+    // `initdb` assigns built-in roles an OID < FIRST_NORMAL_OID.
-+    // User roles, including `yb_superuser`, have an OID >= FIRST_NORMAL_OID.
-+    for (Map.Entry<String, String> role : roleOids.entrySet()) {
-+      String name = role.getKey();
-+      long oid = Long.parseLong(role.getValue());
-+      boolean userRole = name.equals("yb_superuser") || name.equals("yb_superuser_extra")
-+          || name.equals("app_admin");
-+      if (userRole) {
-+        assertTrue(name + " oid " + oid, oid >= FIRST_NORMAL_OID);
-+      } else {
-+        assertTrue(name + " oid " + oid, oid < FIRST_NORMAL_OID);
-+      }
-+    }
-+
-+    for (Map.Entry<String, String> role : roleOids.entrySet()) {
-+      String name = role.getKey();
-+      String oid = role.getValue();
-+      String setNextOid = "binary_upgrade_set_next_pg_authid_oid('" + oid + "'::pg_catalog.oid)";
-+      if (name.equals("yugabyte") || name.equals("postgres") ||
-+          (name.startsWith("yb_") && !name.equals("yb_superuser"))) {
-+        assertNull("pre-created role must not be created: " + name,
-+            roleStmt(dump, "CREATE ROLE", name));
-+        assertNotNull("pre-created role must be altered: " + name,
-+            roleStmt(dump, "ALTER ROLE", name));
-+        assertFalse("pre-created role must not reserve an OID: " + name, dump.contains(setNextOid));
-+      }
-+    }
-+
-+    assertTrue(dump.contains("COMMENT ON ROLE \"yb_db_admin\" IS 'hardened by DBA';"));
-+    String alterDbAdmin = roleStmt(dump, "ALTER ROLE", "yb_db_admin");
-+    assertFalse(alterDbAdmin.contains(" NOINHERIT"));
-+    assertTrue(alterDbAdmin.contains(" INHERIT"));
-+    assertTrue(alterDbAdmin.contains(" CONNECTION LIMIT 5"));
-+    assertTrue(alterDbAdmin.contains(" VALID UNTIL "));
-+
-+    String alterExtension = roleStmt(dump, "ALTER ROLE", "
+   /**
+    * Reset the 'instance_type_details_json' of all rows belonging to a specific provider in this
+    * table.
+@@ -545,15 +570,17 @@ public static class InstanceTypeDetails {
+     @ApiModelProperty(value = "Architecture for the instance.")
+     public Architecture arch;
+ 
+-    // Empty when unknown, e.g. the cloud lookup failed or the instance type has no published limit.
++    // Null when not looked up yet or the lookup failed, so the backfill tries again. Empty when an
++    // AWS or Azure lookup found no published limits, or no region of the provider offers the type,
++    // so the backfill does not call the cloud again; a refresh of the instance types clears it.
+     // AWS and Azure store one entry with no storage type. GCP limits also depend on the disk type,
+     // so GCP stores one entry per storage type that has published limits for the instance, and
+     // none for the rest.
+     @ApiModelProperty(
+         value =
+             "Baseline disk limits of the instance. An entry with no storage type applies to every"
+-                + " storage type.")
+-    @JsonInclude(Include.NON_EMPTY)
++                + " storage type. Empty when the cloud publishes no limits for the instance type.")
++    @JsonInclude(Include.NON_NULL)
+     public List<BaselineDiskLimit> baselineDiskLimits;
+ 
+     public void setVolumeDetailsList(int volumeCount, int volumeSizeGB, VolumeType volumeType) {
 ```
 
-**File**: `src/postgres/src/bin/pg_dump/pg_dumpall.c` (modified, +26/-17)
+**File**: `managed/src/main/resources/swagger-strict.json` (modified, +1/-1)
 ```diff
-@@ -1015,6 +1015,7 @@ dumpRoles(PGconn *conn)
- 		const char *yb_indent = "";
- 		bool		yb_skip_create_role = false;
- 		bool		yb_need_endif = false;
-+		bool		yb_builtin_role = false;
- 
- 		auth_oid = atooid(PQgetvalue(res, i, i_oid));
- 		rolename = PQgetvalue(res, i, i_rolname);
-@@ -1027,25 +1028,33 @@ dumpRoles(PGconn *conn)
- 		}
- 
- 		/*
--		 * In Yugabyte major upgrade, there are additional roles already created
--		 * by initdb.
--		 * yb_superuser is created outside of initdb, so it needs to be included.
--		 * Note: If additional special roles with "yb_" prefix are added in the
--		 * future, they must also be excluded in the preflight check function
--		 * yb_check_yb_role_prefix() in check.c
-+		 * postgres, yugabyte, and built-in yb_* roles already exist on the new
-+		 * cluster. initdb creates postgres and yugabyte, and loads the yb_*
-+		 * roles from pg_authid.dat. Migrations only add those roles to clusters
-+		 * created before they existed. Emit ALTER ROLE, COMMENT, and security
-+		 * labels so changes made on the old cluster are kept. Do not emit
-+		 * CREATE ROLE (the role exists, and binary upgrade stops on the first
-+		 * error) or binary_upgrade_set_next_pg_authid_oid
-+		 * (the next CREATE ROLE would consume that OID).
-+		 *
-+		 * yb_superuser is created outside initdb and is excluded from
-+		 * yb_check_yb_role_prefix(), so it is dumped in full. Any other role
-+		 * excluded from that precheck must be dumped in full the same way.
-+		 * Every other yb_* name is treated as already existing, so the dump
-+		 * emits ALTER ROLE without CREATE ROLE and the ON_ERROR_STOP restore
-+		 * fails if the role is absent. Built-in yb_* roles have fixed OIDs
-+		 * less than 16384 and need no precheck exclusion.
- 		 */
- 		if (IsYugabyteEnabled && binary_upgrade &&
--			strncmp(rolename, "yb_", 3) == 0 &&
--			strncmp(rolename, YB_SUPERUSER, strlen(YB_SUPERUSER)) != 0)
--		{
--			pg_log_warning("role name starting with \"yb_\" skipped (%s)",
--						   rolename);
--			continue;
--		}
-+			(strcmp(rolename, "postgres") == 0 ||
-+			 strcmp(rolename, "yugabyte") == 0 ||
-+			 (strncmp(rolename, "yb_", 3) == 0 && strcmp(rolename, YB_SUPERUSER) != 0)))
-+			yb_builtin_role = true;
- 
- 		resetPQExpBuffer(buf);
- 
--		if (binary_upgrade)
-+		/* YB: role already exists; do not leave its OID for the next CREATE. */
-+		if (binary_upgrade && !yb_builtin_role)
- 		{
- 			appendPQExpBufferStr(buf, "\n-- For binary upgrade, must preserve pg_authid.oid\n");
- 			appendPQExpBuffer(buf,
-@@ -1064,7 +1073,8 @@ dumpRoles(PGconn *conn)
- 		 *
- 		 * General algorithm for YB:
- 		 * [1] Dump for Binary Upgrade (binary_upgrade == true)
--		 *     yugabyte / postgres roles (created by default): ALTER ROLE...
-+		 *     postgres, yugabyte, built-in yb_* except yb_superuser:
-+		 *                                                   ALTER ROLE...
- 		 *     Any other roles                               : CREATE ROLE... ALTER ROLE...
- 		 * [2] Dump for Backup (include_yb_metadata == true, binary_upgrade == false)
- 		 *     Current user (i_is_current_user == "t")       : ALTER ROLE...
-@@ -1077,8 +1087,7 @@ dumpRoles(PGconn *conn)
- 		 * and postgres users.
- 		 */
- 		if (IsYugabyteEnabled && binary_upgrade)
--			yb_skip_create_role =
--				(strcmp(rolename, "yugabyte") == 0 || strcmp(rolename, "postgres") == 0);
-+			yb_skip_create_role = yb_builtin_role;
- 		else
- 			yb_skip_create_role = ((binary_upgrade || include_yb_metadata) &&
- 								   (strcmp(PQgetvalue(res, i, i_is_current_user), "t") == 0));
-```
-
-**File**: `src/yb/integration-tests/upgrade-tests/ysql_major_upgrade-test.cc` (modified, +48/-0)
-```diff
-@@ -2335,7 +2335,55 @@ TEST_F(YsqlMajorUpgradeTest, YbSuperuserRole) {
-   ASSERT_OK(ExecuteStatements(
-       {"CREATE ROLE \"yb_superuser\" INHERIT CREATEROLE CREATEDB BYPASSRLS",
-        "GRANT \"pg_read_all_stats\" TO \"yb_superuser\""}));
-+  // Built-in yb_* roles already exist, so the upgrade must replay ALTER rather than CREATE.
-+  ASSERT_OK(ExecuteStatement(
-+      "ALTER ROLE yb_db_admin INHERIT CONNECTION LIMIT 5 VALID UNTIL '2030-01-01'"));
-+  ASSERT_OK(ExecuteStatement("COMMENT ON ROLE yb_db_admin IS 'hardened by DBA'"));
-+  ASSERT_OK(ExecuteStatement("ALTER ROLE yb_extension NOINHERIT"));
-+  ASSERT_OK(ExecuteStatement("ALTER ROLE yb_fdw LOGIN PASSWORD 'dummy_password'"));
-   ASSERT_OK(UpgradeClusterToCurrentVersion(kNoDelayBetweenNodes));
-+
-+  auto conn = ASSERT_RESULT(cluster_->ConnectToDB());
-+  auto roles = ASSERT_RESULT(conn.FetchRows<std::string>(
-+      "SELECT format("
-+      "'%s super=%s inherit=%s createrole=%s createdb=%s login=%s replication=%s "
-+      "bypassrls=%s connlimit=%s validuntil=%s password=%s comment=%s', "
-+      "rolname, rolsuper, rolinherit, rolcreaterole, rolcreatedb, rolcanlogin, "
-+      "rolreplication, rolbypassrls, rolconnlimit, rolvaliduntil IS NOT NULL, "
-+      "rolpassword IS NOT NULL, "
-+      "COALESCE(pg_catalog.shobj_description(oid, 'pg_authid'), '')) "
-+      "FROM pg_authid "
-+      "WHERE rolname IN ('yb_db_admin', 'yb_extension', 'yb_fdw', 'yb_superuser') "
-+      "ORDER BY rolname"));
-+  const std::vector<std::string> kExpectedRoles = {
-+      "yb_db_admin super=f inherit=t createrole=f createdb=f login=f replication=f "
-+      "bypassrls=f connlimit=5 validuntil=t password=f comment=hardened by DBA",
-+      "yb_extension super=f inherit=f createrole=f createdb=f login=f replication=f "
-+      "bypassrls=f connlimit=-1 validuntil=f password=f comment=",
-+      "yb_fdw super=f inherit=t createrole=f createdb=f login=t replication=f "
-+      "bypassrls=f connlimit=-1 validuntil=f password=t comment=",
-+      "yb_superuser super=f inherit=t createrole=t createdb=t login=f replication=f "
-+      "bypassrls=t connlimit=-1 validuntil=f password=f comment="};
-+  ASSERT_VECTORS_EQ(kExpectedRoles, roles);
-+
-+  auto granted = ASSERT_RESULT(conn.FetchRow<std::string>(
-+      "SELECT r.rolname FROM pg_auth_members m "
-+      "JOIN pg_authid r ON r.oid = m.roleid "
-+      "JOIN pg_authid u ON u.oid = m.member "
-+      "WHERE u.rolname = 'yb_superuser'"));
-+  ASSERT_EQ(granted, "pg_read_all_stats");
-+}
-+
-+TEST_F(YsqlMajorUpgradeTest, YbSuperuserExtraRole) {
-+  // User roles. yb_role is a plain yb_ name. yb_superuser_extra starts with
-+  // yb_superuser but is not that role. The upgrade precheck rejects both.
-+  ASSERT_OK(ExecuteStatement("CREATE ROLE \"yb_role\" NOINHERIT"));
-+  ASSERT_OK(ExecuteStatement(
-+      "CREATE ROLE \"yb_superuser_extra\" NOINHERIT CREATEROLE CONNECTION LIMIT 9"));
-+  ASSERT_OK(ValidateUpgradeCompatibilityFailure(std::vector<std::string>{
-+      "yb_role",
-+      "yb_superuser_extra",
-+      "Your installation contains roles starting with \"yb_\"."}));
- }
- 
- TEST_F(YsqlMajorUpgradeTest, Analyze) {
+@@ -10871,7 +10871,7 @@
+           "type" : "string"
+         },
+         "baselineDiskLimits" : {
+-          "description" : "Baseline disk limits of the instance. An entry with no storage type applies to every storage type.",
++          "description" : "Baseline disk limits of the instance. An entry with no storage type applies to every storage type. Empty when the cloud publishes no limits for the instance type.",
+           "items" : {
+             "$ref" : "#/definitions/BaselineDiskLimit"
+           },
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40755** (2026-12-09): [BACKPORT 2026.2.0][PLAT-24453] YBA: Universe create fails on providers with a custom software home (@yorq)
-- **PR #40743** (closed): [#35387] YSQL: Scale connect rate to build type in org.yb.pgsql.TestRelcacheUpdate#testPreloadConnectionStress (@csi-fix)
-- **PR #40739** (2026-12-09): [PLAT-24446] YBA: Fix earlyoom installation for custom yb home directory (@yorq)
-- **PR #40736** (2026-12-09): [2025.2][PLAT-24425] YBA: Read the node agent auth token from the env in the Ansible connection plugin (@nkhogen)
-- **PR #40701** (2026-12-09): [#40542] DocDB: Flush the intents DB when it retains too much WAL (@spolitov)
-- **PR #40698** (2026-12-09): [BACKPORT 2025.2][PLAT-24156] YBA: Remove sigkillOnly from the 2025.2 swagger spec (@Deepti-yb)
+- **PR #40958** (closed): [#40866] Agents: Add an AutoFlag timing rule to REVIEW.md (@shamanthchandra-yb)
+- **PR #40926** (closed): [DOC-1616] Docs: YBA DR on-demand snapshot failover without PITR schedules (@ddhodge)
+- **PR #40864** (closed): [#30737] YSQL: Estimate the rows that a ybgin index scan fetches for a text search prefix (@mtakahar)
+- **PR #40837** (2026-12-10): [DOC-1612] Docs: Correct yb_parallel_range_size default to 16MB in stable docs (@ddhodge)
+- **PR #40824** (2026-12-11): [#37096,#39376] Docs: Revert AES-256 encryption at rest docs not yet in a release (@ddhodge)
+- **PR #40817** (2026-12-11): [BACKPORT 2026.2][PLAT-24356] YBA: Persist per-process disk size on Kubernetes disk-only resize (#40790) (@kv83821-yb)
 
 ---
 
@@ -2993,31 +3114,54 @@ Before the fix, the dump wrote `binary_upgrade_set_next_pg_authid_oid`,
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [PLAT-23968] YBA: Keep the output of slow query commands in memory instead of in
+## X. [PLAT-24427] YBA: Keep federated IAM cloud pairs in one list
 
 **RULE**:
-When implementing operations in `managed/src/main/java/com/yugabyte/yw/common/NodeUniverseManager.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `managed/node-agent/app/task/configure_cloud_federation.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b006d5d`: [PLAT-23968] YBA: Keep the output of slow query commands in memory instead of in files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f1b6c13d`: [PLAT-24427] YBA: Keep federated IAM cloud pairs in one list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `managed/src/main/java/com/yugabyte/yw/common/NodeUniverseManager.java`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `managed/node-agent/app/task/configure_cloud_federation.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-        .sensitiveOutput(!logCmdOutput)
+	if err := validateFederationDirection(h.param.GetSourceCloud(), h.param.GetTargetCloud()); err != nil {
+		return "", err
+	}
+type federationDirection struct {
+	source, target pb.ConfigureCloudFederationInput_CloudProvider
+}
+
+// federationDirections lists the (node cloud -> storage cloud) pairs this node-agent can
+// configure. Keep in step with YBA's CrossCloudFederationDirections.
+var federationDirections = map[federationDirection]bool{
+	// GCS-on-AWS: the node presents its AWS identity to GCP Workload Identity Federation.
+	{pb.ConfigureCloudFederationInput_AWS, pb.ConfigureCloudFederationInput_GCP}: true,
+	// S3-on-GCP: the node exchanges its GCE token for AWS credentials.
+	{pb.ConfigureCloudFederationInput_GCP, pb.ConfigureCloudFederationInput_AWS}: true,
+}
+
+// validateFederationDirection rejects a pair this node-agent has no artifacts for, rather than
+// writing credentials that cannot work. A YBA that predates the source field sends none, and
+// the target alone decides.
+func validateFederationDirection(source, target pb.ConfigureCloudFederationInput_CloudProvider) error {
+	if source == pb.ConfigureCloudFederationInput_CLOUD_PROVIDER_UNSPECIFIED {
+		return nil
+	}
+	if !federati
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// Audience allowlist for GCS-on-AWS: interpolated into the external_account JSON
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b006d5d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f1b6c13d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

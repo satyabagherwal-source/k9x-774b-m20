@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md`  
 > **Source**: github ([https://github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa))  
-> **Source Version**: `2a9196d1`  
+> **Source Version**: `1721d07a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T07:53:55.312Z  
+> **Timestamp**: 2026-12-15T06:01:16.514Z  
 > **Learning ID**: `learn-github-open-policy-agent-opa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T07:53:55.308Z  
+> **Harvest Timestamp**: 2026-12-15T06:01:16.377Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open Policy Agent (OPA) is an open source, general-purpose policy engine.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 12580 stars
+- **Stars / Engagement**: 12589 stars
 
 ---
 
@@ -1068,511 +1068,216 @@ func LookupEngine(name string) (Engine, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e663249d` (2026-12-10)
-**Commit Message**: wasm: Fix allocator bug for large numbers. (#9755)
+### Incident Patch 1: `e87cf41f` (2026-12-14)
+**Commit Message**: build: require the PR template's why section to be filled in
 
-The freestanding libc shim that the Wasm build links against implemented
-`calloc()` so that it ignored its element-count argument, allocating `size`
-bytes instead of `nmemb * size`.
+The description length check counted the template's own HTML comments,
+which come to 1583 characters, so a PR that left the template untouched
+failed with "please shorten it" rather than being told it had no
+description. The length check now ignores <!-- --> comments, and a new
+check fails PRs from non-maintainers whose "Why the changes in this PR
+are needed?" section is empty once comments are removed.
 
-The bundled libmpdec library uses `calloc()` for the coefficient buffers
-behind arbitrary-precision numbers, so any value that outgrew the inline
-coefficient buffer received a buffer a factor of `nmemb` too small, and
-libmpdec would then read and write the full range past the end of the
-buffer.
+Signed-off-by: Stephan Renatus <[REDACTED_EMAIL]>
 
-The result was heap corruption in the Wasm module's memory, surfacing as
-wrong results (and sometimes aborts) for large-number multiplication and
-`product()` builtin calls.
-
-Only the Wasm target was affected by this. The Wasm target now uses an
-overflow check, and correctly allocates the coefficient buffers when
-values grow huge.
-
-Signed-off-by: Philip Conrad <[REDACTED_EMAIL]>
-
-**File**: `v1/test/cases/testdata/v1/arithmetic/test-arithmetic-bignum-coefficient-overflow.yaml` (added, +35/-0)
+**File**: `build/policy/pr/pr.rego` (modified, +14/-1)
 ```diff
-@@ -0,0 +1,35 @@
-+---
-+# Regression coverage for the Wasm runtime's libmpdec coefficient allocator.
-+# The 32-bit Wasm build keeps up to 64 coefficient words (9 digits each) inline
-+# and allocates larger coefficients through calloc. A squared 300-digit integer
-+# needs 67 words and product() of seventy 10-digit integers needs ~78, so both
-+# exercise the dynamic allocation path that the Go engine (math/big) never uses.
-+# We assert on an equality (a boolean) rather than on the rendered number so the
-+# check does not depend on how Wasm formats large integers (issue #3711). The
-+# comparison runs on the mpd_t coefficients, so an undersized buffer yields a
-+# wrong product and the equality fails.
-+cases:
-+  - note: "arithmetic/bignum multiply past inline coefficient"
-+    query: data.generated.p = x
-+    modules:
-+      - |
-+        package generated
-+
-+        p if {
-+        	999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999 * 999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999 == 999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001
-+        }
-+    data: {}
-+    want_result:
-+      - x: true
-+  - note: "arithmetic/bignum product of many elements past inline coefficient"
-+    query: data.generated.p = x
-+    modules:
-+      - |
-+        package generated
-+
-+        p if {
-+        	product([9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999, 9999999999]) == 9999999930000000241499999452600000916894998789698601311159848801225280944035091349664714796704523999615714170388940537734164989005375683701193077871449879546426744125797347567775241717106940362411392275557100958637964273847163901788678916230812562631139895695634751379127764829242152732976510018632504002578955883206084801046072910536916389424415379917328962277901486536171306491208334744854093672489878887015299938079961796166903257423666300460758659334306973820663029587785811467486050660365630946017032380934762338146743918636898802620719307558461375690441341649707438894058303615714067967045242094966471440944035091988012252800131115984998789698600009168949999945260000000241499999999300000000001
-+        }
-+    data: {}
-+    want_result:
-+      - x: true
-```
-
-**File**: `wasm/src/lib/stdlib.c` (modified, +11/-2)
-```diff
-@@ -33,8 +33,17 @@ void free(void *ptr)
+@@ -18,10 +18,18 @@ deny contains $"PR description has {length} characters. Please shorten it to {ma
+ 	input.pr.author_association in non_maintainer_associations
+ 	not _is_dependabot
  
- void *calloc(size_t nmemb, size_t size)
- {
--    void *v = malloc(size);
--    memset(v, 0, size);
-+    size_t total;
-+    if (__builtin_mul_overflow(nmemb, size, &total))
-+    {
-+        return NULL;
-+    }
-+
-+    void *v = malloc(total);
-+    if (v != NULL)
-+    {
-+        memset(v, 0, total);
-+    }
-     return v;
+-	length := count(input.pr.body)
++	length := count(_written_description)
+ 	length > max_description_length
  }
  
-```
-
-**File**: `wasm/tests/test.c` (modified, +47/-0)
-```diff
-@@ -247,6 +247,36 @@ void test_opa_heap_blocks_stash(void)
-     opa_heap_ptr_set(base); // p2 is dangling, but we'll discard it
- }
- 
-+WASM_EXPORT(test_calloc)
-+void test_calloc(void)
-+{
-+    reset_heap();
++deny contains "Please explain why this change is needed in the PR description." if {
++	input.pr.author_association in non_maintainer_associations
++	not _is_dependabot
 +
-+    const size_t n = 64;
-+    const size_t total = n * sizeof(uint32_t);
-+    unsigned char *p = calloc(n, sizeof(uint32_t));
-+    unsigned char *q = malloc(1);
-+
-+    // The allocation must cover all n elements, so the next block cannot start inside it.
-+    test("calloc/no overlap", q < p || q >= p + total);
-+
-+    bool zeroed = true;
-+    for (size_t i = 0; i < total; i++)
-+    {
-+        zeroed = zeroed && p[i] == 0;
-+    }
-+    test("calloc/zeroed", zeroed);
-+
-+    // We store results through a volatile so the compiler cannot assume the allocation succeeds.
-+    void *volatile overflow = calloc(SIZE_MAX, 2);
-+    test("calloc/overflow", overflow == NULL);
-+    overflow = calloc(2, SIZE_MAX / 2 + 1);
-+    test("calloc/overflow", overflow == NULL);
-+
-+    free(q);
-+    free(p);
++	some section in regex.find_all_string_submatch_n(_why_section_pattern, _written_description, 1)
++	trim_space(section[1]) == ""
 +}
 +
- #define MAX_TEST_BLOCKS 100
- static void *sort_blocks[MAX_TEST_BLOCKS];
- unsigned int prng_state = 1;
-@@ -1636,6 +1666,23 @@ void test_arithmetic(void)
-     opa_set_t *s3 = opa_cast_set(opa_arith_minus(&s1->hdr, &s2->hdr));
-     test("minus set", s3->len == 1 && opa_set_get(s3, opa_number_int(1)) != NULL);
-     test("multiply 3*2", opa_number_as_float(opa_cast_number(opa_arith_multiply(opa_number_float(3), opa_number_float(2)))) == 6);
+ deny contains "PR titles start with pkg/area/topic, (e.g. ast: Fix a bug)" if {
+ 	not regex.match(`^[^:\s,]+(, [^:\s,]+)*: `, input.pr.title)
+ 	not _is_release
+@@ -30,3 +38,8 @@ deny contains "PR titles start with pkg/area/topic, (e.g. ast: Fix a bug)" if {
+ _is_release if regex.match(`^(Release|Prepare|Integrate) `, input.pr.title)
+ 
+ _is_dependabot if input.pr.user.login == "dependabot[bot]"
 +
-+    // We square (10^300 - 1) to get 10^600 - 2*10^300 + 1. The product spans more
-+    // coefficient words than mpd stores inline, so mpd allocates its result buffer.
-+    {
-+        char nines[300];
-+        char product[600];
-+        memset(nines, '9', sizeof(nines));
-+        memset(product, '9', 299);
-+        product[299] = '8';
-+        memset(product + 300, '0', 299);
-+        product[599] = '1';
++# The template's guidance comments don't count as written by the author.
++_written_description := regex.replace(input.pr.body, `(?s)<!--.*?-->`, "")
 +
-+        opa_value *x = opa_number_ref(nines, sizeof(nines));
-+        opa_value *exp = opa_number_ref(product, sizeof(product));
-+        opa_value *act = opa_arith_multiply(x, x);
-+        test("multiply large", act != NULL && opa_value_compare(exp, act) == 0);
-+    }
-     test("divide 3/2", opa_number_as_float(opa_cast_number(opa_arith_divide(opa_number_float(3), opa_number_float(2)))) == 1.5);
-     test("divide 3/0", opa_arith_divide(opa_number_float(3), opa_number_float(0)) == NULL);
-     test("remainder 5 % 2", opa_number_as_float(opa_cast_number(opa_arith_rem(opa_number_float(5), opa_number_float(2)))) == 1);
++_why_section_pattern := `(?s)#+ *Why the changes in this PR are needed\?(.*?)(?:\n#+ |$)`
+```
+
+**File**: `build/policy/pr/pr_test.rego` (modified, +66/-0)
+```diff
+@@ -32,6 +32,58 @@ test_no_deny_when_description_is_empty if {
+ 	count(pr.deny) == 0 with input as {"pr": {"author_association": "CONTRIBUTOR"}}
+ }
+ 
++test_length_ignores_template_comments if {
++	body := $"<!--{_repeat("a", 2000)}-->{_filled_why}"
++	count(pr.deny) == 0 with input as _pull_request("CONTRIBUTOR", body)
++}
++
++test_length_counts_text_between_comments if {
++	body := $"<!-- a -->{_repeat("a", 1001)}<!-- b -->"
++	expected := "PR description has 1001 characters. Please shorten it to 1000 or fewer."
++	expected in pr.deny with input as _pull_request("CONTRIBUTOR", body)
++}
++
++test_why_section[note] if {
++	some note, tc in {
++		"untouched template": {
++			"body": _template("<!-- This section is required -->"),
++			"exp": {_why_message},
++		},
++		"only whitespace": {
++			"body": _template("<!-- required -->\n\n  \n"),
++			"exp": {_why_message},
++		},
++		"written": {
++			"body": _template("<!-- required -->\nBundles built for Wasm don't say which OPA built them."),
++			"exp": set(),
++		},
++		"written with CRLF": {
++			"body": "### Why the changes in this PR are needed?\r\n\r\nBecause.\r\n\r\n### Pointers",
++			"exp": set(),
++		},
++		"starts with an issue reference": {
++			"body": _template("#9657 asks for this."),
++			"exp": set(),
++		},
++		"last section, empty": {
++			"body": "### Why the changes in this PR are needed?\n\n<!-- required -->\n",
++			"exp": {_why_message},
++		},
++		"no template headings": {
++			"body": "Fixes #1, because it is broken.",
++			"exp": set(),
++		},
++	}
++
++	pr.deny == tc.exp with input as _pull_request("CONTRIBUTOR", tc.body)
++		with input.pr.title as "ast: Fix a bug"
++}
++
++test_why_section_not_required_from_maintainers if {
++	some association in {"OWNER", "MEMBER", "COLLABORATOR"}
++	count(pr.deny) == 0 with input as _pull_request(association, _template(""))
++}
++
+ test_title_prefix[note] if {
+ 	some note, tc in {
+ 		"area prefix": {
+@@ -66,3 +118,17 @@ test_no_deny_without_pr if {
+ _repeat(char, times) := concat("", [char | some _ in numbers.range(1, times)])
+ 
+ _pull_request(association, body) := {"pr": {"author_association": association, "body": body}}
++
++_why_message := "Please explain why this change is needed in the PR description."
++
++_template(why) := $`<!-- Thank you for your interest in contributing to OPA. -->
++
++### Why the changes in this PR are needed?
++
++{why}
++
++### Pointers and Further Information
++
++<!-- Here you can add information you think will help the reviewer(s). -->`
++
++_filled_why := _template("It is needed.")
 ```
 
 ---
 
-### Incident Patch 2: `2da42e20` (2026-12-10)
-**Commit Message**: topdown: check the type of the cty header and iss claim in the JWT built-ins (#9751)
+### Incident Patch 2: `1c8a53f2` (2026-12-14)
+**Commit Message**: docs: Update builtin availability in other interpreters (#9772)
 
-* topdown: check the type of the cty header and iss claim in the JWT built-ins
+Refreshed from the capabilities published by each implementation.
 
-io.jwt.decode panicked on a token whose cty header is not a string, since
-builtinJWTDecode converted it with an unchecked type assertion to see
-whether the payload is a nested JWT. io.jwt.decode_verify had the same
-assertion on the iss claim, reachable with a valid signature and a
-non-string iss.
+Co-authored-by: sspaink <[REDACTED_EMAIL]>
 
-RFC 7519 makes both a string, so a non-string cty now means the payload is
-not a nested JWT and the token decodes as usual, and a non-string iss
-cannot match an iss constraint, so the result is unverified.
-
-Fixes #9747
-
-Signed-off-by: Aditya Kumar <[REDACTED_EMAIL]>
-
-* test: move the JWT non-string cty and iss cases into the YAML eval corpus
-
-swift-opa and java-opa-sdk run v1/test/cases/testdata/v1 as a conformance
-suite, so cases there prove the same panic outside OPA. Drop the Go-only
-tests and add:
-
-- jwtbuiltins/non-string-cty-{number,null,array}: a non-string cty decodes to
-  the usual three elements instead of panicking.
-- jwtdecodeverify/non-string-iss: iss 1 cannot match the constraint "1", so
-  the result is unverifi
-
-**File**: `v1/test/cases/testdata/v1/jwtbuiltins/test-jwtbuiltins-non-string-cty.yaml` (added, +50/-0)
+**File**: `builtin_metadata.json` (modified, +8/-3)
 ```diff
-@@ -0,0 +1,50 @@
-+---
-+cases:
-+  - note: jwtbuiltins/non-string-cty-number
-+    query: data.generated.p = x
-+    modules:
-+      - |
-+        package generated
-+
-+        p := [x, y, z] if {
-+        	io.jwt.decode("eyJhbGciOiJIUzI1NiIsImN0eSI6MX0.eyJzdWIiOiJ4In0.KUSaVfcVUvOCszYw9Wp0pbec8xmR4KZk-xdmuDpAzR0", [x, y, z])
-+        }
-+    data: {}
-+    want_result:
-+      - x:
-+          - alg: HS256
-+            cty: 1
-+          - sub: x
-+          - 29449a55f71552f382b33630f56a74a5b79cf31991e0a664fb1766b83a40cd1d
-+  - note: jwtbuiltins/non-string-cty-null
-+    query: data.generated.p = x
-+    modules:
-+      - |
-+        package generated
-+
-+        p := [x, y, z] if {
-+        	io.jwt.decode("eyJhbGciOiJIUzI1NiIsImN0eSI6bnVsbH0.eyJzdWIiOiJ4In0.vsitYeduB3LFjThsngV8glEypDDprYvSBNvfsILcVVQ", [x, y, z])
-+        }
-+    data: {}
-+    want_result:
-+      - x:
-+          - alg: HS256
-+            cty: null
-+          - sub: x
-+          - bec8ad61e76e0772c58d386c9e057c825132a430e9ad8bd204dbdfb082dc5554
-+  - note: jwtbuiltins/non-string-cty-array
-+    query: data.generated.p = x
-+    modules:
-+      - |
-+        package generated
-+
-+        p := [x, y, z] if {
-+        	io.jwt.decode("eyJhbGciOiJIUzI1NiIsImN0eSI6W119.eyJzdWIiOiJ4In0.cqH6tt_A9ctWAkGAs3yNsiP-NxPGhn9cqWwaoBImXmQ", [x, y, z])
-+        }
-+    data: {}
-+    want_result:
-+      - x:
-+          - alg: HS256
-+            cty: []
-+          - sub: x
-+          - 72a1fab6dfc0f5cb56024180b37c8db223fe3713c6867f5ca96c1aa012265e64
+@@ -266,7 +266,7 @@
+       "id": "java",
+       "label": "Java",
+       "repo": "open-policy-agent/java-opa-sdk",
+-      "version": "0.9.0"
++      "version": "0.10.0"
+     }
+   ],
+   "abs": {
+@@ -9371,7 +9371,9 @@
+       "edge"
+     ],
+     "description": "Returns a string which represents a version of the pattern where all asterisks have been escaped.",
+-    "implementations": {},
++    "implementations": {
++      "java": "0.10.0"
++    },
+     "introduced": "v0.17.0",
+     "result": {
+       "description": "the escaped string of `pattern`",
+@@ -11328,7 +11330,9 @@
+       "edge"
+     ],
+     "description": "Returns a HTTP response to the given HTTP request.",
+-    "implementations": {},
++    "implementations": {
++      "java": "0.10.0"
++    },
+     "introduced": "v0.17.0",
+     "result": {
+       "description": "the HTTP response object",
+@@ -12127,6 +12131,7 @@
+       "edge"
+     ],
+     "implementations": {
++      "java": "0.10.0",
+       "swift": "0.0.1"
+     },
+     "introduced": "v1.12.0",
 ```
 
-**File**: `v1/test/cases/testdata/v1/jwtdecodeverify/test-jwtdecodeverify-non-string-iss.yaml` (added, +30/-0)
+**File**: `internal/cmd/genbuiltinmetadata/implementations.json` (modified, +5/-2)
 ```diff
-@@ -0,0 +1,30 @@
-+---
-+cases:
-+  - note: jwtdecodeverify/non-string-iss
-+    query: data.generated.decoded = x
-+    modules:
-+      - |
-+        package generated
-+
-+        token := io.jwt.encode_sign({"alg": "HS256"}, {"iss": 1}, {"kty": "oct", "k": base64url.encode_no_pad("42")})
-+
-+        decoded := io.jwt.decode_verify(token, {"secret": "42", "iss": "1"})
-+    want_result:
-+      - x:
-+          - false
-+          - {}
-+          - {}
-+  - note: jwtdecodeverify/string-iss-matches-same-looking-constraint
-+    query: data.generated.decoded = x
-+    modules:
-+      - |
-+        package generated
-+
-+        token := io.jwt.encode_sign({"alg": "HS256"}, {"iss": "1"}, {"kty": "oct", "k": base64url.encode_no_pad("42")})
-+
-+        decoded := io.jwt.decode_verify(token, {"secret": "42", "iss": "1"})
-+    want_result:
-+      - x:
-+          - true
-+          - alg: HS256
-+          - iss: "1"
-```
-
-**File**: `v1/topdown/tokens.go` (modified, +7/-4)
-```diff
-@@ -80,7 +80,6 @@ func builtinJWTDecode(_ BuiltinContext, operands []*ast.Term, iter func(*ast.Ter
- 	}
- 
- 	if cty := token.decodedHeader.Get(ast.InternedTerm("cty")); cty != nil {
--		ctyVal := string(cty.Value.(ast.String))
- 		// It is possible for the contents of a token to be another
- 		// token as a result of nested signing or encryption. To handle
- 		// the case where we are given a token such as this, we check
-@@ -89,7 +88,9 @@ func builtinJWTDecode(_ BuiltinContext, operands []*ast.Term, iter func(*ast.Ter
- 		// When the payload is itself another encoded JWT, then its
- 		// contents are quoted (behavior of https://jwt.io/). To fix
- 		// this, remove leading and trailing quotes.
--		if ctyVal == headerJwt {
-+		// RFC 7519 4.1.10 makes cty a string: any other type says the
-+		// payload is not a nested JWT, so the token decodes as usual.
-+		if ctyVal, ok := cty.Value.(ast.String); ok && string(ctyVal) == headerJwt {
- 			p, err = getResult(builtinTrim, p, ast.StringTerm(`"'`))
- 			if err != nil {
- 				panic("not reached")
-@@ -1131,8 +1132,10 @@ func builtinJWTDecodeVerify(bctx BuiltinContext, operands []*ast.Term, iter func
- 	// RFC7159 4.1.1 iss
- 	if constraints.iss != "" {
- 		if iss := payload.Get(ast.InternedTerm("iss")); iss != nil {
--			issVal := string(iss.Value.(ast.String))
--			if constraints.iss != issVal {
-+			// RFC 7519 4.1.1 makes iss a string: a claim of any other
-+			// type cannot match the constraint.
-+			issVal, ok := iss.Value.(ast.String)
-+			if !ok || constraints.iss != string(issVal) {
- 				return iter(unverified)
- 			}
- 		} else {
-```
-
----
-
-### Incident Patch 3: `e8ee7bd5` (2026-12-10)
-**Commit Message**: build(deps): bump the dependencies group across 2 directories with 4 updates (#9757)
-
-Bumps the dependencies group with 2 updates in the / directory: [github.com/huandu/go-sqlbuilder](https://github.com/huandu/go-sqlbuilder) and [github.com/lestrrat-go/jwx/v3](https://github.com/lestrrat-go/jwx).
-Bumps the dependencies group with 2 updates in the /e2e directory: [github.com/go-sql-driver/mysql](https://github.com/go-sql-driver/mysql) and [modernc.org/sqlite](https://gitlab.com/cznic/sqlite).
-
-
-Updates `github.com/huandu/go-sqlbuilder` from 1.44.1 to 1.44.3
-- [Release notes](https://github.com/huandu/go-sqlbuilder/releases)
-- [Commits](https://github.com/huandu/go-sqlbuilder/compare/v1.44.1...v1.44.3)
-
-Updates `github.com/lestrrat-go/jwx/v3` from 3.4.0 to 3.5.1
-- [Release notes](https://github.com/lestrrat-go/jwx/releases)
-- [Changelog](https://github.com/lestrrat-go/jwx/blob/v3.5.1/Changes)
-- [Commits](https://github.com/lestrrat-go/jwx/compare/v3.4.0...v3.5.1)
-
-Updates `github.com/go-sql-driver/mysql` from 1.10.2 to 1.11.0
-- [Release notes](https://github.com/go-sql-driver/mysql/releases)
-- [Changelog](https://github.com/go-sql-driver/mysql/blob/master/CHANGELOG.md)
-- [Commits](ht
-
-**File**: `e2e/go.mod` (modified, +5/-5)
-```diff
-@@ -7,15 +7,15 @@ replace github.com/open-policy-agent/opa => ../
- 
- require (
- 	github.com/bufbuild/protocompile v0.14.1
--	github.com/go-sql-driver/mysql v1.10.2
-+	github.com/go-sql-driver/mysql v1.11.0
- 	github.com/google/go-cmp v0.7.0
- 	github.com/lib/pq v1.12.3
- 	github.com/microsoft/go-mssqldb v1.12.0
- 	github.com/open-policy-agent/opa v1.8.0
- 	github.com/rogpeppe/go-internal v1.16.0
- 	github.com/testcontainers/testcontainers-go v0.45.0
- 	google.golang.org/protobuf v1.36.12
--	modernc.org/sqlite v1.63.0
-+	modernc.org/sqlite v1.64.0
- )
- 
- require (
-@@ -51,23 +51,23 @@ require (
- 	github.com/go-logr/stdr v1.2.2 // indirect
- 	github.com/go-ole/go-ole v1.3.0 // indirect
- 	github.com/gobwas/glob v1.1.0 // indirect
--	github.com/goccy/go-json v0.11.2 // indirect
-+	github.com/goccy/go-json v0.12.0 // indirect
- 	github.com/golang-sql/civil v0.0.0-20220223132316-b832511892a9 // indirect
- 	github.com/golang-sql/sqlexp v0.1.0 // indirect
- 	github.com/google/flatbuffers v25.2.10+incompatible // indirect
- 	github.com/google/uuid v1.6.0 // indirect
- 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 // indirect
- 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
- 	github.com/huandu/go-clone v1.7.3 // indirect
--	github.com/huandu/go-sqlbuilder v1.44.1 // indirect
-+	github.com/huandu/go-sqlbuilder v1.44.3 // indirect
- 	github.com/huandu/xstrings v1.4.0 // indirect
- 	github.com/klauspost/compress v1.20.5 // indirect
- 	github.com/lestrrat-go/blackmagic v1.0.4 // indirect
- 	github.com/lestrrat-go/dsig v1.4.0 // indirect
- 	github.com/lestrrat-go/dsig-secp256k1 v1.0.0 // indirect
- 	github.com/lestrrat-go/httpcc v1.0.1 // indirect
- 	github.com/lestrrat-go/httprc/v3 v3.0.6 // indirect
--	github.com/lestrrat-go/jwx/v3 v3.4.0 // indirect
-+	github.com/lestrrat-go/jwx/v3 v3.5.1 // indirect
- 	github.com/lestrrat-go/option/v2 v2.0.0 // indirect
- 	github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e // indirect
- 	github.com/magiconair/properties v1.18.12 // indirect
-```
-
-**File**: `e2e/go.sum` (modified, +10/-10)
-```diff
-@@ -92,12 +92,12 @@ github.com/go-logr/stdr v1.2.2/go.mod h1:mMo/vtBO5dYbehREoey6XUKy/eSumjCCveDpRre
- github.com/go-ole/go-ole v1.2.6/go.mod h1:pprOEPIfldk/42T2oK7lQ4v4JSDwmV0As9GaiUsvbm0=
- github.com/go-ole/go-ole v1.3.0 h1:Dt6ye7+vXGIKZ7Xtk4s6/xVdGDQynvom7xCFEdWr6uE=
- github.com/go-ole/go-ole v1.3.0/go.mod h1:5LS6F96DhAwUc7C+1HLexzMXY1xGRSryjyPPKW6zv78=
--github.com/go-sql-driver/mysql v1.10.2 h1:5TRvGvczDohUMOCRA5aCAXgfSZOo/oNDSFD/2RrChS0=
--github.com/go-sql-driver/mysql v1.10.2/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
-+github.com/go-sql-driver/mysql v1.11.0 h1:0dFnuu2mR7g+8Smo/rL18y1WnTLgVrHttzSahf20Gb4=
-+github.com/go-sql-driver/mysql v1.11.0/go.mod h1:evJsoGjlO/9BFsnfXyjtluDYb3OSGzPNOnUaBl/2Dao=
- github.com/gobwas/glob v1.1.0 h1:CS8tIr7+5fu50N+tKsQy3osOU5jmhjHv0/ildcKAn2Q=
- github.com/gobwas/glob v1.1.0/go.mod h1:5OYLTTNYHcww+D/XwWAjGpmIE8sD41kWneKyzWkK7/k=
--github.com/goccy/go-json v0.11.2 h1:jdZv93Tt4ioR8yW1CoNsvSxrcZlCXAUU1aZXN7gpXUA=
--github.com/goccy/go-json v0.11.2/go.mod h1:3NdmfEkZlB7YI5UFw/qdFKq8XN1aiWR0YyRPWZNQltY=
-+github.com/goccy/go-json v0.12.0 h1:pD+oWouAiz4yruwXIt/iT+lOMeyhr1aTtxzaMP/RgVI=
-+github.com/goccy/go-json v0.12.0/go.mod h1:3NdmfEkZlB7YI5UFw/qdFKq8XN1aiWR0YyRPWZNQltY=
- github.com/golang-jwt/jwt/v5 v5.3.1 h1:kYf81DTWFe7t+1VvL7eS+jKFVWaUnK9cB1qbwn63YCY=
- github.com/golang-jwt/jwt/v5 v5.3.1/go.mod h1:fxCRLWMO43lRc8nhHWY6LGqRcf+1gQWArsqaEUEa5bE=
- github.com/golang-sql/civil v0.0.0-20220223132316-b832511892a9 h1:au07oEsX2xN0ktxqI+Sida1w446QrXBRJ0nee3SNZlA=
-@@ -125,8 +125,8 @@ github.com/huandu/go-assert v1.1.6 h1:oaAfYxq9KNDi9qswn/6aE0EydfxSa+tWZC1KabNitY
- github.com/huandu/go-assert v1.1.6/go.mod h1:JuIfbmYG9ykwvuxoJ3V8TB5QP+3+ajIA54Y44TmkMxs=
- github.com/huandu/go-clone v1.7.3 h1:rtQODA+ABThEn6J5LBTppJfKmZy/FwfpMUWa8d01TTQ=
- github.com/huandu/go-clone v1.7.3/go.mod h1:ReGivhG6op3GYr+UY3lS6mxjKp7MIGTknuU5TbTVaXE=
--github.com/huandu/go-sqlbuilder v1.44.1 h1:JNYVnMOEUNYDbNKx1EQVP8ujwWQb+boMaWeZNe+DeX8=
--github.com/huandu/go-sqlbuilder v1.44.1/go.mod h1:BEm32AHl29lzKDeV3HAIkzrz9cgRyumkDohHeGYYBoM=
-+github.com/huandu/go-sqlbuilder v1.44.3 h1:nMEg+oa3wLWeTG07lwy8/ivDl0a68rbv8BQK3DJSGqQ=
-+github.com/huandu/go-sqlbuilder v1.44.3/go.mod h1:BEm32AHl29lzKDeV3HAIkzrz9cgRyumkDohHeGYYBoM=
- github.com/huandu/xstrings v1.4.0 h1:D17IlohoQq4UcpqD7fDk80P7l+lwAmlFaBHgOipl2FU=
- github.com/huandu/xstrings v1.4.0/go.mod h1:y5/lhBue+AyNmUVz9RLU9xbLR0o4KIIExikq4ovT0aE=
- github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
-@@ -147,8 +147,8 @@ github.com/lestrrat-go/httpcc v1.0.1 h1:ydWCStUeJLkpYyjLDHihupbn2tYmZ7m22BGkcvZZ
- github.com/lestrrat-go/httpcc v1.0.1/go.mod h1:qiltp3Mt56+55GPVCbTdM9MlqhvzyuL6W/NMDA8vA5E=
- github.com/lestrrat-go/httprc/v3 v3.0.6 h1:4FpLQ18KK/ypPbVU3NLWJNRvH3kcYiqKqWfKGqNWxxI=
- github.com/lestrrat-go/httprc/v3 v3.0.6/go.mod h1:mSMtkZW92Z98M5YoNNztbRGxbXHql7tSitCvaxvo9l0=
--github.com/lestrrat-go/jwx/v3 v3.4.0 h1:2YSO4sfAj+M90XUuEJZsMibRNpoh1KXP1iL+C/tFebg=
--github.com/lestrrat-go/jwx/v3 v3.4.0/go.mod h1:jrZZIM3dgHB780ZrD/3H+ARR5ou4w3X3wFjWE+JWGMU=
-+github.com/lestrrat-go/jwx/v3 v3.5.1 h1:/uhYM2ZDaX77u3hz5Et7fMpeByppzqNvzMno53wC+Ds=
-+github.com/lestrrat-go/jwx/v3 v3.5.1/go.mod h1:mzfcBCmZLHWNnQ1ae6CpVQfNZmW7A4K/HoisUutp4tc=
- github.com/lestrrat-go/option/v2 v2.0.0 h1:XxrcaJESE1fokHy3FpaQ/cXW8ZsIdWcdFzzLOcID3Ss=
- github.com/lestrrat-go/option/v2 v2.0.0/go.mod h1:oSySsmzMoR0iRzCDCaUfsCzxQHUEuhOViQObyy7S6Vg=
- github.com/lib/pq v1.12.3 h1:tTWxr2YLKwIvK90ZXEw8GP7UFHtcbTtty8zsI+YjrfQ=
-@@ -372,8 +372,8 @@ modernc.org/opt v0.2.0 h1:tGyef5ApycA7FSEOMraay9SaTk5zmbx7Tu+cJs4QKZg=
- modernc.org/opt v0.2.0/go.mod h1:03fq9lsNfvkYSfxrfUhZCWPk1lm4cq4N+Bh//bEtgns=
- modernc.org/sortutil v1.2.1 h1:+xyoGf15mM3NMlPDnFqrteY07klSFxLElE2PVuWIJ7w=
- modernc.org/sortutil v1.2.1/go.mod h1:7ZI3a3REbai7gzCLcotuw9AC4VZVpYMjDzETGsSMqJE=
--modernc.org/sqlite v1.63.0 h1:ClxazqRFNfr7XPHTVLbyzTVz2PjWPz+BfJNu2e8JDMs=
--modernc.org/sqlite v1.63.0/go.mod h1:Jzjh1mt4s0HuQ0KvtB1LIuHiGRmU2D5pgj8dUhW7/SE=
-+modernc.org/sqlite v1.64.0 h1:xCoLcRc2g33gLkmaRrcsJLitr4TRMQGGb3H4HYs3mbM=
-+modernc.org/sqlite v1.64.0/go.mod h1:Jzjh1mt4s0HuQ0KvtB1LIuHiGRmU2D5pgj8dUhW7/SE=
- modernc.org/strutil v1.2.1 h1:UneZBkQA+DX2Rp35KcM69cSsNES9ly8mQWD71HKlOA0=
- modernc.org/strutil v1.2.1/go.mod h1:EHkiggD70koQxjVdSBM3JKM7k6L0FbGE5eymy9i3B9A=
- modernc.org/token v1.1.0 h1:Xl7Ap9dKaEs5kLoOQeQmPWevfnk/DM5qcLcYlA8ys6Y=
-```
-
-**File**: `go.mod` (modified, +3/-3)
-```diff
-@@ -14,9 +14,9 @@ require (
- 	github.com/google/go-cmp v0.7.0
- 	github.com/google/uuid v1.6.0
- 	github.com/hashicorp/golang-lru/v2 v2.0.7
--	github.com/huandu/go-sqlbuilder v1.44.1
-+	github.com/huandu/go-sqlbuilder v1.44.3
- 	github.com/klauspost/compress v1.20.5
--	github.com/lestrrat-go/jwx/v3 v3.4.0
-+	github.com/lestrrat-go/jwx/v3 v3.5.1
- 	github.com/olekukonko/tablewriter v1.1.5
- 	github.com/opencontainers/go-digest v1.0.0
- 	github.com/opencontainers/image-spec v1.1.1
-@@ -69,7 +69,7 @@ require (
- 	github.com/fatih/color v1.18.0 // indirect
- 	github.com/felixge/httpsnoop v1.1.0 // indirect
- 	github.com/go-logr/stdr v1.2.2 // indirect
--	github.com/goccy/go-json v0.11.2 // indirect
-+	github.com/goccy/go-json v0.12.0 // indirect
- 	github.com/google/flatbuffers v25.2.10+incompatible // indirect
- 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 // indirect
- 	github.com/huandu/go-clone v1.7.3 // indirect
-```
-
-**File**: `go.sum` (modified, +6/-6)
-```diff
-@@ -52,8 +52,8 @@ github.com/go-logr/stdr v1.2.2 h1:hSWxHoqTgW2S2qGc0LTAI563KZ5YKYRhT3MFKZMbjag=
- github.com/go-logr/stdr v1.2.2/go.mod h1:mMo/vtBO5dYbehREoey6XUKy/eSumjCCveDpRre4VKE=
- github.com/gobwas/glob v1.1.0 h1:CS8tIr7+5fu50N+tKsQy3osOU5jmhjHv0/ildcKAn2Q=
- github.com/gobwas/glob v1.1.0/go.mod h1:5OYLTTNYHcww+D/XwWAjGpmIE8sD41kWneKyzWkK7/k=
--github.com/goccy/go-json v0.11.2 h1:jdZv93Tt4ioR8yW1CoNsvSxrcZlCXAUU1aZXN7gpXUA=
--github.com/goccy/go-json v0.11.2/go.mod h1:3NdmfEkZlB7YI5UFw/qdFKq8XN1aiWR0YyRPWZNQltY=
-+github.com/goccy/go-json v0.12.0 h1:pD+oWouAiz4yruwXIt/iT+lOMeyhr1aTtxzaMP/RgVI=
-+github.com/goccy/go-json v0.12.0/go.mod h1:3NdmfEkZlB7YI5UFw/qdFKq8XN1aiWR0YyRPWZNQltY=
- github.com/golang/protobuf v1.5.4 h1:i7eJL8qZTpSEXOPTxNKhASYpMn+8e5Q6AdndVa1dWek=
- github.com/golang/protobuf v1.5.4/go.mod h1:lnTiLA8Wa4RWRcIUkrtSVa5nRhsEGBg48fD6rSs7xps=
- github.com/google/flatbuffers v25.2.10+incompatible h1:F3vclr7C3HpB1k9mxCGRMXq6FdUalZ6H/pNX4FP1v0Q=
-@@ -73,8 +73,8 @@ github.com/huandu/go-assert v1.1.6 h1:oaAfYxq9KNDi9qswn/6aE0EydfxSa+tWZC1KabNitY
- github.com/huandu/go-assert v1.1.6/go.mod h1:JuIfbmYG9ykwvuxoJ3V8TB5QP+3+ajIA54Y44TmkMxs=
- github.com/huandu/go-clone v1.7.3 h1:rtQODA+ABThEn6J5LBTppJfKmZy/FwfpMUWa8d01TTQ=
- github.com/huandu/go-clone v1.7.3/go.mod h1:ReGivhG6op3GYr+UY3lS6mxjKp7MIGTknuU5TbTVaXE=
--github.com/huandu/go-sqlbuilder v1.44.1 h1:JNYVnMOEUNYDbNKx1EQVP8ujwWQb+boMaWeZNe+DeX8=
--github.com/huandu/go-sqlbuilder v1.44.1/go.mod h1:BEm32AHl29lzKDeV3HAIkzrz9cgRyumkDohHeGYYBoM=
-+github.com/huandu/go-sqlbuilder v1.44.3 h1:nMEg+oa3wLWeTG07lwy8/ivDl0a68rbv8BQK3DJSGqQ=
-+github.com/huandu/go-sqlbuilder v1.44.3/go.mod h1:BEm32AHl29lzKDeV3HAIkzrz9cgRyumkDohHeGYYBoM=
- github.com/huandu/xstrings v1.4.0 h1:D17IlohoQq4UcpqD7fDk80P7l+lwAmlFaBHgOipl2FU=
- github.com/huandu/xstrings v1.4.0/go.mod h1:y5/lhBue+AyNmUVz9RLU9xbLR0o4KIIExikq4ovT0aE=
- github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
-@@ -101,8 +101,8 @@ github.com/lestrrat-go/httpcc v1.0.1 h1:ydWCStUeJLkpYyjLDHihupbn2tYmZ7m22BGkcvZZ
- github.com/lestrrat-go/httpcc v1.0.1/go.mod h1:qiltp3Mt56+55GPVCbTdM9MlqhvzyuL6W/NMDA8vA5E=
- github.com/lestrrat-go/httprc/v3 v3.0.6 h1:4FpLQ18KK/ypPbVU3NLWJNRvH3kcYiqKqWfKGqNWxxI=
- github.com/lestrrat-go/httprc/v3 v3.0.6/go.mod h1:mSMtkZW92Z98M5YoNNztbRGxbXHql7tSitCvaxvo9l0=
--github.com/lestrrat-go/jwx/v3 v3.4.0 h1:2YSO4sfAj+M90XUuEJZsMibRNpoh1KXP1iL+C/tFebg=
--github.com/lestrrat-go/jwx/v3 v3.4.0/go.mod h1:jrZZIM3dgHB780ZrD/3H+ARR5ou4w3X3wFjWE+JWGMU=
-+github.com/lestrrat-go/jwx/v3 v3.5.1 h1:/uhYM2ZDaX77u3hz5Et7fMpeByppzqNvzMno53wC+Ds=
-+github.com/lestrrat-go/jwx/v3 v3.5.1/go.mod h1:mzfcBCmZLHWNnQ1ae6CpVQfNZmW7A4K/HoisUutp4tc=
- github.com/lestrrat-go/option/v2 v2.0.0 h1:XxrcaJESE1fokHy3FpaQ/cXW8ZsIdWcdFzzLOcID3Ss=
- github.com/lestrrat-go/option/v2 v2.0.0/go.mod h1:oSySsmzMoR0iRzCDCaUfsCzxQHUEuhOViQObyy7S6Vg=
- github.com/mattn/go-colorable v0.1.14 h1:9A9LHSqF/7dyVVX6g0U9cwm9pG3kP9gSzcuIPHPsaIE=
+@@ -149,7 +149,7 @@
+       "id": "java",
+       "label": "Java",
+       "repo": "open-policy-agent/java-opa-sdk",
+-      "version": "0.9.0",
++      "version": "0.10.0",
+       "builtins": {
+         "abs": "0.1.0",
+         "and": "0.1.0",
+@@ -310,7 +310,10 @@
+         "units.parse": "0.7.0",
+         "units.parse_bytes": "0.7.0",
+         "crypto.x509.parse_and_verify_certificates": "0.8.0",
+-        "crypto.x509.parse_certificates": "0.8.0"
++        "crypto.x509.parse_certificates": "0.8.0",
++        "glob.quote_meta": "0.10.0",
++        "http.send": "0.10.0",
++        "internal.template_string": "0.10.0"
+       }
+     }
+   ]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9767** (2026-12-11): topdown: fix flaky graphql schema alloc test (@srenatus)
-- **PR #9765** (2026-12-11): deps: bump golang.org/x/net to v0.64.0 (@sspaink)
-- **PR #9764** (2026-12-11): build(deps): bump github.com/huandu/go-sqlbuilder from 1.44.3 to 1.45.0 in the dependencies group across 1 directory (@dependabot[bot])
-- **PR #9762** (2026-12-11): plugins/bundle: don't recompile the live compiler on delta bundle activation (@0marq)
-- **PR #9759** (2026-12-11): ci: skip the zizmor SARIF upload on private forks (@srenatus)
-- **PR #9757** (2026-12-10): build(deps): bump the dependencies group across 2 directories with 4 updates (@dependabot[bot])
+- **PR #9780** (2026-12-14): lol: tidier generics (@anderseknert)
+- **PR #9778** (2026-12-14): build: require the PR template's why section to be filled in (@srenatus)
+- **PR #9777** (2026-12-14): website: Move REST API in docs nav (@charlieegan3)
+- **PR #9775** (2026-12-14): plugins: add ManagerHook (@srenatus)
+- **PR #9774** (2026-12-14): format: don't scan all remaining comments per term (@srenatus)
+- **PR #9772** (2026-12-14): docs: Update builtin availability in other interpreters (@johanfylling)
 
 ---
 
@@ -1592,46 +1297,41 @@ Updates `github.com/go-sql-driver/mysql` from 1.10.2 to 1.11.0
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. wasm: Fix allocator bug for large numbers.
+## X. build: require the PR template's why section to be filled in
 
 **RULE**:
-When implementing operations in `v1/test/cases/testdata/v1/arithmetic/test-arithmetic-bignum-coefficient-overflow.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `build/policy/pr/pr.rego`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e663249d`: wasm: Fix allocator bug for large numbers.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e87cf41f`: build: require the PR template's why section to be filled in. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `v1/test/cases/testdata/v1/arithmetic/test-arithmetic-bignum-coefficient-overflow.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/policy/pr/pr.rego`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
----
-# Regression coverage for the Wasm runtime's libmpdec coefficient allocator.
-# The 32-bit Wasm build keeps up to 64 coefficient words (9 digits each) inline
-# and allocates larger coefficients through calloc. A squared 300-digit integer
-# needs 67 words and product() of seventy 10-digit integers needs ~78, so both
-# exercise the dynamic allocation path that the Go engine (math/big) never uses.
-# We assert on an equality (a boolean) rather than on the rendered number so the
-# check does not depend on how Wasm formats large integers (issue #3711). The
-# comparison runs on the mpd_t coefficients, so an undersized buffer yields a
-# wrong product and the equality fails.
-cases:
-  - note: "arithmetic/bignum multiply past inline coefficient"
-    query: data.generated.p = x
-    modules:
-      - |
-        package generated
+	length := count(_written_description)
+deny contains "Please explain why this change is needed in the PR description." if {
+	input.pr.author_association in non_maintainer_associations
+	not _is_dependabot
 
-        p if {
-        	999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999 * 9999999999999999999999999999999999999999999
+	some section in regex.find_all_string_submatch_n(_why_section_pattern, _written_description, 1)
+	trim_space(section[1]) == ""
+}
+
+
+# The template's guidance comments don't count as written by the author.
+_written_description := regex.replace(input.pr.body, `(?s)<!--.*?-->`, "")
+
+_why_section_pattern := `(?s)#+ *Why the changes in this PR are needed\?(.*?)(?:\n#+ |$)`
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	length := count(input.pr.body)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e663249d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e87cf41f` are properly handled with clean fallback behavior.

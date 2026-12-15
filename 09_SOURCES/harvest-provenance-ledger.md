@@ -19087,3 +19087,5 @@ Every entry in this ledger must capture:
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `39f5afb5` | Multi-dimensional audit evidence | 2026-12-15T05:26:34.791Z |
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `ad3d4352` | Multi-dimensional audit evidence | 2026-12-15T05:38:07.817Z |
 | `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `bc21072c` | Multi-dimensional audit evidence | 2026-12-15T05:38:11.962Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `1721d07a` | Multi-dimensional audit evidence | 2026-12-15T06:01:18.060Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `f1b6c13d` | Multi-dimensional audit evidence | 2026-12-15T06:01:23.654Z |

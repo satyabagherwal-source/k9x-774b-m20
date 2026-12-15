@@ -19054,3 +19054,5 @@
 | `CYCLE-20261215-E7FL` | `2026-12-15T05:26:34.785Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14108` | Yes (`9ca2e1d1...`) |
 | `CYCLE-20261215-T26D` | `2026-12-15T05:38:07.813Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14109` | Yes (`59a4d829...`) |
 | `CYCLE-20261215-T5DH` | `2026-12-15T05:38:11.957Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14110` | Yes (`78152331...`) |
+| `CYCLE-20261215-MUW7` | `2026-12-15T06:01:18.055Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14111` | Yes (`d119ad90...`) |
+| `CYCLE-20261215-MZ7L` | `2026-12-15T06:01:23.649Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14112` | Yes (`9b022762...`) |

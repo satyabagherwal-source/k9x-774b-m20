@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T05:49:46.682Z",
-    "lastVerified": "2026-12-15T05:49:46.682Z",
+    "lastChecked": "2026-12-15T06:01:27.317Z",
+    "lastVerified": "2026-12-15T06:01:27.317Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -134,8 +134,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T05:09:39.639Z",
-    "lastVerified": "2026-12-15T05:09:39.639Z",
+    "lastChecked": "2026-12-15T06:01:18.825Z",
+    "lastVerified": "2026-12-15T06:01:18.825Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -501,12 +501,12 @@
     "lastVerified": "2026-12-14T07:20:35.446Z"
   },
   "nolabs-ai-nono": {
-    "name": "nolabs-ai/nono",
+    "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T00:10:03.866Z",
-    "lastVerified": "2026-12-15T00:10:03.866Z",
+    "lastChecked": "2026-12-15T06:01:13.615Z",
+    "lastVerified": "2026-12-15T06:01:13.615Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -515,7 +515,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4f88b675"
   },
   "vectifyai-pageindex": {
     "name": "VectifyAI/PageIndex",
@@ -3641,9 +3642,9 @@
   "wasm-bindgen-wasm-pack": {
     "name": "wasm-pack",
     "officialUrl": "https://github.com/wasm-bindgen/wasm-pack",
-    "lastChecked": "2026-12-13T19:30:30.261Z",
+    "lastChecked": "2026-12-15T06:01:03.655Z",
     "revisionIdentifier": "c262c330",
-    "lastVerified": "2026-12-13T19:30:30.261Z"
+    "lastVerified": "2026-12-15T06:01:03.655Z"
   },
   "hf-timm-mobilenetv3_small_100.lamb_in1k": {
     "name": "timm/mobilenetv3_small_100.lamb_in1k",
@@ -5516,11 +5517,21 @@
     "lastVerified": "2026-12-15T03:36:20.111Z"
   },
   "yugabyte-yugabyte-db": {
-    "name": "yugabyte-db",
+    "name": "yugabyte/yugabyte-db",
     "officialUrl": "https://github.com/yugabyte/yugabyte-db",
-    "lastChecked": "2026-12-14T01:49:26.962Z",
-    "revisionIdentifier": "c6680ca7",
-    "lastVerified": "2026-12-14T01:49:26.962Z"
+    "sourceType": "github",
+    "technology": "C",
+    "lastChecked": "2026-12-15T06:01:22.149Z",
+    "lastVerified": "2026-12-15T06:01:22.149Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-yugabyte-yugabyte-db",
+    "contentHash": "9b022762dbfe130d71d7b844e25331b6ba3352c3a096c3238428f69d573199f2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ataraxy-labs-sem": {
     "name": "sem",
@@ -6094,11 +6105,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "open-policy-agent-opa": {
-    "name": "opa",
+    "name": "open-policy-agent/opa",
     "officialUrl": "https://github.com/open-policy-agent/opa",
-    "lastChecked": "2026-12-14T04:00:35.928Z",
-    "revisionIdentifier": "2a9196d1",
-    "lastVerified": "2026-12-14T04:00:35.928Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-15T06:01:16.377Z",
+    "lastVerified": "2026-12-15T06:01:16.377Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-open-policy-agent-opa",
+    "contentHash": "d119ad903cccc9ab69cf4b8e3140d8ba7bb8382f821a9f2d77521cf3375f07d7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "vespa-engine-vespa": {
     "name": "vespa-engine/vespa",
@@ -9270,5 +9291,19 @@
     "lastChecked": "2026-12-15T05:49:36.669Z",
     "revisionIdentifier": "27f3e87c",
     "lastVerified": "2026-12-15T05:49:36.669Z"
+  },
+  "sundios-seo-dashboard": {
+    "name": "SEO-Dashboard",
+    "officialUrl": "https://github.com/sundios/SEO-Dashboard",
+    "lastChecked": "2026-12-15T06:01:06.103Z",
+    "revisionIdentifier": "8ca76eb6",
+    "lastVerified": "2026-12-15T06:01:06.103Z"
+  },
+  "realm-realm-kotlin": {
+    "name": "realm-kotlin",
+    "officialUrl": "https://github.com/realm/realm-kotlin",
+    "lastChecked": "2026-12-15T06:01:08.615Z",
+    "revisionIdentifier": "9cdc4556",
+    "lastVerified": "2026-12-15T06:01:08.615Z"
   }
 }
