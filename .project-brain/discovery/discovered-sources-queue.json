@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T10:36:16.918Z",
+  "updated_at": "2026-12-15T10:59:26.847Z",
   "stats": {
-    "total_discovered": 18583,
-    "approved_pending_harvest": 17678,
+    "total_discovered": 18591,
+    "approved_pending_harvest": 17685,
     "harvested_count": 0,
-    "rejected_count": 905,
+    "rejected_count": 906,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17615,
+      "COMMUNITY_AND_EXPERT": 17623,
       "OFFICIAL_DOCUMENTATION": 551,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
@@ -402521,6 +402521,175 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
         "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-5F4B9E468B07": {
+      "id": "SRC-5F4B9E468B07",
+      "url": "https://cubic.dev/pr/ArchiveBox/ArchiveBox/pull/2029",
+      "title": "https://cubic.dev/pr/ArchiveBox/ArchiveBox/pull/2029",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:59:25.462Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/archivebox-archivebox-learnings.md",
+        "fileName": "archivebox-archivebox-learnings.md"
+      }
+    },
+    "SRC-3D81FF03041F": {
+      "id": "SRC-3D81FF03041F",
+      "url": "https://cubic.dev/pr/ArchiveBox/ArchiveBox/pull/2028",
+      "title": "https://cubic.dev/pr/ArchiveBox/ArchiveBox/pull/2028",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:59:25.685Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/archivebox-archivebox-learnings.md",
+        "fileName": "archivebox-archivebox-learnings.md"
+      }
+    },
+    "SRC-68832A8769B2": {
+      "id": "SRC-68832A8769B2",
+      "url": "https://www.cubic.dev/action/auto-fix/pr/ArchiveBox/ArchiveBox/2028?ret=",
+      "title": "https://www.cubic.dev/action/auto-fix/pr/ArchiveBox/ArchiveBox/2028?ret=",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:59:25.919Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/archivebox-archivebox-learnings.md",
+        "fileName": "archivebox-archivebox-learnings.md"
+      }
+    },
+    "SRC-913AD03BC172": {
+      "id": "SRC-913AD03BC172",
+      "url": "https://files.pythonhosted.org/packages/55/79/49a609ea76ec51404b482932e33f1e6858946b920232c11b11a25bea3032/django-6.1.3.tar.gz",
+      "title": "https://files.pythonhosted.org/packages/55/79/49a609ea76ec51404b482932e33f1e6858946b920232c11b11a25bea3032/django-6.1.3.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:59:26.186Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/archivebox-archivebox-learnings.md",
+        "fileName": "archivebox-archivebox-learnings.md"
+      }
+    },
+    "SRC-95588114ECE2": {
+      "id": "SRC-95588114ECE2",
+      "url": "https://files.pythonhosted.org/packages/24/ee/343918ea09635e6971a2ade48e3d5faf44a2fc26d5b2afc83aa818b66ecd/django-6.1.4.tar.gz",
+      "title": "https://files.pythonhosted.org/packages/24/ee/343918ea09635e6971a2ade48e3d5faf44a2fc26d5b2afc83aa818b66ecd/django-6.1.4.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:59:26.350Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/archivebox-archivebox-learnings.md",
+        "fileName": "archivebox-archivebox-learnings.md"
+      }
+    },
+    "SRC-4872406F2DA3": {
+      "id": "SRC-4872406F2DA3",
+      "url": "https://files.pythonhosted.org/packages/77/f2/adbe0352c6673f7b608724be5f69962c80ba1d06f8ed60fa4bfbec258b08/django-6.1.3-py3-none-any.whl",
+      "title": "https://files.pythonhosted.org/packages/77/f2/adbe0352c6673f7b608724be5f69962c80ba1d06f8ed60fa4bfbec258b08/django-6.1.3-py3-none-any.whl",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:59:26.513Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/archivebox-archivebox-learnings.md",
+        "fileName": "archivebox-archivebox-learnings.md"
+      }
+    },
+    "SRC-657D594DE41D": {
+      "id": "SRC-657D594DE41D",
+      "url": "https://files.pythonhosted.org/packages/5e/fa/9d178231a76bcfbf70335e39dabdb7ab78ab31ed8b88592c2e984fc7f506/django-6.1.4-py3-none-any.whl",
+      "title": "https://files.pythonhosted.org/packages/5e/fa/9d178231a76bcfbf70335e39dabdb7ab78ab31ed8b88592c2e984fc7f506/django-6.1.4-py3-none-any.whl",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T10:59:26.687Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/archivebox-archivebox-learnings.md",
+        "fileName": "archivebox-archivebox-learnings.md"
+      }
+    },
+    "SRC-89459BB5536B": {
+      "id": "SRC-89459BB5536B",
+      "url": "http://admin.archivebox.localhost:{server.port",
+      "title": "http://admin.archivebox.localhost:{server.port",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T10:59:26.847Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/archivebox-archivebox-learnings.md",
+        "fileName": "archivebox-archivebox-learnings.md"
       }
     }
   }

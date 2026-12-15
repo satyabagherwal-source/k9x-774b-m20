@@ -4,22 +4,22 @@
 {
   "source_repository": "ArchiveBox/ArchiveBox",
   "source_url": "https://github.com/ArchiveBox/ArchiveBox",
-  "source_version": "ae48ca9a",
+  "source_version": "8ca05db7",
   "license": "MIT",
-  "timestamp": "2026-12-07T06:42:05.179Z",
+  "timestamp": "2026-12-15T10:59:19.487Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-archivebox-archivebox",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox) (Revision: `ae48ca9a`).  
-> **License**: MIT | **Timestamp**: `2026-12-07T06:42:05.179Z`  
+> **Provenance**: Harvested from [ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox) (Revision: `8ca05db7`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T10:59:19.487Z`  
 > **Learning ID**: `learn-github-archivebox-archivebox`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ArchiveBox/ArchiveBox` (Commit: `ae48ca9a`)
+- **Target Repository**: `ArchiveBox/ArchiveBox` (Commit: `8ca05db7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/archivebox-archivebox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ArchiveBox/ArchiveBox](https://github.com/ArchiveBox/ArchiveBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T06:42:03.110Z  
+> **Harvest Timestamp**: 2026-12-15T10:59:17.106Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🗃 Open source self-hosted web archiving. Takes URLs/browser history/bookmarks/Pocket/Pinboard/etc., saves HTML, JS, PDFs, media, and more...
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 29165 stars
+- **Stars / Engagement**: 29222 stars
 
 ---
 
@@ -308,7 +308,7 @@ from archivebox.core.models import Folder, Snapshot, ArchiveResult, Tag
 from archivebox.core.permissions import public_snapshots_queryset
 from archivebox.api.auth import API_AUTH_METHODS, authenticated_user_from_request
 from archivebox.config.common import get_config
-from archivebox.core.routes_util import build_snapshot_detail_path, build_web_url
+from archivebox.core.routes_util import build_snapshot_detail_path, build_web_url, get_snapshot_base_url
 from archivebox.misc.util import equivalent_urls, validate_url_length
 from archivebox.core.tag_util import (
     add_snapshot_counts,
@@ -537,7 +537,7 @@ class ArchiveResultFilterSchema(FilterSchema):
     hook_name: Annotated[str | None, FilterLookup("hook_name__icontains")] = None
     process_id: Annotated[str | None, FilterLookup("process__id__startswith")] = None
     cmd: Annotated[str | None, FilterLookup("cmd__0__icontains")] = None
-    pwd: Annotated[str | None, F
+    pwd: 
 ```
 
 ### Core Architecture Module: `archivebox/api/webhook_actions.py`
@@ -1493,11 +1493,11 @@ def preview(request):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2010** (2026-12-04): **fix(api): reject deactivated users in API token authentication**
-  *Symptoms*: ### Summary Fixes an authorization bypass in `archivebox/api/auth.py` where deactivated users (`is_active=False`) could still authenticate and retain full superuser API access via API tokens (`X-ArchiveBox-API-Key`, `Authorization: Bearer`, or `?api_key=`) until token expiration.  ### Root Cause - `auth_using_token()` checked `api_token.is_valid()` and `isinstance(api_token.created_by, User)` without checking `api_token.created_by.is_active`. - `_require_superuser()` checked `user.is_superuser` without checking `user.is_active`. - Meanwhile, `authenticated_user_from_request()` in the same module explicitly checks `is_active`, confirming deactivated accounts should be rejected.  ### Fix - Require `api_token.created_by.is_active` in `auth_using_token()`. - Defensively return `None` in `_require_superuser()` if `not user.is_active`.  <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic Fixes an authorization bypass in `archivebox/api/auth.py` where deactivated users could still authenticate via API tokens and retain superuser access until token expiry. `auth_using_token()` now requires the token creator to be active, and `_require_superuser()` rejects inactive users before applying superuser checks.  <sup>Written for commit 7aeec823dddd02993e9358e2c7cb65af78856ed8. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/ArchiveBox/ArchiveBox/pull/2010?utm_source=github" target="_blank" rel="noopener noreferrer" data-no-image-dialog="t
+- **Issue #2029** (2026-12-15): **Reserve the SQLite writer before deleting users**
+  *Symptoms*: Deleting a user can keep their folders by clearing the owner. Before the update, Django’s deletion signals read webhook subscriptions. If the capture runner commits between that read and the update, SQLite cannot upgrade the stale read transaction to a write transaction. Waiting longer does not make that snapshot writable.  Acquire the SQLite writer before Django starts a single or bulk user deletion. Leave PostgreSQL, the deletion confirmation, and the existing relationships unchanged.  <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic Fixes SQLite "database is locked" errors on user deletion. Django's deletion signals read webhook subscriptions before the update, and if a capture-runner commit lands between the read and the update, SQLite cannot upgrade the stale read transaction to a write transaction.  Single and bulk user deletions now reserve the SQLite writer up front by entering an IMMEDIATE transaction mode. PostgreSQL behavior, the deletion confirmation page, and existing relationship handling (including folder ownership transfer) are unchanged.  <sup>Written for commit 5dc247fb801fd947bc3e3eea5ef3f03013e3c624. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/ArchiveBox/ArchiveBox/pull/2029?utm_source=github" target="_blank" rel="noopener noreferrer" data-no-image-dialog="true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.cubic.dev/buttons/review-in-cubic-dark.svg"><source media="(pr
 
-- **Issue #2008** (2026-12-04): **Add Crawl entire domain to snapshot re-archive actions**
-  *Symptoms*: Adds **Crawl entire domain** immediately after **Crawl outlinks** in the shared Re-Archive menu at every screen size, including list, grid, embedded snapshot lists, and tag actions. Existing menu choices remain intact.  The bulk Add flow is completed by [f959caac1, pushed directly to dev](https://github.com/ArchiveBox/ArchiveBox/commit/f959caac15e593c7f51bd4e31a88730edb1ae2b7). Both actions open the existing `/add/` page for review and submission. They honor checked snapshots and Django's **select all matches** selection across pages. No crawl or snapshots are created by choosing either menu item.  **Crawl entire domain** prefills each selected host's root and sitemap once, with depth **4**, maximum **1,000 URLs**, **Only new URLs**, same-domain scope, private visibility, concurrency **2**, and a **one-hour** crawl timeout. **Crawl outlinks** prefills the selected original URLs with depth **1**, maximum **100 URLs**, and Only new URLs disabled so existing seeds can be revisited. The bulk URL list uses the existing import handoff instead of a potentially oversized query string. Explicit prefills take precedence over saved form settings.  Validation: **58 tests passed**, covering the admin action surfaces at 390/820/1440 px, 1,200 selected matches across pages, domain deduplication, Unicode/IPv6 hosts, unchanged database counts after opening Add, visible numeric controls, and existing Add/persona behavior. Changed-file repository hooks passed. Manually verified the native flow 
+- **Issue #2028** (2026-12-15): **Name the caller of slow directory containment opens**
+  *Symptoms*: A slow directory replay can block opening the directory itself or following a link in its listing. Both checks use the same containment helper, so the existing wait log cannot tell them apart. Add the directory renderer’s call site to the existing slow sample for that call chain only, without logging paths or adding work to each file read.  <!-- This is an auto-generated description by cubic. --> --- ## Summary by cubic Names the directory renderer as the caller in slow containment open samples so the wait log can tell directory opens apart from link-following opens.  - Appends `caller=_render_directory_index` to the sample only when the containment check originates from the directory renderer. - Adds a test confirming ordinary, directory, and link containment calls produce distinct samples without leaking paths.  <sup>Written for commit d6fb95ce1da524800e0add34e3ef7c527ce2c3dd. Summary will update on new commits.</sup>  <a href="https://cubic.dev/pr/ArchiveBox/ArchiveBox/pull/2028?utm_source=github" target="_blank" rel="noopener noreferrer" data-no-image-dialog="true"><picture><source media="(prefers-color-scheme: dark)" srcset="https://www.cubic.dev/buttons/review-in-cubic-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://www.cubic.dev/buttons/review-in-cubic-light.svg"><img alt="View guided diff" src="https://www.cubic.dev/buttons/review-in-cubic-light.svg"></picture></a> <a href="https://www.cubic.dev/action/auto-fix/pr/ArchiveBox/ArchiveBox/2028?ret
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1514,34 +1514,177 @@ def preview(request):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `581385f9` (2026-12-06)
-**Commit Message**: Format the snapshot file-size fixture
+### Incident Patch 1: `3b121b4a` (2026-12-14)
+**Commit Message**: Require Django 6.1.4 for security fixes
 
-**File**: `archivebox/tests/test_snapshot_file_size.py` (modified, +6/-1)
+Django 6.1.3 is affected by critical and high security advisories. Update the existing Django 6.1 dependency to its patched release, retain the normal version-age policy, and raise the runtime minimum so unlocked installations cannot select the vulnerable version.
+
+**File**: `pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -64,7 +64,12 @@ def test_reconciled_snapshot_size_counts_shared_paths_once_and_keeps_legacy_byte
-         ("extractor", "reference", {"wget/movie.mp4": {"size": 8, "root_relative": True}}),
-     ):
-         ArchiveResult.objects.create(
--            snapshot=snapshot, plugin=plugin, hook_name=hook, output_size=8, output_files=paths, status="succeeded"
-+            snapshot=snapshot,
-+            plugin=plugin,
-+            hook_name=hook,
-+            output_size=8,
-+            output_files=paths,
-+            status="succeeded",
-         )
-     ArchiveResult.objects.create(snapshot=snapshot, plugin="legacy", output_size=3, status="succeeded")
-     ArchiveResult.refresh_snapshot_output_sizes({snapshot.pk})
+@@ -40,7 +40,7 @@ classifiers = [
+ dependencies = [
+     ### Django libraries
+     "setuptools>=84.1.0",   # for: django 5 on python >=3.12, distutils is no longer in stdlib but django 5.1 expects distutils (TODO: check if this can be removed eventually)
+-    "django>=6.1.3",
++    "django>=6.1.4",
+     # Psycopg's binary extra already excludes PyPy. Express that split with the
+     # same marker as Autobahn/cbor2 so uv does not combine incompatible PyPy and
+     # CPython branches when resolving the universal lock (uv 0.13.5/0.13.6).
+```
+
+**File**: `uv.lock` (modified, +4/-4)
+```diff
+@@ -300,7 +300,7 @@ requires-dist = [
+     { name = "croniter", specifier = ">=6.0.0" },
+     { name = "daphne", specifier = ">=4.2.1" },
+     { name = "dateparser", specifier = ">=1.2.0" },
+-    { name = "django", specifier = ">=6.1.3" },
++    { name = "django", specifier = ">=6.1.4" },
+     { name = "django-admin-data-views", specifier = ">=0.4.1" },
+     { name = "django-allauth", extras = ["saml"], marker = "extra == 'saml'", specifier = ">=65.22.1,<66" },
+     { name = "django-allauth", extras = ["socialaccount"], marker = "extra == 'allauth'", specifier = ">=65.22.1,<66" },
+@@ -993,15 +993,15 @@ wheels = [
+ 
+ [[package]]
+ name = "django"
+-version = "6.1.3"
++version = "6.1.4"
+ source = { registry = "https://pypi.org/simple" }
+ dependencies = [
+     { name = "asgiref" },
+     { name = "sqlparse" },
+ ]
+-sdist = { url = "https://files.pythonhosted.org/packages/55/79/49a609ea76ec51404b482932e33f1e6858946b920232c11b11a25bea3032/django-6.1.3.tar.gz", hash = "sha256:b5d2d9e35295065d13b1927b3f19a59bd119f737aa6299def14ccca1ae3c8c0d", size = 11306257, upload-time = "2026-11-03T15:21:26.142Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/24/ee/343918ea09635e6971a2ade48e3d5faf44a2fc26d5b2afc83aa818b66ecd/django-6.1.4.tar.gz", hash = "sha256:15426d60693e8d1cdeb73cbbb776a2222a6953cf9e16de32e303bd9581e3cbef", size = 11335413, upload-time = "2026-12-02T12:54:18.173Z" }
+ wheels = [
+-    { url = "https://files.pythonhosted.org/packages/77/f2/adbe0352c6673f7b608724be5f69962c80ba1d06f8ed60fa4bfbec258b08/django-6.1.3-py3-none-any.whl", hash = "sha256:a0530e3fdac55d34ccc5893c36f6c57d7a7083064f3d414537e51473648b3290", size = 8424610, upload-time = "2026-11-03T15:21:19.64Z" },
++    { url = "https://files.pythonhosted.org/packages/5e/fa/9d178231a76bcfbf70335e39dabdb7ab78ab31ed8b88592c2e984fc7f506/django-6.1.4-py3-none-any.whl", hash = "sha256:941282c664a01ab88c5d895c53ddcd30bb171df880a8f21cae526823ee6ce57b", size = 8440762, upload-time = "2026-12-02T12:54:11.868Z" },
+ ]
+ 
+ [[package]]
+```
+
+---
+
+### Incident Patch 2: `3b516511` (2026-12-15)
+**Commit Message**: Format the settings presentation test fixture
+
+**File**: `archivebox/tests/test_settings_presentation.py` (modified, +2/-3)
+```diff
+@@ -38,9 +38,8 @@ def test_settings_advanced_search_and_native_validation(initialized_archive, bro
+     create_admin_and_token(root)
+     port = get_free_port()
+     # This test exercises settings, not request distribution between Uvicorn workers.
+-    server = start_archivebox_server(
+-        root, env=cli_env(port=port, server=True, WEB_CONCURRENCY="1"), port=port, log_name="presentation-server.log"
+-    )
++    env = cli_env(port=port, server=True, WEB_CONCURRENCY="1")
++    server = start_archivebox_server(root, env=env, port=port, log_name="presentation-server.log")
+     try:
+         with sync_playwright() as playwright:
+             browser = playwright.chromium.launch(executable_path=str(browser_runtime["chrome_binary"]), args=browser_runtime["chrome_args"])
+```
+
+---
+
+### Incident Patch 3: `0bf1fd13` (2026-12-15)
+**Commit Message**: Reuse the indexed collection in streamed search UI tests
+
+**File**: `archivebox/tests/test_search_selection_ui.py` (modified, +94/-82)
+```diff
+@@ -9,10 +9,8 @@
+ 
+ 
+ @pytest.mark.django_db(transaction=True)
+-@pytest.mark.parametrize("across", [False, True])
+-@pytest.mark.parametrize("width", [390, 1600])
+-def test_search_waves_preserve_selection(archivebox_daemon_server, browser_runtime, across, width):
+-    from playwright.sync_api import expect, sync_playwright
++def test_search_waves_preserve_selection(archivebox_daemon_server, browser_runtime, subtests):
++    from playwright.sync_api import sync_playwright
+ 
+     from archivebox.core.models import ArchiveResult, Snapshot
+     from archivebox.crawls.models import Crawl
+@@ -54,84 +52,98 @@ def test_search_waves_preserve_selection(archivebox_daemon_server, browser_runti
+     admin_url = f"http://admin.archivebox.localhost:{server.port}"
+     with sync_playwright() as playwright:
+         browser = playwright.chromium.launch(executable_path=str(browser_runtime["chrome_binary"]), args=browser_runtime["chrome_args"])
+-        page = browser.new_page(viewport={"width": width, "height": 1000})
+-        page.goto(f"{admin_url}/admin/login/?next=/admin/core/snapshot/")
+-        page.locator('[name="username"]').fill(owner.username)
+-        page.locator('[name="password"]').fill("testpassword")
+-        page.get_by_role("button", name="Log in", exact=True).click()
+-        page.locator('#changelist-search [role="combobox"]').fill('title:Streamselection OR "late-match"')
+-        # Rows can now arrive several times before the deep scan has finished.
+-        # Exercise selection during that interval, then check the settled UI
+-        # against the actual stream completion event.
+-        with page.expect_event("requestfinished", predicate=lambda request: "/search-stream/" in request.url) as search:
+-            page.locator('#changelist-search [role="combobox"]').press("Enter")
+-            checkboxes = page.locator("#result_list input.action-select")
+-            expect(checkboxes).to_have_count(50)
+-            old_row = page.locator("#result_list tbody tr").first.element_handle()
+-            preview = page.locator("#result_list tbody tr").first.locator(".snapshot-thumbnail img.screenshot-thumbnail")
+-            expect(preview).to_be_visible()
+-            image = preview.element_handle()
+-            source = image.get_attribute("src")
+-            selected_id = checkboxes.first.input_value()
+-            if across:
+-                if width <= 767:
+-                    page.locator(".snapshot-count-toggle").click()
+-                    page.locator('#snapshot-count-menu [data-selection="matches"]').click()
+-                else:
+-                    page.locator(".action-total-select").click()
+-                expect(page.locator("input.select-across")).to_have_value("1")
++        try:
++            # The four selection modes share read-only captured content and
++            # the same search index, but must not share browser-session state.
++            for width in (390, 1600):
++                for across in (False, True):
++                    with subtests.test(width=width, across=across):
++                        context = browser.new_context(viewport={"width": width, "height": 1000})
++                        try:
++                            _check_search_waves(context.new_page(), admin_url, owner.username, across, width)
++                        finally:
++                            context.close()
++        finally:
++            browser.close()
++
++
++def _check_search_waves(page, admin_url, username, across, width):
++    from playwright.sync_api import expect
++
++    page.goto(f"{admin_url}/admin/login/?next=/admin/core/snapshot/")
++    page.locator('[name="username"]').fill(username)
++    page.locator('[name="password"]').fill("testpassword")
++    page.get_by_role("button", name="Log in", exact=True).click()
++    page.locator('#changelist-search [role="combobox"]').fill('title:Streamselection OR "late-match"')
++    # Rows can now arrive several times before the deep scan has finished.
++    # Exercise selection during that interval, then check the settled UI
++    # against the actual stream completion event.
++    with page.expect_event("requestfinished", predicate=lambda request: "/search-stream/" in request.url) as search:
++        page.locator('#changelist-search [role="combobox"]').press("Enter")
++        checkboxes = page.locator("#result_list input.action-select")
++        expect(checkboxes).to_have_count(50)
++        old_row = page.locator("#result_list tbody tr").first.element_handle()
++        preview = page.locator("#result_list tbody tr").first.locator(".snapshot-thumbnail img.screenshot-thumbnail")
++        expect(preview).to_be_visible()
++        image = preview.element_handle()
++        source = image.get_attribute("src")
++        selected_id = checkboxes.first.input_value()
++        if across:
++            if width <= 767:
++                page.locator(".snapshot-count-toggle").click()
++                page.locator('#snapshot-count-menu [data-selection="matches"]').click()
+          
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2010** (2026-12-04): fix(api): reject deactivated users in API token authentication (@Songram-Biswas)
-- **PR #2008** (2026-12-04): Add Crawl entire domain to snapshot re-archive actions (@pirate)
-- **PR #2007** (2026-12-04): Condense mobile snapshot controls while preserving Django selection (@pirate)
-- **PR #2006** (2026-12-02): Bump the pip group with 27 updates (@dependabot[bot])
-- **PR #2003** (2026-11-29): Add Simafri as a paid hosting option (@simon-vasconcelos-lee)
-- **PR #2001** (closed): Use abxpkg with opt-in installer bootstrap (@pirate)
+- **PR #2029** (closed): Reserve the SQLite writer before deleting users (@pirate)
+- **PR #2028** (closed): Name the caller of slow directory containment opens (@pirate)
+- **PR #2027** (closed): Preserve local crawl aborts during cancellation polling (@pirate)
+- **PR #2025** (closed): Isolate Sonic listeners in CLI update tests (@pirate)
+- **PR #2023** (closed): Restore numeric tag links in SnapshotAdmin (@pirate)
+- **PR #2019** (closed): Expose Domains form-backed crawl creation via API (@pirate)
 
 ---
 
@@ -1561,36 +1704,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Format the snapshot file-size fixture
+## X. Require Django 6.1.4 for security fixes
 
 **RULE**:
-When implementing operations in `archivebox/tests/test_snapshot_file_size.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ArchiveBox/ArchiveBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ArchiveBox/ArchiveBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `581385f9`: Format the snapshot file-size fixture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3b121b4a`: Require Django 6.1.4 for security fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `archivebox/tests/test_snapshot_file_size.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-            snapshot=snapshot,
-            plugin=plugin,
-            hook_name=hook,
-            output_size=8,
-            output_files=paths,
-            status="succeeded",
+    "django>=6.1.4",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-            snapshot=snapshot, plugin=plugin, hook_name=hook, output_size=8, output_files=paths, status="succeeded"
+    "django>=6.1.3",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `581385f9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3b121b4a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

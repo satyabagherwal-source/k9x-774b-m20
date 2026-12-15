@@ -9153,10 +9153,10 @@
     "repository": "duongductrong/Snapzy",
     "platform": "github",
     "sourceUrl": "https://github.com/duongductrong/Snapzy",
-    "sourceVersion": "7c86c2c5",
+    "sourceVersion": "d7d196aa",
     "license": "BSD-3-Clause",
-    "contentHash": "5eb5ccb2e2d42a30258528a0ce395959d0688d284baac7674995599703f03001",
-    "lastHarvestedAt": "2026-12-08T16:02:59.714Z",
+    "contentHash": "bc15dfc16fc92728bedaea82da78a33fe1512f1b239dcd5683e87e22a0220d67",
+    "lastHarvestedAt": "2026-12-15T10:59:21.111Z",
     "learningId": "learn-github-duongductrong-snapzy"
   },
   "scrapy-plugins-scrapy-deltafetch": {
@@ -9283,10 +9283,10 @@
     "repository": "ArchiveBox/ArchiveBox",
     "platform": "github",
     "sourceUrl": "https://github.com/ArchiveBox/ArchiveBox",
-    "sourceVersion": "ae48ca9a",
+    "sourceVersion": "8ca05db7",
     "license": "MIT",
-    "contentHash": "0e6368940c56e822385cefde77ee0f19c43fb2c39e8da21a0c2a3f7f1210db5b",
-    "lastHarvestedAt": "2026-12-07T06:42:04.873Z",
+    "contentHash": "4542b6996fcb6ebb6eb9ff915c2263e0ad5e5e308b6687a18fc55651ab29ed83",
+    "lastHarvestedAt": "2026-12-15T10:59:19.066Z",
     "learningId": "learn-github-archivebox-archivebox"
   },
   "buriy-python-readability": {

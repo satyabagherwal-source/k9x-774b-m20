@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T10:36:20.010Z",
+  "last_updated": "2026-12-15T10:59:29.134Z",
   "total_records": 4117,
   "domains": {
     "A": {
@@ -25897,8 +25897,8 @@
       "title": "Technical Construction Intelligence: duongductrong/Snapzy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-duongductrong-snapzy-technical-construction-intelligence-duongductrong-snapzy-co.md",
       "repository": "duongductrong/Snapzy",
-      "content_hash": "5a65211a151e926c9944400688859021d3adcd9d9335eb0ca6fd1b9303ea2a47",
-      "created_at": "2026-12-08T16:03:00.515Z"
+      "content_hash": "3f2f667a30e75162238c166d3112712aa1d7eff91ea1b19325405af904f9eec0",
+      "created_at": "2026-12-15T10:59:21.849Z"
     },
     "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-learnings-core-invarian",
@@ -25906,8 +25906,8 @@
       "title": "Technical Construction Intelligence: duongductrong-snapzy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-duongductrong-snapzy-learnings-technical-construction-intelligence-duongductrong.md",
       "repository": "duongductrong-snapzy-learnings",
-      "content_hash": "12a09b28d51fc518e6119cf10e9de1a74e7ebbb66fbed6cd066d4155d8346b86",
-      "created_at": "2026-12-08T16:03:12.576Z"
+      "content_hash": "5f0bbff541e274f553bee6546ab4a00ac41d66825e207fbd4aea48308a7d31e7",
+      "created_at": "2026-12-15T10:59:29.134Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ifm-pan2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ifm-pan2-core-invariants",
@@ -26261,8 +26261,8 @@
       "title": "Search & Distribution Intelligence: ArchiveBox/ArchiveBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-archivebox-archivebox-search-distribution-intelligence-archivebox-archivebox-cor.md",
       "repository": "ArchiveBox/ArchiveBox",
-      "content_hash": "90992c2ff75f5c000df2c84a1530ce30a3b9bbc34e8638326cb4768c2889a209",
-      "created_at": "2026-12-07T06:42:05.447Z"
+      "content_hash": "92f97dfbfcc3529e2a67b129ebac50867fe0c31b4aa7def2ef9f31d8a12ba616",
+      "created_at": "2026-12-15T10:59:19.896Z"
     },
     "domain_intelligence-search-distribution-intelligence-archivebox-archivebox-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-archivebox-archivebox-learnings-core-invariants",
@@ -26270,8 +26270,8 @@
       "title": "Search & Distribution Intelligence: archivebox-archivebox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-archivebox-archivebox-learnings-search-distribution-intelligence-archivebox-arch.md",
       "repository": "archivebox-archivebox-learnings",
-      "content_hash": "be6bd8d6a786d88aa2dc67dde6abf0272e42eb52f2c8f4eaf393da5c78c63e38",
-      "created_at": "2026-12-07T06:42:21.804Z"
+      "content_hash": "aab854fc952dcb198e5d8944b23d5d5baa9550ed654f0e0d35baa06bb66d1b6d",
+      "created_at": "2026-12-15T10:59:27.678Z"
     },
     "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-learnings-core-invariant",

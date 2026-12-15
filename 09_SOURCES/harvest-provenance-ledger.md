@@ -19135,3 +19135,5 @@ Every entry in this ledger must capture:
 | `learn-github-projectcontour-contour` | `https://github.com/projectcontour/contour` | `8cd8c20e` | Multi-dimensional audit evidence | 2026-12-15T10:35:59.046Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `ec7006ec` | Multi-dimensional audit evidence | 2026-12-15T10:36:02.271Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `88ac4462` | Multi-dimensional audit evidence | 2026-12-15T10:36:04.368Z |
+| `learn-github-archivebox-archivebox` | `https://github.com/ArchiveBox/ArchiveBox` | `8ca05db7` | Multi-dimensional audit evidence | 2026-12-15T10:59:19.066Z |
+| `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `d7d196aa` | Multi-dimensional audit evidence | 2026-12-15T10:59:21.111Z |

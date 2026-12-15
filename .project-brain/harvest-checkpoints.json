@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T10:36:04.380Z",
+  "last_updated": "2026-12-15T10:59:21.121Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -13776,14 +13776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duongductrong-snapzy",
-      "content_hash": "5eb5ccb2e2d42a30258528a0ce395959d0688d284baac7674995599703f03001",
-      "verified_at": "2026-12-08T16:02:59.725Z",
+      "content_hash": "bc15dfc16fc92728bedaea82da78a33fe1512f1b239dcd5683e87e22a0220d67",
+      "verified_at": "2026-12-15T10:59:21.121Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T16:02:59.725Z"
+      "last_updated": "2026-12-15T10:59:21.121Z"
     },
     "scrapy-plugins/scrapy-deltafetch": {
       "repository": "scrapy-plugins/scrapy-deltafetch",
@@ -13971,14 +13971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-archivebox-archivebox",
-      "content_hash": "0e6368940c56e822385cefde77ee0f19c43fb2c39e8da21a0c2a3f7f1210db5b",
-      "verified_at": "2026-12-07T06:42:04.883Z",
+      "content_hash": "4542b6996fcb6ebb6eb9ff915c2263e0ad5e5e308b6687a18fc55651ab29ed83",
+      "verified_at": "2026-12-15T10:59:19.076Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T06:42:04.883Z"
+      "last_updated": "2026-12-15T10:59:19.076Z"
     },
     "buriy/python-readability": {
       "repository": "buriy/python-readability",

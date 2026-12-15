@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T10:36:19.627Z",
+  "last_updated": "2026-12-15T10:59:30.189Z",
   "directives": [
     {
       "id": "CD-001",
@@ -138632,11 +138632,11 @@
       "staged_date": "2026-12-12"
     },
     {
-      "id": "CD-7ZNX",
+      "id": "CD-ACJW",
       "directive_title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-7ZNX-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ACJW-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "status": "STAGED_FOR_HUMAN_REVIEW",
       "reason": "Human approval authorization required before canonical promotion",
       "date_staged": "2026-12-15",
@@ -150994,6 +150994,55 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-15",
       "domain_letter": "B"
+    },
+    {
+      "id": "CD-AACS",
+      "directive_title": "Require Django 6.1.4 for security fixes",
+      "source_repo": "archivebox-archivebox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AACS-require-django-6-1-4-for-security-fixes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-ABG8",
+      "directive_title": "Stop the idle config.toml sync loop that slowed the whole app",
+      "source_repo": "duongductrong-snapzy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ABG8-stop-the-idle-config-toml-sync-loop-that-slowed-the-whole-app.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-B73E85",
+      "directive_title": "Require Django 6.1.4 for security fixes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "archivebox-archivebox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B73E85-require-django-6-1-4-for-security-fixes.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-A57987",
+      "directive_title": "Stop the idle config.toml sync loop that slowed the whole app",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "duongductrong-snapzy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A57987-stop-the-idle-config-toml-sync-loop-that.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-123848",
+      "directive_title": "Project Learning Record (Full-Spectrum Forensic Harvest): zvec-ai/zvec-grep",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-123848-project-learning-record-full-spectrum-fo.md",
+      "staged_date": "2026-12-15"
     }
   ]
 }

@@ -19102,3 +19102,5 @@
 | `CYCLE-20261215-G3PC` | `2026-12-15T10:35:59.040Z` | `projectcontour/contour` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14154` | Yes (`4e2c15fa...`) |
 | `CYCLE-20261215-G66X` | `2026-12-15T10:36:02.265Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14155` | Yes (`6dec601f...`) |
 | `CYCLE-20261215-G7T6` | `2026-12-15T10:36:04.362Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14156` | Yes (`5b4c2510...`) |
+| `CYCLE-20261215-A3YS` | `2026-12-15T10:59:19.060Z` | `ArchiveBox/ArchiveBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14157` | Yes (`4542b699...`) |
+| `CYCLE-20261215-A5JM` | `2026-12-15T10:59:21.106Z` | `duongductrong/Snapzy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14158` | Yes (`bc15dfc1...`) |
