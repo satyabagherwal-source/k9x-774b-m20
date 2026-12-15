@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "0ea1a192",
+    "sourceVersion": "ab064269",
     "license": "MIT",
-    "contentHash": "a6101d395522e0b2c95499abee3ad73fc4d744429c75233faf855caa361365a3",
-    "lastHarvestedAt": "2026-12-14T07:20:34.194Z",
+    "contentHash": "393b73e49de23eacd02f2cc0d87662899e743401967cf659e21c9b442a41c1ca",
+    "lastHarvestedAt": "2026-12-15T22:41:43.419Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {
@@ -10023,10 +10023,10 @@
     "repository": "rafsoh/dimeApp",
     "platform": "github",
     "sourceUrl": "https://github.com/rafsoh/dimeApp",
-    "sourceVersion": "18c670a9",
+    "sourceVersion": "7966a215",
     "license": "GPL-3.0",
-    "contentHash": "c245a9ba61ad4bdbf35361e3ada69ad8746dbd18f2c242607f54b78f94dd7215",
-    "lastHarvestedAt": "2026-12-09T00:28:11.487Z",
+    "contentHash": "3ea603afd9862effc98f1cf2e0ab5f152b1d318acfbb23b3583158e752490643",
+    "lastHarvestedAt": "2026-12-15T22:41:49.176Z",
     "learningId": "learn-github-rafsoh-dimeapp"
   },
   "exyte-chat": {
@@ -10053,10 +10053,10 @@
     "repository": "TanStack/query",
     "platform": "github",
     "sourceUrl": "https://github.com/TanStack/query",
-    "sourceVersion": "d03679b8",
+    "sourceVersion": "6a85e7fc",
     "license": "MIT",
-    "contentHash": "459259414b2745b311e10157ed0290c9f0adb2197bd1ff6db2d96e98878dea9d",
-    "lastHarvestedAt": "2026-12-07T16:45:27.433Z",
+    "contentHash": "54f9d5afc5a06a6a119abda32249dc698f9dfd5693fca4a032c603378afa1759",
+    "lastHarvestedAt": "2026-12-15T22:41:45.758Z",
     "learningId": "learn-github-tanstack-query"
   },
   "apple-sample-food-truck": {

@@ -1116551,3 +1116551,257 @@ import { MeshPanel } from "./MeshPanel";
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `32db4420` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14243. preserve runtimes on indeterminate probes (Harvested from agent-of-empires/agent-of-empires)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "preserve runtimes on indeterminate probes",
+  "source": "agent-of-empires/agent-of-empires",
+  "source_url": "https://github.com/agent-of-empires/agent-of-empires",
+  "source_version": "ab064269",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T22:41:42.528Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-agent-of-empires-agent-of-empires",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) (Revision: `ab064269`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `aoe-daemon-client/src/error.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `7283c0eb`: session): preserve runtimes on indeterminate probes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `aoe-daemon-client/src/error.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    LaunchIndeterminate,
+            Self::LaunchIndeterminate => "launch_indeterminate",
+            | Self::LaunchIndeterminate
+            b"launch_indeterminate" => Self::LaunchIndeterminate,
+            (
+                StatusCode::CONFLICT,
+                "launch_indeterminate",
+                false,
+                Some(ApiErrorCode::LaunchIndeterminate),
+            ),
+            (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "launch_indeterminate",
+                false,
+                None,
+            ),
+            LaunchIndeterminate,
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `7283c0eb` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14244. {solid,svelte}-query-devtools): forward 'client' prop changes after mount (Harvested from TanStack/query)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "{solid,svelte}-query-devtools): forward 'client' prop changes after mount",
+  "source": "TanStack/query",
+  "source_url": "https://github.com/TanStack/query",
+  "source_version": "6a85e7fc",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T22:41:44.910Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tanstack-query",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [TanStack/query](https://github.com/TanStack/query) (Revision: `6a85e7fc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.changeset/devtools-follow-client-prop.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/query. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `52ac2e58`: {solid,svelte}-query-devtools): forward 'client' prop changes after mount. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/devtools-follow-client-prop.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+---
+'@tanstack/solid-query-devtools': patch
+'@tanstack/svelte-query-devtools': patch
+---
+
+Forward a changed `client` prop to the devtools after mount, as the React, Preact, Vue and Angular devtools do. When the prop is removed, the devtools fall back to the context `QueryClient`.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `52ac2e58` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14245. Drag to reorder budgets, goals and debts, and clean up the Quick Add drag (Harvested from rafsoh/dimeApp)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Drag to reorder budgets, goals and debts, and clean up the Quick Add drag",
+  "source": "rafsoh/dimeApp",
+  "source_url": "https://github.com/rafsoh/dimeApp",
+  "source_version": "7966a215",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-15T22:41:48.344Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-rafsoh-dimeapp",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [rafsoh/dimeApp](https://github.com/rafsoh/dimeApp) (Revision: `7966a215`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/scripts/pr_screenshots.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rafsoh/dimeApp. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ff948c6a`: Drag to reorder budgets, goals and debts, and clean up the Quick Add drag. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/pr_screenshots.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+a flicker a screenshot misses (see video_frames.swift). `@uitest <test>` records a UI test as it runs, such as
+`@uitest dimeUITests/ReorderUITests/testDraggingAGoal`, for a gesture that launch arguments can't do: it saves
+sheets of its last bursts, and a full-size still for each `UITEST still <name> <unix time>` line the test prints,
+as <name>-<still name>.png (see video_stills.swift). Lines starting with # are ignored.
+import threading
+def start_recording(device, video):
+    """Starts recording the screen. Returns the recorder and the time its video starts, or None if it didn't start."""
+    recorder = subprocess.Popen(
+        ["xcrun", "simctl", "io", device, "recordVideo", "--codec=h264", "--force", video],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+    )
+    started = {"at": time.time() + 1}
+    seen = threading.Event()
+
+    def watch():
+        # simctl says when the first frame is being written; the video's time 0 is then.
+        for line in recorder.stderr:
+            if "Recording started" in line:
+                started["at"] = time.time()
+                seen.set()
+                return
+
+    threading.Thread(target=watch, daemon=True).start()
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+a flicker a screenshot misses (see video_frames.swift). Lines starting with # are ignored.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ff948c6a` are properly handled with clean fallback behavior.

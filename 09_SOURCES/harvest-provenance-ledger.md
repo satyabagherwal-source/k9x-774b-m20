@@ -19255,3 +19255,7 @@ Every entry in this ledger must capture:
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `46900454` | Multi-dimensional audit evidence | 2026-12-15T22:29:15.071Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `32db4420` | Multi-dimensional audit evidence | 2026-12-15T22:29:17.547Z |
 | `learn-dom-k-601dc360` | `project://tanstack-router` | `67f60a23` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tanstack-router-learnings.md` | 2026-12-15T22:30:02.631Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `ab064269` | Multi-dimensional audit evidence | 2026-12-15T22:41:43.419Z |
+| `learn-github-tanstack-query` | `https://github.com/TanStack/query` | `6a85e7fc` | Multi-dimensional audit evidence | 2026-12-15T22:41:45.758Z |
+| `learn-github-rafsoh-dimeapp` | `https://github.com/rafsoh/dimeApp` | `7966a215` | Multi-dimensional audit evidence | 2026-12-15T22:41:49.176Z |
+| `learn-dom-l-4cafe6e5` | `project://agent-of-empires-agent-of-empires` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md` | 2026-12-15T22:42:24.946Z |

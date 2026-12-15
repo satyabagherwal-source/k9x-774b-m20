@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T22:30:10.994Z",
+  "last_updated": "2026-12-15T22:42:31.159Z",
   "directives": [
     {
       "id": "CD-001",
@@ -153169,6 +153169,68 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-15",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-DF1F",
+      "directive_title": "preserve runtimes on indeterminate probes",
+      "source_repo": "agent-of-empires/agent-of-empires",
+      "source_commit": "ab064269",
+      "staged_file": "11_INBOX/candidate-directives/CD-DF1F-preserve-runtimes-on-indeterminate-probes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-EE42",
+      "directive_title": "{solid,svelte}-query-devtools): forward 'client' prop changes after mount",
+      "source_repo": "tanstack-query-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EE42-solid-svelte-query-devtools-forward-client-prop-changes-after-mount.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-EFLJ",
+      "directive_title": "Drag to reorder budgets, goals and debts, and clean up the Quick Add drag",
+      "source_repo": "rafsoh-dimeapp-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EFLJ-drag-to-reorder-budgets-goals-and-debts-and-clean-up-the-quick-add-drag.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-ECNR",
+      "directive_title": "session): preserve runtimes on indeterminate probes",
+      "source_repo": "agent-of-empires-agent-of-empires-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ECNR-session-preserve-runtimes-on-indeterminate-probes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-4E8FF2",
+      "directive_title": "{solid,svelte}-query-devtools): forward 'client' prop changes after mount",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tanstack-query",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4E8FF2--solid-svelte-query-devtools-forward-cli.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-EFA704",
+      "directive_title": "Drag to reorder budgets, goals and debts, and clean up the Quick Add drag",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rafsoh-dimeapp",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EFA704-drag-to-reorder-budgets-goals-and-debts-.md",
+      "staged_date": "2026-12-15"
     }
   ]
 }

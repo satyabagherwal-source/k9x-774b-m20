@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-ACEE",
-    "timestamp": "2026-12-13T15:36:05.702Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "2c0dcabeddc1b801059219c909e5d09b349f8deaab1f14cee79b74f9058a75f3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-RO3M",
-    "timestamp": "2026-12-13T15:49:34.018Z",
-    "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
-    "contentHash": "69e3c7defbce69b1ec0229756a2ffd3d7f2da24519f568b4df1e596727288c1f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-RO86",
-    "timestamp": "2026-12-13T15:49:34.182Z",
-    "repository": "o2sh/onefetch",
-    "learningId": "learn-github-o2sh-onefetch",
-    "contentHash": "5bcd6a31943c33af48211c3559cea53a3a24d7bf7d2d8dc778aa0ce8fa48f316",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-RYUT",
     "timestamp": "2026-12-13T15:49:47.957Z",
     "repository": "xerj-org/xerj",
@@ -7490,6 +7445,51 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
     "contentHash": "3479e5ce16a9d200480b0fc03326d09f550e262e0b8729067570b96cd79ef85f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-DER8",
+    "timestamp": "2026-12-15T22:41:43.412Z",
+    "repository": "agent-of-empires/agent-of-empires",
+    "learningId": "learn-github-agent-of-empires-agent-of-empires",
+    "contentHash": "393b73e49de23eacd02f2cc0d87662899e743401967cf659e21c9b442a41c1ca",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-DGK8",
+    "timestamp": "2026-12-15T22:41:45.752Z",
+    "repository": "TanStack/query",
+    "learningId": "learn-github-tanstack-query",
+    "contentHash": "54f9d5afc5a06a6a119abda32249dc698f9dfd5693fca4a032c603378afa1759",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-DJ76",
+    "timestamp": "2026-12-15T22:41:49.170Z",
+    "repository": "rafsoh/dimeApp",
+    "learningId": "learn-github-rafsoh-dimeapp",
+    "contentHash": "3ea603afd9862effc98f1cf2e0ab5f152b1d318acfbb23b3583158e752490643",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

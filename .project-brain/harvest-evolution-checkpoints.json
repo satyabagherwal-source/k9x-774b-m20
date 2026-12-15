@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T22:30:12.210Z",
+  "last_updated": "2026-12-15T22:42:32.087Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T19:43:26.411Z",
@@ -1153,7 +1153,7 @@
       "staged_for_review": 1
     },
     "tanstack-query-learnings.md": {
-      "processed_at": "2026-12-07T16:45:44.887Z",
+      "processed_at": "2026-12-15T22:42:28.387Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1378,8 +1378,8 @@
       "staged_for_review": 1
     },
     "agent-of-empires-agent-of-empires-learnings.md": {
-      "processed_at": "2026-12-14T07:20:43.007Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-15T22:42:24.946Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "unjs-nitro-learnings.md": {
@@ -3643,7 +3643,7 @@
       "staged_for_review": 1
     },
     "rafsoh-dimeapp-learnings.md": {
-      "processed_at": "2026-12-09T00:28:25.003Z",
+      "processed_at": "2026-12-15T22:42:30.214Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4928,7 +4928,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11130,
-  "total_canonical_promoted": 992,
-  "total_staged_for_review": 8299
+  "total_dossiers_evaluated": 11133,
+  "total_canonical_promoted": 993,
+  "total_staged_for_review": 8302
 }

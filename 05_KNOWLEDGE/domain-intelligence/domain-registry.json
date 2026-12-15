@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T22:30:11.431Z",
-  "total_records": 4147,
+  "last_updated": "2026-12-15T22:42:31.495Z",
+  "total_records": 4148,
   "domains": {
     "A": {
       "total": 44,
@@ -4140,7 +4140,7 @@
       ]
     },
     "L": {
-      "total": 66,
+      "total": 67,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4207,7 +4207,8 @@
         "DOM-L-B0E7892B",
         "DOM-L-F896567E",
         "DOM-L-9622BE35",
-        "DOM-L-B126C6F4"
+        "DOM-L-B126C6F4",
+        "DOM-L-4CAFE6E5"
       ]
     },
     "M": {
@@ -27985,8 +27986,8 @@
       "title": "Technical Construction Intelligence: TanStack/query Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-query-technical-construction-intelligence-tanstack-query-core-invariant.md",
       "repository": "TanStack/query",
-      "content_hash": "d669716eb0cc5d6d313eb3e70b3b5b543a50f1b5b80d318296412d1dd92cebc8",
-      "created_at": "2026-12-07T16:45:28.240Z"
+      "content_hash": "f96df9f6ef2a7e22bf6878183d6233b53a02f51208b193878bf760a9060c362a",
+      "created_at": "2026-12-15T22:41:46.418Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-query-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-query-learnings-core-invariants",
@@ -27994,8 +27995,8 @@
       "title": "Technical Construction Intelligence: tanstack-query-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-query-learnings-technical-construction-intelligence-tanstack-query-lear.md",
       "repository": "tanstack-query-learnings",
-      "content_hash": "8b9ec27b567ae559eadef6cddf875b1f4bd68c933cbf8e6e5150012e2840b3b0",
-      "created_at": "2026-12-07T16:45:46.463Z"
+      "content_hash": "105e2444c074996922b688708e9ef82636a581b4d87b89e9179826baac3e50c1",
+      "created_at": "2026-12-15T22:42:29.572Z"
     },
     "domain_intelligence-architecture-intelligence-preactjs-preact-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-preactjs-preact-core-invariants",
@@ -30644,8 +30645,8 @@
       "title": "Technical Construction Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agent-of-empires-agent-of-empires-technical-construction-intelligence-agent-of-e.md",
       "repository": "agent-of-empires/agent-of-empires",
-      "content_hash": "20df215ff213736c6a9104270d6538714b7182122286b1ebfeecf9be9a7e664f",
-      "created_at": "2026-12-12T13:32:30.312Z"
+      "content_hash": "43a8ea2230f98b52ef90f39d930ef6896f72fbd62ede344942c9477b27951949",
+      "created_at": "2026-12-15T22:41:44.101Z"
     },
     "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-learnings-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-agent-of-empires-agent-of-empires-learnings-",
@@ -30653,8 +30654,8 @@
       "title": "Technical Construction Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agent-of-empires-agent-of-empires-learnings-technical-construction-intelligence-.md",
       "repository": "agent-of-empires-agent-of-empires-learnings",
-      "content_hash": "54cf93355ef479ea2d70802197666dcd2b3b5d01649c4d48a6d0bb34e10c2f74",
-      "created_at": "2026-12-12T13:32:39.824Z"
+      "content_hash": "e44c10886a5d99f11c4f94ff77c9e8226fd0f3deab232ee29f8a5b2088f12f77",
+      "created_at": "2026-12-15T22:42:27.705Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xhtoken-spark-x2-6-4b-gguf-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xhtoken-spark-x2-6-4b-gguf-learnings-core-inv",
@@ -42927,8 +42928,8 @@
       "title": "Design Intelligence: rafsoh/dimeApp Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-design-intelligence-rafsoh-dimeapp-core-invariants.md",
       "repository": "rafsoh/dimeApp",
-      "content_hash": "d9435cce718f7195e6a5d1520b20ff714182216a4c2f8fb3f69e07b86eaf433e",
-      "created_at": "2026-12-09T00:28:12.221Z"
+      "content_hash": "7e4597ba548f1c1fdd9c0f2551d22c3107b702171d7d8ad43e9ecd5bb32ff6fc",
+      "created_at": "2026-12-15T22:41:49.838Z"
     },
     "domain_intelligence-design-intelligence-rafsoh-dimeapp-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-rafsoh-dimeapp-learnings-core-invariants",
@@ -42936,8 +42937,8 @@
       "title": "Design Intelligence: rafsoh-dimeapp-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-rafsoh-dimeapp-learnings-design-intelligence-rafsoh-dimeapp-learnings-core-invar.md",
       "repository": "rafsoh-dimeapp-learnings",
-      "content_hash": "f84ec7e4e7c08b14ce2ab535f5ff4e33fffee0fc9c03f3c1d3850b92453bd36a",
-      "created_at": "2026-12-09T00:28:26.009Z"
+      "content_hash": "8be5993ce9ce0702b9f5fe407b6a7b895fb57b2b13620c458d296a2ab6f8f3e2",
+      "created_at": "2026-12-15T22:42:31.495Z"
     },
     "domain_intelligence-content-information-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-biomejs-biome-core-invariants",
@@ -73898,6 +73899,40 @@
       "confidence": 0.7,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-15T22:30:02.548Z"
+    },
+    "DOM-L-4CAFE6E5": {
+      "record_id": "DOM-L-4CAFE6E5",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [],
+      "title": "Refused: Default restarts resume a verified rolloutsupported-managed-contexts other",
+      "content": "Default restarts resume a [verified rollout](#supported-managed-contexts); otherwise clear the ID, restart, and run `/resume <id>` in Codex. A managed container with a local OpenAI API key supports all three",
+      "content_hash": "cee211ad013c5ad01bce2114c2eeeed4503a87e938cf79f1822c32c6bf86d20b",
+      "summary": "Default restarts resume a [verified rollout](#supported-managed-contexts); otherwise clear the ID, restart, and run `/resume <id>` in Codex. -> Default restarts resume a [verified rollout](#supported-managed-contexts); otherwise clear the ID, restart, and run `/resume <id>` in Codex.",
+      "provenance": {
+        "source_uri": "project://agent-of-empires-agent-of-empires/agent-of-empires-agent-of-empires-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "Unsandboxed Codex on a macOS host",
+        "author_or_entity": "AI-Builder-Brain Project Learning (agent-of-empires-agent-of-empires)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of agent-of-empires-agent-of-empires"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T22:42:24.891Z"
     }
   }
 }

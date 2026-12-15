@@ -19222,3 +19222,7 @@
 | `CYCLE-20261215-XDBT` | `2026-12-15T22:29:15.065Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14241` | Yes (`54d03b58...`) |
 | `CYCLE-20261215-XF8L` | `2026-12-15T22:29:17.541Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14242` | Yes (`3479e5ce...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T22:30:02.631Z` | `tanstack-router` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-601DC360` [Domain K] | Yes (`b7eec267...`) |
+| `CYCLE-20261215-DER8` | `2026-12-15T22:41:43.412Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14243` | Yes (`393b73e4...`) |
+| `CYCLE-20261215-DGK8` | `2026-12-15T22:41:45.752Z` | `TanStack/query` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14244` | Yes (`54f9d5af...`) |
+| `CYCLE-20261215-DJ76` | `2026-12-15T22:41:49.170Z` | `rafsoh/dimeApp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14245` | Yes (`3ea603af...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T22:42:24.946Z` | `agent-of-empires-agent-of-empires` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-4CAFE6E5` [Domain L] | Yes (`cee211ad...`) |
