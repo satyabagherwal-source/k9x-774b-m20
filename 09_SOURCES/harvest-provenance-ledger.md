@@ -19060,3 +19060,4 @@ Every entry in this ledger must capture:
 | `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `1d889fea` | Multi-dimensional audit evidence | 2026-12-15T01:02:13.293Z |
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `1f22b523` | Multi-dimensional audit evidence | 2026-12-15T01:12:42.842Z |
 | `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `89174cca` | Multi-dimensional audit evidence | 2026-12-15T01:12:50.013Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `9609bfc4` | Multi-dimensional audit evidence | 2026-12-15T01:24:09.288Z |

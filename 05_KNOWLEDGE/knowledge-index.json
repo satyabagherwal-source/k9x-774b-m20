@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T01:12:58.711Z",
+  "last_updated": "2026-12-15T01:24:18.138Z",
   "total_verified_learnings": 9320,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35768,
+  "total_items": 35770,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2a94ceb820fe2b3ed48b46f514f100e3930eb9c3d1ed33e9c00a87fb9322b5d",
+      "content_hash": "29009efc73f03d9504fafe303dd13470111077b46c5434e3a276a9029e77e414",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T21:38:13.799Z"
+      "persisted_at": "2026-12-15T01:24:17.588Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3483dec55ed9f8fb35bd0249b8cd2d5d6c62d61e851606c5e596e6fc54f398ef",
+      "content_hash": "909986c8ffbe3759fc37c8371bafa5d641c580d51ca83d12be5ac6d5d24ea4e9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T21:38:14.454Z"
+      "persisted_at": "2026-12-15T01:24:18.138Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -112899,9 +112899,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "78211c8b994ead2b83be7c652bf9c0ddac0e9094a1b5fe25c9b21bda95f8f5c1",
+      "content_hash": "bb9139c4be90641db989b667375e50f98a8d787f9d79465a1a10146b714b24a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T23:33:54.952Z"
+      "persisted_at": "2026-12-15T01:24:14.593Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "898d57e374a55250c23748c30583385439a6764624a9882df80bd21e3d03d747",
+      "content_hash": "1dbead32666d7829d1ab45bb3ce0ae5edf0ec649e6a5006fc7ff0cffb4431571",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T01:12:58.471Z"
+      "persisted_at": "2026-12-15T01:24:16.040Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "247ea5a26652f0acd24001ab46196e917da3b0706cd3bcb60d1f147358b3435b",
+      "content_hash": "e8edcfe695065a4f8a9733ddad9e77d52e4c9fb266f45c2438c4f95c6a556d68",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T01:12:58.711Z"
+      "persisted_at": "2026-12-15T01:24:16.330Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -248508,8 +248508,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "e57e89be",
-      "content_hash": "583344266cf6c41cee507bf6917c9b56a6febb6fddcf825e4e03b2379cae689e",
+      "source_version": "9609bfc4",
+      "content_hash": "788c94cd086504f516b3e9e2bb21dfde113e69cfa208aa93cdf24f694cd57abd",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -248667,6 +248667,11 @@
           "number": 13895,
           "title": "Empirical Invariant Guard in _root-variables.scss",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14084,
+          "title": "[Server] Require admin role for GraphQL database reset and MeshSync flush",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248674,7 +248679,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T23:33:41.966Z",
+      "verified_at": "2026-12-15T01:24:08.910Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248728,10 +248733,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "e57e89be",
-      "content_hash": "8b731978caba268c2b30c142841a7aab26360a3a45e52e454d53807c0e84723d",
+      "source_version": "9609bfc4",
+      "content_hash": "053928aacd6ceb23f284bef730c70edf8070a9dd3ecf6985ed9e21c1b7349034",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T23:33:43.469Z"
+      "persisted_at": "2026-12-15T01:24:10.250Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -352490,10 +352495,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-meshery-meshery-human-need-intelligence-meshery-meshery-core-invariants.md",
       "title": "Human & Need Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "2d7c3d0b",
-      "content_hash": "fc0379bc2466583767e8b289c46ff6a0880be892abdb1c64da8ab72bf103bd0a",
+      "source_version": "9609bfc4",
+      "content_hash": "ceb7d0e928d7946b3c05cf4524e21c779a699a90cb05a7685f46e4b604d238d4",
       "domain_letter": "A",
-      "persisted_at": "2026-11-24T06:55:13.805Z"
+      "persisted_at": "2026-12-15T01:24:09.949Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-meshery-meshery": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-meshery-meshery",
@@ -352553,9 +352558,9 @@
       "title": "Human & Need Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9655c16b489d26894ca788ce2426c8cf153922c73f3e4fed4faa0bbb81a77da",
+      "content_hash": "bcbf89d7d95eee4eff6eacb61e933f58dd53434534f2ec5dc6d29a41bd12f56b",
       "domain_letter": "A",
-      "persisted_at": "2026-11-24T06:55:22.930Z"
+      "persisted_at": "2026-12-15T01:24:14.297Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-meshery-meshery-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-meshery-meshery-learnings",
@@ -464782,9 +464787,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "201a865cd11fdc067cb6cfa63ff4f9c27c554c5ef7bae2b05c4e5268f2950cf6",
+      "content_hash": "add997047f87b330325caacc3ab3b6865339c3fefe8d6a887486eed47e10e87d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T21:38:14.149Z"
+      "persisted_at": "2026-12-15T01:24:17.882Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -491563,13 +491568,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NW7L-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QM7Y-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "da67bb668d425f37734701d912b09b156cf8f9f92e0ff52e74d8fd23b0494397",
+      "content_hash": "50d4000330ec907b8fb947a261d74b11b1e89843de4663651c9afa93e4edd3a5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T21:38:13.330Z"
+      "persisted_at": "2026-12-15T01:24:17.283Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -493100,13 +493105,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-C28A-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QL0M-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "36ecc31f20afa9f200b4223e1e1f32ff38399347100cb2e9ae59441aa3893f37",
+      "content_hash": "9fdc35b124cd598da4b246b73cecae3e9321dd0c6e6ba69b146906c7a6b21364",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T01:12:58.186Z"
+      "persisted_at": "2026-12-15T01:24:15.719Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -500249,6 +500254,32 @@
       "content_hash": "5fbcf2173edccbb9b08f4e1646ec33bb66f7caf75a7d7885b1b47e5b81b8d7d5",
       "domain_letter": "K",
       "persisted_at": "2026-12-15T01:12:55.129Z"
+    },
+    "rule-14084": {
+      "learning_id": "rule-14084",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14084,
+      "title": "[Server] Require admin role for GraphQL database reset and MeshSync flush",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "9609bfc4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T01:24:08.910Z"
+    },
+    "candidate_directive-server-require-admin-role-for-graphql-database-reset-and-meshsync-flush": {
+      "item_id": "candidate_directive-server-require-admin-role-for-graphql-database-reset-and-meshsync-flush",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QJNQ-server-require-admin-role-for-graphql-database-reset-and-meshsync-flush.md",
+      "title": "[Server] Require admin role for GraphQL database reset and MeshSync flush",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "15ceee48e4cb894b2ba66fdd634c462e636cf248e8852ed1ddb8b3877a88f578",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-15T01:24:13.959Z"
     }
   },
   "ai-builder-brain": {

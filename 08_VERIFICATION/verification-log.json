@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-32N1",
-    "timestamp": "2026-12-12T17:34:44.509Z",
-    "repository": "goodrain/rainbond",
-    "learningId": "learn-github-goodrain-rainbond",
-    "contentHash": "473f7937922545a0f0393a7590d73748e13609ef0a9877ade035285d939acc99",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-34XD",
     "timestamp": "2026-12-12T17:34:47.473Z",
     "repository": "alibaba/zvec",
@@ -7490,6 +7475,21 @@
     "repository": "crossplane/crossplane",
     "learningId": "learn-github-crossplane-crossplane",
     "contentHash": "dd74f14585e4b357cdd1ee998dc7ef2f43f6f4d770d41fed8fe661e33a495e2a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-QG1T",
+    "timestamp": "2026-12-15T01:24:09.281Z",
+    "repository": "meshery/meshery",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "788c94cd086504f516b3e9e2bb21dfde113e69cfa208aa93cdf24f694cd57abd",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

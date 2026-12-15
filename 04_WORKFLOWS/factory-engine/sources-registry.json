@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T01:12:53.698Z",
-    "lastVerified": "2026-12-15T01:12:53.698Z",
+    "lastChecked": "2026-12-15T01:24:13.066Z",
+    "lastVerified": "2026-12-15T01:24:13.066Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -288,12 +288,12 @@
     "lastVerified": "2026-12-14T09:24:08.171Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T00:36:49.246Z",
-    "lastVerified": "2026-12-15T00:36:49.246Z",
+    "lastChecked": "2026-12-15T01:24:10.771Z",
+    "lastVerified": "2026-12-15T01:24:10.771Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -302,7 +302,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c72f9e76"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -890,9 +891,9 @@
   "rustls-rustls": {
     "name": "rustls",
     "officialUrl": "https://github.com/rustls/rustls",
-    "lastChecked": "2026-12-14T19:15:02.972Z",
+    "lastChecked": "2026-12-15T01:24:05.411Z",
     "revisionIdentifier": "96b105bc",
-    "lastVerified": "2026-12-14T19:15:02.972Z"
+    "lastVerified": "2026-12-15T01:24:05.411Z"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -2519,9 +2520,9 @@
   "asciinema-asciinema": {
     "name": "asciinema",
     "officialUrl": "https://github.com/asciinema/asciinema",
-    "lastChecked": "2026-12-13T14:47:23.180Z",
+    "lastChecked": "2026-12-15T01:23:55.417Z",
     "revisionIdentifier": "563c3a05",
-    "lastVerified": "2026-12-13T14:47:23.180Z"
+    "lastVerified": "2026-12-15T01:23:55.417Z"
   },
   "hf-unsloth-qwen-image-2.1-gguf": {
     "name": "unsloth/Qwen-Image-2.1-GGUF",
@@ -4174,9 +4175,9 @@
   "qovery-replibyte": {
     "name": "Replibyte",
     "officialUrl": "https://github.com/Qovery/Replibyte",
-    "lastChecked": "2026-12-13T21:21:48.432Z",
+    "lastChecked": "2026-12-15T01:24:07.949Z",
     "revisionIdentifier": "5504db91",
-    "lastVerified": "2026-12-13T21:21:48.432Z"
+    "lastVerified": "2026-12-15T01:24:07.949Z"
   },
   "embassy-rs-embassy": {
     "name": "embassy-rs/embassy",
@@ -4784,14 +4785,14 @@
     "officialUrl": "https://github.com/meshery/meshery",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-13T23:33:40.640Z",
-    "lastVerified": "2026-12-13T23:33:40.640Z",
+    "lastChecked": "2026-12-15T01:24:07.441Z",
+    "lastVerified": "2026-12-15T01:24:07.441Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meshery-meshery",
-    "contentHash": "583344266cf6c41cee507bf6917c9b56a6febb6fddcf825e4e03b2379cae689e",
+    "contentHash": "788c94cd086504f516b3e9e2bb21dfde113e69cfa208aa93cdf24f694cd57abd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 14,
+    "recentFixesCount": 19,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8794,5 +8795,19 @@
     "lastChecked": "2026-12-15T01:12:41.824Z",
     "revisionIdentifier": "8e9834df",
     "lastVerified": "2026-12-15T01:12:41.824Z"
+  },
+  "pas7-studio-nextjs-sitemap-hreflang": {
+    "name": "nextjs-sitemap-hreflang",
+    "officialUrl": "https://github.com/pas7-studio/nextjs-sitemap-hreflang",
+    "lastChecked": "2026-12-15T01:23:57.938Z",
+    "revisionIdentifier": "1faa101f3b",
+    "lastVerified": "2026-12-15T01:23:57.938Z"
+  },
+  "touchlab-skie": {
+    "name": "SKIE",
+    "officialUrl": "https://github.com/touchlab/SKIE",
+    "lastChecked": "2026-12-15T01:24:00.425Z",
+    "revisionIdentifier": "25bb2b91",
+    "lastVerified": "2026-12-15T01:24:00.425Z"
   }
 }

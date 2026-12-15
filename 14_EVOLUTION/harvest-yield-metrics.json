@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T01:12:50.018Z",
-  "total_cycles_completed": 17923,
-  "total_learnings_persisted": 17923,
-  "total_rules_promoted": 15246,
+  "last_updated": "2026-12-15T01:24:09.294Z",
+  "total_cycles_completed": 17924,
+  "total_learnings_persisted": 17924,
+  "total_rules_promoted": 15247,
   "history": [
-    {
-      "timestamp": "2026-12-14T05:26:56.054Z",
-      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "learningId": "learn-huggingface-autotrust-jev-27b-vl",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T05:40:27.126Z",
       "repository": "KaijuEngine/kaiju",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-15T01:12:50.018Z",
       "repository": "crossplane/crossplane",
       "learningId": "learn-github-crossplane-crossplane",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T01:24:09.294Z",
+      "repository": "meshery/meshery",
+      "learningId": "learn-github-meshery-meshery",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

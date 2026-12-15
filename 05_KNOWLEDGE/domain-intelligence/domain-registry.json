@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T01:12:58.471Z",
+  "last_updated": "2026-12-15T01:24:17.588Z",
   "total_records": 4102,
   "domains": {
     "A": {
@@ -9917,8 +9917,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "f2a94ceb820fe2b3ed48b46f514f100e3930eb9c3d1ed33e9c00a87fb9322b5d",
-      "created_at": "2026-12-14T21:38:13.799Z"
+      "content_hash": "29009efc73f03d9504fafe303dd13470111077b46c5434e3a276a9029e77e414",
+      "created_at": "2026-12-15T01:24:17.588Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10835,8 +10835,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "898d57e374a55250c23748c30583385439a6764624a9882df80bd21e3d03d747",
-      "created_at": "2026-12-15T01:12:58.471Z"
+      "content_hash": "1dbead32666d7829d1ab45bb3ce0ae5edf0ec649e6a5006fc7ff0cffb4431571",
+      "created_at": "2026-12-15T01:24:16.040Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -43617,8 +43617,8 @@
       "title": "Human & Need Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-meshery-meshery-human-need-intelligence-meshery-meshery-core-invariants.md",
       "repository": "meshery/meshery",
-      "content_hash": "fc0379bc2466583767e8b289c46ff6a0880be892abdb1c64da8ab72bf103bd0a",
-      "created_at": "2026-11-24T06:55:13.805Z"
+      "content_hash": "ceb7d0e928d7946b3c05cf4524e21c779a699a90cb05a7685f46e4b604d238d4",
+      "created_at": "2026-12-15T01:24:09.949Z"
     },
     "domain_intelligence-human-need-intelligence-meshery-meshery-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-meshery-meshery-learnings-core-invariants",
@@ -43626,8 +43626,8 @@
       "title": "Human & Need Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-meshery-meshery-learnings-human-need-intelligence-meshery-meshery-learnings-core.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "f9655c16b489d26894ca788ce2426c8cf153922c73f3e4fed4faa0bbb81a77da",
-      "created_at": "2026-11-24T06:55:22.930Z"
+      "content_hash": "bcbf89d7d95eee4eff6eacb61e933f58dd53434534f2ec5dc6d29a41bd12f56b",
+      "created_at": "2026-12-15T01:24:14.297Z"
     },
     "domain_intelligence-technical-construction-intelligence-seekstorm-seekstorm-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-seekstorm-seekstorm-learnings-core-invariant",

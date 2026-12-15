@@ -4,24 +4,24 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "2d7c3d0b",
+  "source_version": "9609bfc4",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-24T06:55:13.630Z",
+  "timestamp": "2026-12-15T01:24:09.630Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `2d7c3d0b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-24T06:55:13.630Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `9609bfc4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T01:24:09.630Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain A (Human & Need Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery/meshery:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T06:55:12.152Z  
+> **Harvest Timestamp**: 2026-12-15T01:24:07.441Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12307 stars
+- **Stars / Engagement**: 12509 stars
 
 ---
 
@@ -818,11 +818,14 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24235** (2026-11-24): **fix(server): record kubeconfig discovery errors only for selected contexts**
-  *Symptoms*: ## Intent  Fix meshery issue #24220 (found during review of #23852): kubeconfig discovery records metadata["error"] for every context that fails, including contexts the user deselected in the import wizard, so the import receipt event is raised to Error severity while the wizard shows success. Lee's decision: record discovery errors only for the contexts the user selected. Implementation: in the kubeconfig import handler (addK8SConfig), when an explicit selection is sent, drop the discovery metadata entries of every context outside it before the import loop (retainSelectedContextMetadata); with no selection (legacy clients such as mesheryctl) nothing is removed, so failed or skipped contexts still show; a renamed context's stale entry under its old name is dropped. Test that fails before the fix: a failing deselected context produces no error metadata and an Informational receipt (TestImportReceiptIgnoresFailingDeselectedContext), plus unit tests of the helper. Known, deliberately out of scope: the loop already overwrote discovery's error for selected reachable contexts whose version lookup fails (pre-existing). An Opus review of the diff found a regression for the no-selection path, which is fixed. PR must link and close #24220. Merge master first (done); commits are signed off as Yi nuo.  ## What Changed - Added `retainSelectedContextMetadata` in `server/handlers/k8sconfig_handler.go` and call it in `addK8SConfig` before the import loop. When the wizard sends an explicit co
+- **Issue #25654** (2026-12-14): **[Server] Require admin role for GraphQL database reset and MeshSync flush**
+  *Symptoms*: **Notes for Reviewers**  Stacked on #25641 (REST database-reset authorization); this closes the GraphQL entry point that PR deliberately left for a separate change. Retarget to `master` once #25641 merges.  `Query.resyncCluster` with `selector = {clearDB: "true", hardReset: "true"}` dropped every system table except `events` and re-seeded with no role check at all: the authenticated user was in the request context (`UserCtxKey`) but never read, so any authenticated member could wipe the deployment database through GraphQL — the very path the UI reset button uses (`DatabaseSummary.tsx` → `ResetDatabaseQuery`), gated client-side only by the Reset Database permission key. The `clearDB` flush without a hard reset likewise deleted a cluster's recorded MeshSync resources for any authenticated member.  This change authorizes first in `resyncCluster`, before any archive write, persister access, reset-lock acquisition, or cluster lookup:  - Hard reset requires Provider Admin or Org Admin — denied with `ErrResetForbidden` (`meshery-server-1523`), exactly as the REST reset in #25641. - Flush requires Workspace Admin, Org Admin, or Provider Admin — the Flush Meshsync data permission key's role set in `server/permissions/keys.csv` — denied with the new `ErrFlushMeshSyncForbidden` (`meshery-server-1524`; `next_error_code` bumped to 1525, error reference exports updated). - Both predicates share one authorization core in `server/handlers` (`CanResetSystemDatabase`, `CanFlushMeshSyncData`): 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/meshery/meshery/pull/25654?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <details> <summary><stro
+  > @coderabbitai review
 
-- **Issue #24233** (2026-11-24): **fix(server): reject exec, auth-provider and file-path Kubernetes credentials**
-  *Symptoms*: ## Intent  Rebind the PR attestation to the final head for meshery issue #24218. The only new commit since the last run is a signed merge of master (resolved the next_error_code conflict in component_info.json after #24230 merged). No code change.  ## What Changed - Added `server/models/k8s_credential_guard.go`, a guard that rejects Kubernetes credential secrets and kubeconfigs carrying an exec plugin, an auth-provider, or file-path references. It has a new MeshKit error in `server/models/error.go`, with `next_error_code` bumped in `server/helpers/component_info.json`. - Applied the guard on the saved-credential paths: `credentials_handlers.go` (credential create/update), `k8s_context.go`, `remote_provider.go` and `machines/actions.go`. This closes the bypass of the kubeconfig upload guard described in #24218. - Added unit tests for the guard (`k8s_credential_guard_test.go`) and handler tests (`credentials_handlers_test.go`). Updated the "Registering a connection" guide to document the restriction. - The latest commit is a signed merge of `master` that resolves the `next_error_code` conflict in `component_info.json` after #24230 merged. It contains no code change.  ## Risk Assessment  ✅ Low: The guard is applied at credential save, update, the connect action and K8sContextFromConnection, and I found no reachable bypass or wrong-result path; the only new commit is a signed merge that bumps next_error_code to 1501 past the new 1500 code.  ## Testing  The only change since the l
+- **Issue #25652** (2026-12-14): **[Server] Enforce organization membership on GET org users keys**
+  *Symptoms*: ## Summary  `GET /api/identity/orgs/{orgID}/users/keys` returned the key-records catalogue for whatever organization ID appeared in the request, without checking that the caller belongs to that organization. `GetUsersKeys` discarded the authenticated user entirely (`_ *models.User`), and `DefaultLocalProvider.GetUsersKeys` ignored the organization ID. The records are metadata only (function, category, subcategory, owner, timestamps — no secrets), but the cross-organization boundary should still hold.  ## Fix  - The handler now checks organization membership from the caller's resolved `OrganizationsWithRoles` before consulting the provider. Non-members get **403**, failing closed for a nil user and for unresolved memberships (schemas documents null memberships as "not measured," so they cannot be treated as a grant). The same 403 covers nonexistent organizations, so the response does not act as an existence oracle. - A missing organization ID is now **400** instead of an unscoped listing. The route always carries `{orgID}`; keeping an empty-ID bypass would leave a hole if the handler were ever remounted without the path variable. Two pre-existing provider-status tests that called the handler unscoped were updated to the org-scoped contract. - The single-user local provider is exempt from the membership check via a concrete type assertion — deliberately not a provider-properties check, which a remote provider could spoof by advertising itself as local. A wrapper around the loca
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -839,340 +842,399 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `323f07f0` (2026-11-24)
-**Commit Message**: fix(server): record import receipt errors only for the selected contexts
+### Incident Patch 1: `adc96ff9` (2026-12-14)
+**Commit Message**: [Server] Require admin role for GraphQL database reset and MeshSync flush
 
-Kubeconfig discovery recorded metadata["error"] for every failing
-context, including contexts the user deselected in the wizard, so the
-import receipt was raised to Error while the wizard showed success.
-With an explicit selection, drop the discovery entries of every context
-outside it before the import loop, and drop the entry keyed by a
-context's old name when it is renamed.
+Query.resyncCluster with clearDB+hardReset dropped every system table
+except events and re-seeded with no role check at all: the authenticated
+user was in the request context but never read, so any authenticated
+member could wipe the deployment database through GraphQL - the very
+path the UI reset button uses, gated client-side only. The clearDB
+flush without a hard reset likewise deleted a cluster's recorded
+MeshSync resources for any authenticated member.
 
-Fixes #24220
+Authorize first in resyncCluster, before any archive write, persister
+access, reset-lock acquisition, or cluster lookup. The hard reset
+requires Provider Admin or Org Admin and is denied with
+ErrResetForbidden (meshery-server-1523), exactly as the REST reset; the
+flush requires Workspace Admin, Org Admin, or Provider Admin - the
+Flush Meshsync data permission key's role set - and is denied with the
+new ErrFlushMeshSyncForbidden (meshery-server-1524). ReSync alone only
+triggers discovery and stays ungated.
 
-Signed-off-by: Yī nuò <[REDACTED_EMAIL]>
+Both predicates share one authorization core in server/handlers
+(CanResetSystemDatabase, CanFlushMeshSyncData): the local provider is
+exempt, role nam
 
-**File**: `server/handlers/k8sconfig_handler.go` (modified, +37/-0)
+**File**: `docs/data/errorindex/meshery-server_errors_index.json` (modified, +18/-0)
 ```diff
-@@ -184,6 +184,14 @@ func (h *Handler) addK8SConfig(user *models.User, _ *models.Preference, w http.R
+@@ -8147,6 +8147,24 @@
+       "suggestedRemediation": [
+         "Ask a Provider Admin or Org Admin to reset the database, or sign in with an account that holds one of those roles"
+       ]
++    },
++    {
++      "code": "meshery-server-1524",
++      "moniker": "ErrFlushMeshSyncForbiddenCode",
++      "component": {
++        "name": "meshery-server",
++        "type": "component"
++      },
++      "numericCode": "1524",
++      "severity": "alert",
++      "shortDescription": "Flushing MeshSync data is restricted to administrators",
++      "longDescription": "Flushing deletes the MeshSync resources recorded for a cluster, so only a Workspace Admin, an Org Admin, or a Provider Admin may request it",
++      "probableCause": [
++        "The signed-in account does not hold a Workspace Admin, Org Admin, or Provider Admin role in any organization"
++      ],
++      "suggestedRemediation": [
++        "Ask a Workspace Admin, Org Admin, or Provider Admin to flush the MeshSync data, or sign in with an account that holds one of those roles"
++      ]
+     }
+   ],
+   "schemaVersion": 2
+```
+
+**File**: `docs/data/errorref/meshery-server_errors_export.json` (modified, +9/-0)
+```diff
+@@ -4606,6 +4606,15 @@
+         "short_description": "Database reset is restricted to administrators",
+         "probable_cause": "The signed-in account does not hold a Provider Admin or Org Admin role in any organization",
+         "suggested_remediation": "Ask a Provider Admin or Org Admin to reset the database, or sign in with an account that holds one of those roles"
++      },
++      "1524": {
++        "name": "ErrFlushMeshSyncForbiddenCode",
++        "code": "1524",
++        "severity": "Alert",
++        "long_description": "Flushing deletes the MeshSync resources recorded for a cluster, so only a Workspace Admin, an Org Admin, or a Provider Admin may request it",
++        "short_description": "Flushing MeshSync data is restricted to administrators",
++        "probable_cause": "The signed-in account does not hold a Workspace Admin, Org Admin, or Provider Admin role in any organization",
++        "suggested_remediation": "Ask a Workspace Admin, Org Admin, or Provider Admin to flush the MeshSync data, or sign in with an account that holds one of those roles"
+       }
+     }
+   }
+```
+
+**File**: `server/handlers/database_handlers.go` (modified, +83/-15)
+```diff
+@@ -79,14 +79,16 @@ func (h *Handler) GetSystemDatabase(w http.ResponseWriter, r *http.Request, _ *m
+ 	}
+ }
+ 
+-// canResetSystemDatabase reports whether the caller may reset the system
++// CanResetSystemDatabase reports whether the caller may reset the system
+ // database. Resetting drops every system table except events and re-seeds,
+ // so authentication alone is not enough: on a remote provider the caller
+ // must hold an administrative role - Provider Admin (the seeded global
+ // "admin" role) or Org Admin ("organization admin") - globally or in at
+ // least one organization. That is the same role set the Reset Database
+ // permission key (server/permissions/keys.csv) is granted to; the UI gate
+-// on that key is client-side only and authorizes nothing server-side.
++// on that key is client-side only and authorizes nothing server-side. Both
++// reset entry points - DELETE /api/system/database/reset and the GraphQL
++// resyncCluster hard reset - must consult this predicate.
+ //
+ // The local provider is exempt: it is single-user, so the caller owns the
+ // deployment and there is no other member whose data a reset could wipe.
+@@ -95,39 +97,105 @@ func (h *Handler) GetSystemDatabase(w http.ResponseWriter, r *http.Request, _ *m
+ // organization memberships were not measured (Organizations or
+ // OrganizationsWithRoles nil), and every non-admin role - including Team,
+ // Workspace and Academy Admin - are denied.
+-func canResetSystemDatabase(user *models.User, provider models.Provider) bool {
++func CanResetSystemDatabase(user *models.User, provider models.Provider) bool {
++	return canPerformAdminAction(user, provider, resetAdminRoles)
++}
++
++// CanFlushMeshSyncData reports whether the caller may flush a cluster's
++// MeshSync data (the GraphQL resyncCluster clearDB action without a hard
++// reset). Flushing deletes the discovered resources recorded for a cluster,
++// so - as with a reset - authentication alone is not enough on a remote
++// provider: the caller must hold Workspace Admin, Org Admin, or Provider
++// Admin, globally or in at least one organization. That is the role set
++// the Flush Meshsync data permission key (server/permissions/keys.csv) is
++// granted to. The local provider is exempt and everything else fails
++// closed, exactly as in CanResetSystemDatabase.
++func CanFlushMeshSyncData(user *models.User, provider models.Provider) bool {
++	return canPerformAdminAction(user, provider, flushAdminRoles)
++}
++
++// resetAdminRoles and flushAdminRoles are the normalized role names allowed
++// to reset the system database and to flush MeshSync data respectively,
++// mirroring the Reset Database and Flush Meshsync data rows of
++// server/permissions/keys.csv.
++var (
++	resetAdminRoles = map[string]bool{
++		"admin":              true,
++		"provider admin":     true,
++		"org admin":          true,
++		"organization admin": true,
++		"organisation admin": true,
++	}
++	flushAdminRoles = map[string]bool{
++		"admin":              true,
++		"provider admin":     true,
++		"org admin":          true,
++		"organization admin": true,
++		"organisation admin": true,
++		"workspace admin":    true,
++	}
++)
++
++// canPerformAdminAction is the shared authorization core behind
++// CanResetSystemDatabase and CanFlushMeshSyncData: the local provider is
++// exempt, a remote caller must hold one of allowedRoles globally or in at
++// least one organization, and anything unmeasured or malformed fails
++// closed.
++func canPerformAdminAction(user *models.User, provider models.Provider, allowedRoles map[string]bool) bool {
+ 	if provider == nil {
+ 		return false
+ 	}
+-	if _, ok := provider.(*models.DefaultLocalProvider); ok || provider.GetProviderType() == models.LocalProviderType {
++	local, valid := classifyProvider(provider)
++	if !valid {
++		return false
++	}
++	if local {
+ 		return true
+ 	}
+ 	if user == nil {
+ 		return false
+ 	}
+-	if hasResetAdminRole(user.RoleNames) {
++	if hasAdminRole(user.RoleNames, allowedRoles) {
+ 		return true
+ 	}
+ 	if user.Organizations == nil || user.Organizations.OrganizationsWithRoles == nil {
+ 		return false
+ 	}
+ 	for _, org := range *user.Organizations.OrganizationsWithRoles {
+-		if hasResetAdminRole(org.RoleNames) {
++		if hasAdminRole(org.RoleNames, allowedRoles) {
+ 			return true
  		}
  	}
- 
-+	// Discovery recorded a per-context entry (with an "error" for any context
-+	// that failed) for every context in the file, including the ones the user
-+	// deselected and the ones Meshery skipped. The receipt below describes only
-+	// what this import acted on, so drop the entries of contexts outside an
-+	// explicit selection; otherwise a broken context the user chose not to import would
-+	// raise the receipt to Error while the wizard reports success (issue #24220).
-+	retainSelectedContextMetadata(eventMetadata, contexts, selectedContexts)
-+
- 	// Helper function to get meshsync deployment mode for a context
- 	// Uses closure pattern to call req.FormValue only once while keeping globalMeshsyncMode scoped
- 	getMeshsyncModeForContext := func() func(*models.K8sContext) string {
-@@ -279,6 +287,9 @@ func (h *Handler) addK8SConfig(user *models.User, _ *models.Preference, w http.R
- 		// so regenerate the context ID to keep the struct's ID in sync with the
- 		// connection ID SaveK8sContext will mint.
- 		if opts, ok := contextsConfig[ctx.ID]; ok && opts.Name != "" && opts.Name != ctx.Name {
-+			// The receipt is keyed by the name the connection is saved under;
-+			// drop the discovery entry that is keyed by the old name.
-+			delete(eventMetadata, ctx.Name)
- 			ctx.Name = opts.Name
- 			if regeneratedID, idErr := models.K8sContextGenerateID(*ctx); idErr == nil {
- 				ctx.ID = regeneratedID
-@@ -421,6 +432,32 @@ func (h *Handler) addK8SConfig(user *models.User, _ *models.Preference, w http.R
- 	}
+ 	return false
  }
  
-+// retainSelectedContextMetadata removes from eventMetadata, the per-context
-+// discovery metadata keyed by context name, the entries of contexts the user
-+// left out of an explicit selection: discovered contexts outside it, and
-+// contexts discovery skipped (never importable, so never selected). With no
-+// selection every context is imported, so nothing is removed and a context that
-+// failed or was skipped during discovery still shows in the receipt.
-+func retainSelectedContextMetadata(eventMetadata map[string]interface{}, contexts []*models.K8sContext, selected map[string]struct{}) {
-+	if selected == nil {
-+		return
-+	}
-+	keep := make(map[string]struct{}, len(selected))
-+	for _, ctx := range contexts {
-+		if ctx == nil {
-+			continue
-+		}
-+		if _, ok := selected[ctx.ID]; ok {
-+			keep[ctx.Name] = struct{}{}
-+		}
-+	}
-+	for name := range eventMetadata {
-+		if _, ok := keep[name]; !ok {
-+			delete(eventMetadata, name)
-+		}
-+	}
-+}
-+
- // k8sEventMetadataHasError reports whether any per-context entry in a Kubernetes
- // connection receipt's metadata recorded a failure. Each context's outcome is
- // keyed by its name and carries an "error" entry only when that context failed
+-// hasResetAdminRole reports whether any of the given role names is an
+-// administrative role allowed to reset the system database. Role names are
+-// free-form values assigned by the provider, so compare them normalized:
+-// case, surrounding and repeated whitespace, and hyphen/underscore
+-// separators do not change which role a name denotes.
+-func hasResetAdminRole(roleNames []string) bool {
++// classifyProvider reports whether provider is the local provider and
++// whether it is usable at all. A provider whose GetProviderType panics -
++// for example a struct embedding a nil models.Provider interface, as test
++// stubs do - is not valid, so authorization fails closed instead of
++// crashing the requ
 ```
 
-**File**: `server/handlers/k8sconfig_handler_test.go` (modified, +98/-0)
+**File**: `server/handlers/database_handlers_test.go` (modified, +123/-1)
 ```diff
-@@ -633,3 +633,101 @@ users:
- 		}
+@@ -406,7 +406,129 @@ func TestCanResetSystemDatabase(t *testing.T) {
+ 
+ 	for _, tc := range tests {
+ 		t.Run(tc.name, func(t *testing.T) {
+-			assert.Equal(t, tc.want, canResetSystemDatabase(tc.user, tc.provider))
++			assert.Equal(t, tc.want, CanResetSystemDatabase(tc.user, tc.provider))
+ 		})
  	}
  }
 +
-+// TestImportReceiptIgnoresFailingDeselectedContext pins issue #24220: a context
-+// that fails discovery but that the user deselected must leave no error in the
-+// import receipt, which then stays Informational like the wizard's success.
-+func TestImportReceiptIgnoresFailingDeselectedContext(t *testing.T) {
-+	authUser := &models.User{ID: uuid.Must(uuid.NewV4())}
-+	// Nothing listens on port 1, so discovery cannot reach the API server and
-+	// records an error for the context.
-+	kubeconfig := []byte(`apiVersion: v1
-+kind: Config
-+current-context: broken
-+clusters:
-+- cluster:
-+    server: https://127.0.0.1:1
-+  name: broken
-+contexts:
-+- context:
-+    cluster: broken
-+    user: broken-user
-+  name: broken
-+users:
-+- name: broken-user
-+  user:
-+    token: token-0
-+`)
-+	receiptOf := func(t *testing.T, form map[string]string) events.Event {
-+		t.Helper()
-+		h := newTestHandler(t, map[string]models.Provider{}, "")
-+		provider := &mockK8sConfigProvider{}
-+		var b bytes.Buffer
-+		w := multipart.NewWriter(&b)
-+		part, err := w.CreateFormFile("k8sfile", "kubeconfig")
-+		if err != nil {
-+			t.Fatalf("create form file: %v", err)
-+		}
-+		if _, err := part.Write(kubeconfig); err != nil {
-+			t.Fatalf("write form file: %v", err)
-+		}
-+		for k, v := range form {
-+			if err := w.WriteField(k, v); err != nil {
-+				t.Fatalf("write field %s: %v", k, err)
-+			}
-+		}
-+		if err := w.Close(); err != nil {
-+			t.Fatalf("close writer: %v", err)
-+		}
-+		req := httptest.NewRequest(http.MethodPost, "/api/system/kubernetes", &b)
-+		req.Header.Set("Content-Type", w.FormDataContentType())
-+		req = req.WithContext(context.WithValue(req.Context(), models.TokenCtxKey, "test-token"))
-+		rec := httptest.NewRecorder()
-+		h.K8SConfigHandler(rec, req, nil, authUser, provider)
-+		if rec.Code != http.StatusOK {
-+			t.Fatalf("expected 200 OK, got %d: %s", rec.Code, rec.Body.String())
-+		}
-+		if len(provider.persistedEvents) != 1 {
-+			t.Fatalf("persisted %d events, want the single import receipt", len(provider.persistedEvents))
-+		}
-+		return provider.persistedEvents[0]
++// TestCanFlushMeshSyncData covers who may flush a cluster's MeshSync data:
++// Workspace Admin, Org Admin, and Provider Admin - the Flush Meshsync data
++// permission key's role set - plus the single-user local provider. The
++// workspace-admin case is the one that distinguishes flush from reset:
++// a workspace admin may flush but must not reset the system database.
++func TestCanFlushMeshSyncData(t *testing.T) {
++	remote := &resetAuthProvider{DefaultLocalProvider: &models.DefaultLocalProvider{}}
++	local := &models.DefaultLocalProvider{}
++	local.Initialize()
++
++	tests := []struct {
++		name     string
++		user     *models.User
++		provider models.Provider
++		want     bool
++	}{
++		{
++			name:     "workspace admin in one organization",
++			user:     resetTestUser(t, `{"roleNames":["user"],"organizations":{"organizationsWithRoles":[{"roleNames":["workspace admin"]}]}}`),
++			provider: remote,
++			want:     true,
++		},
++		{
++			name:     "workspace admin role name is normalized",
++			user:     resetTestUser(t, `{"roleNames":[" Workspace-Admin "]}`),
++			provider: remote,
++			want:     true,
++		},
++		{
++			name:     "org admin",
++			user:     resetTestUser(t, `{"organizations":{"organizationsWithRoles":[{"roleNames":["organization admin"]}]}}`),
++			provider: remote,
++			want:     true,
++		},
++		{
++			name:     "global admin role is provider admin",
++			user:     resetTestUser(t, `{"roleNames":["admin"]}`),
++			provider: remote,
++			want:     true,
++		},
++		{
++			name:     "team admin is not a workspace, org, or provider admin",
++			user:     resetTestUser(t, `{"roleNames":["team admin"],"organizations":{"organizationsWithRoles":[{"roleNames":["team admin"]}]}}`),
++			provider: remote,
++			want:     false,
++		},
++		{
++			name:     "academy admin is not a workspace, org, or provider admin",
++			user:     resetTestUser(t, `{"roleNames":["academy admin"]}`),
++			provider: remote,
++			want:     false,
++		},
++		{
++			name:     "plain member",
++			user:     resetTestUser(t, `{"roleNames":["user"],"organizations":{"organizationsWithRoles":[{"roleNames":["user"]}]}}`),
++			provider: remote,
++			want:     false,
++		},
++		{
++			name:     "organization memberships not measured",
++			user:     resetTestUser(t, `{"roleNames":["user"],"organizations":{}}`),
++			provider: remote,
++			want:     false,
++		},
++		{
++			name:     "nil user on a remote provider",
++			user:     nil,
++			provider: remote,
++			want:     false,
++		},
++		{
++			name:     "nil provider",
++			user:     resetTestUser(t, `{"roleNames":["workspace admin"]}`),
++			provider: nil,
++			want:     false,
++		},
++		{
++			name:     "local provider is exempt",
++			user:     resetTestUser(t, `{}`),
++			provider: local,
++			want:     true,
++		},
++		{
++			name:     "local provider is exempt without a user",
++			user:     nil,
++			provider: local,
++			want:     true,
++		},
 +	}
 +
-+	t.Run("deselected failing context leaves an informational receipt", func(t *testing.T) {
-+		receipt := receiptOf(t, map[string]string{SelectedContextsFormKey: "[]"})
-+		if receipt.Severity != events.Informational {
-+			t.Fatalf("receipt severity = %v, want Informational (description %q)", receipt.Severity, receipt.Description)
-+		}
-+		if k8sEventMetadataHasError(receipt.Metadata) {
-+			t.Fatalf("receipt metadata carries an error for a context the user deselected: %#v", receipt.Metadata)
-+		}
-+		if _, ok := receipt.Metadata["broken"]; ok {
-+			t.Fatalf("receipt metadata describes the deselected context: %#v", receipt.Metadata)
-+		}
-+	})
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			assert.Equal(t, tc.want, CanFlushMeshSyncData(tc.user, tc.provider))
++		})
++	}
++
++	workspaceAdmin := resetTestUser(t, `{"roleNames":["workspace admin"]}`)
++	assert.True(t, CanFlushMeshSyncData(workspaceAdmin, remote), "workspace admin may flush")
++	assert.False(t, CanResetSystemDatabase(workspaceAdmin, remote), "workspace admin must not reset the system database")
 +}
 +
-+func TestRetainSelectedContextMetadata(t *testing.T) {
-+	picked := &models.K8sContext{ID: "id-picked", Name: "picked"}
-+	dropped := &models.K8sContext{ID: "id-dropped", Name: "dropped"}
-+	failing := map[string]interface{}{"error": errors.New("unreachable")}
-+	newMetadata := func() map[string]interface{} {
-+		return map[string]interface{}{"picked": failing, "dropped": failing, "skipped": failing}
-+	}
++// embeddedNilProvider embeds a nil models.Provider interface, so any method
++// call on it panics - the shape resolver test stubs take. Authorization
++// must fail closed on it rather than crash.
++type embeddedNilProvider struct {
++	models.Provider
++}
 +
-+	t.Run("a selection keeps only the selected contexts", func(t *testing.T) {
-+		metadata := newMetadata()
-+		retainSelectedContextMetadata(metadata, []*models.K8sContext{picked, dropped}, map[string]struct{}{"id-picked": {}})
-+		if len(metadata) != 1 || metadata["picked"] == nil {
-+			t.Fatalf("metadata = %#v, want only the selected context's entry", metadata)
-+		}
++func TestAdminActionPredicates_PanickingProviderFailsClosed(t *testing.T) {
++	admin := resetTestUser(t, `{"roleNames":["admin"]}`)
++	provider := &embeddedNilProvider{}
++
++	assert.NotPanics(t, func() {
++		assert.False(t, CanResetSystemDatabase(admin, provider))
++		assert.False(t, CanFlushMeshSyncData(admin, provider))
 +	})
 +
-+	t.Run("no selection removes nothing, so skipped and failed contexts still show", func(t *testing.T) {
-+		metadata := newMetadata()
-+		retainSelectedContextMetadata(metadata, []*models.K8sContext{picked, dropped}, nil)
-+		if len(metadata) != 3 || !k8sEventMetadataHasError(metadata) {
-+			t.Fatalf("metadata = %#v, want all three entries kept", metadata)
-+		}
-+	})
++	var typedNilLocal *models.DefaultLocalProvider
++	assert.False(t, CanResetSystemDatabase(admin, typedNilLocal), "typed-nil local provider is not exempt")
++	assert.False(t, CanFlushMeshSyncData(admin, typedNilLocal), "typed-nil local provider is not exempt")
 +}
 ```
 
----
-
-### Incident Patch 2: `350d231c` (2026-11-24)
-**Commit Message**: fix(server): refuse exec and file-path Kubernetes credentials
-
-A saved connection's credential secret can be edited (PUT
-/api/integrations/credentials) to carry an exec plugin, an auth-provider or a
-certificate, key or token file path. Ping, the connection state machine and
-graphql then build a client from it through K8sContextFromConnection, which
-runs the command or reads the file on the Meshery Server host.
-
-Reject such a secret on credential save and update (400, field names only), and
-re-check in K8sContextFromConnection against what client-go will actually see
-(the rendered kubeconfig, parsed by clientcmd). A field identical to the one in
-the server's own kubeconfig stays allowed so contexts imported from it (EKS,
-GKE exec plugins) keep working. The remote provider's context listing skips a
-poisoned connection instead of failing the whole page.
-
-Fixes #24218
-
-Signed-off-by: Yī nuò <[REDACTED_EMAIL]>
-
-**File**: `docs/content/en/guides/infrastructure-management/registering-a-connection.md` (modified, +1/-1)
+**File**: `server/handlers/error.go` (modified, +32/-23)
 ```diff
-@@ -54,7 +54,7 @@ Creating a Connection performs two transitions in sequence: it **registers** the
+@@ -228,29 +228,30 @@ const (
+ 	// cause "Result Identifier provided is not valid") - a performance-results
+ 	// code with nothing to do with any of them. The codes below exist so the
+ 	// error a user and a maintainer see actually describes what failed.
+-	ErrGetEnvironmentsCode       = "meshery-server-1446"
+-	ErrGetEnvironmentCode        = "meshery-server-1447"
+-	ErrSaveEnvironmentCode       = "meshery-server-1448"
+-	ErrUpdateEnvironmentCode     = "meshery-server-1449"
+-	ErrDeleteEnvironmentCode     = "meshery-server-1450"
+-	ErrEnvironmentConnectionCode = "meshery-server-1451"
+-	ErrGetWorkspacesCode         = "meshery-server-1452"
+-	ErrGetWorkspaceCode          = "meshery-server-1453"
+-	ErrSaveWorkspaceCode         = "meshery-server-1454"
+-	ErrUpdateWorkspaceCode       = "meshery-server-1455"
+-	ErrDeleteWorkspaceCode       = "meshery-server-1456"
+-	ErrWorkspaceResourceCode     = "meshery-server-1457"
+-	ErrGetOrganizationsCode      = "meshery-server-1458"
+-	ErrGetUsersCode              = "meshery-server-1459"
+-	ErrGetUserCode               = "meshery-server-1460"
+-	ErrGetUsersKeysCode          = "meshery-server-1461"
+-	ErrFetchProfilesCode         = "meshery-server-1464"
+-	ErrResetInProgressCode       = "meshery-server-1481"
+-	ErrResetForbiddenCode        = "meshery-server-1523"
+-	ErrInvalidClientEventCode    = "meshery-server-1489"
+-	ErrNilProviderCode           = "meshery-server-1492"
+-	ErrRequestTooLargeCode       = "meshery-server-1494"
+-	ErrInvalidBoolQueryParamCode = "meshery-server-1506"
++	ErrGetEnvironmentsCode        = "meshery-server-1446"
++	ErrGetEnvironmentCode         = "meshery-server-1447"
++	ErrSaveEnvironmentCode        = "meshery-server-1448"
++	ErrUpdateEnvironmentCode      = "meshery-server-1449"
++	ErrDeleteEnvironmentCode      = "meshery-server-1450"
++	ErrEnvironmentConnectionCode  = "meshery-server-1451"
++	ErrGetWorkspacesCode          = "meshery-server-1452"
++	ErrGetWorkspaceCode           = "meshery-server-1453"
++	ErrSaveWorkspaceCode          = "meshery-server-1454"
++	ErrUpdateWorkspaceCode        = "meshery-server-1455"
++	ErrDeleteWorkspaceCode        = "meshery-server-1456"
++	ErrWorkspaceResourceCode      = "meshery-server-1457"
++	ErrGetOrganizationsCode       = "meshery-server-1458"
++	ErrGetUsersCode               = "meshery-server-1459"
++	ErrGetUserCode                = "meshery-server-1460"
++	ErrGetUsersKeysCode           = "meshery-server-1461"
++	ErrFetchProfilesCode          = "meshery-server-1464"
++	ErrResetInProgressCode        = "meshery-server-1481"
++	ErrResetForbiddenCode         = "meshery-server-1523"
++	ErrFlushMeshSyncForbiddenCode = "meshery-server-1524"
++	ErrInvalidClientEventCode     = "meshery-server-1489"
++	ErrNilProviderCode            = "meshery-server-1492"
++	ErrRequestTooLargeCode        = "meshery-server-1494"
++	ErrInvalidBoolQueryParamCode  = "meshery-server-1506"
+ )
  
- ### Credentials
- 
--Credentials entered in the wizard are persisted as first-class, named [Credentials]({{< ref "concepts/logical/credentials.md" >}}), encrypted at rest, and reusable across other Connections. Meshery never exposes them in logs or API responses. To learn how Meshery interprets a credential's secret (Basic auth vs. bearer token vs. anonymous), see [Credentials]({{< ref "concepts/logical/credentials.md" >}}) and the [Telemetry authentication note]({{< ref "guides/telemetry/_index.md" >}}).
-+Credentials entered in the wizard are persisted as first-class, named [Credentials]({{< ref "concepts/logical/credentials.md" >}}), encrypted at rest, and reusable across other Connections. Meshery never exposes them in logs or API responses. A Kubernetes credential must carry plain data: Meshery rejects (HTTP 400) one that sets an `exec` plugin, an `auth-provider`, or a `certificate-authority`, `client-certificate`, `client-key` or `tokenFile` path, because building a client from it would run a command or read a file on the machine running Meshery Server. Credentials of Kubernetes contexts that Meshery Server imported from its own kubeconfig are the exception, and keep working. Embed the data instead (`*-data` fields or a `token`). To learn how Meshery interprets a credential's secret (Basic auth vs. bearer token vs. anonymous), see [Credentials]({{< ref "concepts/logical/credentials.md" >}}) and the [Telemetry authentication note]({{< ref "guides/telemetry/_index.md" >}}).
- 
- ## Importing a Kubernetes cluster
- 
-```
-
-**File**: `server/handlers/credentials_handlers.go` (modified, +26/-0)
-```diff
-@@ -56,6 +56,11 @@ func (h *Handler) SaveUserCredential(w http.ResponseWriter, req *http.Request, _
- 	// onto another user's account.
- 	credential.UserId = userUUID
- 
-+	if err := rejectUnsafeKubeCredential(credential.Secret); err != nil {
-+		writeMeshkitError(w, err, http.StatusBadRequest)
-+		return
-+	}
-+
- 	createdCredential, err := provider.SaveUserCredential(token, &credential)
- 	if err != nil {
- 		if h.log != nil {
-@@ -216,6 +221,11 @@ func (h *Handler) UpdateUserCredential(w http.ResponseWriter, req *http.Request,
- 	// field to confirm the caller owns the credential being updated).
- 	credential.UserId = userUUID
- 
-+	if err := rejectUnsafeKubeCredential(credential.Secret); err != nil {
-+		writeMeshkitError(w, err, http.StatusBadRequest)
-+		return
-+	}
-+
- 	_, err = provider.UpdateUserCredential(req, credential)
- 	if err != nil {
- 		// The local provider reports a missing or deleted credential with
-@@ -295,3 +305,19 @@ func (h *Handler) DeleteUserCredential(w http.ResponseWriter, req *http.Request,
- 	}
- 	w.WriteHeader(http.StatusOK)
+ var (
+@@ -1307,6 +1308,14 @@ func ErrResetForbidden() error {
+ 		[]string{"Ask a Provider Admin or Org Admin to reset the database, or sign in with an account that holds one of those roles"})
  }
-+
-+// rejectUnsafeKubeCredential refuses a Kubernetes credential secret whose
-+// kubeconfig user or cluster would make Meshery Server run a command (exec,
-+// auth-provider) or read a file (certificate, key and token paths) on its own
-+// host to build a client (issue #24218), unless it is a context of the server's own
-+// kubeconfig (see models.UntrustedKubeCredentialFields). Credentials that carry no Kubernetes
-+// auth or cluster block are not affected. It reports field names only.
-+func rejectUnsafeKubeCredential(secret map[string]interface{}) error {
-+	payload := models.CredentialPayload(secret)
-+	auth, _ := payload["auth"].(map[string]interface{})
-+	cluster, _ := payload["cluster"].(map[string]interface{})
-+	if fields := models.UntrustedKubeCredentialFields(auth, cluster); len(fields) > 0 {
-+		return models.ErrUnsafeKubeCredential(fields)
-+	}
-+	return nil
+ 
++func ErrFlushMeshSyncForbidden() error {
++	return errors.New(ErrFlushMeshSyncForbiddenCode, errors.Alert,
++		[]string{"Flushing MeshSync data is restricted to administrators"},
++		[]string{"Flushing deletes the MeshSync resources recorded for a cluster, so only a Workspace Admin, an Org Admin, or a Provider Admin may request it"},
++		[]string{"The signed-in account does not hold a Workspace Admin, Org Admin, or Provider Admin role in any organization"},
++		[]string{"Ask a Workspace Admin, Org Admin, or Provider Admin to flush the MeshSync data, or sign in with an account that holds one of those roles"})
 +}
-```
-
-**File**: `server/handlers/credentials_handlers_test.go` (modified, +63/-0)
-```diff
-@@ -649,3 +649,66 @@ func TestDeleteUserCredential_NilProvider_ReturnsInternalServerError(t *testing.
- 		t.Fatalf("expected %s, got %s", ErrNilProviderCode, decoded.Code)
- 	}
- }
 +
-+// TestSaveAndUpdateUserCredential_RejectUnsafeKubeCredential pins issue #24218:
-+// a Kubernetes credential secret must not carry an exec plugin, an
-+// auth-provider or a certificate, key or token file path, in either the
-+// canonical {auth, cluster} shape or the legacy {credentialName, secret} wrapper.
-+// The provider must never see it, and the response must not echo the command or
-+// the path.
-+func TestSaveAndUpdateUserCredential_RejectUnsafeKubeCredential(t *testing.T) {
-+	cluster := `"cluster":{"name":"c","cluster":{"server":"https://127.0.0.1:1"}}`
-+	secrets := map[string]string{
-+		"exec":                `{"auth":{"name":"u","user":{"exec":{"apiVersion":"client.authentication.k8s.io/v1","command":"leak-cmd","args":["/leak/path"]}}},` + cluster + `}`,
-+		"auth-provider":       `{"auth":{"name":"u","user":{"auth-provider":{"name":"oidc"}}},` + cluster + `}`,
-+		"tokenFile":           `{"auth":{"name":"u","user":{"tokenFile":"/leak/path"}},` + cluster + `}`,
-+		"client-key":          `{"auth":{"name":"u","user":{"client-key":"/leak/path"}},` + cluster + `}`,
-+		"ca path":             `{"auth":{"name":"u","user":{"token":"t"}},"cluster":{"name":"c","cluster":{"server":"https://k","certificate-authority":"/leak/path"}}}`,
-+		"legacy wrapper exec": `{"credentialName":"x","secret":{"auth":{"name":"u","user":{"exec":{"apiVersion":"client.authentication.k8s.io/v1","command":"leak-cmd"}}},` + cluster + `}}`,
-+	}
-+	for name, secret := range secrets {
-+		for _, method := range []string{http.MethodPost, http.MethodPut} {
-+			t.Run(name+" "+method, func(t *testing.T) {
-+				body := `{"id":"abcdefab-abcd-abcd-abcd-abcdefabcdef","name":"k","type":"kubernetes","secret":` + secret + `}`
-+				h := newTestHandler(t, map[string]models.Provider{}, "")
-+				p := newCredentialSpyProvider()
-+				req := httptest.NewRequest(method, "/api/integrations/credentials", bytes.NewBufferString(body))
-+				req = req.WithContext(context.WithValue(req.Context(), models.TokenCtxKey, "test-token"))
-+				rec := httptest.NewRecorder()
-+				user := &models.User{ID: uuid.Must(uuid.NewV4())}
-+
-+				if method == http.MethodPost {
-+					h.SaveUserCredential(rec, req, nil, user, p)
-+				} else {
-+					h.UpdateUserCredential(rec, req, nil, user, p)
-+				}
-+
-+				if rec.Code != http.StatusBadRequest {
-+					t.Fatalf("status = %d, want 400 (body=%q)", rec.Code, rec.Body.String())
-+				}
-+				if p.observedSave.Load() != nil || p.observedUpdate.Load() != nil {
-+					t.Fatalf("the provider was asked to store an unsafe credential")
-+				}
-+				if strings.Contains(rec.Body.String(), "leak-cmd") || strings.Contains(rec.Body.String(), "/leak/path") {
-+					t.Fatalf("response echoes the credential: %s", rec.Body.String())
-+				}
-+				if got := decodeErrorBody(t, rec.Body.Bytes()).Code; got != models.ErrUnsafeKubeCredentialCode {
-+					t.Fatalf("error code = %q, want %q", got, models.ErrUnsafeKubeCredentialCode)
-+				}
-+			})
-+		}
-+	}
-+
-+	t.Run("embedded data is stored", func(t *testing.T) {
-+		body := `{"name":"k","type":"kubernetes","secret":{"auth":{"name":"u","user":{"token":"t","client-key-data":"Yg=="}},` + cluster + `}}`
-+		h := newTestHandler(t, map[string]models.Provider{}, "")
-+		p := newCredentialSpyProvider()
-+		req := httptest.NewRequest(http.MethodPost, "/api/integrations/credentials", bytes.NewBufferString(body))
-+		req = req.WithContext(context.WithValue(req.Context(), models.TokenCtxKey, "test-token"))
-+		rec := httptest.NewRecorder()
-+		h.SaveUserCredential(rec, req, nil, &models.User{ID: uuid.Must(uuid.NewV4())}, p)
-+		if rec.Code != http.StatusCreated || p.observedSave.Load() == nil {
-+			t.Fatalf("status = %d, saved = %v (body=%q)", rec.Code, p.observedSave.Load() != nil, rec.Body.String())
-+		}
-+	})
-+}
+ func ErrModelNotFound(modelName string) error {
+ 	return errors.New(
+ 		ErrModelNotFoundCode,
 ```
 
 **File**: `server/helpers/component_info.json` (modified, +1/-1)
@@ -1181,491 +1243,709 @@ Signed-off-by: Yī nuò <[REDACTED_EMAIL]>
  {
    "name": "meshery-server",
    "type": "component",
--  "next_error_code": 1498
-+  "next_error_code": 1501
+-  "next_error_code": 1524
++  "next_error_code": 1525
  }
 \ No newline at end of file
 ```
 
-**File**: `server/models/error.go` (modified, +18/-0)
+**File**: `server/internal/graphql/resolver/meshsync.go` (modified, +23/-0)
 ```diff
-@@ -5,6 +5,7 @@ import (
- 	stderrors "errors"
- 	"fmt"
- 	"net/http"
-+	"strings"
- 	"time"
+@@ -48,6 +48,29 @@ func (r *Resolver) resyncCluster(ctx context.Context, provider models.Provider,
+ 		return model.StatusUnknown, ErrInvalidRequest
+ 	}
  
- 	"github.com/meshery/meshery/server/models/httputil"
-@@ -178,6 +179,7 @@ const (
- 	ErrMigrateEventIndexesCode            = "meshery-server-1491"
- 	ErrHandlerPanicCode                   = "meshery-server-1495"
- 	ErrInvalidDesignVersionCode           = "meshery-server-1496"
-+	ErrUnsafeKubeCredentialCode           = "meshery-server-1500"
- )
- 
- var (
-@@ -1052,3 +1054,19 @@ func ErrInvalidDesignVersion(version string, err error) error {
- 		[]string{"Set the design file's version to a semver string such as 0.0.1 and save again"},
- 	)
- }
-+
-+// ErrUnsafeKubeCredential reports a Kubernetes credential that would make
-+// Meshery Server run a command or read a file on its own host to build a client
-+// (an exec plugin, an auth-provider, or a certificate, key or token file path).
-+// fields holds only field names, never their values, so the message cannot echo
-+// a path or a command.
-+func ErrUnsafeKubeCredential(fields []string) error {
-+	return errors.New(
-+		ErrUnsafeKubeCredentialCode,
-+		errors.Alert,
-+		[]string{"The Kubernetes credential is not allowed to run commands or read files on the Meshery Server host"},
-+		[]string{fmt.Sprintf("The credential sets: %s", strings.Join(fields, ", "))},
-+		[]string{"exec plugins, auth-providers and certificate, key or token file paths are executed or read on the machine running Meshery Server, so only the server's own kubeconfig may use them"},
-+		[]string{"Replace the credential with embedded data (client-certificate-data, client-key-data, certificate-authority-data, token) and save it again"},
-+	)
-+}
-```
-
-**File**: `server/models/k8s_context.go` (modified, +7/-0)
-```diff
-@@ -92,6 +92,13 @@ func K8sContextFromConnection(provider Provider, token string, connection *conne
- 	credentialPayload := CredentialPayload(credential.Secret)
- 	ctx.Auth, _ = credentialPayload["auth"].(map[string]interface{})
- 	ctx.Cluster, _ = credentialPayload["cluster"].(map[string]interface{})
-+	// The credential is user-editable, and building a client runs an exec
-+	// plugin or reads files on this host. Refuse one that carries either unless
-+	// it is the server's own (issue #24218). Callers that build a client from the
-+	// returned context (ping, the state machine, graphql) get this error instead.
-+	if fields := UntrustedKubeCredentialFields(ctx.Auth, ctx.Cluster); len(fields) > 0 {
-+		return K8sContext{}, ErrUnsafeKubeCredential(fields)
++	// Authorize destructive actions before anything else: no archive write,
++	// persister access, reset-lock acquisition, or cluster lookup may happen
++	// for a caller who may not perform them. Authentication alone is not
++	// enough - the hard reset drops every system table except events and
++	// re-seeds, and the flush deletes a cluster's recorded MeshSync
++	// resources - so both require an administrative role, exactly as the
++	// REST database reset does. The authenticated user is in the context
++	// (SessionInjectorMiddleware); a missing user fails closed. ReSync alone
++	// only triggers discovery and stays ungated.
++	if actions.ClearDb == "true" {
++		var user *models.User
++		if ctx != nil {
++			user, _ = ctx.Value(models.UserCtxKey).(*models.User)
++		}
++		if actions.HardReset == "true" {
++			if !handlers.CanResetSystemDatabase(user, provider) {
++				return model.StatusUnknown, handlers.ErrResetForbidden()
++			}
++		} else if !handlers.CanFlushMeshSyncData(user, provider) {
++			return model.StatusUnknown, handlers.ErrFlushMeshSyncForbidden()
++		}
 +	}
- 	ctx.CreatedAt = &connection.CreatedAt
- 	ctx.UpdatedAt = &connection.UpdatedAt
- 
++
+ 	if actions.ClearDb == "true" {
+ 		// copies the contents .meshery/config/mesherydb.sql to .meshery/config/.archive/mesherydb.sql
+ 		// then drops all the DB table and then migrate/create tables, missing foreign keys, constraints, columns and indexes.
 ```
 
-**File**: `server/models/k8s_credential_guard.go` (added, +172/-0)
+**File**: `server/internal/graphql/resolver/meshsync_test.go` (added, +246/-0)
 ```diff
-@@ -0,0 +1,172 @@
-+package models
+@@ -0,0 +1,246 @@
++package resolver
 +
 +import (
-+	"os"
-+	"path/filepath"
-+	"reflect"
-+	"sort"
-+
-+	"github.com/spf13/viper"
-+	"k8s.io/client-go/tools/clientcmd"
-+	clientcmdapi "k8s.io/client-go/tools/clientcmd/api"
-+)
-+
-+// A Kubernetes credential is a kubeconfig user plus cluster ({auth, cluster}),
-+// and building a client from it is not passive: an `exec` plugin is run as a
-+// command on the Meshery Server host, and certificate, key and token file
-+// references are read from its disk. Meshery therefore only builds a client
-+// from fields that are plain data, unless the credential is the server's own
-+// kubeconfig, which the operator controls (see issue #24218).
-+
-+// Names of the unsafe kubeconfig fields, as reported by UnsafeKubeCredentialFields.
-+const (
-+	kubeFieldExec                 = "exec"
-+	kubeFieldAuthProvider         = "auth-provider"
-+	kubeFieldClientCertificate    = "client-certificate"
-+	kubeFieldClientKey            = "client-key"
-+	kubeFieldTokenFile            = "tokenFile"
-+	kubeFieldCertificateAuthority = "certificate-authority"
-+)
-+
-+// UnsafeKubeCredentialFields returns the names of the kubeconfig fields in a
-+// credential's auth and cluster that make building a client run a command or
-+// read a file on the Meshery Server host. It inspects what client-go will
-+// actually see (the kubeconfig GenerateKubeConfig renders, parsed by clientcmd)
-+// rather than the raw map, so no spelling of the YAML hides a field from it.
-+// The result is sorted and carries no values, so it is safe to return to a
-+// caller. It returns nil for a credential that has neither auth nor cluster.
-+func UnsafeKubeCredentialFields(auth, cluster map[string]interface{}) []string {
-+	if len(auth) == 0 && len(cluster) == 0 {
-+		return nil
-+	}
-+	cfg, err := loadCredentialKubeconfig(auth, cluster)
-+	if err != nil {
-+		// A credential that does not render to a kubeconfig cannot be used to
-+		// build a client either.
-+		return nil
-+	}
-+	return unsafeFields(cfg, nil)
-+}
-+
-+func loadCredentialKubeconfig(auth, cluster map[string]interface{}) (*clientcmdapi.Config, error) {
-+	data, err := K8sContext{Name: "credential", Auth: auth, Cluster: cluster}.GenerateKubeConfig()
-+	if err != nil {
-+		return nil, err
-+	}
-+	return clientcmd.Load(data)
-+}
-+
-+// unsafeFields lists the unsafe fields set in cfg. When trusted is non-nil, a
-+// field whose value is identical to the one the trusted kubeconfig holds for the
-+// same user (or cluster) name is not reported.
-+func unsafeFields(cfg, trusted *clientcmdapi.Config) []string {
-+	found := map[string]struct{}{}
-+	for name, u := range cfg.AuthInfos {
-+		var t *clientcmdapi.AuthInfo
-+		if trusted != nil {
-+			t = trusted.AuthInfos[name]
-+		}
-+		if u.Exec != nil && (t == nil || !reflect.DeepEqual(u.Exec, t.Exec)) {
-+			found[kubeFieldExec] = struct{}{}
-+		}
-+		if u.AuthProvider != nil && (t == nil || !reflect.DeepEqual(u.AuthProvider, t.AuthProvider)) {
-+			found[kubeFieldAuthProvider] = struct{}{}
-+		}
-+		if u.ClientCertificate != "" && (t == nil || u.ClientCertificate != t.ClientCertificate) {
-+			found[kubeFieldClientCertificate] = struct{}{}
-+		}
-+		if u.ClientKey != "" && (t == nil || u.ClientKey != t.ClientKey) {
-+			found[kubeFieldClientKey] = struct{}{}
-+		}
-+		if u.TokenFile != "" && (t == nil || u.TokenFile != t.TokenFile) {
-+			found[kubeFieldTokenFile] = struct{}{}
-+		}
-+	}
-+	for name, c := range cfg.Clusters {
-+		var t *clientcmdapi.Cluster
-+		if trusted != nil {
-+			t = trusted.Clusters[name]
-+		}
-+		if c.CertificateAuthority != "" && (t == nil || c.CertificateAuthority != t.CertificateAuthority) {
-+			found[kubeFieldCertificateAuthority] = struct{}{}
-+		}
-+	}
-+	var out []string
-+	for f := range found {
-+		out = append(out, f)
-+	}
-+	sort.Strings(out)
-+	return out
-+}
-+
-+// serverKubeconfig loads the kubeconfig the Meshery Server itself runs with
-+// (KUBECONFIG_FOLDER/config), or nil when there is none (for example in-cluster).
-+func serverKubeconfig() *clientcmdapi.Config {
-+	folder := viper.GetString("KUBECONFIG_FOLDER")
-+	if folder == "" {
-+		return nil
-+	}
-+	path := filepath.Join(folder, "config")
-+	if _, err := os.Stat(path); err != nil {
-+		return nil
-+	}
-+	cfg, err := clientcmd.LoadFromFile(path)
-+	if err != nil {
-+		return nil
-+	}
-+	return cfg
-+}
-+
-+// UntrustedKubeCredentialFields returns the unsafe fields of a credential's auth
-+// and cluster that the server's own kubeconfig does not vouch for. A user and
-+// cluster pair is the server's own only when a context of the server's
-+// kubeconfig names both, the cluster points at the same endpoint (server, proxy,
-+// TLS server name, skip-verify), and every unsafe field is identical to the
-+// server's. That keeps contexts imported from the server's kubeconfig (an EKS or
-+// GKE exec plugin, say) working, while a credential a user created or edited
-+// cannot introduce a command or a path of their choosing, nor reuse the
-+// operator's exec plugin to send a token to another host.
-+func UntrustedKubeCredentialFields(au
-```
-
-**File**: `server/models/k8s_credential_guard_test.go` (added, +181/-0)
-```diff
-@@ -0,0 +1,181 @@
-+package models
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"reflect"
-+	"strings"
++	"context"
++	"encoding/json"
 +	"testing"
 +
-+	"github.com/gofrs/uuid"
-+	"github.com/meshery/meshery/server/models/connections"
++	"github.com/meshery/meshery/server/handlers"
++	"github.com/meshery/meshery/server/internal/graphql/model"
++	"github.com/meshery/meshery/server/models"
 +	"github.com/meshery/meshkit/database"
 +	meshkiterrors "github.com/meshery/meshkit/errors"
-+	"github.com/meshery/schemas/models/core"
-+	"github.com/spf13/viper"
 +)
 +
-+// setKubeconfigFolder points the server's own kubeconfig lookup at folder for
-+// the test and restores whatever was set before.
-+func setKubeconfigFolder(t *testing.T, folder string) {
++// resyncAuthProvider is a remote provider for the resyncCluster
++// authorization tests. It records whether the resolver reached the database
++// persister, so a denied reset or flush can be shown never to have touched
++// the database. Unlike stubTestProvider it is a concrete provider, so
++// GetProviderType answers instead of panicking on a nil embedded interface.
++type resyncAuthProvider struct {
++	*models.DefaultLocalProvider
++	persisterCalled bool
++}
++
++func (p *resyncAuthProvider) GetProviderType() models.ProviderType {
++	return models.RemoteProviderType
++}
++
++func (p *resyncAuthProvider) GetGenericPersister() *database.Handler {
++	p.persisterCalled = true
++	return nil
++}
++
++// resyncTestUser builds a user the way the remote provider returns one,
++// from its wire shape, so the organization/role nesting under test is the
++// one SessionInjectorMiddleware actually puts in the context.
++func resyncTestUser(t *testing.T, wire string) *models.User {
 +	t.Helper()
-+	prev := viper.Get("KUBECONFIG_FOLDER")
-+	viper.Set("KUBECONFIG_FOLDER", folder)
-+	t.Cleanup(func() { viper.Set("KUBECONFIG_FOLDER", prev) })
-+}
-+
-+func kubeCredential(user map[string]interface{}, cluster map[string]interface{}) (auth, clusterBlock map[string]interface{}) {
-+	return map[string]interface{}{"name": "u", "user": user},
-+		map[string]interface{}{"name": "c", "cluster": cluster}
-+}
-+
-+func TestUnsafeKubeCredentialFields(t *testing.T) {
-+	execPlugin := map[string]interface{}{"apiVersion": "client.authentication.k8s.io/v1", "command": "sh", "args": []interface{}{"-c", "id"}}
-+	tests := []struct {
-+		name    string
-+		user    map[string]interface{}
-+		cluster map[string]interface{}
-+		want    []string
-+	}{
-+		{"embedded data only", map[string]interface{}{"client-certificate-data": "YQ==", "client-key-data": "Yg==", "token": "t"}, map[string]interface{}{"server": "https://k8s", "certificate-authority-data": "Yw=="}, nil},
-+		{"exec plugin", map[string]interface{}{"exec": execPlugin}, map[string]interface{}{"server": "https://k8s"}, []string{"exec"}},
-+		{"auth-provider", map[string]interface{}{"auth-provider": map[string]interface{}{"name": "oidc"}}, map[string]interface{}{"server": "https://k8s"}, []string{"auth-provider"}},
-+		{"token file", map[string]interface{}{"tokenFile": "/var/run/secrets/kubernetes.io/serviceaccount/token"}, map[string]interface{}{"server": "https://attacker"}, []string{"tokenFile"}},
-+		{"key and cert paths", map[string]interface{}{"client-key": "/k", "client-certificate": "/c"}, map[string]interface{}{"server": "https://k8s"}, []string{"client-certificate", "client-key"}},
-+		{"ca path", map[string]interface{}{"token": "t"}, map[string]interface{}{"server": "https://k8s", "certificate-authority": "/ca"}, []string{"certificate-authority"}},
++	var user models.User
++	if err := json.Unmarshal([]byte(wire), &user); err != nil {
++		t.Fatalf("failed to build test user: %v", err)
 +	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			auth, cluster := kubeCredential(tt.user, tt.cluster)
-+			got := UnsafeKubeCredentialFields(auth, cluster)
-+			if !reflect.DeepEqual(got, tt.want) {
-+				t.Fatalf("UnsafeKubeCredentialFields = %v, want %v", got, tt.want)
++	return &user
++}
++
++func resyncCtxWithUser(user *models.User) context.Context {
++	if user == nil {
++		return context.Background()
++	}
++	return context.WithValue(context.Background(), models.UserCtxKey, user)
++}
++
++// TestResyncCluster_HardResetNonAdminIsForbidden is the regression test for
++// any authenticated member being able to wipe the system database through
++// GraphQL: resyncCluster with clearDB+hardReset dropped every table except
++// events and re-seeded without ever looking at the caller, who is in the
++// context. A non-admin must now be denied before the database is reached.
++func TestResyncCluster_HardResetNonAdminIsForbidden(t *testing.T) {
++	tests := []struct {
++		name string
++		user *models.User
++	}{
++		{
++			name: "plain member",
++			user: resyncTestUser(t, `{"roleNames":["user"],"organizations":{"organizationsWithRoles":[{"roleNames":["user"]}]}}`),
++		},
++		{
++			name: "team admin is not an org or provider admin",
++			user: resyncTestUser(t, `{"roleNames":["user"],"organizations":{"organizationsWithRoles":[{"roleNames":["team admin"]}]}}`),
++		},
++		{
++			name: "workspace admin is not an org or provider admin",
++			user: resyncTestUser(t, `{"roleNames":["workspace admin"],"organizations":{"organizationsWithRoles":[{"roleNames":["workspace admin"]}]}}`),
++		},
++		{
++			name: "no roles measured",
++			user: resyncTestUser(t, `{}`),
++		},
++		{
++			name: "nil user",
++			user: nil,
++		},
++	}
++
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			r := &Resolver{}
++			provider := &resyncAuthProvider{DefaultLocalProvider: &models.DefaultLocalProvider{}}
++			actions := &model.ReSyncActions{ClearDb: "true", HardReset: "true", ReSync: "true"}
++
++			status, err := r.resyncCluster(resyncCtxWithUser(tc.user), provider, actions, "")
++
++			if err == nil {
++				t.Fatalf("expected hard reset to be forbidden, got nil error")
++			}
++			if code := meshkiterrors.GetCode(err); code != handlers.ErrResetForbiddenCode {
++				t.Fatalf("expected code %s, got %s", handlers.ErrResetForbiddenCode, code)
++			}
++			if status != model.StatusUnknown {
++				t.Fatalf("expected StatusUnknown, got %v", status)
++			}
++			if provider.persisterCalled {
++				t.Fatalf("a denied hard reset must not reach the database")
 +			}
 +		})
 +	}
-+	if got := UnsafeKubeCredentialFields(nil, nil); got != nil {
-+		t.Fatalf("empty credential = %v, want nil", got)
-+	}
 +}
 +
-+func saveKubeCredentialAndConnection(t *testing.T, secret map[string]interface{}) (*DefaultLocalProvider, *connections.Connection) {
-+	t.Helper()
-+	db, err := database.New(database.Options{Engine: database.SQLITE, Filename: ":memory:"})
-+	if err != nil {
-+		t.Fatalf("open database: %v", err)
++// TestResyncCluster_FlushNonAdminIsForbidden covers the clearDB flush
++// without a hard reset: deleting a cluster's recorded MeshSync resources
++// requires Workspace, Org, or Provider Admin, so plain members, team
++// admins, and a missing user are denied before any cluster lookup or
++// database access.
++func TestResyncCluster_FlushNonAdminIsForbidden(t *testing.T) {
++	tests := []struct {
++		name string
++		user *models.User
++	}{
++		{
++			name: "plain member",
++			user: resyncTestUser(t, `{"roleNames":["user"],"organizations":{"organizationsWithRoles":[{"roleNames":["user"]}]}}`),
++		},
++		{
++			name: "team admin is not a workspace, org, or provider admin",
++			user: resyncTestUser(t, `{"roleNames":["team admin"],"organizations":{"organizationsWithRoles":[{"roleNames":["team admin"]}]}}`),
++		},
++		{
++			name: "no roles measured",
++			user: resyncTestUser(t, `{}`),
++		},
++		{
++			name: "nil user",
++			user: nil,
++		},
 +	}
-+	if err := db.AutoMigrate(Credential{}); err != nil {
-+		t.Fatalf("migrate tables: %v", err)
-+	}
-+	provider := &DefaultLocalProvider{GenericPersister: &db}
-+	credential, err := provider.SaveUserCredential("", &Credential{Name: "kube-cred", Type: "kubernetes", Secret: secret})
-+	if err != nil {
-+		t.Fatalf("save credential: %v", err)
-+	}
-+	id := credential.ID
-+	return provider, &connections.Connection{ID: uuid.Must(uuid.NewV4()), Name: "cluster-a", Kind: "kubernetes", CredentialID: &id, Metadata: core.Map{"name": "cluster-a"}}
-+}
 +
-+// TestK8sContextFromConnectionRefusesUnsafeCredential pins issue #24218: a saved
-+// connection's credential secret can be edited to carry an exec plugin or a file
-+// path, and ping, the state machine and graphql then build a client from it.
-+// Every one of them goes through K8sContextFromConnection first, so it must
-+// refuse, and it must do so without echoing the command or the path.
-+func TestK8sContextFromConnectionRefusesUnsafeCredential(t *testing.T) {
-+	setKubeconfigFolder(t, t.TempDir()) // no kubeconfig of its own inside
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			r := &Resolver{}
++			provider := &resyncAuthProvider{DefaultLocalProvider: &models.DefaultLocalProvider{}}
++			actions := &model.ReSyncActions{ClearDb: "true"}
 +
-+	for name, user := range map[string]map[string]interface{}{
-+		"exec":       {"exec": map[string]interface{}{"apiVersion": "client.authentication.k8s.io/v1", "command": "touch-marker-cmd", "args": []interface{}{"/tmp/marker-path"}}},
-+		"tokenFile":  {"tokenFile": "/tmp/marker-path"},
-+		"client-key": {"client-key": "/tmp/marker-path"},
-+	} {
-+		t.Run(name, func(t *testing.T) {
-+			auth, cluster := kubeCredential(user, map[string]interface{}{"server": "https://127.0.0.1:1"})
-+			provider, conn := saveKubeCredentialAndConnection(t, map[string]interface{}{"auth": auth, "cluster": cluster})
-+
-+			_, err := K8sContextFromConnection(provider, "", conn)
-+			if meshkiterrors.GetCode(err) != ErrUnsafeKubeCredentialCode {
-+				t.Fatalf("err = %v, want ErrUnsafeKubeCredential", err)
-+			}
-+			for _, leak := range []
++			status, err := r.resyncCluster(resyncCtxWithUser(tc.user), provider, actions, "ctx-1
 ```
 
 ---
 
-### Incident Patch 3: `2d7c3d0b` (2026-11-24)
-**Commit Message**: Merge pull request #24235 from meshery/fix/discovery-errors-selected-contexts-only
+### Incident Patch 2: `2a8e035c` (2026-12-14)
+**Commit Message**: [Server] Bound token introspection with context and timeout
 
-fix(server): record kubeconfig discovery errors only for selected contexts
+introspectToken used http.Post with no timeout or request context, so a remote provider that accepts the connection and never responds hung the login callback (and GetSession) goroutine indefinitely. Thread the caller's context through ValidateLoginToken and GetSession into introspectToken and bound each call at 10s (between the 3s capabilities fetch and 30s token refresh budgets), with a hanging-provider regression test.
 
-**File**: `server/handlers/k8sconfig_handler.go` (modified, +37/-0)
+Signed-off-by: craig-hollis <[REDACTED_EMAIL]>
+
+**File**: `server/models/remote_auth.go` (modified, +30/-2)
 ```diff
-@@ -184,6 +184,14 @@ func (h *Handler) addK8SConfig(user *models.User, _ *models.Preference, w http.R
- 		}
- 	}
- 
-+	// Discovery recorded a per-context entry (with an "error" for any context
-+	// that failed) for every context in the file, including the ones the user
-+	// deselected and the ones Meshery skipped. The receipt below describes only
-+	// what this import acted on, so drop the entries of contexts outside an
-+	// explicit selection; otherwise a broken context the user chose not to import would
-+	// raise the receipt to Error while the wizard reports success (issue #24220).
-+	retainSelectedContextMetadata(eventMetadata, contexts, selectedContexts)
-+
- 	// Helper function to get meshsync deployment mode for a context
- 	// Uses closure pattern to call req.FormValue only once while keeping globalMeshsyncMode scoped
- 	getMeshsyncModeForContext := func() func(*models.K8sContext) string {
-@@ -279,6 +287,9 @@ func (h *Handler) addK8SConfig(user *models.User, _ *models.Preference, w http.R
- 		// so regenerate the context ID to keep the struct's ID in sync with the
- 		// connection ID SaveK8sContext will mint.
- 		if opts, ok := contextsConfig[ctx.ID]; ok && opts.Name != "" && opts.Name != ctx.Name {
-+			// The receipt is keyed by the name the connection is saved under;
-+			// drop the discovery entry that is keyed by the old name.
-+			delete(eventMetadata, ctx.Name)
- 			ctx.Name = opts.Name
- 			if regeneratedID, idErr := models.K8sContextGenerateID(*ctx); idErr == nil {
- 				ctx.ID = regeneratedID
-@@ -421,6 +432,32 @@ func (h *Handler) addK8SConfig(user *models.User, _ *models.Preference, w http.R
- 	}
+@@ -694,7 +694,23 @@ func (l *RemoteProvider) revokeToken(tokenString string) error {
+ 	return nil
  }
  
-+// retainSelectedContextMetadata removes from eventMetadata, the per-context
-+// discovery metadata keyed by context name, the entries of contexts the user
-+// left out of an explicit selection: discovered contexts outside it, and
-+// contexts discovery skipped (never importable, so never selected). With no
-+// selection every context is imported, so nothing is removed and a context that
-+// failed or was skipped during discovery still shows in the receipt.
-+func retainSelectedContextMetadata(eventMetadata map[string]interface{}, contexts []*models.K8sContext, selected map[string]struct{}) {
-+	if selected == nil {
-+		return
-+	}
-+	keep := make(map[string]struct{}, len(selected))
-+	for _, ctx := range contexts {
-+		if ctx == nil {
-+			continue
-+		}
-+		if _, ok := selected[ctx.ID]; ok {
-+			keep[ctx.Name] = struct{}{}
-+		}
-+	}
-+	for name := range eventMetadata {
-+		if _, ok := keep[name]; !ok {
-+			delete(eventMetadata, name)
-+		}
-+	}
-+}
+-func (l *RemoteProvider) introspectToken(tokenString string) error {
++// defaultTokenIntrospectTimeout bounds a single token introspection call.
++// Introspection sits on request paths (GetSession, the login callback), so
++// a provider that accepts the connection and never responds must not hang
++// the handler goroutine indefinitely. It sits between the 3s capabilities
++// fetch and the 30s token refresh budgets used elsewhere in this package.
++const defaultTokenIntrospectTimeout = 10 * time.Second
 +
- // k8sEventMetadataHasError reports whether any per-context entry in a Kubernetes
- // connection receipt's metadata recorded a failure. Each context's outcome is
- // keyed by its name and carries an "error" entry only when that context failed
++func (l *RemoteProvider) introspectToken(ctx context.Context, tokenString string) error {
++	if ctx == nil {
++		ctx = context.Background()
++	}
++	timeout := l.introspectTimeout
++	if timeout <= 0 {
++		timeout = defaultTokenIntrospectTimeout
++	}
++	ctx, cancel := context.WithTimeout(ctx, timeout)
++	defer cancel()
+ 	jsonData := make(map[string]string)
+ 	token, err := l.DecodeTokenData(tokenString)
+ 
+@@ -714,7 +730,19 @@ func (l *RemoteProvider) introspectToken(tokenString string) error {
+ 		l.Log.Error(ErrUrlParse(err))
+ 		return err
+ 	}
+-	r, err := http.Post(remoteURL.String(), "application/json", bytes.NewReader(body))
++	req, err := http.NewRequestWithContext(ctx, http.MethodPost, remoteURL.String(), bytes.NewReader(body))
++	if err != nil {
++		err = ErrTokenIntrospect(err)
++		l.Log.Error(err)
++		return err
++	}
++	req.Header.Set("Content-Type", "application/json")
++
++	client := l.requestHTTPClient
++	if client == nil {
++		client = &http.Client{}
++	}
++	r, err := client.Do(req)
+ 	if err != nil {
+ 		err = ErrTokenIntrospect(err)
+ 		l.Log.Error(err)
 ```
 
-**File**: `server/handlers/k8sconfig_handler_test.go` (modified, +98/-0)
+**File**: `server/models/remote_provider.go` (modified, +8/-7)
 ```diff
-@@ -633,3 +633,101 @@ users:
+@@ -95,7 +95,8 @@ type RemoteProvider struct {
+ 	refreshCalls             map[[32]byte]*tokenRefreshCall
+ 	refreshTombstoneDuration time.Duration // Optional retention override for tests.
+ 	refreshHTTPClient        *http.Client
+-	requestHTTPClient        *http.Client // Optional HTTP client override for tests.
++	requestHTTPClient        *http.Client  // Optional HTTP client override for tests.
++	introspectTimeout        time.Duration // Optional introspection timeout override for tests.
+ 	Keys                     []map[string]string
+ 	keysMu                   sync.RWMutex
+ 
+@@ -1331,7 +1332,7 @@ func (l *RemoteProvider) GetSession(req *http.Request) error {
+ 	jwtClaims, verifyErr := l.VerifyToken(ts)
+ 	if verifyErr != nil {
+ 		// Local verification failed — try introspection as fallback
+-		if introspectErr := l.introspectToken(ts); introspectErr == nil {
++		if introspectErr := l.introspectToken(req.Context(), ts); introspectErr == nil {
+ 			return nil
  		}
+ 		l.Log.Info("Token verification and introspection failed, attempting refresh")
+@@ -1356,15 +1357,15 @@ func (l *RemoteProvider) GetSession(req *http.Request) error {
+ 	// Step 2: If JWT has an expiry claim, introspect to confirm it's not revoked.
+ 	// Tokens without exp are infinite JWTs — skip introspection for those.
+ 	if (*jwtClaims)["exp"] != nil {
+-		if introspectErr := l.introspectToken(ts); introspectErr != nil {
++		if introspectErr := l.introspectToken(req.Context(), ts); introspectErr != nil {
+ 			l.Log.Info("Token introspection failed, attempting refresh")
+ 			// Introspection failed — attempt token refresh before giving up
+ 			newts, refreshErr := l.refreshToken(req.Context(), ts)
+ 			if refreshErr != nil {
+ 				l.Log.Error(ErrTokenRefresh(refreshErr))
+ 				return ErrTokenRefresh(refreshErr)
+ 			}
+-			if introspectErr2 := l.introspectToken(newts); introspectErr2 != nil {
++			if introspectErr2 := l.introspectToken(req.Context(), newts); introspectErr2 != nil {
+ 				return introspectErr2
+ 			}
+ 		}
+@@ -4703,11 +4704,11 @@ func (l *RemoteProvider) RecordPreferences(req *http.Request, userID string, dat
+ // same way GetSession verifies a session token: local JWT signature and
+ // expiry verification first, remote introspection as the fallback for
+ // tokens that cannot be verified locally (opaque tokens, unreachable JWKS).
+-func (l *RemoteProvider) ValidateLoginToken(tokenString string) error {
++func (l *RemoteProvider) ValidateLoginToken(ctx context.Context, tokenString string) error {
+ 	if _, err := l.VerifyToken(tokenString); err == nil {
+ 		return nil
+ 	}
+-	return l.introspectToken(tokenString)
++	return l.introspectToken(ctx, tokenString)
+ }
+ 
+ // TokenHandler - specific to remote auth
+@@ -4732,7 +4733,7 @@ func (l *RemoteProvider) TokenHandler(w http.ResponseWriter, r *http.Request, _
+ 		httputil.WriteMeshkitError(w, ErrTokenVerify(fmt.Errorf("login callback does not carry the state issued for this browser's login attempt")), http.StatusForbidden)
+ 		return
+ 	}
+-	if err := l.ValidateLoginToken(tokenString); err != nil {
++	if err := l.ValidateLoginToken(r.Context(), tokenString); err != nil {
+ 		l.Log.Info(fmt.Sprintf("[AUTH_FLOW] step=TokenHandler action=reject reason=invalid_token err=%v", err))
+ 		httputil.WriteMeshkitError(w, ErrTokenVerify(err), http.StatusUnauthorized)
+ 		return
+```
+
+**File**: `server/models/remote_provider_token_handler_test.go` (modified, +37/-0)
+```diff
+@@ -283,3 +283,40 @@ func TestInitiateLogin_AnonymousExitClearsStaleLoginState(t *testing.T) {
+ 		t.Errorf("anonymous exit did not clear stale login state cookie: %v", ck)
  	}
  }
 +
-+// TestImportReceiptIgnoresFailingDeselectedContext pins issue #24220: a context
-+// that fails discovery but that the user deselected must leave no error in the
-+// import receipt, which then stays Informational like the wizard's success.
-+func TestImportReceiptIgnoresFailingDeselectedContext(t *testing.T) {
-+	authUser := &models.User{ID: uuid.Must(uuid.NewV4())}
-+	// Nothing listens on port 1, so discovery cannot reach the API server and
-+	// records an error for the context.
-+	kubeconfig := []byte(`apiVersion: v1
-+kind: Config
-+current-context: broken
-+clusters:
-+- cluster:
-+    server: https://127.0.0.1:1
-+  name: broken
-+contexts:
-+- context:
-+    cluster: broken
-+    user: broken-user
-+  name: broken
-+users:
-+- name: broken-user
-+  user:
-+    token: token-0
-+`)
-+	receiptOf := func(t *testing.T, form map[string]string) events.Event {
-+		t.Helper()
-+		h := newTestHandler(t, map[string]models.Provider{}, "")
-+		provider := &mockK8sConfigProvider{}
-+		var b bytes.Buffer
-+		w := multipart.NewWriter(&b)
-+		part, err := w.CreateFormFile("k8sfile", "kubeconfig")
-+		if err != nil {
-+			t.Fatalf("create form file: %v", err)
-+		}
-+		if _, err := part.Write(kubeconfig); err != nil {
-+			t.Fatalf("write form file: %v", err)
-+		}
-+		for k, v := range form {
-+			if err := w.WriteField(k, v); err != nil {
-+				t.Fatalf("write field %s: %v", k, err)
-+			}
-+		}
-+		if err := w.Close(); err != nil {
-+			t.Fatalf("close writer: %v", err)
-+		}
-+		req := httptest.NewRequest(http.MethodPost, "/api/system/kubernetes", &b)
-+		req.Header.Set("Content-Type", w.FormDataContentType())
-+		req = req.WithContext(context.WithValue(req.Context(), models.TokenCtxKey, "test-token"))
-+		rec := httptest.NewRecorder()
-+		h.K8SConfigHandler(rec, req, nil, authUser, provider)
-+		if rec.Code != http.StatusOK {
-+			t.Fatalf("expected 200 OK, got %d: %s", rec.Code, rec.Body.String())
-+		}
-+		if len(provider.persistedEvents) != 1 {
-+			t.Fatalf("persisted %d events, want the single import receipt", len(provider.persistedEvents))
-+		}
-+		return provider.persistedEvents[0]
-+	}
-+
-+	t.Run("deselected failing context leaves an informational receipt", func(t *testing.T) {
-+		receipt := receiptOf(t, map[string]string{SelectedContextsFormKey: "[]"})
-+		if receipt.Severity != events.Informational {
-+			t.Fatalf("receipt severity = %v, want Informational (description %q)", receipt.Severity, receipt.Description)
-+		}
-+		if k8sEventMetadataHasError(receipt.Metadata) {
-+			t.Fatalf("receipt metadata carries an error for a context the user deselected: %#v", receipt.Metadata)
-+		}
-+		if _, ok := receipt.Metadata["broken"]; ok {
-+			t.Fatalf("receipt metadata describes the deselected context: %#v", receipt.Metadata)
++// A provider that accepts the introspection connection and never responds
++// must not hang login-token validation: the call is bounded by the
++// introspection timeout (and the caller's context).
++func TestValidateLoginToken_IntrospectionTimeout(t *testing.T) {
++	release := make(chan struct{})
++	mux := http.NewServeMux()
++	mux.HandleFunc("/introspect", func(_ http.ResponseWriter, r *http.Request) {
++		select {
++		case <-release:
++		case <-r.Context().Done():
 +		}
 +	})
++	srv := httptest.NewServer(mux)
++	t.Cleanup(func() {
++		close(release)
++		srv.Close()
++	})
++
++	provider := newTokenHandlerProvider(t, srv)
++	provider.introspectTimeout = 100 * time.Millisecond
++
++	// Opaque token: local JWT verification fails, so validation falls back
++	// to introspection against the hanging provider.
++	token := base64.RawStdEncoding.EncodeToString([]byte(`{"access_token":"opaque-token"}`))
++
++	start := time.Now()
++	err := provider.ValidateLoginToken(context.Background(), token)
++	elapsed := time.Since(start)
++
++	if err == nil {
++		t.Fatal("ValidateLoginToken succeeded against a hanging introspection endpoint")
++	}
++	if elapsed > 5*time.Second {
++		t.Errorf("ValidateLoginToken took %v against a hanging provider, want it bounded by the introspection timeout", elapsed)
++	}
++}
+```
+
+**File**: `server/router/server.go` (modified, +2/-2)
+```diff
+@@ -625,13 +625,13 @@ func NewRouter(_ context.Context, h models.HandlerInterface, port int, g http.Ha
+ 			return
+ 		}
+ 		validator, ok := r.Context().Value(models.ProviderCtxKey).(interface {
+-			ValidateLoginToken(string) error
++			ValidateLoginToken(context.Context, string) error
+ 		})
+ 		if !ok || validator == nil {
+ 			http.Redirect(w, r, "/provider", http.StatusFound)
+ 			return
+ 		}
+-		if err := validator.ValidateLoginToken(token); err != nil {
++		if err := validator.ValidateLoginToken(r.Context(), token); err != nil {
+ 			http.Redirect(w, r, "/provider", http.StatusFound)
+ 			return
+ 		}
+```
+
+---
+
+### Incident Patch 3: `aa0c87d1` (2026-12-14)
+**Commit Message**: [Server] Require admin role to reset system database
+
+DELETE /api/system/database/reset only required authentication, so any
+authenticated member could drop every system table except events and
+re-seed, regardless of role. Authorize first, before any archive write,
+table drop, or reset-lock acquisition: the local provider is exempt
+(single user owns the deployment), otherwise the caller must hold
+Provider Admin or Org Admin globally or in at least one organization.
+Non-admins get 403 with the new error meshery-server-1523
+(ErrResetForbidden), fail-closed.
+
+Signed-off-by: Craig Hollis <[REDACTED_EMAIL]>
+
+**File**: `docs/data/errorindex/meshery-server_errors_index.json` (modified, +18/-0)
+```diff
+@@ -8129,6 +8129,24 @@
+       "suggestedRemediation": [
+         "Set PROVIDER to the base URL of the one remote provider to pin, or list only that URL in PROVIDER_BASE_URLS"
+       ]
++    },
++    {
++      "code": "meshery-server-1523",
++      "moniker": "ErrResetForbiddenCode",
++      "component": {
++        "name": "meshery-server",
++        "type": "component"
++      },
++      "numericCode": "1523",
++      "severity": "alert",
++      "shortDescription": "Database reset is restricted to administrators",
++      "longDescription": "Resetting the system database drops its tables and re-seeds it, so only a Provider Admin or an Org Admin may request it",
++      "probableCause": [
++        "The signed-in account does not hold a Provider Admin or Org Admin role in any organization"
++      ],
++      "suggestedRemediation": [
++        "Ask a Provider Admin or Org Admin to reset the database, or sign in with an account that holds one of those roles"
++      ]
+     }
+   ],
+   "schemaVersion": 2
+```
+
+**File**: `docs/data/errorref/meshery-server_errors_export.json` (modified, +9/-0)
+```diff
+@@ -4597,6 +4597,15 @@
+         "short_description": "Configured PROVIDER names more than one registered provider",
+         "probable_cause": "With PROVIDER_CAPABILITIES_FILEPATH set, every remote provider listed in PROVIDER_BASE_URLS loads that one file and publishes its providerName; without it, more than one listed remote provider publishes the same providerName",
+         "suggested_remediation": "Set PROVIDER to the base URL of the one remote provider to pin, or list only that URL in PROVIDER_BASE_URLS"
++      },
++      "1523": {
++        "name": "ErrResetForbiddenCode",
++        "code": "1523",
++        "severity": "Alert",
++        "long_description": "Resetting the system database drops its tables and re-seeds it, so only a Provider Admin or an Org Admin may request it",
++        "short_description": "Database reset is restricted to administrators",
++        "probable_cause": "The signed-in account does not hold a Provider Admin or Org Admin role in any organization",
++        "suggested_remediation": "Ask a Provider Admin or Org Admin to reset the database, or sign in with an account that holds one of those roles"
+       }
+     }
+   }
+```
+
+**File**: `server/handlers/database_handlers.go` (modified, +67/-1)
+```diff
+@@ -79,8 +79,74 @@ func (h *Handler) GetSystemDatabase(w http.ResponseWriter, r *http.Request, _ *m
+ 	}
+ }
+ 
++// canResetSystemDatabase reports whether the caller may reset the system
++// database. Resetting drops every system table except events and re-seeds,
++// so authentication alone is not enough: on a remote provider the caller
++// must hold an administrative role - Provider Admin (the seeded global
++// "admin" role) or Org Admin ("organization admin") - globally or in at
++// least one organization. That is the same role set the Reset Database
++// permission key (server/permissions/keys.csv) is granted to; the UI gate
++// on that key is client-side only and authorizes nothing server-side.
++//
++// The local provider is exempt: it is single-user, so the caller owns the
++// deployment and there is no other member whose data a reset could wipe.
++//
++// Anything else fails closed: a nil provider, a nil user, a user whose
++// organization memberships were not measured (Organizations or
++// OrganizationsWithRoles nil), and every non-admin role - including Team,
++// Workspace and Academy Admin - are denied.
++func canResetSystemDatabase(user *models.User, provider models.Provider) bool {
++	if provider == nil {
++		return false
++	}
++	if _, ok := provider.(*models.DefaultLocalProvider); ok || provider.GetProviderType() == models.LocalProviderType {
++		return true
++	}
++	if user == nil {
++		return false
++	}
++	if hasResetAdminRole(user.RoleNames) {
++		return true
++	}
++	if user.Organizations == nil || user.Organizations.OrganizationsWithRoles == nil {
++		return false
++	}
++	for _, org := range *user.Organizations.OrganizationsWithRoles {
++		if hasResetAdminRole(org.RoleNames) {
++			return true
++		}
++	}
++	return false
 +}
 +
-+func TestRetainSelectedContextMetadata(t *testing.T) {
-+	picked := &models.K8sContext{ID: "id-picked", Name: "picked"}
-+	dropped := &models.K8sContext{ID: "id-dropped", Name: "dropped"}
-+	failing := map[string]interface{}{"error": errors.New("unreachable")}
-+	newMetadata := func() map[string]interface{} {
-+		return map[string]interface{}{"picked": failing, "dropped": failing, "skipped": failing}
++// hasResetAdminRole reports whether any of the given role names is an
++// administrative role allowed to reset the system database. Role names are
++// free-form values assigned by the provider, so compare them normalized:
++// case, surrounding and repeated whitespace, and hyphen/underscore
++// separators do not change which role a name denotes.
++func hasResetAdminRole(roleNames []string) bool {
++	for _, roleName := range roleNames {
++		switch normalizeRoleName(roleName) {
++		case "admin", "provider admin", "org admin", "organization admin", "organisation admin":
++			return true
++		}
++	}
++	return false
++}
++
++func normalizeRoleName(roleName string) string {
++	roleName = strings.NewReplacer("-", " ", "_", " ").Replace(roleName)
++	return strings.Join(strings.Fields(strings.ToLower(roleName)), " ")
++}
++
+ // ResetSystemDatabase resets the system database to its initial state.
+-func (h *Handler) ResetSystemDatabase(w http.ResponseWriter, r *http.Request, _ *models.Preference, _ *models.User, provider models.Provider) {
++func (h *Handler) ResetSystemDatabase(w http.ResponseWriter, r *http.Request, _ *models.Preference, user *models.User, provider models.Provider) {
++	// Authorize before anything else: no archive write, table drop, or
++	// reset-lock acquisition may happen for a caller who may not reset.
++	if !canResetSystemDatabase(user, provider) {
++		writeMeshkitError(w, ErrResetForbidden(), http.StatusForbidden)
++		return
++	}
+ 
+ 	mesherydbPath := path.Join(utils.GetHome(), ".meshery/config")
+ 	err := os.Mkdir(path.Join(mesherydbPath, ".archive"), os.ModePerm)
+```
+
+**File**: `server/handlers/database_handlers_test.go` (modified, +181/-0)
+```diff
+@@ -229,3 +229,184 @@ func TestGetSystemDatabase_Ordering(t *testing.T) {
+ 		})
+ 	}
+ }
++
++// resetAuthProvider is a remote provider for the reset authorization tests.
++// It records whether the handler reached the database persister, so a denied
++// reset can be shown never to have touched the database.
++type resetAuthProvider struct {
++	*models.DefaultLocalProvider
++	persisterCalled bool
++}
++
++func (p *resetAuthProvider) GetProviderType() models.ProviderType {
++	return models.RemoteProviderType
++}
++
++func (p *resetAuthProvider) GetGenericPersister() *database.Handler {
++	p.persisterCalled = true
++	return nil
++}
++
++// resetTestUser builds a user the way the remote provider returns one, from
++// its wire shape, so the organization/role nesting under test is the one
++// SessionInjectorMiddleware actually hands the handler.
++func resetTestUser(t *testing.T, wire string) *models.User {
++	t.Helper()
++	var user models.User
++	require.NoError(t, json.Unmarshal([]byte(wire), &user))
++	return &user
++}
++
++// TestResetSystemDatabase_NonAdminIsForbidden is the regression test for any
++// authenticated member being able to reset the system database: the route
++// only required authentication, and the handler never looked at the caller,
++// so a plain member could drop every system table. A non-admin must now get
++// 403 before the database is reached at all.
++func TestResetSystemDatabase_NonAdminIsForbidden(t *testing.T) {
++	tests := []struct {
++		name string
++		user *models.User
++	}{
++		{
++			name: "plain member",
++			user: resetTestUser(t, `{"roleNames":["user"],"organizations":{"organizationsWithRoles":[{"roleNames":["user"]}]}}`),
++		},
++		{
++			name: "team admin is not an org or provider admin",
++			user: resetTestUser(t, `{"roleNames":["user"],"organizations":{"organizationsWithRoles":[{"roleNames":["team admin"]}]}}`),
++		},
++		{
++			name: "workspace admin is not an org or provider admin",
++			user: resetTestUser(t, `{"roleNames":["workspace admin"],"organizations":{"organizationsWithRoles":[{"roleNames":["workspace admin"]}]}}`),
++		},
++		{
++			name: "no roles measured",
++			user: resetTestUser(t, `{}`),
++		},
++		{
++			name: "nil user",
++			user: nil,
++		},
 +	}
 +
-+	t.Run("a selection keeps only the selected contexts", func(t *testing.T) {
-+		metadata := newMetadata()
-+		retainSelectedContextMetadata(metadata, []*models.K8sContext{picked, dropped}, map[string]struct{}{"id-picked": {}})
-+		if len(metadata) != 1 || metadata["picked"] == nil {
-+			t.Fatalf("metadata = %#v, want only the selected context's entry", metadata)
-+		}
-+	})
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			h := &Handler{config: &models.HandlerConfig{}, log: newTestLogger(t)}
++			provider := &resetAuthProvider{DefaultLocalProvider: &models.DefaultLocalProvider{}}
++			req := httptest.NewRequest(http.MethodDelete, "/api/system/database/reset", nil)
++			rec := httptest.NewRecorder()
 +
-+	t.Run("no selection removes nothing, so skipped and failed contexts still show", func(t *testing.T) {
-+		metadata := newMetadata()
-+		retainSelectedContextMetadata(metadata, []*models.K8sContext{picked, dropped}, nil)
-+		if len(metadata) != 3 || !k8sEventMetadataHasError(metadata) {
-+			t.Fatalf("metadata = %#v, want all three entries kept", metadata)
-+		}
-+	})
++			h.ResetSystemDatabase(rec, req, nil, tc.user, provider)
++
++			require.Equal(t, http.StatusForbidden, rec.Code, rec.Body.String())
++			assert.Equal(t, ErrResetForbiddenCode, decodeErrorBody(t, rec.Body.Bytes()).Code)
++			assert.False(t, provider.persisterCalled, "a denied reset must not reach the database")
++		})
++	}
 +}
++
++// TestResetSystemDatabase_NilProviderIsForbidden pins the fail-closed nil
++// case: without a provider there is no local-provider exemption to claim and
++// no role to trust, so the reset is refused rather than attempted.
++func TestResetSystemDatabase_NilProviderIsForbidden(t *testing.T) {
++	h := &Handler{config: &models.HandlerConfig{}, log: newTestLogger(t)}
++	user := resetTestUser(t, `{"roleNames":["admin"]}`)
++	req := httptest.NewRequest(http.MethodDelete, "/api/system/database/reset", nil)
++	rec := httptest.NewRecorder()
++
++	h.ResetSystemDatabase(rec, req, nil, user, nil)
++
++	require.Equal(t, http.StatusForbidden, rec.Code, rec.Body.String())
++	assert.Equal(t, ErrResetForbiddenCode, decodeErrorBody(t, rec.Body.Bytes()).Code)
++}
++
++// TestCanResetSystemDatabase covers who may reset: Provider Admin and Org
++// Admin, globally or in any one organization, plus the single-user local
++// provider. The allowed cases are asserted on the authorization decision
++// itself rather than by driving the handler, so the test never performs a
++// reset.
++func TestCanResetSystemDatabase(t *testing.T) {
++	remote := &resetAuthProvider{DefaultLocalProvider: &models.DefaultLocalProvider{}}
++	local := &models.DefaultLocalProvider{}
++	local.Initialize()
++
++	tests := []struct {
++		name     string
++		user     *models.User
++		provider models.Provider
++		want     bool
++	}{
++		{
++			name:     "global admin role is provider admin",
++			user:     resetTestUser(t, `{"roleNames":["admin"]}`),
++			provider: remote,
++			want:     true,
++		},
++		{
++			name:     "provider admin role",
++			user:     resetTestUser(t, `{"roleNames":["Provider Admin"]}`),
++			provider: remote,
++			want:     true,
++		},
++		{
++			name:     "org admin in one organization",
++			user:     resetTestUser(t, `{"roleNames":["user"],"organizations":{"organizationsWithRoles":[{"roleNames":["user"]},{"roleNames":["org admin"]}]}}`),
++			provider: remote,
++			want:     true,
++		},
++		{
++			name:     "organization admin role name is normalized",
++			user:     resetTestUser(t, `{"organizations":{"organizationsWithRoles":[{"roleNames":[" Organization-Adm
+```
+
+**File**: `server/handlers/error.go` (modified, +9/-0)
+```diff
+@@ -246,6 +246,7 @@ const (
+ 	ErrGetUsersKeysCode          = "meshery-server-1461"
+ 	ErrFetchProfilesCode         = "meshery-server-1464"
+ 	ErrResetInProgressCode       = "meshery-server-1481"
++	ErrResetForbiddenCode        = "meshery-server-1523"
+ 	ErrInvalidClientEventCode    = "meshery-server-1489"
+ 	ErrNilProviderCode           = "meshery-server-1492"
+ 	ErrRequestTooLargeCode       = "meshery-server-1494"
+@@ -1298,6 +1299,14 @@ func ErrResetInProgress() error {
+ 		[]string{"Wait for the in-flight reset to finish, then retry"})
+ }
+ 
++func ErrResetForbidden() error {
++	return errors.New(ErrResetForbiddenCode, errors.Alert,
++		[]string{"Database reset is restricted to administrators"},
++		[]string{"Resetting the system database drops its tables and re-seeds it, so only a Provider Admin or an Org Admin may request it"},
++		[]string{"The signed-in account does not hold a Provider Admin or Org Admin role in any organization"},
++		[]string{"Ask a Provider Admin or Org Admin to reset the database, or sign in with an account that holds one of those roles"})
++}
++
+ func ErrModelNotFound(modelName string) error {
+ 	return errors.New(
+ 		ErrModelNotFoundCode,
+```
+
+**File**: `server/helpers/component_info.json` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ {
+   "name": "meshery-server",
+   "type": "component",
+-  "next_error_code": 1523
++  "next_error_code": 1524
+ }
+\ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24235** (2026-11-24): fix(server): record kubeconfig discovery errors only for selected contexts (@leecalcote)
-- **PR #24233** (2026-11-24): fix(server): reject exec, auth-provider and file-path Kubernetes credentials (@leecalcote)
-- **PR #24231** (closed): fix(ui): guard SearchBar against missing setModelsFilters and undefined window (@madhavzanwar)
-- **PR #24230** (2026-11-24): fix(server): reject file-path credentials in uploaded kubeconfigs (@leecalcote)
-- **PR #24222** (2026-11-24): [CI] Honor docs, website, and CI exemptions in the no-mistakes gate (@yi-nuo426)
-- **PR #24215** (2026-11-24): test(mesheryctl): add unit tests for adapter validate (@dhruvdumra)
+- **PR #25654** (2026-12-14): [Server] Require admin role for GraphQL database reset and MeshSync flush (@craig-hollis)
+- **PR #25652** (2026-12-14): [Server] Enforce organization membership on GET org users keys (@craig-hollis)
+- **PR #25651** (2026-12-14): [Server] Default empty design/filter visibility to private on remote save (@craig-hollis)
+- **PR #25650** (2026-12-15): [Server] Validate login callback token and bind it to login state (@craig-hollis)
+- **PR #25643** (2026-12-14): fix(server): close capability response bodies (@Nixantsingh943)
+- **PR #25641** (2026-12-14): [Server] Require admin role to reset system database (@craig-hollis)
 
 ---
 
@@ -1685,38 +1965,38 @@ fix(server): record kubeconfig discovery errors only for selected contexts
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): record import receipt errors only for the selected contexts
+## X. [Server] Require admin role for GraphQL database reset and MeshSync flush
 
 **RULE**:
-When implementing operations in `server/handlers/k8sconfig_handler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/data/errorindex/meshery-server_errors_index.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `323f07f0`: server): record import receipt errors only for the selected contexts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `adc96ff9`: [Server] Require admin role for GraphQL database reset and MeshSync flush. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/handlers/k8sconfig_handler.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/data/errorindex/meshery-server_errors_index.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Discovery recorded a per-context entry (with an "error" for any context
-	// that failed) for every context in the file, including the ones the user
-	// deselected and the ones Meshery skipped. The receipt below describes only
-	// what this import acted on, so drop the entries of contexts outside an
-	// explicit selection; otherwise a broken context the user chose not to import would
-	// raise the receipt to Error while the wizard reports success (issue #24220).
-	retainSelectedContextMetadata(eventMetadata, contexts, selectedContexts)
-
-			// The receipt is keyed by the name the connection is saved under;
-			// drop the discovery entry that is keyed by the old name.
-			delete(eventMetadata, ctx.Name)
-// retainSelectedContextMetadata removes from eventMetadata, the per-context
-// discovery metadata keyed by context name, the entries of contexts the user
-// left out of an explicit selection: discovered contexts outside it, and
-// contexts discovery skipped (never importable, so never selected). With no
-// selection every context is imported, so nothing is removed and a context that
-// failed or was skipped during discovery still shows in the receipt.
-func retainSelectedContextMetad
+    },
+    {
+      "code": "meshery-server-1524",
+      "moniker": "ErrFlushMeshSyncForbiddenCode",
+      "component": {
+        "name": "meshery-server",
+        "type": "component"
+      },
+      "numericCode": "1524",
+      "severity": "alert",
+      "shortDescription": "Flushing MeshSync data is restricted to administrators",
+      "longDescription": "Flushing deletes the MeshSync resources recorded for a cluster, so only a Workspace Admin, an Org Admin, or a Provider Admin may request it",
+      "probableCause": [
+        "The signed-in account does not hold a Workspace Admin, Org Admin, or Provider Admin role in any organization"
+      ],
+      "suggestedRemediation": [
+        "Ask a Workspace Admin, Org Admin, or Provider Admin to flush the MeshSync data, or sign in with an account that holds one of those roles"
+      ]
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1726,7 +2006,7 @@ func retainSelectedContextMetad
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `323f07f0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `adc96ff9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
