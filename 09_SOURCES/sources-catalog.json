@@ -9013,10 +9013,10 @@
     "repository": "oblador/hush",
     "platform": "github",
     "sourceUrl": "https://github.com/oblador/hush",
-    "sourceVersion": "2e96f4f7",
+    "sourceVersion": "255cb1df",
     "license": "MIT",
-    "contentHash": "4765fae8988faf15e1857a7be7fc60af32d1127c519d739b96e499fb7316bffd",
-    "lastHarvestedAt": "2026-10-19T20:47:15.060Z",
+    "contentHash": "a0ecb34fa13156b20cae21cff70f0343387137a0e84aa1b778ae8075327fdf34",
+    "lastHarvestedAt": "2026-12-15T08:50:20.229Z",
     "learningId": "learn-github-oblador-hush"
   },
   "lucky-media-astro-seo": {

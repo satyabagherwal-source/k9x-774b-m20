@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T08:20:02.619Z",
+  "last_updated": "2026-12-15T08:50:20.241Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -13566,14 +13566,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oblador-hush",
-      "content_hash": "4765fae8988faf15e1857a7be7fc60af32d1127c519d739b96e499fb7316bffd",
-      "verified_at": "2026-10-19T20:47:15.065Z",
+      "content_hash": "a0ecb34fa13156b20cae21cff70f0343387137a0e84aa1b778ae8075327fdf34",
+      "verified_at": "2026-12-15T08:50:20.240Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T20:47:15.065Z"
+      "last_updated": "2026-12-15T08:50:20.240Z"
     },
     "lucky-media/astro-seo": {
       "repository": "lucky-media/astro-seo",

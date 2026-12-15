@@ -19116,3 +19116,4 @@ Every entry in this ledger must capture:
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `2158bdfb` | Multi-dimensional audit evidence | 2026-12-15T08:20:02.609Z |
 | `learn-dom-h-e4c0eaf4` | `project://webrtc-rs-webrtc` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrtc-rs-webrtc-learnings.md` | 2026-12-15T08:20:41.406Z |
 | `learn-dom-h-d98b4473` | `project://vespa-engine-vespa` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md` | 2026-12-15T08:21:26.072Z |
+| `learn-github-oblador-hush` | `https://github.com/oblador/hush` | `255cb1df` | Multi-dimensional audit evidence | 2026-12-15T08:50:20.229Z |

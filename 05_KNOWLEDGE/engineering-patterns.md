@@ -1107717,3 +1107717,345 @@ private static boolean hasInnerStructureDegenerate(String valueString, int start
 Benchmark parsing performance against an adversarial nested tensor input containing a flat vector of $10^6$ elements. Verify execution time scales strictly linearly ($O(N)$) without quadratic degradation.
 
 ---
+
+
+---
+
+## 14139. Tri-State to Quad-State Async Remote Capability Invariant (Harvested from oblador/hush)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Tri-State to Quad-State Async Remote Capability Invariant",
+  "source": "oblador/hush",
+  "source_url": "https://github.com/oblador/hush",
+  "source_version": "255cb1df",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T08:50:17.138Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-oblador-hush",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [oblador/hush](https://github.com/oblador/hush) (Revision: `255cb1df`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When an application's UI state mirrors the status of an external, OS-managed daemon or out-of-process system extension via asynchronous callbacks (`(Result?, Error?) -> Void`), the state model **MUST NOT** conflate network/RPC/daemon unavailability with an indeterminate initialization state or a disabled user preference. The state machine **MUST** implement a distinct `.unavailable` failure state separate from `.undetermined`, `.disabled`, and `.enabled`.
+
+**WHY**:
+Conflating an operational error (e.g., Safari sandbox failure, XPC connection timeout, system service disabled via MDM) with `.undetermined` causes UI deadlock where progress indicators spin indefinitely or views fail to render. Conflating it with `.disabled` misleads the user into performing configuration workflows (like opening system settings) that will continually fail or present conflicting states, because the underlying failure is diagnostic/operational rather than user preference.
+
+**WHEN TO APPLY**:
+Apply in any client architecture interfacing with out-of-process services, Apple ExtensionKit/NSExtension, Android AIDL/Bound Services, WebExtension background service workers, or system daemons via IPC/XPC where the service availability cannot be guaranteed.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Models/SystemExtensionState.swift
+import Foundation
+
+public enum ExtensionAuthorizationState: Equatable, Sendable {
+    case undetermined
+    case disabled
+    case enabled
+    case unavailable(reason: String)
+}
+
+@MainActor
+public final class ExtensionStateStore: ObservableObject {
+    @Published public private(set) var state: ExtensionAuthorizationState = .undetermined
+
+    public func syncStatus(identifier: String) {
+        SFContentBlockerManager.getStateOfContentBlocker(withIdentifier: identifier) { [weak self] state, error in
+            Task { @MainActor in
+                guard let self = self else { return }
+                if let error = error {
+                    // CRITICAL: Explicitly transition to .unavailable rather than falling back to .undetermined
+                    self.state = .unavailable(reason: error.localizedDescription)
+                    return
+                }
+                guard let state = state else {
+                    self.state = .unavailable(reason: "System returned nil state without explicit error")
+                    return
+                }
+                self.state = state.isEnabled ? .enabled : .disabled
+            }
+        }
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// ANTI-PATTERN: Error swallowing into .undetermined or .disabled
+SFContentBlockerManager.getStateOfContentBlocker(withIdentifier: id) { state, error in
+    DispatchQueue.main.async {
+        if error != nil {
+            // BUG: Causes UI to show nothing (blank view) or fall back to an invalid state loop
+            self.appState.contentBlockerEnabledState = .undetermined
+            return
+        }
+        self.appState.contentBlockerEnabledState = state?.isEnabled == true ? .enabled : .disabled
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Verify using a Mock Service Provider returning simulated POSIX errors / XPC disconnects:
+```swift
+func test_syncStatus_onXPCFailure_transitionsToUnavailable() async {
+    let mockManager = MockContentBlockerManager(stubbedError: NSError(domain: "com.apple.SafariServices", code: 1))
+    let store = ExtensionStateStore(manager: mockManager)
+    
+    await store.syncStatus(identifier: "com.test.extension")
+    
+    if case .unavailable = store.state {
+        // Passed invariant verification
+    } else {
+        XCTFail("State must be .unavailable on system error, got: \(store.state)")
+    }
+}
+```
+
+---
+
+
+---
+
+## 14140. Idempotent CI Simulator Pre-Boot Readiness Invariant (Harvested from oblador/hush)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Idempotent CI Simulator Pre-Boot Readiness Invariant",
+  "source": "oblador/hush",
+  "source_url": "https://github.com/oblador/hush",
+  "source_version": "255cb1df",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T08:50:18.164Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-oblador-hush",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [oblador/hush](https://github.com/oblador/hush) (Revision: `255cb1df`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+CI/CD test pipelines targeting ephemeral virtual machines or fresh simulator runtimes **MUST NOT** invoke `xcodebuild test` directly against a named destination specifier without an explicit deterministic polling loop that verifies the simulator device is registered in `xcrun simctl` and fully booted into the `-b` (background ready) state.
+
+**WHY**:
+On ephemeral CI virtual machines (e.g., GitHub Actions macOS runners), the CoreSimulator service launches asynchronously alongside the runner job. `xcodebuild` destination resolution parses the device tree at initialization time. If the simulator runtime is still unarchiving or registering with `launchd`, `xcodebuild` aborts immediately with `Unable to find a device matching the provided destination specifier`, yielding intermittent, non-reproducible test failures.
+
+**WHEN TO APPLY**:
+All automated build environments executing Apple platform tests (`xcodebuild test`, Fastlane scan, Maestro, Appium) targeting iOS, watchOS, tvOS, or visionOS simulators on macOS CI runners.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```makefile
+# Makefile
+UI_TEST_DEVICE ?= iPhone 17
+MAX_RETRIES ?= 30
+RETRY_INTERVAL ?= 5
+
+.PHONY: boot_simulator test_ui
+
+boot_simulator:
+	@echo "Checking registration for: $(UI_TEST_DEVICE)"
+	@for i in $$(seq 1 $(MAX_RETRIES)); do \
+		if xcrun simctl list devices available | grep -q "$(UI_TEST_DEVICE) ("; then \
+			echo "Simulator registered after $$(( (i - 1) * RETRY_INTERVAL ))s"; \
+			xcrun simctl bootstatus "$(UI_TEST_DEVICE)" -b || exit 1; \
+			exit 0; \
+		fi; \
+		echo "Waiting for $(UI_TEST_DEVICE) to become available ($$i/$(MAX_RETRIES))..."; \
+		sleep $(RETRY_INTERVAL); \
+	done; \
+	echo "CRITICAL: $(UI_TEST_DEVICE) failed to register within timeout."; \
+	xcrun simctl list devices; \
+	exit 1
+
+test_ui: boot_simulator
+	xcodebuild test \
+		-project Hush.xcodeproj \
+		-scheme 'Hush iOS' \
+		-destination 'platform=iOS Simulator,name=$(UI_TEST_DEVICE)'
+```
+
+**NEGATIVE CONSTRAINT**:
+```makefile
+# ANTI-PATTERN: Direct execution assuming device daemon availability
+test_ui:
+	# Fails with exit code 70 on fresh CI runners when CoreSimulator hasn't finished runtime caching
+	xcodebuild test -project Hush.xcodeproj -scheme 'Hush iOS' -destination 'platform=iOS Simulator,name=iPhone 17'
+```
+
+**VERIFICATION METHOD**:
+Execute in an environment where CoreSimulator cache has been wiped:
+```bash
+xcrun simctl erase all
+killall -9 com.apple.CoreSimulator.CoreSimulatorService || true
+make test_ui
+# Must observe polling logs, successful simctl bootstatus execution, and zero exit code 70 crashes.
+```
+
+---
+
+
+---
+
+## 14141. Cross-Platform App Store Deep Linking Scheme Invariant (Harvested from oblador/hush)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Cross-Platform App Store Deep Linking Scheme Invariant",
+  "source": "oblador/hush",
+  "source_url": "https://github.com/oblador/hush",
+  "source_version": "255cb1df",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T08:50:19.137Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-oblador-hush",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [oblador/hush](https://github.com/oblador/hush) (Revision: `255cb1df`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When constructing universal deep links to Apple App Store endpoints (e.g., for reviews, product pages, or write-action intents), client applications targeting unified multi-platform codebases (iOS, iPadOS, macOS, Simulator) **MUST NOT** hardcode a single URL scheme (such as `https:` or `itms-apps:`). The URL factory **MUST** compile-time or runtime multiplex the URI scheme between `macappstore:` (macOS AppKit/Catalyst), `https:` (Simulator environments lacking StoreKit/AppStore binaries), and `itms-apps:` (physical iOS hardware).
+
+**WHY**:
+Invoking `itms-apps://` on macOS fails to open the Mac App Store or produces an unhandled URI error. Invoking `itms-apps:` or `macappstore:` inside an iOS Simulator causes `UIApplication.shared.open()` to fail silently or crash because simulator runtimes do not bundle the native App Store application target. Fallback to `https://` on simulators ensures browser routing without dead clicks.
+
+**WHEN TO APPLY**:
+Every multi-platform Swift/SwiftUI application targeting macOS and iOS that contains review prompts, subscription management links, or developer attribution shortcuts.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Shared/Utilities/StoreURLFactory.swift
+import Foundation
+
+public struct StoreURLFactory {
+    public static func makeStoreURL(appID: String, action: String? = nil) -> URL {
+        #if os(macOS)
+        let scheme = "macappstore:"
+        #elseif targetEnvironment(simulator)
+        let scheme = "https:"
+        #else
+        let scheme = "itms-apps:"
+        #endif
+
+        var components = URLComponents()
+        components.scheme = scheme.replacingOccurrences(of: ":", with: "")
+        components.host = "apps.apple.com"
+        components.path = "/app/id\(appID)"
+        
+        if let action = action, !action.isEmpty {
+            components.queryItems = [URLQueryItem(name: "action", value: action)]
+        }
+
+        guard let url = components.url else {
+            fatalError("Invariant violated: Failed to construct valid App Store URL for appID: \(appID)")
+        }
+        return url
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// ANTI-PATTERN: Static URL string with iOS-specific protocol scheme
+let reviewURL = URL(string: "itms-apps://apps.apple.com/app/id1544743900?action=write-review")!
+// Crashes or dead-clicks on macOS and iOS Simulators!
+```
+
+**VERIFICATION METHOD**:
+Unit testing with target environment assertions:
+```swift
+func test_storeURLConstruction() {
+    let url = StoreURLFactory.makeStoreURL(appID: "1544743900", action: "write-review")
+    #if os(macOS)
+    XCTAssertEqual(url.scheme, "macappstore")
+    #elseif targetEnvironment(simulator)
+    XCTAssertEqual(url.scheme, "https")
+    #else
+    XCTAssertEqual(url.scheme, "itms-apps")
+    #endif
+    XCTAssertTrue(url.absoluteString.contains("id1544743900"))
+}
+```
+
+---

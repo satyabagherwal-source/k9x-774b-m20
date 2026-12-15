@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-UNL1",
-    "timestamp": "2026-12-12T23:04:07.141Z",
-    "repository": "facebook/grog3d",
-    "learningId": "learn-huggingface-facebook-grog3d",
-    "contentHash": "4db6936d40fe26142a846294d8716d199b9644aad15a004ed7ee3a353daf1945",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-UV6U",
     "timestamp": "2026-12-12T23:04:16.998Z",
     "repository": "modelcontextprotocol/kotlin-sdk",
@@ -7490,6 +7475,21 @@
     "repository": "vespa-engine/vespa",
     "learningId": "learn-github-vespa-engine-vespa",
     "contentHash": "3d88bc08f47e569644fcdab1d5f3653cc41ed2e6abe2a817f745c40926e14e8a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-O8N3",
+    "timestamp": "2026-12-15T08:50:20.223Z",
+    "repository": "oblador/hush",
+    "learningId": "learn-github-oblador-hush",
+    "contentHash": "a0ecb34fa13156b20cae21cff70f0343387137a0e84aa1b778ae8075327fdf34",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {

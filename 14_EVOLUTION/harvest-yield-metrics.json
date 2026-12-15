@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T08:20:02.615Z",
-  "total_cycles_completed": 17975,
-  "total_learnings_persisted": 17975,
-  "total_rules_promoted": 15303,
+  "last_updated": "2026-12-15T08:50:20.237Z",
+  "total_cycles_completed": 17976,
+  "total_learnings_persisted": 17976,
+  "total_rules_promoted": 15306,
   "history": [
-    {
-      "timestamp": "2026-12-14T10:45:51.127Z",
-      "repository": "tokio-rs/tokio",
-      "learningId": "learn-github-tokio-rs-tokio",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T10:47:35.719Z",
       "repository": "VectifyAI/PageIndex",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-15T08:20:02.615Z",
       "repository": "vespa-engine/vespa",
       "learningId": "learn-github-vespa-engine-vespa",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T08:50:20.237Z",
+      "repository": "oblador/hush",
+      "learningId": "learn-github-oblador-hush",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

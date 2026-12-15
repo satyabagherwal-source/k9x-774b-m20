@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T08:21:30.102Z",
-  "total_verified_learnings": 9322,
+  "last_updated": "2026-12-15T08:50:33.113Z",
+  "total_verified_learnings": 9323,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35912,
+  "total_items": 35925,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7c97c9dbb68a8e045cd00039003fb51528f5d775cac218a517a084ff0e5977f",
+      "content_hash": "24acc15e2c41f8d64e8e7d568cf08b71371c8aa410a2fe718c5b5b932fb021e4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T07:26:55.642Z"
+      "persisted_at": "2026-12-15T08:50:32.420Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "366385f8b153a5defad35137fceb8197c5e1d8d640e720e44404fa20da6363aa",
+      "content_hash": "caa58252a3b9ac94ac9e7e54f6e3ee78d05842e1f6c45f52811b8be492df1ebe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T07:26:56.164Z"
+      "persisted_at": "2026-12-15T08:50:33.113Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5806f63227961380ee6f0e4f9062850323ab81077f2794adf9270234846fe77b",
+      "content_hash": "3221ed14895b41fca37e3c65a78e01a4545454beb191b1214ed842bea6c00915",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T07:26:54.118Z"
+      "persisted_at": "2026-12-15T08:50:30.411Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "312af5ec3861a247cc4f133f6e40cb7e23f4cd1d1496895254bbf81bd00af610",
+      "content_hash": "8a7142939fdda06c2da558b79813d8a73ce16698649ebc1224b066f0b7aa3a6b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T07:26:54.400Z"
+      "persisted_at": "2026-12-15T08:50:30.782Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -465052,9 +465052,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "256c61ca1be32d8fe24f8ebf3060a79ed4a7ee765540a66beb18165526fa9b10",
+      "content_hash": "0bd7442a8d561546fa46b4ece12007f42f19feca3095fa2b43bed87fd3b28958",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T07:26:55.921Z"
+      "persisted_at": "2026-12-15T08:50:32.786Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -491833,13 +491833,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OYUK-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-OHR7-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "163b17b7eff36baa30f89981f38d182b3b3908b0807071dae98b66cf7b5fa372",
+      "content_hash": "79d8571dc9a450ebde6e900a73aa464e4b051e2092cad3c3e0754199855ad14c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T07:26:55.345Z"
+      "persisted_at": "2026-12-15T08:50:32.036Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -493370,13 +493370,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OXNR-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-OG6C-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "78f90d253dc1cd10f12bd7ae0f5bef8efa8d69e6cbf903d559caab234b2faf59",
+      "content_hash": "c16a5a6d182bcfd8150d1e0566e2e0424562940a9e107d2399e0fcff9b1a8b2e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T07:26:53.800Z"
+      "persisted_at": "2026-12-15T08:50:29.989Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -502391,6 +502391,199 @@
       "content_hash": "6c20f392422e542e7565718bf1e7cb3c994ba6a6a15520a24e072b4b40b7d8db",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T08:21:27.652Z"
+    },
+    "learn-github-oblador-hush": {
+      "learning_id": "learn-github-oblador-hush",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "oblador/hush",
+      "repository": "oblador/hush",
+      "slug": "oblador-hush",
+      "platform": "github",
+      "source_url": "https://github.com/oblador/hush",
+      "source_version": "255cb1df",
+      "content_hash": "a0ecb34fa13156b20cae21cff70f0343387137a0e84aa1b778ae8075327fdf34",
+      "dossier_path": "07_PROJECT_LEARNING/oblador-hush-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/oblador-hush-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 14139,
+          "title": "Tri-State to Quad-State Async Remote Capability Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14140,
+          "title": "Idempotent CI Simulator Pre-Boot Readiness Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14141,
+          "title": "Cross-Platform App Store Deep Linking Scheme Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-15T08:50:19.786Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-14139": {
+      "learning_id": "rule-14139",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14139,
+      "title": "Tri-State to Quad-State Async Remote Capability Invariant",
+      "source_url": "https://github.com/oblador/hush",
+      "source_version": "255cb1df",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T08:50:19.786Z"
+    },
+    "rule-14140": {
+      "learning_id": "rule-14140",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14140,
+      "title": "Idempotent CI Simulator Pre-Boot Readiness Invariant",
+      "source_url": "https://github.com/oblador/hush",
+      "source_version": "255cb1df",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T08:50:19.786Z"
+    },
+    "rule-14141": {
+      "learning_id": "rule-14141",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14141,
+      "title": "Cross-Platform App Store Deep Linking Scheme Invariant",
+      "source_url": "https://github.com/oblador/hush",
+      "source_version": "255cb1df",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T08:50:19.786Z"
+    },
+    "candidate_directive-tri-state-to-quad-state-async-remote-capability-invariant": {
+      "item_id": "candidate_directive-tri-state-to-quad-state-async-remote-capability-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ODL6-tri-state-to-quad-state-async-remote-capability-invariant.md",
+      "title": "Tri-State to Quad-State Async Remote Capability Invariant",
+      "repository": "oblador-hush-learnings",
+      "source_version": "HEAD",
+      "content_hash": "393692cf91220e9e68ff736bb3eb40ccbfb967d0c1510b1b155bd68eefa05694",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T08:50:26.637Z"
+    },
+    "candidate_directive-idempotent-ci-simulator-pre-boot-readiness-invariant": {
+      "item_id": "candidate_directive-idempotent-ci-simulator-pre-boot-readiness-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ODL7-idempotent-ci-simulator-pre-boot-readiness-invariant.md",
+      "title": "Idempotent CI Simulator Pre-Boot Readiness Invariant",
+      "repository": "oblador-hush-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dd05f68b2a99a9a35caa2809f0111aa3ac51dea74f21d2a185060ecc8042c1df",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T08:50:27.023Z"
+    },
+    "candidate_directive-cross-platform-app-store-deep-linking-scheme-invariant": {
+      "item_id": "candidate_directive-cross-platform-app-store-deep-linking-scheme-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ODL8-cross-platform-app-store-deep-linking-scheme-invariant.md",
+      "title": "Cross-Platform App Store Deep Linking Scheme Invariant",
+      "repository": "oblador-hush-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f97da6dc43a942cb4b7b9fd16ec95d1a942b3c9f8d565cbce279b3c28264ae8f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T08:50:27.414Z"
+    },
+    "domain_intelligence-architecture-intelligence-oblador-hush-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-oblador-hush-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-oblador-hush-architecture-intelligence-oblador-hush-core-invariants.md",
+      "title": "Architecture Intelligence: oblador/hush Core Invariants",
+      "repository": "oblador/hush",
+      "source_version": "255cb1df",
+      "content_hash": "45faa7438c0ce7906fb0f0b0c32107cbd2a5c4d50d642d4c1fe78124d19b9508",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T08:50:21.878Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-oblador-hush": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-oblador-hush",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/oblador-hush-skill-operational-integration-playbook-for-oblador-hush.md",
+      "title": "Skill: Operational & Integration Playbook for oblador/hush",
+      "repository": "oblador/hush",
+      "source_version": "255cb1df",
+      "content_hash": "d97392701a780fc6821cb67825252a4797f2b69081fca24c56514cdbcd8f519a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T08:50:22.304Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-oblador-hush": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-oblador-hush",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/oblador-hush-verification-protocol-empirical-defect-shield-for-oblador-hush.md",
+      "title": "Verification Protocol: Empirical Defect Shield for oblador/hush",
+      "repository": "oblador/hush",
+      "source_version": "255cb1df",
+      "content_hash": "fdfe91ab9605a4aee59f6030262e68726fecd8eccb796e3a4b5249dca9455eb7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T08:50:22.630Z"
+    },
+    "domain_intelligence-architecture-intelligence-oblador-hush-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-oblador-hush-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-oblador-hush-learnings-architecture-intelligence-oblador-hush-learnings-core-inv.md",
+      "title": "Architecture Intelligence: oblador-hush-learnings Core Invariants",
+      "repository": "oblador-hush-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8743fb33df6538f8b4bcc135e3c8276620ffdc5a49e4393809fb62ce556db01c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T08:50:27.810Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-oblador-hush-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-oblador-hush-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/oblador-hush-learnings-skill-operational-integration-playbook-for-oblador-hush-l.md",
+      "title": "Skill: Operational & Integration Playbook for oblador-hush-learnings",
+      "repository": "oblador-hush-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0a64009d402eda7ac8eb6d2f8e85e4e1bfb6fbd0ced643e1f06467e3d653d511",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T08:50:28.184Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-oblador-hush-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-oblador-hush-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/oblador-hush-learnings-verification-protocol-empirical-defect-shield-for-oblador.md",
+      "title": "Verification Protocol: Empirical Defect Shield for oblador-hush-learnings",
+      "repository": "oblador-hush-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f172d4c6e0b4dffad7917326f3ba0fd7c2f981d360ebc1587a24a045843c3a10",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T08:50:28.517Z"
     }
   },
   "ai-builder-brain": {
