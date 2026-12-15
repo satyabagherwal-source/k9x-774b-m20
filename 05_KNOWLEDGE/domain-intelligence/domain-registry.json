@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-14T23:58:01.586Z",
+  "last_updated": "2026-12-15T00:10:15.282Z",
   "total_records": 4100,
   "domains": {
     "A": {
@@ -10851,8 +10851,8 @@
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "repository": "nolabs-ai/nono",
-      "content_hash": "ed875aa590fdc826e5a7c0e2875845f7e4e098dec2750a95c2a17ff477481813",
-      "created_at": "2026-12-11T19:30:00.073Z"
+      "content_hash": "8d7babf2e6f45440dbe6cb969b2e344d0c99fd5f5e47bdfc6c129a8937683dd9",
+      "created_at": "2026-12-15T00:10:06.364Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants",
@@ -10920,8 +10920,8 @@
       "title": "Architecture Intelligence: nolabs-ai-nono-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-learnings-architecture-intelligence-nolabs-ai-nono-learnings-core.md",
       "repository": "nolabs-ai-nono-learnings",
-      "content_hash": "5b737cd9c42269271b583d7374607d628c84cb62823066f0c37751269f4e327d",
-      "created_at": "2026-12-11T19:30:06.574Z"
+      "content_hash": "c46313387afbcb8e57e0e578f707884b2aa849bc6f73315f5c1180f75bf42f42",
+      "created_at": "2026-12-15T00:10:15.282Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar",
@@ -19507,8 +19507,8 @@
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "repository": "pulumi/pulumi",
-      "content_hash": "1188d131b182cfc583d5d896f2d60b827046eac3ab0456e788e9434a57ef5ff7",
-      "created_at": "2026-12-10T07:01:58.498Z"
+      "content_hash": "5c255e626a222c085d2d0d2622f27e3c3cd74d1f50406676f53d016ea4cf8158",
+      "created_at": "2026-12-15T00:10:05.248Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-core-invariants",
@@ -19576,8 +19576,8 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-learnings-content-information-intelligence-pulumi-pulumi-learnings.md",
       "repository": "pulumi-pulumi-learnings",
-      "content_hash": "ac05ada6a50cb7cf7348b2770f01bf1cb134ed0fdde612eb22d01b13f0f16bd0",
-      "created_at": "2026-12-06T04:51:23.274Z"
+      "content_hash": "003b10dd9f7d107208af465745ce4bf0fe7bdcafe00ecb7ffe7662a716127784",
+      "created_at": "2026-12-15T00:10:13.417Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -27003,8 +27003,8 @@
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "repository": "zeronsh/zeron",
-      "content_hash": "98e57894a7959026e4d1d250ec4ad18838a19f1bce1f221f81bebe5fb18d0b73",
-      "created_at": "2026-12-13T03:04:05.778Z"
+      "content_hash": "2777a601181c950ae471390b11e11e978d1c2784f7617fa2059ffd866a9a3fe2",
+      "created_at": "2026-12-15T00:09:56.979Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants",
@@ -27030,8 +27030,8 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-learnings-technical-construction-intelligence-zeronsh-zeron-learni.md",
       "repository": "zeronsh-zeron-learnings",
-      "content_hash": "e24fb55b4299da0e135ef734c6bccb3b2c6ae3ca0ea3dfb41c437c86af0c8e5f",
-      "created_at": "2026-12-13T03:04:14.784Z"
+      "content_hash": "f3000d2bf5dd313ded18a384eac26fbe5c948e4f5157c83464621b2eb120b1a3",
+      "created_at": "2026-12-15T00:10:11.056Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",

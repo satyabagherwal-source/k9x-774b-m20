@@ -19045,3 +19045,6 @@ Every entry in this ledger must capture:
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `c022cf95` | Multi-dimensional audit evidence | 2026-12-14T23:57:44.931Z |
 | `learn-github-smallstep-cli` | `https://github.com/smallstep/cli` | `fa2a3b4a` | Multi-dimensional audit evidence | 2026-12-14T23:57:47.472Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `5f5ca35d` | Multi-dimensional audit evidence | 2026-12-14T23:57:51.822Z |
+| `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `83e15135` | Multi-dimensional audit evidence | 2026-12-15T00:09:56.294Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `7adb0714` | Multi-dimensional audit evidence | 2026-12-15T00:10:04.578Z |
+| `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `4f88b675` | Multi-dimensional audit evidence | 2026-12-15T00:10:05.685Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-14T23:57:51.921Z",
+  "last_updated": "2026-12-15T00:10:05.695Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3666,14 +3666,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nolabs-ai-nono",
-      "content_hash": "b1cf0454571d0c7bd2bbc7a7d9939993679cf237a68eaffb95c51ab5818b8adf",
-      "verified_at": "2026-12-11T19:29:59.460Z",
+      "content_hash": "f682b4cc4f0b21197b155ee10afe9bc8dbb5687f1b07697b115dc9f708b72fc7",
+      "verified_at": "2026-12-15T00:10:05.694Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T19:29:59.460Z"
+      "last_updated": "2026-12-15T00:10:05.694Z"
     },
     "dathere/qsv": {
       "repository": "dathere/qsv",
@@ -5271,14 +5271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeronsh-zeron",
-      "content_hash": "28a9d0af993873d58876aadc9f10be8e3c898fd8a3fbec79db5a70b44ade733e",
-      "verified_at": "2026-12-13T03:04:05.184Z",
+      "content_hash": "62061b8aaf8c6592e1cf3ea51024da0601a201ab8cbcf5188262f0a26c75e152",
+      "verified_at": "2026-12-15T00:09:56.304Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T03:04:05.184Z"
+      "last_updated": "2026-12-15T00:09:56.304Z"
     },
     "welldone-software/why-did-you-render": {
       "repository": "welldone-software/why-did-you-render",
@@ -7191,14 +7191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pulumi-pulumi",
-      "content_hash": "3211f12f89d85bad064c0c6ad859f68f738741f0805648d3667aa3612701f3be",
-      "verified_at": "2026-12-12T02:24:23.943Z",
+      "content_hash": "3fb06f0b8c8f75327d92930bdec09c886e09a747484896b0e1620f28d96d3c64",
+      "verified_at": "2026-12-15T00:10:04.589Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T02:24:23.943Z"
+      "last_updated": "2026-12-15T00:10:04.589Z"
     },
     "sqlpage/SQLPage": {
       "repository": "sqlpage/SQLPage",

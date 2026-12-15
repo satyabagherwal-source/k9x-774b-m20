@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-7SS5",
-    "timestamp": "2026-12-12T16:42:25.781Z",
-    "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
-    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
-    "contentHash": "f5bdebadaa2e98e9f10c0807d42dc8e9f3d188fb9577a205e67b5fb8cd6cb8f2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-7VN4",
-    "timestamp": "2026-12-12T16:42:29.488Z",
-    "repository": "apache/arrow",
-    "learningId": "learn-github-apache-arrow",
-    "contentHash": "238ddfdb76b76c1c8ea3ee43a3ba81c4bf036d9bf8e3d24bf7b7477e0814aeb1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-84KS",
-    "timestamp": "2026-12-12T16:42:41.068Z",
-    "repository": "t8y2/dbx",
-    "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "56aef603927cb6b833d7e2b0de3d7a789e9471acea05b13a23d122e519181df9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-MOOT",
     "timestamp": "2026-12-12T16:54:00.317Z",
     "repository": "vllm-sr/d3",
@@ -7492,6 +7447,51 @@
     "contentHash": "d981da07f0e65b6a32af3ac8dab6f7456643704fe7b9fd736db20be43b4533a0",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-303L",
+    "timestamp": "2026-12-15T00:09:56.289Z",
+    "repository": "zeronsh/zeron",
+    "learningId": "learn-github-zeronsh-zeron",
+    "contentHash": "62061b8aaf8c6592e1cf3ea51024da0601a201ab8cbcf5188262f0a26c75e152",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-36HN",
+    "timestamp": "2026-12-15T00:10:04.571Z",
+    "repository": "pulumi/pulumi",
+    "learningId": "learn-github-pulumi-pulumi",
+    "contentHash": "3fb06f0b8c8f75327d92930bdec09c886e09a747484896b0e1620f28d96d3c64",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-37CF",
+    "timestamp": "2026-12-15T00:10:05.679Z",
+    "repository": "nolabs-ai/nono",
+    "learningId": "learn-github-nolabs-ai-nono",
+    "contentHash": "f682b4cc4f0b21197b155ee10afe9bc8dbb5687f1b07697b115dc9f708b72fc7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

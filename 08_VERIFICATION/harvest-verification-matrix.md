@@ -19012,3 +19012,6 @@
 | `CYCLE-20261214-NBRY` | `2026-12-14T23:57:44.926Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14071` | Yes (`ab2a2aaa...`) |
 | `CYCLE-20261214-NDQI` | `2026-12-14T23:57:47.466Z` | `smallstep/cli` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`7d7c9a4f...`) |
 | `CYCLE-20261214-NH3D` | `2026-12-14T23:57:51.817Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | Yes (`d981da07...`) |
+| `CYCLE-20261215-303L` | `2026-12-15T00:09:56.289Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14072` | Yes (`62061b8a...`) |
+| `CYCLE-20261215-36HN` | `2026-12-15T00:10:04.571Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14073` | Yes (`3fb06f0b...`) |
+| `CYCLE-20261215-37CF` | `2026-12-15T00:10:05.679Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14074` | Yes (`f682b4cc...`) |

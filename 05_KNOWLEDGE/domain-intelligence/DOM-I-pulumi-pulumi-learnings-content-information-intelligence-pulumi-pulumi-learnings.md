@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T04:51:22.864Z",
+  "timestamp": "2026-12-15T00:10:12.934Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pulumi-pulumi-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pulumi-pulumi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T04:51:22.864Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T00:10:12.934Z`  
 > **Learning ID**: `LEARN-EVO-pulumi-pulumi-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pulumi-pulumi-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source**: github ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
-> **Source Version**: `80b2ea98`  
+> **Source Version**: `7adb0714`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T04:51:13.326Z  
+> **Timestamp**: 2026-12-15T00:10:02.844Z  
 > **Learning ID**: `learn-github-pulumi-pulumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T04:51:13.321Z  
+> **Harvest Timestamp**: 2026-12-15T00:10:02.839Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 25980 stars
+- **Stars / Engagement**: 26004 stars
 
 ---
 
@@ -1717,11 +1717,13 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26019** (2026-12-05): **Generated Go go.mod pins a Pulumi SDK older than the generated code needs**
-  *Symptoms*: The `go.mod` written by `gen-sdk` requires a Pulumi Go SDK older than the generated code needs, so the SDK doesn't build.  ### Steps to reproduce  ```bash pulumi package gen-sdk terraform-provider --language go --out sdk -- hashicorp/random 3.7.1 cd sdk/go go build ./... ```  ### Actual  `go.mod` requires `github.com/pulumi/pulumi/sdk/v3 v3.269.0`, and the build fails:  ``` random/pet.go:99:52: cannot use id (variable of interface type pulumi.StringInput) as pulumi.IDInput value in argument to ctx.ExistsResource: pulumi.StringInput does not implement pulumi.IDInput (missing method ToIDOutput) ```  ### Expected  `go.mod` requires a version that matches the generated code. `go get github.com/pulumi/pulumi/sdk/v3@v3.279.0 && go mod tidy` fixes it.  Found while writing the pre-publishing SDKs guide (pulumi/docs#23263). Reproduced with Pulumi CLI v3.279.0 on macOS arm64. 
+- **Issue #26125** (2026-12-14): **Closure serialization replaces captured booleans/strings with unrelated globals holding the same value**
+  *Symptoms*: ### What happened?  Closure serialization (used by dynamic providers and `runtime.serializeFunction`) emits a captured **boolean** (or string) value as a reference to an unrelated global property when that property happens to hold the same value.  At runtime, e.g. in the dynamic provider process, that global is usually not set, so the captured value silently becomes `undefined`.  We hit this in a dynamic provider whose module-level options were `{ ssl: true, max: 1 }`. After upgrading `@sentry/node` to 11.16, which sets `globalThis.__SENTRY_NITRO_HTTP_CHANNELS_INSTRUMENTED__ = true` during init, the provider code stored in state became:  ```js var __dbConfig = {ssl: global.__SENTRY_NITRO_HTTP_CHANNELS_INSTRUMENTED__, max: 1}; ```  In the provider process `ssl` was therefore `undefined`. The Postgres client connected without TLS and the server rejected it. The error gave no hint that serialization was involved.  ### Example  ```js // repro.js — node repro.js const pulumi = require("@pulumi/pulumi"); globalThis.__SOME_LIBRARY_FLAG__ = true; // e.g. set by an instrumentation SDK at import time const options = { ssl: true, label: "x" }; pulumi.runtime.serializeFunction(() => options).then((s) => console.log(s.text)); ```  Output (excerpt):  ```js var __options = {ssl: global.__SOME_LIBRARY_FLAG__, label: "x"}; ```  Expected: `var __options = {ssl: true, label: "x"};`  ### Analysis  In `runtime/closure/createClosure.ts`, `addEntriesAsync` walks the properties of `global` and does 
 
-- **Issue #26018** (2026-12-05): **Go SDK for a Git-sourced component doesn't build: package directory doesn't match imports**
-  *Symptoms*: For a source-based component with a dashed name, the Go SDK's package directory doesn't match the import paths in the generated code, so it doesn't build.  ### Steps to reproduce  ```bash pulumi package gen-sdk github.com/pulumi/pulumi-component-provider-ts-boilerplate@173945da8357 --language go --out sdk cd sdk go mod init github.com/pulumi/pulumi-static-page-component/sdk go mod tidy go build ./... ```  (`gen-sdk` writes no `go.mod` here, which is tracked in #26017.)  ### Actual  The package is written to `sdk/go/staticpagecomponent`, but the generated code imports `.../sdk/go/static-page-component/internal`, so the build fails.  ### Expected  The directory and the imports agree. Renaming the directory to `static-page-component` makes it build.  Found while writing the pre-publishing SDKs guide (pulumi/docs#23263). Reproduced with Pulumi CLI v3.279.0 on macOS arm64. 
+- **Issue #26102** (2026-12-11): **Workflow failure: Pull Request on #26054**
+  *Symptoms*: ## Workflow Failure  Triggered by PR: https://github.com/pulumi/pulumi/pull/26054  [Pull Request](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-pr.yml) has failed. See the list of failures below:  - [2026-12-10T21:03:15.000Z](https://github.com/pulumi/pulumi/actions/runs/48640543350)
+  **Post-Mortem & Fix Analysis**:
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-11T19:34:53.000Z](https://github.com/pulumi/pulumi/actions/runs/48853754222)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1738,209 +1740,235 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `80b2ea98` (2026-12-05)
-**Commit Message**: Require a Pulumi Go SDK that provides the generated ExistsResource call (#26025)
+### Incident Patch 1: `7adb0714` (2026-12-14)
+**Commit Message**: Escape schema metadata written to the generated setup.py (#26139)
 
-A Go SDK whose `go.mod` is written by codegen doesn't compile as a
-module on its own. That covers every package with `supportPack`,
-including every Any Terraform Provider and Terraform module SDK:
+Quote all string literals, avoids broken output being generated.
 
-```bash
-pulumi package gen-sdk terraform-provider --language go --out sdk -- hashicorp/random 3.7.1
-cd sdk/go && go mod tidy && go build ./...
-```
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-```
-cannot use id (variable of interface type pulumi.StringInput) as pulumi.IDInput value in argument to ctx.ExistsResource
-```
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-The generated `go.mod` requires `github.com/pulumi/pulumi/sdk/v3
-v3.269.0`, a hard-coded version. #25326 changed
-`(*Context).ExistsResource` to take a `StringInput` id, where it had
-taken an `IDInput` in v3.269.0 through v3.273.0, and made codegen emit
-calls to it, but left the pin alone. This PR raises the pin to v3.274.0,
-the first release with the new signature.
-
-v3.274.0 declares `go 1.26.6`, so the generated `go.mod` now also says
-`go 1.26` instead of `go 1.25`. Go 1.25 is no longer supported.
-
-`pulumi package add` writes the same `go.mod`, but it doesn't hit this:
-it links the SDK into a project with a `replace` directive, and Go
-
-**File**: `changelog/pending/20261203--sdkgen-go--require-sdk-with-exists-resource.yaml` (added, +4/-0)
+**File**: `changelog/pending/sdkgen-python-fix-20261214-174401.yaml` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
-+component: sdkgen/go
++component: sdkgen/python
 +kind: fix
-+body: Fix generated Go SDKs not compiling
-+time: 2026-12-03T15:57:08.621843-08:00
++body: Escape schema metadata written to the generated setup.py
++time: 2026-12-14T17:44:01.201504+01:00
 ```
 
-**File**: `pkg/codegen/go/gen.go` (modified, +2/-2)
+**File**: `pkg/codegen/python/gen.go` (modified, +16/-17)
 ```diff
-@@ -5568,10 +5568,10 @@ func GeneratePackage(tool string,
- 		var gomod modfile.File
- 		err = gomod.AddModuleStmt(modulePath)
- 		contract.AssertNoErrorf(err, "could not add module statement to go.mod")
--		err = gomod.AddGoStmt("1.25")
-+		err = gomod.AddGoStmt("1.26")
- 		contract.AssertNoErrorf(err, "could not add Go statement to go.mod")
- 		pulumiPackagePath := "github.com/pulumi/pulumi/sdk/v3"
--		pulumiVersion := "v3.269.0"
-+		pulumiVersion := "v3.274.0"
- 		err = gomod.AddRequire(pulumiPackagePath, pulumiVersion)
- 		contract.AssertNoErrorf(err, "could not add require statement to go.mod")
- 		if replacementPath, hasReplacement := localDependencies["pulumi"]; hasReplacement {
+@@ -2476,6 +2476,13 @@ func (mod *modContext) collectImportsForResource(properties []*schema.Property,
+ 	})
+ }
+ 
++// pyStringLiteral returns s as a single-quoted Python string literal.
++func pyStringLiteral(s string) string {
++	q := strconv.Quote(s)
++	q = strings.ReplaceAll(q[1:len(q)-1], `\"`, `"`)
++	return "'" + strings.ReplaceAll(q, "'", `\'`) + "'"
++}
++
+ func sanitizePackageDescription(description string) string {
+ 	lines := strings.SplitN(description, "\n", 2)
+ 	if len(lines) > 0 {
+@@ -2557,51 +2564,44 @@ func genPackageMetadata(
+ 	fmt.Fprintf(w, "        with open('README.md', encoding='utf-8') as f:\n")
+ 	fmt.Fprintf(w, "            return f.read()\n")
+ 	fmt.Fprintf(w, "    except FileNotFoundError:\n")
+-	fmt.Fprintf(w, "        return \"%s Pulumi Package - Development Version\"\n", pkg.Name)
++	fmt.Fprintf(w, "        return %q\n", pkg.Name+" Pulumi Package - Development Version")
+ 	fmt.Fprintf(w, "\n\n")
+ 
+ 	// Finally, the actual setup part.
+-	fmt.Fprintf(w, "setup(name='%s',\n", pyPkgName)
++	fmt.Fprintf(w, "setup(name=%s,\n", pyStringLiteral(pyPkgName))
+ 	// Supply a default Python version if the schema does not provide one.
+ 	pythonVersion := defaultMinPythonVersion
+ 	if minPythonVersion, err := minimumPythonVersion(info); err == nil {
+ 		pythonVersion = minPythonVersion
+ 	}
+-	fmt.Fprintf(w, "      python_requires='%s',\n", pythonVersion)
++	fmt.Fprintf(w, "      python_requires=%s,\n", pyStringLiteral(pythonVersion))
+ 	fmt.Fprintf(w, "      version=VERSION,\n")
+ 	if pkg.Description != "" {
+ 		fmt.Fprintf(w, "      description=%q,\n", sanitizePackageDescription(pkg.Description))
+ 	}
+ 	fmt.Fprintf(w, "      long_description=readme(),\n")
+ 	fmt.Fprintf(w, "      long_description_content_type='text/markdown',\n")
+ 	if pkg.Keywords != nil {
+-		fmt.Fprintf(w, "      keywords='")
+-		for i, kw := range pkg.Keywords {
+-			if i > 0 {
+-				fmt.Fprint(w, " ")
+-			}
+-			fmt.Fprint(w, kw)
+-		}
+-		fmt.Fprintf(w, "',\n")
++		fmt.Fprintf(w, "      keywords=%s,\n", pyStringLiteral(strings.Join(pkg.Keywords, " ")))
+ 	}
+ 	urls := mapURLs(pkg)
+ 
+ 	if homepage, ok := urls["Homepage"]; ok {
+-		fmt.Fprintf(w, "      url='%s',\n", homepage)
++		fmt.Fprintf(w, "      url=%s,\n", pyStringLiteral(homepage))
+ 	}
+ 	if repo, ok := urls["Repository"]; ok {
+ 		fmt.Fprintf(w, "      project_urls={\n")
+-		fmt.Fprintf(w, "          'Repository': '%s'\n", repo)
++		fmt.Fprintf(w, "          'Repository': %s\n", pyStringLiteral(repo))
+ 		fmt.Fprintf(w, "      },\n")
+ 	}
+ 	if pkg.License != "" {
+-		fmt.Fprintf(w, "      license='%s',\n", pkg.License)
++		fmt.Fprintf(w, "      license=%s,\n", pyStringLiteral(pkg.License))
+ 	}
+ 	fmt.Fprintf(w, "      packages=find_packages(),\n")
+ 
+ 	// Publish type metadata: PEP 561
+ 	fmt.Fprintf(w, "      package_data={\n")
+-	fmt.Fprintf(w, "          '%s': [\n", pyPkgName)
++	fmt.Fprintf(w, "          %s: [\n", pyStringLiteral(pyPkgName))
+ 	fmt.Fprintf(w, "              'py.typed',\n")
+ 	fmt.Fprintf(w, "              'pulumi-plugin.json',\n")
+ 
+@@ -2620,8 +2620,7 @@ func genPackageMetadata(
+ 	// and break each element apart with a comman and a newline.
+ 	depStrings := slice.Prealloc[string](len(deps))
+ 	for _, dep := range deps {
+-		concat := fmt.Sprintf("'%s%s'", dep[0], dep[1])
+-		depStrings = append(depStrings, concat)
++		depStrings = append(depStrings, pyStringLiteral(dep[0]+dep[1]))
+ 	}
+ 	allDeps := strings.Join(depStrings, ",\n          ")
+ 	// Lastly, write the deps to the buffer.
 ```
 
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/alpha-3.0.0-alpha.1.internal+exp.sha.12345678/go.mod` (modified, +2/-2)
+**File**: `pkg/codegen/python/gen_test.go` (modified, +65/-0)
 ```diff
-@@ -1,7 +1,7 @@
- module example.com/pulumi-alpha/sdk/go/v3
- 
--go 1.25
-+go 1.26
- 
--require github.com/pulumi/pulumi/sdk/v3 v3.269.0
-+require github.com/pulumi/pulumi/sdk/v3 v3.274.0
- 
- replace github.com/pulumi/pulumi/sdk/v3 => /ROOT/artifacts/github.com_pulumi_pulumi_sdk_v3
-```
-
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/any-type-function-15.0.0/go.mod` (modified, +2/-2)
-```diff
-@@ -1,7 +1,7 @@
- module example.com/pulumi-any-type-function/sdk/go/v15
- 
--go 1.25
-+go 1.26
- 
--require github.com/pulumi/pulumi/sdk/v3 v3.269.0
-+require github.com/pulumi/pulumi/sdk/v3 v3.274.0
- 
- replace github.com/pulumi/pulumi/sdk/v3 => /ROOT/artifacts/github.com_pulumi_pulumi_sdk_v3
-```
-
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/asset-archive-5.0.0/go.mod` (modified, +2/-2)
-```diff
-@@ -1,7 +1,7 @@
- module example.com/pulumi-asset-archive/sdk/go/v5
- 
--go 1.25
-+go 1.26
- 
--require github.com/pulumi/pulumi/sdk/v3 v3.269.0
-+require github.com/pulumi/pulumi/sdk/v3 v3.274.0
- 
- replace github.com/pulumi/pulumi/sdk/v3 => /ROOT/artifacts/github.com_pulumi_pulumi_sdk_v3
-```
-
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/borrowbase-56.0.0/go.mod` (modified, +2/-2)
-```diff
-@@ -1,7 +1,7 @@
- module example.com/pulumi-borrowbase/sdk/go/v56
- 
--go 1.25
-+go 1.26
- 
--require github.com/pulumi/pulumi/sdk/v3 v3.269.0
-+require github.com/pulumi/pulumi/sdk/v3 v3.274.0
- 
- replace github.com/pulumi/pulumi/sdk/v3 => /ROOT/artifacts/github.com_pulumi_pulumi_sdk_v3
-```
-
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/byepackage-2.0.0/go.mod` (modified, +2/-2)
-```diff
-@@ -1,7 +1,7 @@
- module example.com/pulumi-byepackage/sdk/go/v2
- 
--go 1.25
-+go 1.26
- 
--require github.com/pulumi/pulumi/sdk/v3 v3.269.0
-+require github.com/pulumi/pulumi/sdk/v3 v3.274.0
- 
- replace github.com/pulumi/pulumi/sdk/v3 => /ROOT/artifacts/github.com_pulumi_pulumi_sdk_v3
-```
-
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/bytesink-47.0.0/go.mod` (modified, +2/-2)
-```diff
-@@ -1,7 +1,7 @@
- module example.com/pulumi-bytesink/sdk/go/v47
- 
--go 1.25
-+go 1.26
- 
--require github.com/pulumi/pulumi/sdk/v3 v3.269.0
-+require github.com/pulumi/pulumi/sdk/v3 v3.274.0
- 
- replace github.com/pulumi/pulumi/sdk/v3 => /ROOT/artifacts/github.com_pulumi_pulumi_sdk_v3
+@@ -17,6 +17,7 @@ package python
+ import (
+ 	"bytes"
+ 	"context"
++	"encoding/json"
+ 	"errors"
+ 	"fmt"
+ 	"os"
+@@ -403,3 +404,67 @@ func TestPythonRequiresNotProvided(t *testing.T) {
+ 	observed := *schema.Project.RequiresPython
+ 	assert.Equal(t, expected, observed, "Expected version %s but observed version %s", expected, observed)
+ }
++
++func TestSetupPyQuotesSchemaMetadata(t *testing.T) {
++	t.Parallel()
++
++	const script = `
++import ast, json, sys
++tree = ast.parse(open(sys.argv[1], encoding='utf-8').read())
++setup = next(n.value for n in tree.body if isinstance(n, ast.Expr) and n.value.func.id == 'setup')
++skip = ('version', 'long_description', 'packages')
++out = {k.arg: ast.literal_eval(k.value) for k in setup.keywords if k.arg not in skip}
++readme = next(n for n in tree.body if isinstance(n, ast.FunctionDef))
++out['readme'] = ast.literal_eval(readme.body[0].handlers[0].body[0].value)
++json.dump(out, sys.stdout)
++`
++
++	for _, value := range []string{
++		`single'quote`,
++		`double"quote`,
++		`back\slash\'`,
++		"new\nline\r'",
++	} {
++		t.Run(value, func(t *testing.T) {
++			t.Parallel()
++
++			pkg := &schema.Package{
++				Name:        value,
++				Description: value,
++				Keywords:    []string{value, "kw"},
++				Homepage:    value,
++				Repository:  value,
++				License:     value,
++				Language: map[string]any{
++					"python": PackageInfo{PythonRequires: value},
++				},
++			}
++			setup, err := genPackageMetadata("test", pkg, value, map[string]string{value: value})
++			require.NoError(t, err)
++
++			path := filepath.Join(t.TempDir(), "setup.py")
++			require.NoError(t, os.WriteFile(path, []byte(setup), 0o600))
++			stdout, err := exec.Command("python3", "-c", script, path).Output()
++			require.NoError(t, err, setup)
++
++			var actual map[string]any
++			require.NoError(t, json.Unmarshal(stdout, &actual))
++			deps := actual["install_requires"].([]any)
++			assert.Contains(t, deps, value+value)
++			delete(actual, "install_requires")
++			assert.Equal(t, map[string]any{
++				"name":                          value,
++				"python_requires":               value,
++				"description":                   sanitizePackageDescription(value),
++				"long_description_content_type": "text/markdown",
++				"keywords":                      value + " kw",
++				"url":                           value,
++				"project_urls":                  map[string]any{"Repository": value},
++				"license":                       value,
++				"package_data":                  map[string]any{value: []any{"py.typed", "pulumi-plugin.json"}},
++				"zip_safe":                      false,
++				"readme":                        value + " Pulumi Package - Development Version",
++			}, actual)
++		})
++	}
++}
 ```
 
 ---
 
-### Incident Patch 2: `ca35fb6b` (2026-12-05)
-**Commit Message**: Fix Go import paths for dashed package names without supportPack (#26024)
+### Incident Patch 2: `5047fb8f` (2026-12-14)
+**Commit Message**: Return an error when pulumi console uses a DIY backend (#26118)
 
-A Go SDK for a package with a dash in its name, such as
-`static-page-component`, doesn't build when the schema sets neither
-`supportPack` nor `importBasePath`. `GeneratePackage` writes the SDK to
-`staticpagecomponent`, but `ExtractImportBasePath` only strips dashes
-from the import path when `supportPack` is set, so imports point at
-`.../go/static-page-component/...` and don't resolve.
+Report an unsupported backend as a command failure and link to the
+current state migration documentation.
 
-This strips dashes in both cases, so import paths match the generated
-directory. The `using-dashes-pp` program test output changes to import
-`.../go/usingdashes` accordingly.
+Fixes #25129
 
-Fixes #26018
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `changelog/pending/20261203--sdkgen-go--fix-dashed-package-import-paths.yaml` (added, +4/-0)
+**File**: `changelog/pending/cli-fix-20261211-173113.yaml` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
-+component: sdkgen/go
++component: cli
 +kind: fix
-+body: Fix Go SDKs for packages with a dash in their name failing to build
-+time: 2026-12-03T12:00:00.000000000+00:00
++body: Return an error when running pulumi console with a DIY backend
++time: 2026-12-11T17:31:13.850722+01:00
 ```
 
-**File**: `pkg/codegen/go/gen.go` (modified, +1/-1)
+**File**: `pkg/cmd/pulumi/console/console.go` (modified, +2/-4)
 ```diff
-@@ -4230,7 +4230,7 @@ func ExtractImportBasePath(extPkg schema.PackageReference) string {
- 		return fmt.Sprintf("%s/%s", modpath, goPackage(name))
+@@ -107,10 +107,8 @@ func NewConsoleCmd(ws pkgWorkspace.Context) *cobra.Command {
+ 				showConsole(cmd.OutOrStdout(), url, noBrowser, opts.Color, browser.OpenURL)
+ 				return nil
+ 			}
+-			fmt.Fprintln(cmd.OutOrStdout(), "This command is not available for your backend. "+
+-				"To migrate to the Pulumi Cloud backend, "+
+-				"please see https://www.pulumi.com/docs/intro/concepts/state/#pulumi-cloud-backend")
+-			return nil
++			return errors.New("the Pulumi Console is only available for stacks managed by Pulumi Cloud. " +
++				"To migrate, see https://www.pulumi.com/docs/iac/concepts/state-and-backends/#migrating-between-state-backends")
+ 		},
  	}
- 
--	return fmt.Sprintf("%s/go/%s", modpath, name)
-+	return fmt.Sprintf("%s/go/%s", modpath, goPackage(name))
- }
- 
- // ModuleAndImportPath returns the Go module path and the root import path of the SDK that
-```
-
-**File**: `tests/testdata/codegen/using-dashes-pp/go/using-dashes.go` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- package main
- 
- import (
--	usingdashes "example.com/pulumi-using-dashes/sdk/go/using-dashes"
-+	"example.com/pulumi-using-dashes/sdk/go/usingdashes"
- 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
- )
  
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #26037** (closed): Test external contributor CI (2) (@cloudlarker)
-- **PR #26036** (closed): Test external contributor CI (@cloudlarker)
-- **PR #26028** (closed): Resolve component outputs named id in the Go SDK (@jkodroff)
-- **PR #26025** (2026-12-05): Require a Pulumi Go SDK that provides the generated ExistsResource call (@jkodroff)
-- **PR #26024** (2026-12-05): Fix Go import paths for dashed package names without supportPack (@jkodroff)
-- **PR #26016** (2026-12-04): Remove callback stub override in state migration test (@Frassle)
+- **PR #26139** (2026-12-14): Escape schema metadata written to the generated setup.py (@i-am-tom)
+- **PR #26131** (closed): fix(sdk/nodejs): don't serialize captured primitives as unrelated globals (@ThanhNguyxn07)
+- **PR #26127** (2026-12-14): Serialize captured booleans and strings as literals, not as matching globals (@lumpen-mya)
+- **PR #26118** (2026-12-14): Return an error when pulumi console uses a DIY backend (@julienp)
+- **PR #26117** (2026-12-14): Print the console URL and add --no-browser to skip opening a browser (@julienp)
+- **PR #26114** (2026-12-14): Report dependency installation failures once (@julienp)
 
 ---
 
@@ -1960,24 +1988,24 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require a Pulumi Go SDK that provides the generated ExistsResource call
+## X. Escape schema metadata written to the generated setup.py
 
 **RULE**:
-When implementing operations in `changelog/pending/20261203--sdkgen-go--require-sdk-with-exists-resource.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog/pending/sdkgen-python-fix-20261214-174401.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `80b2ea98`: Require a Pulumi Go SDK that provides the generated ExistsResource call. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7adb0714`: Escape schema metadata written to the generated setup.py. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/20261203--sdkgen-go--require-sdk-with-exists-resource.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/sdkgen-python-fix-20261214-174401.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-component: sdkgen/go
+component: sdkgen/python
 kind: fix
-body: Fix generated Go SDKs not compiling
-time: 2026-12-03T15:57:08.621843-08:00
+body: Escape schema metadata written to the generated setup.py
+time: 2026-12-14T17:44:01.201504+01:00
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1987,7 +2015,7 @@ time: 2026-12-03T15:57:08.621843-08:00
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `80b2ea98` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7adb0714` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

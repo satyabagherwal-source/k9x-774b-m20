@@ -2353,10 +2353,10 @@
     "repository": "nolabs-ai/nono",
     "platform": "github",
     "sourceUrl": "https://github.com/nolabs-ai/nono",
-    "sourceVersion": "4ce8e522",
+    "sourceVersion": "4f88b675",
     "license": "Apache-2.0",
-    "contentHash": "b1cf0454571d0c7bd2bbc7a7d9939993679cf237a68eaffb95c51ab5818b8adf",
-    "lastHarvestedAt": "2026-12-11T19:29:59.451Z",
+    "contentHash": "f682b4cc4f0b21197b155ee10afe9bc8dbb5687f1b07697b115dc9f708b72fc7",
+    "lastHarvestedAt": "2026-12-15T00:10:05.685Z",
     "learningId": "learn-github-nolabs-ai-nono"
   },
   "dathere-qsv": {
@@ -3433,10 +3433,10 @@
     "repository": "zeronsh/zeron",
     "platform": "github",
     "sourceUrl": "https://github.com/zeronsh/zeron",
-    "sourceVersion": "6defff6f",
+    "sourceVersion": "83e15135",
     "license": "MIT",
-    "contentHash": "28a9d0af993873d58876aadc9f10be8e3c898fd8a3fbec79db5a70b44ade733e",
-    "lastHarvestedAt": "2026-12-13T03:04:05.175Z",
+    "contentHash": "62061b8aaf8c6592e1cf3ea51024da0601a201ab8cbcf5188262f0a26c75e152",
+    "lastHarvestedAt": "2026-12-15T00:09:56.294Z",
     "learningId": "learn-github-zeronsh-zeron"
   },
   "welldone-software-why-did-you-render": {
@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "27859e63",
+    "sourceVersion": "7adb0714",
     "license": "Apache-2.0",
-    "contentHash": "3211f12f89d85bad064c0c6ad859f68f738741f0805648d3667aa3612701f3be",
-    "lastHarvestedAt": "2026-12-12T02:24:23.931Z",
+    "contentHash": "3fb06f0b8c8f75327d92930bdec09c886e09a747484896b0e1620f28d96d3c64",
+    "lastHarvestedAt": "2026-12-15T00:10:04.578Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
