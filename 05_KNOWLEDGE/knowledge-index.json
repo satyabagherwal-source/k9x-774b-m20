@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T17:56:51.179Z",
+  "last_updated": "2026-12-15T18:12:12.788Z",
   "total_verified_learnings": 9327,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36115,
+  "total_items": 36117,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f112d8a3067ce528dbb38b6676f0b1efbb5a8852090a13017b9aae4e092c0e5",
+      "content_hash": "ee5dd0b6e0c9c790d9e8f6b01a974a4a7aeab33c9f1b92ecbd39cd5698d99c96",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T15:53:07.239Z"
+      "persisted_at": "2026-12-15T18:12:11.569Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9eaa0f5c095d2cb80a5c3d0fd85f69cf31d708984349f349110aa08c0455db9a",
+      "content_hash": "d5fb6b436f8c1b2e255b358ba3e810c55e592388e49e88f937a4006910355156",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T15:53:07.976Z"
+      "persisted_at": "2026-12-15T18:12:12.116Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -328056,8 +328056,8 @@
       "slug": "rdflib-rdflib",
       "platform": "github",
       "source_url": "https://github.com/RDFLib/rdflib",
-      "source_version": "3b32b155",
-      "content_hash": "b8747437831a8dd33b54bbe1e57d75c58561076370f43cc9fcb57304b96bbb60",
+      "source_version": "63019aeb",
+      "content_hash": "297ab2167b1b7966494a77a7dd7c237f10ce4d5b453fe16782202d112d4c2cb8",
       "dossier_path": "07_PROJECT_LEARNING/rdflib-rdflib-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rdflib-rdflib-learnings.md",
       "promoted_rules": [
@@ -328070,6 +328070,11 @@
           "number": 11043,
           "title": "build(deps-dev): bump ruff from 0.17.5 to 0.17.6",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14206,
+          "title": "write only IRIs and blank node identifiers as JSON-LD @type values",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -328077,7 +328082,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T05:54:33.830Z",
+      "verified_at": "2026-12-15T18:12:00.196Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -328117,10 +328122,10 @@
       "relative_path": "08_VERIFICATION/rdflib-rdflib-verification-protocol-empirical-defect-shield-for-rdflib-rdflib.md",
       "title": "Verification Protocol: Empirical Defect Shield for RDFLib/rdflib",
       "repository": "RDFLib/rdflib",
-      "source_version": "3b32b155",
-      "content_hash": "9280d6778dca769e646bf74301e3fb5358a03980e1e0fde412cdb004512ebdfa",
+      "source_version": "63019aeb",
+      "content_hash": "0321b7b7a1f63f2b3b4898108f11f6b4544948e63d266a648653803fbd7b4c8f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T05:54:34.962Z"
+      "persisted_at": "2026-12-15T18:12:01.579Z"
     },
     "rule-9642": {
       "learning_id": "rule-9642",
@@ -328168,9 +328173,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rdflib-rdflib-learnings",
       "repository": "rdflib-rdflib-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7698ae80279b6f6bbf186a95b7eef1a3379d50eb51075b45bd279663bc0b82f",
+      "content_hash": "7f5a2b8cae9b45beab7f2f6b76d254ac722ee72dc90f919c27658dedd95be307",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T05:54:45.232Z"
+      "persisted_at": "2026-12-15T18:12:10.319Z"
     },
     "candidate_directive-webview-add-a-webkitgtk-editor-for-clap-and-vst3-on-linux": {
       "item_id": "candidate_directive-webview-add-a-webkitgtk-editor-for-clap-and-vst3-on-linux",
@@ -358314,10 +358319,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rdflib-rdflib-technical-construction-intelligence-rdflib-rdflib-core-invariants.md",
       "title": "Technical Construction Intelligence: RDFLib/rdflib Core Invariants",
       "repository": "RDFLib/rdflib",
-      "source_version": "90a67c7b",
-      "content_hash": "0bf48aa7ddf26078ec68bc94e03e5e52dad8a40ea41829be310cf08fba36f8e0",
+      "source_version": "63019aeb",
+      "content_hash": "80f0221f92ae1231eacaeb481c6bb5d51a5d6a4870e9352e92be186ee40dcff2",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T20:29:53.049Z"
+      "persisted_at": "2026-12-15T18:12:01.234Z"
     },
     "rule-10355": {
       "learning_id": "rule-10355",
@@ -358391,9 +358396,9 @@
       "title": "Technical Construction Intelligence: rdflib-rdflib-learnings Core Invariants",
       "repository": "rdflib-rdflib-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd8d5411cbee1954989d700556cfc09fff56d8b774dfc3d997b14ab091a3e5fa",
+      "content_hash": "29da608183cffc17cc4d44465adac7614796803cbc19da2eae36ad9f9d58a3b6",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T20:30:09.283Z"
+      "persisted_at": "2026-12-15T18:12:10.038Z"
     },
     "candidate_directive-tv-avoid-unused-home-backdrop-capture": {
       "item_id": "candidate_directive-tv-avoid-unused-home-backdrop-capture",
@@ -465372,9 +465377,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "019252fbbf0d70fe60c115ba42c66ace47b80837a9d362760555bf1f820bf777",
+      "content_hash": "b0bba6778475857ca80f6bf36a18fc110a3798ce889062c6b33bee8084dd8cfd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T15:53:07.628Z"
+      "persisted_at": "2026-12-15T18:12:11.861Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -485347,13 +485352,13 @@
       "item_id": "candidate_directive-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-72AZ-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QTF8-feedback-evolution-intelligence-zvec-ai-zvec-grep-learnings-core-invariants.md",
       "title": "Feedback & Evolution Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "887e38ab4a817112f56cee4b967ab2a6f139fd40b37ac0b6131edc23c4837e01",
+      "content_hash": "b0eb1e4ade7394794ce04a7bc5e6ba77731879f9d81daa3e44580acf93aea377",
       "domain_letter": "M",
-      "persisted_at": "2026-12-15T17:56:51.179Z"
+      "persisted_at": "2026-12-15T18:12:12.788Z"
     },
     "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant": {
       "item_id": "candidate_directive-hybrid-linear-conv-full-attention-layer-invariant",
@@ -492158,13 +492163,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RXLQ-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QS8M-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9500f3c665bfda5ef5dc72cd24188b96cd88cd8c02a9e3d6d93486f8e17c97ff",
+      "content_hash": "667321ce683aba163ab74e016a11ee554d655ff4214eb5a46c1e95bab4f35d1c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T15:53:06.799Z"
+      "persisted_at": "2026-12-15T18:12:11.254Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -505389,6 +505394,32 @@
       "content_hash": "2f5c49b6d18f311bcc23e264bbbb2195e4dafed6eddd963e15f1a77dcc4acfc6",
       "domain_letter": "G",
       "persisted_at": "2026-12-15T17:56:49.808Z"
+    },
+    "rule-14206": {
+      "learning_id": "rule-14206",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14206,
+      "title": "write only IRIs and blank node identifiers as JSON-LD @type values",
+      "source_url": "https://github.com/RDFLib/rdflib",
+      "source_version": "63019aeb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T18:12:00.196Z"
+    },
+    "candidate_directive-write-only-iris-and-blank-node-identifiers-as-json-ld-type-values": {
+      "item_id": "candidate_directive-write-only-iris-and-blank-node-identifiers-as-json-ld-type-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QR2C-write-only-iris-and-blank-node-identifiers-as-json-ld-type-values.md",
+      "title": "write only IRIs and blank node identifiers as JSON-LD @type values",
+      "repository": "rdflib-rdflib-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e02e460360503bcfc7efd3c4a6ec5bd7d1d2d3a41d13a5ca10921aac69ffa646",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-15T18:12:09.733Z"
     }
   },
   "ai-builder-brain": {

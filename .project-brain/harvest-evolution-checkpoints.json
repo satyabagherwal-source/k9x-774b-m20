@@ -1,14 +1,14 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T17:56:51.509Z",
+  "last_updated": "2026-12-15T18:12:13.127Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-15T15:53:05.977Z",
+      "processed_at": "2026-12-15T18:12:10.618Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-15T17:56:50.758Z",
+      "processed_at": "2026-12-15T18:12:12.419Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3628,7 +3628,7 @@
       "staged_for_review": 0
     },
     "rdflib-rdflib-learnings.md": {
-      "processed_at": "2026-12-03T05:54:43.483Z",
+      "processed_at": "2026-12-15T18:12:07.331Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4923,7 +4923,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11073,
+  "total_dossiers_evaluated": 11076,
   "total_canonical_promoted": 984,
-  "total_staged_for_review": 8251
+  "total_staged_for_review": 8254
 }

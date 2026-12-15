@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T17:56:13.188Z",
-  "total_cycles_completed": 18054,
-  "total_learnings_persisted": 18054,
-  "total_rules_promoted": 15379,
+  "last_updated": "2026-12-15T18:12:00.574Z",
+  "total_cycles_completed": 18055,
+  "total_learnings_persisted": 18055,
+  "total_rules_promoted": 15380,
   "history": [
-    {
-      "timestamp": "2026-12-14T18:34:06.157Z",
-      "repository": "jacklandrin/OnlySwitch",
-      "learningId": "learn-github-jacklandrin-onlyswitch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T18:34:12.215Z",
       "repository": "Ontos-AI/knowhere",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-15T17:56:13.188Z",
       "repository": "topoteretes/cognee",
       "learningId": "learn-github-topoteretes-cognee",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T18:12:00.574Z",
+      "repository": "RDFLib/rdflib",
+      "learningId": "learn-github-rdflib-rdflib",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

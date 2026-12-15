@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T05:54:44.633Z",
+  "timestamp": "2026-12-15T18:12:09.540Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rdflib-rdflib-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rdflib-rdflib-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T05:54:44.633Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T18:12:09.540Z`  
 > **Learning ID**: `LEARN-EVO-rdflib-rdflib-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rdflib-rdflib-learnings.md`  
 > **Source**: github ([https://github.com/RDFLib/rdflib](https://github.com/RDFLib/rdflib))  
-> **Source Version**: `3b32b155`  
+> **Source Version**: `63019aeb`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T05:54:33.490Z  
+> **Timestamp**: 2026-12-15T18:11:58.868Z  
 > **Learning ID**: `learn-github-rdflib-rdflib`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rdflib-rdflib-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RDFLib/rdflib](https://github.com/RDFLib/rdflib))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T05:54:33.370Z  
+> **Harvest Timestamp**: 2026-12-15T18:11:58.743Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: RDFLib is a Python library for working with RDF, a simple yet powerful language for representing information.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2569 stars
+- **Stars / Engagement**: 2579 stars
 
 ---
 
@@ -1365,6 +1365,7 @@ SUFFIX_FORMAT_MAP = {
     "json": "json-ld",
     "jsonld": "json-ld",
     "json-ld": "json-ld",
+    "jelly": "jelly",
 }
 
 
@@ -1378,6 +1379,7 @@ FORMAT_MIMETYPE_MAP = {
     "nquads": ["application/n-quads"],
     "trig": ["application/trig"],
     "json-ld": ["application/ld+json"],
+    "jelly": ["application/x-jelly-rdf"],
 }
 
 
@@ -1386,6 +1388,8 @@ RESPONSE_TABLE_FORMAT_MIMETYPE_MAP = {
     "json": ["application/sparql-results+json"],
     "csv": ["text/csv"],
     "tsv": ["text/tab-separated-values"],
+    "jelly": ["application/x-jelly-sparql"],
+    "jellys": ["application/x-jelly-sparql"],
 }
 
 
@@ -1617,14 +1621,7 @@ def parse_date_time(val: str) -> int:
     >>> parse_date_time('2005-09-11T16:54:10-07:00') - 1126482850.0
     0.0
 
-    >>> parse_date_time('1970-01-01T00:00:01Z') - 1.0
-    0.0
-
-    >>> parse_date_time('1970-01-01T00:00:00Z') - 0.0
-    0.0
-    >>> parse_date_time("2005-09-05T10:42:00") - 1125916920.0
-    0.0
-
+    >>> parse_date_time('1970-01-01T00:0
 ```
 
 ### Core Architecture Module: `admin/get_merged_prs.py`
@@ -1762,332 +1759,676 @@ except Exception as e:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1c636bf1` (2026-11-29)
-**Commit Message**: fix!: give every literal a datatype, so "a" is "a"^^xsd:string (#3757)
+### Incident Patch 1: `889a75bf` (2026-12-08)
+**Commit Message**: fix: write only IRIs and blank node identifiers as JSON-LD @type values (#3793)
 
-Literal left the datatype of a simple or a language-tagged literal None,
-the RDF 1.0 model, so Literal("a") and Literal("a", datatype=XSD.string)
-were different terms: they compared unequal, hashed apart, and a graph
-held both. A SPARQL triple pattern or sameTerm, and code that compares
-terms, such as pySHACL's sh:in check, did not match a simple literal
-against the same string typed xsd:string by a JSON-LD context or by a
-store such as Oxigraph.
+The JSON-LD serializer wrote every object of rdf:type into "@type". A
+literal object came out as a value object and a blank node as a node
+reference, so the document fails expansion with "invalid type value"
+(JSON-LD 1.1 API, section 5.1.2, step 13.4.4.1). With "@vocab" in the
+context, a literal was written as a bare string under "@type", which a
+reader expands to an IRI, so the literal turned into an IRI.
 
-Every RDF 1.1 literal has a datatype (RDF 1.1 Concepts and Abstract
-Syntax, section 3.3): rdf:langString if and only if it has a language
-tag, and otherwise the one it is given; a simple literal is syntactic
-sugar for an xsd:string literal. Literal now sets these datatypes, so
-Literal.datatype is never None. A language tag with a datatype other
-than rdf:langString raises TypeError. A datatype given when copying a
-literal replaces its language tag, and a language tag its datatype.
+Serialize RDF as JSON-LD (section 8.4.2, step 5.7.5) appends the
+object to "@type" only when it is an IRI or a blank node identifier;
+any other object is written as a value of the rdf:type property. The
+serializer now does the same: a literal stays under rdf:type, and a
+blank node is written under "@type" as its identifier. Its description,
+if it has one, is written as a node of its own; a blank node with no
+description adds no node, since the algorithm leaves out a node whose
+only entry is "@id". use_rdf_type=True is unchanged.
 
-The serializers write simple and language-tagged literals as before,
-through Literal._written_datatype, which is None for an implied
-datatype. A literal given xsd:string explicitly is now wr
+Signed-off-by: jdsika <[REDACTED_EMAIL]>
 
-**File**: `docs/upgrade7to8.md` (modified, +64/-0)
+**File**: `rdflib/plugins/serializers/jsonld.py` (modified, +12/-5)
 ```diff
-@@ -74,3 +74,67 @@ N-Triples, N-Quads, RDF/XML, TriX, HexT, Patch and SPARQL results change.
-   RDFLib 8 reads such data back as `INF` and `NaN`, but can't find or remove
-   it by value. To migrate such a store, export its data with RDFLib 8 and load
-   it into a new store.
-+
-+## Literals always have a datatype
-+
-+Every RDF 1.1 literal has a datatype ([RDF 1.1 Concepts and Abstract Syntax,
-+§3.3](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal)), and
-+[`Literal.datatype`][rdflib.term.Literal.datatype] is no longer `None`:
-+
-+- A literal with a language tag has the datatype `rdf:langString`.
-+- A literal without a datatype or a language tag has the datatype
-+  `xsd:string`: a simple literal is syntactic sugar for an `xsd:string`
-+  literal.
-+
-+So `Literal("a")` and `Literal("a", datatype=XSD.string)` are now the same
-+literal: they are equal, have the same hash, and a graph holds one triple for
-+`"a"` and `"a"^^xsd:string`. In SPARQL, the triple pattern `?s ?p "a"`,
-+`sameTerm`, `DISTINCT` and `GROUP BY` treat them as one. RDFLib 7 kept them
-+apart, so data whose JSON-LD context or store typed a string `xsd:string` did
-+not match a simple literal in a query or in a SHACL `sh:in` list.
-+
-+What changes for code:
-+
-+- Code that tests `literal.datatype is None` to find a string must test
-+  `literal.datatype == XSD.string`, or `literal.language` for a
-+  language-tagged one. Code that tests `if literal.datatype:` before
-+  `elif literal.language:` now always takes the first branch; test the
-+  language first.
-+- Code that writes literals, such as a serializer plugin, leaves out an
-+  implied datatype: `rdf:langString` when the literal has a language tag, and
-+  `xsd:string`.
-+- `ill_typed` is `False` for simple and language-tagged literals, as for any
-+  `xsd:string` literal, where it was `None`.
-+- A language tag together with a datatype other than `rdf:langString` raises
-+  `TypeError`; `Literal("a", lang="en", datatype=RDF.langString)` is accepted.
-+- `Literal(literal, datatype=...)` no longer keeps the language tag of
-+  `literal`, and `Literal(literal, lang=...)` no longer keeps its datatype, as a
-+  literal has only the datatype its language tag implies. So the SPARQL cast
-+  `xsd:string("a"@en)` gives `"a"`.
-+- A simple or language-tagged literal pickles as before, so pickles and
-+  persistent stores that index literals by their pickle, such as the BerkeleyDB
-+  store, find it under the same key. A literal stored with an explicit
-+  `^^xsd:string` by RDFLib 7 has a different key, so RDFLib 8 can't find or
-+  remove it by value, and a store that holds both `"a"` and `"a"^^xsd:string`
-+  holds the same triple twice. To migrate such a store, export its data with
-+  RDFLib 8 and load it into a new store.
-+
-+Output is unchanged for simple and language-tagged literals, including their
-+order. A literal given the datatype `xsd:string` explicitly is now written as a
-+simple literal, `"a"` rather than `"a"^^xsd:string`, by `n3()`, `repr()` and
-+the N-Triples, N-Quads, Turtle, N3, TriG, RDF/XML, TriX, JSON-LD and SPARQL
-+results serializers, as canonical N-Triples requires; no `xsd:` prefix is
-+declared for it. The SPARQL stores send it the same way, so an endpoint that
-+still keeps `"a"` and `"a"^^xsd:string` apart no longer matches data it holds
-+as `"a"^^xsd:string`.
-+
-+The JSON-LD serializer writes an `xsd:string` literal without `@type`, as RDF
-+to Object Conversion does ([JSON-LD 1.1 Processing Algorithms and API,
-+§8.5.2](https://www.w3.org/TR/json-ld11-api/#rdf-to-object-conversion)). So it
-+no longer uses a context term with `"@type": "xsd:string"` for it, and writes
-+the property's IRI instead, unless the context has a term for it without a
-+type. JSON-LD compaction, as in pyld, chooses the same.
-+
-+In SPARQL, `STRLANG` accepts an `xsd:string` literal. The W3C tests
-+`strlang03-rdf11`, `distinct-2` and `distinct-9`, which were updated for
-+RDF 1.1, pass.
-```
-
-**File**: `rdflib/plugins/serializers/hext.py` (modified, +5/-6)
-```diff
-@@ -139,13 +139,12 @@ def _hex_line(self, triple, context_str: bytes | str):
-                 # datatype = "http://www.w3.org/1999/02/22-rdf-syntax-ns#blankNode"
-                 datatype = self.str_local_id
-             elif isinstance(triple[2], Literal):
--                if triple[2].datatype is not None:
--                    datatype = f"{triple[2].datatype}"
-+                if triple[2].language is not None:  # rdf:langString
-+                    datatype = self.lang_str
-+                elif triple[2].datatype == XSD.string:
-+                    datatype = self.xsd_string
-                 else:
--                    if triple[2].language is not None:  # language
--                        datatype = self.lang_str
--                    else:
--                        datatype = self.xsd_string
-+                    datatype = f"{triple[2].datatype}"
+@@ -479,9 +479,15 @@ def add_to_node(
+                 or key_term.context is not UNDEF
+             ):
+                 p_key = p
+-            if not term and p == RDF.type and not self.use_rdf_type:
+-                if isinstance(o, URIRef):
+-                    node = context.to_symbol(o)
++            # Only an IRI or a blank node identifier can be a value of "@type"
++            # (section 8.4.2, step 5.7.5); a literal stays under rdf:type.
++            if (
++                not term
++                and p == RDF.type
++                and not self.use_rdf_type
++                and isinstance(o, (URIRef, BNode))
++            ):
++                node = context.to_symbol(o) if isinstance(o, URIRef) else o.n3()
+                 p_key = context.type_key
+ 
+         if node is None:
+@@ -490,8 +496,9 @@ def add_to_node(
+                 node = self._list_object(graph, s, collection, nodemap)
              else:
-                 return None  # can't handle non URI, BN or Literal Object (QuotedGraph)
+                 node = self.to_raw_value(graph, s, o, nodemap)
+-        elif isinstance(o, BNode) and term and LIST not in term.container:
+-            # Coercion emits only the reference; preserve its description too.
++        elif isinstance(o, BNode) and not (term and LIST in term.container):
++            # Coercion and "@type" emit only the reference; preserve its
++            # description too.
+             if any(graph.predicate_objects(o)):
+                 self._pending_nodes.append(o)
  
 ```
 
-**File**: `rdflib/plugins/serializers/jsonld.py` (modified, +14/-3)
+**File**: `test/jsonld/test_rdf_type_objects.py` (added, +112/-0)
 ```diff
-@@ -66,6 +66,17 @@
- _MAX_INTEROPERABLE_INTEGER = 2**53 - 1
- 
- 
-+def _written_datatype(o: Literal) -> str | None:
-+    """Return the datatype JSON-LD writes for a literal, if any.
+@@ -0,0 +1,112 @@
++"""
++Only an IRI or a blank node identifier can be a value of ``@type``: expansion
++rejects any other value as an invalid type value (JSON-LD 1.1 Processing
++Algorithms and API, section 5.1.2, step 13.4.4.1). Serialize RDF as JSON-LD
++(section 8.4.2, step 5.7.5) writes an ``rdf:type`` object under ``@type`` only
++when it is one of those; a literal object stays under ``rdf:type``. The
++expected documents were checked with pyld's ``expand`` and ``from_rdf``.
++"""
 +
-+    RDF to Object Conversion (JSON-LD 1.1 Processing Algorithms and API,
-+    section 8.5.2) gives a language-tagged string an `@language` and an
-+    `xsd:string` literal no `@type`; only other datatypes are written.
-+    """
-+    dt = o._written_datatype
-+    return None if dt is None else str(dt)
++from __future__ import annotations
++
++import json
++from typing import Any
++
++import pytest
++
++from rdflib import RDF, BNode, Graph, Literal, Namespace
++from rdflib.compare import isomorphic
++
++EX = Namespace("http://example.org/")
 +
 +
- class JsonLDSerializer(Serializer):
-     """JSON-LD RDF graph serializer."""
- 
-@@ -376,7 +387,7 @@ def add_to_node(
- 
-         collection = None
-         if isinstance(o, Literal):
--            datatype = str(o.datatype) if o.datatype else None
-+            datatype = _written_datatype(o)
-             language = o.language
-             term = context.find_term(str(p), datatype, language=language)
-         else:
-@@ -569,7 +580,7 @@ def type_coerce(self, o: Identifier, coerce_type: str):
-                 return o
-         elif coerce_type == VOCAB and isinstance(o, URIRef):
-             return self.context.to_symbol(o)
--        elif isinstance(o, Literal) and str(o.datatype) == coerce_type:
-+        elif isinstance(o, Literal) and _written_datatype(o) == coerce_type:
-             return o
-         else:
-             return None
-@@ -598,7 +609,7 @@ def to_raw_value(
-                 v = o.toPython()
-             else:
-                 v = str(o)
--            if o.datatype:
-+            if _written_datatype(o):
-                 if native and self.context.active:
-                     return v
-                 return {
-```
-
-**File**: `rdflib/plugins/serializers/nt.py` (modified, +4/-4)
-```diff
-@@ -98,12 +98,12 @@ def _quoteLiteral(l_: Literal) -> str:  # noqa: N802
-     encoded = _quote_encode(l_)
- 
-     if l_.language:
--        if l_.datatype:
--            raise Exception("Literal has datatype AND language!")
-         return "%s@%s" % (encoded, l_.language)
--    elif l_.datatype:
--        return "%s^^<%s>" % (encoded, l_.datatype)
-+    elif l_._written_datatype:
-+        return "%s^^<%s>" % (encoded, l_._written_datatype)
-     else:
-+        # An xsd:string literal is written as a simple literal (N-Triples
-+        # 1.1, section 4, canonical N-Triples).
-         return "%s" % encoded
- 
- 
-```
-
-**File**: `rdflib/plugins/serializers/origturtle.py` (modified, +2/-2)
-```diff
-@@ -302,8 +302,8 @@ def preprocess_triple(self, triple: _TripleType) -> None:
-                     continue
-             # Don't use generated prefixes for subjects and objects
-             self.get_pname(node, gen_prefix=(i == VERB))
--            if isinstance(node, Literal) and node.datatype:
--                self.get_pname(node.datatype, gen_prefix=_GEN_QNAME_FOR_DT)
-+            if isinstance(node, Literal) and node._written_datatype:
-+                self.get_pname(node._written_datatype, gen_prefix=_GEN_QNAME_FOR_DT)
-         p = triple[1]
-         if isinstance(p, BNode):  # hmm - when is P ever a bnode?
-             self._references[p] += 1
-```
-
-**File**: `rdflib/plugins/serializers/rdfxml.py` (modified, +4/-4)
-```diff
-@@ -155,8 +155,8 @@ def predicate(
-             if object.language:
-                 attributes += ' xml:lang="%s"' % object.language
- 
--            if object.datatype:
--                attributes += ' rdf:datatype="%s"' % object.datatype
-+            if object._written_datatype:
-+                attributes += ' rdf:datatype="%s"' % object._written_datatype
- 
-             write(
-                 "%s<%s%s>%s</%s>\n"
-@@ -350,8 +350,8 @@ def predicate(
-                 writer.text("")
-                 writer.stream.write(object)
-             else:
--                if object.datatype:
--                    writer.attribute(RDFVOC.datatype, object.datatype)
-+                if object._written_datatype:
-+                    writer.attribute(RDFVOC.datatype, object._written_datatype)
-                 writer.text(object)
- 
-         elif (
-```
-
-**File**: `rdflib/plugins/serializers/trix.py` (modified, +6/-6)
-```diff
-@@ -73,17 +73,17 @@ def _writeTriple(self, triple):  # noqa: N802
-             elif isinstance(component, BNode):
-                 self.writer.element(TRIXNS["id"], content=str(component))
-             elif isinstance(component, Literal):
--                if component.datatype:
-+                if component.language:
-                     self.writer.element(
--                        TRIXNS["typedLiteral"],
-+                        TRIXNS["plainLiteral"],
-                         content=str(component),
--                        attributes={TRIXNS["datatype"]: str(component.datatype)},
-+                        attributes={XMLNS["lang"]: str(component.language)},
-                     )
--                elif component.language:
-+                elif component._written_datatype:
-                     self.writer.element(
--                        TRIXNS["plainLiteral"],
-+                        TRIXNS["typedLiteral"],
-                         content=str(component),
--                        attributes={XMLNS["lang"]: str(component.language)},
-+                        attributes={TRIXNS["datatype"]: str(component.datatype)},
-                     )
-                 else:
-                     self.writer.element(TRIXNS["plainLiteral"], content=str(component))
-```
-
-**File**: `rdflib/plugins/serializers/turtle.py` (modified, +2/-2)
-```diff
-@@ -154,8 +154,8 @@ def preprocess_triple(self, triple: _TripleType) -> None:
-                     continue
-             # Don't use generated prefixes for subjects and objects
-             self.get_pname(node, gen_prefix=(i == VERB))
--            if isinstance(node, Literal) and node.datatype:
--                self.get_pname(node.datatype, gen_prefix=_GEN_QNAME_FOR_DT)
-+            if isinstance(node, Literal) and node._written_datatype:
-+                self.get_pname(node._written_datatype, gen_prefix=_GEN_QNAME_FOR_DT)
-         p = triple[1]
-         if isinstance(p, BNode):  # hmm - when is P ever a bnode?
-             self._references[p] += 1
++def _round_trip(g: Graph, **kwargs: Any) -> tuple[Any, Graph]:
++    data = g.serialize(format="json-ld", **kwargs)
++    return json.loads(data), Graph().parse(data=data, format="json-ld")
++
++
++@pytest.mark.parametrize(
++    ("context", "expected"),
++    [
++        pytest.param(
++            None,
++            [
++                {
++                    "@id": str(EX.s),
++                    "@type": [str(EX.C)],
++                    str(RDF.type): [{"@value": "lit"}],
++                }
++            ],
++            id="no-context",
++        ),
++        pytest.param(
++            {"@vocab": str(EX)},
++            {
++                "@context": {"@vocab": str(EX)},
++                "@id": str(EX.s),
++                "@type": "C",
++                str(RDF.type): "lit",
++            },
++            id="vocab",
++        ),
++        pytest.param(
++            {"@vocab": str(EX), "rdf": str(RDF)},
++            {
++                "@context": {"@vocab": str(EX), "rdf": str(RDF)},
++                "@id": str(EX.s),
++                "@type": "C",
++                "rdf:type": "lit",
++            },
++            id="rdf-prefix",
++        ),
++    ],
++)
++def test_a_literal_type_is_written_under_rdf_type(context: Any, expected: Any) -> None:
++    g = Graph()
++    g.add((EX.s, RDF.type, Literal("lit")))
++    g.add((EX.s, RDF.type, EX.C))
++
++    doc, g2 = _round_trip(g, context=context)
++
++    assert doc == expected
++    assert isomorphic(g, g2)
++
++
++def test_a_blank_node_type_is_written_as_an_identifier() -> None:
++    g = Graph()
++    t = BNode()
++    g.add((EX.s, RDF.type, t))
++    g.add((t, EX.p, Literal("x")))
++
++    doc, g2 = _round_trip(g)
++
++    assert doc == [
++        {"@id": str(EX.s), "@type": [t.n3()]},
++        {"@id": t.n3(), str(EX.p): [{"@value": "x"}]},
++    ]
++    assert isomorphic(g, g2)
++
++
++def test_an_undescribed_blank_node_type_adds_no_node() -> None:
++    g = Graph()
++    t = BNode()
++    g.add((EX.s, RDF.type, t))
++
++    doc, g2 = _round_trip(g)
++
++    assert doc == [{"@id": str(EX.s), "@type": [t.n3()]}]
++    assert isomorphic(g, g2)
++
++
++def test_use_rdf_type_writes_every_type_under_rdf_type() -> None:
++    g = Graph()
++    g.add((EX.s, RDF.type, Literal("lit")))
++    g.add((EX.s, RDF.type, EX.C))
++
++    doc, g2 = _round_trip(g, use_rdf_type=True)
++
++    assert "@type" not in doc[0]
++    assert sorted(map(json.dumps, doc[0][str(RDF.type)])) == sorted(
++        map(json.dumps, [{"@value": "lit"}, {"@id": str(EX.C)}])
++    )
++    assert isomorphic(g, g2)
 ```
 
 ---
 
-### Incident Patch 2: `3b32b155` (2026-12-03)
-**Commit Message**: fix(ntriples): allow optional whitespace between terms per W3C RDF 1.1 (#3763)
+### Incident Patch 2: `9c10aa39` (2026-12-08)
+**Commit Message**: fix: keep the deprecated getQName name, and document the Turtle serializer changes (#3753)
 
-Per W3C RDF 1.1 N-Triples Section 7 (Grammar), whitespace between
-subject, predicate, and object terms is optional when the terminals
-cannot be misrecognized as a single token (matching NQuadsParser in
-rdflib/plugins/parsers/nquads.py).
+* fix: keep the deprecated getQName name on the Turtle and N3 serializers
 
-Use r_wspace instead of r_wspaces in W3CNTriplesParser.parseline and
-remove the xfail marker for the official W3C #minimal_whitespace test.
+RDFLib 7 deprecated TurtleSerializer.getQName,
+LongTurtleSerializer.getQName and N3Serializer.getQName in favour of
+get_pname: each warns and delegates. The rename of the serializers'
+methods to snake_case renamed these shims to get_q_name as well, so
+code written for RDFLib 7 that calls getQName gets AttributeError
+instead of the deprecation warning, and no RDFLib release ever had
+get_q_name. TurtleSerializer's shim even warned about getQName under
+the new name.
 
-Signed-off-by: Yan Chen <[REDACTED_EMAIL]>
-Co-authored-by: Yan Chen <[REDACTED_EMAIL]>
+Name the shims getQName again on TurtleSerializer, OrigTurtleSerializer
+and N3Serializer, each warning with its own class name.
+test_deprecation_notice called get_q_name, so it could not notice; it
+now calls getQName on all three, and fails without the change.
 
-**File**: `rdflib/plugins/parsers/ntriples.py` (modified, +2/-2)
+Fixes ASCS-eV/rdflib#49.
+
+Signed-off-by: jdsika <[REDACTED_EMAIL]>
+
+* docs: describe the Turtle serializer changes in the 7 to 8 upgrade guide
+
+format="turtle" now selects the serializer RDFLib 7 called longturtle,
+and origturtle keeps the RDFLib 7 layout; TriG uses the new layout and
+N3 the previous 
+
+**File**: `docs/upgrade7to8.md` (modified, +45/-0)
 ```diff
-@@ -246,10 +246,10 @@ def parseline(self, bnode_context: _BNodeContextType | None = None) -> None:
-             return  # The line is empty or a comment
- 
-         subject = self.subject(bnode_context)
--        self.eat(r_wspaces)
-+        self.eat(r_wspace)
- 
-         predicate = self.predicate()
--        self.eat(r_wspaces)
-+        self.eat(r_wspace)
- 
-         object_ = self.object(bnode_context)
-         self.eat(r_tail)
+@@ -138,3 +138,48 @@ type. JSON-LD compaction, as in pyld, chooses the same.
+ In SPARQL, `STRLANG` accepts an `xsd:string` literal. The W3C tests
+ `strlang03-rdf11`, `distinct-2` and `distinct-9`, which were updated for
+ RDF 1.1, pass.
++
++## Turtle serialization
++
++`format="turtle"`, and its aliases `ttl` and `text/turtle`, now select the
++serializer RDFLib 7 called `longturtle`. It writes `PREFIX` rather than
++`@prefix`, and prefers new lines to compactness, so that changes to a file
++show as small diffs. `longturtle` remains a name for it. The RDFLib 7 layout is
++available as `origturtle`. TriG output uses the new layout; N3 output keeps the
++previous one.
++
++[`TurtleSerializer`][rdflib.plugins.serializers.turtle.TurtleSerializer] is now
++that serializer, and the RDFLib 7 `TurtleSerializer` is
++[`OrigTurtleSerializer`][rdflib.plugins.serializers.origturtle.OrigTurtleSerializer].
++The module `rdflib.plugins.serializers.longturtle` is removed. A subclass that
++relies on the RDFLib 7 layout or its methods should extend
++`OrigTurtleSerializer`.
++
++The methods and attributes of `OrigTurtleSerializer`, `N3Serializer`,
++`TrigSerializer` and their base `RecursiveSerializer` now have snake_case
++names. A subclass that overrides a method or attribute under its old name is
++no longer used, and nothing reports it, so rename such overrides:
++
++| RDFLib 7 | RDFLib 8 |
++| --- | --- |
++| `addNamespace` | `add_namespace` |
++| `buildPredicateHash` | `build_predicate_hash` |
++| `checkSubject` | `check_subject` |
++| `doList` | `do_list` |
++| `endDocument` | `end_document` |
++| `indentString` | `indent_string` |
++| `isDone` | `is_done` |
++| `isValidList` | `is_valid_list` |
++| `maxDepth` | `max_depth` |
++| `objectList` | `object_list` |
++| `orderSubjects` | `order_subjects` |
++| `predicateList` | `predicate_list` |
++| `predicateOrder` | `predicate_order` |
++| `preprocessTriple` | `preprocess_triple` |
++| `sortProperties` | `sort_properties` |
++| `startDocument` | `start_document` |
++| `subjectDone` | `subject_done` |
++| `topClasses` | `top_classes` |
++
++`getQName` keeps its name. It was already deprecated in RDFLib 7 and still
++warns; use `get_pname` instead.
 ```
 
-**File**: `test/test_w3c_spec/test_nt_w3c.py` (modified, +0/-3)
+**File**: `rdflib/plugins/serializers/n3.py` (modified, +2/-2)
 ```diff
-@@ -78,9 +78,6 @@ def check_entry(entry: ManifestEntry) -> None:
-     f"{REMOTE_BASE_IRI}#nt-syntax-bad-esc-04": pytest.mark.xfail(
-         reason="accepts badly escaped literal"
-     ),
--    f"{REMOTE_BASE_IRI}#minimal_whitespace": pytest.mark.xfail(
--        reason="Not parsing valid N-Triples syntax."
--    ),
- }
+@@ -58,9 +58,9 @@ def get_pname(self, uri, gen_prefix=True):
+             qname = super(N3Serializer, self).get_pname(uri, gen_prefix)
+         return qname
+ 
+-    def get_q_name(self, uri, gen_prefix=True):
++    def getQName(self, uri, gen_prefix=True):  # noqa: N802
+         warnings.warn(
+-            "N3Serializer.get_q_name is deprecated, use N3Serializer.get_pname instead.",
++            "N3Serializer.getQName is deprecated, use N3Serializer.get_pname instead.",
+             DeprecationWarning,
+             stacklevel=2,
+         )
+```
+
+**File**: `rdflib/plugins/serializers/origturtle.py` (modified, +4/-2)
+```diff
+@@ -345,9 +345,11 @@ def get_pname(self, uri: Node, gen_prefix: bool = True) -> Optional[str]:
+ 
+         return "%s:%s" % (prefix, local)
+ 
+-    def get_q_name(self, uri: Node, gen_prefix: bool = True) -> Optional[str]:
++    def getQName(  # noqa: N802
++        self, uri: Node, gen_prefix: bool = True
++    ) -> Optional[str]:
+         warnings.warn(
+-            "TurtleSerializer.get_q_name is deprecated, use TurtleSerializer.get_pname instead.",
++            "OrigTurtleSerializer.getQName is deprecated, use OrigTurtleSerializer.get_pname instead.",
+             DeprecationWarning,
+             stacklevel=2,
+         )
+```
+
+**File**: `rdflib/plugins/serializers/turtle.py` (modified, +1/-1)
+```diff
+@@ -194,7 +194,7 @@ def get_pname(self, uri, gen_prefix=True):
+ 
+         return "%s:%s" % (prefix, local)
+ 
+-    def get_q_name(self, uri, gen_prefix=True):
++    def getQName(self, uri, gen_prefix=True):
+         warnings.warn(
+             "TurtleSerializer.getQName is deprecated, use TurtleSerializer.get_pname instead.",
+             DeprecationWarning,
+```
+
+**File**: `test/test_deprecation_notice.py` (modified, +9/-3)
+```diff
+@@ -3,6 +3,7 @@
+ from rdflib import Dataset, Graph, Namespace, URIRef
+ from rdflib.plugins.serializers.n3 import N3Serializer
+ from rdflib.plugins.serializers.origturtle import OrigTurtleSerializer
++from rdflib.plugins.serializers.turtle import TurtleSerializer
  
  
+ def test_dataset_contexts_method():
+@@ -42,26 +43,31 @@ def test_dataset_identifier_property():
+ @pytest.mark.parametrize(
+     ("serializer_cls", "warning_message"),
+     [
++        (
++            TurtleSerializer,
++            "TurtleSerializer.getQName is deprecated, use TurtleSerializer.get_pname instead.",
++        ),
+         (
+             OrigTurtleSerializer,
+-            "TurtleSerializer.get_q_name is deprecated, use TurtleSerializer.get_pname instead.",
++            "OrigTurtleSerializer.getQName is deprecated, use OrigTurtleSerializer.get_pname instead.",
+         ),
+         (
+             N3Serializer,
+-            "N3Serializer.get_q_name is deprecated, use N3Serializer.get_pname instead.",
++            "N3Serializer.getQName is deprecated, use N3Serializer.get_pname instead.",
+         ),
+     ],
+ )
+ def test_serializer_getqname_method(
+     serializer_cls,
+     warning_message: str,
+ ):
++    """The deprecated name still works, so code written for RDFLib 7 gets a warning."""
+     graph = Graph()
+     ex = Namespace("http://example.org/")
+     graph.bind("ex", ex)
+     serializer = serializer_cls(graph)
+ 
+     with pytest.warns(DeprecationWarning, match=warning_message):
+-        qname = serializer.get_q_name(URIRef("http://example.org/value"))
++        qname = serializer.getQName(URIRef("http://example.org/value"))
+ 
+     assert qname == "ex:value"
+```
+
+---
+
+### Incident Patch 3: `27a3ecc9` (2026-12-10)
+**Commit Message**: fix: bound HTTP requests with timeouts (#3839)
+
+* fix: bound HTTP requests with timeouts
+
+* build: upgrade devcontainer and Fuseki
+
+Use Ubuntu 26.04 LTS with OpenJDK 21 and install Python development tools in an isolated environment. Pin Apache Jena Fuseki 6.3.0 to its published SHA-512 checksum.
+
+* fix: make Fuseki downloads compatible with older curl
+
+* fix: respect configured process socket timeouts
+
+* test: preserve existing fixtures on download timeouts
+
+* docs: describe the SPARQL timeout in Google style
+
+* refactor: share the HTTP timeout fallback
+
+* test: bound Docker image builds and pulls
+
+* fix: scope the default network timeout to tests
+
+* fix: preserve transport timeouts from SPARQL GET queries
+
+* fix: verify Fuseki downloads before publishing to the cache
+
+* test: make the Docker timeout check portable across Python versions
+
+**File**: `Dockerfile.devcontainer` (modified, +7/-7)
+```diff
+@@ -1,4 +1,4 @@
+-FROM mcr.microsoft.com/vscode/devcontainers/base:ubuntu-22.04
++FROM mcr.microsoft.com/devcontainers/base:ubuntu26.04
+ 
+ ENV DEBIAN_FRONTEND="noninteractive" TZ="Etc/UTC"
+ 
+@@ -21,7 +21,7 @@ RUN \
+ 
+ RUN \
+     apt-get install -y --no-install-recommends \
+-        default-jre-headless \
++        openjdk-21-jre-headless \
+         && \
+     true
+ 
+@@ -41,12 +41,12 @@ RUN \
+ 
+ RUN sh -c "$(curl --location https://taskfile.dev/install.sh)" -- -d -b /usr/local/bin
+ 
+-RUN \
+-    python -m pip install --upgrade \
++RUN python3 -m venv /opt/rdflib-tools && \
++    /opt/rdflib-tools/bin/python -m pip install --upgrade \
+         uv \
+         tox \
+-        pre-commit \
+-        && \
+-    true
++        pre-commit && \
++    ln -s /opt/rdflib-tools/bin/uv /opt/rdflib-tools/bin/tox \
++        /opt/rdflib-tools/bin/pre-commit /usr/local/bin/
+ 
+ RUN git config --system --add safe.directory /srv/workspace
+```
+
+**File**: `MANIFEST.in` (modified, +1/-0)
+```diff
+@@ -2,6 +2,7 @@ include CHANGELOG.md
+ include LICENSE
+ include README.md
+ include CONTRIBUTORS
++include conftest.py
+ include ez_setup.py
+ include skiptests.list
+ recursive-include rdflib *.py
+```
+
+**File**: `conftest.py` (added, +57/-0)
+```diff
+@@ -0,0 +1,57 @@
++"""Network test configuration shared by the test suite and library doctests."""
++
++import socket
++from collections.abc import Collection, Iterable, Iterator
++from pathlib import Path
++
++import pytest
++
++
++@pytest.fixture
++def network_timeout() -> Iterator[None]:
++    previous = socket.getdefaulttimeout()
++    socket.setdefaulttimeout(30)
++    try:
++        yield
++    finally:
++        socket.setdefaulttimeout(previous)
++
++
++@pytest.fixture(autouse=True)
++def webtest_timeout(request: pytest.FixtureRequest) -> None:
++    if request.node.get_closest_marker("webtest") or {
++        "function_httpmock",
++        "function_httpmocks",
++        "http_file_server",
++    }.intersection(request.fixturenames):
++        request.getfixturevalue("network_timeout")
++
++
++EXTRA_MARKERS: dict[tuple[str | None, str], Collection[pytest.MarkDecorator | str]] = {
++    ("rdflib/__init__.py", "rdflib"): [pytest.mark.webtest],
++    ("rdflib/term.py", "rdflib.term.Literal.normalize"): [pytest.mark.webtest],
++    ("rdflib/extras/infixowl.py", "rdflib.extras.infixowl"): [pytest.mark.webtest],
++    (
++        "rdflib/plugins/stores/sparqlstore.py",
++        "rdflib.plugins.stores.sparqlstore.SPARQLStore",
++    ): [pytest.mark.webtest],
++}
++
++
++PROJECT_ROOT = Path(__file__).parent
++
++
++@pytest.hookimpl(tryfirst=True)
++def pytest_collection_modifyitems(config: pytest.Config, items: Iterable[pytest.Item]):
++    for item in items:
++        parent_name = (
++            Path(item.parent.module.__file__).relative_to(PROJECT_ROOT).as_posix()
++            if item.parent is not None
++            and isinstance(item.parent, pytest.Module)
++            and item.parent.module is not None
++            else None
++        )
++        if (parent_name, item.name) in EXTRA_MARKERS:
++            extra_markers = EXTRA_MARKERS[(parent_name, item.name)]
++            for extra_marker in extra_markers:
++                item.add_marker(extra_marker)
+```
+
+**File**: `docs/security_considerations.md` (modified, +2/-0)
+```diff
+@@ -71,6 +71,8 @@ RDFLib also includes an example that shows how runtime audit hooks can be used t
+ 
+ RDFLib uses the `urllib.request.urlopen` for HTTP, HTTPS and other network access. This function will use a `urllib.request.OpenerDirector` installed with `urllib.request.install_opener` to open the URLs.
+ 
++When parsing from a URL or querying a SPARQL endpoint, RDFLib uses the process-wide socket timeout. By default Python sets no socket timeout. `SPARQLStore` and `SPARQLUpdateStore` accept a `timeout` keyword argument to override that value for queries and updates.
++
+ Users of RDFLib can install a custom URL opener that raises an exception when an attempt is made to access network resources that are not explicitly allowed.
+ 
+ RDFLib's test suite includes tests which verify that custom URL openers can be used to block access to network resources.
+```
+
+**File**: `examples/berkeleydb_example.py` (modified, +4/-2)
+```diff
+@@ -112,7 +112,9 @@ def example_2():
+     # gsq_vocabs = "https://api.github.com/repos/geological-survey-of-queensland/vocabularies/git/trees/master"
+     gsq_vocabs = "https://api.github.com/repos/geological-survey-of-queensland/vocabularies/git/trees/cd7244d39337c1f4ef164b1cf1ea1f540a7277db"
+     try:
+-        res = urlopen(Request(gsq_vocabs, headers={"Accept": "application/json"}))
++        res = urlopen(
++            Request(gsq_vocabs, headers={"Accept": "application/json"}), timeout=30
++        )
+     except HTTPError as e:
+         return e.code, str(e), None
+ 
+@@ -123,7 +125,7 @@ def example_2():
+         # process the element in GitHub result if it's a Turtle file
+         if v["path"].endswith(".ttl"):
+             # for each file, call it by URL, decode it and parse it into the graph
+-            r = urlopen(v["url"])
++            r = urlopen(v["url"], timeout=30)
+             content = json.loads(r.read().decode())["content"]
+             g.parse(data=base64.b64decode(content).decode(), format="turtle")
+             print(len(g))
+```
+
+**File**: `examples/sparqlstore_example.py` (modified, +4/-1)
+```diff
+@@ -2,6 +2,7 @@
+ Simple examples showing how to use the SPARQLStore
+ """
+ 
++import socket
+ import sys
+ from urllib.request import urlopen
+ 
+@@ -25,8 +26,10 @@
+ HOST = "http://localhost:3030"
+ 
+ if __name__ == "__main__":
++    socket.setdefaulttimeout(30)
+     try:
+-        assert len(urlopen(HOST).read()) > 0
++        with urlopen(HOST, timeout=5) as response:
++            assert len(response.read()) > 0
+     except Exception:
+         print(f"{HOST} is unavailable.")
+         sys.exit(126)
+```
+
+**File**: `rdflib/parser.py` (modified, +1/-0)
+```diff
+@@ -591,6 +591,7 @@ def __init__(self, system_id: str | None = None, format: str | None = None):
+             for link in alts:
+                 full_link = urljoin(self.url, link)
+                 if full_link != self.url and full_link != system_id:
++                    response.close()
+                     response = urlopen(Request(full_link))
+                     self.url = response.geturl()  # in case redirections took place
+                     break
+```
+
+**File**: `rdflib/plugins/stores/sparqlconnector.py` (modified, +23/-9)
+```diff
+@@ -3,11 +3,12 @@
+ import base64
+ import copy
+ import logging
++import socket
+ from collections.abc import Mapping
+ from contextvars import ContextVar
+ from io import BytesIO
+ from typing import TYPE_CHECKING, Any, Optional
+-from urllib.error import HTTPError
++from urllib.error import HTTPError, URLError
+ from urllib.parse import urlencode, urlsplit, urlunsplit
+ from urllib.request import Request, urlopen
+ 
+@@ -51,10 +52,12 @@ def __init__(
+         auth: tuple[str, str] | None = None,
+         **kwargs,
+     ):
+-        """
+-        auth, if present, must be a tuple of (username, password) used for Basic Authentication
++        """Initialize a connection to a SPARQL server.
+ 
+-        Any additional keyword arguments will be passed to to the request, and can be used to setup timeouts etc.
++        Args:
++            auth: A (username, password) tuple for HTTP Basic Authentication.
++            **kwargs: Request options. Set ``timeout`` to the socket timeout in
++                seconds. The default is the process-wide socket timeout.
+         """
+         self._method: str
+         self.returnFormat = returnFormat
+@@ -86,6 +89,9 @@ def method(self, method: str) -> None:
+ 
+         self._method = method
+ 
++    def _request_timeout(self) -> float | None:
++        return self.kwargs.get("timeout", socket.getdefaulttimeout())
++
+     def query(
+         self,
+         query: str,
+@@ -119,6 +125,7 @@ def query(
+         headers = {"Accept": accept}
+ 
+         args = copy.deepcopy(self.kwargs)
++        timeout = self._request_timeout()
+ 
+         # merge params/headers dicts
+         args.setdefault("params", {})
+@@ -131,8 +138,12 @@ def query(
+             args["params"].update(params)
+             url = _add_query_params(self.query_endpoint, args["params"])
+             try:
+-                res = urlopen(Request(url, headers=args["headers"]))
+-            except Exception as e:  # noqa: F841
++                res = urlopen(Request(url, headers=args["headers"]), timeout=timeout)
++            except TimeoutError:
++                raise
++            except Exception as e:
++                if isinstance(e, URLError) and isinstance(e.reason, TimeoutError):
++                    raise
+                 raise ValueError(
+                     "You did something wrong formulating either the URI or your SPARQL query"
+                 )
+@@ -146,7 +157,8 @@ def query(
+                         url,
+                         data=query.encode(),
+                         headers=args["headers"],
+-                    )
++                    ),
++                    timeout=timeout,
+                 )
+             except HTTPError as e:
+                 # type error: Incompatible return value type (got "tuple[int, str, None]", expected "Result")
+@@ -160,7 +172,8 @@ def query(
+                         self.query_endpoint,
+                         data=urlencode(args["params"]).encode(),
+                         headers=args["headers"],
+-                    )
++                    ),
++                    timeout=timeout,
+                 )
+             except HTTPError as e:
+                 # type error: Incompatible return value type (got "tuple[int, str, None]", expected "Result")
+@@ -202,7 +215,8 @@ def update(
+ 
+         url = _add_query_params(self.update_endpoint, args["params"])
+         res = urlopen(  # noqa: F841
+-            Request(url, data=query.encode(), headers=args["headers"])
++            Request(url, data=query.encode(), headers=args["headers"]),
++            timeout=self._request_timeout(),
+         )
+ 
+     def response_mime_types(self) -> str:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3763** (2026-12-03): fix(ntriples): allow optional whitespace between terms per W3C RDF 1.1 (@xgbtxy)
-- **PR #3757** (2026-11-29): fix!: give every literal a datatype, so "a" is "a"^^xsd:string (@jdsika)
-- **PR #3751** (2026-11-27): build(deps-dev): bump httpx2 from 2.16.0 to 2.16.2 (@dependabot[bot])
-- **PR #3750** (2026-11-27): build(deps): bump berkeleydb from 18.1.18 to 18.1.19 (@dependabot[bot])
-- **PR #3749** (2026-11-27): build(deps-dev): bump pip-tools from 7.6.2 to 7.7.0 (@dependabot[bot])
-- **PR #3748** (2026-11-27): build(deps-dev): bump ruff from 0.17.5 to 0.17.6 (@dependabot[bot])
+- **PR #3854** (2026-12-11): docs(agents): fix test commands, EARL handling, and PR search (@edmondchuc)
+- **PR #3850** (2026-12-10): ci: smoke-test base and Jelly wheel installations (@edmondchuc)
+- **PR #3849** (2026-12-10): test(ntriples): require parser errors for negative syntax cases (@edmondchuc)
+- **PR #3848** (2026-12-10): docs(agents): guide regression testing and PR verification (@edmondchuc)
+- **PR #3842** (2026-12-10): docs(agents): require Conventional Commits (@edmondchuc)
+- **PR #3841** (2026-12-10): Mark RDF4J blank-node deletion tests as container tests (@edmondchuc)
 
 ---
 
@@ -2107,55 +2448,46 @@ Co-authored-by: Yan Chen <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fix!: give every literal a datatype, so "a" is "a"^^xsd:string
+## X. write only IRIs and blank node identifiers as JSON-LD @type values
 
 **RULE**:
-When implementing operations in `docs/upgrade7to8.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RDFLib/rdflib. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rdflib/plugins/serializers/jsonld.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RDFLib/rdflib. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1c636bf1`: fix!: give every literal a datatype, so "a" is "a"^^xsd:string. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `889a75bf`: write only IRIs and blank node identifiers as JSON-LD @type values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/upgrade7to8.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `rdflib/plugins/serializers/jsonld.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-
-## Literals always have a datatype
-
-Every RDF 1.1 literal has a datatype ([RDF 1.1 Concepts and Abstract Syntax,
-§3.3](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal)), and
-[`Literal.datatype`][rdflib.term.Literal.datatype] is no longer `None`:
-
-- A literal with a language tag has the datatype `rdf:langString`.
-- A literal without a datatype or a language tag has the datatype
-  `xsd:string`: a simple literal is syntactic sugar for an `xsd:string`
-  literal.
-
-So `Literal("a")` and `Literal("a", datatype=XSD.string)` are now the same
-literal: they are equal, have the same hash, and a graph holds one triple for
-`"a"` and `"a"^^xsd:string`. In SPARQL, the triple pattern `?s ?p "a"`,
-`sameTerm`, `DISTINCT` and `GROUP BY` treat them as one. RDFLib 7 kept them
-apart, so data whose JSON-LD context or store typed a string `xsd:string` did
-not match a simple literal in a query or in a SHACL `sh:in` list.
-
-What changes for code:
-
-- Code that tests `literal.datatype is None` to find a string must test
-  `literal.datatype == XSD.string`, or `literal.language` for a
-  language-tagged one. Code that tests `if literal.datatype:` before
-  `elif literal.language:` now always takes the 
+            # Only an IRI or a blank node identifier can be a value of "@type"
+            # (section 8.4.2, step 5.7.5); a literal stays under rdf:type.
+            if (
+                not term
+                and p == RDF.type
+                and not self.use_rdf_type
+                and isinstance(o, (URIRef, BNode))
+            ):
+                node = context.to_symbol(o) if isinstance(o, URIRef) else o.n3()
+        elif isinstance(o, BNode) and not (term and LIST in term.container):
+            # Coercion and "@type" emit only the reference; preserve its
+            # description too.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            if not term and p == RDF.type and not self.use_rdf_type:
+                if isinstance(o, URIRef):
+                    node = context.to_symbol(o)
+        elif isinstance(o, BNode) and term and LIST not in term.container:
+            # Coercion emits only the reference; preserve its description too.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1c636bf1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `889a75bf` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

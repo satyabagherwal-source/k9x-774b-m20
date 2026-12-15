@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T17:56:50.143Z",
+  "last_updated": "2026-12-15T18:12:11.569Z",
   "total_records": 4137,
   "domains": {
     "A": {
@@ -9952,8 +9952,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "4f112d8a3067ce528dbb38b6676f0b1efbb5a8852090a13017b9aae4e092c0e5",
-      "created_at": "2026-12-15T15:53:07.239Z"
+      "content_hash": "ee5dd0b6e0c9c790d9e8f6b01a974a4a7aeab33c9f1b92ecbd39cd5698d99c96",
+      "created_at": "2026-12-15T18:12:11.569Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -44795,8 +44795,8 @@
       "title": "Technical Construction Intelligence: RDFLib/rdflib Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rdflib-rdflib-technical-construction-intelligence-rdflib-rdflib-core-invariants.md",
       "repository": "RDFLib/rdflib",
-      "content_hash": "0bf48aa7ddf26078ec68bc94e03e5e52dad8a40ea41829be310cf08fba36f8e0",
-      "created_at": "2026-11-24T20:29:53.049Z"
+      "content_hash": "80f0221f92ae1231eacaeb481c6bb5d51a5d6a4870e9352e92be186ee40dcff2",
+      "created_at": "2026-12-15T18:12:01.234Z"
     },
     "domain_intelligence-technical-construction-intelligence-rdflib-rdflib-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rdflib-rdflib-learnings-core-invariants",
@@ -44804,8 +44804,8 @@
       "title": "Technical Construction Intelligence: rdflib-rdflib-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rdflib-rdflib-learnings-technical-construction-intelligence-rdflib-rdflib-learni.md",
       "repository": "rdflib-rdflib-learnings",
-      "content_hash": "fd8d5411cbee1954989d700556cfc09fff56d8b774dfc3d997b14ab091a3e5fa",
-      "created_at": "2026-11-24T20:30:09.283Z"
+      "content_hash": "29da608183cffc17cc4d44465adac7614796803cbc19da2eae36ad9f9d58a3b6",
+      "created_at": "2026-12-15T18:12:10.038Z"
     },
     "DOM-D-BA194D6E": {
       "record_id": "DOM-D-BA194D6E",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T17:42:08.231Z",
+  "updated_at": "2026-12-15T18:12:09.090Z",
   "stats": {
-    "total_discovered": 18824,
-    "approved_pending_harvest": 17914,
+    "total_discovered": 18828,
+    "approved_pending_harvest": 17916,
     "harvested_count": 0,
-    "rejected_count": 910,
+    "rejected_count": 912,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17849,
+      "COMMUNITY_AND_EXPERT": 17853,
       "OFFICIAL_DOCUMENTATION": 555,
       "STANDARDS_AND_SPECIFICATIONS": 236,
       "ENGINEERING_BLOGS": 11,
@@ -407788,6 +407788,80 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md",
         "fileName": "bitterbot-ai-bitterbot-desktop-learnings.md"
+      }
+    },
+    "SRC-A41B9F9BFD01": {
+      "id": "SRC-A41B9F9BFD01",
+      "url": "http://example.org/value",
+      "title": "http://example.org/value",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T18:12:08.608Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-rdflib-learnings.md",
+        "fileName": "rdflib-rdflib-learnings.md"
+      }
+    },
+    "SRC-27B1E4FD6896": {
+      "id": "SRC-27B1E4FD6896",
+      "url": "https://taskfile.dev/install.sh",
+      "title": "https://taskfile.dev/install.sh",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T18:12:08.769Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-rdflib-learnings.md",
+        "fileName": "rdflib-rdflib-learnings.md"
+      }
+    },
+    "SRC-09AF934DE611": {
+      "id": "SRC-09AF934DE611",
+      "url": "https://api.github.com/repos/geological-survey-of-queensland/vocabularies/git/trees/master",
+      "title": "https://api.github.com/repos/geological-survey-of-queensland/vocabularies/git/trees/master",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T18:12:08.929Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-rdflib-learnings.md",
+        "fileName": "rdflib-rdflib-learnings.md"
+      }
+    },
+    "SRC-94DCDF89D7DF": {
+      "id": "SRC-94DCDF89D7DF",
+      "url": "https://api.github.com/repos/geological-survey-of-queensland/vocabularies/git/trees/cd7244d39337c1f4ef164b1cf1ea1f540a7277db",
+      "title": "https://api.github.com/repos/geological-survey-of-queensland/vocabularies/git/trees/cd7244d39337c1f4ef164b1cf1ea1f540a7277db",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T18:12:09.090Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rdflib-rdflib-learnings.md",
+        "fileName": "rdflib-rdflib-learnings.md"
       }
     }
   }

@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T17:56:16.899Z",
-    "lastVerified": "2026-12-15T17:56:16.899Z",
+    "lastChecked": "2026-12-15T18:12:07.112Z",
+    "lastVerified": "2026-12-15T18:12:07.112Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -230,9 +230,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-15T16:53:56.652Z",
+    "lastChecked": "2026-12-15T18:12:07.104Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-15T16:53:56.652Z"
+    "lastVerified": "2026-12-15T18:12:07.104Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -844,9 +844,9 @@
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
     "officialUrl": "https://github.com/NirDiamant/RAG_Techniques",
-    "lastChecked": "2026-12-14T11:33:07.134Z",
+    "lastChecked": "2026-12-15T18:12:04.585Z",
     "revisionIdentifier": "2fd7bd0f",
-    "lastVerified": "2026-12-14T11:33:07.134Z"
+    "lastVerified": "2026-12-15T18:12:04.585Z"
   },
   "ducaale-xh": {
     "name": "xh",
@@ -1519,9 +1519,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-15T09:11:05.263Z",
+    "lastChecked": "2026-12-15T18:12:02.477Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-15T09:11:05.263Z"
+    "lastVerified": "2026-12-15T18:12:02.477Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -2479,9 +2479,9 @@
   "permify-permify": {
     "name": "permify",
     "officialUrl": "https://github.com/Permify/permify",
-    "lastChecked": "2026-12-14T15:03:58.442Z",
+    "lastChecked": "2026-12-15T18:11:59.634Z",
     "revisionIdentifier": "19612685",
-    "lastVerified": "2026-12-14T15:03:58.442Z"
+    "lastVerified": "2026-12-15T18:11:59.634Z"
   },
   "crate-crate": {
     "name": "crate/crate",
@@ -6036,9 +6036,9 @@
   "ynqa-jnv": {
     "name": "jnv",
     "officialUrl": "https://github.com/ynqa/jnv",
-    "lastChecked": "2026-12-14T03:24:54.970Z",
+    "lastChecked": "2026-12-15T18:11:52.105Z",
     "revisionIdentifier": "9871ba34",
-    "lastVerified": "2026-12-14T03:24:54.970Z"
+    "lastVerified": "2026-12-15T18:11:52.105Z"
   },
   "hf-google-vit-base-patch16-224": {
     "name": "google/vit-base-patch16-224",
@@ -10382,5 +10382,29 @@
     "lastChecked": "2026-12-15T17:56:00.131Z",
     "revisionIdentifier": "f4f68049",
     "lastVerified": "2026-12-15T17:56:00.131Z"
+  },
+  "rdflib-rdflib": {
+    "name": "RDFLib/rdflib",
+    "officialUrl": "https://github.com/RDFLib/rdflib",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-15T18:11:58.743Z",
+    "lastVerified": "2026-12-15T18:11:58.743Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rdflib-rdflib",
+    "contentHash": "297ab2167b1b7966494a77a7dd7c237f10ce4d5b453fe16782202d112d4c2cb8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 19,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "simibac-confettiswiftui": {
+    "name": "ConfettiSwiftUI",
+    "officialUrl": "https://github.com/simibac/ConfettiSwiftUI",
+    "lastChecked": "2026-12-15T18:11:57.081Z",
+    "revisionIdentifier": "9ae5bc2c",
+    "lastVerified": "2026-12-15T18:11:57.081Z"
   }
 }

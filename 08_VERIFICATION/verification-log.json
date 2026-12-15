@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-2GAE",
-    "timestamp": "2026-12-13T10:22:01.718Z",
-    "repository": "nvidia/Nemotron-3-Diarization",
-    "learningId": "learn-huggingface-nvidia-nemotron-3-diarization",
-    "contentHash": "cd7e7bb2c4217be08a2f105de5cae50123d59681036c636b7d08ef77860ec271",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-2MMX",
     "timestamp": "2026-12-13T10:22:09.945Z",
     "repository": "zulip/zulip",
@@ -7490,6 +7475,21 @@
     "repository": "topoteretes/cognee",
     "learningId": "learn-github-topoteretes-cognee",
     "contentHash": "befe56c3fe33bc06aa7a31b42382133b0a823935f8f3c351b6446564d8116fef",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-QJZM",
+    "timestamp": "2026-12-15T18:12:00.562Z",
+    "repository": "RDFLib/rdflib",
+    "learningId": "learn-github-rdflib-rdflib",
+    "contentHash": "297ab2167b1b7966494a77a7dd7c237f10ce4d5b453fe16782202d112d4c2cb8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
