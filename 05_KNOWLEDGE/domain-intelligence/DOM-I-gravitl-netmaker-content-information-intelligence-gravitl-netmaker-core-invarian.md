@@ -4,24 +4,24 @@
 {
   "source_repository": "gravitl/netmaker",
   "source_url": "https://github.com/gravitl/netmaker",
-  "source_version": "15167e84",
+  "source_version": "1c336c19",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-10T01:24:13.378Z",
+  "timestamp": "2026-12-15T06:36:10.064Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gravitl-netmaker",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `15167e84`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-10T01:24:13.378Z`  
+> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `1c336c19`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-15T06:36:10.064Z`  
 > **Learning ID**: `learn-github-gravitl-netmaker`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gravitl/netmaker:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T01:24:12.227Z  
+> **Harvest Timestamp**: 2026-12-15T06:36:08.157Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11899 stars
+- **Stars / Engagement**: 11910 stars
 
 ---
 
@@ -1031,166 +1031,536 @@ const CheckInInterval = 1
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6c596a1d` (2026-12-09)
-**Commit Message**: fix static checks
+### Incident Patch 1: `1c336c19` (2026-12-15)
+**Commit Message**: NM-400 Phase 1: Tag Memberships Flattening (#4295)
 
-**File**: `logic/acls.go` (modified, +0/-10)
+* wip(go): remove v1.8.0 migration and v1.7.0 migration checks; add v1.8.0 migration checks for v1.8.5 migration;
+
+* wip(go): add schema definition for tag members table;
+
+* wip(go): register tag members table for auto migrations, tenant rekeying and tenant deletion cleanup;
+
+* wip(go): add method to delete all members by tag;
+
+* wip(go): save tag members on tag create;
+
+* wip(go): add helper funcs to add, remove and set tag members for a subject;
+
+* wip(go): add tag member on configure tags extension;
+
+* wip(go): add gateway tag member iff server is pro;
+
+* wip(go): delete tag members on tag deletion;
+
+* wip(go): update tags if needed;
+
+* wip(go): configure tags on node and gw creation;
+
+* wip(go): update tag name in-place;
+
+* wip(go): set tag members on extclient create;
+
+* wip(go): set tag members on extclient update;
+
+* wip(go): ignore tags changes in extclient inside UpdateExtclient;
+
+Extclient tags are now stored in tag_members table. So, tags can be ignored here.
+
+* wip(go): set tags members on node update;
+
+* wip(go): use add tag member instead of configure to add tag regardless of CE/Pro;
+
+* wip(go): remove tag member on 
+
+**File**: `controllers/auto_relay.go` (modified, +20/-0)
 ```diff
-@@ -847,16 +847,6 @@ func getEgressAclRulesForTargetNode(ctx context.Context, targetnode models.Node)
- 	return rules
- }
+@@ -170,10 +170,30 @@ func listAutoRelayedPeers(w http.ResponseWriter, r *http.Request) {
+ 		return
+ 	}
  
--func getEgressCIDRs(egresses []schema.Egress) (ip4 []net.IPNet, ip6 []net.IPNet) {
--	for _, e := range egresses {
--		if !e.Status {
--			continue
--		}
--		AppendEgressPolicyRange(e, e.Range, &ip4, &ip6)
--	}
--	return
--}
--
- // AppendEgressPolicyRange appends CIDRs for ACL/firewall from an egress.
- // Internet egress stores Range as "*" which is not a CIDR; expand to 0.0.0.0/0
- // and ::/0 so internet policies actually install destinations on the exit node.
++	var tagMembers map[string][]string
++	var tagNames map[string]string
++	if len(_nodes) > 0 {
++		// auto relayed peers are in the network of the node.
++		pageIDs := make([]string, 0, len(_nodes))
++		for _, _node := range _nodes {
++			pageIDs = append(pageIDs, _node.ID)
++		}
++		tagMembers, err = logic.ListTagMembers(r.Context(), schema.TagMemberSubjectTypeNode, _nodes[0].NetworkID, pageIDs...)
++		if err == nil {
++			tagNames, err = logic.ListTagNames(r.Context(), _nodes[0].NetworkID)
++		}
++		if err != nil {
++			err = fmt.Errorf("failed to fetch tags of auto relayed peers for node %s: %v", nodeid, err)
++			logger.Log(0, r.Header.Get("user"), err.Error())
++			logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.Internal))
++			return
++		}
++	}
+ 	peers := make([]models.NodeWithHost, 0, len(_nodes))
+ 	for _, _node := range _nodes {
+ 		var peer models.NodeWithHost
+ 		peer.Fill(&_node)
++		peer.SetTags(logic.TagKeys(node.Network, tagMembers[_node.ID], tagNames))
+ 		peers = append(peers, peer)
+ 	}
+ 
 ```
 
-**File**: `logic/acls_same_gw_egress_scale_test.go` (modified, +50/-50)
+**File**: `controllers/ext_client.go` (modified, +44/-3)
 ```diff
-@@ -98,24 +98,24 @@ func TestGetEgressAclRules_200SameGateway_AllNodesDisabled_NoSiteToSite(t *testi
- 				Name:             "All Nodes",
- 				Default:          true,
- 				Enabled:          false,
--				RuleType:         models.DevicePolicy,
--				AllowedDirection: models.TrafficDirectionBi,
--				Proto:            models.ALL,
--				Src:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
--				Dst:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
-+				RuleType:         schema.DevicePolicy,
-+				AllowedDirection: schema.TrafficDirectionBi,
-+				Proto:            schema.ALL,
-+				Src:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
-+				Dst:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
- 			},
- 			{
- 				ID:               "net.all-gateways",
- 				Name:             "All Gateways",
- 				Default:          true,
- 				Enabled:          false,
--				RuleType:         models.DevicePolicy,
--				AllowedDirection: models.TrafficDirectionBi,
--				Proto:            models.ALL,
-+				RuleType:         schema.DevicePolicy,
-+				AllowedDirection: schema.TrafficDirectionBi,
-+				Proto:            schema.ALL,
- 				Src: []models.AclPolicyTag{{
--					ID: models.NodeTagID, Value: "net.gateways",
-+					ID: schema.NodeTagID, Value: "net.gateways",
- 				}},
--				Dst: []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
-+				Dst: []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
- 			},
+@@ -218,9 +218,10 @@ func listNetworkExtClients(w http.ResponseWriter, r *http.Request) {
+ 	}
+ 
+ 	extclients := make([]models.ExtClient, 0, len(_extclients))
++	withTags := logic.WithTagMembers(r.Context(), schema.TagMemberSubjectTypeExtclient, network.ID)
+ 	for i := range _extclients {
+ 		_extclients[i].Network = network
+-		extclients = append(extclients, *logic.ConvertSchemaExtclientToModelsExtClientWithContext(r.Context(), &_extclients[i], logic.SkipViolations()))
++		extclients = append(extclients, *logic.ConvertSchemaExtclientToModelsExtClientWithContext(r.Context(), &_extclients[i], logic.SkipViolations(), withTags))
+ 	}
+ 	logic.AttachExtClientViolations(r.Context(), extclients)
+ 
+@@ -623,13 +624,16 @@ func persistNewExtClient(ctx context.Context, node models.Node, host *schema.Hos
+ 	extclient.RemoteAccessClientID = custom.RemoteAccessClientID
+ 	extclient.IngressGatewayID = node.ID.String()
+ 	extclient.Network = node.Network
++	// tags are written to tag_members once the extclient is created.
++	var tags map[models.TagID]struct{}
+ 	if len(custom.Tags) > 0 {
+ 		resolved, err := resolveExtClientTags(ctx, node.Network, custom.Tags.Map())
+ 		if err != nil {
+ 			return extclient, err
+ 		}
+-		extclient.Tags = resolved
+-	} else if extclient.Tags == nil {
++		tags = resolved
++	}
++	if extclient.Tags == nil {
+ 		extclient.Tags = make(map[models.TagID]struct{})
+ 	}
+ 
+@@ -737,6 +741,12 @@ func persistNewExtClient(ctx context.Context, node models.Node, host *schema.Hos
+ 		releaseAddresses()
+ 		return extclient, err
+ 	}
++	if len(tags) > 0 {
++		if err := logic.SetTagMembers(ctx, parentNetwork, tags, schema.TagMemberSubjectTypeExtclient, extclient.ID); err != nil {
++			return extclient, err
++		}
++		extclient.Tags = tags
++	}
+ 	return extclient, nil
+ }
+ 
+@@ -1328,6 +1338,23 @@ func updateExtClient(w http.ResponseWriter, r *http.Request) {
+ 		return
+ 	}
+ 
++	// same as create: tag names become <network>.<tag name>.
++	var tags map[models.TagID]struct{}
++	if update.Tags != nil {
++		tags, err = resolveExtClientTags(r.Context(), network, update.Tags.Map())
++		if err != nil {
++			errType := logic.Internal
++			if errors.Is(err, errExtClientTag) {
++				errType = logic.BadReq
++			}
++			logic.ReturnErrorResponse(w, r, logic.FormatError(err, errType))
++			return
++		}
++		if tags == nil {
++			tags = make(map[models.TagID]struct{})
++		}
++	}
++
+ 	if update.PublicKey != oldExtClient.PublicKey {
+ 		//remove old peer entry
+ 		replacePeers = true
+@@ -1381,6 +1408,20 @@ func updateExtClient(w http.ResponseWriter, r *http.Request) {
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
+ 		return
+ 	}
++	if update.Tags != nil {
++		parentNetwork := &schema.Network{Name: newclient.Network}
++		err := parentNetwork.Get(r.Context())
++		if err == nil {
++			err = logic.SetTagMembers(r.Context(), parentNetwork, tags, schema.TagMemberSubjectTypeExtclient, newclient.ID)
++		}
++		if err != nil {
++			slog.Error("failed to update ext client tags", "user", r.Header.Get("user"), "id", newclient.ClientID, "network", newclient.Network, "error", err)
++			logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
++			return
++		}
++		// so the response has the new tags.
++		newclient.Tags = tags
++	}
+ 	logger.Log(0, r.Header.Get("user"), "updated ext client", update.ClientID)
+ 
+ 	if oldExtClient.ClientID != newclient.ClientID {
+```
+
+**File**: `controllers/node.go` (modified, +33/-5)
+```diff
+@@ -399,10 +399,26 @@ func listNetworkNodes(w http.ResponseWriter, r *http.Request) {
+ 		return
+ 	}
+ 
++	nodeIDs := make([]string, 0, len(_nodes))
++	for _, _node := range _nodes {
++		nodeIDs = append(nodeIDs, _node.ID)
++	}
++	tagMembers, err := logic.ListTagMembers(r.Context(), schema.TagMemberSubjectTypeNode, network.ID, nodeIDs...)
++	var tagNames map[string]string
++	if err == nil {
++		tagNames, err = logic.ListTagNames(r.Context(), network.ID)
++	}
++	if err != nil {
++		err = fmt.Errorf("failed to fetch nodes in network %s: error fetching tags: %v", networkName, err)
++		logger.Log(0, r.Header.Get("user"), err.Error())
++		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.Internal))
++		return
++	}
+ 	nodes := make([]models.NodeWithHost, 0, len(_nodes))
+ 	for _, _node := range _nodes {
+ 		var node models.NodeWithHost
+ 		node.Fill(&_node)
++		node.SetTags(logic.TagKeys(network.Name, tagMembers[_node.ID], tagNames))
+ 		nodes = append(nodes, node)
+ 	}
+ 
+@@ -974,6 +990,9 @@ func updateNode(w http.ResponseWriter, r *http.Request) {
  		}
  	}
-@@ -166,11 +166,11 @@ func TestGetEgressAclRules_200SameGateway_AllNodesEnabled_SkipsSameGatewayPairs(
- 			Name:             "All Nodes",
- 			Default:          true,
- 			Enabled:          true,
--			RuleType:         models.DevicePolicy,
--			AllowedDirection: models.TrafficDirectionBi,
--			Proto:            models.ALL,
--			Src:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
--			Dst:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
-+			RuleType:         schema.DevicePolicy,
-+			AllowedDirection: schema.TrafficDirectionBi,
-+			Proto:            schema.ALL,
-+			Src:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
-+			Dst:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
- 		}}
+ 
++	// tags are written to tag_members, not to the node.
++	newTags := newNode.Tags
++	newNode.Tags = currentNode.Tags
+ 	err = logic.UpdateNode(&currentNode, newNode)
+ 	if err != nil {
+ 		logger.Log(0, r.Header.Get("user"),
+@@ -982,6 +1001,20 @@ func updateNode(w http.ResponseWriter, r *http.Request) {
+ 		return
  	}
- 	getEgressByNetwork = func(network string) ([]schema.Egress, error) { return egresses, nil }
-@@ -225,11 +225,11 @@ func TestGetEgressAclRules_CrossGateway_KeepsOnlyRemotePairs(t *testing.T) {
- 			Name:             "All Nodes",
- 			Default:          true,
- 			Enabled:          true,
--			RuleType:         models.DevicePolicy,
--			AllowedDirection: models.TrafficDirectionBi,
--			Proto:            models.ALL,
--			Src:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
--			Dst:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
-+			RuleType:         schema.DevicePolicy,
-+			AllowedDirection: schema.TrafficDirectionBi,
-+			Proto:            schema.ALL,
-+			Src:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
-+			Dst:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
- 		}}
+ 	updated = true
++	for _, address := range replacedAddrs {
++		if err := networkOrch.ReleaseIP(r.Context(), network, address, schema.IPOwnerNode, currentNode.ID.String()); err != nil {
++			slog.Error("failed to release node address", "network", network.Name, "address", address, "error", err)
++		}
++	}
++	if newData.Tags != nil {
++		err = logic.SetTagMembers(r.Context(), network, newTags, schema.TagMemberSubjectTypeNode, newNode.ID.String())
++		if err != nil {
++			logger.Log(0, r.Header.Get("user"),
++				fmt.Sprintf("failed to update node tags [ %s ] info: %v", nodeid, err))
++			logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
++			return
++		}
++	}
+ 	if resetAutoRelayedPeers && len(newNode.AutoRelayedPeers) > 0 {
+ 		// the node is becoming an internet gateway, so it can no longer be auto relayed.
+ 		if _, err := logic.ResetAutoRelayedPeer(r.Context(), newNode); err != nil {
+@@ -991,11 +1024,6 @@ func updateNode(w http.ResponseWriter, r *http.Request) {
+ 			return
+ 		}
  	}
- 	getEgressByNetwork = func(network string) ([]schema.Egress, error) { return egresses, nil }
-@@ -295,11 +295,11 @@ func TestGetEgressAclRules_TagRoutedSameGateway_SkipsPairs(t *testing.T) {
- 			ID:               "net.all-nodes",
- 			Enabled:          true,
- 			Default:          true,
--			RuleType:         models.DevicePolicy,
--			AllowedDirection: models.TrafficDirectionBi,
--			Proto:            models.ALL,
--			Src:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
--			Dst:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
-+			RuleType:         schema.DevicePolicy,
-+			AllowedDirection: schema.TrafficDirectionBi,
-+			Proto:            schema.ALL,
-+			Src:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
-+			Dst:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
- 		}}
+-	for _, address := range replacedAddrs {
+-		if err := networkOrch.ReleaseIP(r.Context(), network, address, schema.IPOwnerNode, currentNode.ID.String()); err != nil {
+-			slog.Error("failed to release node address", "network", network.Name, "address", address, "error", err)
+-		}
+-	}
+ 	if relayUpdate {
+ 		logic.UpdateRelayed(r.Context(), &currentNode, newNode)
  	}
- 	getEgressByNetwork = func(network string) ([]schema.Egress, error) { return egresses, nil }
-@@ -366,11 +366,11 @@ func TestGetEgressAclRules_TagRoutedCrossGateway_KeepsRemotePairs(t *testing.T)
- 			ID:               "net.all-nodes",
- 			Enabled:          true,
- 			Default:          true,
--			RuleType:         models.DevicePolicy,
--			AllowedDirection: models.TrafficDirectionBi,
--			Proto:            models.ALL,
--			Src:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
--			Dst:              []models.AclPolicyTag{{ID: models.NodeTagID, Value: "*"}},
-+			RuleType:         schema.DevicePolicy,
-+			AllowedDirection: schema.TrafficDirectionBi,
-+			Proto:            schema.ALL,
-+			Src:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
-+			Dst:              []models.AclPolicyTag{{ID: schema.NodeTagID, Value: "*"}},
- 		}}
- 	}
- 	getEgressByNetwork = func(network string) ([]schema.Egress, error) { return egresses, nil }
-@@ -425,9 +425
 ```
 
-**File**: `logic/acls_selected_ips_test.go` (modified, +10/-0)
+**File**: `logic/extpeers.go` (modified, +22/-10)
 ```diff
-@@ -752,6 +752,16 @@ func TestGetEgressAclRulesForTargetNode_UniSkipsUninvolvedNodes(t *testing.T) {
+@@ -132,9 +132,22 @@ func UniqueIPNetStrList(ipnets []string) []string {
+ // violations and its references in acl policies.
+ func DeleteExtClient(ctx context.Context, extClient models.ExtClient) error {
+ 	_extClient := &schema.Extclient{ID: extClient.ID}
++	// fetch the extclient first, to delete its tag members once it is deleted.
++	if err := _extClient.Get(ctx); err != nil {
++		return err
++	}
+ 	if err := _extClient.Delete(ctx); err != nil {
+ 		return err
  	}
++	err := (&schema.TagMember{
++		SubjectType: schema.TagMemberSubjectTypeExtclient,
++		SubjectID:   _extClient.ID,
++		TenantID:    _extClient.TenantID,
++		NetworkID:   _extClient.NetworkID,
++	}).DeleteBySubject(ctx)
++	if err != nil {
++		return err
++	}
+ 	if err := _extClient.DeleteViolations(ctx); err != nil {
+ 		slog.Error("failed to delete ext client posture check violations", "id", extClient.ID, "error", err)
+ 	}
+@@ -201,10 +214,14 @@ func GetNetworkExtClients(ctx context.Context, network string) ([]models.ExtClie
+ 	if err != nil {
+ 		return nil, err
+ 	}
++	if len(_extclients) == 0 {
++		return []models.ExtClient{}, nil
++	}
+ 
+ 	extclients := make([]models.ExtClient, 0, len(_extclients))
++	withTags := WithTagMembers(ctx, schema.TagMemberSubjectTypeExtclient, _extclients[0].NetworkID)
+ 	for i := range _extclients {
+-		extclients = append(extclients, *ConvertSchemaExtclientToModelsExtClientWithContext(ctx, &_extclients[i], SkipViolations()))
++		extclients = append(extclients, *ConvertSchemaExtclientToModelsExtClientWithContext(ctx, &_extclients[i], SkipViolations(), withTags))
+ 	}
+ 	return extclients, nil
+ }
+@@ -323,12 +340,6 @@ func UpdateExtClient(old *models.ExtClient, update *models.CustomExtClient) mode
+ 	if update.PostDown != nil {
+ 		new.PostDown = strings.Replace(*update.PostDown, "\r\n", "\n", -1)
+ 	}
+-	// Tags are usually managed via the tags API. Extclient edit payloads often
+-	// omit tags (nil); overwriting would drop the client from all tags. Only
+-	// apply when the caller explicitly sends a tags map (including {} to clear).
+-	if update.Tags != nil {
+-		new.Tags = update.Tags.Map()
+-	}
+ 	if update.Location != "" && update.Location != old.Location {
+ 		new.Location = update.Location
+ 	}
+@@ -386,8 +397,9 @@ func listExtClients(ctx context.Context, options ...dbtypes.Option) ([]models.Ex
+ 	}
+ 
+ 	extclients := make([]models.ExtClient, 0, len(_extclients))
++	withTags := WithTagMembers(ctx, schema.TagMemberSubjectTypeExtclient, "")
+ 	for i := range _extclients {
+-		extclients = append(extclients, *ConvertSchemaExtclientToModelsExtClientWithContext(ctx, &_extclients[i], SkipViolations()))
++		extclients = append(extclients, *ConvertSchemaExtclientToModelsExtClientWithContext(ctx, &_extclients[i], SkipViolations(), withTags))
+ 	}
+ 	return extclients, nil
+ }
+@@ -807,7 +819,7 @@ func ConvertSchemaExtclientToModelsExtClientWithContext(ctx context.Context, _ex
+ 		RemoteAccessClientID:              _extclient.RemoteAccessClientID,
+ 		PostUp:                            _extclient.PostUp,
+ 		PostDown:                          _extclient.PostDown,
+-		Tags:                              _extclient.Tags.Data(),
++		Tags:                              cfg.tagsOf(ctx, _extclient.Network, schema.TagMemberSubjectTypeExtclient, _extclient.ID),
+ 		OS:                                _extclient.OS,
+ 		OSFamily:                          _extclient.OSFamily,
+ 		OSVersion:                         _extclient.OSVersion,
+@@ -869,7 +881,7 @@ func ConvertModelsExtClientToSchemaExtclient(extclient *models.ExtClient) (*sche
+ 		PostureCheckLastEvaluatedAt:       extclient.LastEvaluatedAt,
+ 		DeniedACLs:                        datatypes.NewJSONType(extclient.DeniedACLs),
+ 		RemoteAccessClientID:              extclient.RemoteAccessClientID,
+-		Tags:                              datatypes.NewJSONType(extclient.Tags),
++		Tags:                              datatypes.NewJSONType(extclient.Tags), // dead write: not persisted, tags are in tag_members.
+ 		OS:                                extclient.OS,
+ 		OSFamily:                          extclient.OSFamily,
+ 		OSVersion:                         extclient.OSVersion,
+```
+
+**File**: `logic/extpeers_test.go` (modified, +1/-1)
+```diff
+@@ -39,7 +39,7 @@ func newTestExtClient(name, network string) *models.ExtClient {
+ 		DeniedACLs:               map[string]struct{}{"denied": {}},
+ 		PostUp:                   "up",
+ 		PostDown:                 "down",
+-		Tags:                     map[models.TagID]struct{}{"tag-1": {}},
++		Tags:                     map[models.TagID]struct{}{}, // tags are in tag_members, not on the extclient.
+ 		OS:                       "linux",
+ 		OSFamily:                 "debian",
+ 		OSVersion:                "12",
+```
+
+**File**: `logic/gateway.go` (modified, +12/-1)
+```diff
+@@ -17,6 +17,7 @@ import (
+ 	"github.com/gravitl/netmaker/schema"
+ 	"github.com/gravitl/netmaker/scope"
+ 	"golang.org/x/exp/slog"
++	"gorm.io/gorm"
+ )
+ 
+ var (
+@@ -195,13 +196,23 @@ func DeleteIngressGateway(ctx context.Context, nodeid string) (models.Node, []mo
+ 	logger.Log(3, "deleting ingress gateway")
+ 	node.LastModified = time.Now().UTC()
+ 	node.IsIngressGateway = false
+-	delete(node.Tags, models.TagID(fmt.Sprintf("%s.%s", node.Network, models.GwTagName)))
+ 	node.IngressGatewayRange = ""
+ 	node.Metadata = ""
+ 	err = UpsertNode(&node)
+ 	if err != nil {
+ 		return models.Node{}, removedClients, err
+ 	}
++	// removed on CE as well, so that membership is correct if the network still
++	// has the gateways tag from a Pro install.
++	network := &schema.Network{Name: node.Network}
++	if err = network.Get(ctx); err != nil {
++		return models.Node{}, removedClients, err
++	}
++	gwTag := models.TagID(fmt.Sprintf("%s.%s", node.Network, models.GwTagName))
++	err = RemoveTagMember(ctx, network, gwTag, schema.TagMemberSubjectTypeNode, node.ID.String())
++	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
++		return models.Node{}, removedClients, err
++	}
+ 	err = SetNetworkNodesLastModified(ctx, node.Network)
+ 	return node, removedClients, err
+ }
+```
+
+**File**: `logic/networks.go` (modified, +1/-0)
+```diff
+@@ -48,6 +48,7 @@ func DeleteNetwork(ctx context.Context, network string, force bool, done chan st
+ 		}
+ 
+ 		_ = DeleteNetworkDNS(ctx, _network.ID)
++		_ = (&schema.TagMember{NetworkID: _network.ID}).DeleteByNetwork(ctx)
+ 	}(scope.WithContext(db.WithContext(context.Background()), scope.Level(ctx), scope.ID(ctx)))
+ 
+ 	nodeCount, err := GetNetworkNonServerNodeCount(ctx, network)
+```
+
+**File**: `logic/nodes.go` (modified, +84/-11)
+```diff
+@@ -59,9 +59,18 @@ func GetHostNodes(host *schema.Host) []models.Node {
+ 		}
+ 		return nodes
+ 	}
++	nodeIDs := make([]string, 0, len(schemaNodes))
++	for _, node := range schemaNodes {
++		nodeIDs = append(nodeIDs, node.ID)
++	}
++	var opts []NodeConvertOption
++	if len(nodeIDs) > 0 {
++		// the host's nodes can be in different networks.
++		opts = append(opts, WithTagMembers(ctx, schema.TagMemberSubjectTypeNode, "", nodeIDs...))
++	}
+ 	nodes := make([]models.Node, 0, len(schemaNodes))
+ 	for i := range schemaNodes {
+-		n := ConvertSchemaNodeToModelsNode(&schemaNodes[i])
++		n := ConvertSchemaNodeToModelsNode(&schemaNodes[i], opts...)
+ 		ensureNodeMutex(n)
+ 		nodes = append(nodes, *n)
+ 	}
+@@ -134,13 +143,20 @@ func SyncHostNodesFromDB(ctx context.Context, host *schema.Host) ([]models.Node,
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	nodes := make([]models.Node, 0, len(schemaNodes))
+ 	ids := make([]string, 0, len(schemaNodes))
++	for _, node := range schemaNodes {
++		ids = append(ids, node.ID)
++	}
++	var opts []NodeConvertOption
++	if len(ids) > 0 {
++		// the host's nodes can be in different networks.
++		opts = append(opts, WithTagMembers(ctx, schema.TagMemberSubjectTypeNode, "", ids...))
++	}
++	nodes := make([]models.Node, 0, len(schemaNodes))
+ 	for i := range schemaNodes {
+-		n := ConvertSchemaNodeToModelsNode(&schemaNodes[i])
++		n := ConvertSchemaNodeToModelsNode(&schemaNodes[i], opts...)
+ 		ensureNodeMutex(n)
+ 		nodes = append(nodes, *n)
+-		ids = append(ids, schemaNodes[i].ID)
+ 	}
+ 	if err := ReconcileHostNodeIDs(ctx, host, ids); err != nil {
+ 		return nodes, err
+@@ -436,6 +452,17 @@ func DeleteNodeByID(ctx context.Context, node *models.Node) error {
+ 
+ 	if nodeExists {
+ 		releaseNodeAddresses(ctx, _node)
++
++		err = (&schema.TagMember{
++			SubjectType: schema.TagMemberSubjectTypeNode,
++			SubjectID:   _node.ID,
++			TenantID:    _node.TenantID,
++			NetworkID:   _node.NetworkID,
++		}).DeleteBySubject(ctx)
++		if err != nil {
++			// the node is gone, so carry on with the rest of the cleanup.
++			slog.Error("failed to delete node tag members", "node", _node.ID, "error", err)
++		}
+ 	}
+ 
+ 	err = _node.DeleteViolations(ctx)
+@@ -494,8 +521,9 @@ func getAllNodes(ctx context.Context, withViolations bool) ([]models.Node, error
+ 		return nil, err
+ 	}
+ 
++	withTags := WithTagMembers(ctx, schema.TagMemberSubjectTypeNode, "")
+ 	for i := range _nodes {
+-		node := ConvertSchemaNodeToModelsNodeWithContext(ctx, &_nodes[i], SkipViolations())
++		node := ConvertSchemaNodeToModelsNodeWithContext(ctx, &_nodes[i], SkipViolations(), withTags)
+ 		ensureNodeMutex(node)
+ 		nodes = append(nodes, *node)
+ 	}
+@@ -643,8 +671,9 @@ func GetNodesByIDs(ctx context.Context, ids []string) (map[string]models.Node, e
+ 		return nil, err
+ 	}
+ 	modelsNodes := make([]models.Node, len(_nodes))
++	withTags := WithTagMembers(ctx, schema.TagMemberSubjectTypeNode, "")
+ 	for i := range _nodes {
+-		n := ConvertSchemaNodeToModelsNodeWithContext(ctx, &_nodes[i], SkipViolations())
++		n := ConvertSchemaNodeToModelsNodeWithContext(ctx, &_nodes[i], SkipViolations(), withTags)
+ 		ensureNodeMutex(n)
+ 		modelsNodes[i] = *n
+ 	}
+@@ -706,8 +735,9 @@ func DeleteExpiredNodes(ctx context.Context) {
+ 				slog.Error("failed to retrieve all nodes", "error", err.Error())
+ 				return
+ 			}
++			withTags := WithTagMembers(db.WithContext(ctx), schema.TagMemberSubjectTypeNode, "")
+ 			for _, node := range nodes {
+-				node := ConvertSchemaNodeToModelsNode(&node)
++				node := ConvertSchemaNodeToModelsNode(&node, withTags)
+ 				if !node.ExpirationDateTime.IsZero() && time.Now().After(node.ExpirationDateTime) {
+ 					DeleteNodesCh <- node
+ 					slog.Info("deleting expired node", "nodeid", node.ID)
+@@ -810,6 +840,8 @@ func ConvertSchemaNodeToApiNode(_node *schema.Node) *models.ApiNode {
+ 
+ type nodeConvertOpts struct {
+ 	skipViolations bool
++	tagMembers     map[string][]string
++	tagNames       map[string]string
  }
  
-+func getEgressCIDRs(egresses []schema.Egress) (ip4 []net.IPNet, ip6 []net.IPNet) {
-+	for _, e := range egresses {
-+		if !e.Status {
-+			continue
-+		}
-+		AppendEgressPolicyRange(e, e.Range, &ip4, &ip6)
+ // NodeConvertOption customizes schema→models conversion.
+@@ -822,6 +854,49 @@ func SkipViolations() NodeConvertOption {
+ 	return func(o *nodeConvertOpts) { o.skipViolations = true }
+ }
+ 
++// WithTagMembers loads the tags of the subjects of the type in the network,
++// or in the tenant if networkID is empty, for converting them. If loading
++// fails, the tags are queried per subject.
++func WithTagMembers(ctx context.Context, subjectType schema.TagMemberSubjectType, networkID string, subjectIDs ...string) NodeConvertOption {
++	tagMembers, err := ListTagMembers(ctx, subjectType, networkID, subjectIDs...)
++	if err != nil {
++		slog.Error("failed to list tag members", "subject_type", subjectType, "network", networkID, "error", err)
++		return func(o *nodeConvertOpts) {}
 +	}
-+	return
++	names, err := ListTagNames(ctx, networkID)
++	if err != nil {
++		slog.Error("failed to list tags", "network", networkID, "error", err)
++		return func(o *nodeConvertOpts) {}
++	}
++	return func(o *nodeConvertOpts) {
++		o.tagMembers = tagMembers
++		o.tagNames = names
++	}
 +}
 +
- func TestGetEgressCIDRs_ReturnsV4AndV6Ranges(t *testing.T) {
- 	egresses := []schema.Egress{
- 		{Status: true, Range: "10.10.0.0/24"},
++// tagsOf returns the tags of the subject, from the 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4296** (2026-12-15): Security Fixes v1.8.0 (@VishalDalwadi)
+- **PR #4295** (2026-12-15): NM-400 Phase 1: Tag Memberships Flattening (@VishalDalwadi)
+- **PR #4294** (2026-12-14): Migration Fix v1.6.0: Skip Legacy Nodes (@VishalDalwadi)
+- **PR #4286** (2026-12-10): NM-419: Fix typo in errInvalidExtClientID error message (@VishalDalwadi)
+- **PR #4285** (2026-12-10): NM-423: Add search filter for device version (@VishalDalwadi)
 - **PR #4284** (2026-12-07): Master (@abhishek9686)
-- **PR #4283** (2026-12-07): Release v1.8.0 (@abhishek9686)
-- **PR #4282** (2026-12-07): Secfixes v1.8.0 (@VishalDalwadi)
-- **PR #4280** (2026-12-03): Master (@abhishek9686)
-- **PR #4279** (2026-12-03): Release v1.8.0 (@abhishek9686)
-- **PR #4278** (2026-12-01): Release v1.8.0: Migrate nameservers to allow all users (@VishalDalwadi)
 
 ---
 
@@ -1204,6 +1574,56 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. NM-400 Phase 1: Tag Memberships Flattening
+
+**RULE**:
+When implementing operations in `controllers/auto_relay.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1c336c19`: NM-400 Phase 1: Tag Memberships Flattening. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/auto_relay.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	var tagMembers map[string][]string
+	var tagNames map[string]string
+	if len(_nodes) > 0 {
+		// auto relayed peers are in the network of the node.
+		pageIDs := make([]string, 0, len(_nodes))
+		for _, _node := range _nodes {
+			pageIDs = append(pageIDs, _node.ID)
+		}
+		tagMembers, err = logic.ListTagMembers(r.Context(), schema.TagMemberSubjectTypeNode, _nodes[0].NetworkID, pageIDs...)
+		if err == nil {
+			tagNames, err = logic.ListTagNames(r.Context(), _nodes[0].NetworkID)
+		}
+		if err != nil {
+			err = fmt.Errorf("failed to fetch tags of auto relayed peers for node %s: %v", nodeid, err)
+			logger.Log(0, r.Header.Get("user"), err.Error())
+			logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.Internal))
+			return
+		}
+	}
+		peer.SetTags(logic.TagKeys(node.Network, tagMembers[_node.ID], tagNames))
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1c336c19` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

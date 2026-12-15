@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T06:24:43.286Z",
+  "last_updated": "2026-12-15T06:36:17.854Z",
   "total_verified_learnings": 9322,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35850,
+  "total_items": 35859,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216718,8 +216718,8 @@
       "slug": "opentofu-opentofu",
       "platform": "github",
       "source_url": "https://github.com/opentofu/opentofu",
-      "source_version": "7b2d2de4",
-      "content_hash": "4a670d6d47072b73fec5a49a9d0fb3bee6f6f7a827b1c8548cdace5990e76883",
+      "source_version": "48c49372",
+      "content_hash": "aedab402d34ddca37d5c9b5a5ae16554b156a42187358282991342eae11747aa",
       "dossier_path": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "promoted_rules": [
@@ -216822,6 +216822,11 @@
           "number": 13646,
           "title": "Dynamic Token Renewal Boundary Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14117,
+          "title": "Delayed data resource has a null prior value",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216829,7 +216834,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T08:46:53.903Z",
+      "verified_at": "2026-12-15T06:36:06.566Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216871,10 +216876,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "repository": "opentofu/opentofu",
-      "source_version": "7b2d2de4",
-      "content_hash": "a34c54191ccedbcdfe10b296dd8b8e3e803f93efcacec8aec1b7434d9364b59f",
+      "source_version": "48c49372",
+      "content_hash": "517c85b87757de70994aed4488c49e60ed9306b031c8ab454f8abdc0af83195d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T08:46:55.840Z"
+      "persisted_at": "2026-12-15T06:36:07.486Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu",
@@ -216883,10 +216888,10 @@
       "relative_path": "08_VERIFICATION/opentofu-opentofu-verification-protocol-empirical-defect-shield-for-opentofu-ope.md",
       "title": "Verification Protocol: Empirical Defect Shield for opentofu/opentofu",
       "repository": "opentofu/opentofu",
-      "source_version": "7b2d2de4",
-      "content_hash": "13e000e9addc8f406883a0baf1f710ad522f9f4a966800aaac1cbd0d937650e3",
+      "source_version": "48c49372",
+      "content_hash": "2fb7a630ba450ac1325d3d81b1f5ab86653b94fe27a4a37473a0fd3d750df66a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T08:46:56.566Z"
+      "persisted_at": "2026-12-15T06:36:07.818Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -258511,8 +258516,8 @@
       "slug": "gravitl-netmaker",
       "platform": "github",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "908f8ab4",
-      "content_hash": "4aa95fb77439cb82c2e01059c71b16b55182e9b6eac6b5505d133a98d4081e9f",
+      "source_version": "1c336c19",
+      "content_hash": "44af842345457562dd1637c4fd1cec0d827f2e0dbca0d04b949c48ce8f4181b1",
       "dossier_path": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "promoted_rules": [
@@ -258570,6 +258575,11 @@
           "number": 13295,
           "title": "Fix typo in errInvalidExtClientID error message",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14118,
+          "title": "NM-400 Phase 1: Tag Memberships Flattening",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258577,7 +258587,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-10T06:51:14.349Z",
+      "verified_at": "2026-12-15T06:36:09.416Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258631,10 +258641,10 @@
       "relative_path": "08_VERIFICATION/gravitl-netmaker-verification-protocol-empirical-defect-shield-for-gravitl-netma.md",
       "title": "Verification Protocol: Empirical Defect Shield for gravitl/netmaker",
       "repository": "gravitl/netmaker",
-      "source_version": "36298edd",
-      "content_hash": "c1f1107c5b7ecc562a44d9347c4f41fa425aca0626025cdc09eb3f571a9a2241",
+      "source_version": "1c336c19",
+      "content_hash": "d9ab086c56d9f5eba193c17f4145a0e82a4f029358c2be37bc984259ad92ef6a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T10:04:41.368Z"
+      "persisted_at": "2026-12-15T06:36:10.654Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core",
@@ -271481,8 +271491,8 @@
       "slug": "chrisbanes-skills",
       "platform": "github",
       "source_url": "https://github.com/chrisbanes/skills",
-      "source_version": "ebe05927",
-      "content_hash": "d578300676ae7b52eea5d443fe521bdf013adea2a0ba6ecb56d5f169463ce771",
+      "source_version": "dff8980e",
+      "content_hash": "6578536e0f8004fddfe44b2be9d83f7b0c6e616adcde999a8c77d68334dc0088",
       "dossier_path": "07_PROJECT_LEARNING/chrisbanes-skills-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chrisbanes-skills-learnings.md",
       "promoted_rules": [
@@ -271525,6 +271535,11 @@
           "number": 12923,
           "title": "Route planning through the selected tracker binding",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14116,
+          "title": "follow-up floor, intake floor and review rigor controls",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271532,7 +271547,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T12:31:48.333Z",
+      "verified_at": "2026-12-15T06:36:03.404Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271574,10 +271589,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-technical-construction-intelligence-chrisbanes-skills-core-inv.md",
       "title": "Technical Construction Intelligence: chrisbanes/skills Core Invariants",
       "repository": "chrisbanes/skills",
-      "source_version": "ebe05927",
-      "content_hash": "4a65394461f361fc396ee88f6db987cc67832bb4d464c2070bbb27af2151bb07",
+      "source_version": "dff8980e",
+      "content_hash": "22f280b1cfc62e2db923b7561a4a93b9711b6b21174b309fb47492f955c115c8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T12:31:49.571Z"
+      "persisted_at": "2026-12-15T06:36:04.335Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chrisbanes-skills": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chrisbanes-skills",
@@ -271586,10 +271601,10 @@
       "relative_path": "08_VERIFICATION/chrisbanes-skills-verification-protocol-empirical-defect-shield-for-chrisbanes-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for chrisbanes/skills",
       "repository": "chrisbanes/skills",
-      "source_version": "ebe05927",
-      "content_hash": "073681f19ed9cde8c3bde296bf868557d41c6606d3056b57a6b8ce6c53e53086",
+      "source_version": "dff8980e",
+      "content_hash": "b0e94ef664c9b13290dfbd90991ef1aa2f8d4570ce91a01504cf43255750158a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T12:31:49.911Z"
+      "persisted_at": "2026-12-15T06:36:04.651Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants",
@@ -271599,9 +271614,9 @@
       "title": "Technical Construction Intelligence: chrisbanes-skills-learnings Core Invariants",
       "repository": "chrisbanes-skills-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea0613e34b217ac008cadac557231c951042fa69eae694a3c04e8d2ecf5c4848",
+      "content_hash": "173282e1896854091298731f57bc0f7e46904b5b83ad8a83ed32a85ca8c4f599",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T12:32:06.411Z"
+      "persisted_at": "2026-12-15T06:36:16.138Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chrisbanes-skills-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chrisbanes-skills-learnings",
@@ -271611,9 +271626,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chrisbanes-skills-learnings",
       "repository": "chrisbanes-skills-learnings",
       "source_version": "HEAD",
-      "content_hash": "cfb9a56f6a03707d26913b2a27ac4dd2885fc88014d7ab06c723dedf15413bfb",
+      "content_hash": "fe33331635672c747f26312897a10328ea19969a22290f7959c7c26761705ab8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T12:32:06.745Z"
+      "persisted_at": "2026-12-15T06:36:16.398Z"
     },
     "rule-8717": {
       "learning_id": "rule-8717",
@@ -292303,10 +292318,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "repository": "gravitl/netmaker",
-      "source_version": "15167e84",
-      "content_hash": "0f9bf2badfee065f22a0923cf281276472ec29876d995cd290ce5221b5521e84",
+      "source_version": "1c336c19",
+      "content_hash": "919895a1820b52fa96c122e002826c66703ca9154a09af988424a0b918c7fd81",
       "domain_letter": "I",
-      "persisted_at": "2026-12-10T01:24:13.379Z"
+      "persisted_at": "2026-12-15T06:36:10.343Z"
     },
     "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes": {
       "item_id": "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes",
@@ -294261,9 +294276,9 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "repository": "opentofu-opentofu-learnings",
       "source_version": "HEAD",
-      "content_hash": "f94c7627f540fb42cad2029b4734058476fe66896418c8894ea10896011ed9ea",
+      "content_hash": "fde5a6c2b6a24f1049a53116cfae3febeaa310f8e18e54b55a9b3d27f9b1d514",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T08:49:38.144Z"
+      "persisted_at": "2026-12-15T06:36:17.596Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu-learnings",
@@ -294273,9 +294288,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for opentofu-opentofu-learnings",
       "repository": "opentofu-opentofu-learnings",
       "source_version": "HEAD",
-      "content_hash": "34e903bf3bc76ac3945f7375720990408a9d131d831c04f83f7244a5a00fe58f",
+      "content_hash": "91a44560eb378a160b05745d8475ce3f8463314fda0674f5f788c18e07257ede",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T08:49:38.932Z"
+      "persisted_at": "2026-12-15T06:36:17.854Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
@@ -437561,10 +437576,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-mtkennerly-ludusavi-deployment-operations-intelligence-mtkennerly-ludusavi-core-.md",
       "title": "Deployment & Operations Intelligence: mtkennerly/ludusavi Core Invariants",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "89705cf2",
-      "content_hash": "a35194b12e50e483ec523908b1d802b33b11c7467ccbd2cd9c1ea8203b95e95b",
+      "source_version": "c9cd3a2d",
+      "content_hash": "ffabcd04ce35005231c1550f7ddec6f09f2f3a6d0caf1ca0d8e1a537c1d5ca6a",
       "domain_letter": "L",
-      "persisted_at": "2026-12-13T20:06:01.591Z"
+      "persisted_at": "2026-12-15T06:35:59.298Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi",
@@ -437573,10 +437588,10 @@
       "relative_path": "12_DECISIONS/ADR-mtkennerly-ludusavi-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludu.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "89705cf2",
-      "content_hash": "ddee7ccb45c29c88590030fd7a9aedbbf413c148a2b4a9d520b30a96edb7bdd4",
+      "source_version": "c9cd3a2d",
+      "content_hash": "c491673cb395d999c0ee44956e94a5775da1d5e9fd85cddf48b241b45c273f6d",
       "domain_letter": "L",
-      "persisted_at": "2026-12-13T20:06:01.906Z"
+      "persisted_at": "2026-12-15T06:35:59.573Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi",
@@ -437585,10 +437600,10 @@
       "relative_path": "08_VERIFICATION/mtkennerly-ludusavi-verification-protocol-empirical-defect-shield-for-mtkennerly.md",
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly/ludusavi",
       "repository": "mtkennerly/ludusavi",
-      "source_version": "89705cf2",
-      "content_hash": "e043edfa6d7b4259e700460c486e14e2e29f09f02f9b25f8fd271d21d8b2ee94",
+      "source_version": "c9cd3a2d",
+      "content_hash": "444226819cfda6cb048cfcad8843e72c4773d61ca314ed156a773133d91e9572",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T20:06:02.200Z"
+      "persisted_at": "2026-12-15T06:35:59.796Z"
     },
     "rule-12431": {
       "learning_id": "rule-12431",
@@ -437624,9 +437639,9 @@
       "title": "Deployment & Operations Intelligence: mtkennerly-ludusavi-learnings Core Invariants",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "75f080ff07d6945bf2d7e2300c05b5c9319dc7ed80f1f07dd92daefdb8bce8e1",
+      "content_hash": "075b5740835d235db626180a7c366a064fdeea06d11c2d53ab5b5c44b6a2419c",
       "domain_letter": "L",
-      "persisted_at": "2026-12-13T20:06:11.419Z"
+      "persisted_at": "2026-12-15T06:36:14.419Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-mtkennerly-ludusavi-learnings",
@@ -437636,9 +437651,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "d06ad165f7c6dc05582af7b10749e1b1523437e0f73470a0cd1b2bf61dbc62ba",
+      "content_hash": "81fb784198f67781a806653167b655ed600ce5b8f917432433ce482b41bfe9c7",
       "domain_letter": "L",
-      "persisted_at": "2026-12-13T20:06:11.795Z"
+      "persisted_at": "2026-12-15T06:36:14.686Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mtkennerly-ludusavi-learnings",
@@ -437648,9 +437663,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mtkennerly-ludusavi-learnings",
       "repository": "mtkennerly-ludusavi-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4683b608110e65f5485a37214d2ededc70e1b3bc1486d27713bbac8042fdbcd",
+      "content_hash": "ad2e746e64dc15d38198da8dc0f92f82dfc385bcd66ccb9f90a1be1e8cd7cef7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T20:06:12.064Z"
+      "persisted_at": "2026-12-15T06:36:14.919Z"
     },
     "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged": {
       "item_id": "candidate_directive-a11y-keep-nested-list-collection-info-and-task-checkbox-role-out-of-the-merged",
@@ -446198,8 +446213,8 @@
       "slug": "mtkennerly-ludusavi",
       "platform": "github",
       "source_url": "https://github.com/mtkennerly/ludusavi",
-      "source_version": "89705cf2",
-      "content_hash": "3c75be318f718a02319a8d673733d6f8e7c18291587745fab84a832d943abd99",
+      "source_version": "c9cd3a2d",
+      "content_hash": "0efb677a15d1104a5353c018565ffac24977bb49013d66c2b5616c0a75fe5ca4",
       "dossier_path": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mtkennerly-ludusavi-learnings.md",
       "promoted_rules": [
@@ -446227,6 +446242,11 @@
           "number": 13882,
           "title": "Empirical Invariant Guard in en-US.ftl",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14115,
+          "title": "Update Flatpak script to set commit",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -446234,7 +446254,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T20:06:00.376Z",
+      "verified_at": "2026-12-15T06:35:58.316Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -501479,6 +501499,122 @@
       "content_hash": "05ec4e28ac26fd19e5f5bcf31415c1ece48241e5883ed740fd432901dd44c900",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T06:24:38.480Z"
+    },
+    "rule-14115": {
+      "learning_id": "rule-14115",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14115,
+      "title": "Update Flatpak script to set commit",
+      "source_url": "https://github.com/mtkennerly/ludusavi",
+      "source_version": "c9cd3a2d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T06:35:58.316Z"
+    },
+    "candidate_directive-update-flatpak-script-to-set-commit": {
+      "item_id": "candidate_directive-update-flatpak-script-to-set-commit",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VS8Q-update-flatpak-script-to-set-commit.md",
+      "title": "Update Flatpak script to set commit",
+      "repository": "mtkennerly-ludusavi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ccd3545cfdb6742d6738711858fa6dd3382fdc944468f3ae7cc5b996155f8abd",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-15T06:36:14.139Z"
+    },
+    "rule-14116": {
+      "learning_id": "rule-14116",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14116,
+      "title": "follow-up floor, intake floor and review rigor controls",
+      "source_url": "https://github.com/chrisbanes/skills",
+      "source_version": "dff8980e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T06:36:03.404Z"
+    },
+    "candidate_directive-follow-up-floor-intake-floor-and-review-rigor-controls": {
+      "item_id": "candidate_directive-follow-up-floor-intake-floor-and-review-rigor-controls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VKGT-follow-up-floor-intake-floor-and-review-rigor-controls.md",
+      "title": "follow-up floor, intake floor and review rigor controls",
+      "repository": "chrisbanes/skills",
+      "source_version": "dff8980e",
+      "content_hash": "d85de0a36d1084db75599e3cc44c1ec7334dc57b51f759f6973acaad2768441d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T06:36:04.062Z"
+    },
+    "rule-14117": {
+      "learning_id": "rule-14117",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14117,
+      "title": "Delayed data resource has a null prior value",
+      "source_url": "https://github.com/opentofu/opentofu",
+      "source_version": "48c49372",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T06:36:06.566Z"
+    },
+    "candidate_directive-delayed-data-resource-has-a-null-prior-value": {
+      "item_id": "candidate_directive-delayed-data-resource-has-a-null-prior-value",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VUOZ-delayed-data-resource-has-a-null-prior-value.md",
+      "title": "Delayed data resource has a null prior value",
+      "repository": "opentofu-opentofu-learnings",
+      "source_version": "HEAD",
+      "content_hash": "19b6a7543e26ada82f224c629b7f782774b45e05126eaba627ca720b6f2bc773",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T06:36:17.321Z"
+    },
+    "rule-14118": {
+      "learning_id": "rule-14118",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14118,
+      "title": "NM-400 Phase 1: Tag Memberships Flattening",
+      "source_url": "https://github.com/gravitl/netmaker",
+      "source_version": "1c336c19",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T06:36:09.417Z"
+    },
+    "candidate_directive-nm-400-phase-1-tag-memberships-flattening": {
+      "item_id": "candidate_directive-nm-400-phase-1-tag-memberships-flattening",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VP3J-nm-400-phase-1-tag-memberships-flattening.md",
+      "title": "NM-400 Phase 1: Tag Memberships Flattening",
+      "repository": "gravitl/netmaker",
+      "source_version": "1c336c19",
+      "content_hash": "c03aec7b1899bd0ab861dfe4c0ed641870409df824920aa87201e0c1a2b074bf",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T06:36:10.064Z"
+    },
+    "candidate_directive-orchestrate-follow-up-floor-intake-floor-and-review-rigor-controls": {
+      "item_id": "candidate_directive-orchestrate-follow-up-floor-intake-floor-and-review-rigor-controls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VTJX-orchestrate-follow-up-floor-intake-floor-and-review-rigor-controls.md",
+      "title": "orchestrate: follow-up floor, intake floor and review rigor controls",
+      "repository": "chrisbanes-skills-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8ceb6a99f000dad4e6049025837f2d840f72d8bceb1bc7c08f1ecc3f70bb1f61",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T06:36:15.838Z"
     }
   },
   "ai-builder-brain": {

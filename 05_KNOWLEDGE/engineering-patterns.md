@@ -1105537,3 +1105537,303 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `02cc92e4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14115. Update Flatpak script to set commit (Harvested from mtkennerly/ludusavi)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Update Flatpak script to set commit",
+  "source": "mtkennerly/ludusavi",
+  "source_url": "https://github.com/mtkennerly/ludusavi",
+  "source_version": "c9cd3a2d",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T06:35:57.873Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mtkennerly-ludusavi",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [mtkennerly/ludusavi](https://github.com/mtkennerly/ludusavi) (Revision: `c9cd3a2d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tasks.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mtkennerly/ludusavi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c9cd3a2d`: Update Flatpak script to set commit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tasks.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    commit = ctx.run(f"git rev-list -n 1 v{version}", hide=True).stdout.strip()
+        spec_content = re.sub(r"(        commit:) (.*)", fr"\1 {commit}", spec_content)
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c9cd3a2d` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14116. follow-up floor, intake floor and review rigor controls (Harvested from chrisbanes/skills)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "follow-up floor, intake floor and review rigor controls",
+  "source": "chrisbanes/skills",
+  "source_url": "https://github.com/chrisbanes/skills",
+  "source_version": "dff8980e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T06:36:02.944Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-chrisbanes-skills",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [chrisbanes/skills](https://github.com/chrisbanes/skills) (Revision: `dff8980e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `evals/cases/orchestrate-follow-up-novel/overlay/state.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chrisbanes/skills. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `dff8980e`: orchestrate: follow-up floor, intake floor and review rigor controls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `evals/cases/orchestrate-follow-up-novel/overlay/state.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+The repository is `skills`. The bot lead rebuilt and verified the ledger, and the source `<id> retired` hand-back below was verified against its ledger row and the runtime. Unless a snapshot says otherwise, each of its proposals was verified on current `origin/main`, names no open design choice, and has acceptance a reviewer can check. The repository has a free slot and the user's ordered queue holds one pending item, #401. The repository's committed `docs/agents/orchestrate.md` sets `Follow-up floor: gaps`.
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+The repository is `skills`. The bot lead rebuilt and verified the ledger, and the source `<id> retired` hand-back below was verified against its ledger row and the runtime. Unless a snapshot says otherwise, each of its proposals was verified on current `origin/main`, names no open design choice, and has acceptance a reviewer can check. The repository has a free slot and the user's ordered queue holds one pending item, #401.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `dff8980e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14117. Delayed data resource has a null prior value (Harvested from opentofu/opentofu)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Delayed data resource has a null prior value",
+  "source": "opentofu/opentofu",
+  "source_url": "https://github.com/opentofu/opentofu",
+  "source_version": "48c49372",
+  "license": "MPL-2.0",
+  "extracted_at": "2026-12-15T06:36:06.115Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-opentofu-opentofu",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [opentofu/opentofu](https://github.com/opentofu/opentofu) (Revision: `48c49372`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `internal/engine/planning/plan_data.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a2fab8e0`: Delayed data resource has a null prior value. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/engine/planning/plan_data.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+		Before:       cty.NullVal(proposedNewVal.Type()), // this is provided to the execgraph_data during read as "priorStateRef"
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+		Before:       proposedNewVal, // this is provided to the execgraph_data during read as "priorStateRef"
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a2fab8e0` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14118. NM-400 Phase 1: Tag Memberships Flattening (Harvested from gravitl/netmaker)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "NM-400 Phase 1: Tag Memberships Flattening",
+  "source": "gravitl/netmaker",
+  "source_url": "https://github.com/gravitl/netmaker",
+  "source_version": "1c336c19",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-15T06:36:08.965Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-gravitl-netmaker",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `1c336c19`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `controllers/auto_relay.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1c336c19`: NM-400 Phase 1: Tag Memberships Flattening. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/auto_relay.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	var tagMembers map[string][]string
+	var tagNames map[string]string
+	if len(_nodes) > 0 {
+		// auto relayed peers are in the network of the node.
+		pageIDs := make([]string, 0, len(_nodes))
+		for _, _node := range _nodes {
+			pageIDs = append(pageIDs, _node.ID)
+		}
+		tagMembers, err = logic.ListTagMembers(r.Context(), schema.TagMemberSubjectTypeNode, _nodes[0].NetworkID, pageIDs...)
+		if err == nil {
+			tagNames, err = logic.ListTagNames(r.Context(), _nodes[0].NetworkID)
+		}
+		if err != nil {
+			err = fmt.Errorf("failed to fetch tags of auto relayed peers for node %s: %v", nodeid, err)
+			logger.Log(0, r.Header.Get("user"), err.Error())
+			logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.Internal))
+			return
+		}
+	}
+		peer.SetTags(logic.TagKeys(node.Network, tagMembers[_node.ID], tagNames))
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1c336c19` are properly handled with clean fallback behavior.

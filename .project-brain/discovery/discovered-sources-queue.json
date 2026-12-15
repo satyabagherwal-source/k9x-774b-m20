@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T06:11:40.889Z",
+  "updated_at": "2026-12-15T06:36:15.316Z",
   "stats": {
-    "total_discovered": 18504,
-    "approved_pending_harvest": 17615,
+    "total_discovered": 18505,
+    "approved_pending_harvest": 17616,
     "harvested_count": 0,
     "rejected_count": 889,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17537,
+      "COMMUNITY_AND_EXPERT": 17538,
       "OFFICIAL_DOCUMENTATION": 551,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 10,
@@ -400895,6 +400895,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
         "fileName": "greptimeteam-greptimedb-learnings.md"
+      }
+    },
+    "SRC-6A223CC5B022": {
+      "id": "SRC-6A223CC5B022",
+      "url": "https://u:Q0Zhttps://u:x.authorization:@h`",
+      "title": "https://u:Q0Zhttps://u:x.authorization:@h`",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T06:36:15.316Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chrisbanes-skills-learnings.md",
+        "fileName": "chrisbanes-skills-learnings.md"
       }
     }
   }

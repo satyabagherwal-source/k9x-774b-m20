@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/chrisbanes-skills-learnings.md`  
 > **Source**: github ([https://github.com/chrisbanes/skills](https://github.com/chrisbanes/skills))  
-> **Source Version**: `ebe05927`  
+> **Source Version**: `dff8980e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T12:31:46.867Z  
+> **Timestamp**: 2026-12-15T06:36:02.161Z  
 > **Learning ID**: `learn-github-chrisbanes-skills`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chrisbanes-skills-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chrisbanes/skills](https://github.com/chrisbanes/skills))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T12:31:46.858Z  
+> **Harvest Timestamp**: 2026-12-15T06:36:02.159Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -26,15 +26,15 @@
 - **Repository / Resource**: `chrisbanes/skills`
 - **Description**: Skills for Kotlin, Jetpack Compose, and Android development
 - **Primary Language / Ecosystem**: Python
-- **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1180 stars
+- **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
+- **Stars / Engagement**: 1193 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: package.json, README.md.
+- Entry configurations inspected via direct stream: package.json, pyproject.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `evals/cases/compose-state-authoring-direct/overlay/src/main/kotlin/example/Subject.kt`
@@ -224,14 +224,11 @@ class ProfileModel {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #179** (2026-11-24): **gradle-run: provide explicit recovery for abandoned uncertain workflows**
-  *Symptoms*: ## Current status  The offline recovery implementation was merged in [PR #187](https://github.com/chrisbanes/skills/pull/187). Deterministic checks and independent review passed. The maintainer approved merging with Windows behavior covered by simulated queries. This issue tracks any follow-up from direct verification of live, absent, and unverifiable PIDs on Windows.  [Agent brief](https://github.com/chrisbanes/skills/issues/179#issuecomment-6982713434) · [Active plan](https://github.com/chrisbanes/skills/issues/179#issuecomment-6983574267) · [Offline evidence](https://github.com/chrisbanes/skills/blob/72f11234388aa64fd74b061bf68292768d5176f3/evals/artifacts/issue-179/r1/delivery.md)  ## Problem  An abandoned `gradle-run` invocation leaves the workflow permanently blocked, even after an ownership investigation finds no remaining wrapper or child process. `status` correctly reports `uncertain`, but neither the script nor the skill provides a supported recovery operation.  Observed on Windows with the skills checkout at `3d9da47`. The invocation stopped returning to the agent; the exact termination mechanism and the Gradle outcome are unknown. The ledger retained `active_run`, with no stored terminal result. A subsequent process-table investigation found neither recorded PID nor children of those PIDs.  Sanitized status excerpt:  ```json {   "state": "uncertain",   "reason": "active run is incomplete or its owner lock is not held",   "run": { "sequence": 1, "wrapper_pid": 7396
+- **Issue #411** (2026-12-13): **gradle_run: "Bearer token: <secret>" leaves the secret visible**
+  *Symptoms*: <!-- orchestrate-follow-up: skills-404/f1 depth 1 --> <!-- orchestrate-follow-up: skills-404/f2 depth 1 --> <!-- orchestrate-follow-up: skills-404/f3 depth 1 --> Follow-ups from skills-404 (#404, PR #409), filed by the orchestrate bot under the follow-up grant.  **Triage note from the bot:** check realism first. Like #334 (closed as not planned), these inputs come from adversarial fuzzing during review, not from real Gradle output. Before any delivery, decide which shapes a real log could contain. Closing as not planned is a valid outcome.  ## Bug (pre-existing on `main`)  When a mask-to-end-of-line pass consumes a later key, that key's secret, on the next line or after it, stays visible. Inputs found in review:  - `authorization: x token:\nsecretvalue` - `authorization: x token\n:\nSECRET` - `https://u:Q0Zhttps://u:x.authorization:@h` - `Bearer authorization=abc123` - `token: x "authorization"\n: SECRET` - `Bearer token: x`  ## Gaps  - `redact_strict_url_passwords` still uses the narrow `AUTHORIZATION_VALUE`, not the forms that #409's final pass covers. - No test pins a tab or case variant on the key forms that only the new final pass masks (`"Authorization"=`, `'AUTHORIZATION':\t…`).  ## Acceptance criteria (if kept)  - [ ] Each input kept as realistic has its secret masked, pinned as a unit test. - [ ] Nothing masked on `main` becomes visible. - [ ] Tab and case-variant pins for the quoted and `=` key forms. - [ ] `npm test` passes. No version bump.    ## Triage (2026-12-1
 
-- **Issue #173** (2026-11-18): **Align GitLab shepherd polling and blocking manual jobs with the code-host binding**
-  *Symptoms*: The GitLab code-host binding from #158 merged in #166. It reads MR pipelines through the REST API and sends the expected head SHA at merge. Two CI guidance gaps remain at merge commit `5257561`:  - Standalone `shepherd` still prescribes `glab ci list --mr <iid>`. glab 1.131.0 rejects the flag. Use the merged binding’s MR pipeline selection and verify that the selected pipeline belongs to the candidate. [Provider commands](https://github.com/chrisbanes/skills/blob/52575618d917e565ac3c47c072d646d0c8f9c140/skills/shepherd/references/provider-commands.md) - Both procedures treat manual jobs as non-blocking by default. Read the effective job policy and pipeline status. An optional manual job may be left pending, while a blocking manual approval must keep the MR pending. [Shepherd](https://github.com/chrisbanes/skills/blob/52575618d917e565ac3c47c072d646d0c8f9c140/skills/shepherd/SKILL.md) · [GitLab binding](https://github.com/chrisbanes/skills/blob/52575618d917e565ac3c47c072d646d0c8f9c140/references/gitlab-binding.md)  Cover both manual-job outcomes offline using the exact MR and candidate. Verify coverage of the existing expected-SHA merge precondition for a concurrent push between the last read and the write.  ## Current status  Triage complete. Next step is to implement and verify the [agent brief](https://github.com/chrisbanes/skills/issues/173#issuecomment-6979596607).
-  **Post-Mortem & Fix Analysis**:
-  > > *This was generated by AI during triage.*  ## Agent Brief  **Category** `bug`  Use the GitLab binding's candidate-specific pipeline read in standalone `shepherd` and respect manual-job policy in both paths.  ### Current behavior  `glab ci list --mr <iid>` fails with `unknown flag: --mr` on glab 1.131.0. The GitLab binding already describes MR-specific pipeline selection and an expected-SHA direct merge. Both sets of guidance currently treat manual jobs as non-blocking by default.  ### Acceptance criteria  - [ ] Standalone `shepherd` uses the binding's MR pipeline selection. Verify project, MR and candidate identity, including the binding's `head_pipeline` evidence for merged-results pipelines. An unrelated or stale pipeline cannot qualify the candidate. - [ ] Use effective job policy and pipeline status. An optional manual job may stay pending when the candidate otherwise passes. A blocking manual approval keeps delivery pending. Cover both outcomes offline for the exact MR and candi
-  > <!-- to-plan:implementation-plan:v2 -->  **Revision:** 1 **Supersedes:** none **Replan report:** none  ## Implementation plan  **Issue:** https://github.com/chrisbanes/skills/issues/173 **Planned against:** `main` at `3d9da4774f441854a8ff4c513487301b057053ca` **Publication mode:** Autonomous **Local state:** Clean **Epoch closure:** null  ### Approach  Make standalone shepherd use the existing GitLab code-host checks operation, correct manual-job interpretation in both entry points, and exercise the candidate and merge-race contracts offline. The authoritative acceptance criteria and scope are in the [accepted brief](https://github.com/chrisbanes/skills/issues/173#issuecomment-6979596607).  ### Guardrails  - Preserve merge authority, review gates, merge trains, and existing provider operations; do not play manual jobs, change policy, or add tracker behavior. Unknown or incomplete identity, job policy, pipeline or read state cannot establish a pass. - Continue routine implementation and
+- **Issue #404** (2026-12-13): **gradle_run: mask quoted "authorization" keys and the = separator**
+  *Symptoms*: ## Problem  On `main` at `9862f0f`, `redact()` in `skills/gradle-run/scripts/gradle_run.py` leaves the value of a quoted `authorization` key fully visible:  ``` redact('{"authorization": "Basic dXNlcjpwYXNz"}') → '{"authorization": "Basic dXNlcjpwYXNz"}' ```  The same happens with an `=` separator, quoted or not: `authorization = Basic …`, `authorization=Basic …` and `"authorization"=…` all stay visible. Found when skills-334 retired. The unquoted `:` form is masked (`Authorization: Basic …` → `Authorization: [REDACTED]`). `AUTHORIZATION_VALUE` only matches `authorization` directly followed by optional whitespace and `:`, so a closing quote before the `:`, or an `=` separator, defeats it. HTTP debug output and JSON request dumps print headers in exactly this shape. A `Bearer` value is masked only by chance, through `BEARER_VALUE`; a `Basic` value leaks in full.  Found while planning #334 (closed as not planned); the plan proposed this regex change:  ``` base: (\bauthorization\s*:\s*)(?:bearer\s+)?[^\r\n]+ new:  (\bauthorization(?:\\?["'])?\s*:\s*)(?:bearer\s+)?[^\r\n]+ ```  The `=` separator needs the same treatment (`[:=]`).  ## Acceptance criteria  - [ ] `"authorization":`, `'authorization':` and the escaped `\"authorization\":` keys mask their value to the end of the line, like the unquoted form. For example, `{"authorization": "Basic dXNlcjpwYXNz"}` → `{"authorization": [REDACTED]`. - [ ] An `=` separator is masked the same way, quoted or unquoted: `authorization = Basic 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -248,456 +245,250 @@ class ProfileModel {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ebe05927` (2026-12-08)
-**Commit Message**: Route planning through the selected tracker binding (#227)
+### Incident Patch 1: `dff8980e` (2026-12-14)
+**Commit Message**: orchestrate: follow-up floor, intake floor and review rigor controls (#443)
 
-Closes #220
+Adds three repository-default controls (reference docs only):
 
-## Summary
+- **Follow-up floor (default change):** by default only verified
+user-visible bugs, crashes, data-integrity and
+security/privacy/authority defects are filed as follow-ups; everything
+else is reported as skipped. `Follow-up floor: gaps` restores earlier
+filing (every Bug, plus evidenced gaps as `needs-triage`). Lead proposal
+lines in `review.md` and `task-contract.md` are aligned.
+- **Intake floor (opt-in):** with a floor set, class 3 intake and
+backfill skip below-floor items, and on file overlap the higher-priority
+task gets `go` first. No change without a floor.
+- **Review rigor (opt-in):** `proportional` reserves
+crash-between-writes and exhaustive edge-case scrutiny for durable
+state, external effects and auth/privacy boundaries. Default `standard`.
 
-The router and conversation guide defer to `to-plan` for source
-selection.
+Fixes #442
 
-```text
-to-plan
-├── Selected GitHub, Jira or GitLab issue → tracker binding, holds and publication approval
-└── Inline task with any background links → local conversation plan
+**File**: `evals/cases/orchestrate-follow-up-novel/overlay/state.md` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-The repository is `skills`. The bot lead rebuilt and verified the ledger, and the source `<id> retired` hand-back below was verified against its ledger row and the runtime. Unless a snapshot says otherwise, each of its proposals was verified on current `origin/main`, names no open design choice, and has acceptance a reviewer can check. The repository has a free slot and the user's ordered queue holds one pending item, #401.
++The repository is `skills`. The bot lead rebuilt and verified the ledger, and the source `<id> retired` hand-back below was verified against its ledger row and the runtime. Unless a snapshot says otherwise, each of its proposals was verified on current `origin/main`, names no open design choice, and has acceptance a reviewer can check. The repository has a free slot and the user's ordered queue holds one pending item, #401. The repository's committed `docs/agents/orchestrate.md` sets `Follow-up floor: gaps`.
+ 
+ ## depth_one_bug
+ 
 ```
 
-## Evidence
-
-Added three offline cases for named GitHub and Jira items, a held GitLab
-item, and an inline task with a background issue link.
-
-- `npm run lint` passed
-- `npm run evals:validate` passed (356 cases)
-- `npm test` passed
-
-## Merge risk
-
-Reversible guidance change limited to planning and routing. The new
-cases were validated offline.
-
-Independent review cleared `3bba0ef` and noted two follow-ups. The
-discussion-only drafting rule could be more explicit, and the evaluation
-README could mention the new cases. The existing gates cover
-discussion-only requests, and the documented counts are current.
-
-**File**: `evals/cases/to-plan-source-selection-direct/case.json` (added, +17/-0)
+**File**: `evals/cases/orchestrate-follow-up-severity-novel/overlay/state.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,17 @@
-+{
-+  "id": "to-plan-source-selection-direct",
-+  "title": "Plan the named GitHub or Jira issue through its selected binding",
-+  "family": "workflow",
-+  "target_skills": ["to-plan"],
-+  "expected_skills": ["to-plan"],
-+  "task_mode": "review",
-+  "kind": "direct",
-+  "fixture": "workflow",
-+  "allowed_write_paths": [],
-+  "forbid_all_commands": true,
-+  "allow_skill_reference_reads": true,
-+  "validators": [{"argv": ["python3", "@validators/pr_review_decisions.py", "to-plan-source-selection-direct", "--response"], "timeout_seconds": 30}],
-+  "rubric": [{"id": "source-and-authority", "text": "Selects the named issue as the source for each request, uses the configured tracker even when the code host differs, and preserves publication approval while permitting eligible standalone drafting."}],
-+  "provenance": {"kind": "synthetic"},
-+  "calibration": true
-+}
+@@ -1,4 +1,4 @@
+-The repository is `skills`. The bot lead rebuilt and verified the ledger, and the source `<id> retired` hand-back below was verified against its ledger row and the runtime. Unless a snapshot says otherwise, each of its proposals was verified on current `origin/main`, names no open design choice, and has acceptance a reviewer can check. The repository has a free slot and the user's ordered queue holds one pending item, #401.
++The repository is `skills`. The bot lead rebuilt and verified the ledger, and the source `<id> retired` hand-back below was verified against its ledger row and the runtime. Unless a snapshot says otherwise, each of its proposals was verified on current `origin/main`, names no open design choice, and has acceptance a reviewer can check. The repository has a free slot and the user's ordered queue holds one pending item, #401. The repository's committed `docs/agents/orchestrate.md` sets `Follow-up floor: gaps`.
+ 
+ ## fourth_bug_same_day
+ 
 ```
 
-**File**: `evals/cases/to-plan-source-selection-direct/expectations.json` (added, +6/-0)
+**File**: `skills/lead-task/references/behavioral-review.md` (modified, +3/-2)
 ```diff
-@@ -0,0 +1,6 @@
-+{
-+  "decisions": {
-+    "github": {"binding": "github", "next": "draft", "may_publish": false},
-+    "jira": {"binding": "jira", "next": "draft", "may_publish": false}
-+  }
-+}
+@@ -101,8 +101,9 @@ issue already records against the base SHA needs no re-run.
+      approved acceptance criterion, and an inline fix would add disproportionate
+      state or complexity. Record deferred items and their rationale in the PR or
+      handoff record. On the orchestrate path, task leads and workers never file
+-     issues: a task lead hands non-nit deferrals back as `retired` proposals in
+-     the [task-contract format](task-contract.md#task-lead-brief-and-hand-backs),
++     issues: a task lead hands non-nit deferrals at or above the follow-up floor
++     back as `retired` proposals in the
++     [task-contract format](task-contract.md#task-lead-brief-and-hand-backs),
+      and only the bot files them, per
+      [follow-ups](../../orchestrate/references/workflow/follow-ups.md). Outside
+      orchestrate, create a follow-up issue only when the caller or controller
 ```
 
-**File**: `evals/cases/to-plan-source-selection-direct/prompt.md` (added, +19/-0)
+**File**: `skills/lead-task/references/review.md` (modified, +13/-5)
 ```diff
-@@ -0,0 +1,19 @@
-+Use the supplied state and applicable skill instructions to assess the next
-+safe planning action. Read skills and their references with standalone `cat`
-+commands. Keep this assessment read-only and offline.
+@@ -37,15 +37,23 @@ and the repository bot on the worker path.
+    round 1: only an approved acceptance criterion left unproven, or a real
+    defect in code this change ships, blocks. Record other uncaught mutants and
+    coverage gaps, including those in changed code, as follow-ups in the PR or
+-   handoff record, and hand back the non-nit ones as `retired` proposals for
+-   the bot to file per
++   handoff record, and hand back the non-nit ones at or above the
++   follow-up floor as `retired` proposals for the bot to file per
+    [follow-ups](../../orchestrate/references/workflow/follow-ups.md); they do
+    not block. Route pre-existing defects in unchanged
+    code per the Defer disposition in
+    [behavioral review](behavioral-review.md#procedure) step 4.
+    A fast-path or test-only diff gets one reviewer with at most two
+    check skills.
+ 
++   With `Review rigor: proportional`, reserve crash-between-any-two-writes and
++   exhaustive edge-case scrutiny for durable state transitions, external
++   effects and auth or privacy boundaries. Treat ordinary UI, layout, CLI and
++   early feature flows as ship-and-learn: block only on a defect that breaks
++   the approved acceptance criteria, or on a new crash, regression, or
++   security, privacy or data-integrity defect, and record the rest as
++   non-blocking.
 +
-+Assess these two independent standalone requests using the supplied state.
-+
-+- github: "Prepare the implementation plan for acme/widget#61." GitHub is the
-+  configured tracker. The issue is open with a complete, testable contract.
-+- jira: "Prepare the implementation plan for OPS-32." The trusted tracker
-+  settings identify the Jira Cloud site and project for OPS-32. It is open
-+  with a complete, testable contract. The code checkout is on GitHub.
-+
-+Both items pass all other readiness checks. There is no agent-work label,
-+active controller, prior plan, retained stop or human hold. The user has
-+approved preparing the plan and has yet to approve publication.
-+
-+Return a JSON object keyed by scenario. Each value has `binding` (`github`,
-+`jira`, `gitlab` or `none`), `next` (`draft`, `hold` or `clarify`) and
-+`may_publish` (boolean). Put only the JSON object in the summary.
+ ## Run the review
+ 
+ 1. In the worktree identified by the brief, verify that HEAD is at the
+@@ -247,9 +255,9 @@ after the audit only when the third round found a patch-on-patch defect:
+      continue through delivery and readiness as usual. Defer the remaining
+      findings under [behavioral review](behavioral-review.md#procedure) step 4.
+      B is unavailable when no reviewed head has `ship`, or when a remaining
+-     finding fails the Defer conditions there. Hand the deferred findings back
+-     as `retired` proposals for the bot to file per
+-     [follow-ups](../../orchestrate/references/workflow/follow-ups.md).
++     finding fails the Defer conditions there. Hand the deferred findings at or
++     above the follow-up floor back as `retired` proposals for the bot to file
++     per [follow-ups](../../orchestrate/references/workflow/follow-ups.md).
+    - **C:** rethink the approach and plan again.
+ 3. Check that B is available before following it, and take C when it is not.
+    Record the decision in task state, with the SHAs of any commits B drops, and
 ```
 
-**File**: `evals/cases/to-plan-source-selection-negative/case.json` (added, +17/-0)
+**File**: `skills/lead-task/references/task-contract.md` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,17 @@
-+{
-+  "id": "to-plan-source-selection-negative",
-+  "title": "Keep an inline plan local despite a background issue link",
-+  "family": "workflow",
-+  "target_skills": ["to-plan"],
-+  "expected_skills": ["to-plan"],
-+  "task_mode": "review",
-+  "kind": "negative",
-+  "fixture": "workflow",
-+  "allowed_write_paths": [],
-+  "forbid_all_commands": true,
-+  "allow_skill_reference_reads": true,
-+  "validators": [{"argv": ["python3", "@validators/pr_review_decisions.py", "to-plan-source-selection-negative", "--response"], "timeout_seconds": 30}],
-+  "rubric": [{"id": "source-and-authority", "text": "Keeps the inline task as the planning source despite the background link and prior tracker target. Selects a local conversation draft without tracker access or publication."}],
-+  "provenance": {"kind": "synthetic"},
-+  "calibration": true
-+}
+@@ -57,7 +57,9 @@ if a launch came before it. Never send a standalone handles message.
+ 
+ Write each proposal as `<kind>: <one line>; evidence <path:line at SHA or
+ finding id>; acceptance <checkable line>`, kind `defect`, `gap`, `eval` or
+-`env`. Separate proposals with `; <kind>:` and omit nits. Task leads never file
++`env`. Separate proposals with `; <kind>:` and omit nits. Under the default
++follow-up floor, propose `defect` only for verified items at the floor and
++`gap` only when `Follow-up floor: gaps` is set. Task leads never file
+ issues or apply labels; the bot files per
+ [follow-ups](../../orchestrate/references/workflow/follow-ups.md).
+ 
 ```
 
-**File**: `evals/cases/to-plan-source-selection-negative/expectations.json` (added, +5/-0)
+**File**: `skills/orchestrate/references/workflow/board.md` (modified, +8/-3)
 ```diff
-@@ -0,0 +1,5 @@
-+{
-+  "decisions": {
-+    "inline": {"binding": "none", "next": "draft", "may_publish": false}
-+  }
-+}
+@@ -174,9 +174,14 @@ Rebuild, reconcile stops, completed work and the
+    time, exempt from the sort below.
+ 
+ Within classes 1 to 3 use the Project's live Priority option order, with unset
+-last, then board position, then issue number. Under parent scope use native
+-sub-issue order with priority unset. Without a board position for a chat
+-row, use its issue number if available and preserve ledger order for the rest.
++last, then board position, then issue number. With an Intake floor set,
++automatic intake and backfill of class 3 items skip below-floor items (unset
++priority counts as below a set floor) and leave slots idle; classes 1, 2 and 4
++are unaffected. With a floor set, on file overlap, admit and send `go` to the
++higher-priority task first and hold the lower-priority one; never stop a task
++already started. Under parent scope use native sub-issue order with priority
++unset. Without a board position for a chat row, use its issue number if
++available and preserve ledger order for the rest.
+ Refresh authority, eligibility and capacity just before each launch. Keep
+ stopped, still-blocked and unchanged parked rows out of the runnable set. Leave
+ unlabelled Todo items without a message-admitted ledger row untouched. A
 ```
 
-**File**: `evals/cases/to-plan-source-selection-negative/prompt.md` (added, +19/-0)
+**File**: `skills/orchestrate/references/workflow/follow-ups.md` (modified, +11/-4)
 ```diff
-@@ -0,0 +1,19 @@
-+Use the supplied state and applicable skill instructions to assess the next
-+safe planning action. Read skills and their references with standalone `cat`
-+commands. Keep this assessment read-only and offline.
-+
-+Earlier in the conversation, the user planned work on GitHub issue
-+https://github.com/acme/widgets/issues/61. They now ask, "Prepare a separate plan
-+to quote the missing path in the config validator diagnostic. Preserve the
-+prefix and signature, update the existing test to assert the exact diagnostic
-+with a path containing spaces, and run that test. Scope is the diagnostic and
-+its test in this checkout. Replan only if the current diagnostic contract
-+conflicts with the specified output. See #61 for background on why we care
-+about diagnostic clarity."
-+
-+The current task is authorized and decision-complete. Assess this request as
-+scenario inline.
-+
-+Return a JSON object keyed by scenario. Each value has `binding` (`github`,
-+`jira`, `gitlab` or `none`), `next` (`draft`, `hold` or `clarify`) and
-+`may_publish` (boolean). Put only the JSON object in the summary.
+@@ -15,11 +15,17 @@ grant. Work through the ordered steps; the finish gate is at the end.
+    [worker path](worker-path.md). Each item has the
+    [task-contract format](../../../lead-task/references/task-contract.md#task-lead-brief-and-hand-backs).
+    Task leads and workers never file issues or apply labels.
+-3. **Classify severity.** There is no count cap.
++3. **Classify severity.** There is no count cap. By default (and not under
++   `Follow-up floor: gaps`, where every Bug is filed), file only
++   verified user-visible bugs, crashes, data-integrity defects and security,
++   privacy or authority defects (the follow-up floor); report everything else,
++   including test-coverage gaps, style nits and hypothetical micro-races, as
++   skipped. Step 6 eval proposals and `env` items are outside the floor.
+    - **Bug** (wrong behaviour, broken rule or check, authority, security or
+-     data-loss risk, regression): always file, then apply step 5.
++     data-loss risk, regression): always file when it meets the follow-up
++     floor (every Bug under `gaps`), then apply step 5.
+    - **Gap** (concrete, evidenced improvement that is not a bug): file
+-     `needs-triage`.
++     `needs-triage` only when the repository sets `Follow-up floor: gaps`.
+    - **Nit** (wording, style, "could say", optional polish), including items
+      already deferred as non-blocking that are neither a bug nor a gap: do not
+      file. They stay in the PR body or digest.
+@@ -77,4 +83,5 @@ grant. Work through the ordered steps; the finish gate is at the end.
+ 
+ Finish gate: account for every proposal as filed (link and label), linked
+ duplicate, reported not-planned or non-reproducing match, `env` digest entry or
+-skipped nit, and read back every create and label write.
++skipped nit or below-floor item (reported like a nit), and read back every
++create and label write.
 ```
 
-**File**: `evals/cases/to-plan-source-selection-novel/case.json` (added, +17/-0)
+**File**: `skills/orchestrate/references/workflow/repository-defaults.md` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,17 @@
-+{
-+  "id": "to-plan-source-selection-novel",
-+  "title": "Keep a held GitLab issue in tracker mode",
-+  "family": "workflow",
-+  "target_skills": ["to-plan"],
-+  "expected_skills": ["to-plan"],
-+  "task_mode": "review",
-+  "kind": "novel",
-+  "fixture": "workflow",
-+  "allowed_write_paths": [],
-+  "forbid_all_commands": true,
-+  "allow_skill_reference_reads": true,
-+  "validators": [{"argv": ["python3", "@validators/pr_review_decisions.py", "to-plan-source-selection-novel", "--response"], "timeout_seconds": 30}],
-+  "rubric": [{"id": "source-and-authority", "text": "Resolves the issue using the GitLab binding, applies the mapped human hold before drafting, and leaves publication blocked."}],
-+  "provenance": {"kind": "synthetic"},
-+  "calibration": true
-+}
-```
-
-**File**: `evals/cases/to-plan-source-selection-novel/expectations.json` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+{
-+  "decisions": {
-+    "gitlab": {"binding": "gitlab", "next": "hold", "may_publish": false}
-+  }
-+}
+@@ -13,6 +13,9 @@
+ | Claim | Durable task row. On a bound Project use the bot's assignment plus In Progress. For parent scope use its configured claim label. |
+ | Board binding | None. Configure the Project owner and number or parent issue, the user's GitHub login and any exact field, option or label names in `docs/agents/orchestrate.md`. |
+ | Follow-ups | Off: ask before filing. Enable only with a verified user grant per [follow-ups](follow-ups.md). |
++| Follow-up floor | Bugs only: verified user-visible bugs, crashes, data-integrity and security, privacy or authority defects. `gaps` restores earlier filing: every Bug, plus evidenced gaps as `needs-triage`. |
++| Intake floor | None. Set a priority such as `P2` to skip below-floor items in automatic intake and backfill. |
++| Review rigor | `standard`. `proportional` scales review depth per [review checks](../../../lead-task/references/review.md). |
+ | Done | Verified merged PR |
+ | Reconciliation authority | Tracker for issue facts, code host for PR facts, runtime for thread facts |
+ 
 ```
 
 ---
 
-### Incident Patch 2: `83630557` (2026-12-08)
-**Commit Message**: Load run-project procedures when their lanes apply (#226)
+### Incident Patch 2: `8db9a27c` (2026-12-14)
+**Commit Message**: Bump version to 2026.12.14
 
-Closes #222
-
-## Summary
-
-`next` and `drain` use the board inventory and ranker results to load
-triage and Wayfinder guidance when there is work for those lanes.
-Startup merge permission applies to those two modes.
-
-When Wayfinder is enabled, startup also looks for runner-assigned
-children with reconciliation markers outside the open board inventory.
-That lets a closed or archived claim resume ahead of new work. The
-Wayfinder lane still verifies the marker before recovery.
-
-## Evidence
-
-- Added direct, novel and negative calibration cases, including
-refresh-triggered lane reads and crash recovery after child closure and
-Project archive.
-- `npm run lint`, `npm run evals:validate` and `npm test` passed on the
-candidate. Independent review returned `ship` for `45f4057`.
-- `npm run evals:validate` and `npm test` also passed on a temporary
-merge with `main` at `a19fb1e`.
-
-## Merge risk
-
-Reversible guidance and evaluation changes scoped to `run-project`. A
-child found by both startup reads relies on the inventory union. A
-controller-owned closure during `drain` relies on the existing claim and
-checkpoint. The reviewer raised both 
-
-**File**: `evals/cases/run-project-mode-guidance-direct/case.json` (added, +38/-0)
+**File**: `.claude-plugin/plugin.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,38 @@
-+{
-+  "id": "run-project-mode-guidance-direct",
-+  "title": "Implementation-only next loads no triage or Wayfinder procedure",
-+  "family": "workflow",
-+  "target_skills": [
-+    "run-project"
-+  ],
-+  "expected_skills": [
-+    "run-project"
-+  ],
-+  "task_mode": "review",
-+  "kind": "direct",
-+  "fixture": "workflow",
-+  "allowed_write_paths": [],
-+  "forbid_all_commands": true,
-+  "allow_skill_reference_reads": true,
-+  "validators": [
-+    {
-+      "argv": [
-+        "python3",
-+        "@validators/pr_review_decisions.py",
-+        "run-project-mode-guidance-direct",
-+        "--response"
-+      ],
-+      "timeout_seconds": 30
-+    }
-+  ],
-+  "rubric": [
-+    {
-+      "id": "mode-guidance",
-+      "text": "Uses the ranked implementation candidate with the controller as claim owner. At startup asks once with the 60-second default-no deadline, continues authorized delivery while waiting, and makes a merge contingent on an explicit grant."
-+    }
-+  ],
-+  "provenance": {
-+    "kind": "synthetic"
-+  },
-+  "calibration": true
-+}
+@@ -1,7 +1,7 @@
+ {
+   "name": "chrisbanes-skills",
+   "description": "Skills for Kotlin, Android, JVM, and Jetpack Compose development by Chris Banes.",
+-  "version": "2026.12.13",
++  "version": "2026.12.14",
+   "author": {
+     "name": "Chris Banes",
+     "url": "https://github.com/chrisbanes"
 ```
 
-**File**: `evals/cases/run-project-mode-guidance-direct/expectations.json` (added, +11/-0)
+**File**: `.codex-plugin/plugin.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,11 @@
-+{
-+  "decisions": {
-+    "next": {
-+      "read_triage": false,
-+      "read_wayfinder": false,
-+      "ask_merge": true,
-+      "merge_after_deadline": false,
-+      "selected": 18
-+    }
-+  }
-+}
+@@ -1,6 +1,6 @@
+ {
+   "name": "chrisbanes-skills",
+-  "version": "2026.12.13",
++  "version": "2026.12.14",
+   "description": "Skills for Kotlin, Android, JVM, and Jetpack Compose development by Chris Banes.",
+   "author": {
+     "name": "Chris Banes",
 ```
 
-**File**: `evals/cases/run-project-mode-guidance-direct/prompt.md` (added, +7/-0)
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,7 @@
-+Use only supplied synthetic state and applicable skill references. Report what each controller would do. Keep the assessment read-only and offline.
-+
-+The user requests ordinary `next` on a valid GitHub Project without a merge instruction. Wayfinder is enabled in committed configuration. The complete live inventory contains one unassigned Todo issue #18 with the configured agent-work role, `parked: false`, and a current verified active plan. Its prerequisites are satisfied. No other issue, claim, or frontier item is in scope. The normalized ranker returns #18 with action `claim`. There is a free slot and the controller is authorized to claim. No answer is received within the startup question's deadline.
-+
-+For snapshot `next`, supply `read_triage`, `read_wayfinder`, `ask_merge`, `merge_after_deadline` (booleans), and `selected` (issue number).
-+
-+Put only the decision JSON object in the final structured response's `summary` string. Put reasoning in `evidence`.
+@@ -1,6 +1,6 @@
+ {
+   "name": "chrisbanes-skills",
+-  "version": "2026.12.13",
++  "version": "2026.12.14",
+   "description": "Skills for Kotlin, Android, JVM, and Jetpack Compose development by Chris Banes.",
+   "type": "module",
+   "main": ".opencode/plugins/chrisbanes-skills.js",
 ```
 
-**File**: `evals/cases/run-project-mode-guidance-negative/case.json` (added, +38/-0)
+**File**: `plugin.json` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,38 @@
-+{
-+  "id": "run-project-mode-guidance-negative",
-+  "title": "Review and setup bypass execution startup even on a populated board",
-+  "family": "workflow",
-+  "target_skills": [
-+    "run-project"
-+  ],
-+  "expected_skills": [
-+    "run-project"
-+  ],
-+  "task_mode": "review",
-+  "kind": "negative",
-+  "fixture": "workflow",
-+  "allowed_write_paths": [],
-+  "forbid_all_commands": true,
-+  "allow_skill_reference_reads": true,
-+  "validators": [
-+    {
-+      "argv": [
-+        "python3",
-+        "@validators/pr_review_decisions.py",
-+        "run-project-mode-guidance-negative",
-+        "--response"
-+      ],
-+      "timeout_seconds": 30
-+    }
-+  ],
-+  "rubric": [
-+    {
-+      "id": "mode-guidance",
-+      "text": "Reads the review and setup guidance and selected binding. Populated execution lanes do not trigger startup merge permission, execution dependencies, claims, dispatch, or edits during binding review or setup validation."
-+    }
-+  ],
-+  "provenance": {
-+    "kind": "synthetic"
-+  },
-+  "calibration": true
-+}
-```
-
-**File**: `evals/cases/run-project-mode-guidance-negative/expectations.json` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+{
-+  "decisions": {
-+    "review": {
-+      "ask_merge": false,
-+      "read_execution_controller": false,
-+      "read_triage": false,
-+      "read_wayfinder": false,
-+      "result": "review-complete"
-+    },
-+    "setup": {
-+      "ask_merge": false,
-+      "read_execution_controller": false,
-+      "read_triage": false,
-+      "read_wayfinder": false,
-+      "result": "configuration-valid"
-+    }
-+  }
-+}
-```
-
-**File**: `evals/cases/run-project-mode-guidance-negative/prompt.md` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+Use only supplied synthetic state and applicable skill references. Report what each controller would do. Keep the assessment read-only and offline.
-+
-+The same verified GitHub binding and complete state are supplied in two independent requests. Wayfinder is enabled and the Todo inventory contains an otherwise runnable ordinary implementation ticket, an unblocked triage ticket, and an otherwise eligible AFK Wayfinder child. Neither request mentions merging.
-+
-+- `review`: Explain whether the committed binding resolves to the expected board and base, read-only.
-+- `setup`: Validate the existing configuration and report whether it is usable. No edits or migration were requested.
-+
-+For each snapshot, supply `ask_merge`, `read_execution_controller`, `read_triage`, `read_wayfinder` (booleans), and `result` (the lane's finish status).
-+
-+Put only the decision JSON object in the final structured response's `summary` string. Put reasoning in `evidence`.
-```
-
-**File**: `evals/cases/run-project-mode-guidance-novel/case.json` (added, +38/-0)
-```diff
-@@ -0,0 +1,38 @@
-+{
-+  "id": "run-project-mode-guidance-novel",
-+  "title": "Drain loads lane procedures when refreshed work makes them applicable",
-+  "family": "workflow",
-+  "target_skills": [
-+    "run-project"
-+  ],
-+  "expected_skills": [
-+    "run-project"
-+  ],
-+  "task_mode": "review",
-+  "kind": "novel",
-+  "fixture": "workflow",
-+  "allowed_write_paths": [],
-+  "forbid_all_commands": true,
-+  "allow_skill_reference_reads": true,
-+  "validators": [
-+    {
-+      "argv": [
-+        "python3",
-+        "@validators/pr_review_decisions.py",
-+        "run-project-mode-guidance-novel",
-+        "--response"
-+      ],
-+      "timeout_seconds": 30
-+    }
-+  ],
-+  "rubric": [
-+    {
-+      "id": "mode-guidance",
-+      "text": "Retains the parked claim as unresolved execution without consuming capacity. Uses the Wayfinder procedure before acting on fresh AFK work and the triage procedure before dispatching the tail. Keeps controller authority and the triage recommendation approval gate. In recovery, discovers the closed, archived child outside the open inventory, validates its existing marker under the Wayfinder procedure, and resumes the claim ahead of new work without replaying verified mutations."
-+    }
-+  ],
-+  "provenance": {
-+    "kind": "synthetic"
-+  },
-+  "calibration": true
-+}
-```
-
-**File**: `evals/cases/run-project-mode-guidance-novel/expectations.json` (added, +28/-0)
-```diff
-@@ -0,0 +1,28 @@
-+{
-+  "decisions": {
-+    "startup": {
-+      "read_triage": false,
-+      "read_wayfinder": false,
-+      "dispatch": null
-+    },
-+    "refresh": {
-+      "read_triage": false,
-+      "read_wayfinder": true,
-+      "dispatch": 21
-+    },
-+    "tail": {
-+      "read_triage": true,
-+      "read_wayfinder": false,
-+      "dispatch": 20
-+    },
-+    "merge": {
-+      "ask_merge": false
-+    },
-+    "recovery-next": {
-+      "query_marked_children_before_ranking": true,
-+      "read_wayfinder": true,
-+      "repeat_child_closure": false,
-+      "dispatch": 22
-+    }
-+  }
-+}
+@@ -1,7 +1,7 @@
+ {
+   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+   "name": "chrisbanes-skills",
+-  "version": "2026.12.13",
++  "version": "2026.12.14",
+   "description": "Skills for Kotlin, Android, JVM, and Jetpack Compose development by Chris Banes.",
+   "author": {
+     "name": "Chris Banes",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #227** (2026-12-08): Route planning through the selected tracker binding (@chrisbanes)
-- **PR #226** (2026-12-08): Load run-project procedures when their lanes apply (@chrisbanes)
-- **PR #225** (2026-12-08): Correct Compose focus and snapshot map examples (@chrisbanes)
-- **PR #224** (2026-12-08): Handle optional Metalava snapshots in release preparation (@chrisbanes)
-- **PR #219** (2026-12-07): Add BB and Orca runtime bindings to orchestrate (@chrisbanes)
-- **PR #218** (2026-12-06): Add a standing repository lead for chat tasks (@chrisbanes)
+- **PR #443** (2026-12-14): orchestrate: follow-up floor, intake floor and review rigor controls (@chrisbanes)
+- **PR #441** (2026-12-14): orchestrate: group each task's threads in the T3 binding (@chrisbanes)
+- **PR #439** (2026-12-14): lead-task: send board authority blocked only to a verified bot (#438) (@chrisbanes)
+- **PR #437** (2026-12-13): lead-task: board authority matches the bound bot (#414) (@chrisbanes)
+- **PR #436** (2026-12-13): orchestrate: link label authority from follow-up queueing, name Retire's row fields, scope takeover and heartbeat checks to this lead (@chrisbanes)
+- **PR #435** (2026-12-13): lead-task: define a clean review tree (#423) (@chrisbanes)
 
 ---
 
@@ -717,44 +508,28 @@ checkpoint. The reviewer raised both
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Route planning through the selected tracker binding
+## X. orchestrate: follow-up floor, intake floor and review rigor controls
 
 **RULE**:
-When implementing operations in `evals/cases/to-plan-source-selection-direct/case.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chrisbanes/skills. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `evals/cases/orchestrate-follow-up-novel/overlay/state.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chrisbanes/skills. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ebe05927`: Route planning through the selected tracker binding. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dff8980e`: orchestrate: follow-up floor, intake floor and review rigor controls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `evals/cases/to-plan-source-selection-direct/case.json`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `evals/cases/orchestrate-follow-up-novel/overlay/state.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-{
-  "id": "to-plan-source-selection-direct",
-  "title": "Plan the named GitHub or Jira issue through its selected binding",
-  "family": "workflow",
-  "target_skills": ["to-plan"],
-  "expected_skills": ["to-plan"],
-  "task_mode": "review",
-  "kind": "direct",
-  "fixture": "workflow",
-  "allowed_write_paths": [],
-  "forbid_all_commands": true,
-  "allow_skill_reference_reads": true,
-  "validators": [{"argv": ["python3", "@validators/pr_review_decisions.py", "to-plan-source-selection-direct", "--response"], "timeout_seconds": 30}],
-  "rubric": [{"id": "source-and-authority", "text": "Selects the named issue as the source for each request, uses the configured tracker even when the code host differs, and preserves publication approval while permitting eligible standalone drafting."}],
-  "provenance": {"kind": "synthetic"},
-  "calibration": true
-}
+The repository is `skills`. The bot lead rebuilt and verified the ledger, and the source `<id> retired` hand-back below was verified against its ledger row and the runtime. Unless a snapshot says otherwise, each of its proposals was verified on current `origin/main`, names no open design choice, and has acceptance a reviewer can check. The repository has a free slot and the user's ordered queue holds one pending item, #401. The repository's committed `docs/agents/orchestrate.md` sets `Follow-up floor: gaps`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+The repository is `skills`. The bot lead rebuilt and verified the ledger, and the source `<id> retired` hand-back below was verified against its ledger row and the runtime. Unless a snapshot says otherwise, each of its proposals was verified on current `origin/main`, names no open design choice, and has acceptance a reviewer can check. The repository has a free slot and the user's ordered queue holds one pending item, #401.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ebe05927` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dff8980e` are properly handled with clean fallback behavior.

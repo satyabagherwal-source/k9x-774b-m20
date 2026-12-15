@@ -3703,10 +3703,10 @@
     "repository": "gravitl/netmaker",
     "platform": "github",
     "sourceUrl": "https://github.com/gravitl/netmaker",
-    "sourceVersion": "36298edd",
+    "sourceVersion": "1c336c19",
     "license": "NOASSERTION",
-    "contentHash": "27bafe213a6476303f522e07696920449e50d1f29d540048a7c79f42c3677a4e",
-    "lastHarvestedAt": "2026-12-14T10:04:40.488Z",
+    "contentHash": "44af842345457562dd1637c4fd1cec0d827f2e0dbca0d04b949c48ce8f4181b1",
+    "lastHarvestedAt": "2026-12-15T06:36:09.732Z",
     "learningId": "learn-github-gravitl-netmaker"
   },
   "pixeltable-pixeltable": {
@@ -4943,10 +4943,10 @@
     "repository": "mtkennerly/ludusavi",
     "platform": "github",
     "sourceUrl": "https://github.com/mtkennerly/ludusavi",
-    "sourceVersion": "89705cf2",
+    "sourceVersion": "c9cd3a2d",
     "license": "MIT",
-    "contentHash": "3c75be318f718a02319a8d673733d6f8e7c18291587745fab84a832d943abd99",
-    "lastHarvestedAt": "2026-12-13T20:06:00.746Z",
+    "contentHash": "0efb677a15d1104a5353c018565ffac24977bb49013d66c2b5616c0a75fe5ca4",
+    "lastHarvestedAt": "2026-12-15T06:35:58.685Z",
     "learningId": "learn-github-mtkennerly-ludusavi"
   },
   "nativewind-nativewind": {
@@ -6363,10 +6363,10 @@
     "repository": "opentofu/opentofu",
     "platform": "github",
     "sourceUrl": "https://github.com/opentofu/opentofu",
-    "sourceVersion": "7b2d2de4",
+    "sourceVersion": "48c49372",
     "license": "MPL-2.0",
-    "contentHash": "4a670d6d47072b73fec5a49a9d0fb3bee6f6f7a827b1c8548cdace5990e76883",
-    "lastHarvestedAt": "2026-12-12T08:46:54.339Z",
+    "contentHash": "aedab402d34ddca37d5c9b5a5ae16554b156a42187358282991342eae11747aa",
+    "lastHarvestedAt": "2026-12-15T06:36:06.883Z",
     "learningId": "learn-github-opentofu-opentofu"
   },
   "surrealdb-surrealdb": {
@@ -8873,10 +8873,10 @@
     "repository": "chrisbanes/skills",
     "platform": "github",
     "sourceUrl": "https://github.com/chrisbanes/skills",
-    "sourceVersion": "ebe05927",
+    "sourceVersion": "dff8980e",
     "license": "Apache-2.0",
-    "contentHash": "d578300676ae7b52eea5d443fe521bdf013adea2a0ba6ecb56d5f169463ce771",
-    "lastHarvestedAt": "2026-12-08T12:31:48.755Z",
+    "contentHash": "6578536e0f8004fddfe44b2be9d83f7b0c6e616adcde999a8c77d68334dc0088",
+    "lastHarvestedAt": "2026-12-15T06:36:03.741Z",
     "learningId": "learn-github-chrisbanes-skills"
   },
   "joreilly-confetti": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T06:24:42.361Z",
+  "last_updated": "2026-12-15T06:36:17.321Z",
   "directives": [
     {
       "id": "CD-001",
@@ -150101,6 +150101,79 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-1425F2-stream-popover-fix-missing-archive-icon-.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-VS8Q",
+      "directive_title": "Update Flatpak script to set commit",
+      "source_repo": "mtkennerly-ludusavi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VS8Q-update-flatpak-script-to-set-commit.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-VKGT",
+      "directive_title": "follow-up floor, intake floor and review rigor controls",
+      "source_repo": "chrisbanes/skills",
+      "source_commit": "dff8980e",
+      "staged_file": "11_INBOX/candidate-directives/CD-VKGT-follow-up-floor-intake-floor-and-review-rigor-controls.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-VUOZ",
+      "directive_title": "Delayed data resource has a null prior value",
+      "source_repo": "opentofu-opentofu-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VUOZ-delayed-data-resource-has-a-null-prior-value.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-VP3J",
+      "directive_title": "NM-400 Phase 1: Tag Memberships Flattening",
+      "source_repo": "gravitl/netmaker",
+      "source_commit": "1c336c19",
+      "staged_file": "11_INBOX/candidate-directives/CD-VP3J-nm-400-phase-1-tag-memberships-flattening.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-55C454",
+      "directive_title": "Update Flatpak script to set commit",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mtkennerly-ludusavi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-55C454-update-flatpak-script-to-set-commit.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-VTJX",
+      "directive_title": "orchestrate: follow-up floor, intake floor and review rigor controls",
+      "source_repo": "chrisbanes-skills-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VTJX-orchestrate-follow-up-floor-intake-floor-and-review-rigor-controls.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-8CABFD",
+      "directive_title": "Delayed data resource has a null prior value",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "opentofu-opentofu",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8CABFD-delayed-data-resource-has-a-null-prior-v.md",
       "staged_date": "2026-12-15"
     }
   ]
