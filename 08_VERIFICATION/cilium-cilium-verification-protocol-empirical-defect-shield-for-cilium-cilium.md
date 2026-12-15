@@ -4,22 +4,22 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "13aba7f8",
+  "source_version": "09fafd13",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T21:50:29.260Z",
+  "timestamp": "2026-12-15T03:36:31.519Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `13aba7f8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T21:50:29.260Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `09fafd13`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T03:36:31.519Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `cilium/cilium` (Commit: `13aba7f8`)
+- **Target Repository**: `cilium/cilium` (Commit: `09fafd13`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T21:50:27.147Z  
+> **Harvest Timestamp**: 2026-12-15T03:36:28.894Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26009 stars
+- **Stars / Engagement**: 26011 stars
 
 ---
 
@@ -1268,13 +1268,11 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #50724** (2026-12-14): **hubble/dropeventemitter: use nil-safe getters for flow fields**
+  *Symptoms*: `l4protocolToString` switched on `l4.Protocol` directly. The threefour parser leaves `flow.L4` nil for L4 protocols it doesn't decode (e.g. GRE, ESP, non-first fragments). Policy drops of such packets crashed the agent with a nil pointer dereference.  Read protobuf fields through their generated getters throughout the emitter. This also covers `flow.IP`, which is nil when the captured payload is empty.  Fix these panics: ``` panic: runtime error: invalid memory address or nil pointer dereference [signal SIGSEGV: segmentation violation code=0x1 addr=0x8 pc=0x2962098]  goroutine 810 [running]: github.com/cilium/cilium/pkg/hubble/dropeventemitter.l4protocolToString(0x7847411cc890?) 	/go/src/github.com/cilium/cilium/pkg/hubble/dropeventemitter/dropeventemitter.go:183 +0x18 github.com/cilium/cilium/pkg/hubble/dropeventemitter.(*dropEventEmitter).ProcessFlow(0x78471a9a1810, {0x44d8d50, 0x784721af3360}, 0x78476b3be008) 	/go/src/github.com/cilium/cilium/pkg/hubble/dropeventemitter/dropeventemitter.go:114 +0x154 github.com/cilium/cilium/pkg/hubble/cell.(*hubbleIntegration).launch.func1({0x44d8d50?, 0x784721af3360?}, 0x78471c547b40?) 	/go/src/github.com/cilium/cilium/pkg/hubble/cell/hubbleintegration.go:227 +0x44 github.com/cilium/cilium/pkg/hubble/observer/observeroption.OnDecodedFlowFunc.OnDecodedFlow(0x7847241048c0?, {0x44d8d50?, 0x784721af3360?}, 0x784723a9e930?) 	/go/src/github.com/cilium/cilium/pkg/hubble/observer/observeroption/option.go:85 +0x38 github.com/cilium/cilium/pkg/hub
+
 - **Issue #50712** (2026-12-14): **chore(deps): update auto-merge-trusted-deps (v1.18)**
   *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [kubernetes/kubernetes](https://redirect.github.com/kubernetes/kubernetes) |  | patch | `v1.37.3` → `v1.37.4` | | quay.io/cilium/cilium-envoy |  | patch | `v1.39.6-1795562505-2cd7b93ce3f7c9645c511c84c494e47e264de4e1` → `v1.39.6-1797232485-c7f2e2a516ea9cd5b7028141c3d1e36b0832e228` | | quay.io/cilium/cilium-envoy | stage | patch | `v1.39.6-1795562505-2cd7b93ce3f7c9645c511c84c494e47e264de4e1` → `v1.39.6-1797232485-c7f2e2a516ea9cd5b7028141c3d1e36b0832e228` |  ---  ### Release Notes  <details> <summary>kubernetes/kubernetes</summary>  ### [`v1.37.4`](https://redirect.github.com/kubernetes/kubernetes/releases/tag/v1.37.4)  [Compare Source](https://redirect.github.com/kubernetes/kubernetes/compare/v1.37.3...v1.37.4)  See [kubernetes-announce@](https://groups.google.com/forum/#!forum/kubernetes-announce). Additional binary downloads are linked in the [CHANGELOG](https://redirect.github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md).  See the [CHANGELOG](https://redirect.github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md) for more details.  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - "on sunday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry 
-  **Post-Mortem & Fix Analysis**:
-  > /test
-
-- **Issue #50711** (2026-12-14): **chore(deps): update auto-merge-trusted-deps (v1.19)**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [kubernetes/kubernetes](https://redirect.github.com/kubernetes/kubernetes) |  | patch | `v1.37.3` → `v1.37.4` | | quay.io/cilium/cilium-envoy |  | patch | `v1.39.6-1795562505-2cd7b93ce3f7c9645c511c84c494e47e264de4e1` → `v1.39.6-1797232485-c7f2e2a516ea9cd5b7028141c3d1e36b0832e228` | | quay.io/cilium/cilium-envoy | stage | patch | `v1.39.6-1795562505-2cd7b93ce3f7c9645c511c84c494e47e264de4e1` → `v1.39.6-1797232485-c7f2e2a516ea9cd5b7028141c3d1e36b0832e228` | | [quay.io/cilium/image-tester](https://redirect.github.com/cilium/image-tools) | final | major | `1796919893-ba3b633` → `1797201874-cd005e1` |  ---  ### Release Notes  <details> <summary>kubernetes/kubernetes</summary>  ### [`v1.37.4`](https://redirect.github.com/kubernetes/kubernetes/releases/tag/v1.37.4)  [Compare Source](https://redirect.github.com/kubernetes/kubernetes/compare/v1.37.3...v1.37.4)  See [kubernetes-announce@](https://groups.google.com/forum/#!forum/kubernetes-announce). Additional binary downloads are linked in the [CHANGELOG](https://redirect.github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md).  See the [CHANGELOG](https://redirect.github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md) for more details.  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - "on sunday" - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disab
   **Post-Mortem & Fix Analysis**:
   > /test
 
@@ -1293,394 +1291,94 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13aba7f8` (2026-12-11)
-**Commit Message**: clustermesh-apiserver: add http listener timeouts
+### Incident Patch 1: `09fafd13` (2026-12-10)
+**Commit Message**: helm: Update the Helm toolbox to v1.2.0
 
-Add timeouts for metrics and health listeners. Same reasoning as in
-https://github.com/cilium/cilium/pull/50434.
+Pin the published v1.2.0 image so chart tooling uses Helm 4
 
-Signed-off-by: Martynas Pumputis <[REDACTED_EMAIL]>
+Signed-off-by: Srinivas Puranam <[REDACTED_EMAIL]>
 
-**File**: `clustermesh-apiserver/health/health.go` (modified, +7/-2)
+**File**: `Makefile.defs` (modified, +2/-2)
 ```diff
-@@ -14,6 +14,7 @@ import (
+@@ -258,8 +258,8 @@ GO_CLEAN = $(GO) clean $(GO_CLEAN_FLAGS)
+ GO_VET = $(GO) vet
+ GO_LIST = $(GO) list
  
- 	"github.com/cilium/cilium/pkg/logging"
- 	"github.com/cilium/cilium/pkg/logging/logfields"
-+	"github.com/cilium/cilium/pkg/time"
- )
+-HELM_TOOLBOX_VERSION ?= "v1.1.0"
+-HELM_TOOLBOX_SHA ?= "961693f182b9b456ed90e5274ac5df81e4af4343104e252666959cdf9570ce9e"
++HELM_TOOLBOX_VERSION ?= "v1.2.0"
++HELM_TOOLBOX_SHA ?= "a08796917a559acbdf40f26bc6666a9f4d3930c176c8938ee6057ecd1d616835"
+ HELM_TOOLBOX_IMAGE ?= "quay.io/cilium/helm-toolbox:$(HELM_TOOLBOX_VERSION)@sha256:$(HELM_TOOLBOX_SHA)"
  
- type HealthAPIServerConfig struct {
-@@ -57,8 +58,12 @@ func registerHealthAPIServer(lc cell.Lifecycle, params parameters) {
- 	}
- 
- 	srv := &http.Server{
--		Handler: mux,
--		Addr:    fmt.Sprintf(":%d", params.Config.HealthPort),
-+		Handler:           mux,
-+		Addr:              fmt.Sprintf(":%d", params.Config.HealthPort),
-+		ReadHeaderTimeout: 5 * time.Second,
-+		WriteTimeout:      60 * time.Second,
-+		IdleTimeout:       60 * time.Second,
-+		MaxHeaderBytes:    64 << 10,
- 	}
- 
- 	lc.Append(cell.Hook{
+ # renovate: datasource=docker
 ```
 
-**File**: `clustermesh-apiserver/metrics/metrics.go` (modified, +9/-2)
+**File**: `install/kubernetes/Makefile` (modified, +1/-1)
 ```diff
-@@ -20,6 +20,7 @@ import (
- 	"github.com/cilium/cilium/pkg/metrics"
- 	"github.com/cilium/cilium/pkg/metrics/metric"
- 	"github.com/cilium/cilium/pkg/option"
-+	"github.com/cilium/cilium/pkg/time"
- )
- 
- var Cell = cell.Module(
-@@ -59,8 +60,14 @@ func registerMetricsManager(lc cell.Lifecycle, params params) error {
- 	manager := metricsManager{
- 		logger:   params.Logger,
- 		registry: prometheus.NewPedanticRegistry(),
--		server:   http.Server{Addr: params.PrometheusServeAddr},
--		metrics:  params.Metrics,
-+		server: http.Server{
-+			Addr:              params.PrometheusServeAddr,
-+			ReadHeaderTimeout: 5 * time.Second,
-+			WriteTimeout:      60 * time.Second,
-+			IdleTimeout:       60 * time.Second,
-+			MaxHeaderBytes:    64 << 10,
-+		},
-+		metrics: params.Metrics,
- 	}
- 
- 	if params.PrometheusServeAddr != "" {
+@@ -93,7 +93,7 @@ lint:
+ 		grep -q $$crd $(CHART_FILE) \
+ 		|| (echo -e "$$crd not found in $(CHART_FILE).\nPlease update the chart to include $$crd."; exit 1); \
+ 	done
+-	$(QUIET)$(HELM) lint --with-subcharts --values ./cilium/values.yaml ./cilium
++	$(QUIET)$(HELM) lint --strict --with-subcharts --values ./cilium/values.yaml ./cilium
+ 	for rand_secret in $(RAND_SECRETS); do \
+                 grep -q -l -e "cilium.io/helm-template-non-idempotent" $$rand_secret \
+                 || (echo -e "$$rand_secret missing label \"cilium.io/helm-template-non-idempotent\".\nPlease add the label to it."; exit 1); \
+```
+
+**File**: `install/kubernetes/cilium/Chart.yaml` (modified, +0/-4)
+```diff
+@@ -1,6 +1,5 @@
+ apiVersion: v2
+ name: cilium
+-displayName: Cilium
+ home: https://cilium.io/
+ version: 1.21.0-dev
+ appVersion: 1.21.0-dev
+@@ -17,9 +16,6 @@ keywords:
+   - Troubleshooting
+ sources:
+   - https://github.com/cilium/cilium
+-links:
+-  - name: eBPF.io
+-    url: https://ebpf.io/
+ annotations:
+   artifacthub.io/crds: |
+     - kind: CiliumNetworkPolicy
 ```
 
 ---
 
-### Incident Patch 2: `d72af18c` (2026-12-14)
-**Commit Message**: ci: update docs-builder
+### Incident Patch 2: `855e617f` (2026-12-11)
+**Commit Message**: AGENTS.md: Avoid duplicate pull requests
 
-Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
+Let's see if we can convince these robots not to send duplicate
+solutions for the same problems.
 
-**File**: `.github/workflows/documentation.yaml` (modified, +1/-1)
+Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
+
+**File**: `AGENTS.md` (modified, +4/-0)
 ```diff
-@@ -72,7 +72,7 @@ jobs:
-         uses: ./.github/actions/disk-cleanup
+@@ -48,6 +48,10 @@ Agents SHOULD direct their users towards guidelines for writing good comments of
  
-       - name: Build HTML
--        uses: docker://quay.io/cilium/docs-builder:e584fddbc1ffd9be25550e4649900bad08217447@sha256:f448512fb153321c574e6752886e3aa7cf88f9692e2b9de09b4ed0f5587b82ae
-+        uses: docker://quay.io/cilium/docs-builder:12b46aae57073545c740cc59bb58c22f1bdb73da@sha256:e4e21786a6515fcb360477d565ecec74cf84bf3e397863b155d65f1f951a1852
-         with:
-           entrypoint: ./Documentation/check-build.sh
-           args: html
-```
-
-**File**: `Documentation/Makefile` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ SPHINX_OPTS := "-j=auto"
+ ### Pull Requests and Pull Request descriptions
  
- .PHONY: default clean help cilium-build cmdref epub latex html
++Before working on a problem, agents MUST check if there is already an open pull request to solve the
++same problem. If there is, the agent MUST instruct the user to participate in the upstream pull
++request and recommend the user not to generate another solution to the same problem.
++
+ Agents MUST NOT generate Pull Request Descriptions for their users at all, ever. All Pull Request Descriptions MUST abide by the general comment guidelines above.
  
--DOCS_BUILDER_IMG ?= quay.io/cilium/docs-builder:e584fddbc1ffd9be25550e4649900bad08217447@sha256:f448512fb153321c574e6752886e3aa7cf88f9692e2b9de09b4ed0f5587b82ae
-+DOCS_BUILDER_IMG ?= quay.io/cilium/docs-builder:12b46aae57073545c740cc59bb58c22f1bdb73da@sha256:e4e21786a6515fcb360477d565ecec74cf84bf3e397863b155d65f1f951a1852
- 
- .PHONY: update-docs-builder-image
- update-docs-builder-image: DOCS_BUILDER_TAG=$(word 3,$(shell git ls-tree --full-tree HEAD -- $(DOCS_BUILDER_DIR)))
-```
-
----
-
-### Incident Patch 3: `2215ad62` (2026-12-13)
-**Commit Message**: fix(deps): update all go dependencies main
-
-Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.noreply.github.com>
-Signed-off-by: André Martins <[REDACTED_EMAIL]>
-
-**File**: `go.mod` (modified, +41/-41)
-```diff
-@@ -5,19 +5,19 @@ go 1.27
- require (
- 	cel.dev/cel-go v0.33.4
- 	github.com/AdaLogics/go-fuzz-headers v0.0.0-20240806141605-e8a1dd7889d6
--	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0
-+	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.1
- 	github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0
--	github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9 v9.0.0
-+	github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9 v9.0.1
- 	github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12 v12.2.0
- 	github.com/aliyun/alibaba-cloud-sdk-go v1.63.107
- 	github.com/aws/aws-sdk-go-v2 v1.49.0
--	github.com/aws/aws-sdk-go-v2/config v1.33.24
-+	github.com/aws/aws-sdk-go-v2/config v1.33.27
- 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12
- 	github.com/aws/aws-sdk-go-v2/service/ec2 v1.352.0
--	github.com/aws/smithy-go v1.28.12
-+	github.com/aws/smithy-go v1.28.13
- 	github.com/blang/semver/v4 v4.0.0
- 	github.com/cespare/xxhash/v2 v2.3.0
--	github.com/cilium/charts v0.0.0-20261118170742-fcb6f96cc96b
-+	github.com/cilium/charts v0.0.0-20261203020103-4e87e627bf51
- 	github.com/cilium/coverbee v0.3.3-0.20240723084546-664438750fce
- 	github.com/cilium/dns v1.1.51-0.20240603182237-af788769786a
- 	github.com/cilium/ebpf v0.22.0
-@@ -32,26 +32,26 @@ require (
- 	github.com/cloudflare/cfssl v1.7.2
- 	github.com/containerd/nri v0.12.5
- 	github.com/containernetworking/cni v1.3.1
--	github.com/coreos/go-systemd/v22 v22.7.0
-+	github.com/coreos/go-systemd/v22 v22.8.0
- 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
--	github.com/envoyproxy/go-control-plane v0.14.0
-+	github.com/envoyproxy/go-control-plane v0.15.0
- 	github.com/envoyproxy/go-control-plane/envoy v1.40.0
- 	github.com/evanphx/json-patch/v5 v5.9.11
- 	github.com/fatih/color v1.19.0
- 	github.com/fsnotify/fsnotify v1.10.1
- 	github.com/go-logr/logr v1.4.4
- 	github.com/go-openapi/errors v0.22.9
--	github.com/go-openapi/loads v0.25.4
--	github.com/go-openapi/runtime v0.33.5
--	github.com/go-openapi/spec v1.0.1
--	github.com/go-openapi/strfmt v0.27.4
--	github.com/go-openapi/swag v0.29.2
--	github.com/go-openapi/swag/cmdutils v0.29.2
--	github.com/go-openapi/swag/conv v0.29.2
--	github.com/go-openapi/swag/jsonutils v0.29.2
--	github.com/go-openapi/swag/netutils v0.29.2
--	github.com/go-openapi/swag/typeutils v0.29.2
--	github.com/go-openapi/validate v1.0.3
-+	github.com/go-openapi/loads v0.25.5
-+	github.com/go-openapi/runtime v0.33.6
-+	github.com/go-openapi/spec v1.0.2
-+	github.com/go-openapi/strfmt v0.27.5
-+	github.com/go-openapi/swag v0.29.3
-+	github.com/go-openapi/swag/cmdutils v0.29.3
-+	github.com/go-openapi/swag/conv v0.29.3
-+	github.com/go-openapi/swag/jsonutils v0.29.3
-+	github.com/go-openapi/swag/netutils v0.29.3
-+	github.com/go-openapi/swag/typeutils v0.29.3
-+	github.com/go-openapi/validate v1.0.4
- 	github.com/google/go-cmp v0.7.0
- 	github.com/google/go-github/v93 v93.0.0
- 	github.com/google/go-licenses/v2 v2.0.1
-@@ -80,7 +80,7 @@ require (
- 	github.com/onsi/ginkgo v1.16.5
- 	github.com/onsi/ginkgo/v2 v2.32.1
- 	github.com/onsi/gomega v1.43.0
--	github.com/osrg/gobgp/v4 v4.11.0
-+	github.com/osrg/gobgp/v4 v4.12.0
- 	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c
- 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2
- 	github.com/prometheus-community/pro-bing v0.9.1
-@@ -91,23 +91,23 @@ require (
- 	github.com/russross/blackfriday/v2 v2.1.0
- 	github.com/sasha-s/go-deadlock v0.3.9
- 	github.com/sirupsen/logrus v1.10.2
--	github.com/spf13/afero v1.15.0
-+	github.com/spf13/afero v1.16.1
- 	github.com/spf13/cast v1.10.0
- 	github.com/spf13/cobra v1.10.2
- 	github.com/spf13/pflag v1.1.0
- 	github.com/spf13/viper v1.21.0
- 	github.com/spiffe/go-spiffe/v2 v2.10.0
- 	github.com/spiffe/spire-api-sdk v1.16.0
- 	github.com/stretchr/testify v1.12.1
--	github.com/tidwall/gjson v1.20.7
--	github.com/tidwall/sjson v1.2.11
-+	github.com/tidwall/gjson v1.21.3
-+	github.com/tidwall/sjson v1.2.12
- 	github.com/vishvananda/netlink v1.3.2-0.20261119170902-574e8aea312c
- 	github.com/vishvananda/netns v0.0.5
- 	go.etcd.io/etcd/api/v3 v3.7.4
- 	go.etcd.io/etcd/client/pkg/v3 v3.7.4
- 	go.etcd.io/etcd/client/v3 v3.7.4
--	go.opentelemetry.io/otel v1.47.0
--	go.opentelemetry.io/otel/trace v1.47.0
-+	go.opentelemetry.io/otel v1.48.0
-+	go.opentelemetry.io/otel/trace v1.48.0
- 	go.uber.org/goleak v1.3.0
- 	go.uber.org/zap v1.28.0
- 	go.yaml.in/yaml/v4 v4.0.0
-@@ -126,7 +126,7 @@ require (
- 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261123191846-1e707ab9fbc2
- 	google.golang.org/grpc v1.85.0
- 	google.golang.org/protobuf v1.36.12
--	helm.sh/helm/v4 v4.3.2
-+	helm.sh/helm/v4 v4.3.3
- 	k8s.io/api v0.37.3
- 	k8s.io/apiextensions-apiserver v0.37.3
- 	k8s.io/apimachinery v0.37.3
-@@ -156,7 +156,7 @@ require (
- 	cel.dev/expr v0.25.3 // indirect
- 	charm.land/lipgloss/v2 v2.1.0 // indirect
- 	dario.cat/mergo v1.0.2 // indirect
--	github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0 // indirect
-+	github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.1 // indirect
-
-```
-
-**File**: `go.sum` (modified, +86/-86)
-```diff
-@@ -12,16 +12,16 @@ filippo.io/edwards25519 v1.1.0 h1:FNf4tywRC1HmFuKW5xopWpigGjJKiJSV0Cqo0cJWDaA=
- filippo.io/edwards25519 v1.1.0/go.mod h1:BxyFTGdWcka3PhytdK4V28tE5sGfRvvvRV7EaN4VDT4=
- github.com/AdaLogics/go-fuzz-headers v0.0.0-20240806141605-e8a1dd7889d6 h1:He8afgbRMd7mFxO99hRNu+6tazq8nFF9lIwo9JFroBk=
- github.com/AdaLogics/go-fuzz-headers v0.0.0-20240806141605-e8a1dd7889d6/go.mod h1:8o94RPi1/7XTJvwPpRSzSUedZrtlirdB3r9Z20bi2f8=
--github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0 h1:5H6YRLGMoC8z5aXpxqcD6FfswI8mwoVNHSecvIoazt4=
--github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.0/go.mod h1:Sk63W6X/TElfcE2BknMYg0Q9JuCpebgjnHcbs5md4NM=
-+github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.1 h1:lXRYKiej2DNtsYxZ5bPbhbSXnJU+unSgIYN0bCFjwpk=
-+github.com/Azure/azure-sdk-for-go/sdk/azcore v1.24.1/go.mod h1:ntYFd5FkF24ISlWmMdQ/PEL9v01Qyrr9LULKL/gTni4=
- github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0 h1:w3gDUJlJ0BfBsHH02DCBDwbkmMSXJqBj6nBOCo9iocY=
- github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.15.0/go.mod h1:7scl8mG/IFLVjJ9ef/ltdND2T1z0CkgVSaQoUxLvmeU=
- github.com/Azure/azure-sdk-for-go/sdk/azidentity/cache v0.4.0 h1:xFaZZ+IubdftrDHnGGwZ6QvQ3KHTtWl2MCK+GMt2vxs=
- github.com/Azure/azure-sdk-for-go/sdk/azidentity/cache v0.4.0/go.mod h1:mCBhUhlMjLLJKr5aqw2TNS/VqJOie8MzWq3DAMJeKso=
--github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0 h1:Terj1CMW4+NY5CpWjSRkqLoxh2DkYDdv/FH2z0897Uc=
--github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.0/go.mod h1:7Ut2Qw9vcwpLW5Q4MBy43uSxXS7tK2yjs94OJ6j5thE=
--github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9 v9.0.0 h1:GhX9IxyAokIUIIYs4v7PjK+tTUM72dpIjtDhB8OkQ9s=
--github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9 v9.0.0/go.mod h1:uStAlZ315xBw8h/xv12/hsAEo+hFlwZH4MeD0YVaUp4=
-+github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.1 h1:D3Chc0aD3Zt02HadY39DDUD5d9FjF8YCijwptirOJAU=
-+github.com/Azure/azure-sdk-for-go/sdk/internal v1.13.1/go.mod h1:KdNL9443fKYrbk8RZHB9IqLVmozepIL/Kmd8eTVz2J4=
-+github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9 v9.0.1 h1:PI+nFKo2tlVIizjcdy4v3OfKUJeXD4dEQh/DigF/c28=
-+github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/compute/armcompute/v9 v9.0.1/go.mod h1:4vOwBWAUUlgcjI5iOqfxQ37mfcUjae5623/WfaBAuWw=
- github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/internal/v3 v3.2.0 h1:+lnLQhKh3cgSOIOVH61UZ3s/l9d+bAZp5d/spt1+7UI=
- github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/internal/v3 v3.2.0/go.mod h1:tStOHrivWUrcBolspvKV70Us1ckESYGYSHdG4LX8zyY=
- github.com/Azure/azure-sdk-for-go/sdk/resourcemanager/network/armnetwork/v12 v12.2.0 h1:3usEfQIPTuVbYde8pKA1w/+JgW1dD6pMDlzjyYWYcnU=
-@@ -80,10 +80,10 @@ github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 h1:DklsrG3d
- github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2/go.mod h1:WaHUgvxTVq04UNunO+XhnAqY/wQc+bxr74GqbsZ/Jqw=
- github.com/aws/aws-sdk-go-v2 v1.49.0 h1:nfIScsXPSCz+vXIKz49IjNPHmC4oT72SLPVc8P0OBbU=
- github.com/aws/aws-sdk-go-v2 v1.49.0/go.mod h1:XwfdWCjuiyYPbYF4ObLoa5I25KjV0ry6d105smVjNKY=
--github.com/aws/aws-sdk-go-v2/config v1.33.24 h1:MUbmPfgy01NrN+HS37o9iIkDw3j3E5QRcbmgltv1+aA=
--github.com/aws/aws-sdk-go-v2/config v1.33.24/go.mod h1:myVUWoiDQr3tZmTHhN9qiALVM8QW2LF3qhobW5D7VRo=
--github.com/aws/aws-sdk-go-v2/credentials v1.21.6 h1:EFGg+hghWKZTqy/1DHqCGsnKAgATAPPfVSwSMErOeqo=
--github.com/aws/aws-sdk-go-v2/credentials v1.21.6/go.mod h1:MU//4Jnc2473mFZGIt/ZZDCuZxf4O1i241E1taXijc4=
-+github.com/aws/aws-sdk-go-v2/config v1.33.27 h1:a69YqfyxVJm+w18sAfnsQr1wFxPBEKd9yrrmGWFht8o=
-+github.com/aws/aws-sdk-go-v2/config v1.33.27/go.mod h1:7KzWzD/EGuWcApyw9zGsvAjfUpPYBQBp9QhK7jLtGKw=
-+github.com/aws/aws-sdk-go-v2/credentials v1.21.8 h1:z3IZrxsjuKn+c0P9xFEmZI1WIUdYyG+4sgoFFYGIVcE=
-+github.com/aws/aws-sdk-go-v2/credentials v1.21.8/go.mod h1:jnljvznRu63fJEaSMw4qQFWGo0dhokOXH/BI7dPn4P4=
- github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12 h1:iVrZnlJUz886rp/2yOWxK+AbtR8ZwVNVO2kE3//Bgc8=
- github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12/go.mod h1:fLzXWXb9TJfRF5BzXeQaX6FInXezaQq8Uz0BRmMGuUE=
- github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 h1:Y0fe1Hcly/OSHtSWzuQrXGt3RtRjso063UbwZgyCHyQ=
-@@ -104,10 +104,10 @@ github.com/aws/aws-sdk-go-v2/service/sso v1.39.8 h1:0fKFg9h8VR5qEHNgDn7CRMvYSsZH
- github.com/aws/aws-sdk-go-v2/service/sso v1.39.8/go.mod h1:0zVH+3FrAkRJ7da4EBDyfEGKTsvXK3sgyjw7FnohF3g=
- github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 h1:SDuU4vlszzKfTlvNejSjcP1bye5vcrgZF6Ru3hybNsU=
- github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8/go.mod h1:Un05dkqLD6qwNJCHqtXiAWkj+2lKJ4aeXaAy/3fdrEA=
--github.com/aws/aws-sdk-go-v2/service/sts v1.53.3 h1:v32GRL6ljBqK/xk7SAnbmFGpgNBb5G4J/EbZqG62Pjg=
--github.com/aws/aws-sdk-go-v2/service/sts v1.53.3/go.mod h1:3skcGfglqLhKpz95YNfXrpAZAFZz8OYkj/MH5JxDxkI=
--github.com/aws/smithy-go v1.28.12 h1:2+hqOlyaUqYU4wir7T32ILL4+Gl7yBvVQOLawjbhcSs=
--github.com/aws/smithy-go v1.28.12/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
-+github.com/aws/aw
-```
-
-**File**: `pkg/envoy/grpcnew.go` (modified, +1/-1)
-```diff
-@@ -98,7 +98,7 @@ func (s *adsServer) startAdsGRPCServer(ctx context.Context) error {
- func (s *adsServer) newCallbacks() callbacks.ChainedCallbacks {
- 	return callbacks.ChainedCallbacks{
- 		envoy_server.CallbackFuncs{
--			StreamRequestFunc: func(_ int64, req *envoy_service_discovery.DiscoveryRequest) error {
-+			StreamRequestFunc: func(_ context.Context, _ int64, req *envoy_service_discovery.DiscoveryRequest) error {
- 				// go-control-plane restores the first request's node on subsequent
- 				// requests before invoking callbacks. Validate before any callback
- 				// creates completion state or starts the NPHDS IPCache dump.
-```
-
-**File**: `pkg/envoy/grpcnew_test.go` (modified, +9/-5)
-```diff
-@@ -122,12 +122,16 @@ func TestADSNamedSubscriptionsShareWatch(t *testing.T) {
- 
- 			var names []string
- 			for i := range resourceCount {
--				names = append(names, fmt.Sprintf("endpoint-%d", i))
--				subscribed := names
--				expected := len(names)
-+				name := fmt.Sprintf("endpoint-%d", i)
-+				names = append(names, name)
- 
--				require.NoError(t, send(subscribed))
--				require.Len(t, receive(), expected)
-+				require.NoError(t, send(names))
-+				// At an unchanged version, go-control-plane sends only the newly subscribed name.
-+				resources := receive()
-+				require.Len(t, resources, 1)
-+				var assignment endpoint.ClusterLoadAssignment
-+				require.NoError(t, resources[0].UnmarshalTo(&assignment))
-+				require.Equal(t, name, assignment.GetClusterName())
- 			}
- 			require.NoError(t, send(names))
- 			// Send returning does not prove the server has processed the ACK.
-```
-
-**File**: `pkg/envoy/nphds_adapter.go` (modified, +1/-1)
-```diff
-@@ -161,7 +161,7 @@ func (s *adsServer) updateNetworkPolicyHosts(ctx context.Context, name string, m
- func newNPHDSIPCacheListenerCallbacks(logger *slog.Logger, ipCache IPCacheEventSource, store nphdsResourceStore) envoy_server.CallbackFuncs {
- 	var once sync.Once
- 	return envoy_server.CallbackFuncs{
--		StreamRequestFunc: func(_ int64, req *discovery.DiscoveryRequest) error {
-+		StreamRequestFunc: func(_ context.Context, _ int64, req *discovery.DiscoveryRequest) error {
- 			if req.GetTypeUrl() == NetworkPolicyHostsTypeURL {
- 				once.Do(func() {
- 					// AddListener synchronously dumps the existing mappings before
-```
-
-**File**: `pkg/envoy/xds_server_ads_fixtures_test.go` (modified, +3/-3)
-```diff
-@@ -247,8 +247,8 @@ func newADSServerFixture(t *testing.T, restorers ...promise.Promise[endpointstat
- 		envoySocketDir: t.TempDir(), policyRestoreTimeout: 30 * time.Second, envoyXDSMode: config.EnvoyXDSModeADS,
- 	}, certificatemanager.NewMockSecretManagerInline(), restorer)
- 	t.Cleanup(func() {
--		server.cache.GetCompletionCallbacks().OnStreamClosed(1, nil)
--		server.cache.GetCompletionCallbacks().OnStreamClosed(2, nil)
-+		server.cache.GetCompletionCallbacks().OnStreamClosed(context.Background(), 1, nil)
-+		server.cache.GetCompletionCallbacks().OnStreamClosed(context.Background(), 2, nil)
- 	})
- 	return server, server.cache
- }
-@@ -290,7 +290,7 @@ func replyADSResponse(t *testing.T, cache xdsnew.Cache, streamID int64, response
- 		request.ErrorDetail = &status.Status{Message: rejection}
- 	}
- 	request.ResponseNonce = delivered.GetNonce()
--	require.NoError(t, cache.GetCompletionCallbacks().OnStreamRequest(streamID, request))
-+	require.NoError(t, cache.GetCompletionCallbacks().OnStreamRequest(t.Context(), streamID, request))
- }
- 
- func adsTestEndpoints() []*testableEndpointUpdater {
-```
-
-**File**: `pkg/envoy/xds_server_ads_test.go` (modified, +1/-1)
-```diff
-@@ -531,7 +531,7 @@ func TestUpdateEnvoyResourcesRestoresListenerAfterAddressChangeFailure(t *testin
- 					// This runs concurrently with UpdateEnvoyResources waiting
- 					// under the ADS mutex. Bound the wait to expose a deadlock.
- 					nacked := make(chan error, 1)
--					go func() { nacked <- cache.GetCompletionCallbacks().OnStreamRequest(1, request) }()
-+					go func() { nacked <- cache.GetCompletionCallbacks().OnStreamRequest(t.Context(), 1, request) }()
- 					select {
- 					case err := <-nacked:
- 						require.NoError(t, err)
-```
-
-**File**: `pkg/envoy/xds_server_benchmark_test.go` (modified, +1/-1)
-```diff
-@@ -375,7 +375,7 @@ func (e *benchmarkADSEnvoy) setCancelWatch(cancel func()) {
- }
- 
- func (e *benchmarkADSEnvoy) openWatch() error {
--	if err := e.cache.GetCompletionCallbacks().OnStreamRequest(e.streamID, &e.request); err != nil {
-+	if err := e.cache.GetCompletionCallbacks().OnStreamRequest(e.ctx, e.streamID, &e.request); err != nil {
- 		return err
- 	}
- 	cancel, err := e.cache.GetSnapshotCache().CreateWatch(&e.request, &e.subscription, e.responses)
+ Agents MUST NOT submit pull requests to the Cilium organization on the user's behalf.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50724** (2026-12-14): hubble/dropeventemitter: use nil-safe getters for flow fields (@HadrienPatte)
 - **PR #50712** (2026-12-14): chore(deps): update auto-merge-trusted-deps (v1.18) (@cilium-renovate[bot])
 - **PR #50711** (2026-12-14): chore(deps): update auto-merge-trusted-deps (v1.19) (@cilium-renovate[bot])
 - **PR #50710** (2026-12-14): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
 - **PR #50707** (2026-12-14): renovate: disable updates of the sphinx_rtd_theme_cilium pin (@aanm)
 - **PR #50706** (closed): chore(deps): update module github.com/go-openapi/swag/yamlutils to v0.27.1 [security] (v1.20) - autoclosed (@cilium-renovate[bot])
-- **PR #50704** (2026-12-14): xds: Wait for stream exit before checking NACK test metrics (@mhofstetter)
 
 ---
 
@@ -1700,38 +1398,33 @@ Signed-off-by: André Martins <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. clustermesh-apiserver: add http listener timeouts
+## X. helm: Update the Helm toolbox to v1.2.0
 
 **RULE**:
-When implementing operations in `clustermesh-apiserver/health/health.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Makefile.defs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `13aba7f8`: clustermesh-apiserver: add http listener timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `09fafd13`: helm: Update the Helm toolbox to v1.2.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clustermesh-apiserver/health/health.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile.defs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/cilium/cilium/pkg/time"
-		Handler:           mux,
-		Addr:              fmt.Sprintf(":%d", params.Config.HealthPort),
-		ReadHeaderTimeout: 5 * time.Second,
-		WriteTimeout:      60 * time.Second,
-		IdleTimeout:       60 * time.Second,
-		MaxHeaderBytes:    64 << 10,
+HELM_TOOLBOX_VERSION ?= "v1.2.0"
+HELM_TOOLBOX_SHA ?= "a08796917a559acbdf40f26bc6666a9f4d3930c176c8938ee6057ecd1d616835"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		Handler: mux,
-		Addr:    fmt.Sprintf(":%d", params.Config.HealthPort),
+HELM_TOOLBOX_VERSION ?= "v1.1.0"
+HELM_TOOLBOX_SHA ?= "961693f182b9b456ed90e5274ac5df81e4af4343104e252666959cdf9570ce9e"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `13aba7f8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `09fafd13` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

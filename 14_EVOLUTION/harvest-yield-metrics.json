@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T03:24:30.090Z",
-  "total_cycles_completed": 17934,
-  "total_learnings_persisted": 17934,
-  "total_rules_promoted": 15256,
+  "last_updated": "2026-12-15T03:36:32.200Z",
+  "total_cycles_completed": 17936,
+  "total_learnings_persisted": 17936,
+  "total_rules_promoted": 15258,
   "history": [
-    {
-      "timestamp": "2026-12-14T06:34:41.859Z",
-      "repository": "joreilly/PeopleInSpace",
-      "learningId": "learn-github-joreilly-peopleinspace",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T06:34:46.359Z",
-      "repository": "trufflesecurity/trufflehog",
-      "learningId": "learn-github-trufflesecurity-trufflehog",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T06:34:49.353Z",
       "repository": "volcengine/OpenViking",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T03:24:30.090Z",
       "repository": "Kuberwastaken/claurst",
       "learningId": "learn-github-kuberwastaken-claurst",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T03:36:31.122Z",
+      "repository": "cilium/cilium",
+      "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T03:36:32.200Z",
+      "repository": "sqlpage/SQLPage",
+      "learningId": "learn-github-sqlpage-sqlpage",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

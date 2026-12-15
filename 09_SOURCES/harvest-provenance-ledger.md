@@ -19072,3 +19072,5 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `84036a71` | Multi-dimensional audit evidence | 2026-12-15T02:33:28.640Z |
 | `learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb` | `https://huggingface.co/shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB` | `hf-shinmeg` | Multi-dimensional audit evidence | 2026-12-15T03:01:41.327Z |
 | `learn-github-kuberwastaken-claurst` | `https://github.com/Kuberwastaken/claurst` | `79ab519c` | Multi-dimensional audit evidence | 2026-12-15T03:24:30.083Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `09fafd13` | Multi-dimensional audit evidence | 2026-12-15T03:36:31.115Z |
+| `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `fe3ef336` | Multi-dimensional audit evidence | 2026-12-15T03:36:32.193Z |

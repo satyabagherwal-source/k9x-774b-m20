@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T03:24:30.093Z",
+  "last_updated": "2026-12-15T03:36:32.205Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "5f9bc98d989b9d732b38dfbb98a2e929d602ab7216288a863c8235a80a860cd5",
-      "verified_at": "2026-12-14T21:50:28.929Z",
+      "content_hash": "ab8c75931fcbecb3e66a80d29072c0310092fb527b849b5555a605f550504b01",
+      "verified_at": "2026-12-15T03:36:31.126Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T21:50:28.929Z"
+      "last_updated": "2026-12-15T03:36:31.126Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -7206,14 +7206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sqlpage-sqlpage",
-      "content_hash": "cfe0a0e68904d52115a74f15295192f23686cc36e6ac4656554866744569cdac",
-      "verified_at": "2026-12-13T23:33:46.746Z",
+      "content_hash": "d3fd05ed7bb5f806c30fbb383cb991471af5a15efc81bceb1634814adada8289",
+      "verified_at": "2026-12-15T03:36:32.204Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T23:33:46.746Z"
+      "last_updated": "2026-12-15T03:36:32.204Z"
     },
     "DouyinFE/semi-design": {
       "repository": "DouyinFE/semi-design",

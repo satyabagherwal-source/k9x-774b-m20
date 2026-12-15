@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T03:01:55.391Z",
+  "updated_at": "2026-12-15T03:36:39.452Z",
   "stats": {
-    "total_discovered": 18430,
-    "approved_pending_harvest": 17542,
+    "total_discovered": 18434,
+    "approved_pending_harvest": 17546,
     "harvested_count": 0,
     "rejected_count": 888,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17472,
+      "COMMUNITY_AND_EXPERT": 17476,
       "OFFICIAL_DOCUMENTATION": 545,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 9,
@@ -399274,6 +399274,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings.md",
         "fileName": "hf-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3.5-10.6gb-learnings.md"
+      }
+    },
+    "SRC-AA5D9D25F0B3": {
+      "id": "SRC-AA5D9D25F0B3",
+      "url": "https://ebpf.io/",
+      "title": "https://ebpf.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T03:36:36.966Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-E4EED17CA1D1": {
+      "id": "SRC-E4EED17CA1D1",
+      "url": "https://github.com/user-attachments/assets/5c77cef5-72cd-4151-afc5-c8d52c959d53",
+      "title": "https://github.com/user-attachments/assets/5c77cef5-72cd-4151-afc5-c8d52c959d53",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T03:36:39.133Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
+        "fileName": "sqlpage-sqlpage-learnings.md"
+      }
+    },
+    "SRC-583578F4AE8D": {
+      "id": "SRC-583578F4AE8D",
+      "url": "https://github.com/user-attachments/assets/855b84cb-c169-400d-822c-c06b088da04a",
+      "title": "https://github.com/user-attachments/assets/855b84cb-c169-400d-822c-c06b088da04a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T03:36:39.294Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
+        "fileName": "sqlpage-sqlpage-learnings.md"
+      }
+    },
+    "SRC-9E6A3FD69C90": {
+      "id": "SRC-9E6A3FD69C90",
+      "url": "https://sql-page.com/",
+      "title": "https://sql-page.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T03:36:39.452Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
+        "fileName": "sqlpage-sqlpage-learnings.md"
       }
     }
   }

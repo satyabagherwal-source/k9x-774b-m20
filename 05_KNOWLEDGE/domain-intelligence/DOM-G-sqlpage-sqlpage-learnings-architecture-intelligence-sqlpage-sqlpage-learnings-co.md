@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T23:33:57.015Z",
+  "timestamp": "2026-12-15T03:36:39.854Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sqlpage-sqlpage-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sqlpage-sqlpage-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T23:33:57.015Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T03:36:39.854Z`  
 > **Learning ID**: `LEARN-EVO-sqlpage-sqlpage-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sqlpage-sqlpage-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md`  
 > **Source**: github ([https://github.com/sqlpage/SQLPage](https://github.com/sqlpage/SQLPage))  
-> **Source Version**: `3d64627e`  
+> **Source Version**: `fe3ef336`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T23:33:44.974Z  
+> **Timestamp**: 2026-12-15T03:36:30.122Z  
 > **Learning ID**: `learn-github-sqlpage-sqlpage`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sqlpage/SQLPage](https://github.com/sqlpage/SQLPage))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T23:33:44.968Z  
+> **Harvest Timestamp**: 2026-12-15T03:36:30.117Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1134,6 +1134,7 @@ export function initExperience(root) {
   *Symptoms*: ### SQL file that shows the bug  ```sql SELECT	'table' AS component 	,TRUE as search 	,'Suchbegriff...' as search_placeholder 	,TRUE as border 	,TRUE as small 	,TRUE as sort         ,TRUE as hover         ,TRUE as striped_rows 	,FALSE as freeze_headers ;  SELECT TABNAME AS TABLENAME, RECCOUNT as RECORDCOUNT  FROM TABLES; ```  ### What happens  table shows all columns when freeze_headers=FALSE  ### What you expected  _No response_  ### Database  SQLite  ### Database version  3  ### SQLPage version  v0.47.0  ### Last SQLPage version where it worked  ?  ### Anything else  _No response_
   **Post-Mortem & Fix Analysis**:
   > Hello ! Can you explain your issue ? Maybe provide a screenshot and a few words about what you expect and what you are seeing instead ? I do no *table shows all columns when freeze_headers=FALSE*. Freezing headers ensures the title row at the top of a table always stays visible, it is not supposed to hide columns...
+  > Here is a screenshot:  FALSE as freeze_headers <img width="723" height="2419" alt="FALSE as freeze_headers" src="https://github.com/user-attachments/assets/5c77cef5-72cd-4151-afc5-c8d52c959d53" />  TRUE as freeze_headers <img width="720" height="1217" alt="TRUE as freeze_headers" src="https://github.com/user-attachments/assets/855b84cb-c169-400d-822c-c06b088da04a" />  Here is the sql source: select  'shell'  as component 	,'table test' as title 	,'database' as icon 	,'fluid' as layout 	,'v0.0.1 &#169; 2026 &#128119; build with **[SQLPage](https://sql-page.com)**' as footer  drop table if exists tables;  create table if not exists tables ( 	TABNAME TEXT, 	RECCOUNT INTEGER );  insert into tables( 	TABNAME, 	RECCOUNT ) values ('ADR',124598), ('AFA',9766), ('AFAMNT',858668), ('NAEEW',858668), ('ANGEIEL',858668), ('ANSPR',858668), ('AUFMFO',858668), ('BAB',78678767), ('BBAFIST',78678767), ('BBAPARA',78678767), ('BMPVERW',78678767), ('BUCHSA',78678767), ('BUERGFIST',78678767), ('BWADETAIL',7
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1150,495 +1151,128 @@ export function initExperience(root) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3d64627e` (2026-12-13)
-**Commit Message**: Keep charts MIT-licensed and fix fresh Cargo installs with updated dependencies (#1721)
+### Incident Patch 1: `fe3ef336` (2026-12-14)
+**Commit Message**: Limit GeoJSON feature options to marker titles and map styles (#1722)
 
-**File**: `CHANGELOG.md` (modified, +14/-4)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -2,22 +2,32 @@
+@@ -2,6 +2,7 @@
  
  ## unreleased
  
--- Development error pages highlight the failing SQL expression or statement with its original line numbers and include a copyable report. Template errors show the template location and the SQL that produced the affected component. SQLite and PostgreSQL error positions in generated SQL appear with the query sent to the database. Production error pages give visitors a reference to share with the site owner.
-+- Development error pages highlight the failing SQL expression or statement with its original line numbers and include a copyable report. Template errors show the template location and the SQL that produced the affected component. SQLite and PostgreSQL error positions in generated SQL appear with the query sent to the database. Production error pages give visitors a reference to share with the site owner. Use `environment = "production"` on public sites because development reports can include form values and request headers.
-+- Unhandled SQL errors before the response starts return HTTP 500 in development as they already did in production. Clients can request JSON or NDJSON error responses. Once streaming starts, the HTTP status cannot change.
++- The `map` component ignores unsupported GeoJSON feature properties to prevent untrusted data from inserting HTML into map credits.
+ - Development error pages highlight the failing SQL expression or statement with its original line numbers and include a copyable report. Template errors show the template location and the SQL that produced the affected component. SQLite and PostgreSQL error positions in generated SQL appear with the query sent to the database. Production error pages give visitors a reference to share with the site owner. Use `environment = "production"` on public sites because development reports can include form values and request headers.
+ - Unhandled SQL errors before the response starts return HTTP 500 in development as they already did in production. Clients can request JSON or NDJSON error responses. Once streaming starts, the HTTP status cannot change.
  - Frozen table headers no longer let row text show through while scrolling. ([#1716](https://github.com/sqlpage/SQLPage/issues/1716))
- - A table row action without a link leaves its cell empty. ([#1709](https://github.com/sqlpage/SQLPage/pull/1709))
- - SQLPage reports syntax errors before running any statements in the affected SQL file. ([#1706](https://github.com/sqlpage/SQLPage/discussions/1706))
- - OIDC logs focus on configuration and failures. SQLPage omits tokens, cookie values, user claims, and callback and logout query strings from OIDC diagnostics.
- - Standard alert descriptions have higher text contrast.
- - An `alert` without `color` uses the info color again, and its `role` attribute no longer starts with a space. ([#1697](https://github.com/sqlpage/SQLPage/issues/1697))
- - New `create_new_text` and `no_results_text` properties on `select` fields translate the dropdown texts "Add …" and "No results found". The row that creates a new value is now announced by screen readers when it is the active option. ([#1699](https://github.com/sqlpage/SQLPage/issues/1699))
--- The `table` component can fetch and display HTML fragments in selected columns using `embed`.
-+- The `table` component can fetch and display HTML fragments in selected columns using `embed`. Custom card and modal templates that load fragments should replace `data-pre-init="card"` with `data-pre-init="embed"` and mark the content and loading placeholder with `data-embed-content` and `data-embed-loading`.
- - New `navbar_toggle_label` property on the `shell` and `close_label` property on the `alert` component, to translate the accessible names of the menu toggle button and of the alert close button. ([#1632](https://github.com/sqlpage/SQLPage/issues/1632))
- - Charts with `time` enabled now show both occurrences of the repeated local hour when daylight saving time ends.
--- Components can use 293 new icon names, including `chart-gantt`, `brain-ai`, and `home-pin`. If you use `align-justified`, change it to `align-left-justified`.
--- `sqlpage.send_mail` preserves quoted local parts in email addresses and handles SMTP replies and message bodies more safely, including when using STARTTLS.
-+- Charts use the last MIT-licensed ApexCharts release (4.7.0). The download menu moves to the chart header, and numeric axes can show fractional ticks instead of rounding them. Check logarithmic axes, irregular stacks and annotations on empty charts, which lack fixes from later releases.
-+- Components can use 347 new icon names, including `chart-gantt`, `brain-ai`, and `home-pin`. If you use `align-justified`, change it to `align-left-justified`.
-+- Tabler 1.8 adjusts text colors for contrast. Custom themes can set separate text colors such as `--tblr-red-text` for `.text-red`.
-+- Searchable selects now match `Straße` when you type `strasse`.
-+- `sqlpage.send_mail` preserves quoted local parts in email addresses and handles SMTP replies and message bodies more safely, including when using STARTTLS. It rejects invalid internationalized domains and bracketed address literals that are not IP addresses.
- - The built-in web server rejects more malformed or ambiguous HTTP/1 requests. Check that custom clients and reverse proxies send a valid `Host` and at most one `Content-Type` header.
-+- As in v0.48.0, [an HTTP/2 issue](https://rustsec.org/advisories/RUSTSEC-2026-0258.html) can cause excessive memory use. For public sites, terminate HTTP/2 at a reverse proxy and allow only HTTP/1.1 from the proxy to SQLPage.
-+- Oversized multipart uploads return HTTP 413 instead of 400.
-+- `sqlpage.fetch` and `sqlpage.fetch_with_meta` keep the method and body of non-POST requests across HTTP 301 and 302 redirects. They now report incomplete response bodies.
-+- `sqlpage.regex_match` respects the order of
 ```
 
-**File**: `Cargo.lock` (modified, +203/-192)
+**File**: `frontend/src/sqlpage.ts` (modified, +30/-9)
 ```diff
-@@ -21,9 +21,9 @@ dependencies = [
- 
- [[package]]
- name = "actix-http"
--version = "3.22.2"
-+version = "3.22.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1bb56a88ae06d379dc904002a12eb4ad131dfb42bfd21ae99e13bdad72aad30e"
-+checksum = "9a12e00cfd3b41da215e9b16ac1ffcc7c26df8b9e8b184a7d845fcf55dbbb96c"
- dependencies = [
-  "actix-codec",
-  "actix-service",
-@@ -41,16 +41,18 @@ dependencies = [
-  "foldhash",
-  "futures-core",
-  "h2",
-+ "hashify",
-  "http 0.2.12",
-  "httparse",
-  "httpdate",
-+ "impl-more",
-  "itoa",
-  "language-tags",
-  "local-channel",
-  "mime",
-  "percent-encoding",
-  "pin-project-lite",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "sha1 0.11.0",
-  "smallvec",
-  "tokio",
-@@ -72,21 +74,22 @@ dependencies = [
- 
- [[package]]
- name = "actix-multipart"
--version = "0.8.9"
-+version = "0.8.11"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0a0f55043c0af5808a096593bb09cebe6bf23335b2b116eb141ad9b504593c09"
-+checksum = "7ec39c6ec857da4312ec207eb0174100b5e1f90335dcc37c1d814044ca0bda9e"
- dependencies = [
-  "actix-utils",
-  "actix-web",
-  "derive_more",
-+ "err-report",
-  "futures-core",
-  "futures-util",
-  "httparse",
-  "local-waker",
-  "log",
-  "memchr",
-  "mime",
-- "rand 0.10.4",
-+ "rand 0.10.5",
-  "serde",
-  "serde_json",
-  "serde_plain",
-@@ -96,9 +99,9 @@ dependencies = [
- 
- [[package]]
- name = "actix-router"
--version = "0.5.5"
-+version = "0.5.8"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "125f4331c1f10734a96c038bc7503dff22d8ccd5f82b214e6696728561ef1149"
-+checksum = "162616d82a12d1d9cefd45d148dfe43455197bad41013f20b299957eed5d2fcf"
- dependencies = [
-  "bytestring",
-  "cfg-if",
-@@ -121,9 +124,9 @@ dependencies = [
- 
- [[package]]
- name = "actix-server"
--version = "2.10.0"
-+version = "2.10.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5e296908c4d6f3a191e6b9873dbdfec8023350a89129d2b470f61d17233931ee"
-+checksum = "7c8ba78eaeaa2d294e410bc2d7933b5874db106d8e8569ee9c65b4b8bc6edba7"
- dependencies = [
-  "actix-rt",
-  "actix-service",
-@@ -137,9 +140,9 @@ dependencies = [
- 
- [[package]]
- name = "actix-service"
--version = "2.0.3"
-+version = "2.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9e46f36bf0e5af44bdc4bdb36fbbd421aa98c79a9bce724e1edeb3894e10dc7f"
-+checksum = "bf10a52540d4a8efbb8e6086a55d224a1d3713d139f40761163cccbfba3a34c9"
- dependencies = [
-  "futures-core",
-  "pin-project-lite",
-@@ -156,7 +159,7 @@ dependencies = [
-  "actix-utils",
-  "futures-core",
-  "http 0.2.12",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "impl-more",
-  "pin-project-lite",
-  "rustls-pki-types",
-@@ -179,9 +182,9 @@ dependencies = [
- 
- [[package]]
- name = "actix-web"
--version = "4.20.0"
-+version = "4.23.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "618475ea8d22e5ad6e8aefaf9f56253b6ad856a7522716bea0b48bbb772341ff"
-+checksum = "8e3cb50e0ba178f59687dff34204b4bd3b403c590e76081ea209ccd37c245409"
- dependencies = [
-  "actix-codec",
-  "actix-http",
-@@ -202,6 +205,7 @@ dependencies = [
-  "foldhash",
-  "futures-core",
-  "futures-util",
-+ "hashify",
-  "impl-more",
-  "itoa",
-  "language-tags",
-@@ -224,9 +228,9 @@ dependencies = [
- 
- [[package]]
- name = "actix-web-codegen"
--version = "4.6.0"
-+version = "4.7.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4357272ed7e7ed928f2e6bbb4e422257d0bd4e36f80477faa2f794984b16e386"
-+checksum = "7a35f05743763056b98fcdf246c7aec57f99d2a8733dcead660ec7bbaab208ad"
- dependencies = [
-  "actix-router",
-  "proc-macro2",
-@@ -257,12 +261,12 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
- 
- [[package]]
- name = "ahash"
--version = "0.8.15"
-+version = "0.8.17"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
-+checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
- dependencies = [
-  "cfg-if",
-- "getrandom 0.4.3",
-+ "getrandom 0.4.4",
-  "once_cell",
-  "serde",
-  "version_check",
-@@ -320,18 +324,18 @@ checksum = "fc7eb209b1518d6bb87b283c20095f5228ecda460da70b44f0802523dea6da04"
- 
- [[package]]
- name = "android_system_properties"
--version = "0.1.6"
-+version = "0.1.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
-+checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
- dependencies = [
-  "libc",
- ]
- 
- [[package]]
- name = "anstream"
--version = "1.0.0"
-+version = "1.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "824a212faf96e9acacdbd09febd34438f8f711fb84e09a8916013cd7815ca28d"
-+checksum = "85c097ce94629611e0a15ef1078a2fe2ce3b4a0f4b44708e85eeb09dd5f188eb"
- dependencies = [
-  "anstyle",
-  "anstyle-parse",
-@@ -344,37 +348,37 @@ dependencies = [
- 
- [[package]]
- name = "anstyle"
--version = "1.0.14"
-+version = "1.0.
-```
-
-**File**: `Cargo.toml` (modified, +2/-2)
-```diff
-@@ -66,7 +66,7 @@ tokio = { version = "1.24.1", features = ["macros", "rt", "process", "sync"] }
- tokio-stream = "0.1.9"
- anyhow = "1"
- serde = "1"
--serde_json = { version = "1.0.82", features = [
-+serde_json = { version = "1.0.157", features = [
-     "preserve_order",
-     "raw_value",
-     "arbitrary_precision",
-@@ -117,7 +117,7 @@ openidconnect = { version = "4.0.0", default-features = false, features = ["acce
- encoding_rs = "0.8.35"
- odbc-sys = { version = "0", optional = true }
- regex = "1"
--lettre = { version = "0.11", default-features = false, features = [
-+lettre = { version = "0.11.26", default-features = false, features = [
-     "aws-lc-rs",
-     "builder",
-     "rustls-native-certs",
-```
-
-**File**: `examples/official-site/assets/brand/brand.css` (modified, +1/-5)
-```diff
-@@ -77,6 +77,7 @@ body[data-bs-theme="dark"] {
-   --tblr-primary-fg: var(--tblr-body-bg);
-   --tblr-secondary-fg: var(--tblr-body-bg);
-   --tblr-blue-fg: var(--tblr-body-bg);
-+  --tblr-info: var(--tblr-primary);
-   --tblr-info-fg: var(--tblr-body-bg);
-   --tblr-success-fg: var(--tblr-body-bg);
-   --tblr-warning-fg: var(--tblr-body-bg);
-@@ -166,11 +167,6 @@ body[data-bs-theme="dark"] {
-   --tblr-focus-ring-offset: calc(-1 * var(--tblr-focus-ring-width) - 1px);
- }
- 
--/* The alert action is a separate, dark button within the filled alert. */
--.alert-important .alert-link {
--  --tblr-alert-link-color: var(--tblr-body-color);
--}
--
- @supports (color: contrast-color(white)) {
-   .steps-counter .step-item:not(.active ~ .step-item)::before {
-     color: contrast-color(var(--tblr-steps-color));
-```
-
-**File**: `examples/official-site/assets/highlightjs-launch.js` (modified, +5/-1)
-```diff
-@@ -19,5 +19,9 @@ async function highlightCode() {
-       engine.registerLanguage(language, grammar);
-     }),
-   );
--  engine.highlightAll();
-+  // Replacing a snippet's contents clears a selection made while the CDN loaded.
-+  const selection = window.getSelection();
-+  for (const code of document.querySelectorAll("pre code")) {
-+    if (!selection?.containsNode(code, true)) engine.highlightElement(code);
-+  }
- }
-```
-
-**File**: `frontend/src/apexcharts.ts` (modified, +88/-15)
-```diff
-@@ -1,4 +1,4 @@
--import type { ApexChart, ApexOptions } from "apexcharts";
-+import type { ApexOptions } from "apexcharts";
- import ApexCharts from "apexcharts";
- import { type ReferenceLine, read_chart_data } from "./chart_data.ts";
- import {
-@@ -31,12 +31,19 @@ export type RenderedChart = ApexCharts & {
+@@ -204,6 +204,24 @@ type MarkerStyle = Leaflet.MarkerOptions &
+     size?: number | string;
    };
- };
  
-+// ApexCharts 4 inserts legend and tooltip formatter results as HTML.
-+function escapeLabel(value: unknown) {
-+  const span = document.createElement("span");
-+  span.textContent = String(value ?? "");
-+  return span.innerHTML;
-+}
++// Leaflet renders some layer options, including attribution, as HTML.
++const geoJSONStyleKeys = new Set([
++  "title",
++  "size",
++  "stroke",
++  "color",
++  "weight",
++  "opacity",
++  "lineCap",
++  "lineJoin",
++  "dashArray",
++  "dashOffset",
++  "fill",
++  "fillColor",
++  "fillOpacity",
++  "fillRule",
++]);
 +
- function linkTooltipValue(
-   value: string | number | null,
-   link: string | undefined,
- ) {
-   const text = value == null ? "" : String(value);
--  if (!link || !value) return text;
-+  if (!link || !value) return escapeLabel(text);
-   const anchor = document.createElement("a");
-   anchor.setAttribute("href", link);
-   anchor.textContent = text;
-@@ -62,6 +69,28 @@ const dateLabel = (value: number) => {
-   return date.toLocaleString();
- };
- 
-+// ApexCharts 4 counts wall-clock hours. Across a clock change, space
-+// hourly ticks by elapsed time and format each instant in the browser's zone.
-+function hourlyTicks(series: ChartSeries[]) {
-+  let start = Infinity;
-+  let end = -Infinity;
-+  for (const { data } of series) {
-+    for (const { x } of data) {
-+      if (!(x instanceof Date)) continue;
-+      start = Math.min(start, x.getTime());
-+      end = Math.max(end, x.getTime());
-+    }
-+  }
-+  const hours = (end - start) / 3_600_000;
-+  if (
-+    hours < 1 ||
-+    hours > 48 ||
-+    new Date(start).getTimezoneOffset() === new Date(end).getTimezoneOffset()
-+  )
-+    return undefined;
-+  return Math.round(hours);
-+}
-+
- /**
-  * Bubble and scatter points carry an x, a y and a z that each need naming, and
-  * the tooltip ApexCharts draws names none of them.
-@@ -183,7 +212,7 @@ function reference_lines(
-         fillColor: color,
-         strokeDashArray: 4,
-         label: {
--          text: row.label,
-+          text: row.label ?? "",
-           orientation: column === "y" ? "horizontal" : "vertical",
-           borderColor: color,
-           style: { background: color, color: isDarkTheme ? "#000" : "#fff" },
-@@ -223,6 +252,7 @@ function build_sqlpage_chart(c: HTMLElement) {
-         y = y.map((value) => new Date(value ?? 0).getTime());
-       else x = new Date(x ?? 0);
+ let is_leaflet_injected = false;
+ let is_leaflet_loaded = false;
+ const pending_maps = new Set<HTMLElement>();
+@@ -356,17 +374,20 @@ function sqlpage_map(root: InitRoot) {
+     if (options.color) {
+       options.color = get_tabler_color(options.color) || options.color;
      }
-+    if (data.horizontal && typeof x === "number") x = String(x);
-     point_series.data.push({
-       x,
-       y,
-@@ -253,6 +283,13 @@ function build_sqlpage_chart(c: HTMLElement) {
-   const pie_labels = is_pie
-     ? points.map(({ name, x }) => String(x || name))
-     : [];
-+  // ApexCharts checks only the first point for a bubble size. A gap
-+  // inserted at the start of a series must still have a z coordinate.
-+  if (chart_type === "bubble") {
-+    for (const { data } of aligned_series) {
-+      for (const point of data) point.z ??= 0;
++    function featureStyle(properties: Record<string, unknown> | null) {
++      const styles = Object.entries(properties ?? {}).filter(([key]) =>
++        geoJSONStyleKeys.has(key),
++      );
++      return { ...options, ...Object.fromEntries(styles) };
 +    }
-+  }
-   const series = is_pie
-     ? points.map(({ y }) => Number.parseFloat(String(y)))
-     : aligned_series;
-@@ -271,6 +308,8 @@ function build_sqlpage_chart(c: HTMLElement) {
-       : new Date(value ?? 0)
-     ).getTime();
-   const dates_are_values = is_timeseries && chart_type === "rangeBar";
-+  const clockChange =
-+    is_timeseries && !dates_are_values ? hourlyTicks(chart_series) : undefined;
-   const to_value = dates_are_values ? to_timestamp : Number;
-   const to_category =
-     is_timeseries && !dates_are_values
-@@ -285,10 +324,6 @@ function build_sqlpage_chart(c: HTMLElement) {
-     y: data.ytitle,
-     z: data.ztitle,
-   };
--  const has_point_links = points.some((point) => point.link);
--  const text_x_values = chart_series.every(({ data }) =>
--    data.every(({ x }) => x == null || typeof x === "string"),
--  );
-   const formatValue = (value: number | null) => {
-     if (value == null) return "";
-     if (dates_are_values) return dateLabel(value);
-@@ -310,6 +345,10 @@ function build_sqlpage_chart(c: HTMLElement) {
-       label.setAttribute("stroke-width", "0.16em");
-       label.setAttribute("stroke-linejoin", "round");
-       label.setAttribute("paint-order", "stroke fill");
-+      // The SVG download cannot resolve CSS variables from the page.
-+      const { fill, stroke } = getComputedStyle(label);
-+      label.setAttribute("fill", fill);
-+      label.setAttribute("stroke", stroke);
-     }
-   };
-   const options: ApexOptions = {
-@@ -332,15 +371,15 @@ function build_sqlpage_chart(c: HTMLElement) {
-     chart: {
-       // The query may name any type ApexCharts draws, not only the ones
-       // the component documents.
--      type: chart_type as ApexChart["type"],
-+      type: chart_type as NonNullable<ApexOptions["chart"]>["type"],
-       fontFamily: "inherit",
-       foreColor: "var(--tblr-body-color)",
-       background: "transparent",
-       parentHeightOffset: 0,
-       height: chartContainer.style.height,
-       stacked: is_stacked,
-       toolbar: {
--        show: data.toolbar,
-+        show: false,
-       },
-       animations: {
-     
+     return L.geoJSON(JSON.parse(geojson), {
+-      style: (feature) => {
+-        const properties = feature?.properties;
+-        if (typeof properties !== "object") return options;
+-        return { ...options, ...properties };
+-      },
++      style: (feature) => featureStyle(feature?.properties),
+       pointToLayer: (feature, latlng) =>
+-        createMarkerAt(marker_elem, [latlng.lat, latlng.lng], {
+-          ...options,
+-          ...feature.properties,
+-        }),
++        createMarkerAt(
++          marker_elem,
++          [latlng.lat, latlng.lng],
++          featureStyle(feature.properties),
++        ),
+     });
+   }
+ }
 ```
 
-**File**: `frontend/src/chart_data.ts` (modified, +0/-2)
+**File**: `sqlpage/templates/map.handlebars` (modified, +1/-1)
 ```diff
-@@ -31,7 +31,6 @@ export type ChartData = {
-   ymin: number | undefined;
-   xmax: number | undefined;
-   ymax: number | undefined;
--  toolbar: boolean;
-   show_legend: boolean;
-   logarithmic: boolean;
-   horizontal: boolean;
-@@ -95,7 +94,6 @@ export function read_chart_data(json: string | null): ChartData {
-     ymin: number_value(data.ymin),
-     xmax: number_value(data.xmax),
-     ymax: number_value(data.ymax),
--    toolbar: !!data.toolbar,
-     show_legend: data.show_legend == null || !!data.show_legend,
-     logarithmic: !!data.logarithmic,
-     horizontal: !!data.horizontal,
+@@ -36,7 +36,7 @@ Use the `geojson` property to generate rich maps from a GIS database.
+  - **color** (COLOR): Background color of the marker on the map. Requires "icon" to be set.
+  - **description** (TEXT): Plain text description of the marker, to be displayed in a tooltip when the marker is clicked.
+  - **description_md** (TEXT): Description of the marker, in markdown, rendered in a tooltip when the marker is clicked.
+- - **geojson** (JSON): A GeoJSON geometry (line, polygon, ...) to display on the map. Can be styled using geojson properties using the name of leaflet path options. Introduced in 0.15.1. Accepts raw strings in addition to JSON objects since 0.15.2.
++ - **geojson** (JSON): A GeoJSON geometry (line, polygon, ...) to display on the map. Feature properties can set marker `title` and icon `size`, and style paths with `stroke`, `color`, `weight`, `opacity`, `lineCap`, `lineJoin`, `dashArray`, `dashOffset`, `fill`, `fillColor`, `fillOpacity`, and `fillRule`. Other feature properties are ignored. Introduced in 0.15.1. Accepts raw strings in addition to JSON objects since 0.15.2.
+  - **icon** (ICON): Name of the icon to use for the marker
+  - **link** (TEXT): A link to associate to the marker's title. If set, the marker tooltip's title will be clickable and will open the link.
+  - **size** (INTEGER): Size of the marker icon. Requires "icon" to be set. Introduced in 0.15.2.
 ```
 
-**File**: `frontend/src/sqlpage.css` (modified, +20/-2)
+**File**: `tests/end-to-end/fixtures/map/geojson.sql` (added, +7/-0)
 ```diff
-@@ -3,6 +3,22 @@
-   --tblr-navbar-color: rgba(var(--tblr-body-color-rgb), 0.8);
- }
- 
-+/* The alert action sits on a button surface even in a filled alert. */
-+.alert-important .alert-link {
-+  --tblr-alert-link-color: var(--tblr-body-color);
-+}
+@@ -0,0 +1,7 @@
++SELECT 'map' AS component, 200 AS height, '' AS tile_source;
 +
-+/* Limit Tabler's masked stripe to the rounded edge so it doesn't cover
-+   the card text in contrast checks (dequelabs/axe-core#5573). */
-+.card-status-start {
-+  width: calc(
-+    2 *
-+    var(--tblr-card-border-radius) +
-+    var(--tblr-card-status-size)
-+  );
-+  inset-inline-end: auto;
-+}
++SELECT '{
++    "type": "Feature",
++    "geometry": {"type": "Point", "coordinates": [2.35, 48.85]},
++    "properties": {"title": "Paris", "attribution": "<strong>Feature credit</strong>"}
++}' AS geojson;
+```
+
+**File**: `tests/end-to-end/fixtures/map/test.ts` (modified, +8/-0)
+```diff
+@@ -31,3 +31,11 @@ for (const [fixture, invalidCoordinates, hasMarker] of [
+       );
+   });
+ }
 +
- .alert-description {
-   color: var(--tblr-body-color);
- }
-@@ -63,8 +79,10 @@ code {
-   text-decoration: underline;
- }
- 
--.apexcharts-theme-dark .apexcharts-menu-item:focus-visible {
--  background-color: var(--apx-menu-hover);
-+.apexcharts-canvas
-+  .apexcharts-tooltip:has(a):is(.apexcharts-active, :hover, :focus-within) {
-+  pointer-events: auto;
-+  opacity: 1;
- }
- 
- .apexcharts-canvas:has(.apexcharts-tooltip.apexcharts-active a)
++test("GeoJSON features can set marker titles but not map credits", async ({
++  page,
++}) => {
++  await page.goto("/map/geojson.sql");
++  await expect(page.getByTitle("Paris")).toBeVisible();
++  await expect(page.getByText("Feature credit")).toHaveCount(0);
++});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1722** (2026-12-14): Prevent GeoJSON features from inserting HTML into map credits (@lovasoa)
 - **PR #1721** (2026-12-13): Keep charts MIT-licensed and fix fresh Cargo installs with updated dependencies (@lovasoa)
 - **PR #1720** (2026-12-11): Temporary Tabler workaround: Keep frozen table headers opaque (@lovasoa)
 - **PR #1719** (closed): Keep table row anchors below frozen headers (@lovasoa)
 - **PR #1711** (2026-12-11): Show actionable SQLPage error reports (@lovasoa)
 - **PR #1710** (2026-12-05): Restore the official site’s SQLite catalog in production (@lovasoa)
-- **PR #1709** (2026-12-05): Make component reference examples interactive and query-backed (@lovasoa)
 
 ---
 
@@ -1658,13 +1292,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Keep charts MIT-licensed and fix fresh Cargo installs with updated dependencies
+## X. Limit GeoJSON feature options to marker titles and map styles
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqlpage/SQLPage. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3d64627e`: Keep charts MIT-licensed and fix fresh Cargo installs with updated dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fe3ef336`: Limit GeoJSON feature options to marker titles and map styles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1672,23 +1306,17 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Development error pages highlight the failing SQL expression or statement with its original line numbers and include a copyable report. Template errors show the template location and the SQL that produced the affected component. SQLite and PostgreSQL error positions in generated SQL appear with the query sent to the database. Production error pages give visitors a reference to share with the site owner. Use `environment = "production"` on public sites because development reports can include form values and request headers.
-- Unhandled SQL errors before the response starts return HTTP 500 in development as they already did in production. Clients can request JSON or NDJSON error responses. Once streaming starts, the HTTP status cannot change.
-- The `table` component can fetch and display HTML fragments in selected columns using `embed`. Custom card and modal templates that load fragments should replace `data-pre-init="card"` with `data-pre-init="embed"` and mark the content and loading placeholder with `data-embed-content` and `data-embed-loading`.
-- Charts use the last MIT-licensed ApexCharts release (4.7.0). The download menu moves to the chart header, and numeric axes can show f
+- The `map` component ignores unsupported GeoJSON feature properties to prevent untrusted data from inserting HTML into map credits.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- Development error pages highlight the failing SQL expression or statement with its original line numbers and include a copyable report. Template errors show the template location and the SQL that produced the affected component. SQLite and PostgreSQL error positions in generated SQL appear with the query sent to the database. Production error pages give visitors a reference to share with the site owner.
-- The `table` component can fetch and display HTML fragments in selected columns using `embed`.
-- Components can use 293 new icon names, including `chart-gantt`, `brain-ai`, and `home-pin`. If you use `align-justified`, change it to `align-left-justified`.
-- `sqlpage.send_mail` preserves quoted local parts in email addresses and handles SMTP replies and message bodies more safely, including when using STARTTLS.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3d64627e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fe3ef336` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

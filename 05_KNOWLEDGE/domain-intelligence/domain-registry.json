@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T03:24:43.777Z",
+  "last_updated": "2026-12-15T03:36:42.332Z",
   "total_records": 4105,
   "domains": {
     "A": {
@@ -9848,8 +9848,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "e25ab9c1b349505951c240bff709106c3950b7f88c81c0dc612b9617e5f93fbe",
-      "created_at": "2026-12-14T21:50:29.547Z"
+      "content_hash": "16206cc1038e3a166f07f929a80de67afe1f19695eae473c0bafec7de80c80b0",
+      "created_at": "2026-12-15T03:36:31.912Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9866,8 +9866,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "2ff94b3a69934ab0feb00d41f9504ec68dbafd04eb7b58c4523f9bcf80e3a02f",
-      "created_at": "2026-12-14T21:50:34.094Z"
+      "content_hash": "a3077649ab6369448603e74d4afcb7bc07a4e2b9c0ac3a1fe2ffe3e601cb52fc",
+      "created_at": "2026-12-15T03:36:37.823Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -10838,8 +10838,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "b8e4468d8e576a60d575ed0ca8ae7986499d56ec475d98371e5a6f881f880820",
-      "created_at": "2026-12-15T03:24:42.353Z"
+      "content_hash": "67047967461485888ed003b8b1a3981e37d3b05025ac29800f18f162536493e7",
+      "created_at": "2026-12-15T03:36:42.332Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -32028,8 +32028,8 @@
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "repository": "sqlpage/SQLPage",
-      "content_hash": "626bc786f593c4e926905774af157f4bd72e1ca253e416301cd39d79f8d2241b",
-      "created_at": "2026-12-13T23:33:47.585Z"
+      "content_hash": "30a65452e343f3707112c24c64ecfff6dac7393160d2dfc90aebc6e98111cdd4",
+      "created_at": "2026-12-15T03:36:32.930Z"
     },
     "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-",
@@ -32055,8 +32055,8 @@
       "title": "Architecture Intelligence: sqlpage-sqlpage-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-learnings-architecture-intelligence-sqlpage-sqlpage-learnings-co.md",
       "repository": "sqlpage-sqlpage-learnings",
-      "content_hash": "d892a176c966cedeebb8cd1e66bd15da561c12f9da8834c91a4cd40a8fa68ef2",
-      "created_at": "2026-12-13T23:33:57.552Z"
+      "content_hash": "233cfef019aee63861a308ccda6166e303c7d2d997936cde94b543c05e0b9c74",
+      "created_at": "2026-12-15T03:36:40.427Z"
     },
     "domain_intelligence-architecture-intelligence-orange-opensource-hurl-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-orange-opensource-hurl-core-invariants",
