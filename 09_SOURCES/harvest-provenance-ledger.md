@@ -19265,3 +19265,5 @@ Every entry in this ledger must capture:
 | `learn-github-vitest-dev-vitest` | `https://github.com/vitest-dev/vitest` | `be0108d8` | Multi-dimensional audit evidence | 2026-12-15T23:23:51.023Z |
 | `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `741df255` | Multi-dimensional audit evidence | 2026-12-15T23:23:56.424Z |
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `ff83b830` | Multi-dimensional audit evidence | 2026-12-15T23:23:58.991Z |
+| `learn-github-cypress-io-cypress` | `https://github.com/cypress-io/cypress` | `25e537f0` | Multi-dimensional audit evidence | 2026-12-15T23:35:39.165Z |
+| `learn-github-typewhisper-typewhisper-mac` | `https://github.com/TypeWhisper/typewhisper-mac` | `5efe74cc` | Multi-dimensional audit evidence | 2026-12-15T23:35:41.171Z |

@@ -1923,10 +1923,10 @@
     "repository": "cypress-io/cypress",
     "platform": "github",
     "sourceUrl": "https://github.com/cypress-io/cypress",
-    "sourceVersion": "ece46a3d",
+    "sourceVersion": "25e537f0",
     "license": "MIT",
-    "contentHash": "0a7bebff0cdc639a25602b141eb1a293c2669edbc4a18858871a83572f9aefa1",
-    "lastHarvestedAt": "2026-12-07T17:29:07.026Z",
+    "contentHash": "55f0017de9ad558da78806e07aa33645aaa15dac7e51073c3963bfbb273402b9",
+    "lastHarvestedAt": "2026-12-15T23:35:39.165Z",
     "learningId": "learn-github-cypress-io-cypress"
   },
   "syntax-tree-unist": {
@@ -10103,10 +10103,10 @@
     "repository": "TypeWhisper/typewhisper-mac",
     "platform": "github",
     "sourceUrl": "https://github.com/TypeWhisper/typewhisper-mac",
-    "sourceVersion": "913aec00",
+    "sourceVersion": "5efe74cc",
     "license": "GPL-3.0",
-    "contentHash": "ec65d16c3ef3ea2c654097eaf9cfa826554790c93343f951ac503870fded4aed",
-    "lastHarvestedAt": "2026-12-09T01:18:29.182Z",
+    "contentHash": "cbaa29c0e152ff854f43748833511aefe4070ea6740034b8d3ffaf5a7275ae6f",
+    "lastHarvestedAt": "2026-12-15T23:35:41.171Z",
     "learningId": "learn-github-typewhisper-typewhisper-mac"
   },
   "vitest-dev-vitest": {

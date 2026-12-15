@@ -1117325,3 +1117325,170 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `029025d1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14252. fail the test instead of hanging when a page load times out after the last comma (Harvested from cypress-io/cypress)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "fail the test instead of hanging when a page load times out after the last comma",
+  "source": "cypress-io/cypress",
+  "source_url": "https://github.com/cypress-io/cypress",
+  "source_version": "25e537f0",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T23:35:38.372Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-cypress-io-cypress",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.67,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "WARN",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "WARN",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [cypress-io/cypress](https://github.com/cypress-io/cypress) (Revision: `25e537f0`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 67%).
+
+**RULE**:
+When implementing operations in `packages/driver/cypress/e2e/e2e/origin/navigation.cy.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cypress-io/cypress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `77e2b415`: fail the test instead of hanging when a page load times out after the last command in cy.origin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/driver/cypress/e2e/e2e/origin/navigation.cy.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+  // https://github.com/cypress-io/cypress/issues/35666
+  it('fails with the page load timeout when the last command in cy.origin starts a page that never loads', { pageLoadTimeout: 1000 }, (done) => {
+    cy.on('fail', (err) => {
+      expect(err.message).to.include('Timed out after waiting `1000ms` for your remote page to load.')
+      done()
+    })
+
+    cy.visit('/fixtures/auth/index.html')
+    cy.get('[data-cy="login-idp"]').click()
+    cy.origin('http://www.idp.com:3500', () => {
+      cy.window().then((win) => {
+        win.location.href = 'http://localhost:3500/slow-load?ms=5000'
+      })
+    })
+  })
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `77e2b415` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14253. (bug) Harden the local API server and Remote Link (Harvested from TypeWhisper/typewhisper-mac)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "(bug) Harden the local API server and Remote Link",
+  "source": "TypeWhisper/typewhisper-mac",
+  "source_url": "https://github.com/TypeWhisper/typewhisper-mac",
+  "source_version": "5efe74cc",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-15T23:35:40.368Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-typewhisper-typewhisper-mac",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.67,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "WARN",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "WARN",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac) (Revision: `5efe74cc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 67%).
+
+**RULE**:
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `19a4cf3f`: (bug) Harden the local API server and Remote Link. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+The HTTP API is an advanced local automation surface. It binds to `127.0.0.1` only, is disabled by default, and is intended for local tools and scripts. Address it as `127.0.0.1`, as the examples do, not as `localhost`: that name can also resolve to `::1`, where TypeWhisper does not listen.
+The API server requires a bearer token. TypeWhisper creates the token once, keeps it in the Keychain, and writes it to an owner-only discovery file while the server runs. The command line tool, the Raycast extension, the MCP server, and the Pi extension read it automatically. Scripts can read it like this:
+curl -H "Authorization: Bearer $TYPEWHISPER_API_TOKEN" http://127.0.0.1:8978/v1/models
+The discovery file exists only while the server listens. TypeWhisper writes it once the port is bound and removes it when the server stops or the app quits. If another process already uses the port, the server does not start and writes no file. Settings > Advanced > Renew replaces the token; tools that read the discovery file pick up the new one.
+
+Earlier versions could run the server without a token. That option is gone: a server that ran without one requires the token after the update, and Settings says so
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+The HTTP API is an advanced local automation surface. It binds to `127.0.0.1` only, is disabled by default, and is intended for local tools and scripts.
+The API server requires a bearer token by default. TypeWhisper creates the token once, keeps it in the Keychain, and writes it to an owner-only discovery file while the server runs. The command line tool, the Raycast extension, the MCP server, and the Pi extension read it automatically. Scripts can read it like this:
+curl -H "Authorization: Bearer $TYPEWHISPER_API_TOKEN" http://localhost:8978/v1/models
+If the API server is turned on without a token when you update to 1.8.0, it keeps running without one until **Require API Token** is turned on, and Settings shows a warning. A server that was off during the update requires the token once it is turned on.
+curl http://localhost:8978/v1/status
+curl -X POST http://localhost:8978/v1/transcribe \
+curl -X POST http://localhost:8978/v1/transcribe \
+curl -X POST http://localhost:8978/v1/transcribe \
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `19a4cf3f` are properly handled with clean fallback behavior.

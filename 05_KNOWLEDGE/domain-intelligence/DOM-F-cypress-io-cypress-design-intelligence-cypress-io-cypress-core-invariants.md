@@ -4,24 +4,24 @@
 {
   "source_repository": "cypress-io/cypress",
   "source_url": "https://github.com/cypress-io/cypress",
-  "source_version": "c4799792",
+  "source_version": "25e537f0",
   "license": "MIT",
-  "timestamp": "2026-11-28T11:17:51.645Z",
+  "timestamp": "2026-12-15T23:35:39.513Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cypress-io-cypress",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cypress-io/cypress](https://github.com/cypress-io/cypress) (Revision: `c4799792`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T11:17:51.645Z`  
+> **Provenance**: Harvested from [cypress-io/cypress](https://github.com/cypress-io/cypress) (Revision: `25e537f0`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T23:35:39.513Z`  
 > **Learning ID**: `learn-github-cypress-io-cypress`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cypress-io/cypress:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cypress-io-cypress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cypress-io/cypress](https://github.com/cypress-io/cypress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T11:17:47.926Z  
+> **Harvest Timestamp**: 2026-12-15T23:35:37.453Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast, easy and reliable testing for anything that runs in a browser.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 51044 stars
+- **Stars / Engagement**: 51065 stars
 
 ---
 
@@ -995,13 +995,11 @@ export const pinnedBlock = (view: PinnedView): string[] => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #35574** (2026-11-28): **chore: cover Chrome for Testing in driver browser-name checks**
-  *Symptoms*: - Closes N/A — part of moving the internal test suites’ default browser from Electron to Chrome for Testing (CfT)  ### Additional details  Chrome for Testing reports `Cypress.browser.name` as `chrome-for-testing`, never `chrome`, and the browser matchers compare names exactly. So any driver spec that checks for `'chrome'` by name quietly skips its Chrome branch under CfT. This PR goes through those checks one by one and asks the same question each time: does the test mean Google Chrome specifically, or any Chrome build?  - **`e2e/testConfigOverrides.cy.ts`:** adds a `browser: 'chrome-for-testing'` case and a matching `ranChromeForTesting` flag in the `after` hook. Before this, the hook expected every flag to be false under CfT, so the spec passed without running a single browser-gated test. The `'chrome'` case stays, since checking exact name matching is the whole point of it. - **`commands/actions/click.cy.ts`** (`no click when element is disabled`): the disabled `<button>` gets `mouseenter`/`mousedown`/`mouseup` in every Blink build I tried (Chrome for Testing 158 and Electron 150, with the assertion temporarily running in every browser). So this is engine behavior, not something only Google Chrome does. The gate is now the spec’s existing `isChromium116OrLater`, the same version split that `handles disabled attr` already uses for disabled-element mouse events. - **`e2e/xhr_abort.cy.ts`:** the `chrome >= 71` block is now gated on `['chrome', 'chrome-for-testing']`, so the t
-  **Post-Mortem & Fix Analysis**:
-  >  <h3>   <a href="https://cloud.cypress.io/projects/ypt4pf?utm_source=github&utm_medium=flaky&utm_campaign=project">cypress</a>&nbsp;   <picture><img src="https://assets.cypress.io/github-pr-comment-icons/chevron.svg" alt="" width="14" height="14" /></picture>&nbsp;   <a href="https://cloud.cypress.io/projects/ypt4pf/runs/75942/overview?utm_source=github&utm_medium=flaky&utm_campaign=run%20number">Run #75942</a> </h3>  <details>   <summary>     <strong>Run Properties:</strong>&nbsp;     <code><picture><img src="https://assets.cypress.io/github-pr-comment-icons/passed.svg" alt="status check passed" width="10" height="10" /></picture>&nbsp;Passed&nbsp;<a href="https://cloud.cypress.io/projects/ypt4pf/runs/75942/overview?utm_source=github&utm_medium=flaky&utm_campaign=run%20number">#75942</a></code> &nbsp;&bull;&nbsp;     <code><picture><img src="https://assets.cypress.io/github-pr-comment-icons/git-commit.svg" alt="git commit" width="10" height="10" /></picture> <a href="https://github.co
+- **Issue #35794** (2026-12-15): **chore: enable @stylistic/no-mixed-operators**
+  *Symptoms*: - Closes N/A (part of #35250, which tracks the shared ESLint rules that are still off)  ### Additional details  How often have you had to stop and work out whether `a && b || c` means what it looks like? This turns on `@stylistic/no-mixed-operators` as an error in the shared flat config, so mixing operators of different precedence now needs parentheses.  - **Config:** I removed the `'off'` entry from the stylistic overrides in `packages/eslint-config/src/baseConfig.ts`. The rule now uses the options `stylistic.configs.customize` already passes: comparison operators, `&&`/`||`, and `in`/`instanceof` can't be mixed without parentheses, and operators of equal precedence are fine. No new options. - **Fixes:** I added parentheses to all 52 existing hits in 22 files. Every one matches the grouping JavaScript already applies, so nothing behaves differently. No `eslint-disable` comments were needed. - **system-tests fixtures:** the rule stays off for `projects/**` and `project-fixtures/**` without any config change. The plugin types it as a `layout` rule, so `layoutRulesOff(baseConfig)` in `system-tests/eslint.config.ts` already turns it off there. I checked the effective config with `--print-config`: off for fixture files, error for the harness in `lib/`.  I wanted real confidence that this is purely cosmetic, so I parsed all 22 changed source files on `develop` and on this branch with `@typescript-eslint/typescript-estree`. The syntax trees are identical, because parentheses that k
 
-- **Issue #35572** (2026-11-28): **chore: emit a loadable ESM build for @packages/https-proxy**
-  *Symptoms*: - Closes N/A. There's no issue for this one. It's a small build fix I found while checking where `@packages/https-proxy`'s `"module"` field pointed. It's related to #34829, which moved lint ignores for build output to one central place.  ### Additional details  `package.json` advertises `"module": "esm/index.js"`, but that file never existed. `tsconfig.esm.json` set `"noEmit": true`, so `build:esm` deleted `esm/` and then wrote nothing back into it. Once I turned emitting on, I found the output still couldn't be loaded by Node's own ESM loader. So this PR goes the whole way:  - **Emit the build:** drop `noEmit` from `tsconfig.esm.json`. - **Make it real ESM:**   - Relative imports in `lib/` now end in `.js`, because Node's ESM loader won't guess an extension. A package-scoped `n/file-extension-in-import` lint rule keeps it that way, and it can auto-fix.   - `build:esm` writes `esm/package.json` containing `{"type":"module"}`. Putting `"type": "module"` on the package itself would break `cjs/`, which `main` still points at.   - `ca.ts` imports `node-forge` by its default export. Node can't read named exports from that CommonJS package, so the named import failed with ``does not provide an export named 'md'``. - **Declare the runtime dependency:** `lib/server.ts` imports `@packages/network` at runtime, but it was only a devDependency and worked because the monorepo hoists it. It's now a dependency. `@packages/server` already depends on both packages, so the binary's contents do
+- **Issue #35793** (2026-12-15): **chore: fix no-async-promise-executor in server's cdp integration spec**
+  *Symptoms*: - Part of #35250 (this fixes one file's `no-async-promise-executor` hits; the rule stays `'off'` until the last file lands)  ### Additional details  Four reconnect tests in `packages/server/test/integration/cdp.spec.ts` awaited `CriClient.create()` and the WebSocket server teardown inside `new Promise(async (resolve, reject) => { ... })`. When anything awaited in an async executor throws, the error is swallowed. The promise never rejects, so a broken setup made the test hang until it timed out instead of failing with the real error.  Each test now awaits its setup directly, then waits on a `Promise.withResolvers()` deferred whose `resolve`/`reject` are passed to the client as callbacks. That's the same pattern the file already uses in its other tests. Which callback resolves and which rejects is unchanged in every test:  - **retries to connect:** `onReconnect` resolves, `onAsynchronousError` rejects - **retries up to 20 times and then throws an error:** `onAsynchronousError` resolves, `onReconnect` rejects - **stops trying to reconnect if .close() is called…:** `onCriConnectionClosed` resolves, the other two reject - **stops reconnecting after close is called:** the third reconnect attempt calls `close()`, which resolves; the other two reject  The trailing `.then(...)` chains became plain `await`s. The ESLint config is untouched; turning the rule on is tracked separately in #35250.  `no-async-promise-executor` hits in this file: 4 before, 0 after.  ### Steps to test  ```bash 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1018,506 +1016,311 @@ export const pinnedBlock = (view: PinnedView): string[] => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `08aeee75` (2026-11-28)
-**Commit Message**: fix: replay held requestAnimationFrame callbacks with the time they run (#35566)
+### Incident Patch 1: `77e2b415` (2026-12-14)
+**Commit Message**: fix: fail the test instead of hanging when a page load times out after the last command in cy.origin (#35717)
 
-* fix: give replayed requestAnimationFrame callbacks the time they run
+The spec bridge's fail handler read the user invocation stack from the
+current command, which is null once the block's last command has run. The
+handler threw, the bridge never reported the failure to the primary origin,
+and the run hung with no timeout.
 
-While the driver pauses timers (cy.screenshot with
-disableTimersAndAnimations), rAF callbacks that come due are held and
-replayed on unpause. They were replayed with the timestamp the browser
-passed when they came due, which is stale by the length of the pause and
-earlier than performance.now() reads in setTimeout callbacks replayed in
-the same flush.
-
-Replay now reads performance.now() once per flush and passes it to every
-held rAF callback, matching how callbacks in one real frame share a
-timestamp. Other timers keep their original arguments.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01WUv8r3m9LtBn5gLVwYb8xD
-
-* chore: lead the rAF replay comment with its effect
-
-Open with what the replay does to a held callback's timestamp, with an
-example, before the reason, per the code comment guidelines.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01WUv8r3m9LtBn5gLVwYb8xD
-
-* test: assert replayed rAF timestamps are current in the d
-
-**File**: `cli/CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -7,6 +7,7 @@
- 
- **Bugfixes:**
- 
-+- `requestAnimationFrame()` callbacks in your application that come due while [`cy.screenshot()`](https://on.cypress.io/screenshot) takes a screenshot now receive the time they run once the screenshot finishes, as they would in a real frame, instead of the time they came due. Fixed in [#35566](https://github.com/cypress-io/cypress/pull/35566).
- - Fixed an issue where setting up a testing type wrote `import` and `export default` into an empty `cypress.config.cjs` when your `package.json` has `"type": "module"`, so the configuration file then failed to load. Fixed in [#35543](https://github.com/cypress-io/cypress/pull/35543).
- - Fixed an issue where the `junit` reporter, and custom reporters that use `mocha-junit-reporter`, printed `Couldn't determine Mocha version` on every run. Fixed in [#35561](https://github.com/cypress-io/cypress/pull/35561).
- 
-```
-
-**File**: `packages/driver/cypress/e2e/cy/timers.cy.ts` (modified, +8/-3)
-```diff
-@@ -178,21 +178,26 @@ describe('driver/src/cy/timers', () => {
- 
-         expect(id1).to.eq(1)
- 
-+        let unpausedAt: number
-+
-         cy
-         .wait(100)
-         .log('requestAnimationFrame should NOT have fired when paused')
-         .window().its('bar').should('be.null')
-         .log('requestAnimationFrame should now fire when unpaused')
-         .then(() => {
-+          unpausedAt = win.performance.now()
-+
-           // now go ahead and run all the queued timers
-           return cy.pauseTimers(false)
-         })
- 
-         cy.window().its('bar').should('eq', 'bar')
-         .and(() => {
--          // requestAnimationFrame should have passed through
--          // its high res timestamp from performance.now()
--          expect(rafStub).to.be.calledWithMatch(Number)
-+          // The callback's frame came due during the wait, so a timestamp from
-+          // before unpausing means it was given that frame's stale time
-+          expect(rafStub).to.be.calledOnce
-+          expect(rafStub.firstCall.args[0]).to.be.at.least(unpausedAt)
-         })
-         .then(() => {
-           win.bar = 'foo'
-```
-
-**File**: `packages/runner/injection/timers.ts` (modified, +23/-0)
-```diff
-@@ -18,6 +18,12 @@ export const createTimers = () => {
-   let timerQueue: QueuedTimer[]
-   let canceledTimerIds: Record<number, boolean>
- 
-+  // Bound when the timers are created, before any app or test code runs, so
-+  // held rAF callbacks keep the clock real frames use even after
-+  // `performance.now` is replaced, as `cy.clock(now, ['performance'])` does
-+  const { performance } = window
-+  const frameClock = performance.now.bind(performance)
-+
-   const reset = () => {
-     paused = false
-     flushing = false
-@@ -36,6 +42,13 @@ export const createTimers = () => {
-   const flushTimerQueue = () => {
-     flushing = true
- 
-+    // Held rAF callbacks receive the time the first of them runs: one that came
-+    // due at 16 and replays at 5016 is called with 5016, not 16. The replay
-+    // runs outside any rendering frame, so the timestamp the browser passed is
-+    // stale by the length of the pause. Like callbacks in one real frame, every
-+    // rAF callback in this flush shares that timestamp.
-+    let frameTimestamp: number | undefined
-+
-     timerQueue.forEach((timer) => {
-       const { timerId, type, fnOrCode, params } = timer
- 
-@@ -46,6 +59,16 @@ export const createTimers = () => {
-         return
-       }
- 
-+      if (type === 'requestAnimationFrame') {
-+        if (frameTimestamp === undefined) {
-+          frameTimestamp = frameClock()
-+        }
-+
-+        invoke(fnOrCode, [frameTimestamp])
-+
-+        return
-+      }
-+
-       invoke(fnOrCode, params)
-     })
- 
-```
-
-**File**: `packages/runner/test/unit/injection/timers.spec.ts` (modified, +59/-0)
-```diff
-@@ -113,6 +113,65 @@ describe('injection/timers', () => {
-       expect(timerWindow.codeRan).toBe(true)
-     })
- 
-+    it('replays a held requestAnimationFrame callback with the time it runs, not the time it came due', () => {
-+      const callback = vi.fn()
-+
-+      timers.pause(true)
-+      window.requestAnimationFrame(callback)
-+      vi.advanceTimersToNextFrame()
-+      vi.advanceTimersByTime(5000)
-+
-+      expect(callback).not.toHaveBeenCalled()
-+
-+      timers.pause(false)
-+
-+      expect(callback).toHaveBeenCalledExactlyOnceWith(5016)
-+    })
-+
-+    it('gives every requestAnimationFrame callback held in one flush the same timestamp', () => {
-+      const first = vi.fn(() => vi.advanceTimersByTime(4))
-+      const second = vi.fn()
-+
-+      timers.pause(true)
-+      window.requestAnimationFrame(first)
-+      window.requestAnimationFrame(second)
-+      vi.advanceTimersToNextFrame()
-+      vi.advanceTimersByTime(5000)
-+
-+      timers.pause(false)
-+
-+      expect(first).toHaveBeenCalledExactlyOnceWith(5016)
-+      expect(second).toHaveBeenCalledExactlyOnceWith(5016)
-+    })
-+
-+    it('times a held requestAnimationFrame callback after the held callbacks queued ahead of it run', () => {
-+      const frame = vi.fn()
-+
-+      timers.pause(true)
-+      window.setTimeout(() => vi.advanceTimersByTime(200), 10)
-+      window.requestAnimationFrame(frame)
-+      vi.advanceTimersByTime(100)
-+
-+      timers.pause(false)
-+
-+      expect(frame).toHaveBeenCalledExactlyOnceWith(300)
-+    })
-+
-+    it('times a held requestAnimationFrame callback by the clock frames use when performance.now is replaced after wrapping', () => {
-+      const frame = vi.fn()
-+      const replacedNow = vi.spyOn(performance, 'now').mockReturnValue(0)
-+
-+      timers.pause(true)
-+      window.requestAnimationFrame(frame)
-+      vi.advanceTimersToNextFrame()
-+      vi.advanceTimersByTime(5000)
-+
-+      timers.pause(false)
-+      replacedNow.mockRestore()
-+
-+      expect(frame).toHaveBeenCalledExactlyOnceWith(5016)
-+    })
-+
-     it('holds a timer scheduled before pausing that comes due while paused', () => {
-       const callback = vi.fn()
- 
-```
-
----
-
-### Incident Patch 2: `2ad20e3e` (2026-11-28)
-**Commit Message**: chore: emit a loadable ESM build for @packages/https-proxy (#35572)
-
-* chore: emit @packages/https-proxy ESM build
-
-tsconfig.esm.json set noEmit, so build:esm cleared esm/ and wrote
-nothing, leaving the package.json "module" entry (esm/index.js)
-pointing at a missing file. Dropping noEmit makes tsc emit it.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01WUv8r3qdTZRBzwwYXN6AN2
-
-* chore: make @packages/https-proxy ESM build loadable by Node
-
-The esm/ output used extensionless relative imports and sat in a
-package with no "type", so Node's ESM loader couldn't resolve
-'./proxy' and reparsed every file with a warning.
-
-- add .js extensions to relative imports in lib/, enforced by
-  n/file-extension-in-import
-- write esm/package.json with "type": "module" in build:esm
-- import node-forge by its default export; Node can't read its
-  CommonJS named exports from ESM
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01WUv8r3qdTZRBzwwYXN6AN2
-
-* chore: list @packages/network as an https-proxy runtime dependency
-
-lib/server.ts imports @packages/network at runtime, but it was listed
-under devDe
-
-**File**: `packages/https-proxy/AGENTS.md` (modified, +2/-1)
-```diff
-@@ -37,9 +37,10 @@ lib/
- 
- - `proxy.spec.ts` and `server.spec.ts` cannot run in parallel because both bind to overlapping ports. The `test-unit` script uses `vitest run` without `--pool=forks`; the `test-debug` script explicitly passes `--no-file-parallelism`.
- - Test helper certificates live in `test/helpers/certs/`. Regenerate them with `regenerate:certs` (requires OpenSSL in `$PATH`) when they expire or when the CA key needs to rotate.
-+- `esm/` is real ESM: `build:esm` writes `esm/package.json` with `"type": "module"`, so relative imports in `lib/` need a `.js` extension (`n/file-extension-in-import` enforces this). Use a default import for a CommonJS dependency whose named exports Node can't read, such as `node-forge`. Named imports from tsc-compiled CommonJS like `@packages/network` work; check an unfamiliar one with `node --input-type=module`.
- - The `semaphore` package throttles concurrent certificate generation to avoid race conditions under high load.
- 
- ## Integration Points
- 
- - Consumed by **@packages/proxy** and **@packages/server** which instantiate the HTTPS proxy server as part of the Cypress HTTP interception pipeline.
--- Depends on **@packages/network** (dev dep) for HTTP agent utilities used in integration tests.
-+- Depends on **@packages/network** at runtime: `lib/server.ts` uses its connection and HTTP helpers.
-```
-
-**File**: `packages/https-proxy/eslint.config.ts` (modified, +7/-0)
-```diff
-@@ -14,4 +14,11 @@ export default [
-     },
-   },
-   noFloatingPromisesConfig(['lib/**/*.ts']),
-+  {
-+    // Keeps esm/ loadable by anyone importing it through Node's ESM loader, which won't guess a missing extension
-+    files: ['lib/**/*.ts'],
-+    rules: {
-+      'n/file-extension-in-import': ['error', 'always'],
-+    },
-+  },
- ]
-```
-
-**File**: `packages/https-proxy/lib/ca.ts` (modified, +6/-3)
-```diff
-@@ -3,9 +3,12 @@ import { promisify } from 'util'
- import debugModule from 'debug'
- import os from 'os'
- import path from 'path'
--import { pki, md } from 'node-forge'
-+import forge from 'node-forge'
- import fs from 'fs-extra'
- 
-+// node-forge is CommonJS, so native ESM can't import its members by name
-+const { pki, md } = forge
-+
- const debug = debugModule('cypress:https-proxy:ca')
- 
- // if this is higher than the user's cached CA version, the Cypress
-@@ -122,8 +125,8 @@ export class CA {
-   baseCAFolder: string
-   certsFolder: string
-   keysFolder: string
--  CAcert: pki.Certificate
--  CAkeys: pki.rsa.KeyPair
-+  CAcert: forge.pki.Certificate
-+  CAkeys: forge.pki.rsa.KeyPair
- 
-   constructor (caFolder?: string) {
-     if (!caFolder) {
-```
-
-**File**: `packages/https-proxy/lib/index.ts` (modified, +3/-3)
-```diff
-@@ -1,6 +1,6 @@
--import { create as createProxy, reset as resetProxy } from './proxy'
--import { CA } from './ca'
-+import { create as createProxy, reset as resetProxy } from './proxy.js'
-+import { CA } from './ca.js'
- 
- export { createProxy, resetProxy, CA }
- 
--export type { Server } from './server'
-+export type { Server } from './server.js'
-```
-
-**File**: `packages/https-proxy/lib/proxy.ts` (modified, +2/-2)
-```diff
-@@ -1,5 +1,5 @@
--import { CA } from './ca'
--import { create as createServer, reset as resetServer } from './server'
-+import { CA } from './ca.js'
-+import { create as createServer, reset as resetServer } from './server.js'
- 
- export async function create (dir: string, port: number, options: any) {
-   const ca = await CA.create(dir)
-```
-
-**File**: `packages/https-proxy/lib/server.ts` (modified, +2/-2)
-```diff
-@@ -3,10 +3,10 @@ import { allowDestroy, connect, httpUtils } from '@packages/network'
- import debugModule from 'debug'
- import https from 'https'
- import net from 'net'
--import { hostAndPort } from './util/parse'
-+import { hostAndPort } from './util/parse.js'
- import semaphore from 'semaphore'
- import url from 'url'
--import type { CA } from './ca'
-+import type { CA } from './ca.js'
- import type { IncomingMessage, ServerResponse } from 'http'
- import type { AddressInfo } from 'net'
- 
-```
-
-**File**: `packages/https-proxy/package.json` (modified, +2/-2)
-```diff
-@@ -13,7 +13,7 @@
-   "scripts": {
-     "build": "yarn build:esm && yarn build:cjs",
-     "build:cjs": "rimraf cjs && tsc -p tsconfig.cjs.json",
--    "build:esm": "rimraf esm && tsc -p tsconfig.esm.json",
-+    "build:esm": "rimraf esm && tsc -p tsconfig.esm.json && node -e \"require('fs').writeFileSync('esm/package.json', JSON.stringify({ type: 'module' }))\"",
-     "build-prod": "yarn build",
-     "check-ts": "tsc -p tsconfig.cjs.json --noEmit",
-     "clean-deps": "rimraf node_modules",
-@@ -28,6 +28,7 @@
-     "**/*.{js,jsx,ts,tsx,json}": "eslint --fix"
-   },
-   "dependencies": {
-+    "@packages/network": "0.0.0-development",
-     "debug": "^4.3.4",
-     "fs-extra": "9.1.0",
-     "lodash": "^4.17.21",
-@@ -39,7 +40,6 @@
-     "@cypress/request": "^4.0.0",
-     "@cypress/request-promise": "^5.0.0",
-     "@packages/eslint-config": "0.0.0-development",
--    "@packages/network": "0.0.0-development",
-     "@packages/vitest-setup": "0.0.0-development",
-     "@types/node-forge": "1.3.11",
-     "@types/semaphore": "1.1.4",
-```
-
-**File**: `packages/https-proxy/tsconfig.esm.json` (modified, +1/-2)
-```diff
-@@ -6,7 +6,6 @@
-     "target": "ES2022",
-     "module": "ES2022",
-     "moduleResolution": "node",
--    "declaration": true,
--    "noEmit": true
-+    "declaration": true
-   }
- }
-\ No newline at end of file
-```
-
----
-
-### Incident Patch 3: `769171c3` (2026-11-27)
-**Commit Message**: fix: let mocha-junit-reporter find Cypress's mocha version in the binary (#35561)
+Fixes part of #35666.
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `cli/CHANGELOG.md` (modified, +1/-0)
+**File**: `packages/driver/cypress/e2e/e2e/origin/navigation.cy.ts` (modified, +16/-0)
 ```diff
-@@ -8,6 +8,7 @@
- **Bugfixes:**
- 
- - Fixed an issue where setting up a testing type wrote `import` and `export default` into an empty `cypress.config.cjs` when your `package.json` has `"type": "module"`, so the configuration file then failed to load. Fixed in [#35543](https://github.com/cypress-io/cypress/pull/35543).
-+- Fixed an issue where the `junit` reporter, and custom reporters that use `mocha-junit-reporter`, printed `Couldn't determine Mocha version` on every run. Fixed in [#35561](https://github.com/cypress-io/cypress/pull/35561).
- 
- ## 16.4.0
- 
-```
-
-**File**: `packages/server/lib/override_require.ts` (removed, +0/-21)
-```diff
-@@ -1,21 +0,0 @@
--const Module = require('module')
--
--export const overrideRequire = (requireOverride) => {
--  const _load = Module._load
--
--  Module._load = function (...args: any[]) {
--    const pkg = args
--
--    if (requireOverride) {
--      const mockedDependency = requireOverride(pkg[0], _load)
--
--      if (mockedDependency != null) {
--        return mockedDependency
--      }
--    }
--
--    const ret = _load.apply(this, pkg)
--
--    return ret
--  }
--}
-```
-
-**File**: `packages/server/lib/override_resolve.ts` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+const Module = require('module')
-+
-+// Hooks resolution rather than loading so `require.resolve` is redirected along with `require`.
-+export const overrideResolve = (redirect: (request: string) => string | undefined) => {
-+  const _resolveFilename = Module._resolveFilename
-+
-+  Module._resolveFilename = function (request: string, ...rest: any[]) {
-+    return _resolveFilename.call(this, redirect(request) ?? request, ...rest)
-+  }
-+}
-```
-
-**File**: `packages/server/lib/reporter.ts` (modified, +7/-5)
-```diff
-@@ -8,7 +8,7 @@ import Mocha from 'mocha-7.2.0'
- import mochaReporters from 'mocha-7.2.0/lib/reporters'
- import mochaCreateStatsCollector from 'mocha-7.2.0/lib/stats-collector'
- import Debug from 'debug'
--import { overrideRequire } from './override_require'
-+import { overrideResolve } from './override_resolve'
- import type {
-   CypressTestStatusInfo,
-   InternalRunnable,
-@@ -30,7 +30,7 @@ const debug = Debug('cypress:server:reporter')
- const mochaColor = mochaReporters.Base.color
- const mochaSymbols = mochaReporters.Base.symbols
- 
--// override calls to `require('mocha*')` when to always resolve with a mocha we control
-+// override `require('mocha*')` and `require.resolve('mocha*')` to always resolve with a mocha we control
- // otherwise mocha will be resolved from project's node_modules and might not work with our code
- const customReporterMochaPath = path.dirname(require.resolve('mocha-7.2.0'))
- 
-@@ -75,10 +75,12 @@ const getIconStatus = (status: RunnableState | undefined): IconStatus => {
-   }
- }
- 
--overrideRequire((depPath, _load) => {
--  if ((depPath === 'mocha') || depPath.startsWith('mocha/')) {
--    return _load(depPath.replace('mocha', customReporterMochaPath))
-+overrideResolve((request) => {
-+  if ((request === 'mocha') || request.startsWith('mocha/')) {
-+    return request.replace('mocha', customReporterMochaPath)
-   }
-+
-+  return undefined
- })
- 
- // if Mocha.Suite.prototype.titlePath
-```
-
-**File**: `packages/server/test/unit/reporter.spec.ts` (modified, +10/-0)
-```diff
-@@ -126,6 +126,16 @@ describe('lib/reporter', () => {
-     })
+@@ -395,6 +395,22 @@ describe('errors', { browser: '!webkit' }, () => {
+     .should('equal', 'Welcome BJohnson')
    })
  
-+  // mocha-junit-reporter reads the version from `require.resolve('mocha')` to pick its mocha 6+ code path
-+  it('resolves mocha to mocha-7.2.0 from a reporter', () => {
-+    const requireFromJunit = createRequire(requireFromReporter.resolve('mocha-junit-reporter'))
-+    const mochaDir = path.dirname(requireFromReporter.resolve('mocha-7.2.0'))
++  // https://github.com/cypress-io/cypress/issues/35666
++  it('fails with the page load timeout when the last command in cy.origin starts a page that never loads', { pageLoadTimeout: 1000 }, (done) => {
++    cy.on('fail', (err) => {
++      expect(err.message).to.include('Timed out after waiting `1000ms` for your remote page to load.')
++      done()
++    })
 +
-+    expect(path.dirname(requireFromJunit.resolve('mocha'))).toBe(mochaDir)
-+    expect(requireFromJunit.resolve('mocha/lib/stats-collector')).toBe(path.join(mochaDir, 'lib/stats-collector.js'))
-+    expect(requireFromJunit('mocha/package.json').version).toBe('7.2.0')
++    cy.visit('/fixtures/auth/index.html')
++    cy.get('[data-cy="login-idp"]').click()
++    cy.origin('http://www.idp.com:3500', () => {
++      cy.window().then((win) => {
++        win.location.href = 'http://localhost:3500/slow-load?ms=5000'
++      })
++    })
 +  })
 +
-   describe('createSuite', () => {
-     it('recursively creates suites for fullTitle', () => {
-       const args = reporter.parseArgs('fail', testObj)
+   // TODO: fix flaky test https://github.com/cypress-io/cypress/issues/23481
+   it('fails in cy.origin when a command is run after we return to localhost', { defaultCommandTimeout: 50, retries: 15 }, (done) => {
+     cy.on('fail', (err) => {
+```
+
+**File**: `packages/driver/src/cross-origin/origin_fn.ts` (modified, +2/-2)
+```diff
+@@ -183,8 +183,8 @@ export const handleOriginFn = (Cypress: Cypress.Cypress, cy: $Cy) => {
+         return
+       }
+ 
+-      const currentAssertionUserInvocationStack = cy.state('current').get('currentAssertionCommand')?.get('userInvocationStack')
+-      const userInvocationStack = cy.state('current').get('userInvocationStack')
++      const currentAssertionUserInvocationStack = cy.state('current')?.get('currentAssertionCommand')?.get('userInvocationStack')
++      const userInvocationStack = cy.state('current')?.get('userInvocationStack')
+ 
+       cy.stop()
+       Cypress.specBridgeCommunicator.toPrimary('queue:finished', { err, crossOriginUserInvocationStack: currentAssertionUserInvocationStack || userInvocationStack }, { syncGlobals: true })
+```
+
+---
+
+### Incident Patch 2: `3416be40` (2026-12-15)
+**Commit Message**: chore: fix no-async-promise-executor in server's cdp integration spec (#35793)
+
+The reconnect tests in cdp.spec.ts awaited CriClient.create() and the
+WebSocket server teardown inside an async Promise executor, so a failure
+in that setup was swallowed and the test hung until it timed out.
+
+Each test now awaits its setup directly and waits on a
+Promise.withResolvers() deferred whose resolve/reject are passed to the
+client as callbacks, keeping which callback resolves and which rejects
+unchanged per test.
+
+Part of #35250.
+
+
+Claude-Session: https://claude.ai/code/session_01WUv8r2bojdyYjUfntGCGEQ
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `packages/server/test/integration/cdp.spec.ts` (modified, +73/-82)
+```diff
+@@ -174,83 +174,76 @@ describe('CDP Clients', () => {
+   describe('reconnect after disconnect', () => {
+     it('retries to connect', async () => {
+       const stub = vi.fn()
++      const reconnected = Promise.withResolvers<CriClient>()
+ 
+-      return new Promise(async (resolve, reject) => {
+-        const onAsynchronousError = reject
+-        const onReconnect = resolve
++      criClient = await CriClient.create({
++        target: `ws://127.0.0.1:${wsServerPort}`,
++        onAsynchronousError: reconnected.reject,
++        onReconnect: reconnected.resolve,
++        onReconnectAttempt: stub,
++      })
+ 
+-        criClient = await CriClient.create({
+-          target: `ws://127.0.0.1:${wsServerPort}`,
+-          onAsynchronousError,
+-          onReconnect,
+-          onReconnectAttempt: stub,
+-        })
++      await Promise.all([
++        clientDisconnected(),
++        closeWsServer(),
++      ])
+ 
+-        await Promise.all([
+-          clientDisconnected(),
+-          closeWsServer(),
+-        ])
++      wsSrv = await startWsServer()
+ 
+-        wsSrv = await startWsServer()
+-      })
+-      .then((client) => {
+-        expect(client).toBe(criClient)
++      const client = await reconnected.promise
+ 
+-        expect(stub).toHaveBeenCalledWith(1)
+-        expect(stub.mock.calls.length).toBeGreaterThanOrEqual(1)
+-      })
++      expect(client).toBe(criClient)
++
++      expect(stub).toHaveBeenCalledWith(1)
++      expect(stub.mock.calls.length).toBeGreaterThanOrEqual(1)
+     })
+ 
+-    it('retries up to 20 times and then throws an error', () => {
++    it('retries up to 20 times and then throws an error', async () => {
+       const stub = vi.fn()
++      const gaveUp = Promise.withResolvers<unknown>()
++
++      criClient = await CriClient.create({
++        target: `ws://127.0.0.1:${wsServerPort}`,
++        onAsynchronousError: gaveUp.resolve,
++        onReconnect: gaveUp.reject,
++        onReconnectAttempt: stub,
++      })
+ 
+-      return new Promise(async (resolve, reject) => {
+-        const onAsynchronousError = resolve
+-        const onReconnect = reject
++      await Promise.all([
++        clientDisconnected(),
++        closeWsServer(),
++      ])
+ 
+-        criClient = await CriClient.create({
+-          target: `ws://127.0.0.1:${wsServerPort}`,
+-          onAsynchronousError,
+-          onReconnect,
+-          onReconnectAttempt: stub,
+-        })
++      const err = await gaveUp.promise
+ 
+-        await Promise.all([
+-          clientDisconnected(),
+-          closeWsServer(),
+-        ])
+-      })
+-      .then((err) => {
+-        expect(err).toHaveProperty('type', 'CDP_COULD_NOT_RECONNECT')
+-        expect(err).toHaveProperty('isFatalApiErr', true)
++      expect(err).toHaveProperty('type', 'CDP_COULD_NOT_RECONNECT')
++      expect(err).toHaveProperty('isFatalApiErr', true)
+ 
+-        expect(stub).toHaveBeenCalledWith(20)
+-        expect(stub).toHaveBeenCalledTimes(20)
+-      })
++      expect(stub).toHaveBeenCalledWith(20)
++      expect(stub).toHaveBeenCalledTimes(20)
+     })
+ 
+     it('stops trying to reconnect if .close() is called, and does not trigger an async error', async () => {
+       const stub = vi.fn()
+-      const onCriConnectionClosed = vi.fn()
+-      const haltedReconnection = new Promise<void>(async (resolve, reject) => {
+-        onCriConnectionClosed.mockImplementation(resolve)
+-        criClient = await CriClient.create({
+-          target: `ws://127.0.0.1:${wsServerPort}`,
+-          onAsynchronousError: reject,
+-          onReconnect: reject,
+-          onReconnectAttempt: stub,
+-          onCriConnectionClosed,
+-        })
+-
+-        await Promise.all([
+-          clientDisconnected(),
+-          closeWsServer(),
+-        ])
++      const haltedReconnection = Promise.withResolvers<void>()
++      const onCriConnectionClosed = vi.fn(haltedReconnection.resolve)
+ 
+-        criClient.close()
++      criClient = await CriClient.create({
++        target: `ws://127.0.0.1:${wsServerPort}`,
++        onAsynchronousError: haltedReconnection.reject,
++        onReconnect: haltedReconnection.reject,
++        onReconnectAttempt: stub,
++        onCriConnectionClosed,
+       })
+ 
+-      await haltedReconnection
++      await Promise.all([
++        clientDisconnected(),
++        closeWsServer(),
++      ])
++
++      criClient.close()
++
++      await haltedReconnection.promise
+       // Macrotask queue needs to flush for the event to trigger
+       await (new Promise((resolve) => setImmediate(resolve)))
+       expect(onCriConnectionClosed).toHaveBeenCalled()
+@@ -450,34 +443,32 @@ describe('CDP Clients', () => {
+       }
+     })
+ 
+-    it('stops reconnecting after close is called', () => {
+-      return new Promise<Mock>(async (resolve, reject) => {
+-        const onAsynchronousError = reject
+-        const onReconnect = reject
+-
+-        const stub = mockOnThirdCall(async () => {
+-          criClient.close()
+-          .finally(() => {
+-            resolve(stub)
+-          })
+-        })
++    it('stops reconnecting aft
+```
+
+---
+
+### Incident Patch 3: `c1c08ab9` (2026-12-15)
+**Commit Message**: chore: fix no-async-promise-executor in @cypress/puppeteer's activateMainTab spec (#35791)
+
+* chore: fix no-async-promise-executor in @cypress/puppeteer's activateMainTab spec
+
+The timeout test wrapped its body in an async Promise executor, so a failed
+assertion or a thrown await inside it was swallowed and the test hung instead
+of failing. It also replaced page.evaluate with a mock that caught the
+activation rejection, so activateMainTab's own rejection was never asserted.
+
+Assert the rejection directly with expect().rejects, attached before the fake
+timers advance, and check that the message listener is removed.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01WUv8r3fj9WEbopaAuAi5tY
+
+* chore: check the activation request and listener removal in activateMainTab's timeout test
+
+The timeout test is named for sending the activation request but never
+asserted it, and it matched the removed listener with expect.any(Function),
+so removing the wrong handler would still pass. Assert the postMessage call
+and that the listener removed is the one that was registered.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https:
+
+**File**: `npm/puppeteer/test/unit/activateMainTab.spec.ts` (modified, +13/-16)
+```diff
+@@ -76,22 +76,19 @@ describe('activateMainTab', () => {
+   it('sends a tab activation request to the plugin, and rejects if it times out', async () => {
+     vi.mocked(mockBrowser.pages).mockResolvedValue([mockPage] as Page[])
+ 
+-    return new Promise<void>(async (resolve) => {
+-      mockPage.evaluate = vi.fn().mockImplementation(async (fn, ...args) => {
+-        try {
+-          await fn(...args)
+-        } catch (error) {
+-          expect(window.removeEventListener).toHaveBeenCalledExactlyOnceWith('message', expect.any(Function))
+-          expect(error).toBeUndefined()
+-          resolve()
+-        }
+-      })
+-
+-        const activationPromise = activateMainTab(mockBrowser as Browser)
+-
+-        await vi.advanceTimersByTimeAsync(ACTIVATION_TIMEOUT + 1)
+-        await activationPromise
+-    })
++    // The rejection assertion has to be attached before the timers advance, or
++    // the timeout's rejection goes unhandled.
++    await Promise.all([
++      expect(activateMainTab(mockBrowser as Browser)).rejects.toBeUndefined(),
++      vi.advanceTimersByTimeAsync(ACTIVATION_TIMEOUT + 1),
++    ])
++
++    expect(window.postMessage).toHaveBeenCalledExactlyOnceWith({ message: 'cypress:extension:activate:main:tab' })
++    expect(window.addEventListener).toHaveBeenCalledExactlyOnceWith('message', expect.any(Function))
++
++    const [, onMessage] = vi.mocked(window.addEventListener).mock.calls[0]
++
++    expect(window.removeEventListener).toHaveBeenCalledExactlyOnceWith('message', onMessage)
+   })
+ 
+   describe('when cy in cy', () => {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #35574** (2026-11-28): chore: cover Chrome for Testing in driver browser-name checks (@jennifer-shehane)
-- **PR #35572** (2026-11-28): chore: emit a loadable ESM build for @packages/https-proxy (@jennifer-shehane)
-- **PR #35571** (2026-11-28): refactor: convert remaining npm/vue component specs to TypeScript (@jennifer-shehane)
-- **PR #35570** (2026-11-28): docs: document installing and detecting Chrome for Testing (@jennifer-shehane)
-- **PR #35568** (2026-11-28): chore: convert the cross-origin injection to TypeScript and add unit tests (@jennifer-shehane)
-- **PR #35567** (2026-11-28): chore: run unit-tests on PRs for every workspace the root test script covers (@jennifer-shehane)
+- **PR #35794** (2026-12-15): chore: enable @stylistic/no-mixed-operators (@jennifer-shehane)
+- **PR #35793** (2026-12-15): chore: fix no-async-promise-executor in server's cdp integration spec (@jennifer-shehane)
+- **PR #35792** (2026-12-15): chore: fix no-async-promise-executor in https-proxy server spec (@jennifer-shehane)
+- **PR #35791** (2026-12-15): chore: fix no-async-promise-executor in @cypress/puppeteer's activateMainTab spec (@jennifer-shehane)
+- **PR #35790** (2026-12-15): chore: drop unneeded async from promise executor in session errors fixture (@jennifer-shehane)
+- **PR #35789** (2026-12-15): chore: turn on mocha/handle-done-callback (@jennifer-shehane)
 
 ---
 
@@ -1537,21 +1340,36 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. replay held requestAnimationFrame callbacks with the time they run
+## X. fail the test instead of hanging when a page load times out after the last comma
 
 **RULE**:
-When implementing operations in `cli/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cypress-io/cypress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/driver/cypress/e2e/e2e/origin/navigation.cy.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cypress-io/cypress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `08aeee75`: replay held requestAnimationFrame callbacks with the time they run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `77e2b415`: fail the test instead of hanging when a page load times out after the last command in cy.origin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/CHANGELOG.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/driver/cypress/e2e/e2e/origin/navigation.cy.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- `requestAnimationFrame()` callbacks in your application that come due while [`cy.screenshot()`](https://on.cypress.io/screenshot) takes a screenshot now receive the time they run once the screenshot finishes, as they would in a real frame, instead of the time they came due. Fixed in [#35566](https://github.com/cypress-io/cypress/pull/35566).
+  // https://github.com/cypress-io/cypress/issues/35666
+  it('fails with the page load timeout when the last command in cy.origin starts a page that never loads', { pageLoadTimeout: 1000 }, (done) => {
+    cy.on('fail', (err) => {
+      expect(err.message).to.include('Timed out after waiting `1000ms` for your remote page to load.')
+      done()
+    })
+
+    cy.visit('/fixtures/auth/index.html')
+    cy.get('[data-cy="login-idp"]').click()
+    cy.origin('http://www.idp.com:3500', () => {
+      cy.window().then((win) => {
+        win.location.href = 'http://localhost:3500/slow-load?ms=5000'
+      })
+    })
+  })
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1561,7 +1379,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `08aeee75` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `77e2b415` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

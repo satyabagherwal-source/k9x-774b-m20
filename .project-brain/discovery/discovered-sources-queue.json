@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T23:24:09.428Z",
+  "updated_at": "2026-12-15T23:35:48.372Z",
   "stats": {
-    "total_discovered": 18932,
-    "approved_pending_harvest": 18018,
+    "total_discovered": 18945,
+    "approved_pending_harvest": 18023,
     "harvested_count": 0,
-    "rejected_count": 914,
+    "rejected_count": 922,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17957,
+      "COMMUNITY_AND_EXPERT": 17970,
       "OFFICIAL_DOCUMENTATION": 555,
       "STANDARDS_AND_SPECIFICATIONS": 236,
       "ENGINEERING_BLOGS": 11,
@@ -410136,6 +410136,236 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
         "fileName": "crate-crate-learnings.md"
+      }
+    },
+    "SRC-9B69CAA67014": {
+      "id": "SRC-9B69CAA67014",
+      "url": "https://github.com/cypress-io/cypress/issues/35666",
+      "title": "https://github.com/cypress-io/cypress/issues/35666",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T23:35:45.457Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cypress-io-cypress-learnings.md",
+        "fileName": "cypress-io-cypress-learnings.md"
+      }
+    },
+    "SRC-2E66BDF439B9": {
+      "id": "SRC-2E66BDF439B9",
+      "url": "http://www.idp.com:3500/",
+      "title": "http://www.idp.com:3500/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T23:35:45.600Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cypress-io-cypress-learnings.md",
+        "fileName": "cypress-io-cypress-learnings.md"
+      }
+    },
+    "SRC-986F4F37201F": {
+      "id": "SRC-986F4F37201F",
+      "url": "http://localhost:3500/slow-load?ms=5000",
+      "title": "http://localhost:3500/slow-load?ms=5000",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T23:35:45.737Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cypress-io-cypress-learnings.md",
+        "fileName": "cypress-io-cypress-learnings.md"
+      }
+    },
+    "SRC-779F108E62B8": {
+      "id": "SRC-779F108E62B8",
+      "url": "https://github.com/cypress-io/cypress/issues/23481",
+      "title": "https://github.com/cypress-io/cypress/issues/23481",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T23:35:45.875Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cypress-io-cypress-learnings.md",
+        "fileName": "cypress-io-cypress-learnings.md"
+      }
+    },
+    "SRC-C9FB779EBD4F": {
+      "id": "SRC-C9FB779EBD4F",
+      "url": "https://claude.ai/code/session_01WUv8r2bojdyYjUfntGCGEQ",
+      "title": "https://claude.ai/code/session_01WUv8r2bojdyYjUfntGCGEQ",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T23:35:46.014Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cypress-io-cypress-learnings.md",
+        "fileName": "cypress-io-cypress-learnings.md"
+      }
+    },
+    "SRC-C69A3E622BDA": {
+      "id": "SRC-C69A3E622BDA",
+      "url": "https://claude.ai/code/session_01WUv8r3fj9WEbopaAuAi5tY",
+      "title": "https://claude.ai/code/session_01WUv8r3fj9WEbopaAuAi5tY",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T23:35:46.157Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cypress-io-cypress-learnings.md",
+        "fileName": "cypress-io-cypress-learnings.md"
+      }
+    },
+    "SRC-4C6597F79A94": {
+      "id": "SRC-4C6597F79A94",
+      "url": "https://github.com/TypeWhisper/typewhisper-mac/blob/4b5930a1/TypeWhisper/Services/TextInsertionService.swift",
+      "title": "https://github.com/TypeWhisper/typewhisper-mac/blob/4b5930a1/TypeWhisper/Services/TextInsertionService.swift",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T23:35:47.513Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
+        "fileName": "typewhisper-typewhisper-mac-learnings.md"
+      }
+    },
+    "SRC-7C1B5F17BB1D": {
+      "id": "SRC-7C1B5F17BB1D",
+      "url": "http://localhost:8978/v1/models",
+      "title": "http://localhost:8978/v1/models",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T23:35:47.652Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
+        "fileName": "typewhisper-typewhisper-mac-learnings.md"
+      }
+    },
+    "SRC-D8E517475D3C": {
+      "id": "SRC-D8E517475D3C",
+      "url": "http://127.0.0.1:8978/v1/models",
+      "title": "http://127.0.0.1:8978/v1/models",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T23:35:47.794Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
+        "fileName": "typewhisper-typewhisper-mac-learnings.md"
+      }
+    },
+    "SRC-BB731C51753C": {
+      "id": "SRC-BB731C51753C",
+      "url": "http://localhost:8978/v1/status",
+      "title": "http://localhost:8978/v1/status",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T23:35:47.957Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
+        "fileName": "typewhisper-typewhisper-mac-learnings.md"
+      }
+    },
+    "SRC-1C015F9B4886": {
+      "id": "SRC-1C015F9B4886",
+      "url": "http://127.0.0.1:8978/v1/status",
+      "title": "http://127.0.0.1:8978/v1/status",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T23:35:48.090Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
+        "fileName": "typewhisper-typewhisper-mac-learnings.md"
+      }
+    },
+    "SRC-0B7B70575C9D": {
+      "id": "SRC-0B7B70575C9D",
+      "url": "http://localhost:8978/v1/transcribe",
+      "title": "http://localhost:8978/v1/transcribe",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T23:35:48.222Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
+        "fileName": "typewhisper-typewhisper-mac-learnings.md"
+      }
+    },
+    "SRC-5E4DE45F836A": {
+      "id": "SRC-5E4DE45F836A",
+      "url": "http://127.0.0.1:8978/v1/transcribe",
+      "title": "http://127.0.0.1:8978/v1/transcribe",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T23:35:48.372Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md",
+        "fileName": "typewhisper-typewhisper-mac-learnings.md"
       }
     }
   }

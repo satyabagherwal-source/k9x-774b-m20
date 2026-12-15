@@ -19232,3 +19232,5 @@
 | `CYCLE-20261215-VL2H` | `2026-12-15T23:23:51.017Z` | `vitest-dev/vitest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14249` | Yes (`db7de987...`) |
 | `CYCLE-20261215-VP8J` | `2026-12-15T23:23:56.419Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14250` | Yes (`86c649ea...`) |
 | `CYCLE-20261215-VR7T` | `2026-12-15T23:23:58.985Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14251` | Yes (`e86154a9...`) |
+| `CYCLE-20261215-ARH3` | `2026-12-15T23:35:39.159Z` | `cypress-io/cypress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14252` | Yes (`55f0017d...`) |
+| `CYCLE-20261215-AT0U` | `2026-12-15T23:35:41.166Z` | `TypeWhisper/typewhisper-mac` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14253` | Yes (`cbaa29c0...`) |

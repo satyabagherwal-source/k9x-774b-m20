@@ -4,22 +4,22 @@
 {
   "source_repository": "TypeWhisper/typewhisper-mac",
   "source_url": "https://github.com/TypeWhisper/typewhisper-mac",
-  "source_version": "913aec00",
+  "source_version": "5efe74cc",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-09T01:18:29.510Z",
+  "timestamp": "2026-12-15T23:35:41.514Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-typewhisper-typewhisper-mac",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac) (Revision: `913aec00`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-09T01:18:29.510Z`  
+> **Provenance**: Harvested from [TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac) (Revision: `5efe74cc`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-15T23:35:41.514Z`  
 > **Learning ID**: `learn-github-typewhisper-typewhisper-mac`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `TypeWhisper/typewhisper-mac` (Commit: `913aec00`)
+- **Target Repository**: `TypeWhisper/typewhisper-mac` (Commit: `5efe74cc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typewhisper-typewhisper-mac-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TypeWhisper/typewhisper-mac](https://github.com/TypeWhisper/typewhisper-mac))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T01:18:27.628Z  
+> **Harvest Timestamp**: 2026-12-15T23:35:39.505Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Local speech-to-text for macOS  on-device AI, fully private, optional cloud
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1969 stars
+- **Stars / Engagement**: 1986 stars
 
 ---
 
@@ -47,6 +47,252 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `Packages/TypeWhisperModuleKit/Sources/TypeWhisperModuleKit/ModuleTranscriptionEngine.swift`
+```
+import Combine
+import SwiftUI
+
+/// A speech-to-text engine that runs on this Mac, added through
+/// `ModuleContributions.transcriptionEngines`. Since ModuleKit 2.5.
+///
+/// The app lists it with the transcription engines of its plugins, so
+/// dictation, the Recorder, file transcription, watch folders and the local
+/// API can use it. It counts as local: managed settings that keep audio on the
+/// Mac allow it. Its page in the Integrations settings shows
+/// `makeSettingsContent()`.
+///
+/// The app reads the members marked `@MainActor` on the main actor and keeps a
+/// copy for code that runs elsewhere, so call the handler of
+/// `observeChanges(_:)` whenever one of them changes. It runs `transcribe` and
+/// the transcriptions of other local engines one at a time.
+public protocol ModuleTranscriptionEngine: AnyObject, Sendable {
+    /// Stable identifier. The app stores the choice of engine under it.
+    ///
+    /// Letters, digits, dots, hyphens and underscores, at most 128 characters.
+    /// The app leaves out an engine with another identifier, or with one an
+    /// earlier engine already uses, and loads no plugin with the same
+    /// identifier. Identifiers are compared ignoring case.
+    var id: String { get }
+
+    /// The engine's name in pickers and settings.
+    @MainActor var displayName: String { get }
+
+    /// One or two sentences in the user's language on what the engine does.
+    /// The app shows them next to the engine's name in its settings and where
+    /// it offers the engine. Empty shows the app's generic line. Since
+    /// ModuleKit 2.6.
+    @MainActor var summary: String { get }
+
+    /// Whether the engine can transcribe now. While it cannot, the app uses
+    /// another engine and returns to this one once it is available again.
+    @MainActor var availability: ModuleTranscriptionAvailability { get }
+
+    /// The models the user can choose from, downloaded or not.
+    @MainActor var models: [ModuleTranscriptionModel] { get }
+
+    /// The model transcriptions use, or nil when none is chosen.
+    @MainActor var selectedModelID: String? { get }
+
+    /// Makes a model of `models` the selected one and keeps that choice
+    /// across launches. Unloads a loaded model that differs. Ignores an
+    /// identifier the engine does not offer.
+    @MainActor func selectModel(_ id: String)
+
+    /// Calls `handler` on the main actor after a member marked `@MainActor`
+    /// changed, until the returned value is cancelled or released.
+    @MainActor func observeChanges(_ handler: @escaping @MainActor () -> Void) -> AnyCancellable
+
+    /// Downloads the model when its files are missing, then loads it, and
+    /// returns once it is loaded. Reports both in the model's `state`. A call
+    /// for a model that is already being prepared waits for that preparation.
+    /// Throws `CancellationError` when the task is cancelled.
+    func prepare(modelID: String) async throws
+
+    /// Frees the memory of the loaded model; its `state` is no longer
+    /// `.loaded` when this returns. The app calls it after the time without use
+    /// the user chose. A transcription that runs finishes with the model.
+    @MainActor func unload()
+
+    /// Deletes the downloaded files of a model, after unloading it.
+    func deleteModel(_ id: String) async throws
+
+    /// A dictation started recording with this engine. A loaded model can get
+    /// ready for the transcription that follows.
+    func prewarm()
+
+    /// Transcribes with the loaded model `request.modelID`.
+    ///
+    /// Calls `progress` as the work advances. When it returns false, or the
+    /// task is cancelled, stop and throw `CancellationError`.
+    func transcribe(
+        _ request: ModuleTranscriptionRequest,
+        progress: @escaping @Sendable (ModuleTranscriptionProgress) -> Bool
+    ) async throws -> ModuleTranscriptionResult
+
+    /// The engine's settings, made each time its page shows. Nil shows none.
+    ///
+    /// The app shows the engine's name, `summary` and why it is unavailable
+    /// above it, so the content does not repeat them. With content, the page
+    /// shows no list of models of its own.
+    @MainActor func makeSettingsContent() -> AnyView?
+
+    /// The engine's logo, made each time the app shows it. Nil shows the
+    /// app's generic icon. Since ModuleKit 2.6.
+    ///
+    /// The app sets its size, from about 18 to 44 points, so the view has to
+    /// scale, such as a resizable image or a shape. It is decorative: the
+    /// engine's name always appears next to it.
+    @MainActor func makeIcon() -> AnyView?
+}
+
+public extension ModuleTranscriptionEngine {
+    func prewarm() {}
+
+    @MainActor var summary: String { "" }
+
+    @MainActor func makeSettingsContent() -> AnyView? { nil }
+
+    @MainActor func makeIcon() -> AnyView? { nil }
+}
+
+/// Whether a transcription engine can be used. Since ModuleKit 2.5.
+///
+/// Check what stands in the way in this order: anything the engine cannot do
+/// on this Mac, such as missing hardware or an older macOS, is `.unavailable`.
+/// Only when nothing else is missing and the engine would run here with
+/// Premium is it `.premiumRequired`. The app offers Premium for such an engine,
+/// so it must never say so on a Mac that cannot run it.
+///
+/// A `switch` over this type has to handle `.premiumRequired` since ModuleKit
+/// 2.6; `isAvailable` and `unavailableReason` cover every case.
+public enum ModuleTranscriptionAvailability: Equatable, Sendable {
+    case available
+    /// The app shows `reason` where it offers the engine.
+    case unavailable(reason: String)
+    /// The engine runs on this Mac and only needs Premium, which the user does
+    /// not have. The app shows `reason` where it offers the engine and offers
+    /// Premium for it. Since ModuleKit 2.6.
+    case premiumRequired(reason: String)
+
+    public var isAvailable: Bool { self == .available }
+
+    /// Whether only Premium is missing. Since ModuleKit 2.6.
+    public var needsPremium: Bool {
+        if case .premiumRequired = self { return true }
+        return false
+    }
+
+    /// Why the engine cannot be used, or nil while it is available. Since ModuleKit 2.6.
+    public var unavailableReason: String? {
+        switch self {
+        case .available:
+            return nil
+        case .unavailable(let reason), .premiumRequired(let reason):
+            return reason
+        }
+    }
+}
+
+/// A model of a transcription engine. Since ModuleKit 2.5.
+public struct ModuleTranscriptionModel: Identifiable, Equatable, Sendable {
+    /// Stable identifier, unique within the engine. The local API names the model by it.
+    public var id: String
+    public var displayName: String
+    /// A short line next to the name, such as the download size.
+    public var detail: String
+    /// The languages the model transcribes, as ISO 639-1 codes such as "en".
+    public var languages: [String]
+    /// Whether the model recognizes the spoken language itself. Otherwise the
+    /// app always passes one of `languages`, picked from the user's settings.
+    public var detectsLanguage: Bool
+    public var features: ModuleTranscriptionFeatures
+    public var state: ModuleTranscriptionModelState
+
+    public init(
+        id: String,
+        displayName: String,
+        detail: String = "",
+        languages: [String],
+        detectsLanguage: Bool,
+        features: ModuleTranscriptionFeatures = [],
+        state: ModuleTranscriptionModelState
+    ) {
+        self.id = id
+        self.displayName = displayName
+        self.detail = detail
+        self.languages = languages
+        self.detectsLanguage = detectsLanguage
+        self.features = features
+        self.state = state
+    }
+}
+
+/// What a transcription model does beyond plain text. Since ModuleKit 2.5.
+public struct ModuleTranscriptionFeatures: OptionSet, Hashable, Sendable {
+    public let rawValue: Int
+
+    public init(rawValue: Int) {
+        self.rawValue = rawValue
+    }
+
+    /// Returns when each word was spoken (`ModuleTranscriptionResult.words`).
+    public static let wordTimestamps = ModuleTranscriptionFeatures(rawValue: 1 << 0)
+    /// Favors the terms of the user's dictionary (`ModuleTranscriptionRequest.vocabulary`).
+    public static let vocabulary = ModuleTranscriptionFeatures(rawValue: 1 << 1)
+}
+
+/// Where a model's files and memory are. Since ModuleKit 2.5.
+public enum ModuleTranscriptionModelState: Equatable, Sendable {
+    case notDownloaded
+    /// `fraction` from 0 to 1, or nil while it is not known.
+    case downloading(fraction: Double?)
+    case downloaded
+    case loading
+    case loaded
+}
+
+/// One transcription. Since ModuleKit 2.5.
+public struct ModuleTranscriptionRequest: Sendable {
+    /// The sample rate of `samples`.
+    public static let sampleRate = 16_000
+
+    /// The model to transcribe with, one of the engine's loaded models.
+    public var modelID: String
+    /// Mono audio at `sampleRate`, from -1 to 1.
+    public var samples: [Float]
+    /// One of the model's `languages`, or nil to let the model detect the language.
+    public var language: String?
+    /// Terms from the user's dictionary to favor. Empty unless the model has
+    /// the `.vocabulary` feature.
+    public var vocabulary: [String]
+    /// Whether the app uses `ModuleTranscriptionResult.words`. False unless the
+    /// model has the `.wordTimestamps` feature.
+    public var wantsWordTimestamps: Bool
+
+    public init(
+        modelID: String,
+        samples: [Float],
+        language: String? = nil,
+        vocabulary: [String] = [],
+        wantsWordTimestamps: Bool = false
+    ) {
+        self.modelID = modelID
+        self.samples = samples
+        self.language = language
+        self.vocabulary = vocabulary
+        self.wantsWordTimestamps = wantsWordTimestamps
+    }
+
+    /// The length of `samples` in seconds.
+    public var duration: Double {
+        Double(samples.count) / Double(Self.sampleRate)
+    }
+}
+
+/// How far a transcription got. Since ModuleKit 2.5.
+public struct ModuleTranscriptionProgress:
+```
 
 ### Core Architecture Module: `Packages/TypeWhisperModuleKit/Sources/TypeWhisperModuleKit/UserDataLifecycle.swift`
 ```
@@ -63,7 +309,8 @@ public protocol UserDataLifecycle: AnyObject {
     /// The folder for a module's files, `Modules/<id>/` in the app's
     /// Application Support folder, created if needed. Each edition and the
     /// development build of the app has its own. Erasing all data deletes it,
-    /// and a data export contains it.
+    /// and a data export contains it, except its `models` folder: keep files
+    /// there that can be downloaded again, such as models (since ModuleKit 2.5).
     ///
     /// - Parameter id: Letters, digits, dots, hyphens and underscores, at most
     ///   128 characters, like `ModuleUserData.id`. Identifiers that differ only
@@ -811,6 +1058,401 @@ uint64_t CoreAudioHALInputRenderStateTakeRenderFailures(
 
 ```
 
+### Core Architecture Module: `TypeWhisper/Services/Modules/ModuleEngineOffers.swift`
+```
+import Foundation
+
+/// A module's transcription engine that runs on this Mac and only lacks
+/// Premium, offered in Discover next to the catalog's plugins.
+struct ModuleEngineOffer: Identifiable, Equatable {
+    /// The engine's identifier, which is also the identifier of its page in the Integrations settings.
+    let id: String
+    let name: String
+    /// The engine's own line, or the app's generic one.
+    let summary: String
+    /// Why the engine cannot be used now.
+    let reason: String
+}
+
+/// An entry of the Discover list: a catalog plugin or a module engine.
+enum DiscoverListEntry<Plugin>: Identifiable where Plugin: Identifiable, Plugin.ID == String {
+    case plugin(Plugin)
+    case moduleEngine(ModuleEngineOffer)
+
+    var id: String {
+        switch self {
+        case .plugin(let plugin): "plugin:\(plugin.id)"
+        case .moduleEngine(let offer): "module-engine:\(offer.id)"
+        }
+    }
+}
+
+enum ModuleEngineOffers {
+    /// The engine's own summary, else a line that fits any module engine.
+    static func summary(of snapshot: ModuleTranscriptionEngineAdapter.Snapshot) -> String {
+        snapshot.summary.isEmpty ? genericSummary : snapshot.summary
+    }
+
+    static var genericSummary: String {
+        localizedAppText(
+            "Speech to text that runs on this Mac.",
+            de: "Spracherkennung, die auf diesem Mac läuft.",
+            ja: "このMacで動作する音声認識です。",
+            zh: "在这台 Mac 上运行的语音转文字。",
+            es: "Voz a texto que funciona en este Mac.",
+            ru: "Распознавание речи, работающее на этом Mac."
+        )
+    }
+
+    /// The module engines that only lack Premium. None while the managed settings hide optional prompts,
+    /// as the Premium page then offers no purchase either, and none the managed settings refuse.
+    @MainActor
+    static func offers(
+        in plugins: [LoadedPlugin],
+        policyRefusals: [String: String],
+        suppressesOptionalPrompts: Bool
+    ) -> [ModuleEngineOffer] {
+        guard !suppressesOptionalPrompts else { return [] }
+        return plugins.compactMap { plugin in
+            guard policyRefusals[plugin.id] == nil, let adapter = plugin.moduleEngineAdapter else { return nil }
+            let snapshot = adapter.snapshot
+            guard snapshot.availability.needsPremium, let reason = snapshot.availability.unavailableReason else {
+                return nil
+            }
+            return ModuleEngineOffer(
+                id: plugin.id,
+                name: snapshot.displayName,
+                summary: summary(of: snapshot),
+                reason: reason
+            )
+        }
+    }
+
+    /// Whether the search text finds the offer: in its name, its summary or its category.
+    static func matches(_ offer: ModuleEngineOffer, query: String, categoryTitles: [String]) -> Bool {
+        let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return true }
+        return offer.name.localizedCaseInsensitiveContains(query)
+            || offer.summary.localizedCaseInsensitiveContains(query)
+            || categoryTitles.contains { $0.localizedCaseInsensitiveContains(query) }
+    }
+
+    /// Puts each offer right after the last plugin whose name starts with the same word, so an engine
+    /// sits next to the plugins of its provider. An offer with no such plugin goes to the top.
+    static func merge<Plugin>(
+        _ offers: [ModuleEngineOffer],
+        into plugins: [Plugin],
+        name: (Plugin) -> String
+    ) -> [DiscoverListEntry<Plugin>] {
+        var entries = plugins.map { DiscoverListEntry<Plugin>.plugin($0) }
+        var topCount = 0
+        for offer in offers {
+            let word = firstWord(of: offer.name)
+            let lastMatch = word.isEmpty ? nil : entries.lastIndex { entry in
+                guard case .plugin(let plugin) = entry else { return false }
+                return firstWord(of: name(plugin)) == word
+            }
+            if let lastMatch {
+                entries.insert(.moduleEngine(offer), at: lastMatch + 1)
+            } else {
+                entries.insert(.moduleEngine(offer), at: topCount)
+                topCount += 1
+            }
+        }
+        return entries
+    }
+
+    /// The first word of a name, ignoring case and punctuation: "Acme Speech (Local)" gives "acme".
+    static func firstWord(of name: String) -> String {
+        name.split { !$0.isLetter && !$0.isNumber }.first.map { $0.lowercased() } ?? ""
+    }
+}
+
+extension LoadedPlugin {
+    /// The adapter of a module's transcription engine, or nil for a plugin bundle.
+    var moduleEngineAdapter: ModuleTranscriptionEngineAdapter? {
+        origin == .module ? instance as? ModuleTranscriptionEngineAdapter : nil
+    }
+}
+
+```
+
+### Core Architecture Module: `TypeWhisper/Services/Modules/ModuleTranscriptionEngineAdapter.swift`
+```
+import Combine
+import Foundation
+import os
+import SwiftUI
+import TypeWhisperModuleKit
+import TypeWhisperPluginSDK
+
+/// Presents a module's transcription engine to the app as the engine of a
+/// built-in plugin.
+///
+/// `PluginManager` registers it with a local manifest, so the engine pickers,
+/// dictation, the Recorder, file transcription, watch folders, the local API
+/// and the managed settings treat it like the engine of a plugin. Modules
+/// depend on ModuleKit only; this type keeps the plugin interface in the app.
+///
+/// The engine's state lives on the main actor. The adapter keeps a copy that
+/// it refreshes when the engine reports a change, because the plugin interface
+/// is also read from other threads.
+final class ModuleTranscriptionEngineAdapter: NSObject,
+    DictionaryTermHintSourceProgressTranscriptionEnginePlugin,
+    TranscriptionModelCatalogProviding,
+    DictionaryTermsCapabilityProviding,
+    HostLanguageDetectionEnginePlugin,
+    PluginSettingsActivityReporting,
+    PluginDownloadedModelManaging,
+    PluginAuthRoleStatusProviding,
+    PassiveModelRestoreProviding,
+    @unchecked Sendable
+{
+    static var pluginId: String { "com.typewhisper.module-transcription-engine" }
+    static var pluginName: String { "Module Transcription Engine" }
+
+    /// The engine's state as the adapter last read it.
+    struct Snapshot: Equatable, Sendable {
+        var displayName: String
+        var summary: String
+        var availability: ModuleTranscriptionAvailability
+        var models: [ModuleTranscriptionModel]
+        var selectedModelID: String?
+
+        @MainActor
+        init(_ engine: any ModuleTranscriptionEngine) {
+            displayName = engine.displayName
+            summary = engine.summary.trimmingCharacters(in: .whitespacesAndNewlines)
+            availability = engine.availability
+            models = engine.models
+            selectedModelID = engine.selectedModelID
+        }
+
+        var selectedModel: ModuleTranscriptionModel? {
+            selectedModelID.flatMap { id in models.first { $0.id == id } }
+        }
+
+        var isAvailable: Bool { availability.isAvailable }
+
+        /// The same state apart from download progress, which changes too
+        /// often to notify the app about each step.
+        func differsBeyondProgress(from other: Snapshot) -> Bool {
+            func withoutProgress(_ snapshot: Snapshot) -> Snapshot {
+                var copy = snapshot
+                copy.models = copy.models.map { model in
+                    var model = model
+                    if case .downloading = model.state { model.state = .downloading(fraction: nil) }
+                    return model
+                }
+                return copy
+            }
+            return withoutProgress(self) != withoutProgress(other)
+        }
+    }
+
+    private struct State {
+        var snapshot: Snapshot
+        var host: (any HostServices)?
+        /// Why the last preparation the app asked for failed, until the next one.
+        var preparationError: String?
+        /// The model a preparation the app asked for is getting ready, reported
+        /// as an activity from the moment it was asked, so the app waits for it.
+        var preparingModelID: String?
+        var restorableModelID: String?
+        /// The preparations the app asked for, so deactivating can stop them.
+        var preparations: [UUID: Task<Void, Never>] = [:]
+        /// The last preparation the app asked for. Only it ends the activity
+        /// and reports its error; deactivating clears it.
+        var currentPreparation: UUID?
+        /// Counts deactivations. A transcription that started before one does
+        /// not load its model again, even when the engine is active again.
+        var activation = 0
+    }
+
+    let engine: any ModuleTranscriptionEngine
+    /// Called on the main actor after the engine's state changed beyond download progress.
+    var onStateChange: (@MainActor () -> Void)?
+
+    private let state: OSAllocatedUnfairLock<State>
+    private let passiveRestore = PluginPassiveModelRestoreController()
+    /// Main actor only.
+    private var changeObservation: AnyCancellable?
+    private let logger = Logger(subsystem: AppConstants.loggerSubsystem, category: "ModuleTranscriptionEngine")
+
+    @MainActor
+    init(engine: any ModuleTranscriptionEngine) {
+        self.engine = engine
+        state = OSAllocatedUnfairLock(initialState: State(snapshot: Snapshot(engine)))
+        super.init()
+        changeObservation = engine.observeChanges { [weak self] in
+            self?.refresh()
+        }
+    }
+
+    /// Adapters are made with `init(engine:)`; the plugin loader never makes one.
+    required override init() {
+        preconditionFailure("ModuleTranscriptionEngineAdapter needs an engine.")
+    }
+
+    var snapshot: Snapshot {
+        state.withLock { $0.snapshot }
+    }
+
+    /// Reads the engine's state again and tells the app when it changed.
+    @MainActor
+    func refresh() {
+        let new = Snapshot(engine)
+        let (old, host, restorableChanged) = state.withLock { state in
+            let old = state.snapshot
+            state.snapshot = new
+            let restorable = Self.restorableModelID(in: new)
+            let changed = restorable != state.restorableModelID
+            state.restorableModelID = restorable
+            return (old, state.host, changed)
+        }
+        if restorableChanged {
+            persistRestorableModel(new, host: host)
+        }
+        if new.differsBeyondProgress(from: old) {
+            onStateChange?()
+        }
+    }
+
+    /// The selected model when its files are on this Mac, so it can load without a download.
+    private static func restorableModelID(in snapshot: Snapshot) -> String? {
+        guard let model = snapshot.selectedModel else { return nil }
+        switch model.state {
+        case .downloaded, .loading, .loaded:
+            return model.id
+        case .notDownloaded, .downloading:
+            return nil
+        }
+    }
+
+    /// Local plugins keep the model they restore under `loadedModel`; the app
+    /// reads it to tell whether a selected engine can get ready.
+    private func persistRestorableModel(_ snapshot: Snapshot, host: (any HostServices)?) {
+        host?.setUserDefault(Self.restorableModelID(in: snapshot), forKey: "loadedModel")
+    }
+
+    // MARK: - TypeWhisperPlugin
+
+    func activate(host: any HostServices) {
+        let snapshot = state.withLock { state in
+            state.host = host
+            state.restorableModelID = Self.restorableModelID(in: state.snapshot)
+            return state.snapshot
+        }
+        persistRestorableModel(snapshot, host: host)
+        if host.shouldRestoreLoadedModelsPassively {
+            requestPassiveModelRestore()
+        }
+    }
+
+    func deactivate() {
+        passiveRestore.cancel()
+        let preparations = state.withLock { state in
+            state.host = nil
+            state.preparationError = nil
+            state.preparingModelID = nil
+            state.currentPreparation = nil
+            state.activation += 1
+            defer { state.preparations = [:] }
+            return Array(state.preparations.values)
+        }
+        for preparation in preparations {
+            preparation.cancel()
+        }
+        onMain { adapter in
+            adapter.engine.unload()
+            adapter.refresh()
+        }
+    }
+
+    @MainActor
+    var settingsView: AnyView? {
+        engine.makeSettingsContent()
+    }
+
+    /// The engine's logo, or nil for the app's generic icon.
+    @MainActor
+    func makeIcon() -> AnyView? {
+        engine.makeIcon()
+    }
+
+    // MARK: - TranscriptionEnginePlugin
+
+    var providerId: String { engine.id }
+    var providerDisplayName: String { snapshot.displayName }
+
+    var isConfigured: Bool {
+        let snapshot = snapshot
+        return snapshot.isAvailable && snapshot.selectedModel?.state == .loaded
+    }
+
+    var transcriptionModels: [PluginModelInfo] { availableModels }
+
+    var availableModels: [PluginModelInfo] {
+        snapshot.models.map(Self.pluginModelInfo)
+    }
+
+    var downloadedModels: [PluginModelInfo] {
+        snapshot.models.filter(Self.isDownloaded).map(Self.pluginModelInfo)
+    }
+
+    var selectedModelId: String? { snapshot.selectedModelID }
+
+    func selectModel(_ modelId: String) {
+        state.withLock { $0.preparationError = nil }
+        onMain { adapter in
+            adapter.engine.selectModel(modelId)
+            adapter.refresh()
+        }
+    }
+
+    var supportsTranslation: Bool { false }
+    var supportsStreaming: Bool { false }
+
+    var supportedLanguages: [String] {
+        let snapshot = snapshot
+        if let model = snapshot.selectedModel {
+            return model.languages
+        }
+        var seen = Set<String>()
+        return snapshot.models.flatMap(\.languages).filter { seen.insert($0).inserted }
+    }
+
+    @objc(supportedLanguagesForModelId:)
+    func supportedLanguages(forModelId modelId: String?) -> [String] {
+        model(withID: modelId)?.languages ?? supportedLanguages
+    }
+
+    var dictionaryTermsSupport: DictionaryTermsSupport {
+        snapshot.selectedModel?.features.contains(.vocabulary) == true ? .supported : .unsupported
+    }
+
+    @objc(supportsDictionaryTermsForModelId:)
+    func supportsDictionaryTerms(forModelId modelId: String?) -> NSNumber {
+        NSNumber(value: model(withID: modelId)?.features.contains(.vocabulary) == true)
+    }
+
+    var languagesForHostDetection: [String] {
+        guard let model = snapshot.selectedModel, !model.detectsLanguage else { return [] }
+        return model.languages
+    }
+
+    private func model(withID modelId: String?) -> ModuleTranscriptionModel? {
+        let snapshot = snapshot
+        guard let modelId else { return snapshot.selectedModel }
+        return snapshot.models.first { $0.id == modelId }
+    }
+
+    // MARK: - Status
+
+    func authStatus(for role: PluginAuthRole) -> PluginAuthRoleStatus {
+        guard role == .transcription, let reason = snapshot.availabil
+```
+
 ### Core Architecture Module: `TypeWhisper/Services/Sync/CloudFolderSyncEngine.swift`
 ```
 import Foundation
@@ -1375,551 +2017,17 @@ enum SetupWizardEngineLimitation: Equatable, Sendable {
     case 
 ```
 
-### Core Architecture Module: `TypeWhisperPluginSDK/Plugins/ContributorPlugin/ContributorQueueStore.swift`
-```
-import Foundation
-import TypeWhisperPluginSDK
-
-final class ContributorQueueStore: @unchecked Sendable {
-    private static let privateDirectoryPermissions = 0o700
-    private static let privateFilePermissions = 0o600
-
-    private let rootDirectory: URL
-    private let pendingDirectory: URL
-    private let receiptsDirectory: URL
-    private let fileManager: FileManager
-    private let lock = NSLock()
-    private let encoder: JSONEncoder
-    private let decoder: JSONDecoder
-
-    init(rootDirectory: URL, fileManager: FileManager = .default) {
-        self.rootDirectory = rootDirectory
-        self.pendingDirectory = rootDirectory.appendingPathComponent("pending", isDirectory: true)
-        self.receiptsDirectory = rootDirectory.appendingPathComponent("receipts", isDirectory: true)
-        self.fileManager = fileManager
-
-        let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .iso8601
-        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-        self.encoder = encoder
-
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
-        self.decoder = decoder
-    }
-
-    func loadRecords() throws -> [ContributionRecord] {
-        try lock.withLock {
-            try ensureDirectories()
-            let urls = try fileManager.contentsOfDirectory(
-                at: pendingDirectory,
-                includingPropertiesForKeys: nil,
-                options: [.skipsHiddenFiles]
-            )
-            return urls
-                .filter { $0.pathExtension == "json" }
-                .compactMap { url in
-                    guard let data = try? Data(contentsOf: url) else { return nil }
-                    return try? decoder.decode(ContributionRecord.self, from: data)
-                }
-                .sorted { $0.capturedAt > $1.capturedAt }
-        }
-    }
-
-    @discardableResult
-    func insert(_ record: ContributionRecord) throws -> Bool {
-        guard record.isValidCorrection else {
-            throw ContributorQueueError.invalidCorrection
-        }
-        return try lock.withLock {
-            try ensureDirectories()
-            let destination = recordURL(record.id)
-            guard !fileManager.fileExists(atPath: destination.path) else { return false }
-            try writeSecurely(encoder.encode(record), to: destination)
-            return true
-        }
-    }
-
-    func upsert(_ record: ContributionRecord) throws {
-        guard record.isValidCorrection else {
-            throw ContributorQueueError.invalidCorrection
-        }
-        try lock.withLock {
-            try ensureDirectories()
-            try writeSecurely(encoder.encode(record), to: recordURL(record.id))
-        }
-    }
-
-    func remove(_ id: UUID) throws {
-        try lock.withLock {
-            let url = recordURL(id)
-            guard fileManager.fileExists(atPath: url.path) else { return }
-            try fileManager.removeItem(at: url)
-        }
-    }
-
-    func complete(_ record: ContributionRecord) throws {
-        guard record.status.isTerminal else { return }
-        try lock.withLock {
-            try ensureDirectories()
-            let receipt = ContributionReceipt(
-                id: record.id,
-                status: record.status,
-                reasonCode: record.reasonCode,
-                qualityCredit: record.qualityCredit,
-                completedAt: Date()
-            )
-            try writeSecurely(
-                encoder.encode(receipt),
-                to: receiptsDirectory.appendingPathComponent("\(record.id.uuidString.lowercased()).json")
-            )
-            let pendingURL = recordURL(record.id)
-            if fileManager.fileExists(atPath: pendingURL.path) {
-                try fileManager.removeItem(at: pendingURL)
-            }
-        }
-    }
-
-    private func ensureDirectories() throws {
-        try secureDirectory(rootDirectory)
-        try secureDirectory(pendingDirectory)
-        try secureDirectory(receiptsDirectory)
-        try secureExistingFiles(in: pendingDirectory)
-        try secureExistingFiles(in: receiptsDirectory)
-    }
-
-    private func secureDirectory(_ directory: URL) throws {
-        try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
-        try fileManager.setAttributes(
-            [.posixPermissions: Self.privateDirectoryPermissions],
-            ofItemAtPath: directory.path
-        )
-    }
-
-    private func writeSecurely(_ data: Data, to destination: URL) throws {
-        try data.write(to: destination, options: .atomic)
-        try secureFile(destination)
-    }
-
-    private func secureExistingFiles(in directory: URL) throws {
-        let urls = try fileManager.contentsOfDirectory(
-            at: directory,
-            includingPropertiesForKeys: [.isRegularFileKey],
-            options: [.skipsHiddenFiles]
-        )
-        for url in urls where try url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true {
-            try secureFile(url)
-        }
-    }
-
-    private func secureFile(_ file: URL) throws {
-        try fileManager.setAttributes(
-            [.posixPermissions: Self.privateFilePermissions],
-            ofItemAtPath: file.path
-        )
-    }
-
-    private func recordURL(_ id: UUID) -> URL {
-        pendingDirectory.appendingPathComponent("\(id.uuidString.lowercased()).json")
-    }
-}
-
-enum ContributorQueueError: LocalizedError {
-    case invalidCorrection
-
-    var errorDescription: String? {
-        switch self {
-        case .invalidCorrection:
-            "The correction is incomplete or unchanged."
-        }
-    }
-}
-
-```
-
-### Core Architecture Module: `TypeWhisperPluginSDK/Plugins/MemPalacePlugin/OfflineQueue.swift`
-```
-import Foundation
-import TypeWhisperPluginSDK
-import os
-
-private let queueLogger = Logger(subsystem: "com.mempalace.memory", category: "queue")
-
-struct QueuedStore: Codable {
-    var entry: MemoryEntry
-    var wing: String
-    var room: String
-    var attemptCount: Int
-    var firstQueuedAt: Date
-}
-
-/// Actor-isolated write-ahead log. Stores entries that failed `store()` due to
-/// network errors. Drained on a background loop with exponential backoff.
-actor OfflineQueue {
-    private let url: URL
-    private var items: [QueuedStore] = []
-    private var isDirty = false
-
-    init(url: URL) {
-        self.url = url
-        if FileManager.default.fileExists(atPath: url.path),
-           let data = try? Data(contentsOf: url),
-           let array = try? JSONDecoder.memoryDecoder.decode([QueuedStore].self, from: data) {
-            items = array
-        }
-    }
-
-    var count: Int { items.count }
-    var isEmpty: Bool { items.isEmpty }
-
-    func enqueue(_ entry: MemoryEntry, wing: String, room: String) {
-        // Dedupe by entry.id: if the same memory is being re-enqueued (e.g.
-        // the user retries a failed dictation, or a drain batch returned the
-        // entry after another store() ran), replace the existing item so we
-        // never create duplicate remote drawers for one local entry.
-        if let existing = items.firstIndex(where: { $0.entry.id == entry.id }) {
-            items[existing] = QueuedStore(
-                entry: entry,
-                wing: wing,
-                room: room,
-                attemptCount: items[existing].attemptCount,
-                firstQueuedAt: items[existing].firstQueuedAt
-            )
-        } else {
-            items.append(
-                QueuedStore(
-                    entry: entry,
-                    wing: wing,
-                    room: room,
-                    attemptCount: 0,
-                    firstQueuedAt: Date()
-                )
-            )
-        }
-        isDirty = true
-        flush()
-    }
-
-    /// Returns the next batch to retry (FIFO), bumping attemptCount.
-    func nextBatch(limit: Int) -> [QueuedStore] {
-        let batch = Array(items.prefix(limit))
-        for i in 0..<batch.count {
-            items[i].attemptCount += 1
-        }
-        if !batch.isEmpty { isDirty = true }
-        return batch
-    }
-
-    func remove(_ entryId: UUID) {
-        let before = items.count
-        items.removeAll { $0.entry.id == entryId }
-        if items.count != before {
-            isDirty = true
-            flush()
-        }
-    }
-
-    func clear() {
-        items.removeAll()
-        isDirty = true
-        flush()
-    }
-
-    @discardableResult
-    func flush() -> Bool {
-        guard isDirty else { return false }
-        do {
-            let data = try JSONEncoder.memoryEncoder.encode(items)
-            try data.write(to: url, options: .atomic)
-            isDirty = false
-            return true
-        } catch {
-            queueLogger.error("queue persist failed: \(String(describing: error))")
-            return false
-        }
-    }
-}
-
-```
-
-### Core Architecture Module: `TypeWhisperPluginSDK/Plugins/WebhookPlugin/WebhookPlugin.swift`
-```
-// Example TypeWhisper Plugin - Webhook Notifications
-//
-// This is a reference implementation showing how to build an external
-// TypeWhisper plugin as a .bundle. The builtin webhook integration in
-// TypeWhisper uses the same SDK patterns shown here.
-//
-// To build your own plugin:
-// 1. Create a new macOS Bundle target
-// 2. Add TypeWhisperPluginSDK as a dependency
-// 3. Implement the TypeWhisperPlugin protocol
-// 4. Create a manifest.json in Contents/Resources/
-// 5. Place the built .bundle in ~/Library/Application Support/TypeWhisper/Plugins/
-
-import Foundation
-import SwiftUI
-import TypeWhisperPluginSDK
-
-// MARK: - Plugin Entry Point
-
-@objc(WebhookPlugin)
-final class WebhookPlugin: NSObject, FileJobAutomationPlugin, @unchecked Sendable {
-    static let pluginId = "com.typewhisper.webhook"
-    static let pluginName = "Webhook Notifications"
-
-    private var host: HostServices?
-    private var subscriptionId: UUID?
-    private var service: ExampleWebhookService?
-
-    required override init() {
-        super.init()
-    }
-
-    func activate(host: HostServices) {
-        self.host = host
-
-        // Create the service with the plugin's data directory for persistence
-        let svc = ExampleWebhookService(dataDirectory: host.pluginDataDirectory, host: host)
-        self.service = svc
-
-        // Subscribe to transcription events via the Event Bus
-        subscriptionId = host.eventBus.subscribe { [weak svc] event in
-            switch event {
-            case .transcriptionCompleted(let payload):
-                await svc?.sendWebhooks(for: payload)
-            case .recorderTranscriptReady(let payload):
-                await svc?.sendWebhooks(for: payload)
-            default:
-                break
-            }
-        }
-    }
-
-    func deactivate() {
-        // Unsubscribe from events and clean up
-        if let id = subscriptionId {
-            host?.eventBus.unsubscribe(id: id)
-            subscriptionId = nil
-        }
-        host = nil
-        service = nil
-    }
-
-    // MARK: - File Jobs
-
-    var automationName: String { Self.pluginName }
-    // Runs after automations that may still change the transcript.
-    var priority: Int { 900 }
-
-    @MainActor
-    func process(artifact: FileJobArtifact, context: FileJobContext) async throws -> FileJobAutomationResult {
-        // Delivery runs on its own so a slow endpoint does not hold up the file.
-        if let service {
-            let payload = FileTranscriptWebhookPayload(context: context)
-            Task { await service.sendWebhooks(for: payload) }
-        }
-        return FileJobAutomationResult(artifact: artifact)
-    }
-
-    // Provide a settings view for the Plugin Settings UI
-    var settingsView: AnyView? {
-        guard let service else { return nil }
-        return AnyView(ExampleWebhookSettingsView(service: service))
-    }
-}
-
-// MARK: - Webhook Config Model
-
-struct ExampleWebhookConfig: Codable, Identifiable {
-    static let secretHeaderPlaceholder = "__typewhisper_keychain_secret__"
-
-    var id: UUID
-    var name: String
-    var url: String
-    var httpMethod: String
-    var headers: [String: String]
-    var secretHeaderNames: [String]
-    var isEnabled: Bool
-    var workflowFilter: [String]  // Empty = all transcriptions
-    var includesRecordings: Bool
-    var includesDictations: Bool  // False = no dictations
-    var includesFileJobs: Bool
-
-    init(name: String = "", url: String = "", httpMethod: String = "POST",
-         headers: [String: String] = ["Content-Type": "application/json"],
-         secretHeaderNames: [String] = [],
-         isEnabled: Bool = true, workflowFilter: [String] = [], includesRecordings: Bool = false,
-         includesDictations: Bool = true, includesFileJobs: Bool = false) {
-        self.id = UUID()
-        self.name = name
-        self.url = url
-        self.httpMethod = httpMethod
-        self.headers = headers
-        self.secretHeaderNames = secretHeaderNames
-        self.isEnabled = isEnabled
-        self.workflowFilter = workflowFilter
-        self.includesRecordings = includesRecordings
-        self.includesDictations = includesDictations
-        self.includesFileJobs = includesFileJobs
-    }
-
-    var isUnmodifiedDefaultDraft: Bool {
-        name.isEmpty
-            && url.isEmpty
-            && httpMethod == "POST"
-            && headers == ["Content-Type": "application/json"]
-            && secretHeaderNames.isEmpty
-            && isEnabled
-            && workflowFilter.isEmpty
-            && !includesRecordings
-            && includesDictations
-            && !includesFileJobs
-    }
-
-    private enum CodingKeys: String, CodingKey {
-        case id
-        case name
-        case url
-        case httpMethod
-        case headers
-        case secretHeaderNames
-        case isEnabled
-        case workflowFilter = "profileFilter"
-        case includesRecordings
-        case includesDictations
-        case includesFileJobs
-    }
-
-    init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        id = try container.decode(UUID.self, forKey: .id)
-        name = try container.decode(String.self, forKey: .name)
-        url = try container.decode(String.self, forKey: .url)
-        httpMethod = try container.decode(String.self, forKey: .httpMethod)
-        headers = try container.decode([String: String].self, forKey: .headers)
-        secretHeaderNames = try container.decodeIfPresent([String].self, forKey: .secretHeaderNames) ?? []
-        isEnabled = try container.decode(Bool.self, forKey: .isEnabled)
-        workflowFilter = try container.decode([String].self, forKey: .workflowFilter)
-        includesRecordings = try container.decodeIfPresent(Bool.self, forKey: .includesRecordings) ?? false
-        includesDictations = try container.decodeIfPresent(Bool.self, forKey: .includesDictations) ?? true
-        includesFileJobs = try container.decodeIfPresent(Bool.self, forKey: .includesFileJobs) ?? false
-    }
-
-    func encode(to encoder: Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(id, forKey: .id)
-        try container.encode(name, forKey: .name)
-        try container.encode(url, forKey: .url)
-        try container.encode(httpMethod, forKey: .httpMethod)
-        try container.encode(headers, forKey: .headers)
-        try container.encode(secretHeaderNames, forKey: .secretHeaderNames)
-        try container.encode(isEnabled, forKey: .isEnabled)
-        try container.encode(workflowFilter, forKey: .workflowFilter)
-        try container.encode(includesRecordings, forKey: .includesRecordings)
-        try container.encode(includesDictations, forKey: .includesDictations)
-        try container.encode(includesFileJobs, forKey: .includesFileJobs)
-    }
-}
-
-// MARK: - Payloads
-
-/// A dictation payload with its source, so one endpoint can tell the events apart.
-struct DictationWebhookPayload: Encodable, Sendable {
-    let payload: TranscriptionCompletedPayload
-
-    private enum CodingKeys: String, CodingKey { case source }
-
-    func encode(to encoder: Encoder) throws {
-        try payload.encode(to: encoder)
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode("dictation", forKey: .source)
-    }
-}
-
-/// A finished watch-folder or File Transcription file.
-struct FileTranscriptWebhookPayload: Encodable, Sendable, Equatable {
-    let completionID: UUID
-    let completedAt: Date
-    let source: String
-    let text: String
-    let sourceFilePath: String?
-    let sourceFileName: String?
-    let outputFilePath: String?
-    let outputFormat: String?
-    let engine: String?
-    let model: String?
-    let language: String?
-    let segments: [FileJobTranscriptSegment]
-
-    init(context: FileJobContext, completionID: UUID = UUID(), completedAt: Date = Date()) {
-        self.completionID = completionID
-        self.completedAt = completedAt
-        source = context.jobKind.rawValue
-        text = context.transcriptText
-        sourceFilePath = context.sourceFilePath
-        sourceFileName = context.sourceFileName
-        outputFilePath = context.outputFilePath
-        outputFormat = context.outputFormat
-        engine = context.engineName ?? context.engineId
-        model = context.modelId
-        language = context.detectedLanguage
-        segments = context.segments
-    }
-
-    private enum CodingKeys: String, CodingKey {
-        case completionID = "completion_id", completedAt = "completed_at", source, text
-        case sourceFilePath = "source_file", sourceFileName = "source_file_name"
-        case outputFilePath = "output_file", outputFormat = "output_format"
-        case engine, model, language, segments
-    }
-
-    func encode(to encoder: Encoder) throws {
-        var values = encoder.container(keyedBy: CodingKeys.self)
-        try values.encode(completionID, forKey: .completionID)
-        // Unix seconds, like Recorder payloads, independently of the encoder's date strategy.
-        try values.encode(completedAt.timeIntervalSince1970, forKey: .completedAt)
-        try values.encode(source, forKey: .source)
-        try values.encode(text, forKey: .text)
-        try values.encodeIfPresent(sourceFilePath, forKey: .sourceFilePath)
-        try values.encodeIfPresent(sourceFileName, forKey: .sourceFileName)
-        try values.encodeIfPresent(outputFilePath, forKey: .outputFilePath)
-        try values.encodeIfPresent(outputFormat, forKey: .outputFormat)
-        try values.encodeIfPresent(engine, forKey: .engine)
-        try values.encodeIfPresent(model, forKey: .model)
-        try values.encodeIfPresent(language, forKey: .language)
-        try values.encode(segments, forKey: .segments)
-    }
-}
-
-// MARK: - Delivery Log
-
-struct ExampleDeliveryLogEntry: Identifiable {
-    let id = UUID()
-    let timestamp = Date()
-    let webhookName: String
-    let url: String
-    let statusCode: Int?
-    let error: String?
-    let success: Bool
-}
-
-// MARK: - Webhook Service
-
-final class ExampleWebhookS
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2181** (2026-12-14): **verifyPaste runs synchronous AX IPC on @MainActor, stalling HotkeyService (101-309ms) in Chrome/Discord**
+  *Symptoms*: ### Platform  macOS  ### Description  Note: Apologies if this is very AI sloppy 😅. I am still seeing post-dictation latency, and this was the best I could do in having my agent take measurements and diagnose with minimal repro steps. If there is a prompt/test I can run to provide better signal to noise, please let me know :)  `TextInsertionService` is `@MainActor`. During [`waitForPasteVerification`](https://github.com/TypeWhisper/typewhisper-mac/blob/4b5930a1/TypeWhisper/Services/TextInsertionService.swift#L1948-L1993), [`canRestoreClipboard`](https://github.com/TypeWhisper/typewhisper-mac/blob/4b5930a1/TypeWhisper/Services/TextInsertionService.swift#L1702-L1719) -> [`captureFocusedTextState`](https://github.com/TypeWhisper/typewhisper-mac/blob/4b5930a1/TypeWhisper/Services/TextInsertionService.swift#L2522-L2557) calls `AXUIElementCopyAttributeValue` synchronously on the main thread with `messagingTimeout: nil` ([`applyMessagingTimeout`](https://github.com/TypeWhisper/typewhisper-mac/blob/4b5930a1/TypeWhisper/Services/TextInsertionService.swift#L2832-L2839) skips `nil`).  1. In Chrome and Discord, those cross-process AX calls block `@MainActor` and trip `HotkeyService`'s 100 ms event-tap watchdog right before `insertText delaying clipboard restore after unverified paste` (38 stalls over 48h):    - `com.google.Chrome`: 20x (104-308 ms, p50 224 ms)    - `com.hnc.Discord`: 17x (101-309 ms, p50 174 ms)    - `com.colliderli.iina`: 1x (427 ms) 2. [`DictationViewModel.swift#L3764`
+
 - **Issue #2145** (2026-12-08): **OpenAI plugin: GPT-6 models fail with HTTP 400 and get no reasoning effort**
   *Symptoms*: ## Problem  The OpenAI plugin (1.5.0, `main` at 43ca4e75) does not know any GPT-6 model. With an API key, the catalog offers `gpt-6-astra`, `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6.2-astra` and `gpt-6.2-sol` (plus `-healthcare` variants), and text processing fails on every one of them:  - `usesResponsesAPI(for:)` matches only `gpt-5`, so GPT-6 goes through Chat Completions. - `outputTokenParameter(for:)` returns `max_tokens` for them. Every GPT-6 model rejects it: `400 Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead.` - `supportedReasoningEfforts(for:)` returns `[]`, so the Reasoning Effort setting is hidden and no effort is sent. - `chatCompletionTemperature(for:reasoningEffort:)` returns 0.3 for every model that is not GPT-5. With a custom temperature, GPT-6 rejects it unless the reasoning effort is `none`: `400 Unsupported value: 'temperature' does not support 0.3 with this model. Only the default (1) value is supported.`  The Windows plugin had the same gap for GPT-6 Luna and fixes it in TypeWhisper/typewhisper-win#854 (OpenAI / ChatGPT 1.2.1).  ## Checked against the API (8 December 2026)  Chat Completions requests as the plugin builds them today:  | Request | Result | |---|---| | `gpt-6-astra`, `max_tokens`, no effort | 400 `max_tokens` not supported | | `gpt-6.2-sol`, `max_tokens`, no effort | 400 `max_tokens` not supported | | `gpt-6-luna`, `max_completion_tokens`, `temperature: 0.3`, n
-
-- **Issue #2144** (2026-12-08): **Simultaneously dictate and transcribe a meeting**
-  *Symptoms*: ### Platform  macOS  ### Description  While a meeting transcript is being processed, you can’t use the dictation feature. For longer meetings, this may prevent you from dictating for several minutes, depending on the transcription model you use, which is inconvenient.  ### Steps to Reproduce  1. Record a meeting  2. Stop the meeting recording  3. Start dictation 4. End dictation 5. Notice the spinner 6. An error message appears  ### Expected Behavior  Being able to dictate some text while in the background a meeting is being transcribed.  ### OS Version  macOS  latest  ### TypeWhisper Version  Daily reminder 08-12-2026  ### Diagnostics / Logs  ```shell  ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1936,775 +2044,1158 @@ final class ExampleWebhookS
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `85c75159` (2026-12-08)
-**Commit Message**: (bug) Run OpenAI prompts on GPT-6 models (#2146)
+### Incident Patch 1: `19a4cf3f` (2026-12-14)
+**Commit Message**: (bug) Harden the local API server and Remote Link (#2180)
 
-* (bug) Run OpenAI prompts on GPT-6 models
+* Check the file extension before the path in transcribe/local-file
 
-GPT-6 models went through Chat Completions with max_tokens, which they
-reject with HTTP 400, and got no reasoning effort. They now use the
-Responses API like GPT-5, offer the reasoning levels each model accepts
-(none only on GPT-6 Luna, GPT-6 Sol and GPT-6.1 Terra) and keep the
-provider default temperature. Chat Completions sends max_tokens only to
-GPT-3.5, GPT-4, ChatGPT-4o and fine-tuned models.
+The endpoint looked for the file first and reported a missing file and an
+unsupported format with different messages. It now checks the extension
+first and answers both cases with the same message.
 
-OpenAI / ChatGPT 1.5.1.
+* Always require the API token
 
-Closes #2145
+The API server could still run without a token: when it was already on
+before the token existed, or when "Require API Token" was turned off. The
+setting is gone and the token is always required.
 
-* End OpenAI Responses prompts at the first timeout and reject incomplete replies
+A server that ran without a token requires it after the update. Settings
+shows a note about that until the user dismisses it, and the token row
+with "Copy API Token" is always there while the server runs.
 
-GPT-6 now takes the Responses path, which GPT-5 already used. A request
-that timed out there was sent again at once by PluginHTTPClient, so a
-stalled connection held a dictation for two full timeouts before the
-next provider or the raw transcript took over (#1769). The SDK's variant
-without that retry is internal and newer than the hosts this plugin
-supports, so the client now cancels the request and its retry once the
-request timeout has passed and throws URLError(.timedOut).
+* Check API requests from their headers and bound what a connection can use
 
-A reply with status "incomplete" is no longer returned as the finished
-text; it fails like a Chat C
+The server buffered a request completely, up to 256 MiB, before it looked
+at Host, Origin or the token, and kept idle connections open indefinitely.
 
-**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/Localizable.xcstrings` (modified, +5/-5)
+It now reads the headers first, limited to 64 KiB, and runs the router's
+checks on them. A refused request is answered without its body being
+read. The search for the end of the headers continues where it stopped
+
+**File**: `README.md` (modified, +54/-46)
 ```diff
-@@ -365,30 +365,30 @@
+@@ -327,29 +327,33 @@ TypeWhisper includes the Local LLM (MLX) plugin for on-device prompt processing
+ 
+ ## HTTP API
+ 
+-The HTTP API is an advanced local automation surface. It binds to `127.0.0.1` only, is disabled by default, and is intended for local tools and scripts.
++The HTTP API is an advanced local automation surface. It binds to `127.0.0.1` only, is disabled by default, and is intended for local tools and scripts. Address it as `127.0.0.1`, as the examples do, not as `localhost`: that name can also resolve to `::1`, where TypeWhisper does not listen.
+ 
+ Enable the API server in Settings > Advanced (default port: `8978`).
+ 
+ ### Authentication
+ 
+-The API server requires a bearer token by default. TypeWhisper creates the token once, keeps it in the Keychain, and writes it to an owner-only discovery file while the server runs. The command line tool, the Raycast extension, the MCP server, and the Pi extension read it automatically. Scripts can read it like this:
++The API server requires a bearer token. TypeWhisper creates the token once, keeps it in the Keychain, and writes it to an owner-only discovery file while the server runs. The command line tool, the Raycast extension, the MCP server, and the Pi extension read it automatically. Scripts can read it like this:
+ 
+ ```bash
+ TYPEWHISPER_API_TOKEN="$(jq -r '.token' "$HOME/Library/Application Support/TypeWhisper/api-discovery.json")"
+-curl -H "Authorization: Bearer $TYPEWHISPER_API_TOKEN" http://localhost:8978/v1/models
++curl -H "Authorization: Bearer $TYPEWHISPER_API_TOKEN" http://127.0.0.1:8978/v1/models
+ ```
+ 
+ The `X-TypeWhisper-API-Token` header works as well. Every endpoint except `GET /v1/status` needs the token; the examples below leave the header out for brevity. Settings > Advanced > Copy API Token copies it to the clipboard.
+ 
+-If the API server is turned on without a token when you update to 1.8.0, it keeps running without one until **Require API Token** is turned on, and Settings shows a warning. A server that was off during the update requires the token once it is turned on.
++The discovery file exists only while the server listens. TypeWhisper writes it once the port is bound and removes it when the server stops or the app quits. If another process already uses the port, the server does not start and writes no file. Settings > Advanced > Renew replaces the token; tools that read the discovery file pick up the new one.
++
++Earlier versions could run the server without a token. That option is gone: a server that ran without one requires the token after the update, and Settings says so once. Scripts that sent no token need the `Authorization` header from then on, and the browser extension for Chrome and Firefox needs the token in its settings. The Safari extension gets it from TypeWhisper.
+ 
+ Independent of the token, the server rejects requests that browsers send on behalf of other websites: a `Host` header other than `127.0.0.1`, `localhost`, or `[::1]`, an `Origin` from a website not served from this Mac (including `null`), and `Sec-Fetch-Site: cross-site` unless the `Origin` is a page served from this Mac. Such requests get `403`. Requests without these headers, such as those from `curl` or scripts, are not affected.
+ 
++The server runs these checks and the token check as soon as the headers arrive and answers before it reads the body. Headers are limited to 64 KiB and must arrive within 10 seconds, a body up to 256 MiB may pause for at most 30 seconds, and at most 32 requests are handled at a time (`503` beyond that).
++
+ ### Check Status
+ 
+ ```bash
+-curl http://localhost:8978/v1/status
++curl http://127.0.0.1:8978/v1/status
+ ```
+ 
+ ```json
+@@ -365,11 +369,11 @@ curl http://localhost:8978/v1/status
+ ### Transcribe Audio
+ 
+ ```bash
+-curl -X POST http://localhost:8978/v1/transcribe \
++curl -X POST http://127.0.0.1:8978/v1/transcribe \
+   -F "file=@recording.wav" \
+   -F "language=en"
+ 
+-curl -X POST http://localhost:8978/v1/transcribe \
++curl -X POST http://127.0.0.1:8978/v1/transcribe \
+   -F "file=@recording.wav" \
+   -F "language_hint=de" \
+   -F "language_hint=en"
+@@ -386,6 +390,8 @@ curl -X POST http://localhost:8978/v1/transcribe \
+ }
+ ```
+ 
++Audio of up to 4 hours is accepted, also by `/v1/transcribe/local-file`; longer audio gets `413` with the code `audio_too_long`. Local tools can run 4 transcriptions at a time. Further ones get `429` with the code `busy` until one has finished.
++
+ Optional parameters:
+ - `language` - ISO 639-1 code (e.g., `en`, `de`). Omit for full auto-detection.
+ - `language_hint` - Repeatable, ordered language hint for restricted auto-detection. Hint-aware engines receive the full list; other engines use the first hint as the requested language. Do not combine with `language`.
+@@ -400,7 +406,7 @@ Optional parameters:
+ Word timestamps:
+ 
+ ```bash
+-curl -X POST http://localhost:8978/v1/transcribe \
++curl -X POST http://127.0.0.1:8978/v1/transcribe \
+   -F "file=@interview.wav" \
+   -F "response_format=verbose_json
+```
+
+**File**: `TypeWhisper/App/ServiceContainer.swift` (modified, +3/-0)
+```diff
+@@ -823,6 +823,9 @@ final class ServiceContainer: ObservableObject {
+ 
+         if apiServerViewModel.isEnabled {
+             apiServerViewModel.startServer()
++        } else {
++            // Removes discovery files that an earlier run left behind.
++            apiServerViewModel.stopServer()
          }
+         remoteLinkViewModel.startIfEnabled()
+ 
+```
+
+**File**: `TypeWhisper/App/TypeWhisperApp.swift` (modified, +3/-0)
+```diff
+@@ -1151,6 +1151,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
+         }
+ 
+         guard !AppConstants.isRunningTests else { return }
++        // Removes the discovery files, so no tool sends the API token to
++        // the port once this app no longer listens there.
++        ServiceContainer.shared.apiServerViewModel.stopServer()
+         WhatsNewCoordinator.shared?.acknowledgePresentation()
+         DictationViewModel._shared?.flushPendingPostInsertionPersistence()
+         ServiceContainer.shared.audioRecordingService.waitForPendingRecoveryPreservation()
+```
+
+**File**: `TypeWhisper/App/UserDefaultsKeys.swift` (modified, +1/-0)
+```diff
+@@ -88,6 +88,7 @@ enum UserDefaultsKeys {
+     static let apiServerEnabled = "apiServerEnabled"
+     static let apiServerPort = "apiServerPort"
+     static let apiServerRequiresAuthentication = "apiServerRequiresAuthentication"
++    static let apiServerTokenRequirementNoticePending = "apiServerTokenRequirementNoticePending"
+     static let browserExtensionConnected = "browserExtensionConnected"
+     static let updateChannel = "updateChannel"
+ 
+```
+
+**File**: `TypeWhisper/Services/AudioFileService.swift` (modified, +22/-2)
+```diff
+@@ -15,24 +15,33 @@ final class AudioFileService: Sendable {
+         case fileNotFound
+         case unsupportedFormat
+         case conversionFailed(String)
++        case tooLong(maxDuration: TimeInterval)
+ 
+         var errorDescription: String? {
+             switch self {
+             case .fileNotFound: "File not found."
+             case .unsupportedFormat: "Unsupported audio format."
+             case .conversionFailed(let detail): "Conversion failed: \(detail)"
++            case .tooLong(let maxDuration): "Audio is longer than \(Int(maxDuration / 60)) minutes."
+             }
+         }
+     }
+ 
++    static let sampleRate: Double = 16000
++
+     static let supportedExtensions: Set<String> = [
+         "wav", "mp3", "m4a", "flac", "aac", "ogg", "opus", "wma",
+         "mp4", "mov", "mkv", "avi"
+     ]
+ 
+     /// Extracts audio from a file and returns 16kHz mono Float32 samples.
++    /// The decoded audio is held in memory, and a small file can decode to
++    /// many hours. Callers that take files from other processes or devices
++    /// pass `maxDuration`; longer audio then fails with `.tooLong` instead
++    /// of being decoded to the end.
+     func loadAudioSamples(
+         from url: URL,
++        maxDuration: TimeInterval? = nil,
+         onProgress: ProgressHandler? = nil
+     ) async throws -> [Float] {
+         guard FileManager.default.fileExists(atPath: url.path) else {
+@@ -44,25 +53,32 @@ final class AudioFileService: Sendable {
+             throw AudioFileError.unsupportedFormat
+         }
+ 
+-        return try await extractSamples(from: url, onProgress: onProgress)
++        return try await extractSamples(from: url, maxDuration: maxDuration, onProgress: onProgress)
+     }
+ 
+     private func extractSamples(
+         from url: URL,
++        maxDuration: TimeInterval?,
+         onProgress: ProgressHandler?
+     ) async throws -> [Float] {
+         let asset = AVURLAsset(url: url)
+ 
+         let assetDuration = try? await asset.load(.duration)
+         let duration = assetDuration?.seconds
++        // The declared duration saves decoding a file that is too long, but
++        // a file can understate it, so the samples are counted as well.
++        if let maxDuration, let duration, duration.isFinite, duration > maxDuration {
++            throw AudioFileError.tooLong(maxDuration: maxDuration)
++        }
++        let maxSampleCount = maxDuration.map { Int($0 * Self.sampleRate) }
+         let tracks = try await asset.load(.tracks)
+         guard let audioTrack = tracks.first(where: { $0.mediaType == .audio }) else {
+             throw AudioFileError.conversionFailed("No audio track found")
+         }
+ 
+         let outputSettings: [String: Any] = [
+             AVFormatIDKey: kAudioFormatLinearPCM,
+-            AVSampleRateKey: 16000.0,
++            AVSampleRateKey: Self.sampleRate,
+             AVNumberOfChannelsKey: 1,
+             AVLinearPCMBitDepthKey: 32,
+             AVLinearPCMIsFloatKey: true,
+@@ -106,6 +122,10 @@ final class AudioFileService: Sendable {
+ 
+             let length = CMBlockBufferGetDataLength(blockBuffer)
+             let sampleCount = length / MemoryLayout<Float>.size
++            if let maxSampleCount, let maxDuration, allSamples.count + sampleCount > maxSampleCount {
++                reader.cancelReading()
++                throw AudioFileError.tooLong(maxDuration: maxDuration)
++            }
+ 
+             var data = Data(count: length)
+             data.withUnsafeMutableBytes { rawBuffer in
+```
+
+**File**: `TypeWhisper/Services/Cloud/KeychainService.swift` (modified, +18/-0)
+```diff
+@@ -39,6 +39,24 @@ struct KeychainService: Sendable {
+         }
+     }
+ 
++    /// Like ``save(key:service:)``, but an existing item is changed in place,
++    /// so a failed write leaves the stored value as it was.
++    static func saveInPlace(key: String, service: String) throws {
++        guard let data = key.data(using: .utf8) else { return }
++        let query: [String: Any] = [
++            kSecClass as String: kSecClassGenericPassword,
++            kSecAttrService as String: servicePrefix + service,
++        ]
++        let status = SecItemUpdate(query as CFDictionary, [kSecValueData as String: data] as CFDictionary)
++        if status == errSecItemNotFound {
++            try save(key: key, service: service)
++            return
++        }
++        guard status == errSecSuccess else {
++            throw KeychainError.saveFailed(status)
++        }
++    }
++
+     /// Retrieves the secret string previously saved under `service`.
+     ///
+     /// - Parameter service: The logical service identifier used when the item
+```
+
+**File**: `TypeWhisper/Services/HTTPServer/APIHandlers.swift` (modified, +69/-10)
+```diff
+@@ -19,6 +19,16 @@ final class APIHandlers: @unchecked Sendable {
+     private let speakerVoices: SpeakerVoiceProfileService?
+     private let speakerCoordinator: SpeakerTranscriptCoordinator?
+     private let browserExtensionContext: BrowserExtensionContextStore
++    private let transcriptionLimiter: TextProcessingLimiter
++    private let maxAudioDuration: TimeInterval
++
++    /// Longest audio the transcription routes decode. The samples are held
++    /// in memory, and a small compressed file can contain many hours.
++    static let maxAudioDuration: TimeInterval = 4 * 60 * 60
++    /// Transcriptions one client may run at a time: a paired device, or all
++    /// local tools together.
++    static let maxTranscriptionsPerClient = 4
++    static let maxTranscriptions = 8
+ 
+     init(
+         modelManager: ModelManagerService,
+@@ -33,7 +43,13 @@ final class APIHandlers: @unchecked Sendable {
+         settingsBackupService: SettingsBackupAutomationService,
+         speakerCoordinator: SpeakerTranscriptCoordinator? = nil,
+         speakerVoices: SpeakerVoiceProfileService? = nil,
+-        browserExtensionContext: BrowserExtensionContextStore = .shared
++        browserExtensionContext: BrowserExtensionContextStore = .shared,
++        maxAudioDuration: TimeInterval = APIHandlers.maxAudioDuration,
++        transcriptionLimiter: TextProcessingLimiter = TextProcessingLimiter(
++            perClient: APIHandlers.maxTranscriptionsPerClient,
++            overall: APIHandlers.maxTranscriptions,
++            perMinute: .max
++        )
+     ) {
+         self.modelManager = modelManager
+         self.audioFileService = audioFileService
+@@ -48,6 +64,8 @@ final class APIHandlers: @unchecked Sendable {
+         self.speakerVoices = speakerVoices
+         self.speakerCoordinator = speakerCoordinator
+         self.browserExtensionContext = browserExtensionContext
++        self.maxAudioDuration = maxAudioDuration
++        self.transcriptionLimiter = transcriptionLimiter
+     }
+ 
+     func register(on router: APIRouter) {
+@@ -244,6 +262,42 @@ final class APIHandlers: @unchecked Sendable {
+     }
+ 
+     private func handleTranscribe(_ request: HTTPRequest) async -> HTTPResponse {
++        await limitingTranscriptions(for: request) { await self.transcribeUpload(request) }
++    }
++
++    private func handleTranscribeLocalFile(_ request: HTTPRequest) async -> HTTPResponse {
++        await limitingTranscriptions(for: request) { await self.transcribeLocalFile(request) }
++    }
++
++    /// Each transcription holds its decoded audio in memory, so a client
++    /// gets only a few at a time.
++    private func limitingTranscriptions(
++        for request: HTTPRequest,
++        _ transcribe: () async -> HTTPResponse
++    ) async -> HTTPResponse {
++        let client = TextProcessingAPI.remoteDeviceID(of: request) ?? "local"
++        guard await transcriptionLimiter.acquire(client: client) == nil else {
++            return .error(
++                status: 429,
++                message: "Too many transcriptions are running. Try again when one has finished.",
++                code: "busy"
++            )
++        }
++        let response = await transcribe()
++        await transcriptionLimiter.release(client: client)
++        return response
++    }
++
++    private func audioTooLongResponse() -> HTTPResponse {
++        let limit = Duration.seconds(maxAudioDuration).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .wide))
++        return .error(
++            status: 413,
++            message: "Audio is longer than \(limit). Split it, or transcribe it in the app.",
++            code: "audio_too_long"
++        )
++    }
++
++    private func transcribeUpload(_ request: HTTPRequest) async -> HTTPResponse {
+         let audioData: Data
+         var fileExtension = "wav"
+         var options = TranscribeOptions(awaitDownload: request.queryParams["await_download"] == "1")
+@@ -430,14 +484,18 @@ final class APIHandlers: @unchecked Sendable {
+         do {
+             try audioData.write(to: tempURL)
+             defer { try? FileManager.default.removeItem(at: tempURL) }
+-            let samples = try await audioFileService.loadAudioSamples(from: tempURL)
++            let samples = try await audioFileService.loadAudioSamples(from: tempURL, maxDuration: maxAudioDuration)
+             return await transcribeLoadedSamples(samples, options: options)
++        } catch AudioFileService.AudioFileError.tooLong {
++            return audioTooLongResponse()
+         } catch {
+             return .error(status: 500, message: "Transcription failed: \(error.localizedDescription)")
+         }
+     }
+ 
+-    private func handleTranscribeLocalFile(_ request: HTTPRequest) async -> HTTPResponse {
++    static let localFileUnavailableMessage = "File not found or not a supported audio format"
++
++    private func transcribeLocalFile(_ request: HTTPRequest) async -> HTTPResponse {
+         guard !request.body.isEmpty else {
+             return .error(status: 400, message: "
+```
+
+**File**: `TypeWhisper/Services/HTTPServer/APIRouter.swift` (modified, +108/-48)
+```diff
+@@ -4,12 +4,25 @@ import os
+ typealias APIHandler = @Sendable (HTTPRequest) async -> HTTPResponse
+ 
+ enum APIAuthenticationRequirement: Sendable, Equatable {
++    /// For routers built in tests. The app always requires the token.
+     case disabled
+     /// A missing or empty token rejects every protected request.
+     case required(token: String?)
+ }
+ 
++/// What the server does with a request once its headers are known.
++enum APIRequestAdmission {
++    /// Answer right away; the body is not read.
++    case respond(HTTPResponse)
++    /// Read a body of at most `limit` bytes, then route the request.
++    case readBody(limit: Int)
++}
++
+ final class APIRouter: Sendable {
++    /// Body size for requests that carry no verified token, such as the
++    /// public status route.
++    static let unauthenticatedBodyLimit = 64 * 1024
++
+     private typealias RouteEntry = (method: String, path: String, requiresToken: Bool, handler: APIHandler)
+ 
+     private let routes = OSAllocatedUnfairLock<[RouteEntry]>(initialState: [])
+@@ -34,33 +47,69 @@ final class APIRouter: Sendable {
+         // Only Remote Link may name a paired device; a local client that
+         // sends the header is treated like any other local client.
+         let request = Self.withoutRemoteDeviceHeader(request)
++        switch resolve(method: request.method, path: request.path, headers: request.headers) {
++        case .respond(let response):
++            return response
++        case .handle(let handler, _):
++            return await handler(request)
++        }
++    }
++
++    /// Runs every check that needs only the headers: browser origin, route
++    /// and token. The server calls this before it reads the body, so a
++    /// request that will be refused cannot make it buffer an upload first.
++    func admission(for head: HTTPRequestHead) -> APIRequestAdmission {
++        switch resolve(method: head.method, path: head.path, headers: head.headers) {
++        case .respond(let response):
++            return .respond(response)
++        case .handle(_, let bodyLimit):
++            guard head.contentLength <= bodyLimit else {
++                return .respond(.error(status: 413, message: "Payload too large"))
++            }
++            return .readBody(limit: bodyLimit)
++        }
++    }
++
++    private enum Resolution {
++        case respond(HTTPResponse)
++        case handle(APIHandler, bodyLimit: Int)
++    }
++
++    private func resolve(method: String, path: String, headers: [String: String]) -> Resolution {
+         if let rejection = Self.browserRequestRejection(
+-            request,
+-            carriesValidToken: carriesValidToken(request)
++            headers: headers,
++            carriesValidToken: carriesValidToken(headers)
+         ) {
+-            return .error(status: 403, message: rejection)
++            return .respond(.error(status: 403, message: rejection))
+         }
+ 
+-        if request.method == "OPTIONS" {
+-            return HTTPResponse(status: 204, contentType: "text/plain", body: Data())
++        if method == "OPTIONS" {
++            return .respond(HTTPResponse(status: 204, contentType: "text/plain", body: Data()))
+         }
+ 
+         let registeredRoutes = routes.withLock { $0 }
+ 
+-        for route in registeredRoutes {
+-            if route.method == request.method && route.path == request.path {
+-                guard isAuthorized(request, requiresToken: route.requiresToken) else {
+-                    return .error(
+-                        status: 401,
+-                        message: "Missing or invalid API token",
+-                        headers: ["WWW-Authenticate": "Bearer"]
+-                    )
+-                }
+-                return await route.handler(request)
++        for route in registeredRoutes where route.method == method && route.path == path {
++            switch authorization(method: method, path: path, headers: headers, requiresToken: route.requiresToken) {
++            case .denied:
++                return .respond(.error(
++                    status: 401,
++                    message: "Missing or invalid API token",
++                    headers: ["WWW-Authenticate": "Bearer"]
++                ))
++            case .tokenVerified:
++                return .handle(route.handler, bodyLimit: HTTPRequestParser.maxBodySize)
++            case .open:
++                // Without a token requirement nothing was verified either,
++                // but that only happens in routers built by tests.
++                let bodyLimit = authenticationProvider() == .disabled
++                    ? HTTPRequestParser.maxBodySize
++                    : Self.unauthenticatedBodyLimit
++                return .handle(route.handler, bodyLimit: bodyLimit)
+             }
+         }
+ 
+-        return .error(status: 404, message: "Not found: \(request.method) \(request.path)")
++        return .respond(.error(status: 404, message: "Not found: \(method) \(path)"))
+     }
+ 
+     /// Routes a request from a paired device whose Remote
+```
+
+---
+
+### Incident Patch 2: `face9647` (2026-12-15)
+**Commit Message**: (bug) Keep your own short sentences in a Recorder call while music plays on the system audio (#2197)
+
+* Keep the user's short sentences over music on the system audio
+
+The short-reply rule took the others' speech from the system audio alone,
+so music there removed the user's own short sentences as well. The system
+ranges are now kept with the record, and the rule runs with the diarizer:
+when the diarizer hears other speakers in at least 85 % of them, they are
+the others' speech; otherwise a short stretch is left out only where the
+diarizer hears another speaker too.
+
+* Keep a remote speaker from counting as the user through short replies
+
+The short-reply rule took a diarizer speaker as the user when own speech
+covered most of their speech. Own speech now keeps the user's short
+replies until the rule runs, so a "yes" under a remote speaker's short
+turn made that speaker the user, and the reply stayed. The rule now
+counts a speaker by own speech beyond its short overlaps with the
+others' speech, except the speaker with the most own speech.
+
+The Speakers view, the Recorder payload and modules pick the microphone
+speaker from the stored own speech as well. Short replies under a remote
+
+
+**File**: `TypeWhisper/Models/TranscriptionRecord.swift` (modified, +16/-9)
+```diff
+@@ -114,6 +114,9 @@ final class TranscriptionRecord {
+     var speakerWordsAreFromSecondPass: Bool?
+     /// When the microphone carried the user's own speech: `[[start, end]]` as JSON.
+     var speakerOwnSpeechData: Data?
++    /// When the system audio carried the others' speech: `[[start, end]]` as JSON.
++    /// Recordings from before it was kept have none.
++    var speakerOthersSpeechData: Data?
+     /// The `recording_id` of the Recorder file this record was made from.
+     /// It names a file on this Mac and does not sync.
+     var recorderRecordingID: UUID?
+@@ -204,15 +207,19 @@ final class TranscriptionRecord {
+         set { speakerWordsData = newValue.isEmpty ? nil : try? JSONEncoder().encode(newValue) }
+     }
+     var speakerOwnSpeech: [ClosedRange<TimeInterval>] {
+-        get {
+-            let pairs = speakerOwnSpeechData.flatMap { try? JSONDecoder().decode([[Double]].self, from: $0) } ?? []
+-            return pairs.compactMap { $0.count == 2 && $0[0] <= $0[1] ? $0[0]...$0[1] : nil }
+-        }
+-        set {
+-            speakerOwnSpeechData = newValue.isEmpty
+-                ? nil
+-                : try? JSONEncoder().encode(newValue.map { [$0.lowerBound, $0.upperBound] })
+-        }
++        get { Self.timeRanges(from: speakerOwnSpeechData) }
++        set { speakerOwnSpeechData = Self.timeRangesData(newValue) }
++    }
++    var speakerOthersSpeech: [ClosedRange<TimeInterval>] {
++        get { Self.timeRanges(from: speakerOthersSpeechData) }
++        set { speakerOthersSpeechData = Self.timeRangesData(newValue) }
++    }
++    private static func timeRanges(from data: Data?) -> [ClosedRange<TimeInterval>] {
++        let pairs = data.flatMap { try? JSONDecoder().decode([[Double]].self, from: $0) } ?? []
++        return pairs.compactMap { $0.count == 2 && $0[0] <= $0[1] ? $0[0]...$0[1] : nil }
++    }
++    private static func timeRangesData(_ ranges: [ClosedRange<TimeInterval>]) -> Data? {
++        ranges.isEmpty ? nil : try? JSONEncoder().encode(ranges.map { [$0.lowerBound, $0.upperBound] })
+     }
+     var timedTextGranularity: TimedTextGranularity {
+         get {
+```
+
+**File**: `TypeWhisper/Services/AudioRecorderService.swift` (modified, +7/-4)
+```diff
+@@ -627,6 +627,8 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
+         /// When the microphone carried the user's own speech; empty unless
+         /// microphone and system audio were both captured.
+         var ownSpeech: [ClosedRange<TimeInterval>] = []
++        /// When the system audio carried the others' speech, with `ownSpeech`.
++        var othersSpeech: [ClosedRange<TimeInterval>] = []
+         /// Frames of the mic file that repeated the audio of a frozen capture; the finished
+         /// recording has silence there.
+         var micSilencedFrameRanges: [Range<AVAudioFramePosition>] = []
+@@ -1048,15 +1050,15 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
+         let transcriptionSamples = includeTranscriptionSamples
+             ? currentBuffer(micDuckingMode: stoppedMicDuckingMode)
+             : []
+-        let ownSpeech = includeTranscriptionSamples && stoppedMicEnabled && stoppedSystemAudioEnabled
++        let channelSpeech = includeTranscriptionSamples && stoppedMicEnabled && stoppedSystemAudioEnabled
+             ? transcriptionBufferLock.withLock { buffer in
+-                SpeakerChannelAttribution.ownSpeechRanges(
++                SpeakerChannelAttribution.channelSpeech(
+                     microphone: buffer.micSamples,
+                     system: buffer.systemSamples,
+                     sampleRate: Self.transcriptionSampleRate
+                 )
+             }
+-            : []
++            : SpeakerChannelAttribution.ChannelSpeech(own: [], others: [])
+ 
+         micTempURL = nil
+         systemTempURL = nil
+@@ -1086,7 +1088,8 @@ final class AudioRecorderService: ObservableObject, @unchecked Sendable {
+             micDuckingMode: stoppedMicDuckingMode,
+             transcriptionSamples: transcriptionSamples,
+             usesFinalizationOverride: usesFinalizationOverride,
+-            ownSpeech: ownSpeech,
++            ownSpeech: channelSpeech.own,
++            othersSpeech: channelSpeech.others,
+             micSilencedFrameRanges: micSilencedFrameRanges
+         )
+     }
+```
+
+**File**: `TypeWhisper/Services/HistoryService.swift` (modified, +2/-0)
+```diff
+@@ -506,6 +506,7 @@ final class HistoryService: ObservableObject {
+         granularity: TimedTextGranularity,
+         words: [TranscriptionWord] = [],
+         ownSpeech: [ClosedRange<TimeInterval>] = [],
++        othersSpeech: [ClosedRange<TimeInterval>] = [],
+         recorderRecordingID: UUID? = nil,
+         transcript: SpeakerTranscript? = nil,
+         capturedInClearGeneration: Int? = nil
+@@ -542,6 +543,7 @@ final class HistoryService: ObservableObject {
+         record.timedTextGranularity = granularity
+         record.speakerWords = words
+         record.speakerOwnSpeech = ownSpeech
++        record.speakerOthersSpeech = othersSpeech
+         record.recorderRecordingID = recorderRecordingID
+         record.speakerTranscript = transcript
+         record.speakerTranscriptState = transcript == nil ? .pending : .ready
+```
+
+**File**: `TypeWhisper/Services/Modules/AppModuleCapabilities.swift` (modified, +2/-1)
+```diff
+@@ -143,7 +143,8 @@ final class AppSpeakerTranscriptReading: SpeakerTranscriptReading {
+         let names = record.speakerNames
+         let microphoneSpeakerID = SpeakerWorkspaceModel.microphoneSpeaker(
+             of: SpeakerTranscriptPresentation.turns(of: transcript),
+-            ownSpeech: record.speakerOwnSpeech
++            ownSpeech: record.speakerOwnSpeech,
++            othersSpeech: record.speakerOthersSpeech
+         )
+         return ModuleSpeakerTranscript(
+             recordID: record.id,
+```
+
+**File**: `TypeWhisper/Services/SpeakerChannelAttribution.swift` (modified, +159/-32)
+```diff
+@@ -35,43 +35,51 @@ enum SpeakerChannelAttribution {
+     /// audio at any delay, and there is no echo to measure.
+     static let minimumEchoCorrelation = 0.05
+ 
+-    /// Stretches where the microphone carries the user's own speech.
++    /// Where the microphone carried the user's own speech, and where the
++    /// system audio carried the others'.
++    struct ChannelSpeech: Equatable {
++        var own: [ClosedRange<TimeInterval>]
++        var others: [ClosedRange<TimeInterval>]
++    }
++
++    /// Stretches where the microphone carries the user's own speech, and
++    /// those where the system audio carries the others' speech.
+     ///
+-    /// A frame counts when the microphone is clearly above its noise floor
+-    /// and clearly above the echo the system audio leaves on it. Calls on
+-    /// loudspeakers reach the microphone as loud as the user, and a few
+-    /// hundred milliseconds after the system audio has them, so the echo is
+-    /// measured from the recording itself: its delay, and how loud the
++    /// A frame counts as own speech when the microphone is clearly above its
++    /// noise floor and clearly above the echo the system audio leaves on it.
++    /// Calls on loudspeakers reach the microphone as loud as the user, and a
++    /// few hundred milliseconds after the system audio has them, so the echo
++    /// is measured from the recording itself: its delay, and how loud the
+     /// system audio comes back on the microphone.
+     ///
+     /// The microphone also has to be at least as present as the system
+     /// audio, relative to each track's own loudness. That rule alone applies
+     /// without a measurable echo, and it keeps an echo measured at the wrong
+     /// delay from adding own speech.
+     ///
+-    /// A short stretch while the others talk too is left out, see
+-    /// `withoutBackchannels`.
+-    static func ownSpeechRanges(
++    /// The same rules with the tracks swapped tell where the others talk.
++    /// Without own speech there is nothing to tell apart, and both are empty.
++    static func channelSpeech(
+         microphone: [Float],
+         system: [Float],
+         sampleRate: Double = 16_000
+-    ) -> [ClosedRange<TimeInterval>] {
++    ) -> ChannelSpeech {
+         let own = speechRanges(on: microphone, besides: system, sampleRate: sampleRate)
+-        guard !own.isEmpty else { return [] }
+-        // The same rules with the tracks swapped tell where the others talk.
++        guard !own.isEmpty else { return ChannelSpeech(own: [], others: []) }
+         // The user's voice coming back on the system audio, as the far end's
+-        // echo, stays out of it like the loudspeakers' echo on the microphone.
+-        // Only the user's own speech can come back that way: the remote voice
+-        // the loudspeakers leave on the microphone lines up with the system
+-        // audio too, and as an echo source it would hide the others.
++        // echo, stays out of the others' speech like the loudspeakers' echo
++        // stays out of the user's. Only the user's own speech can come back
++        // that way: the remote voice the loudspeakers leave on the microphone
++        // lines up with the system audio too, and as an echo source it would
++        // hide the others.
+         let others = speechRanges(
+             on: system,
+             besides: microphone,
+             sampleRate: sampleRate,
+             earliestEcho: -maximumEchoLead,
+             echoSourceOnlyIn: own
+         )
+-        return withoutBackchannels(own, others: others)
++        return ChannelSpeech(own: own, others: others)
+     }
+ 
+     /// How much earlier than the microphone the system audio may carry the
+@@ -83,6 +91,12 @@ enum SpeakerChannelAttribution {
+     /// Own speech that overlaps the others' speech for less than this is a
+     /// listener's "yes" or "mm-hmm" under someone else's sentence.
+     static let maximumBackchannel: TimeInterval = 1.5
++    /// Share of the others' speech on the system audio the diarizer has to
++    /// hear as other speakers for that audio to be taken as speech.
++    static let minimumHeardShare = 0.85
++    /// Share of an overlap with another speaker's turn the system audio has
++    /// to sound for, when it carries more than speech.
++    static let minimumSystemShare = 0.5
+ 
+     /// `own` without the short stretches where the others talk as well.
+     ///
+@@ -93,22 +107,72 @@ enum SpeakerChannelAttribution {
+     /// with the user, and pieces of their sentences showed up under the
+     /// user's name. Overlaps from `maximumBackchannel` on, where both really
+     /// talk, stay own speech.
++    ///
++    /// Where the others talk comes from the system audio when the diarizer
++    /// hears other speakers in nearly all of it. Otherwise the system audio
++    /// also carries sound that isn't speech, such as music, which would take
++    /// the user's own short sentences away. Then a stretch is left out only
++    /// where the diarizer hears another speaker and
+```
+
+**File**: `TypeWhisper/Services/SpeakerTranscriptCoordinator.swift` (modified, +12/-3)
+```diff
+@@ -188,6 +188,8 @@ struct SpeakerRecordingInput {
+     /// When the microphone carried the user's own speech, from a Recorder
+     /// recording with microphone and system audio.
+     var ownSpeech: [ClosedRange<TimeInterval>] = []
++    /// When the system audio carried the others' speech, with `ownSpeech`.
++    var othersSpeech: [ClosedRange<TimeInterval>] = []
+     /// The Recorder's `recording_id` for the audio file this record came from.
+     var recorderRecordingID: UUID?
+ }
+@@ -436,6 +438,7 @@ final class SpeakerTranscriptCoordinator: ObservableObject {
+             granularity: timedText.isEmpty ? .none : .segment,
+             words: input.result.words,
+             ownSpeech: input.ownSpeech,
++            othersSpeech: input.othersSpeech,
+             recorderRecordingID: input.recorderRecordingID,
+             transcript: providerTranscript,
+             capturedInClearGeneration: clearGeneration
+@@ -550,6 +553,7 @@ final class SpeakerTranscriptCoordinator: ObservableObject {
+         var words = record.speakerWordsAreFromSecondPass == true ? [] : record.speakerWords
+         var hasWordTiming = !record.speakerWords.isEmpty
+         let ownSpeech = record.speakerOwnSpeech
++        let othersSpeech = record.speakerOthersSpeech
+         let duration = record.durationSeconds
+         let language = record.language
+ 
+@@ -627,7 +631,7 @@ final class SpeakerTranscriptCoordinator: ObservableObject {
+             let result: PluginDiarizationResult
+             if speakerCount == nil,
+                let provider = provider as? any SpeakerDiarizationMinimumCountProviding,
+-               SpeakerChannelAttribution.othersSpeak(in: speech, besides: ownSpeech) {
++               SpeakerChannelAttribution.othersSpeak(in: speech, besides: ownSpeech, othersSpeech: othersSpeech) {
+                 result = try await provider.diarize(request, minimumSpeakerCount: 2, onProgress: onProgress)
+             } else {
+                 result = try await provider.diarize(request, onProgress: onProgress)
+@@ -647,7 +651,11 @@ final class SpeakerTranscriptCoordinator: ObservableObject {
+             }
+ 
+             // With a microphone channel the user's own speech is taken from it.
+-            let rawTurns = SpeakerChannelAttribution.combining(result.turns, ownSpeech: ownSpeech)
++            let rawTurns = SpeakerChannelAttribution.combining(
++                result.turns,
++                ownSpeech: ownSpeech,
++                othersSpeech: othersSpeech
++            )
+                 .map { SpeakerTurn(speakerID: $0.speakerLabel, start: $0.start, end: $0.end) }
+             let numbering = SpeakerAlignment.speakerNumbering(rawTurns)
+             let engine = ownSpeech.isEmpty ? result.engine : result.engine + "+microphone-channel"
+@@ -764,7 +772,8 @@ enum RecorderSpeakerSnapshot {
+         let names = record.speakerNames
+         let microphoneSpeaker = SpeakerWorkspaceModel.microphoneSpeaker(
+             of: SpeakerTranscriptPresentation.turns(of: transcript),
+-            ownSpeech: record.speakerOwnSpeech
++            ownSpeech: record.speakerOwnSpeech,
++            othersSpeech: record.speakerOthersSpeech
+         )
+         payload.speakers = transcript.speakerIDs.map { speakerID in
+             // A name only suggested by a voice profile is a guess, never the speaker's name.
+```
+
+**File**: `TypeWhisper/ViewModels/AudioRecorderViewModel.swift` (modified, +4/-0)
+```diff
+@@ -239,6 +239,8 @@ final class AudioRecorderViewModel: ObservableObject {
+         let calendarEvent: CalendarMeetingTranscriptMetadata?
+         /// When the microphone carried the user's own speech, for speaker detection.
+         var ownSpeech: [ClosedRange<TimeInterval>] = []
++        /// When the system audio carried the others' speech, with `ownSpeech`.
++        var othersSpeech: [ClosedRange<TimeInterval>] = []
+         /// The live preview when the recording stopped.
+         var livePreviewText = ""
+         /// Whether a speaker record follows, decided when the request is made.
+@@ -1235,6 +1237,7 @@ final class AudioRecorderViewModel: ObservableObject {
+                         liveSessionFailed: liveSessionFailed || !keepsLiveSession,
+                         calendarEvent: calendarEvent,
+                         ownSpeech: stoppedRecording.ownSpeech,
++                        othersSpeech: stoppedRecording.othersSpeech,
+                         livePreviewText: partialText,
+                         detectsSpeakers: detectsSpeakers,
+                         capturedSampleCount: stoppedRecording.transcriptionSamples.count,
+@@ -2138,6 +2141,7 @@ final class AudioRecorderViewModel: ObservableObject {
+             source: .recorder,
+             modelUsed: request.modelOverrideId,
+             ownSpeech: request.ownSpeech,
++            othersSpeech: request.othersSpeech,
+             recorderRecordingID: recordingID
+         ))
+     }
+```
+
+**File**: `TypeWhisper/ViewModels/SpeakerWorkspaceModel.swift` (modified, +20/-7)
+```diff
+@@ -2,6 +2,7 @@ import AppKit
+ import Combine
+ import Foundation
+ import TypeWhisperModuleKit
++import TypeWhisperPluginSDK
+ 
+ /// State of the speaker workspace of one History record: the transcript by
+ /// speaker, what is selected, which speakers play, and the corrections with
+@@ -124,12 +125,21 @@ final class SpeakerWorkspaceModel: ObservableObject {
+     }
+ 
+     /// The speaker whose turns are mostly where the microphone carried the
+-    /// user's speech; nil without a microphone channel.
++    /// user's speech; nil without a microphone channel. The user's short
++    /// replies under the others' speech are left out first, as when the
++    /// speakers were detected. Of several such speakers, the one with the
++    /// most of it.
+     static func microphoneSpeaker(
+         of turns: [SpeakerTranscriptTurn],
+-        ownSpeech: [ClosedRange<TimeInterval>]
++        ownSpeech: [ClosedRange<TimeInterval>],
++        othersSpeech: [ClosedRange<TimeInterval>] = []
+     ) -> String? {
+         guard !ownSpeech.isEmpty else { return nil }
++        let ownSpeech = SpeakerChannelAttribution.withoutBackchannels(
++            ownSpeech.sorted { $0.lowerBound < $1.lowerBound },
++            others: othersSpeech,
++            turns: turns.map { PluginSpeakerTurn(speakerLabel: $0.speakerID, start: $0.start, end: $0.end) }
++        )
+         var spoken: [String: TimeInterval] = [:]
+         var onMicrophone: [String: TimeInterval] = [:]
+         for turn in turns {
+@@ -139,10 +149,9 @@ final class SpeakerWorkspaceModel: ObservableObject {
+                 if overlap > 0 { onMicrophone[turn.speakerID, default: 0] += overlap }
+             }
+         }
+-        guard let best = onMicrophone.max(by: { $0.value < $1.value }),
+-              let total = spoken[best.key], total > 0,
+-              best.value >= total / 2 else { return nil }
+-        return best.key
++        return onMicrophone
++            .filter { speaker in spoken[speaker.key].map { $0 > 0 && speaker.value >= $0 / 2 } ?? false }
++            .max(by: { $0.value < $1.value })?.key
+     }
+ 
+     /// Reads the record again after it changed.
+@@ -161,7 +170,11 @@ final class SpeakerWorkspaceModel: ObservableObject {
+         // A name given here is an earlier name for the next recording.
+         earlierNames = nil
+         let turns = transcript.map(SpeakerTranscriptPresentation.turns(of:)) ?? []
+-        microphoneSpeakerID = Self.microphoneSpeaker(of: turns, ownSpeech: record.speakerOwnSpeech)
++        microphoneSpeakerID = Self.microphoneSpeaker(
++            of: turns,
++            ownSpeech: record.speakerOwnSpeech,
++            othersSpeech: record.speakerOthersSpeech
++        )
+         self.turns = turns
+         rows = turns.flatMap { turn in
+             SpeakerTranscriptPresentation.paragraphs(of: turn, in: transcript!).enumerated().map {
+```
+
+---
+
+### Incident Patch 3: `9c44114b` (2026-12-11)
+**Commit Message**: (bug) Update FluidAudio to 0.18.6 so Parakeet writes more dictionary terms right (#2168)
+
+FluidAudio 0.18 zeroes the padding of the CTC input and loads the
+MelSpectrogram on the CPU itself. Its keyword spotter returns the same
+log probabilities as the CTC path from #2167 and is faster, so that path
+and the CPU MelSpectrogram loader are removed.
+
+Since 0.18 FluidAudio drops every <unk> token, which left Parakeet's
+cleanup ("M<unk>A" to "M&A") nothing to work on. Parakeet renames the
+token to <UNK> in the vocabulary it hands FluidAudio.
+
+Cohere Transcribe (Local) turns off the new confident-word gate: Cohere's
+word timings carry confidence 1, and the gate took the term's bonus away
+from every word. Speaker Diarization keeps one speaker per stretch, which
+0.18.2 no longer does by default.
+
+A package cache from 0.17.5 rejects the Diarizer trait, so the CI resolve
+steps retry without the cached workspace state.
+
+With 342 dictations and up to 256 terms, Parakeet wrote 88.9 % of the
+terms right instead of 85.8 % on an M5 Pro, and 88.5 % instead of 85.4 %
+on an M1 Pro.
+
+**File**: `.github/workflows/appstore-testflight.yml` (modified, +5/-0)
+```diff
+@@ -187,6 +187,11 @@ jobs:
+               -clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages"; then
+               exit 0
+             fi
++            # A package cache restored from an older Package.resolved keeps its checkouts, and
++            # Xcode checks the traits a package enables against them before it moves to the
++            # pinned versions (FluidAudio 0.17 has no Diarizer trait). Without the workspace
++            # state, the retry checks out the pinned versions from the cached repositories.
++            rm -f "$RUNNER_TEMP/SourcePackages/workspace-state.json"
+             if [[ "$attempt" -lt 4 ]]; then
+               delay=$(( attempt * 30 ))
+               echo "Package resolution failed, retrying in ${delay}s..."
+```
+
+**File**: `.github/workflows/build.yml` (modified, +10/-0)
+```diff
+@@ -158,6 +158,11 @@ jobs:
+               exit 0
+             fi
+             echo "Package resolution failed, retrying in 10s..."
++            # A package cache restored from an older Package.resolved keeps its checkouts, and
++            # Xcode checks the traits a package enables against them before it moves to the
++            # pinned versions (FluidAudio 0.17 has no Diarizer trait). Without the workspace
++            # state, the retry checks out the pinned versions from the cached repositories.
++            rm -f "$RUNNER_TEMP/SourcePackages/workspace-state.json"
+             sleep 10
+           done
+           exit 1
+@@ -365,6 +370,11 @@ jobs:
+               exit 0
+             fi
+             echo "Package resolution failed, retrying in 10s..."
++            # A package cache restored from an older Package.resolved keeps its checkouts, and
++            # Xcode checks the traits a package enables against them before it moves to the
++            # pinned versions (FluidAudio 0.17 has no Diarizer trait). Without the workspace
++            # state, the retry checks out the pinned versions from the cached repositories.
++            rm -f "$RUNNER_TEMP/SourcePackages/workspace-state.json"
+             sleep 10
+           done
+           exit 1
+```
+
+**File**: `.github/workflows/codeql.yml` (modified, +5/-0)
+```diff
+@@ -113,6 +113,11 @@ jobs:
+               exit 0
+             fi
+             echo "Package resolution failed, retrying in 10s..."
++            # A package cache restored from an older Package.resolved keeps its checkouts, and
++            # Xcode checks the traits a package enables against them before it moves to the
++            # pinned versions (FluidAudio 0.17 has no Diarizer trait). Without the workspace
++            # state, the retry checks out the pinned versions from the cached repositories.
++            rm -f "$RUNNER_TEMP/SourcePackages/workspace-state.json"
+             sleep 10
+           done
+           exit 1
+```
+
+**File**: `.github/workflows/release.yml` (modified, +11/-4)
+```diff
+@@ -144,10 +144,17 @@ jobs:
+ 
+       - name: Resolve Swift packages
+         run: |
+-          xcodebuild -resolvePackageDependencies -onlyUsePackageVersionsFromResolvedFile \
+-            -project "$PROJECT" \
+-            -scheme "$SCHEME" \
+-            -clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages"
++          resolve() {
++            xcodebuild -resolvePackageDependencies -onlyUsePackageVersionsFromResolvedFile \
++              -project "$PROJECT" \
++              -scheme "$SCHEME" \
++              -clonedSourcePackagesDirPath "$RUNNER_TEMP/SourcePackages"
++          }
++          # A package cache restored from an older Package.resolved keeps its checkouts, and
++          # Xcode checks the traits a package enables against them before it moves to the
++          # pinned versions (FluidAudio 0.17 has no Diarizer trait). Without the workspace
++          # state, the second try checks out the pinned versions from the cached repositories.
++          resolve || { rm -f "$RUNNER_TEMP/SourcePackages/workspace-state.json"; resolve; }
+ 
+       - name: Run App Tests
+         run: |
+```
+
+**File**: `TypeWhisper.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved` (modified, +2/-2)
+```diff
+@@ -15,8 +15,8 @@
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/FluidInference/FluidAudio.git",
+       "state" : {
+-        "revision" : "0b1f46289fe27d95b5e66ad8be46e64f5ee02ae7",
+-        "version" : "0.17.5"
++        "revision" : "c95fd7a2b744a70d6c58631093d5b6f8eabc81cd",
++        "version" : "0.18.6"
        }
      },
--    "Custom temperature is ignored for the selected GPT-5 reasoning configuration.": {
-+    "Custom temperature is ignored for the selected model and reasoning effort.": {
-       "localizations": {
-         "es": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "La temperatura personalizada se ignora con la configuración de razonamiento de GPT-5 seleccionada."
-+            "value": "La temperatura personalizada se ignora con el modelo y el esfuerzo de razonamiento seleccionados."
-           }
-         },
-         "ja": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "選択したGPT-5の推論設定では、カスタム温度は無視されます。"
-+            "value": "選択したモデルと思考負荷では、カスタム温度は無視されます。"
-           }
-         },
-         "de": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "Die benutzerdefinierte Temperatur wird für die gewählte GPT-5-Denkkonfiguration ignoriert."
-+            "value": "Die benutzerdefinierte Temperatur wird für das gewählte Modell und den gewählten Denkaufwand ignoriert."
-           }
-         },
-         "zh-Hans": {
-           "stringUnit": {
-             "state": "translated",
--            "value": "所选的 GPT-5 推理配置不使用自定义温度。"
-+            "value": "所选的模型和推理力度不使用自定义温度。"
-           }
-         }
-       }
+     {
 ```
 
-**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/OpenAIPlugin.swift` (modified, +78/-11)
-```diff
-@@ -510,6 +510,9 @@ private func extractOAuthMetadata(from tokens: OpenAIOAuthTokenResponse) -> Open
- // MARK: - Responses API
- 
- struct OpenAIResponsesClient: Sendable {
-+    /// How long a prompt waits for OpenAI's reply before the caller falls back.
-+    static let requestTimeout: TimeInterval = 120
-+
-     private let apiKey: String
- 
-     init(apiKey: String) {
-@@ -531,7 +534,7 @@ struct OpenAIResponsesClient: Sendable {
-         request.httpMethod = "POST"
-         request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
-         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
--        request.timeoutInterval = 120
-+        request.timeoutInterval = Self.requestTimeout
-         request.httpBody = try JSONSerialization.data(
-             withJSONObject: Self.requestBody(
-                 model: model,
-@@ -542,7 +545,12 @@ struct OpenAIResponsesClient: Sendable {
-             )
-         )
- 
--        let (data, response) = try await PluginHTTPClient.data(for: request)
-+        // A dictation waits on this reply and falls back to the next LLM provider
-+        // or to its raw text, so the first timeout ends the attempt (#1769).
-+        let (data, response) = try await Self.data(
-+            for: request,
-+            endingAfter: .seconds(Self.requestTimeout + 2)
-+        )
-         guard let httpResponse = response as? HTTPURLResponse else {
-             throw PluginChatError.networkError("Invalid response")
-         }
-@@ -599,11 +607,43 @@ struct OpenAIResponsesClient: Sendable {
-         return body
-     }
- 
-+    /// `PluginHTTPClient` sends a request that timed out once more at once,
-+    /// which doubles the wait. The SDK's variant without that retry is internal,
-+    /// and this plugin also runs on hosts that predate it, so the wait ends here:
-+    /// after `limit`, the request and its retry are cancelled and the call
-+    /// throws `URLError(.timedOut)`.
-+    static func data(
-+        for request: URLRequest,
-+        endingAfter limit: Duration
-+    ) async throws -> (Data, URLResponse) {
-+        try await withThrowingTaskGroup(of: (Data, URLResponse)?.self) { group in
-+            group.addTask { try await PluginHTTPClient.data(for: request) }
-+            group.addTask {
-+                try await Task.sleep(for: limit)
-+                return nil
-+            }
-+            let first = try await group.next() ?? nil
-+            group.cancelAll()
-+            guard let first else { throw URLError(.timedOut) }
-+            return first
-+        }
-+    }
-+
-     static func parseResponse(_ data: Data) throws -> String {
-         guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
-             throw PluginChatError.apiError("Failed to parse response")
-         }
- 
-+        // A reply the model stopped early is not the finished text. Failing here
-+        // lets the caller fall back instead of pasting a partial result.
-+        if (json["status"] as? String) == "incomplete" {
-+            let reason = (json["incomplete_details"] as? [String: Any])?["reason"] as? String
-+            if reason == "max_output_tokens" {
-+                throw PluginChatError.apiError("The reply was cut off at the output token limit, so the text is incomplete.")
-+            }
-+            throw PluginChatError.apiError("OpenAI stopped the reply early (\(reason ?? "unknown reason")), so the text is incomplete.")
-+        }
-+
-         if let outputText = json["output_text"] as? String {
-             let trimmed = outputText.trimmingCharacters(in: .whitespacesAndNewlines)
-             if !trimmed.isEmpty {
-@@ -3607,15 +3647,24 @@ final class OpenAIPlugin: NSObject,
-         return true
-     }
- 
-+    /// Chat Completions deprecated `max_tokens`, and reasoning models reject it
-+    /// with HTTP 400. Only GPT-3.5, GPT-4, ChatGPT-4o and fine-tuned models keep
-+    /// the parameter they were always sent, so a model family the plugin does
-+    /// not know yet gets the one every current model accepts.
-     nonisolated static func outputTokenParameter(for modelID: String) -> String {
-         let lowered = modelID.lowercased()
--        if lowered.hasPrefix("gpt-5")
--            || lowered.hasPrefix("o1")
--            || lowered.hasPrefix("o3")
--            || lowered.hasPrefix("o4") {
--            return "max_completion_tokens"
--        }
--        return "max_tokens"
-+        let legacyPrefixes = ["gpt-3.5", "gpt-4", "chatgpt-", "ft:"]
-+        return legacyPrefixes.contains(where: { lowered.hasPrefix($0) })
-+            ? "max_tokens"
-+            : "max_completion_tokens"
-+    }
-+
-+    /// GPT-6 Astra, Luna and Sol, GPT-6.1 Sol and Terra, GPT-6.2 Astra and Sol,
-+    /// their snapshots and `-healthcare` variants, and the GPT-6 models that
-+    /// follow them. They are reasoning models like GPT-5 and take the same path.
-+    nonisolated static func isGPT6Model(_ modelID: String) -> Bool {
-+        let lowered = modelID.lowercased()
-+        r
-```
-
-**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/Tests/OpenAIPluginTests.swift` (modified, +134/-2)
+**File**: `TypeWhisperPluginSDK/Package.resolved` (modified, +3/-3)
 ```diff
 @@ -1,5 +1,5 @@
- import XCTest
--import TypeWhisperPluginSDK
-+@_spi(Testing) import TypeWhisperPluginSDK
- @_spi(Testing) import TypeWhisperPluginSDKTesting
- @testable import OpenAIPlugin
+ {
+-  "originHash" : "34bba02ffd17d1edd20355409c5b8ab516227ab8aae7b8ef0dd75c2e08fccf19",
++  "originHash" : "a535a5076e05da2015b1748ffe1889dc135757297c3774123866f2f4cbbf830d",
+   "pins" : [
+     {
+       "identity" : "eventsource",
+@@ -15,8 +15,8 @@
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/FluidInference/FluidAudio.git",
+       "state" : {
+-        "revision" : "0b1f46289fe27d95b5e66ad8be46e64f5ee02ae7",
+-        "version" : "0.17.5"
++        "revision" : "c95fd7a2b744a70d6c58631093d5b6f8eabc81cd",
++        "version" : "0.18.6"
+       }
+     },
+     {
+```
+
+**File**: `TypeWhisperPluginSDK/Package.swift` (modified, +4/-10)
+```diff
+@@ -13,9 +13,10 @@ let package = Package(
+         .library(name: "TypeWhisperFluidAudio", targets: ["TypeWhisperFluidAudio"]),
+     ],
+     dependencies: [
+-        // No NemoTextProcessing trait: its text normalization is only used by FluidAudio's TTS
+-        // and adds about 8 MB per architecture to every plugin that links FluidAudio.
+-        .package(url: "https://github.com/FluidInference/FluidAudio.git", exact: "0.17.5", traits: []),
++        // Only the Diarizer trait, for Speaker Diarization. NemoTextProcessing (text normalization
++        // for TTS, about 8 MB per architecture) and TTS are left out of every plugin that links
++        // FluidAudio.
++        .package(url: "https://github.com/FluidInference/FluidAudio.git", exact: "0.18.6", traits: ["Diarizer"]),
+         // TypeWhisper's fork (branch seofood/sov-transcribe-on-0.31): upstream 01dec7c9 plus the
+         // Granite Speech 5.0 and SOV-Transcribe-1 backports, kept on mlx-swift 0.31 (see the
+         // mlx-swift pin below).
+@@ -206,7 +207,6 @@ let package = Package(
+             name: "ParakeetPlugin",
+             dependencies: [
+                 "TypeWhisperPluginSDK",
+-                "TypeWhisperFluidAudio",
+                 .product(name: "FluidAudio", package: "FluidAudio"),
+             ],
+             path: "Plugins/ParakeetPlugin",
+@@ -233,7 +233,6 @@ let package = Package(
+             name: "CohereLocalPlugin",
+             dependencies: [
+                 "TypeWhisperPluginSDK",
+-                "TypeWhisperFluidAudio",
+                 .product(name: "HuggingFace", package: "swift-huggingface"),
+                 .product(name: "FluidAudio", package: "FluidAudio"),
+             ],
+@@ -689,16 +688,11 @@ let package = Package(
+             ],
+             path: "Plugins/CanaryPlugin/Tests"
+         ),
+-        .testTarget(
+-            name: "TypeWhisperFluidAudioTests",
+-            dependencies: ["TypeWhisperFluidAudio"]
+-        ),
+         .testTarget(
+             name: "ParakeetPluginTests",
+             dependencies: [
+                 "TypeWhisperPluginSDK",
+                 "TypeWhisperPluginSDKTesting",
+-                "TypeWhisperFluidAudio",
+                 "ParakeetPlugin",
+             ],
+             path: "Plugins/ParakeetPlugin/Tests"
+```
+
+**File**: `TypeWhisperPluginSDK/Plugins/CohereLocalPlugin/CohereVocabularyModel.swift` (modified, +4/-18)
+```diff
+@@ -1,6 +1,5 @@
+ import FluidAudio
+ import Foundation
+-import TypeWhisperFluidAudio
+ @_spi(FirstPartyPlugins) import TypeWhisperPluginSDK
  import os
-@@ -731,12 +731,26 @@ final class OpenAIPluginTests: XCTestCase {
-         XCTAssertFalse(plugin.authStatus(for: .tts).isAvailable)
+ 
+@@ -13,7 +12,6 @@ import os
+ final class CohereVocabularyModel: @unchecked Sendable {
+     /// The loaded model and the vocabulary of the latest terms.
+     struct Resources: Sendable {
+-        let models: CtcModels
+         let spotter: CtcKeywordSpotter
+         let vocabulary: CustomVocabularyContext
+         let rescorer: VocabularyRescorer
+@@ -30,7 +28,6 @@ final class CohereVocabularyModel: @unchecked Sendable {
+     private struct Loaded: Sendable {
+         /// The `generation` the model was loaded in.
+         let generation: Int
+-        let models: CtcModels
+         let tokenizer: CtcTokenizer
+         let spotter: CtcKeywordSpotter
      }
- 
--    func testOpenAIUsesResponsesAPIForGPT5ModelsOnly() {
-+    func testOpenAIUsesResponsesAPIForGPT5AndGPT6ModelsOnly() {
-         XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-5.5"))
-         XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-5.4-mini"))
-+        XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-6"))
-+        XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-6-luna"))
-+        XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-6.2-sol"))
-+        XCTAssertTrue(OpenAIPlugin.usesResponsesAPI(for: "gpt-6-astra-healthcare"))
-         XCTAssertFalse(OpenAIPlugin.usesResponsesAPI(for: "gpt-4o"))
-     }
- 
-+    func testOpenAIChatCompletionsSendMaxTokensOnlyToLegacyChatModels() {
-+        for model in ["gpt-4o", "gpt-4.1-mini", "gpt-3.5-turbo", "chatgpt-4o-latest", "ft:gpt-4o-mini:org::abc"] {
-+            XCTAssertEqual(OpenAIPlugin.outputTokenParameter(for: model), "max_tokens", model)
-+        }
-+        // Reasoning models, GPT-6 and families the plugin does not know yet reject max_tokens.
-+        for model in ["o3", "o4-mini", "gpt-5.5", "gpt-6-astra", "gpt-7"] {
-+            XCTAssertEqual(OpenAIPlugin.outputTokenParameter(for: model), "max_completion_tokens", model)
-+        }
-+    }
-+
-     func testOpenAIReasoningEffortsMatchModelCapabilities() {
-         XCTAssertEqual(
-             OpenAIPlugin.supportedReasoningEfforts(for: "gpt-5.6-sol"),
-@@ -770,6 +784,68 @@ final class OpenAIPluginTests: XCTestCase {
-         XCTAssertEqual(OpenAIPlugin.supportedReasoningEfforts(for: "gpt-4.1"), [])
-     }
- 
-+    func testOpenAIGPT6ReasoningEffortsMatchTheLevelsTheAPIAccepts() {
-+        for model in ["gpt-6-luna", "gpt-6-sol", "gpt-6.1-terra"] {
-+            XCTAssertEqual(
-+                OpenAIPlugin.supportedReasoningEfforts(for: model),
-+                [.none, .low, .medium, .high, .xhigh, .max],
-+                model
-+            )
-+        }
-+        for model in ["gpt-6-astra", "gpt-6.1-sol", "gpt-6.2-astra", "gpt-6.2-sol", "gpt-6.1-sol-healthcare", "gpt-6"] {
-+            XCTAssertEqual(
-+                OpenAIPlugin.supportedReasoningEfforts(for: model),
-+                [.low, .medium, .high, .xhigh, .max],
-+                model
-+            )
-+        }
-+
-+        // A saved "none" falls back to Medium where the model rejects it.
-+        XCTAssertEqual(
-+            OpenAIPlugin.effectiveReasoningEffort(.none, for: "gpt-6-luna"),
-+            OpenAIReasoningEffort.none
-+        )
-+        XCTAssertEqual(OpenAIPlugin.effectiveReasoningEffort(.none, for: "gpt-6-astra"), .medium)
-+        XCTAssertEqual(OpenAIPlugin.effectiveReasoningEffort(.none, for: "gpt-6.2-sol"), .medium)
-+        XCTAssertEqual(OpenAIPlugin.effectiveReasoningEffort(.minimal, for: "gpt-6-luna"), .medium)
-+    }
-+
-+    func testOpenAIGPT6RequestUsesResponsesAPIWithAcceptedEffortAndNoTemperature() async throws {
-+        let catalog = try JSONEncoder().encode([
-+            OpenAIFetchedModel(id: "gpt-6-astra", owned_by: "system"),
-+            OpenAIFetchedModel(id: "gpt-6-luna", owned_by: "system"),
-+        ])
-+        let plugin = try Self.activatedPlugin(defaults: [
-+            "fetchedLLMModels": catalog,
-+            "selectedLLMModel": "gpt-6-astra",
-+            "reasoningEffort": "none",
-+            "llmTemperatureMode": PluginLLMTemperatureMode.custom.rawValue,
-+            "llmTemperatureValue": 0.3,
-+        ])
-+
-+        let astra = try await processedRequest(
-+            plugin: plugin,
-+            model: nil,
-+            effort: nil,
-+            responseURL: "https://api.openai.com/v1/responses"
-+        )
-+        let luna = try await processedRequest(
-+            plugin: plugin,
-+            model: "gpt-6-luna",
-+            effort: nil,
-+            responseURL: "https://api.openai.com/v1/responses"
-+        )
-+
-+        XCTAssertEqual(astra.url?.path, "/v1/responses")
-+        XCTAssertEqual(astra.body["model"] as? String, "gpt-6-astra")
-+        XCTAssertEqual(Self.reasoningEffort(in: astra.body), "medium")
-+        XCTAssertNil(astra.body["temperature"])
-+        XCTAssertNil(astra.body["max_tokens"])
-+        XCTAssertEqual(luna.url?.path, "/v1/responses")
-+        XCTAssertEqual(Self.reasoningEffort(in: luna.body), "none")
-+        XCTAssertNil(luna.body["temperature"])
-+    }
-+
-     func testOpenAIReasoningEffortFallsBackToModelDefault() {
-         XCTAssertEqual(OpenAIPlugin.effectiveReasoningEffort(.max, for: "gpt-5.6-luna"), .max)
-         XCTAssertEqual(OpenAIPlugin.effectiveReasoningEffort(.max, for: "gpt-5.5"), .medium)
-@@ -1586,6 +1662,39 @@ final class OpenAIPluginTests: XCTestCase {
-         XCTAssertEqual(try OpenAIRespo
-```
-
-**File**: `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/manifest.json` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- {
-     "id": "com.typewhisper.openai",
-     "name": "OpenAI / ChatGPT",
--    "version": "1.5.0",
-+    "version": "1.5.1",
-     "minHostVersion": "1.8.3",
-     "sdkCompatibilityVersion": "v1",
-     "minOSVersion": "14.0",
-```
-
-**File**: `TypeWhisperTests/PluginManifestValidationTests.swift` (modified, +2/-2)
-```diff
-@@ -236,12 +236,12 @@ final class PluginManifestValidationTests: XCTestCase {
-         XCTAssertEqual(manifest.sdkCompatibilityVersion, PluginSDKCompatibility.currentVersion)
-     }
- 
--    func testOpenAIPlugin150RequiresHost183AndDeclaresCloudHosting() throws {
-+    func testOpenAIPlugin151RequiresHost183AndDeclaresCloudHosting() throws {
-         let manifestURL = TestSupport.repoRoot.appendingPathComponent("TypeWhisperPluginSDK/Plugins/OpenAIPlugin/manifest.json")
-         let data = try Data(contentsOf: manifestURL)
-         let manifest = try JSONDecoder().decode(PluginManifest.self, from: data)
- 
--        XCTAssertEqual(manifest.version, "1.5.0")
-+        XCTAssertEqual(manifest.version, "1.5.1")
-         XCTAssertEqual(manifest.minHostVersion, "1.8.3")
-         XCTAssertEqual(manifest.sdkCompatibilityVersion, PluginSDKCompatibility.currentVersion)
-         XCTAssertEqual(manifest.hosting, .cloud)
-```
-
-**File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
-```diff
-@@ -1,5 +1,6 @@
- # Unreleased
- 
-+- OpenAI 1.5.1: Prompts now run on GPT-6 Astra, Luna and Sol, GPT-6.1 Sol and Terra, GPT-6.2 Astra and Sol and their healthcare variants. Until now they failed with HTTP 400 because the plugin sent `max_tokens`, which these models reject. The Reasoning Effort setting offers the levels each model accepts: Low to Maximum on all of them, and also None on GPT-6 Luna, GPT-6 Sol and GPT-6.1 Terra. On the other GPT-6 models a saved None becomes Medium. GPT-6 models use OpenAI's default temperature, so a custom temperature does not apply to them. Chat models of a family the plugin does not know yet get `max_completion_tokens` instead of `max_tokens`. On GPT-5 and GPT-6, a prompt whose request stalls now ends after the first 2-minute timeout instead of being sent again, so the dictation falls back to the next LLM provider or inserts the unprocessed transcript sooner. A reply that OpenAI stopped early is no longer inserted as if it were complete.
- - Claude 1.2.0 (requires TypeWhisper 1.8.1): An API key that the Claude Console created at organization level and that belongs to no workspace now shows "This API key isn't assigned to a workspace. In the Claude Console, create a key in a workspace such as Default." instead of "Claude rejected the request". Anthropic rejects every request made with such a key.
- - OpenRouter 1.3.1 and Vercel AI Gateway 1.0.6: Transcripts from Fish Audio's Pro models no longer start with a speaker tag such as `<|speaker:0|>` or contain sound cues in square brackets such as `[typing sound]`.
- - Cohere 1.2.0: Cohere Transcribe 2 is the default model, and Transcribe 2 Nano is new. A model picker in the plugin settings offers both next to Cohere Transcribe 03-2026. The two new models detect the spoken language themselves, so with automatic detection the recording goes to Cohere without a language, and they leave out fillers such as "um". They also return word times, which speaker detection and the HTTP API use. In the TypeWhisper benchmark, on 4,985 clips in English, German, French, Spanish, Italian, Portuguese and Dutch, Transcribe 2 had 4.96 % WER, Nano 5.97 % and 03-2026 6.23 %. Version 1.1.0 saved no model, so existing setups switch to Transcribe 2. To keep 03-2026, pick it in the plugin settings; it still needs a dictation language.
-```
-
----
-
-### Incident Patch 2: `15878986` (2026-12-07)
-**Commit Message**: (bug) Retry Qwen3 ASR parts that stop after the first word and drop a trailing "Ah." (#2129)
-
-* (bug) Retry Qwen3 ASR parts that stop after the first word and drop a trailing "Ah."
-
-Qwen3 ASR sometimes ends a 30-second part of a recording after its first
-word, so a long dictation came back as one word (#2127). The plugin now
-estimates the seconds of speech in each part from frame energy above the
-part's noise floor. With at least 5 s of speech and fewer than 2 letters
-per speech second, it transcribes the part again in 15-second pieces and
-keeps that text only if it is clearly longer.
-
-A part that holds only a hesitation sound such as "Ah." is dropped when
-another part has text, and a hesitation sound standing alone as the last
-sentence is removed. Qwen3 ASR 1.3.1.
-
-* Count hesitation sounds that are words elsewhere only for their own language
-
-Portuguese "um" means one, so "Quantos arquivos faltam? Um." lost its
-answer. "ah", "hm", "hmm" and "mmh" stay hesitations in every language;
-"uh" and "um" count only for English, "euh", "heu" and "hum" for French,
-"äh" and "ähm" for German.
-
-* Pick trailing hesitation sounds by the last chunk's language and keep hesitation-only text
-
-An Eng
-
-**File**: `TypeWhisperPluginSDK/Plugins/Qwen3Plugin/Qwen3Plugin.swift` (modified, +248/-39)
-```diff
-@@ -320,24 +320,20 @@ final class Qwen3Plugin: NSObject, TranscriptionEnginePlugin, TranscriptionModel
-             // mlx-audio-swift treats maxTokens as one shared budget across every
-             // internally generated chunk. Split here so long files receive a fresh
-             // generation budget per chunk instead of silently stopping at the cap.
--            let primaryChunks = splitAudioIntoChunks(
--                audioArray,
--                sampleRate: Self.sampleRate,
--                chunkDuration: Self.primaryParams.chunkDuration,
--                minChunkDuration: Self.primaryParams.minChunkDuration
--            ).map(\.0)
-+            let primaryChunks = Self.transcriptionChunks(audioArray, params: Self.primaryParams)
- 
-             let transcript = try QwenChunkTranscriber.transcribe(
-                 primaryChunks: primaryChunks,
-                 primaryTokenLimit: Self.primaryParams.maxTokens,
-                 fallbackTokenLimit: Self.fallbackParams.maxTokens,
-                 makeFallbackChunks: { chunk in
--                    splitAudioIntoChunks(
--                        chunk,
--                        sampleRate: Self.sampleRate,
--                        chunkDuration: Self.fallbackParams.chunkDuration,
--                        minChunkDuration: Self.fallbackParams.minChunkDuration
--                    ).map(\.0)
-+                    Self.transcriptionChunks(chunk, params: Self.fallbackParams)
-+                },
-+                speechSeconds: { chunk in
-+                    QwenSpeechActivity.speechSeconds(
-+                        in: chunk.asArray(Float.self),
-+                        sampleRate: Self.sampleRate
-+                    )
-                 },
-                 generatePrimary: { chunk in
-                     Self.generateSingleChunk(
-@@ -360,9 +356,11 @@ final class Qwen3Plugin: NSObject, TranscriptionEnginePlugin, TranscriptionModel
+@@ -128,7 +125,6 @@ final class CohereVocabularyModel: @unchecked Sendable {
+                 ctcModelDirectory: Self.cacheDirectory
              )
- 
-             let resultLanguageName = transcript.language ?? languageName
-+            // The last chunk's language decides which hesitation sounds can end the text, so an
-+            // English chunk does not remove a Portuguese "Um." (one) at the end.
-             let cleanedText = QwenTranscriptGuard.removingLikelyTrailingArtifact(
-                 from: transcript.text,
--                languageName: resultLanguageName
-+                languageName: transcript.finalLanguage ?? languageName
-             )
-             let detectedLanguage = Self.languageCode(forQwenLanguageName: resultLanguageName) ?? language
- 
-@@ -937,6 +935,27 @@ final class Qwen3Plugin: NSObject, TranscriptionEnginePlugin, TranscriptionModel
- 
-     private static let sampleRate = 16_000
- 
-+    /// The chunks Qwen3 transcribes one by one, from mlx-audio-swift's splitter, with a short
-+    /// last piece kept in the chunk before it.
-+    private static func transcriptionChunks(_ audio: MLXArray, params: STTGenerateParameters) -> [MLXArray] {
-+        let chunks = splitAudioIntoChunks(
-+            audio,
-+            sampleRate: sampleRate,
-+            chunkDuration: params.chunkDuration,
-+            minChunkDuration: params.minChunkDuration
-+        )
-+        let totalSamples = audio.dim(0)
-+        let starts = QwenChunkLayout.chunkStarts(
-+            splitterStarts: chunks.map { Int(($0.1 * Float(sampleRate)).rounded()) },
-+            totalSamples: totalSamples,
-+            sampleRate: sampleRate
-+        )
-+        guard starts.count < chunks.count, let lastStart = starts.last else {
-+            return chunks.map(\.0)
-+        }
-+        return chunks.prefix(starts.count - 1).map(\.0) + [audio[lastStart..<totalSamples]]
-+    }
-+
-     private static func generateSingleChunk(
-         model: Qwen3ASRModel,
-         audio: MLXArray,
-@@ -978,6 +997,8 @@ struct QwenChunkGeneration: Equatable {
- struct QwenChunkTranscript: Equatable {
-     let text: String
-     let language: String?
-+    /// The language of the chunk that ends the text.
-+    let finalLanguage: String?
- }
- 
- enum QwenChunkTranscriptionError: LocalizedError, Equatable {
-@@ -988,26 +1009,54 @@ enum QwenChunkTranscriptionError: LocalizedError, Equatable {
+             resources = Resources(
+-                models: loaded.models,
+                 spotter: loaded.spotter,
+                 vocabulary: vocabulary,
+                 rescorer: rescorer
+@@ -163,12 +159,10 @@ final class CohereVocabularyModel: @unchecked Sendable {
+             let task = Task {
+                 let started = ContinuousClock.now
+                 let models = try await CtcModels.loadDirect(from: directory, variant: Self.variant)
+-                    .withMelSpectrogramOnCPU(from: directory)
+                 let tokenizer = try await CtcTokenizer.load(from: directory)
+                 Self.logger.info("Vocabulary model loaded in \(String(describing: ContinuousClock.now - started), privacy: .public)")
+                 return Loaded(
+                     generation: generation,
+-                    models: models,
+                     tokenizer: tokenizer,
+                     spotter: CtcKeywordSpotter(models: models, blankId: models.vocabulary.count)
+                 )
+@@ -206,18 +200,10 @@ final class CohereVocabularyModel: @unchecked Sendable {
+     func spot(_ samples: [Float], terms: [CohereVocabularyRescoring.Term], generation: Int) async throws -> Spotting? {
+         guard let resources = try await resources(for: terms, generation: generation) else { return nil }
+         try Task.checkCancellation()
+-        guard CtcLogProbabilities.supports(resources.models) else {
+-            let result = try await resources.spotter.spotKeywordsWithLogProbs(
+-                audioSamples: samples,
+-                customVocabulary: resources.vocabulary,
+-                minScore: nil
+-            )
+-            return Spotting(resources: resources, logProbs: result.logProbs, frameDuration: result.frameDuration)
+-        }
+-        let result = try await CtcLogProbabilities.compute(
+-            for: samples,
+-            models: resources.models,
+-            blankId: resources.spotter.blankId
++        let result = try await resources.spotter.spotKeywordsWithLogProbs(
++            audioSamples: samples,
++            customVocabulary: resources.vocabulary,
++            minScore: nil
+         )
+         return Spotting(resources: resources, logProbs: result.logProbs, frameDuration: result.frameDuration)
      }
- }
- 
-+enum QwenChunkLayout {
-+    /// mlx-audio-swift's splitter cuts at the quietest point within this distance of each
-+    /// chunk boundary, so a chunk can already be this much longer than its nominal length.
-+    static let maximumMergedTailDuration = 5.0
-+
-+    /// The start sample of each chunk to transcribe: the splitter's starts, without the last
-+    /// one when less than `maximumMergedTailDuration` of audio follows it.
-+    ///
-+    /// When the audio ends within reach of a cut, the quietest point is usually the silence
-+    /// TypeWhisper appends to a recording, which left a last chunk of a fraction of a second
-+    /// without speech. Qwen3 wrote "Ah." or "Oui." for it at the end of 30 to 35 second French
-+    /// dictations (#2127). Keeping the piece in the chunk before it loses no audio, and that
-+    /// c
-```
-
-**File**: `TypeWhisperPluginSDK/Plugins/Qwen3Plugin/Tests/Qwen3PluginTests.swift` (modified, +253/-0)
-```diff
-@@ -119,6 +119,259 @@ final class Qwen3PluginTests: XCTestCase {
-         }
-     }
- 
-+    func testChunkTranscriberRetriesChunkCutShortAfterItsFirstWordAndDropsTrailingAh() throws {
-+        // #2127: a 35 s French dictation came back as "j'aimerais Ah.", the first word of the
-+        // 30 s chunk plus a hesitation sound for the 5 s rest.
-+        var fallbackChunks: [Int] = []
-+
-+        let result = try QwenChunkTranscriber.transcribe(
-+            primaryChunks: [1, 2],
-+            primaryTokenLimit: 2_048,
-+            fallbackTokenLimit: 1_536,
-+            makeFallbackChunks: { chunk in [chunk * 10, chunk * 10 + 1] },
-+            speechSeconds: { chunk in chunk == 1 ? 24 : 1.5 },
-+            generatePrimary: { chunk in
-+                QwenChunkGeneration(
-+                    text: chunk == 1 ? "j'aimerais" : "Ah.",
-+                    language: "French",
-+                    generatedTokenCount: 4
-+                )
-+            },
-+            generateFallback: { chunk in
-+                fallbackChunks.append(chunk)
-+                return QwenChunkGeneration(
-+                    text: "j'aimerais que la partie \(chunk) soit transcrite en entier.",
-+                    language: "French",
-+                    generatedTokenCount: 20
-+                )
-+            }
-+        )
-+
-+        XCTAssertEqual(fallbackChunks, [10, 11])
-+        XCTAssertEqual(
-+            result.text,
-+            "j'aimerais que la partie 10 soit transcrite en entier. j'aimerais que la partie 11 soit transcrite en entier."
-+        )
-+    }
-+
-+    func testChunkTranscriberKeepsShortTranscriptWithoutMuchSpeechOrABetterRetry() throws {
-+        var fallbackCount = 0
-+        let mostlySilent = try QwenChunkTranscriber.transcribe(
-+            primaryChunks: [1],
-+            primaryTokenLimit: 2_048,
-+            fallbackTokenLimit: 1_536,
-+            makeFallbackChunks: { _ in [10] },
-+            speechSeconds: { _ in 3 },
-+            generatePrimary: { _ in QwenChunkGeneration(text: "Oui.", language: "French", generatedTokenCount: 2) },
-+            generateFallback: { _ in
-+                fallbackCount += 1
-+                return QwenChunkGeneration(text: "", language: nil, generatedTokenCount: 0)
-+            }
-+        )
-+        XCTAssertEqual(mostlySilent.text, "Oui.")
-+        XCTAssertEqual(fallbackCount, 0)
-+
-+        let noBetterRetry = try QwenChunkTranscriber.transcribe(
-+            primaryChunks: [1],
-+            primaryTokenLimit: 2_048,
-+            fallbackTokenLimit: 1_536,
-+            makeFallbackChunks: { _ in [10] },
-+            speechSeconds: { _ in 20 },
-+            generatePrimary: { _ in QwenChunkGeneration(text: "Bonjour.", language: "French", generatedTokenCount: 3) },
-+            generateFallback: { _ in QwenChunkGeneration(text: "Bonjour à toi.", language: "French", generatedTokenCount: 5) }
-+        )
-+        XCTAssertEqual(noBetterRetry.text, "Bonjour.")
-+    }
-+
-+    func testChunkTranscriberReportsTheLanguageOfTheChunkThatEndsTheText() throws {
-+        // Only the last chunk's language decides which hesitation sounds can end the text.
-+        let result = try QwenChunkTranscriber.transcribe(
-+            primaryChunks: [1, 2],
-+            primaryTokenLimit: 2_048,
-+            fallbackTokenLimit: 1_536,
-+            makeFallbackChunks: { _ in [] },
-+            generatePrimary: { chunk in
-+                chunk == 1
-+                    ? QwenChunkGeneration(text: "Let me check.", language: "English", generatedTokenCount: 4)
-+                    : QwenChunkGeneration(text: "Quantos arquivos faltam? Um.", language: "Portuguese", generatedTokenCount: 8)
-+            },
-+            generateFallback: { _ in QwenChunkGeneration(text: "", language: nil, generatedTokenCount: 0) }
-+        )
-+
-+        XCTAssertEqual(result.language, "English,Portuguese")
-+        XCTAssertEqual(result.finalLanguage, "Portuguese")
-+        XCTAssertEqual(result.text, "Let me check. Quantos arquivos faltam? Um.")
-+    }
-+
-+    func testChunkTranscriberTakesTheLanguageOfALoopedFallbackItKeeps() throws {
-+        // Both runs loop; the less repetitive Portuguese fallback wins, so its language must too.
-+        let englishLoop = Array(repeating: "check", count: 16).joined(separator: " ")
-+        let portugueseLoop = "Quantos arquivos faltam? " + Array(repeating: "um dois", count: 8).joined(separator: " ")
-+        XCTAssertTrue(QwenTranscriptGuard.isLikelyLooped(englishLoop))
-+        XCTAssertTrue(QwenTranscriptGuard.isLikelyLooped(portugueseLoop))
-+
-+        let result = try QwenChunkTranscriber.transcribe(
-+            primaryChunks: [1],
-+            primaryTokenLimit: 2_048,
-+            fallbackTokenLimit: 1_536,
-+            makeFallbackChunks: { _ in [10] },
-+            generatePrimary: { _ in
-+                QwenChunkGeneration(text: englishLoop, language: "English", generatedTokenCount: 20)
-+            },
-+            generateFallback: { _ in
-+                QwenChunkGeneration(t
-```
-
-**File**: `TypeWhisperPluginSDK/Plugins/Qwen3Plugin/manifest.json` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- {
-     "id": "com.typewhisper.qwen3",
-     "name": "Qwen3 ASR",
--    "version": "1.3.0",
-+    "version": "1.3.1",
-     "minHostVersion": "1.8.0",
-     "sdkCompatibilityVersion": "v1-model-import",
-     "minOSVersion": "14.0",
-```
-
-**File**: `TypeWhisperTests/PluginManifestValidationTests.swift` (modified, +1/-1)
-```diff
-@@ -195,7 +195,7 @@ final class PluginManifestValidationTests: XCTestCase {
- 
-     func testMLXStoragePluginReleasesRequireCompatibleHost() throws {
-         let manifestExpectations = [
--            ("TypeWhisperPluginSDK/Plugins/Qwen3Plugin/manifest.json", "1.3.0", "1.8.0"),
-+            ("TypeWhisperPluginSDK/Plugins/Qwen3Plugin/manifest.json", "1.3.1", "1.8.0"),
-             ("TypeWhisperPluginSDK/Plugins/CanaryPlugin/manifest.json", "1.1.2", "1.8.1"),
-             ("TypeWhisperPluginSDK/Plugins/VoxtralPlugin/manifest.json", "1.0.21", "1.8.0"),
-             ("TypeWhisperPluginSDK/Plugins/GranitePlugin/manifest.json", "1.2.2", "1.8.0"),
-```
-
-**File**: `docs/release-notes/unreleased.md` (modified, +1/-0)
-```diff
-@@ -1,5 +1,6 @@
- # Unreleased
- 
-+- Qwen3 ASR 1.3.1: Dictations of 30 to 35 seconds no longer end with an "Ah." or "Oui." that nobody said. Qwen3 transcribes recordings longer than 30 seconds in parts, and for such a dictation the cut fell into the short silence TypeWhisper adds at the end, so the last part held only a fraction of a second of silence and Qwen3 wrote a word for it. A last part shorter than five seconds now stays with the part before it. In a test with 210 French dictations of 17 to 57 seconds, 53 ended with such a word before and none after. Qwen3 ASR also sometimes stops writing after the first word of a 30-second part of a recording, so a long dictation came back as a single word. When the text is far too short for the speech in that part, TypeWhisper now transcribes the part again in 15-second pieces and keeps the new text if it is clearly longer. A lone "Ah.", "Euh." or "Hmm." that the model writes for a breath or the silence at the end of a recording is no longer added after the dictated text. A dictation that consists only of such a sound stays as it is. (#2127)
- - Local LLM (llama.cpp) 1.1.0: The model list offers Qwen4 35B-A3B (Q4_K_M), Qwen's new mixture-of-experts model, as an experimental 36 GB download for Macs with 48 GB of memory or more. On a Mac mini with 48 GB it cleaned up, translated and rewrote dictations in under a second to three seconds, without thinking first. The plugin now uses llama.cpp 1.1.1, which Qwen4 needs. It downloads the new runtime with the next model load and then deletes the old one.
- - Meeting automation: When a meeting seems to have ended, the auto-stop countdown now opens in the indicator the recording already shows, in the Notch, Overlay or Minimal style and at the position you chose. It used to move to an overlay at the bottom of the screen, so the warning appeared somewhere else just when it asked you to act. The indicator widens until "Meeting seems to have ended", the countdown and **Continue Recording** fit, so neither line ends in "…" anymore. The countdown before a meeting recording starts stays at the bottom of the screen. (#2102)
- - Microsoft AI 1.2.0: MAI-Transcribe-2.5 is the default model. It transcribes 65 languages, five more than MAI-Transcribe-2: Welsh, Croatian, Javanese, Burmese and Serbian, and the language picker offers them while 2.5 is selected. Microsoft charges the same $0.10 per hour of audio as for MAI-Transcribe-2. A model picked in the plugin settings stays selected, so pick MAI Transcribe 2.5 there to switch. The settings and error messages no longer call centralus, swedencentral and westeurope unsupported, because Azure now offers MAI Transcribe in these regions.
-```
-
----
-
-### Incident Patch 3: `79a6b46a` (2026-12-06)
-**Commit Message**: (bug) Keep the topic of "And what about last week?" without word classes (#2114)
-
-Without the language data of a question, NLTagger tags every word as
-OtherWord, and the planner then counts every word of four letters or
-more as a word of the question. "what" and "about" made "And what about
-last week?" more than a period, so the follow-up read all of last week
-instead of continuing the conversation's topic. The planner is shared
-with the iOS app, where German has no word classes and a new simulator
-has no language data; on the Mac it affects languages without word
-classes.
-
-The stop word lists already ended with these function words. They are
-now a list of their own, and without word classes a listed function
-word no longer counts. The stop words are the same as before, so the
-keywords do not change. usesLanguageData lets a test read a question
-as a device without the language data does.
-
-**File**: `TypeWhisper/Services/HistoryAsk/AskHistoryPlanner.swift` (modified, +71/-34)
-```diff
-@@ -42,6 +42,10 @@ struct AskHistoryPlanner: Sendable {
-     var vocabulary = HistorySearchVocabulary()
-     var now = Date()
-     var calendar = Calendar.current
-+    /// The tagger's word classes and lemmas. A device without the language
-+    /// data of a question has neither; tests turn them off to read a question
-+    /// as such a device does.
-+    var usesLanguageData = true
- 
-     func plan(for question: String) -> HistorySearchPlan {
-         let recognizer = NLLanguageRecognizer()
-@@ -53,7 +57,7 @@ struct AskHistoryPlanner: Sendable {
-            recognizer.languageHypotheses(withMaximum: 1)[dominant, default: 0] >= Self.languageConfidence {
-             plan.language = language
-         }
--        var words = Self.words(of: question, language: language)
-+        var words = Self.words(of: question, language: language, usesLanguageData: usesLanguageData)
- 
-         // The words of a period, a domain, an app or a device are not searched for.
-         var domains: [(domain: String, ranges: [Range<Int>], isPlaced: Bool)] = []
-@@ -214,7 +218,7 @@ struct AskHistoryPlanner: Sendable {
-         text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
-     }
- 
--    private static func words(of question: String, language: String?) -> [Word] {
-+    private static func words(of question: String, language: String?, usesLanguageData: Bool) -> [Word] {
-         let tagger = NLTagger(tagSchemes: [.lexicalClass, .lemma])
-         tagger.string = question
-         let whole = question.startIndex..<question.endIndex
-@@ -229,24 +233,28 @@ struct AskHistoryPlanner: Sendable {
-             guard text.contains(where: { $0.isLetter || $0.isNumber }) else { return true }
-             // iOS has no German or French lemmas, and the Mac lacks some
-             // words, so a common ending comes off instead: "Plakaten", "Plakat".
--            let tagged = tagger.tag(at: range.lowerBound, unit: .word, scheme: .lemma).0.map { folded($0.rawValue) }
-+            let tagged = usesLanguageData
-+                ? tagger.tag(at: range.lowerBound, unit: .word, scheme: .lemma).0.map { folded($0.rawValue) }
-+                : nil
-             let lemma = tagged ?? stem(of: folded(text), language: language)
-             let utf16 = NSRange(range, in: question)
-             words.append(Word(
-                 text: text, folded: folded(text), lemma: lemma, isStem: tagged == nil && lemma != nil,
-                 range: utf16.location..<NSMaxRange(utf16), isContent: false
-             ))
--            classes.append(tag)
-+            classes.append(usesLanguageData ? tag : nil)
-             return true
-         }
- 
--        // Without word classes, as in a language the tagger does not know,
--        // words of four letters and more count, which leaves most function words out.
-+        // Without word classes, as in a language the tagger does not know or
-+        // on a device without the language's data, words of four letters and
-+        // more count, except the listed function words such as "what" and "about".
-         let hasClasses = classes.contains { $0 != nil && $0 != .otherWord }
-+        let functionWords = listed(for: language, in: functionWordsByLanguage)
-         for index in words.indices {
-             let length = words[index].text.count
-             guard hasClasses, let tag = classes[index] else {
--                words[index].isContent = length >= 4
-+                words[index].isContent = length >= 4 && !functionWords.contains(words[index].folded)
-                 continue
-             }
-             switch tag {
-@@ -304,10 +312,6 @@ struct AskHistoryPlanner: Sendable {
-         "derniere fois", "ultima vez", "ultima volta",
-     ]
- 
--    /// Words that frame a question about recordings and name no topic: forms of
--    /// "be" and "have", "say", "recording", "summarize". The tagger already
--    /// leaves out articles, pronouns and prepositions; the longer ones are also
--    /// listed for a Mac whose tagger has no word classes for the language.
-     /// Words that point back at what the conversation was about, folded. Words
-     /// of a period ("this week") are gone before these are looked for.
-     private static let referenceWords: Set<String> = [
-@@ -318,25 +322,35 @@ struct AskHistoryPlanner: Sendable {
-         "cio", "questo", "quello",
-     ]
- 
--    private static func stopWords(for language: String?) -> Set<String> {
--        guard let language, let words = stopWordsByLanguage[language] else {
--            return stopWordsByLanguage.values.reduce(into: Set()) { $0.formUnion($1) }
-+    /// The words of a language in one of the lists below, or the words of
-+    /// all languages when the language is unknown.
-+    private static func listed(for language: String?, in lists: [String: Set<String>]) -> Set<String> {
-+        guard let language, let words = lists[language] else {
-+            return lists.values.reduce(into: Set()) { $0.formUnion($1) }
-         }
-         return words
-     }
- 
-
-```
-
-**File**: `TypeWhisperTests/AskHistoryOverviewTests.swift` (modified, +25/-0)
-```diff
-@@ -81,6 +81,31 @@ final class AskHistoryFollowUpPlanTests: XCTestCase {
-         XCTAssertEqual(plan.scope.period, own.scope.period)
-         XCTAssertEqual(plan.question, question)
-     }
-+
-+    func testAFollowUpIsReadTheSameWithoutTheLanguageData() {
-+        // Without the language data of a question, as on a new iOS simulator or
-+        // for German on iOS, the tagger has no word classes and no lemmas.
-+        let planner = AskHistoryPlanner(
-+            vocabulary: HistorySearchVocabulary(speakers: ["Ben"]), now: day(12), calendar: Calendar(identifier: .gregorian),
-+            usesLanguageData: false
-+        )
-+        let history = [
-+            AskHistoryTurn(role: .user, text: "Was wurde zu den Plakaten beschlossen?"),
-+            AskHistoryTurn(role: .assistant, text: "Anna bestellt 200 Plakate [1]."),
-+        ]
-+        func needsFollowUpPlan(_ question: String) -> Bool {
-+            AskHistoryPlanner.needsFollowUpPlan(planner.plan(for: question), history: history)
-+        }
-+
-+        // Question words and prepositions are no words besides the period.
-+        XCTAssertTrue(needsFollowUpPlan("And what about last week?"))
-+        XCTAssertTrue(needsFollowUpPlan("Und auch letzte Woche?"))
-+        XCTAssertTrue(needsFollowUpPlan("Und letzte Woche?"))
-+        // A word that frames the question still asks for an overview of the period.
-+        XCTAssertFalse(needsFollowUpPlan("What did I record last week?"))
-+        XCTAssertFalse(needsFollowUpPlan("Was habe ich letzte Woche aufgenommen?"))
-+        XCTAssertFalse(needsFollowUpPlan("Was kostet die Druckerei für die Plakate?"))
-+    }
- }
- 
- @MainActor
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2150** (2026-12-08): (bug) Keep the comma before a hyphenated initial that starts a sentence (@SeoFood)
-- **PR #2149** (2026-12-08): (chore) Add the dictation after a meeting fix to the 1.9.0 RC1 notes (@SeoFood)
-- **PR #2148** (2026-12-08): (feature) Remove the comma between a greeting and a name in dictation (@SeoFood)
-- **PR #2147** (2026-12-08): (bug) Let a dictation go first while the Recorder transcribes a meeting on the same local engine (@SeoFood)
-- **PR #2146** (2026-12-08): (bug) Run OpenAI prompts on GPT-6 models (@SeoFood)
-- **PR #2143** (2026-12-08): (chore) Add spoken email addresses to the 1.9.0 RC1 notes (@SeoFood)
+- **PR #2199** (2026-12-15): (bug) Keep typing and coughs on your microphone from taking the other person's words in a Recorder call (@SeoFood)
+- **PR #2198** (2026-12-15): (bug) Skip the quiet start that makes Transcribe 2 add an unspoken first word (@SeoFood)
+- **PR #2197** (2026-12-15): (bug) Keep your own short sentences in a Recorder call while music plays on the system audio (@SeoFood)
+- **PR #2196** (2026-12-15): (bug) Load the dictation's model at once when a dictation starts during a Recorder part (@SeoFood)
+- **PR #2195** (2026-12-15): (bug) Keep the other person's words when you say "yes" while they talk in a Recorder call (@SeoFood)
+- **PR #2194** (2026-12-15): (feature) Choose, change or remove the calendar event of a Recorder recording (@SeoFood)
 
 ---
 
@@ -2724,39 +3215,43 @@ as a device without the language data does.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. (bug) Run OpenAI prompts on GPT-6 models
+## X. (bug) Harden the local API server and Remote Link
 
 **RULE**:
-When implementing operations in `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/Localizable.xcstrings`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TypeWhisper/typewhisper-mac. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `85c75159`: (bug) Run OpenAI prompts on GPT-6 models. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `19a4cf3f`: (bug) Harden the local API server and Remote Link. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `TypeWhisperPluginSDK/Plugins/OpenAIPlugin/Localizable.xcstrings`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    "Custom temperature is ignored for the selected model and reasoning effort.": {
-            "value": "La temperatura personalizada se ignora con el modelo y el esfuerzo de razonamiento seleccionados."
-            "value": "選択したモデルと思考負荷では、カスタム温度は無視されます。"
-            "value": "Die benutzerdefinierte Temperatur wird für das gewählte Modell und den gewählten Denkaufwand ignoriert."
-            "value": "所选的模型和推理力度不使用自定义温度。"
+The HTTP API is an advanced local automation surface. It binds to `127.0.0.1` only, is disabled by default, and is intended for local tools and scripts. Address it as `127.0.0.1`, as the examples do, not as `localhost`: that name can also resolve to `::1`, where TypeWhisper does not listen.
+The API server requires a bearer token. TypeWhisper creates the token once, keeps it in the Keychain, and writes it to an owner-only discovery file while the server runs. The command line tool, the Raycast extension, the MCP server, and the Pi extension read it automatically. Scripts can read it like this:
+curl -H "Authorization: Bearer $TYPEWHISPER_API_TOKEN" http://127.0.0.1:8978/v1/models
+The discovery file exists only while the server listens. TypeWhisper writes it once the port is bound and removes it when the server stops or the app quits. If another process already uses the port, the server does not start and writes no file. Settings > Advanced > Renew replaces the token; tools that read the discovery file pick up the new one.
+
+Earlier versions could run the server without a token. That option is gone: a server that ran without one requires the token after the update, and Settings says so
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    "Custom temperature is ignored for the selected GPT-5 reasoning configuration.": {
-            "value": "La temperatura personalizada se ignora con la configuración de razonamiento de GPT-5 seleccionada."
-            "value": "選択したGPT-5の推論設定では、カスタム温度は無視されます。"
-            "value": "Die benutzerdefinierte Temperatur wird für die gewählte GPT-5-Denkkonfiguration ignoriert."
-            "value": "所选的 GPT-5 推理配置不使用自定义温度。"
+The HTTP API is an advanced local automation surface. It binds to `127.0.0.1` only, is disabled by default, and is intended for local tools and scripts.
+The API server requires a bearer token by default. TypeWhisper creates the token once, keeps it in the Keychain, and writes it to an owner-only discovery file while the server runs. The command line tool, the Raycast extension, the MCP server, and the Pi extension read it automatically. Scripts can read it like this:
+curl -H "Authorization: Bearer $TYPEWHISPER_API_TOKEN" http://localhost:8978/v1/models
+If the API server is turned on without a token when you update to 1.8.0, it keeps running without one until **Require API Token** is turned on, and Settings shows a warning. A server that was off during the update requires the token once it is turned on.
+curl http://localhost:8978/v1/status
+curl -X POST http://localhost:8978/v1/transcribe \
+curl -X POST http://localhost:8978/v1/transcribe \
+curl -X POST http://localhost:8978/v1/transcribe \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `85c75159` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `19a4cf3f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

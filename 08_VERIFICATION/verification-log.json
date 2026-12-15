@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-WINE",
-    "timestamp": "2026-12-13T16:49:19.466Z",
-    "repository": "unsloth/Qwen3.8-27B-GGUF",
-    "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
-    "contentHash": "985df78cc01225c6c00633751c8b890b1dc8598c83ac93612b5a18971a8027b9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-WN3P",
-    "timestamp": "2026-12-13T16:49:25.237Z",
-    "repository": "i18next/react-i18next",
-    "learningId": "learn-github-i18next-react-i18next",
-    "contentHash": "55f0628214985b2b967334baf0bd0a66c50ecda5eb0bb8e8a139ad1face64b19",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-F07V",
     "timestamp": "2026-12-13T17:03:42.043Z",
     "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
@@ -7490,6 +7460,36 @@
     "repository": "crate/crate",
     "learningId": "learn-github-crate-crate",
     "contentHash": "e86154a9fe1e4d5f8185b37cb8ac1578e07c441ace1a04b490c7f8f491115fd7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-ARH3",
+    "timestamp": "2026-12-15T23:35:39.159Z",
+    "repository": "cypress-io/cypress",
+    "learningId": "learn-github-cypress-io-cypress",
+    "contentHash": "55f0017de9ad558da78806e07aa33645aaa15dac7e51073c3963bfbb273402b9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-AT0U",
+    "timestamp": "2026-12-15T23:35:41.166Z",
+    "repository": "TypeWhisper/typewhisper-mac",
+    "learningId": "learn-github-typewhisper-typewhisper-mac",
+    "contentHash": "cbaa29c0e152ff854f43748833511aefe4070ea6740034b8d3ffaf5a7275ae6f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

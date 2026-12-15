@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T23:23:58.998Z",
-  "total_cycles_completed": 18106,
-  "total_learnings_persisted": 18106,
-  "total_rules_promoted": 15428,
+  "last_updated": "2026-12-15T23:35:41.177Z",
+  "total_cycles_completed": 18108,
+  "total_learnings_persisted": 18108,
+  "total_rules_promoted": 15430,
   "history": [
-    {
-      "timestamp": "2026-12-14T23:57:44.938Z",
-      "repository": "aquasecurity/trivy",
-      "learningId": "learn-github-aquasecurity-trivy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T23:57:47.478Z",
-      "repository": "smallstep/cli",
-      "learningId": "learn-github-smallstep-cli",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T23:57:51.916Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T23:23:58.998Z",
       "repository": "crate/crate",
       "learningId": "learn-github-crate-crate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T23:35:39.171Z",
+      "repository": "cypress-io/cypress",
+      "learningId": "learn-github-cypress-io-cypress",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T23:35:41.177Z",
+      "repository": "TypeWhisper/typewhisper-mac",
+      "learningId": "learn-github-typewhisper-typewhisper-mac",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

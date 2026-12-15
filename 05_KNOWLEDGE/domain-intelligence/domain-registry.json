@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T23:24:10.373Z",
+  "last_updated": "2026-12-15T23:35:51.204Z",
   "total_records": 4148,
   "domains": {
     "A": {
@@ -9918,8 +9918,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "6fb59563f45382828e7e1797f585e1622277b761d55edbe74c0e67fa7e1f5345",
-      "created_at": "2026-12-15T21:51:21.170Z"
+      "content_hash": "f66b440a88f042fee89cdfecb11427b3e0dc101683c40d82b6102bf0cea52517",
+      "created_at": "2026-12-15T23:35:51.204Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -27396,8 +27396,8 @@
       "title": "Architecture Intelligence: TypeWhisper/typewhisper-mac Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typewhisper-typewhisper-mac-architecture-intelligence-typewhisper-typewhisper-ma.md",
       "repository": "TypeWhisper/typewhisper-mac",
-      "content_hash": "36bad84a9beaa0e3dc2c717457e90c968b164fa8435a7c4135e2a579802e737c",
-      "created_at": "2026-12-09T01:18:29.785Z"
+      "content_hash": "65dc9701a1f5e09184a1fec97d3e637128812bf6232f2ea516f4501313ca4f83",
+      "created_at": "2026-12-15T23:35:41.806Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-viggle-remake-learnings-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-viggle-remake-learnings-core-invariant",
@@ -27414,8 +27414,8 @@
       "title": "Architecture Intelligence: typewhisper-typewhisper-mac-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typewhisper-typewhisper-mac-learnings-architecture-intelligence-typewhisper-type.md",
       "repository": "typewhisper-typewhisper-mac-learnings",
-      "content_hash": "eb5f9ac424968d42cb15e2528ba76e9af801d6b06d52ebc58bc4a8d5bf550912",
-      "created_at": "2026-12-09T01:18:42.758Z"
+      "content_hash": "fa1cb1f70437b5f3b6a0cc44ad82b5ae0136564ad0b8423f8b10af5c38150a8f",
+      "created_at": "2026-12-15T23:35:49.157Z"
     },
     "domain_intelligence-technical-construction-intelligence-gitoxidelabs-gitoxide-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-gitoxidelabs-gitoxide-core-invariants",
@@ -28110,8 +28110,8 @@
       "title": "Design Intelligence: cypress-io/cypress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-cypress-io-cypress-design-intelligence-cypress-io-cypress-core-invariants.md",
       "repository": "cypress-io/cypress",
-      "content_hash": "5fafc4059b6ff4f472b6217034e72ff40a226a468169b19649826325161a1672",
-      "created_at": "2026-11-28T11:17:51.990Z"
+      "content_hash": "0f092aab8fe499cb3a9af18113720c84a7403546164be905a25ff89019c1bb20",
+      "created_at": "2026-12-15T23:35:39.823Z"
     },
     "domain_intelligence-architecture-intelligence-gluesql-gluesql-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gluesql-gluesql-core-invariants",
@@ -28128,8 +28128,8 @@
       "title": "Design Intelligence: cypress-io-cypress-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-cypress-io-cypress-learnings-design-intelligence-cypress-io-cypress-learnings-co.md",
       "repository": "cypress-io-cypress-learnings",
-      "content_hash": "a99df4073f742ae3a8c972a2f606c75616075a642643fa9aba7049b77137faca",
-      "created_at": "2026-11-28T11:22:56.394Z"
+      "content_hash": "21c08b053a04f36acdc36443ae72669ecef1ff5a2b6455af5fddafbe256c51c9",
+      "created_at": "2026-12-15T23:35:46.852Z"
     },
     "domain_intelligence-architecture-intelligence-gluesql-gluesql-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gluesql-gluesql-learnings-core-invariants",

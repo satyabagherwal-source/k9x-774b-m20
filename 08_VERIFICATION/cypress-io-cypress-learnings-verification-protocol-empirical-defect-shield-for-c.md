@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T17:29:21.552Z",
+  "timestamp": "2026-12-15T23:35:46.396Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cypress-io-cypress-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cypress-io-cypress-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T17:29:21.552Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T23:35:46.396Z`  
 > **Learning ID**: `LEARN-EVO-cypress-io-cypress-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cypress-io-cypress-learnings.md`  
 > **Source**: github ([https://github.com/cypress-io/cypress](https://github.com/cypress-io/cypress))  
-> **Source Version**: `ece46a3d`  
+> **Source Version**: `25e537f0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T17:29:05.407Z  
+> **Timestamp**: 2026-12-15T23:35:37.597Z  
 > **Learning ID**: `learn-github-cypress-io-cypress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cypress-io-cypress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cypress-io/cypress](https://github.com/cypress-io/cypress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T17:29:05.236Z  
+> **Harvest Timestamp**: 2026-12-15T23:35:37.453Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Fast, easy and reliable testing for anything that runs in a browser.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 51086 stars
+- **Stars / Engagement**: 51065 stars
 
 ---
 
@@ -1006,11 +1006,11 @@ export const pinnedBlock = (view: PinnedView): string[] => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #35700** (2026-12-07): **docs: fix Vite function-syntax config example**
-  *Symptoms*: ### Additional details  The function-syntax example resolves `vite.config.mjs` as a package specifier and passes the resulting path string as `viteConfig`. The adapter accepts an object or a function for `viteConfig`, and supplying a string skips its config discovery. Omitting the override follows the existing React function-syntax fixture and lets the adapter discover the project config.  This is a mechanical correction to the package README.  ### Steps to test  Compare the example with `system-tests/project-fixtures/react/cypress-vite-dev-server-function.config.ts`. Omitting `viteConfig` takes the discovery branch of `npm/vite-dev-server/src/resolveConfig.ts`.  ### How has the user experience changed?  The README's function-syntax example now shows how to use the project's Vite configuration. No runtime change.  ### PR Tasks  - [na] Is there an associated issue with maintainer approval for PR submission? - [na] Have tests been added/updated? - [na] Has a PR for user-facing changes been opened in `cypress-documentation`? - [na] Have API changes been updated in the type definitions? 
+- **Issue #35794** (2026-12-15): **chore: enable @stylistic/no-mixed-operators**
+  *Symptoms*: - Closes N/A (part of #35250, which tracks the shared ESLint rules that are still off)  ### Additional details  How often have you had to stop and work out whether `a && b || c` means what it looks like? This turns on `@stylistic/no-mixed-operators` as an error in the shared flat config, so mixing operators of different precedence now needs parentheses.  - **Config:** I removed the `'off'` entry from the stylistic overrides in `packages/eslint-config/src/baseConfig.ts`. The rule now uses the options `stylistic.configs.customize` already passes: comparison operators, `&&`/`||`, and `in`/`instanceof` can't be mixed without parentheses, and operators of equal precedence are fine. No new options. - **Fixes:** I added parentheses to all 52 existing hits in 22 files. Every one matches the grouping JavaScript already applies, so nothing behaves differently. No `eslint-disable` comments were needed. - **system-tests fixtures:** the rule stays off for `projects/**` and `project-fixtures/**` without any config change. The plugin types it as a `layout` rule, so `layoutRulesOff(baseConfig)` in `system-tests/eslint.config.ts` already turns it off there. I checked the effective config with `--print-config`: off for fixture files, error for the harness in `lib/`.  I wanted real confidence that this is purely cosmetic, so I parsed all 22 changed source files on `develop` and on this branch with `@typescript-eslint/typescript-estree`. The syntax trees are identical, because parentheses that k
 
-- **Issue #35696** (2026-12-07): **fix: bracket IPv6 addresses in the CONNECT request sent to an upstream proxy**
-  *Symptoms*: - Closes N/A. I searched for an existing issue or earlier PR for this bug and didn't find one.  ### Additional details  `buildConnectReqHead` in `@packages/network` wrote the host into the CONNECT request line and `Host` header as-is. `HttpsAgent.createUpstreamProxyConnection` gets that host from `url.parse`, which strips the brackets from an IPv6 literal, so a request to `https://[::1]:8443/` through `HTTPS_PROXY` sent:  ``` CONNECT ::1:8443 HTTP/1.1 Host: ::1:8443 ```  RFC 9110 requires an IPv6 literal in an authority to be bracketed (`[::1]:8443`), and proxies reject the bare form, so the tunnel failed.  **Fix:** `buildConnectReqHead` now brackets the host when `net.isIP(hostname) === 6`. Brackets are added only where the authority is written. `createUpstreamProxyConnection` still passes the bare address to `net.isIP` and keeps it out of the TLS `servername`, and both need it unbracketed.  **The other caller:** `packages/server/lib/mtls/upstream-connection.ts` takes its host from the URL host, which keeps the brackets, so it already passed `[::1]` and its CONNECT request was correct. `net.isIP('[::1]')` returns `0`, so the new check leaves that form untouched instead of producing `[[::1]]`. A unit test covers this case.  ### Steps to test  Unit tests: `yarn workspace @packages/network test -- test/unit/agent.spec.ts -t buildConnectReqHead`. The IPv6 case fails on `develop` and passes here.  End to end, through the built agent and a stand-in proxy that logs what it receives
+- **Issue #35793** (2026-12-15): **chore: fix no-async-promise-executor in server's cdp integration spec**
+  *Symptoms*: - Part of #35250 (this fixes one file's `no-async-promise-executor` hits; the rule stays `'off'` until the last file lands)  ### Additional details  Four reconnect tests in `packages/server/test/integration/cdp.spec.ts` awaited `CriClient.create()` and the WebSocket server teardown inside `new Promise(async (resolve, reject) => { ... })`. When anything awaited in an async executor throws, the error is swallowed. The promise never rejects, so a broken setup made the test hang until it timed out instead of failing with the real error.  Each test now awaits its setup directly, then waits on a `Promise.withResolvers()` deferred whose `resolve`/`reject` are passed to the client as callbacks. That's the same pattern the file already uses in its other tests. Which callback resolves and which rejects is unchanged in every test:  - **retries to connect:** `onReconnect` resolves, `onAsynchronousError` rejects - **retries up to 20 times and then throws an error:** `onAsynchronousError` resolves, `onReconnect` rejects - **stops trying to reconnect if .close() is called…:** `onCriConnectionClosed` resolves, the other two reject - **stops reconnecting after close is called:** the third reconnect attempt calls `close()`, which resolves; the other two reject  The trailing `.then(...)` chains became plain `await`s. The ESLint config is untouched; turning the rule on is tracked separately in #35250.  `no-async-promise-executor` hits in this file: 4 before, 0 after.  ### Steps to test  ```bash 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1027,901 +1027,311 @@ export const pinnedBlock = (view: PinnedView): string[] => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4b646e5d` (2026-12-07)
-**Commit Message**: refactor: add ReactIsland to render React components inside Vue (#35694)
+### Incident Patch 1: `77e2b415` (2026-12-14)
+**Commit Message**: fix: fail the test instead of hanging when a page load times out after the last command in cy.origin (#35717)
 
-* refactor: add ReactIsland to render React components inside Vue
+The spec bridge's fail handler read the user invocation stack from the
+current command, which is null once the block's last command has run. The
+handler threw, the bridge never reported the failure to the primary origin,
+and the run hung with no timeout.
 
-ReactIsland generalizes what StudioPanel.vue does by hand. It renders a
-React component into its own root, which lives outside Vue's reactivity,
-and unwraps every Vue proxy in its props with toRawDeep before React sees
-them. A post-flush watchEffect re-renders React whenever the props change,
-including a nested reactive property that was copied into them, and the
-root unmounts in onBeforeUnmount.
-
-defineReactIsland(Component) wraps a React component as a typed Vue
-component, so a template reads <SettingsPageIsland :gql="data" />.
-Attributes become React props (kebab-case camelized, data-* and aria-*
-kept), Vue listeners arrive as on* function props, and class and style go
-to the island's container. Islands are leaves: Vue slots can't render
-inside them.
-
-React comes from the same hoisted react and react-dom 18.3.1 that app and
-launchpad already bundle, so nothing new is installed and yarn.lock is
-unchanged. StudioPanel.vue is left as it is; task 5.5 moves it.
-
-Bundle size: nothing in app or launchpad imports the island yet, so every
-dist is by
-
-**File**: `packages/frontend-shared/AGENTS.md` (modified, +2/-0)
-```diff
-@@ -45,6 +45,8 @@ src/
- - The file name picks the JSX compiler in `app`, `launchpad` and `frontend-shared`: `*.vue.tsx`, `*.vue.cy.tsx`, `*.vue.spec.tsx` and `<script lang="tsx">` in a `.vue` file are Vue JSX, and every other `.tsx` is React. `.jsx` files aren't compiled at all, so write JSX in TypeScript. A Vue JSX file without the `.vue` infix compiles as React and fails at runtime with `Objects are not valid as a React child (found: object with keys {__v_isVNode, ...})`. `makeConfig` in `vite.config.mjs` sets this up.
- - Type-checking follows the same split, in two programs per package that `check-ts` runs one after the other. `tsconfig.json` is the Vue program: `vue-tsc` with `jsxImportSource: vue`, over `.vue`, `.ts` and the Vue JSX files. `tsconfig.react.json` is the React program: plain `tsc` with `jsx: react-jsx`, over every other `.tsx`. It types a `.vue` import through [`vue-sfc.react.d.ts`](./vue-sfc.react.d.ts) as a plain `DefineComponent`, because `vue-tsc` would check the SFC's template as React JSX. Leave that file out of the Vue programs, where it would hide a mistyped `.vue` import.
- - Start every React `.tsx` file with `/** @jsxImportSource react */`. A Vue file that imports a React component pulls the React file into the Vue program, which would otherwise check its JSX as Vue JSX and fail with errors such as `'MyComponent' cannot be used as a JSX component`.
-+- Render a React component inside a Vue tree with [`src/react-island/ReactIsland.ts`](./src/react-island/ReactIsland.ts). `defineReactIsland(Component)` returns a typed Vue component (`<SettingsPageIsland :gql="data" @select="onSelect" />`) whose attributes, `data-cy` included, become React props, except `class` and `style`, which go to the container. An island is a leaf: Vue slots can't render inside it, so pass callbacks as function props, and `v-model` isn't supported. Bind boolean props explicitly (`:compact="true"`): a bare `compact` reaches React as `''`, because the island declares no runtime props for Vue to cast. Pass replaced objects to React rather than changing them in place: an in-place change re-renders the top-level component, but a `React.memo` child or a hook that depends on the object sees the same object and keeps the old value. Don't hold a React root or element in a Vue `ref`, or hand React a reactive object yourself: React breaks in production builds on Vue proxies, which is why the island unwraps its props with `toRawDeep`.
-+- Tailwind in `launchpad` scans every file under `src/` here, specs and comments included, so any token that reads as a class name ends up in launchpad's CSS. `if (!container.value)` once added an `!important` `.container` rule. Check launchpad's built CSS when a change adds words that are also Tailwind classes.
- - There are **no E2E tests** in this package — only component tests. E2E coverage comes from `app` and `launchpad` which consume these components.
- - The `build` target depends on `generate-shiki-theme` (declared in `nx.targets`) — run that first if the generated theme file is missing.
- - `patch-package` is applied via `postinstall` to patch a local dependency; it is nohoisted to prevent conflicts.
-```
-
-**File**: `packages/frontend-shared/package.json` (modified, +2/-0)
-```diff
-@@ -101,6 +101,8 @@
-     "nock": "13.2.9",
-     "patch-package": "8.0.1",
-     "postcss": "^8.4.22",
-+    "react": "18.3.1",
-+    "react-dom": "18.3.1",
-     "shiki": "^0.9.12",
-     "sinon": "13.0.2",
-     "tailwindcss": "^3.3.1",
-```
-
-**File**: `packages/frontend-shared/src/react-island/ReactIsland.ts` (added, +60/-0)
-```diff
-@@ -0,0 +1,60 @@
-+import { defineComponent, h, onBeforeUnmount, shallowRef, toRaw, watchEffect } from 'vue'
-+import type { PropType } from 'vue'
-+import { createElement } from 'react'
-+import type { ComponentType } from 'react'
-+import { createRoot } from 'react-dom/client'
-+import type { Root } from 'react-dom/client'
-+import { toRawDeep } from './toRawDeep'
-+
-+/**
-+ * Renders a React component inside a Vue tree. The island is a leaf: Vue slots
-+ * can't render inside it, so pass callbacks as function props instead.
-+ *
-+ * React re-renders whenever `props` changes, including a change inside a
-+ * reactive object reached through its plain objects and arrays. A reactive
-+ * object changed in place reaches React as the same object, so a `React.memo`
-+ * child or a hook that depends on it won't see the change: replace the object,
-+ * or pass the values React needs as props.
-+ *
-+ * Attributes other than `component` and `props`, such as `class` or `data-cy`,
-+ * go to the island's container element, not to React.
-+ */
-+export const ReactIsland = defineComponent({
-+  name: 'ReactIsland',
-+  props: {
-+    component: {
-+      type: [Function, Object] as PropType<ComponentType<any>>,
-+      required: true,
-+    },
-+    props: {
-+      type: Object as PropType<Record<string, unknown>>,
-+      default: () => ({}),
-+    },
-+  },
-+  setup (props) {
-+    const hostElement = shallowRef<HTMLElement | null>(null)
-+    // Kept out of Vue's reactivity: a ref would wrap the root in a proxy, and
-+    // React breaks in production builds when it's handed Vue proxies.
-+    let root: Root | null = null
-+
-+    // `post` runs the first render once the host element is in the DOM
-+    const stop = watchEffect(() => {
-+      const element = createElement(toRaw(props.component), toRawDeep(props.props))
-+
-+      if (!hostElement.value) {
-+        return
-+      }
-+
-+      root ??= createRoot(hostElement.value)
-+      root.render(element)
-+    }, { flush: 'post' })
-+
-+    onBeforeUnmount(() => {
-+      stop()
-+      root?.unmount()
-+      root = null
-+    })
-+
-+    return () => h('div', { ref: hostElement })
-+  },
-+})
-```
-
-**File**: `packages/frontend-shared/src/react-island/ReactIsland.vue.cy.tsx` (added, +189/-0)
-```diff
-@@ -0,0 +1,189 @@
-+import { h, isProxy, reactive, ref, shallowRef } from 'vue'
-+import { ReactIsland } from './ReactIsland'
-+import { defineReactIsland } from './defineReactIsland'
-+import { Counter, Summary } from './__fixtures__/components'
-+import type { CounterProps } from './__fixtures__/components'
-+
-+const CounterIsland = defineReactIsland(Counter)
-+
-+describe('ReactIsland', () => {
-+  it('renders a React component inside a Vue parent', () => {
-+    cy.mount(() => (
-+      <main data-cy="vue-parent">
-+        <h1>Project settings</h1>
-+        <CounterIsland label="Specs run" count={3} />
-+      </main>
-+    ))
-+
-+    cy.get('[data-cy="vue-parent"] [data-cy="react-label"]').should('have.text', 'Specs run: 3')
-+  })
-+
-+  it('re-renders React when Vue props change and keeps React state', () => {
-+    const count = ref(0)
-+
-+    cy.mount(() => <CounterIsland label="Specs run" count={count.value} />)
-+
-+    cy.contains('button', 'Click in React').click()
-+    cy.get('[data-cy="react-clicks"]').should('have.text', 'React clicks: 1')
-+
-+    cy.then(() => {
-+      count.value = 5
-+    })
-+
-+    cy.get('[data-cy="react-label"]').should('have.text', 'Specs run: 5')
-+    cy.get('[data-cy="react-clicks"]').should('have.text', 'React clicks: 1')
-+  })
-+
-+  it('calls Vue callbacks passed as function props', () => {
-+    const count = ref(0)
-+
-+    cy.mount(() => <CounterIsland label="Specs run" count={count.value} onIncrement={() => count.value++} />)
-+
-+    cy.contains('button', 'Increment from React').click().click()
-+    cy.get('[data-cy="react-label"]').should('have.text', 'Specs run: 2')
-+  })
-+
-+  it('camelizes kebab-case attributes the way a Vue template writes them', () => {
-+    const onIncrement = cy.stub().as('onIncrement')
-+
-+    cy.mount(() => h(CounterIsland, { label: 'Specs run', count: 1, 'on-increment': onIncrement }))
-+
-+    cy.contains('button', 'Increment from React').click()
-+    cy.get('@onIncrement').should('have.been.calledOnce')
-+  })
-+
-+  it('re-renders on nested reactive changes and passes no Vue proxies to React', () => {
-+    const owner = reactive({ name: 'Priya Raman' })
-+    const onPropsReceived = cy.stub().as('onPropsReceived')
-+
-+    cy.mount(() => <CounterIsland label="Specs run" count={1} owner={owner} onPropsReceived={onPropsReceived} />)
-+
-+    cy.get('[data-cy="react-owner"]').should('have.text', 'Owner: Priya Raman')
-+
-+    cy.then(() => {
-+      owner.name = 'Marcus Chen'
-+    })
-+
-+    cy.get('[data-cy="react-owner"]').should('have.text', 'Owner: Marcus Chen')
-+
-+    cy.get('@onPropsReceived').should(() => {
-+      const calls = onPropsReceived.getCalls()
-+
-+      expect(calls).to.have.length.greaterThan(1)
-+
-+      for (const call of calls) {
-+        const props: CounterProps = call.args[0]
-+
-+        expect(isProxy(props), 'props').to.equal(false)
-+        expect(isProxy(props.owner), 'props.owner').to.equal(false)
-+      }
-+    })
-+  })
-+
-+  it('passes no Vue proxies to React through a cycle in the props', () => {
-+    const team = reactive({ name: 'Test Platform' })
-+    const owner: { name: string, team: typeof team, manager?: unknown } = { name: 'Priya Raman', team }
-+    const onPropsReceived = cy.stub().as('onPropsReceived')
-+
-+    owner.manager = owner
-+
-+    cy.mount(() => <CounterIsland label="Specs run" count={1} owner={owner} onPropsReceived={onPropsReceived} />)
-+
-+    cy.get('@onPropsReceived').should(() => {
-+      const props = onPropsReceived.lastCall.args[0]
-+
-+      expect(isProxy(props.owner.team), 'props.owner.team').to.equal(false)
-+      expect(props.owner.manager, 'props.owner.manager').to.equal(props.owner)
-+      expect(isProxy(props.owner.manager.team), 'props.owner.manager.team').to.equal(false)
-+    })
-+  })
-+
-+  it('passes an object changed in place as the same object, so memoized children need replaced data', () => {
-+    const owner = ref({ name: 'Priya Raman' })
-+
-+    cy.mount(() => <CounterIsland label="Specs run" count={1} owner={owner.value} />)
-+
-+    cy.get('[data-cy="react-memo-owner"]').should('have.text', 'Memoized owner: Priya Raman')
-+
-+    cy.then(() => {
-+      owner.value.name = 'Marcus Chen'
-+    })
-+
-+    cy.get('[data-cy="react-owner"]').should('have.text', 'Owner: Marcus Chen')
-+    cy.get('[data-cy="react-memo-owner"]').should('have.text', 'Memoized owner: Priya Raman')
-+
-+    cy.then(() => {
-+      owner.value = { name: 'Dana Okafor' }
-+    })
-+
-+    cy.get('[data-cy="react-memo-owner"]').should('have.text', 'Memoized owner: Dana Okafor')
-+  })
-+
-+  it('swaps the React tree when the component changes', () => {
-+    const component = shallowRef<typeof Counter | typeof Summary>(Counter)
-+
-+    cy.mount(() => <ReactIsland component={component.value} props={{ label: 'Specs run', count: 4 }} />)
-+
-+    cy.get('[data-cy="react-label"]').should('have.text', 'Specs run: 4')
-+
-+    cy.then(() => {
-+      component.value = Summary
-+    })
-+
-+    cy.get('[data-cy="react-summary"]').should('have.text', 'Summary of Specs run')
-+ 
-```
-
-**File**: `packages/frontend-shared/src/react-island/__fixtures__/components.tsx` (added, +45/-0)
-```diff
-@@ -0,0 +1,45 @@
-+/** @jsxImportSource react */
-+import { memo, useEffect, useState } from 'react'
-+
-+interface Owner {
-+  name: string
-+}
-+
-+export interface CounterProps {
-+  label: string
-+  count: number
-+  owner?: Owner
-+  onIncrement?: () => void
-+  onPropsReceived?: (props: CounterProps) => void
-+  onUnmount?: () => void
-+}
-+
-+const MemoizedOwner = memo(function MemoizedOwner ({ owner }: { owner: Owner }) {
-+  return <p data-cy="react-memo-owner">Memoized owner: {owner.name}</p>
-+})
-+
-+export function Counter (props: CounterProps) {
-+  const { label, count, owner, onIncrement, onPropsReceived, onUnmount } = props
-+  const [clicks, setClicks] = useState(0)
-+
-+  useEffect(() => {
-+    onPropsReceived?.(props)
-+  })
-+
-+  useEffect(() => onUnmount, [onUnmount])
-+
-+  return (
-+    <section data-cy="react-counter">
-+      <p data-cy="react-label">{label}: {count}</p>
-+      {owner && <p data-cy="react-owner">Owner: {owner.name}</p>}
-+      {owner && <MemoizedOwner owner={owner} />}
-+      <p data-cy="react-clicks">React clicks: {clicks}</p>
-+      <button type="button" onClick={() => setClicks((value) => value + 1)}>Click in React</button>
-+      <button type="button" onClick={onIncrement}>Increment from React</button>
-+    </section>
-+  )
-+}
-+
-+export function Summary ({ label }: { label: string }) {
-+  return <p data-cy="react-summary">Summary of {label}</p>
-+}
-```
-
-**File**: `packages/frontend-shared/src/react-island/defineReactIsland.ts` (added, +49/-0)
-```diff
-@@ -0,0 +1,49 @@
-+import { camelize, defineComponent, h } from 'vue'
-+import type { ComponentType } from 'react'
-+import { ReactIsland } from './ReactIsland'
-+
-+// `on-select` becomes `onSelect`, as Vue does for declared props. `data-*` and
-+// `aria-*` keep their names, which is how React expects them.
-+function toReactProps (attrs: Record<string, unknown>) {
-+  const reactProps: Record<string, unknown> = {}
-+
-+  for (const [key, value] of Object.entries(attrs)) {
-+    const keepsName = key.startsWith('data-') || key.startsWith('aria-')
-+
-+    reactProps[keepsName ? key : camelize(key)] = value
-+  }
-+
-+  return reactProps
-+}
-+
-+/**
-+ * Wraps a React component as a typed Vue component, so a Vue template can render
-+ * it like any other: `<SettingsPageIsland :gql="data" @select="onSelect" />`.
-+ *
-+ * Every attribute, `data-cy` included, becomes a React prop, except `class` and
-+ * `style`, which go to the island's container element. A Vue listener such as
-+ * `@select` arrives as the `onSelect` function prop. `v-model` isn't supported:
-+ * it arrives as an `onUpdate:modelValue` prop, so pass the value and an
-+ * `onChange`-style callback instead.
-+ *
-+ * Bind boolean props explicitly, as `:compact="true"`. A bare `compact`
-+ * compiles to an empty string, and only a declared Boolean prop turns that into
-+ * `true`, so React would receive `''`, which is falsy.
-+ */
-+export function defineReactIsland<P extends object> (component: ComponentType<P>) {
-+  return defineComponent((_props: P, { attrs }) => {
-+    return () => {
-+      const { class: className, style, ...rest } = attrs
-+
-+      return h(ReactIsland, {
-+        class: className,
-+        style,
-+        component,
-+        props: toReactProps(rest),
-+      })
-+    }
-+  }, {
-+    name: `${component.displayName || component.name || 'Anonymous'}Island`,
-+    inheritAttrs: false,
-+  })
-+}
-```
-
-**File**: `packages/frontend-shared/src/react-island/toRawDeep.ts` (added, +102/-0)
-```diff
-@@ -0,0 +1,102 @@
-+import { toRaw } from 'vue'
-+
-+// Arrays count too: Object.keys lists their indexes, so one loop walks both
-+function isPlainContainer (value: object): value is Record<PropertyKey, unknown> {
-+  if (Array.isArray(value)) {
-+    return true
-+  }
-+
-+  const prototype = Object.getPrototypeOf(value)
-+
-+  return prototype === Object.prototype || prototype === null
-+}
-+
-+// Keeps a null prototype, which `{ ...raw }` would replace with Object.prototype
-+function cloneContainer (raw: Record<PropertyKey, unknown>): Record<PropertyKey, unknown> {
-+  return Array.isArray(raw) ? raw.slice() : Object.assign(Object.create(Object.getPrototypeOf(raw)), raw)
-+}
-+
-+const IN_PROGRESS = Symbol('in progress')
-+
-+interface Walk {
-+  // Copy each container before walking its children
-+  eager: boolean
-+  seen: Map<object, unknown>
-+  foundCycle: boolean
-+}
-+
-+function unwrap<T> (value: T, walk: Walk): T {
-+  if (typeof value !== 'object' || value === null) {
-+    return value
-+  }
-+
-+  const raw = toRaw(value)
-+
-+  if (!isPlainContainer(raw)) {
-+    return raw
-+  }
-+
-+  if (walk.seen.has(raw)) {
-+    const known = walk.seen.get(raw)
-+
-+    if (known === IN_PROGRESS) {
-+      walk.foundCycle = true
-+
-+      return raw
-+    }
-+
-+    // Safe because `seen` maps each raw container to its own unwrapped result
-+    return known as T
-+  }
-+
-+  // Safe because `value` is either `raw` or a Vue proxy of it, so it has the same shape
-+  const source = value as unknown as Record<PropertyKey, unknown>
-+  let copy = walk.eager ? cloneContainer(raw) : undefined
-+
-+  walk.seen.set(raw, copy ?? IN_PROGRESS)
-+
-+  for (const key of Object.keys(source)) {
-+    const child = unwrap(source[key], walk)
-+
-+    if (copy) {
-+      copy[key] = child
-+    } else if (child !== raw[key]) {
-+      copy = cloneContainer(raw)
-+      copy[key] = child
-+    }
-+  }
-+
-+  const result = copy ?? raw
-+
-+  walk.seen.set(raw, result)
-+
-+  // Safe because the result has the same shape as `value`, with proxies replaced by their targets
-+  return result as T
-+}
-+
-+/**
-+ * Swaps every Vue proxy in `value` for its raw object: `{ user: reactive({ name }) }`
-+ * becomes `{ user: { name } }`. A container is copied only when one of its
-+ * children changed, so unchanged objects keep their identity for React's
-+ * comparisons. When `value` holds a cycle, every container is copied instead,
-+ * because a back-reference to an original could still lead to a proxy.
-+ *
-+ * Only arrays and plain objects are walked. Anything else, such as a store, the
-+ * event manager, a Map or a Set, passes through as its raw self, so changing one
-+ * in place doesn't re-render React. That includes a Vue ref stored in a reactive
-+ * array, where Vue doesn't unwrap it: React receives the ref, not its value.
-+ *
-+ * Children are read through `value`, not through its raw object, so when this
-+ * runs inside a Vue effect, every reactive property it reads becomes a
-+ * dependency of that effect.
-+ */
-+export function toRawDeep<T> (value: T): T {
-+  const lazy: Walk = { eager: false, seen: new Map(), foundCycle: false }
-+  const result = unwrap(value, lazy)
-+
-+  if (!lazy.foundCycle) {
-+    return result
-+  }
-+
-+  return unwrap(value, { eager: true, seen: new Map(), foundCycle: false })
-+}
-```
-
----
-
-### Incident Patch 2: `54ee54c4` (2026-12-05)
-**Commit Message**: fix(webpack-dev-server): only watch public/ in open mode when it exists (#35658)
-
-webpack-dev-server watches <cwd>/public by default, even in run mode where
-nothing listens to the watcher. With no public/ it watches the project root
-instead, and it attaches no 'error' listener, so a failed fs.watch (EMFILE at
-the inotify instance limit) became an unhandled error that crashed the config
-process with CONFIG_FILE_UNEXPECTED_ERROR.
-
-Serving from public/ is unchanged; the watcher only drives the live-reload
-page refresh, which is kept in open mode when public/ exists.
+Fixes part of #35666.
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `npm/webpack-dev-server/src/createWebpackDevServer.ts` (modified, +5/-0)
+**File**: `packages/driver/cypress/e2e/e2e/origin/navigation.cy.ts` (modified, +16/-0)
 ```diff
-@@ -1,4 +1,6 @@
- import debugLib from 'debug'
-+import fs from 'fs'
-+import path from 'path'
- import type { Configuration as WebpackDevServer5Configuration } from 'webpack-dev-server'
- import type { WebpackDevServerConfig } from './devServer'
- import type { SourceRelativeWebpackResult } from './helpers/sourceRelativeWebpackModules'
-@@ -65,6 +67,9 @@ function webpackDevServer5 (
-   const webpackDevServerConfig: WebpackDevServer5Configuration = {
-     host: '127.0.0.1',
-     port: 'auto',
-+    // The watcher only drives live reload, and with no `public/` it watches the project
-+    // root with no error listener, so a failed fs.watch (e.g. EMFILE) crashes the config process
-+    static: { watch: isOpenMode && fs.existsSync(path.join(process.cwd(), 'public')) },
-     ...finalWebpackConfig.devServer,
-     devMiddleware: {
-       publicPath: devServerPublicPathRoute,
-```
-
-**File**: `npm/webpack-dev-server/test/devServer-unit.spec.ts` (modified, +62/-0)
-```diff
-@@ -1,4 +1,6 @@
- import { expect, it, describe, beforeEach, afterEach, vi } from 'vitest'
-+import fs from 'fs'
-+import os from 'os'
- import path from 'path'
- import { createModuleMatrixResult } from './test-helpers/createModuleMatrixResult'
- import EventEmitter from 'events'
-@@ -66,6 +68,66 @@ describe('devServer', { timeout: 10000 }, function () {
-     expect(result.version).toEqual(6)
+@@ -395,6 +395,22 @@ describe('errors', { browser: '!webkit' }, () => {
+     .should('equal', 'Welcome BJohnson')
    })
  
-+  describe('static files', () => {
-+    const WEBPACK_DEV_SERVER_VERSIONS: (5 | 6)[] = [5, 6]
-+    let projectDir: string
-+
-+    beforeEach(async () => {
-+      projectDir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'cy-wds-static-'))
-+      vi.spyOn(process, 'cwd').mockReturnValue(projectDir)
++  // https://github.com/cypress-io/cypress/issues/35666
++  it('fails with the page load timeout when the last command in cy.origin starts a page that never loads', { pageLoadTimeout: 1000 }, (done) => {
++    cy.on('fail', (err) => {
++      expect(err.message).to.include('Timed out after waiting `1000ms` for your remote page to load.')
++      done()
 +    })
 +
-+    afterEach(async () => {
-+      vi.mocked(process.cwd).mockRestore()
-+      await fs.promises.rm(projectDir, { recursive: true, force: true })
-+    })
-+
-+    const createServer = async (version: 5 | 6, options: { isTextTerminal?: boolean, webpackConfig?: Record<string, any> } = {}) => {
-+      const sourceRelativeWebpackModules = await import('../src/helpers/sourceRelativeWebpackModules')
-+
-+      vi.mocked(sourceRelativeWebpackModules.sourceDefaultWebpackDependencies).mockReturnValue(createModuleMatrixResult({
-+        webpack: 5,
-+        webpackDevServer: version,
-+      }))
-+
-+      const { devServer } = await import('../src/devServer')
-+
-+      const result = await devServer.create({
-+        specs: [],
-+        cypressConfig: { ...cypressConfig, isTextTerminal: options.isTextTerminal ?? false },
-+        webpackConfig: options.webpackConfig ?? {},
-+        devServerEvents: new EventEmitter(),
-+      })
-+
-+      // @ts-expect-error - options isn't typed
-+      return result.server.options.static
-+    }
-+
-+    WEBPACK_DEV_SERVER_VERSIONS.forEach((version) => {
-+      it(`watches public/ in open mode when it exists for webpack-dev-server v${version}`, async () => {
-+        await fs.promises.mkdir(path.join(projectDir, 'public'))
-+
-+        expect(await createServer(version)).toEqual({ watch: true })
-+      })
-+
-+      it(`does not watch in open mode without public/ for webpack-dev-server v${version}`, async () => {
-+        expect(await createServer(version)).toEqual({ watch: false })
-+      })
-+
-+      it(`does not watch public/ in run mode for webpack-dev-server v${version}`, async () => {
-+        await fs.promises.mkdir(path.join(projectDir, 'public'))
-+
-+        expect(await createServer(version, { isTextTerminal: true })).toEqual({ watch: false })
-+      })
-+
-+      it(`keeps the user's static option for webpack-dev-server v${version}`, async () => {
-+        const userStatic = { directory: path.join(__dirname, 'fixtures', 'assets'), watch: true }
-+
-+        expect(await createServer(version, { webpackConfig: { devServer: { static: userStatic } } })).toEqual(userStatic)
++    cy.visit('/fixtures/auth/index.html')
++    cy.get('[data-cy="login-idp"]').click()
++    cy.origin('http://www.idp.com:3500', () => {
++      cy.window().then((win) => {
++        win.location.href = 'http://localhost:3500/slow-load?ms=5000'
 +      })
 +    })
 +  })
 +
-   // Writing to disk includes the correct source map size, where the difference will be made up from stat size vs parsed size
-   // This is critical if a user is trying to debug to determine if they have large source maps or other large files in their dev-server under test
-   describe('writes to disk if DEBUG=cypress-verbose:webpack-dev-server:bundle-analyzer is set', async () => {
+   // TODO: fix flaky test https://github.com/cypress-io/cypress/issues/23481
+   it('fails in cy.origin when a command is run after we return to localhost', { defaultCommandTimeout: 50, retries: 15 }, (done) => {
+     cy.on('fail', (err) => {
+```
+
+**File**: `packages/driver/src/cross-origin/origin_fn.ts` (modified, +2/-2)
+```diff
+@@ -183,8 +183,8 @@ export const handleOriginFn = (Cypress: Cypress.Cypress, cy: $Cy) => {
+         return
+       }
+ 
+-      const currentAssertionUserInvocationStack = cy.state('current').get('currentAssertionCommand')?.get('userInvocationStack')
+-      const userInvocationStack = cy.state('current').get('userInvocationStack')
++      const currentAssertionUserInvocationStack = cy.state('current')?.get('currentAssertionCommand')?.get('userInvocationStack')
++      const userInvocationStack = cy.state('current')?.get('userInvocationStack')
+ 
+       cy.stop()
+       Cypress.specBridgeCommunicator.toPrimary('queue:finished', { err, crossOriginUserInvocationStack: currentAssertionUserInvocationStack || userInvocationStack }, { syncGlobals: true })
 ```
 
 ---
 
-### Incident Patch 3: `ece46a3d` (2026-12-07)
-**Commit Message**: fix: fail the test with the error a fail handler rethrows for errors raised outside the command queue (#35656)
+### Incident Patch 2: `3416be40` (2026-12-15)
+**Commit Message**: chore: fix no-async-promise-executor in server's cdp integration spec (#35793)
 
-* fix: fail the test with the error a fail handler rethrows from a cy.intercept route handler
+The reconnect tests in cdp.spec.ts awaited CriClient.create() and the
+WebSocket server teardown inside an async Promise executor, so a failure
+in that setup was swallowed and the test hung until it timed out.
+
+Each test now awaits its setup directly and waits on a
+Promise.withResolvers() deferred whose resolve/reject are passed to the
+client as callbacks, keeping which callback resolves and which rejects
+unchanged per test.
+
+Part of #35250.
+
+
+Claude-Session: https://claude.ai/code/session_01WUv8r2bojdyYjUfntGCGEQ
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `packages/server/test/integration/cdp.spec.ts` (modified, +73/-82)
+```diff
+@@ -174,83 +174,76 @@ describe('CDP Clients', () => {
+   describe('reconnect after disconnect', () => {
+     it('retries to connect', async () => {
+       const stub = vi.fn()
++      const reconnected = Promise.withResolvers<CriClient>()
+ 
+-      return new Promise(async (resolve, reject) => {
+-        const onAsynchronousError = reject
+-        const onReconnect = resolve
++      criClient = await CriClient.create({
++        target: `ws://127.0.0.1:${wsServerPort}`,
++        onAsynchronousError: reconnected.reject,
++        onReconnect: reconnected.resolve,
++        onReconnectAttempt: stub,
++      })
+ 
+-        criClient = await CriClient.create({
+-          target: `ws://127.0.0.1:${wsServerPort}`,
+-          onAsynchronousError,
+-          onReconnect,
+-          onReconnectAttempt: stub,
+-        })
++      await Promise.all([
++        clientDisconnected(),
++        closeWsServer(),
++      ])
+ 
+-        await Promise.all([
+-          clientDisconnected(),
+-          closeWsServer(),
+-        ])
++      wsSrv = await startWsServer()
+ 
+-        wsSrv = await startWsServer()
+-      })
+-      .then((client) => {
+-        expect(client).toBe(criClient)
++      const client = await reconnected.promise
+ 
+-        expect(stub).toHaveBeenCalledWith(1)
+-        expect(stub.mock.calls.length).toBeGreaterThanOrEqual(1)
+-      })
++      expect(client).toBe(criClient)
++
++      expect(stub).toHaveBeenCalledWith(1)
++      expect(stub.mock.calls.length).toBeGreaterThanOrEqual(1)
+     })
+ 
+-    it('retries up to 20 times and then throws an error', () => {
++    it('retries up to 20 times and then throws an error', async () => {
+       const stub = vi.fn()
++      const gaveUp = Promise.withResolvers<unknown>()
++
++      criClient = await CriClient.create({
++        target: `ws://127.0.0.1:${wsServerPort}`,
++        onAsynchronousError: gaveUp.resolve,
++        onReconnect: gaveUp.reject,
++        onReconnectAttempt: stub,
++      })
+ 
+-      return new Promise(async (resolve, reject) => {
+-        const onAsynchronousError = resolve
+-        const onReconnect = reject
++      await Promise.all([
++        clientDisconnected(),
++        closeWsServer(),
++      ])
+ 
+-        criClient = await CriClient.create({
+-          target: `ws://127.0.0.1:${wsServerPort}`,
+-          onAsynchronousError,
+-          onReconnect,
+-          onReconnectAttempt: stub,
+-        })
++      const err = await gaveUp.promise
+ 
+-        await Promise.all([
+-          clientDisconnected(),
+-          closeWsServer(),
+-        ])
+-      })
+-      .then((err) => {
+-        expect(err).toHaveProperty('type', 'CDP_COULD_NOT_RECONNECT')
+-        expect(err).toHaveProperty('isFatalApiErr', true)
++      expect(err).toHaveProperty('type', 'CDP_COULD_NOT_RECONNECT')
++      expect(err).toHaveProperty('isFatalApiErr', true)
+ 
+-        expect(stub).toHaveBeenCalledWith(20)
+-        expect(stub).toHaveBeenCalledTimes(20)
+-      })
++      expect(stub).toHaveBeenCalledWith(20)
++      expect(stub).toHaveBeenCalledTimes(20)
+     })
+ 
+     it('stops trying to reconnect if .close() is called, and does not trigger an async error', async () => {
+       const stub = vi.fn()
+-      const onCriConnectionClosed = vi.fn()
+-      const haltedReconnection = new Promise<void>(async (resolve, reject) => {
+-        onCriConnectionClosed.mockImplementation(resolve)
+-        criClient = await CriClient.create({
+-          target: `ws://127.0.0.1:${wsServerPort}`,
+-          onAsynchronousError: reject,
+-          onReconnect: reject,
+-          onReconnectAttempt: stub,
+-          onCriConnectionClosed,
+-        })
+-
+-        await Promise.all([
+-          clientDisconnected(),
+-          closeWsServer(),
+-        ])
++      const haltedReconnection = Promise.withResolvers<void>()
++      const onCriConnectionClosed = vi.fn(haltedReconnection.resolve)
+ 
+-        criClient.close()
++      criClient = await CriClient.create({
++        target: `ws://127.0.0.1:${wsServerPort}`,
++        onAsynchronousError: haltedReconnection.reject,
++        onReconnect: haltedReconnection.reject,
++        onReconnectAttempt: stub,
++        onCriConnectionClosed,
+       })
+ 
+-      await haltedReconnection
++      await Promise.all([
++        clientDisconnected(),
++        closeWsServer(),
++      ])
++
++      criClient.close()
++
++      await haltedReconnection.promise
+       // Macrotask queue needs to flush for the event to trigger
+       await (new Promise((resolve) => setImmediate(resolve)))
+       expect(onCriConnectionClosed).toHaveBeenCalled()
+@@ -450,34 +443,32 @@ describe('CDP Clients', () => {
+       }
+     })
+ 
+-    it('stops reconnecting after close is called', () => {
+-      return new Promise<Mock>(async (resolve, reject) => {
+-        const onAsynchronousError = reject
+-        const onReconnect = reject
+-
+-        const stub = mockOnThirdCall(async () => {
+-          criClient.close()
+-          .finally(() => {
+-            resolve(stub)
+-          })
+-        })
++    it('stops reconnecting aft
+```
+
+---
+
+### Incident Patch 3: `c1c08ab9` (2026-12-15)
+**Commit Message**: chore: fix no-async-promise-executor in @cypress/puppeteer's activateMainTab spec (#35791)
+
+* chore: fix no-async-promise-executor in @cypress/puppeteer's activateMainTab spec
+
+The timeout test wrapped its body in an async Promise executor, so a failed
+assertion or a thrown await inside it was swallowed and the test hung instead
+of failing. It also replaced page.evaluate with a mock that caught the
+activation rejection, so activateMainTab's own rejection was never asserted.
+
+Assert the rejection directly with expect().rejects, attached before the fake
+timers advance, and check that the message listener is removed.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01WUv8r3fj9WEbopaAuAi5tY
 
-* update changelog
+* chore: check the activation request and listener removal in activateMainTab's timeout test
 
----------
+The timeout test is named for sending the activation request but never
+asserted it, and it matched the removed listener with expect.any(Function),
+so removing the wrong handler would still pass. Assert the postMessage call
+and that the listener removed is the one that was registered.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https:
 
-**File**: `packages/driver/src/cypress/cy.ts` (modified, +37/-29)
+**File**: `npm/puppeteer/test/unit/activateMainTab.spec.ts` (modified, +13/-16)
 ```diff
-@@ -396,19 +396,49 @@ export class $Cy extends EventEmitter2 implements ITimeouts, IStability, IAssert
-       return this.state('onFail')(err)
-     }
+@@ -76,22 +76,19 @@ describe('activateMainTab', () => {
+   it('sends a tab activation request to the plugin, and rejects if it times out', async () => {
+     vi.mocked(mockBrowser.pages).mockResolvedValue([mockPage] as Page[])
  
-+    options = _.defaults(options, {
-+      async: false,
-+    })
-+
-+    const finish = (err) => {
-+      // if the test has a (done) callback, we fail the test with that
-+      const d = this.state('done')
-+
-+      if (d) {
-+        return d(err)
-+      }
-+
-+      // if this failure was asynchronously called (outside the promise chain)
-+      // but the promise chain is still active, reject it. if we're inside
-+      // the promise chain, this isn't necessary and will actually mess it up
-+      const r = this.state('reject')
-+
-+      if (options.async && r) {
-+        return r(err)
-+      }
-+
-+      // we're in the promise chain, so throw the error and it will
-+      // get caught by mocha and fail the test
-+      throw err
-+    }
-+
-     // this means the error has already been through this handler and caught
--    // again. but we don't need to run it through again, so we can re-throw
--    // it and it will fail the test as-is
-+    // again, so we don't need to run it through again
-     if (err && err.hasFailed) {
-+      // A 'fail' handler rethrew an error raised outside the promise chain.
-+      // Throwing would reach that caller, which has no way to fail the test.
-+      // Keep hasFailed so the queue's own cy.fail call rethrows the error
-+      // without running the 'fail' handlers again.
-+      if (options.async) {
-+        return finish(err)
-+      }
-+
-+      // re-throw it and it will fail the test as-is
-       delete err.hasFailed
- 
-       throw err
-     }
- 
--    options = _.defaults(options, {
--      async: false,
+-    return new Promise<void>(async (resolve) => {
+-      mockPage.evaluate = vi.fn().mockImplementation(async (fn, ...args) => {
+-        try {
+-          await fn(...args)
+-        } catch (error) {
+-          expect(window.removeEventListener).toHaveBeenCalledExactlyOnceWith('message', expect.any(Function))
+-          expect(error).toBeUndefined()
+-          resolve()
+-        }
+-      })
+-
+-        const activationPromise = activateMainTab(mockBrowser as Browser)
+-
+-        await vi.advanceTimersByTimeAsync(ACTIVATION_TIMEOUT + 1)
+-        await activationPromise
 -    })
--
-     let rets
- 
-     this.queue.stop()
-@@ -438,28 +468,6 @@ export class $Cy extends EventEmitter2 implements ITimeouts, IStability, IAssert
-     // store the error on state now
-     this.state('error', err)
- 
--    const finish = (err) => {
--      // if the test has a (done) callback, we fail the test with that
--      const d = this.state('done')
--
--      if (d) {
--        return d(err)
--      }
--
--      // if this failure was asynchronously called (outside the promise chain)
--      // but the promise chain is still active, reject it. if we're inside
--      // the promise chain, this isn't necessary and will actually mess it up
--      const r = this.state('reject')
--
--      if (options.async && r) {
--        return r(err)
--      }
--
--      // we're in the promise chain, so throw the error and it will
--      // get caught by mocha and fail the test
--      throw err
--    }
--
-     // this means the error came from a 'fail' handler, so don't send
-     // 'cy:fail' action again, just finish up
-     if (err.isCyFailErr) {
-@@ -487,7 +495,7 @@ export class $Cy extends EventEmitter2 implements ITimeouts, IStability, IAssert
-       // and if any of these throw synchronously immediately error
-       cyFailErr.isCyFailErr = true
- 
--      return this.fail(cyFailErr)
-+      return this.fail(cyFailErr, options)
-     }
- 
-     // bail if we had callbacks attached
-```
-
-**File**: `system-tests/__snapshots__/fail_handler_spec.ts.js` (modified, +70/-5)
-```diff
-@@ -22,12 +22,18 @@ exports['e2e fail handlers / passes or fails each test according to its fail han
-     ✓ skips the commands after a failure a handler swallowed
-     1) fails when a cy.on handler rethrows the error
-     2) fails when a test with a done callback never calls it
-+    with an error raised outside the command queue
-+      3) fails with the error a cy.on handler throws in its place
-+      4) fails with the error a cy.on handler rethrows from a route handler assertion
-+      with a Cypress.on handler
-+        5) fails with the error the handler rethrows
-+        6) fails with the error the handler rethrows in a test with a done callback
-     with a Cypress.on handler
-       ✓ passes when the handler returns without throwing
- 
- 
-   3 passing
--  2 failing
-+  6 failing
- 
-   1) fail handlers
-        fails when a cy.on handler rethrows the error:
-@@ -39,15 +45,74 @@ exports['e2e fail handlers / passes or fails each test according to its fail han
-      CypressError: Timed out after \`100ms\`. The \`done()\` callback was never invoked!
-       [stack trace lines]
- 
-+  3) fail handlers
-+       with an error raised outside the command queue
-+         fails with the error a cy.on handler throws in its place:
-+     Error: Reported by the fail handler: An error was thrown while processing a network event: A fixture file could not be found at any of the following paths:
++    // The rejection assertion has to be attached before the timers advance, or
++    // the timeout's rejection goes unhandled.
++    await Promise.all([
++      expect(activateMainTab(mockBrowser as Browser)).rejects.toBeUndefined(),
++      vi.advanceTimersByTimeAsync(ACTIVATION_TIMEOUT + 1),
++    ])
 +
-+    > cypress/fixtures/does-not-exist.json
-+    > cypress/fixtures/does-not-exist.json.[ext]
++    expect(window.postMessage).toHaveBeenCalledExactlyOnceWith({ message: 'cypress:extension:activate:main:tab' })
++    expect(window.addEventListener).toHaveBeenCalledExactlyOnceWith('message', expect.any(Function))
 +
-+Cypress looked for these file extensions at the provided path:
++    const [, onMessage] = vi.mocked(window.addEventListener).mock.calls[0]
 +
-+    > .json, .js, .html, .txt, .csv, .png, .jpg, .jpeg, .gif, .tif, .tiff, .zip
-+
-+Provide a path to an existing fixture file.
-+      [stack trace lines]
-+
-+  4) fail handlers
-+       with an error raised outside the command queue
-+         fails with the error a cy.on handler rethrows from a route handler assertion:
-+
-+      AssertionError: expected 'GET' to equal 'POST'
-+      + expected - actual
-+
-+      -'GET'
-+      +'POST'
-+      
-+      [stack trace lines]
-+
-+  5) fail handlers
-+       with an error raised outside the command queue
-+         with a Cypress.on handler
-+           fails with the error the handler rethrows:
-+     Error: An error was thrown while processing a network event: A fixture file could not be found at any of the following paths:
-+
-+    > cypress/fixtures/does-not-exist.json
-+    > cypress/fixtures/does-not-exist.json.[ext]
-+
-+Cypress looked for these file extensions at the provided path:
-+
-+    > .json, .js, .html, .txt, .csv, .png, .jpg, .jpeg, .gif, .tif, .tiff, .zip
-+
-+Provide a path to an existing fixture file.
-+      [stack trace lines]
-+
-+  6) fail handlers
-+       with an error raised outside the command queue
-+         with a Cypress.on handler
-+           fails with the error the handler rethrows in a test with a done callback:
-+     Error: An error was thrown while processing a network event: A fixture file could not be found at any of the following paths:
-+
-+    > cypress/fixtures/does-not-exist.json
-+    > cypress/fixtures/does-not-exist.json.[ext]
-+
-+Cypress looked for these file extensions at the provided path:
-+
-+    > .json, .js, .html, .txt, .csv, .png, .jpg, .jpeg, .gif, .tif, .tiff, .zip
-+
-+Provide a path to an existing fixture file.
-+      [stack trace lines]
-+
- 
- 
- 
-   (Results)
- 
-   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
--  │ Tests:        5                                                                                │
-+  │ Tests:        9                                                                                │
-   │ Passing:      3                                                                                │
--  │ Failing:      2                                                                                │
-+  │ Failing:      6                                                                                │
-   │ Pending:      0                                                                                │
-   │ Skipped:      0                                                                                │
-   │ Screenshots:  0                                                                                │
-@@ -64,9 +129,9 @@ exports['e2e fail handlers / passes or fails each test according to its fail han
- 
-        Spec                                              Tests  Passing  Failing  Pending  Skipped  
-   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
--  │ ✖  fail_handler.cy.ts                       XX:XX        5        3        2        -        - │
-+  │ ✖  fail_handler.cy.ts                       XX:XX        9        3        6        -        - │
-   └────────────────────────────────────────────────────────────────────────────────────────────────┘
--    ✖  1 of 1 failed (100%)                     XX:XX        5        3        2        -        -  
-+    ✖  1 of 1 failed (100%)                     XX:
-```
-
-**File**: `system-tests/projects/e2e/cypress/e2e/fail_handler.cy.ts` (modified, +59/-0)
-```diff
-@@ -35,6 +35,65 @@ describe('fail handlers', () => {
-     cy.get('#does-not-exist')
++    expect(window.removeEventListener).toHaveBeenCalledExactlyOnceWith('message', onMessage)
    })
  
-+  describe('with an error raised outside the command queue', () => {
-+    // The route handler runs, and any error it causes is reported, from a
-+    // socket message while cy.wait runs, so cy.fail is called from that
-+    // message, not from a command.
-+    const fetchUsers = (routeHandler) => {
-+      cy.intercept('/users', routeHandler)
-+
-+      cy.visit('/index.html')
-+      cy.window().then((win) => {
-+        win.fetch('/users').catch(() => {})
-+      })
-+
-+      cy.wait(1000)
-+    }
-+
-+    // The server reports the missing fixture after the route handler returns
-+    const replyWithMissingFixture = (req) => {
-+      req.reply({ fixture: 'does-not-exist.json' })
-+    }
-+
-+    const rethrow = (err) => {
-+      throw err
-+    }
-+
-+    describe('with a Cypress.on handler', () => {
-+      before(() => {
-+        Cypress.on('fail', rethrow)
-+      })
-+
-+      after(() => {
-+        Cypress.off('fail', rethrow)
-+      })
-+
-+      it('fails with the error the handler rethrows', () => {
-+        fetchUsers(replyWithMissingFixture)
-+      })
-+
-+      it('fails with the error the handler rethrows in a test with a done callback', (done) => {
-+        fetchUsers(replyWithMissingFixture)
-+      })
-+    })
-+
-+    it('fails with the error a cy.on handler throws in its place', () => {
-+      cy.on('fail', (err) => {
-+        throw new Error(`Reported by the fail handler: ${err.message}`)
-+      })
-+
-+      fetchUsers(replyWithMissingFixture)
-+    })
-+
-+    it('fails with the error a cy.on handler rethrows from a route handler assertion', () => {
-+      cy.on('fail', rethrow)
-+
-+      fetchUsers((req) => {
-+        expect(req.method).to.eq('POST')
-+      })
-+    })
-+  })
-+
-   describe('with a Cypress.on handler', () => {
-     const swallow = () => {}
- 
-```
-
-**File**: `system-tests/test/fail_handler_spec.ts` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@ describe('e2e fail handlers', () => {
-   systemTests.it('passes or fails each test according to its fail handler', {
-     spec: 'fail_handler.cy.ts',
-     snapshot: true,
--    expectedExitCode: 2,
-+    expectedExitCode: 6,
-     config: { screenshotOnRunFailure: false },
-   })
- })
+   describe('when cy in cy', () => {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #35700** (2026-12-07): docs: fix Vite function-syntax config example (@PohpeDJH)
-- **PR #35696** (2026-12-07): fix: bracket IPv6 addresses in the CONNECT request sent to an upstream proxy (@jennifer-shehane)
-- **PR #35695** (2026-12-07): perf: serve the runner bundles precompressed and preload cypress_runner.js (@jennifer-shehane)
-- **PR #35694** (2026-12-07): refactor: add ReactIsland to render React components inside Vue (@jennifer-shehane)
-- **PR #35690** (2026-12-06): chore: remove the 16.5.1 (unreleased) section from cli/CHANGELOG.md (@mschile)
-- **PR #35689** (2026-12-06): perf: bundle nise from source so the runner drops a duplicate lolex and an unused polyfill (@jennifer-shehane)
+- **PR #35794** (2026-12-15): chore: enable @stylistic/no-mixed-operators (@jennifer-shehane)
+- **PR #35793** (2026-12-15): chore: fix no-async-promise-executor in server's cdp integration spec (@jennifer-shehane)
+- **PR #35792** (2026-12-15): chore: fix no-async-promise-executor in https-proxy server spec (@jennifer-shehane)
+- **PR #35791** (2026-12-15): chore: fix no-async-promise-executor in @cypress/puppeteer's activateMainTab spec (@jennifer-shehane)
+- **PR #35790** (2026-12-15): chore: drop unneeded async from promise executor in session errors fixture (@jennifer-shehane)
+- **PR #35789** (2026-12-15): chore: turn on mocha/handle-done-callback (@jennifer-shehane)
 
 ---
 
@@ -1941,22 +1351,36 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add ReactIsland to render React components inside Vue
+## X. fail the test instead of hanging when a page load times out after the last comma
 
 **RULE**:
-When implementing operations in `packages/frontend-shared/AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cypress-io/cypress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/driver/cypress/e2e/e2e/origin/navigation.cy.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cypress-io/cypress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4b646e5d`: add ReactIsland to render React components inside Vue. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `77e2b415`: fail the test instead of hanging when a page load times out after the last command in cy.origin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/frontend-shared/AGENTS.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/driver/cypress/e2e/e2e/origin/navigation.cy.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- Render a React component inside a Vue tree with [`src/react-island/ReactIsland.ts`](./src/react-island/ReactIsland.ts). `defineReactIsland(Component)` returns a typed Vue component (`<SettingsPageIsland :gql="data" @select="onSelect" />`) whose attributes, `data-cy` included, become React props, except `class` and `style`, which go to the container. An island is a leaf: Vue slots can't render inside it, so pass callbacks as function props, and `v-model` isn't supported. Bind boolean props explicitly (`:compact="true"`): a bare `compact` reaches React as `''`, because the island declares no runtime props for Vue to cast. Pass replaced objects to React rather than changing them in place: an in-place change re-renders the top-level component, but a `React.memo` child or a hook that depends on the object sees the same object and keeps the old value. Don't hold a React root or element in a Vue `ref`, or hand React a reactive object yourself: React breaks in production builds on Vue proxies, which is why the island unwraps its props with `toRawDeep`.
-- Tailwind in `launchpad` scans every file under `src/` here, specs and comments included, so any token that reads as a class name ends u
+  // https://github.com/cypress-io/cypress/issues/35666
+  it('fails with the page load timeout when the last command in cy.origin starts a page that never loads', { pageLoadTimeout: 1000 }, (done) => {
+    cy.on('fail', (err) => {
+      expect(err.message).to.include('Timed out after waiting `1000ms` for your remote page to load.')
+      done()
+    })
+
+    cy.visit('/fixtures/auth/index.html')
+    cy.get('[data-cy="login-idp"]').click()
+    cy.origin('http://www.idp.com:3500', () => {
+      cy.window().then((win) => {
+        win.location.href = 'http://localhost:3500/slow-load?ms=5000'
+      })
+    })
+  })
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1966,7 +1390,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4b646e5d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `77e2b415` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

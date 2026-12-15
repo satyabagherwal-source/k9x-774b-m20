@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T23:23:59.003Z",
+  "last_updated": "2026-12-15T23:35:41.180Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3021,14 +3021,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cypress-io-cypress",
-      "content_hash": "0a7bebff0cdc639a25602b141eb1a293c2669edbc4a18858871a83572f9aefa1",
-      "verified_at": "2026-12-07T17:29:07.035Z",
+      "content_hash": "55f0017de9ad558da78806e07aa33645aaa15dac7e51073c3963bfbb273402b9",
+      "verified_at": "2026-12-15T23:35:39.173Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T17:29:07.035Z"
+      "last_updated": "2026-12-15T23:35:39.173Z"
     },
     "syntax-tree/unist": {
       "repository": "syntax-tree/unist",
@@ -15201,14 +15201,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-typewhisper-typewhisper-mac",
-      "content_hash": "ec65d16c3ef3ea2c654097eaf9cfa826554790c93343f951ac503870fded4aed",
-      "verified_at": "2026-12-09T01:18:29.191Z",
+      "content_hash": "cbaa29c0e152ff854f43748833511aefe4070ea6740034b8d3ffaf5a7275ae6f",
+      "verified_at": "2026-12-15T23:35:41.179Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T01:18:29.191Z"
+      "last_updated": "2026-12-15T23:35:41.179Z"
     },
     "vitest-dev/vitest": {
       "repository": "vitest-dev/vitest",

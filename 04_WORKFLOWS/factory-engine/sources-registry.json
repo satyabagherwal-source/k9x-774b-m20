@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T23:24:03.187Z",
-    "lastVerified": "2026-12-15T23:24:03.187Z",
+    "lastChecked": "2026-12-15T23:35:45.114Z",
+    "lastVerified": "2026-12-15T23:35:45.114Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T22:41:53.003Z",
-    "lastVerified": "2026-12-15T22:41:53.003Z",
+    "lastChecked": "2026-12-15T23:35:44.466Z",
+    "lastVerified": "2026-12-15T23:35:44.466Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1118,12 +1118,12 @@
     "lastVerified": "2026-12-15T12:42:03.807Z"
   },
   "provablehq-snarkos": {
-    "name": "aleo-labs-protocol/snarkOS",
+    "name": "snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T16:36:13.047Z",
-    "lastVerified": "2026-12-15T16:36:13.047Z",
+    "lastChecked": "2026-12-15T23:35:39.297Z",
+    "lastVerified": "2026-12-15T23:35:39.297Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -1132,7 +1132,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a19c324f"
   },
   "clockworklabs-spacetimedb": {
     "name": "SpacetimeDB",
@@ -2571,12 +2572,12 @@
     "lastVerified": "2026-12-15T18:29:11.245Z"
   },
   "ontos-ai-knowhere": {
-    "name": "Ontos-AI/knowhere",
+    "name": "knowhere",
     "officialUrl": "https://github.com/Ontos-AI/knowhere",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-14T18:34:10.014Z",
-    "lastVerified": "2026-12-14T18:34:10.014Z",
+    "lastChecked": "2026-12-15T23:35:41.958Z",
+    "lastVerified": "2026-12-15T23:35:41.958Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ontos-ai-knowhere",
@@ -2585,7 +2586,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "84a2d464"
   },
   "orange-opensource-hurl": {
     "name": "Orange-OpenSource/hurl",
@@ -3818,12 +3820,12 @@
     "lastVerified": "2026-12-13T19:30:35.435Z"
   },
   "krakend-krakend-ce": {
-    "name": "krakend/krakend-ce",
+    "name": "krakend-ce",
     "officialUrl": "https://github.com/krakend/krakend-ce",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T21:08:31.691Z",
-    "lastVerified": "2026-12-14T21:08:31.691Z",
+    "lastChecked": "2026-12-15T23:35:36.771Z",
+    "lastVerified": "2026-12-15T23:35:36.771Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-krakend-krakend-ce",
@@ -3832,7 +3834,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d03eb880"
   },
   "pixeltable-pixeltable": {
     "name": "pixeltable/pixeltable",
@@ -7464,9 +7467,9 @@
   "veirt-weathr": {
     "name": "weathr",
     "officialUrl": "https://github.com/Veirt/weathr",
-    "lastChecked": "2026-12-14T08:40:08.508Z",
+    "lastChecked": "2026-12-15T23:35:29.224Z",
     "revisionIdentifier": "7d403a0c",
-    "lastVerified": "2026-12-14T08:40:08.508Z"
+    "lastVerified": "2026-12-15T23:35:29.224Z"
   },
   "hf-phocinae-phocinae-largha-150m-v1": {
     "name": "Phocinae/Phocinae-Largha-150M-v1",
@@ -10985,5 +10988,39 @@
     "lastChecked": "2026-12-15T23:23:43.760Z",
     "revisionIdentifier": "3954a769",
     "lastVerified": "2026-12-15T23:23:43.760Z"
+  },
+  "cypress-io-cypress": {
+    "name": "cypress-io/cypress",
+    "officialUrl": "https://github.com/cypress-io/cypress",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-15T23:35:37.453Z",
+    "lastVerified": "2026-12-15T23:35:37.453Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-cypress-io-cypress",
+    "contentHash": "55f0017de9ad558da78806e07aa33645aaa15dac7e51073c3963bfbb273402b9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "typewhisper-typewhisper-mac": {
+    "name": "TypeWhisper/typewhisper-mac",
+    "officialUrl": "https://github.com/TypeWhisper/typewhisper-mac",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-15T23:35:39.505Z",
+    "lastVerified": "2026-12-15T23:35:39.505Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-typewhisper-typewhisper-mac",
+    "contentHash": "cbaa29c0e152ff854f43748833511aefe4070ea6740034b8d3ffaf5a7275ae6f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 15,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }
