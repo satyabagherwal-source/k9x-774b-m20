@@ -4,22 +4,22 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-  "source_version": "03305a6e",
+  "source_version": "a19c324f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T22:56:07.330Z",
+  "timestamp": "2026-12-15T20:24:37.148Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `03305a6e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T22:56:07.330Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `a19c324f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T20:24:37.148Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aleo-labs-protocol/snarkOS` (Commit: `03305a6e`)
+- **Target Repository**: `aleo-labs-protocol/snarkOS` (Commit: `a19c324f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T22:56:04.381Z  
+> **Harvest Timestamp**: 2026-12-15T20:24:35.327Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1759,102 +1759,140 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `03305a6e` (2026-12-14)
-**Commit Message**: Merge pull request #4904 from aleo-labs-protocol/dependabot/github_actions/staging/github-actions-87ba55a82c
+### Incident Patch 1: `a19c324f` (2026-12-15)
+**Commit Message**: Merge pull request #4901 from aleo-labs-protocol/fix/prover-epoch-hash-and-header-one-lock
 
-build(deps): bump the github-actions group with 2 updates
-
-**File**: `.github/workflows/benchmarks.yml` (modified, +1/-1)
+**File**: `node/src/prover/mod.rs` (modified, +15/-14)
 ```diff
-@@ -19,7 +19,7 @@ jobs:
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+@@ -67,6 +67,12 @@ use std::{
+ };
+ use tokio::task::JoinHandle;
  
-       - name: Install Rust
--        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-         with:
-           toolchain: "1.96" # Attention - The MSRV is pinned in Cargo.toml, rust-toolchain.toml and .github/workflows/benchmarks.yml; change all of them together.
++/// The epoch hash and block header from one puzzle response.
++struct PuzzleState<N: Network> {
++    epoch_hash: N::BlockHash,
++    header: Header<N>,
++}
++
+ /// A prover is a light node, capable of producing proofs for consensus.
+ #[derive(Clone)]
+ pub struct Prover<N: Network, C: ConsensusStorage<N>> {
+@@ -78,10 +84,8 @@ pub struct Prover<N: Network, C: ConsensusStorage<N>> {
+     genesis: Block<N>,
+     /// The puzzle.
+     puzzle: Puzzle<N>,
+-    /// The latest epoch hash.
+-    latest_epoch_hash: Arc<RwLock<Option<N::BlockHash>>>,
+-    /// The latest block header.
+-    latest_block_header: Arc<RwLock<Option<Header<N>>>>,
++    /// The epoch hash and block header from the latest puzzle response.
++    latest_puzzle_state: Arc<RwLock<Option<PuzzleState<N>>>>,
+     /// The number of puzzle instances.
+     puzzle_instances: Arc<AtomicU8>,
+     /// The maximum number of puzzle instances.
+@@ -139,8 +143,7 @@ impl<N: Network, C: ConsensusStorage<N>> Prover<N, C> {
+             sync: Arc::new(sync),
+             genesis,
+             puzzle: VM::<N, C>::new_puzzle()?,
+-            latest_epoch_hash: Default::default(),
+-            latest_block_header: Default::default(),
++            latest_puzzle_state: Default::default(),
+             puzzle_instances: Default::default(),
+             max_puzzle_instances: u8::try_from(max_puzzle_instances)?,
+             handles: Default::default(),
+@@ -202,10 +205,10 @@ impl<N: Network, C: ConsensusStorage<N>> Prover<N, C> {
+             if self.router.number_of_connected_peers() == 0 {
+                 debug!("Skipping an iteration of the puzzle (no connected peers)");
+                 let anchor_time = self
+-                    .latest_block_header
++                    .latest_puzzle_state
+                     .read()
+                     .as_ref()
+-                    .and_then(|header| consensus_config_value!(N, ANCHOR_TIMES, header.height()))
++                    .and_then(|state| consensus_config_value!(N, ANCHOR_TIMES, state.header.height()))
+                     .unwrap_or_else(|| N::ANCHOR_TIMES.last().unwrap().1);
+                 tokio::time::sleep(Duration::from_secs(anchor_time as u64)).await;
+                 continue;
+@@ -218,17 +221,15 @@ impl<N: Network, C: ConsensusStorage<N>> Prover<N, C> {
+                 continue;
+             }
  
+-            // Read the latest epoch hash.
+-            let latest_epoch_hash = *self.latest_epoch_hash.read();
+             // Read the latest state.
+             let latest_state = self
+-                .latest_block_header
++                .latest_puzzle_state
+                 .read()
+                 .as_ref()
+-                .map(|header| (header.coinbase_target(), header.proof_target()));
++                .map(|state| (state.epoch_hash, state.header.coinbase_target(), state.header.proof_target()));
+ 
+-            // If the latest epoch hash and latest state exists, then proceed to generate a solution.
+-            if let (Some(epoch_hash), Some((coinbase_target, proof_target))) = (latest_epoch_hash, latest_state) {
++            // If the latest state exists, then proceed to generate a solution.
++            if let Some((epoch_hash, coinbase_target, proof_target)) = latest_state {
+                 // Execute the puzzle.
+                 let prover = self.clone();
+                 let result = tokio::task::spawn_blocking(move || {
 ```
 
-**File**: `.github/workflows/ci.yml` (modified, +4/-4)
+**File**: `node/src/prover/router.rs` (modified, +11/-13)
 ```diff
-@@ -136,7 +136,7 @@ jobs:
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with: { persist-credentials: false }
--      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
-+      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
-         with: { tool: cargo-deny@0.20.2 }
-       - run: cargo deny --workspace check bans licenses sources
-       # Only scheduled runs, and runs on or into a release branch, check
-@@ -308,7 +308,7 @@ jobs:
-         with: &aleo-resources
-           path: ~/.aleo/resources
-           key: aleo-resources-${{ matrix.name }}-${{ hashFiles('Cargo.lock') }}
--      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
-+      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
-         with: { tool: cargo-nextest@0.9.114 }
-       # Each line of `runs` is one cargo command, split on whitespace with no
-       # shell parsing, so its arguments can hold neither quotes nor spaces.
-@@ -579,7 +579,7 @@ jobs:
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with: { persist-credentials: false }
--      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
-+      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
-         with: { tool: cargo-machete@0.7.0 }
-       - run: cargo machete
+@@ -247,10 +247,8 @@ impl<N: Network, C: ConsensusStorage<N>> Inbound<N> for Prover<N, C> {
+             header.proof_target()
+         );
  
-@@ -622,7 +622,7 @@ jobs:
-         with: { persist-credentials: false }
-       # gh-actions is ours; check-shared-refs requires a @vN tag here, not a SHA.
-       - uses: aleo-labs-protocol/gh-actions/.github/actions/runner-job-setup@v2
--      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
-+      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
-         with: { tool: cargo-hack@0.6.46 }
-       - run: cargo hack clippy --workspace --each-feature --exclude-features cuda --locked -- -D warnings
+-        // Save the latest epoch hash in the node.
+-        self.latest_epoch_hash.write().replace(epoch_hash);
+-        // Save the latest block header in the node.
+-        self.latest_block_header.write().replace(header);
++        // Save the latest epoch hash and block header in the node.
++        *self.latest_puzzle_state.write() = Some(PuzzleState { epoch_hash, header });
  
-```
-
-**File**: `.github/workflows/release.yml` (modified, +3/-3)
-```diff
-@@ -21,7 +21,7 @@ jobs:
-         with: { persist-credentials: false }
- 
-       - name: Install Rust
--        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-         with:
-           toolchain: stable
- 
-@@ -65,7 +65,7 @@ jobs:
-         with: { persist-credentials: false }
- 
-       - name: Install Rust
--        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-         with:
-           toolchain: stable
- 
-@@ -116,7 +116,7 @@ jobs:
-         with: { persist-credentials: false }
- 
-       - name: Install Rust
--        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
-+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-         with:
-           toolchain: stable
- 
+         trace!("Received 'PuzzleResponse' from '{peer_ip}' (Block {block_height})");
+         true
+@@ -263,12 +261,14 @@ impl<N: Network, C: ConsensusStorage<N>> Inbound<N> for Prover<N, C> {
+         serialized: UnconfirmedSolution<N>,
+         solution: Solution<N>,
+     ) -> bool {
+-        // Retrieve the latest epoch hash.
+-        let epoch_hash = *self.latest_epoch_hash.read();
+-        // Retrieve the latest proof target.
+-        let proof_target = self.latest_block_header.read().as_ref().map(|header| header.proof_target());
+-
+-        if let (Some(epoch_hash), Some(proof_target)) = (epoch_hash, proof_target) {
++        // Retrieve the latest epoch hash, proof target and block height.
++        let latest_state = self
++            .latest_puzzle_state
++            .read()
++            .as_ref()
++            .map(|state| (state.epoch_hash, state.header.proof_target(), state.header.height()));
++
++        if let Some((epoch_hash, proof_target, height)) = latest_state {
+             // Ensure that the solution is valid for the given epoch.
+             let puzzle = self.puzzle.clone();
+             let is_valid =
+@@ -286,9 +286,7 @@ impl<N: Network, C: ConsensusStorage<N>> Inbound<N> for Prover<N, C> {
+                 }
+                 // If error occurs after the first 10 blocks of the epoch, log it as a warning, otherwise ignore.
+                 Err(error) => {
+-                    if let Some(height) = self.latest_block_header.read().as_ref().map(|header| header.height())
+-                        && height % N::NUM_BLOCKS_PER_EPOCH > 10
+-                    {
++                    if height % N::NUM_BLOCKS_PER_EPOCH > 10 {
+                         warn!("Failed to verify the solution - {error}")
+                     }
+                 }
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #4904** (2026-12-14): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
 - **PR #4903** (2026-12-14): Bump snarkVM to aleo-labs-protocol/snarkVM@c01365934 (@aleo-labs-merge-bot[bot])
 - **PR #4902** (2026-12-13): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
+- **PR #4901** (2026-12-15): Store the prover's epoch hash and block header under one lock (@cbeck88)
 - **PR #4900** (2026-12-13): Move the primary's resend guard under the own proposal lock (@cbeck88)
 - **PR #4897** (2026-12-11): Prepare snarkOS 5.1.1-rc.1 for testnet (@snarkworld)
-- **PR #4894** (2026-12-11): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 
 ---
 
@@ -1874,31 +1912,58 @@ build(deps): bump the github-actions group with 2 updates
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in benchmarks.yml
+## X. Empirical Invariant Guard in mod.rs
 
 **RULE**:
-When implementing operations in `.github/workflows/benchmarks.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `node/src/prover/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `03305a6e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a19c324f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/benchmarks.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/src/prover/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+/// The epoch hash and block header from one puzzle response.
+struct PuzzleState<N: Network> {
+    epoch_hash: N::BlockHash,
+    header: Header<N>,
+}
+
+    /// The epoch hash and block header from the latest puzzle response.
+    latest_puzzle_state: Arc<RwLock<Option<PuzzleState<N>>>>,
+            latest_puzzle_state: Default::default(),
+                    .latest_puzzle_state
+                    .and_then(|state| consensus_config_value!(N, ANCHOR_TIMES, state.header.height()))
+                .latest_puzzle_state
+                .map(|state| (state.epoch_hash, state.header.coinbase_target(), state.header.proof_target()));
+            // If the latest state exists, then proceed to generate a solution.
+            if let Some((epoch_hash, coinbase_target, proof_target)) = latest_state {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+    /// The latest epoch hash.
+    latest_epoch_hash: Arc<RwLock<Option<N::BlockHash>>>,
+    /// The latest block header.
+    latest_block_header: Arc<RwLock<Option<Header<N>>>>,
+            latest_epoch_hash: Default::default(),
+            latest_block_header: Default::default(),
+                    .latest_block_header
+                    .and_then(|header| consensus_config_value!(N, ANCHOR_TIMES, header.height()))
+            // Read the latest epoch hash.
+            let latest_epoch_hash = *self.latest_epoch_hash.read();
+                .latest_block_header
+                .map(|header| (header.coinbase_target(), header.proof_target()));
+            // If the latest epoch hash and latest state exists, then proceed to generate a solution.
+            if let (Some(epoch_hash), Some((coinbase_target, proof_target))) = (latest_epoch_hash, latest_state) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `03305a6e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a19c324f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

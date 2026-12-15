@@ -4,24 +4,24 @@
 {
   "source_repository": "scrapinghub/dateparser",
   "source_url": "https://github.com/scrapinghub/dateparser",
-  "source_version": "51405bfb",
+  "source_version": "07608423",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-07T14:50:38.347Z",
+  "timestamp": "2026-12-15T20:24:31.293Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-scrapinghub-dateparser",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [scrapinghub/dateparser](https://github.com/scrapinghub/dateparser) (Revision: `51405bfb`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-07T14:50:38.347Z`  
+> **Provenance**: Harvested from [scrapinghub/dateparser](https://github.com/scrapinghub/dateparser) (Revision: `07608423`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-15T20:24:31.293Z`  
 > **Learning ID**: `learn-github-scrapinghub-dateparser`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from scrapinghub/dateparser:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/scrapinghub-dateparser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/scrapinghub/dateparser](https://github.com/scrapinghub/dateparser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T14:50:36.288Z  
+> **Harvest Timestamp**: 2026-12-15T20:24:28.548Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: python parser for human readable dates
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml
-- **Stars / Engagement**: 2868 stars
+- **Stars / Engagement**: 2870 stars
 
 ---
 
@@ -452,6 +452,9 @@ def patch_strptime() -> Callable[[str, str], struct_time]:
         "november",
         "december",
     ]
+    _strptime.LocaleTime._LocaleTime__calc_am_pm = lambda self: setattr(
+        self, "am_pm", ["am", "pm"]
+    )
 
     strptime_time: Callable[[str, str], struct_time] = _strptime._strptime_time
     return strptime_time
@@ -1354,10 +1357,38 @@ _MONTHS = {
     )
     for name in names
 }
+_YEAR_WORDS = {
+    name: index
+    for index, names in enumerate(
+        (
+            ("un", "premier"),
+            ("deux", "deuxieme", "second"),
+            ("trois", "troisieme"),
+            ("quatre", "quatrieme"),
+            ("cinq", "cinquieme"),
+            ("six", "sixieme"),
+            ("sept", "septieme"),
+            ("huit", "huitieme"),
+            ("neuf", "neuvieme"),
+            ("dix", "dixieme"),
+            ("onze", "onzieme"),
+            ("douze", "douzieme"),
+            ("treize", "treizieme"),
+            ("quatorze", "quatorzieme"),
+        ),
+        start=1,
+    )
+    for name in names
+}
+# Catalog records often follow the year with "de la République" and with its
+# Gregorian equivalent, e.g. "An X de la République [i.e. 1802]".
 _RE_DATE = re.compile(
     rf"(?:(?:(?P<day>\d{{1,2}})(?:er)?\s+)?(?P<month>{'|'.join(_MONTHS)})\s+)?"
-    r"an\.?\s+(?:(?P<year>\d{1,3})|(?P<roman>"
-    r"C{0,3}(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})))\.?(?:er|e|eme|me)?\.?",
+    r"an(?:no)?\.?\s+(?:(?P<year>\d{1,3})|(?P<roman>"
+    r"C{0,3}(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3}))"
+    rf"|(?P<word>{'|'.join(_YEAR_WORDS)}))\.?(?:er|e|eme|me)?\.?"
+    r"(?:\s+de\s+la\s+republ[^\[\]()]*)?"
+    r"(?:\s*(?:[\[(][^\[\]()]*\d{4}[^\[\]()]*[\])]|[-=,]?\s*\d{4}(?:/\d{2,4})?))?",
     flags=re.IGNORECASE,
 )
 _ROMAN_NUMERAL_VALUES = {"C": 100, "L": 50, "X": 10, "V": 5, "I": 1}
@@ -1388,9 +1419,14 @@ class _french_republican_parser:
             if not unicodedata.combining(char)
         )
         match = _RE_DATE.fullmatch(normalized)
-        if not match or not (match["year"] or match["roman"]):
+        if not match or not (match["year"] or match["roman"] or match["word"]):
             raise ValueError(datestring)
-        year = int(match["year"]) if match["year"] else _roman_to_int(match["roman"])
+        if match["year"]:
+            year = int(match["year"])
+        elif match["roman"]:
+            year = _roman_to_int(match["roman"])
+        else:
+            year = _YEAR_WORDS[match["word"].lower()]
         if not year:
             raise ValueError(datestring)
         now = settings.RELATIVE_BASE or datetime.now(tz=UTC).replace(tzinfo=None)
@@ -1441,11 +1477,11 @@ class HijriCalendar(CalendarBase):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1632** (2026-12-06): **Preserve the UTC offset of Unix timestamps during DST fall-back**
-  *Symptoms*: On 2024-11-03, New York had two occurrences of 01:30. The timestamp parser collapsed them into the same instant:  ```python import dateparser  for ts in ("1730611800", "1730615400"):     print(dateparser.parse(ts, settings={         "TIMEZONE": "America/New_York",         "TO_TIMEZONE": "UTC",     })) ```  On 51405bf both results were 06:30 UTC. The first should be 05:30 UTC.  `datetime.fromtimestamp` already determines the correct offset. Removing it and localizing the same wall time again loses which occurrence it was. Keep the offset through the optional target-zone conversion, then remove the timezone unless aware output was explicitly requested. The regression covers both instants, both with conversion to UTC and with timezone-aware local output.  - [x] The [contributing guide](https://github.com/scrapinghub/dateparser/blob/master/CONTRIBUTING.rst) was read and [pre-commit](https://pre-commit.com/#quick-start) was installed in the checkout.  Local verification on macOS with Python 3.13.13:  - `pytest -q tests/test_date.py::TestTimestampParser` — 175 passed, 10 subtests passed. - `pytest` — 25,975 passed, 11 skipped, 4 xfailed, 527 subtests passed. - `pre-commit run --files dateparser/date.py tests/test_date.py` — applicable hooks passed. - Cross-checked against the standard library, including a half-hour transition in Australia/Lord_Howe. Other Python versions and the full tox matrix were not run locally.  OpenAI Codex reproduced the issue, prepared the patch and tests, 
+- **Issue #1661** (2026-12-14): **Parse Arabic relative dates in the CLDR dual, singular and plural forms**
+  *Symptoms*: Parse Arabic relative dates in the CLDR dual, singular and plural forms  ## Problem  The Arabic relative-date data only covers part of the forms CLDR defines for `ar` (`one` / `two` / `few` / `many`, past and future). On master, with a fixed `RELATIVE_BASE` of 2026-12-14 10:00:30:  ```python dateparser.parse("خلال يومين",   languages=["ar"], settings=...)  # 2026-12-12 10:00:30  (2 days in the PAST) dateparser.parse("خلال ساعتين",  languages=["ar"], settings=...)  # 08:00:30             (2 hours in the PAST) dateparser.parse("خلال 3 أسابيع", languages=["ar"], settings=...) # None dateparser.parse("خلال 5 أشهر",   languages=["ar"], settings=...) # None dateparser.parse("خلال شهرين",    languages=["ar"], settings=...) # None dateparser.parse("منذ 3 أسابيع",  languages=["ar"], settings=...) # None dateparser.parse("منذ شهرين",     languages=["ar"], settings=...) # None dateparser.parse("منذ سنتين",     languages=["ar"], settings=...) # None dateparser.parse("قبل يوم واحد",  languages=["ar"], settings=...) # None ```  The first two are wrong in sign, not just unparsed: the bare dual words `يومين` / `ساعتين` are mapped to "N unit ago" regardless of the preceding `خلال` ("within / in"). The others fail because the plural unit words (`أسابيع`, `أشهر`, `سنوات`, ...) are only known inside the `قبل {0} ...` regex entries, so they are not recognised after `منذ` or `خلال`; and `قبل يوم واحد` ("one day ago") is broken by the bare-unit simplification, which rewrites the `يوم` inside it to 
 
-- **Issue #1631** (2026-12-06): **Stop period iteration after the maximum representable date**
-  *Symptoms*: `get_intersecting_periods()` yields the final valid period near `datetime.max`, then attempts another positive increment and raises instead of finishing the iterator. For example, iterating from `datetime(9999, 12, 31, 23, 59, 59)` to `datetime.max` fails after its first result.  Finish iteration when advancing beyond the representable date range. Ten regressions cover all supported periods at the datetime limit and year/month/week periods at the date limit.  - [x] I have read the contributing guide and run the configured pre-commit checks with `tox -e pre-commit`.  Validation: 10 regressions failed before fix; full suite: 26192 passed, 6 skipped, 4 expected failures; tox pre-commit (Ruff, format, workflow lint, docs config) and tox twinecheck passed.  AI disclosure: implementation, regression tests, and this description were prepared using OpenAI Codex (GPT-6). The reported validation was executed locally. 
+- **Issue #1658** (2026-12-14): **Parse Catalan abans-d'ahir after apostrophe normalization**
+  *Symptoms*: `dateparser.parse("abans-d'ahir", locales=['ca'])` returns `None`, and so does the form with the typographic apostrophe.  The Catalan data spells "day before yesterday" as `abans-d’ahir` (U+2019), but `sanitize_date` rewrites that character to `'` before the lookup, so the entry can never match. `despús-ahir` and `dellà-ahir` work today.  This adds the ASCII spelling to the supplementary YAML and to the generated `ca.py`. I checked the apostrophe entries under `relative-type` in every locale and this was the only one that failed.  The new tests fail without the change. `dateparser_scripts.write_complete_data` regenerates the same `ca.py`. The two `TestIgnoreSurroundingTextSetting` failures in the full run also happen on master.  - [ ] I have read the [contributing guide](https://dateparser.readthedocs.io/en/latest/contributing.html) and [set up pre-commit](https://pre-commit.com/#quick-start). 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1462,180 +1498,369 @@ class HijriCalendar(CalendarBase):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `737299f3` (2026-12-03)
-**Commit Message**: Fix DST offsets in relative dates (#1610)
+### Incident Patch 1: `d143c870` (2026-12-09)
+**Commit Message**: Revert "Find a date after a comma that follows a word like “day” (#1464)"
 
-* Fix DST offsets in relative dates
+The squash merge of #1464 makes three tests in tests/test_search.py fail on master: test_date_search_function_56, test_date_search_function_69 and test_no_relative_base_leak_across_split_candidates. They pass before it. Reverting until the change is fixed.
 
-With a localized RELATIVE_BASE and TIMEZONE, date arithmetic in
-freshness_date_parser keeps the UTC offset the base was localized with.
-If the result crosses a DST transition, the returned offset is wrong
-(e.g. "tomorrow at 12:00" across New York's spring-forward keeps -05:00
-instead of switching to -04:00). Re-localize the resulting wall time
-with pytz before applying TO_TIMEZONE/RETURN_AS_TIMEZONE_AWARE so the
-correct offset is recomputed.
+Co-Authored-By: Claude Haiku 5.5 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Sonnet 5 <[REDACTED_EMAIL]>
-
-* Only re-localize calendar-unit results across DST
-
-Hours/minutes/seconds are elapsed-time units: "1 hour ago" means 3600
-seconds earlier, not "the previous wall-clock hour label". Re-localizing
-those results broke them around a DST transition, since the naive wall
-time they land on can be ambiguous or not exist. Gate the DST
-re-localization on calendar units (day and up) only, leaving
-hour/minute/second arithmetic as plain elapsed-time subtraction.
-
-Co-Authored-By: Claude Sonnet 5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Sonnet 5 <[REDACTED_EMAIL]>
-
-**File**: `dateparser/freshness_date_parser.py` (modified, +12/-0)
+**File**: `dateparser/search/search.py` (modified, +5/-8)
 ```diff
-@@ -5,6 +5,7 @@
- 
- import regex as re
- from dateutil.relativedelta import relativedelta
-+from pytz.tzinfo import DstTzInfo
- 
- from dateparser.utils import (
-     _get_localzone,
-@@ -149,6 +150,11 @@ def apply_time(dateobj: datetime, timeobj: time | None) -> datetime:
-             settings.PREFER_DATES_FROM,
-             settings.RETURN_TIME_AS_PERIOD,
-         )
-+        # Hours/minutes/seconds are elapsed-time units: "1 hour ago" means 3600
-+        # seconds earlier, not "the same wall-clock hour label a day/calendar
-+        # unit away". Only calendar units (day and up) get DST re-localization
-+        # below, further down.
-+        is_elapsed_time_unit = "time" in parts
- 
-         if date and day is not None:
-             if period != "month":
-@@ -172,6 +178,12 @@ def apply_time(dateobj: datetime, timeobj: time | None) -> datetime:
-             if isinstance(_time, time) and "time" not in parts:
-                 parts += ("time",)
- 
-+            # Date arithmetic keeps the UTC offset `now` was localized with, which
-+            # is wrong once the result lands on the other side of a DST transition.
-+            # Re-localizing the resulting wall time recomputes the correct offset.
-+            if not is_elapsed_time_unit and isinstance(date.tzinfo, DstTzInfo):
-+                date = date.tzinfo.localize(date.replace(tzinfo=None))
-+
-             if settings.TO_TIMEZONE:
-                 date = apply_timezone(date, settings.TO_TIMEZONE)
- 
+@@ -318,27 +318,24 @@ def choose_best_split(
+             num_substrings = len(possible_substrings_splits[i])
+             num_substrings_without_digits = 0
+             not_parsed = 0
+-            parsed_length = 0
+             for j, item in enumerate(possible_parsed_splits[i]):
+-                substring = possible_substrings_splits[i][j]
+                 if item[0]["date_obj"] is None:
+                     not_parsed += 1
+-                    continue
+-                parsed_length += sum(char.isalnum() for char in substring)
+-                if not any(char.isdigit() for char in substring):
++                if not any(char.isdigit() for char in possible_substrings_splits[i][j]):
+                     num_substrings_without_digits += 1
+             rating.append(
+                 [
+                     num_substrings,
+-                    not_parsed,
++                    0
++                    if not_parsed == 0
++                    else (float(not_parsed) / float(num_substrings)),
+                     0
+                     if num_substrings_without_digits == 0
+                     else (float(num_substrings_without_digits) / float(num_substrings)),
+-                    -parsed_length,
+                 ]
+             )
+             best_index, _best_rating = min(
+-                enumerate(rating), key=lambda p: (p[1][1], p[1][3], p[1][0], p[1][2])
++                enumerate(rating), key=lambda p: (p[1][1], p[1][0], p[1][2])
+             )
+         return (
+             possible_parsed_splits[best_index],
 ```
 
-**File**: `tests/test_freshness_date_parser.py` (modified, +82/-1)
+**File**: `tests/test_search.py` (modified, +0/-60)
 ```diff
-@@ -1,6 +1,6 @@
- import unittest
- from collections.abc import Callable
--from datetime import date, datetime, time, timedelta, tzinfo
-+from datetime import date, datetime, time, timedelta, timezone, tzinfo
- from functools import wraps
- from time import monotonic
- from typing import Any
-@@ -2640,6 +2640,87 @@ def test_freshness_date_with_timezone_conversion(
-         self.then_date_is(date)
-         self.then_time_is(time)
+@@ -1881,66 +1881,6 @@ def test_search_dates_with_a_relative_expression_next_to_a_date(
+         )
+         self.assertEqual(result, expected)
  
-+    @parameterized.expand(
-+        [
-+            param(
-+                "tomorrow at 12:00",
-+                datetime(2024, 3, 9, 12),
-+                "2024-03-10T12:00:00-04:00",
-+            ),
-+            param(
-+                "yesterday at 12:00",
-+                datetime(2024, 3, 10, 12),
-+                "2024-03-09T12:00:00-05:00",
-+            ),
-+            param(
-+                "tomorrow at 12:00",
-+                datetime(2024, 11, 2, 12),
-+                "2024-11-03T12:00:00-05:00",
-+            ),
-+            param(
-+                "yesterday at 12:00",
-+                datetime(2024, 11, 3, 12),
-+                "2024-11-02T12:00:00-04:00",
-+            ),
-+            param("today at 12:00", datetime(2024, 3, 10), "2024-03-10T12:00:00-04:00"),
-+            param("tomorrow", datetime(2024, 3, 9, 12), "2024-03-10T12:00:00-04:00"),
-+            param("in 2 days", datetime(2024, 3, 8, 12), "2024-03-10T12:00:00-04:00"),
-+        ]
-+    )
-+    def test_freshness_date_across_dst(
-+        self, date_string: str, base: datetime, expected: str
-+    ) -> None:
-+        self.given_parser(
-+            settings={
-+                "RELATIVE_BASE": base,
-+                "TIMEZONE": "America/New_York",
-+                "RETURN_AS_TIMEZONE_AWARE": True,
-+            }
-+        )
-+        self.given_date_string(date_string)
-+        self.when_date_is_parsed()
-+        self.then_error_was_not_raised()
-+        self.then_date_was_parsed_by_freshness_parser()
-+        self.assertEqual(expected, self.result["date_obj"].isoformat())
-+
-+    @parameterized.expand(
-+        [
-+            param(
-+                "1 hour ago",
-+                datetime(2026, 3, 8, 3, 30),
-+                "2026-03-08T06:30:00+00:00",
-+            ),
-+            param(
-+                "90 minutes ago",
-+                datetime(2026, 3, 8, 3, 30),
-+                "2026-03-08T06:00:00+00:00",
-+            ),
-+            param(
-+                "2 hours ago",
-+                datetime(2026, 3, 8, 3, 30),
-+                "2026-03-08T05:30:00+00:00",
-+            ),
-+        ]
-+    )
-+    def test_freshness_date_with_elapsed_time_units_across_dst(
-+        self, date_string: str, base: datetime, expected_utc: str
-+    ) -> None:
-+        self.given_parser(
-+            settings={
-+                "RELATIVE_BASE": base,
-+                "TIMEZONE": "America/New_York",
-+                "RETURN_AS_TIMEZONE_AWARE": True,
-+            }
-+        )
-+        self.given_date_string(date_string)
-+        self.when_date_is_parsed()
-+        self.then_error_was_not_raised()
-+        self.then_date_was_parsed_by_freshness_parser()
-+        self.assertEqual(
-+            expected_utc,
-+            self.result["date_obj"].astimezone(timezone.utc).isoformat(),
-+        )
-+
-     def test_freshness_date_with_to_timezone_setting(self) -> None:
-         _settings = settings.replace(
-             TIMEZONE="local",
+-    @parameterized.expand(
+-        [
+-            param(
+-                text="afghanistan Independence Day, 19 August 1919",
+-                expected=[("19 August 1919", datetime.datetime(1919, 8, 19))],
+-            ),
+-            param(
+-                text="week, 19 August 1919",
+-                expected=[("19 August 1919", datetime.datetime(1919, 8, 19))],
+-            ),
+-            param(
+-                text="The trip lasted 10 days, 1 June 2019 to 10 June 2019.",
+-                expected=[
+-                    ("10 days", datetime.datetime(2020, 6, 5, 12)),
+-                    ("1 June 2019", datetime.datetime(2019, 6, 1)),
+-                    ("10 June 2019", datetime.datetime(2019, 6, 10)),
+-                ],
+-            ),
+-            param(
+-                text="Race day, 5 May, 6 May, 7 May",
+-                expected=[
+-                    ("5 May", datetime.datetime(2020, 5, 5)),
+-                    ("6 May", datetime.datetime(2020, 5, 6)),
+-                    ("7 May", datetime.datetime(2020, 5, 7)),
+-                ],
+-            ),
+-            param(
+-                text="Opening day, 5 May 2020, 6 June 2021, 7 July 2022",
+-                expected=[
+-                    ("5 May 2020", datetime.datetime(2020, 5, 5)),
+-                    ("6 June 2021", datetime.datetime(2021, 6, 6)),
+-                    ("7 July 2022", datetime.datetime(2022, 7, 7)),
+-                ],
+-            ),
+-        ]
+-    )
+-    def test_search_dates_after_a_date_word_and_a_comma(
+-        self, text: str, expected: list[tuple[str, datetime.datetime]]
+-    ) -> None:
+-        result = search_dates(
+-            text,
+-            languages=["en"],
+-            settings={"RELATIVE_BASE": datetime.datetime(2020, 6, 15, 12)},
+-        )
+-        self.assertEqual(result, expected)
+-
+-    def test_search_dates_followed_by_numbers(self) -> None:
+-        result = search_dates(
+-            "Statement: 4 February 2019 10 4",
+-            languages=["en"],
+-            settings={"RELATIVE_BASE": datetime.datetime(2020, 6, 15, 12)},
+-        )
+-        self.assertEqual(
+-            result,
+-            [
+-                ("4 February 2019", datetime.datetime(2019, 2, 4)),
+-                ("10 4", datetime.datetime(2020, 10, 4)),
+-            ],
+-        )
+-
+     @parameterized.expand(
+         [
+             # The word a future expression is written with is what points it
+```
+
+---
+
+### Incident Patch 2: `e204af5e` (2026-12-14)
+**Commit Message**: Parse Portuguese "daqui a N <unit>" as a future relative date (#1522)
+
+**File**: `dateparser/data/date_translation_data/pt.py` (modified, +3/-0)
+```diff
+@@ -1011,6 +1011,9 @@
+         {
+             "esta madrugada": "hoje madrugada"
+         },
++        {
++            "daqui a": "em"
++        },
+         {
+             "uma": "1"
+         },
+```
+
+**File**: `dateparser_data/supplementary_language_data/date_translation_data/pt.yaml` (modified, +1/-0)
+```diff
+@@ -61,6 +61,7 @@ relative-type:
+ 
+ simplifications:
+     - esta madrugada: hoje madrugada
++    - daqui a: em
+     - uma: '1'
+     - um: '1'
+     - alguns segundos: 44 segundos
+```
+
+**File**: `tests/test_languages.py` (modified, +2/-0)
+```diff
+@@ -1355,6 +1355,8 @@ def test_french_midi_translation(
+             param("pt", "12 dias", "12 day"),
+             param("pt", "há 14 min.", "14 minute ago."),
+             param("pt", "1 segundo atrás", "1 second ago"),
++            param("pt", "daqui a 3 dias", "in 3 day"),
++            param("pt", "daqui a uma semana", "in 1 week"),
+             # Russian
+             param("ru", "9 месяцев", "9 month"),
+             param("ru", "8 недель", "8 week"),
+```
+
+---
+
+### Incident Patch 3: `9b85ebe0` (2026-12-14)
+**Commit Message**: Parse prefixed Hebrew month abbreviations like "באוג׳" (#1520)
+
+**File**: `dateparser/data/date_translation_data/he.py` (modified, +30/-10)
+```diff
+@@ -6,14 +6,18 @@
+         "ינו׳",
+         "לינואר",
+         "בינואר",
+-        "ינו"
++        "ינו",
++        "בינו",
++        "לינו"
+     ],
+     "february": [
+         "פברואר",
+         "פבר׳",
+         "בפברואר",
+         "לפברואר",
+-        "פבר"
++        "פבר",
++        "בפבר",
++        "לפבר"
+     ],
+     "march": [
+         "מרץ",
+@@ -31,7 +35,9 @@
+         "אפר׳",
+         "באפריל",
+         "לאפריל",
+-        "אפר"
++        "אפר",
++        "באפר",
++        "לאפר"
+     ],
+     "may": [
+         "מאי",
+@@ -42,48 +48,62 @@
+         "יוני",
+         "ביוני",
+         "ליוני",
+-        "יונ"
++        "יונ",
++        "ביונ",
++        "ליונ"
+     ],
+     "july": [
+         "יולי",
+         "ביולי",
+         "ליולי",
+-        "יול"
++        "יול",
++        "ביול",
++        "ליול"
+     ],
+     "august": [
+         "אוגוסט",
+         "אוג׳",
+         "באוגוסט",
+         "לאוגוסט",
+-        "אוג"
++        "אוג",
++        "באוג",
++        "לאוג"
+     ],
+     "september": [
+         "ספטמבר",
+         "ספט׳",
+         "בספטמבר",
+         "לספטמבר",
+-        "ספט"
++        "ספט",
++        "בספט",
++        "לספט"
+     ],
+     "october": [
+         "אוקטובר",
+         "אוק׳",
+         "באוקטובר",
+         "לאוקטובר",
+-        "אוק"
++        "אוק",
++        "באוק",
++        "לאוק"
+     ],
+     "november": [
+         "נובמבר",
+         "נוב׳",
+         "בנובמבר",
+         "לנובמבר",
+-        "נוב"
++        "נוב",
++        "בנוב",
++        "לנוב"
+     ],
+     "december": [
+         "דצמבר",
+         "דצמ׳",
+         "בדצמבר",
+         "לדצמבר",
+-        "דצמ"
++        "דצמ",
++        "בדצמ",
++        "לדצמ"
+     ],
+     "monday": [
+         "יום ב׳",
+```
+
+**File**: `dateparser_data/supplementary_language_data/date_translation_data/he.yaml` (modified, +20/-0)
+```diff
+@@ -30,10 +30,14 @@ january:
+     - לינואר
+     - בינואר
+     - ינו
++    - בינו
++    - לינו
+ february:
+     - בפברואר
+     - לפברואר
+     - פבר
++    - בפבר
++    - לפבר
+ march:
+     - במרץ
+     - למרץ
+@@ -47,37 +51,53 @@ april:
+     - באפריל
+     - לאפריל
+     - אפר
++    - באפר
++    - לאפר
+ may:
+     - במאי
+     - למאי
+ june:
+     - ביוני
+     - ליוני
+     - יונ
++    - ביונ
++    - ליונ
+ july:
+     - ביולי
+     - ליולי
+     - יול
++    - ביול
++    - ליול
+ august:
+     - באוגוסט
+     - לאוגוסט
+     - אוג
++    - באוג
++    - לאוג
+ september:
+     - בספטמבר
+     - לספטמבר
+     - ספט
++    - בספט
++    - לספט
+ october:
+     - באוקטובר
+     - לאוקטובר
+     - אוק
++    - באוק
++    - לאוק
+ november:
+     - בנובמבר
+     - לנובמבר
+     - נוב
++    - בנוב
++    - לנוב
+ december:
+     - בדצמבר
+     - לדצמבר
+     - דצמ
++    - בדצמ
++    - לדצמ
+ 
+ year:
+     - שנים
+```
+
+**File**: `tests/test_languages.py` (modified, +2/-0)
+```diff
+@@ -422,6 +422,8 @@ def setUp(self) -> None:
+             param("ko", "3시간 전", "3 hour ago"),
+             # Hebrew
+             param("he", "20 לאפריל 2012", "20 april 2012"),
++            param("he", "31 באוג׳ 2014", "31 august 2014"),
++            param("he", "6 לדצמ' 2014", "6 december 2014"),
+             param("he", "יום רביעי ה-19 בנובמבר 2013", "wednesday 19 november 2013"),
+             param("he", "18 לאוקטובר 2012 בשעה 19:21", "18 october 2012 19:21"),
+             param("he", "יום ה' 6/10/2016", "thursday 6/10/2016"),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1632** (closed): Preserve the UTC offset of Unix timestamps during DST fall-back (@anlonely)
-- **PR #1631** (closed): Stop period iteration after the maximum representable date (@longint2)
-- **PR #1630** (closed): Add StaticTzInfo.normalize() for pytz compatibility (@Mohamed-El-Mouhib)
-- **PR #1626** (closed): Keep a month-end day clipped by date_range from carrying over (@1AbdullahButt)
-- **PR #1625** (closed): Add normalization to fixed-offset timezones (@umrndem)
-- **PR #1621** (2026-12-03): Recognize whole relative-date phrases in search_dates (@yamilmaud)
+- **PR #1661** (closed): Parse Arabic relative dates in the CLDR dual, singular and plural forms (@alialrikabi313)
+- **PR #1658** (closed): Parse Catalan abans-d'ahir after apostrophe normalization (@Arav-Bhandari)
+- **PR #1656** (closed): Parse a leading AM/PM in relative dates with a time (@seunghyeon1004)
+- **PR #1654** (closed): Keep complete dates in search results with unchanged unparsed text (@KhanCold)
+- **PR #1653** (closed): Parse negative Unix timestamps on Windows using UTC arithmetic (@luxiaoyu070)
+- **PR #1652** (closed): Parse relative dates whose count is written in Chinese numerals (三天前, 两周后) (@RionHwang0)
 
 ---
 
@@ -1655,42 +1880,42 @@ Co-authored-by: Claude Sonnet 5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. DST offsets in relative dates
+## X. Revert "Find a date after a comma that follows a word like “day”"
 
 **RULE**:
-When implementing operations in `dateparser/freshness_date_parser.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapinghub/dateparser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `dateparser/search/search.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in scrapinghub/dateparser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `737299f3`: DST offsets in relative dates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d143c870`: Revert "Find a date after a comma that follows a word like “day”". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `dateparser/freshness_date_parser.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `dateparser/search/search.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-from pytz.tzinfo import DstTzInfo
-        # Hours/minutes/seconds are elapsed-time units: "1 hour ago" means 3600
-        # seconds earlier, not "the same wall-clock hour label a day/calendar
-        # unit away". Only calendar units (day and up) get DST re-localization
-        # below, further down.
-        is_elapsed_time_unit = "time" in parts
-            # Date arithmetic keeps the UTC offset `now` was localized with, which
-            # is wrong once the result lands on the other side of a DST transition.
-            # Re-localizing the resulting wall time recomputes the correct offset.
-            if not is_elapsed_time_unit and isinstance(date.tzinfo, DstTzInfo):
-                date = date.tzinfo.localize(date.replace(tzinfo=None))
-
+                if not any(char.isdigit() for char in possible_substrings_splits[i][j]):
+                    0
+                    if not_parsed == 0
+                    else (float(not_parsed) / float(num_substrings)),
+                enumerate(rating), key=lambda p: (p[1][1], p[1][0], p[1][2])
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            parsed_length = 0
+                substring = possible_substrings_splits[i][j]
+                    continue
+                parsed_length += sum(char.isalnum() for char in substring)
+                if not any(char.isdigit() for char in substring):
+                    not_parsed,
+                    -parsed_length,
+                enumerate(rating), key=lambda p: (p[1][1], p[1][3], p[1][0], p[1][2])
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `737299f3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d143c870` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

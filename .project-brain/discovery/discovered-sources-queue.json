@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T20:10:55.834Z",
+  "updated_at": "2026-12-15T20:24:50.596Z",
   "stats": {
-    "total_discovered": 18858,
-    "approved_pending_harvest": 17946,
+    "total_discovered": 18867,
+    "approved_pending_harvest": 17955,
     "harvested_count": 0,
     "rejected_count": 912,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17883,
+      "COMMUNITY_AND_EXPERT": 17892,
       "OFFICIAL_DOCUMENTATION": 555,
       "STANDARDS_AND_SPECIFICATIONS": 236,
       "ENGINEERING_BLOGS": 11,
@@ -408522,6 +408522,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/miso-belica-justext-learnings.md",
         "fileName": "miso-belica-justext-learnings.md"
+      }
+    },
+    "SRC-C24F7091D107": {
+      "id": "SRC-C24F7091D107",
+      "url": "https://github.com/SeaQL/.github/blob/master/AI_POLICY.md",
+      "title": "https://github.com/SeaQL/.github/blob/master/AI_POLICY.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T20:24:49.209Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
+        "fileName": "seaql-sea-orm-learnings.md"
+      }
+    },
+    "SRC-2506DADAA63E": {
+      "id": "SRC-2506DADAA63E",
+      "url": "https://www.arcodash.com/",
+      "title": "https://www.arcodash.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T20:24:49.380Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
+        "fileName": "seaql-sea-orm-learnings.md"
+      }
+    },
+    "SRC-BA05E419AB4B": {
+      "id": "SRC-BA05E419AB4B",
+      "url": "https://img.shields.io/github/stars/arcodash/arcodash.svg?style=social",
+      "title": "https://img.shields.io/github/stars/arcodash/arcodash.svg?style=social",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T20:24:49.570Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
+        "fileName": "seaql-sea-orm-learnings.md"
+      }
+    },
+    "SRC-7BEE346EF2D4": {
+      "id": "SRC-7BEE346EF2D4",
+      "url": "https://github.com/arcodash/arcodash",
+      "title": "https://github.com/arcodash/arcodash",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T20:24:49.736Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
+        "fileName": "seaql-sea-orm-learnings.md"
+      }
+    },
+    "SRC-CE0EDF61708D": {
+      "id": "SRC-CE0EDF61708D",
+      "url": "https://caido.io/",
+      "title": "https://caido.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T20:24:49.900Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
+        "fileName": "seaql-sea-orm-learnings.md"
+      }
+    },
+    "SRC-D96EB29646DE": {
+      "id": "SRC-D96EB29646DE",
+      "url": "https://firstlook.gg/",
+      "title": "https://firstlook.gg/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T20:24:50.071Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
+        "fileName": "seaql-sea-orm-learnings.md"
+      }
+    },
+    "SRC-A516B848B6F7": {
+      "id": "SRC-A516B848B6F7",
+      "url": "https://lap.dev/",
+      "title": "https://lap.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T20:24:50.268Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
+        "fileName": "seaql-sea-orm-learnings.md"
+      }
+    },
+    "SRC-81F16EE90A4C": {
+      "id": "SRC-81F16EE90A4C",
+      "url": "https://img.shields.io/github/stars/lapce/lapdev.svg?style=social",
+      "title": "https://img.shields.io/github/stars/lapce/lapdev.svg?style=social",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T20:24:50.432Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
+        "fileName": "seaql-sea-orm-learnings.md"
+      }
+    },
+    "SRC-92D46162B3AB": {
+      "id": "SRC-92D46162B3AB",
+      "url": "https://github.com/lapce/lapdev",
+      "title": "https://github.com/lapce/lapdev",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T20:24:50.596Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
+        "fileName": "seaql-sea-orm-learnings.md"
       }
     }
   }

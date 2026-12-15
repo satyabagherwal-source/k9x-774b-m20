@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "03305a6e",
+    "sourceVersion": "a19c324f",
     "license": "Apache-2.0",
-    "contentHash": "9a11ef2e716ec09c0555301d3d49291b676fffdbaee0f8dbf63c1a3cdf6c7ec4",
-    "lastHarvestedAt": "2026-12-14T22:56:06.878Z",
+    "contentHash": "c9234d60bd75f8b8baa72c1eaf2333e069019618fd9a085c4184d724aa92d12f",
+    "lastHarvestedAt": "2026-12-15T20:24:36.708Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -7243,10 +7243,10 @@
     "repository": "SeaQL/sea-orm",
     "platform": "github",
     "sourceUrl": "https://github.com/SeaQL/sea-orm",
-    "sourceVersion": "568447b0",
+    "sourceVersion": "84f933dc",
     "license": "Apache-2.0",
-    "contentHash": "717d5f2bea72bb9f8b7fc052ce7ce13607ed0c429600484889fc1ccf57d0dfd4",
-    "lastHarvestedAt": "2026-12-09T13:47:14.254Z",
+    "contentHash": "f78eba0c36c7d56417902b9d389729358c129ce17a2d20e850b987239fd6fe7e",
+    "lastHarvestedAt": "2026-12-15T20:24:40.649Z",
     "learningId": "learn-github-seaql-sea-orm"
   },
   "mobilenativefoundation-store": {
@@ -9923,10 +9923,10 @@
     "repository": "scrapinghub/dateparser",
     "platform": "github",
     "sourceUrl": "https://github.com/scrapinghub/dateparser",
-    "sourceVersion": "51405bfb",
+    "sourceVersion": "07608423",
     "license": "BSD-3-Clause",
-    "contentHash": "e2884d043376b22bd1e7c51b3f844234122333b7b947813e21fd817cea8687d2",
-    "lastHarvestedAt": "2026-12-07T14:50:37.990Z",
+    "contentHash": "bd4dce61626f58fa8c2a4db6571518bfa81235d6ed9e2b90bf2191575bd2bc85",
+    "lastHarvestedAt": "2026-12-15T20:24:30.850Z",
     "learningId": "learn-github-scrapinghub-dateparser"
   },
   "google-closure-compiler": {

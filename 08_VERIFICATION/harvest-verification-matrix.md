@@ -19191,3 +19191,6 @@
 | `CYCLE-20261215-F3KI` | `2026-12-15T19:55:04.530Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14217` | Yes (`e60d70ba...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T19:55:43.773Z` | `sozercan-kaset` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-7F68AB7E` [Domain D] | Yes (`48b8cf03...`) |
 | `CYCLE-20261215-ZATG` | `2026-12-15T20:10:47.044Z` | `miso-belica/jusText` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/miso-belica-justext-learnings.md` | Yes (`52ad5769...`) |
+| `CYCLE-20261215-GYGS` | `2026-12-15T20:24:30.844Z` | `scrapinghub/dateparser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14218` | Yes (`bd4dce61...`) |
+| `CYCLE-20261215-H2ZH` | `2026-12-15T20:24:36.701Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7938` | Yes (`c9234d60...`) |
+| `CYCLE-20261215-H60Z` | `2026-12-15T20:24:40.643Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14219` | Yes (`f78eba0c...`) |

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T20:10:47.122Z",
-  "total_cycles_completed": 18071,
-  "total_learnings_persisted": 18071,
-  "total_rules_promoted": 15391,
+  "last_updated": "2026-12-15T20:24:40.656Z",
+  "total_cycles_completed": 18074,
+  "total_learnings_persisted": 18074,
+  "total_rules_promoted": 15394,
   "history": [
-    {
-      "timestamp": "2026-12-14T20:38:24.517Z",
-      "repository": "igorescodro/alkaa",
-      "learningId": "learn-github-igorescodro-alkaa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T20:38:33.915Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T20:51:55.342Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T20:51:59.830Z",
       "repository": "argoproj/argo-events",
@@ -1403,6 +1382,27 @@
       "repository": "miso-belica/jusText",
       "learningId": "learn-github-miso-belica-justext",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T20:24:30.858Z",
+      "repository": "scrapinghub/dateparser",
+      "learningId": "learn-github-scrapinghub-dateparser",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T20:24:36.715Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T20:24:40.656Z",
+      "repository": "SeaQL/sea-orm",
+      "learningId": "learn-github-seaql-sea-orm",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

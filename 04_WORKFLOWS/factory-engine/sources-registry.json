@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T20:10:55.192Z",
-    "lastVerified": "2026-12-15T20:10:55.192Z",
+    "lastChecked": "2026-12-15T20:24:44.677Z",
+    "lastVerified": "2026-12-15T20:24:44.677Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -323,8 +323,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T19:28:18.917Z",
-    "lastVerified": "2026-12-15T19:28:18.917Z",
+    "lastChecked": "2026-12-15T20:24:36.489Z",
+    "lastVerified": "2026-12-15T20:24:36.489Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1525,11 +1525,21 @@
     "lastVerified": "2026-12-15T18:12:02.477Z"
   },
   "seaql-sea-orm": {
-    "name": "sea-orm",
+    "name": "SeaQL/sea-orm",
     "officialUrl": "https://github.com/SeaQL/sea-orm",
-    "lastChecked": "2026-12-14T14:27:24.898Z",
-    "revisionIdentifier": "568447b0",
-    "lastVerified": "2026-12-14T14:27:24.898Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-15T20:24:38.530Z",
+    "lastVerified": "2026-12-15T20:24:38.530Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-seaql-sea-orm",
+    "contentHash": "f78eba0c36c7d56417902b9d389729358c129ce17a2d20e850b987239fd6fe7e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "falkordb-falkordb": {
     "name": "FalkorDB/FalkorDB",
@@ -2219,22 +2229,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T12:24:36.161Z",
-    "lastVerified": "2026-12-15T12:24:36.161Z",
+    "lastChecked": "2026-12-15T20:24:35.327Z",
+    "lastVerified": "2026-12-15T20:24:35.327Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "9a11ef2e716ec09c0555301d3d49291b676fffdbaee0f8dbf63c1a3cdf6c7ec4",
+    "contentHash": "c9234d60bd75f8b8baa72c1eaf2333e069019618fd9a085c4184d724aa92d12f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "03305a6e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -3006,9 +3015,9 @@
   "cdk-team-cdk": {
     "name": "CDK",
     "officialUrl": "https://github.com/cdk-team/CDK",
-    "lastChecked": "2026-12-14T17:47:37.369Z",
+    "lastChecked": "2026-12-15T20:24:28.970Z",
     "revisionIdentifier": "69da22ad",
-    "lastVerified": "2026-12-14T17:47:37.369Z"
+    "lastVerified": "2026-12-15T20:24:28.970Z"
   },
   "lioensky-vcptoolbox": {
     "name": "lioensky/VCPToolBox",
@@ -6558,9 +6567,9 @@
   "crate-ci-typos": {
     "name": "typos",
     "officialUrl": "https://github.com/crate-ci/typos",
-    "lastChecked": "2026-12-14T05:02:16.663Z",
+    "lastChecked": "2026-12-15T20:24:21.489Z",
     "revisionIdentifier": "60a2afea",
-    "lastVerified": "2026-12-14T05:02:16.663Z"
+    "lastVerified": "2026-12-15T20:24:21.489Z"
   },
   "hf-mudler-locate-anything.cpp-gguf": {
     "name": "mudler/locate-anything.cpp-gguf",
@@ -10607,5 +10616,29 @@
     "lastChecked": "2026-12-15T20:10:45.159Z",
     "revisionIdentifier": "576b4d3e",
     "lastVerified": "2026-12-15T20:10:45.159Z"
+  },
+  "scrapinghub-dateparser": {
+    "name": "scrapinghub/dateparser",
+    "officialUrl": "https://github.com/scrapinghub/dateparser",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-15T20:24:28.548Z",
+    "lastVerified": "2026-12-15T20:24:28.548Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-scrapinghub-dateparser",
+    "contentHash": "bd4dce61626f58fa8c2a4db6571518bfa81235d6ed9e2b90bf2191575bd2bc85",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "alexdrone-render": {
+    "name": "Render",
+    "officialUrl": "https://github.com/alexdrone/Render",
+    "lastChecked": "2026-12-15T20:24:26.476Z",
+    "revisionIdentifier": "0955baef",
+    "lastVerified": "2026-12-15T20:24:26.476Z"
   }
 }

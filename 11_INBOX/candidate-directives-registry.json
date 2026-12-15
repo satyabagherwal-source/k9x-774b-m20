@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T20:10:59.714Z",
+  "last_updated": "2026-12-15T20:24:51.361Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1632,11 +1632,11 @@
       "learning_id": "learn-huggingface-openmoss-team-moss-image-base"
     },
     {
-      "id": "CD-CHNC",
+      "id": "CD-HBJ1",
       "directive_title": "Empirical Invariant Guard in mod.rs",
-      "source_repo": "provablehq-snarkos-learnings",
+      "source_repo": "aleo-labs-protocol-snarkos-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-CHNC-empirical-invariant-guard-in-mod-rs.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-HBJ1-empirical-invariant-guard-in-mod-rs.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-15",
@@ -152639,6 +152639,55 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9785EC-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-HA7S",
+      "directive_title": "Revert \"Find a date after a comma that follows a word like “day”\"",
+      "source_repo": "scrapinghub-dateparser-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HA7S-revert-find-a-date-after-a-comma-that-follows-a-word-like-day.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-HEAP",
+      "directive_title": "Add arcodash to Built with SeaORM",
+      "source_repo": "seaql-sea-orm-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HEAP-add-arcodash-to-built-with-seaorm.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-452E74",
+      "directive_title": "Revert \"Find a date after a comma that follows a word like “day”\"",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "scrapinghub-dateparser",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-452E74-revert-find-a-date-after-a-comma-that-fo.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-584B70",
+      "directive_title": "Empirical Invariant Guard in mod.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aleo-labs-protocol-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-584B70-empirical-invariant-guard-in-mod-rs.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-927978",
+      "directive_title": "Add arcodash to Built with SeaORM",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "seaql-sea-orm",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-927978-add-arcodash-to-built-with-seaorm.md",
       "staged_date": "2026-12-15"
     }
   ]

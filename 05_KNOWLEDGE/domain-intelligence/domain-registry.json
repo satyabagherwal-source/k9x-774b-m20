@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T20:10:59.973Z",
+  "last_updated": "2026-12-15T20:24:51.842Z",
   "total_records": 4142,
   "domains": {
     "A": {
@@ -10246,10 +10246,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "8966ee9c5ad7f4f1c94c8236a2e87b570317e9825a1b8bd9b8f058729fd22e6c",
-      "created_at": "2026-12-15T16:36:14.953Z"
+      "content_hash": "5e516875c12b0697bb9b14985269489b2ea8f4e9b73778243e7093571e81efb6",
+      "created_at": "2026-12-15T20:24:37.511Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -25664,8 +25664,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "90e3cead70effff3d45a7ec4c99fe9dabb23a079f611d4829b780526770a0166",
-      "created_at": "2026-12-14T22:56:21.285Z"
+      "content_hash": "1fe57f96cc76c4738fe760a334b569edd2c359eb89b8624987f4535b7e913c30",
+      "created_at": "2026-12-15T20:24:48.169Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -26463,8 +26463,8 @@
       "title": "Architecture Intelligence: SeaQL/sea-orm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-seaql-sea-orm-architecture-intelligence-seaql-sea-orm-core-invariants.md",
       "repository": "SeaQL/sea-orm",
-      "content_hash": "002ccc4f1245b9a6f5a8e3646138c6960f0416dc22a3f1f8823f8ae1bcdf8791",
-      "created_at": "2026-12-05T04:41:38.825Z"
+      "content_hash": "f7d14765cc4fe74857384c6179c2d6c954d663c91609e9c1ca836de0e981ac67",
+      "created_at": "2026-12-15T20:24:41.471Z"
     },
     "domain_intelligence-architecture-intelligence-seaql-sea-orm-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-seaql-sea-orm-learnings-core-invariants",
@@ -26472,8 +26472,8 @@
       "title": "Architecture Intelligence: seaql-sea-orm-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-seaql-sea-orm-learnings-architecture-intelligence-seaql-sea-orm-learnings-core-i.md",
       "repository": "seaql-sea-orm-learnings",
-      "content_hash": "3dc4d020ba55be03eac36b52830dff070b3a0e1ffb3ac58075d023b41f92b54b",
-      "created_at": "2026-12-05T04:41:43.842Z"
+      "content_hash": "f3120c894c7c5dee49ee1360dc74c71a996ddec5fb62cbec69bb3c4f6cc9b0b6",
+      "created_at": "2026-12-15T20:24:51.842Z"
     },
     "domain_intelligence-research-knowledge-intelligence-divagr1925-qwen3-5-4b-qwenputer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-divagr1925-qwen3-5-4b-qwenputer-core-invariants",
@@ -56198,8 +56198,8 @@
       "title": "Technical Construction Intelligence: scrapinghub/dateparser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapinghub-dateparser-technical-construction-intelligence-scrapinghub-dateparse.md",
       "repository": "scrapinghub/dateparser",
-      "content_hash": "abcba9260f094fee59dca52c1b643b91efad49cb54d7a954e6aece366e671bcb",
-      "created_at": "2026-12-07T14:50:38.643Z"
+      "content_hash": "df980f80a322cb524be4e012ef3e52fb630876d7af86aa05e36b90a4e749749e",
+      "created_at": "2026-12-15T20:24:31.746Z"
     },
     "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-scrapinghub-dateparser-learnings-core-invari",
@@ -56207,8 +56207,8 @@
       "title": "Technical Construction Intelligence: scrapinghub-dateparser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapinghub-dateparser-learnings-technical-construction-intelligence-scrapinghub.md",
       "repository": "scrapinghub-dateparser-learnings",
-      "content_hash": "b2515f0e1e1ba30bc9c6a77825a2db420c7f1f411a6623f132e8dc35db9f2c4a",
-      "created_at": "2026-12-07T14:51:29.620Z"
+      "content_hash": "9d3fb514c8a7717974162a6f1522edb64c39f9c5bb223cbf82ac25146ffd7aa4",
+      "created_at": "2026-12-15T20:24:46.506Z"
     },
     "DOM-K-6331D64D": {
       "record_id": "DOM-K-6331D64D",

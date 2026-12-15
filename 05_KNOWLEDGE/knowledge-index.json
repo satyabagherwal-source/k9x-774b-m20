@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T20:11:00.216Z",
+  "last_updated": "2026-12-15T20:24:52.167Z",
   "total_verified_learnings": 9328,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36148,
+  "total_items": 36152,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "a19c324f",
-      "content_hash": "8966ee9c5ad7f4f1c94c8236a2e87b570317e9825a1b8bd9b8f058729fd22e6c",
+      "content_hash": "5e516875c12b0697bb9b14985269489b2ea8f4e9b73778243e7093571e81efb6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T16:36:14.953Z"
+      "persisted_at": "2026-12-15T20:24:37.511Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "a19c324f",
-      "content_hash": "9fe96eb86ee0a4b4ecad5da449c4101b48434001ff6b62af3f98bc96f61b6e68",
+      "content_hash": "9d17570ea230f5026e6e04ef3b6416a59ded9949bdc9b0bef68ea97646dae763",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T16:36:15.254Z"
+      "persisted_at": "2026-12-15T20:24:37.843Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -213626,26 +213626,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7938,
       "title": "Empirical Invariant Guard in mod.rs",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "a19c324f",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-15T16:36:13.892Z"
+      "verified_at": "2026-12-15T20:24:36.288Z"
     },
     "candidate_directive-empirical-invariant-guard-in-mod-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-mod-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-CHNC-empirical-invariant-guard-in-mod-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HBJ1-empirical-invariant-guard-in-mod-rs.md",
       "title": "Empirical Invariant Guard in mod.rs",
-      "repository": "provablehq-snarkos-learnings",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "993d0eb550137b72d541fd800827f59215410a4e6cb0e1b3fd356b5d04de2d12",
+      "content_hash": "4e67f2755127562caf89d5f918ae3d3224d9d81273cfff8f4adc1c59cc13d68a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T16:37:05.497Z"
+      "persisted_at": "2026-12-15T20:24:47.774Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants",
@@ -217865,13 +217865,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "a19c324f",
-      "content_hash": "8dbf7a9179cf9b4228159e588d7b18f3b223c660f9c3789e2a6910e6513cc4ca",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "content_hash": "c9234d60bd75f8b8baa72c1eaf2333e069019618fd9a085c4184d724aa92d12f",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -218099,7 +218099,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T16:36:13.892Z",
+      "verified_at": "2026-12-15T20:24:36.288Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271695,9 +271695,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "90e3cead70effff3d45a7ec4c99fe9dabb23a079f611d4829b780526770a0166",
+      "content_hash": "1fe57f96cc76c4738fe760a334b569edd2c359eb89b8624987f4535b7e913c30",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T22:56:21.285Z"
+      "persisted_at": "2026-12-15T20:24:48.169Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -271707,9 +271707,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8e9c12027a542de1416a56b5b648c955d4f8db5c10e566c0115bead9a470451",
+      "content_hash": "71eccbebf46de955012da2af2749c7d8bdc25fbd5a60d322c4ab9351cd43f993",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T22:56:21.704Z"
+      "persisted_at": "2026-12-15T20:24:48.499Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -276831,8 +276831,8 @@
       "slug": "seaql-sea-orm",
       "platform": "github",
       "source_url": "https://github.com/SeaQL/sea-orm",
-      "source_version": "568447b0",
-      "content_hash": "717d5f2bea72bb9f8b7fc052ce7ce13607ed0c429600484889fc1ccf57d0dfd4",
+      "source_version": "84f933dc",
+      "content_hash": "f78eba0c36c7d56417902b9d389729358c129ce17a2d20e850b987239fd6fe7e",
       "dossier_path": "07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
       "promoted_rules": [
@@ -276865,6 +276865,11 @@
           "number": 13164,
           "title": "decouple dialect schema probes from sqlx-* features",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14219,
+          "title": "Add arcodash to Built with SeaORM",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276872,7 +276877,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T13:47:13.787Z",
+      "verified_at": "2026-12-15T20:24:40.134Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276914,10 +276919,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-seaql-sea-orm-architecture-intelligence-seaql-sea-orm-core-invariants.md",
       "title": "Architecture Intelligence: SeaQL/sea-orm Core Invariants",
       "repository": "SeaQL/sea-orm",
-      "source_version": "f6fe07db",
-      "content_hash": "002ccc4f1245b9a6f5a8e3646138c6960f0416dc22a3f1f8823f8ae1bcdf8791",
+      "source_version": "84f933dc",
+      "content_hash": "f7d14765cc4fe74857384c6179c2d6c954d663c91609e9c1ca836de0e981ac67",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T04:41:38.825Z"
+      "persisted_at": "2026-12-15T20:24:41.471Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-seaql-sea-orm": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-seaql-sea-orm",
@@ -276926,10 +276931,10 @@
       "relative_path": "08_VERIFICATION/seaql-sea-orm-verification-protocol-empirical-defect-shield-for-seaql-sea-orm.md",
       "title": "Verification Protocol: Empirical Defect Shield for SeaQL/sea-orm",
       "repository": "SeaQL/sea-orm",
-      "source_version": "568447b0",
-      "content_hash": "7fb3ed68cc889b2537a9fc157598dcf80bc972c1c4de05103eaa81e06ed9b39e",
+      "source_version": "84f933dc",
+      "content_hash": "5c3d030c23c5db87ecfc1a25376fbf2067c949a6e29ebf396880f7adce2c7a8a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T13:47:15.486Z"
+      "persisted_at": "2026-12-15T20:24:41.865Z"
     },
     "rule-8772": {
       "learning_id": "rule-8772",
@@ -276977,9 +276982,9 @@
       "title": "Architecture Intelligence: seaql-sea-orm-learnings Core Invariants",
       "repository": "seaql-sea-orm-learnings",
       "source_version": "HEAD",
-      "content_hash": "3dc4d020ba55be03eac36b52830dff070b3a0e1ffb3ac58075d023b41f92b54b",
+      "content_hash": "f3120c894c7c5dee49ee1360dc74c71a996ddec5fb62cbec69bb3c4f6cc9b0b6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-05T04:41:43.842Z"
+      "persisted_at": "2026-12-15T20:24:51.842Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-seaql-sea-orm-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-seaql-sea-orm-learnings",
@@ -276989,9 +276994,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for seaql-sea-orm-learnings",
       "repository": "seaql-sea-orm-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d6841ffbc160dd27afa6704ddf99bc5ff502987666940e43e58a93480807e30",
+      "content_hash": "47f1036eebe508417dd2d74f09ef9d1b02cea10fb7e423f68dfb832103a9873d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T04:41:44.112Z"
+      "persisted_at": "2026-12-15T20:24:52.167Z"
     },
     "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer": {
       "learning_id": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
@@ -283265,8 +283270,8 @@
       "slug": "scrapinghub-dateparser",
       "platform": "github",
       "source_url": "https://github.com/scrapinghub/dateparser",
-      "source_version": "51405bfb",
-      "content_hash": "e2884d043376b22bd1e7c51b3f844234122333b7b947813e21fd817cea8687d2",
+      "source_version": "07608423",
+      "content_hash": "bd4dce61626f58fa8c2a4db6571518bfa81235d6ed9e2b90bf2191575bd2bc85",
       "dossier_path": "07_PROJECT_LEARNING/scrapinghub-dateparser-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/scrapinghub-dateparser-learnings.md",
       "promoted_rules": [
@@ -283289,6 +283294,11 @@
           "number": 12775,
           "title": "DST offsets in relative dates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14218,
+          "title": "Revert \"Find a date after a comma that follows a word like “day”\"",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -283296,7 +283306,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T14:50:37.652Z",
+      "verified_at": "2026-12-15T20:24:30.297Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -283350,10 +283360,10 @@
       "relative_path": "08_VERIFICATION/scrapinghub-dateparser-verification-protocol-empirical-defect-shield-for-scrapin.md",
       "title": "Verification Protocol: Empirical Defect Shield for scrapinghub/dateparser",
       "repository": "scrapinghub/dateparser",
-      "source_version": "51405bfb",
-      "content_hash": "447ba0cf1b70dfa36e746930488c01a3f581ba899e37843496b160d2c170bcd5",
+      "source_version": "07608423",
+      "content_hash": "abb6516a0c5b359f5e16e6f312b809a7751e8b1970f939e09c01c5208fb7fa80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:50:38.926Z"
+      "persisted_at": "2026-12-15T20:24:32.098Z"
     },
     "learn-github-signerlabs-klee": {
       "learning_id": "learn-github-signerlabs-klee",
@@ -283536,9 +283546,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for scrapinghub-dateparser-learnings",
       "repository": "scrapinghub-dateparser-learnings",
       "source_version": "HEAD",
-      "content_hash": "26576f90690d70d1be8539909e1a294173a75659c252710b0d153708181495df",
+      "content_hash": "7190a67ac4dab013f470b70a97e1ebd03dc75f07d2314af0453ff18afbb79e1b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T14:51:29.984Z"
+      "persisted_at": "2026-12-15T20:24:46.834Z"
     },
     "candidate_directive-docs-banner-linking-to-klee-for-mac-chinese-readme": {
       "item_id": "candidate_directive-docs-banner-linking-to-klee-for-mac-chinese-readme",
@@ -419223,10 +419233,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-scrapinghub-dateparser-technical-construction-intelligence-scrapinghub-dateparse.md",
       "title": "Technical Construction Intelligence: scrapinghub/dateparser Core Invariants",
       "repository": "scrapinghub/dateparser",
-      "source_version": "51405bfb",
-      "content_hash": "abcba9260f094fee59dca52c1b643b91efad49cb54d7a954e6aece366e671bcb",
+      "source_version": "07608423",
+      "content_hash": "df980f80a322cb524be4e012ef3e52fb630876d7af86aa05e36b90a4e749749e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T14:50:38.643Z"
+      "persisted_at": "2026-12-15T20:24:31.746Z"
     },
     "rule-11937": {
       "learning_id": "rule-11937",
@@ -419314,9 +419324,9 @@
       "title": "Technical Construction Intelligence: scrapinghub-dateparser-learnings Core Invariants",
       "repository": "scrapinghub-dateparser-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2515f0e1e1ba30bc9c6a77825a2db420c7f1f411a6623f132e8dc35db9f2c4a",
+      "content_hash": "9d3fb514c8a7717974162a6f1522edb64c39f9c5bb223cbf82ac25146ffd7aa4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T14:51:29.620Z"
+      "persisted_at": "2026-12-15T20:24:46.506Z"
     },
     "candidate_directive-docker-drop-shell-from-distroless-images": {
       "item_id": "candidate_directive-docker-drop-shell-from-distroless-images",
@@ -505877,6 +505887,58 @@
       "content_hash": "59bae8da3cf6c9bdd2943171f98237b117d31070a38eb9d7c99c13aaa748bae7",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T20:10:56.240Z"
+    },
+    "rule-14218": {
+      "learning_id": "rule-14218",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14218,
+      "title": "Revert \"Find a date after a comma that follows a word like “day”\"",
+      "source_url": "https://github.com/scrapinghub/dateparser",
+      "source_version": "07608423",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T20:24:30.297Z"
+    },
+    "candidate_directive-revert-find-a-date-after-a-comma-that-follows-a-word-like-day": {
+      "item_id": "candidate_directive-revert-find-a-date-after-a-comma-that-follows-a-word-like-day",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HA7S-revert-find-a-date-after-a-comma-that-follows-a-word-like-day.md",
+      "title": "Revert \"Find a date after a comma that follows a word like “day”\"",
+      "repository": "scrapinghub-dateparser-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c086ba74e1f05602bb05f9a2af72f23973b86272e02b5e76b7bcd7023ccc7fa6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T20:24:46.073Z"
+    },
+    "rule-14219": {
+      "learning_id": "rule-14219",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14219,
+      "title": "Add arcodash to Built with SeaORM",
+      "source_url": "https://github.com/SeaQL/sea-orm",
+      "source_version": "84f933dc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T20:24:40.134Z"
+    },
+    "candidate_directive-add-arcodash-to-built-with-seaorm": {
+      "item_id": "candidate_directive-add-arcodash-to-built-with-seaorm",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HEAP-add-arcodash-to-built-with-seaorm.md",
+      "title": "Add arcodash to Built with SeaORM",
+      "repository": "seaql-sea-orm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "edd78e6e38b333eb5c1b9805e5461f089c971e48929575d690c42c08cdbf8682",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T20:24:51.361Z"
     }
   },
   "ai-builder-brain": {
