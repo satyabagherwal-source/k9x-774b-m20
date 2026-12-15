@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261212-A9BA",
-    "timestamp": "2026-12-12T20:56:17.062Z",
-    "repository": "PeerDB-io/peerdb",
-    "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "02df2856916869d083810a2a3155811d6d53f77c00ad5ae01a2d5aada2de9390",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261212-2B3H",
-    "timestamp": "2026-12-12T21:18:05.741Z",
-    "repository": "SteelmanLabs/Dexter-1-0.8B",
-    "learningId": "learn-huggingface-steelmanlabs-dexter-1-0-8b",
-    "contentHash": "5c3504a96f7e08d0155f6aa72cb19e594982e27dedae44e5f1825533ae659ce0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261212-2LY8",
     "timestamp": "2026-12-12T21:18:19.808Z",
     "repository": "dosco/deeporg",
@@ -7490,6 +7460,36 @@
     "repository": "envoyproxy/envoy",
     "learningId": "learn-github-envoyproxy-envoy",
     "contentHash": "d648fdcaf87b4bae882214cc4072e9a3ed731b6187f779c45f4e0d4a7830c0a2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-3EP5",
+    "timestamp": "2026-12-15T07:10:09.449Z",
+    "repository": "touchlab/Kermit",
+    "learningId": "learn-github-touchlab-kermit",
+    "contentHash": "427f0dcd07d29cdaf88ae2e5dc316388ea23b4cacafe51cb79da34e516833dc9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-3N8Z",
+    "timestamp": "2026-12-15T07:10:20.531Z",
+    "repository": "ytsaurus/ytsaurus",
+    "learningId": "learn-github-ytsaurus-ytsaurus",
+    "contentHash": "c763d1927c5ca71506c5c3592762cf042888cc7f82b274477ff76240c6c9bc74",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

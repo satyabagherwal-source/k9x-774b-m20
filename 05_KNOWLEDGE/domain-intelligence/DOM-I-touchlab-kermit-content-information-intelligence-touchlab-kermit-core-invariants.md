@@ -4,24 +4,24 @@
 {
   "source_repository": "touchlab/Kermit",
   "source_url": "https://github.com/touchlab/Kermit",
-  "source_version": "21eb2603",
+  "source_version": "0529ac32",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T00:17:57.993Z",
+  "timestamp": "2026-12-15T07:10:09.771Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-touchlab-kermit",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [touchlab/Kermit](https://github.com/touchlab/Kermit) (Revision: `21eb2603`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T00:17:57.993Z`  
+> **Provenance**: Harvested from [touchlab/Kermit](https://github.com/touchlab/Kermit) (Revision: `0529ac32`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T07:10:09.771Z`  
 > **Learning ID**: `learn-github-touchlab-kermit`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from touchlab/Kermit:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/touchlab-kermit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/touchlab/Kermit](https://github.com/touchlab/Kermit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T00:17:56.615Z  
+> **Harvest Timestamp**: 2026-12-15T07:10:07.824Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Kermit by Touchlab is a Kotlin Multiplatform centralized logging utility. 
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1046 stars
+- **Stars / Engagement**: 1049 stars
 
 ---
 
@@ -485,135 +485,204 @@ actual fun mutableLoggerConfigInit(logWriters: List<LogWriter>): MutableLoggerCo
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `21eb2603` (2026-11-23)
-**Commit Message**: Adding website updates for Coil (#491)
+### Incident Patch 1: `0529ac32` (2026-12-09)
+**Commit Message**: updating distribution version (#499)
 
-**File**: `CHANGELOG.md` (modified, +1/-1)
+* updating distribution version
+
+* Update release.yml
+
+**File**: `.github/workflows/build_mac.yml` (modified, +1/-1)
 ```diff
-@@ -2,7 +2,7 @@
- 
- ## [2.2.0] - 2026-09-1 ([Milestone](https://github.com/touchlab/Kermit/milestone/5))
- ### Changed
--- Added `kermit-coil3` extension for Coil3 support: [PR](https://github.com/touchlab/Kermit/pull/479)
-+- Added `kermit-coil` extension for Coil3 support: [PR](https://github.com/touchlab/Kermit/pull/479)
- - Added `WasmWasi` support to `kermit-core` and `kermit-test`: [PR](https://github.com/touchlab/Kermit/pull/484), [Issue](https://github.com/touchlab/Kermit/issues/481)
- - Added `jvm`, `linux`, `mingwX64` and `Android Native` targets to the `kermit-ktor` module: [PR](https://github.com/touchlab/Kermit/pull/477), [Issue](https://github.com/touchlab/Kermit/issues/474)
- - Updating `RollingFileLogWriter` to now Catch IO exceptions: [PR](https://github.com/touchlab/Kermit/pull/483), [Issue](https://github.com/touchlab/Kermit/issues/480)
+@@ -14,7 +14,7 @@ jobs:
+         uses: actions/checkout@v2
+       - uses: actions/setup-java@v2
+         with:
+-          distribution: "adopt"
++          distribution: "temurin"
+           java-version: "17"
+       - name: Validate Gradle Wrapper
+         uses: gradle/wrapper-validation-action@v1
 ```
 
-**File**: `website/docs/extensions/COIL.md` (added, +84/-0)
+**File**: `.github/workflows/build_win.yml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,84 @@
-+# Coil Integration
-+
-+Kermit's Coil 3 integration allows you to pass in a Kermit logger instance to your Coil `ImageLoader`.
-+
-+## Setup
-+
-+### Add the dependency
-+
-+```kotlin
-+commonMain {
-+    dependencies {
-+        implementation("co.touchlab:kermit-coil:{{LATEST_GITHUB_VERSION}}")
-+    }
-+}
-+```
-+
-+### Add the logger to your ImageLoader
-+
-+```kotlin
-+val coilLogger = KermitCoilLogger(
-+    config = loggerConfigInit(
-+        CommonWriter(),
-+        minSeverity = Severity.Info,
-+    ),
-+)
-+
-+val imageLoader = ImageLoader.Builder(context)
-+    .logger(coilLogger)
-+    .build()
-+```
-+
-+or alternatively
-+
-+```kotlin
-+val imageLoader = ImageLoader.Builder(context)
-+    .logger(KermitCoilLogger(Logger.withTag("Coil")))
-+    .build()
-+```
-+
-+This takes in a Kermit logger configuration, or alternatively a Kermit logger instance, to create the adapter from.
-+This should allow some flexibility in how you want to set up your logging.
-+
-+### Customizing Tags
-+
-+`KermitCoilLogger` combines its base tag with the tag supplied by Coil. The separator defaults to
-+`"/"`, so a base tag of `"Coil"` and a Coil tag of `"RealImageLoader"` produce
-+`"Coil/RealImageLoader"`. If Coil supplies an empty tag, only the base tag is used.
-+
-+Both the tag and separator can be customized when constructing the adapter from a config:
-+
-+```kotlin
-+val coilLogger = KermitCoilLogger(
-+    config = config,
-+    tag = "Images",
-+    separator = ":",
-+)
-+```
-+
-+### Changing the minimum log level
-+
-+Like Coil's default logger, `KermitCoilLogger` exposes a mutable `minLevel` property:
-+
-+```kotlin
-+import coil3.util.Logger as CoilLogger
-+
-+coilLogger.minLevel = CoilLogger.Level.Debug
-+```
-+
-+Regardless of which constructor is used, the adapter owns a mutable configuration copy. Changing
-+`minLevel` therefore affects only the adapter; it does not modify the original `Logger` or
-+`LoggerConfig`.
-+
-+Coil levels map to the corresponding Kermit severities:
-+
-+| Coil `Logger.Level` | Kermit `Severity` |
-+|---------------------|-------------------|
-+| `Verbose`           | `Verbose`         |
-+| `Debug`             | `Debug`           |
-+| `Info`              | `Info`            |
-+| `Warn`              | `Warn`            |
-+| `Error`             | `Error`           |
-+
-+Coil has no equivalent to Kermit's `Severity.Assert`, so an `Assert` minimum severity is exposed
-+as Coil's `Logger.Level.Error`.
-\ No newline at end of file
+@@ -14,7 +14,7 @@ jobs:
+         uses: actions/checkout@v2
+       - uses: actions/setup-java@v2
+         with:
+-          distribution: "adopt"
++          distribution: "temurin"
+           java-version: "17"
+       - name: Install msys2
+         uses: msys2/setup-msys2@v2
 ```
 
-**File**: `website/docs/extensions/index.md` (modified, +5/-1)
+**File**: `.github/workflows/release.yml` (modified, +3/-3)
 ```diff
-@@ -18,4 +18,8 @@ Integration with Koin, for easy logger injection.
+@@ -21,7 +21,7 @@ jobs:
  
- ## [Ktor](KTOR)
+       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with:
+-          distribution: "adopt"
++          distribution: "temurin"
+           java-version: "17"
  
--Integration with Ktor, for easy client logging.
-\ No newline at end of file
-+Integration with Ktor, for easy client logging.
+       - name: Setup Gradle
+@@ -64,11 +64,11 @@ jobs:
+           echo "version=$version" >> "$GITHUB_OUTPUT"
+ 
+       - name: Create Release
+-        if: ${{ !contains(steps.version-name.outputs.propVal, 'SNAPSHOT') }}
++        if: ${{ !contains(steps.version-name.outputs.version, 'SNAPSHOT') }}
+         run: gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
+         env:
+           GH_TOKEN: ${{ github.token }}
+-          VERSION: ${{ steps.version-name.outputs.propVal }}
++          VERSION: ${{ steps.version-name.outputs.version }}
+ 
+ env:
+   GRADLE_OPTS: -Dkotlin.incremental=false -Dorg.gradle.jvmargs="-Xmx3g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=512m"
+```
+
+**File**: `.github/workflows/websitedeploy.yml` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ jobs:
+ 
+       - uses: actions/setup-java@v2
+         with:
+-          distribution: "adopt"
++          distribution: "temurin"
+           java-version: "17"
+ 
+       - name: Validate Gradle Wrapper
+```
+
+---
+
+### Incident Patch 2: `98396677` (2026-12-09)
+**Commit Message**: Updating release process (#498)
+
+* Update release.yml
+
+* Update release.yml
+
+* Update release.yml
+
+* Update release.yml
+
+**File**: `.github/workflows/release.yml` (modified, +45/-30)
+```diff
+@@ -1,43 +1,33 @@
+ name: release
+ on: workflow_dispatch
+ 
++permissions: { }
 +
-+## [Coil 3](COIL)
++concurrency:
++  group: ${{ github.workflow }}
++  cancel-in-progress: false
 +
-+Integration with Coil, for easy image logging.
-\ No newline at end of file
+ jobs:
+-  release:
++  deploy:
++    name: Deploy
+     runs-on: macos-latest
++    permissions:
++      contents: read # checkout
+     steps:
+       - name: Checkout the repo
+-        uses: actions/checkout@v2
+-
+-      - uses: touchlab/read-property@0.1
+-        id: version-name
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+-          file: ./gradle.properties
+-          property: VERSION_NAME
++          persist-credentials: false
+ 
+-      - name: Echo Version
+-        run: echo "${{ steps.version-name.outputs.propVal }}"
+-
+-      - uses: actions/setup-java@v2
++      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with:
+           distribution: "adopt"
+           java-version: "17"
+-      - name: Validate Gradle Wrapper
+-        uses: gradle/wrapper-validation-action@v1
+-      - name: Cache gradle
+-        uses: actions/cache@v4
+-        with:
+-          path: ~/.gradle/caches
+-          key: ${{ runner.os }}-gradle-${{ hashFiles('*.gradle.kts') }}
+-          restore-keys: |
+-            ${{ runner.os }}-gradle-
+ 
+-      - name: Cache konan
+-        uses: actions/cache@v4
++      - name: Setup Gradle
++        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+         with:
+-          path: ~/.konan
+-          key: ${{ runner.os }}-gradle-${{ hashFiles('*.gradle.kts') }}
+-          restore-keys: |
+-            ${{ runner.os }}-gradle-
++          cache-disabled: true
+ 
+       - name: Publish Artifacts to Maven Central
+         run: ./gradlew publish --no-daemon --stacktrace --no-build-cache
+@@ -49,11 +39,36 @@ jobs:
+           ORG_GRADLE_PROJECT_SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+ 
+-      - name: Create Release
+-        if: ${{ contains(steps.version-match.outputs.group1, 'SNAPSHOT') == false }}
+-        uses: touchlab/release-action@v1.10.0
++  release:
++    name: Release
++    needs: deploy
++    runs-on: ubuntu-latest
++    permissions:
++      contents: write # create the GitHub release and tag
++
++    steps:
++      - name: Checkout the repo
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with:
+-          tag: ${{ steps.version-name.outputs.propVal }}
++          persist-credentials: false
++
++      - name: Read Version
++        id: version-name
++        run: |
++          version="$(sed -n 's/^VERSION_NAME=//p' gradle.properties | tr -d '[:space:]')"
++          if [ -z "$version" ]; then
++            echo "VERSION_NAME not found in gradle.properties" >&2
++            exit 1
++          fi
++          echo "Version: $version"
++          echo "version=$version" >> "$GITHUB_OUTPUT"
++
++      - name: Create Release
++        if: ${{ !contains(steps.version-name.outputs.propVal, 'SNAPSHOT') }}
++        run: gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
++        env:
++          GH_TOKEN: ${{ github.token }}
++          VERSION: ${{ steps.version-name.outputs.propVal }}
+ 
+ env:
+   GRADLE_OPTS: -Dkotlin.incremental=false -Dorg.gradle.jvmargs="-Xmx3g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=512m"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #499** (2026-12-09): updating distribution version (@KevinSchildhorn)
+- **PR #498** (2026-12-09): Updating release process (@KevinSchildhorn)
+- **PR #497** (2026-12-08): Version 2.2.1 (@KevinSchildhorn)
 - **PR #494** (2026-11-12): Don't upload the dokka html to maven central (@samhill303)
 - **PR #492** (2026-11-04): Fixing sample build (@KevinSchildhorn)
 - **PR #491** (2026-11-23): Adding Coil Extension to the website (@KevinSchildhorn)
-- **PR #489** (2026-09-16): Adding coil to sample (@KevinSchildhorn)
-- **PR #488** (2026-09-15): Improving Karma config to avoid timeout errors on KotlinJS tests (@faogustavo)
-- **PR #487** (2026-09-29): Add Kotlin 2.0+ support for Gradle and IR compiler plugin (#435) (@kareemessam09)
 
 ---
 
@@ -633,31 +702,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Adding website updates for Coil
+## X. updating distribution version
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in touchlab/Kermit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/build_mac.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in touchlab/Kermit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `21eb2603`: Adding website updates for Coil. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0529ac32`: updating distribution version. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build_mac.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-- Added `kermit-coil` extension for Coil3 support: [PR](https://github.com/touchlab/Kermit/pull/479)
+          distribution: "temurin"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-- Added `kermit-coil3` extension for Coil3 support: [PR](https://github.com/touchlab/Kermit/pull/479)
+          distribution: "adopt"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `21eb2603` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0529ac32` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

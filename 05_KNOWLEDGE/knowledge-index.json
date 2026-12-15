@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T07:00:01.432Z",
+  "last_updated": "2026-12-15T07:10:28.973Z",
   "total_verified_learnings": 9322,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35872,
+  "total_items": 35876,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "665c8db3c55f1c49d26d68b0f7d8be424de2027acd9fc8fc4a678622157df516",
+      "content_hash": "109bc4b81d88abc05310afc0f90e1e6e438e6ad6341821c672a3760a0d00b84c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T06:48:10.406Z"
+      "persisted_at": "2026-12-15T07:10:28.493Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d0ef479af664791cad29d39e1da77e4b93416d45acb3853911cff33378667c1",
+      "content_hash": "78de99402e2a9a8ddeda85fa7adf02ab12516f8cf580d50650acce54b563654d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:48:10.982Z"
+      "persisted_at": "2026-12-15T07:10:28.973Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -247113,8 +247113,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "6902318e",
-      "content_hash": "886f87e2c81ad7c08b1a806528920085c81c09317a6620952bc16b7aefc37a3c",
+      "source_version": "84680996",
+      "content_hash": "c763d1927c5ca71506c5c3592762cf042888cc7f82b274477ff76240c6c9bc74",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -247247,6 +247247,11 @@
           "number": 13911,
           "title": "убрать остатки Python-builder",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14125,
+          "title": "YQL-21692 prebuilt purecalc",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247254,7 +247259,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T03:00:52.567Z",
+      "verified_at": "2026-12-15T07:10:20.167Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247296,10 +247301,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ytsaurus-ytsaurus-architecture-intelligence-ytsaurus-ytsaurus-core-invariants.md",
       "title": "Architecture Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "34fb513d",
-      "content_hash": "fdc7818e5df64774b77421f7e5c85a693ddcccbd2a2eeb59b0f45fed4bc666b3",
+      "source_version": "84680996",
+      "content_hash": "43017d30b5b52f742691fa9f8539f13b0d4273230b2118a12a26d93441c1a8d6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T19:52:22.699Z"
+      "persisted_at": "2026-12-15T07:10:21.222Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ytsaurus-ytsaurus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ytsaurus-ytsaurus",
@@ -247308,10 +247313,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "6902318e",
-      "content_hash": "0a853ca2c9414a3d525bd26c3e9f3be4318979772ff1d28d597a5e2042d8a811",
+      "source_version": "84680996",
+      "content_hash": "845b3d8aadfc974de855df8814939a8d71de3205e8177e930c6b7e450f56f3cc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T03:00:53.756Z"
+      "persisted_at": "2026-12-15T07:10:21.525Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -247357,9 +247362,9 @@
       "title": "Architecture Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "b01cd68654f2a3f69c22382b8e9f037908e4ea93793019472d7a245492393e63",
+      "content_hash": "eeb012fd5fed59da5be541d987153d5d37eb6d3fdf936501574ca737bb71b5c7",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T17:36:52.121Z"
+      "persisted_at": "2026-12-15T07:10:27.149Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ytsaurus-ytsaurus-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ytsaurus-ytsaurus-learnings",
@@ -247369,9 +247374,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus-ytsaurus-learnings",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "70a05b09270c30e99fd5634883cb1a0bbf65b6a503a8fda6225a75f5dbc1e48e",
+      "content_hash": "142dc91b93c0b20188be0efc35146547806856d963511b800148dcbbf538c9cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T03:00:59.193Z"
+      "persisted_at": "2026-12-15T07:10:27.382Z"
     },
     "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
@@ -323717,8 +323722,8 @@
       "slug": "touchlab-kermit",
       "platform": "github",
       "source_url": "https://github.com/touchlab/Kermit",
-      "source_version": "21eb2603",
-      "content_hash": "498de7aea36d7683970730ce5429d3061599b5b69faf49a002d7ad128b6a1fdb",
+      "source_version": "0529ac32",
+      "content_hash": "427f0dcd07d29cdaf88ae2e5dc316388ea23b4cacafe51cb79da34e516833dc9",
       "dossier_path": "07_PROJECT_LEARNING/touchlab-kermit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/touchlab-kermit-learnings.md",
       "promoted_rules": [
@@ -323731,6 +323736,11 @@
           "number": 10567,
           "title": "Adding website updates for Coil",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14124,
+          "title": "updating distribution version",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -323738,7 +323748,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T00:17:57.558Z",
+      "verified_at": "2026-12-15T07:10:09.087Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -323780,10 +323790,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-touchlab-kermit-content-information-intelligence-touchlab-kermit-core-invariants.md",
       "title": "Content & Information Intelligence: touchlab/Kermit Core Invariants",
       "repository": "touchlab/Kermit",
-      "source_version": "21eb2603",
-      "content_hash": "2401e5140a9f8e94f4605eddc661abfda4c15bcfa473401f4c0a51bb343afe4f",
+      "source_version": "0529ac32",
+      "content_hash": "08d31bc1d66523fd8052feedc6979fab19c95d7e9a4a3a4f911f94a66d086b73",
       "domain_letter": "I",
-      "persisted_at": "2026-11-26T00:17:58.172Z"
+      "persisted_at": "2026-12-15T07:10:10.099Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-touchlab-kermit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-touchlab-kermit",
@@ -323792,10 +323802,10 @@
       "relative_path": "08_VERIFICATION/touchlab-kermit-verification-protocol-empirical-defect-shield-for-touchlab-kermi.md",
       "title": "Verification Protocol: Empirical Defect Shield for touchlab/Kermit",
       "repository": "touchlab/Kermit",
-      "source_version": "21eb2603",
-      "content_hash": "b240fc1c1444288a32528a334e4ffe15266c65cb1e55e45b85000fe633580fc0",
+      "source_version": "0529ac32",
+      "content_hash": "35412abed073c39ff0da024c90aac00c8f6e364bd119283ec02d5cb898522b66",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T00:17:58.345Z"
+      "persisted_at": "2026-12-15T07:10:10.472Z"
     },
     "rule-9560": {
       "learning_id": "rule-9560",
@@ -323932,9 +323942,9 @@
       "title": "Content & Information Intelligence: touchlab-kermit-learnings Core Invariants",
       "repository": "touchlab-kermit-learnings",
       "source_version": "HEAD",
-      "content_hash": "0190d80706a1e87ef24c4597ebd066805e4c45aa852459cc70c496047246b693",
+      "content_hash": "36b4804b3f43cac5df57ac553c6d931f80955a7ee86ec7d6fa3232ba295eb465",
       "domain_letter": "I",
-      "persisted_at": "2026-11-26T00:18:09.861Z"
+      "persisted_at": "2026-12-15T07:10:25.589Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-touchlab-kermit-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-touchlab-kermit-learnings",
@@ -323944,9 +323954,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for touchlab-kermit-learnings",
       "repository": "touchlab-kermit-learnings",
       "source_version": "HEAD",
-      "content_hash": "bcb3671296089207aa8086df1edf9f84c05bf6b1e3f76b752d0a9b862501d475",
+      "content_hash": "d76c4f19ba8492a09ebe5658f5328b738ad32301f709d9b639c363e345ed246d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T00:18:10.043Z"
+      "persisted_at": "2026-12-15T07:10:25.824Z"
     },
     "rule-9562": {
       "learning_id": "rule-9562",
@@ -464977,9 +464987,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "387dd0d409585f14a2699eedfc43935661578ef6db79048039ac82b6d70280a2",
+      "content_hash": "dcb5e7dbdd271e8eb128b6848ad8a95f638b3443ed10233e2e47c21f95221e8c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T06:48:10.711Z"
+      "persisted_at": "2026-12-15T07:10:28.763Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -491758,13 +491768,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-B4LU-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-3T5J-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2ded05372a84f03cc17beea0d4015cc81d6f2dcaea47215b8cd5648e4bfcd06",
+      "content_hash": "f9011eb2e4d583bed32a81a58f98303963b5864bdc417ee1cc0e284aab20db20",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T06:48:10.003Z"
+      "persisted_at": "2026-12-15T07:10:28.189Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -501806,6 +501816,58 @@
       "content_hash": "902f9eb9bb71fa20424c6abc32dddf85a5e08569393569e47e883458c4e5da64",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T07:00:00.743Z"
+    },
+    "rule-14124": {
+      "learning_id": "rule-14124",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14124,
+      "title": "updating distribution version",
+      "source_url": "https://github.com/touchlab/Kermit",
+      "source_version": "0529ac32",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T07:10:09.087Z"
+    },
+    "candidate_directive-updating-distribution-version": {
+      "item_id": "candidate_directive-updating-distribution-version",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3QXD-updating-distribution-version.md",
+      "title": "updating distribution version",
+      "repository": "touchlab-kermit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "641c49641b9be78966eef4326320c2eac5e00e9932b377c20fe77b76a084ce4b",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-15T07:10:25.298Z"
+    },
+    "rule-14125": {
+      "learning_id": "rule-14125",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14125,
+      "title": "YQL-21692 prebuilt purecalc",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "84680996",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T07:10:20.167Z"
+    },
+    "candidate_directive-yql-21692-prebuilt-purecalc": {
+      "item_id": "candidate_directive-yql-21692-prebuilt-purecalc",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3S41-yql-21692-prebuilt-purecalc.md",
+      "title": "YQL-21692 prebuilt purecalc",
+      "repository": "ytsaurus-ytsaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bb223679c3726ad13cc4693f08f460ac3f7c0fa6ba99fd11fea70b3089a1e5af",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T07:10:26.834Z"
     }
   },
   "ai-builder-brain": {

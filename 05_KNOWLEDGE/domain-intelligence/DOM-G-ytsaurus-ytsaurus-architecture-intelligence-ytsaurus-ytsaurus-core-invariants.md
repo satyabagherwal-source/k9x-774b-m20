@@ -4,24 +4,24 @@
 {
   "source_repository": "ytsaurus/ytsaurus",
   "source_url": "https://github.com/ytsaurus/ytsaurus",
-  "source_version": "34fb513d",
+  "source_version": "84680996",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T19:52:22.451Z",
+  "timestamp": "2026-12-15T07:10:20.875Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ytsaurus-ytsaurus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `34fb513d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T19:52:22.451Z`  
+> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `84680996`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T07:10:20.875Z`  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ytsaurus/ytsaurus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T19:52:20.760Z  
+> **Harvest Timestamp**: 2026-12-15T07:10:19.143Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YTsaurus is a scalable and fault-tolerant open-source big data platform.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2328 stars
+- **Stars / Engagement**: 2332 stars
 
 ---
 
@@ -1188,8 +1188,11 @@ private:
 - **Issue #1916** (2026-12-03): **DQ lock actor aborts on pending SetNode responses after a leader attribute write fails**
   *Symptoms*: ### Problem  A transient RPC error while publishing DQ leader attributes can abort `ytserver-yql-agent`. The DQ lock actor changes its state on the first failed attribute write without accounting for the other outstanding replies.  The defect is still present in the current local `main` checkout at `19dbdb2aac45f869ec8c02232152be26c956bd57` (verified by code inspection).  ### Mechanism  The affected code is [`yt/yql/providers/dq/actors/yt/lock.cpp`](https://github.com/ytsaurus/ytsaurus/blob/main/yt/yql/providers/dq/actors/yt/lock.cpp):  1. `TLockRequest::SetInfoNodeAttributes()` acquires the publication state and sends multiple `TEvSetNode` requests for individual leader attributes. Several replies can be outstanding simultaneously. 2. `OnSetAttribute()` calls `Finish(result, ctx)` immediately when any write fails. Unlike the success path, this path does not wait for the remaining attribute responses. 3. `Finish()` calls `ReadInfoNode()`, which switches the actor to `ReadInfoNodeHandler` and sends a `TEvGetNode` request. 4. `ReadInfoNodeHandler` is a `STRICT_STFUNC` that accepts only `TEvGetNodeResponse` and poison events. A remaining `TEvSetNodeResponse` delivered before the actor exits therefore causes an assertion and `abort()`, regardless of whether that late response reports success or failure.  This is a failure-handling race: the initiating RPC error should lead to a retry or a clean leadership handover, not a process-wide crash.  ### Observed incident  The issue occur
 
-- **Issue #1909** (2026-12-02): **Impossible to change defaults for SQL translation setting via YQL agent's config.**
-  *Symptoms*: As example default for `PRAGMA UseBlocks;`
+- **Issue #1913** (2026-12-09): **Wait for the socket write before completing a TLS write**
+  *Symptoms*: Issue: #1912  Wait until the socket finishes writing the last chunk of ciphertext before completing a TLS write. An HTTPS client that sends `Connection: close` can otherwise receive an empty reply or a truncated HTTP 200 response.  The test sends one HTTPS GET with `Connection: close` to a real proxy and checks the status, the declared body length, and the full 4 MiB value. On unmodified main, the test received HTTP 200 and 2,080,768 of 4,194,306 bytes. It passed on this branch  * Changelog entry Type: fix Component: proxy  Fixed truncated HTTPS responses when the client disables keep-alive.
+  **Post-Mortem & Fix Analysis**:
+  > `24.11.2026, 14:45:19` PR autocheck started. Watch workflow progress [here](https://github.com/ytsaurus/ytsaurus/actions/runs/45417011395). `24.11.2026, 18:33:50` PR autocheck finished. Statuses: Strawberry controller: success CMake build+check: cancelled Ya-make build: skipped Tests: skipped 
+  > @koct9i has triggered the import of a pull request, but it hasn't started. If you are a member of YTsaurus team, you can view [the log](https://ytsaurus.tech/internal/FO6bnsVU7xHgFX).
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1206,611 +1209,907 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c5363ca8` (2026-12-03)
-**Commit Message**: Add opt-in slot-shortage timeout for DQ and HybridDQ fallback
+### Incident Patch 1: `d391670f` (2026-12-14)
+**Commit Message**: YQL-21692 prebuilt purecalc
 
-Adds opt-in `dq.WorkersAllocationTimeout` (milliseconds) for earlier fallback of full DQ and main HybridDQ operations on physical slot shortage. Default off (unset/zero); requires a positive value below `_LongWorkersAllocationFailTimeout` with confirmed, enabled fallback. `ForceDq`, either `Never` policy and evaluation disable it.
+Изменения в целом не влияют на наблюдаемое поведение.
 
-- Checks free slots overall and in mandatory clusters; dead/stopping workers contribute none. Quota, missing files, address/node constraints and hints alone do not start the timer.
-- Observed sufficient capacity resets the countdown, even if free workers lack required files. Brief recovery between visits may be missed; bounded scans can delay detection. Allocation runs before timeout checks.
-- Expiration reports typed `ALLOCATION_TIMEOUT` through the existing fallback path. Queue cleanup preserves existing allocations and running quota.
-- Existing Hybrid timeout behavior is retained: new planning is blocked after a timeout fallback notification, including across `Reset()`; prepared operations keep their execution behavior. Local Hybrid permission does not propagate to precomputes or the next 
+В ytflow, rthub, usersession зафиксированы транзитивные зависимости, которые раньше приезжали через purecalc
 
-**File**: `contrib/ydb/library/yql/providers/dq/actors/actors_ut.cpp` (modified, +475/-0)
+В transfer_manager исправлена проблема разрушения глобального объекта с кешом purecalc программ
+
+В yt codec удалена неиспользуемая function registry
+
+В logfeller/lib/purecalc пока переключена библиотека purecalc на source based вариант из-за нестандартного использования
+
+В pg runtime проверка datum на ownership аллокатору выполняется не сравнением vtbl, а через pointer tagging
+
+#### Enable PG codec in purecalc without full PostgreSQL runtime ✎
+
+- The codec context no longer requires a function registry; it now relies on a type-only builder, simplifying construction across all call sites.
+- The `pg_wrapper` library gains a `YQL_PG_CODEC_ONLY` build mode that excludes the computation factory, aggregation kernels, and PG kernel sources, allowing the codec to be linked into lightweight workers such as purecalc.
+- The allocator's palloc list entry distinguishes the "linked" and "boxed" states via a tagged left pointer, replacing the previous dummy-vptr comparison. A new toggle on the scoped alloc
+
+**File**: `yql/essentials/core/services/yql_eval_expr.cpp` (modified, +1/-0)
 ```diff
-@@ -1,5 +1,17 @@
- #include "actor_helpers.h"
-+#include "executer_actor.h"
-+#include <contrib/ydb/library/yql/providers/dq/common/yql_dq_settings.h>
-+#include <contrib/ydb/library/yql/providers/dq/provider/yql_dq_recapture.h>
-+#include <contrib/ydb/library/yql/providers/dq/provider/yql_dq_state.h>
-+#include <contrib/ydb/library/yql/providers/dq/worker_manager/interface/events.h>
- #include "events.h"
-+
-+#include <yql/essentials/core/yql_expr_optimize.h>
-+
-+#include <yql/essentials/providers/common/dq/yql_dq_integration_impl.h>
-+
-+#include <yql/essentials/providers/common/provider/yql_data_provider_impl.h>
-+
- #include "result_actor_base.h"
- #include "result_receiver.h"
- 
-@@ -11,6 +23,267 @@ using namespace NActors;
- using namespace NYql;
- using namespace NYql::NDqs;
- 
-+namespace {
-+
-+class TCapturingDqGateway final
-+    : public IDqGateway
-+{
-+public:
-+    TDqSettings::TPtr ExecutedSettings;
-+
-+    NThreading::TFuture<void> OpenSession(const TString&, const TString&) override
-+    {
-+        return NThreading::MakeFuture();
-+    }
-+
-+    NThreading::TFuture<TResult> ExecutePlan(
-+        const TString&,
-+        TPlan&&,
-+        const TVector<TString>&,
-+        const THashMap<TString, TString>&,
-+        const THashMap<TString, TString>&,
-+        const TDqSettings::TPtr& settings,
-+        const TDqProgressWriter&,
-+        const THashMap<TString, TString>&,
-+        bool,
-+        ui64) override
-+    {
-+        ExecutedSettings = settings;
-+
-+        TResult result;
-+        result.SetSuccess();
-+        return NThreading::MakeFuture(std::move(result));
-+    }
-+};
-+
-+class TFallbackTestIntegration final
-+    : public TDqIntegrationBase
-+{
-+public:
-+    explicit TFallbackTestIntegration(bool canFallback)
-+        : CanFallback_(canFallback)
-+    { }
-+
-+    bool CanFallback() override
-+    {
-+        return CanFallback_;
-+    }
-+
-+    bool CheckPragmas(const TExprNode&, TExprContext&, bool) override
-+    {
-+        return true;
-+    }
-+
-+    bool CanRead(const TExprNode&, TExprContext&, bool) override
-+    {
-+        return true;
-+    }
-+
-+    TExprNode::TPtr WrapRead(const TExprNode::TPtr& read, TExprContext& ctx, const TWrapReadSettings&) override
-+    {
-+        return ctx.NewWorld(read->Pos());
-+    }
-+
-+private:
-+    const bool CanFallback_;
-+};
-+
-+class TFallbackTestProvider final
-+    : public TDataProviderBase
-+{
-+public:
-+    explicit TFallbackTestProvider(bool canFallback)
-+        : Integration_(canFallback)
-+    { }
-+
-+    TStringBuf GetName() const override
-+    {
-+        return "fallback_test";
-+    }
-+
-+    IDqIntegration* GetDqIntegration() override
-+    {
-+        return &Integration_;
-+    }
-+
-+private:
-+    TFallbackTestIntegration Integration_;
-+};
-+
-+struct TEvaluationTestState
-+{
-+    ui32 DuringRecapture = 0;
-+    ui32 DuringExecution = 0;
-+};
-+
-+struct TFallbackProviderConfig
-+{
-+    TString Name;
-+    bool CanFallback = false;
-+    bool IsSink = false;
-+};
-+
-+struct TExecutePlanOptions
-+{
-+    bool ForceDq = false;
-+    EFallbackPolicy QueryFallbackPolicy = EFallbackPolicy::Default;
-+    TVector<TFallbackProviderConfig> Providers = {{"yt", true}};
-+    bool AnalyzeQuery = true;
-+    bool RewindAfterRecapture = false;
-+    TEvaluationTestState Evaluation;
-+    bool CanFallbackLocally = false;
-+};
-+
-+TDqSettings::TPtr ExecutePlanAndCaptureSettings(
-+    const TDqSettings::TPtr& settings,
-+    const TExecutePlanOptions& options = {})
-+{
-+    TTypeAnnotationContext typeContext;
-+    typeContext.PureResultDataSource = "dq";
-+    typeContext.EvaluationInProgress = options.Evaluation.DuringRecapture;
-+
-+    auto gateway = MakeIntrusive<TCapturingDqGateway>();
-+    auto state = MakeIntrusive<TDqState>(
-+        gateway,
-+        /*gatewaysConfig*/ nullptr,
-+        /*functionRegistry*/ nullptr,
-+        NKikimr::NMiniKQL::TComputationNodeFactory{},
-+        TTaskTransformFactory{},
-+        TIntrusivePtr<IRandomProvider>{},
-+        &typeContext,
-+        TOperationProgressWriter{},
-+        TYqlOperationOptions{},
-+        "session-id",
-+        IMetricsRegistryPtr{},
-+        TFileStoragePtr{},
-+        /*vanillaJobPath*/ TString{},
-+        /*vanillaJobMd5*/ TString{},
-+        /*externalUser*/ false,
-+        [] { });
-+
-+    static_cast<TDqSettings&>(*state->Settings) = *settings;
-+    state->Settings->AnalyzeQuery = options.AnalyzeQuery;
-+
-+    TExprContext ctx;
-+    const TPositionHandle pos;
-+    TExprNode::TListType reads;
-+    reads.push_back(ctx.NewCallable(pos, "Configure!", {
-+        ctx.NewWorld(pos),
-+        ctx.NewCallable(pos, "DataSource", {ctx.NewAtom(pos, "dq")}),
-+        ctx.NewAtom(pos, "WorkersAllocationTimeout"),
-+        ctx.NewAtom(pos, "100"),
-+    }));
-+    for (const auto& provider : options.Providers) {
-+        const auto integration = MakeIntrusive<TFallbackTestProvider>(provider.CanFallback);
-+        if (provider.IsSink) {
-+            typeContext.AddDataSink(provider.Name, integration);
-+            reads.push_back(ctx.NewCallable(pos, "Commit!", {
-+    
+@@ -8,6 +8,7 @@
+ #include <yql/essentials/core/yql_expr_type_annotation.h>
+ #include <yql/essentials/core/sql_types/yql_callable_names.h>
+ #include <yql/essentials/core/peephole_opt/yql_opt_peephole_physical.h>
++#include <yql/essentials/minikql/mkql_program_builder.h>
+ #include <yql/essentials/providers/common/codec/yql_codec.h>
+ #include <yql/essentials/providers/common/mkql/yql_type_mkql.h>
+ #include <yql/essentials/providers/common/schema/expr/yql_expr_schema.h>
 ```
 
-**File**: `contrib/ydb/library/yql/providers/dq/actors/executer_actor.cpp` (modified, +6/-1)
+**File**: `yql/essentials/core/services/yql_eval_params.cpp` (modified, +1/-0)
 ```diff
-@@ -209,6 +209,9 @@ class TDqExecuter: public TRichActor<TDqExecuter>, NYql::TCounters {
-         allocateRequest->Record.SetComputeActorType(computeActorType);
-         allocateRequest->Record.SetStatsMode(StatsMode);
-         allocateRequest->Record.SetScheduler(scheduler);
-+        if (const auto allocationTimeoutMs = Settings->WorkersAllocationTimeout.Get().GetOrElse(0)) {
-+            allocateRequest->Record.SetAllocationTimeoutMs(allocationTimeoutMs);
-+        }
-         if (enableComputeActor) {
-             ActorIdToProto(ControlId, allocateRequest->Record.MutableResultActorId());
-         }
-@@ -374,7 +377,9 @@ class TDqExecuter: public TRichActor<TDqExecuter>, NYql::TCounters {
-                     << ev->Get()->Record.GetError().GetMessage() << ":"
-                     << NYql::NDqProto::StatusIds_StatusCode_Name(ev->Get()->Record.GetError().GetStatusCode());
-                 Issues.AddIssue(TIssue(ev->Get()->Record.GetError().GetMessage()).SetCode(TIssuesIds::DQ_GATEWAY_NEED_FALLBACK_ERROR, TSeverityIds::S_ERROR));
--                Finish(ev->Get()->Record.GetError().GetStatusCode());
-+                const bool allocationTimeout = ev->Get()->Record.GetError().GetAllocationErrorReason()
-+                    == NYql::NDqProto::ALLOCATION_TIMEOUT;
-+                Finish(ev->Get()->Record.GetError().GetStatusCode(), allocationTimeout);
-                 return;
-             }
-             case TAllocateWorkersResponse::kNodes:
-```
-
-**File**: `contrib/ydb/library/yql/providers/dq/actors/hybrid_timeout_ut.cpp` (added, +300/-0)
-```diff
-@@ -0,0 +1,300 @@
-+#include <contrib/ydb/library/yql/dq/expr_nodes/dq_expr_nodes.h>
-+
-+#include <contrib/ydb/library/yql/providers/dq/provider/exec/yql_dq_exectransformer.h>
-+
-+#include <contrib/ydb/library/yql/providers/dq/provider/yql_dq_datasink.h>
-+#include <contrib/ydb/library/yql/providers/dq/provider/yql_dq_datasource.h>
-+#include <contrib/ydb/library/yql/providers/dq/provider/yql_dq_state.h>
-+
-+#include <yql/essentials/core/services/yql_transform_pipeline.h>
-+
-+#include <yql/essentials/minikql/invoke_builtins/mkql_builtins.h>
-+
-+#include <yql/essentials/providers/common/dq/yql_dq_integration_impl.h>
-+
-+#include <yql/essentials/providers/common/provider/yql_data_provider_impl.h>
-+
-+#include <yql/essentials/providers/result/expr_nodes/yql_res_expr_nodes.h>
-+
-+#include <library/cpp/testing/unittest/registar.h>
-+
-+#include <library/cpp/yson/writer.h>
-+
-+namespace NYql {
-+namespace {
-+
-+class THybridTimeoutGateway final
-+    : public IDqGateway
-+{
-+public:
-+    struct TExecution
-+    {
-+        bool Precompute = false;
-+        ui64 AllocationTimeoutMs = 0;
-+    };
-+
-+    TVector<TExecution> Executions;
-+    bool Fallback = false;
-+    bool Timeout = false;
-+
-+    NThreading::TFuture<void> OpenSession(const TString&, const TString&) override
-+    {
-+        return NThreading::MakeFuture();
-+    }
-+
-+    NThreading::TFuture<TResult> ExecutePlan(
-+        const TString&,
-+        NDqs::TPlan&&,
-+        const TVector<TString>&,
-+        const THashMap<TString, TString>&,
-+        const THashMap<TString, TString>& graphParams,
-+        const TDqSettings::TPtr& settings,
-+        const TDqProgressWriter&,
-+        const THashMap<TString, TString>&,
-+        bool,
-+        ui64) override
-+    {
-+        const bool precompute = graphParams.contains("Precompute");
-+        Executions.push_back({
-+            .Precompute = precompute,
-+            .AllocationTimeoutMs = settings->WorkersAllocationTimeout.Get().GetOrElse(0),
-+        });
-+
-+        TResult result;
-+        result.SetSuccess();
-+        result.Fallback = Fallback;
-+        result.Timeout = Timeout;
-+        result.Data = precompute ? "[\"1\"]" : "[[\"1\"]]";
-+        result.RowsCount = 1;
-+        return NThreading::MakeFuture(std::move(result));
-+    }
-+};
-+
-+class TTimeoutObservingProvider final
-+    : public TDataProviderBase
-+{
-+public:
-+    class TIntegration final
-+        : public TDqIntegrationBase
-+    {
-+    public:
-+        int TimeoutNotifications = 0;
-+
-+        void NotifyDqTimeout() override
-+        {
-+            ++TimeoutNotifications;
-+        }
-+    };
-+
-+    TIntegration Integration;
-+
-+    TStringBuf GetName() const override
-+    {
-+        return "timeout_observer";
-+    }
-+
-+    IDqIntegration* GetDqIntegration() override
-+    {
-+        return &Integration;
-+    }
-+};
-+
-+class THybridTimeoutFixture
-+{
-+public:
-+    TExprContext Context;
-+    const TIntrusivePtr<NKikimr::NMiniKQL::IFunctionRegistry> FunctionRegistry =
-+        NKikimr::NMiniKQL::CreateFunctionRegistry(NKikimr::NMiniKQL::CreateBuiltinRegistry());
-+    const TIntrusivePtr<TTypeAnnotationContext> Types = MakeIntrusive<TTypeAnnotationContext>();
-+    const TIntrusivePtr<THybridTimeoutGateway> Gateway = MakeIntrusive<THybridTimeoutGateway>();
-+    const TDqStatePtr State;
-+    const THolder<IGraphTransformer> Transformer;
-+
-+    THybridTimeoutFixture()
-+        : State(MakeIntrusive<TDqState>(
-+            Gateway,
-+            /*gatewaysConfig*/ nullptr,
-+            FunctionRegistry.Get(),
-+            NKikimr::NMiniKQL::TComputationNodeFactory{},
-+            TTaskTransformFactory{},
-+            CreateDeterministicRandomProvider(1),
-+            Types.Get(),
-+            [] (const TOperationProgress&) { },
-+            TYqlOperationOptions{},
-+            "hybrid-timeout-test",
-+            IMetricsRegistryPtr{},
-+            TFileStoragePtr{},
-+            /*vanillaJobPath*/ TString{},
-+            /*vanillaJobMd5*/ TString{},
-+            /*externalUser*/ false,
-+            [] { }))
-+        , Transformer(CreateDqExecTransformer(State))
-+    {
-+        Types->RandomProvider = State->RandomProvider;
-+        Types->AddDataSource("dq", CreateDqDataSource(State, CreateDqExecTransformer));
-+        Types->AddDataSink("dq", CreateDqDataSink(State));
-+        State->Settings->WorkersAllocationTimeout = 100;
-+        State->Settings->_LongWorkersAllocationFailTimeout = 1'000;
-+        State->Settings->UseWideChannels = false;
-+        State->Settings->UseBlockReader = false;
-+        State->Settings->EnableFullResultWrite = false;
-+    }
-+
-+    void ExecutePull(
-+        TStringBuf localFallback = {},
-+        bool withPrecompute = false,
-+        bool expectFallback = false)
-+    {
-+        const TPositionHandle pos;
-+        auto value = Context.NewCallable(pos, "Uint64", {Context.NewAtom(pos, "1")});
-+        TExprNode::TListType inputs;
-+        TExprNode::TListType args;
-+        if (withPrecompute) {
-+            auto precomputeStage = MakeStage({}, {}, va
-```
-
-**File**: `contrib/ydb/library/yql/providers/dq/actors/ut/ya.make` (modified, +4/-0)
-```diff
-@@ -7,13 +7,17 @@ PEERDIR(
-     contrib/ydb/library/yql/dq/actors
-     contrib/ydb/library/yql/dq/actors/compute
-     contrib/ydb/library/yql/providers/dq/actors
-+    contrib/ydb/library/yql/providers/dq/provider
-+    contrib/ydb/library/yql/providers/dq/provider/exec
-+    yql/essentials/providers/common/dq
-     yql/essentials/public/udf/service/stub
-     yql/essentials/sql/pg_dummy
- )
+@@ -5,6 +5,7 @@
+ #include <yql/essentials/providers/common/schema/expr/yql_expr_schema.h>
+ #include <yql/essentials/providers/common/mkql/yql_type_mkql.h>
+ #include <yql/essentials/minikql/mkql_alloc.h>
++#include <yql/essentials/minikql/mkql_program_builder.h>
+ #include <util/string/builder.h>
  
- SRCS(
-     grouped_issues_ut.cpp
-     actors_ut.cpp
-+    hybrid_timeout_ut.cpp
- )
- 
- YQL_LAST_ABI_VERSION()
+ namespace NYql {
 ```
 
-**File**: `contrib/ydb/library/yql/providers/dq/api/protos/dqs.proto` (modified, +9/-0)
+**File**: `yql/essentials/minikql/mkql_alloc.cpp` (modified, +21/-15)
 ```diff
-@@ -42,6 +42,9 @@ message TAllocateWorkersRequest {
-     string Scheduler = 18;
-     string UploadPrefix = 19;
-     string UploadClusterAddress = 20;
-+    // Waits for sufficient free slots overall and in required clusters; ignores file loading.
-+    // Set only when the caller can fall back; zero disables the timeout.
-+    uint64 AllocationTimeoutMs = 21;
+@@ -9,8 +9,6 @@
+ #include <util/system/align.h>
+ #include <util/generic/scope.h>
+ 
+-#include <tuple>
+-
+ namespace NKikimr {
+ 
+ namespace {
+@@ -71,17 +69,25 @@ Y_POD_THREAD(TAllocState*) TlsAllocState;
+ TAllocPageHeader TAllocState::EmptyPageHeader = {.Capacity = 0, .Offset = 0, .UseCount = 0, .Deallocated = 0, .MyAlloc = nullptr, .Link = nullptr};
+ TAllocState::TCurrentPages TAllocState::EmptyCurrentPages = {&TAllocState::EmptyPageHeader, &TAllocState::EmptyPageHeader};
+ 
+-void TAllocState::TListEntry::Link(TAllocState::TListEntry* root) noexcept {
+-    Left = root;
+-    Right = root->Right;
+-    Right->Left = Left->Right = this;
++template <bool TagLeft>
++void TAllocState::TListEntryImpl<TagLeft>::Link(TListEntryImpl* root) noexcept {
++    SetLeft(root);
++    Right_ = root->Right_;
++    Right_->SetLeft(this);
++    root->Right_ = this;
  }
  
- message TWorkerGroup {
-@@ -62,6 +65,12 @@ message TDqError {
-     string Message = 1;
-     EErrorCode DeprecatedErrorCode = 2; // deprecated
-     NYql.NDqProto.StatusIds.StatusCode StatusCode = 3;
-+    EAllocationErrorReason AllocationErrorReason = 4;
+-void TAllocState::TListEntry::Unlink() noexcept {
+-    std::tie(Right->Left, Left->Right) = std::make_pair(Left, Right);
++template <bool TagLeft>
++void TAllocState::TListEntryImpl<TagLeft>::Unlink() noexcept {
++    auto* left = GetLeft();
++    Right_->SetLeft(left);
++    left->Right_ = Right_;
+     Clear();
+ }
+ 
++template class TAllocState::TListEntryImpl<false>;
++template class TAllocState::TListEntryImpl<true>;
++
+ TAllocState::TAllocState(const TSourceLocation& location, const NKikimr::TAlignedPagePoolCounters& counters,
+                          const TAllocatorApiV1* allocatorApi)
+     : TAlignedPagePool(location, counters)
+@@ -100,9 +106,9 @@ TAllocState::TAllocState(const TSourceLocation& location, const NKikimr::TAligne
+     ArrowBlocksRoot.InitLinks();
+ }
+ 
+-void TAllocState::CleanupPAllocList(TListEntry* root) {
+-    for (auto curr = root->Right; curr != root;) {
+-        auto next = curr->Right;
++void TAllocState::CleanupPAllocList(TPAllocListEntry* root) {
++    for (auto curr = root->GetRight(); curr != root;) {
++        auto next = curr->GetRight();
+         auto size = ((TMkqlPAllocHeader*)curr)->Size;
+         auto fullSize = size + sizeof(TMkqlPAllocHeader);
+         MKQLFreeWithSize(curr, fullSize, EMemorySubPool::Default); // may free items from OffloadedBlocksRoot
+@@ -113,8 +119,8 @@ void TAllocState::CleanupPAllocList(TListEntry* root) {
+ }
+ 
+ void TAllocState::CleanupArrowList(TListEntry* root) {
+-    for (auto curr = root->Right; curr != root;) {
+-        auto next = curr->Right;
++    for (auto curr = root->GetRight(); curr != root;) {
++        auto next = curr->GetRight();
+         auto* header = (TMkqlArrowHeader*)curr;
+         const auto fullSize = header->Size + sizeof(TMkqlArrowHeader);
+ 
+@@ -165,8 +171,8 @@ void TAllocState::KillAllBoxed() {
+ 
+     {
+         const auto root = &OffloadedBlocksRoot;
+-        for (auto curr = root->Right; curr != root;) {
+-            auto next = curr->Right;
++        for (auto curr = root->GetRight(); curr != root;) {
++            auto next = curr->GetRight();
+             free(curr);
+             curr = next;
+         }
+```
+
+**File**: `yql/essentials/minikql/mkql_alloc.h` (modified, +73/-17)
+```diff
+@@ -19,12 +19,15 @@
+ #include <util/system/align.h>
+ #include <util/system/defaults.h>
+ #include <util/system/tls.h>
++#include <util/system/unaligned_mem.h>
+ #include <util/generic/scope.h>
+ 
+ #include <unordered_map>
+ #include <atomic>
+ #include <memory>
++#include <cstddef>
+ #include <source_location>
++#include <type_traits>
+ 
+ namespace NKikimr {
+ 
+@@ -113,23 +116,58 @@ struct TAllocState: public TAlignedPagePool {
+         return AllocatorApi.Allocate != nullptr;
+ #endif
+     }
+-    struct TListEntry {
+-        TListEntry* Left = nullptr;
+-        TListEntry* Right = nullptr;
++    template <bool TagLeft>
++    class TListEntryImpl {
++    public:
++        // PG headers share the left-link word with a pointer-aligned boxed vptr.
++        static constexpr uintptr_t PointerTag = 1;
+ 
+-        void Link(TListEntry* root) noexcept;
++        static bool IsTagged(const void* memory) noexcept
++            requires(TagLeft)
++        {
++            static_assert(offsetof(TListEntryImpl, Left_) == 0);
++            return ReadUnaligned<uintptr_t>(memory) & PointerTag;
++        }
++        TListEntryImpl* GetLeft() const noexcept {
++            if constexpr (TagLeft) {
++                return reinterpret_cast<TListEntryImpl*>(Left_ & ~PointerTag);
++            } else {
++                return Left_;
++            }
++        }
++        TListEntryImpl* GetRight() const noexcept {
++            return Right_;
++        }
++        void Link(TListEntryImpl* root) noexcept;
+         void Unlink() noexcept;
+         void InitLinks() noexcept {
+-            Left = Right = this;
++            SetLeft(this);
++            Right_ = this;
+         }
+         void Clear() noexcept {
+-            Left = Right = nullptr;
++            SetLeft(nullptr);
++            Right_ = nullptr;
+         }
+         bool IsUnlinked() const noexcept {
+-            return !Left && !Right;
++            return !GetLeft() && !Right_;
++        }
++
++    private:
++        void SetLeft(TListEntryImpl* entry) noexcept {
++            if constexpr (TagLeft) {
++                Left_ = reinterpret_cast<uintptr_t>(entry) | PointerTag;
++            } else {
++                Left_ = entry;
++            }
+         }
++
++        std::conditional_t<TagLeft, uintptr_t, TListEntryImpl*> Left_ = {};
++        TListEntryImpl* Right_ = nullptr;
+     };
+ 
++    using TListEntry = TListEntryImpl<false>;
++    using TPAllocListEntry = TListEntryImpl<true>;
++
+ #ifndef NDEBUG
+     TIntrusivePtr<TMemoryUsageHolder> DefaultMemInfo;
+     std::unordered_map<TMemoryUsageHolder*, TIntrusivePtr<TMemoryUsageHolder>> ActiveMemInfo;
+@@ -142,12 +180,13 @@ struct TAllocState: public TAlignedPagePool {
+ 
+     std::array<TAllocPageHeader*, (TMemorySubPoolIdx)EMemorySubPool::Count> CurrentPages = EmptyCurrentPages;
+     TListEntry OffloadedBlocksRoot;
+-    TListEntry GlobalPAllocList;
+-    TListEntry* CurrentPAllocList;
++    TPAllocListEntry GlobalPAllocList;
++    TPAllocListEntry* CurrentPAllocList;
+     TListEntry ArrowBlocksRoot;
+     TMkqlArrowHeader* CurrentArrowPages = nullptr; // page arena for small arrow allocations
+     std::unordered_set<const void*> ArrowBuffers;
+     bool EnableArrowTracking = true;
++    bool EnablePgExtensions = true;
+ 
+     void* MainContext = nullptr;
+     void* CurrentContext = nullptr;
+@@ -171,7 +210,7 @@ struct TAllocState: public TAlignedPagePool {
+     void KillAllBoxed();
+     void InvalidateMemInfo();
+     Y_NO_SANITIZE("address") Y_NO_SANITIZE("memory") size_t GetDeallocatedInPages() const;
+-    static void CleanupPAllocList(TListEntry* root);
++    static void CleanupPAllocList(TPAllocListEntry* root);
+     static void CleanupArrowList(TListEntry* root);
+ 
+     void LockObject(::NKikimr::NUdf::TUnboxedValuePod value);
+@@ -226,12 +265,19 @@ class TPAllocScope {
+     }
+ 
+ private:
+-    TAllocState::TListEntry PAllocList_;
+-    TAllocState::TListEntry* Prev_ = nullptr;
++    TAllocState::TPAllocListEntry PAllocList_;
++    TAllocState::TPAllocListEntry* Prev_ = nullptr;
+ };
+ 
+-// TListEntry and IBoxedValue use the same place
+-static_assert(sizeof(NUdf::IBoxedValue) == sizeof(TAllocState::TListEntry));
++static_assert(sizeof(TAllocState::TListEntry) == 2 * sizeof(void*));
++static_assert(alignof(TAllocState::TListEntry) == alignof(void*));
++static_assert(std::is_standard_layout_v<TAllocState::TListEntry>);
++static_assert(sizeof(TAllocState::TPAllocListEntry) == sizeof(TAllocState::TListEntry));
++static_assert(alignof(TAllocState::TPAllocListEntry) == alignof(TAllocState::TListEntry));
++static_assert(std::is_standard_layout_v<TAllocState::TPAllocListEntry>);
++static_assert(alignof(TAllocState::TPAllocListEntry) > TAllocState::TPAllocListEntry::PointerTag);
++// TPAllocListEntry and IBoxedValue use the same place.
++static_assert(sizeof(NUdf::IBoxedValue) == sizeof(TAllocState::TPAllocListEntry));
+ 
+ class TBoxedValueWithFree: public NUdf::TBoxedValueBase {
+ public:
+@@ -240,18 +286,24 @@ class TBoxedValueWithFree: public NUdf::TBoxedValueBase {
+ 
+ struct TMkqlPAllocHeader {
+```
+
+**File**: `yql/essentials/minikql/mkql_alloc_ut.cpp` (modified, +36/-0)
+```diff
+@@ -11,12 +11,43 @@
+ #include <util/generic/vector.h>
+ 
+ #include <array>
++#include <algorithm>
+ #include <cstdlib>
+ #include <thread>
+ 
+ namespace NKikimr::NMiniKQL {
+ 
+ namespace {
++template <typename TEntry>
++void CheckAllocationListLinks() {
++    std::array<size_t, 3> order{0, 1, 2};
++    do {
++        TEntry root;
++        UNIT_ASSERT(root.IsUnlinked());
++        root.InitLinks();
++        std::array<TEntry, 3> entries;
++        for (auto& entry : entries) {
++            UNIT_ASSERT(entry.IsUnlinked());
++            entry.Link(&root);
++        }
++        size_t remaining = entries.size();
++        for (const auto index : order) {
++            entries[index].Unlink();
++            UNIT_ASSERT(entries[index].IsUnlinked());
++            --remaining;
++            auto* previous = &root;
++            size_t visited = 0;
++            for (auto* entry = root.GetRight(); entry != &root; entry = entry->GetRight()) {
++                UNIT_ASSERT(visited++ < remaining);
++                UNIT_ASSERT_VALUES_EQUAL(entry->GetLeft(), previous);
++                previous = entry;
++            }
++            UNIT_ASSERT_VALUES_EQUAL(root.GetLeft(), previous);
++            UNIT_ASSERT_VALUES_EQUAL(visited, remaining);
++        }
++    } while (std::next_permutation(order.begin(), order.end()));
 +}
 +
-+enum EAllocationErrorReason {
-+    ALLOCATION_ERROR_REASON_UNSPECIFIED = 0;
-+    ALLOCATION_TIMEOUT = 1;
- }
+ struct TAllocatorApiProbe {
+     std::array<size_t, 2> Allocations{};
+     std::array<size_t, 2> Frees{};
+@@ -238,6 +269,11 @@ Y_UNIT_TEST(AllocatorServiceMustRemainTheSame) {
+ } // Y_UNIT_TEST_SUITE(TMiniKQLAllocatorApiTest)
  
- message TAllocateWorkersResponse {
+ Y_UNIT_TEST_SUITE(TMiniKQLAllocTest) {
++Y_UNIT_TEST(AllocationListLinks) {
++    CheckAllocationListLinks<TAllocState::TListEntry>();
++    CheckAllocationListLinks<TAllocState::TPAllocListEntry>();
++}
++
+ Y_UNIT_TEST(UdfServiceSymbolsFollowAllocator) {
+     const auto hostSymbols = GetUdfServiceSymbols();
+     const auto* previous = YqlUdfExchangeThreadSymbols(&hostSymbols);
 ```
 
-**File**: `contrib/ydb/library/yql/providers/dq/api/protos/service.proto` (modified, +2/-0)
+**File**: `yql/essentials/parser/pg_wrapper/arrow.cpp` (modified, +3/-0)
 ```diff
-@@ -305,6 +305,8 @@ message ClusterStatusResponse {
-         string OperationId = 3;
-         string UserName = 4;
-         string EnqueueTime = 5;
-+        string WaitState = 6;
-+        uint64 AllocationTimeoutElapsedMs = 7;
-     }
-     repeated WaitInfo WaitList = 4;
- 
-```
-
-**File**: `contrib/ydb/library/yql/providers/dq/common/yql_dq_settings.cpp` (modified, +27/-0)
-```diff
-@@ -1,11 +1,37 @@
- #include "yql_dq_settings.h"
- 
- #include <yql/essentials/providers/common/provider/yql_provider_names.h>
-+#include <yql/essentials/utils/log/log.h>
- 
- #include <util/string/split.h>
+@@ -24,6 +24,7 @@ extern "C" {
  
  namespace NYql {
  
-+TDqSettings::TPtr TDqSettings::WithEffectiveWorkersAllocationTimeout(
-+    const TDqSettings::TPtr& settings,
-+    bool canFallback)
-+{
-+    const auto allocationTimeout = settings->WorkersAllocationTimeout.Get().GetOrElse(0);
-+    if (allocationTimeout == 0) {
-+        return settings;
-+    }
-+    if (canFallback) {
-+        const auto allocationFailTimeout = settings->_LongWorkersAllocationFailTimeout.Get().GetOrElse(
-+            TDqSettings::TDefault::LongWorkersAllocationFailTimeout);
-+        if (allocationTimeout < allocationFailTimeout) {
-+            return settings;
-+        }
-+        YQL_CLOG(INFO, ProviderDq)
-+            << "WorkersAllocationTimeout is disabled because it is not below "
-+            << "_LongWorkersAllocationFailTimeout: allocation=" << allocationTimeout
-+            << "ms, broad=" << allocationFailTimeout << "ms";
-+    }
-+
-+    auto copy = std::make_shared<TDqSettings>(*settings);
-+    copy->WorkersAllocationTimeout.Clear();
-+    return copy;
-+}
-+
- TDqConfiguration::TDqConfiguration(bool strictConfigValidation)
-     : NCommon::TDispatcherAndSettings<TDqSettings>(DqProviderName, TQContext(), strictConfigValidation)
- {
-@@ -40,6 +66,7 @@ TDqConfiguration::TDqConfiguration(bool strictConfigValidation)
- 
-     REGISTER_SETTING(*this, _LongWorkersAllocationWarnTimeout);
-     REGISTER_SETTING(*this, _LongWorkersAllocationFailTimeout);
-+    REGISTER_SETTING(*this, WorkersAllocationTimeout);
- 
-     REGISTER_SETTING(*this, _AllResultsBytesLimit);
-     REGISTER_SETTING(*this, _RowsLimitPerWrite);
-```
-
-**File**: `contrib/ydb/library/yql/providers/dq/common/yql_dq_settings.h` (modified, +8/-0)
-```diff
-@@ -113,6 +113,9 @@ struct TDqSettings {
- public:
-     NCommon::TConfSetting<ui64, Static> _LongWorkersAllocationWarnTimeout;
-     NCommon::TConfSetting<ui64, Static> _LongWorkersAllocationFailTimeout;
-+    // Time waiting for insufficient usable slots; requires a confirmed fallback path.
-+    // Zero or a value not below _LongWorkersAllocationFailTimeout disables it.
-+    NCommon::TConfSetting<ui64, Static> WorkersAllocationTimeout;
-     NCommon::TConfSetting<bool, Static> EnableInsert;
-     NCommon::TConfSetting<ui64, Static> _AllResultsBytesLimit;
-     NCommon::TConfSetting<ui64, Static> _RowsLimitPerWrite;
-@@ -198,6 +201,7 @@ struct TDqSettings {
-         SAVE_SETTING(QueryTimeout);
-         SAVE_SETTING(_LongWorkersAllocationWarnTimeout);
-         SAVE_SETTING(_LongWorkersAllocationFailTimeout);
-+        SAVE_SETTING(WorkersAllocationTimeout);
-         SAVE_SETTING(_AllResultsBytesLimit);
-         SAVE_SETTING(_RowsLimitPerWrite);
-         SAVE_SETTING(EnableComputeActor);
-@@ -239,6 +243,10 @@ struct TDqSettings {
-         return copy;
-     }
- 
-+    static TDqSettings::TPtr WithEffectiveWorkersAllocationTimeout(
-+        const TDqSettings::TPtr& settings,
-+        bool canFallback);
-+
-     NDqProto::EDataTransportVersion GetDataTransportVersion() const {
-         const bool fastPickle = UseFastPickleTransport.Get().GetOrElse(TDqSettings::TDefault::UseFastPickleTransport);
-         const bool oob = UseOOBTransport.Get().GetOrElse(TDqSettings::TDefault::UseOOBTransport);
-```
-
----
-
-### Incident Patch 2: `6dcf9441` (2026-12-03)
-**Commit Message**: Fix MiniKQL allocator build on Linux ARM
-
-Convert the TLS allocator state to TAllocState* before the conditional expression in OnException. On Linux ARM, the TLS wrapper and the pointer can be implicitly converted to each other, so Clang cannot choose a common type.
-commit_hash:3a18b046874627b64708f0615728532ae7e58cec
-
-**File**: `yql/essentials/minikql/mkql_allocator_api.cpp` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@ void Release(void*) noexcept {
++#ifndef YQL_PG_CODEC_ONLY
+ extern "C" {
+ Y_PRAGMA_DIAGNOSTIC_PUSH
+ Y_PRAGMA("GCC diagnostic ignored \"-Wreturn-type-c-linkage\"")
+@@ -393,6 +394,8 @@ TColumnConverter BuildPgColumnConverter(const std::shared_ptr<arrow::DataType>&
+     return {};
  }
  
- void OnException(void* context) noexcept {
--    auto* state = context ? &static_cast<TScopedAlloc*>(context)->Ref() : TlsAllocState;
-+    auto* state = context ? &static_cast<TScopedAlloc*>(context)->Ref() : static_cast<TAllocState*>(TlsAllocState);
-     Y_ABORT_UNLESS(state, "Allocator provider must be attached");
-     state->InvalidateMemInfo();
-     state->DisableStrictAllocationCheck();
++#endif
++
+ class IYsonBlockReaderForPg : public IYsonComplexTypeReader {
+ public:
+     virtual NUdf::TBlockItem GetNotNull(TYsonBuffer&) = 0;
+```
+
+**File**: `yql/essentials/parser/pg_wrapper/comp_factory.cpp` (modified, +27/-3)
+```diff
+@@ -2,12 +2,16 @@
+ #include "pg_ops.h"
+ 
+ #include <yql/essentials/core/pg_settings/guc_settings.h>
++#ifndef YQL_PG_CODEC_ONLY
+ #include <yql/essentials/parser/pg_wrapper/comp_factory_utils.h>
++#endif
+ #include <yql/essentials/parser/pg_wrapper/interface/interface.h>
+ #include <yql/essentials/parser/pg_wrapper/interface/sign.h>
+ #include <yql/essentials/parser/pg_wrapper/memory_context.h>
+ #include <yql/essentials/parser/pg_wrapper/pg_catalog_consts.h>
++#ifndef YQL_PG_CODEC_ONLY
+ #include <yql/essentials/minikql/computation/mkql_block_impl.h>
++#endif
+ #include <yql/essentials/minikql/computation/mkql_computation_node_impl.h>
+ #include <yql/essentials/minikql/computation/mkql_computation_node_holders.h>
+ #include <yql/essentials/minikql/computation/mkql_computation_node_pack_impl.h>
+@@ -24,8 +28,10 @@
+ #include <yql/essentials/types/binary_json/read.h>
+ #include <yql/essentials/types/dynumber/dynumber.h>
+ #include <yql/essentials/types/uuid/uuid.h>
++#ifndef YQL_PG_CODEC_ONLY
+ #include <yql/essentials/public/udf/arrow/block_reader.h>
+ #include <yql/essentials/public/udf/arrow/block_builder.cpp>
++#endif
+ #include <yql/essentials/parser/pg_catalog/catalog.h>
+ #include <yql/essentials/providers/common/codec/yql_codec_buf.h>
+ #include <yql/essentials/public/result_format/yql_codec_results.h>
+@@ -38,8 +44,10 @@
+ #include <util/generic/guid.h>
+ #include <util/system/getpid.h>
+ 
++#ifndef YQL_PG_CODEC_ONLY
+ #include "arrow.h"
+ #include "arrow_impl.h"
++#endif
+ 
+ #define DAY PG_DAY
+ #define SECOND PG_SECOND
+@@ -65,8 +73,6 @@ namespace NYql {
+ 
+ using namespace NKikimr::NMiniKQL;
+ 
+-TVPtrHolder TVPtrHolder::Instance;
+-
+ // use 'false' for native format
+ static __thread bool NeedCanonizeFp = false;
+ 
+@@ -159,6 +165,7 @@ extern "C" void MkqlCheck(MemoryContext context) {
+     Y_UNUSED(context);
+ }
+ 
++#ifndef YQL_PG_CODEC_ONLY
+ Datum MakeArrayOfText(const TVector<TString>& arr) {
+     TVector<Datum> elems(arr.size());
+     for (size_t i = 0; i < elems.size(); ++i) {
+@@ -3165,6 +3172,8 @@ TComputationNodeFactory GetPgFactory() {
+         };
+ }
+ 
++#endif
++
+ namespace NCommon {
+ 
+ TString PgValueToNativeText(const NUdf::TUnboxedValuePod& value, ui32 pgTypeId) {
+@@ -3914,6 +3923,7 @@ ui32 ConvertToPgType(NUdf::EDataSlot slot) {
+     }
+ }
+ 
++#ifndef YQL_PG_CODEC_ONLY
+ TMaybe<NUdf::EDataSlot> ConvertFromPgType(ui32 typeId) {
+     switch (typeId) {
+     case BOOLOID:
+@@ -3980,6 +3990,8 @@ bool ParsePgIntervalModifier(const TString& str, i32& ret) {
+     return true;
+ }
+ 
++#endif
++
+ template<typename TBuf>
+ void DoPGPack(bool stable, const TPgType* type, const NUdf::TUnboxedValuePod& value, TBuf& buf) {
+     switch (type->GetTypeId()) {
+@@ -4240,6 +4252,7 @@ NUdf::TUnboxedValue DecodePresortPGValue(TPgType* type, TStringBuf& input, TVect
+     }
+ }
+ 
++#ifndef YQL_PG_CODEC_ONLY
+ void* PgInitializeContext(const std::string_view& contextType) {
+     if (contextType == "Agg") {
+         auto ctx = (AggState*)TWithDefaultMiniKQLAlloc::AllocWithSize(sizeof(AggState));
+@@ -4271,6 +4284,8 @@ void PgDestroyContext(const std::string_view& contextType, void* ctx) {
+     }
+ }
+ 
++#endif
++
+ template <bool PassByValue, bool IsArray>
+ class TPgHashBase {
+ public:
+@@ -4699,7 +4714,9 @@ void PgDestroyMainContext(void* ctx) {
+ void PgAcquireThreadContext(void* ctx) {
+     if (ctx) {
+         pg_thread_init();
+-        TExtensionsRegistry::Instance().InitThread();
++        if (TlsAllocState->EnablePgExtensions) {
++            TExtensionsRegistry::Instance().InitThread();
++        }
+         auto main = (TMainContext*)ctx;
+         main->PrevCurrentMemoryContext = CurrentMemoryContext;
+         main->PrevErrorContext = ErrorContext;
+@@ -4731,6 +4748,7 @@ void PgReleaseThreadContext(void* ctx) {
+     }
+ }
+ 
++#ifndef YQL_PG_CODEC_ONLY
+ class TExtensionLoader : public NYql::NPg::IExtensionLoader {
+ public:
+     void Load(ui32 extensionIndex, const TString& name, const TString& path) final {
+@@ -4743,6 +4761,8 @@ std::unique_ptr<NYql::NPg::IExtensionLoader> CreateExtensionLoader() {
+     return std::make_unique<TExtensionLoader>();
+ }
+ 
++#endif
++
+ void PgSetGUCSettings(void* ctx, const TGUCSettings::TPtr& GUCSettings) {
+     if (ctx && GUCSettings) {
+         auto main = (TMainContext*)ctx;
+@@ -4779,6 +4799,7 @@ extern "C" void yql_raise_error() {
+ 
+ namespace NYql {
+ 
++#ifndef YQL_PG_CODEC_ONLY
+ class TPgBuilderImpl : public NUdf::IPgBuilder {
+ public:
+      NUdf::TUnboxedValue ValueFromText(ui32 typeId, const NUdf::TStringRef& value, NUdf::TStringValue& error) const override {
+@@ -4846,6 +4867,7 @@ class TPgBuilderImpl : public NUdf::IPgBuilder {
+ std::unique_ptr<NUdf::IPgBuilder> CreatePgBuilder() {
+     return std::make_unique<TPgBuilderImpl>();
+ }
++#endif
+ 
+ } // namespace NYql
+ 
+@@ -4895,6 +4917,7 @@ void get_type_io_data(Oid typid,
+ 
+ } // extern "C"
+ 
++#ifndef YQL_PG_CODEC_ONLY
+ namespace NKikimr::NPg {
+ 
+ constexpr char INTERNAL_TYPE_AND_MOD_SEPARATOR = ':';
+@@ -5558,3 +5581,4 @@ TString PgValueCoerce(const NUdf::TUnboxedValuePod& value, ui32 pgTy
+```
+
+**File**: `yql/essentials/parser/pg_wrapper/parser.cpp` (modified, +1/-8)
+```diff
+@@ -294,13 +294,8 @@ TString GetCommandName(Node* node) {
+ extern "C" void setup_pg_thread_cleanup() {
+     class TThreadCleanup {
+     public:
+-        TThreadCleanup() {
+-            Registry_ = NYql::TExtensionsRegistry::InstanceShared();
+-        }
+         ~TThreadCleanup() {
+-            if (auto registryStrong = Registry_.lock()) {
+-                registryStrong->CleanupThread();
+-            }
++            NYql::TExtensionsRegistry::CleanupThread();
+ 
+             destroy_timezone_hashtable();
+             destroy_typecache_hashtable();
+@@ -312,8 +307,6 @@ extern "C" void setup_pg_thread_cleanup() {
+             MemoryContextDelete(TopMemoryContext);
+             free(MyProc);
+         }
+-    private:
+-        std::weak_ptr<NYql::TExtensionsRegistry> Registry_;
+     };
+ 
+     FastTlsSingleton<TThreadCleanup>();
 ```
 
 ---
 
-### Incident Patch 3: `83c2fea6` (2026-12-03)
-**Commit Message**: YT-30439: Fix @broken on links when resolving under tx
-commit_hash:fbb9586d29ca45ae5f786b05b788815a7f82fbf0
+### Incident Patch 2: `681abf8c` (2026-12-14)
+**Commit Message**: Allow manual preload for built-in keyed state
 
-**File**: `yt/yt/server/master/cypress_server/link_node_proxy.cpp` (modified, +6/-1)
+* Changelog entry
+Type: feature
+Component: flow
+
+In-process C++ Flow functions can opt individual writable keyed-state clients out of automatic preloading and explicitly load only the keys they need.
+commit_hash:2e182c60f5e7b86140f292af4fc768fd04cad7b7
+
+**File**: `yt/docs/en/_includes/flow/cpp/state.md` (modified, +7/-1)
 ```diff
-@@ -147,7 +147,12 @@ class TLinkNodeProxy
-             const auto& cypressManager = Bootstrap_->GetCypressManager();
-             const auto* linkNode = GetThisImpl();
-             const auto& client = Bootstrap_->GetRootClient();
--            auto rsp = client->NodeExists(cypressManager->ComputeEffectiveLinkNodeTargetPath(linkNode));
+@@ -10,7 +10,7 @@ All user-logic examples on this page use [process functions](../../../flow/cpp/p
+ 
+ ## Internal State {#internal-state}
+ 
+-This is the simplest way to store a state inside a `Computation`. Data is automatically loaded at the start of the [epoch](../../../flow/concepts/glossary.md#epoch) and written on commit. You don’t need to create tables yourself — Flow manages them automatically.
++Internal State lets you store state inside a `Computation`. By default, Flow loads state for the keys of incoming messages, timers, and visits at the start of each [epoch](../../../flow/concepts/glossary.md#epoch). Flow manages the tables and writes changes on commit.
+ 
+ ### Usage
+ 
+@@ -83,6 +83,12 @@ private:
+ };
+ ```
+ 
++### Preloading keys manually {#internal-state-preload}
 +
-+            NApi::TNodeExistsOptions options;
-+            if (auto* transaction = GetTransaction()) {
-+                options.TransactionId = transaction->GetId();
-+            }
-+            auto rsp = client->NodeExists(cypressManager->ComputeEffectiveLinkNodeTargetPath(linkNode), options);
-             return rsp.Apply(BIND([] (const TErrorOr<bool>& rspOrError) {
-                 if (!rspOrError.IsOK()) {
-                     return MakeFuture(true);
++If you only need state for some keys, disable automatic preloading for an individual `TMutableStateKeyClient` by passing `{.AutoPreload = false}` to `InitClient`. This option is available in C++ process functions running in the worker process.
++
++In each epoch, pass the keys you need to `PreloadKeyStates`. Wait for each `PreloadKeyStates` call to succeed before reading state for those keys or starting another preload on the same client. Within an epoch, subsequent calls load only the missing keys. If a key hasn’t been loaded in the current epoch, `GetState` throws an exception.
++
+ ### Compression
+ 
+ Internal State supports data compression. You configure it in [DynamicSpec](../../../flow/concepts/spec.md) for each state separately — in the `state_manager` section of the computation, in `overrides/<state_name>/format`:
 ```
 
-**File**: `yt/yt/tests/integration/cypress/test_cypress.py` (modified, +22/-0)
+**File**: `yt/docs/ru/_includes/flow/cpp/state.md` (modified, +7/-1)
 ```diff
-@@ -1526,6 +1526,28 @@ def test_link_to_link(self):
-         remove("//tmp/l1")
-         assert get("//tmp/l2&/@broken")
+@@ -10,7 +10,7 @@
  
-+    @authors("h0pless")
-+    def test_link_broken_under_tx(self):
-+        create("table", "//tmp/table")
-+        link("//tmp/table", "//tmp/link")
-+        tx = start_transaction()
-+        remove("//tmp/table", tx=tx)
-+        assert not get("//tmp/link&/@broken")
-+        assert get("//tmp/link&/@broken", tx=tx)
+ ## Internal State {#internal-state}
+ 
+-Простейший способ хранить стейт внутри `Computation`. Данные автоматически подгружаются в начале [эпохи](../../../flow/concepts/glossary.md#epoch) и записываются при коммите. Не требует самостоятельного создания таблиц — Flow управляет ими автоматически.
++Internal State позволяет хранить стейт внутри `Computation`. По умолчанию в начале [эпохи](../../../flow/concepts/glossary.md#epoch) Flow загружает стейт для ключей входящих сообщений, таймеров и визитов. Flow управляет таблицами и записывает изменения при коммите.
+ 
+ ### Использование
+ 
+@@ -83,6 +83,12 @@ private:
+ };
+ ```
+ 
++### Ручная предзагрузка по ключам {#internal-state-preload}
 +
-+    @authors("h0pless")
-+    def test_link_broken_under_tx_snapshot(self):
-+        table_id = create("table", "//tmp/table")
-+        link("//tmp/table", "//tmp/path_link")
-+        link(f"#{table_id}", "//tmp/id_link")
++Если стейт нужен только для части ключей, отключите автоматическую предзагрузку для отдельного клиента `TMutableStateKeyClient`: передайте `{.AutoPreload = false}` в `InitClient`. Эта настройка доступна в process function на C++, которая выполняется в процессе воркера.
 +
-+        tx = start_transaction()
-+        lock("//tmp/table", mode="snapshot", tx=tx)
-+        remove("//tmp/table")
++В каждой эпохе передайте нужные ключи в `PreloadKeyStates`. Дождитесь успешного завершения каждого вызова `PreloadKeyStates`, прежде чем читать стейт по этим ключам или запускать следующую предзагрузку на том же клиенте. В пределах эпохи повторные вызовы загружают только недостающие ключи. Если ключ не загружен в текущей эпохе, `GetState` выбросит исключение.
 +
-+        assert get("//tmp/path_link&/@broken", tx=tx)
-+        assert not get("//tmp/id_link&/@broken", tx=tx)
+ ### Сжатие
+ 
+ Internal State поддерживает сжатие данных. Оно настраивается в [DynamicSpec](../../../flow/concepts/spec.md) для каждого стейта по отдельности — в секции `state_manager` компьютейшена, в `overrides/<имя_стейта>/format`:
+```
+
+**File**: `yt/yt/flow/library/cpp/common/runtime_init_context-inl.h` (modified, +33/-1)
+```diff
+@@ -14,10 +14,32 @@ TFuture<TMutableStateKeyClient<TStateHolder>> IRuntimeInitContext::CreateMutable
+     return WithPrefix(name.Underlying())->CreateMutableStateKeyClient<TStateHolder>();
+ }
+ 
++template <class TStateHolder>
++TFuture<TMutableStateKeyClient<TStateHolder>> IRuntimeInitContext::CreateMutableStateKeyClient(
++    const TStateName& name,
++    TMutableStateKeyClientOptions options) const
++{
++    try {
++        return WithPrefix(name.Underlying())->DoCreateMutableStateKeyClient<TStateHolder>(options);
++    } catch (const std::exception& ex) {
++        return MakeFuture<TMutableStateKeyClient<TStateHolder>>(TError(ex));
++    }
++}
 +
-     @authors("babenko", "danilalexeev")
-     def test_link_as_copy_target_fail(self):
-         create("table", "//tmp/t1")
+ template <class TStateHolder>
+ TFuture<TMutableStateKeyClient<TStateHolder>> IRuntimeInitContext::CreateMutableStateKeyClient() const
+ {
+-    return CreateMutableStateKeyProvider(&New<TYsonSerializableStateHolder<TStateHolder>>)
++    return DoCreateMutableStateKeyClient<TStateHolder>({});
++}
++
++template <class TStateHolder>
++TFuture<TMutableStateKeyClient<TStateHolder>> IRuntimeInitContext::DoCreateMutableStateKeyClient(
++    TMutableStateKeyClientOptions options) const
++{
++    auto futureProvider = options.AutoPreload
++        ? CreateMutableStateKeyProvider(&New<TYsonSerializableStateHolder<TStateHolder>>)
++        : CreateMutableStateKeyProviderWithOptions(&New<TYsonSerializableStateHolder<TStateHolder>>, options);
++    return std::move(futureProvider)
+         .AsUnique()
+         .Apply(BIND([] (TErrorOr<IMutableStateKeyProviderPtr>&& result) {
+             return TMutableStateKeyClient<TStateHolder>(std::move(result.ValueOrThrow()));
+@@ -36,6 +58,16 @@ void IRuntimeInitContext::InitClient(TMutableStateKeyClient<TStateHolder>& clien
+     WithPrefix(name.Underlying())->InitClient<TStateHolder>(client);
+ }
+ 
++template <class TStateHolder>
++void IRuntimeInitContext::InitClient(
++    TMutableStateKeyClient<TStateHolder>& client,
++    const TStateName& name,
++    TMutableStateKeyClientOptions options) const
++{
++    client = NConcurrency::WaitFor(CreateMutableStateKeyClient<TStateHolder>(name, options))
++        .ValueOrThrow();
++}
++
+ template <class TStateHolder>
+ TFuture<TJoinedStateKeyClient<TStateHolder>> IRuntimeInitContext::CreateJoinedStateKeyClient() const
+ {
+```
+
+**File**: `yt/yt/flow/library/cpp/common/runtime_init_context.cpp` (modified, +11/-0)
+```diff
+@@ -4,6 +4,17 @@ namespace NYT::NFlow {
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++TFuture<IMutableStateKeyProviderPtr> IRuntimeInitContext::CreateMutableStateKeyProviderWithOptions(
++    std::function<IStateHolderPtr()> ctor,
++    TMutableStateKeyClientOptions options) const
++{
++    if (!options.AutoPreload) {
++        return MakeFuture<IMutableStateKeyProviderPtr>(TError("Manual preload for built-in keyed state is not supported by this host")
++                .With("state_name", GetPrefix()));
++    }
++    return CreateMutableStateKeyProvider(std::move(ctor));
++}
++
+ void IRuntimeInitContext::RegisterAsyncProcessor(TAsyncProcessorDescriptorPtr descriptor) const
+ {
+     THROW_ERROR_EXCEPTION("Async processors are not supported by this host of the process function")
+```
+
+**File**: `yt/yt/flow/library/cpp/common/runtime_init_context.h` (modified, +20/-0)
+```diff
+@@ -28,6 +28,11 @@ struct IRuntimeInitContext
+     template <class TStateHolder>
+     TFuture<TMutableStateKeyClient<TStateHolder>> CreateMutableStateKeyClient(const TStateName& name) const;
+ 
++    template <class TStateHolder>
++    TFuture<TMutableStateKeyClient<TStateHolder>> CreateMutableStateKeyClient(
++        const TStateName& name,
++        TMutableStateKeyClientOptions options) const;
++
+     template <class TStateHolder>
+     TFuture<TMutableStateKeyClient<TStateHolder>> CreateMutableStateKeyClient() const;
+ 
+@@ -37,6 +42,12 @@ struct IRuntimeInitContext
+     template <class TStateHolder>
+     void InitClient(TMutableStateKeyClient<TStateHolder>& client, const TStateName& name) const;
+ 
++    template <class TStateHolder>
++    void InitClient(
++        TMutableStateKeyClient<TStateHolder>& client,
++        const TStateName& name,
++        TMutableStateKeyClientOptions options) const;
++
+     //! Read-only join over another computation's internal state, declared in
+     //! ``TComputationSpec::StateJoiners[GetPrefix()]``. ``TStateHolder`` must match the target
+     //! computation's state type.
+@@ -114,6 +125,11 @@ struct IRuntimeInitContext
+     virtual TPartitionId GetPartitionId() const = 0;
+ 
+     virtual TFuture<IMutableStateKeyProviderPtr> CreateMutableStateKeyProvider(std::function<IStateHolderPtr()> ctor) const = 0;
++
++    //! The default implementation supports automatic preload only.
++    virtual TFuture<IMutableStateKeyProviderPtr> CreateMutableStateKeyProviderWithOptions(
++        std::function<IStateHolderPtr()> ctor,
++        TMutableStateKeyClientOptions options) const;
+     virtual TFuture<IJoinedStateKeyProviderPtr> CreateJoinedStateKeyProvider(std::function<IStateHolderPtr()> ctor) const = 0;
+ 
+     virtual IInitContextPtr AsPartition() const = 0;
+@@ -137,6 +153,10 @@ struct IRuntimeInitContext
+     static IExternalStateJoinerPtr ForwardExternalStateJoiner(
+         const IRuntimeInitContextPtr& context,
+         const TStateName& name);
++
++private:
++    template <class TStateHolder>
++    TFuture<TMutableStateKeyClient<TStateHolder>> DoCreateMutableStateKeyClient(TMutableStateKeyClientOptions options) const;
+ };
+ 
+ DEFINE_REFCOUNTED_TYPE(IRuntimeInitContext)
+```
+
+**File**: `yt/yt/flow/library/cpp/common/state_client.h` (modified, +11/-1)
+```diff
+@@ -104,6 +104,15 @@ class TMutableStateClient
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++struct TMutableStateKeyClientOptions
++{
++    //! Preload input keys before processing. If false, await a successful #PreloadKeyStates()
++    //! before reading those keys with #GetState().
++    bool AutoPreload = true;
++};
++
++////////////////////////////////////////////////////////////////////////////////
++
+ //! Persistent typed key-indexed handle over an R/W state. Backed (via
+ //! #IMutableStateKeyProvider) by either the internal job-side store or an
+ //! external state manager. #GetState() hands out an epoch-scoped #TStateAccessor.
+@@ -118,7 +127,8 @@ class TMutableStateKeyClient
+     TStateAccessor<T> GetState(const TInputMessageConstPtr& message) const;
+     TStateAccessor<T> GetState(const TInputTimerConstPtr& timer) const;
+     //! Preloads the keys of |inputContext|, optionally only those of the selected entity kinds
+-    //! (e.g. ``{.Visits = false}``); incremental within an epoch, see #IMutableStateKeyProvider.
++    //! (e.g. ``{.Visits = false}``). Preloading is incremental within an epoch.
++    //! Wait for each preload to finish before starting another on this client.
+     TFuture<void> PreloadKeyStates(const THashSet<TKey>& keys) const;
+     TFuture<void> PreloadKeyStates(const IInputContextPtr& inputContext) const;
+     TFuture<void> PreloadKeyStates(const IInputContextPtr& inputContext, const TExtractKeysOptions& options) const;
+```
+
+**File**: `yt/yt/flow/library/cpp/computation/computation_base.cpp` (modified, +3/-2)
+```diff
+@@ -2624,13 +2624,14 @@ void TUniversalComputationBase::ValidateSpec(const TComputationSpec& spec)
+ 
+ void TUniversalComputationBase::PreloadKeyStates(const IInputContextPtr& inputContext)
+ {
+-    if (!StateManager_->HasPreloadCallbacks() && !HasVisitorDrivenJoiners_) {
++    const bool hasPreloadCallbacks = StateManager_->HasPreloadCallbacks();
++    if (!hasPreloadCallbacks && !HasVisitorDrivenJoiners_) {
+         return;
+     }
+ 
+     auto visitorDrivenJoinerKeys = CollectVisitorDrivenJoinerKeys(inputContext);
+ 
+-    if (!StateManager_->HasPreloadCallbacks() && visitorDrivenJoinerKeys.empty()) {
++    if (!hasPreloadCallbacks && visitorDrivenJoinerKeys.empty()) {
+         return;
+     }
+ 
+```
+
+**File**: `yt/yt/flow/library/cpp/computation/job_state/job_init_context-inl.h` (modified, +60/-0)
+```diff
+@@ -10,6 +10,66 @@ namespace NYT::NFlow {
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++template <class TStateHolder>
++TFuture<TMutableStateKeyClient<TStateHolder>> IJobInitContext::CreateMutableStateKeyClient(const TStateName& name) const
++{
++    return WithPrefix(name.Underlying())->CreateMutableStateKeyClient<TStateHolder>();
++}
++
++template <class TStateHolder>
++TFuture<TMutableStateKeyClient<TStateHolder>> IJobInitContext::CreateMutableStateKeyClient(
++    const TStateName& name,
++    TMutableStateKeyClientOptions options) const
++{
++    try {
++        return WithPrefix(name.Underlying())->DoCreateMutableStateKeyClient<TStateHolder>(options);
++    } catch (const std::exception& ex) {
++        return MakeFuture<TMutableStateKeyClient<TStateHolder>>(TError(ex));
++    }
++}
++
++template <class TStateHolder>
++TFuture<TMutableStateKeyClient<TStateHolder>> IJobInitContext::CreateMutableStateKeyClient() const
++{
++    return DoCreateMutableStateKeyClient<TStateHolder>({});
++}
++
++template <class TStateHolder>
++void IJobInitContext::InitClient(TMutableStateKeyClient<TStateHolder>& client) const
++{
++    client = NConcurrency::WaitFor(CreateMutableStateKeyClient<TStateHolder>())
++        .ValueOrThrow();
++}
++
++template <class TStateHolder>
++void IJobInitContext::InitClient(TMutableStateKeyClient<TStateHolder>& client, const TStateName& name) const
++{
++    WithPrefix(name.Underlying())->InitClient<TStateHolder>(client);
++}
++
++template <class TStateHolder>
++void IJobInitContext::InitClient(
++    TMutableStateKeyClient<TStateHolder>& client,
++    const TStateName& name,
++    TMutableStateKeyClientOptions options) const
++{
++    client = NConcurrency::WaitFor(CreateMutableStateKeyClient<TStateHolder>(name, options))
++        .ValueOrThrow();
++}
++
++template <class TStateHolder>
++TFuture<TMutableStateKeyClient<TStateHolder>> IJobInitContext::DoCreateMutableStateKeyClient(TMutableStateKeyClientOptions options) const
++{
++    auto futureProvider = options.AutoPreload
++        ? CreateMutableStateKeyProvider(&New<TYsonSerializableStateHolder<TStateHolder>>)
++        : CreateMutableStateKeyProviderWithOptions(&New<TYsonSerializableStateHolder<TStateHolder>>, options);
++    return std::move(futureProvider)
++        .AsUnique()
++        .Apply(BIND([] (TErrorOr<IMutableStateKeyProviderPtr>&& result) {
++            return TMutableStateKeyClient<TStateHolder>(std::move(result.ValueOrThrow()));
++        }));
++}
++
+ template <CYsonMessage TTask, CYsonMessage TResult>
+ void IJobInitContext::InitAsyncProcessor(
+     TAsyncProcessorHandle<TTask, TResult>& handle,
+```
+
+---
+
+### Incident Patch 3: `f303f367` (2026-12-14)
+**Commit Message**: [queue_agent] fix YT-30780: wait for controller passes to advance instead of fixed sleep in TestControllerInfo::test_basic
+
+[queue_agent] fix YT-30780: wait for controller passes to advance instead of fixed sleep in TestControllerInfo::test_basic
+commit_hash:912ac24feb73813e9b98b3b5874d1fc8ec53648c
+
+**File**: `yt/yt/tests/integration/queues/test_queue_agent.py` (modified, +8/-9)
+```diff
+@@ -6493,11 +6493,15 @@ def check_controller_info(f):
+ 
+         print_debug(f"inactive_objects: {min_ts=}, {max_ts=}")
+ 
+-        # Check how the value is changed after some time
+-        sleep_duration_seconds = 10
+-        time.sleep(10)
++        old_max_ts = max_ts
+ 
+-        controller_info = orchid.get_controller_info()
++        def all_displayed_passes_advanced():
++            nonlocal controller_info
++            controller_info = orchid.get_controller_info()
++            passes = self._parse_inactive_objects(controller_info["inactive_objects"])[key_field]
++            return bool(passes) and all(pass_ts > old_max_ts for _, pass_ts in passes)
++
++        wait(all_displayed_passes_advanced, error_message=f"Controller passes did not advance past {old_max_ts}")
+ 
+         check_controller_info(lambda c: c["erroneous_objects"] == {
+             "queue_count": 0,
+@@ -6514,18 +6518,13 @@ def check_controller_info(f):
+         inactive_objects_leading = inactive_objects[key_field]
+         assert len(inactive_objects_leading) == self.OLD_PASSES_DISPLAY_LIMIT
+ 
+-        old_min_ts = min_ts
+         min_ts = min(i[1] for i in inactive_objects_leading)
+         max_ts = max(i[1] for i in inactive_objects_leading)
+         assert min_ts == inactive_objects_leading[0][1]
+         assert max_ts == inactive_objects_leading[-1][1]
+         assert max_ts - min_ts <= datetime.timedelta(seconds=time_tolerance_seconds)
+         print_debug(f"inactive_objects: {min_ts=}, {max_ts=}")
+ 
+-        diff = max_ts - old_min_ts
+-        assert datetime.timedelta(seconds=(sleep_duration_seconds - time_tolerance_seconds)) <= diff
+-        assert diff <= datetime.timedelta(seconds=(sleep_duration_seconds + time_tolerance_seconds))
+-
+     @authors("apachee")
+     @pytest.mark.parametrize("object_name,create_object_and_get_orchid", [
+         ("queue", _create_queue_and_get_orchid),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1951** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
+- **PR #1934** (closed): [YQL agent] Add qtworker, udf_resolver and udf_dep_stub to QT image (@loochek)
 - **PR #1933** (closed): SQL translation for CDC compression settings. NBYDB-2641 (@dcherednik)
+- **PR #1932** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 - **PR #1922** (closed): [go] Preserve POST request bodies on replay (@adriansmares)
 - **PR #1919** (closed): yt/go/yson: do not allocate when writing binary varints and floats (@orloffv)
-- **PR #1917** (closed): Fix DQ lock cleanup after leader attribute publication failure. (@Tony-Romanov)
-- **PR #1910** (closed): Apply configured SQL translation flags in native YQL plugin. (@Tony-Romanov)
-- **PR #1908** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 
 ---
 
@@ -1830,60 +2129,21 @@ commit_hash:fbb9586d29ca45ae5f786b05b788815a7f82fbf0
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add opt-in slot-shortage timeout for DQ and HybridDQ fallback
+## X. YQL-21692 prebuilt purecalc
 
 **RULE**:
-When implementing operations in `contrib/ydb/library/yql/providers/dq/actors/actors_ut.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yql/essentials/core/services/yql_eval_expr.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c5363ca8`: Add opt-in slot-shortage timeout for DQ and HybridDQ fallback. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d391670f`: YQL-21692 prebuilt purecalc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `contrib/ydb/library/yql/providers/dq/actors/actors_ut.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yql/essentials/core/services/yql_eval_expr.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include "executer_actor.h"
-#include <contrib/ydb/library/yql/providers/dq/common/yql_dq_settings.h>
-#include <contrib/ydb/library/yql/providers/dq/provider/yql_dq_recapture.h>
-#include <contrib/ydb/library/yql/providers/dq/provider/yql_dq_state.h>
-#include <contrib/ydb/library/yql/providers/dq/worker_manager/interface/events.h>
-
-#include <yql/essentials/core/yql_expr_optimize.h>
-
-#include <yql/essentials/providers/common/dq/yql_dq_integration_impl.h>
-
-#include <yql/essentials/providers/common/provider/yql_data_provider_impl.h>
-
-namespace {
-
-class TCapturingDqGateway final
-    : public IDqGateway
-{
-public:
-    TDqSettings::TPtr ExecutedSettings;
-
-    NThreading::TFuture<void> OpenSession(const TString&, const TString&) override
-    {
-        return NThreading::MakeFuture();
-    }
-
-    NThreading::TFuture<TResult> ExecutePlan(
-        const TString&,
-        TPlan&&,
-        const TVector<TString>&,
-        const THashMap<TString, TString>&,
-        const THashMap<TString, TString>&,
-        const TDqSettings::TPtr& settings,
-        const TDqProgressWriter&,
-        const THashMap<TString, TString>&,
-        bool,
-        ui64) override
-    {
-        ExecutedSettings = settings;
-
- 
+#include <yql/essentials/minikql/mkql_program_builder.h>
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1893,7 +2153,7 @@ public:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c5363ca8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d391670f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

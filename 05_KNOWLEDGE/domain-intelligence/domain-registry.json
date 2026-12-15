@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T07:00:01.128Z",
+  "last_updated": "2026-12-15T07:10:28.493Z",
   "total_records": 4107,
   "domains": {
     "A": {
@@ -9922,8 +9922,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "665c8db3c55f1c49d26d68b0f7d8be424de2027acd9fc8fc4a678622157df516",
-      "created_at": "2026-12-15T06:48:10.406Z"
+      "content_hash": "109bc4b81d88abc05310afc0f90e1e6e438e6ad6341821c672a3760a0d00b84c",
+      "created_at": "2026-12-15T07:10:28.493Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -19523,8 +19523,8 @@
       "title": "Architecture Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ytsaurus-ytsaurus-architecture-intelligence-ytsaurus-ytsaurus-core-invariants.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "fdc7818e5df64774b77421f7e5c85a693ddcccbd2a2eeb59b0f45fed4bc666b3",
-      "created_at": "2026-12-03T19:52:22.699Z"
+      "content_hash": "43017d30b5b52f742691fa9f8539f13b0d4273230b2118a12a26d93441c1a8d6",
+      "created_at": "2026-12-15T07:10:21.222Z"
     },
     "DOM-D-CC7591B7": {
       "record_id": "DOM-D-CC7591B7",
@@ -19592,8 +19592,8 @@
       "title": "Architecture Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ytsaurus-ytsaurus-learnings-architecture-intelligence-ytsaurus-ytsaurus-learning.md",
       "repository": "ytsaurus-ytsaurus-learnings",
-      "content_hash": "b01cd68654f2a3f69c22382b8e9f037908e4ea93793019472d7a245492393e63",
-      "created_at": "2026-11-30T17:36:52.121Z"
+      "content_hash": "eeb012fd5fed59da5be541d987153d5d37eb6d3fdf936501574ca737bb71b5c7",
+      "created_at": "2026-12-15T07:10:27.149Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sc117-qwen3-8-flash-next-gsq-rco-abliterated-ggu",
@@ -37645,8 +37645,8 @@
       "title": "Content & Information Intelligence: touchlab/Kermit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-touchlab-kermit-content-information-intelligence-touchlab-kermit-core-invariants.md",
       "repository": "touchlab/Kermit",
-      "content_hash": "2401e5140a9f8e94f4605eddc661abfda4c15bcfa473401f4c0a51bb343afe4f",
-      "created_at": "2026-11-26T00:17:58.172Z"
+      "content_hash": "08d31bc1d66523fd8052feedc6979fab19c95d7e9a4a3a4f911f94a66d086b73",
+      "created_at": "2026-12-15T07:10:10.099Z"
     },
     "domain_intelligence-quality-verification-intelligence-fabio-rovai-open-ontologies-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-fabio-rovai-open-ontologies-core-invariants",
@@ -37774,8 +37774,8 @@
       "title": "Content & Information Intelligence: touchlab-kermit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-touchlab-kermit-learnings-content-information-intelligence-touchlab-kermit-learn.md",
       "repository": "touchlab-kermit-learnings",
-      "content_hash": "0190d80706a1e87ef24c4597ebd066805e4c45aa852459cc70c496047246b693",
-      "created_at": "2026-11-26T00:18:09.861Z"
+      "content_hash": "36b4804b3f43cac5df57ac553c6d931f80955a7ee86ec7d6fa3232ba295eb465",
+      "created_at": "2026-12-15T07:10:25.589Z"
     },
     "domain_intelligence-architecture-intelligence-redisearch-redisearch-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-redisearch-redisearch-learnings-core-invariants",

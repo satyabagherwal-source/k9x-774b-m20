@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T17:36:51.667Z",
+  "timestamp": "2026-12-15T07:10:26.711Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ytsaurus-ytsaurus-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ytsaurus-ytsaurus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T17:36:51.667Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T07:10:26.711Z`  
 > **Learning ID**: `LEARN-EVO-ytsaurus-ytsaurus-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ytsaurus-ytsaurus-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source**: github ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
-> **Source Version**: `b0af7dad`  
+> **Source Version**: `84680996`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T17:36:42.488Z  
+> **Timestamp**: 2026-12-15T07:10:19.148Z  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T17:36:42.483Z  
+> **Harvest Timestamp**: 2026-12-15T07:10:19.143Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YTsaurus is a scalable and fault-tolerant open-source big data platform.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2327 stars
+- **Stars / Engagement**: 2332 stars
 
 ---
 
@@ -1199,14 +1199,14 @@ private:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1898** (2026-11-11): **DQ GWM mishandles late interconnect events after leader demotion**
-  *Symptoms*: The DQ global worker manager (GWM) does not safely handle interconnect notifications after transitioning from leader to follower.  ### Problem  While serving allocation requests as leader, GWM subscribes to the requesting nodes' interconnect sessions. `TransitionToFollowerOfRemoteLeader()` clears worker and allocation state, but does not call `UnsubscribeAll()`.  The `Follower` state also lacks handlers for `TEvInterconnect::TEvNodeDisconnected`, `TEvInterconnect::TEvNodeConnected`, and `TEvents::TEvUndelivered`. Notifications from the former leader's sessions can therefore arrive in a state that does not accept them. Even unsubscribing during demotion is insufficient on its own: notifications may already be queued in the actor's mailbox.  In builds with debug assertions enabled, an unexpected notification reaches the assertion in `STRICT_STFUNC` and can abort the yql-agent process. In builds with these assertions disabled, the notification is ignored instead of going through the normal interconnect cleanup path.  ### Reproduction  An actor test can reproduce the problematic transition without a full YT cluster:  1. Start GWM as leader and register a worker. 2. Allocate a worker from an actor on another node, establishing an interconnect subscription. 3. Demote GWM to follower of a remote leader. 4. Deliver a late `TEvNodeDisconnected` from the previous session. Also cover late `TEvNodeConnected` and `TEvUndelivered` notifications.  The follower should process these notificat
+- **Issue #1916** (2026-12-03): **DQ lock actor aborts on pending SetNode responses after a leader attribute write fails**
+  *Symptoms*: ### Problem  A transient RPC error while publishing DQ leader attributes can abort `ytserver-yql-agent`. The DQ lock actor changes its state on the first failed attribute write without accounting for the other outstanding replies.  The defect is still present in the current local `main` checkout at `19dbdb2aac45f869ec8c02232152be26c956bd57` (verified by code inspection).  ### Mechanism  The affected code is [`yt/yql/providers/dq/actors/yt/lock.cpp`](https://github.com/ytsaurus/ytsaurus/blob/main/yt/yql/providers/dq/actors/yt/lock.cpp):  1. `TLockRequest::SetInfoNodeAttributes()` acquires the publication state and sends multiple `TEvSetNode` requests for individual leader attributes. Several replies can be outstanding simultaneously. 2. `OnSetAttribute()` calls `Finish(result, ctx)` immediately when any write fails. Unlike the success path, this path does not wait for the remaining attribute responses. 3. `Finish()` calls `ReadInfoNode()`, which switches the actor to `ReadInfoNodeHandler` and sends a `TEvGetNode` request. 4. `ReadInfoNodeHandler` is a `STRICT_STFUNC` that accepts only `TEvGetNodeResponse` and poison events. A remaining `TEvSetNodeResponse` delivered before the actor exits therefore causes an assertion and `abort()`, regardless of whether that late response reports success or failure.  This is a failure-handling race: the initiating RPC error should lead to a retry or a clean leadership handover, not a process-wide crash.  ### Observed incident  The issue occur
 
-- **Issue #1895** (2026-11-09): **yt/chyt: remove hardcoded jaeger**
-  *Symptoms*: It is definitely should not be here. 
+- **Issue #1913** (2026-12-09): **Wait for the socket write before completing a TLS write**
+  *Symptoms*: Issue: #1912  Wait until the socket finishes writing the last chunk of ciphertext before completing a TLS write. An HTTPS client that sends `Connection: close` can otherwise receive an empty reply or a truncated HTTP 200 response.  The test sends one HTTPS GET with `Connection: close` to a real proxy and checks the status, the declared body length, and the full 4 MiB value. On unmodified main, the test received HTTP 200 and 2,080,768 of 4,194,306 bytes. It passed on this branch  * Changelog entry Type: fix Component: proxy  Fixed truncated HTTPS responses when the client disables keep-alive.
   **Post-Mortem & Fix Analysis**:
-  > `05.11.2026, 12:29:13` PR autocheck started. Watch workflow progress [here](https://github.com/ytsaurus/ytsaurus/actions/runs/42027488293). `05.11.2026, 12:30:46` PR autocheck finished. Statuses: Strawberry controller: cancelled CMake build+check: skipped Ya-make build: skipped Tests: skipped 
-  > `05.11.2026, 12:31:20` PR autocheck started. Watch workflow progress [here](https://github.com/ytsaurus/ytsaurus/actions/runs/42027611538). `06.11.2026, 02:20:21` Integration tests are started. `06.11.2026, 04:59:06` Tests finished. Something went wrong.  `06.11.2026, 04:59:16` PR autocheck finished. Statuses: Strawberry controller: success CMake build+check: success Ya-make build: success Tests: success 
+  > `24.11.2026, 14:45:19` PR autocheck started. Watch workflow progress [here](https://github.com/ytsaurus/ytsaurus/actions/runs/45417011395). `24.11.2026, 18:33:50` PR autocheck finished. Statuses: Strawberry controller: success CMake build+check: cancelled Ya-make build: skipped Tests: skipped 
+  > @koct9i has triggered the import of a pull request, but it hasn't started. If you are a member of YTsaurus team, you can view [the log](https://ytsaurus.tech/internal/FO6bnsVU7xHgFX).
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1223,482 +1223,907 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a74899ad` (2026-11-30)
-**Commit Message**: Fix signal handling in qtworker
+### Incident Patch 1: `d391670f` (2026-12-14)
+**Commit Message**: YQL-21692 prebuilt purecalc
 
-#### Fix signal handling in qtworker ✎
+Изменения в целом не влияют на наблюдаемое поведение.
 
-- Signal initialization is now centralized in the main entry point before the process forks into its role, using a self-pipe for the forker role and standard handlers for all other roles, followed by blocking signals.
-- Each role function now unblocks signals explicitly after forking, rather than setting them up independently.
-- Forked task processes reinitialize signal handlers without the forker's self-pipe and reopen log files to ensure correct signal delivery and logging in child processes.
+В ytflow, rthub, usersession зафиксированы транзитивные зависимости, которые раньше приезжали через purecalc
 
-<a href="https://nda.ya.ru/t/qa0kX64r7DqvtN"><font size="2">Autodescription by Yandex Code Assistant</font></a>
-commit_hash:d3eaf99d55ab16c888591492d73e6d8b77254262
+В transfer_manager исправлена проблема разрушения глобального объекта с кешом purecalc программ
 
-**File**: `yql/tools/yqlworker/executor/subproc/bottom_half.cpp` (modified, +3/-0)
+В yt codec удалена неиспользуемая function registry
+
+В logfeller/lib/purecalc пока переключена библиотека purecalc на source based вариант из-за нестандартного использования
+
+В pg runtime проверка datum на ownership аллокатору выполняется не сравнением vtbl, а через pointer tagging
+
+#### Enable PG codec in purecalc without full PostgreSQL runtime ✎
+
+- The codec context no longer requires a function registry; it now relies on a type-only builder, simplifying construction across all call sites.
+- The `pg_wrapper` library gains a `YQL_PG_CODEC_ONLY` build mode that excludes the computation factory, aggregation kernels, and PG kernel sources, allowing the codec to be linked into lightweight workers such as purecalc.
+- The allocator's palloc list entry distinguishes the "linked" and "boxed" states via a tagged left pointer, replacing the previous dummy-vptr comparison. A new toggle on the scoped alloc
+
+**File**: `yql/essentials/core/services/yql_eval_expr.cpp` (modified, +1/-0)
 ```diff
-@@ -469,8 +469,11 @@ struct TForkerProcess::TImpl: public IWorkerControlServerHandler
-         const ui32 memLimitMb = Config.Worker.GetExecutor().GetMemoryLimitMb();
-         const auto loggingConfig = Config.Worker.GetLogging();
-         ChildrenPool.Add(TASK, "TASK", 0, [this, logLimit, loggingConfig, memLimitMb](void* param) {
-+            // Reinitialize signal handlers without forker's self pipe
-+            InitSignals();
-             ExtLoggingBackends(loggingConfig);
-             NLog::YqlLogger().UpdateProcInfo("task");
-+            NLog::ReopenLog();
-             SetProcTitle("task process");
-             if (memLimitMb > 0) {
- #if defined(__SANITIZE_ADDRESS__) || __has_feature(address_sanitizer)
+@@ -8,6 +8,7 @@
+ #include <yql/essentials/core/yql_expr_type_annotation.h>
+ #include <yql/essentials/core/sql_types/yql_callable_names.h>
+ #include <yql/essentials/core/peephole_opt/yql_opt_peephole_physical.h>
++#include <yql/essentials/minikql/mkql_program_builder.h>
+ #include <yql/essentials/providers/common/codec/yql_codec.h>
+ #include <yql/essentials/providers/common/mkql/yql_type_mkql.h>
+ #include <yql/essentials/providers/common/schema/expr/yql_expr_schema.h>
 ```
 
-**File**: `yt/yql/tools/qtworker/main.cpp` (modified, +9/-5)
+**File**: `yql/essentials/core/services/yql_eval_params.cpp` (modified, +1/-0)
 ```diff
-@@ -51,8 +51,6 @@ int RunQtMaster(TMainConfig& config) {
-     YQL_LOG(INFO) << "revision: " << GetProgramSvnRevision()
-                   << ", UDF ABI version: " << NUdf::CurrentAbiVersionStr();
+@@ -5,6 +5,7 @@
+ #include <yql/essentials/providers/common/schema/expr/yql_expr_schema.h>
+ #include <yql/essentials/providers/common/mkql/yql_type_mkql.h>
+ #include <yql/essentials/minikql/mkql_alloc.h>
++#include <yql/essentials/minikql/mkql_program_builder.h>
+ #include <util/string/builder.h>
  
--    InitSignals();
+ namespace NYql {
+```
+
+**File**: `yql/essentials/minikql/mkql_alloc.cpp` (modified, +21/-15)
+```diff
+@@ -9,8 +9,6 @@
+ #include <util/system/align.h>
+ #include <util/generic/scope.h>
+ 
+-#include <tuple>
 -
-     TFsPath socketDir(config.Worker.GetQt().GetSocketDir());
-     socketDir.MkDirs(0700);
+ namespace NKikimr {
  
-@@ -101,15 +99,14 @@ int RunQtMaster(TMainConfig& config) {
+ namespace {
+@@ -71,17 +69,25 @@ Y_POD_THREAD(TAllocState*) TlsAllocState;
+ TAllocPageHeader TAllocState::EmptyPageHeader = {.Capacity = 0, .Offset = 0, .UseCount = 0, .Deallocated = 0, .MyAlloc = nullptr, .Link = nullptr};
+ TAllocState::TCurrentPages TAllocState::EmptyCurrentPages = {&TAllocState::EmptyPageHeader, &TAllocState::EmptyPageHeader};
+ 
+-void TAllocState::TListEntry::Link(TAllocState::TListEntry* root) noexcept {
+-    Left = root;
+-    Right = root->Right;
+-    Right->Left = Left->Right = this;
++template <bool TagLeft>
++void TAllocState::TListEntryImpl<TagLeft>::Link(TListEntryImpl* root) noexcept {
++    SetLeft(root);
++    Right_ = root->Right_;
++    Right_->SetLeft(this);
++    root->Right_ = this;
  }
  
- int RunQtCore(TMainConfig& config) {
-+    AllowAnySignals();
-     //NYql::NLog::AddUnifiedAgentLogger(config.Worker.GetLogging());
-     NLog::YqlLogger().UpdateProcInfo("core");
-     SetProcTitle("core process");
- 
-     YQL_LOG(DEBUG) << "core process starting";
- 
-     try {
--        InitSignals();
--        EnsureSignalsAreBlocked();
-         TFsPath socketDir(config.Worker.GetQt().GetSocketDir());
- 
-         auto socketAddr = MakeLocalSocketAddress(socketDir / TFsPath(CoreSocketName));
-@@ -144,7 +141,6 @@ int RunQtCore(TMainConfig& config) {
+-void TAllocState::TListEntry::Unlink() noexcept {
+-    std::tie(Right->Left, Left->Right) = std::make_pair(Left, Right);
++template <bool TagLeft>
++void TAllocState::TListEntryImpl<TagLeft>::Unlink() noexcept {
++    auto* left = GetLeft();
++    Right_->SetLeft(left);
++    left->Right_ = Right_;
+     Clear();
  }
  
- int RunQtForker(TMainConfig& config) {
--    InitSignalsWithSelfPipe();
-     AllowAnySignals();
-     NLog::YqlLogger().UpdateProcInfo("forker");
-     SetProcTitle("forker process");
-@@ -168,6 +164,7 @@ int RunQtForker(TMainConfig& config) {
- }
- 
- int RunQtDq(TMainConfig& config) {
-+    AllowAnySignals();
-     //NYql::NLog::AddUnifiedAgentLogger(config.Worker.GetLogging());
-     NLog::YqlLogger().UpdateProcInfo("dq");
-     SetProcTitle("dq process");
-@@ -201,6 +198,13 @@ int RunQtWorkerMain(int argc, const char* argv[]) {
-         TMainConfig config(/* forQt = */true);
-         config.ParseFromCommandLineArgs(argc, argv);
- 
-+        if (config.QtRole == EQtWorkerRole::ROLE_FORKER) {
-+            InitSignalsWithSelfPipe();
-+        } else {
-+            InitSignals();
-+        }
-+        EnsureSignalsAreBlocked();
++template class TAllocState::TListEntryImpl<false>;
++template class TAllocState::TListEntryImpl<true>;
 +
-         if (config.QtRole == EQtWorkerRole::ROLE_FORKER) {
-             if (config.Worker.GetExecutor().HasUdfResolverUser()) {
-                 TurnOnBecomeUserAmbientCaps();
-```
-
----
-
-### Incident Patch 2: `7e352a05` (2026-11-30)
-**Commit Message**: Visit rows with null timestamps
-
-* Changelog entry
-Type: fix
-Component: flow
-
-Key visitors now include rows with a null state timestamp at any time-filter bound, including zero. Integer timestamps must still be strictly below the bound.
-commit_hash:6869611d748ded674c77fa501139e5e869383251
-
-**File**: `yt/docs/en/flow/generated_docs/NYT_NFlow_TKeyVisitorStreamSpec.md` (modified, +2/-2)
-```diff
-@@ -6,9 +6,9 @@ Source: [yt/yt/flow/library/cpp/common/spec.h]({{source-root}}/yt/yt/flow/librar
- #|
- || **Parameter** | **Description** ||
- || `time_filter` | **Type**: `NYT::TIntrusivePtr<`[NYT::NFlow::TTimerCondition](./all_yson_structs#NYT_NFlow_TTimerCondition)`>`
--Visits only states whose timestamp is strictly below the selected watermark. The bound is recomputed before each range read; by default it follows the computation's input and source streams, independently of `upstream_streams`.
-+Visits states whose timestamp is strictly below the selected watermark. Rows with a `null` timestamp match any bound, including zero. The bound is recomputed before each range read; by default it follows the computation's input and source streams, independently of `upstream_streams`.
- The filter also applies to the final pass using the watermark available at each range read; completion does not wait for later watermark advances.
--Each scanned external manager or joiner must configure `timestamp.column`. The optional `timestamp.format` supports `seconds` (default) and `milli_seconds`. The column must have an integer type; null values do not match. Dynamic tables apply the predicate before the row limit; static-table joiners count only matching rows toward the limit.
-+Each scanned external manager or joiner must configure `timestamp.column`. The optional `timestamp.format` supports `seconds` (default) and `milli_seconds`. The column must have an integer type. Dynamic tables apply the predicate before the row limit; static-table joiners count only matching rows toward the limit.
- Filtering internal states is not supported yet: listing them with this option returns an error from the state manager. Set `names = []` and select external sources with `external_names`.
- For example, `time_filter = {delay = "7d";}` selects states older than the minimum input event watermark minus seven days. ||
- || `names` | **Type**: `std::optional<THashSet<std::string>>`
-```
-
-**File**: `yt/docs/ru/flow/generated_docs/NYT_NFlow_TKeyVisitorStreamSpec.md` (modified, +2/-2)
-```diff
-@@ -6,9 +6,9 @@
- #|
- || **Параметр** | **Описание** ||
- || `time_filter` | **Тип**: `NYT::TIntrusivePtr<`[NYT::NFlow::TTimerCondition](./all_yson_structs#NYT_NFlow_TTimerCondition)`>`
--Обходит только состояния, timestamp которых строго меньше выбранного watermark. Порог пересчитывается перед чтением каждого диапазона; по умолчанию учитываются входные потоки и источники computation независимо от `upstream_streams`.
-+Обходит состояния, timestamp которых строго меньше выбранного watermark. Строки с `null` в колонке timestamp проходят при любом пороге, в том числе нулевом. Порог пересчитывается перед чтением каждого диапазона; по умолчанию учитываются входные потоки и источники computation независимо от `upstream_streams`.
- Фильтр действует и во время финального прохода по watermark, доступному при чтении диапазона; завершение обхода не ждёт последующих сдвигов watermark.
--У каждого сканируемого внешнего менеджера или joiner должна быть настроена `timestamp.column`. Необязательный `timestamp.format` поддерживает `seconds` (по умолчанию) и `milli_seconds`. Колонка должна иметь целый тип; значения null не проходят фильтр. В динамических таблицах условие применяется до лимита строк; joiner статической таблицы учитывает в лимите только подходящие строки.
-+У каждого сканируемого внешнего менеджера или joiner должна быть настроена `timestamp.column`. Необязательный `timestamp.format` поддерживает `seconds` (по умолчанию) и `milli_seconds`. Колонка должна иметь целый тип. В динамических таблицах условие применяется до лимита строк; joiner статической таблицы учитывает в лимите только подходящие строки.
- Фильтрация внутренних состояний пока не поддерживается: state manager возвращает ошибку при их обходе с этим параметром. Задайте `names = []` и перечислите внешние источники в `external_names`.
- Например, `time_filter = {delay = "7d";}` выбирает состояния старше минимального event watermark входов за вычетом семи дней. ||
- || `names` | **Тип**: `std::optional<THashSet<std::string>>`
-```
-
-**File**: `yt/yt/flow/library/cpp/common/timestamp_filter.cpp` (modified, +4/-5)
-```diff
-@@ -79,7 +79,7 @@ bool MatchesTimestampFilter(const TUnversionedValue& value, const TTimestampFilt
- {
-     switch (value.Type) {
-         case EValueType::Null:
--            return false;
-+            return true;
-         case EValueType::Int64:
-             return !filter.UpperBound || value.Data.Int64 < 0 || static_cast<ui64>(value.Data.Int64) < *filter.UpperBound;
-         case EValueType::Uint64:
-@@ -97,17 +97,16 @@ std::string BuildTimestampFilterPredicate(
-     TSelectPlaceholders* placeholders)
- {
-     auto type = ValidateTimestampFilterColumn(filter, schema);
--    auto column = NQueryClient::NAst::FormatId(filter.Column);
--    auto present = Format("not is_null(%v)", column);
-     if (!filter.UpperBound ||
-         (type == EValueType::Int64 && *filter.UpperBound > static_cast<ui64>(std::numeric_limits<i64>::max())))
+ TAllocState::TAllocState(const TSourceLocation& location, const NKikimr::TAlignedPagePoolCounters& counters,
+                          const TAllocatorApiV1* allocatorApi)
+     : TAlignedPagePool(location, counters)
+@@ -100,9 +106,9 @@ TAllocState::TAllocState(const TSourceLocation& location, const NKikimr::TAligne
+     ArrowBlocksRoot.InitLinks();
+ }
+ 
+-void TAllocState::CleanupPAllocList(TListEntry* root) {
+-    for (auto curr = root->Right; curr != root;) {
+-        auto next = curr->Right;
++void TAllocState::CleanupPAllocList(TPAllocListEntry* root) {
++    for (auto curr = root->GetRight(); curr != root;) {
++        auto next = curr->GetRight();
+         auto size = ((TMkqlPAllocHeader*)curr)->Size;
+         auto fullSize = size + sizeof(TMkqlPAllocHeader);
+         MKQLFreeWithSize(curr, fullSize, EMemorySubPool::Default); // may free items from OffloadedBlocksRoot
+@@ -113,8 +119,8 @@ void TAllocState::CleanupPAllocList(TListEntry* root) {
+ }
+ 
+ void TAllocState::CleanupArrowList(TListEntry* root) {
+-    for (auto curr = root->Right; curr != root;) {
+-        auto next = curr->Right;
++    for (auto curr = root->GetRight(); curr != root;) {
++        auto next = curr->GetRight();
+         auto* header = (TMkqlArrowHeader*)curr;
+         const auto fullSize = header->Size + sizeof(TMkqlArrowHeader);
+ 
+@@ -165,8 +171,8 @@ void TAllocState::KillAllBoxed() {
+ 
      {
--        return present;
-+        return "true";
+         const auto root = &OffloadedBlocksRoot;
+-        for (auto curr = root->Right; curr != root;) {
+-            auto next = curr->Right;
++        for (auto curr = root->GetRight(); curr != root;) {
++            auto next = curr->GetRight();
+             free(curr);
+             curr = next;
+         }
+```
+
+**File**: `yql/essentials/minikql/mkql_alloc.h` (modified, +73/-17)
+```diff
+@@ -19,12 +19,15 @@
+ #include <util/system/align.h>
+ #include <util/system/defaults.h>
+ #include <util/system/tls.h>
++#include <util/system/unaligned_mem.h>
+ #include <util/generic/scope.h>
+ 
+ #include <unordered_map>
+ #include <atomic>
+ #include <memory>
++#include <cstddef>
+ #include <source_location>
++#include <type_traits>
+ 
+ namespace NKikimr {
+ 
+@@ -113,23 +116,58 @@ struct TAllocState: public TAlignedPagePool {
+         return AllocatorApi.Allocate != nullptr;
+ #endif
      }
-     auto value = type == EValueType::Int64
-         ? MakeUnversionedInt64Value(static_cast<i64>(*filter.UpperBound))
-         : MakeUnversionedUint64Value(*filter.UpperBound);
--    return Format("(%v and %v < %v)", present, column, placeholders->Bind("time_filter_bound", value));
-+    auto column = NQueryClient::NAst::FormatId(filter.Column);
-+    return Format("(is_null(%v) or %v < %v)", column, column, placeholders->Bind("time_filter_bound", value));
- }
+-    struct TListEntry {
+-        TListEntry* Left = nullptr;
+-        TListEntry* Right = nullptr;
++    template <bool TagLeft>
++    class TListEntryImpl {
++    public:
++        // PG headers share the left-link word with a pointer-aligned boxed vptr.
++        static constexpr uintptr_t PointerTag = 1;
  
- TFuture<TTableSchemaPtr> GetOrFetchListingSchema(
-```
-
-**File**: `yt/yt/flow/library/cpp/common/unittests/timestamp_filter_ut.cpp` (modified, +6/-5)
-```diff
-@@ -46,7 +46,7 @@ TEST(TTimestampFilterTest, StrictIntegerComparison)
-     EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedUint64Value(9), filter));
-     EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedUint64Value(10), filter));
-     EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedUint64Value(std::numeric_limits<ui64>::max()), filter));
--    EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedNullValue(), filter));
-+    EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedNullValue(), filter));
-     EXPECT_THROW(MatchesTimestampFilter(MakeUnversionedStringValue("1"), filter), std::exception);
-     EXPECT_THROW(MatchesTimestampFilter(MakeUnversionedDoubleValue(1.0), filter), std::exception);
- }
-@@ -55,6 +55,7 @@ TEST(TTimestampFilterTest, ZeroBound)
- {
-     TTimestampFilter zero{.Column = "timestamp", .UpperBound = 0};
-     EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedInt64Value(-1), zero));
-+    EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedNullValue(), zero));
-     EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedInt64Value(0), zero));
-     EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedUint64Value(0), zero));
- }
-@@ -67,7 +68,7 @@ TEST(TTimestampFilterTest, LargeBoundsDoNotWrap)
-     EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedInt64Value(std::numeric_limits<i64>::max()), aboveSigned));
-     TTimestampFilter unbounded{.Column = "timestamp"};
-     EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedUint64Value(std::numeric_limits<ui64>::max()), unbounded));
--    EXPECT_FALSE(MatchesTimestampFilter(MakeUnversionedNullValue(), unbounded));
-+    EXPECT_TRUE(MatchesTimestampFilter(MakeUnversionedNullValue(), unbounded));
- }
+-        void Link(TListEntry* root) noexcept;
++        static bool IsTagged(const void* memory) noexcept
++            requires(TagLeft)
++        {
++            static_assert(offsetof(TListEntryImpl, Left_) == 0);
++            return ReadUnaligned<uintptr_t>(memory) & PointerTag;
++        }
++        TListEntryImpl* GetLeft() const noexcept {
++            if constexpr (TagLeft) {
++                return reinterpret_cast<TListEntryImpl*>(Left_ & ~PointerTag);
++            } else {
++                return Left_;
++            }
++        }
++        TListEntryImpl* GetRight() const noexcept {
++            return Right_;
++        }
++        void Link(TListEntryImpl* root) noexcept;
+         void Unlink() noexcept;
+         void InitLinks() noexcept {
+-            Left = Right = this;
++            SetLeft(this);
++            Right_ = this;
+         }
+         void Clear() noexcept {
+-            Left = Right = nullptr;
++            SetLeft(nullptr);
++            Right_ = nullptr;
+         }
+         bool IsUnlinked() const noexcept {
+-            return !Left && !Right;
++            return !GetLeft() && !Right_;
++        }
++
++    private:
++        void SetLeft(TListEntryImpl* entry) noexcept {
++            if constexpr (TagLeft) {
++                Left_ = reinterpret_cast<uintptr_t>(entry) | PointerTag;
++            } else {
++                Left_ = entry;
++            }
+         }
++
++        std::conditional_t<TagLeft, uintptr_t, TListEntryImpl*> Left_ = {};
++        TListEntryImpl* Right_ = nullptr;
+     };
  
- TEST(TTimestampFilterTest, PredicateBindsMatchingIntegerTypeAndQuotesColumn)
-@@ -83,7 +84,7 @@ TEST(TTimestampFilterTest, PredicateBindsMatchingIntegerTypeAndQuotesColumn)
-         auto bound = values->GetChildOrThrow("time_filter_bound");
-         EXPECT_EQ(bound->GetType(), type == EValueType::Int64 ? NYTree::ENodeType::Int64 : NYTree::ENodeType::Uint64);
-         EXPECT_EQ(NYTree::ConvertTo<ui64>(bound), 2000u);
--        EXPECT_EQ(predicate, "(not is_null(`event-time`) and `event-time` < {time_filter_bound})");
-+        EXPECT_EQ(predicate, "(is_null(`event-time`) or `event-time` < {time_filter_bound})");
++    using TListEntry = TListEntryImpl<false>;
++    using TPAllocListEntry = TListEntryImpl<true>;
++
+ #ifndef NDEBUG
+     TIntrusivePtr<TMemoryUsageHolder> DefaultMemInfo;
+     std::unordered_map<TMemoryUsageHolder*, TIntrusivePtr<TMemoryUsageHolder>> ActiveMemInfo;
+@@ -142,12 +180,13 @@ struct TAllocState: public TAlignedPagePool {
+ 
+     std::array<TAllocPageHeader*, (TMemorySubPoolIdx)EMemorySubPool::Count> CurrentPages = EmptyCurrentPages;
+     TListEntry OffloadedBlocksRoot;
+-    TListEntry GlobalPAllocList;
+-    TListEntry* CurrentPAllocList;
++    TPAllocListEntry GlobalPAllocList;
++    TPAllocListEntry* CurrentPAllocList;
+     TListEntry ArrowBlocksRoot;
+     TMkqlArrowHeader* CurrentArrowPages = nullptr; // page arena for small arrow allocations
+     std::unordered_set<const void*> ArrowBuffers;
+     bool EnableArrowTracking = true;
++    bool EnablePgExtensions = true;
+ 
+     void* MainContext = nullptr;
+     void* CurrentContext = nullptr;
+@@ -171,7 +210,7 @@ struct TAllocState: public TAlignedPagePool {
+     void KillAllBoxed();
+     void InvalidateMemInfo();
+     Y_NO_SANITIZE("address") Y_NO_SANITIZE("memory") size_t GetDeallocatedInPages() const;
+-    static void CleanupPAllocList(TListEntry* root);
++    static void CleanupPAllocList(TPAllocListEntry* root);
+     static void CleanupArrowList(TListEntry* root);
+ 
+     void LockObject(::NKikimr::NUdf::TUnboxedValuePod value);
+@@ -226,12 +265,19 @@ class TPAllocScope {
      }
- }
  
-@@ -101,9 +102,9 @@ TEST(TTimestampFilterTest, PredicateOmitsUnrepresentableUpperBound)
-     TSelectPlaceholders placeholders;
-     auto signedSchema = New<TTableSchema>(std::vector<TColumnSchema>{TColumnSchema("timestamp", EValueType::Int64)});
-     TTimestampFilter beyondSigned{.Column = "timestamp", .UpperBound = static_cast<ui64>(std::numeric_limits<i64>::max()) + 1};
--    EXPECT_EQ(BuildTimestampFilterPredicate(beyondSigned, *signedSchema, &placeholders), "not is_null(timestamp)");
-+    EXPECT_EQ(BuildTimestampFilterPredicate(beyondSigned, *signedSchema, &placeholders), "true");
-     auto unsignedSchema = New<TTableSchema>(std::vector<TColumnSchema>{TColumnSchema("timestamp", EValueType::Uint64)});
--    EXPECT_EQ(BuildTimestampFilterPredicate({.Column = "timestamp"}, *unsignedSchema, &placeholders), "not is_null(timestamp)");
-+    EXPECT_EQ(BuildTimestampFilterPredicate({.Column = "timestamp"}, *unsignedSchema, &placeholders), "true");
- }
+ private:
+-    TAllocState::TListEntry PAllocList_;
+-    TAllocState::TListEntry* Prev_ = nullptr;
++    TAllocState::TPAllocListEntry PAllocList_;
++    TAllocState::TPAllocListEntry* Prev_ = nullptr;
+ };
  
- ////////////////////////////////////////////////////////////////////////////////
+-// TListEntry and IBoxedValue use the same place
+-static_assert(sizeof(NUdf::IBoxedValue) == sizeof(TAllocState::TListEntry));
++static_assert(sizeof(TAllocState::TListEntry) == 2 * sizeof(void*));
++static_assert(alignof(TAllocState::TListEntry) == alignof(void*));
++static_assert(std::is_standard_layout_v<TAllocState::TListEntry>);
++static_assert(sizeof(TAllocState::TPAllocListEntry) == sizeof(TAllocState::TListEntry));
++static_assert(alignof(TAllocState::TPAllocListEntry) == alignof(TAllocState::TListEntry));
++static_assert(std::is_standard_layout_v<TAllocState::TPAllocListEntry>);
++static_assert(alignof(TAllocState::TPAllocListEntry) > TAllocState::TPAllocListEntry::PointerTag);
++// TPAllocListEntry and IBoxedValue use the same place.
++static_assert(sizeof(NUdf::IBoxedValue) == sizeof(TAllocState::TPAllocListEntry));
+ 
+ class TBoxedValueWithFree: public NUdf::TBoxedValueBase {
+ public:
+@@ -240,18 +286,24 @@ class TBoxedValueWithFree: public NUdf::TBoxedValueBase {
+ 
+ struct TMkqlPAllocHeader {
 ```
 
-**File**: `yt/yt/flow/library/cpp/computation/unittests/simple_external_state_manager_ut.cpp` (modified, +1/-1)
+**File**: `yql/essentials/minikql/mkql_alloc_ut.cpp` (modified, +36/-0)
 ```diff
-@@ -325,7 +325,7 @@ TEST_F(TSimpleExternalStateManagerTest, ListFiltersTimestampsAndCachesSchema)
-     });
-     EXPECT_CALL(*Client_, GetNode(NYPath::TYPath("//table/@schema"), _))
-         .WillOnce(testing::Return(MakeFuture(NYson::ConvertToYsonString(schema))));
--    EXPECT_CALL(*Client_, SelectRows(testing::HasSubstr("not is_null(timestamp) and timestamp < {time_filter_bound}"), _))
-+    EXPECT_CALL(*Client_, SelectRows(testing::HasSubstr("is_null(timestamp) or timestamp < {time_filter_bound}"), _))
-         .Times(2)
-         .WillRepeatedly([this] (const auto&, const auto&) {
-             return MakeFuture(NApi::TSelectRowsResult{
-```
-
-**File**: `yt/yt/flow/tests/key_visitor/cpp/completion/test_completion.py` (modified, +1/-1)
-```diff
-@@ -51,7 +51,7 @@ def test_external_timestamp_filter_on_final_pass(self, timestamp_format):
-             pipeline_binary_args={"--config": path},
-         ):
-             self.wait_pipeline_state("completed", timeout=240)
--            assert {row["key"] for row in self.get_output()} == {"old_negative", "old_positive"}
-+            assert {row["key"] for row in self.get_output()} == {"old_negative", "old_positive", "missing"}
+@@ -11,12 +11,43 @@
+ #include <util/generic/vector.h>
  
-     @pytest.mark.authors(["mikari"])
-     def test_external_timestamp_filter_invalid_schema_fails_job(self):
-```
-
----
-
-### Incident Patch 3: `0b31e1ac` (2026-11-30)
-**Commit Message**: YTFLOW: Tie graceful partition moves to the source job
-
-* Changelog entry
-Type: fix
-Component: flow
-
-After a pipeline pause or worker loss, replacement jobs no longer inherit an interrupted graceful partition move.
-commit_hash:8a5910a4262a69ef53b89e7c523ad0ef8a8c6f91
-
-**File**: `yt/yt/flow/library/cpp/common/flow_view.cpp` (modified, +6/-0)
-```diff
-@@ -1418,6 +1418,12 @@ void TDynamicPartitionSpec::Register(TRegistrar registrar)
+ #include <array>
++#include <algorithm>
+ #include <cstdlib>
+ #include <thread>
  
- ////////////////////////////////////////////////////////////////////////////////
+ namespace NKikimr::NMiniKQL {
  
-+void TPartitionEphemeralState::ClearGracefulRebalance()
-+{
-+    PendingGracefulRebalanceWorkerAddress.reset();
-+    DynamicPartitionSpec->FinishAfterCurrentEpoch = false;
+ namespace {
++template <typename TEntry>
++void CheckAllocationListLinks() {
++    std::array<size_t, 3> order{0, 1, 2};
++    do {
++        TEntry root;
++        UNIT_ASSERT(root.IsUnlinked());
++        root.InitLinks();
++        std::array<TEntry, 3> entries;
++        for (auto& entry : entries) {
++            UNIT_ASSERT(entry.IsUnlinked());
++            entry.Link(&root);
++        }
++        size_t remaining = entries.size();
++        for (const auto index : order) {
++            entries[index].Unlink();
++            UNIT_ASSERT(entries[index].IsUnlinked());
++            --remaining;
++            auto* previous = &root;
++            size_t visited = 0;
++            for (auto* entry = root.GetRight(); entry != &root; entry = entry->GetRight()) {
++                UNIT_ASSERT(visited++ < remaining);
++                UNIT_ASSERT_VALUES_EQUAL(entry->GetLeft(), previous);
++                previous = entry;
++            }
++            UNIT_ASSERT_VALUES_EQUAL(root.GetLeft(), previous);
++            UNIT_ASSERT_VALUES_EQUAL(visited, remaining);
++        }
++    } while (std::next_permutation(order.begin(), order.end()));
 +}
 +
- void TPartitionEphemeralState::Register(TRegistrar registrar)
- {
-     registrar.Parameter("previous_job_finish_reason", &TThis::PreviousJobFinishReason)
-```
-
-**File**: `yt/yt/flow/library/cpp/common/flow_view.h` (modified, +4/-5)
-```diff
-@@ -879,8 +879,7 @@ DEFINE_REFCOUNTED_TYPE(TFlowFeedback);
- struct TDynamicPartitionSpec
-     : public NYTree::TYsonStruct
- {
--    //! Finish the job after its current epoch (graceful rebalance): set by the
--    //! job manager, cleared by it when the job is recreated on the target worker.
-+    //! Finish the current job after its epoch so the partition can move to another worker.
-     bool FinishAfterCurrentEpoch = false;
+ struct TAllocatorApiProbe {
+     std::array<size_t, 2> Allocations{};
+     std::array<size_t, 2> Frees{};
+@@ -238,6 +269,11 @@ Y_UNIT_TEST(AllocatorServiceMustRemainTheSame) {
+ } // Y_UNIT_TEST_SUITE(TMiniKQLAllocatorApiTest)
  
-     //! Computation-type-specific parameters. Null until the computation
-@@ -911,11 +910,11 @@ struct TPartitionEphemeralState
- 
-     TDynamicPartitionSpecPtr DynamicPartitionSpec;
- 
--    //! If set, the partition is being gracefully migrated to this worker address.
--    //! The current job will finish after its current epoch, then a new job will be
--    //! created on this worker. Stored on the controller side only.
-+    //! Only the controller tracks the target worker for the current job's graceful rebalance.
-     std::optional<std::string> PendingGracefulRebalanceWorkerAddress;
- 
-+    void ClearGracefulRebalance();
+ Y_UNIT_TEST_SUITE(TMiniKQLAllocTest) {
++Y_UNIT_TEST(AllocationListLinks) {
++    CheckAllocationListLinks<TAllocState::TListEntry>();
++    CheckAllocationListLinks<TAllocState::TPAllocListEntry>();
++}
 +
-     REGISTER_YSON_STRUCT(TPartitionEphemeralState);
- 
-     static void Register(TRegistrar registrar);
+ Y_UNIT_TEST(UdfServiceSymbolsFollowAllocator) {
+     const auto hostSymbols = GetUdfServiceSymbols();
+     const auto* previous = YqlUdfExchangeThreadSymbols(&hostSymbols);
 ```
 
-**File**: `yt/yt/flow/library/cpp/controller/controller.cpp` (modified, +2/-4)
+**File**: `yql/essentials/parser/pg_wrapper/arrow.cpp` (modified, +3/-0)
 ```diff
-@@ -888,11 +888,9 @@ class TControllerLeader
+@@ -24,6 +24,7 @@ extern "C" {
  
-                 strongLeader->MutationMetrics_.RemoveJobCounter.Increment();
+ namespace NYql {
  
--                auto& state = EphemeralState_->Partitions[oldJob->PartitionId];
--                if (!state) {
--                    state = New<TPartitionEphemeralState>();
--                }
-+                const auto& state = EphemeralState_->GetPartitionState(oldJob->PartitionId);
-                 state->PreviousJobFinishReason = reason;
-+                state->ClearGracefulRebalance();
- 
-                 auto incarnationIt = EphemeralState_->WorkerIncarnationsJobs.find(oldJob->WorkerIncarnationId);
-                 if (incarnationIt != EphemeralState_->WorkerIncarnationsJobs.end()) {
-```
-
-**File**: `yt/yt/flow/library/cpp/controller/job_manager.cpp` (modified, +2/-4)
-```diff
-@@ -709,8 +709,7 @@ class TJobManager
-                     continue;
-                 }
- 
--                (*eph)->PendingGracefulRebalanceWorkerAddress = std::nullopt;
--                (*eph)->DynamicPartitionSpec->FinishAfterCurrentEpoch = false;
-+                (*eph)->ClearGracefulRebalance();
- 
-                 const auto& workerGroup = GetOrCrash(Spec_->Computations, partition->ComputationId)->WorkerGroup;
-                 auto balancerSpec = GetOrDefault(DynamicSpec_->JobManager->WorkerGroupOverride, workerGroup, DynamicSpec_->JobManager);
-@@ -1014,8 +1013,7 @@ class TJobManager
-                 .With("PartitionId", partitionId)
-                 .With("TargetWorkerAddress", *targetWorkerAddress);
- 
--            partitionState->PendingGracefulRebalanceWorkerAddress = std::nullopt;
--            partitionState->DynamicPartitionSpec->FinishAfterCurrentEpoch = false;
-+            partitionState->ClearGracefulRebalance();
-         }
-     }
- 
-```
-
-**File**: `yt/yt/flow/library/cpp/controller/unittests/controller_ut.cpp` (modified, +135/-1)
-```diff
-@@ -283,6 +283,7 @@ struct TPersistedStateManagerLocalState
-     }
- 
-     TSpinLock Lock;
-+    int RecoveryCount = 0;
-     TTestDatabase Database;
-     TIntrusivePtr<TStorageHandler> StorageHandler = New<TStorageHandler>(Database);
-     TPersistedStateControlPtr<std::string> PersistedMasterControl = New<TPersistedStateControl<std::string>>(StorageHandler);
-@@ -362,6 +363,7 @@ class TControllerTest
-             .WillRepeatedly(
-                 [state = PersistedStateManagerLocalState] () {
-                     auto guard = Guard(state->Lock);
-+                    ++state->RecoveryCount;
-                     auto flowState = CloneYsonStruct(state->FlowView->State);
-                     state->PersistedMasterControl = New<TPersistedStateControl<std::string>>(state->StorageHandler);
-                     flowState->AttachToControl(state->PersistedMasterControl);
-@@ -512,6 +514,11 @@ class TControllerTest
-     }
- 
-     void SetUp() override
-+    {
-+        SetUpController(/*ignoreSingletonsDynamicConfig*/ false);
-+    }
-+
-+    void SetUpController(bool ignoreSingletonsDynamicConfig)
-     {
-         ControllerConfig = New<TControllerConfig>();
-         ControllerConfig->Postprocess();
-@@ -554,7 +561,7 @@ class TControllerTest
-             PersistedStateManager,
-             authenticator,
-             /*httpClient*/ nullptr,
--            /*ignoreSingletonsDynamicConfig*/ false,
-+            ignoreSingletonsDynamicConfig,
-             /*clockClusterTag*/ NObjectClient::InvalidCellTag,
-             RootStatusProfiler);
- 
-@@ -980,6 +987,133 @@ TEST_F(TControllerTest, KeyCountLatestStatusSurvivesPersistenceRetry)
-     });
++#ifndef YQL_PG_CODEC_ONLY
+ extern "C" {
+ Y_PRAGMA_DIAGNOSTIC_PUSH
+ Y_PRAGMA("GCC diagnostic ignored \"-Wreturn-type-c-linkage\"")
+@@ -393,6 +394,8 @@ TColumnConverter BuildPgColumnConverter(const std::shared_ptr<arrow::DataType>&
+     return {};
  }
  
-+class TGracefulMoveTest
-+    : public TControllerTest
++#endif
++
+ class IYsonBlockReaderForPg : public IYsonComplexTypeReader {
+ public:
+     virtual NUdf::TBlockItem GetNotNull(TYsonBuffer&) = 0;
+```
+
+**File**: `yql/essentials/parser/pg_wrapper/comp_factory.cpp` (modified, +27/-3)
+```diff
+@@ -2,12 +2,16 @@
+ #include "pg_ops.h"
+ 
+ #include <yql/essentials/core/pg_settings/guc_settings.h>
++#ifndef YQL_PG_CODEC_ONLY
+ #include <yql/essentials/parser/pg_wrapper/comp_factory_utils.h>
++#endif
+ #include <yql/essentials/parser/pg_wrapper/interface/interface.h>
+ #include <yql/essentials/parser/pg_wrapper/interface/sign.h>
+ #include <yql/essentials/parser/pg_wrapper/memory_context.h>
+ #include <yql/essentials/parser/pg_wrapper/pg_catalog_consts.h>
++#ifndef YQL_PG_CODEC_ONLY
+ #include <yql/essentials/minikql/computation/mkql_block_impl.h>
++#endif
+ #include <yql/essentials/minikql/computation/mkql_computation_node_impl.h>
+ #include <yql/essentials/minikql/computation/mkql_computation_node_holders.h>
+ #include <yql/essentials/minikql/computation/mkql_computation_node_pack_impl.h>
+@@ -24,8 +28,10 @@
+ #include <yql/essentials/types/binary_json/read.h>
+ #include <yql/essentials/types/dynumber/dynumber.h>
+ #include <yql/essentials/types/uuid/uuid.h>
++#ifndef YQL_PG_CODEC_ONLY
+ #include <yql/essentials/public/udf/arrow/block_reader.h>
+ #include <yql/essentials/public/udf/arrow/block_builder.cpp>
++#endif
+ #include <yql/essentials/parser/pg_catalog/catalog.h>
+ #include <yql/essentials/providers/common/codec/yql_codec_buf.h>
+ #include <yql/essentials/public/result_format/yql_codec_results.h>
+@@ -38,8 +44,10 @@
+ #include <util/generic/guid.h>
+ #include <util/system/getpid.h>
+ 
++#ifndef YQL_PG_CODEC_ONLY
+ #include "arrow.h"
+ #include "arrow_impl.h"
++#endif
+ 
+ #define DAY PG_DAY
+ #define SECOND PG_SECOND
+@@ -65,8 +73,6 @@ namespace NYql {
+ 
+ using namespace NKikimr::NMiniKQL;
+ 
+-TVPtrHolder TVPtrHolder::Instance;
+-
+ // use 'false' for native format
+ static __thread bool NeedCanonizeFp = false;
+ 
+@@ -159,6 +165,7 @@ extern "C" void MkqlCheck(MemoryContext context) {
+     Y_UNUSED(context);
+ }
+ 
++#ifndef YQL_PG_CODEC_ONLY
+ Datum MakeArrayOfText(const TVector<TString>& arr) {
+     TVector<Datum> elems(arr.size());
+     for (size_t i = 0; i < elems.size(); ++i) {
+@@ -3165,6 +3172,8 @@ TComputationNodeFactory GetPgFactory() {
+         };
+ }
+ 
++#endif
++
+ namespace NCommon {
+ 
+ TString PgValueToNativeText(const NUdf::TUnboxedValuePod& value, ui32 pgTypeId) {
+@@ -3914,6 +3923,7 @@ ui32 ConvertToPgType(NUdf::EDataSlot slot) {
+     }
+ }
+ 
++#ifndef YQL_PG_CODEC_ONLY
+ TMaybe<NUdf::EDataSlot> ConvertFromPgType(ui32 typeId) {
+     switch (typeId) {
+     case BOOLOID:
+@@ -3980,6 +3990,8 @@ bool ParsePgIntervalModifier(const TString& str, i32& ret) {
+     return true;
+ }
+ 
++#endif
++
+ template<typename TBuf>
+ void DoPGPack(bool stable, const TPgType* type, const NUdf::TUnboxedValuePod& value, TBuf& buf) {
+     switch (type->GetTypeId()) {
+@@ -4240,6 +4252,7 @@ NUdf::TUnboxedValue DecodePresortPGValue(TPgType* type, TStringBuf& input, TVect
+     }
+ }
+ 
++#ifndef YQL_PG_CODEC_ONLY
+ void* PgInitializeContext(const std::string_view& contextType) {
+     if (contextType == "Agg") {
+         auto ctx = (AggState*)TWithDefaultMiniKQLAlloc::AllocWithSize(sizeof(AggState));
+@@ -4271,6 +4284,8 @@ void PgDestroyContext(const std::string_view& contextType, void* ctx) {
+     }
+ }
+ 
++#endif
++
+ template <bool PassByValue, bool IsArray>
+ class TPgHashBase {
+ public:
+@@ -4699,7 +4714,9 @@ void PgDestroyMainContext(void* ctx) {
+ void PgAcquireThreadContext(void* ctx) {
+     if (ctx) {
+         pg_thread_init();
+-        TExtensionsRegistry::Instance().InitThread();
++        if (TlsAllocState->EnablePgExtensions) {
++            TExtensionsRegistry::Instance().InitThread();
++        }
+         auto main = (TMainContext*)ctx;
+         main->PrevCurrentMemoryContext = CurrentMemoryContext;
+         main->PrevErrorContext = ErrorContext;
+@@ -4731,6 +4748,7 @@ void PgReleaseThreadContext(void* ctx) {
+     }
+ }
+ 
++#ifndef YQL_PG_CODEC_ONLY
+ class TExtensionLoader : public NYql::NPg::IExtensionLoader {
+ public:
+     void Load(ui32 extensionIndex, const TString& name, const TString& path) final {
+@@ -4743,6 +4761,8 @@ std::unique_ptr<NYql::NPg::IExtensionLoader> CreateExtensionLoader() {
+     return std::make_unique<TExtensionLoader>();
+ }
+ 
++#endif
++
+ void PgSetGUCSettings(void* ctx, const TGUCSettings::TPtr& GUCSettings) {
+     if (ctx && GUCSettings) {
+         auto main = (TMainContext*)ctx;
+@@ -4779,6 +4799,7 @@ extern "C" void yql_raise_error() {
+ 
+ namespace NYql {
+ 
++#ifndef YQL_PG_CODEC_ONLY
+ class TPgBuilderImpl : public NUdf::IPgBuilder {
+ public:
+      NUdf::TUnboxedValue ValueFromText(ui32 typeId, const NUdf::TStringRef& value, NUdf::TStringValue& error) const override {
+@@ -4846,6 +4867,7 @@ class TPgBuilderImpl : public NUdf::IPgBuilder {
+ std::unique_ptr<NUdf::IPgBuilder> CreatePgBuilder() {
+     return std::make_unique<TPgBuilderImpl>();
+ }
++#endif
+ 
+ } // namespace NYql
+ 
+@@ -4895,6 +4917,7 @@ void get_type_io_data(Oid typid,
+ 
+ } // extern "C"
+ 
++#ifndef YQL_PG_CODEC_ONLY
+ namespace NKikimr::NPg {
+ 
+ constexpr char INTERNAL_TYPE_AND_MOD_SEPARATOR = ':';
+@@ -5558,3 +5581,4 @@ TString PgValueCoerce(const NUdf::TUnboxedValuePod& value, ui32 pgTy
+```
+
+**File**: `yql/essentials/parser/pg_wrapper/parser.cpp` (modified, +1/-8)
+```diff
+@@ -294,13 +294,8 @@ TString GetCommandName(Node* node) {
+ extern "C" void setup_pg_thread_cleanup() {
+     class TThreadCleanup {
+     public:
+-        TThreadCleanup() {
+-            Registry_ = NYql::TExtensionsRegistry::InstanceShared();
+-        }
+         ~TThreadCleanup() {
+-            if (auto registryStrong = Registry_.lock()) {
+-                registryStrong->CleanupThread();
+-            }
++            NYql::TExtensionsRegistry::CleanupThread();
+ 
+             destroy_timezone_hashtable();
+             destroy_typecache_hashtable();
+@@ -312,8 +307,6 @@ extern "C" void setup_pg_thread_cleanup() {
+             MemoryContextDelete(TopMemoryContext);
+             free(MyProc);
+         }
+-    private:
+-        std::weak_ptr<NYql::TExtensionsRegistry> Registry_;
+     };
+ 
+     FastTlsSingleton<TThreadCleanup>();
+```
+
+---
+
+### Incident Patch 2: `681abf8c` (2026-12-14)
+**Commit Message**: Allow manual preload for built-in keyed state
+
+* Changelog entry
+Type: feature
+Component: flow
+
+In-process C++ Flow functions can opt individual writable keyed-state clients out of automatic preloading and explicitly load only the keys they need.
+commit_hash:2e182c60f5e7b86140f292af4fc768fd04cad7b7
+
+**File**: `yt/docs/en/_includes/flow/cpp/state.md` (modified, +7/-1)
+```diff
+@@ -10,7 +10,7 @@ All user-logic examples on this page use [process functions](../../../flow/cpp/p
+ 
+ ## Internal State {#internal-state}
+ 
+-This is the simplest way to store a state inside a `Computation`. Data is automatically loaded at the start of the [epoch](../../../flow/concepts/glossary.md#epoch) and written on commit. You don’t need to create tables yourself — Flow manages them automatically.
++Internal State lets you store state inside a `Computation`. By default, Flow loads state for the keys of incoming messages, timers, and visits at the start of each [epoch](../../../flow/concepts/glossary.md#epoch). Flow manages the tables and writes changes on commit.
+ 
+ ### Usage
+ 
+@@ -83,6 +83,12 @@ private:
+ };
+ ```
+ 
++### Preloading keys manually {#internal-state-preload}
++
++If you only need state for some keys, disable automatic preloading for an individual `TMutableStateKeyClient` by passing `{.AutoPreload = false}` to `InitClient`. This option is available in C++ process functions running in the worker process.
++
++In each epoch, pass the keys you need to `PreloadKeyStates`. Wait for each `PreloadKeyStates` call to succeed before reading state for those keys or starting another preload on the same client. Within an epoch, subsequent calls load only the missing keys. If a key hasn’t been loaded in the current epoch, `GetState` throws an exception.
++
+ ### Compression
+ 
+ Internal State supports data compression. You configure it in [DynamicSpec](../../../flow/concepts/spec.md) for each state separately — in the `state_manager` section of the computation, in `overrides/<state_name>/format`:
+```
+
+**File**: `yt/docs/ru/_includes/flow/cpp/state.md` (modified, +7/-1)
+```diff
+@@ -10,7 +10,7 @@
+ 
+ ## Internal State {#internal-state}
+ 
+-Простейший способ хранить стейт внутри `Computation`. Данные автоматически подгружаются в начале [эпохи](../../../flow/concepts/glossary.md#epoch) и записываются при коммите. Не требует самостоятельного создания таблиц — Flow управляет ими автоматически.
++Internal State позволяет хранить стейт внутри `Computation`. По умолчанию в начале [эпохи](../../../flow/concepts/glossary.md#epoch) Flow загружает стейт для ключей входящих сообщений, таймеров и визитов. Flow управляет таблицами и записывает изменения при коммите.
+ 
+ ### Использование
+ 
+@@ -83,6 +83,12 @@ private:
+ };
+ ```
+ 
++### Ручная предзагрузка по ключам {#internal-state-preload}
++
++Если стейт нужен только для части ключей, отключите автоматическую предзагрузку для отдельного клиента `TMutableStateKeyClient`: передайте `{.AutoPreload = false}` в `InitClient`. Эта настройка доступна в process function на C++, которая выполняется в процессе воркера.
++
++В каждой эпохе передайте нужные ключи в `PreloadKeyStates`. Дождитесь успешного завершения каждого вызова `PreloadKeyStates`, прежде чем читать стейт по этим ключам или запускать следующую предзагрузку на том же клиенте. В пределах эпохи повторные вызовы загружают только недостающие ключи. Если ключ не загружен в текущей эпохе, `GetState` выбросит исключение.
++
+ ### Сжатие
+ 
+ Internal State поддерживает сжатие данных. Оно настраивается в [DynamicSpec](../../../flow/concepts/spec.md) для каждого стейта по отдельности — в секции `state_manager` компьютейшена, в `overrides/<имя_стейта>/format`:
+```
+
+**File**: `yt/yt/flow/library/cpp/common/runtime_init_context-inl.h` (modified, +33/-1)
+```diff
+@@ -14,10 +14,32 @@ TFuture<TMutableStateKeyClient<TStateHolder>> IRuntimeInitContext::CreateMutable
+     return WithPrefix(name.Underlying())->CreateMutableStateKeyClient<TStateHolder>();
+ }
+ 
++template <class TStateHolder>
++TFuture<TMutableStateKeyClient<TStateHolder>> IRuntimeInitContext::CreateMutableStateKeyClient(
++    const TStateName& name,
++    TMutableStateKeyClientOptions options) const
 +{
-+    void SetUp() override
-+    {
-+        SetUpController(/*ignoreSingletonsDynamicConfig*/ true);
++    try {
++        return WithPrefix(name.Underlying())->DoCreateMutableStateKeyClient<TStateHolder>(options);
++    } catch (const std::exception& ex) {
++        return MakeFuture<TMutableStateKeyClient<TStateHolder>>(TError(ex));
 +    }
++}
++
+ template <class TStateHolder>
+ TFuture<TMutableStateKeyClient<TStateHolder>> IRuntimeInitContext::CreateMutableStateKeyClient() const
+ {
+-    return CreateMutableStateKeyProvider(&New<TYsonSerializableStateHolder<TStateHolder>>)
++    return DoCreateMutableStateKeyClient<TStateHolder>({});
++}
++
++template <class TStateHolder>
++TFuture<TMutableStateKeyClient<TStateHolder>> IRuntimeInitContext::DoCreateMutableStateKeyClient(
++    TMutableStateKeyClientOptions options) const
++{
++    auto futureProvider = options.AutoPreload
++        ? CreateMutableStateKeyProvider(&New<TYsonSerializableStateHolder<TStateHolder>>)
++        : CreateMutableStateKeyProviderWithOptions(&New<TYsonSerializableStateHolder<TStateHolder>>, options);
++    return std::move(futureProvider)
+         .AsUnique()
+         .Apply(BIND([] (TErrorOr<IMutableStateKeyProviderPtr>&& result) {
+             return TMutableStateKeyClient<TStateHolder>(std::move(result.ValueOrThrow()));
+@@ -36,6 +58,16 @@ void IRuntimeInitContext::InitClient(TMutableStateKeyClient<TStateHolder>& clien
+     WithPrefix(name.Underlying())->InitClient<TStateHolder>(client);
+ }
+ 
++template <class TStateHolder>
++void IRuntimeInitContext::InitClient(
++    TMutableStateKeyClient<TStateHolder>& client,
++    const TStateName& name,
++    TMutableStateKeyClientOptions options) const
++{
++    client = NConcurrency::WaitFor(CreateMutableStateKeyClient<TStateHolder>(name, options))
++        .ValueOrThrow();
++}
++
+ template <class TStateHolder>
+ TFuture<TJoinedStateKeyClient<TStateHolder>> IRuntimeInitContext::CreateJoinedStateKeyClient() const
+ {
+```
+
+**File**: `yt/yt/flow/library/cpp/common/runtime_init_context.cpp` (modified, +11/-0)
+```diff
+@@ -4,6 +4,17 @@ namespace NYT::NFlow {
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++TFuture<IMutableStateKeyProviderPtr> IRuntimeInitContext::CreateMutableStateKeyProviderWithOptions(
++    std::function<IStateHolderPtr()> ctor,
++    TMutableStateKeyClientOptions options) const
++{
++    if (!options.AutoPreload) {
++        return MakeFuture<IMutableStateKeyProviderPtr>(TError("Manual preload for built-in keyed state is not supported by this host")
++                .With("state_name", GetPrefix()));
++    }
++    return CreateMutableStateKeyProvider(std::move(ctor));
++}
++
+ void IRuntimeInitContext::RegisterAsyncProcessor(TAsyncProcessorDescriptorPtr descriptor) const
+ {
+     THROW_ERROR_EXCEPTION("Async processors are not supported by this host of the process function")
+```
+
+**File**: `yt/yt/flow/library/cpp/common/runtime_init_context.h` (modified, +20/-0)
+```diff
+@@ -28,6 +28,11 @@ struct IRuntimeInitContext
+     template <class TStateHolder>
+     TFuture<TMutableStateKeyClient<TStateHolder>> CreateMutableStateKeyClient(const TStateName& name) const;
+ 
++    template <class TStateHolder>
++    TFuture<TMutableStateKeyClient<TStateHolder>> CreateMutableStateKeyClient(
++        const TStateName& name,
++        TMutableStateKeyClientOptions options) const;
++
+     template <class TStateHolder>
+     TFuture<TMutableStateKeyClient<TStateHolder>> CreateMutableStateKeyClient() const;
+ 
+@@ -37,6 +42,12 @@ struct IRuntimeInitContext
+     template <class TStateHolder>
+     void InitClient(TMutableStateKeyClient<TStateHolder>& client, const TStateName& name) const;
+ 
++    template <class TStateHolder>
++    void InitClient(
++        TMutableStateKeyClient<TStateHolder>& client,
++        const TStateName& name,
++        TMutableStateKeyClientOptions options) const;
++
+     //! Read-only join over another computation's internal state, declared in
+     //! ``TComputationSpec::StateJoiners[GetPrefix()]``. ``TStateHolder`` must match the target
+     //! computation's state type.
+@@ -114,6 +125,11 @@ struct IRuntimeInitContext
+     virtual TPartitionId GetPartitionId() const = 0;
+ 
+     virtual TFuture<IMutableStateKeyProviderPtr> CreateMutableStateKeyProvider(std::function<IStateHolderPtr()> ctor) const = 0;
++
++    //! The default implementation supports automatic preload only.
++    virtual TFuture<IMutableStateKeyProviderPtr> CreateMutableStateKeyProviderWithOptions(
++        std::function<IStateHolderPtr()> ctor,
++        TMutableStateKeyClientOptions options) const;
+     virtual TFuture<IJoinedStateKeyProviderPtr> CreateJoinedStateKeyProvider(std::function<IStateHolderPtr()> ctor) const = 0;
+ 
+     virtual IInitContextPtr AsPartition() const = 0;
+@@ -137,6 +153,10 @@ struct IRuntimeInitContext
+     static IExternalStateJoinerPtr ForwardExternalStateJoiner(
+         const IRuntimeInitContextPtr& context,
+         const TStateName& name);
++
++private:
++    template <class TStateHolder>
++    TFuture<TMutableStateKeyClient<TStateHolder>> DoCreateMutableStateKeyClient(TMutableStateKeyClientOptions options) const;
+ };
+ 
+ DEFINE_REFCOUNTED_TYPE(IRuntimeInitContext)
+```
+
+**File**: `yt/yt/flow/library/cpp/common/state_client.h` (modified, +11/-1)
+```diff
+@@ -104,6 +104,15 @@ class TMutableStateClient
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++struct TMutableStateKeyClientOptions
++{
++    //! Preload input keys before processing. If false, await a successful #PreloadKeyStates()
++    //! before reading those keys with #GetState().
++    bool AutoPreload = true;
 +};
 +
-+TEST_F(TGracefulMoveTest, ResumeSchedulesInNewWorkerGroupAfterInterruptedGracefulMove)
++////////////////////////////////////////////////////////////////////////////////
++
+ //! Persistent typed key-indexed handle over an R/W state. Backed (via
+ //! #IMutableStateKeyProvider) by either the internal job-side store or an
+ //! external state manager. #GetState() hands out an epoch-scoped #TStateAccessor.
+@@ -118,7 +127,8 @@ class TMutableStateKeyClient
+     TStateAccessor<T> GetState(const TInputMessageConstPtr& message) const;
+     TStateAccessor<T> GetState(const TInputTimerConstPtr& timer) const;
+     //! Preloads the keys of |inputContext|, optionally only those of the selected entity kinds
+-    //! (e.g. ``{.Visits = false}``); incremental within an epoch, see #IMutableStateKeyProvider.
++    //! (e.g. ``{.Visits = false}``). Preloading is incremental within an epoch.
++    //! Wait for each preload to finish before starting another on this client.
+     TFuture<void> PreloadKeyStates(const THashSet<TKey>& keys) const;
+     TFuture<void> PreloadKeyStates(const IInputContextPtr& inputContext) const;
+     TFuture<void> PreloadKeyStates(const IInputContextPtr& inputContext, const TExtractKeysOptions& options) const;
+```
+
+**File**: `yt/yt/flow/library/cpp/computation/computation_base.cpp` (modified, +3/-2)
+```diff
+@@ -2624,13 +2624,14 @@ void TUniversalComputationBase::ValidateSpec(const TComputationSpec& spec)
+ 
+ void TUniversalComputationBase::PreloadKeyStates(const IInputContextPtr& inputContext)
+ {
+-    if (!StateManager_->HasPreloadCallbacks() && !HasVisitorDrivenJoiners_) {
++    const bool hasPreloadCallbacks = StateManager_->HasPreloadCallbacks();
++    if (!hasPreloadCallbacks && !HasVisitorDrivenJoiners_) {
+         return;
+     }
+ 
+     auto visitorDrivenJoinerKeys = CollectVisitorDrivenJoinerKeys(inputContext);
+ 
+-    if (!StateManager_->HasPreloadCallbacks() && visitorDrivenJoinerKeys.empty()) {
++    if (!hasPreloadCallbacks && visitorDrivenJoinerKeys.empty()) {
+         return;
+     }
+ 
+```
+
+**File**: `yt/yt/flow/library/cpp/computation/job_state/job_init_context-inl.h` (modified, +60/-0)
+```diff
+@@ -10,6 +10,66 @@ namespace NYT::NFlow {
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ 
++template <class TStateHolder>
++TFuture<TMutableStateKeyClient<TStateHolder>> IJobInitContext::CreateMutableStateKeyClient(const TStateName& name) const
 +{
-+    ControllerConfig->WarmUpTime = TDuration::Zero();
-+    ControllerConfig->SchedulerPeriod = TDuration::MilliSeconds(10);
-+    auto spec = New<TPipelineSpec>();
-+    auto stream = New<TStreamSpec>();
-+    stream->Schema = New<NTableClient::TTableSchema>(std::vector{
-+        NTableClient::TColumnSchema("hash", NTableClient::EValueType::Uint64).SetRequired(true),
-+    });
-+    spec->Streams["output"] = stream;
-+    AddStreamProducer(spec, "output");
-+    const auto& local = PersistedStateManagerLocalState;
-+    local->Spec->TrySetValue(spec, TestStateVersionProvider);
-+    local->FlowView->State->ExecutionSpec->PipelineSpec = CloneYsonStruct(local->Spec);
-+    constexpr int PartitionCount = 3;
-+    SeedPersistedDynamicSpec(Format(R"({
-+        target_state=completed;
-+        job_manager={
-+            async_balancing=%%false;
-+            graceful_move=%%true;
-+            disable_even_load_gate=%%true;
-+            rebalance_sync_period="50ms";
-+            rebalance_action_min_time="0ms";
-+            rebalance_action_max_time="50ms";
-+        };
-+        computations={producer={source_streams={source={parameters={partition_count=%v;};};};};};
-+    })",
-+        PartitionCount));
-+    SetPersistedPipelineState(EPipelineState::Working);
-+    Prepare();
++    return WithPrefix(name.Underlying())->CreateMutableStateKeyClient<TStateHolder>();
++}
 +
-+    auto makeWorker = [] (const std::string& address) {
-+        TWorkerInfo worker;
-+        worker.RpcAddress = address;
-+        worker.IncarnationId = TIncarnationId(TGuid::Create());
-+        worker.State = EWorkerState::Registered;
-+        return worker;
-+    };
-+    auto source = makeWorker("source");
-+    auto target = makeWorker("target");
-+    auto replacement = makeWorker("replacement");
-+    replacement.Groups.emplace_back("new-group");
-+    auto registerTarget = std::make_shared<std::atomic<bool>>(false);
-+    EXPECT_CALL(*WorkerTracker, GetWorkers())
-+        .WillRepeatedly([=] {
-+            std::vector<TWorkerInfo> workers{source, replacement};
-+            if (registerTarget->load()) {
-+                workers.push_back(target);
-+            }
-+            return workers;
-+        });
-+    EXPECT_CALL(*Transaction, GetId()).WillRepeatedly(Return(TGuid::Create()));
-+    auto aborted = std::make_shared<ITransaction::TAbortedHandler>();
-+    EXPECT_CALL(*Transaction, SubscribeAborted(_)).WillRepeatedly(SaveArg<0>(aborted.get()));
-+    EXPECT_CALL(*Transaction, Abort(_)).WillRepeatedly([aborted] (const TTransactionAbortOptions&) {
-+        (*aborted)(TError("Lease aborted"));
-+        return OKFuture;
-+    });
++template <class TStateHolder>
++TFuture<TMutableStateKeyClient<TStateHolder>> IJobInitContext::CreateMutableStateKeyClient(
++    const TStateName& name,
++    TMutableStateKeyClientOptions options) const
++{
++    try {
++        return WithPrefix(name.Underlying())->DoCreateMutableStateKeyClient<TStateHolder>(options);
++    } catch (const std::exception& ex) {
++        return MakeFuture<TMutableStateKeyClient<TStateHolder>>(TError(ex));
++    }
++}
 +
-+    ExecuteViaControlQueue([&] {
-+        StartLeadingAndWaitReady();
-+        auto stop = Finally([&] {
-+            StopLeading();
-+        });
-+        const auto keeper = Controller->GetFlowViewKeeper();
-+        ASSERT_TRUE(WaitForCondition([&] {
-+            return keeper->GetFlowView()->State->ExecutionSpec->Layout->Jobs.size() == PartitionCount;
++template <class TStateHolder>
++TFuture<TMutableStateKeyClient<TStateHolder>> IJobInitContext::CreateMutableStateKeyClient() const
++{
++    return DoCreateMutableStateKeyClient<TStateHolder>({});
++}
++
++template <class TStateHolder>
++void IJobInitContext::InitClient(TMutableStateKeyClient<TStateHolder>& client) const
++{
++    client = NConcurrency::WaitFor(CreateMutableStateKeyClient<TStateHolder>())
++        .ValueOrThrow();
++}
++
++template <class TStateHolder>
++void IJobInitContext::InitClient(TMutableStateKeyClient<TStateHolder>& client, const TStateName& name) const
++{
++    WithPrefix(name.Underlying())->InitClient<TStateHolder>(client);
++}
++
++template <class TStateHolder>
++void IJobInitContext::InitClient(
++    TMutableStateKeyClient<TStateHolder>& client,
++    const TStateName& name,
++    TMutableStateKeyClientOptions options) const
++{
++    client = NConcurrency::WaitFor(CreateMutableStateKeyClient<TStateHolder>(name, options))
++        .ValueOrThrow();
++}
++
++template <class TStateHolder>
++TFuture<TMutableStateKeyClient<TStateHolder>> IJobInitContext::DoCreateMutableStateKeyClient(TMutableStateKeyClientOptions options) const
++{
++    auto futureProvider = options.AutoPreload
++        ? CreateMutableStateKeyProvider(&New<TYsonSerializableStateHolder<TStateHolder>>)
++        : CreateMutableStateKeyProviderWithOptions(&New<TYsonSerializableStateHolder<TStateHolder>>, options);
++    return std::move(futureProvider)
++        .AsUnique()
++        .Apply(BIND([] (TErrorOr<IMutableStateKeyProviderPtr>&& result) {
++            return TMutableStateKeyClient<TStateHolder>(std::move(result.ValueOrThrow()));
 +        }));
-+        registerTarget->store(true);
-+        ASSERT_TRUE(WaitForCondition([&] {
-+            const auto view = keeper->GetFlowView();
-+            for (const auto& [_, state] : view->EphemeralS
++}
++
+ template <CYsonMessage TTask, CYsonMessage TResult>
+ void IJobInitContext::InitAsyncProcessor(
+     TAsyncProcessorHandle<TTask, TResult>& handle,
+```
+
+---
+
+### Incident Patch 3: `f303f367` (2026-12-14)
+**Commit Message**: [queue_agent] fix YT-30780: wait for controller passes to advance instead of fixed sleep in TestControllerInfo::test_basic
+
+[queue_agent] fix YT-30780: wait for controller passes to advance instead of fixed sleep in TestControllerInfo::test_basic
+commit_hash:912ac24feb73813e9b98b3b5874d1fc8ec53648c
+
+**File**: `yt/yt/tests/integration/queues/test_queue_agent.py` (modified, +8/-9)
+```diff
+@@ -6493,11 +6493,15 @@ def check_controller_info(f):
+ 
+         print_debug(f"inactive_objects: {min_ts=}, {max_ts=}")
+ 
+-        # Check how the value is changed after some time
+-        sleep_duration_seconds = 10
+-        time.sleep(10)
++        old_max_ts = max_ts
+ 
+-        controller_info = orchid.get_controller_info()
++        def all_displayed_passes_advanced():
++            nonlocal controller_info
++            controller_info = orchid.get_controller_info()
++            passes = self._parse_inactive_objects(controller_info["inactive_objects"])[key_field]
++            return bool(passes) and all(pass_ts > old_max_ts for _, pass_ts in passes)
++
++        wait(all_displayed_passes_advanced, error_message=f"Controller passes did not advance past {old_max_ts}")
+ 
+         check_controller_info(lambda c: c["erroneous_objects"] == {
+             "queue_count": 0,
+@@ -6514,18 +6518,13 @@ def check_controller_info(f):
+         inactive_objects_leading = inactive_objects[key_field]
+         assert len(inactive_objects_leading) == self.OLD_PASSES_DISPLAY_LIMIT
+ 
+-        old_min_ts = min_ts
+         min_ts = min(i[1] for i in inactive_objects_leading)
+         max_ts = max(i[1] for i in inactive_objects_leading)
+         assert min_ts == inactive_objects_leading[0][1]
+         assert max_ts == inactive_objects_leading[-1][1]
+         assert max_ts - min_ts <= datetime.timedelta(seconds=time_tolerance_seconds)
+         print_debug(f"inactive_objects: {min_ts=}, {max_ts=}")
+ 
+-        diff = max_ts - old_min_ts
+-        assert datetime.timedelta(seconds=(sleep_duration_seconds - time_tolerance_seconds)) <= diff
+-        assert diff <= datetime.timedelta(seconds=(sleep_duration_seconds + time_tolerance_seconds))
+-
+     @authors("apachee")
+     @pytest.mark.parametrize("object_name,create_object_and_get_orchid", [
+         ("queue", _create_queue_and_get_orchid),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1951** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
+- **PR #1934** (closed): [YQL agent] Add qtworker, udf_resolver and udf_dep_stub to QT image (@loochek)
+- **PR #1933** (closed): SQL translation for CDC compression settings. NBYDB-2641 (@dcherednik)
+- **PR #1932** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
+- **PR #1922** (closed): [go] Preserve POST request bodies on replay (@adriansmares)
 - **PR #1919** (closed): yt/go/yson: do not allocate when writing binary varints and floats (@orloffv)
-- **PR #1910** (closed): Apply configured SQL translation flags in native YQL plugin. (@Tony-Romanov)
-- **PR #1908** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
-- **PR #1903** (closed): Go SDK: Serialization of Composite types. #1902 (@psk-nebi)
-- **PR #1897** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
-- **PR #1895** (closed): yt/chyt: remove hardcoded jaeger (@koct9i)
 
 ---
 
@@ -1718,23 +2143,21 @@ commit_hash:8a5910a4262a69ef53b89e7c523ad0ef8a8c6f91
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. signal handling in qtworker
+## X. YQL-21692 prebuilt purecalc
 
 **RULE**:
-When implementing operations in `yql/tools/yqlworker/executor/subproc/bottom_half.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yql/essentials/core/services/yql_eval_expr.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a74899ad`: signal handling in qtworker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d391670f`: YQL-21692 prebuilt purecalc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yql/tools/yqlworker/executor/subproc/bottom_half.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yql/essentials/core/services/yql_eval_expr.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-            // Reinitialize signal handlers without forker's self pipe
-            InitSignals();
-            NLog::ReopenLog();
+#include <yql/essentials/minikql/mkql_program_builder.h>
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1744,7 +2167,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a74899ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d391670f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

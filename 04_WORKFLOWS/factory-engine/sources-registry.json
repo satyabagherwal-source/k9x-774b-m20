@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T06:59:54.670Z",
-    "lastVerified": "2026-12-15T06:59:54.670Z",
+    "lastChecked": "2026-12-15T07:10:24.325Z",
+    "lastVerified": "2026-12-15T07:10:24.325Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -293,8 +293,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T06:24:27.729Z",
-    "lastVerified": "2026-12-15T06:24:27.729Z",
+    "lastChecked": "2026-12-15T07:10:14.035Z",
+    "lastVerified": "2026-12-15T07:10:14.035Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -894,9 +894,9 @@
   "rustls-rustls": {
     "name": "rustls",
     "officialUrl": "https://github.com/rustls/rustls",
-    "lastChecked": "2026-12-15T01:24:05.411Z",
+    "lastChecked": "2026-12-15T07:10:09.092Z",
     "revisionIdentifier": "96b105bc",
-    "lastVerified": "2026-12-15T01:24:05.411Z"
+    "lastVerified": "2026-12-15T07:10:09.092Z"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -3992,9 +3992,9 @@
   "gitui-org-gitui": {
     "name": "gitui",
     "officialUrl": "https://github.com/gitui-org/gitui",
-    "lastChecked": "2026-12-13T20:43:17.602Z",
+    "lastChecked": "2026-12-15T07:09:59.071Z",
     "revisionIdentifier": "d7214ecc",
-    "lastVerified": "2026-12-13T20:43:17.602Z"
+    "lastVerified": "2026-12-15T07:09:59.071Z"
   },
   "hf-minimaxai-minimax-h3": {
     "name": "MiniMaxAI/MiniMax-H3",
@@ -5830,14 +5830,14 @@
     "officialUrl": "https://github.com/ytsaurus/ytsaurus",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-14T03:00:51.391Z",
-    "lastVerified": "2026-12-14T03:00:51.391Z",
+    "lastChecked": "2026-12-15T07:10:19.143Z",
+    "lastVerified": "2026-12-15T07:10:19.143Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "886f87e2c81ad7c08b1a806528920085c81c09317a6620952bc16b7aefc37a3c",
+    "contentHash": "c763d1927c5ca71506c5c3592762cf042888cc7f82b274477ff76240c6c9bc74",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6476,9 +6476,9 @@
   "k3s-io-k3s": {
     "name": "k3s",
     "officialUrl": "https://github.com/k3s-io/k3s",
-    "lastChecked": "2026-12-14T05:15:28.512Z",
+    "lastChecked": "2026-12-15T07:10:06.565Z",
     "revisionIdentifier": "e9ea7119",
-    "lastVerified": "2026-12-14T05:15:28.512Z"
+    "lastVerified": "2026-12-15T07:10:06.565Z"
   },
   "clickhouse-clickhouse": {
     "name": "ClickHouse/ClickHouse",
@@ -9421,6 +9421,30 @@
     "contentHash": "b4cee485d781ca14ba0f7490dfd387bc8c962a4877ce146da6e168fd47a52c2c",
     "promotedRulesCount": 1,
     "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "lucky-media-astro-seo": {
+    "name": "astro-seo",
+    "officialUrl": "https://github.com/lucky-media/astro-seo",
+    "lastChecked": "2026-12-15T07:10:01.623Z",
+    "revisionIdentifier": "3d6ff7b4",
+    "lastVerified": "2026-12-15T07:10:01.623Z"
+  },
+  "touchlab-kermit": {
+    "name": "touchlab/Kermit",
+    "officialUrl": "https://github.com/touchlab/Kermit",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-15T07:10:07.824Z",
+    "lastVerified": "2026-12-15T07:10:07.824Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-touchlab-kermit",
+    "contentHash": "427f0dcd07d29cdaf88ae2e5dc316388ea23b4cacafe51cb79da34e516833dc9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
