@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T05:26:39.736Z",
+  "updated_at": "2026-12-15T05:38:16.216Z",
   "stats": {
-    "total_discovered": 18490,
+    "total_discovered": 18491,
     "approved_pending_harvest": 17602,
     "harvested_count": 0,
-    "rejected_count": 888,
+    "rejected_count": 889,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17523,
+      "COMMUNITY_AND_EXPERT": 17524,
       "OFFICIAL_DOCUMENTATION": 551,
       "STANDARDS_AND_SPECIFICATIONS": 234,
       "ENGINEERING_BLOGS": 10,
@@ -400594,6 +400594,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
         "fileName": "juicedata-juicefs-learnings.md"
+      }
+    },
+    "SRC-FD0EA3934B56": {
+      "id": "SRC-FD0EA3934B56",
+      "url": "https://github.com/rook/rook/blob/master/deploy/examples/external/import-external-cluster.sh",
+      "title": "https://github.com/rook/rook/blob/master/deploy/examples/external/import-external-cluster.sh",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-15T05:38:16.216Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md",
+        "fileName": "rook-rook-learnings.md"
       }
     }
   }

@@ -19052,3 +19052,5 @@
 | `CYCLE-20261215-SG6O` | `2026-12-15T05:09:39.696Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14106` | Yes (`28b1d617...`) |
 | `CYCLE-20261215-SJTB` | `2026-12-15T05:09:44.399Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14107` | Yes (`7459676b...`) |
 | `CYCLE-20261215-E7FL` | `2026-12-15T05:26:34.785Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14108` | Yes (`9ca2e1d1...`) |
+| `CYCLE-20261215-T26D` | `2026-12-15T05:38:07.813Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14109` | Yes (`59a4d829...`) |
+| `CYCLE-20261215-T5DH` | `2026-12-15T05:38:11.957Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14110` | Yes (`78152331...`) |

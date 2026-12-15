@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T05:26:45.066Z",
+  "last_updated": "2026-12-15T05:38:19.926Z",
   "total_verified_learnings": 9322,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 35836,
+  "total_items": 35840,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213882,8 +213882,8 @@
       "slug": "rook-rook",
       "platform": "github",
       "source_url": "https://github.com/rook/rook",
-      "source_version": "0ceb8845",
-      "content_hash": "6f90f1912159a2229f8b0d8b4eaaeec68cc08a39a612ffc875dc943073c59413",
+      "source_version": "ad3d4352",
+      "content_hash": "59a4d829938b037f0d519a6e568f3664bb3b84ff05c889cc05e4934c8e106acf",
       "dossier_path": "07_PROJECT_LEARNING/rook-rook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rook-rook-learnings.md",
       "promoted_rules": [
@@ -213971,6 +213971,11 @@
           "number": 13627,
           "title": "Empirical Invariant Guard in SECURITY.md",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14109,
+          "title": "Empirical Invariant Guard in consumer-import.md",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213978,7 +213983,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T07:31:20.278Z",
+      "verified_at": "2026-12-15T05:38:07.493Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214020,10 +214025,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "repository": "rook/rook",
-      "source_version": "0ceb8845",
-      "content_hash": "2019df7da1247a42309c55718e21bca5c5ef5cd195df93b2752fded5acd07e93",
+      "source_version": "ad3d4352",
+      "content_hash": "870bdc88e2c30d86efb32f3cfc0c6de05d00a33ae9cdef4e43e8f180803ccac4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T07:31:21.597Z"
+      "persisted_at": "2026-12-15T05:38:08.423Z"
     },
     "agent_contract-agent-contract-rook-rook-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-rook-rook-autonomous-specialist-persona",
@@ -214032,10 +214037,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/rook-rook-agent-contract-rook-rook-autonomous-specialist-persona.md",
       "title": "Agent Contract: rook/rook Autonomous Specialist Persona",
       "repository": "rook/rook",
-      "source_version": "0ceb8845",
-      "content_hash": "2d58f4ead5af790916026063094dd4df28cc82a7c940d7687b95e49b45fc2bee",
+      "source_version": "ad3d4352",
+      "content_hash": "a66e6e5f2ea68f0599157aae219c97d861b70880c7a3dff65211d5c3401bf99b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T07:31:21.947Z"
+      "persisted_at": "2026-12-15T05:38:08.734Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook",
@@ -214044,10 +214049,10 @@
       "relative_path": "08_VERIFICATION/rook-rook-verification-protocol-empirical-defect-shield-for-rook-rook.md",
       "title": "Verification Protocol: Empirical Defect Shield for rook/rook",
       "repository": "rook/rook",
-      "source_version": "0ceb8845",
-      "content_hash": "834b8074d8fe1efc1f17b9c72287b618bf065cee4d5ee74c426e0a1f3cea19da",
+      "source_version": "ad3d4352",
+      "content_hash": "bda29e0db3fad9b0e25b50508f57410c09af16b87d5ea330c4ae4fb26604ffe4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T07:31:22.258Z"
+      "persisted_at": "2026-12-15T05:38:08.954Z"
     },
     "learn-github-zama-ai-tfhe-rs": {
       "learning_id": "learn-github-zama-ai-tfhe-rs",
@@ -235440,9 +235445,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3682de87cda77c824724173366121fb90e0a8166da6890b722b3f5159eeecc2f",
+      "content_hash": "3d9d0a13e392a9665bbcaab3318b017f725b8dc7deae2d3292cbc897cb0af82f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T05:26:42.820Z"
+      "persisted_at": "2026-12-15T05:38:19.683Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235452,9 +235457,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "00238dedcfedfcb5bb3a3a009b4690bb255c7d9f9376254766461ce7d358a3c6",
+      "content_hash": "ff4688ad8e6366ef6a2abb66303b9022bd2628c93245937c05c840050a4e6ec6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T05:26:43.183Z"
+      "persisted_at": "2026-12-15T05:38:19.926Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -255923,9 +255928,9 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c156ee1fe8aedf8e0035bca157ec8126835ee18ed395eb8156fe4c49fc5ef1a",
+      "content_hash": "e4c608888174fc91f6e809c6d65ee841f602212e95a208176e630dc46486f9e6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T07:31:29.428Z"
+      "persisted_at": "2026-12-15T05:38:16.887Z"
     },
     "agent_contract-agent-contract-rook-rook-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-rook-rook-learnings-autonomous-specialist-persona",
@@ -255935,9 +255940,9 @@
       "title": "Agent Contract: rook-rook-learnings Autonomous Specialist Persona",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "7904ef9cfe108d0cd8a1a481871dedcfe2c08c12e1a517f9a6400ede1146aaf2",
+      "content_hash": "d9dc173a681002cfece0d1840a692fa6378c4e0bee7937806da80f5781bcee21",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T07:31:29.777Z"
+      "persisted_at": "2026-12-15T05:38:17.134Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook-learnings",
@@ -255947,9 +255952,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rook-rook-learnings",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "c96344c45e560ef06c61d03cd75ab6e71be60dda542a5bfc464a689394d70571",
+      "content_hash": "9b9fcd5ac723156e19674f98bb621d488e288b9a600c72c3aff1ff496b6e6034",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T07:31:30.088Z"
+      "persisted_at": "2026-12-15T05:38:17.354Z"
     },
     "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
@@ -290241,8 +290246,8 @@
       "slug": "citusdata-citus",
       "platform": "github",
       "source_url": "https://github.com/citusdata/citus",
-      "source_version": "fb79c10b",
-      "content_hash": "68df2fa9a652eb779d33c8ed63bddc7b976d677562c6bb1a6846177c6fa04f50",
+      "source_version": "bc21072c",
+      "content_hash": "78152331d5050ae1ec1f007f56400a7fd1f88fbd473e5a76692d2395c66ed05f",
       "dossier_path": "07_PROJECT_LEARNING/citusdata-citus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/citusdata-citus-learnings.md",
       "promoted_rules": [
@@ -290290,6 +290295,11 @@
           "number": 13615,
           "title": "Skip the Citus backend startup in logical decoding callbacks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14110,
+          "title": "Automated security dependency sync from Dependabot alerts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -290297,7 +290307,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T05:26:04.645Z",
+      "verified_at": "2026-12-15T05:38:11.650Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290339,10 +290349,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-citusdata-citus-architecture-intelligence-citusdata-citus-core-invariants.md",
       "title": "Architecture Intelligence: citusdata/citus Core Invariants",
       "repository": "citusdata/citus",
-      "source_version": "fb79c10b",
-      "content_hash": "e96edbe422a4805221e7a38875deaca851c437580148a8dffbe9876748cd6654",
+      "source_version": "bc21072c",
+      "content_hash": "ffea647786906d995f4b52a4d8d24494951dbadac553334531f069b7c8d6e5dc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T05:26:05.730Z"
+      "persisted_at": "2026-12-15T05:38:12.548Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-citusdata-citus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-citusdata-citus",
@@ -290351,10 +290361,10 @@
       "relative_path": "08_VERIFICATION/citusdata-citus-verification-protocol-empirical-defect-shield-for-citusdata-citu.md",
       "title": "Verification Protocol: Empirical Defect Shield for citusdata/citus",
       "repository": "citusdata/citus",
-      "source_version": "fb79c10b",
-      "content_hash": "43097998432e6c3a134bd8fa3d832e74fd470ee1ac29496ab230b3b8f49760dd",
+      "source_version": "bc21072c",
+      "content_hash": "b8c804be7568d11a6f913ac383373a6afae5422b34525ff4a0dd24590011c3df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T05:26:06.089Z"
+      "persisted_at": "2026-12-15T05:38:12.865Z"
     },
     "rule-8944": {
       "learning_id": "rule-8944",
@@ -355058,9 +355068,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for citusdata-citus-learnings",
       "repository": "citusdata-citus-learnings",
       "source_version": "HEAD",
-      "content_hash": "6169d12ba32cbcf6d3afad8c84595d2449917f02e1bba81909aede1a866f2260",
+      "content_hash": "861db2d4afd7c8ba0fffe9e1dae5715021537deb6878ae494178cea71de59f15",
       "domain_letter": "K",
-      "persisted_at": "2026-12-10T02:46:45.653Z"
+      "persisted_at": "2026-12-15T05:38:18.524Z"
     },
     "rule-10284": {
       "learning_id": "rule-10284",
@@ -398332,9 +398342,9 @@
       "title": "Architecture Intelligence: citusdata-citus-learnings Core Invariants",
       "repository": "citusdata-citus-learnings",
       "source_version": "HEAD",
-      "content_hash": "dffc8a9baa63d42ed8c471c0c1da60f1709188ab8a1ae0cb807ceff22eab23f2",
+      "content_hash": "8b6e50ad8f1badcb3885a4c2f338c2b7dfb991520301851b64715aab29ef09f9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T02:46:45.312Z"
+      "persisted_at": "2026-12-15T05:38:18.281Z"
     },
     "rule-11393": {
       "learning_id": "rule-11393",
@@ -455700,13 +455710,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EDBD-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TB3Y-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "968c7c77f103f12761a417b2c4f893a520eb30dc9edb0b02de758f96cbe982b3",
+      "content_hash": "ad105bebb63feee58d67316836878077400deb7527827e637636ef7bd3b02ed8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T05:26:42.409Z"
+      "persisted_at": "2026-12-15T05:38:19.390Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -501264,6 +501274,58 @@
       "content_hash": "4f59ad2206ca1967f4d2e84f04d50385d5755b1ccc6dc1af5a2dbf8d93ef6319",
       "domain_letter": "G",
       "persisted_at": "2026-12-15T05:26:40.326Z"
+    },
+    "rule-14109": {
+      "learning_id": "rule-14109",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14109,
+      "title": "Empirical Invariant Guard in consumer-import.md",
+      "source_url": "https://github.com/rook/rook",
+      "source_version": "ad3d4352",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T05:38:07.493Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-consumer-import-md": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-consumer-import-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T8YQ-empirical-invariant-guard-in-consumer-import-md.md",
+      "title": "Empirical Invariant Guard in consumer-import.md",
+      "repository": "rook-rook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a415b08c9e469fa80cde1db458b3c1c5fbe9d7fd2a784f635fce4908000a099b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-15T05:38:16.611Z"
+    },
+    "rule-14110": {
+      "learning_id": "rule-14110",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14110,
+      "title": "Automated security dependency sync from Dependabot alerts",
+      "source_url": "https://github.com/citusdata/citus",
+      "source_version": "bc21072c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T05:38:11.650Z"
+    },
+    "candidate_directive-automated-security-dependency-sync-from-dependabot-alerts": {
+      "item_id": "candidate_directive-automated-security-dependency-sync-from-dependabot-alerts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TA0O-automated-security-dependency-sync-from-dependabot-alerts.md",
+      "title": "Automated security dependency sync from Dependabot alerts",
+      "repository": "citusdata-citus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9bd37d9f9627a5839c276d8dbe565920ebd71c2eec64fe07b61e383b858cb11b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T05:38:17.977Z"
     }
   },
   "ai-builder-brain": {

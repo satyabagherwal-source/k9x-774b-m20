@@ -5173,10 +5173,10 @@
     "repository": "citusdata/citus",
     "platform": "github",
     "sourceUrl": "https://github.com/citusdata/citus",
-    "sourceVersion": "fb79c10b",
+    "sourceVersion": "bc21072c",
     "license": "AGPL-3.0",
-    "contentHash": "68df2fa9a652eb779d33c8ed63bddc7b976d677562c6bb1a6846177c6fa04f50",
-    "lastHarvestedAt": "2026-12-12T05:26:05.044Z",
+    "contentHash": "78152331d5050ae1ec1f007f56400a7fd1f88fbd473e5a76692d2395c66ed05f",
+    "lastHarvestedAt": "2026-12-15T05:38:11.962Z",
     "learningId": "learn-github-citusdata-citus"
   },
   "reshaped-ui-reshaped": {
@@ -5963,10 +5963,10 @@
     "repository": "rook/rook",
     "platform": "github",
     "sourceUrl": "https://github.com/rook/rook",
-    "sourceVersion": "0ceb8845",
+    "sourceVersion": "ad3d4352",
     "license": "Apache-2.0",
-    "contentHash": "6f90f1912159a2229f8b0d8b4eaaeec68cc08a39a612ffc875dc943073c59413",
-    "lastHarvestedAt": "2026-12-12T07:31:20.701Z",
+    "contentHash": "59a4d829938b037f0d519a6e568f3664bb3b84ff05c889cc05e4934c8e106acf",
+    "lastHarvestedAt": "2026-12-15T05:38:07.817Z",
     "learningId": "learn-github-rook-rook"
   },
   "genkit-ai-genkit": {

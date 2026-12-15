@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T05:26:44.707Z",
+  "last_updated": "2026-12-15T05:38:19.683Z",
   "total_records": 4107,
   "domains": {
     "A": {
@@ -11947,8 +11947,8 @@
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "repository": "rook/rook",
-      "content_hash": "2019df7da1247a42309c55718e21bca5c5ef5cd195df93b2752fded5acd07e93",
-      "created_at": "2026-12-12T07:31:21.597Z"
+      "content_hash": "870bdc88e2c30d86efb32f3cfc0c6de05d00a33ae9cdef4e43e8f180803ccac4",
+      "created_at": "2026-12-15T05:38:08.423Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants",
@@ -16898,8 +16898,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "3682de87cda77c824724173366121fb90e0a8166da6890b722b3f5159eeecc2f",
-      "created_at": "2026-12-15T05:26:42.820Z"
+      "content_hash": "3d9d0a13e392a9665bbcaab3318b017f725b8dc7deae2d3292cbc897cb0af82f",
+      "created_at": "2026-12-15T05:38:19.683Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -21528,8 +21528,8 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-learnings-architecture-intelligence-rook-rook-learnings-core-invariant.md",
       "repository": "rook-rook-learnings",
-      "content_hash": "6c156ee1fe8aedf8e0035bca157ec8126835ee18ed395eb8156fe4c49fc5ef1a",
-      "created_at": "2026-12-12T07:31:29.428Z"
+      "content_hash": "e4c608888174fc91f6e809c6d65ee841f602212e95a208176e630dc46486f9e6",
+      "created_at": "2026-12-15T05:38:16.887Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-",
@@ -28988,8 +28988,8 @@
       "title": "Architecture Intelligence: citusdata/citus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-citusdata-citus-architecture-intelligence-citusdata-citus-core-invariants.md",
       "repository": "citusdata/citus",
-      "content_hash": "e96edbe422a4805221e7a38875deaca851c437580148a8dffbe9876748cd6654",
-      "created_at": "2026-12-12T05:26:05.730Z"
+      "content_hash": "ffea647786906d995f4b52a4d8d24494951dbadac553334531f069b7c8d6e5dc",
+      "created_at": "2026-12-15T05:38:12.548Z"
     },
     "DOM-H-13452896": {
       "record_id": "DOM-H-13452896",
@@ -52598,8 +52598,8 @@
       "title": "Architecture Intelligence: citusdata-citus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-citusdata-citus-learnings-architecture-intelligence-citusdata-citus-learnings-co.md",
       "repository": "citusdata-citus-learnings",
-      "content_hash": "dffc8a9baa63d42ed8c471c0c1da60f1709188ab8a1ae0cb807ceff22eab23f2",
-      "created_at": "2026-12-10T02:46:45.312Z"
+      "content_hash": "8b6e50ad8f1badcb3885a4c2f338c2b7dfb991520301851b64715aab29ef09f9",
+      "created_at": "2026-12-15T05:38:18.281Z"
     },
     "DOM-D-71D913C5": {
       "record_id": "DOM-D-71D913C5",

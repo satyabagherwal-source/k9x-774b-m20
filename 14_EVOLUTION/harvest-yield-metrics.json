@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T05:26:34.798Z",
-  "total_cycles_completed": 17947,
-  "total_learnings_persisted": 17947,
-  "total_rules_promoted": 15271,
+  "last_updated": "2026-12-15T05:38:11.967Z",
+  "total_cycles_completed": 17949,
+  "total_learnings_persisted": 17949,
+  "total_rules_promoted": 15273,
   "history": [
-    {
-      "timestamp": "2026-12-14T07:44:05.543Z",
-      "repository": "Qwen/Qwen3-4B",
-      "learningId": "learn-huggingface-qwen-qwen3-4b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T07:44:07.701Z",
-      "repository": "pamburus/hl",
-      "learningId": "learn-github-pamburus-hl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T07:44:12.953Z",
       "repository": "NativeScript/NativeScript",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T05:26:34.798Z",
       "repository": "juicedata/juicefs",
       "learningId": "learn-github-juicedata-juicefs",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T05:38:07.823Z",
+      "repository": "rook/rook",
+      "learningId": "learn-github-rook-rook",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T05:38:11.967Z",
+      "repository": "citusdata/citus",
+      "learningId": "learn-github-citusdata-citus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

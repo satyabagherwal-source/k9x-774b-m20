@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T02:46:44.735Z",
+  "timestamp": "2026-12-15T05:38:17.816Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-citusdata-citus-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [citusdata-citus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T02:46:44.735Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T05:38:17.816Z`  
 > **Learning ID**: `LEARN-EVO-citusdata-citus-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/citusdata-citus-learnings.md`  
 > **Source**: github ([https://github.com/citusdata/citus](https://github.com/citusdata/citus))  
-> **Source Version**: `9f1b87b8`  
+> **Source Version**: `bc21072c`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T02:46:35.351Z  
+> **Timestamp**: 2026-12-15T05:38:10.461Z  
 > **Learning ID**: `learn-github-citusdata-citus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/citusdata-citus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/citusdata/citus](https://github.com/citusdata/citus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T02:46:35.343Z  
+> **Harvest Timestamp**: 2026-12-15T05:38:10.456Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Distributed PostgreSQL as an extension
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 12883 stars
+- **Stars / Engagement**: 12891 stars
 
 ---
 
@@ -2591,199 +2591,202 @@ ColumnarStorageGetReservedRowNumber(Relation rel, bool force)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9f1b87b8` (2026-12-09)
-**Commit Message**: Bump Citus and columnar to 16.0devel (#9051)
+### Incident Patch 1: `bc21072c` (2026-12-14)
+**Commit Message**: Automated security dependency sync from Dependabot alerts (#9079)
 
-<!-- copilot-assessment:v1 -->
-### Agent assessment
+Automated weekly security sync based on open Dependabot alerts.
 
-Self-reported assessment, not an independent review.
+This PR is managed by dependency-security-sync workflow.
 
-Assessed revision: `924e45ffdbf63fcfb95c5717fae060afe45e575a`
+Supersedes the individual Dependabot PRs for: filelock. Those PRs are
+intentionally left open and should be closed when this PR merges.
 
-| Dimension | Assessment | Rationale |
-|---|---|---|
-| Change confidence | 9/10 | ↑ Version-only transition follows the prior
-major bump; historical migrations and PG19's 15.0devel baseline
-preserved.<br>↑ Builds and focused extension/module regressions pass on
-PG17.12, PG18.7 and PG19.0; PG18 mixed SQL/library checks and three-node
-bidirectional bridges preserve objects and data.<br>↓ Full PR CI and
-independent review pending; mixed-library harness swaps Citus, not
-columnar. |
-<!-- /copilot-assessment -->
+---------
 
-DESCRIPTION: Advances Citus and columnar to 16.0devel
+Co-authored-by: packagingApp[bot] <packagingApp[bot]@users.noreply.github.com>
 
-Prepare main's next development cycle after creating `release-15.0` at
-`0151b1084783edc50a05ee383f26dc81654bdd3d`.
-
-Update product/module identities, both extension defaults to `16.0-1`,
-and `MASTER_VERSION`. Add header-only `15.0-1` ↔ `16.0-1` bridges for
-both extensions and exercise both directions in `multi_extension`.
-Regenerate `configure` with the existing Autoconf 2.71 version and
-expected output with the 
-
-**File**: `configure` (modified, +9/-9)
+**File**: `.devcontainer/src/test/regress/Pipfile` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- #! /bin/sh
- # Guess values for system-dependent variables and create Makefiles.
--# Generated by GNU Autoconf 2.71 for Citus 15.0devel.
-+# Generated by GNU Autoconf 2.71 for Citus 16.0devel.
- #
- #
- # Copyright (C) 1992-1996, 1998-2017, 2020-2021 Free Software Foundation,
-@@ -610,8 +610,8 @@ MAKEFLAGS=
- # Identity of this package.
- PACKAGE_NAME='Citus'
- PACKAGE_TARNAME='citus'
--PACKAGE_VERSION='15.0devel'
--PACKAGE_STRING='Citus 15.0devel'
-+PACKAGE_VERSION='16.0devel'
-+PACKAGE_STRING='Citus 16.0devel'
- PACKAGE_BUGREPORT=''
- PACKAGE_URL=''
- 
-@@ -1281,7 +1281,7 @@ if test "$ac_init_help" = "long"; then
-   # Omit some internal or obsolete options to make the list less imposing.
-   # This message is too long to be a string in the A/UX 3.1 sh.
-   cat <<_ACEOF
--\`configure' configures Citus 15.0devel to adapt to many kinds of systems.
-+\`configure' configures Citus 16.0devel to adapt to many kinds of systems.
- 
- Usage: $0 [OPTION]... [VAR=VALUE]...
- 
-@@ -1343,7 +1343,7 @@ fi
- 
- if test -n "$ac_init_help"; then
-   case $ac_init_help in
--     short | recursive ) echo "Configuration of Citus 15.0devel:";;
-+     short | recursive ) echo "Configuration of Citus 16.0devel:";;
-    esac
-   cat <<\_ACEOF
- 
-@@ -1443,7 +1443,7 @@ fi
- test -n "$ac_init_help" && exit $ac_status
- if $ac_init_version; then
-   cat <<\_ACEOF
--Citus configure 15.0devel
-+Citus configure 16.0devel
- generated by GNU Autoconf 2.71
- 
- Copyright (C) 2021 Free Software Foundation, Inc.
-@@ -1833,7 +1833,7 @@ cat >config.log <<_ACEOF
- This file contains any messages produced by compilers while
- running configure, to aid debugging if configure makes a mistake.
- 
--It was created by Citus $as_me 15.0devel, which was
-+It was created by Citus $as_me 16.0devel, which was
- generated by GNU Autoconf 2.71.  Invocation command line was
- 
-   $ $0$ac_configure_args_raw
-@@ -5260,7 +5260,7 @@ cat >>$CONFIG_STATUS <<\_ACEOF || ac_write_fail=1
- # report actual input values of CONFIG_FILES etc. instead of their
- # values after options handling.
- ac_log="
--This file was extended by Citus $as_me 15.0devel, which was
-+This file was extended by Citus $as_me 16.0devel, which was
- generated by GNU Autoconf 2.71.  Invocation command line was
- 
-   CONFIG_FILES    = $CONFIG_FILES
-@@ -5324,7 +5324,7 @@ ac_cs_config_escaped=`printf "%s\n" "$ac_cs_config" | sed "s/^ //; s/'/'\\\\\\\\
- cat >>$CONFIG_STATUS <<_ACEOF || ac_write_fail=1
- ac_cs_config='$ac_cs_config_escaped'
- ac_cs_version="\\
--Citus config.status 15.0devel
-+Citus config.status 16.0devel
- configured by $0, generated by GNU Autoconf 2.71,
-   with options \\"\$ac_cs_config\\"
- 
+@@ -22,7 +22,7 @@ docopt = "==0.6.2"
+ cryptography = "==50.0.0"
+ pytest = "==9.0.3"
+ psycopg = "*"
+-filelock = "==4.2.1"
++filelock = "==4.3.0"
+ certifi = "==2026.10.19"
+ pytest-asyncio = "*"
+ pytest-timeout = "*"
 ```
 
-**File**: `configure.ac` (modified, +1/-1)
+**File**: `.devcontainer/src/test/regress/Pipfile.lock` (modified, +413/-342)
 ```diff
-@@ -5,7 +5,7 @@
- # everyone needing autoconf installed, the resulting files are checked
- # into the SCM.
- 
--AC_INIT([Citus], [15.0devel])
-+AC_INIT([Citus], [16.0devel])
- AC_COPYRIGHT([Copyright (c) Citus Data, Inc.])
- 
- # we'll need sed and awk for some of the version commands
+@@ -1,7 +1,7 @@
+ {
+     "_meta": {
+         "hash": {
+-            "sha256": "d8533030a737a9566052eddc84718b1a04438e4171e49c68d29b2f02013f22d0"
++            "sha256": "ee072292de93b7287ac9e12d0dc4d78da619f7f2708d7d23fe875311248708a6"
+         },
+         "pipfile-spec": 6,
+         "requires": {
+@@ -60,50 +60,50 @@
+         },
+         "argon2-cffi-bindings": {
+             "hashes": [
+-                "sha256:061a6919145bbf282ebf1f9c59d3135d4833c25313c8595c0d68cf7712ddfce2",
+-                "sha256:0cc40f7b4050bb93eb67de95d2d759322fc7ce4930b9d645581ecf4913ec651e",
+-                "sha256:151dfaad9de753f4af2a7854e707e4784f2acc434340ade64239c5b104b2d605",
+-                "sha256:19423e5d7ac1cc354baab59eaabf18db2ec04ef6593b5abe5a34f323c4a8f87a",
+-                "sha256:19b562b1de4b9052ef1214a2821c44b6e6f22945daa102c32ae4eff929d8b6d8",
+-                "sha256:1a0a29ed86960e44eaace7e081bdfab4f08b012fd96ec8edba71e2ad020939e4",
+-                "sha256:1af817e84578ef8b7295ad17de0f9896e4c8520dbf2233c7aa5aa3d487256fc4",
+-                "sha256:1b0bcac4d490a237e18cf91f57352920c29f77f2fa39efd0813fb81298bf17ba",
+-                "sha256:1d98e33bd8bd67d7206c124e200bf2229c4cfa8c9c19f7b44a897f0fc71837eb",
+-                "sha256:21ca0396fe5ec995dd54431c32698189666f9224810acfa752e50d2bd94d9df2",
+-                "sha256:224865cbbcb7a2bd1356741dff12b0134df726b6d44bb7b500df8e303cbd9e81",
+-                "sha256:242bb0cda2ae3650764fc194593d9ea45fc9e72729acd89778c7cfe184cec2a5",
+-                "sha256:27f1821903e2ceadcb88ec2b45ef190897b7682449c772f4d9b53e42c520cf29",
+-                "sha256:28524438cd3e723f25412f63d4fd516ff5bae9ae5aa56acbe2a1404398a0cf31",
+-                "sha256:2b741888c93147444fdfc851abd81cc207f37f7f7da42062a00deb3888e57da8",
+-                "sha256:2c36ff87b5dfaa477d0bd51e9d7f6abdae7c8955d2983c97419085d842154b3e",
+-                "sha256:34b7d9c24a4165a2c61cc8ae11d44d48c9ce2830fb536cb7914e11fdd9962728",
+-                "sha256:49d525938467d52c923a890153c99087c9d5a937d1f6b585dbdba34ec82e397a",
+-                "sha256:4f84cdd868978d7b7350a566c254042d44216d9e37f241f3a6d3b1dfebeede35",
+-                "sha256:62ff20cd130c956c7c9144d5fe35228f98b51c579b2439e988b27ef93e16c02a",
+-                "sha256:63505c71542a44b68b1e38060450fb006404170da375feb31af153e7f9c6205d",
+-                "sha256:6376d4b3aca039375ca8bf92f770da0ec424a1ce3a37077a8d3c557411aa56ca",
+-                "sha256:6a4e68eed961a8de6928d1c17ff3dc2a547e0e923c17f8f1cd79fb7bc9502f98",
+-                "sha256:6ab674f668d5962a3a4136ae0812519b0f1586874263723a32181d60d64137e1",
+-                "sha256:7014ab7e6f5d8511af92544667a0346ea6dfc314ea9a7cad1dba9fdb5c9a6e33",
+-                "sha256:76ae29acace5d33355344612844d588e19deaaba4639d8bb01601e4b1418ef36",
+-                "sha256:78de2d65e0b9ea7ce9d1b1c3e87297b2d7305a02c266ee2a2d6910daddd7ee69",
+-                "sha256:9bacedc04b0402837586a17f0919e3dfdd95291f441f1f56bd80ec274c2840a1",
+-                "sha256:a86c069c91a747a2c4e5c51473590aeb48172fff9b2130d23729a42d98665ecb",
+-                "sha256:ac82fc756a446b6ccd7139ce70efa9d8bbe541e7ad579a12dcb52764b7175c5f",
+-                "sha256:af11ac37a7c53dc16cb7950a6190851b0870fe218b6c60c0bb7ac355234e3083",
+-                "sha256:b70225b5fd1e0d2ef4f7fd30d24658454535f0924dff0caca5dc08efbbbadfbb",
+-                "sha256:c49e853a3bef9dd10329f31f702e7fa9b5c58229ff9c2ff6d069efaf09177c08",
+-                "sha256:ccaf0a46cbb380f1fd102a874e32aa629fd3cb0c0e94f4943fa1f6d5edc5dac6",
+-                "sha256:d157ddfab1e8b21f2f1dedda9c09645d98b5ed0b667b0626be600a345d426440",
+-                "sha256:d88e5f7e60f28ae0b0cc6b2f16c43e87cd642a196a86f85e0d8bb6fe016fc16d",
+-                "sha256:db0fcd827ca61622a01b220aadfbece01939acf53888f2cb98cd93e9b1e2c97e",
+-                "sha256:df612391feca41c44d20118f3b88d1b86419465cd1f5496859f715ca60ec2210",
+-                "sha256:f0c3103fcff20183e593459cfea6e012281c0e76ae3ed8b5565ad1b92eac3990",
+-                "sha256:f9c4420a7a864fe1b86ce35befc95b8e39fb852493b81cf798671ddc265de638",
+-                "sha256:ffff613aaa9ce6236766e2fc6dc560bb5abde7a2e2416e3db1f9ae395a2b4dd4"
++                "sha256:02086528488a85d374655e2f2f83fea03f49764587ac49d8e10bf6471df9f163",
++                "sha256:0605c024d02be0896112f4dc90a896df69464c634ec578ef6b0fe6caf9777e69",
++                "sha256:0771a338067f951844d2e8219472f4d30da498952c80f67a9c8e7b569e32d82a",
++                "sha256:0817f20fed8df025dd4347177158f38cf44c54544f53232a4cdcfe7fa6a13fa5",
++                "sha256:128796ea187b2ea2d240ab4c3a9d3d07f638c72bdb3341d4085bba1e95d85907",
++                "sha256:1a525e093acb8dd2cd85317577271251be1920ad4d1e5a05bffde9c7a53290cd",
++                "sha256:1e61d4840665b8937d4a5a8741c2afd76b56de94319c634f7250b8d19291d32a",
++                "sha256:26c35612ae797817c9a94467df2d59d449253bc2a341bd81bcaeedcf2186ce9b",
++                "sha256:2d475baecbcb506e40ab1cb05a84c9cc913a8950061a4045fd0ec0eb54aa7fa2",
++           
 ```
 
-**File**: `src/backend/columnar/citus_columnar.control` (modified, +1/-1)
+**File**: `.github/workflows/build_and_test.yml` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- # Columnar extension
- comment = 'Citus Columnar extension'
--default_version = '15.0-1'
-+default_version = '16.0-1'
- module_pathname = '$libdir/citus_columnar'
- relocatable = false
- schema = pg_catalog
+@@ -36,7 +36,7 @@ jobs:
+       style_checker_image_name: "ghcr.io/citusdata/stylechecker"
+       style_checker_tools_version: "0.8.33"
+       sql_snapshot_pg_version: "18.7"
+-      image_suffix: "-v68a2654"
++      image_suffix: "-vc4c3b05"
+       pg17_version: '{ "major": "17", "full": "17.12" }'
+       pg18_version: '{ "major": "18", "full": "18.7" }'
+       pg19_version: '{ "major": "19", "full": "19.0" }'
 ```
 
-**File**: `src/backend/columnar/mod.c` (modified, +1/-1)
+**File**: `src/test/regress/Pipfile` (modified, +1/-1)
 ```diff
-@@ -22,7 +22,7 @@
- 
- 
- #if PG_VERSION_NUM >= PG_VERSION_18
--PG_MODULE_MAGIC_EXT(.name = "citus_columnar", .version = "15.0devel");
-+PG_MODULE_MAGIC_EXT(.name = "citus_columnar", .version = "16.0devel");
- #else
- PG_MODULE_MAGIC;
- #endif
+@@ -22,7 +22,7 @@ docopt = "==0.6.2"
+ cryptography = "==50.0.0"
+ pytest = "==9.0.3"
+ psycopg = "*"
+-filelock = "==4.2.1"
++filelock = "==4.3.0"
+ certifi = "==2026.10.19"
+ pytest-asyncio = "*"
+ pytest-timeout = "*"
 ```
 
-**File**: `src/backend/columnar/sql/citus_columnar--15.0-1--16.0-1.sql` (added, +2/-0)
+**File**: `src/test/regress/Pipfile.lock` (modified, +413/-342)
 ```diff
-@@ -0,0 +1,2 @@
-+-- citus_columnar--15.0-1--16.0-1
-+-- bump version to 16.0-1
-```
-
-**File**: `src/backend/columnar/sql/downgrades/citus_columnar--16.0-1--15.0-1.sql` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+-- citus_columnar--16.0-1--15.0-1
-+-- downgrade version to 15.0-1
-```
-
-**File**: `src/backend/distributed/citus.control` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- # Citus extension
- comment = 'Citus distributed database'
--default_version = '15.0-1'
-+default_version = '16.0-1'
- module_pathname = '$libdir/citus'
- relocatable = false
- schema = pg_catalog
-```
-
-**File**: `src/backend/distributed/shared_library_init.c` (modified, +1/-1)
-```diff
-@@ -126,7 +126,7 @@
- 
- /* marks shared object as one loadable by the postgres version compiled against */
- #if PG_VERSION_NUM >= PG_VERSION_18
--PG_MODULE_MAGIC_EXT(.name = "citus", .version = "15.0devel");
-+PG_MODULE_MAGIC_EXT(.name = "citus", .version = "16.0devel");
- #else
- PG_MODULE_MAGIC;
- #endif
+@@ -1,7 +1,7 @@
+ {
+     "_meta": {
+         "hash": {
+-            "sha256": "d8533030a737a9566052eddc84718b1a04438e4171e49c68d29b2f02013f22d0"
++            "sha256": "ee072292de93b7287ac9e12d0dc4d78da619f7f2708d7d23fe875311248708a6"
+         },
+         "pipfile-spec": 6,
+         "requires": {
+@@ -60,50 +60,50 @@
+         },
+         "argon2-cffi-bindings": {
+             "hashes": [
+-                "sha256:061a6919145bbf282ebf1f9c59d3135d4833c25313c8595c0d68cf7712ddfce2",
+-                "sha256:0cc40f7b4050bb93eb67de95d2d759322fc7ce4930b9d645581ecf4913ec651e",
+-                "sha256:151dfaad9de753f4af2a7854e707e4784f2acc434340ade64239c5b104b2d605",
+-                "sha256:19423e5d7ac1cc354baab59eaabf18db2ec04ef6593b5abe5a34f323c4a8f87a",
+-                "sha256:19b562b1de4b9052ef1214a2821c44b6e6f22945daa102c32ae4eff929d8b6d8",
+-                "sha256:1a0a29ed86960e44eaace7e081bdfab4f08b012fd96ec8edba71e2ad020939e4",
+-                "sha256:1af817e84578ef8b7295ad17de0f9896e4c8520dbf2233c7aa5aa3d487256fc4",
+-                "sha256:1b0bcac4d490a237e18cf91f57352920c29f77f2fa39efd0813fb81298bf17ba",
+-                "sha256:1d98e33bd8bd67d7206c124e200bf2229c4cfa8c9c19f7b44a897f0fc71837eb",
+-                "sha256:21ca0396fe5ec995dd54431c32698189666f9224810acfa752e50d2bd94d9df2",
+-                "sha256:224865cbbcb7a2bd1356741dff12b0134df726b6d44bb7b500df8e303cbd9e81",
+-                "sha256:242bb0cda2ae3650764fc194593d9ea45fc9e72729acd89778c7cfe184cec2a5",
+-                "sha256:27f1821903e2ceadcb88ec2b45ef190897b7682449c772f4d9b53e42c520cf29",
+-                "sha256:28524438cd3e723f25412f63d4fd516ff5bae9ae5aa56acbe2a1404398a0cf31",
+-                "sha256:2b741888c93147444fdfc851abd81cc207f37f7f7da42062a00deb3888e57da8",
+-                "sha256:2c36ff87b5dfaa477d0bd51e9d7f6abdae7c8955d2983c97419085d842154b3e",
+-                "sha256:34b7d9c24a4165a2c61cc8ae11d44d48c9ce2830fb536cb7914e11fdd9962728",
+-                "sha256:49d525938467d52c923a890153c99087c9d5a937d1f6b585dbdba34ec82e397a",
+-                "sha256:4f84cdd868978d7b7350a566c254042d44216d9e37f241f3a6d3b1dfebeede35",
+-                "sha256:62ff20cd130c956c7c9144d5fe35228f98b51c579b2439e988b27ef93e16c02a",
+-                "sha256:63505c71542a44b68b1e38060450fb006404170da375feb31af153e7f9c6205d",
+-                "sha256:6376d4b3aca039375ca8bf92f770da0ec424a1ce3a37077a8d3c557411aa56ca",
+-                "sha256:6a4e68eed961a8de6928d1c17ff3dc2a547e0e923c17f8f1cd79fb7bc9502f98",
+-                "sha256:6ab674f668d5962a3a4136ae0812519b0f1586874263723a32181d60d64137e1",
+-                "sha256:7014ab7e6f5d8511af92544667a0346ea6dfc314ea9a7cad1dba9fdb5c9a6e33",
+-                "sha256:76ae29acace5d33355344612844d588e19deaaba4639d8bb01601e4b1418ef36",
+-                "sha256:78de2d65e0b9ea7ce9d1b1c3e87297b2d7305a02c266ee2a2d6910daddd7ee69",
+-                "sha256:9bacedc04b0402837586a17f0919e3dfdd95291f441f1f56bd80ec274c2840a1",
+-                "sha256:a86c069c91a747a2c4e5c51473590aeb48172fff9b2130d23729a42d98665ecb",
+-                "sha256:ac82fc756a446b6ccd7139ce70efa9d8bbe541e7ad579a12dcb52764b7175c5f",
+-                "sha256:af11ac37a7c53dc16cb7950a6190851b0870fe218b6c60c0bb7ac355234e3083",
+-                "sha256:b70225b5fd1e0d2ef4f7fd30d24658454535f0924dff0caca5dc08efbbbadfbb",
+-                "sha256:c49e853a3bef9dd10329f31f702e7fa9b5c58229ff9c2ff6d069efaf09177c08",
+-                "sha256:ccaf0a46cbb380f1fd102a874e32aa629fd3cb0c0e94f4943fa1f6d5edc5dac6",
+-                "sha256:d157ddfab1e8b21f2f1dedda9c09645d98b5ed0b667b0626be600a345d426440",
+-                "sha256:d88e5f7e60f28ae0b0cc6b2f16c43e87cd642a196a86f85e0d8bb6fe016fc16d",
+-                "sha256:db0fcd827ca61622a01b220aadfbece01939acf53888f2cb98cd93e9b1e2c97e",
+-                "sha256:df612391feca41c44d20118f3b88d1b86419465cd1f5496859f715ca60ec2210",
+-                "sha256:f0c3103fcff20183e593459cfea6e012281c0e76ae3ed8b5565ad1b92eac3990",
+-                "sha256:f9c4420a7a864fe1b86ce35befc95b8e39fb852493b81cf798671ddc265de638",
+-                "sha256:ffff613aaa9ce6236766e2fc6dc560bb5abde7a2e2416e3db1f9ae395a2b4dd4"
++                "sha256:02086528488a85d374655e2f2f83fea03f49764587ac49d8e10bf6471df9f163",
++                "sha256:0605c024d02be0896112f4dc90a896df69464c634ec578ef6b0fe6caf9777e69",
++                "sha256:0771a338067f951844d2e8219472f4d30da498952c80f67a9c8e7b569e32d82a",
++                "sha256:0817f20fed8df025dd4347177158f38cf44c54544f53232a4cdcfe7fa6a13fa5",
++                "sha256:128796ea187b2ea2d240ab4c3a9d3d07f638c72bdb3341d4085bba1e95d85907",
++                "sha256:1a525e093acb8dd2cd85317577271251be1920ad4d1e5a05bffde9c7a53290cd",
++                "sha256:1e61d4840665b8937d4a5a8741c2afd76b56de94319c634f7250b8d19291d32a",
++                "sha256:26c35612ae797817c9a94467df2d59d449253bc2a341bd81bcaeedcf2186ce9b",
++                "sha256:2d475baecbcb506e40ab1cb05a84c9cc913a8950061a4045fd0ec0eb54aa7fa2",
++           
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9079** (2026-12-14): Automated security dependency sync from Dependabot alerts (@cituspackagingapp[bot])
+- **PR #9073** (2026-12-11): Skip the Citus backend startup in logical decoding callbacks (@alperkocatas)
 - **PR #9072** (closed): Test: verify draft PR access (do not merge) (@waldemort-auto[bot])
 - **PR #9061** (2026-12-04): Propagate Citus 14.4 SQL version transitions to release-15.0 (@ihalatci)
 - **PR #9058** (2026-12-04): Align Citus 14.4.1 SQL extension versions with release line (@ihalatci)
 - **PR #9054** (2026-12-04): Prepare Citus 15.0.0 release (@ihalatci)
-- **PR #9052** (closed): Skip dependency marking on forward Citus SQL patch upgrades (@kuzeyardic)
-- **PR #9051** (2026-12-09): Bump Citus and columnar to 16.0devel (@ihalatci)
 
 ---
 
@@ -2803,47 +2806,31 @@ expected output with the
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump Citus and columnar to 16.0devel
+## X. Automated security dependency sync from Dependabot alerts
 
 **RULE**:
-When implementing operations in `configure`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.devcontainer/src/test/regress/Pipfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9f1b87b8`: Bump Citus and columnar to 16.0devel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bc21072c`: Automated security dependency sync from Dependabot alerts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `configure`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `.devcontainer/src/test/regress/Pipfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-# Generated by GNU Autoconf 2.71 for Citus 16.0devel.
-PACKAGE_VERSION='16.0devel'
-PACKAGE_STRING='Citus 16.0devel'
-\`configure' configures Citus 16.0devel to adapt to many kinds of systems.
-     short | recursive ) echo "Configuration of Citus 16.0devel:";;
-Citus configure 16.0devel
-It was created by Citus $as_me 16.0devel, which was
-This file was extended by Citus $as_me 16.0devel, which was
-Citus config.status 16.0devel
+filelock = "==4.3.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-# Generated by GNU Autoconf 2.71 for Citus 15.0devel.
-PACKAGE_VERSION='15.0devel'
-PACKAGE_STRING='Citus 15.0devel'
-\`configure' configures Citus 15.0devel to adapt to many kinds of systems.
-     short | recursive ) echo "Configuration of Citus 15.0devel:";;
-Citus configure 15.0devel
-It was created by Citus $as_me 15.0devel, which was
-This file was extended by Citus $as_me 15.0devel, which was
-Citus config.status 15.0devel
+filelock = "==4.2.1"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9f1b87b8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bc21072c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

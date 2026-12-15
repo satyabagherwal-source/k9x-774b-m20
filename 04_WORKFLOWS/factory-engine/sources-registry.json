@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T05:26:38.961Z",
-    "lastVerified": "2026-12-15T05:26:38.961Z",
+    "lastChecked": "2026-12-15T05:38:15.607Z",
+    "lastVerified": "2026-12-15T05:38:15.607Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -294,8 +294,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T04:41:56.057Z",
-    "lastVerified": "2026-12-15T04:41:56.057Z",
+    "lastChecked": "2026-12-15T05:38:08.016Z",
+    "lastVerified": "2026-12-15T05:38:08.016Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -358,9 +358,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-14T23:44:14.469Z",
+    "lastChecked": "2026-12-15T05:38:03.018Z",
     "revisionIdentifier": "e41bf4e1",
-    "lastVerified": "2026-12-14T23:44:14.469Z"
+    "lastVerified": "2026-12-15T05:38:03.018Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -3530,9 +3530,9 @@
   "chmln-sd": {
     "name": "sd",
     "officialUrl": "https://github.com/chmln/sd",
-    "lastChecked": "2026-12-13T19:06:22.299Z",
+    "lastChecked": "2026-12-15T05:37:53.029Z",
     "revisionIdentifier": "44febdf8",
-    "lastVerified": "2026-12-13T19:06:22.299Z"
+    "lastVerified": "2026-12-15T05:37:53.029Z"
   },
   "hf-amazon-chronos-2": {
     "name": "amazon/chronos-2",
@@ -5405,11 +5405,21 @@
     "revisionIdentifier": "91e819b7"
   },
   "citusdata-citus": {
-    "name": "citus",
+    "name": "citusdata/citus",
     "officialUrl": "https://github.com/citusdata/citus",
-    "lastChecked": "2026-12-14T01:24:41.212Z",
-    "revisionIdentifier": "fb79c10b",
-    "lastVerified": "2026-12-14T01:24:41.212Z"
+    "sourceType": "github",
+    "technology": "C",
+    "lastChecked": "2026-12-15T05:38:10.456Z",
+    "lastVerified": "2026-12-15T05:38:10.456Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-citusdata-citus",
+    "contentHash": "78152331d5050ae1ec1f007f56400a7fd1f88fbd473e5a76692d2395c66ed05f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "yvgude-lean-ctx": {
     "name": "yvgude/lean-ctx",
@@ -5963,11 +5973,21 @@
     "lastVerified": "2026-12-14T03:36:19.462Z"
   },
   "rook-rook": {
-    "name": "rook",
+    "name": "rook/rook",
     "officialUrl": "https://github.com/rook/rook",
-    "lastChecked": "2026-12-14T03:36:21.870Z",
-    "revisionIdentifier": "0ceb8845",
-    "lastVerified": "2026-12-14T03:36:21.870Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-15T05:38:06.138Z",
+    "lastVerified": "2026-12-15T05:38:06.138Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rook-rook",
+    "contentHash": "59a4d829938b037f0d519a6e568f3664bb3b84ff05c889cc05e4934c8e106acf",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "activeloopai-deeplake": {
     "name": "deeplake",
@@ -9221,5 +9241,19 @@
     "lastChecked": "2026-12-15T05:26:24.562Z",
     "revisionIdentifier": "3048f024",
     "lastVerified": "2026-12-15T05:26:24.562Z"
+  },
+  "nometria-sitemap-generator": {
+    "name": "sitemap-generator",
+    "officialUrl": "https://github.com/nometria/sitemap-generator",
+    "lastChecked": "2026-12-15T05:37:55.535Z",
+    "revisionIdentifier": "6d8cae81",
+    "lastVerified": "2026-12-15T05:37:55.535Z"
+  },
+  "juullabs-kable": {
+    "name": "kable",
+    "officialUrl": "https://github.com/JuulLabs/kable",
+    "lastChecked": "2026-12-15T05:37:58.174Z",
+    "revisionIdentifier": "f7213dca",
+    "lastVerified": "2026-12-15T05:37:58.174Z"
   }
 }

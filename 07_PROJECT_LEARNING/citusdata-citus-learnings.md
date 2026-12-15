@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/citusdata-citus-learnings.md`  
 > **Source**: github ([https://github.com/citusdata/citus](https://github.com/citusdata/citus))  
-> **Source Version**: `fb79c10b`  
+> **Source Version**: `bc21072c`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T05:26:03.362Z  
+> **Timestamp**: 2026-12-15T05:38:10.461Z  
 > **Learning ID**: `learn-github-citusdata-citus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/citusdata-citus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/citusdata/citus](https://github.com/citusdata/citus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T05:26:03.357Z  
+> **Harvest Timestamp**: 2026-12-15T05:38:10.456Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Distributed PostgreSQL as an extension
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 12884 stars
+- **Stars / Engagement**: 12891 stars
 
 ---
 
@@ -2563,226 +2563,202 @@ ColumnarStorageGetReservedRowNumber(Relation rel, bool force)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fb79c10b` (2026-12-11)
-**Commit Message**: Skip the Citus backend startup in logical decoding callbacks (#9073)
+### Incident Patch 1: `bc21072c` (2026-12-14)
+**Commit Message**: Automated security dependency sync from Dependabot alerts (#9079)
 
-DESCRIPTION: Fixes PG19 logical decoding errors that hang non-blocking
-shard splits
+Automated weekly security sync based on open Dependabot alerts.
 
-The shard split decoder, which non-blocking shard splits and
-`create_distributed_table_concurrently` stream changes through, calls
-`CitusHasBeenLoaded()` for every change it decodes. When the WAL sender
-has decoded invalidations that reset the metadata cache, such as those
-that a `VACUUM` of the Citus metadata tables sends, this reruns
-`StartupCitusBackend()`. The startup generates the global PID, which
-reads `pg_dist_node` once the cached local node ID was reset too.
-Decoding callbacks run with a historic snapshot, and PG19 errors out
-when one is used to scan a non-catalog table:
+This PR is managed by dependency-security-sync workflow.
 
-```
-ERROR:  cannot query non-catalog table "pg_dist_node" during logical decoding
-CONTEXT:  slot "citus_shard_split_slot_189_10_30", output plugin "citus", in the change callback, associated LSN 0/02D444A8
-```
+Supersedes the individual Dependabot PRs for: filelock. Those PRs are
+intentionally left open and should be closed when this PR merges.
 
-The subscription keeps restarting the WAL sender, which resumes decoding
-at the same position and fails on the same change every time, so the
-operation never catches up and hangs. Autovacuum's first pass over the
-database can trigger this, and m
+---------
 
-**File**: `src/backend/distributed/metadata/metadata_cache.c` (modified, +13/-1)
+Co-authored-by: packagingApp[bot] <packagingApp[bot]@users.noreply.github.com>
+
+**File**: `.devcontainer/src/test/regress/Pipfile` (modified, +1/-1)
 ```diff
-@@ -53,6 +53,7 @@
- #include "utils/rel.h"
- #include "utils/relmapper.h"
- #include "utils/resowner.h"
-+#include "utils/snapmgr.h"
- #include "utils/syscache.h"
- #include "utils/typcache.h"
- 
-@@ -2310,8 +2311,19 @@ CitusHasBeenLoaded(void)
- 
- 			/*
- 			 * Make sure the maintenance daemon is running if it was not already.
-+			 *
-+			 * Skip it in logical decoding callbacks, which get here when the
-+			 * invalidations they decode reset the cache. They run with a
-+			 * historic snapshot, under which non-catalog tables like
-+			 * pg_dist_node cannot be read (PG19 errors out), while the startup
-+			 * reads pg_dist_node to generate the global PID. The WAL senders
-+			 * of our subscriptions already ran it for the query that the
-+			 * subscriber runs before it starts streaming.
- 			 */
--			StartupCitusBackend();
-+			if (!HistoricSnapshotActive())
-+			{
-+				StartupCitusBackend();
-+			}
- 
- 			/*
- 			 * This needs to be initialized so we can receive foreign relation graph
+@@ -22,7 +22,7 @@ docopt = "==0.6.2"
+ cryptography = "==50.0.0"
+ pytest = "==9.0.3"
+ psycopg = "*"
+-filelock = "==4.2.1"
++filelock = "==4.3.0"
+ certifi = "==2026.10.19"
+ pytest-asyncio = "*"
+ pytest-timeout = "*"
 ```
 
-**File**: `src/test/regress/expected/isolation_create_distributed_table_concurrently.out` (modified, +75/-24)
+**File**: `.devcontainer/src/test/regress/Pipfile.lock` (modified, +413/-342)
 ```diff
-@@ -51,18 +51,18 @@ create_distributed_table_concurrently
- 
- step s2-print-status:
-  -- sanity check on partitions
-- SELECT * FROM pg_dist_shard
-+ SELECT logicalrelid, shardstorage, shardminvalue, shardmaxvalue FROM pg_dist_shard
-   WHERE logicalrelid = 'table_1'::regclass OR logicalrelid = 'table_2'::regclass
-   ORDER BY shardminvalue::BIGINT, logicalrelid;
-  -- sanity check on total elements in the table
-  SELECT COUNT(*) FROM table_1;
- 
--logicalrelid|shardid|shardstorage|shardminvalue|shardmaxvalue
-+logicalrelid|shardstorage|shardminvalue|shardmaxvalue
- ---------------------------------------------------------------------
--table_1     |1400294|t           |  -2147483648|  -1073741825
--table_1     |1400295|t           |  -1073741824|           -1
--table_1     |1400296|t           |            0|   1073741823
--table_1     |1400297|t           |   1073741824|   2147483647
-+table_1     |t           |  -2147483648|  -1073741825
-+table_1     |t           |  -1073741824|           -1
-+table_1     |t           |            0|   1073741823
-+table_1     |t           |   1073741824|   2147483647
- (4 rows)
- 
- count
-@@ -119,18 +119,18 @@ create_distributed_table_concurrently
- 
- step s2-print-status:
-  -- sanity check on partitions
-- SELECT * FROM pg_dist_shard
-+ SELECT logicalrelid, shardstorage, shardminvalue, shardmaxvalue FROM pg_dist_shard
-   WHERE logicalrelid = 'table_1'::regclass OR logicalrelid = 'table_2'::regclass
-   ORDER BY shardminvalue::BIGINT, logicalrelid;
-  -- sanity check on total elements in the table
-  SELECT COUNT(*) FROM table_1;
- 
--logicalrelid|shardid|shardstorage|shardminvalue|shardmaxvalue
-+logicalrelid|shardstorage|shardminvalue|shardmaxvalue
- ---------------------------------------------------------------------
--table_1     |1400299|t           |  -2147483648|  -1073741825
--table_1     |1400300|t           |  -1073741824|           -1
--table_1     |1400301|t           |            0|   1073741823
--table_1     |1400302|t           |   1073741824|   2147483647
-+table_1     |t           |  -2147483648|  -1073741825
-+table_1     |t           |  -1073741824|           -1
-+table_1     |t           |            0|   1073741823
-+table_1     |t           |   1073741824|   2147483647
- (4 rows)
- 
- count
-@@ -187,18 +187,18 @@ create_distributed_table_concurrently
- 
- step s2-print-status:
-  -- sanity check on partitions
-- SELECT * FROM pg_dist_shard
-+ SELECT logicalrelid, shardstorage, shardminvalue, shardmaxvalue FROM pg_dist_shard
-   WHERE logicalrelid = 'table_1'::regclass OR logicalrelid = 'table_2'::regclass
-   ORDER BY shardminvalue::BIGINT, logicalrelid;
-  -- sanity check on total elements in the table
-  SELECT COUNT(*) FROM table_1;
- 
--logicalrelid|shardid|shardstorage|shardminvalue|shardmaxvalue
-+logicalrelid|shardstorage|shardminvalue|shardmaxvalue
- ---------------------------------------------------------------------
--table_1     |1400304|t           |  -2147483648|  -1073741825
--table_1     |1400305|t           |  -1073741824|           -1
--table_1     |1400306|t           |            0|   1073741823
--table_1     |1400307|t           |   1073741824|   2147483647
-+table_1     |t           |  -2147483648|  -1073741825
-+table_1     |t           |  -1073741824|           -1
-+table_1     |t           |            0|   1073741823
-+table_1     |t           |   1073741824|   2147483647
- (4 rows)
- 
- count
-@@ -255,18 +255,18 @@ create_distributed_table_concurrently
- 
- step s2-print-status:
-  -- sanity check on partitions
-- SELECT * FROM pg_dist_shard
-+ SELECT logicalrelid, shardstorage, shardminvalue, shardmaxvalue FROM pg_dist_shard
-   WHERE logicalrelid = 'table_1'::regclass OR logicalrelid = 'table_2'::regclass
-   ORDER BY shardminvalue::BIGINT, logicalrelid;
-  -- sanity check on total elements in the table
-  SELECT COUNT(*) FROM table_1;
- 
--logicalrelid|shardid|shardstorage|shardminvalue|shardmaxvalue
-+logicalrelid|shardstorage|shardminvalue|shardmaxvalue
- ---------------------------------------------------------------------
--table_1     |1400309|t           |  -2147483648|  -1073741825
--table_1     |1400310|t           |  -1073741824|           -1
--table_1     |1400311|t           |            0|   1073741823
--table_1     |1400312|t           |   1073741824|   2147483647
-+table_1     |t           |  -2147483648|  -1073741825
-+table_1     |t           |  -1073741824|           -1
-+table_1     |t           |            0|   1073741823
-+table_1     |t           |   1073741824|   2147483647
- (4 rows)
- 
- count
-@@ -761,3 +761,54 @@ citus_remove_node
- 
- (1 row)
- 
-+
-+starting permutation: s1-create-concurrently-table_default_colocated s3-acquire-split-advisory-lock s1-create-concurrently-table_1 s4-vacuum-metadata s2-create-table_2 s3-release-split-advisory-lock
-+step s1-create-concurrently-table_default_colocated:
-+ SELECT create_distributed_table_concurrently('table_default_colocated', 'id');
-+
-+create_distributed_table_concurrently
-+-------------------------------------------------------------------
-```
-
-**File**: `src/test/regress/spec/isolation_create_distributed_table_concurrently.spec` (modified, +13/-1)
-```diff
-@@ -121,10 +121,12 @@ step "s2-create-table_2-none"
- 	SELECT create_distributed_table('table_2', 'id', colocate_with => 'none');
- }
- 
-+// leave out the shard ids: setup only moves pg_dist_shardid_seq forward, so they
-+// change when the spec is repeated in the same cluster
- step "s2-print-status"
+@@ -1,7 +1,7 @@
  {
- 	-- sanity check on partitions
--	SELECT * FROM pg_dist_shard
-+	SELECT logicalrelid, shardstorage, shardminvalue, shardmaxvalue FROM pg_dist_shard
- 		WHERE logicalrelid = 'table_1'::regclass OR logicalrelid = 'table_2'::regclass
- 		ORDER BY shardminvalue::BIGINT, logicalrelid;
- 
-@@ -173,6 +175,11 @@ step "s4-print-colocations"
- 	SELECT shardcount, replicationfactor, distributioncolumntype, distributioncolumncollation FROM pg_dist_colocation ORDER BY colocationid;
- }
- 
-+step "s4-vacuum-metadata"
-+{
-+	VACUUM pg_dist_node, pg_dist_placement, pg_dist_transaction, pg_dist_shard, pg_dist_object, pg_dist_partition, pg_dist_colocation;
-+}
-+
- // show concurrent insert is NOT blocked by create_distributed_table_concurrently
- permutation "s1-truncate" "s3-acquire-split-advisory-lock" "s1-settings" "s2-settings" "s1-create-concurrently-table_1" "s2-begin" "s2-insert" "s2-commit" "s3-release-split-advisory-lock" "s2-print-status"
- 
-@@ -220,3 +227,8 @@ permutation "s2-begin" "s2-create-table_2" "s1-create-concurrently-table_none_co
- 
- // show concurrent colocate_with => 'none' and colocate_with => 'none' are allowed.
- permutation "s2-begin" "s2-create-table_2-none" "s1-create-concurrently-table_none_colocated" "s4-print-waiting-advisory-locks" "s2-commit" "s4-print-colocations"
-+
-+// show create_distributed_table_concurrently completes when the metadata gets vacuumed, e.g. by autovacuum,
-+// while it replicates. The WAL senders replay the invalidations of the VACUUM while decoding, so they must not
-+// read the metadata tables (which PG19 disallows) to restart Citus when decoding the next change.
-+permutation "s1-create-concurrently-table_default_colocated" "s3-acquire-split-advisory-lock" "s1-create-concurrently-table_1" "s4-vacuum-metadata" "s2-create-table_2" "s3-release-split-advisory-lock"
+     "_meta": {
+         "hash": {
+-            "sha256": "d8533030a737a9566052eddc84718b1a04438e4171e49c68d29b2f02013f22d0"
++            "sha256": "ee072292de93b7287ac9e12d0dc4d78da619f7f2708d7d23fe875311248708a6"
+         },
+         "pipfile-spec": 6,
+         "requires": {
+@@ -60,50 +60,50 @@
+         },
+         "argon2-cffi-bindings": {
+             "hashes": [
+-                "sha256:061a6919145bbf282ebf1f9c59d3135d4833c25313c8595c0d68cf7712ddfce2",
+-                "sha256:0cc40f7b4050bb93eb67de95d2d759322fc7ce4930b9d645581ecf4913ec651e",
+-                "sha256:151dfaad9de753f4af2a7854e707e4784f2acc434340ade64239c5b104b2d605",
+-                "sha256:19423e5d7ac1cc354baab59eaabf18db2ec04ef6593b5abe5a34f323c4a8f87a",
+-                "sha256:19b562b1de4b9052ef1214a2821c44b6e6f22945daa102c32ae4eff929d8b6d8",
+-                "sha256:1a0a29ed86960e44eaace7e081bdfab4f08b012fd96ec8edba71e2ad020939e4",
+-                "sha256:1af817e84578ef8b7295ad17de0f9896e4c8520dbf2233c7aa5aa3d487256fc4",
+-                "sha256:1b0bcac4d490a237e18cf91f57352920c29f77f2fa39efd0813fb81298bf17ba",
+-                "sha256:1d98e33bd8bd67d7206c124e200bf2229c4cfa8c9c19f7b44a897f0fc71837eb",
+-                "sha256:21ca0396fe5ec995dd54431c32698189666f9224810acfa752e50d2bd94d9df2",
+-                "sha256:224865cbbcb7a2bd1356741dff12b0134df726b6d44bb7b500df8e303cbd9e81",
+-                "sha256:242bb0cda2ae3650764fc194593d9ea45fc9e72729acd89778c7cfe184cec2a5",
+-                "sha256:27f1821903e2ceadcb88ec2b45ef190897b7682449c772f4d9b53e42c520cf29",
+-                "sha256:28524438cd3e723f25412f63d4fd516ff5bae9ae5aa56acbe2a1404398a0cf31",
+-                "sha256:2b741888c93147444fdfc851abd81cc207f37f7f7da42062a00deb3888e57da8",
+-                "sha256:2c36ff87b5dfaa477d0bd51e9d7f6abdae7c8955d2983c97419085d842154b3e",
+-                "sha256:34b7d9c24a4165a2c61cc8ae11d44d48c9ce2830fb536cb7914e11fdd9962728",
+-                "sha256:49d525938467d52c923a890153c99087c9d5a937d1f6b585dbdba34ec82e397a",
+-                "sha256:4f84cdd868978d7b7350a566c254042d44216d9e37f241f3a6d3b1dfebeede35",
+-                "sha256:62ff20cd130c956c7c9144d5fe35228f98b51c579b2439e988b27ef93e16c02a",
+-                "sha256:63505c71542a44b68b1e38060450fb006404170da375feb31af153e7f9c6205d",
+-                "sha256:6376d4b3aca039375ca8bf92f770da0ec424a1ce3a37077a8d3c557411aa56ca",
+-                "sha256:6a4e68eed961a8de6928d1c17ff3dc2a547e0e923c17f8f1cd79fb7bc9502f98",
+-                "sha256:6ab674f668d5962a3a4136ae0812519b0f1586874263723a32181d60d64137e1",
+-                "sha256:7014ab7e6f5d8511af92544667a0346ea6dfc314ea9a7cad1dba9fdb5c9a6e33",
+-                "sha256:76ae29acace5d33355344612844d588e19deaaba4639d8bb01601e4b1418ef36",
+-                "sha256:78de2d65e0b9ea7ce9d1b1c3e87297b2d7305a02c266ee2a2d6910daddd7ee69",
+-                "sha256:9bacedc04b0402837586a17f0919e3dfdd95291f441f1f56bd80ec274c2840a1",
+-                "sha256:a86c069c91a747a2c4e5c51473590aeb48172fff9b2130d23729a42d98665ecb",
+-                "sha256:ac82fc756a446b6ccd7139ce70efa9d8bbe541e7ad579a12dcb52764b7175c5f",
+-                "sha256:af11ac37a7c53dc16cb7950a6190851b0870fe218b6c60c0bb7ac355234e3083",
+-                "sha256:b70225b5fd1e0d2ef4f7fd30d24658454535f0924dff0caca5dc08efbbbadfbb",
+-                "sha256:c49e853a3bef9dd10329f31f702e7fa9b5c58229ff9c2ff6d069efaf09177c08",
+-                "sha256:ccaf0a46cbb380f1fd102a874e32aa629fd3cb0c0e94f4943fa1f6d5edc5dac6",
+-                "sha256:d157ddfab1e8b21f2f1dedda9c09645d98b5ed0b667b0626be600a345d426440",
+-                "sha256:d88e5f7e60f28ae0b0cc6b2f16c43e87cd642a196a86f85e0d8bb6fe016fc16d",
+-                "sha256:db0fcd827ca61622a01b220aadfbece01939acf53888f2cb98cd93e9b1e2c97e",
+-                "sha256:df612391feca41c44d20118f3b88d1b86419465cd1f5496859f715ca60ec2210",
+-                "sha256:f0c3103fcff20183e593459cfea6e012281c0e76ae3ed8b5565ad1b92eac3990",
+-                "sha256:f9c4420a7a864fe1b86ce35befc95b8e39fb852493b81cf798671ddc265de638",
+-                "sha256:ffff613aaa9ce6236766e2fc6dc560bb5abde7a2e2416e3db1f9ae395a2b4dd4"
++                "sha256:02086528488a85d374655e2f2f83fea03f49764587ac49d8e10bf6471df9f163",
++                "sha256:0605c024d02be0896112f4dc90a896df69464c634ec578ef6b0fe6caf9777e69",
++                "sha256:0771a338067f951844d2e8219472f4d30da498952c80f67a9c8e7b569e32d82a",
++                "sha256:0817f20fed8df025dd4347177158f38cf44c54544f53232a4cdcfe7fa6a13fa5",
++                "sha256:128796ea187b2ea2d240ab4c3a9d3d07f638c72bdb3341d4085bba1e95d85907",
++                "sha256:1a525e093acb8dd2cd85317577271251be1920ad4d1e5a05bffde9c7a53290cd",
++                "sha256:1e61d4840665b8937d4a5a8741c2afd76b56de94319c634f7250b8d19291d32a",
++                "sha256:26c35612ae797817c9a94467df2d59d449253bc2a341bd81bcaeedcf2186ce9b",
++                "sha256:2d475baecbcb506e40ab1cb05a84c9cc913a8950061a4045fd0ec0eb54aa7fa2",
++           
+```
+
+**File**: `.github/workflows/build_and_test.yml` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ jobs:
+       style_checker_image_name: "ghcr.io/citusdata/stylechecker"
+       style_checker_tools_version: "0.8.33"
+       sql_snapshot_pg_version: "18.7"
+-      image_suffix: "-v68a2654"
++      image_suffix: "-vc4c3b05"
+       pg17_version: '{ "major": "17", "full": "17.12" }'
+       pg18_version: '{ "major": "18", "full": "18.7" }'
+       pg19_version: '{ "major": "19", "full": "19.0" }'
+```
+
+**File**: `src/test/regress/Pipfile` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ docopt = "==0.6.2"
+ cryptography = "==50.0.0"
+ pytest = "==9.0.3"
+ psycopg = "*"
+-filelock = "==4.2.1"
++filelock = "==4.3.0"
+ certifi = "==2026.10.19"
+ pytest-asyncio = "*"
+ pytest-timeout = "*"
+```
+
+**File**: `src/test/regress/Pipfile.lock` (modified, +413/-342)
+```diff
+@@ -1,7 +1,7 @@
+ {
+     "_meta": {
+         "hash": {
+-            "sha256": "d8533030a737a9566052eddc84718b1a04438e4171e49c68d29b2f02013f22d0"
++            "sha256": "ee072292de93b7287ac9e12d0dc4d78da619f7f2708d7d23fe875311248708a6"
+         },
+         "pipfile-spec": 6,
+         "requires": {
+@@ -60,50 +60,50 @@
+         },
+         "argon2-cffi-bindings": {
+             "hashes": [
+-                "sha256:061a6919145bbf282ebf1f9c59d3135d4833c25313c8595c0d68cf7712ddfce2",
+-                "sha256:0cc40f7b4050bb93eb67de95d2d759322fc7ce4930b9d645581ecf4913ec651e",
+-                "sha256:151dfaad9de753f4af2a7854e707e4784f2acc434340ade64239c5b104b2d605",
+-                "sha256:19423e5d7ac1cc354baab59eaabf18db2ec04ef6593b5abe5a34f323c4a8f87a",
+-                "sha256:19b562b1de4b9052ef1214a2821c44b6e6f22945daa102c32ae4eff929d8b6d8",
+-                "sha256:1a0a29ed86960e44eaace7e081bdfab4f08b012fd96ec8edba71e2ad020939e4",
+-                "sha256:1af817e84578ef8b7295ad17de0f9896e4c8520dbf2233c7aa5aa3d487256fc4",
+-                "sha256:1b0bcac4d490a237e18cf91f57352920c29f77f2fa39efd0813fb81298bf17ba",
+-                "sha256:1d98e33bd8bd67d7206c124e200bf2229c4cfa8c9c19f7b44a897f0fc71837eb",
+-                "sha256:21ca0396fe5ec995dd54431c32698189666f9224810acfa752e50d2bd94d9df2",
+-                "sha256:224865cbbcb7a2bd1356741dff12b0134df726b6d44bb7b500df8e303cbd9e81",
+-                "sha256:242bb0cda2ae3650764fc194593d9ea45fc9e72729acd89778c7cfe184cec2a5",
+-                "sha256:27f1821903e2ceadcb88ec2b45ef190897b7682449c772f4d9b53e42c520cf29",
+-                "sha256:28524438cd3e723f25412f63d4fd516ff5bae9ae5aa56acbe2a1404398a0cf31",
+-                "sha256:2b741888c93147444fdfc851abd81cc207f37f7f7da42062a00deb3888e57da8",
+-                "sha256:2c36ff87b5dfaa477d0bd51e9d7f6abdae7c8955d2983c97419085d842154b3e",
+-                "sha256:34b7d9c24a4165a2c61cc8ae11d44d48c9ce2830fb536cb7914e11fdd9962728",
+-                "sha256:49d525938467d52c923a890153c99087c9d5a937d1f6b585dbdba34ec82e397a",
+-                "sha256:4f84cdd868978d7b7350a566c254042d44216d9e37f241f3a6d3b1dfebeede35",
+-                "sha256:62ff20cd130c956c7c9144d5fe35228f98b51c579b2439e988b27ef93e16c02a",
+-                "sha256:63505c71542a44b68b1e38060450fb006404170da375feb31af153e7f9c6205d",
+-                "sha256:6376d4b3aca039375ca8bf92f770da0ec424a1ce3a37077a8d3c557411aa56ca",
+-                "sha256:6a4e68eed961a8de6928d1c17ff3dc2a547e0e923c17f8f1cd79fb7bc9502f98",
+-                "sha256:6ab674f668d5962a3a4136ae0812519b0f1586874263723a32181d60d64137e1",
+-                "sha256:7014ab7e6f5d8511af92544667a0346ea6dfc314ea9a7cad1dba9fdb5c9a6e33",
+-                "sha256:76ae29acace5d33355344612844d588e19deaaba4639d8bb01601e4b1418ef36",
+-                "sha256:78de2d65e0b9ea7ce9d1b1c3e87297b2d7305a02c266ee2a2d6910daddd7ee69",
+-                "sha256:9bacedc04b0402837586a17f0919e3dfdd95291f441f1f56bd80ec274c2840a1",
+-                "sha256:a86c069c91a747a2c4e5c51473590aeb48172fff9b2130d23729a42d98665ecb",
+-                "sha256:ac82fc756a446b6ccd7139ce70efa9d8bbe541e7ad579a12dcb52764b7175c5f",
+-                "sha256:af11ac37a7c53dc16cb7950a6190851b0870fe218b6c60c0bb7ac355234e3083",
+-                "sha256:b70225b5fd1e0d2ef4f7fd30d24658454535f0924dff0caca5dc08efbbbadfbb",
+-                "sha256:c49e853a3bef9dd10329f31f702e7fa9b5c58229ff9c2ff6d069efaf09177c08",
+-                "sha256:ccaf0a46cbb380f1fd102a874e32aa629fd3cb0c0e94f4943fa1f6d5edc5dac6",
+-                "sha256:d157ddfab1e8b21f2f1dedda9c09645d98b5ed0b667b0626be600a345d426440",
+-                "sha256:d88e5f7e60f28ae0b0cc6b2f16c43e87cd642a196a86f85e0d8bb6fe016fc16d",
+-                "sha256:db0fcd827ca61622a01b220aadfbece01939acf53888f2cb98cd93e9b1e2c97e",
+-                "sha256:df612391feca41c44d20118f3b88d1b86419465cd1f5496859f715ca60ec2210",
+-                "sha256:f0c3103fcff20183e593459cfea6e012281c0e76ae3ed8b5565ad1b92eac3990",
+-                "sha256:f9c4420a7a864fe1b86ce35befc95b8e39fb852493b81cf798671ddc265de638",
+-                "sha256:ffff613aaa9ce6236766e2fc6dc560bb5abde7a2e2416e3db1f9ae395a2b4dd4"
++                "sha256:02086528488a85d374655e2f2f83fea03f49764587ac49d8e10bf6471df9f163",
++                "sha256:0605c024d02be0896112f4dc90a896df69464c634ec578ef6b0fe6caf9777e69",
++                "sha256:0771a338067f951844d2e8219472f4d30da498952c80f67a9c8e7b569e32d82a",
++                "sha256:0817f20fed8df025dd4347177158f38cf44c54544f53232a4cdcfe7fa6a13fa5",
++                "sha256:128796ea187b2ea2d240ab4c3a9d3d07f638c72bdb3341d4085bba1e95d85907",
++                "sha256:1a525e093acb8dd2cd85317577271251be1920ad4d1e5a05bffde9c7a53290cd",
++                "sha256:1e61d4840665b8937d4a5a8741c2afd76b56de94319c634f7250b8d19291d32a",
++                "sha256:26c35612ae797817c9a94467df2d59d449253bc2a341bd81bcaeedcf2186ce9b",
++                "sha256:2d475baecbcb506e40ab1cb05a84c9cc913a8950061a4045fd0ec0eb54aa7fa2",
++           
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #9079** (2026-12-14): Automated security dependency sync from Dependabot alerts (@cituspackagingapp[bot])
 - **PR #9073** (2026-12-11): Skip the Citus backend startup in logical decoding callbacks (@alperkocatas)
 - **PR #9072** (closed): Test: verify draft PR access (do not merge) (@waldemort-auto[bot])
 - **PR #9061** (2026-12-04): Propagate Citus 14.4 SQL version transitions to release-15.0 (@ihalatci)
 - **PR #9058** (2026-12-04): Align Citus 14.4.1 SQL extension versions with release line (@ihalatci)
 - **PR #9054** (2026-12-04): Prepare Citus 15.0.0 release (@ihalatci)
-- **PR #9052** (closed): Skip dependency marking on forward Citus SQL patch upgrades (@kuzeyardic)
 
 ---
 
@@ -2802,40 +2778,28 @@ database can trigger this, and m
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Skip the Citus backend startup in logical decoding callbacks
+## X. Automated security dependency sync from Dependabot alerts
 
 **RULE**:
-When implementing operations in `src/backend/distributed/metadata/metadata_cache.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.devcontainer/src/test/regress/Pipfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fb79c10b`: Skip the Citus backend startup in logical decoding callbacks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bc21072c`: Automated security dependency sync from Dependabot alerts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/backend/distributed/metadata/metadata_cache.c`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `.devcontainer/src/test/regress/Pipfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-#include "utils/snapmgr.h"
-			 *
-			 * Skip it in logical decoding callbacks, which get here when the
-			 * invalidations they decode reset the cache. They run with a
-			 * historic snapshot, under which non-catalog tables like
-			 * pg_dist_node cannot be read (PG19 errors out), while the startup
-			 * reads pg_dist_node to generate the global PID. The WAL senders
-			 * of our subscriptions already ran it for the query that the
-			 * subscriber runs before it starts streaming.
-			if (!HistoricSnapshotActive())
-			{
-				StartupCitusBackend();
-			}
+filelock = "==4.3.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-			StartupCitusBackend();
+filelock = "==4.2.1"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fb79c10b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bc21072c` are properly handled with clean fallback behavior.

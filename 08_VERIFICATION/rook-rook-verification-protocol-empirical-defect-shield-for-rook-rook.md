@@ -4,22 +4,22 @@
 {
   "source_repository": "rook/rook",
   "source_url": "https://github.com/rook/rook",
-  "source_version": "0ceb8845",
+  "source_version": "ad3d4352",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T07:31:21.230Z",
+  "timestamp": "2026-12-15T05:38:08.148Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rook-rook",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rook/rook](https://github.com/rook/rook) (Revision: `0ceb8845`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T07:31:21.230Z`  
+> **Provenance**: Harvested from [rook/rook](https://github.com/rook/rook) (Revision: `ad3d4352`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T05:38:08.148Z`  
 > **Learning ID**: `learn-github-rook-rook`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rook/rook` (Commit: `0ceb8845`)
+- **Target Repository**: `rook/rook` (Commit: `ad3d4352`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rook/rook](https://github.com/rook/rook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T07:31:18.752Z  
+> **Harvest Timestamp**: 2026-12-15T05:38:06.138Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Storage Orchestration for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 13736 stars
+- **Stars / Engagement**: 13737 stars
 
 ---
 
@@ -1438,362 +1438,40 @@ func quanityToInt64(qty string) (*int64, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a809006d` (2026-12-10)
-**Commit Message**: Merge pull request #19013 from BlaineEXE/security-md-updates
+### Incident Patch 1: `ad3d4352` (2026-12-14)
+**Commit Message**: Merge pull request #19047 from palthisailohith-spec/fix-external-import
 
-docs: update security policy
+docs: run external cluster import script with bash
 
-**File**: `SECURITY.md` (modified, +71/-158)
+**File**: `Documentation/CRDs/Cluster/external-cluster/consumer-import.md` (modified, +2/-2)
 ```diff
-@@ -4,19 +4,14 @@ Rook is a large growing community of storage providers, contributors, and users.
- has adopted this security disclosure and response policy to ensure we responsibly handle critical
- issues.
+@@ -51,7 +51,7 @@ kubectl create -f operator.yaml -f common-external.yaml -f cluster-external.yaml
+ 3. Here is the link for [import](https://github.com/rook/rook/blob/master/deploy/examples/external/import-external-cluster.sh) script. The script has used the `rook-ceph` namespace and few parameters that also have referenced from namespace variable. If user's external cluster has a different namespace, change the namespace parameter in the script according to their external cluster. For example with `new-namespace` namespace, this change is needed on the namespace parameter in the script.
  
--This policy is adapted from the policies of the following CNCF projects:
--
--* [Envoy](https://github.com/envoyproxy/envoy)
--* [CoreDNS](https://github.com/coredns/coredns)
--
--The Rook community credits and appreciates the example and security best practices that they have
--published openly.
--
- ## Security Audit
+     ```console
+-    NAMESPACE=${NAMESPACE:="new-namespace"}
++    export NAMESPACE=${NAMESPACE:="new-namespace"}
+     ```
  
--A third party security audit was performed in December 2019 by [Trail of
--Bits](https://www.trailofbits.com/). The full security report has been published and is [available for
--download](https://drive.google.com/file/d/1rOwrwYmBUpLUm6W5J5rhXvdVit818hWJ/view?usp=sharing).
-+A third party security audit was performed in December 2019 by
-+[Trail of Bits](https://www.trailofbits.com/). The full security report has been published and is
-+[available for download](https://drive.google.com/file/d/1rOwrwYmBUpLUm6W5J5rhXvdVit818hWJ/view?usp=sharing).
-+
-+Rook performs regular security audits using the latest available LLM models for each release.
-+Security fixes created as a result are reported following the processes outlined below.
+ 4. Run the import script.
+@@ -61,7 +61,7 @@ kubectl create -f operator.yaml -f common-external.yaml -f cluster-external.yaml
+         `fast-diff, object-map, deep-flatten,exclusive-lock` from the `imageFeatures` line.
  
- ## Product Security Team (PST)
+     ```console
+-    . import-external-cluster.sh
++    bash import-external-cluster.sh
+     ```
  
-@@ -26,187 +21,105 @@ process is to reduce the total time users are vulnerable to publicly known explo
- The Product Security Team (PST) is responsible for organizing the entire response including internal
- communication and external disclosure.
- 
--The initial Product Security Team will consist of the set of maintainers that volunteered. Every
--beta or stable storage provider **MUST** have a representative on the PST.
-+The initial Product Security Team will consist of the set of maintainers that volunteered. The PST
-+must consist of at least two Rook maintainers. PST members must subscribe to all security-related
-+mailing lists, Slack channels, GitHub groups, etc.
- 
- ### Mailing lists
- 
--* [cncf-rook-security@lists.cncf.io](mailto:cncf-rook-security@lists.cncf.io): for any security concerns. Received by Product
--  Security Team members, and used by this Team to discuss security issues and fixes.
--* [cncf-rook-distributors-announce@lists.cncf.io](mailto:cncf-rook-distributors-announce@lists.cncf.io): for
--  early private information on Security patch releases. See below how Rook distributors can apply
--  for this list.
-+* [cncf-rook-security@lists.cncf.io](mailto:cncf-rook-security@lists.cncf.io):
-+  for any security concerns.
-+  Users should mail reports to this address, and PST members will use it for official responses.
- 
- ## Disclosures
- 
- ### Private Disclosure Processes
- 
- If you find a security vulnerability or any security related issues, please **DO NOT** file a public
- issue. **Do not** create a GitHub issue. Instead, send your report privately to
--[cncf-rook-security@lists.cncf.io](mailto:cncf-rook-security@lists.cncf.io). Security reports are greatly appreciated and we will
--publicly thank you for it.
-+[cncf-rook-security@lists.cncf.io](mailto:cncf-rook-security@lists.cncf.io).
-+Security reports are greatly appreciated, and we will publicly thank you for it as you prefer.
- 
--Please provide as much information as possible, so we can react quickly. For instance, that could
-+Please provide as much information as possible so we can react quickly. For instance, that could
- include:
- 
- * Description of the location and potential impact of the vulnerability
--* A detailed description of the steps required to reproduce the vulnerability (POC scripts,
--  screenshots, and logs are all helpful to us)
--* Whatever else you think we might need to identify the source of this vulnerability, and possibly
--  even a suggested fix for the vulnerability as well
-+* A detailed description of the steps required to reproduce the vulnerability
-+  (POC scripts, screenshots, and logs are all helpful to us)
-+* Whatever else you think we might need to identify the source of this vulnerability
-+* Suggested fixes for the vulnerability are welcome but not required
- 
- ### Public Disclosure Processes
- 
- If you know of a publicly disclosed security vulnerability please **IMMEDIATELY** email
--[cncf-rook-security@lists.cncf.io](mailto:cncf-rook-security@lists.cncf.io) to inform the Product Security Team (PST) about the
--vulnerability so we start the patch, release, and communication process.
-+[cncf-rook-security@lists.cncf.io](mailto:cncf-rook-security@lists.cncf.io) to inform the Product
-+Security Team (PST) about the vulnerability so we start the patch, release, and communication process.
- 
- If possible the PST will ask the person making the public report if the issue can be handled via a
--private disclosure process (for example if the full exploit details have not yet been published). If
-+private disclosure process (e.g., if the full exploit details have not yet been published). If
- the reporter denies the request for private disclosure, the PST will move swiftly
-```
-
----
-
-### Incident Patch 2: `0349be69` (2026-12-09)
-**Commit Message**: docs: update security policy
-
-Based on the latest discussions including the Rook Product Security Team
-and in the community meeting, we are updating the SECURITY.md document
-and Rook's committed security issue resolution process.
-
-Signed-off-by: Blaine Gardner <[REDACTED_EMAIL]>
-
-**File**: `SECURITY.md` (modified, +71/-158)
-```diff
-@@ -4,19 +4,14 @@ Rook is a large growing community of storage providers, contributors, and users.
- has adopted this security disclosure and response policy to ensure we responsibly handle critical
- issues.
- 
--This policy is adapted from the policies of the following CNCF projects:
--
--* [Envoy](https://github.com/envoyproxy/envoy)
--* [CoreDNS](https://github.com/coredns/coredns)
--
--The Rook community credits and appreciates the example and security best practices that they have
--published openly.
--
- ## Security Audit
- 
--A third party security audit was performed in December 2019 by [Trail of
--Bits](https://www.trailofbits.com/). The full security report has been published and is [available for
--download](https://drive.google.com/file/d/1rOwrwYmBUpLUm6W5J5rhXvdVit818hWJ/view?usp=sharing).
-+A third party security audit was performed in December 2019 by
-+[Trail of Bits](https://www.trailofbits.com/). The full security report has been published and is
-+[available for download](https://drive.google.com/file/d/1rOwrwYmBUpLUm6W5J5rhXvdVit818hWJ/view?usp=sharing).
-+
-+Rook performs regular security audits using the latest available LLM models for each release.
-+Security fixes created as a result are reported following the processes outlined below.
- 
- ## Product Security Team (PST)
- 
-@@ -26,187 +21,105 @@ process is to reduce the total time users are vulnerable to publicly known explo
- The Product Security Team (PST) is responsible for organizing the entire response including internal
- communication and external disclosure.
- 
--The initial Product Security Team will consist of the set of maintainers that volunteered. Every
--beta or stable storage provider **MUST** have a representative on the PST.
-+The initial Product Security Team will consist of the set of maintainers that volunteered. The PST
-+must consist of at least two Rook maintainers. PST members must subscribe to all security-related
-+mailing lists, Slack channels, GitHub groups, etc.
- 
- ### Mailing lists
- 
--* [cncf-rook-security@lists.cncf.io](mailto:cncf-rook-security@lists.cncf.io): for any security concerns. Received by Product
--  Security Team members, and used by this Team to discuss security issues and fixes.
--* [cncf-rook-distributors-announce@lists.cncf.io](mailto:cncf-rook-distributors-announce@lists.cncf.io): for
--  early private information on Security patch releases. See below how Rook distributors can apply
--  for this list.
-+* [cncf-rook-security@lists.cncf.io](mailto:cncf-rook-security@lists.cncf.io):
-+  for any security concerns.
-+  Users should mail reports to this address, and PST members will use it for official responses.
- 
- ## Disclosures
- 
- ### Private Disclosure Processes
- 
- If you find a security vulnerability or any security related issues, please **DO NOT** file a public
- issue. **Do not** create a GitHub issue. Instead, send your report privately to
--[cncf-rook-security@lists.cncf.io](mailto:cncf-rook-security@lists.cncf.io). Security reports are greatly appreciated and we will
--publicly thank you for it.
-+[cncf-rook-security@lists.cncf.io](mailto:cncf-rook-security@lists.cncf.io).
-+Security reports are greatly appreciated, and we will publicly thank you for it as you prefer.
- 
--Please provide as much information as possible, so we can react quickly. For instance, that could
-+Please provide as much information as possible so we can react quickly. For instance, that could
- include:
- 
- * Description of the location and potential impact of the vulnerability
--* A detailed description of the steps required to reproduce the vulnerability (POC scripts,
--  screenshots, and logs are all helpful to us)
--* Whatever else you think we might need to identify the source of this vulnerability, and possibly
--  even a suggested fix for the vulnerability as well
-+* A detailed description of the steps required to reproduce the vulnerability
-+  (POC scripts, screenshots, and logs are all helpful to us)
-+* Whatever else you think we might need to identify the source of this vulnerability
-+* Suggested fixes for the vulnerability are welcome but not required
- 
- ### Public Disclosure Processes
- 
- If you know of a publicly disclosed security vulnerability please **IMMEDIATELY** email
--[cncf-rook-security@lists.cncf.io](mailto:cncf-rook-security@lists.cncf.io) to inform the Product Security Team (PST) about the
--vulnerability so we start the patch, release, and communication process.
-+[cncf-rook-security@lists.cncf.io](mailto:cncf-rook-security@lists.cncf.io) to inform the Product
-+Security Team (PST) about the vulnerability so we start the patch, release, and communication process.
- 
- If possible the PST will ask the person making the public report if the issue can be handled via a
--private disclosure process (for example if the full exploit details have not yet been published). If
-+private disclosure process (e.g., if the full exploit details have not yet been published). If
- the reporter denies the request for private disclosure, the PST will move swiftly
-```
-
----
-
-### Incident Patch 3: `0897b224` (2026-12-11)
-**Commit Message**: build(deps): bump the github-dependencies group with 4 updates
-
-Bumps the github-dependencies group with 4 updates: [github.com/aws/aws-sdk-go-v2/credentials](https://github.com/aws/aws-sdk-go-v2), [github.com/aws/smithy-go](https://github.com/aws/smithy-go), [github.com/aws/aws-sdk-go-v2/config](https://github.com/aws/aws-sdk-go-v2) and [github.com/betterleaks/betterleaks/v2](https://github.com/betterleaks/betterleaks).
-
-
-Updates `github.com/aws/aws-sdk-go-v2/credentials` from 1.21.6 to 1.21.8
-- [Release notes](https://github.com/aws/aws-sdk-go-v2/releases)
-- [Commits](https://github.com/aws/aws-sdk-go-v2/compare/service/fis/v1.21.6...service/eks/v1.21.8)
-
-Updates `github.com/aws/smithy-go` from 1.28.11 to 1.28.13
-- [Release notes](https://github.com/aws/smithy-go/releases)
-- [Changelog](https://github.com/aws/smithy-go/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/aws/smithy-go/compare/v1.28.11...v1.28.13)
-
-Updates `github.com/aws/aws-sdk-go-v2/config` from 1.33.24 to 1.33.27
-- [Release notes](https://github.com/aws/aws-sdk-go-v2/releases)
-- [Commits](https://github.com/aws/aws-sdk-go-v2/compare/config/v1.33.24...config/v1.33.27)
-
-Updates `github.com/betterleaks/betterle
-
-**File**: `go.mod` (modified, +3/-3)
-```diff
-@@ -12,10 +12,10 @@ require (
- 	github.com/IBM/go-sdk-core/v5 v5.25.4
- 	github.com/IBM/keyprotect-go-client v1.1.0
- 	github.com/aws/aws-sdk-go-v2 v1.49.0
--	github.com/aws/aws-sdk-go-v2/credentials v1.21.6
-+	github.com/aws/aws-sdk-go-v2/credentials v1.21.8
- 	github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1
- 	github.com/aws/aws-sdk-go-v2/service/sns v1.48.3
--	github.com/aws/smithy-go v1.28.11
-+	github.com/aws/smithy-go v1.28.13
- 	github.com/banzaicloud/k8s-objectmatcher v1.8.0
- 	github.com/ceph/ceph-csi-operator/api v0.0.0-20261001132947-98eee8980fc6
- 	github.com/ceph/ceph-csi/api v0.0.0-20241216133622-88b7e0d6684f
-@@ -67,7 +67,7 @@ require (
- 	github.com/ansel1/merry v1.8.3 // indirect
- 	github.com/ansel1/merry/v2 v2.2.5 // indirect
- 	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 // indirect
--	github.com/aws/aws-sdk-go-v2/config v1.33.24 // indirect
-+	github.com/aws/aws-sdk-go-v2/config v1.33.27 // indirect
- 	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
- 	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
- 	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 // indirect
-```
-
-**File**: `go.sum` (modified, +8/-8)
-```diff
-@@ -147,10 +147,10 @@ github.com/aws/aws-sdk-go-v2 v1.49.0 h1:nfIScsXPSCz+vXIKz49IjNPHmC4oT72SLPVc8P0O
- github.com/aws/aws-sdk-go-v2 v1.49.0/go.mod h1:XwfdWCjuiyYPbYF4ObLoa5I25KjV0ry6d105smVjNKY=
- github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 h1:LfdRwpJ0Dfh+vpqHevmmnFnMoc3/lfB4pdHOfWpLfH4=
- github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29/go.mod h1:r6fijnrGRQ4OnSGyHYuFcC7G6wdwB4Ld8WhiIaGZHx0=
--github.com/aws/aws-sdk-go-v2/config v1.33.24 h1:MUbmPfgy01NrN+HS37o9iIkDw3j3E5QRcbmgltv1+aA=
--github.com/aws/aws-sdk-go-v2/config v1.33.24/go.mod h1:myVUWoiDQr3tZmTHhN9qiALVM8QW2LF3qhobW5D7VRo=
--github.com/aws/aws-sdk-go-v2/credentials v1.21.6 h1:EFGg+hghWKZTqy/1DHqCGsnKAgATAPPfVSwSMErOeqo=
--github.com/aws/aws-sdk-go-v2/credentials v1.21.6/go.mod h1:MU//4Jnc2473mFZGIt/ZZDCuZxf4O1i241E1taXijc4=
-+github.com/aws/aws-sdk-go-v2/config v1.33.27 h1:a69YqfyxVJm+w18sAfnsQr1wFxPBEKd9yrrmGWFht8o=
-+github.com/aws/aws-sdk-go-v2/config v1.33.27/go.mod h1:7KzWzD/EGuWcApyw9zGsvAjfUpPYBQBp9QhK7jLtGKw=
-+github.com/aws/aws-sdk-go-v2/credentials v1.21.8 h1:z3IZrxsjuKn+c0P9xFEmZI1WIUdYyG+4sgoFFYGIVcE=
-+github.com/aws/aws-sdk-go-v2/credentials v1.21.8/go.mod h1:jnljvznRu63fJEaSMw4qQFWGo0dhokOXH/BI7dPn4P4=
- github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12 h1:iVrZnlJUz886rp/2yOWxK+AbtR8ZwVNVO2kE3//Bgc8=
- github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12/go.mod h1:fLzXWXb9TJfRF5BzXeQaX6FInXezaQq8Uz0BRmMGuUE=
- github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 h1:Y0fe1Hcly/OSHtSWzuQrXGt3RtRjso063UbwZgyCHyQ=
-@@ -177,10 +177,10 @@ github.com/aws/aws-sdk-go-v2/service/sso v1.39.8 h1:0fKFg9h8VR5qEHNgDn7CRMvYSsZH
- github.com/aws/aws-sdk-go-v2/service/sso v1.39.8/go.mod h1:0zVH+3FrAkRJ7da4EBDyfEGKTsvXK3sgyjw7FnohF3g=
- github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 h1:SDuU4vlszzKfTlvNejSjcP1bye5vcrgZF6Ru3hybNsU=
- github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8/go.mod h1:Un05dkqLD6qwNJCHqtXiAWkj+2lKJ4aeXaAy/3fdrEA=
--github.com/aws/aws-sdk-go-v2/service/sts v1.53.3 h1:v32GRL6ljBqK/xk7SAnbmFGpgNBb5G4J/EbZqG62Pjg=
--github.com/aws/aws-sdk-go-v2/service/sts v1.53.3/go.mod h1:3skcGfglqLhKpz95YNfXrpAZAFZz8OYkj/MH5JxDxkI=
--github.com/aws/smithy-go v1.28.11 h1:2aArhkXe0dFld6IFMlaVy47SbSdU/ZGbDaE7X2DjZkI=
--github.com/aws/smithy-go v1.28.11/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
-+github.com/aws/aws-sdk-go-v2/service/sts v1.55.0 h1:GywgLfRKKsclkmCR2GzRqzLhYUx1sNJsrAN/6OYX1gg=
-+github.com/aws/aws-sdk-go-v2/service/sts v1.55.0/go.mod h1:3skcGfglqLhKpz95YNfXrpAZAFZz8OYkj/MH5JxDxkI=
-+github.com/aws/smithy-go v1.28.13 h1:cBdveQH7NJe99gJKArwOKc11/57r17Gjq374TgDs6LY=
-+github.com/aws/smithy-go v1.28.13/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
- github.com/banzaicloud/k8s-objectmatcher v1.8.0 h1:Nugn25elKtPMTA2br+JgHNeSQ04sc05MDPmpJnd1N2A=
- github.com/banzaicloud/k8s-objectmatcher v1.8.0/go.mod h1:p2LSNAjlECf07fbhDyebTkPUIYnU05G+WfGgkTmgeMg=
- github.com/beorn7/perks v0.0.0-20180321164747-3a771d992973/go.mod h1:Dwedo/Wpr24TaqPxmxbtue+5NUziq4I4S80YR8gNf3Q=
-```
-
-**File**: `tests/go.mod` (modified, +5/-5)
-```diff
-@@ -11,12 +11,12 @@ replace (
- 
- require (
- 	github.com/aws/aws-sdk-go-v2 v1.49.0
--	github.com/aws/aws-sdk-go-v2/config v1.33.24
--	github.com/aws/aws-sdk-go-v2/credentials v1.21.6
-+	github.com/aws/aws-sdk-go-v2/config v1.33.27
-+	github.com/aws/aws-sdk-go-v2/credentials v1.21.8
- 	github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1
- 	github.com/aws/aws-sdk-go-v2/service/sns v1.48.3
--	github.com/aws/smithy-go v1.28.11
--	github.com/betterleaks/betterleaks/v2 v2.0.0-rc.16
-+	github.com/aws/smithy-go v1.28.13
-+	github.com/betterleaks/betterleaks/v2 v2.0.0-rc.18
- 	github.com/ceph/go-ceph v0.42.1
- 	github.com/coreos/pkg v0.0.0-20240122114842-bbd7aa9bf6fb
- 	github.com/google/go-cmp v0.7.0
-@@ -60,7 +60,7 @@ require (
- 	github.com/aws/aws-sdk-go-v2/service/signin v1.14.3 // indirect
- 	github.com/aws/aws-sdk-go-v2/service/sso v1.39.8 // indirect
- 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 // indirect
--	github.com/aws/aws-sdk-go-v2/service/sts v1.53.3 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/sts v1.55.0 // indirect
- 	github.com/banzaicloud/k8s-objectmatcher v1.8.0 // indirect
- 	github.com/beorn7/perks v1.0.1 // indirect
- 	github.com/blang/semver/v4 v4.0.0 // indirect
-```
-
-**File**: `tests/go.sum` (modified, +10/-10)
-```diff
-@@ -157,10 +157,10 @@ github.com/aws/aws-sdk-go-v2 v1.49.0 h1:nfIScsXPSCz+vXIKz49IjNPHmC4oT72SLPVc8P0O
- github.com/aws/aws-sdk-go-v2 v1.49.0/go.mod h1:XwfdWCjuiyYPbYF4ObLoa5I25KjV0ry6d105smVjNKY=
- github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 h1:LfdRwpJ0Dfh+vpqHevmmnFnMoc3/lfB4pdHOfWpLfH4=
- github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29/go.mod h1:r6fijnrGRQ4OnSGyHYuFcC7G6wdwB4Ld8WhiIaGZHx0=
--github.com/aws/aws-sdk-go-v2/config v1.33.24 h1:MUbmPfgy01NrN+HS37o9iIkDw3j3E5QRcbmgltv1+aA=
--github.com/aws/aws-sdk-go-v2/config v1.33.24/go.mod h1:myVUWoiDQr3tZmTHhN9qiALVM8QW2LF3qhobW5D7VRo=
--github.com/aws/aws-sdk-go-v2/credentials v1.21.6 h1:EFGg+hghWKZTqy/1DHqCGsnKAgATAPPfVSwSMErOeqo=
--github.com/aws/aws-sdk-go-v2/credentials v1.21.6/go.mod h1:MU//4Jnc2473mFZGIt/ZZDCuZxf4O1i241E1taXijc4=
-+github.com/aws/aws-sdk-go-v2/config v1.33.27 h1:a69YqfyxVJm+w18sAfnsQr1wFxPBEKd9yrrmGWFht8o=
-+github.com/aws/aws-sdk-go-v2/config v1.33.27/go.mod h1:7KzWzD/EGuWcApyw9zGsvAjfUpPYBQBp9QhK7jLtGKw=
-+github.com/aws/aws-sdk-go-v2/credentials v1.21.8 h1:z3IZrxsjuKn+c0P9xFEmZI1WIUdYyG+4sgoFFYGIVcE=
-+github.com/aws/aws-sdk-go-v2/credentials v1.21.8/go.mod h1:jnljvznRu63fJEaSMw4qQFWGo0dhokOXH/BI7dPn4P4=
- github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12 h1:iVrZnlJUz886rp/2yOWxK+AbtR8ZwVNVO2kE3//Bgc8=
- github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12/go.mod h1:fLzXWXb9TJfRF5BzXeQaX6FInXezaQq8Uz0BRmMGuUE=
- github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 h1:Y0fe1Hcly/OSHtSWzuQrXGt3RtRjso063UbwZgyCHyQ=
-@@ -187,18 +187,18 @@ github.com/aws/aws-sdk-go-v2/service/sso v1.39.8 h1:0fKFg9h8VR5qEHNgDn7CRMvYSsZH
- github.com/aws/aws-sdk-go-v2/service/sso v1.39.8/go.mod h1:0zVH+3FrAkRJ7da4EBDyfEGKTsvXK3sgyjw7FnohF3g=
- github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 h1:SDuU4vlszzKfTlvNejSjcP1bye5vcrgZF6Ru3hybNsU=
- github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8/go.mod h1:Un05dkqLD6qwNJCHqtXiAWkj+2lKJ4aeXaAy/3fdrEA=
--github.com/aws/aws-sdk-go-v2/service/sts v1.53.3 h1:v32GRL6ljBqK/xk7SAnbmFGpgNBb5G4J/EbZqG62Pjg=
--github.com/aws/aws-sdk-go-v2/service/sts v1.53.3/go.mod h1:3skcGfglqLhKpz95YNfXrpAZAFZz8OYkj/MH5JxDxkI=
--github.com/aws/smithy-go v1.28.11 h1:2aArhkXe0dFld6IFMlaVy47SbSdU/ZGbDaE7X2DjZkI=
--github.com/aws/smithy-go v1.28.11/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
-+github.com/aws/aws-sdk-go-v2/service/sts v1.55.0 h1:GywgLfRKKsclkmCR2GzRqzLhYUx1sNJsrAN/6OYX1gg=
-+github.com/aws/aws-sdk-go-v2/service/sts v1.55.0/go.mod h1:3skcGfglqLhKpz95YNfXrpAZAFZz8OYkj/MH5JxDxkI=
-+github.com/aws/smithy-go v1.28.13 h1:cBdveQH7NJe99gJKArwOKc11/57r17Gjq374TgDs6LY=
-+github.com/aws/smithy-go v1.28.13/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
- github.com/banzaicloud/k8s-objectmatcher v1.8.0 h1:Nugn25elKtPMTA2br+JgHNeSQ04sc05MDPmpJnd1N2A=
- github.com/banzaicloud/k8s-objectmatcher v1.8.0/go.mod h1:p2LSNAjlECf07fbhDyebTkPUIYnU05G+WfGgkTmgeMg=
- github.com/beorn7/perks v0.0.0-20180321164747-3a771d992973/go.mod h1:Dwedo/Wpr24TaqPxmxbtue+5NUziq4I4S80YR8gNf3Q=
- github.com/beorn7/perks v1.0.0/go.mod h1:KWe93zE9D1o94FZ5RNwFwVgaQK1VOXiVxmqh+CedLV8=
- github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
- github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
--github.com/betterleaks/betterleaks/v2 v2.0.0-rc.16 h1:3aKBKDK4TaW91onpqI3R7UZbN/L/P1aKTJKFwNwy89k=
--github.com/betterleaks/betterleaks/v2 v2.0.0-rc.16/go.mod h1:NmJlkum2SRcZqMJFSjI7h89y3oGJWbqvUTv5AguR7Zo=
-+github.com/betterleaks/betterleaks/v2 v2.0.0-rc.18 h1:K9/UgZhyAb3aN1fTjehmVH1mGfm7Gez99ijOThwyicM=
-+github.com/betterleaks/betterleaks/v2 v2.0.0-rc.18/go.mod h1:NmJlkum2SRcZqMJFSjI7h89y3oGJWbqvUTv5AguR7Zo=
- github.com/betterleaks/go-re2 v1.13.1-betterleaks.1 h1:A9NawnbJvStvOTGm3lrVOS1AwsFQQ8paB50e1cfQIT4=
- github.com/betterleaks/go-re2 v1.13.1-betterleaks.1/go.mod h1:93Q1KHLWHF0LL54fosJjSCy97zRaTkVDaQH9lAviZOw=
- github.com/bgentry/speakeasy v0.1.0/go.mod h1:+zsyZBPWlz7T6j88CTgSN5bM796AkVf0kBD4zp0CCIs=
+ ## Cluster Verification
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #19051** (2026-12-14): osd: make key file mode unit test pass on macOS (@subhamkrai)
+- **PR #19047** (2026-12-14): docs: run external cluster import script with bash (@palthisailohith-spec)
 - **PR #19044** (2026-12-11): docs: clarify OBC multisite provisioning (backport #18903) (@mergify[bot])
+- **PR #19041** (2026-12-14): build(deps): bump the all-dependencies group across 1 directory with 39 updates (@dependabot[bot])
 - **PR #19040** (2026-12-11): osd: write ceph-volume logs to a private directory (backport #19016) (@mergify[bot])
 - **PR #19039** (2026-12-11): osd: write ceph-volume logs to a private directory (backport #19016) (@mergify[bot])
-- **PR #19038** (2026-12-11): object: only reconcile notifications on a claim's own bucket (backport #19027) (@mergify[bot])
-- **PR #19037** (2026-12-11): object: only reconcile notifications on a claim's own bucket (backport #19027) (@mergify[bot])
-- **PR #19033** (closed): build(deps): bump the all-dependencies group with 28 updates (@dependabot[bot])
 
 ---
 
@@ -1813,64 +1491,33 @@ Updates `github.com/betterleaks/betterle
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in SECURITY.md
+## X. Empirical Invariant Guard in consumer-import.md
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Documentation/CRDs/Cluster/external-cluster/consumer-import.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a809006d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ad3d4352`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/CRDs/Cluster/external-cluster/consumer-import.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-A third party security audit was performed in December 2019 by
-[Trail of Bits](https://www.trailofbits.com/). The full security report has been published and is
-[available for download](https://drive.google.com/file/d/1rOwrwYmBUpLUm6W5J5rhXvdVit818hWJ/view?usp=sharing).
-
-Rook performs regular security audits using the latest available LLM models for each release.
-Security fixes created as a result are reported following the processes outlined below.
-The initial Product Security Team will consist of the set of maintainers that volunteered. The PST
-must consist of at least two Rook maintainers. PST members must subscribe to all security-related
-mailing lists, Slack channels, GitHub groups, etc.
-* [cncf-rook-security@lists.cncf.io](mailto:cncf-rook-security@lists.cncf.io):
-  for any security concerns.
-  Users should mail reports to this address, and PST members will use it for official responses.
-[cncf-rook-security@lists.cncf.io](mailto:cncf-rook-security@lists.cncf.io).
-Security reports are greatly appreciated, and we will publicly thank you for it as you prefer.
-Please provide as much information as possible so we can react quickly. For instance, that could
-* A detailed description
+    export NAMESPACE=${NAMESPACE:="new-namespace"}
+    bash import-external-cluster.sh
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-This policy is adapted from the policies of the following CNCF projects:
-
-* [Envoy](https://github.com/envoyproxy/envoy)
-* [CoreDNS](https://github.com/coredns/coredns)
-
-The Rook community credits and appreciates the example and security best practices that they have
-published openly.
-
-A third party security audit was performed in December 2019 by [Trail of
-Bits](https://www.trailofbits.com/). The full security report has been published and is [available for
-download](https://drive.google.com/file/d/1rOwrwYmBUpLUm6W5J5rhXvdVit818hWJ/view?usp=sharing).
-The initial Product Security Team will consist of the set of maintainers that volunteered. Every
-beta or stable storage provider **MUST** have a representative on the PST.
-* [cncf-rook-security@lists.cncf.io](mailto:cncf-rook-security@lists.cncf.io): for any security concerns. Received by Product
-  Security Team members, and used by this Team to discuss security issues and fixes.
-* [cncf-rook-distributors-announce@lists.cncf.io](mailto:cncf-rook-distributors-announce@lists.cncf.io): for
-  early private information on Security patch releases. See below how Rook distributors can apply
-  for this list.
-[cncf-rook-security@lists.cncf.io](
+    NAMESPACE=${NAMESPACE:="new-namespace"}
+    . import-external-cluster.sh
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a809006d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ad3d4352` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

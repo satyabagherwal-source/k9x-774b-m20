@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T05:26:44.325Z",
+  "last_updated": "2026-12-15T05:38:19.390Z",
   "directives": [
     {
       "id": "CD-001",
@@ -121750,11 +121750,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-EDBD",
+      "id": "CD-TB3Y",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-EDBD-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TB3Y-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-15",
@@ -149896,6 +149896,55 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-EB0E60-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-T8YQ",
+      "directive_title": "Empirical Invariant Guard in consumer-import.md",
+      "source_repo": "rook-rook-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-T8YQ-empirical-invariant-guard-in-consumer-import-md.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-TA0O",
+      "directive_title": "Automated security dependency sync from Dependabot alerts",
+      "source_repo": "citusdata-citus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TA0O-automated-security-dependency-sync-from-dependabot-alerts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-5FA408",
+      "directive_title": "Empirical Invariant Guard in consumer-import.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rook-rook",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5FA408-empirical-invariant-guard-in-consumer-im.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-2CC7BE",
+      "directive_title": "Automated security dependency sync from Dependabot alerts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "citusdata-citus",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2CC7BE-automated-security-dependency-sync-from-.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-REV-6D592B",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6D592B-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-15"
     }
   ]
