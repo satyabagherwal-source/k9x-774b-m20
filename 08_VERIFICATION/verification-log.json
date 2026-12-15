@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-2ENY",
-    "timestamp": "2026-12-13T15:01:55.774Z",
-    "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
-    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
-    "contentHash": "1370d3a35fdacd2538ea0c2e757a7513cf52cad6f9a41f2bcea370a8b2555a35",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-R718",
     "timestamp": "2026-12-13T15:21:12.284Z",
     "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
@@ -7490,6 +7475,21 @@
     "repository": "zenbu-labs/terminal-browser",
     "learningId": "learn-github-zenbu-labs-terminal-browser",
     "contentHash": "90b8da5be5c7a95673898606b67985183c6d756221476c71e31995a08f4887c1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-FMNH",
+    "timestamp": "2026-12-15T22:15:27.341Z",
+    "repository": "databendlabs/databend",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "19146acc1bce409cc5638aebb901003fa6e0d3841409db338c50c6816a0131e8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

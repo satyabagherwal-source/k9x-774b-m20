@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T22:03:50.134Z",
+  "last_updated": "2026-12-15T22:15:36.520Z",
   "total_verified_learnings": 9328,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36201,
+  "total_items": 36204,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220227,8 +220227,8 @@
       "slug": "databendlabs-databend",
       "platform": "github",
       "source_url": "https://github.com/databendlabs/databend",
-      "source_version": "389fdbe7",
-      "content_hash": "ec95336d64392967166921a1393311b14ea228c81892efe0374f371f55d63b4b",
+      "source_version": "c1bf22f3",
+      "content_hash": "19146acc1bce409cc5638aebb901003fa6e0d3841409db338c50c6816a0131e8",
       "dossier_path": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "promoted_rules": [
@@ -220391,6 +220391,11 @@
           "number": 14019,
           "title": "match calls to grouping-set keys without type checking them",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14239,
+          "title": "stop a disk cache reset from failing on a leftover deleted at the same",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220398,7 +220403,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T16:50:58.421Z",
+      "verified_at": "2026-12-15T22:15:26.976Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220452,10 +220457,10 @@
       "relative_path": "08_VERIFICATION/databendlabs-databend-verification-protocol-empirical-defect-shield-for-databend.md",
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs/databend",
       "repository": "databendlabs/databend",
-      "source_version": "389fdbe7",
-      "content_hash": "fefbf98f64861413da2bdba2d79956b53e2755d7293b98686468afe79eff564e",
+      "source_version": "c1bf22f3",
+      "content_hash": "8a6bad2c46e82818be35b2ebefec840bc388889e18315a21af135c39be9c6b9b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T16:51:00.197Z"
+      "persisted_at": "2026-12-15T22:15:28.358Z"
     },
     "learn-huggingface-google-t5-t5-small": {
       "learning_id": "learn-huggingface-google-t5-t5-small",
@@ -235630,9 +235635,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "33c5e9dbbf3294c0d056b357aec55226b7217b968e65adaecf38bc72ff990844",
+      "content_hash": "83c3fb9f4284db95e662c2aa02f2a65668e0e7f5d6371715090fc58187c479f4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T22:03:49.826Z"
+      "persisted_at": "2026-12-15T22:15:36.232Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235642,9 +235647,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e6db83f0c5915c2b448434a2af15f0a6f731b45afa2356d64e72ecfd4915b94",
+      "content_hash": "dfc177ba4753a355c82a86cd54d7e5dfc0b4820e1cba68d71f5fa4c87916a4ce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T22:03:50.134Z"
+      "persisted_at": "2026-12-15T22:15:36.520Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -247994,9 +247999,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "92afc10f35c56c76b95a69a0567412f4a34f8cffe8c4e0445de1385c7017dedd",
+      "content_hash": "0681ef3402d7a5c22cb83367873366be7b8bd6c087ea901d8fc6d18883b84d95",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T22:03:48.134Z"
+      "persisted_at": "2026-12-15T22:15:34.892Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -260939,9 +260944,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs-databend-learnings",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "a83412283573b9768ce50e9a3dbe578037c898e6eae55c150bdf044a85d1c63d",
+      "content_hash": "492e232fa0e4e1da30d1fd90de169e3374697bf1df166c10a7196ed968b71136",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T12:52:40.712Z"
+      "persisted_at": "2026-12-15T22:15:32.606Z"
     },
     "learn-huggingface-abiray-minimax-h3-image-gguf": {
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
@@ -278665,10 +278670,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-architecture-intelligence-databendlabs-databend-core-invar.md",
       "title": "Architecture Intelligence: databendlabs/databend Core Invariants",
       "repository": "databendlabs/databend",
-      "source_version": "389fdbe7",
-      "content_hash": "1452b94eee71a4f649f7783574911bffed619cd2be83ad465282bb02ed0c9c1d",
+      "source_version": "c1bf22f3",
+      "content_hash": "fd3079fa911c298836294fc85417c5b0701e5057f131d858bd05af8c0a00b495",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T16:50:59.744Z"
+      "persisted_at": "2026-12-15T22:15:28.015Z"
     },
     "candidate_directive-client-decide-the-reasoning-dialect-by-endpoint-not-by-model-id": {
       "item_id": "candidate_directive-client-decide-the-reasoning-dialect-by-endpoint-not-by-model-id",
@@ -278714,9 +278719,9 @@
       "title": "Architecture Intelligence: databendlabs-databend-learnings Core Invariants",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c34101b69a24cf26397f735e839d597fe66641de12244f9811173d025e448cc",
+      "content_hash": "deda6897dc84c62caff8f724469aec8bba3cc205c39200636880230777acb119",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T17:49:31.052Z"
+      "persisted_at": "2026-12-15T22:15:32.318Z"
     },
     "rule-8792": {
       "learning_id": "rule-8792",
@@ -456325,13 +456330,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0O5N-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FT9Y-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e6716fa783d6253b879be3ffc1278f1a46a2be1055ac634a0beb2da7b1f7b81",
+      "content_hash": "a309d41043f09d59719ecdc26f62441590639f0c428aa04cd94597f407ee29d1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T22:03:49.451Z"
+      "persisted_at": "2026-12-15T22:15:35.926Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -506653,6 +506658,44 @@
       "content_hash": "c634a8f23cca7e6670e1696b14dcbd48701f63e3aafacf7a2f557947890562e8",
       "domain_letter": "G",
       "persisted_at": "2026-12-15T22:03:44.672Z"
+    },
+    "rule-14239": {
+      "learning_id": "rule-14239",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14239,
+      "title": "stop a disk cache reset from failing on a leftover deleted at the same",
+      "source_url": "https://github.com/databendlabs/databend",
+      "source_version": "c1bf22f3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T22:15:26.976Z"
+    },
+    "candidate_directive-stop-a-disk-cache-reset-from-failing-on-a-leftover-deleted-at-the-same": {
+      "item_id": "candidate_directive-stop-a-disk-cache-reset-from-failing-on-a-leftover-deleted-at-the-same",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FMXG-stop-a-disk-cache-reset-from-failing-on-a-leftover-deleted-at-the-same.md",
+      "title": "stop a disk cache reset from failing on a leftover deleted at the same",
+      "repository": "databendlabs/databend",
+      "source_version": "c1bf22f3",
+      "content_hash": "091c88761f89f8eab5191bef2f8f7e9d349907ace9be330c089d73fd74c198a2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T22:15:27.702Z"
+    },
+    "candidate_directive-storage-stop-a-disk-cache-reset-from-failing-on-a-leftover-deleted-at-the-same": {
+      "item_id": "candidate_directive-storage-stop-a-disk-cache-reset-from-failing-on-a-leftover-deleted-at-the-same",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FQ9B-storage-stop-a-disk-cache-reset-from-failing-on-a-leftover-deleted-at-the-same.md",
+      "title": "storage): stop a disk cache reset from failing on a leftover deleted at the same",
+      "repository": "databendlabs-databend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8677969c409b9d49425f05e4d69a1f9499d4120b9510b77fe0ca4e818a52861e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T22:15:32.016Z"
     }
   },
   "ai-builder-brain": {

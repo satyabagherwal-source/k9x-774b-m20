@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T22:03:34.149Z",
-  "total_cycles_completed": 18093,
-  "total_learnings_persisted": 18093,
-  "total_rules_promoted": 15415,
+  "last_updated": "2026-12-15T22:15:27.354Z",
+  "total_cycles_completed": 18094,
+  "total_learnings_persisted": 18094,
+  "total_rules_promoted": 15416,
   "history": [
-    {
-      "timestamp": "2026-12-14T22:41:49.048Z",
-      "repository": "mitmproxy/mitmproxy",
-      "learningId": "learn-github-mitmproxy-mitmproxy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T22:56:04.412Z",
       "repository": "clastix/kamaji",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-15T22:03:34.149Z",
       "repository": "zenbu-labs/terminal-browser",
       "learningId": "learn-github-zenbu-labs-terminal-browser",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T22:15:27.354Z",
+      "repository": "databendlabs/databend",
+      "learningId": "learn-github-databendlabs-databend",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

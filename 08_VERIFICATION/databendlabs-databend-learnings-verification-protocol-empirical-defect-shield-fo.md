@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T12:52:39.743Z",
+  "timestamp": "2026-12-15T22:15:31.820Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-databendlabs-databend-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [databendlabs-databend-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T12:52:39.743Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T22:15:31.820Z`  
 > **Learning ID**: `LEARN-EVO-databendlabs-databend-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source**: github ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
-> **Source Version**: `62731fa8`  
+> **Source Version**: `c1bf22f3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T12:52:31.608Z  
+> **Timestamp**: 2026-12-15T22:15:25.663Z  
 > **Learning ID**: `learn-github-databendlabs-databend`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T12:52:31.601Z  
+> **Harvest Timestamp**: 2026-12-15T22:15:25.550Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9527 stars
+- **Stars / Engagement**: 9530 stars
 
 ---
 
@@ -1103,11 +1103,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21444** (2026-12-13): **feat(storage): accelerate REFRESH INDEX via unified distributed RefreshSource, prefix LIST, LIMIT, and OCC rebase**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Accelerates `REFRESH <INVERTED|NGRAM|VECTOR|SPATIAL> INDEX` by unifying it onto the distributed `RefreshSource` 3-stage pipeline (shared with `REFRESH VIRTUAL COLUMN`, keeping in-place `NGRAM` local on the coordinator for bloom cache coherence), parallelizing planning with bounded adaptive prefix `LIST` and `LIMIT <n>` early-stop, and enabling per-segment OCC rebase on commit so concurrent `INSERT`/compaction/DML no longer aborts long refreshes.  ### Execution Paths (`main` vs `this PR`, 3-host cluster example)  ```text 3 physical hosts (N1..N3) refreshing 2,928 blocks across 59 segments (while concurrent DML runs):  main (coordinator-only, serial scan, strict prev_snapshot_id):   Plan (N1 only):     serial 59× segment GET + 59× stats GET + 2,928× S3 HEAD          [ignores LIMIT]   Build (N1 only):     N1: read ─> duplicate ─> build(blocking S3 PUT) ─> join ─> assemble     N2, N3: idle                                                     [2 hosts wasted]   Commit:     prev_snapshot_id = Some(S0) ──> any concurrent INSERT aborts (code 4025)  this PR (parallel plan + bounded prefix LIST, unified distributed RefreshSource, per-segment OCC rebase):   Plan (N1):     parallel segment GET (skip stats) + bounded S3 LIST (1,000 keys/req) + LIMIT early-stop   Build (RefreshSource Mod-reshuffled across N1..N3, 3-stage prefetch/CPU/async-PUT; NGRAM stays loc
+- **Issue #21477** (2026-12-15): **chore(ast): bump databend-common-ast to 0.3.0 and support stable Rust**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  BendSQL uses the published AST for client-side parameter binding and ORM table names. The latest crates.io release (0.2.5) predates both `TIMESTAMP_NTZ` (#21221) and escaped backticks in identifiers (#20445). For example, `SELECT CAST(? AS TIMESTAMP_NTZ)` can leave the placeholder unsubstituted even though the server accepts the type (databendlabs/bendsql#859). This prepares the existing parser for release without changing SQL grammar or enabling NTZ on the server.  - **Why 0.3.0:** This is a verified source break for BendSQL, not just a change in AST shape. `all_reserved_keywords()` now returns `impl Iterator<Item = String>` instead of `Vec<String>`. Building BendSQL against this AST failed at `keywords.push("GENDATA".to_string())` (E0599). Using `.chain(std::iter::once(...))` fixed the CLI build. `TableRef.branch` was also removed (#20992), though BendSQL does not use it. A 0.2.x release could break existing builds on a routine Cargo update; 0.3 makes migration explicit. - **Why publish a second crate:** The new visitor API (#19724) derives `Walk` and `WalkMut` through a private path-only dependency. Cargo cannot package the AST that way. Keep the local path for development, add a registry version and make the macro crate publishable. Release `databend-common-ast-visit-derive` 0.1.0 **before** `databend-common-ast` 0.3.0. - **Why one stable visitor API:** We first i
 
-- **Issue #21443** (2026-12-13): **feat(query): support single-node range-partitioned RECLUSTER FINAL**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Extends the pure in-memory range-partitioned `RECLUSTER FINAL` engine (#21436) to single-node deployments and renames `enable_distributed_range_recluster` → `enable_range_recluster` (default `1`).  ### Why  On a single node, linear `RECLUSTER FINAL` caps each round to uncompressed `min(recluster_block_size, 30% RAM)` (`~5.8 GiB` on a 32 GiB node), forcing large tables into dozens of overlapping rounds with `1.4–3.1×` write amplification and incomplete depth convergence (`avg 1.7–3.0`). Running the compressed-bucket range engine locally lets a single node pack larger waves in RAM, stream tight single-range blocks directly from S3 in Phase B, and converge in far fewer rounds to `depth 1.00 / 1`.  ### Execution Path (`nodes == 1`)  ```text Multi-node (unchanged):   ReclusterRangeSource ─> Exchange(GlobalShuffle) ─> ReclusterRangeSink ─> Exchange(Merge) ─> CommitSink  Single-node (this PR, when wave > memory_threshold):   ReclusterRangeSource ─> ReclusterRangeSink (local Phase-A scatter + FastZstd RAM buffer, shared Phase-B sort/write) ─> CommitSink ```  - **Small tables (`total_bytes <= memory_threshold`)** stay on the 1-round linear path (no sampling or compression overhead). - **Large tables (`total_bytes > memory_threshold`)** run local Phase-A range routing (per-worker transient buffer capped at `32 MiB`) + tight-block direct S3 streaming + Phase-B streaming bucket s
+- **Issue #21476** (2026-12-15): **feat(query): width-aware CBO costing, unified MERGE source RowFetch, and in-place HLL fix**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  All 3 changes are default-on with **zero new settings**:  1. **Width-aware CBO join & exchange costing** (`max(1.0, projected_bytes / 512 B)` via column `in_memory_size` and constructor-based estimation for synthesized `VARIANT` views, cached per `Group`):    ```sql    SELECT f.id, k.tag, f.payload              -- wide_feed:   400K rows × 5 KB VARIANT (~2.0 GB)    FROM wide_feed f JOIN narrow_keys k        -- narrow_keys: 1.2M rows × 20 B (~24 MB)      ON f.id = k.id;    ```    - `main`: `400K < 1.2M` → builds `HashJoin` on `wide_feed` (`~2.0 GB`, Broadcast)    - `PR`: `400K × (5 KB / 512 B) = 4.0M > 1.2M` → builds on `narrow_keys` (`~24 MB`, `~80×` smaller; `<= 512 B` rows and constructed-`VARIANT` views stay unpenalized; broadcast OOM guard retains conservative complex-type floor)  2. **Unified `MERGE INTO` source-side `RowFetch` (CoW & `MutationInPlace`)**:    ```sql    -- target_wide: 2.28M rows × 122 cols; src_wide: 1.52M rows × 122 cols    -- 85% matched rows fail s.ver > t.ver; 10% update + 5% insert    MERGE INTO target_wide t USING src_wide s ON t.id = s.id    WHEN MATCHED AND s.ver > t.ver THEN UPDATE SET ...    WHEN NOT MATCHED THEN INSERT ...;    ```    - `main`: scans `6.96 GiB` of all 122 source columns into `HashJoin` Build & `Exchange` → `21.3 GiB` 3-node peak RSS, `1.17 GiB` disk spill, `35.75s` (both `enable_mutation_in_place_update = 0` and `= 1`)  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1124,898 +1124,660 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3c6634fa` (2026-12-12)
-**Commit Message**: fix(query): skip inactive rows in concat and concat_ws (#21439)
+### Incident Patch 1: `80abfa6b` (2026-12-15)
+**Commit Message**: fix(storage): stop a disk cache reset from failing on a leftover deleted at the same time (#21449)
 
-concat ignored the evaluation context and copied every argument into
-every row, so a wide prefix inside a sparse CASE branch was materialized
-for all rows of the block.
+* fix(storage): let a disk cache reset race the deletion of an earlier reset
 
-Fixes #21367
+A reset first removes the layout set aside by an earlier one. The
+background deletion of an earlier disk cache over the same directory
+can remove it between the check and the removal, which failed the
+reset with NotFound.
 
-**File**: `src/query/functions/src/scalars/string_multi_args.rs` (modified, +40/-3)
+* test(storage): give enqueue_with the time to find room on a loaded host
+
+The entry that waits for room had 30 ms in all, 10 of them spent before
+the gate opens, to see the entry ahead of it written; on a loaded CI
+runner that ran out and the enqueue returned false.
+
+**File**: `src/query/storages/common/cache/src/disk/disk_cache.rs` (modified, +10/-5)
 ```diff
-@@ -113,7 +113,7 @@ pub fn register(registry: &mut FunctionRegistry) {
-                                 max: None,
-                             }))
-                         }),
--                        eval: scalar_evaluator(|args, _| {
-+                        eval: scalar_evaluator(|args, ctx| {
-                             let len = args.iter().find_map(|arg| match arg {
-                                 Value::Column(col) => Some(col.len()),
-                                 _ => None,
-@@ -124,11 +124,19 @@ pub fn register(registry: &mut FunctionRegistry) {
-                                 .collect::<Vec<_>>();
- 
-                             let size = len.unwrap_or(1);
-+                            let active_rows = string_active_rows(len, ctx);
-+                            let inactive = |idx: usize| {
-+                                active_rows.as_ref().is_some_and(|rows| !rows.get_bit(idx))
-+                            };
-                             let mut builder = StringColumnBuilder::with_capacity(size);
- 
-                             match &args[0] {
-                                 Value::Scalar(sep) => {
-                                     for idx in 0..size {
-+                                        if inactive(idx) {
-+                                            builder.commit_row();
-+                                            continue;
-+                                        }
-                                         for (arg_index, arg) in args.iter().skip(1).enumerate() {
-                                             if arg_index != 0 {
-                                                 builder.put_str(sep);
-@@ -140,6 +148,10 @@ pub fn register(registry: &mut FunctionRegistry) {
-                                 }
-                                 Value::Column(c) => {
-                                     for idx in 0..size {
-+                                        if inactive(idx) {
-+                                            builder.commit_row();
-+                                            continue;
-+                                        }
-                                         for (arg_index, arg) in args.iter().skip(1).enumerate() {
-                                             if arg_index != 0 {
-                                                 builder.put_str(unsafe { c.index_unchecked(idx) });
-@@ -179,14 +191,18 @@ pub fn register(registry: &mut FunctionRegistry) {
-                     },
-                     eval: FunctionEval::Scalar {
-                         calc_domain: Box::new(FunctionDomain::Full),
--                        eval: scalar_evaluator(|args, _| {
-+                        eval: scalar_evaluator(|args, ctx| {
-                             type T = NullableType<StringType>;
-                             let len = args.iter().find_map(|arg| match arg {
-                                 Value::Column(col) => Some(col.len()),
-                                 _ => None,
-                             });
- 
-                             let size = len.unwrap_or(1);
-+                            let active_rows = string_active_rows(len, ctx);
-+                            let inactive = |idx: usize| {
-+                                active_rows.as_ref().is_some_and(|rows| !rows.get_bit(idx))
-+                            };
-                             let new_args = args
-                                 .iter()
-                                 .map(|arg| arg.try_downcast::<T>().unwrap())
-@@ -202,6 +218,10 @@ pub fn register(registry: &mut FunctionRegistry) {
-                                     nullable_builder.validity.extend_constant(size, true);
- 
-                                     for idx in 0..size {
-+                                        if inactive(idx) {
-+                                            builder.commit_row();
-+                                            continue;
-+                                        }
-                                         for (i, s) in new_args
-                                             .iter()
-                                             .skip(1)
-@@ -221,6 +241,11 @@ pub fn register(registry: &mut FunctionRegistry) {
-                                     let validity = &mut nullable_builder.validity;
- 
-                                     for idx in 0..size {
-+                                        if inactive(idx) {
-+                                            builder.commit_row();
-+                                            validity.push(false);
-+                                            continue;
-+                                        }
-                                         unsafe {
-                                             match new_args[0].index_unchecked(idx) {
-                                                 Some(sep) => {
-@@ -700,7 +725,14 @@ fn inner_regexp_extract(
-     }
- }
- 
--fn concat_fn(args: &[Value<AnyType>], _: &mut EvalContext) -> Value<AnyType> {
-+// Rows of a column call that the caller reads, `N
-```
-
-**File**: `src/query/functions/tests/it/scalars/string.rs` (modified, +125/-0)
-```diff
-@@ -14,16 +14,26 @@
- 
- use std::io::Write;
- 
-+use databend_common_expression::Column;
-+use databend_common_expression::DataBlock;
-+use databend_common_expression::EvaluateOptions;
-+use databend_common_expression::Evaluator;
- use databend_common_expression::FromData;
-+use databend_common_expression::FunctionContext;
-+use databend_common_expression::Value;
-+use databend_common_expression::type_check;
-+use databend_common_expression::types::Bitmap;
- use databend_common_expression::types::BooleanType;
- use databend_common_expression::types::Decimal128Type;
- use databend_common_expression::types::Decimal256Type;
- use databend_common_expression::types::DecimalSize;
- use databend_common_expression::types::StringType;
- use databend_common_expression::types::i256;
- use databend_common_expression::types::number::*;
-+use databend_common_functions::BUILTIN_FUNCTIONS;
- use goldenfile::Mint;
- 
-+use super::parser;
- use super::run_ast;
- 
- #[test]
-@@ -845,3 +855,118 @@ fn test_to_uuid(file: &mut impl Write) {
-         ),
-     )]);
- }
-+
-+#[test]
-+fn test_concat_skips_inactive_rows() {
-+    // The rows that select another branch, e.g. of a `CASE`, must not copy the wide
-+    // argument into the result.
-+    let wide = "x".repeat(4096);
-+    let columns = [
-+        ("s", StringType::from_data(vec!["a", "b", "c", "d"])),
-+        (
-+            "n",
-+            StringType::from_data_with_validity(vec!["a", "b", "c", "d"], vec![
-+                true, true, false, true,
-+            ]),
-+        ),
-+        (
-+            "sep",
-+            StringType::from_data_with_validity(vec!["-", "-", "-", "-"], vec![
-+                true, true, true, false,
-+            ]),
-+        ),
-+    ];
-+    let active = Bitmap::from_iter([true, false, true, true]);
-+    let cases = [
-+        (format!("concat('{wide}', s)"), vec![
-+            Some(format!("{wide}a")),
-+            None,
-+            Some(format!("{wide}c")),
-+            Some(format!("{wide}d")),
-+        ]),
-+        (format!("concat('{wide}', n)"), vec![
-+            Some(format!("{wide}a")),
-+            None,
-+            None,
-+            Some(format!("{wide}d")),
-+        ]),
-+        (format!("concat_ws(',', '{wide}', s)"), vec![
-+            Some(format!("{wide},a")),
-+            None,
-+            Some(format!("{wide},c")),
-+            Some(format!("{wide},d")),
-+        ]),
-+        (format!("concat_ws(',', '{wide}', n)"), vec![
-+            Some(format!("{wide},a")),
-+            None,
-+            Some(wide.clone()),
-+            Some(format!("{wide},d")),
-+        ]),
-+        (format!("concat_ws(sep, '{wide}', s)"), vec![
-+            Some(format!("{wide}-a")),
-+            None,
-+            Some(format!("{wide}-c")),
-+            None,
-+        ]),
-+    ];
-+
-+    let block = DataBlock::new(
-+        columns
-+            .iter()
-+            .map(|(_, column)| column.clone().into())
-+            .collect(),
-+        4,
-+    );
-+    let func_ctx = FunctionContext::default();
-+    let evaluator = Evaluator::new(&block, &func_ctx, &BUILTIN_FUNCTIONS);
-+    for (text, expected) in cases {
-+        let raw_expr = parser::parse_raw_expr(
-+            &text,
-+            &columns
-+                .iter()
-+                .map(|(name, column)| (*name, column.data_type()))
-+                .collect::<Vec<_>>(),
-+            &BUILTIN_FUNCTIONS,
-+        );
-+        let expr = type_check::check(raw_expr, &BUILTIN_FUNCTIONS).unwrap();
-+        let Value::Column(result) = evaluator
-+            .partial_run(
-+                &expr,
-+                Some(active.clone()),
-+                &mut EvaluateOptions::default(),
-+                false,
-+            )
-+            .unwrap()
-+        else {
-+            panic!("expected a column result for {}", &text[..12]);
-+        };
-+
-+        // Only the active rows hold the expected values; inactive rows are unspecified.
-+        for (row, expected) in expected.iter().enumerate() {
-+            if !active.get_bit(row) {
-+                continue;
-+            }
-+            let value = result.index(row).unwrap();
-+            assert_eq!(
-+                value.as_string().map(|s| s.to_string()),
-+                expected.clone(),
-+                "{}.., row {row}",
-+                &text[..12]
-+            );
+@@ -708,11 +708,16 @@ fn delete_in_background(pool: Arc<DiskPool>, victims: Vec<String>) {
+ fn set_aside_layout(tenant_root: &Path) -> Result<()> {
+     let layout = tenant_root.join(LAYOUT_DIR);
+     let aside = tenant_root.join(format!("{LAYOUT_DIR}.reset"));
+-    if aside.exists() {
+-        // Left by a reset that did not get to delete it.
+-        fs::remove_dir_all(&aside).map_err(|e| {
+-            ErrorCode::StorageOther(format!("failed to remove disk cache {aside:?}: {e}"))
+-        })?;
++    // Left by a reset that did not get to delete it. The background deletion of an earlier
++    // cache over the same directory may be removing it at the same time.
++    match fs::remove_dir_all(&aside) {
++        Ok(()) => {}
++        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
++        Err(e) => {
++            return Err(ErrorCode::StorageOther(format!(
++                "failed to remove disk cache {aside:?}: {e}"
++            )));
 +        }
-+
-+        let Column::String(strings) = result.remove_nullable() else {
-+            panic!("expected a string column for {}", &text[..12]);
-+        };
-+        let active_bytes: usize = (0..strings.len())
-+            .filter(|row| active.get_bit(*row))
-+            .map(|row| strings.index(row).unwrap().len())
-+            .sum();
-+        assert_eq!(
-+            strings.total_bytes_len(),
-+            active_bytes,
-+            "{}.. copies inactive rows",
-+            &text[..12]
-+        );
-+    }
-+}
+     }
+     match fs::rename(&layout, &aside) {
+         Ok(()) => Ok(()),
 ```
 
-**File**: `src/query/functions/tests/it/scalars/testdata/string.txt` (modified, +1/-1)
+**File**: `src/query/storages/common/cache/tests/it/disk/disk_writer.rs` (modified, +2/-1)
 ```diff
-@@ -1937,7 +1937,7 @@ evaluation (internal):
- | Column | Data                                                                                |
- +--------+-------------------------------------------------------------------------------------+
- | a      | Column(NullableColumn { column: StringColumn[a, b, c, d], validity: [0b____1011] }) |
--| Output | NullableColumn { column: StringColumn[a3, b3, c3, d3], validity: [0b____1011] }     |
-+| Output | NullableColumn { column: StringColumn[a3, b3, , d3], validity: [0b____1011] }       |
- +--------+-------------------------------------------------------------------------------------+
- 
- 
-```
-
-**File**: `tests/sqllogictests/suites/query/functions/02_0031_function_strings_concat.test` (modified, +30/-0)
-```diff
-@@ -33,3 +33,33 @@ NULL
- NULL
- NULL
- 
-+
-+# Rows that select another CASE branch skip the concat, and keep row alignment and NULLs.
-+query IT
-+SELECT id, CASE WHEN enabled THEN CONCAT('p-', s) ELSE 'other' END
-+FROM (VALUES
-+    (0, TRUE,  'a'),
-+    (1, FALSE, 'b'),
-+    (2, TRUE,  NULL),
-+    (3, FALSE, NULL),
-+    (4, TRUE,  'e')
-+) AS t(id, enabled, s)
-+ORDER BY id
-+----
-+0 p-a
-+1 other
-+2 NULL
-+3 other
-+4 p-e
-+
-+query IT
-+SELECT number, CASE WHEN number % 3 = 1 THEN repeat('x', 3) || to_varchar(number) END
-+FROM numbers(6)
-+ORDER BY number
-+----
-+0 NULL
-+1 xxx1
-+2 NULL
-+3 NULL
-+4 xxx4
-+5 NULL
-```
-
-**File**: `tests/sqllogictests/suites/query/functions/02_0033_function_strings_concat_ws.test` (modified, +32/-0)
-```diff
-@@ -36,3 +36,35 @@ NULL
- statement ok
- SELECT CONCAT_WS(',', NULL)
- 
-+
-+# Rows that select another CASE branch skip the concat_ws, and keep row alignment and NULLs.
-+query IT
-+SELECT id, CASE WHEN enabled THEN CONCAT_WS(sep, 'p', s) ELSE 'other' END
-+FROM (VALUES
-+    (0, TRUE,  '-',  'a'),
-+    (1, FALSE, '-',  'b'),
-+    (2, TRUE,  NULL, 'c'),
-+    (3, TRUE,  '-',  NULL),
-+    (4, FALSE, NULL, NULL),
-+    (5, TRUE,  '+',  'f')
-+) AS t(id, enabled, sep, s)
-+ORDER BY id
-+----
-+0 p-a
-+1 other
-+2 NULL
-+3 p
-+4 other
-+5 p+f
-+
-+query IT
-+SELECT number, CASE WHEN number % 3 = 1 THEN CONCAT_WS(',', 'x', to_varchar(number)) END
-+FROM numbers(6)
-+ORDER BY number
-+----
-+0 NULL
-+1 x,1
-+2 NULL
-+3 NULL
-+4 x,4
-+5 NULL
+@@ -812,7 +812,8 @@ async fn test_enqueue_with_makes_the_bytes_once_there_is_room() {
+         dir.path().to_path_buf(),
+         WriterOptions {
+             over_watermark: made_gate,
+-            ..options(1, 100, Duration::from_millis(30))
++            // Long enough for "c" to get room once "a" is written, on a loaded host too.
++            ..options(1, 100, Duration::from_millis(500))
+         },
+     ));
+     let made = Arc::new(AtomicUsize::new(0));
 ```
 
 ---
 
-### Incident Patch 2: `62731fa8` (2026-12-13)
-**Commit Message**: feat(storage): accelerate REFRESH INDEX via unified distributed RefreshSource, prefix LIST, LIMIT, and OCC rebase (#21444)
+### Incident Patch 2: `6111508d` (2026-12-15)
+**Commit Message**: fix(storage): validate bloom filter header when decoding (#21466)
 
-* feat(storage): accelerate REFRESH INDEX via unified distributed RefreshSource, prefix LIST, LIMIT, and OCC rebase
+* fix(storage): validate bloom filter header when decoding
 
-* fix(storage): rebase refresh segments per-segment under concurrent compaction/DML
+BloomFilter::from_bytes used the hash count, size and word count read from
+the index file as is. Reject a hash count outside what the writer produces,
+a size beyond the bitmap, and a word count beyond the data, so a corrupted
+index file is skipped by pruning instead of being used.
 
-* fix(storage): match actual _i_i_v2/_i_v_v2 prefix constants in refresh presence checker
+* fix(storage): bound bloom filter hash count by bitmap bits
 
-* refactor(storage): slim refresh index diff, keep in-place NGRAM local, isolate rebase tests
+Filters written before #20410 used `ceil(size / items * ln2)` hashes with
+`size` in bytes, so a 1 MiB ngram filter over fewer than 677 distinct ngrams
+has more than 1074 hashes. Bound the hash count by `8 * size` instead of by
+the current writer's maximum, so those filters still decode while the `find`
+loop stays linear in the bytes already read.
 
-* fix(storage): bound prefix LIST entries and fix sqllogictest snapshot queries
+* chore(storage): drop comments on bloom filter hash count bound
 
-**File**: `src/query/service/src/interpreters/interpreter_table_index_refresh.rs` (modified, +51/-54)
+**File**: `src/query/storages/common/index/src/filters/bloom_filter.rs` (modified, +66/-1)
 ```diff
-@@ -24,10 +24,13 @@ use databend_common_expression::types::UInt64Type;
- use databend_common_meta_app::schema::TableIndexType;
- use databend_common_sql::plans::RefreshTableIndexPlan;
- use databend_common_storages_fuse::FuseTable;
--use databend_common_storages_fuse::operations::do_refresh_table_index;
-+use databend_common_storages_fuse::operations::plan_refresh_table_index;
+@@ -154,8 +154,32 @@ impl Filter for BloomFilter {
+         let hashes = read_u64(buf, &mut offset)?;
+         let seed = read_u64(buf, &mut offset)?;
+         let words = read_u64(buf, &mut offset)?;
+-        let filter_len = read_u64(buf, &mut offset)? as usize;
++        let filter_len = read_u64(buf, &mut offset)?;
++
++        // The bytes come from an index file, which may be corrupted. `find` loops `hashes` times
++        // and indexes the bitmap by positions below `8 * size`, so bound both before using them.
++        let max_filter_len = ((buf.len() - offset) / std::mem::size_of::<UnderType>()) as u64;
++        if filter_len > max_filter_len {
++            return Err(BloomCodecError {
++                msg: format!(
++                    "bloom filter has {filter_len} words, but only {max_filter_len} words of data"
++                ),
++            });
++        }
++        let max_size = filter_len * std::mem::size_of::<UnderType>() as u64;
++        if size == 0 || size > max_size {
++            return Err(BloomCodecError {
++                msg: format!("bloom filter size {size} is not in [1, {max_size}]"),
++            });
++        }
++        let max_hashes = 8 * size;
++        if !(1..=max_hashes).contains(&hashes) {
++            return Err(BloomCodecError {
++                msg: format!("bloom filter hash count {hashes} is not in [1, {max_hashes}]"),
++            });
++        }
  
- use crate::interpreters::Interpreter;
-+use crate::physical_plans::RefreshKind;
-+use crate::physical_plans::build_refresh_physical_plan;
- use crate::pipelines::PipelineBuildResult;
-+use crate::schedulers::build_query_pipeline_without_render_result_set;
- use crate::sessions::QueryContext;
- use crate::sessions::TableContextTableAccess;
- 
-@@ -63,88 +66,82 @@ impl Interpreter for RefreshTableIndexInterpreter {
-                 .ctx
-                 .get_table(&self.plan.catalog, &self.plan.database, &self.plan.table)
-                 .await?;
--            // check mutability
-             table.check_mutable()?;
- 
-             let index_name = self.plan.index_name.clone();
--            let segment_locs = self.plan.segment_locs.clone();
-             let table_meta = &table.get_table_info().meta;
-             let Some(index) = table_meta.indexes.get(&index_name) else {
-                 return Err(ErrorCode::RefreshIndexError(format!(
-                     "{} index {} does not exist",
-                     self.plan.index_type, index_name
-                 )));
-             };
--            let table_schema = &table_meta.schema;
--            let mut field_indices = Vec::with_capacity(index.column_ids.len());
--            for column_id in &index.column_ids {
--                for (index, field) in table_schema.fields.iter().enumerate() {
--                    if field.column_id() == *column_id {
--                        field_indices.push(index);
--                        break;
--                    }
--                }
-+            let expected_type = match self.plan.index_type {
-+                ast::TableIndexType::Inverted => TableIndexType::Inverted,
-+                ast::TableIndexType::Ngram => TableIndexType::Ngram,
-+                ast::TableIndexType::Vector => TableIndexType::Vector,
-+                ast::TableIndexType::Spatial => TableIndexType::Spatial,
-+            };
-+            if index.index_type != expected_type {
-+                return Err(ErrorCode::RefreshIndexError(format!(
-+                    "Index {index_name} is not a {expected_type} index"
-+                )));
-             }
--            if field_indices.len() != index.column_ids.len() {
-+            let table_schema = &table_meta.schema;
-+            let valid_columns = index
-+                .column_ids
-+                .iter()
-+                .all(|col_id| table_schema.fields.iter().any(|f| f.column_id() == *col_id));
-+            if !valid_columns {
-                 return Err(ErrorCode::RefreshIndexError(format!(
-                     "{} index {} is invalid",
-                     self.plan.index_type, index_name
-                 )));
-             }
--            let index_version = index.version.clone();
--            let index_schema = table_schema.project(&field_indices);
- 
-             let fuse_table = FuseTable::try_from_table(table.as_ref())?;
--
--            let index_type = match self.plan.index_type {
--                ast::TableIndexType::Inverted => TableIndexType::Inverted,
--                ast::TableIndexType::Ngram => TableIndexType::Ngram,
--                ast::TableIndexType::Vector => TableIndexType::Vector,
--                ast::TableIndexType::Spatial => TableIndexType::Spatial,
-+            let Some(planned) = plan_refresh_table_index(
-+                fuse_table,
-+                self.ctx.clone(),
-+                &[index_name],
-+                self.plan.segment_locs.clone(),
-+                self.plan.limit,
-+            )
-+            .await?
-+            else {
-+                let result_block =
-+                    DataBlock::new_from_columns(vec![UInt64Type::from_data(vec![0])]);
-+                return PipelineBuildResult::from_blocks(vec![result_block]);
-             };
- 
--            let mut build_res = PipelineBuildResult::create();
--            let refreshed_blocks = match self.plan.index_type {
--                ast::TableIndexType::Inverted => {
--                    // TODO: Refactor refresh inverted index
--                    fuse_table
--                        .do_refresh_inverted_index(
--                            self.ctx.clone(),
--                            index_name,
--                            index_version,
--                            &index.options,
--                            index_schema.into(),
--                            segment_locs,
--                            &mut build_res.main_pipeline,
--                        )
--                        .await?
--                }
--                _ => {
--                    do_refresh_table_index(
--                        fuse_table,
--                        self.ctx.clone(),
-
-```
-
-**File**: `src/query/service/src/interpreters/interpreter_virtual_column_refresh.rs` (modified, +17/-58)
-```diff
-@@ -15,31 +15,22 @@
- use std::sync::Arc;
- 
- use databend_common_catalog::lock::LockTableOption;
--use databend_common_catalog::table::Table;
- use databend_common_catalog::table::TableExt;
- use databend_common_exception::Result;
- use databend_common_expression::DataBlock;
- use databend_common_expression::FromData;
- use databend_common_expression::types::UInt64Type;
--use databend_common_sql::executor::physical_plans::FragmentKind;
--use databend_common_sql::executor::physical_plans::MutationKind;
- use databend_common_sql::plans::RefreshVirtualColumnPlan;
- use databend_common_storages_fuse::FuseTable;
--use databend_common_storages_fuse::operations::PlannedVirtualColumnRefresh;
- use databend_common_storages_fuse::operations::plan_refresh_virtual_column;
- 
- use crate::interpreters::Interpreter;
- use crate::interpreters::common::check_expected_table_id;
--use crate::physical_plans::CommitSink;
--use crate::physical_plans::CommitType;
--use crate::physical_plans::Exchange;
--use crate::physical_plans::PhysicalPlan;
--use crate::physical_plans::PhysicalPlanMeta;
--use crate::physical_plans::RefreshSource;
-+use crate::physical_plans::RefreshKind;
-+use crate::physical_plans::build_refresh_physical_plan;
- use crate::pipelines::PipelineBuildResult;
- use crate::schedulers::build_query_pipeline_without_render_result_set;
- use crate::sessions::QueryContext;
--use crate::sessions::TableContextCluster;
- use crate::sessions::TableContextTableAccess;
- use crate::sessions::TableContextTableManagement;
- 
-@@ -52,52 +43,6 @@ impl RefreshVirtualColumnInterpreter {
-     pub fn try_create(ctx: Arc<QueryContext>, plan: RefreshVirtualColumnPlan) -> Result<Self> {
-         Ok(Self { ctx, plan })
++        let filter_len = filter_len as usize;
+         let mut filter = Vec::with_capacity(filter_len);
+         for _ in 0..filter_len {
+             filter.push(read_u64(buf, &mut offset)?);
+@@ -385,6 +409,47 @@ mod tests {
+         assert!(digests.iter().all(|digest| decoded.find(*digest)));
      }
--
--    fn build_physical_plan(
--        &self,
--        fuse_table: &FuseTable,
--        planned: PlannedVirtualColumnRefresh,
--    ) -> Result<PhysicalPlan> {
--        let table_info = fuse_table.get_table_info().clone();
--        let table_meta_timestamps = self
--            .ctx
--            .get_table_meta_timestamps(fuse_table, Some(planned.snapshot.clone()))?;
--        let is_distributed = !self.ctx.get_cluster().is_empty() && planned.parts.len() > 1;
--
--        let mut root = PhysicalPlan::new(RefreshSource {
--            meta: PhysicalPlanMeta::new("RefreshSource"),
--            parts: planned.parts,
--            table_info: table_info.clone(),
--            segment_layouts: planned.segment_layouts,
--            presampled_blocks: planned.presampled_blocks,
--        });
--        if is_distributed {
--            root = PhysicalPlan::new(Exchange {
--                input: root,
--                kind: FragmentKind::Merge,
--                keys: vec![],
--                allow_adjust_parallelism: true,
--                ignore_exchange: false,
--                meta: PhysicalPlanMeta::new("Exchange"),
--            });
--        }
--        let mut commit_plan = PhysicalPlan::new(CommitSink {
--            input: root,
--            table_info,
--            snapshot: Some(planned.snapshot),
--            commit_type: CommitType::Mutation {
--                kind: MutationKind::Refresh,
--                merge_meta: false,
--            },
--            update_stream_meta: vec![],
--            recluster_info: None,
--            table_meta_timestamps,
--            meta: PhysicalPlanMeta::new("CommitSink"),
--            expected_ttl: None,
--        });
--        commit_plan.adjust_plan_id(&mut 0);
--        Ok(commit_plan)
--    }
- }
  
- #[async_trait::async_trait]
-@@ -171,7 +116,21 @@ impl Interpreter for RefreshVirtualColumnInterpreter {
-             };
- 
-             let refreshed_blocks = planned.parts.len() as u64;
--            let physical_plan = self.build_physical_plan(fuse_table, planned)?;
-+            let table_meta_timestamps = self
-+                .ctx
-+                .get_table_meta_timestamps(fuse_table, Some(planned.snapshot.clone()))?;
-+            let physical_plan = build_refresh_physical_plan(
-+                &self.ctx,
-+                fuse_table,
-+                planned.snapshot,
-+                planned.parts,
-+                RefreshKind::VirtualColumn {
-+                    segment_layouts: planned.segment_layouts,
-+                    presampled_blocks: planned.presampled_blocks,
-+                },
-+                vec![],
-+                table_meta_timestamps,
-+            )?;
-             let mut commit_res =
-                 build_query_pipeline_without_render_result_set(&self.ctx, &physical_plan).await?;
- 
++    #[test]
++    fn test_decode_legacy_filter_with_many_hashes() {
++        let mut legacy_filter = BloomFilter::with_params(1 << 20, 726818, 7);
++        legacy_filter.add(11);
++
++        let bytes = legacy_filter.to_bytes().unwrap();
++        let (decoded, consumed) = BloomFilter::from_bytes(&bytes).unwrap();
++
++        assert_eq!(consumed, bytes.len());
++        assert_eq!(decoded, legacy_filter);
++        assert!(decoded.find(11));
++    }
++
++    fn encode(size: u64, hashes: u64, filter_len: u64, words: &[u64]) -> Vec<u8> {
++        let mut bytes = Vec::new();
++        for value in [size, hashes, 7, words.len() as u64, filter_len] {
++            bytes.extend(value.to_le_bytes());
++        }
++        for word in words {
++            bytes.extend(word.to_le_bytes());
++        }
++        bytes
++    }
++
++    #[test]
++    fn test_decode_rejects_corrupted_header() {
++        let words = [u64::MAX; 2];
++        assert!(BloomFilter::from_bytes(&encode(16, 8 * 16, 2, &words)).is_ok());
++
++        // An unbounded hash count makes `find` loop over an all-ones bitmap without end.
++        for hashes in [0, 8 * 16 + 1, u64::MAX] {
++            assert!(BloomFilter::from_bytes(&encode(16, hashes, 2, &words)).is_err());
++        }
++        // A size beyond the bitmap makes `find` index past it.
++        for size in [0, 17, u64::MAX] {
++            assert!(BloomFilter::from_bytes(&encode(size, 3, 2, &words)).is_err());
++        }
++        // A word count beyond the data would allocate before reading it.
++        assert!(BloomFilter::from_bytes(&encode(16, 3, u64::MAX, &words)).is_err());
++    }
++
+     #[test]
+     fn test_hashes_for_false_positive_rate() {
+         assert_eq!(
 ```
 
-**File**: `src/query/service/src/physical_plans/mod.rs` (modified, +2/-0)
+---
+
+### Incident Patch 3: `035ccd64` (2026-12-15)
+**Commit Message**: feat(query): width-aware CBO costing, unified MERGE source RowFetch, and in-place HLL fix (#21476)
+
+* feat(query): width-aware CBO costing, MERGE source RowFetch, cluster-prefix writes, and in-place HLL fix
+
+* refactor(query): unify MERGE source RowFetch with in-place updates and remove cluster-prefix writes
+
+- Unify source-side RowFetch across both default CoW Mutation and opt-in
+  MutationInPlace (enable_mutation_in_place_update = 1), sharing
+  build_source_row_fetch_all / build_source_row_fetch_split helpers and
+  handling identity EvalScalar pass-throughs for SELECT * subquery sources.
+- Remove cluster-prefix write / compaction changes from this PR to keep
+  the change surface focused on high-ROI width-aware CBO join costing,
+  MERGE source-side RowFetch, and the in-place column HLL stats fix.
+- Add standalone and 3-node cluster sqllogictests for width-aware CBO
+  joins, MERGE source RowFetch (CoW + in-place), and in-place HLL parity.
+
+* style: apply rustfmt fixes for CI check
+
+* fix(planner): preserve conservative complex-type floor in broadcast memory budget
+
+* fix(planner): address Codex P2 review findings on mark-join traversal and heuristic broadcast width
+
+- Swap LeftMark
+
+**File**: `src/query/service/src/physical_plans/mod.rs` (modified, +1/-0)
 ```diff
-@@ -119,7 +119,9 @@ pub use physical_recluster::Recluster;
- pub use physical_recluster_range::RECLUSTER_RANGE_BUCKET_OVERFLOW;
- pub use physical_recluster_range::ReclusterRangeSink;
- pub use physical_recluster_range::ReclusterRangeSource;
-+pub use physical_refresh_source::RefreshKind;
- pub use physical_refresh_source::RefreshSource;
-+pub use physical_refresh_source::build_refresh_physical_plan;
- pub use physical_replace_async_source::ReplaceAsyncSourcer;
+@@ -130,6 +130,7 @@ pub use physical_replace_async_source::ReplaceAsyncSourcer;
  pub use physical_replace_deduplicate::*;
  pub use physical_replace_into::ReplaceInto;
+ pub use physical_row_fetch::RowFetch;
++pub use physical_row_fetch::RowFetchBranch;
+ pub use physical_sequence::*;
+ pub use physical_sort::Sort;
+ pub use physical_sort::SortStep;
 ```
 
-**File**: `src/query/service/src/physical_plans/physical_commit_sink.rs` (modified, +17/-4)
+**File**: `src/query/service/src/physical_plans/physical_hash_join.rs` (modified, +20/-11)
 ```diff
-@@ -18,6 +18,7 @@ use std::sync::Arc;
- use databend_common_catalog::plan::ReclusterInfoSideCar;
- use databend_common_exception::Result;
- use databend_common_expression::DataSchemaRef;
-+use databend_common_meta_app::schema::TableIndex;
- use databend_common_meta_app::schema::TableInfo;
- use databend_common_meta_app::schema::UpdateStreamMetaReq;
- use databend_common_pipeline::core::ExecutionInfo;
-@@ -149,13 +150,20 @@ impl IPhysicalPlan for CommitSink {
-                     )
-                 })
-             }
--            CommitType::Mutation { kind, merge_meta } => {
-+            CommitType::Mutation { .. } | CommitType::Refresh { .. } => {
-+                let (kind, merge_meta, expected_indexes) = match &self.commit_type {
-+                    CommitType::Mutation { kind, merge_meta } => (*kind, *merge_meta, &[][..]),
-+                    CommitType::Refresh { expected_indexes } => {
-+                        (MutationKind::Refresh, false, expected_indexes.as_slice())
-+                    }
-+                    CommitType::Truncate { .. } => unreachable!(),
-+                };
-                 let cluster_key_info = table.cluster_key_info();
-                 let acquire_commit_lock = self
-                     .recluster_info
-                     .as_ref()
-                     .is_some_and(|info| info.acquire_commit_lock);
--                if *merge_meta {
-+                if merge_meta {
-                     builder.main_pipeline.add_accumulating_transformer(move || {
-                         TransformMergeCommitMeta::create(cluster_key_info.clone())
-                     });
-@@ -184,7 +192,7 @@ impl IPhysicalPlan for CommitSink {
-                                 vec![],
-                                 recluster_info.removed_segment_indexes,
-                                 recluster_info.removed_statistics,
--                                *kind,
-+                                kind,
-                                 self.table_meta_timestamps,
-                             )
-                             .with_retained_blocks(
-@@ -194,7 +202,8 @@ impl IPhysicalPlan for CommitSink {
-                         });
-                 }
+@@ -680,17 +680,26 @@ impl PhysicalPlanBuilder {
+         {
+             let probe_expr = probe_key.as_expr(&BUILTIN_FUNCTIONS);
+             let build_expr = build_key.as_expr(&BUILTIN_FUNCTIONS);
+-            let common_ty = common_super_type(
+-                probe_expr.data_type().clone(),
+-                build_expr.data_type().clone(),
+-                cast_rules,
+-            )
+-            .ok_or_else(|| {
+-                ErrorCode::IllegalDataType(format!(
+-                    "Cannot find common type for probe key {:?} and build key {:?}",
+-                    probe_expr, build_expr
+-                ))
+-            })?;
++            let probe_ty = probe_expr.data_type();
++            let build_ty = build_expr.data_type();
++            let common_ty = common_super_type(probe_ty.clone(), build_ty.clone(), cast_rules)
++                .or_else(|| {
++                    (probe_ty.is_nullable() != build_ty.is_nullable())
++                        .then(|| {
++                            common_super_type(
++                                probe_ty.wrap_nullable(),
++                                build_ty.wrap_nullable(),
++                                cast_rules,
++                            )
++                        })
++                        .flatten()
++                })
++                .ok_or_else(|| {
++                    ErrorCode::IllegalDataType(format!(
++                        "Cannot find common type for probe key {:?} and build key {:?}",
++                        probe_expr, build_expr
++                    ))
++                })?;
+             *probe_key = check_cast(
+                 probe_expr.span(),
+                 false,
+```
+
+**File**: `src/query/service/src/physical_plans/physical_limit.rs` (modified, +3/-0)
+```diff
+@@ -315,6 +315,9 @@ impl PhysicalPlanBuilder {
+                 need_wrap_nullable: false,
+                 cache_policy: CachePolicy::DEFAULT,
+                 enable_block_id_repartition: false,
++                split_row_id_col_offset: None,
++                branch: crate::physical_plans::RowFetchBranch::All,
++                base_input_schema: None,
+                 stat_info: Some(stat_info.clone()),
+             });
+         }
+```
+
+**File**: `src/query/service/src/physical_plans/physical_mutation.rs` (modified, +406/-57)
+```diff
+@@ -20,6 +20,7 @@ use std::sync::Arc;
  
--                let snapshot_gen = MutationGenerator::new(self.snapshot.clone(), *kind);
-+                let snapshot_gen = MutationGenerator::new(self.snapshot.clone(), kind)
-+                    .with_expected_indexes(expected_indexes.to_vec());
-                 builder.main_pipeline.add_sink(|input| {
-                     FuseCommitSink::try_create(
-                         table,
-@@ -224,4 +233,8 @@ pub enum CommitType {
-         kind: MutationKind,
-         merge_meta: bool,
-     },
-+    Refresh {
-+        #[serde(default)]
-+        expected_indexes: Vec<TableIndex>,
-+    },
- }
-```
-
-**File**: `src/query/service/src/physical_plans/physical_refresh_source.rs` (modified, +332/-87)
-```diff
-@@ -25,42 +25,144 @@ use databend_common_catalog::plan::VirtualColumnLayout;
+ use databend_common_catalog::cache_policy::CachePolicy;
+ use databend_common_catalog::plan::NUM_ROW_ID_PREFIX_BITS;
++use databend_common_catalog::plan::Partitions;
  use databend_common_catalog::table::Table;
+ use databend_common_exception::ErrorCode;
  use databend_common_exception::Result;
- use databend_common_expression::DataBlock;
-+use databend_common_meta_app::schema::TableIndex;
-+use databend_common_meta_app::schema::TableIndexType;
- use databend_common_meta_app::schema::TableInfo;
- use databend_common_pipeline::sources::EmptySource;
- use databend_common_pipeline::sources::PrefetchAsyncSourcer;
- use databend_common_pipeline_transforms::TransformPipelineHelper;
-+use databend_common_sql::executor::physical_plans::FragmentKind;
+@@ -66,6 +67,9 @@ use databend_common_sql::parse_computed_field_index_expr;
+ use databend_common_sql::plans::BoundColumnRef;
+ use databend_common_sql::plans::ConstantExpr;
+ use databend_common_sql::plans::FunctionCall;
++use databend_common_sql::plans::JoinType;
++use databend_common_sql::plans::PhysicalRelOperator;
++use databend_common_sql::plans::SourceLazyTable;
+ use databend_common_sql::plans::TruncateMode;
  use databend_common_storages_fuse::FuseTable;
- use databend_common_storages_fuse::io::VirtualColumnBuilder;
- use databend_common_storages_fuse::operations::BuildVirtualColumnTransform;
-+use databend_common_storages_fuse::operations::IndexRefreshPartSource;
- use databend_common_storages_fuse::operations::VirtualColumnRefreshPartInfo;
- use databend_common_storages_fuse::operations::VirtualColumnRefreshSource;
- use databend_common_storages_fuse::operations::WriteVirtualColumnTransform;
- use databend_common_storages_fuse::operations::virtual_column_source_fields;
-+use databend_storages_common_table_meta::meta::TableMetaTimestamps;
-+use databend_storages_common_table_meta::meta::TableSnapshot;
- use parking_lot::Mutex;
- 
-+use crate::physical_plans::CommitSink;
-+use crate::physical_plans::CommitType;
-+use crate::physical_plans::Exchange;
+ use databend_common_storages_fuse::operations::TransformMatchedBlockMutation;
+@@ -92,6 +96,7 @@ use crate::physical_plans::MutationSplit;
+ use crate::physical_plans::PartialUpdateWrite;
+ use crate::physical_plans::PhysicalPlanBuilder;
+ use crate::physical_plans::RowFetch;
++use crate::physical_plans::RowFetchBranch;
+ use crate::physical_plans::format::MutationFormatter;
+ use crate::physical_plans::format::PhysicalFormat;
  use crate::physical_plans::physical_plan::IPhysicalPlan;
- use crate::physical_plans::physical_plan::PhysicalPlan;
+@@ -270,7 +275,8 @@ impl IPhysicalPlan for Mutation {
+         let table = FuseTable::try_from_table(tbl.as_ref())?;
+         let block_thresholds = table.get_block_thresholds();
+ 
+-        let input_schema = DataSchema::from(table.schema_with_stream()).into();
++        let input_schema =
++            DataSchema::from(&table.schema_with_stream().remove_virtual_computed_fields()).into();
+         let cluster_stats_gen =
+             table.get_cluster_stats_gen(builder.ctx.clone(), 0, block_thresholds, input_schema)?;
+ 
+@@ -425,6 +431,7 @@ impl PhysicalPlanBuilder {
+             distributed,
+             predicate_column_index,
+             row_id_index,
++            source_lazy_tables,
+             row_id_shuffle,
+             no_effect,
+             truncate_table,
+@@ -483,8 +490,24 @@ impl PhysicalPlanBuilder {
+                 }
+             }
+         }
++        // Re-verify candidate source lazy tables against the finalized physical PExpr
++        // (e.g. an optimizer pass may fold a source scan to ConstantTableScan or rewrite to an MV).
++        let (active_source_lazy_tables, active_source_lazy_cols) =
++            verify_pexpr_source_lazy_tables(s_expr.child(0)?, source_lazy_tables);
++        for src in source_lazy_tables {
++            if !active_source_lazy_tables
++                .iter()
++                .any(|active| active.table_index == src.table_index)
++            {
++                required.extend(src.lazy_columns.iter().copied());
++            }
++        }
++        for src in &active_source_lazy_tables {
++            required.insert(src.row_id_index);
++        }
++
+         // Not-matched expressions are evaluated on the not-matched branch directly.
+-        // That branch may bypass RowFetch, so these columns must be in the mutation input.
++        // Columns not covered by active source-side RowFetch must be in the mutation input.
+         let mut unmatched_required = BTreeSet::new();
+         for unmatched_evaluator in unmatched_evaluators {
+             if let Some(condition) = &unmatched_evaluator.condition {
+@@ -496,7 +519,11 @@ impl PhysicalPlanBuilder {
+                 value.collect_used_columns(&mut unmatched_required);
+             }
+         }
+-        required.extend(unmatched_required);
++        required.extend(
++            unmatched_required
++                .into_iter()
++                .filter(|col| !active_source_lazy_cols.contains(col)),
++        );
+         for filter_value in direct_filter {
+             filter_value.collect_used_columns(&mut maybe_udfs);
+         }
+@@ -659,6 +686,7 @@ impl PhysicalPlanBuilder {
+                 table.as_ref(),
+                 mutation_build_info,
+                 all_matched_guarded,
++                &active_source_lazy_tables,
+             );
+         }
+ 
+@@ -704,8 +732,8 @@ impl PhysicalPlanBuilder {
+                 plan,
+                 bind_context,
+                 mutation_input_schema.clone(),
+-                database_name,
+-                &table_name,
++                *row_id_index,
++                row_id_offset,
+             )?;
+         }
+ 
+@@ -737,26 +765,110 @@ impl PhysicalPlanBuilder {
+             plan = PhysicalPlan::new(MutationSplit {
+                 input: plan,
+                 split_index: row_id_offset,
+-                has_row_fetch: lazy_columns.is_some(),
++                // Skip pre-split target block_id exchange when source RowFetch runs first
++                // (source and target RowFetch will each perform their own branched exchange).
++                has_row_fetch: lazy_columns.is_some() && active_source_lazy_tables.is_empty(),
+                 matched_guard: pre_row_fetch_guard.clone(),
+                 meta: PhysicalPlanMeta::new("MutationSplit"
+```
+
+**File**: `src/query/service/src/physical_plans/physical_mutation_in_place.rs` (modified, +116/-15)
+```diff
+@@ -59,6 +59,7 @@ use databend_common_sql::plans::DedupMode;
+ use databend_common_sql::plans::InPlaceUpdate;
+ use databend_common_sql::plans::MatchedEvaluator;
+ use databend_common_sql::plans::Mutation;
++use databend_common_sql::plans::SourceLazyTable;
+ use databend_common_sql::plans::UnmatchedEvaluator;
+ use databend_common_storages_fuse::FuseTable;
+ use databend_common_storages_fuse::operations::BlockIdPartitionExchange;
+@@ -82,11 +83,14 @@ use super::CommitType;
+ use super::mutation_guard::build_matched_pre_filter;
+ use super::physical_mutation::PREDICATE_COLUMN_INDEX;
+ use super::physical_mutation::build_block_id_shuffle_exchange;
++use super::physical_mutation::build_source_row_fetch_all;
++use super::physical_mutation::build_source_row_fetch_split;
+ use super::physical_mutation::generate_update_list;
+ use crate::physical_plans::CommitSink;
+ use crate::physical_plans::Exchange;
+ use crate::physical_plans::Filter;
+ use crate::physical_plans::MutationBuildInfo;
++use crate::physical_plans::MutationSplit;
+ use crate::physical_plans::PhysicalPlanBuilder;
+ use crate::physical_plans::format::MutationInPlaceFormatter;
+ use crate::physical_plans::format::PhysicalFormat;
+@@ -126,6 +130,13 @@ pub struct MutationInPlace {
+     /// `MixedMatched` only: drops the matched rows that no matched clause takes. A
+     /// `MatchedOnly` input is filtered before the shuffle instead.
+     pub matched_guard: Option<RemoteExpr>,
++    /// True when `MutationSplit` (and branched source `RowFetch`) already ran upstream,
++    /// producing interleaved `[matched_0, unmatched_0, ...]` lanes.
++    #[serde(default)]
++    pub pre_split: bool,
++    /// Schema of the matched lanes (populated when branched source `RowFetch` runs upstream).
++    #[serde(default)]
++    pub matched_schema: Option<DataSchemaRef>,
+     pub spec: InPlaceUpdateSpec,
+     pub unmatched: UnMatchedExprs,
+     pub unmatched_schema: DataSchemaRef,
+@@ -199,7 +210,22 @@ impl IPhysicalPlan for MutationInPlace {
+ 
+         let mixed = matches!(self.strategy, MutationStrategy::MixedMatched);
+         let matched_lanes = if mixed {
+-            self.build_split(builder)?
++            if self.pre_split {
++                let width = builder.main_pipeline.output_len();
++                if width < 2 || !width.is_multiple_of(2) {
++                    return Err(ErrorCode::Internal(format!(
++                        "in-place pre-split expects an even number of lanes, got {width}"
++                    )));
++                }
++                let lanes = width / 2;
++                let rule = (0..width)
++                    .map(|index| index / 2 + (index % 2) * lanes)
++                    .collect();
++                builder.main_pipeline.reorder_inputs(rule);
++                lanes
++            } else {
++                self.build_split(builder)?
++            }
+         } else {
+             builder.main_pipeline.output_len()
+         };
+@@ -258,7 +284,10 @@ impl MutationInPlace {
+         let max_io = settings.get_max_storage_io_requests()? as usize;
+         let ctx = builder.ctx.clone();
+         let func_ctx = builder.func_ctx.clone();
+-        let input_schema = self.input.output_schema()?;
++        let input_schema = match &self.matched_schema {
++            Some(schema) => schema.clone(),
++            None => self.input.output_schema()?,
++        };
+         // `_row_id` is sorted as UInt64: a matched row has one, also out of an outer join.
+         let row_id = input_schema.field(self.payload[0]);
+         let mut operators = vec![];
+@@ -552,6 +581,7 @@ impl PhysicalPlanBuilder {
+     /// Builds the `MutationInPlace` plan of a MERGE INTO or UPDATE ... FROM over its built
+     /// input, then the commit. With `all_matched_guarded`, the rows that no matched clause takes
+     /// are dropped before they are sorted, see [`build_matched_pre_filter`].
++    #[allow(clippy::too_many_arguments)]
+     pub(crate) fn build_mutation_in_place(
+         &self,
+         mut plan: PhysicalPlan,
+@@ -560,6 +590,7 @@ impl PhysicalPlanBuilder {
+         table: &dyn Table,
+         mutation_build_info: MutationBuildInfo,
+         all_matched_guarded: bool,
++        active_source_lazy_tables: &[SourceLazyTable],
+     ) -> Result<PhysicalPlan> {
+         let Mutation {
+             bind_context,
+@@ -570,16 +601,15 @@ impl PhysicalPlanBuilder {
+             distributed,
+             row_id_index,
+             row_id_shuffle,
+-            database_name,
+-            table_name,
+             ..
+         } = mutation;
+         let target = InPlaceTarget::try_create(table, mutation)?;
++        let pre_input_schema = plan.output_schema()?;
+         let matched_guard = if all_matched_guarded {
+             build_matched_pre_filter(
+                 &self.ctx.get_function_context()?,
+                 matched_evaluators,
+-                plan.output_schema()?.as_ref(),
++                pre_input_schema.as_ref(),
+             )?
+         } else {
+             None
+@@ -596,13 +626,36 @@ impl PhysicalPlanBu
+```
+
+**File**: `src/query/service/src/physical_plans/physical_mutation_manipulate.rs` (modified, +9/-1)
+```diff
+@@ -50,6 +50,10 @@ pub struct MutationManipulate {
+     pub strategy: MutationStrategy,
+     pub row_id_idx: usize,
+     pub unmatched_schema: DataSchemaRef,
++    /// Optional explicit schema for matched ports when sibling `RowFetch(UnmatchedOnly)` sits
++    /// above `RowFetch(MatchedOnly)` on `MixedMatched` MERGE INTO.
++    #[serde(default)]
++    pub matched_schema: Option<DataSchemaRef>,
+     pub target_table_index: usize,
+     /// When true, `matched` is a single unconditional update whose expressions do not wrap
+     /// `if(_predicate, ..., target_col)` and overwritten target columns may be absent from input.
+@@ -95,6 +99,7 @@ impl IPhysicalPlan for MutationManipulate {
+             strategy: self.strategy.clone(),
+             row_id_idx: self.row_id_idx,
+             unmatched_schema: self.unmatched_schema.clone(),
++            matched_schema: self.matched_schema.clone(),
+             target_table_index: self.target_table_index,
+             direct_update_without_predicate: self.direct_update_without_predicate,
+         })
+@@ -134,7 +139,10 @@ impl IPhysicalPlan for MutationManipulate {
+             .ctx
+             .build_table_by_table_info(&self.table_info, None)?;
+ 
+-        let input_schema = self.input.output_schema()?;
++        let input_schema = match &self.matched_schema {
++            Some(schema) => schema.clone(),
++            None => self.input.output_schema()?,
++        };
+         let mut pipe_items = Vec::with_capacity(builder.main_pipeline.output_len());
+         for _ in (0..builder.main_pipeline.output_len()).step_by(step) {
+             if need_match {
+```
+
+**File**: `src/query/service/src/physical_plans/physical_row_fetch.rs` (modified, +98/-28)
+```diff
+@@ -35,8 +35,6 @@ use databend_common_storages_fuse::operations::BlockIdPartitionExchange;
+ use databend_common_storages_fuse::operations::row_fetch_processor;
+ use itertools::Itertools;
+ 
+-use crate::physical_plans::MutationSplit;
+-use crate::physical_plans::PhysicalPlanCast;
+ use crate::physical_plans::explain::PlanStatsInfo;
+ use crate::physical_plans::format::PhysicalFormat;
+ use crate::physical_plans::format::RowFetchFormatter;
+@@ -45,6 +43,21 @@ use crate::physical_plans::physical_plan::PhysicalPlan;
  use crate::physical_plans::physical_plan::PhysicalPlanMeta;
  use crate::pipelines::PipelineBuilder;
-+use crate::sessions::QueryContext;
-+use crate::sessions::TableContextCluster;
- use crate::sessions::TableContextPartitionStats;
- use crate::sessions::TableContextProgress;
  
-+/// Block-level maintenance refresh flavor executed by [`RefreshSource`].
-+#[derive(Clone, serde::Serialize, serde::Deserialize)]
-+pub enum RefreshKind {
-+    VirtualColumn {
-+        segment_layouts: HashMap<usize, Arc<VirtualColumnLayout>>,
-+        #[serde(skip, default)]
-+        presampled_blocks: Arc<Mutex<HashMap<String, DataBlock>>>,
-+    },
-+    TableIndex {
-+        /// Sorted active index names aligned with `IndexRefreshPartInfo::missing`.
-+        index_names: Vec<String>,
-+        table_meta_timestamps: TableMetaTimestamps,
-+    },
++/// Selects which pipeline lanes receive `TransformRowsFetcher`.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
++pub enum RowFetchBranch {
++    /// Every lane receives `TransformRowsFetcher`, with optional local `BlockIdPartitionExchange`.
++    #[default]
++    All,
++    /// Post-`MutationSplit` interleaved ports: even ports (`i % 2 == 0`, matched) fetch; odd pass through.
++    MatchedOnly,
++    /// Post-`MutationSplit` interleaved ports: odd ports (`i % 2 == 1`, unmatched) fetch; even pass through.
++    UnmatchedOnly,
++    /// Post-`MutationSplit` interleaved ports: every port fetches in-place without repartitioning,
++    /// preserving even/odd lane interleaving and sharing one segment cache.
++    MatchedAndUnmatched,
 +}
 +
-+/// Unified distributed source for block-level Fuse refresh operations
-+/// (`REFRESH VIRTUAL COLUMN` and `REFRESH <type> INDEX`).
- #[derive(Clone, serde::Serialize, serde::Deserialize)]
- pub struct RefreshSource {
+ #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+ pub struct RowFetch {
      pub meta: PhysicalPlanMeta,
-     pub parts: Partitions,
-     pub table_info: TableInfo,
--    pub segment_layouts: HashMap<usize, Arc<VirtualColumnLayout>>,
--    #[serde(skip, default)]
--    pub presampled_blocks: Arc<Mutex<HashMap<String, DataBlock>>>,
-+    pub kind: RefreshKind,
-+}
-+
-+/// Whether a refresh plan can fan out across cluster workers.
-+///
-+/// NGRAM refresh rewrites fixed-path `_i_b/` files in place and only invalidates caches on the
-+/// writing node, so it stays local on the coordinator to prevent stale bloom-footer offsets.
-+fn should_distribute_refresh(
-+    cluster_non_empty: bool,
-+    part_count: usize,
-+    expected_indexes: &[TableIndex],
-+) -> bool {
-+    let has_in_place_ngram = expected_indexes
-+        .iter()
-+        .any(|idx| idx.index_type == TableIndexType::Ngram);
-+    !has_in_place_ngram && cluster_non_empty && part_count > 1
-+}
-+
-+/// Builds the shared local/distributed `RefreshSource -> [Exchange(Merge)] -> CommitSink`
-+/// physical plan used by both `REFRESH VIRTUAL COLUMN` and `REFRESH <type> INDEX`.
-+pub fn build_refresh_physical_plan(
-+    ctx: &Arc<QueryContext>,
-+    fuse_table: &FuseTable,
-+    snapshot: Arc<TableSnapshot>,
-+    parts: Partitions,
-+    kind: RefreshKind,
-+    expected_indexes: Vec<TableIndex>,
-+    table_meta_timestamps: TableMetaTimestamps,
-+) -> Result<PhysicalPlan> {
-+    let table_info = fuse_table.get_table_info().clone();
-+    let is_distributed = should_distribute_refresh(
-+        !ctx.get_cluster().is_empty(),
-+        parts.len(),
-+        &expected_indexes,
-+    );
-+
-+    let mut root = PhysicalPlan::new(RefreshSource {
-+        meta: PhysicalPlanMeta::new("RefreshSource"),
-+        parts,
-+        table_info: table_info.clone(),
-+        kind,
-+    });
-+    if is_distributed {
-+        root = PhysicalPlan::new(Exchange {
-+            input: root,
-+            kind: FragmentKind::Merge,
-+            keys: vec![],
-+            allow_adjust_parallelism: true,
-+            ignore_exchange: false,
-+            meta: PhysicalPlanMeta::new("Exchange"),
-+        });
-+    }
-+    let mut commit_plan = PhysicalPlan::new(CommitSink {
-+        input: root,
-+        table_info,
-+        snapshot: Some(snapshot),
-+        commit_type: CommitType::Refresh { expected_indexes },
-+        update_stream_meta: vec![],
-+        recluster_info: None,
-+        table_meta_timestamps,
-+    
-```
-
-**File**: `src/query/service/tests/it/indexes/inverted_index/index_refresh.rs` (modified, +12/-22)
-```diff
-@@ -130,6 +130,7 @@ async fn test_fuse_do_refresh_inverted_index() -> anyhow::Result<()> {
-         table: fixture.default_table_name(),
-         index_name: index_name.clone(),
-         segment_locs: None,
-+        limit: None,
-     };
-     let interpreter = RefreshTableIndexInterpreter::try_create(ctx.clone(), refresh_index_plan)?;
-     let _ = interpreter
-@@ -382,16 +383,6 @@ async fn test_refresh_batch_shared_reads_and_hint_scope() -> anyhow::Result<()>
-                     .await?,
-                 segments.len() as u64
-             );
--            // Retain the sum of per-index budgets after fan-in, not just the lane count.
--            let indexes_per_block = if mode == RefreshBatchMode::VirtualMetadata {
--                8
--            } else {
--                4
--            };
--            assert_eq!(
--                pipeline.get_max_threads(),
--                indexes_per_block * segments.len()
--            );
-             PipelineCompleteExecutor::try_create(
-                 pipeline,
-                 ExecutorSettings::try_create(ctx.clone())?,
-@@ -564,26 +555,25 @@ async fn test_refresh_batch_conflict_does_not_publish_snapshot() -> anyhow::Resu
-         &mut pipeline,
-     )
-     .await?;
--    // Metadata-only DDL invalidates the table version but does not publish a new snapshot.
-+    // Replacing one of the refreshed indexes concurrently invalidates the refresh plan.
-     let catalog = ctx.get_catalog(&fixture.default_catalog_name()).await?;
-     catalog
-         .create_table_index(CreateTableIndexReq {
--            create_option: CreateOption::Create,
-+            create_option: CreateOption::CreateOrReplace,
-             tenant: ctx.get_tenant(),
-             table_id: table.get_id(),
--            name: "concurrent".into(),
--            column_ids: vec![8],
--            sync_creation: true,
--            options: BTreeMap::new(),
-+            name: "inv1".into(),
-+            column_ids: vec![1],
-+            sync_creation: false,
-+            options: BTreeMap::from([("tokenizer".into(), "whitespace".into())]),
-             index_type: TableIndexType::Inverted,
+@@ -64,6 +77,17 @@ pub struct RowFetch {
+     /// UPDATE...FROM). Not applicable to SELECT+LIMIT where the exchange would
+     /// destroy sort order.
+     pub enable_block_id_repartition: bool,
++    /// Optional target `_row_id` column offset used to preserve `MutationSplit` even (matched) /
++    /// odd (unmatched) port parity when repartitioning post-split `RowFetch` lanes by block_id.
++    #[serde(default)]
++    pub split_row_id_col_offset: Option<usize>,
++    #[serde(default)]
++    pub branch: RowFetchBranch,
++    /// Optional explicit branch schema before this RowFetch (used when sibling MatchedOnly /
++    /// UnmatchedOnly RowFetch operators stack above MutationSplit so EXPLAIN output_schema
++    /// stays accurate for this branch).
++    #[serde(default)]
++    pub base_input_schema: Option<DataSchemaRef>,
+ 
+     /// Only used for explain
+     pub stat_info: Option<PlanStatsInfo>,
+@@ -126,7 +150,11 @@ impl IPhysicalPlan for RowFetch {
+ 
+     #[recursive::recursive]
+     fn output_schema(&self) -> Result<DataSchemaRef> {
+-        let mut fields = self.input.output_schema()?.fields().clone();
++        let base = match &self.base_input_schema {
++            Some(schema) => schema.clone(),
++            None => self.input.output_schema()?,
++        };
++        let mut fields = base.fields().clone();
+         fields.extend_from_slice(&self.fetched_fields);
+         Ok(DataSchemaRefExt::create(fields))
+     }
+@@ -167,6 +195,9 @@ impl IPhysicalPlan for RowFetch {
+             need_wrap_nullable: self.need_wrap_nullable,
+             cache_policy: self.cache_policy,
+             enable_block_id_repartition: self.enable_block_id_repartition,
++            split_row_id_col_offset: self.split_row_id_col_offset,
++            branch: self.branch,
++            base_input_schema: self.base_input_schema.clone(),
+             stat_info: self.stat_info.clone(),
          })
-         .await?;
--    assert!(
--        PipelineCompleteExecutor::try_create(pipeline, ExecutorSettings::try_create(ctx)?)?
--            .execute()
--            .await
--            .is_err()
--    );
-+    let err = PipelineCompleteExecutor::try_create(pipeline, ExecutorSettings::try_create(ctx)?)?
-+        .execute()
-+        .await
-+        .unwrap_err();
-+    assert_eq!(err.code(), ErrorCode::REFRESH_INDEX_ERROR);
-     let (failed, _) = refresh_batch_blocks(&fixture).await?;
-     assert_eq!(failed.snapshot_id, before.snapshot_id);
-     // Preserve the old Ngram in-place behavior. This test promises metadata
+     }
+@@ -189,14 +220,15 @@ impl IPhysicalPlan for RowFetch {
+             semaphores,
+         )?;
+ 
+-        if !MutationSplit::check_physical_plan(&self.input) {
+-            // For MatchedOnly MERGE INTO, add block_id repartition before RowFetch
+-            // to reduce duplicate block reads.
+-            // Not applicable to SELECT+LIMIT: pipeline.exchange() merges partitions
+-            // with non-deterministic output order, which would destroy the sort
+-            // order produced by Sort+Limit.
+-            if self.enable_block_id_repartition {
+-                if max_threads > 1
++        match self.branch {
++            RowFetchBranch::All => {
++                // For MatchedOnly / NotMatchedOnly MERGE INTO, add block_id repartition before
++                // RowFetch to reduce duplicate block reads.
++                // Not applicable to SELECT+LIMIT: pipeline.exchange() merges partitions
++                // with non-deterministic output order, which would destroy the sort
++                // order produced by Sort+Limit.
++                if self.enable_block_id_repartition
++                    && max_threads > 1
+                     && builder
+                         .settings
+                         .get_enable_mutation_block_id_repartition()?
+@@ -205,26 +237,64 @@ impl IPhysicalPlan for RowFetch {
+                         Arc::new(BlockIdPartitionExchange::create(self.row_id_col_offset));
+                     builder.main_pipeline.exchange(max_threads, exchange)?;
+                 }
++                builder.main_pipeline.add_transform(processor)?;
 ```
 
-**File**: `src/query/service/tests/it/indexes/inverted_index/pruning.rs` (modified, +1/-0)
+**File**: `src/query/service/src/physical_plans/physical_table_scan.rs` (modified, +7/-1)
 ```diff
-@@ -550,6 +550,7 @@ async fn test_block_pruner() -> anyhow::Result<()> {
-         table: test_tbl_name.to_string(),
-         index_name: index_name.clone(),
-         segment_locs: None,
-+        limit: None,
-     };
-     let interpreter = RefreshTableIndexInterpreter::try_create(ctx.clone(), refresh_index_plan)?;
-     let _ = interpreter
-```
-
-**File**: `src/query/service/tests/it/indexes/spatial_index/index_refresh.rs` (modified, +2/-0)
-```diff
-@@ -153,6 +153,7 @@ async fn test_fuse_do_refresh_spatial_index() -> anyhow::Result<()> {
-         table: fixture.default_table_name(),
-         index_name: index_name1.clone(),
-         segment_locs: None,
-+        limit: None,
-     };
-     let interpreter = RefreshTableIndexInterpreter::try_create(ctx.clone(), refresh_index_plan1)?;
-     let _ = interpreter
-@@ -171,6 +172,7 @@ async fn test_fuse_do_refresh_spatial_index() -> anyhow::Result<()> {
-         table: fixture.default_table_name(),
-         index_name: index_name2.clone(),
-         segment_locs: None,
-+        limit: None,
-     };
-     let interpreter = RefreshTableIndexInterpreter::try_create(ctx.clone(), refresh_index_plan2)?;
-     let _ = interpreter
+@@ -541,7 +541,13 @@ impl PhysicalPlanBuilder {
+             Some(project_internal_columns)
+         };
+ 
+-        if scan.is_lazy_table {
++        if scan.is_lazy_table
++            || self
++                .metadata
++                .read()
++                .row_id_index_by_table_index(scan.table_index)
++                .is_some()
++        {
+             let mut metadata = self.metadata.write();
+             metadata.set_table_source(scan.table_index, source.clone());
+         }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21444** (2026-12-13): feat(storage): accelerate REFRESH INDEX via unified distributed RefreshSource, prefix LIST, LIMIT, and OCC rebase (@bohutang)
-- **PR #21443** (2026-12-13): feat(query): support single-node range-partitioned RECLUSTER FINAL (@bohutang)
-- **PR #21439** (2026-12-12): fix(query): skip inactive rows in concat and concat_ws (@KKould)
-- **PR #21438** (2026-12-12): fix(storage): name index v2 objects by segment_block_timestamp (@zhang2014)
-- **PR #21436** (2026-12-13): feat(query): distributed range-partitioned RECLUSTER FINAL (@bohutang)
-- **PR #21434** (2026-12-12): fix(storage): prevent delete hangs, abort dropped-table cleanup, fix backtrace (@SkyFan2002)
+- **PR #21477** (2026-12-15): chore(ast): bump databend-common-ast to 0.3.0 and support stable Rust (@youngsofun)
+- **PR #21476** (2026-12-15): feat(query): width-aware CBO costing, unified MERGE source RowFetch, and in-place HLL fix (@bohutang)
+- **PR #21473** (closed): fix(query): keep failing predicates above rows that views hide (@KKould)
+- **PR #21472** (2026-12-15): fix(query): ignore count-min sketches whose shape does not match their counters (@KKould)
+- **PR #21470** (2026-12-15): refactor(query): reduce Parquet decoding and grouping overhead (@sundy-li)
+- **PR #21469** (2026-12-15): chore: deps: bump databend-meta to v260629.13.0 (@drmingdrmer)
 
 ---
 
@@ -2035,52 +1797,44 @@ Fixes #21367
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): skip inactive rows in concat and concat_ws
+## X. storage): stop a disk cache reset from failing on a leftover deleted at the same
 
 **RULE**:
-When implementing operations in `src/query/functions/src/scalars/string_multi_args.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/storages/common/cache/src/disk/disk_cache.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3c6634fa`: query): skip inactive rows in concat and concat_ws. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `80abfa6b`: storage): stop a disk cache reset from failing on a leftover deleted at the same time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/functions/src/scalars/string_multi_args.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/storages/common/cache/src/disk/disk_cache.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                        eval: scalar_evaluator(|args, ctx| {
-                            let active_rows = string_active_rows(len, ctx);
-                            let inactive = |idx: usize| {
-                                active_rows.as_ref().is_some_and(|rows| !rows.get_bit(idx))
-                            };
-                                        if inactive(idx) {
-                                            builder.commit_row();
-                                            continue;
-                                        }
-                                        if inactive(idx) {
-                                            builder.commit_row();
-                                            continue;
-                                        }
-                        eval: scalar_evaluator(|args, ctx| {
-                            let active_rows = string_active_rows(len, ctx);
-                            let inactive = |idx: usize| {
-                                active_rows.as_ref().is_some_and(|rows| !rows.get_bit(idx))
-                            };
-                                        if inactive(idx) {
-                                            builder.commit_row(
+    // Left by a reset that did not get to delete it. The background deletion of an earlier
+    // cache over the same directory may be removing it at the same time.
+    match fs::remove_dir_all(&aside) {
+        Ok(()) => {}
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+        Err(e) => {
+            return Err(ErrorCode::StorageOther(format!(
+                "failed to remove disk cache {aside:?}: {e}"
+            )));
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                        eval: scalar_evaluator(|args, _| {
-                        eval: scalar_evaluator(|args, _| {
-fn concat_fn(args: &[Value<AnyType>], _: &mut EvalContext) -> Value<AnyType> {
+    if aside.exists() {
+        // Left by a reset that did not get to delete it.
+        fs::remove_dir_all(&aside).map_err(|e| {
+            ErrorCode::StorageOther(format!("failed to remove disk cache {aside:?}: {e}"))
+        })?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3c6634fa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `80abfa6b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

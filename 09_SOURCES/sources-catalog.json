@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "389fdbe7",
+    "sourceVersion": "c1bf22f3",
     "license": "Apache-2.0",
-    "contentHash": "ec95336d64392967166921a1393311b14ea228c81892efe0374f371f55d63b4b",
-    "lastHarvestedAt": "2026-12-14T16:50:58.860Z",
+    "contentHash": "19146acc1bce409cc5638aebb901003fa6e0d3841409db338c50c6816a0131e8",
+    "lastHarvestedAt": "2026-12-15T22:15:27.347Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {

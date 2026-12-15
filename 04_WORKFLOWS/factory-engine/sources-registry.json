@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T22:03:43.637Z",
-    "lastVerified": "2026-12-15T22:03:43.637Z",
+    "lastChecked": "2026-12-15T22:15:31.132Z",
+    "lastVerified": "2026-12-15T22:15:31.132Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -322,8 +322,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T21:22:02.247Z",
-    "lastVerified": "2026-12-15T21:22:02.247Z",
+    "lastChecked": "2026-12-15T22:15:23.542Z",
+    "lastVerified": "2026-12-15T22:15:23.542Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -734,12 +734,12 @@
     "lastVerified": "2026-12-15T10:59:15.697Z"
   },
   "defguard-defguard": {
-    "name": "DefGuard/defguard",
+    "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T15:07:09.819Z",
-    "lastVerified": "2026-12-15T15:07:09.819Z",
+    "lastChecked": "2026-12-15T22:15:18.506Z",
+    "lastVerified": "2026-12-15T22:15:18.506Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
@@ -748,7 +748,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "09ab542f"
   },
   "topoteretes-cognee": {
     "name": "topoteretes/cognee",
@@ -2158,14 +2159,14 @@
     "officialUrl": "https://github.com/databendlabs/databend",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T16:50:56.866Z",
-    "lastVerified": "2026-12-14T16:50:56.866Z",
+    "lastChecked": "2026-12-15T22:15:25.550Z",
+    "lastVerified": "2026-12-15T22:15:25.550Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "ec95336d64392967166921a1393311b14ea228c81892efe0374f371f55d63b4b",
+    "contentHash": "19146acc1bce409cc5638aebb901003fa6e0d3841409db338c50c6816a0131e8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 10,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3483,12 +3484,12 @@
     "lastVerified": "2026-12-13T18:11:36.509Z"
   },
   "dosco-graphjin": {
-    "name": "dosco/deeporg",
+    "name": "graphjin",
     "officialUrl": "https://github.com/dosco/graphjin",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T19:39:09.016Z",
-    "lastVerified": "2026-12-14T19:39:09.016Z",
+    "lastChecked": "2026-12-15T22:15:16.035Z",
+    "lastVerified": "2026-12-15T22:15:16.035Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
@@ -3497,7 +3498,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1684e70d"
   },
   "seekstorm-seekstorm": {
     "name": "SeekStorm/SeekStorm",
@@ -7111,9 +7113,9 @@
   "killercup-cargo-edit": {
     "name": "cargo-edit",
     "officialUrl": "https://github.com/killercup/cargo-edit",
-    "lastChecked": "2026-12-14T06:58:26.918Z",
+    "lastChecked": "2026-12-15T22:15:08.498Z",
     "revisionIdentifier": "5cf6c0ba",
-    "lastVerified": "2026-12-14T06:58:26.918Z"
+    "lastVerified": "2026-12-15T22:15:08.498Z"
   },
   "hf-cactus-compute-whistle": {
     "name": "Cactus-Compute/whistle",
@@ -10837,5 +10839,19 @@
     "lastChecked": "2026-12-15T22:03:33.616Z",
     "revisionIdentifier": "9d379d58",
     "lastVerified": "2026-12-15T22:03:33.616Z"
+  },
+  "parcel-bundler-parcel": {
+    "name": "parcel",
+    "officialUrl": "https://github.com/parcel-bundler/parcel",
+    "lastChecked": "2026-12-15T22:15:11.054Z",
+    "revisionIdentifier": "8965c1fd",
+    "lastVerified": "2026-12-15T22:15:11.054Z"
+  },
+  "zekunyan-ttgtagcollectionview": {
+    "name": "TTGTagCollectionView",
+    "officialUrl": "https://github.com/zekunyan/TTGTagCollectionView",
+    "lastChecked": "2026-12-15T22:15:13.489Z",
+    "revisionIdentifier": "cad737af",
+    "lastVerified": "2026-12-15T22:15:13.489Z"
   }
 }
