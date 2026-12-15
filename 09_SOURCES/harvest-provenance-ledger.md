@@ -19218,3 +19218,8 @@ Every entry in this ledger must capture:
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `f0e637e8` | Multi-dimensional audit evidence | 2026-12-15T19:28:22.906Z |
 | `learn-dom-h-7caf8d6e` | `project://tursodatabase-turso` | `f0e637e8` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tursodatabase-turso-learnings.md` | 2026-12-15T19:29:08.747Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `14f17c1f` | Multi-dimensional audit evidence | 2026-12-15T19:43:16.934Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `19d1adae` | Multi-dimensional audit evidence | 2026-12-15T19:54:51.475Z |
+| `learn-github-sozercan-kaset` | `https://github.com/sozercan/kaset` | `23ed2dbf` | Multi-dimensional audit evidence | 2026-12-15T19:54:55.682Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `68e9e9dd` | Multi-dimensional audit evidence | 2026-12-15T19:55:00.907Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `afb9c109` | Multi-dimensional audit evidence | 2026-12-15T19:55:04.536Z |
+| `learn-dom-d-7f68ab7e` | `project://sozercan-kaset` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sozercan-kaset-learnings.md` | 2026-12-15T19:55:43.773Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T19:43:17.059Z",
+  "last_updated": "2026-12-15T19:55:04.546Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "2f48e473b26893389d5002da797a75193a272ac229fa5b32f9ecedef2572cc0c",
-      "verified_at": "2026-12-15T04:14:31.848Z",
+      "content_hash": "9ed0fdca9a5e0113c750558f45c65cbade4d66f9abe526156637ecaa257b2ae8",
+      "verified_at": "2026-12-15T19:55:00.916Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T04:14:31.848Z"
+      "last_updated": "2026-12-15T19:55:00.916Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -10536,14 +10536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-restatedev-restate",
-      "content_hash": "05c8f1c86dd35091751ba4e8277d5d7188a75856de5f5ced5f614999be36c0af",
-      "verified_at": "2026-12-12T10:30:27.228Z",
+      "content_hash": "ba9a3dcbc88974263d53edb6be59cbe5e7f3a723732e8723858d89a4ce717844",
+      "verified_at": "2026-12-15T19:54:51.484Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T10:30:27.228Z"
+      "last_updated": "2026-12-15T19:54:51.484Z"
     },
     "Kong/kubernetes-ingress-controller": {
       "repository": "Kong/kubernetes-ingress-controller",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "80eafe0617ebe8fe59b144db6fb82e2f0690317bb4e9f1960baeb2d99ff8e406",
-      "verified_at": "2026-12-14T13:42:20.613Z",
+      "content_hash": "e60d70baeccc58d003c50243a375106ca9d067879a3a936cc0e0bca6eb3aed32",
+      "verified_at": "2026-12-15T19:55:04.545Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T13:42:20.613Z"
+      "last_updated": "2026-12-15T19:55:04.545Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -14721,14 +14721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sozercan-kaset",
-      "content_hash": "7a084e78af603ff105e0d9b3af9324d3200419de177762083c345bc11d4c165e",
-      "verified_at": "2026-12-08T22:10:43.086Z",
+      "content_hash": "b3b305e9503ab2b28b7af354287cc42ccbbd57f15f08c085dc7c79d3ce438491",
+      "verified_at": "2026-12-15T19:54:55.691Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T22:10:43.086Z"
+      "last_updated": "2026-12-15T19:54:55.691Z"
     },
     "digitalbazaar/pyld": {
       "repository": "digitalbazaar/pyld",

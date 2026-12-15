@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T19:43:27.702Z",
-  "total_records": 4141,
+  "last_updated": "2026-12-15T19:55:46.002Z",
+  "total_records": 4142,
   "domains": {
     "A": {
       "total": 44,
@@ -118,7 +118,7 @@
       ]
     },
     "D": {
-      "total": 1383,
+      "total": 1384,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1502,7 +1502,8 @@
         "DOM-D-EF5242EA",
         "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1214-gguf-core-invar",
         "DOM-D-C5F0289C",
-        "domain_intelligence-research-knowledge-intelligence-hf-unsloth-deepseek-v4-1-flash-1214-gguf-learnin"
+        "domain_intelligence-research-knowledge-intelligence-hf-unsloth-deepseek-v4-1-flash-1214-gguf-learnin",
+        "DOM-D-7F68AB7E"
       ]
     },
     "E": {
@@ -10028,8 +10029,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "423ff84734d993a04511e43c44cf9f8ba65b6d1292d9d3322743c362d01fa37f",
-      "created_at": "2026-12-15T04:14:32.485Z"
+      "content_hash": "e8b5e545779aa3003d0ba4f90c56597c2c1b7c91c3af57901454590aa9dbe4a5",
+      "created_at": "2026-12-15T19:55:01.568Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -12182,8 +12183,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "59075779e2ffb3f2e5ee1d1e044d42abf385a3b56820f34449b39dea8716ca5f",
-      "created_at": "2026-12-14T13:42:21.454Z"
+      "content_hash": "93810552eaf836b1dbe8a1d374eab89caaa1934e0439afe1b5f981dc392caa2a",
+      "created_at": "2026-12-15T19:55:05.211Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -15055,8 +15056,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "000af6f1da5f8f07c87d526480f96428dc6b5cac150bbd389cffeb14186f0f8b",
-      "created_at": "2026-12-15T04:14:39.026Z"
+      "content_hash": "58cf4d47fd4528ca8e60e7b81b970d66e66d92adf212a07edee13b7c25ac16a0",
+      "created_at": "2026-12-15T19:55:46.002Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -15599,8 +15600,8 @@
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "repository": "restatedev/restate",
-      "content_hash": "388413326a55cef2ba39b78096556c05e07992ed2be4d81f35f9dda964851d04",
-      "created_at": "2026-12-12T10:30:27.961Z"
+      "content_hash": "7b9fa24dab18e6066951179da2c64bdf04b2e148f9d73fcea7cab0b974d6e4a9",
+      "created_at": "2026-12-15T19:54:52.154Z"
     },
     "DOM-H-948029CF": {
       "record_id": "DOM-H-948029CF",
@@ -15676,8 +15677,8 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-learnings-architecture-intelligence-restatedev-restate-learni.md",
       "repository": "restatedev-restate-learnings",
-      "content_hash": "76725185c353577eb6c3f06397b949c3ce2e533200a20a9f0d2dbc51efb37d50",
-      "created_at": "2026-12-12T10:30:45.794Z"
+      "content_hash": "a737e9a91f36743951bac8a3686cd873e54ea60828d1d7a556375023542721d0",
+      "created_at": "2026-12-15T19:55:09.824Z"
     },
     "DOM-H-C33FF226": {
       "record_id": "DOM-H-C33FF226",
@@ -56128,8 +56129,8 @@
       "title": "Architecture Intelligence: sozercan/kaset Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sozercan-kaset-architecture-intelligence-sozercan-kaset-core-invariants.md",
       "repository": "sozercan/kaset",
-      "content_hash": "3bbd7a834aaea9777cd59e2e8cf9afac95d5e222bc8d660a12a22f67aa33665f",
-      "created_at": "2026-12-03T06:43:54.716Z"
+      "content_hash": "7b8d898b684b80f9a6538453423b7709bbe439265830d0c2370ed909eeda520b",
+      "created_at": "2026-12-15T19:54:56.068Z"
     },
     "domain_intelligence-architecture-intelligence-sozercan-kaset-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sozercan-kaset-learnings-core-invariants",
@@ -56137,8 +56138,8 @@
       "title": "Architecture Intelligence: sozercan-kaset-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sozercan-kaset-learnings-architecture-intelligence-sozercan-kaset-learnings-core.md",
       "repository": "sozercan-kaset-learnings",
-      "content_hash": "8cd4b27e155b77b496b8d3773ebae57d8e2219279d4d5f88a232830fe6141d87",
-      "created_at": "2026-12-03T06:44:00.687Z"
+      "content_hash": "50966ad574067b48ec691d1e5029fad9ef71f9051da477a2eac6731e566d5263",
+      "created_at": "2026-12-15T19:55:44.363Z"
     },
     "DOM-D-3EEF0580": {
       "record_id": "DOM-D-3EEF0580",
@@ -73664,6 +73665,48 @@
       "confidence": 0.69,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-15T19:29:08.658Z"
+    },
+    "DOM-D-7F68AB7E": {
+      "record_id": "DOM-D-7F68AB7E",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): sozercan/kaset",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sozercan-kaset-learnings.md`  \n> **Source**: github ([https://github.com/sozercan/kaset](https://github.com/sozercan/kaset))  \n> **Source Version**: `23ed2dbf`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> *",
+      "content_hash": "48b8cf0378790cef344e8e694a33e4d0baad00b36bb959dd85796bf9a6fb355a",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sozercan-kaset-learnings.md`  \n> **Source**: github ([https://github.com/sozercan/ka -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sozercan-kaset-learnings.md`  \n> **Source**: github ([https://github.com/sozercan/ka",
+      "provenance": {
+        "source_uri": "project://sozercan-kaset/sozercan-kaset-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T19:55:10.367Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (sozercan-kaset)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of sozercan-kaset"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T19:55:43.708Z"
     }
   }
 }

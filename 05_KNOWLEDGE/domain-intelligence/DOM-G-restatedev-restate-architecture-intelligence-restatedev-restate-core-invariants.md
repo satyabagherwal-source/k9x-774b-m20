@@ -4,23 +4,23 @@
 {
   "source_repository": "restatedev/restate",
   "source_url": "https://github.com/restatedev/restate",
-  "source_version": "28e6f2b9",
+  "source_version": "19d1adae",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-12T10:30:27.608Z",
+  "timestamp": "2026-12-15T19:54:51.833Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-restatedev-restate",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `28e6f2b9`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-12T10:30:27.608Z`  
+> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `19d1adae`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-15T19:54:51.833Z`  
 > **Learning ID**: `learn-github-restatedev-restate`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), F (Design Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
 - **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T10:30:25.327Z  
+> **Harvest Timestamp**: 2026-12-15T19:54:49.576Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Restate is the platform for building resilient applications that tolerate all infrastructure faults w/o the need for a PhD.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4817 stars
+- **Stars / Engagement**: 4825 stars
 
 ---
 
@@ -1625,11 +1625,11 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6264** (2026-12-14): **Query engine V2 builds a hash join from the whole table for a scalar subquery, and runs out of memory**
+  *Symptoms*: Query engine V2 runs out of memory on a common query shape, `WHERE id = (SELECT id FROM … LIMIT 1)`, whenever the outer table is large. V2 turns the scalar subquery into a hash join and builds the join from the whole `sys_journal` scan, including `entry_json`. The one-row subquery result only probes that join. The hash join cannot spill to disk, so the query fails with `Resources exhausted` once the journal outgrows the query engine's memory pool.  V1 answers the same query with little memory. It evaluates the subquery first and then streams the journal through a filter on the single id it returns.  ### Steps to reproduce  1. Start `ghcr.io/restatedev/restate:1.8.2-rc.2-20261208` on a single node with `RESTATE_ADMIN__QUERY_ENGINE__MEMORY_SIZE="64 MB"` and `RESTATE_ADMIN__QUERY_ENGINE__QUERY_PARALLELISM=1`, and leave indexes off. 2. Run enough invocations that `sys_journal` holds more `entry_json` than the pool. I ran 1,200 invocations of 30 `ctx.run` steps each, which gave 74,400 journal entries with 103 MB of `entry_json`. 3. Run this query on both engines.  ```sql SELECT index, entry_type, name, entry_json FROM sys_journal WHERE id = (SELECT id FROM sys_invocation_status ORDER BY journal_size DESC, id LIMIT 1) ORDER BY index ```  ### Result  V1 returns the 62 journal entries of the invocation. V2 fails, and the hash join's input holds almost the whole pool:  ``` External error: N1:2: execution: Additional allocation failed for PartitionReadExec[12] with top memory consumers
+
 - **Issue #6227** (2026-12-10): **`restate cloud login` loses the current profile of 1.8.1 users**
   *Symptoms*: Found while testing 1.8.2-rc.2 (#6214). The first command that writes the CLI config (`restate cloud login`, `profile rename`, `profile remove`) deletes the old `environment` file but doesn't save its profile as `[global] profile`. The CLI then silently uses `local`. `cloud login` even prints `Kept "prod" as the current profile`.  Every 1.8.1 Cloud user has that file, because `cloud env configure` wrote it, and the release notes ask them to run `restate cloud login` first.  **Repro** (no Cloud needed)  ```bash restate config use-environment staging   # 1.8.1 CLI, any profile other than local restate profile remove other              # 1.8.2-rc.2, any other profile restate whoami                            # Profile: local ```  **Cause.** [`write_config`](https://github.com/restatedev/restate/blob/bea2238237896457052145fd33795b2ea0894bef/cli/src/cli_env.rs#L422-L433) deletes the file, and login writes `[global] profile` [only when the selection changed](https://github.com/restatedev/restate/blob/bea2238237896457052145fd33795b2ea0894bef/cli/src/commands/cloud/login.rs#L161-L163). Both came in with #5716.  **Possible fix.** Before deleting the `environment` file, copy its profile into `[global] profile` when that key is missing. 
-
-- **Issue #6188** (2026-12-10): **`sys_invocation_status` fails for a suspended invocation on the explicit recovery protocol: "invalid data 'awaiting_on'"**
-  *Symptoms*: **Image:** `ghcr.io/restatedev/restate:session-objects-protocol` (`restate-server 1.8.2-preview.1`), started with `RESTATE_EXPERIMENTAL_ENABLE_EXPLICIT_RECOVERY_PROTOCOL=true`.  **What happens.** While an invocation of a session object (protocol family `ExplicitRecovery`) is suspended on a call to another service, reading its row fails:  ``` SELECT * FROM sys_invocation_status WHERE id = '<the suspended invocation>' → 500 {"message":"External error: failed to convert Rust objects to/from serialized format: invalid data 'awaiting_on'"} ```  Selecting one column at a time, the column that fails is `suspended_waiting_future_json`; the others read. The same query at the same moment for a suspended invocation of a plain SDK service (the callee, suspended on a durable sleep) returns its row.  **What a user sees.** The UI cannot show the invocation while it is suspended: the invocation's page, the invocations list (any list that includes it) and the object's page all show that error. Once the invocation resumes and completes, its page works and shows the suspension correctly ("Suspended 2m 8s, woken by the result of call …").  **To reproduce.** A session object whose handler awaits a call to a service that sleeps durably for a few minutes, the await written so that the invocation may suspend (`ctx.suspendable(() => ctx.rpc(callee).wait())` in `@restatedev/sessions` 0.12.0 or 0.13.0). After the inactivity timeout the invocation's status is `suspended`; run the query above through the
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1646,464 +1646,377 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `28e6f2b9` (2026-12-11)
-**Commit Message**: [bifrost] Keep a segment's gaps inside the segment
+### Incident Patch 1: `e5f18297` (2026-12-15)
+**Commit Message**: [tests] Lower the nodes' shutdown timeout in the raft metadata chaos test
 
-A reader could skip every record after a sealed segment and then stall.
+A node's shutdown can hang until it times out, 60s by default, when a
+connection or request arrives while the node shuts down. In
+raft_metadata_cluster_chaos_test, the test's requests to the stopping node
+then block for longer than the 20s chaos phase, so it ends without a single
+successful write and fails.
 
-- A replicated loglet whose nodes are all disabled reports
-  `LogletOffset::MAX` as its trim point, so its read stream returns a
-  trim gap to `MAX`, past the segment's tail.
-- Bifrost passed that gap on unchanged and moved its read pointer past
-  it. The reader reported the later segments' records as trimmed,
-  landed beyond them, and waited for a tail that never came.
+With a shutdown timeout of 5s, such a hang ends well within the chaos phase.
+The nodes' regular shutdowns take less than a second. This is a stop gap
+until task center no longer forgets about tasks that are spawned while it
+shuts down.
 
-Example: segment 0 holds LSNs 1–10 and segment 1 holds 11–15. A reader
-at LSN 1 got a trim gap to LSN 4294967295 and never read 11–15.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-## Change
-
-- `LogletReadStreamWrapper` ends a gap at the segment's last LSN when
-  the segment's tail is known, as `LogletWrapper::get_trim_point`
-  already does for trim points.
-- Tests: `hold_clock_during` holds a paused test clock still while a
-  seal or trim waits for the log-server's writer. The trim wrapper now
-  uses it too.
-
-**File**: `crates/bifrost/src/loglet_wrapper.rs` (modified, +9/-1)
+**File**: `server/tests/raft_metadata_cluster.rs` (modified, +6/-0)
 ```diff
-@@ -317,7 +317,15 @@ impl Stream for LogletReadStreamWrapper {
-         }
-         match self.inner_read_stream.as_mut().poll_next(cx) {
-             Poll::Ready(Some(Ok(record))) => {
--                Poll::Ready(Some(Ok(record.with_base_lsn(self.base_lsn))))
-+                let record = record.with_base_lsn(self.base_lsn);
-+                // A gap must not reach past the segment: the LSNs from its tail on
-+                // belong to the next segment. A loglet can report a trim point past
-+                // its tail, e.g. a replicated loglet whose nodes are all disabled
-+                // reports `LogletOffset::MAX`.
-+                Poll::Ready(Some(Ok(match self.tail_lsn() {
-+                    Some(tail) => record.cap_gap_at(tail.prev()),
-+                    None => record,
-+                })))
-             }
-             Poll::Ready(Some(Err(e))) => Poll::Ready(Some(Err(e))),
-             Poll::Ready(None) => Poll::Ready(None),
-```
-
-**File**: `crates/bifrost/src/providers/replicated_loglet/loglet.rs` (modified, +149/-15)
-```diff
-@@ -449,13 +449,20 @@ mod tests {
-     use restate_types::config::{Configuration, set_current_config};
-     use restate_types::health::HealthStatus;
-     use restate_types::live::Live;
--    use restate_types::logs::{Keys, LogletId};
-+    use restate_types::logs::builder::BuilderError;
-+    use restate_types::logs::metadata::{
-+        Chain, LogletParams, Logs, ProviderKind, new_single_node_loglet_params,
-+    };
-+    use restate_types::logs::{Keys, LogletId, Lsn};
-     use restate_types::net::listener::AddressBook;
-+    use restate_types::nodes_config::{NodesConfigError, NodesConfiguration, StorageState};
-     use restate_types::replication::{NodeSet, ReplicationProperty};
--    use restate_types::{GenerationalNodeId, PlainNodeId};
-+    use restate_types::{GenerationalNodeId, PlainNodeId, Version};
-     use restate_util_bytecount::NonZeroByteCount;
+@@ -31,6 +31,7 @@ use restate_types::metadata::Precondition;
+ use restate_types::nodes_config::Role;
+ use restate_types::retries::RetryPolicy;
+ use restate_types::{PlainNodeId, Versioned};
++use restate_util_time::NonZeroFriendlyDuration;
+ use std::convert::Infallible;
+ use std::num::NonZeroUsize;
+ use std::sync::atomic::{AtomicU32, Ordering};
+@@ -162,6 +163,11 @@ async fn raft_metadata_cluster_chaos_test() -> googletest::Result<()> {
+         raft_heartbeat_tick: NonZeroUsize::new(2).expect("2 to be non zero"),
+         ..RaftOptions::default()
+     });
++    // Stop gap: a node's shutdown can hang until it times out, because task center can forget
++    // about tasks that are spawned while it shuts down. With the default of 60s, the test's
++    // requests to the stopping node would block longer than the chaos phase lasts. Remove this
++    // once task center no longer forgets about tasks during shutdown.
++    base_config.common.shutdown_timeout = NonZeroFriendlyDuration::from_secs_unchecked(5);
  
-     use crate::loglet::{AppendError, Loglet};
-+    use crate::providers::replicated_loglet::Factory;
-+    use crate::{BifrostService, ErrorRecoveryStrategy};
- 
-     struct TestEnv {
-         pub loglet: Arc<dyn Loglet>,
-@@ -515,13 +522,24 @@ mod tests {
-         Ok(())
-     }
- 
--    /// Holds a paused test clock still while a trim runs.
-+    /// Runs `fut` while holding a paused test clock still.
-     ///
--    /// A trim waits for the log-server's RocksDB writer, which runs on its own
--    /// thread. The test runtime sees no work meanwhile, so a paused clock would
--    /// jump to the next timer and time out the trim's RPC attempts before the
--    /// commit lands. Tokio doesn't auto-advance a paused clock while a blocking
--    /// task runs, so each trim keeps one running until it returns.
-+    /// Trims and seals wait for the log-server's RocksDB writer, which runs on its
-+    /// own thread. The test runtime sees no work meanwhile, so a paused clock would
-+    /// jump to the next timer and time out their RPC attempts before the commit
-+    /// lands. Tokio doesn't auto-advance a paused clock while a blocking task runs,
-+    /// so one runs until `fut` returns.
-+    async fn hold_clock_during<T>(fut: impl Future<Output = T>) -> T {
-+        let (release, released) = std::sync::mpsc::channel::<()>();
-+        // Returns once `release` is dropped, also if this future is cancelled.
-+        let clock_held = tokio::task::spawn_blocking(move || released.recv());
-+        let output = fut.await;
-+        drop(release);
-+        let _ = clock_held.await;
-+        output
-+    }
-+
-+    /// Holds a paused test clock still while a trim runs. See [`hold_clock_during`].
-     struct HoldClockDuringTrims(Arc<dyn Loglet>);
- 
-     #[async_trait]
-@@ -570,13 +588,7 @@ mod tests {
-         }
- 
-         async fn trim(&self, trim_point: LogletOffset) -> std::result::Result<(), OperationError> {
--            let (release, released) = std::sync::mpsc::channel::<()>();
--            // Returns once `release` is dropped, also if this trim is cancelled.
--            let clock_held = tokio::task::spawn_blocking(move || released.recv());
--            let result = self.0.trim(trim_point).await;
--            drop(release);
--            let _ = clock_held.await;
--            result
-+            hold_clock_during(self.0.trim(trim_point)).await
-         }
- 
-         async fn seal(&self) -> std::result::Result<(), OperationError> {
-@@ -835,4 +847,126 @@ mod tests {
-         })
-         .await
-     }
-+
-+    /// Reading past a sealed segment continues at the next segment's first record.
-+    ///
-+    /// A replicated loglet whose nodes are all disabled reports `LogletOffset::MAX`
-+    /// as its trim point, so its sealed segment reads as a trim gap. That gap must
-+    /// end at the segment's last LSN.
-+    #[test(restate_core::test(start_paused = true))]
-+    async fn trim_gap_of_sealed_segment_ends_at_its_tail() -> Result<()> {
-+        const LOG_ID: LogId = LogId::new(100);
-+        const MY_NODE: PlainNodeId = PlainNodeId::new(1);
-+
-+        let config = Configuration::default();
-+        set_current_config(config.clone());
-+        RocksDbManager::init();
-+
-+        // This node runs a log-server, the replicated loglet provider and the
-+        // in-memory loglet provider.
-+        let mut address_book = AddressBook::new(restate_types::config::node_filepath(""));
-+        let mut node_env =
-+            TestCoreEnvBuilder::with_incoming_only_connector().add_mock_nodes_config();
-+        let mut server_builder = NetworkServerBuilder::new(&mut address_book);
-+        let log_server = LogServerService::create(
-+            HealthStatus::default(),
-+            Live::from_value(config),
-+            node_env.metadata.clone(),
-+            &mut node_env.router_builder,
-+            &mut server_builder,
-+        )
-+        .await?;
-+        let replicated = Factory::new(
-+            node_env.networking.clone(),
-+            RecordCache::new(0),
-+            &mut node_env.router_builder,
-+        );
-+        let node_env = node_env.build().await;
-+        log_server
-+            .start(node_en
-```
-
-**File**: `crates/bifrost/src/record.rs` (modified, +12/-0)
-```diff
-@@ -62,6 +62,18 @@ impl LogEntry<LogletOffset> {
-     }
- }
- 
-+impl LogEntry<Lsn> {
-+    /// Ends a gap at `last` if it reaches past it.
-+    pub(crate) fn cap_gap_at(mut self, last: Lsn) -> Self {
-+        if let MaybeRecord::TrimGap(gap) | MaybeRecord::Filtered(gap) | MaybeRecord::DataLoss(gap) =
-+            &mut self.record
-+        {
-+            gap.to = gap.to.min(last);
-+        }
-+        self
-+    }
-+}
-+
- impl<S> EstimatedMemorySize for LogEntry<S> {
-     fn estimated_memory_size(&self) -> usize {
-         match &self.record {
+     let nodes = NodeSpec::new_test_nodes(
+         base_config,
 ```
 
 ---
 
-### Incident Patch 2: `f367499c` (2026-12-11)
-**Commit Message**: [log-server] Keep trimmed records deleted
+### Incident Patch 2: `d02c4b71` (2026-12-14)
+**Commit Message**: [metadata-server] Answer requests that race with the server's shutdown
 
-Trimmed records could come back, and every trim deleted more than it
-needed to.
+A metadata request that arrived while the raft metadata server shut down
+could stay unanswered forever. Dropping a bounded mpsc receiver drops only
+the messages queued at that moment; a handler that had reserved a slot
+before then still enqueued its request afterwards. The request stayed in
+the channel because the gRPC handler keeps its sender, so the handler never
+returned, the connection never drained and the node's shutdown ran into its
+60 s timeout. This made raft_metadata_cluster_chaos_test fail when a put hit
+the leader while it was being stopped.
 
-- **Records written back.** A repair store arriving after a trim wrote
-  the deleted records back to RocksDB. A store batch overlapping a trim
-  rewrote its whole prefix.
-- **Overlapping deletions.** Successive trims to 4, 6 and 7 each deleted
-  the loglet's whole prefix, piling up RocksDB range tombstones over
-  records an earlier trim had already covered.
+On every way out of RaftMetadataServer::run, close the request, command,
+join-cluster and (while uninitialized) provision channels and receive until
+they report None. That drops each leftover request, and its caller gets
+"metadata server is shut down" and can retry another node.
 
-## Change
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-- The writer tracks trim coverage in its own order: the durable trim,
-  plus trims earlier in the same write batch. It skips covered payloads
-  in place and writes only the rest. A store that durable trim fully
-  covers is acknowledged right away. A store skipped behind an in-flight
-  trim waits for that trim's batch, and fails if its commit fails. A
-  batch left with nothing to write still completes successfully.
-- A trim deletes only (previous trim, requested trim]. Stale and
-  duplicate trims add no range deletion, and store filtering keeps later
-  writes out of the old ranges.
-- Older versions could leave records behind a trim, which only the
-  whole-prefix deletion reached. So a loglet's fi
-
-**File**: `crates/log-server/src/loglet_worker.rs` (modified, +43/-0)
+**File**: `crates/metadata-server/src/raft/server.rs` (modified, +88/-2)
 ```diff
-@@ -493,6 +493,13 @@ impl<S: LogStore> LogletWorker<S> {
-             return;
-         }
+@@ -188,19 +188,49 @@ impl RaftMetadataServer {
+         let result = tokio::select! {
+             _ = &mut shutdown => {
+                 debug!("Shutting down RaftMetadataServer");
+-                self.shutdown().await?;
+-                Ok(())
++                self.shutdown().await
+             },
+             result = self.run_inner(&health_status, metadata_writer) => {
+                 result.map(|_| ())
+             },
+         };
  
-+        // Durable trim covers both normal stores and repairs. Logical trim
-+        // alone cannot acknowledge a store: the covering deletion may still fail.
-+        if local.durable_trim_point() >= last_offset {
-+            task.on_complete(&local, known_global_tail, Status::Ok);
++        self.drain_request_channels().await;
+         health_status.update(MetadataServerStatus::Unknown);
+ 
+         result
+     }
+ 
++    /// Answers every request that reached the server's channels with "shut down", on every way
++    /// out of [`Self::run`].
++    async fn drain_request_channels(&mut self) {
++        // None if a state transition failed. Its channels are dropped already.
++        let Some(inner) = self.inner.take() else {
 +            return;
-+        }
++        };
 +
-         if !is_repair {
-             // Full duplicate fast-path: if the entire store range has already been
-             // accepted, skip the write entirely. Not applicable to repair stores
-@@ -1313,6 +1320,42 @@ mod tests {
-         assert_that!(info.local_tail, eq(LogletOffset::new(18)));
-         assert_that!(info.trim_point, eq(LogletOffset::INVALID));
-         assert_that!(info.sealed, eq(true));
++        let mut provision_rx = None;
++        let mut components = match inner {
++            RaftMetadataServerState::Uninitialized(mut uninitialized) => {
++                provision_rx = uninitialized.take_provision_rx();
++                uninitialized.into_inner()
++            }
++            RaftMetadataServerState::Member(member) => member.into_inner(),
++            RaftMetadataServerState::Standby(standby) => standby.into_inner(),
++        };
 +
-+        // Repair retries below trim succeed without restoring the prefix. An
-+        // overlapping repair still stores its untrimmed suffix on a sealed log.
-+        let (msg, reply) = ServiceMessage::fake_rpc(
-+            Trim {
-+                header: LogServerRequestHeader::new(LOGLET, LogletOffset::new(18)),
-+                trim_point: LogletOffset::new(5),
++        tokio::join!(
++            close_and_drain(&mut components.request_rx),
++            close_and_drain(&mut components.command_rx),
++            close_and_drain(&mut components.join_cluster_rx),
++            async {
++                if let Some(provision_rx) = provision_rx.as_mut() {
++                    close_and_drain(provision_rx).await;
++                }
 +            },
-+            Some(LOGLET.into()),
-+            PEER,
-+            None,
 +        );
-+        worker.meta_tx().send(msg);
-+        assert_eq!(reply.await?.status, Status::Ok);
-+        for first in [1, 5] {
-+            let (msg, reply) = ServiceMessage::fake_rpc(
-+                Store {
-+                    header: LogServerRequestHeader::new(LOGLET, LogletOffset::new(18)),
-+                    timeout_at: None,
-+                    sequencer: SEQUENCER,
-+                    known_archived: LogletOffset::INVALID,
-+                    first_offset: LogletOffset::new(first),
-+                    flags: StoreFlags::IgnoreSeal,
-+                    payloads: payloads.clone().into(),
-+                },
-+                Some(LOGLET.into()),
-+                PEER,
-+                None,
-+            );
-+            worker.data_tx().send(msg);
-+            let stored: Stored = reply.await?;
-+            assert_eq!(stored.status, Status::Ok);
-+            assert_eq!(stored.trim_point, LogletOffset::new(5));
-+            assert_eq!(stored.local_tail, LogletOffset::new(18));
-+            assert!(stored.sealed);
++    }
++
+     async fn run_inner(
+         &mut self,
+         health_status: &HealthStatus<MetadataServerStatus>,
+@@ -307,6 +337,18 @@ impl RaftMetadataServer {
+     }
+ }
+ 
++/// Closes the channel and drops every request in it, which drops the request's response sender
++/// and tells its caller that the metadata server is shut down.
++///
++/// Dropping the receiver is not enough: it drops only the requests queued at that moment. A
++/// sender that reserved a slot before then still enqueues its request afterwards, and the request
++/// stays in the channel, unanswered, for as long as any sender is alive. `recv` returns `None`
++/// only after those reserved slots are used or released.
++async fn close_and_drain<T>(rx: &mut mpsc::Receiver<T>) {
++    rx.close();
++    while rx.recv().await.is_some() {}
++}
++
+ #[allow(clippy::large_enum_variant)]
+ enum RaftMetadataServerState {
+     Uninitialized(Uninitialized),
+@@ -345,3 +387,47 @@ impl From<raft::Error> for RequestError {
+         }
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use std::time::Duration;
++
++    use tokio::sync::{mpsc, oneshot};
++
++    use super::close_and_drain;
++
++    #[restate_core::test]
++    async fn drained_channel_answers_requests_sent_on_reserved_slots() {
++        let (request_tx, mut request_rx) = mpsc::channel::<oneshot::Sender<()>>(2);
++        let (queued_tx, queued_rx) = oneshot::channel();
++        request_tx.send(queued_tx).await.unwrap();
++        // A handler that took a slot but has not enqueued its request yet.
++        let reserved = request_tx.reserve().await.unwrap();
++
++        let drain = tokio::spawn(async move { close_and_drain(&mut request_rx).await });
++        // Requests sent after the close are rejected.
++        while !request_tx.is_closed() {
++            tokio::task::yield_now().await;
 +        }
++        let (late_tx, _late_rx) = oneshot::channel();
++        assert!(request_tx.send(late_tx).await.is_err());
++
++        // The drain waits for the reserved slot and drops the request sent on it.
++        let (reserved_tx, reserved_rx) = oneshot::channel();
++        reserved.send(reserved_tx);
++        tokio::time::timeout(Duration::from_secs(10), drain)
++            .await
++            .expect("the drain finishes once the reserved slot is used")
++            .unwrap();
++
++        assert!(queued_rx.await.is_err());
++        let reserved = tokio::time::timeout(Duration::from_secs(10), reserved_rx).await;
++        assert!(
++            reserved
++                .expect("the request sent on the reserved slot is answered")
++                .is_err()
++        );
++        // The handler still holds its sender, as the gRPC handler does while the server runs.
++        drop(request_tx);
++    }
++}
+```
+
+**File**: `crates/metadata-server/src/raft/server/uninitialized.rs` (modified, +5/-0)
+```diff
+@@ -71,6 +71,11 @@ impl Uninitialized {
+         }
+     }
+ 
++    /// Present until [`Self::initialize`] hands it to the provision responder.
++    pub fn take_provision_rx(&mut self) -> Option<ProvisionReceiver> {
++        self.provision_rx.take()
++    }
++
+     pub fn into_inner(self) -> RaftServerComponents {
+         RaftServerComponents {
+             storage: self.storage,
+```
+
+---
+
+### Incident Patch 3: `dda42f0e` (2026-12-15)
+**Commit Message**: Revert "[core] Don't register tasks once shutdown has cancelled the root"
+
+This reverts commit 27c02a561 because it degraded the performance of
+spawning tasks by increasing the contention on the lock of the task
+registry.
+
+Registering a task now checks the root's cancellation token while holding
+that lock. CancellationToken::is_cancelled locks the token's mutex, which
+every spawn already locks once before registering the task. So the registry
+lock is held while waiting for that mutex, and concurrent spawns queue on the
+registry lock. With 8 to 64 concurrent spawners, a spawn got 1.5 to 2.7 times
+slower. A fixed version will land after the v1.8.2 release.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `crates/core/src/task_center.rs` (modified, +29/-83)
+```diff
+@@ -550,7 +550,7 @@ impl TaskCenterInner {
+             parent_partition,
+             cancel,
+             future,
+-        )?;
++        );
+ 
+         trace!(
+             kind = ?kind,
+@@ -606,7 +606,7 @@ impl TaskCenterInner {
+             parent_partition,
+             cancel,
+             future,
+-        )?;
++        );
+ 
+         trace!(
+             kind = ?parent_kind,
+@@ -772,17 +772,24 @@ impl TaskCenterInner {
+             handle: Mutex::new(None),
+         });
+ 
++        self.managed_tasks
++            .lock()
++            .insert(context.id, Arc::clone(&task));
++        let mut handle_mut = task.handle.lock();
++
+         let fut = wrapper(Arc::clone(self), context, future);
+-        self.register_task(&task, || {
+-            let inner_handle = tokio::task::Builder::new()
+-                .name(name)
+-                .spawn_local(fut)
+-                .expect("must run on a runtime started with start_runtime");
+-            TaskHandle {
+-                cancellation_token,
+-                inner_handle,
+-            }
+-        })?;
++
++        let tokio_task = tokio::task::Builder::new().name(name);
++        let inner_handle = tokio_task
++            .spawn_local(fut)
++            .expect("must run on a runtime started with start_runtime");
++        *handle_mut = Some(TaskHandle {
++            cancellation_token,
++            inner_handle,
++        });
++
++        // drop the lock
++        drop(handle_mut);
+ 
+         Ok(id)
+     }
+@@ -987,7 +994,7 @@ impl TaskCenterInner {
+         partition_id: Option<PartitionId>,
+         cancel: CancellationToken,
+         future: F,
+-    ) -> Result<TaskId, ShutdownError>
++    ) -> TaskId
+     where
+         F: Future<Output = anyhow::Result<()>> + Send + 'static,
+     {
+@@ -1005,38 +1012,16 @@ impl TaskCenterInner {
+             handle: Mutex::new(None),
+         });
+ 
+-        let fut = wrapper(inner, context, future);
+-        self.register_task(&task, || self.spawn_on_runtime(kind, &name, cancel, fut))?;
+-        Ok(id)
+-    }
++        inner.managed_tasks.lock().insert(id, Arc::clone(&task));
+ 
+-    /// Registers `task` and stores the handle of the task that `spawn` starts. Fails without
+-    /// starting it once shutdown has cancelled the root task.
+-    ///
+-    /// Shutdown cancels the root before it cancels and awaits all registered tasks. Checking the
+-    /// root under the lock of the registry guarantees that shutdown sees every task registered
+-    /// here. Locking the handle before releasing the registry guarantees that whoever finds the
+-    /// task, e.g. to await it on shutdown, finds it with its handle.
+-    fn register_task(
+-        &self,
+-        task: &Arc<Task>,
+-        spawn: impl FnOnce() -> TaskHandle<()>,
+-    ) -> Result<(), ShutdownError> {
+-        let handle = {
+-            let mut tasks = self.managed_tasks.lock();
+-            if self.root_task_context.cancellation_token.is_cancelled() {
+-                None
+-            } else {
+-                tasks.insert(task.context.id, Arc::clone(task));
+-                Some(task.handle.lock())
+-            }
+-        };
+-        // The registry lock is released here, so dropping the unspawned future can't deadlock.
+-        let Some(mut handle) = handle else {
+-            return Err(ShutdownError);
+-        };
+-        *handle = Some(spawn());
+-        Ok(())
++        let mut handle_mut = task.handle.lock();
++
++        let fut = wrapper(inner, context, future);
++        *handle_mut = Some(self.spawn_on_runtime(kind, &name, cancel, fut));
++        // drop the lock
++        drop(handle_mut);
++        // Task is ready
++        id
+     }
+ 
+     fn spawn_on_runtime<F, T>(
+@@ -1938,45 +1923,6 @@ mod tests {
          Ok(())
      }
  
-```
-
-**File**: `crates/log-server/src/metadata.rs` (modified, +15/-0)
-```diff
-@@ -8,6 +8,7 @@
- // the Business Source License, use of this software will be governed
- // by the Apache License, Version 2.0.
- 
-+use std::sync::atomic::{AtomicBool, Ordering};
- use std::sync::{Arc, OnceLock};
- 
- use ahash::{HashMap, HashMapExt};
-@@ -186,6 +187,9 @@ struct LogletStateInner {
-     sequencer: OnceLock<GenerationalNodeId>,
-     local: watch::Sender<LocalLogletProgress>,
-     known_global_tail: GlobalTailTracker,
-+    /// TODO(v1.10): remove. Whether the writer has trimmed the loglet since
-+    /// the node started. See [`LogletState::first_trim_since_start`].
-+    trimmed_since_start: AtomicBool,
- }
- 
- impl LogletState {
-@@ -207,6 +211,7 @@ impl LogletState {
-                 sequencer,
-                 local,
-                 known_global_tail,
-+                trimmed_since_start: AtomicBool::new(false),
-             }),
-         }
-     }
-@@ -216,6 +221,16 @@ impl LogletState {
-         self.inner.loglet_id
-     }
- 
-+    /// TODO(v1.10): remove. True for the loglet's first trim since the node
-+    /// started, false afterwards. Older versions could leave records behind a
-+    /// trim, so the writer deletes the whole trimmed prefix on this trim.
-+    ///
-+    /// Each loglet has one state per process (see [`LogletStateMap`]), so this
-+    /// holds once per loglet until the node restarts. Only the writer calls it.
-+    pub(crate) fn first_trim_since_start(&self) -> bool {
-+        !self.inner.trimmed_since_start.swap(true, Ordering::Relaxed)
-+    }
-+
-     pub fn sequencer(&self) -> Option<&GenerationalNodeId> {
-         self.inner.sequencer.get()
-     }
-```
-
-**File**: `crates/log-server/src/rocksdb_logstore/writer.rs` (modified, +294/-46)
-```diff
-@@ -27,7 +27,7 @@ use restate_rocksdb::reads::ColumnFamilies;
- use restate_rocksdb::{IoMode, Priority, RocksDb, RocksError};
- use restate_types::GenerationalNodeId;
- use restate_types::config::{Configuration, LogServerOptions};
--use restate_types::logs::{LogletId, LogletOffset, SequenceNumber};
-+use restate_types::logs::{LogletId, LogletOffset, OffsetRange, SequenceNumber};
- use restate_types::net::log_server::{Payloads, Status};
- use restate_util_lifecycle::Scope;
- 
-@@ -341,17 +341,19 @@ struct LogletBatch {
-     loglet_state: LogletState,
-     /// max committed offset for the current batch.
-     max_offset: Option<LogletOffset>,
--    max_trim_point: Option<LogletOffset>,
-+    /// Durable trim at batch admission, advanced by trims earlier in this batch.
-+    trim_point: LogletOffset,
-     notify_seal: bool,
-     tasks: SmallVec<[Box<dyn WriteStorageTask>; 2]>,
- }
- 
- impl LogletBatch {
-     fn new(loglet_state: LogletState) -> Self {
-+        let trim_point = loglet_state.local_progress().durable_trim_point();
-         Self {
-             loglet_state,
-             max_offset: None,
--            max_trim_point: None,
-+            trim_point,
-             notify_seal: false,
-             tasks: SmallVec::new(),
-         }
-@@ -468,20 +470,32 @@ impl LogStoreWriter<'_> {
-                         Self::process_store_message(
-                             loglet_id,
-                             first_offset,
-+                            loglet_batch.trim_point,
-                             payloads,
-                             self.data_cf,
-                             &mut batch.write_batch,
-                             &mut self.arena,
-                         );
-                     }
-                     Some(DataUpdate::TrimLogRecords { trim_point }) => {
--                        loglet_batch.max_trim_point =
--                            loglet_batch.max_trim_point.max(Some(trim_point));
-+                        let mut untrimmed =
-+                            OffsetRange::new(loglet_batch.trim_point.next(), trim_point.next());
-+                        loglet_batch.trim_point = loglet_batch.trim_point.max(trim_point);
-+                        // TODO(v1.10): remove. Older versions could leave records
-+                        // behind a trim, and deleting only new ranges never
-+                        // reaches them. A loglet's first trim since the node
-+                        // started deletes its whole trimmed prefix.
-+                        if loglet_batch.loglet_state.first_trim_since_start() {
-+                            untrimmed = OffsetRange::new(
-+                                LogletOffset::OLDEST,
-+                                loglet_batch.trim_point.next(),
-+                            );
-+                        }
-                         Self::trim_log_records(
-                             self.data_cf,
-                             &mut batch.write_batch,
-                             loglet_id,
--                            trim_point,
-+                            untrimmed,
-                         );
-                     }
-                     None => {}
-@@ -493,13 +507,17 @@ impl LogStoreWriter<'_> {
-     fn process_store_message(
-         loglet_id: LogletId,
-         first_offset: LogletOffset,
-+        trim_point: LogletOffset,
-         payloads: Payloads,
-         data_cf: &Arc<BoundColumnFamily>,
-         write_batch: &mut WriteBatch,
-         arena: &mut BytesMut,
-     ) {
--        let mut offset = first_offset;
--        for payload in payloads.iter() {
-+        // Apply trim in writer order, including earlier trims in this batch.
-+        // Skip the prefix in place: copying the remaining payloads is unnecessary.
-+        let mut offset = first_offset.max(trim_point.next());
-+        let skip = usize::try_from(offset.saturating_sub(*first_offset)).expect("no overflow");
-+        for payload in payloads.iter().skip(skip) {
-             let key_bytes = DataRecordKey::new(loglet_id, offset).to_binary_array();
-             let encoder = DataRecordEncoder::from(payload);
-             let value_bytes = encoder.encode_to_disk_format(arena);
-@@ -555,20 +573,23 @@ impl LogStoreWriter<'_> {
-         data_cf: &Arc<BoundColumnFamily>,
-         write_batch: &mut WriteBatch,
-         loglet_id: LogletId,
--        trim_point: LogletOffset,
-+        range: OffsetRange<LogletOffset>,
-     ) {
--        // the upper bound is exclusive for range deletions, therefore we need to increase it
--        let from_key = DataRecordKey::new(loglet_id, LogletOffset::OLDEST).to_binary_array();
--        let to_key = DataRecordKey::new(loglet_id, trim_point.next()).to_binary_array();
-+        if range.is_empty() {
-+            return;
-+        }
-+        let from_key = DataRecordKey::new(loglet_id, range.start()).to_binary_array();
-+        let to_key = DataRecordKey::new(loglet_id, range.end()).to_binary_array();
- 
-         write_batch.delete_range_cf(data_cf, from_key, to_key);
-     }
- 
-     /// Returns tru
-```
-
-**File**: `crates/types/src/net/log_server.rs` (modified, +2/-1)
-```diff
-@@ -255,7 +255,7 @@ impl LogServerRequestHeader {
- #[derive(Debug, Clone, IntoProst, FromProst, bilrost::Message, NetSerde)]
- #[prost(target = "crate::protobuf::log_server_common::ResponseHeader")]
- pub struct LogServerResponseHeader {
--    /// The position after the last locally committed record on this node
-+    /// Exclusive durable local tail, including progress covered by persisted trim.
-     #[bilrost(1)]
-     pub local_tail: LogletOffset,
-     /// The node's view of the last global tail of the loglet. If unknown, it
-@@ -269,6 +269,7 @@ pub struct LogServerResponseHeader {
-     pub status: Status,
-     /// Inclusive local logical trim point. `INVALID` means no trim is known,
-     /// including responses from older servers. This does not imply persistence.
-+    /// A known trim point is below `local_tail`.
-     #[bilrost(5)]
-     pub trim_point: LogletOffset,
- }
+-    /// Shutdown cancels and awaits the tasks that are registered when it has cancelled the root.
+-    /// So no task may be registered afterwards, not even by a task that isn't cancelled yet.
+-    #[tokio::test]
+-    async fn no_task_is_registered_after_root_is_cancelled() -> Result<()> {
+-        let tc = TaskCenterBuilder::default()
+-            .default_runtime_handle(tokio::runtime::Handle::current())
+-            .build()?
+-            .into_handle();
+-        let (spawner_tx, spawner_rx) = oneshot::channel::<()>();
+-        let (result_tx, result_rx) = oneshot::channel();
+-        tc.spawn(TaskKind::Disposable, "spawner", async move {
+-            spawner_rx.await?;
+-            let child = TaskCenter::spawn_child(TaskKind::Disposable, "child", async { Ok(()) });
+-            let _ = result_tx.send(child);
+-            Ok(())
+-        })?;
+-        let (local_tx, local_rx) = oneshot::channel::<()>();
+-        let runtime = tc.start_runtime(
+-            TaskKind::PartitionProcessor,
+-            "local-test",
+-            None,
+-            || async move {
+-                local_rx.await.unwrap();
+-                TaskCenter::spawn_local(TaskKind::Disposable, "local", async { Ok(()) })
+-            },
+-        )?;
+-
+-        tc.inner.root_task_con
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6261** (2026-12-11): [bifrost] Keep a segment's gaps inside the segment (@AhmedSoliman)
-- **PR #6259** (2026-12-11): [log-server] Keep trimmed records deleted (@AhmedSoliman)
-- **PR #6258** (2026-12-11): [log-server] Acknowledge trims only after they are persisted (@AhmedSoliman)
-- **PR #6257** (2026-12-11): [log-server] Carry loglet state with each write (@AhmedSoliman)
-- **PR #6255** (2026-12-11): [cli] Count active invocations per deployment in one query (@MohamedBassem)
-- **PR #6248** (2026-12-10): [bifrost] Apply trim gaps that start before the repair start (@AhmedSoliman)
+- **PR #6312** (2026-12-15): Raise http2_streams_per_connection_limit default to 16 (@muhamadazmy)
+- **PR #6311** (2026-12-15): Count scope statistics per handler: scope_stats/2 (@AhmedSoliman)
+- **PR #6310** (2026-12-15): [QueryEngineV2] Narrow filtered table scans to a join's short key list (@AhmedSoliman)
+- **PR #6309** (2026-12-15): [Restate UI] Update to v1.1.16 (@restatedev-web-ui[bot])
+- **PR #6307** (2026-12-15): Revert "[core] Don't register tasks once shutdown has cancelled the root" (@tillrohrmann)
+- **PR #6303** (2026-12-15): [VQueues] Shrink the scheduler's per-vqueue state (@AhmedSoliman)
 
 ---
 
@@ -2123,39 +2036,36 @@ needed to.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [bifrost] Keep a segment's gaps inside the segment
+## X. [tests] Lower the nodes' shutdown timeout in the raft metadata chaos test
 
 **RULE**:
-When implementing operations in `crates/bifrost/src/loglet_wrapper.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/tests/raft_metadata_cluster.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `28e6f2b9`: [bifrost] Keep a segment's gaps inside the segment. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e5f18297`: [tests] Lower the nodes' shutdown timeout in the raft metadata chaos test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/bifrost/src/loglet_wrapper.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/tests/raft_metadata_cluster.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                let record = record.with_base_lsn(self.base_lsn);
-                // A gap must not reach past the segment: the LSNs from its tail on
-                // belong to the next segment. A loglet can report a trim point past
-                // its tail, e.g. a replicated loglet whose nodes are all disabled
-                // reports `LogletOffset::MAX`.
-                Poll::Ready(Some(Ok(match self.tail_lsn() {
-                    Some(tail) => record.cap_gap_at(tail.prev()),
-                    None => record,
-                })))
+use restate_util_time::NonZeroFriendlyDuration;
+    // Stop gap: a node's shutdown can hang until it times out, because task center can forget
+    // about tasks that are spawned while it shuts down. With the default of 60s, the test's
+    // requests to the stopping node would block longer than the chaos phase lasts. Remove this
+    // once task center no longer forgets about tasks during shutdown.
+    base_config.common.shutdown_timeout = NonZeroFriendlyDuration::from_secs_unchecked(5);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                Poll::Ready(Some(Ok(record.with_base_lsn(self.base_lsn))))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `28e6f2b9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e5f18297` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

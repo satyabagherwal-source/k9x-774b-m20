@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-9YUB",
-    "timestamp": "2026-12-13T11:23:51.587Z",
-    "repository": "XingChen-AGI/Xing4.0-29B-A4B",
-    "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
-    "contentHash": "b668ceb210081a3f457da199b474311d484ecdc27c1ba8d000417a3710e2498c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-RGV4",
-    "timestamp": "2026-12-13T11:37:28.096Z",
-    "repository": "SupersonicLabs/Julia-1",
-    "learningId": "learn-huggingface-supersoniclabs-julia-1",
-    "contentHash": "daf9c13e57a0e773a1b331d98ee7b0889b09abadfe63b860716e85678feff76e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-RHLX",
-    "timestamp": "2026-12-13T11:37:29.061Z",
-    "repository": "metalbear-co/mirrord",
-    "learningId": "learn-github-metalbear-co-mirrord",
-    "contentHash": "db840af14a970f7d19660f7f1f0ed58037c90b49f9f7427b5f2920e569fcabf6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-BKL4",
-    "timestamp": "2026-12-13T11:53:06.040Z",
-    "repository": "apple/LensVLM-9B",
-    "learningId": "learn-huggingface-apple-lensvlm-9b",
-    "contentHash": "87e5c7ca10dd8ca9e638eb89553c939e22d68ad46f746f912522348b5f4bf2ab",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-BQBR",
     "timestamp": "2026-12-13T11:53:13.479Z",
     "repository": "streetwriters/notesnook",
@@ -7492,6 +7432,66 @@
     "contentHash": "3cd3ab19fb841336aa607ed82380f5f1185d02735f2db8f2dd527e4bdee3f247",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-ETHO",
+    "timestamp": "2026-12-15T19:54:51.468Z",
+    "repository": "restatedev/restate",
+    "learningId": "learn-github-restatedev-restate",
+    "contentHash": "ba9a3dcbc88974263d53edb6be59cbe5e7f3a723732e8723858d89a4ce717844",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-EWQK",
+    "timestamp": "2026-12-15T19:54:55.677Z",
+    "repository": "sozercan/kaset",
+    "learningId": "learn-github-sozercan-kaset",
+    "contentHash": "b3b305e9503ab2b28b7af354287cc42ccbbd57f15f08c085dc7c79d3ce438491",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-F0RP",
+    "timestamp": "2026-12-15T19:55:00.901Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "9ed0fdca9a5e0113c750558f45c65cbade4d66f9abe526156637ecaa257b2ae8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-F3KI",
+    "timestamp": "2026-12-15T19:55:04.530Z",
+    "repository": "t8y2/dbx",
+    "learningId": "learn-github-t8y2-dbx",
+    "contentHash": "e60d70baeccc58d003c50243a375106ca9d067879a3a936cc0e0bca6eb3aed32",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

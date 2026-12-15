@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T19:43:17.054Z",
-  "total_cycles_completed": 18066,
-  "total_learnings_persisted": 18066,
-  "total_rules_promoted": 15388,
+  "last_updated": "2026-12-15T19:55:04.542Z",
+  "total_cycles_completed": 18070,
+  "total_learnings_persisted": 18070,
+  "total_rules_promoted": 15391,
   "history": [
-    {
-      "timestamp": "2026-12-14T20:21:00.609Z",
-      "repository": "sharkdp/bat",
-      "learningId": "learn-github-sharkdp-bat",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T20:21:05.946Z",
-      "repository": "MohamedRejeb/Calf",
-      "learningId": "learn-github-mohamedrejeb-calf",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T20:21:10.028Z",
-      "repository": "RustCrypto/hashes",
-      "learningId": "learn-github-rustcrypto-hashes",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T20:21:15.319Z",
-      "repository": "lioensky/VCPToolBox",
-      "learningId": "learn-github-lioensky-vcptoolbox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T20:21:16.470Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -1403,6 +1375,34 @@
       "repository": "beclab/Olares",
       "learningId": "learn-github-beclab-olares",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T19:54:51.481Z",
+      "repository": "restatedev/restate",
+      "learningId": "learn-github-restatedev-restate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T19:54:55.688Z",
+      "repository": "sozercan/kaset",
+      "learningId": "learn-github-sozercan-kaset",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T19:55:00.913Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T19:55:04.542Z",
+      "repository": "t8y2/dbx",
+      "learningId": "learn-github-t8y2-dbx",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

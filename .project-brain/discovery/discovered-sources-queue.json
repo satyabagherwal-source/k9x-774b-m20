@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T19:43:22.141Z",
+  "updated_at": "2026-12-15T19:55:44.976Z",
   "stats": {
-    "total_discovered": 18854,
-    "approved_pending_harvest": 17942,
+    "total_discovered": 18855,
+    "approved_pending_harvest": 17943,
     "harvested_count": 0,
     "rejected_count": 912,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17879,
+      "COMMUNITY_AND_EXPERT": 17880,
       "OFFICIAL_DOCUMENTATION": 555,
       "STANDARDS_AND_SPECIFICATIONS": 236,
       "ENGINEERING_BLOGS": 11,
@@ -408434,6 +408434,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md",
         "fileName": "beclab-olares-learnings.md"
+      }
+    },
+    "SRC-6A2115AB5D87": {
+      "id": "SRC-6A2115AB5D87",
+      "url": "https://github.com/tailscale/tailscale/blob/1a8bbadc8c07d0156b7f69e250ec8bf3591b24cb/cmd/tailscale/cli/tailnet-lock.go",
+      "title": "https://github.com/tailscale/tailscale/blob/1a8bbadc8c07d0156b7f69e250ec8bf3591b24cb/cmd/tailscale/cli/tailnet-lock.go",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T19:55:44.976Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
       }
     }
   }

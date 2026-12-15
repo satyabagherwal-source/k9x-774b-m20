@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sozercan-kaset-learnings.md`  
 > **Source**: github ([https://github.com/sozercan/kaset](https://github.com/sozercan/kaset))  
-> **Source Version**: `8d39ad05`  
+> **Source Version**: `23ed2dbf`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T22:10:41.084Z  
+> **Timestamp**: 2026-12-15T19:54:54.828Z  
 > **Learning ID**: `learn-github-sozercan-kaset`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sozercan-kaset-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sozercan/kaset](https://github.com/sozercan/kaset))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T22:10:41.076Z  
+> **Harvest Timestamp**: 2026-12-15T19:54:54.823Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 📼 The missing YouTube and YouTube Music macOS app
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2716 stars
+- **Stars / Engagement**: 2744 stars
 
 ---
 
@@ -36,6 +36,118 @@
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `Sources/APIExplorer/Queue.swift`
+```
+import Foundation
+
+enum Queue {
+    private static let diagnosticKeys: Set = [
+        "autoplay", "browseId", "compactVideoRenderer", "content", "contents", "continuation", "continuations", "item",
+        "longBylineText", "musicQueueRenderer", "nextRadioContinuationData", "playerOverlayAutoplayRenderer", "playerOverlayRenderer",
+        "playerOverlays", "playlistId", "playlistPanelRenderer", "playlistPanelVideoRenderer", "playlistPanelVideoWrapperRenderer",
+        "primaryRenderer", "responseContext", "runs", "simpleText", "singleColumnMusicWatchNextResultsRenderer", "tabRenderer",
+        "tabbedRenderer", "tabs", "text", "title", "videoId", "watchNextTabbedResultsRenderer",
+    ]
+
+    static func probe(videoID: String, playlistID: String?, settings: Settings) async {
+        let body: [String: JSON] = [
+            "videoId": .string(videoID), "playlistId": .string(playlistID ?? "RDAMVM" + videoID), "enablePersistentPlaylistPanel": true,
+            "isAudioOnly": true, "tunerSettingValue": "AUTOMIX_SETTING_NORMAL",
+        ]
+        let credentials = settings.credentials
+        print("🎧 Probing queue (identifiers and text stay hidden)\n   playlist: \(playlistID == nil ? "derived from seed" : "supplied")")
+        print("   endpoint: next\n   auth: \(credentials == nil ? "guest/no cookies" : "cookies available")\n")
+        do {
+            let api = try await InnerTube.connect(settings, cookies: credentials?.cookies ?? [])
+            let (json, status) = try await api.json("next", body, auth: credentials)
+            print("✅ HTTP \(status)")
+            guard ![401, 403].contains(status) else { return print("❌ Authentication required") }
+            print(Self.summary(json, seed: videoID))
+            guard settings.verbose || settings.output != nil else { return }
+            let sanitized = try Self.sanitized(json).data(pretty: true)
+            if settings.verbose {
+                print("\n📄 Sanitized response (scalar values and unknown keys redacted):\n" + String(decoding: sanitized, as: UTF8.self))
+            }
+            if let output = settings.output {
+                try PrivateFile.write(sanitized, to: output)
+                print("\n💾 Saved sanitized response to: \(output)")
+            }
+        } catch {
+            print("❌ Queue probe failed (error code: \((error as NSError).code))")
+        }
+    }
+
+    static func summary(_ json: JSON, seed: String) -> String {
+        let panel = json["contents", "singleColumnMusicWatchNextResultsRenderer", "tabbedRenderer", "watchNextTabbedResultsRenderer", "tabs"][0][
+            "tabRenderer", "content", "musicQueueRenderer", "content", "playlistPanelRenderer"
+        ]
+        let ids = panel["contents"].array.compactMap { item in
+            (item["playlistPanelVideoRenderer"].exists ? item["playlistPanelVideoRenderer"] : item["playlistPanelVideoWrapperRenderer", "primaryRenderer", "playlistPanelVideoRenderer"])["videoId"].string
+        }
+        let seeds = ids.indices.filter { ids[$0] == seed }.map(String.init)
+        let autoplay = json["playerOverlays", "playerOverlayRenderer", "autoplay", "playerOverlayAutoplayRenderer", "item", "compactVideoRenderer", "videoId"]
+        let flag = { (present: Bool) in present ? "yes" : "no" }
+        return """
+        Queue summary:
+          • Parsed songs: \(ids.count)
+          • Seed positions: \(seeds.isEmpty ? "none" : seeds.joined(separator: ", "))
+          • Has first parsed song: \(flag(!ids.isEmpty))
+          • Has second parsed song: \(flag(ids.count > 1))
+          • Has autoplay overlay: \(flag(autoplay.string != nil))
+          • Has continuation: \(flag(panel["continuations"][0]["nextRadioContinuationData", "continuation"].string != nil))
+        """
+    }
+
+    static func sanitized(_ value: JSON) -> JSON {
+        switch value {
+        case let .object(object):
+            .object(Dictionary(uniqueKeysWithValues: object.keys.sorted().enumerated().map { index, key in
+                (Self.diagnosticKeys.contains(key) ? key : "[REDACTED_KEY_\(index)]", Self.sanitized(object[key] ?? .null))
+            }))
+        case let .array(array): .array(array.map(Self.sanitized))
+        case .null: .null
+        default: "[REDACTED]"
+        }
+    }
+
+    static func ratingAudit(_ data: Data) -> String {
+        guard let json = try? JSON(data: data) else { return "\n👍 Queue rating audit (redacted): unavailable (non-JSON response)" }
+        let rows = json.values("playlistPanelVideoRenderer").filter { $0.kind == "object" }
+        let direct = rows.count { $0["menu", "menuRenderer", "topLevelButtons"].array.contains { $0["likeButtonRenderer"].exists } }
+        let shapes = rows.flatMap { row in
+            row["menu", "menuRenderer", "items"].array.compactMap { Self.toggleShape($0["toggleMenuServiceItemRenderer"], videoID: row["videoId"].string) }
+        }
+        let lines = ["Queue rows: \(rows.count)", "Rows with direct like status: \(direct)", "Rating toggles: \(shapes.count)"]
+            + Section.tally(shapes).sorted { $0.key < $1.key }.map { "\($0.value)× \($0.key)" }
+        return "\n👍 Queue rating audit (redacted):\n" + lines.map { "  • \($0)\n" }.joined()
+    }
+
+    private static func toggleShape(_ toggle: JSON, videoID: String?) -> String? {
+        guard case .object = toggle else { return nil }
+        let endpoints = ["defaultServiceEndpoint", "toggledServiceEndpoint"].map { Self.endpoint(toggle[$0], videoID: videoID) }
+        guard endpoints.contains(where: { $0 != nil }) else { return nil }
+        let state = switch toggle["isToggled"] {
+        case let .bool(value): String(value)
+        case .null: "absent"
+        default: "invalid"
+        }
+        let targets = endpoints.compactMap { $0?.target }
+        let target = targets.isEmpty ? "missing" : (targets.allSatisfy { $0 == "match" } ? "match" : (targets.contains("mismatch") ? "mismatch" : "invalid"))
+        return "isToggled=\(state) default=\(endpoints[0]?.status ?? "none") toggled=\(endpoints[1]?.status ?? "none") targets=\(target)"
+    }
+
+    private static func endpoint(_ endpoint: JSON, videoID: String?) -> (status: String, target: String)? {
+        let like = endpoint["likeEndpoint"]
+        guard like.exists else { return nil }
+        guard case .object = like else { return ("malformed", "invalid") }
+        let status = like["status"].string.map { ["LIKE", "DISLIKE", "INDIFFERENT"].contains($0) ? $0 : "other" } ?? "missing"
+        guard let videoID, let target = like["target", "videoId"].string else { return (status, "missing") }
+        return (status, videoID == target ? "match" : "mismatch")
+    }
+}
+
+```
 
 ### Core Architecture Module: `Sources/Kaset/Models/AI/QueueAnalysisSummary.swift`
 ```
@@ -56,35 +168,21 @@ struct QueueAnalysisSummary: Equatable {
 
     @Guide(description: "A concise 3-5 sentence analysis of the queue's flow, taste, and momentum. Natural prose only.")
     let summary: String
-
-    var displayText: String {
-        self.summary.trimmingCharacters(in: .whitespacesAndNewlines)
-    }
 }
 
 @available(macOS 26.0, *)
 extension QueueAnalysisSummary.PartiallyGenerated {
     var displayText: String? {
-        if let summary, !summary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return summary.trimmingCharacters(in: .whitespacesAndNewlines)
+        let trimmed = { (text: String?) in text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "" }
+        if !trimmed(self.summary).isEmpty {
+            return trimmed(self.summary)
         }
-
-        var parts: [String] = []
-
-        if let opening, !opening.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            parts.append(opening.trimmingCharacters(in: .whitespacesAndNewlines))
-        }
-
-        if let vibe, !vibe.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            parts.append("Vibe: \(vibe.trimmingCharacters(in: .whitespacesAndNewlines)).")
-        }
-
-        if let highlights, !highlights.isEmpty {
-            parts.append(highlights.joined(separator: ", "))
-        }
-
-        guard !parts.isEmpty else { return nil }
-        return parts.joined(separator: " ")
+        let parts = [
+            trimmed(self.opening),
+            trimmed(self.vibe).isEmpty ? "" : "Vibe: \(trimmed(self.vibe)).",
+            self.highlights?.joined(separator: ", ") ?? "",
+        ].filter { !$0.isEmpty }
+        return parts.isEmpty ? nil : parts.joined(separator: " ")
     }
 }
 
@@ -159,256 +257,20 @@ extension LoadingState: Equatable {
 
 ### Core Architecture Module: `Sources/Kaset/Models/QueueDisplayMode.swift`
 ```
-import Foundation
-
-enum QueueDisplayMode: String, Codable, CaseIterable {
+enum QueueDisplayMode: String {
     case popup
     case sidepanel
-
-    var displayName: String {
-        switch self {
-        case .popup: "Popup"
-        case .sidepanel: "Side Panel"
-        }
-    }
-
-    var description: String {
-        switch self {
-        case .popup: "Compact overlay view"
-        case .sidepanel: "Full-width panel with reordering"
-        }
-    }
 }
 
 ```
 
-### Core Architecture Module: `Sources/Kaset/Services/AI/Tools/QueueTool.swift`
-```
-import Foundation
-import FoundationModels
-
-@available(macOS 26.0, *)
-@MainActor
-struct QueueTool: Tool {
-    private let playerService: PlayerService
-
-    private let logger = DiagnosticsLogger.ai
-
-    init(playerService: PlayerService) {
-        self.playerService = playerService
-    }
-
-    let name = "getCurrentQueue"
-
-    let description = """
-    Gets the current playback queue with track details.
-    Use this to understand what's in the queue before making changes.
-    Returns the current track, upcoming tracks, and queue length.
-    """
-
-    @Generable
-    struct Arguments {
-        @Guide(description: "Maximum number of tracks to return (default 20)")
-        let limit: Int
-    }
-
-    typealias Output = String
-
-    nonisolated func call(arguments: Arguments) async throws -> String {
-        await MainActor.run {
-            let queue = self.playerService.queue
-            let currentIndex = self.playerService.activePlaybackQueueIndex
-            let limit = arguments.limit > 0 ? arguments.limit : 20
-
-            guard !queue.isEmpty else {
-                return "Queue is empty. No tracks are queued."
-            }
-
-            var output = "Current Queue (\(queue.count) tracks):\n"
-
-            for (index, song) in queue.prefix(limit).enumerated() {
-                let marker = index == currentIndex ? "▶ NOW PLAYING" : "  "
-                output += "\(marker) \(index + 1). \"\(song.title)\" by \(song.artistsDisplay) [videoId: \(song.videoId)]\n"
-            }
-
-            if queue.count > limit {
-                output += "... and \(queue.count - limit) more tracks"
-            }
-
-            self.logger.debug("QueueTool returned \(queue.count) tracks")
-            return output
-        }
-    }
-}
-
-```
-
-### Core Architecture Module: `Sources/Kaset/Services/API/Parsers/RadioQueueParser.swift`
+### Core Architecture Module: `Sources/Kaset/Models/RadioQueueResult.swift`
 ```
 import Foundation
 
 struct RadioQueueResult {
     let songs: [Song]
     let continuationToken: String?
-}
-
-enum RadioQueueParser {
-    private static let logger = DiagnosticsLogger.api
-
-    static func parse(from data: [String: Any]) -> RadioQueueResult {
-        guard let contents = data["contents"] as? [String: Any],
-              let watchNextRenderer = contents["singleColumnMusicWatchNextResultsRenderer"] as? [String: Any],
-              let tabbedRenderer = watchNextRenderer["tabbedRenderer"] as? [String: Any],
-              let watchNextTabbedResults = tabbedRenderer["watchNextTabbedResultsRenderer"] as? [String: Any],
-              let tabs = watchNextTabbedResults["tabs"] as? [[String: Any]],
-              let firstTab = tabs.first,
-              let tabRenderer = firstTab["tabRenderer"] as? [String: Any],
-              let tabContent = tabRenderer["content"] as? [String: Any],
-              let musicQueueRenderer = tabContent["musicQueueRenderer"] as? [String: Any],
-              let queueContent = musicQueueRenderer["content"] as? [String: Any],
-              let playlistPanelRenderer = queueContent["playlistPanelRenderer"] as? [String: Any],
-              let playlistContents = playlistPanelRenderer["contents"] as? [[String: Any]]
-        else {
-            self.logger.debug("RadioQueueParser: Failed to parse radio queue structure. Top keys: \(data.keys.sorted())")
-            return RadioQueueResult(songs: [], continuationToken: nil)
-        }
-
-        var continuationToken: String?
-        if let continuations = playlistPanelRenderer["continuations"] as? [[String: Any]],
-           let firstContinuation = continuations.first,
-           let nextRadioData = firstContinuation["nextRadioContinuationData"] as? [String: Any],
-           let token = nextRadioData["continuation"] as? String
-        {
-            continuationToken = token
-        }
-
-        let songs = Self.parseSongs(from: playlistContents)
-        return RadioQueueResult(songs: songs, continuationToken: continuationToken)
-    }
-
-    static func parseContinuation(from data: [String: Any]) -> RadioQueueResult {
-        guard let continuationContents = data["continuationContents"] as? [String: Any],
-              let playlistPanelContinuation = continuationContents["playlistPanelContinuation"] as? [String: Any],
-              let contents = playlistPanelContinuation["contents"] as? [[String: Any]]
-        else {
-            return RadioQueueResult(songs: [], continuationToken: nil)
-        }
-
-        var continuationToken: String?
-        if let continuations = playlistPanelContinuation["continuations"] as? [[String: Any]],
-           let firstContinuation = continuations.first,
-           let nextRadioData = firstContinuation["nextRadioContinuationData"] as? [String: Any],
-           let token = nextRadioData["continuation"] as? String
-        {
-            continuationToken = token
-        }
-
-        let songs = Self.parseSongs(from: contents)
-        return RadioQueueResult(songs: songs, continuationToken: continuationToken)
-    }
-
-    private static func parseSongs(from playlistContents: [[String: Any]]) -> [Song] {
-        var songs: [Song] = []
-        for item in playlistContents {
-            let panelVideoRenderer: [String: Any]? = if let direct = item["playlistPanelVideoRenderer"] as? [String: Any] {
-                direct
-            } else if let wrapper = item["playlistPanelVideoWrapperRenderer"] as? [String: Any],
-                      let primary = wrapper["primaryRenderer"] as? [String: Any],
-                      let wrapped = primary["playlistPanelVideoRenderer"] as? [String: Any]
-            {
-                wrapped
-            } else {
-                nil
-            }
-
-            guard let panelVideoRenderer else {
-                continue
-            }
-
-            guard let videoId = panelVideoRenderer["videoId"] as? String else {
-                continue
-            }
-
-            let title = self.parseTitle(from: panelVideoRenderer)
-            let artists = self.parseArtists(from: panelVideoRenderer)
-            let thumbnailURL = self.parseThumbnail(from: panelVideoRenderer)
-            let duration = self.parseDuration(from: panelVideoRenderer)
-            let likeStatus = SongMetadataParser.parseLikeStatus(from: panelVideoRenderer)
-
-            let song = Song(
-                id: videoId,
-                title: title,
-                artists: artists,
-                album: nil,
-                duration: duration,
-                thumbnailURL: thumbnailURL,
-                videoId: videoId,
-                likeStatus: likeStatus,
-                isExplicit: ParsingHelpers.extractIsExplicit(from: panelVideoRenderer)
-            )
-            songs.append(song)
-        }
-
-        return songs
-    }
-
-    private static func parseTitle(from renderer: [String: Any]) -> String {
-        if let titleData = renderer["title"] as? [String: Any],
-           let runs = titleData["runs"] as? [[String: Any]],
-           let firstRun = runs.first,
-           let text = firstRun["text"] as? String
-        {
-            return text
-        }
-        return "Unknown"
-    }
-
-    private static func parseArtists(from renderer: [String: Any]) -> [Artist] {
-        var artists: [Artist] = []
-        guard let bylineData = renderer["longBylineText"] as? [String: Any],
-              let runs = bylineData["runs"] as? [[String: Any]]
-        else { return artists }
-
-        for run in runs {
-            guard let text = run["text"] as? String else { continue }
-            if text == " • " || text == " · " {
-                break
-            }
-            guard text != " & ", text != ", " else { continue }
-
-            let artistId: String = if let navEndpoint = run["navigationEndpoint"] as? [String: Any],
-                                      let browseEndpoint = navEndpoint["browseEndpoint"] as? [String: Any],
-                                      let browseId = browseEndpoint["browseId"] as? String
-            {
-                browseId
-            } else {
-                ParsingHelpers.stableId(title: "artist", components: text)
-            }
-            artists.append(Artist(id: artistId, name: text))
-        }
-        return artists
-    }
-
-    private static func parseThumbnail(from renderer: [String: Any]) -> URL? {
-        guard let thumbnail = renderer["thumbnail"] as? [String: Any],
-              let thumbnails = thumbnail["thumbnails"] as? [[String: Any]],
-              let lastThumb = thumbnails.last,
-              let urlString = lastThumb["url"] as? String
-        else { return nil }
-
-        let normalizedURL = urlString.hasPrefix("//") ? "https:" + urlString : urlString
-        return URL(string: normalizedURL)
-    }
-
-    private static func parseDuration(from renderer: [String: Any]) -> TimeInterval? {
-        guard let lengthText = renderer["lengthText"] as? [String: Any],
-              let runs = lengthText["runs"] as? [[String: Any]],
-              let firstRun = runs.first,
-              let text = firstRun["text"] as? String
-        else { return nil }
-
-        return ParsingHelpers.parseDuration(text)
-    }
 }
 
 ```
@@ -418,861 +280,738 @@ enum RadioQueueParser {
 import AudioToolbox
 import CoreAudio
 import Foundation
+import os
 import Synchronization
 
-final class EqualizerAudioEngine: EqualizerAudioEngineProtocol {
-    private static let fallbackSampleRate: Float64 = 48000
+final class EqualizerAudioEngine: EqualizerAudioOutput {
+    enum StartFailure: Error, Equatable {
+        case noAudioSource
+        case permissionDenied
+        case tapCreation(OSStatus)
+        case aggregateDeviceCreation
+        case invalidTapFormat
+        case ioProcInstall(OSStatus)
+        case engineStart(OSStatus)
 
-    private static let tapChannelCount: Int = 2
+        var userFacingMessage: String {
+            switch self {
+            case .noAudioSource, .permissionDenied, .tapCreation:
+                String(localized: "Open System Settings → Privacy & Security → Screen & System Audio Recording and enable Kaset, then toggle the equalizer on again.")
+            case .aggregateDeviceCreation:
+                String(localized: "Couldn't create the equalizer audio device. Restarting Kaset usually fixes this.")
+            case .invalidTapFormat:
+                String(localized: "The system didn't report a valid audio format for Kaset's output. Try disabling the equalizer, starting playback, then enabling it again.")
+            case let .ioProcInstall(status):
+                String(localized: "Couldn't install the audio I/O proc (\(status)).")
+            case let .engineStart(status):
+                String(localized: "Audio engine failed to start: \("AudioDeviceStart: \(status)")")
+            }
+        }
+    }
 
     struct RenderParameters: Equatable {
-        let preampLinear: Float
-        let wetMixTarget: Float
-
-        static let unity = Self(preampLinear: 1, wetMixTarget: 1)
+        var preampLinear: Float = 1
+        var wetMixTarget: Float = 1
     }
 
-    private(set) var isRunning: Bool = false
+    private struct Running {
+        let tap: ProcessTap
+        let procID: AudioDeviceIOProcID
+        let sampleRate: Float64
+    }
 
-    private let hasObservedAudioStorage = Atomic<Bool>(false)
+    private struct Limiter {
+        var envelope: Float = 0
+        var gain: Float = 1
+
+        mutating func step(level: Float) -> Float {
+            let coefficient: Float = level > self.envelope ? 0.959 : 0.9999
+            self.envelope = coefficient * self.envelope + (1 - coefficient) * level
+            self.gain += ((self.envelope > 0.99 ? 0.99 / self.envelope : 1) - self.gain) * 0.04
+            return self.gain
+        }
+    }
+
+    let parameters = OSAllocatedUnfairLock(initialState: RenderParameters())
+    private let observedAudio = Atomic<Bool>(false)
+    private let filters = EQBand.defaultBands.map(BiquadFilter.init(band:))
+    private var running: Running?
+    private var latest = RenderParameters()
+    private var wetMix: Float = 1
+    private var limiter = Limiter()
+
+    var isRunning: Bool {
+        self.running != nil
+    }
 
     var hasObservedAudio: Bool {
-        self.hasObservedAudioStorage.load(ordering: .acquiring)
-    }
-
-    private let tapHelper = ProcessTapHelper()
-
-    private var ioProcID: AudioDeviceIOProcID?
-
-    private var renderFormat: AudioStreamBasicDescription?
-
-    private let filters: [BiquadFilter]
-
-    private let parameterSlots: UnsafeMutablePointer<RenderParameters>
-    private let publishedParameterSlot = Atomic<Int>(0)
-    private let readerReservedParameterSlot = Atomic<Int>(-1)
-    private let parameterWriterLock = NSLock()
-    private var writerParameterSlot = 0
-    private var cachedRenderParameters = RenderParameters.unity
-
-    private var wetMix: Float = 1
-
-    private var envStereo: Float = 0
-    private var envMono: Float = 0
-    private var limiterGainStereo: Float = 1
-    private var limiterGainMono: Float = 1
-
-    private let bands: [EQBand]
-
-    private let logger = DiagnosticsLogger.equalizer
-
-    init(bands: [EQBand] = EQBand.defaultBands) {
-        self.bands = bands
-        self.filters = bands.map { _ in BiquadFilter() }
-        self.parameterSlots = UnsafeMutablePointer<RenderParameters>.allocate(capacity: 3)
-        self.parameterSlots.initialize(repeating: .unity, count: 3)
+        self.observedAudio.load(ordering: .acquiring)
     }
 
     deinit {
-        if let procID = self.ioProcID {
-            let aggregateID = self.tapHelper.aggregateDeviceID
-            if aggregateID != kAudioObjectUnknown {
-                AudioDeviceStop(aggregateID, procID)
-                AudioDeviceDestroyIOProcID(aggregateID, procID)
-            }
-        }
-        self.parameterSlots.deinitialize(count: 3)
-        self.parameterSlots.deallocate()
+        self.stop()
     }
 
-    func start() -> Result<Void, StartFailure> {
-        guard !self.isRunning else { return .success(()) }
-
-        self.hasObservedAudioStorage.store(false, ordering: .releasing)
-
-        self.envStereo = 0
-        self.envMono = 0
-        self.limiterGainStereo = 1
-        self.limiterGainMono = 1
-
-        switch self.tapHelper.start() {
-        case .success:
-            break
-        case let .failure(reason):
-            return .failure(.tap(reason))
+    func start() throws(StartFailure) {
+        guard self.running == nil else { return }
+        self.observedAudio.store(false, ordering: .releasing)
+        self.limiter = Limiter()
+        let tap = try ProcessTap.create()
+        do {
+            self.running = try self.startIOProc(tap)
+        } catch {
+            DiagnosticsLogger.equalizer.error("Equalizer I/O start failed: \(String(describing: error))")
+            tap.destroy()
+            throw error
         }
-
-        let aggregateID = self.tapHelper.aggregateDeviceID
-
-        var sampleRate: Float64 = 0
-        var srateSize = UInt32(MemoryLayout<Float64>.size)
-        var srateAddr = AudioObjectPropertyAddress(
-            mSelector: kAudioDevicePropertyNominalSampleRate,
-            mScope: kAudioObjectPropertyScopeGlobal,
-            mElement: kAudioObjectPropertyElementMain
-        )
-        let srateStatus = AudioObjectGetPropertyData(
-            aggregateID, &srateAddr, 0, nil, &srateSize, &sampleRate
-        )
-        guard srateStatus == noErr, sampleRate > 0 else {
-            self.logger.error("aggregate sample rate read failed: \(srateStatus)")
-            self.tapHelper.stop()
-            return .failure(.invalidTapFormat)
-        }
-        let format = Self.stereoFloat32NonInterleaved(sampleRate: sampleRate)
-        self.renderFormat = format
-
-        let selfRef = Unmanaged.passUnretained(self).toOpaque()
-        var procID: AudioDeviceIOProcID?
-        let createStatus = AudioDeviceCreateIOProcID(
-            aggregateID, kasetEQIOProc, selfRef, &procID
-        )
-        guard createStatus == noErr, let procID else {
-            self.logger.error("AudioDeviceCreateIOProcID failed: \(createStatus)")
-            self.tapHelper.stop()
-            return .failure(.ioProcInstall(createStatus))
-        }
-        self.ioProcID = procID
-
-        let startStatus = AudioDeviceStart(aggregateID, procID)
-        guard startStatus == noErr else {
-            self.logger.error("AudioDeviceStart failed: \(startStatus)")
-            AudioDeviceDestroyIOProcID(aggregateID, procID)
-            self.ioProcID = nil
-            self.tapHelper.stop()
-            return .failure(.engineStart("AudioDeviceStart: \(startStatus)"))
-        }
-
-        self.isRunning = true
-        self.logger.info("HAL I/O proc started at \(sampleRate) Hz")
-        return .success(())
     }
 
     func stop() {
-        if let procID = self.ioProcID {
-            let aggregateID = self.tapHelper.aggregateDeviceID
-            if aggregateID != kAudioObjectUnknown {
-                AudioDeviceStop(aggregateID, procID)
-                AudioDeviceDestroyIOProcID(aggregateID, procID)
-            }
-            self.ioProcID = nil
-        }
-        self.tapHelper.stop()
-        self.renderFormat = nil
-        self.isRunning = false
-        self.hasObservedAudioStorage.store(false, ordering: .releasing)
+        guard let running else { return }
+        self.running = nil
+        AudioDeviceStop(running.tap.aggregateID, running.procID)
+        AudioDeviceDestroyIOProcID(running.tap.aggregateID, running.procID)
+        running.tap.destroy()
+        self.observedAudio.store(false, ordering: .releasing)
     }
 
     func apply(settings: EQSettings) {
-        let sampleRate = Float(self.renderFormat?.mSampleRate ?? Self.fallbackSampleRate)
-        let totalGainDB = settings.preampDB + settings.autoTrimDB
-        let params = RenderParameters(
-            preampLinear: powf(10, totalGainDB / 20),
-            wetMixTarget: settings.isEnabled ? 1 : 0
-        )
-        self.parameterWriterLock.lock()
-        let published = self.writerParameterSlot
-        let reserved = self.readerReservedParameterSlot.load(ordering: .sequentiallyConsistent)
-        var nextSlot = (published + 1) % 3
-        if nextSlot == reserved {
-            nextSlot = (nextSlot + 1) % 3
+        let sampleRate = Float(self.running?.sampleRate ?? 48000)
+        self.parameters.withLock {
+            $0 = RenderParameters(preampLinear: powf(10, (settings.preampDB + settings.autoTrimDB) / 20), wetMixTarget: settings.isEnabled ? 1 : 0)
         }
-        self.parameterSlots[nextSlot] = params
-        self.publishedParameterSlot.store(nextSlot, ordering: .sequentiallyConsistent)
-        self.writerParameterSlot = nextSlot
-        self.parameterWriterLock.unlock()
-        for (index, band) in self.bands.enumerated() {
-            guard index < settings.bandGainsDB.count else { break }
-            let gainDB = settings.bandGainsDB[index]
-            switch band.type {
-            case .peaking:
-                self.filters[index].setPeakingEQ(
-                    frequency: band.frequencyHz,
-                    q: band.q,
-                    gainDB: gainDB,
-                    sampleRate: sampleRate
-                )
-            case .lowShelf:
-                self.filters[index].setLowShelf(
-                    frequency: band.frequencyHz,
-                    slope: band.q,
-                    gainDB: gainDB,
-                    sampleRate: sampleRate
-                )
-            case .highShelf:
-                self.filters[index].setHighShelf(
-                    frequency: band.frequencyHz,
-                    slope: band.q,
-                    gainDB: gainDB,
-                    sampleRate: sampleRate
-                )
-            }
+        for (filter, gainDB) in zip(self.filters, settings.bandGainsDB) {
+            filter.configure(gainDB: gainDB, sampleRate: sampleRate)
         }
     }
 
-    func performRender(
-        inputBuffers: UnsafePointer<AudioBufferList>,
-        frameCount: UInt32,
-        outputBuffers: UnsafeMutablePointer<AudioBufferList>
-    ) {
-        let mutableInput = UnsafeMutableAudioBufferListPointer(
-            UnsafeMutablePointer(mutating: inputBuffers)
-        )
-        let mutableOutput = UnsafeMutableAudioBufferListPointer(outputBuffers)
-        let frames = Int(frameCount)
-
-        let channelCount = min(mutableInput.count, mutableOutput.count)
-        for channelIndex in 0 ..< channelCount {
-            guard let src = mutableInput[channelIndex].mData?
-                .bindMemory(to: Float.self, capacity: frames),
-                let dst = mutableOutput[channelIndex].mData?
-                .bindMemory(to: Float.self, capacity: frames)
-            else {
-                continue
-            }
-            dst.update(from: src, count: frames)
-            if !self.hasObservedAudioStorage.load(ordering: .relaxed),
-               UnsafeBufferPointer(start: src, count: frames).contains(where: { $0 != 0 })
-            {
-                self.hasObservedAudioStorage.store(true, ordering: .releasing)
+    func performRender(input: UnsafePointer<AudioBufferList>, output: UnsafeMutablePointer<AudioBufferList>, frameCount: Int) {
+        let inputs = UnsafeMutableAudioBufferListPointer(UnsafeMutablePointer(mutating: input))
+        let outputs = UnsafeMutableAudioBufferListPointer(output)
+        let count = min(inputs.count, outputs.count)
+        for index in 0 ..< count {
+            guard let dry = Self.samples(inputs[index], frameCount), let wet = Self.samples(outputs[index], frameCount) else { continue }
+            wet.update(from: dry, count: frameCount)
+            if !self.observedAudio.load(ordering: .relaxed), UnsafeBufferPointer(start: dry, count: frameCount).contains(where: { $0 != 0 }) {
+                self.observedAudio.store(true, ordering: .releasing)
             }
         }
-
-        let publishedParams = self.readPublishedRenderParameters()
-        let gain = publishedParams.preampLinear
+        guard count > 0, let left = Self.samples(outputs[0], frameCount), let leftDry = Self.samples(inputs[0], frameCount) else { return }
+        let right = count > 1 ? Self.samples(outputs[1], frameCount) : nil
+        let rightDry = count > 1 ? Self.samples(inputs[1], frameCount) : nil
+        guard count == 1 || (right != nil && rightDry != nil) else { return }
+        for filter in self.filters {
+            filter.process(left, right, frameCount: frameCount)
+        }
+        self.latest = self.parameters.withLockIfAvailable { $0 } ?? self.latest
+        let params = self.latest
         var mix = self.wetMix
-        let target = publishedParams.wetMixTarget
-        let filters = self.filters
-        let filterCount = filters.count
-
-        if channelCount >= 2 {
-            guard let leftPtr = mutableOutput[0].mData?
-                .bindMemory(to: Float.self, capacity: frames),
-                let rightPtr = mutableOutput[1].mData?
-                .bindMemory(to: Float.self, capacity: frames),
-                let dryLeft = mutableInput[0].mData?
-                .bindMemory(to: Float.self, capacity: frames),
-                let dryRight = mutableInput[1].mData?
-                .bindMemory(to: Float.self, capacity: frames)
-            else {
-                return
-            }
-            for filterIndex in 0 ..< filterCount {
-                filters[filterIndex].processNonInterleavedStereo(
-                    left: leftPtr,
-                    right: rightPtr,
-                    frameCount: frames
-                )
-            }
-            var env = self.envStereo
-            var gR = self.limiterGainStereo
-            for index in 0 ..< frames {
-                mix += (target - mix) * Self.crossfadeAlpha
-                let lSample = leftPtr[index] * gain
-                let rSample = rightPtr[index] * gain
-                let (wetL, wetR) = Self.limiterProcessStereo(
-                    left: lSample, right: rSample, envelope: &env, gain: &gR
-                )
-                leftPtr[index] = dryLeft[index] * (1 - mix) + wetL * mix
-                rightPtr[index] = dryRight[index] * (1 - mix) + wetR * mix
-            }
-            self.envStereo = env
-            self.limiterGainStereo = gR
-        } else if channelCount == 1 {
-            guard let ptr = mutableOutput[0].mData?
-                
-```
-
-### Core Architecture Module: `Sources/Kaset/Services/Audio/EqualizerAudioEngineProtocol.swift`
-```
-import Foundation
-
-protocol EqualizerAudioEngineProtocol: AnyObject {
-    var isRunning: Bool { get }
-    var hasObservedAudio: Bool { get }
-    func start() -> Result<Void, EqualizerAudioEngine.StartFailure>
-    func stop()
-    func apply(settings: EQSettings)
-}
-
-```
-
-### Core Architecture Module: `Sources/Kaset/Services/Player/PlayerQueueModels.swift`
-```
-import Foundation
-
-struct QueueEntry: Identifiable, Hashable {
-    enum Source: String, Hashable, Codable {
-        case queued
-        case suggested
+        for index in 0 ..< frameCount {
+            mix += (params.wetMixTarget - mix) * 0.002
+            let wetLeft = left[index] * params.preampLinear
+            let wetRight = (right?[index] ?? 0) * params.preampLinear
+            let gain = self.limiter.step(level: max(abs(wetLeft), abs(wetRight))) * mix
+            left[index] = leftDry[index] * (1 - mix) + wetLeft * gain
+            right?[index] = (rightDry?[index] ?? 0) * (1 - mix) + wetRight * gain
+        }
+        self.wetMix = mix
     }
 
-    let id: UUID
-    let song: Song
-    var source: Source = .queued
-}
-
-struct QueuePlaybackContext: Equatable {
-    let entryID: UUID?
-    let index: Int
-    let requestGeneration: Int
-    let navigationGeneration: Int
-}
-
-struct PlaybackNavigationContext: Equatable {
-    let requestGeneration: Int
-    let navigationGeneration: Int
-}
-
-enum RadioQueueFetchOutcome: Equatable {
-    case applied
-    case unavailable
-    case queueMutated
-    case superseded
-}
-
-struct PendingNativeQueueAdvance: Equatable {
-    let sourceEntryID: UUID?
-    let sourceVideoId: String
-    let targetEntryID: UUID
-    let targetVideoId: String
-    let generation: Int
-    let fallbackDeadline: ContinuousClock.Instant
-}
-
-struct QueueState {
-    enum PlaybackOwner: Equatable {
-        case none
-        case queueEntry(id: UUID, progress: TimeInterval, duration: TimeInterval)
-        case detached(song: Song, episode: ArtistEpisode?, progress: TimeInterval, duration: TimeInterval)
+    private static func samples(_ buffer: AudioBuffer, _ frames: Int) -> UnsafeMutablePointer<Float>? {
+        buffer.mData?.bindMemory(to: Float.self, capacity: frames)
     }
 
-    let entries: [QueueEntry]
-    let currentIndex: Int
-    let shouldResumePlayback: Bool
-    let wasPlaybackEnded: Bool
-    let shuffleMode: PlayerService.ShuffleMode
-    let mixContinuation: String?
-    let mixContinuationRequiresAuth: Bool
-    let queueOrderBeforeShuffle: [QueueEntry]?
-    let playbackOwner: PlaybackOwner
-
-    init(
-        entries: [QueueEntry],
-        currentIndex: Int,
-        shouldResumePlayback: Bool = false,
-        wasPlaybackEnded: Bool = false,
-        shuffleMode: PlayerService.ShuffleMode = .off,
-        mixContinuation: String? = nil,
-        mixContinuationRequiresAuth: Bool = false,
-        queueOrderBeforeShuffle: [QueueEntry]? = nil,
-        playbackOwner: PlaybackOwner = .none
-    ) {
-        self.entries = entries
-        self.currentIndex = currentIndex
-        self.shouldResumePlayback = shouldResumePlayback
-        self.wasPlaybackEnded = wasPlaybackEnded
-        self.shuffleMode = shuffleMode
-        self.mixContinuation = mixContinuation
-        self.mixContinuationRequiresAuth = mixContinuationRequiresAuth
-        self.queueOrderBeforeShuffle = queueOrderBeforeShuffle
-        self.playbackOwner = playbackOwner
+    private func startIOProc(_ tap: ProcessTap) throws(StartFailure) -> Running {
+        guard let rate = ProcessTap.read(tap.aggregateID, kAudioDevicePropertyNominalSampleRate, Float64(0)), rate > 0 else {
+            throw .invalidTapFormat
+        }
+        var procID: AudioDeviceIOProcID?
+        let status = AudioDeviceCreateIOProcIDWithBlock(&procID, tap.aggregateID, nil) { [unowned self] _, input, _, output, _ in
+            let bytes = UnsafeMutableAudioBufferListPointer(output).first?.mDataByteSize ?? 0
+            self.performRender(input: input, output: output, frameCount: Int(bytes) / MemoryLayout<Float>.size)
+        }
+        guard status == noErr, let procID else { throw .ioProcInstall(status) }
+        let startStatus = AudioDeviceStart(tap.aggregateID, procID)
+        guard startStatus == noErr else {
+            AudioDeviceDestroyIOProcID(tap.aggregateID, procID)
+            throw .engineStart(startStatus)
+        }
+        return Running(tap: tap, procID: procID, sampleRate: rate)
     }
 }
 
 ```
 
-### Core Architecture Module: `Sources/Kaset/Services/Player/PlayerService+Queue.swift`
+### Core Architecture Module: `Sources/Kaset/Services/Auth/AuthState.swift`
 ```
-// swiftlint:disable file_length
 import Foundation
+
+enum AuthState: Equatable {
+    case initializing
+    case loggedOut
+    case loggingIn
+    case loggedIn(sapisid: String)
+
+    var isLoggedIn: Bool {
+        if case .loggedIn = self {
+            true
+        } else {
+            false
+        }
+    }
+
+    var isInitializing: Bool {
+        self == .initializing
+    }
+
+    var sapisid: String? {
+        if case let .loggedIn(sapisid) = self {
+            sapisid
+        } else {
+            nil
+        }
+    }
+}
+
+```
+
+### Core Architecture Module: `Sources/Kaset/Services/Player/MusicPlaybackState.swift`
+```
+import Foundation
+
+enum MusicPlaybackState: Equatable {
+    case idle
+    case loading
+    case playing
+    case paused
+    case buffering
+    case ended
+    case error(String)
+
+    var isPlaying: Bool {
+        self == .playing
+    }
+}
+
+enum MusicRepeatMode: String {
+    case off
+    case all
+    case one
+
+    var next: MusicRepeatMode {
+        switch self {
+        case .off: .all
+        case .all: .one
+        case .one: .off
+        }
+    }
+}
+
+enum MusicShuffleMode: String, CaseIterable, Codable {
+    case off
+    case on
+    case smart
+}
+
+```
+
+### Core Architecture Module: `Sources/Kaset/Services/Player/MusicQueueEditor.swift`
+```
+import Foundation
+import Observation
 
 @MainActor
-extension PlayerService {
-    func playQueue(_ songs: [Song], startingAt index: Int = 0) async {
-        guard !songs.isEmpty else { return }
-        await self.playQueue(songs, startingAt: index, deferringSmartShuffleFill: false)
+@Observable
+final class MusicQueueEditor {
+    struct OwnedItem {
+        let item: MusicTransport.Item
+        let progress: TimeInterval
+        let duration: TimeInterval
     }
 
-    @discardableResult
-    func playQueue(_ songs: [Song], startingAt index: Int = 0, deferringSmartShuffleFill: Bool) async -> Int? {
-        guard !songs.isEmpty else { return nil }
-        let intent = self.beginMusicPlaybackIntent()
-        return await self.playQueue(
-            songs,
-            startingAt: index,
-            deferringSmartShuffleFill: deferringSmartShuffleFill,
-            intent: intent
+    struct Snapshot {
+        enum Owner {
+            case none
+            case entry(UUID, progress: TimeInterval, duration: TimeInterval)
+            case detached(Song, episode: ArtistEpisode?, progress: TimeInterval, duration: TimeInterval)
+        }
+
+        let queue: PlaybackQueue
+        let shuffleMode: MusicShuffleMode
+        let mix: MusicQueueLoader.Mix?
+        let owner: Owner
+        let resumes: Bool
+        let ended: Bool
+    }
+
+    static let maxHistory = 10
+
+    @ObservationIgnored private unowned let player: PlayerService
+    private var undoStack: [Snapshot] = []
+    private var redoStack: [Snapshot] = []
+
+    init(player: PlayerService) {
+        self.player = player
+    }
+
+    var canUndo: Bool {
+        !self.undoStack.isEmpty
+    }
+
+    var canRedo: Bool {
+        !self.redoStack.isEmpty
+    }
+
+    func appendToQueue(_ songs: [Song]) {
+        guard !songs.isEmpty else { return }
+        self.commit { $0.append(songs.map { QueueEntry(song: $0) }) }
+    }
+
+    func insertNextInQueue(_ songs: [Song]) {
+        guard !songs.isEmpty else { return }
+        self.commit { $0.insertNext(songs.map { QueueEntry(song: $0) }) }
+    }
+
+    func removeFromQueue(entryIDs: Set<UUID>) {
+        guard self.player.queueEntries.contains(where: { entryIDs.contains($0.id) }) else { return }
+        self.commit { $0.remove { entryIDs.contains($0.id) } }
+    }
+
+    func reorderQueue(entryID: UUID, before targetID: UUID?) {
+        guard entryID != self.player.queueEntryIDOwningCurrentPlayback,
+              targetID.map({ self.player.playbackQueue.entry(id: $0) != nil }) ?? true
+        else { return }
+        var queue = self.player.playbackQueue
+        guard queue.move(entryID, before: targetID) else { return }
+        self.commit { $0 = queue }
+    }
+
+    func removeDuplicateQueueEntries() {
+        guard self.player.queueHasDuplicateEntries else { return }
+        let owner = self.player.queueEntryIDOwningCurrentPlayback
+        self.commit { $0.removeDuplicates(preferring: owner) }
+    }
+
+    func shuffleQueue() {
+        self.player.beginMusicPlaybackIntent()
+        guard self.player.queueEntries.count > 1 else { return }
+        self.commit { $0.shuffle(rememberingOrder: false) }
+    }
+
+    func clearQueue() {
+        let player = self.player
+        player.beginMusicPlaybackIntent()
+        self.recordUndo()
+        player.transport.clearBackStack()
+        player.queueLoader.cancelPendingWork()
+        player.renewQueueContext()
+        let kept = player.currentTrack.map { QueueEntry(id: player.queueEntryIDOwningCurrentPlayback ?? UUID(), song: $0) }
+        self.commit(recordingUndo: false) { $0 = PlaybackQueue(entries: kept.map { [$0] } ?? []) }
+    }
+
+    func stopAndClearQueue(intent: MusicPlaybackIntent) async {
+        let player = self.player
+        guard player.acceptsMusicPlaybackIntent(intent) else { return }
+        let snapshot = self.snapshot()
+        player.transport.stop()
+        player.queueLoader.cancelPendingWork()
+        player.renewQueueContext()
+        self.push(snapshot)
+        player.transport.clearBackStack()
+        player.playbackQueue = PlaybackQueue()
+        player.session.clearSaved()
+    }
+
+    func toggleShuffle() {
+        self.player.beginMusicPlaybackIntent()
+        self.setShuffleMode(self.player.shuffleEnabled ? .off : .on)
+    }
+
+    func cycleShuffleMode() {
+        self.player.beginMusicPlaybackIntent()
+        switch self.player.shuffleMode {
+        case .off: self.setShuffleMode(.on)
+        case .on: self.setShuffleMode(self.player.smartShuffleConfig().isEnabled ? .smart : .off)
+        case .smart: self.setShuffleMode(.off)
+        }
+    }
+
+    func cycleRepeatMode() {
+        self.player.repeatMode = self.player.repeatMode.next
+        self.player.session.savePreferences()
+        self.player.webSync.syncInjection()
+    }
+
+    func setShuffleMode(_ mode: MusicShuffleMode) {
+        let player = self.player
+        let previous = player.shuffleMode
+        guard mode != previous else { return }
+        let owner = player.queueEntryIDOwningCurrentPlayback
+        self.commit { queue in
+            player.shuffleMode = mode
+            if previous == .smart {
+                player.queueLoader.resetSmartShuffle()
+                queue = queue.strippingSuggestions(keeping: owner)
+            }
+            if mode == .off {
+                queue.unshuffle()
+            } else {
+                queue.shuffle(rememberingOrder: previous == .off)
+            }
+        }
+        player.session.savePreferences()
+        if mode == .smart {
+            player.queueLoader.scheduleSmartFill()
+        }
+    }
+
+    func undoQueue(intent: MusicPlaybackIntent) async {
+        guard self.player.acceptsMusicPlaybackIntent(intent), let snapshot = self.undoStack.popLast() else { return }
+        self.redoStack.append(self.snapshot())
+        self.restore(snapshot)
+    }
+
+    func redoQueue(intent: MusicPlaybackIntent) async {
+        guard self.player.acceptsMusicPlaybackIntent(intent), let snapshot = self.redoStack.popLast() else { return }
+        self.undoStack.append(self.snapshot())
+        self.restore(snapshot)
+    }
+
+    func clearHistory() {
+        self.undoStack.removeAll()
+        self.redoStack.removeAll()
+    }
+
+    func recordUndo() {
+        self.push(self.snapshot())
+    }
+
+    func commit(recordingUndo: Bool = true, _ change: (inout PlaybackQueue) -> Void) {
+        if recordingUndo {
+            self.recordUndo()
+            self.player.transport.clearBackStack()
+        }
+        change(&self.player.playbackQueue)
+        self.didMutate()
+    }
+
+    func didMutate() {
+        self.player.webSync.syncInjection()
+        self.player.enricher.queueDidChange()
+        self.player.session.save()
+    }
+
+    private func push(_ snapshot: Snapshot) {
+        self.undoStack.append(snapshot)
+        if self.undoStack.count > Self.maxHistory {
+            self.undoStack.removeFirst()
+        }
+        self.redoStack.removeAll()
+    }
+
+    private func snapshot() -> Snapshot {
+        let player = self.player
+        var queue = player.playbackQueue
+        queue.mapSongs(QueueSongMetadata.strippingAccountMetadata)
+        let owner: Snapshot.Owner = if let id = player.queueEntryIDOwningCurrentPlayback {
+            .entry(id, progress: player.progress, duration: player.duration)
+        } else if let track = player.currentTrack {
+            .detached(
+                QueueSongMetadata.strippingAccountMetadata(track), episode: player.currentEpisode,
+                progress: player.progress, duration: player.duration
+            )
+        } else {
+            .none
+        }
+        return Snapshot(
+            queue: queue, shuffleMode: player.shuffleMode, mix: player.queueLoader.mix, owner: owner,
+            resumes: player.binding.wantsPlayback, ended: player.state == .ended
         )
     }
 
-    @discardableResult
-    func playQueue(
-        _ songs: [Song],
-        startingAt index: Int,
-        deferringSmartShuffleFill: Bool,
-        intent: MusicPlaybackIntent
-    ) async -> Int? {
-        guard let installedQueue = self.installQueue(
-            songs,
-            startingAt: index,
-            deferringSmartShuffleFill: deferringSmartShuffleFill,
-            intent: intent
-        ) else { return nil }
-        return await self.startInstalledQueue(installedQueue)
+    private func restore(_ snapshot: Snapshot) {
+        let player = self.player
+        player.queueLoader.cancelPendingWork()
+        player.renewQueueContext()
+        player.transport.clearBackStack()
+        let downgrades = snapshot.shuffleMode == .smart && !player.smartShuffleConfig().isEnabled
+        let owned = self.ownedItem(for: snapshot.owner, in: snapshot.queue)
+        player.playbackQueue = downgrades ? snapshot.queue.strippingSuggestions(keeping: owned?.item.entryID) : snapshot.queue
+        player.shuffleMode = downgrades ? .on : snapshot.shuffleMode
+        player.queueLoader.mix = snapshot.mix
+        player.session.savePreferences()
+        if let owned {
+            if snapshot.ended {
+                player.transport.present(owned.item, progress: owned.progress, duration: owned.duration, ended: true)
+            } else {
+                let startAt = owned.item.episode?.isLive == true ? nil : owned.progress
+                player.transport.start(owned.item, at: startAt, playing: snapshot.resumes)
+            }
+        } else {
+            player.transport.stop()
+        }
+        self.didMutate()
+        if player.shuffleMode == .smart {
+            player.queueLoader.scheduleSmartFill()
+        }
+    }
+
+    private func ownedItem(for owner: Snapshot.Owner, in queue: PlaybackQueue) -> OwnedItem? {
+        switch owner {
+        case .none:
+            return nil
+        case let .entry(id, progress, duration):
+            guard let entry = queue.entry(id: id) else { return nil }
+            return OwnedItem(item: MusicTransport.Item(song: entry.song, entryID: id, episode: nil), progress: progress, duration: duration)
+        case let .detached(song, episode, progress, duration):
+            return OwnedItem(item: MusicTransport.Item(song: song, entryID: nil, episode: episode), progress: progress, duration: duration)
+        }
+    }
+}
+
+```
+
+### Core Architecture Module: `Sources/Kaset/Services/Player/MusicQueueLoader.swift`
+```
+import Foundation
+import Observation
+
+@MainActor
+@Observable
+final class MusicQueueLoader {
+    struct Mix: Equatable {
+        let token: String
+        let requiresAuth: Bool
     }
 
     struct InstalledQueue {
         let intent: MusicPlaybackIntent
-        let playbackContextGeneration: Int
-        let queueGeneration: Int
-        let loadGeneration: Int?
+        let context: UUID
+        let isDeferred: Bool
     }
 
-    func installQueue(
-        _ songs: [Song],
-        startingAt index: Int,
-        deferringSmartShuffleFill: Bool,
-        intent: MusicPlaybackIntent
-    ) -> InstalledQueue? {
-        guard self.acceptsMusicPlaybackIntent(intent), !songs.isEmpty else { return nil }
-        let playbackContextGeneration = self.beginPlaybackRequest()
-        self.invalidateMixContinuationRequest()
-        self.resetSmartShuffleForNewQueue()
-        let loadGeneration: Int?
-        if deferringSmartShuffleFill {
-            loadGeneration = self.beginQueueLoading()
-        } else {
-            self.invalidateStaleQueueLoad()
-            loadGeneration = nil
+    private(set) var isApplyingSmartShuffle = false
+    @ObservationIgnored var mix: Mix?
+    @ObservationIgnored private(set) var isQueueLoading = false
+    @ObservationIgnored private unowned let player: PlayerService
+    @ObservationIgnored private var mixTask: Task<Bool, Never>?
+    @ObservationIgnored private var smartTask: Task<Void, Never>?
+    @ObservationIgnored private var seenSuggestions: Set<String> = []
+    @ObservationIgnored private var exhaustedSeeds: Set<String> = []
+
+    init(player: PlayerService) {
+        self.player = player
+    }
+
+    func cancelPendingWork() {
+        self.mixTask?.cancel()
+        self.mixTask = nil
+        self.mix = nil
+        self.isQueueLoading = false
+        self.resetSmartShuffle()
+    }
+
+    func resetSmartShuffle() {
+        self.smartTask?.cancel()
+        self.smartTask = nil
+        self.isApplyingSmartShuffle = false
+        self.seenSuggestions = []
+        self.exhaustedSeeds = []
+    }
+
+    func playQueue(_ songs: [Song], startingAt index: Int, deferringSmartShuffleFill: Bool, intent: MusicPlaybackIntent) async -> UUID? {
+        guard let installed = self.installQueue(songs, startingAt: index, deferringSmartShuffleFill: deferringSmartShuffleFill, intent: intent)
+        else { return nil }
+        return await self.startInstalledQueue(installed)
+    }
+
+    func installQueue(_ songs: [Song], startingAt index: Int, deferringSmartShuffleFill: Bool, intent: MusicPlaybackIntent) -> InstalledQueue? {
+        guard self.player.acceptsMusicPlaybackIntent(intent), !songs.isEmpty else { return nil }
+        var queue = PlaybackQueue(songs: songs, currentIndex: index)
+        if self.player.shuffleEnabled {
+            queue.shuffle(rememberingOrder: true)
         }
-        let queueGeneration = loadGeneration ?? self.queueLoadGeneration
-        self.clearForwardSkipNavigationStack()
-        self.recordQueueStateForUndo()
-        let safeIndex = max(0, min(index, songs.count - 1))
-        let entries = songs.map { QueueEntry(id: UUID(), song: $0) }
-        if self.shuffleEnabled, entries.count > 1 {
-            self.materializeShuffleQueue(
-                entries: entries,
-                startingAt: safeIndex,
-                recordUndo: false,
-                storesOriginalOrder: true
-            )
-            self.currentIndex = 0
-        } else {
-            self.queueOrderBeforeShuffle = nil
-            self.setQueue(entries: entries)
-            self.currentIndex = safeIndex
-        }
-        self.mixContinuationToken = nil
-        return InstalledQueue(
-            intent: intent,
-            playbackContextGeneration: playbackContextGeneration,
-            queueGeneration: queueGeneration,
-            loadGeneration: loadGeneration
-        )
+        self.beginContext(queue)
+        self.isQueueLoading = deferringSmartShuffleFill
+        return InstalledQueue(intent: intent, context: self.player.queueContext, isDeferred: deferringSmartShuffleFill)
     }
 
     @discardableResult
-    func startInstalledQueue(_ installedQueue: InstalledQueue) async -> Int? {
-        let playbackContextGeneration = installedQueue.playbackContextGeneration
-        let queueGeneration = installedQueue.queueGeneration
-        let loadGeneration = installedQueue.loadGeneration
-        guard self.acceptsMusicPlaybackIntent(installedQueue.intent) else { return loadGeneration }
-        if let entry = self.queueEntries[safe: self.currentIndex] {
-            await self.play(
-                song: entry.song,
-                webLoadStrategy: .standard,
-                queueEntryID: entry.id,
-                intent: installedQueue.intent
-            )
+    func startInstalledQueue(_ installed: InstalledQueue) async -> UUID? {
+        let token = installed.isDeferred ? installed.context : nil
+        guard self.player.acceptsMusicPlaybackIntent(installed.intent) else { return token }
+        self.startCurrentEntry()
+        if self.player.shuffleMode == .smart, !installed.isDeferred {
+            await self.fillSmartWindow()
         }
-        guard self.isCurrentPlaybackRequest(playbackContextGeneration),
-              self.isCurrentQueueLoad(queueGeneration)
-        else { return loadGeneration }
-        self.saveQueueForPersistence()
-        if self.shuffleMode == .smart, loadGeneration == nil {
-            await self.fillSmartShuffleWindow()
-            guard self.isCurrentPlaybackRequest(playbackContextGeneration),
-                  self.isCurrentQueueLoad(queueGeneration)
-            else { return nil }
-        }
-        return loadGeneration
+        return token
     }
 
-    func beginRadioPlaybackIntent(for song: Song, queueEntryID: UUID? = nil) -> MusicPlaybackIntent {
-        self.startRadioRefreshGeneration &+= 1
-        return self.beginMusicPlaybackIntent(
-            allowsPriorTerminalEvent: self.startRadioKeepsCurrentPlayback(for: song, queueEntryID: queueEntryID)
-        )
+    func isCurrentQueueLoad(_ token: UUID) -> Bool {
+        token == self.player.queueContext
     }
 
-    func startRadio(song: Song, queueEntryID: UUID? = nil) async {
-        let intent = self.beginRadioPlaybackIntent(for: song, queueEntryID: queueEntryID)
-        await self.startRadio(song: song, queueEntryID: queueEntryID, intent: intent)
-    }
-
-    private func startRadioKeepsCurrentPlayback(for song: Song, queueEntryID: UUID?) -> Bool {
-        guard self.currentTrack?.videoId == song.videoId,
-              let owningEntryID = self.queueEntryIDOwningCurrentPlayback
-        else { return false }
-        return queueEntryID == nil || queueEntryID == owningEntryID
-    }
-
-    func startRadio(song: Song, queueEntryID: UUID? = nil, intent: MusicPlaybackIntent) async {
-        guard self.startRadioKeepsCurrentPlayback(for: song, queueEntryID: queueEntryID) else {
-            await self.playWithRadio(song: song, intent: intent)
-            return
+    func appendOriginalTracks(_ songs: [Song]) {
+        guard !songs.isEmpty else { return }
+        let entries = songs.map { QueueEntry(song: $0) }
+        self.player.playbackQueue.append(entries)
+        if case let .shuffled(original) = self.player.playbackQueue.order {
+            self.player.playbackQueue.order = .shuffled(original: original + entries)
         }
-        guard self.acceptsMusicPlaybackIntent(intent) else { return }
-        self.invalidatePendingPlaybackSelectionRequests()
-        let refreshGeneration = self.startRadioRefreshGeneration
-        let navigationContext = self.playbackNavigationContext
-        let pauseGeneration = self.explicitPauseGeneration
-        if self.state == .paused || self.state == .ended {
-            await self.resume(intent: intent)
-            guard self.acceptsMusicPlaybackIntent(intent) else { return }
+        if !self.isQueueLoading {
+            self.player.session.save()
         }
-        let seedEntryID = self.queueEntryIDOwningCurrentPlayback
-        let outcome = await self.fetchAndApplyRadioQueue(
-            for: song.videoId,
-            seedEntryID: seedEntryID,
-            queueGeneration: self.queueLoadGeneration,
-            replacesUpcoming: true,
-            isCurrentRequest: { refreshGeneration == self.startRadioRefreshGeneration }
-        )
-        guard outcome == .applied else { return }
-        self.currentEpisode = nil
-        if self.state == .ended {
-            guard self.explicitPauseGeneration == pauseGeneration else { return }
-            let seedIndex = self.queueEntries.firstIndex { $0.id == seedEntryID } ?? self.currentIndex
-            guard let firstRecommendation = self.queueEntries[safe: max(seedIndex, self.currentIndex) + 1] else { return }
-            await self.playFromQueue(entryID: firstRecommendation.id)
-            return
-        }
-        guard self.playbackNavigationContext.requestGeneration == navigationContext.requestGeneration else { return }
-        await self.fillSmartShuffleWindow()
     }
 
-    func playWithRadio(song: Song) async {
-        let intent = self.beginMusicPlaybackIntent()
-        await self.playWithRadio(song: song, intent: intent)
+    func endQueueLoading(_ token: UUID) async {
+        guard self.isCurrentQueueLoad(token), self.isQueueLoading else { return }
+        self.isQueueLoading = false
+        self.resetSmartShuffle()
+        let owner = self.player.queueEntryIDOwningCurrentPlayback
+        self.player.queueEditor.commit(recordingUndo: false) { queue in
+            queue = queue.strippingSuggestions(keeping: owner)
+            if self.player.shuffleEnabled {
+                queue.shuffle(rememberingOrder: false)
+            }
+        }
+        await self.fillSmartWindow()
     }
 
     func playWithRadio(song: Song, intent: MusicPlaybackIntent) async {
-        guard self.acceptsMusicPlaybackIntent(intent) else { return }
-        let requestGeneration = self.beginPlaybackRequest()
-        self.logger.info("Playing with radio: \(song.title)")
-        self.clearForwardSkipNavigationStack()
-        self.recordQueueStateForUndo()
-        self.prepareForNewPlaybackContext()
-        self.invalidateMixContinuationRequest()
-        self.mixContinuationToken = nil
-        let queueGeneration = self.queueLoadGeneration
-
-        let seedEntry = QueueEntry(id: UUID(), song: song)
-        self.setQueue(entries: [seedEntry])
-        self.queueOrderBeforeShuffle = nil
-        self.currentIndex = 0
-        await self.play(
-            song: song,
-            webLoadStrategy: .standard,
-            queueEntryID: seedEntry.id,
-            intent: intent
-        )
-        guard self.isCurrentPlaybackRequest(requestGeneration),
-              self.isCurrentQueueLoad(queueGeneration),
-              self.queueEntryIDOwningCurrentPlayback == seedEntry.id
-        else {
-            self.logger.info("Discarding stale radio playback request")
-            return
-        }
-
-        let outcome = await self.fetchAndApplyRadioQueue(
-            for: song.videoId,
-            seedEntryID: seedEntry.id,
-            queueGeneration: queueGeneration
-        )
-        guard outcome == .applied || outcome == .unavailable,
-              self.isCurrentPlaybackRequest(requestGeneration),
-              self.isCurrentQueueLoad(queueGeneration),
-              self.queueEntryIDOwningCurrentPlayback == seedEntry.id
+        guard self.player.acceptsMusicPlaybackIntent(intent) else { return }
+        let seed = QueueEntry(song: song)
+        self.beginContext(PlaybackQueue(entries: [seed]))
+        self.startCurrentEntry()
+        let context = self.player.queueContext
+        let related = await self.fetchRadio(song.videoId, excluding: [])
+        guard !related.isEmpty, context == self.player.queueContext,
+              self.player.queueEntryIDOwningCurrentPlayback == seed.id
         else { return }
-        self.saveQueueForPersistence()
-    }
-
-    func playWithMix(
-        playlistId: String,
-        startVideoId: String?,
-        intent suppliedIntent: MusicPlaybackIntent? = nil
-    ) async {
-        let intent = suppliedIntent ?? self.beginMusicPlaybackIntent()
-        guard self.acceptsMusicPlaybackIntent(intent) else { return }
-        self.logger.info("Playing mix playlist: \(playlistId), startVideoId: \(startVideoId ?? "nil (random)")")
-        let requestGeneration = self.beginPendingPlaybackSelectionRequest()
-        let continuationRequiresAuth = self.authService?.hasPersonalAccount == true
-        self.clearForwardSkipNavigationStack()
-
-        guard let client = self.ytMusicClient else {
-            self.logger.warning("No YTMusicClient available for playing mix")
-            return
-        }
-
-        do {
-            let result = try await client.getMixQueue(playlistId: playlistId, startVideoId: startVideoId)
-            guard !result.songs.isEmpty else {
-                self.logger.warning("Mix queue returned empty")
-                return
-            }
-
-            guard self.acc
-```
-
-### Core Architecture Module: `Sources/Kaset/Services/Player/PlayerService+QueueEnrichment.swift`
-```
-import Foundation
-
-@MainActor
-extension PlayerService {
-    func startQueueEnrichmentService() {
-        self.scheduleQueueEnrichmentIfNeeded()
-    }
-
-    func stopQueueEnrichmentService() {
-        self.queueEnrichmentNeedsReschedule = false
-        self.queueEnrichmentGeneration += 1
-        self.queueEnrichmentRunningGeneration = nil
-        self.isQueueEnrichmentRunning = false
-        self.enrichmentTask?.cancel()
-        self.enrichmentTask = nil
-    }
-
-    func queueDidChangeForEnrichment() {
-        guard !self.isApplyingQueueEnrichmentResult else { return }
-
-        self.resetQueueEnrichmentAttemptState()
-        self.scheduleQueueEnrichmentIfNeeded()
-    }
-
-    func resetQueueEnrichmentAttemptState() {
-        self.queueEnrichmentAttemptsByEntryID.removeAll()
-        self.stopQueueEnrichmentService()
-    }
-
-    func scheduleQueueEnrichmentIfNeeded(delay requestedDelay: Duration? = nil) {
-        self.pruneQueueEnrichmentAttemptState()
-
-        guard self.ytMusicClient != nil else {
-            self.stopQueueEnrichmentService()
-            return
-        }
-
-        let songsNeedingEnrichment = self.identifySongsNeedingEnrichment()
-        guard !songsNeedingEnrichment.isEmpty else {
-            self.queueEnrichmentAttemptsByEntryID.removeAll()
-            self.stopQueueEnrichmentService()
-            return
-        }
-
-        guard !self.identifyEnrichableSongsNeedingEnrichment().isEmpty else {
-            self.stopQueueEnrichmentService()
-            return
-        }
-
-        if self.isQueueEnrichmentRunning {
-            self.queueEnrichmentNeedsReschedule = true
-            return
-        }
-
-        guard self.enrichmentTask == nil else { return }
-
-        self.queueEnrichmentGeneration += 1
-        let generation = self.queueEnrichmentGeneration
-        let delay = requestedDelay ?? self.queueEnrichmentInitialDelay
-
-        self.enrichmentTask = Task { @MainActor [weak self] in
-            do {
-                try await Task.sleep(for: delay)
-            } catch {
-                await self?.finishScheduledQueueEnrichment(generation: generation)
-                return
-            }
-
-            guard !Task.isCancelled else {
-                await self?.finishScheduledQueueEnrichment(generation: generation)
-                return
-            }
-
-            await self?.runScheduledQueueEnrichment(generation: generation)
-        }
-    }
-
-    func runScheduledQueueEnrichment(generation: Int) async {
-        guard generation == self.queueEnrichmentGeneration else { return }
-        let songsToEnrich = self.identifyEnrichableSongsNeedingEnrichment()
-        guard self.ytMusicClient != nil, !songsToEnrich.isEmpty else {
-            await self.finishScheduledQueueEnrichment(generation: generation)
-            return
-        }
-
-        self.isQueueEnrichmentRunning = true
-        self.queueEnrichmentRunningGeneration = generation
-        self.queueEnrichmentNeedsReschedule = false
-        await self.enrichQueueMetadata(songsToEnrich: songsToEnrich)
-        if self.queueEnrichmentRunningGeneration == generation {
-            self.queueEnrichmentRunningGeneration = nil
-            self.isQueueEnrichmentRunning = false
-        }
-
-        guard generation == self.queueEnrichmentGeneration, !Task.isCancelled else { return }
-
-        let shouldRescheduleForMutation = self.queueEnrichmentNeedsReschedule
-        let shouldRetryIncompleteEntries = !self.identifyEnrichableSongsNeedingEnrichment().isEmpty
-        await self.finishScheduledQueueEnrichment(generation: generation)
-
-        if shouldRescheduleForMutation {
-            self.scheduleQueueEnrichmentIfNeeded()
-        } else if shouldRetryIncompleteEntries {
-            self.scheduleQueueEnrichmentIfNeeded(delay: self.queueEnrichmentRetryDelay)
-        }
-    }
-
-    func finishScheduledQueueEnrichment(generation: Int) async {
-        guard generation == self.queueEnrichmentGeneration else { return }
-
-        self.enrichmentTask = nil
-    }
-
-    func identifyEnrichableSongsNeedingEnrichment() -> [(entryID: UUID, videoId: String)] {
-        self.identifySongsNeedingEnrichment().filter { item in
-            self.queueEnrichmentAttemptsByEntryID[item.entryID, default: 0]
-                < Self.maxQueueEnrichmentAttempts
-        }
-    }
-
-    func pruneQueueEnrichmentAttemptState() {
-        let activeEntryIDs = Set(self.queueEntryIDs)
-        self.queueEnrichmentAttemptsByEntryID = self.queueEnrichmentAttemptsByEntryID.filter { entryID, _ in
-            activeEntryIDs.contains(entryID)
-        }
-    }
-
-    func songNeedsQueueMetadataEnrichment(_ song: Song) -> Bool {
-        Self.songNeedsQueueEnrichment(song)
-    }
-
-    func identifySongsNeedingEnrichment() -> [(entryID: UUID, videoId: String)] {
-        self.queueEntries.compactMap { entry in
-            Self.songNeedsQueueEnrichment(entry.song)
-                ? (entryID: entry.id, videoId: entry.song.videoId)
-                : nil
-        }
-    }
-
-    func enrichQueueMetadata(
-        songsToEnrich requestedSongsToEnrich: [(entryID: UUID, videoId: String)]? = nil
-    ) async {
-        guard let client = self.ytMusicClient else { return }
-
-        let songsToEnrich = requestedSongsToEnrich ?? self.identifySongsNeedingEnrichment()
-        guard !songsToEnrich.isEmpty else { return }
-
-        self.logger.info("Enriching metadata for \(songsToEnrich.count) songs in queue")
-        var didUpdateQueue = false
-
-        for (entryID, videoId) in songsToEnrich {
-            guard !Task.isCancelled else { break }
-            guard self.queueEntries.contains(where: {
-                $0.id == entryID && $0.song.videoId == videoId
-            }) else { continue }
-            self.queueEnrichmentAttemptsByEntryID[entryID, default: 0] += 1
-
-            do {
-                let enrichedSong = try await client.getSong(videoId: videoId)
-                guard !Task.isCancelled else { break }
-
-                if let index = self.queueEntries.firstIndex(where: {
-                    $0.id == entryID && $0.song.videoId == videoId
-                }), Self.songNeedsQueueEnrichment(self.queueEntries[index].song) {
-                    var updatedEntries = self.queueEntries
-                    let mergedSong = Self.mergingQueueMetadata(
-                        current: updatedEntries[index].song,
-                        response: enrichedSong,
-                        includesAccountMetadata: false
-                    )
-                    updatedEntries[index] = QueueEntry(
-                        id: updatedEntries[index].id,
-                        song: mergedSong,
-                        source: updatedEntries[index].source
-                    )
-                    self.isApplyingQueueEnrichmentResult = true
-                    self.setQueue(entries: updatedEntries)
-                    self.isApplyingQueueEnrichmentResult = false
-                    didUpdateQueue = true
-                    if !Self.songNeedsQueueEnrichment(mergedSong) {
-                        self.queueEnrichmentAttemptsByEntryID.removeValue(forKey: entryID)
-                    }
-                    self.logger.debug(
-                        "Enriched song \(index): '\(mergedSong.title)' - artists: \(mergedSong.artistsDisplay)"
-                    )
-                }
-
-                if songsToEnrich.count > 1 {
-                    try? await Task.sleep(for: .milliseconds(100))
-                }
-            } catch {
-                self.logger.warning(
-                    "Failed to enrich metadata for song \(videoId): \(error.localizedDescription)"
-                )
+        self.player.queueEditor.commit(recordingUndo: false) { queue in
+            queue.append(related)
+            if self.player.shuffleEnabled {
+                queue.shuffle(rememberingOrder: true)
             }
         }
+    }
 
-        if didUpdateQueue {
-            self.saveQueueForPersistence()
-            self.logger.info("Queue metadata enrichment complete, saved to persistence")
+    func loadRadio(seed: Song, intent: MusicPlaybackIntent) async -> Bool {
+        let context = self.player.queueContext
+        let related = await self.fetchRadio(seed.videoId, excluding: [])
+        guard !related.isEmpty, context == self.player.queueContext,
+              self.player.acceptsMusicPlaybackIntent(intent), self.player.currentTrack?.videoId == seed.videoId,
+              self.player.playbackQueue.isEmpty
+        else { return false }
+        let seedEntry = QueueEntry(song: seed)
+        self.player.queueEditor.commit { queue in
+            queue = PlaybackQueue(entries: [seedEntry] + related)
+            if self.player.shuffleEnabled {
+                queue.shuffle(rememberingOrder: true)
+            }
+        }
+        self.player.playingEntryID = seedEntry.id
+        return true
+    }
+
+    func startRadio(song: Song, queueEntryID: UUID?, intent: MusicPlaybackIntent) async {
+        let player = self.player
+        guard let owner = player.queueEntryIDOwningCurrentPlayback, player.currentTrack?.videoId == song.videoId,
+              queueEntryID == nil || queueEntryID == owner
+        else {
+            await self.playWithRadio(song: song, intent: intent)
+            return
+        }
+        guard player.acceptsMusicPlaybackIntent(intent) else { return }
+        let wasEnded = player.state == .ended
+        if player.state == .paused {
+            player.transport.resume()
+        }
+        let context = player.queueContext
+        let upToOwner = player.queueEntries.prefix { $0.id != owner }.map(\.song.videoId)
+        let related = await self.fetchRadio(song.videoId, excluding: Set(upToOwner))
+        guard !related.isEmpty, context == player.queueContext, player.queueEntryIDOwningCurrentPlayback == owner,
+              let ownerIndex = player.playbackQueue.index(of: owner)
+        else { return }
+        let keptEntries = Array(player.queueEntries[...ownerIndex])
+        let natural = PlaybackQueue(entries: keptEntries, order: player.playbackQueue.order).naturalOrder
+        let queue = player.shuffleEnabled
+            ? PlaybackQueue(entries: keptEntries + related.shuffled(), currentIndex: ownerIndex, order: .shuffled(original: natural + related))
+            : PlaybackQueue(entries: keptEntries + related, currentIndex: ownerIndex)
+        self.beginContext(queue)
+        player.queueEditor.didMutate()
+        if wasEnded, let next = queue.entries[safe: ownerIndex + 1] {
+            await player.transport.playEntry(next.id, intent: intent)
         } else {
-            self.logger.info("Queue metadata enrichment complete, no queue updates to persist")
+            await self.fillSmartWindow()
         }
     }
 
-    static func songNeedsQueueEnrichment(_ song: Song) -> Bool {
-        song.artists.isEmpty
-            || song.artists.allSatisfy { $0.name.isEmpty || $0.name == "Unknown Artist" }
-            || song.title.isEmpty
-            || song.title == "Loading..."
-            || song.thumbnailURL == nil
+    func playWithMix(playlistId: String, startVideoId: String?, intent: MusicPlaybackIntent) async {
+        guard self.player.acceptsMusicPlaybackIntent(intent), let client = self.player.ytMusicClient,
+              let result = try? await client.getMixQueue(playlistId: playlistId, startVideoId: startVideoId),
+              !result.songs.isEmpty, self.player.acceptsMusicPlaybackIntent(intent)
+        else { return }
+        self.beginContext(PlaybackQueue(songs: result.songs.shuffled()))
+        let requiresAuth = self.player.authService?.hasPersonalAccount == true
+        self.mix = result.continuationToken.map { Mix(token: $0, requiresAuth: requiresAuth) }
+        self.startCurrentEntry()
     }
 
-    static func mergingQueueMetadata(
-        current: Song,
-        response: Song,
-        includesAccountMetadata: Bool = true
-    ) -> Song {
-        let keepsCurrentArtists = !current.artists.isEmpty
-            && !current.artists.allSatisfy { $0.name.isEmpty || $0.name == "Unknown Artist" }
-        let keepsCurrentTitle = !current.title.isEmpty && current.title != "Loading..."
-        return Song(
-            id: current.id,
-            title: keepsCurrentTitle ? current.title : response.title,
-            artists: keepsCurrentArtists ? current.artists : response.artists,
-            album: current.album ?? response.album,
-            duration: current.duration ?? response.duration,
-            thumbnailURL: current.thumbnailURL ?? response.thumbnailURL,
-            videoId: current.videoId,
-            isPlayable: includesAccountMetadata ? response.isPlayable : current.isPlayable,
-            hasVideo: current.hasVideo ?? response.hasVideo,
-            musicVideoType: current.musicVideoType ?? response.musicVideoType,
-            likeStatus: includesAccountMetadata ? (current.likeStatus ?? response.likeStatus) : current.likeStatus,
-            isInLibrary: includesAccountMetadata ? (current.isInLibrary ?? response.isInLibrary) : current.isInLibrary,
-            feedbackTokens: includesAccountMetadata
-                ? (current.feedbackTokens ?? response.feedbackTokens)
-                : current.feedbackTokens,
-            isExplicit: current.isExplicit ?? response.isExplicit,
-            audioTrackVideoId: current.audioTrackVideoId ?? response.audioTrackVideoId
-        )
+    func queueDidAdvance(intent: MusicPlaybackIntent) async {
+        if self.mix != nil, self.player.playbackQueue.upcomingCount <= 10 {
+            _ = await self.fetchMixContinuation(intent: intent)
+        }
+        guard self.player.acceptsMusicPlaybackIntent(intent) else { return }
+        await self.fillSmartWindow()
+    }
+
+    func fetchMixContinuation(intent _: MusicPlaybackIntent) async -> Bool {
+        if let mixTask {
+            return await mixTask.value
+        }
+        guard let mix, !mix.requiresAuth || self.player.authService?.hasPersonalAccount == true,
+              let client = self.player.ytMusicClient
+        else { return false }
+        let context = self.player.queueContext
+        let task = Task { [player = self.player] () -> Bool in
+            let result = try? await client.getMixQueueContinuation(continuationToken: mix.token)
+            guard let result, context == player.queueContext, self.mix == mix else { return false }
+            return self.applyMixContinuation(result, from: mix)
+        }
+        self.mixTask = task
+        let appended = await task.value
+        if self.mixTask == task {
+            self.mixTask = nil
+        }
+        return appended
+    }
+
+    func scheduleSmartFill() {
+        Task { [player = self.player] in await player.queueLoader.fillSmartWindow() }
+    }
+
+    func fillSmartWindow() async {
+        let player = self.player
+        guard player.shuffleMode == .smart, player.ytMusicClient != nil, !self.isQueueLoading,
+              player.smartShuffleConfig().isEnabled
+        else { return }
+        if let smartTask {
+            await smartTask.value
+            return
+        }
+        let task = Task { [player = self.player] in await player.queueLoader.performSmartFill() }
+        self.smartTask = task
+        self.isApplyingSmartShuffle = true
+        await task.value
+        if self.smartTask == task {
+            self.smartTask = nil
+            self.isApplyingSmartShuffle = false
+        }
     }
 }
 
+private extension MusicQueueLoader {
+    func beginContex
 ```
 
 
@@ -1302,595 +1041,605 @@ extension PlayerService {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8d39ad05` (2026-12-08)
-**Commit Message**: feat(ui): align music views with native macOS styling (#671)
+### Incident Patch 1: `bafde99a` (2026-12-12)
+**Commit Message**: fix(youtube): stop stale Home cards overlapping rails on launch (#689)
 
 Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
 
-**File**: `Sources/Kaset/Views/ArtistDetailView.swift` (modified, +2/-2)
+**File**: `Sources/Kaset/Views/YouTube/YouTubeHomeView.swift` (modified, +0/-3)
 ```diff
-@@ -256,7 +256,7 @@ struct ArtistDetailView: View { // swiftlint:disable:this type_body_length
-             HStack {
-                 Text(self.viewModel.artistDetail?.songsSectionTitle ?? String(localized: "Top songs"))
-                     .font(.title2)
--                    .fontWeight(.semibold)
-+                    .fontWeight(.bold)
+@@ -50,7 +50,6 @@ struct YouTubeHomeView: View {
+             LazyVStack(alignment: .leading, spacing: 32) {
+                 ForEach(self.viewModel.sections) { section in
+                     self.sectionRail(section)
+-                        .transition(.opacity)
+                 }
  
-                 Spacer()
+                 if self.viewModel.hasMoreTopicRails || self.viewModel.isLoadingTopicRails {
+@@ -63,15 +62,13 @@ struct YouTubeHomeView: View {
+                     ) {
+                         await self.viewModel.loadMoreTopicRails()
+                     }
+-                    .transition(.opacity)
+                 }
  
-@@ -824,7 +824,7 @@ struct ArtistDetailView: View { // swiftlint:disable:this type_body_length
-         HStack {
-             Text(LocalizedStringKey(title))
-                 .font(.title2)
--                .fontWeight(.semibold)
-+                .fontWeight(.bold)
- 
-             Spacer()
- 
-```
-
-**File**: `Sources/Kaset/Views/ChartsView.swift` (modified, +1/-1)
-```diff
-@@ -91,7 +91,7 @@ struct ChartsView: View {
-             header: {
-                 Text(section.title)
-                     .font(.title2)
--                    .fontWeight(.semibold)
-+                    .fontWeight(.bold)
-             },
-             contextMenu: { item, index in
-                 HomeSectionItemContextMenu(
-```
-
-**File**: `Sources/Kaset/Views/ExploreView.swift` (modified, +1/-1)
-```diff
-@@ -92,7 +92,7 @@ struct ExploreView: View {
-             header: {
-                 Text(section.title)
-                     .font(.title2)
--                    .fontWeight(.semibold)
-+                    .fontWeight(.bold)
-             },
-             contextMenu: { item, index in
-                 HomeSectionItemContextMenu(
-```
-
-**File**: `Sources/Kaset/Views/HomeView.swift` (modified, +1/-1)
-```diff
-@@ -117,7 +117,7 @@ struct HomeView: View {
-             header: {
-                 Text(section.title)
-                     .font(.title2)
--                    .fontWeight(.semibold)
-+                    .fontWeight(.bold)
-             },
-             contextMenu: { item, index in
-                 self.contextMenuItems(for: item, in: section, at: index)
-```
-
-**File**: `Sources/Kaset/Views/MoodCategoryDetailView.swift` (modified, +1/-1)
-```diff
-@@ -64,7 +64,7 @@ struct MoodCategoryDetailView: View {
-         ) {
-             Text(section.title)
-                 .font(.title2)
--                .fontWeight(.semibold)
-+                .fontWeight(.bold)
-         } itemContent: { item in
-             self.itemView(item)
-         }
-```
-
-**File**: `Sources/Kaset/Views/MoodsAndGenresView.swift` (modified, +1/-1)
-```diff
-@@ -112,7 +112,7 @@ struct MoodsAndGenresView: View {
-             header: {
-                 Text(section.title)
-                     .font(.title2)
--                    .fontWeight(.semibold)
-+                    .fontWeight(.bold)
+                 if !self.viewModel.videos.isEmpty || self.viewModel.hasMoreVideos {
+                     self.forYouGrid
+                 }
              }
-         )
-     }
-```
-
-**File**: `Sources/Kaset/Views/NewReleasesView.swift` (modified, +1/-1)
-```diff
-@@ -91,7 +91,7 @@ struct NewReleasesView: View {
-             header: {
-                 Text(section.title)
-                     .font(.title2)
--                    .fontWeight(.semibold)
-+                    .fontWeight(.bold)
-             },
-             contextMenu: { item, index in
-                 HomeSectionItemContextMenu(
-```
-
-**File**: `Sources/Kaset/Views/PlaylistDetailView+HeaderActions.swift` (modified, +17/-2)
-```diff
-@@ -26,6 +26,7 @@ extension PlaylistDetailView {
-                 detail,
-                 playableTracks: playableTracks,
-                 fallbackAlbum: fallbackAlbum,
-+                showsPlayTitle: true,
-                 showsTitles: true
-             )
-             .fixedSize(horizontal: true, vertical: false)
-@@ -34,6 +35,16 @@ extension PlaylistDetailView {
-                 detail,
-                 playableTracks: playableTracks,
-                 fallbackAlbum: fallbackAlbum,
-+                showsPlayTitle: true,
-+                showsTitles: false
-+            )
-+            .fixedSize(horizontal: true, vertical: false)
-+
-+            self.headerActionButtons(
-+                detail,
-+                playableTracks: playableTracks,
-+                fallbackAlbum: fallbackAlbum,
-+                showsPlayTitle: false,
-                 showsTitles: false
-             )
+             .padding(.vertical, 20)
+-            .animation(AppAnimation.smooth, value: self.viewModel.sections.map(\.id))
          }
-@@ -43,13 +54,15 @@ extension PlaylistDetailView {
-         _ detail: PlaylistDetail,
-         playableTracks: [Song],
-         fallbackAlbum: Album,
-+        showsPlayTitle: Bool,
-         showsTitles: Bool
-     ) -> some View {
-         HStack(spacing: 16) {
-             self.playbackButtons(
-                 detail,
-                 playableTracks: playableTracks,
-                 fallbackAlbum: fallbackAlbum,
-+                showsPlayTitle: showsPlayTitle,
-                 showsTitles: showsTitles
-             )
- 
-@@ -64,6 +77,7 @@ extension PlaylistDetailView {
-         _ detail: PlaylistDetail,
-         playableTracks: [Song],
-         fallbackAlbum: Album,
-+        showsPlayTitle: Bool,
-         showsTitles: Bool
-     ) -> some View {
-         Button {
-@@ -72,9 +86,10 @@ extension PlaylistDetailView {
-                 fallbackAlbum: fallbackAlbum
-             )
-         } label: {
--            self.headerActionLabel(localized: "Play", systemImage: "play.fill", showsTitle: showsTitles)
-+            self.headerActionLabel(localized: "Play", systemImage: "play.fill", showsTitle: showsPlayTitle)
-+                .frame(minWidth: showsPlayTitle ? 96 : nil)
-         }
--        .buttonStyle(.glassProminent)
-+        .buttonStyle(.bordered)
-         .controlSize(.large)
-         .disabled(playableTracks.isEmpty)
- 
+         .pullToRefresh {
+             await self.viewModel.refresh()
 ```
 
 ---
 
-### Incident Patch 2: `2b068b63` (2026-12-06)
-**Commit Message**: test: prune flaky UI and low-signal unit tests and fix test timing bottlenecks (#669)
+### Incident Patch 2: `d5e6a414` (2026-12-12)
+**Commit Message**: fix(player): start the next track while the window is hidden (#654)
+
+Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
+Co-authored-by: Sertac Ozercan <[REDACTED_EMAIL]>
+
+**File**: `Sources/Kaset/AppDelegate.swift` (modified, +1/-0)
+```diff
+@@ -62,6 +62,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
+ 
+     func applicationDidBecomeActive(_: Notification) {
+         SingletonPlayerWebView.shared.reassertMediaControlOverride()
++        self.playerService?.webSync.startRecovery.resumeIfStalled()
+         let application = NSApplication.shared
+         guard !self.revealMiniPlayer(),
+               ![application.keyWindow, application.mainWindow].contains(where: { $0.map(Self.isAuxiliary) == true })
+```
+
+**File**: `Sources/Kaset/Services/Player/MusicStartRecovery.swift` (added, +103/-0)
+```diff
+@@ -0,0 +1,103 @@
++import Foundation
++
++@MainActor
++final class MusicStartRecovery {
++    private struct Attempt: Equatable {
++        let token: String
++        let videoId: String
++
++        init(_ load: MusicWebLoad) {
++            self.token = load.token
++            self.videoId = load.videoId
++        }
++    }
++
++    static let startWindow: TimeInterval = 3
++
++    var delays: [Duration] = [.milliseconds(1500), .seconds(3), .seconds(6), .seconds(12)]
++
++    private unowned let player: PlayerService
++    private var observed: MusicWebState?
++    private var current: Attempt?
++    private var retries = 0
++    private var settled: Attempt?
++    private var task: Task<Void, Never>?
++
++    init(player: PlayerService) {
++        self.player = player
++    }
++
++    var isRetryScheduled: Bool {
++        self.task != nil
++    }
++
++    var isStalled: Bool {
++        guard case let .loaded(load) = self.player.binding, load.wantsPlayback,
++              !self.player.isShowingAd, self.player.state != .ended, self.settled != Attempt(load),
++              let state = self.observed, state.token == load.token, state.videoId == load.videoId,
++              !state.isPlaying, state.progress < load.startAt + Self.startWindow
++        else { return false }
++        return true
++    }
++
++    func observe(_ state: MusicWebState) {
++        self.observed = state
++        guard let load = self.player.binding.load, state.token == load.token, state.videoId == load.videoId else { return }
++        let attempt = Attempt(load)
++        if self.current != attempt {
++            self.cancel()
++            self.current = attempt
++            self.retries = 0
++        }
++        if state.isPlaying, state.progress >= load.startAt + Self.startWindow {
++            self.settled = attempt
++        }
++        guard self.isStalled, self.task == nil, self.retries < self.delays.count else { return }
++        self.scheduleRetries(for: attempt)
++    }
++
++    func resumeIfStalled() {
++        guard self.isStalled else { return }
++        DiagnosticsLogger.player.info("Resuming a track that did not start while the app was inactive")
++        self.player.webPlayer.play()
++    }
++
++    func retire() {
++        guard let load = self.player.binding.load else { return }
++        self.settled = Attempt(load)
++        self.cancel()
++    }
++
++    func reset() {
++        self.cancel()
++        self.current = nil
++        self.retries = 0
++        self.settled = nil
++        self.observed = nil
++    }
++
++    private func cancel() {
++        self.task?.cancel()
++        self.task = nil
++    }
++
++    private func scheduleRetries(for attempt: Attempt) {
++        self.task = Task { [weak self] in
++            while let delay = self?.nextDelay(for: attempt) {
++                try? await Task.sleep(for: delay)
++                guard !Task.isCancelled, let self else { return }
++                guard self.current == attempt, self.isStalled else { break }
++                self.retries += 1
++                DiagnosticsLogger.player.info("Track did not start after loading; requesting native playback")
++                self.player.webPlayer.play()
++            }
++            guard !Task.isCancelled else { return }
++            self?.task = nil
++        }
++    }
++
++    private func nextDelay(for attempt: Attempt) -> Duration? {
++        guard self.current == attempt, self.retries < self.delays.count else { return nil }
++        return self.delays[self.retries]
++    }
++}
+```
+
+**File**: `Sources/Kaset/Services/Player/MusicTransport.swift` (modified, +1/-0)
+```diff
+@@ -164,6 +164,7 @@ final class MusicTransport {
+             load.startAt = time
+             player.binding = .loading(load)
+         case .loaded:
++            player.webSync.startRecovery.retire()
+             self.seekLoaded(to: time)
+             return
+         }
+```
+
+**File**: `Sources/Kaset/Services/Player/MusicWebSync.swift` (modified, +4/-0)
+```diff
+@@ -22,6 +22,7 @@ final class MusicWebSync {
+     var adStallGrace: Duration = .seconds(15)
+     var injectionRetryDelay: Duration = .seconds(2)
+ 
++    let startRecovery: MusicStartRecovery
+     private unowned let player: PlayerService
+     private(set) var injection: Injection = .none
+     private var retryTask: Task<Void, Never>?
+@@ -31,6 +32,7 @@ final class MusicWebSync {
+ 
+     init(player: PlayerService) {
+         self.player = player
++        self.startRecovery = MusicStartRecovery(player: player)
+     }
+ 
+     var isHandingOff: Bool {
+@@ -49,6 +51,7 @@ final class MusicWebSync {
+         self.endingToken = nil
+         self.injection = .none
+         self.lastAdProgress = nil
++        self.startRecovery.reset()
+     }
+ 
+     func handle(_ event: MusicBridgeEvent) {
+@@ -113,6 +116,7 @@ final class MusicWebSync {
+         default:
+             return
+         }
++        self.startRecovery.observe(state)
+     }
+ 
+     private func confirm(_ load: MusicWebLoad, state: MusicWebState) {
+```
+
+**File**: `Tests/KasetTests/MusicStartRecoveryTests.swift` (added, +153/-0)
+```diff
+@@ -0,0 +1,153 @@
++import Foundation
++import Testing
++@testable import Kaset
++
++@Suite("Music start recovery", .serialized, .tags(.service))
++@MainActor
++struct MusicStartRecoveryTests {
++    private let harness = PlayerHarness()
++
++    private var player: PlayerService {
++        self.harness.player
++    }
++
++    private func startConfirmed(_ ids: String...) async {
++        await self.player.playQueue(ids.map { TestFixtures.makeSong(id: $0, duration: 200) }, startingAt: 0)
++        self.harness.confirm()
++    }
++
++    private var playCalls: Int {
++        self.harness.web.calls.count(where: { $0 == .play })
++    }
++
++    private func startStalled(retries: Int) async {
++        self.player.webSync.startRecovery.delays = Array(repeating: .milliseconds(10), count: retries)
++        await self.player.playQueue(PlayerHarness.songs("a", "b"), startingAt: 0)
++        self.harness.web.reset()
++        self.harness.confirm(playing: false)
++    }
++
++    @Test("A track that loads but does not start gets bounded native play retries until it plays")
++    func stalledStartRetriesNativePlay() async {
++        defer { self.harness.tearDown() }
++        await self.startStalled(retries: 3)
++        #expect(self.playCalls == 1)
++        #expect(await eventually { self.playCalls == 4 && !self.player.webSync.startRecovery.isRetryScheduled })
++        #expect(self.playCalls == 4)
++    }
++
++    @Test("Start recovery stops once the track plays")
++    func stalledStartStopsWhenPlaying() async {
++        defer { self.harness.tearDown() }
++        await self.startStalled(retries: 3)
++        self.harness.confirm(playing: true, progress: 0.2)
++
++        #expect(await eventually { !self.player.webSync.startRecovery.isRetryScheduled })
++        #expect(self.playCalls == 1)
++        #expect(self.player.state == .playing)
++    }
++
++    @Test("A track that starts and then stalls within its first seconds keeps its full retry budget")
++    func startRecoveryKeepsBudgetAfterBriefPlayback() async {
++        defer { self.harness.tearDown() }
++        await self.startStalled(retries: 2)
++        self.harness.confirm(playing: true, progress: 0.1)
++        #expect(await eventually { !self.player.webSync.startRecovery.isRetryScheduled })
++        #expect(self.playCalls == 1)
++
++        self.harness.confirm(playing: false, progress: 0.3)
++        #expect(self.player.webSync.startRecovery.isRetryScheduled)
++        #expect(await eventually { self.playCalls == 3 && !self.player.webSync.startRecovery.isRetryScheduled })
++        #expect(self.playCalls == 3)
++    }
++
++    @Test("Seeking back into the first seconds after the track has played does not reopen start recovery")
++    func startRecoveryRetiresAfterStartWindow() async {
++        defer { self.harness.tearDown() }
++        self.player.webSync.startRecovery.delays = [.milliseconds(10)]
++        await self.startConfirmed("a", "b")
++        self.harness.confirm(progress: 4)
++        self.harness.web.reset()
++
++        self.harness.confirm(playing: false, progress: 1)
++        try? await Task.sleep(for: .milliseconds(30))
++        #expect(!self.player.webSync.startRecovery.isStalled)
++        self.player.webSync.startRecovery.resumeIfStalled()
++        #expect(self.playCalls == 0)
++    }
++
++    @Test("A stalled restore recovers relative to its start position, including after a pending seek")
++    func restoredStartRecoversAtPosition() async {
++        defer { self.harness.tearDown() }
++        self.player.webSync.startRecovery.delays = [.milliseconds(10)]
++        await self.startConfirmed("a")
++        self.player.transport.reload(at: 120, playing: true)
++        await self.player.seek(to: 150)
++        self.harness.web.reset()
++
++        self.harness.confirm(playing: false, progress: 150.5)
++        #expect(self.playCalls == 1)
++        #expect(self.player.webSync.startRecovery.isRetryScheduled)
++        #expect(await eventually { self.playCalls == 2 })
++    }
++
++    @Test("A user seek after a restored start retires start recovery")
++    func userSeekRetiresStartRecovery() async {
++        defer { self.harness.tearDown() }
++        self.player.webSync.startRecovery.delays = [.milliseconds(10)]
++        await self.startConfirmed("a", "b")
++        self.player.transport.reload(at: 120, playing: true)
++        self.harness.confirm(progress: 120.5)
++        await self.player.seek(to: 30)
++        self.harness.confirm(progress: 60)
++        self.harness.web.reset()
++
++        self.harness.confirm(playing: false, progress: 60)
++        try? await Task.sleep(for: .milliseconds(30))
++        self.player.webSync.startRecovery.resumeIfStalled()
++        #expect(self.playCalls == 0)
++    }
++
++    @Test("A pause right after the start is recovered, but a mid-track pause and a user pause are not")
++    func startRecoveryRespectsPauses() async {
++        defer { self.harness.tearDown() }
++        self.player.webSync.startRecovery.delays = [.milliseconds(10), .milliseconds(10)]
++        await self.startConfirmed
+```
+
+---
+
+### Incident Patch 3: `6b4f1df1` (2026-12-11)
+**Commit Message**: fix(player): play song video counterparts (#687)
 
 Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
 
-**File**: `KasetUITests.xcodeproj/project.pbxproj` (modified, +0/-28)
+**File**: `Sources/Kaset/Models/MusicVideoType.swift` (modified, +1/-1)
 ```diff
-@@ -7,35 +7,21 @@
- 	objects = {
+@@ -8,6 +8,6 @@ enum MusicVideoType: String, Codable {
+     case podcastEpisode = "MUSIC_VIDEO_TYPE_PODCAST_EPISODE"
  
- /* Begin PBXBuildFile section */
--		E5000001 /* AccountSwitcherUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000101 /* AccountSwitcherUITests.swift */; };
- 		E5000002 /* AppLaunchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000102 /* AppLaunchUITests.swift */; };
- 		E500000D /* CommandBarUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E500010D /* CommandBarUITests.swift */; };
--		E5000003 /* ExploreViewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000103 /* ExploreViewUITests.swift */; };
--		E5000004 /* HomeViewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000104 /* HomeViewUITests.swift */; };
- 		E5000005 /* KasetUITestCase.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000105 /* KasetUITestCase.swift */; };
--		E5000006 /* LibraryViewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000106 /* LibraryViewUITests.swift */; };
--		E5000007 /* LikedMusicViewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000107 /* LikedMusicViewUITests.swift */; };
- 		E5000008 /* PlayerBarUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000108 /* PlayerBarUITests.swift */; };
- 		E5000009 /* SearchViewUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5000109 /* SearchViewUITests.swift */; };
--		E500000A /* SidebarUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E500010A /* SidebarUITests.swift */; };
- 		E500000B /* VideoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E500010B /* VideoUITests.swift */; };
--		E500000C /* MacOS15FallbackUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E500010C /* MacOS15FallbackUITests.swift */; };
- /* End PBXBuildFile section */
- 
- /* Begin PBXFileReference section */
--		E5000101 /* AccountSwitcherUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountSwitcherUITests.swift; sourceTree = "<group>"; };
- 		E5000102 /* AppLaunchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLaunchUITests.swift; sourceTree = "<group>"; };
- 		E500010D /* CommandBarUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandBarUITests.swift; sourceTree = "<group>"; };
--		E5000103 /* ExploreViewUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreViewUITests.swift; sourceTree = "<group>"; };
--		E5000104 /* HomeViewUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewUITests.swift; sourceTree = "<group>"; };
- 		E5000105 /* KasetUITestCase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KasetUITestCase.swift; sourceTree = "<group>"; };
--		E5000106 /* LibraryViewUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryViewUITests.swift; sourceTree = "<group>"; };
--		E5000107 /* LikedMusicViewUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LikedMusicViewUITests.swift; sourceTree = "<group>"; };
- 		E5000108 /* PlayerBarUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerBarUITests.swift; sourceTree = "<group>"; };
- 		E5000109 /* SearchViewUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewUITests.swift; sourceTree = "<group>"; };
--		E500010A /* SidebarUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarUITests.swift; sourceTree = "<group>"; };
- 		E500010B /* VideoUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoUITests.swift; sourceTree = "<group>"; };
--		E500010C /* MacOS15FallbackUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacOS15FallbackUITests.swift; sourceTree = "<group>"; };
- 		E5000200 /* KasetUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KasetUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
- /* End PBXFileReference section */
- 
-@@ -61,18 +47,11 @@
- 		E5000401 /* KasetUITests */ = {
- 			isa = PBXGroup;
- 			children = (
--				E5000101 /* AccountSwitcherUITests.swift */,
- 				E5000102 /* AppLaunchUITests.swift */,
- 				E500010D /* CommandBarUITests.swift */,
--				E5000103 /* ExploreViewUITests.swift */,
--				E5000104 /* HomeViewUITests.swift */,
- 				E5000105 /* KasetUITestCase.swift */,
--				E5000106 /* LibraryViewUITests.swift */,
--				E5000107 /* LikedMusicViewUITests.swift */,
--				E500010C /* MacOS15FallbackUITests.swift */,
- 				E5000108 /* PlayerBarUITests.swift */,
- 				E5000109 /* SearchViewUITests.swift */,
--				E500010A /* SidebarUITests.swift */,
- 				E500010B /* VideoUITests.swift */,
- 			);
- 			name = KasetUITests;
-@@ -139,18 +118,11 @@
- 			isa = PBXSourcesBuildPhase;
- 			buildActionMask = 214748
+     var hasVideoContent: Bool {
+-        self == .omv
++        [.omv, .ugc, .officialSourceMusic].contains(self)
+     }
+ }
 ```
 
-**File**: `Scripts/benchmark-xctest.sh` (removed, +0/-85)
+**File**: `Sources/Kaset/Models/Song.swift` (modified, +6/-1)
 ```diff
-@@ -1,85 +0,0 @@
--#!/usr/bin/env bash
--set -euo pipefail
--
--FILTER="${1:-ParserPerformanceTests}"
--LABEL="${2:-$(date -u +%Y%m%dT%H%M%SZ)-$(git rev-parse --short HEAD)}"
--BENCH_ROOT="${BENCH_ROOT:-}"
--if [[ -z "$BENCH_ROOT" ]]; then
--  BENCH_ROOT="/tmp/kaset-perf2-bench"
--fi
--OUT="$BENCH_ROOT/$LABEL"
--mkdir -p "$OUT"
--
--{
--  echo "filter=$FILTER"
--  echo "label=$LABEL"
--  date -u
--  git rev-parse HEAD
--  sw_vers
--  swift --version
--  xcodebuild -version 2>/dev/null || true
--} | tee "$OUT/env.txt"
--
--run_tests() {
--  local mode="$1"
--  if [[ "$mode" == "skip-build" ]]; then
--    swift test -c release --skip-build --filter "$FILTER" --skip KasetUITests
--  else
--    swift test -c release --filter "$FILTER" --skip KasetUITests
--  fi
--}
--
--copy_sparkle_into_xctest_bundle() {
--  local products_dir=""
--  local show_bin
--  show_bin=$(swift build -c release --show-bin-path 2>/dev/null || true)
--
--  for candidate in \
--    "$PWD/.build/out/Products/Release" \
--    "$PWD/.build/out/arm64-apple-macosx/release" \
--    "$PWD/.build/out/x86_64-apple-macosx/release" \
--    "$show_bin" \
--    "$PWD/.build/release" \
--    "$PWD/.build/arm64-apple-macosx/release" \
--    "$PWD/.build/x86_64-apple-macosx/release"
--  do
--    if [[ -n "$candidate" && -d "$candidate/KasetTests.xctest" && -d "$candidate/Sparkle.framework" ]]; then
--      products_dir="$candidate"
--      break
--    fi
--  done
--
--  if [[ -z "$products_dir" || ! -d "$products_dir" ]]; then
--    echo "Could not locate SwiftPM release XCTest/Sparkle products for Sparkle fallback" >&2
--    return 0
--  fi
--
--  local xctest_bundle="$products_dir/KasetTests.xctest"
--  local sparkle_framework="$products_dir/Sparkle.framework"
--
--  if [[ -d "$xctest_bundle" && -d "$sparkle_framework" ]]; then
--    mkdir -p "$xctest_bundle/Contents/Frameworks"
--    rm -rf "$xctest_bundle/Contents/Frameworks/Sparkle.framework"
--    cp -R "$sparkle_framework" "$xctest_bundle/Contents/Frameworks/"
--  fi
--}
--
--set +e
--run_tests build-and-run 2>&1 | tee "$OUT/test.log"
--status=${PIPESTATUS[0]}
--set -e
--
--if [[ "$status" -ne 0 ]] && grep -q 'Sparkle.framework' "$OUT/test.log"; then
--  copy_sparkle_into_xctest_bundle
--  set +e
--  run_tests skip-build 2>&1 | tee "$OUT/test-rerun.log"
--  status=${PIPESTATUS[0]}
--  set -e
--  cat "$OUT/test-rerun.log" >> "$OUT/test.log"
--fi
--
--perl -ne 'if (/Test Case '\''-\[.* ([^\] ]+)\]'\'' measured \[[^\]]+\] average: ([0-9.]+)/) { print "$1\t$2\n" }' \
--  "$OUT/test.log" | tee "$OUT/performance.tsv"
--
--printf 'benchmark_dir=%s\n' "$OUT" | tee "$OUT/location.txt"
--exit "$status"
+@@ -18,6 +18,7 @@ struct Song: Identifiable, Codable, Hashable {
+     var isExplicit: Bool?
+     var playlistSetVideoId: String?
+     var audioTrackVideoId: String?
++    var videoCounterpartId: String?
+ 
+     static func == (lhs: Song, rhs: Song) -> Bool {
+         lhs.videoId == rhs.videoId
+@@ -36,7 +37,7 @@ struct Song: Identifiable, Codable, Hashable {
+     }
+ 
+     var hasVideoContent: Bool {
+-        self.musicVideoType?.hasVideoContent ?? self.hasVideo ?? false
++        (self.musicVideoType?.hasVideoContent ?? self.hasVideo ?? false) || self.videoCounterpartId != nil
+     }
+ 
+     func replacingDisplayMetadata(title: String, artists: [Artist], thumbnailURL: URL?) -> Song {
+@@ -84,6 +85,10 @@ extension Song {
+         self.isExplicit = try container.decodeIfPresent(Bool.self, forKey: .isExplicit)
+         self.playlistSetVideoId = try container.decodeIfPresent(String.self, forKey: .playlistSetVideoId)
+         self.audioTrackVideoId = try container.decodeIfPresent(String.self, forKey: .audioTrackVideoId)
++        self.videoCounterpartId = try container.decodeIfPresent(String.self, forKey: .videoCounterpartId)
++        if self.musicVideoType == .atv, self.videoCounterpartId == nil, self.hasVideo == false {
++            self.hasVideo = nil
++        }
+     }
+ }
+ 
 ```
 
-**File**: `Sources/Kaset/Services/Audio/EqualizerService.swift` (modified, +16/-5)
+**File**: `Sources/Kaset/Services/API/Parsers/MusicItemParser.swift` (modified, +1/-1)
 ```diff
-@@ -61,10 +61,12 @@ final class EqualizerService {
-     private static let encoder = JSONEncoder()
-     private static let decoder = JSONDecoder()
-     private static let persistDebounceInterval: Duration = .milliseconds(250)
--    private static let tapVerificationPollInterval: Duration = .seconds(2)
--    private static let tapVerificationProgressThreshold: TimeInterval = 8
-     private static let maxScanRetries = 5
- 
-+    private let tapVerificationPollInterval: Duration
-+    private let tapVerificationProgressThreshold: TimeInterval
-+    private let retryStartDelay: Duration
-+
-     private var shouldRequestCapturePermissionOnNextStart: Bool = false
- 
-     private let defaults: UserDefaults
-@@ -77,6 +79,9 @@ final class EqualizerService {
-         hasCapturePermission: @escaping @MainActor () -> Bool = { CGPreflightScreenCaptureAccess() },
-         requestCapturePermission: @escaping @MainActor () -> Bool = { CGRequestScreenCaptureAccess() },
-         scanRetryInterval: Duration = .seconds(2),
-+        tapVerificationPollInterval: Duration = .seconds(2),
-+        tapVerificationProgressThreshold: TimeInterval = 8,
-+        retryStartDelay: Duration = .milliseconds(500),
-         defaults: UserDefaults = .standard
-     ) {
-         self.engine = engine
-@@ -86,6 +91,9 @@ final class EqualizerService {
-         self.hasCapturePermission = hasCapturePermission
-         self.requestCapturePermission = requestCapturePermission
-         self.scanRetryInterval = scanRetryInterval
-+        self.tapVerificationPollInterval = tapVerificationPollInterval
-+        self.tapVerificationProgressThreshold = tapVerificationProgressThreshold
-+        self.retryStartDelay = retryStartDelay
-         self.defaults = defaults
-         self.settings = Self.loadPersistedSettings(from: defaults)
-         self.syncEngine()
-@@ -180,8 +188,9 @@ final class EqualizerService {
-         self.scanRetryCount = 0
-         self.scanRetryTask?.cancel()
-         self.retryTask?.cancel()
-+        let delay = self.retryStartDelay
-         self.retryTask = Task { @MainActor [weak self] in
--            try? await Task.sleep(for: .milliseconds(500))
-+            try? await Task.sleep(for: delay)
-             guard let self, !Task.isCancelled,
-                   self.settings.isEnabled, self.isFeatureAvailable(), !self.engine.isRunning
-             else { return }
-@@ -328,9 +337,11 @@ final class EqualizerService {
-     private func scheduleTapVerification() {
-         self.verificationTask?.cancel()
-         let initialProgress = self.playbackProgress()
-+        let pollInterval = self.tapVerificationPollInterval
-+        let progressThreshold = self.tapVerificationProgressThreshold
-         self.verificationTask = Task { @MainActor [weak self, initialProgress] in
-             while true {
--                try? await Task.sleep(for: Self.tapVerificationPollInterval)
-+                try? await Task.sleep(for: pollInterval)
-                 guard let self, !Task.isCancelled,
-                       self.engine.isRunning, self.settings.isEnabled
-                 else { return }
-@@ -340,7 +351,7 @@ final class EqualizerService {
-                 guard self.isPlaybackActive() else { continue }
- 
-                 let progressedPlayback = max(0, self.playbackProgress() - initialProgress)
--                guard progressedPlayback >= Self.tapVerificationProgressThreshold else { continue }
-+                guard progressedPlayback >= progressThreshold else { continue }
-                 let progressedPlaybackString = String(format: "%.1f", progressedPlayback)
- 
-                 self.logger.warning(
-```
-
-**File**: `Sources/Kaset/Utilities/UITestConfig.swift` (modified, +5/-0)
-```diff
-@@ -44,16 +44,19 @@ enum UITestConfig {
-         #else
-             explicitOverride = false
-         #endif
-+        let processName = ProcessInfo.processInfo.processName
-         return Self.detectUnitTestHost(
-             environment: ProcessInfo.processInfo.environment,
-             hasXCTestCaseClass: NSClassFromString("XCTestCase") != nil,
-+            processName: processName,
-             explicitOverride: explicitOverride
+@@ -207,7 +207,7 @@ enum MusicItemParser {
+             thumbnailURL: song.thumbnailURL, videoId: song.videoId, isPlayable: song.isPlayable, hasVideo: song.hasVideo,
+             musicVideoType: song.musicVideoType, likeStatus: song.likeStatus, isInLibrary: song.isInLibrary,
+             feedbackTokens: song.feedbackTokens, isExplicit: song.isExplicit, playlistSetVideoId: song.playlistSetVideoId,
+-            audioTrackVideoId: song.audioTrackVideoId
++            audioTrackVideoId: song.audioTrackVideoId, videoCounterpartId: song.videoCounterpartId
          )
      }
- 
-     static func detectUnitTestHost(
-         environment: [String: String],
-         hasXCTestCaseClass: Bool,
-+        processName: String = "",
-         explicitOverride: Bool = false
-     ) -> Bool {
-         if explicitOverride {
-@@ -64,6 +67,8 @@ enum UITestConfig {
-             || environment["SWIFT_TESTING_ENABLED"] == "1"
-             || environment["KASET_UNIT_TEST_HOST"] == "1"
-             || hasXCTestCaseClass
-+            || processName == "swiftpm-testing-helper"
-+            || processName == "xctest"
-     }
- 
-     #if DEBUG
+ }
 ```
 
-**File**: `Sources/Kaset/Views/MiniPlayerWebView.swift` (modified, +7/-4)
+**File**: `Sources/Kaset/Services/API/Parsers/SearchResponseParser.swift` (modified, +2/-2)
 ```diff
-@@ -321,7 +321,8 @@ struct MiniPlayerWebView: NSViewRepresentable {
- @MainActor
- // swiftlint:disable:next type_body_length
- final class SingletonPlayerWebView {
--    private static let routerNavigationFallbackDelay: Duration = .seconds(15)
-+    private static let defaultRouterNavigationFallbackDelay: Duration = .seconds(15)
-+    private var routerNavigationFallbackDelay: Duration = SingletonPlayerWebView.defaultRouterNavigationFallbackDelay
- 
-     private struct PendingRouterNavigation {
-         let videoId: String
-@@ -438,11 +439,13 @@ final class SingletonPlayerWebView {
- 
-     static func makeTestInstance(
-         webView: WKWebView? = nil,
--        documentGeneration: WebPlaybackDocumentGeneration = WebPlaybackDocumentGeneration()
-+        documentGeneration: WebPlaybackDocumentGeneration = WebPlaybackDocumentGeneration(),
-+        routerNavigationFallbackDelay: Duration = SingletonPlayerWebView.defaultRouterNavigationFallbackDelay
-     ) -> SingletonPlayerWebView {
-         let instance = SingletonPlayerWebView()
-         instance.webView = webView
-         instance.documentGeneration = documentGeneration
-+        instance.routerNavigationFallbackDelay = routerNavigationFallbackDelay
-         return instance
+@@ -126,7 +126,7 @@ enum SearchResponseParser {
+             return .podcastEpisode(Self.episode(renderer, title: title, videoId: playable.videoId))
+         }
+         let song = Self.song(renderer, title: title, videoId: playable.videoId, type: playable.type)
+-        return kind == .video || [.omv, .ugc, .officialSourceMusic].contains(playable.type) ? .video(song) : .song(song)
++        return kind == .video || playable.type?.hasVideoContent == true ? .video(song) : .song(song)
      }
  
-@@ -963,14 +966,14 @@ final class SingletonPlayerWebView {
-             generation: generation,
-             fallbackDeadline: Self.transitionFallbackDeadline(
-                 now: fallbackStartedAt,
--                initialFallbackDelay: Self.routerNavigationFallbackDelay
-+                initialFallbackDelay: self.routerNavigationFallbackDelay
-             )
-         )
-         self.scheduleRouterNavigationFallback(
+     private static func playable(_ renderer: JSON, endpoints: [JSON]) -> (videoId: String, type: MusicVideoType?)? {
+@@ -205,7 +205,7 @@ enum SearchResponseParser {
+             thumbnailURL: renderer.thumbnailURL,
              videoId: videoId,
-             fallbackURL: fallbackURL,
-             generation: generation,
--            delay: Self.routerNavigationFallbackDelay
-+            delay: self.routerNavigationFallbackDelay
+             isPlayable: renderer.isPlayable,
+-            hasVideo: type?.hasVideoContent,
++            hasVideo: type?.hasVideoContent == true ? true : nil,
+             musicVideoType: type,
+             isExplicit: renderer.isExplicit
          )
- 
-         webView.evaluateJavaScript(routerScript) { [weak self] result, _ in
 ```
 
-**File**: `Tests/KasetTests/APICacheTests.swift` (modified, +5/-8)
+**File**: `Sources/Kaset/Services/API/Parsers/SongMetadataParser.swift` (modified, +14/-1)
 ```diff
-@@ -77,14 +77,12 @@ struct APICacheTests {
-     }
+@@ -5,11 +5,16 @@ enum SongMetadataParser {
+     private static let removeIcons: Set = ["LIBRARY_REMOVE", "BOOKMARK"]
  
-     @Test("Cache entry expiration")
--    func cacheEntryExpiration() async throws {
--        self.cache.set(key: "short_lived", data: ["test": true], ttl: 0.1)
-+    func cacheEntryExpiration() {
-+        self.cache.set(key: "fresh", data: ["test": true], ttl: 60)
-+        #expect(self.cache.get(key: "fresh") != nil)
- 
--        #expect(self.cache.get(key: "short_lived") != nil)
--
--        try await Task.sleep(for: .milliseconds(150))
--
--        #expect(self.cache.get(key: "short_lived") == nil)
-+        self.cache.set(key: "expired", data: ["test": true], ttl: -1)
-+        #expect(self.cache.get(key: "expired") == nil)
-     }
- 
-     @Test("Cache overwrite")
-@@ -334,7 +332,6 @@ struct APICacheTests {
- 
-     @Test("Cache shared instance is singleton")
-     func cacheSharedInstance() {
--        #expect(APICache.shared != nil)
-         let instance1 = APICache.shared
-         let instance2 = APICache.shared
-         #expect(instance1 === instance2)
-```
-
-**File**: `Tests/KasetTests/AirPlayNavigationTests.swift` (modified, +12/-5)
-```diff
-@@ -67,17 +67,17 @@ struct AirPlayNavigationTests {
-     @Test("Unconfirmed same-ID router recovery still falls back to a fresh document")
-     func unconfirmedSameTrackRouterRecoveryTimesOut() async throws {
-         let webView = RecordingPlaybackWebView()
--        let singleton = Self.makePlayer(webView: webView)
-+        let singleton = Self.makePlayer(webView: webView, routerNavigationFallbackDelay: .milliseconds(25))
-         defer { singleton.tearDown() }
-         singleton.currentVideoId = "target"
- 
-         singleton.loadVideo(videoId: "target", strategy: .preferRouterWhenSameVideoId)
- 
-         #expect(singleton.isRouterNavigationPending(for: "target"))
-         #expect(!webView.scripts.contains { $0.contains("location.replace") })
--        let deadline = ContinuousClock.now.advanced(by: .seconds(20))
-+        let deadline = ContinuousClock.now.advanced(by: .seconds(2))
-         while singleton.isRouterNavigationPending(for: "target"), ContinuousClock.now < deadline {
--            try await Task.sleep(for: .milliseconds(50))
-+            try await Task.sleep(for: .milliseconds(5))
+     static func parse(_ json: JSON, videoId: String) throws -> Song {
+-        let panel = MusicItemParser.panelRenderer(json.queuePanel["contents"][0])
++        let item = json.queuePanel["contents"][0]
++        let panel = MusicItemParser.panelRenderer(item)
+         guard var song = MusicItemParser.panelSong(panel, videoId: videoId) else {
+             throw YTMusicError.parseError(message: "Failed to parse song metadata for \(videoId)")
          }
- 
-         #expect(!singleton.isRouterNavigationPending(for: "target"))
-@@ -167,12 +167,19 @@ struct AirPlayNavigationTests {
-         #expect(!singleton.isRouterNavigationPending(for: "target"))
+         song.musicVideoType = panel["navigationEndpoint", "watchEndpoint"].watchMusicVideoType
++        if let type = song.musicVideoType {
++            song.videoCounterpartId = type == .atv ? Self.videoCounterpartId(item) : nil
++            song.hasVideo = type.hasVideoContent || song.videoCounterpartId != nil
++        }
+         song.isInLibrary = false
+         for item in panel["menu", "menuRenderer", "items"].array {
+             Self.applyServiceItem(item["menuServiceItemRenderer"], to: &song)
+@@ -18,6 +23,14 @@ enum SongMetadataParser {
+         return song
      }
  
--    private static func makePlayer(webView: WKWebView) -> SingletonPlayerWebView {
-+    private static func makePlayer(
-+        webView: WKWebView,
-+        routerNavigationFallbackDelay: Duration = .seconds(15)
-+    ) -> SingletonPlayerWebView {
-         var document = WebPlaybackDocumentGeneration()
-         let generation = document.beginNavigation()
-         document.startNavigation(generation)
-         document.commitNavigation(generation)
--        let singleton = SingletonPlayerWebView.makeTestInstance(webView: webView, documentGeneration: document)
-+        let singleton = SingletonPlayerWebView.makeTestInstance(
-+            webView: webView,
-+            documentGeneration: document,
-+            routerNavigationFallbackDelay: routerNavigationFallbackDelay
-+        )
-         singleton.pendingDocumentID = 1
-         singleton.beginDocumentNavigation(nil, in: webView)
-         singleton.commitDocumentNavigation(nil, webView: webView)
++    private static func videoCounterpartId(_ item: JSON) -> String? {
++        item["playlistPanelVideoWrapperRenderer", "counterpart"].array.lazy.compactMap { counterpart -> String? in
++            let renderer = counterpart["counterpartRenderer", "playlistPanelVideoRenderer"]
++            guard renderer["navigationEndpoint", "watchEndpoint"].watchMusicVideoType?.hasVideoContent == true else { return nil }
++            return renderer["videoId"].string
++        }.first
++    }
++
+     static func queue(_ json: JSON) -> RadioQueueResult {
+         let panel = json.queuePanel
+         let source = panel.exists ? panel : json["continuationContents", "playlistPanelContinuation"]
 ```
 
-**File**: `Tests/KasetTests/AppIntentsBridgeTests.swift` (modified, +2/-2)
+**File**: `Sources/Kaset/Services/Player/CurrentTrackLibrary.swift` (modified, +4/-4)
 ```diff
-@@ -24,7 +24,7 @@ struct AppIntentsBridgeTests {
-     ) -> AppIntentsBridge {
-         playerService.setSongLikeStatusManager(SongLikeStatusManager())
-         let bridge = AppIntentsBridge()
--        bridge.startupTimeout = .milliseconds(300)
-+        bridge.startupTimeout = .milliseconds(30)
-         bridge.configure(
-             playerService: playerService,
-             client: client,
-@@ -78,7 +78,7 @@ struct AppIntentsBridgeTests {
-         let bridge = self.makeBridge(startupComplete: false)
-         bridge.startupTimeout = .seconds(10)
-         Task { @MainActor in
--            try? await Task.sleep(for: .milliseconds(50))
-+            await Task.yield()
-             bridge.markStartupComplete()
-         }
+@@ -28,7 +28,7 @@ final class CurrentTrackLibrary {
+     }
  
+     func needsPlaybackMetadata(_ track: Song) -> Bool {
+-        track.feedbackTokens == nil || self.manager.status(for: track) == nil || (track.musicVideoType == nil && track.hasVideo == nil)
++        track.feedbackTokens == nil || self.manager.status(for: track) == nil || (track.hasVideo == nil && track.musicVideoType?.hasVideoContent != true)
+     }
+ 
+     var canPerformAccountMutation: Bool {
+@@ -189,9 +189,7 @@ final class CurrentTrackLibrary {
+         if libraryIsCurrent {
+             self.applyLibraryState(videoId: videoId, inLibrary: fetched.isInLibrary ?? false, tokens: fetched.feedbackTokens)
+         }
+-        if let type = fetched.musicVideoType {
+-            player.updateVideoAvailability(hasVideo: type.hasVideoContent)
+-        }
++        player.updateVideoAvailability(hasVideo: track.hasVideoContent)
+         self.applyVideoMetadata(from: fetched, videoId: videoId)
+         if let owner = player.queueEntryIDOwningCurrentPlayback {
+             player.playbackQueue.updateSong(id: owner) { song in
+@@ -207,6 +205,7 @@ final class CurrentTrackLibrary {
+                 return merged
+             }
+         }
++        player.transport.syncVideoRecording()
+         player.session.save()
+         return fetched
+     }
+@@ -302,6 +301,7 @@ private extension CurrentTrackLibrary {
+             var updated = song
+             updated.musicVideoType = fetched.musicVideoType ?? song.musicVideoType
+             updated.hasVideo = fetched.hasVideo ?? song.hasVideo
++            updated.videoCounterpartId = fetched.videoCounterpartId ?? song.videoCounterpartId
+             return updated
+         }
+     }
+```
+
+**File**: `Sources/Kaset/Services/Player/MusicTransport.swift` (modified, +22/-3)
+```diff
+@@ -49,7 +49,7 @@ final class MusicTransport {
+ 
+     func start(_ item: Item, at startAt: TimeInterval? = nil, playing: Bool = true) {
+         let player = self.player
+-        if case let .loaded(load) = player.binding, load.videoId == item.song.videoId,
++        if case .loaded = player.binding, player.currentTrack?.videoId == item.song.videoId,
+            player.playingEntryID == item.entryID, player.currentEpisode == item.episode
+         {
+             if let startAt {
+@@ -93,6 +93,18 @@ final class MusicTransport {
+         self.issueLoad(at: position, playing: playing)
+     }
+ 
++    func syncVideoRecording() {
++        let player = self.player
++        guard let track = player.currentTrack, let load = player.binding.load, load.videoId != self.webVideoId(for: track),
++              load.videoId == track.videoId || load.videoId == track.videoCounterpartId
++        else { return }
++        guard player.state != .ended else {
++            player.binding = .deferred(resumeAt: 0)
++            return
++        }
++        self.issueLoad(at: player.progress, playing: load.wantsPlayback)
++    }
++
+     func clearBackStack() {
+         self.backStack.removeAll()
+     }
+@@ -145,6 +157,9 @@ final class MusicTransport {
+             return
+         case .deferred:
+             player.binding = .deferred(resumeAt: time)
++            if player.state == .ended {
++                player.state = .paused
++            }
+         case var .loading(load):
+             load.startAt = time
+             player.binding = .loading(load)
+@@ -325,8 +340,8 @@ private extension MusicTransport {
+ 
+     func issueLoad(at startAt: TimeInterval, playing: Bool) {
+         let player = self.player
+-        guard let videoId = player.currentTrack?.videoId else { return }
+-        let load = MusicWebLoad(videoId: videoId, startAt: startAt, wantsPlayback: playing)
++        guard let track = player.currentTrack else { return }
++        let load = MusicWebLoad(videoId: self.webVideoId(for: track), startAt: startAt, wantsPlayback: playing)
+         player.binding = .loading(load)
+         player.progress = startAt
+         player.state = playing ? .loading : .paused
+@@ -335,6 +350,10 @@ private extension MusicTransport {
+         self.afterTrackChange()
+     }
+ 
++    func webVideoId(for song: Song) -> String {
++        self.player.showVideo ? song.videoCounterpartId ?? song.videoId : song.videoId
++    }
++
+     func afterTrackChange() {
+         let player = self.player
+         self.metadataTask?.cancel()
+```
+
+**File**: `Sources/Kaset/Services/Player/MusicWebSync.swift` (modified, +4/-2)
+```diff
+@@ -133,20 +133,21 @@ final class MusicWebSync {
+     private func applyClock(_ state: MusicWebState, progress: TimeInterval? = nil) {
+         let player = self.player
+         let wantsPlayback = player.binding.wantsPlayback
++        let videoId = player.currentTrack.flatMap { $0.videoCounterpartId == state.videoId ? $0.videoId : nil } ?? state.videoId
+         if state.isPlaying, !wantsPlayback {
+             player.webPlayer.pause()
+         }
+         player.updatePlaybackState(
+             isPlaying: state.isPlaying && wantsPlayback,
+             progress: progress ?? state.progress,
+             duration: state.duration,
+-            observedVideoId: state.videoId
++            observedVideoId: videoId
+         )
+         player.lyricsTimeline.observePlayback(
+             progress: progress ?? state.progress,
+             isPlaying: state.isPlaying && wantsPlayback,
+             rate: state.playbackRate,
+-            videoId: state.videoId,
++            videoId: videoId,
+             at: .now
+         )
+         player.library.applyWebMetadata(state)
+@@ -161,6 +162,7 @@ final class MusicWebSync {
+             player.transport.adopt(next, token: load.token)
+             self.applyClock(state)
+             self.syncInjection()
++            player.transport.syncVideoRecording()
+             return
+         }
+         guard !self.isHandingOff else { return }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #671** (2026-12-08): feat(ui): align music views with native macOS styling (@sozercan)
-- **PR #669** (2026-12-06): test: prune flaky UI and low-signal unit tests and fix test timing bottlenecks (@sozercan)
-- **PR #651** (2026-11-30): feat(browser): add Open in Kaset extensions (@sozercan)
-- **PR #650** (2026-11-30): feat(extensions): add catalog installs and updates (@sozercan)
-- **PR #649** (2026-11-30): chore(deps): bump actions/download-artifact from 7.0.0 to 8.0.2 in the github-actions group (@dependabot[bot])
-- **PR #648** (2026-11-30): feat(youtube): auto-advance to the next Short when one ends (@sozercan)
+- **PR #692** (closed): feat: add artwork to track change notifications (@Arinjay-Tayde)
+- **PR #689** (2026-12-12): fix(youtube): stop stale Home cards overlapping rails on launch (@sozercan)
+- **PR #688** (2026-12-12): chore(lint): remove baseline and expand auth coverage (@sozercan)
+- **PR #687** (2026-12-11): fix(player): play song video counterparts (@sozercan)
+- **PR #684** (2026-12-12): chore(autoreview): use the installed sozercan/skills autoreview instead of a vendored copy (@sozercan)
+- **PR #683** (2026-12-10): refactor: simplify architecture with typed JSON, state enums and a strict lint ratchet (@sozercan)
 
 ---
 
@@ -1904,36 +1653,3 @@ Signed-off-by: Sertac Ozercan <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. ui): align music views with native macOS styling
-
-**RULE**:
-When implementing operations in `Sources/Kaset/Views/ArtistDetailView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sozercan/kaset. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `8d39ad05`: ui): align music views with native macOS styling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/Kaset/Views/ArtistDetailView.swift`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```swift
-// Verified production-grade fix pattern:
-                    .fontWeight(.bold)
-                .fontWeight(.bold)
-```
-
-**NEGATIVE CONSTRAINT**:
-```swift
-// Induced defect failure mode:
-                    .fontWeight(.semibold)
-                .fontWeight(.semibold)
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8d39ad05` are properly handled with clean fallback behavior.

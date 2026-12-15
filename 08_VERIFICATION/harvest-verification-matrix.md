@@ -19185,3 +19185,8 @@
 | `CYCLE-20261215-GRQS` | `2026-12-15T19:28:22.900Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14214` | Yes (`ceabbaef...`) |
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T19:29:08.747Z` | `tursodatabase-turso` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7CAF8D6E` [Domain H] | Yes (`e5985571...`) |
 | `CYCLE-20261215-ZXKV` | `2026-12-15T19:43:16.927Z` | `beclab/Olares` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/beclab-olares-learnings.md` | Yes (`3cd3ab19...`) |
+| `CYCLE-20261215-ETHO` | `2026-12-15T19:54:51.468Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14215` | Yes (`ba9a3dcb...`) |
+| `CYCLE-20261215-EWQK` | `2026-12-15T19:54:55.677Z` | `sozercan/kaset` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/sozercan-kaset-learnings.md` | Yes (`b3b305e9...`) |
+| `CYCLE-20261215-F0RP` | `2026-12-15T19:55:00.901Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14216` | Yes (`9ed0fdca...`) |
+| `CYCLE-20261215-F3KI` | `2026-12-15T19:55:04.530Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14217` | Yes (`e60d70ba...`) |
+| `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T19:55:43.773Z` | `sozercan-kaset` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-7F68AB7E` [Domain D] | Yes (`48b8cf03...`) |

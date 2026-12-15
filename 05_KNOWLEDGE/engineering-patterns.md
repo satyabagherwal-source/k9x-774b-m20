@@ -1114073,3 +1114073,232 @@ The `footprint` bench keeps 1, 8 or 32 databases (`databases[N]`, each opened wi
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `870f9193` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14215. [tests] Lower the nodes' shutdown timeout in the raft metadata chaos test (Harvested from restatedev/restate)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "[tests] Lower the nodes' shutdown timeout in the raft metadata chaos test",
+  "source": "restatedev/restate",
+  "source_url": "https://github.com/restatedev/restate",
+  "source_version": "19d1adae",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-15T19:54:50.584Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-restatedev-restate",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [restatedev/restate](https://github.com/restatedev/restate) (Revision: `19d1adae`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `server/tests/raft_metadata_cluster.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e5f18297`: [tests] Lower the nodes' shutdown timeout in the raft metadata chaos test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/tests/raft_metadata_cluster.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+use restate_util_time::NonZeroFriendlyDuration;
+    // Stop gap: a node's shutdown can hang until it times out, because task center can forget
+    // about tasks that are spawned while it shuts down. With the default of 60s, the test's
+    // requests to the stopping node would block longer than the chaos phase lasts. Remove this
+    // once task center no longer forgets about tasks during shutdown.
+    base_config.common.shutdown_timeout = NonZeroFriendlyDuration::from_secs_unchecked(5);
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e5f18297` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14216. cmd/tailscale/cli: fix lock revoke-keys help text (Harvested from tailscale/tailscale)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "cmd/tailscale/cli: fix lock revoke-keys help text",
+  "source": "tailscale/tailscale",
+  "source_url": "https://github.com/tailscale/tailscale",
+  "source_version": "68e9e9dd",
+  "license": "BSD-3-Clause",
+  "extracted_at": "2026-12-15T19:55:00.041Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tailscale-tailscale",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `68e9e9dd`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `cmd/tailscale/cli/tailnet-lock.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d6d82c01`: cmd/tailscale/cli: fix lock revoke-keys help text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tailscale/cli/tailnet-lock.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	ShortUsage: "tailscale lock revoke-keys <tailnet-lock-key>...\ntailscale lock revoke-keys [--cosign] [--finish] <recovery-blob>",
+1. To start, run ` + "`tailscale lock revoke-keys <tlpub-keys>`" + ` with the tailnet lock keys to revoke.
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	ShortUsage: "tailscale lock revoke-keys <tailnet-lock-key>...\n  revoke-keys [--cosign] [--finish] <recovery-blob>",
+1. To start, run ` + "`tailscale revoke-keys <tlpub-keys>`" + ` with the tailnet lock keys to revoke.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d6d82c01` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14217. 修复已晋升稳定版在卸载列表中仍显示 Beta 版本的问题 (Harvested from t8y2/dbx)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "修复已晋升稳定版在卸载列表中仍显示 Beta 版本的问题",
+  "source": "t8y2/dbx",
+  "source_url": "https://github.com/t8y2/dbx",
+  "source_version": "afb9c109",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T19:55:03.686Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-t8y2-dbx",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `afb9c109`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/scripts/ci-agent-go.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3e38c6b7`: windows): 修复已晋升稳定版在卸载列表中仍显示 Beta 版本的问题. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/ci-agent-go.sh`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+# A stalled proxy can consume the whole CNB shard before RocketMQ starts.
+# Warm the cache with a bounded request, retaining Go's checksum checks.
+if [[ "$driver" == rocketmq && -n "${CNB_BUILD_ID:-}" && "${GOPROXY:-}" == 'https://goproxy.io|https://goproxy.cn,direct' ]]; then
+  if timeout -k 10s 180s go list -mod=readonly -deps -test ./... >/dev/null; then
+    :
+  else
+    status=$?
+    if [[ "$status" != 124 ]]; then exit "$status"; fi
+    echo "RocketMQ dependency download timed out; trying the secondary Go proxy first" >&2
+    export GOPROXY='https://goproxy.cn|https://goproxy.io,direct'
+  fi
+fi
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3e38c6b7` are properly handled with clean fallback behavior.

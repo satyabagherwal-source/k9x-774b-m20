@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `b0f522a1`  
+> **Source Version**: `afb9c109`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T13:42:18.657Z  
+> **Timestamp**: 2026-12-15T19:55:02.843Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T13:42:18.650Z  
+> **Harvest Timestamp**: 2026-12-15T19:55:02.837Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 33200 stars
+- **Stars / Engagement**: 33376 stars
 
 ---
 
@@ -2025,17 +2025,14 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17055** (2026-12-14): **[Bug] 行详情弹窗中长枚举类型不换行，撑宽「列名」列并把「值」列挤到无法阅读**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  MySQL 8.4.11  ### 问题描述 / Problem description  1. 复现步骤 / Steps：结果表格里右键任意单元格 → 打开「第 N 行详情」→ 找到类型为 `enum(...)` 且枚举值较多的字段 2. 期望结果 / Expected：「列名」列里的类型串在列内自动换行，「值」列保持正常宽度 3. 实际结果 / Actual：类型串整行不换行，「列名」列被撑到约 1000px，弹窗出现横向滚动条，「值」列被挤到只剩几十像素、数值被逐字折行，行详情基本没法看 4. 附上截图和错误日志 / Attach screenshots and logs when possible：纯界面显示问题，没有报错日志  ### 支持信息 / Support information  DBX 版本: v0.6.79 运行环境: 桌面端 操作系统: macOS 27.0.1 (26A434) 系统架构: arm64 数据库类型: mysql  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  **定位**：`apps/desktop/src/components/grid/DataGridDetailDialogs.vue` 行详情表格「列名」单元格里的类型行（当前 `main` 第 110 行）没有任何换行类：  ```html <div :class="field.type ? typeColorClass(field.type) : 'text-muted-foreground'" class="mt-1 text-[11px]">{{ field.type || "-" }}</div> ```  `enum('PropertyFee','MaintenanceFund',…)` 是一整段没有断点的字符串。表格是自动布局，「列名」列会被撑到这段文字的最小内容宽度，「值」列（`w-full max-w-0`）只剩几十像素。同一单元格里列名用的是 `break-words`，但 `overflow-wrap: break-word` 不参与最小内容宽度计算，表格列宽不会收缩，所以只有 `word-break: break-all`（或 `overflow-wrap: anywhere`）能解决。  **建议改动**（一行）：  ```diff --- a/apps/desktop/src/components/grid/DataGridDetailDialogs.vue +++ b/apps/desktop/src/components/grid/DataGridDetailDialogs.vue @@ -107,7 +107,7 @@               <td class="px-3 py-2 text-muted-foreground tabular-nums">{{ index + 1 }}</td>               <td class="px-3 py-2">                 <div class="font-medium break-words">{{ field.column }}</div> -   
-  **Post-Mortem & Fix Analysis**:
-  > 重复，以 #17052 为准（提交时页面报错导致重复提交）。
-  > <!-- dbx-similar-issues --> 以下 Issue 可能与当前问题相关：  - #17052  这些结果由机器人自动检索，尚未确认重复。如属于同一问题，建议在已有 Issue 中补充信息。
+- **Issue #17161** (2026-12-15): **[Bug] PostgreSQL 浏览对象时，有数据的分区父表和部分普通表显示为 0 行**
+  *Symptoms*: ## 现象  在 PostgreSQL 的“浏览对象”列表中，部分有数据的表显示 0 行。使用 PostgreSQL 17.11 和 DBX 主分支的统计查询复现。  ## 复现  在测试库创建一个分区表，提交写入后刷新“浏览对象”。  ```sql CREATE TABLE orders (id int) PARTITION BY RANGE (id); CREATE TABLE orders_a PARTITION OF orders FOR VALUES FROM (1) TO (100); CREATE TABLE orders_b PARTITION OF orders DEFAULT; INSERT INTO orders SELECT generate_series(1, 391); SELECT count(*) FROM orders; ```  子表分别有 99 和 292 行，父表实际共 391 行。父表未分析时，统计接口返回 0。另外，普通表在 ANALYZE 后重置统计计数器、再仅 UPDATE 一行，也能复现已有行数被 0 覆盖。  ## 预期  分区父表使用各叶子分区的行数估算。普通表尽量保留可用的统计值，区分未知行数和空表。浏览对象时继续避免逐表全表计数。
 
-- **Issue #16989** (2026-12-13): **[Bug] 数据生成多选表仅显示最后一张表且生成值可能超出字段长度**
-  *Symptoms*: ## 环境  - DBX 版本：v0.6.80-beta.20261212.1 - 运行环境：桌面端 - 操作系统：Windows 11 (10.0.22000.2538) - 系统架构：x86_64 - 数据库类型：Oracle - 本地驱动版本：oracle 0.1.85 - 目标：Oracle_1lyh（截图显示）  ## 问题描述  操作路径：表 → 查看数据 → 数据工具 → 生成数据。  ### 问题一：多选表后右侧仅显示最后一张表  左侧数据库对象列表可以勾选多个表，但右侧配置区只显示最后选中的一张表（图一示例为 V_TT）。  用户建议：右侧将“表与记录数”放在一行，并能显示多个已选表。  ### 问题二：生成数据可能未考虑字段长度  用户原描述：“varchar2（210）,会生成大于210的数据， 设计成number（1）时，会生成2位或3位数”。  图二执行结果：  - 表：ZJ_SYNC_CONFIG - 错误：`ORA-12899: value too large for column "CSDATA"."ZJ_SYNC_CONFIG"."VALID_FLAG" (actual: 355, maximum: 210) error occur at position: 486` - 结果：0 成功，10 失败 / 10 条  ## 截图说明  - 图一：数据生成界面；左侧可多选，右侧仅显示 V_TT 与“生成的行数：100”；部分数据库对象名称已打码。 - 图二：执行结果界面，显示上述 ORA-12899 错误及失败统计。  ## 期望/建议  - 右侧支持展示所有已选表，并将表名与记录数放在同一行。 - 数据生成时考虑字段长度限制，避免生成超出列长度/精度的数据。 - 复现步骤、完整日志、相关表 DDL 未提供。  ## 附件  ![DBX issue image 1](https://dl.dbxio.com/issue-feedback/2026/12/768af6d1-651b-40bf-9a8a-a9c42ad1cfc6/1-67bd8444-ea4f-499e-b7f7-05cf14a6e69a.png)  ![DBX issue image 2](https://dl.dbxio.com/issue-feedback/2026/12/768af6d1-651b-40bf-9a8a-a9c42ad1cfc6/2-8c26009a-0965-4ef2-b0ae-225b7c920ad3.png)  ---  _此 Issue 通过 DBX 官网匿名反馈入口提交，发布前已由提交者确认。_
+- **Issue #17095** (2026-12-15): **[Compatibility] Can't get the goto arrow in the result of a query**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  SQL Server 2022  ### 问题描述 / Description / Problem description  On a FK column, i've the Go To arrow only in a table view, if i do a query, i don't have the goto arrow on the result grid  <img width="374" height="150" alt="image" src="https://github.com/user-attachments/assets/e5e5f654-d036-4053-b9e0-38dbbb87de07" />  <img width="563" height="128" alt="image" src="https://github.com/user-attachments/assets/cfb3597e-f34f-4595-b65e-e5061617ab58" />  ### 错误信息 / Error message  ```shell No error ```  ### 支持信息 / Support information  DBX Version: v0.6.80 (0.6.80-beta.20261212.1) Runtime: Desktop Operating System: Windows 11 (10.0.26200.9711) Architecture: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0 Database Types: jdbc, postgres, sqlite, sqlserver Local Driver Versions: db2 0.1.100, sqlserver-legacy 0.1.75  ### 补充信息 / Additional information  _No response_
   **Post-Mortem & Fix Analysis**:
   > /claim
-  > ok
+  > ✅ @zipg 已认领 #17095，开始处理吧！
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2052,784 +2049,630 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a386f06e` (2026-12-14)
-**Commit Message**: feat(transfer): add strip_not_null option to omit non-PK NOT NULL constraints (#16557)
+### Incident Patch 1: `3e38c6b7` (2026-12-15)
+**Commit Message**: fix(windows): 修复已晋升稳定版在卸载列表中仍显示 Beta 版本的问题 (#17026)
 
-* feat(transfer): add strip_not_null option to omit non-PK NOT NULL constraints in target DDL
+* fix(windows): 同步已晋升稳定版的 NSIS 卸载显示版本
 
-* feat(transfer): wire stripNotNull option in DataTransferDialog and task config
+* fix(ci): avoid a Gradle variable collision with the CNB plugin mirror
 
-* i18n(transfer): add stripNotNull option translations for all 15 locales
+* fix(ci): handle Maven rate limits for parent POMs and JDBC test dependencies
 
-* test(transfer): cover strip_not_null DDL generation, dialog wiring, and task persistence (#16482)
+* fix(ci): recognize Gradle MavenRepo throttling after nested dependency failures
 
-* fix(transfer): restrict strip_not_null to cross-dialect DDL generation and preserve same-dialect native DDL reuse
+* fix(ci): keep the CNB JDBC test task on the acquired repository for this build
 
-* fix(transfer): gate stripNotNull dialog option to cross-dialect table creation
+* test(duckdb): serialize worker-process integration tests under nextest
 
-* i18n(transfer): clarify cross-dialect scope in stripNotNullHint across all 15 locales
+* fix(ci): bound RocketMQ module prefetch on CNB and fail over on timeouts
 
-* test(transfer): verify same-dialect native DDL preservation and cross-dialect strip_not_null gating (#16482)
-
----------
-
-Co-authored-by: zipg <[REDACTED_EMAIL]>
-
-**File**: `apps/desktop/src/components/transfer/DataTransferDialog.vue` (modified, +18/-0)
+**File**: `.github/scripts/ci-agent-go.sh` (modified, +13/-0)
 ```diff
-@@ -14,6 +14,7 @@ import {
-   hasTransferSqlPreview,
-   rebuildUnavailableReason,
-   resolveTransferStrategy,
-+  supportsTransferStripNotNull,
-   supportsTransferTargetForeignKeyChecks,
-   supportsTransferUpsert,
-   transferPlanReviewText,
-@@ -267,6 +268,7 @@ const targetTableStrategy = computed<TransferStrategy>({
- const targetTableNameCase = ref<TransferTableNameCase>("preserve");
- const targetColumnNameCase = ref<TransferColumnNameCase>("preserve");
- const quoteTargetColumnNames = ref(true);
-+const stripNotNull = ref(false);
- const skipTargetForeignKeyChecks = ref(false);
- const batchSize = ref<number | "">("");
- const requestedBatchSize = computed(() => Math.max(0, Math.trunc(Number(batchSize.value) || 0)));
-@@ -442,6 +444,10 @@ function isMongoConnection(id: string): boolean {
+@@ -8,6 +8,19 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+ cd "$root/agents/drivers/$driver"
+ if [ "$driver" = xugu ]; then export GONOSUMDB=gitee.com/XuguDB/go-xugu-driver; fi
+ 
++# A stalled proxy can consume the whole CNB shard before RocketMQ starts.
++# Warm the cache with a bounded request, retaining Go's checksum checks.
++if [[ "$driver" == rocketmq && -n "${CNB_BUILD_ID:-}" && "${GOPROXY:-}" == 'https://goproxy.io|https://goproxy.cn,direct' ]]; then
++  if timeout -k 10s 180s go list -mod=readonly -deps -test ./... >/dev/null; then
++    :
++  else
++    status=$?
++    if [[ "$status" != 124 ]]; then exit "$status"; fi
++    echo "RocketMQ dependency download timed out; trying the secondary Go proxy first" >&2
++    export GOPROXY='https://goproxy.cn|https://goproxy.io,direct'
++  fi
++fi
++
+ if [ "$race" = true ]; then go test -race ./...; else go test ./...; fi
+ if [ "$driver" = zookeeper ]; then
+   for target in darwin/arm64 darwin/amd64 linux/arm64 linux/amd64 windows/arm64 windows/amd64; do
+```
+
+**File**: `.github/scripts/ci-execution.test.mjs` (modified, +23/-2)
+```diff
+@@ -14,6 +14,7 @@ const environmentKeys = [
+   "GOOS",
+   "GOARCH",
+   "GONOSUMDB",
++  "GOPROXY",
+   "DBX_ZOOKEEPER_TEST_CONNECT_STRING",
+   "DBX_ZOOKEEPER_TEST_AUTH_SCHEME",
+   "DBX_ZOOKEEPER_TEST_USERNAME",
+@@ -43,14 +44,14 @@ const tool = path.basename(process.argv[1]);
+ const args = process.argv.slice(2);
+ const env = Object.fromEntries(${JSON.stringify(environmentKeys)}.filter(name => process.env[name] !== undefined).map(name => [name, process.env[name]]));
+ fs.appendFileSync(process.env.CI_STUB_LOG, JSON.stringify({tool,args,cwd:process.cwd(),env})+'\\n');
+-if (process.env.CI_STUB_FAIL === tool) process.exit(23);
++if (process.env.CI_STUB_FAIL === tool) process.exit(Number(process.env.CI_STUB_STATUS || 23));
+ if (tool === 'docker' && args.includes('taos')) console.log('| ready |');
+ `,
+     { mode: 0o755 },
+   );
+   for (const name of ["docker", "go", "cargo", "timeout", "curl", "sleep", "bash"]) symlinkSync(stub, path.join(binaries, name));
+   try {
+-    const env = { ...process.env, ...extraEnv, TMPDIR: directory, CI_STUB_LOG: log, PATH: `${binaries}${path.delimiter}${process.env.PATH}` };
++    const env = { ...process.env, CNB_BUILD_ID: "", ...extraEnv, TMPDIR: directory, CI_STUB_LOG: log, PATH: `${binaries}${path.delimiter}${process.env.PATH}` };
+     return run(env, () =>
+       readFileSync(log, "utf8")
+         .trim()
+@@ -87,6 +88,26 @@ for (const agent of goAgents) {
+     }));
  }
  
- const showTargetColumnQuoteOption = computed(() => ["gaussdb", "opengauss"].includes(connectionType(targetConnectionId.value) ?? ""));
-+const stripNotNullPairSupported = computed(() =>
-+  supportsTransferStripNotNull({ dbType: sourceTransferType.value, driverProfile: store.getConfig(sourceConnectionId.value)?.driver_profile }, { dbType: targetTransferType.value, driverProfile: store.getConfig(targetConnectionId.value)?.driver_profile }),
-+);
-+const showStripNotNullOption = computed(() => transferContent.value !== "dataOnly" && stripNotNullPairSupported.value);
- 
- const rebuildDisabledReason = computed(() => rebuildUnavailableReason(transferContent.value, targetStrategyType.value));
- const upsertSupported = computed(() => supportsTransferUpsert(targetStrategyType.value));
-@@ -1012,6 +1018,7 @@ function resetState(cancelTaskLoad = true) {
-   targetTableNameCase.value = "preserve";
-   targetColumnNameCase.value = "preserve";
-   quoteTargetColumnNames.value = true;
-+  stripNotNull.value = false;
-   skipTargetForeignKeyChecks.value = false;
-   batchSize.value = "";
-   operationTimeoutMode.value = "inherit";
-@@ -1142,6 +1149,7 @@ async function requestStartTransfer() {
-     targetTableNameCase: targetTableNameCase.value,
-     targetColumnNameCase: targetColumnNameCase.value,
-     quoteTargetColumnNames: quoteTargetColumnNames.value,
-+    stripNotNull: showStripNotNullOption.value && stripNotNull.value,
-     ownershipPolicy: "preserve",
-     batchSize: requestedBatchSize.value,
-     operationTimeoutSecs: operationTimeoutMode.value === "custom" ? operationTimeoutSecs.value : undefined,
-@@ -1258,6 +1266,7 @@ function currentConfig(includePackageDrafts = true): TransferTaskConfig {
-     targetTableNameCase: targetTableNameCase.value,
-     targetColumnNameCase: targetColumnNameCase.value,
-     quoteTargetColumnNames: quoteTargetColumnNames.value,
-+    stripNotNull: stripNotNullPairSupported.value && stripNotNull.value,
-     batchSize: requestedBatchSize.value,
-     operationTimeoutSecs: operationTimeoutMode.value === "custom" && operationTimeoutValid.value ? operationTimeoutSecs.value : undefined,
-     tableFilters: requestedTableFilters(),
-@@ -1348,6 +1357,7 @@ function transferConfigFromRequest(request: api.TransferRequest): TransferTaskCo
-     targetTableNameCase: request.targetTableNameCase,
-     targetColumnNameCase: request.targetColumnNameCase ?? "preserve",
-     quoteTargetColumnNames: request.quoteTargetColumnNames,
-+    stripNotNull: request.stripNotNull === true,
-     batchSize: request.batchSize,
-     operationTimeoutSecs: request.operationTimeoutSecs,
-     tableFilters: request.tableFilters ? { ...request.tableFilters } : undefined,
-@@ -1366,6 +1376,7 @@ async function loadConfigIntoForm(config: TransferTaskConfig, taskId = "") {
-   targetTableNameCase.value = config.targetTableNameCase;
-   targetColumnNameCase.value = config.targetColumnNameCase ?? "preserve";
-   quoteTargetColumnNames.value = config.quoteTargetColumnNames;
-+  stripNotNull.value = config.stripNotNull === true;
-   batchSize.value = config.batchSize || "";
-   operationTimeoutMode.value = config.operationTimeoutSecs === undefined ? "inherit" : "custom";
-   operationTimeoutSecs.value = config.operationTimeoutSecs ?? DEFAULT_TRANSFER_OPERATION_TIMEOUT_SECS;
-@@ -2164,6 +2175,13 @@ watch(
-                 <Label for="transfer-quote-target-column-names" class="text-xs shrink-0">{{ t("transfer.quoteTargetColumnNames") }}</Label>
-                 <Switch id="transfer-quote-target-column-names" v-model="quoteTargetColumnNames" size="sm" />
-               </div>
-+              <div v-if="showStripNotNullOption" class="space-y-1">
-+                <div class="flex items-center gap-3">
-+                  <Label for="transfer-strip-not-null" class="text-xs">{{ t("transfer.stripNotNull") }}</Label>
-+                  <Switch id="transfer-strip-not-null" v-model="stripNotNull" size="sm" />
-+                </div>
-+                <p class="text-xs text-muted-foreground">{{ t("transfer.stripNotNullHint") }}</p>
-+              </div>
-               <div class="flex items-center gap-3">
-                 <Label for="transfer-batch-size" class="text-xs shrink-0">{{ t("transfe
-```
-
-**File**: `apps/desktop/src/components/transfer/__tests__/DataTransferDialog.stripNotNull.spec.ts` (added, +401/-0)
-```diff
-@@ -0,0 +1,401 @@
-+// @vitest-environment happy-dom
-+import { createApp, defineComponent, h, nextTick, reactive, type App } from "vue";
-+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-+import i18n from "@/i18n";
-+import { TooltipProvider } from "@/components/ui/tooltip";
-+import type { TransferOwnershipPreview, TransferRequest } from "@/lib/backend/api";
-+
-+const calls = vi.hoisted(() => ({
-+  preview: vi.fn(),
-+  start: vi.fn(),
-+  cancelTransfer: vi.fn(),
-+  tables: vi.fn(),
-+  writable: vi.fn(),
-+  confirm: vi.fn(),
-+  cancelScope: vi.fn(),
-+  toast: vi.fn(),
-+  openTask: vi.fn(),
-+  saveTask: vi.fn(),
-+}));
-+
-+const sqlServerConnection = { id: "mssql-conn", name: "SQL Server Source", db_type: "sqlserver", database: "appdb" };
-+const sqlServerTargetConnection = { id: "mssql-target-conn", name: "SQL Server Target", db_type: "sqlserver", database: "appdb_copy", is_production: false, production_databases: [] as string[] };
-+const oracleConnection = { id: "oracle-conn", name: "Oracle Target", db_type: "oracle", database: "ORCL", is_production: false, production_databases: [] as string[] };
-+const mongoConnection = { id: "mongo-conn", name: "MongoDB Target", db_type: "mongodb", database: "analytics", is_production: false, production_databases: [] as string[] };
-+const connections = [sqlServerConnection, sqlServerTargetConnection, oracleConnection, mongoConnection];
-+
-+vi.mock("@/lib/backend/api", () => ({
-+  previewTransferOwnership: calls.preview,
-+  startTransfer: calls.start,
-+  cancelTransfer: calls.cancelTransfer,
-+  listDatabases: vi.fn(async (connId: string) => (connId === "oracle-conn" ? [{ name: "ORCL" }] : connId === "mongo-conn" ? [{ name: "analytics" }] : connId === "mssql-target-conn" ? [{ name: "appdb_copy" }] : [{ name: "appdb" }])),
-+  listSchemas: vi.fn(async (connId: string) => (connId === "oracle-conn" ? ["APP"] : ["dbo"])),
-+  listTables: calls.tables,
-+  listObjects: vi.fn(async () => [{ name: "users" }]),
-+  updateOracleRoutineOperationReferences: vi.fn(),
-+  observeOracleRoutineOperation: vi.fn(),
-+  prepareOracleRoutinePlan: vi.fn(),
-+  executeOracleRoutineOperation: vi.fn(),
-+  loadSchemaDiffRoutines: vi.fn(),
-+  prepareSchemaDiff: vi.fn(),
-+}));
-+
-+vi.mock("@/stores/connectionStore", () => ({
-+  useConnectionStore: () => ({
-+    connections,
-+    sidebarLayout: { groups: [], order: [] },
-+    getConfig: (id: string) => connections.find((c) => c.id === id),
-+    ensureConnected: async () => {},
-+    refreshObjectListTreeNode: vi.fn(),
-+  }),
-+}));
-+
-+vi.mock("@/stores/transferTaskStore", () => ({
-+  useTransferTaskStore: () => ({
-+    initFromStorage: async () => {},
-+    getTask: () => undefined,
-+    listTasks: () => [],
-+    saveTask: calls.saveTask,
-+  }),
-+  TransferTaskNameConflictError: class extends Error {},
-+  nextTransferTaskCopyName: (name: string) => name,
-+}));
-+
-+vi.mock("@/components/transfer/TransferTaskTree.vue", () => ({
-+  default: defineComponent({
-+    setup() {
-+      return () => h("div", { "data-testid": "task-tree" });
-+    },
-+  }),
-+}));
-+
-+vi.mock("@/components/connection/ConnectionTreeSelect.vue", () => ({
-+  default: defineComponent({
-+    props: ["modelValue", "connections"],
-+    emits: ["update:modelValue"],
-+    setup(props, { emit }) {
-+      return () =>
-+        h(
-+          "select",
-+          {
-+            value: props.modelValue,
-+            onChange: (e: Event) => emit("update:modelValue", (e.target as HTMLSelectElement).value),
-+          },
-+          (props.connections ?? []).map((c: any) => h("option", { value: c.id }, c.name)),
-+        );
-+    },
-+  }),
-+}));
-+
-+vi.mock("@/composables/useDialogSources", () => ({
-+  openDataTransferTask: calls.openTask,
-+  openSchemaDiffSession: vi.fn(),
-+  reexecuteDataTransferTask: vi.fn(),
-+}));
-+
-+vi.mock("@/lib/database/readOnlyWriteAccess", () => ({
-+  ensureReadOnlyWriteAccess: calls.writable,
-+}));
-+
-+vi.mock("@/stores/productionSafetyStore", () => ({
-+  useProductionSafetyStore: () => ({
-+    requestConfirmation: calls.confirm,
-+    cancelScope: calls.cancelScope,
-+  }),
-+}));
-+
-+vi.mock("@/composables/useToast", () => ({
-+  useToast: () => ({ toast: calls.toast }),
-+}));
-+
-+vi.mock("@/stores/settingsStore", () => ({
-+  useSettingsStore: () => ({ editorSettings: { theme: "default", fontSize: 12, fontFamily: "monospace" } }),
-+}));
-+vi.mock("@/composables/useTheme", () => ({ useTheme: () => ({ isDark: { value: false } }) }));
-+vi.mock("@/composables/useSqlHighlighter", () => ({ useSqlHighlighter: () => ({ highlight: (t: string) => t }) }));
-+vi.mock("@/lib/editor/editorThemes", () => ({ loadEditorTheme: async () => [], editorFontTheme: () => [] }));
-+vi.mock("@/lib/editor/codemirrorSqlDialect", () => ({ createDbxCodeMirrorSqlDialect: () => undefined }));
-+vi.mock("@/lib/metadata/objectDdlCache", () => ({ invalidateObjectDdlCache: vi.fn() }));
-+vi.mock("@/lib/sql/sqlHighlighter", () => ({
-+  createShikiSqlHighlighter: async () => (sql: string) => sql,
-+}));
-+vi.mock("
-```
-
-**File**: `apps/desktop/src/components/transfer/__tests__/transferStrategy.spec.ts` (modified, +37/-1)
-```diff
-@@ -3,7 +3,17 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
- import type { TransferOwnershipPreview, TransferRequest, OraclePackageTransferRequest } from "@/lib/backend/api";
- import type { ConnectionConfig } from "@/types/database";
- import { useProductionSafetyStore } from "@/stores/productionSafetyStore";
--import { confirmTransferWithProductionSafety, createTransferSubmission, rebuildUnavailableReason, resolveTransferStrategy, supportsTransferTargetForeignKeyChecks, supportsTransferUpsert, transferStrategyOptions, type TransferPackageConfirmation } from "../transferStrategy";
-+import {
-+  confirmTransferWithProductionSafety,
-+  createTransferSubmission,
-+  rebuildUnavailableReason,
-+  resolveTransferStrategy,
-+  supportsTransferStripNotNull,
-+  supportsTransferTargetForeignKeyChecks,
-+  supportsTransferUpsert,
-+  transferStrategyOptions,
-+  type TransferPackageConfirmation,
-+} from "../transferStrategy";
- 
- function deferred<T>() {
-   let resolve!: (value: T) => void;
-@@ -453,3 +463,29 @@ describe("transfer production confirmation", () => {
-     expect(useProductionSafetyStore().pending).toBeUndefined();
-   });
- });
-+
-+describe("supportsTransferStripNotNull", () => {
-+  it("enables stripNotNull for cross-dialect SQL pairs and OceanBase MySQL -> MySQL", () => {
-+    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, { dbType: "oracle" })).toBe(true);
-+    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, { dbType: "oceanbase-oracle" })).toBe(true);
-+    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, { dbType: "dameng" })).toBe(true);
-+    expect(supportsTransferStripNotNull({ dbType: "mysql" }, { dbType: "oracle" })).toBe(true);
-+    expect(supportsTransferStripNotNull({ dbType: "postgres" }, { dbType: "oracle" })).toBe(true);
-+    expect(supportsTransferStripNotNull({ dbType: "oracle" }, { dbType: "oceanbase-oracle" })).toBe(true);
-+    expect(supportsTransferStripNotNull({ dbType: "mysql", driverProfile: "oceanbase" }, { dbType: "mysql" })).toBe(true);
-+  });
-+
-+  it("disables stripNotNull for same-dialect pairs, MongoDB targets, and incomplete selections", () => {
-+    expect(supportsTransferStripNotNull({ dbType: "sqlite" }, { dbType: "sqlite" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "mysql" }, { dbType: "mysql" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "mysql" }, { dbType: "doris" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "postgres" }, { dbType: "postgres" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "postgres" }, { dbType: "kingbase" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "oracle" }, { dbType: "oracle" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, { dbType: "sqlserver" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "mysql", driverProfile: "oceanbase" }, { dbType: "mysql", driverProfile: "oceanbase" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, { dbType: "mongodb" })).toBe(false);
-+    expect(supportsTransferStripNotNull({}, { dbType: "oracle" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, {})).toBe(false);
-+  });
-+});
-```
-
-**File**: `apps/desktop/src/components/transfer/transferStrategy.ts` (modified, +25/-0)
-```diff
-@@ -19,6 +19,31 @@ export function transferStrategyOptions(strategy: TransferStrategy): Pick<Transf
- const REBUILD_TARGET_TYPES = new Set<DatabaseType>(["mysql", "postgres", "sqlserver", "kingbase", "gaussdb", "opengauss", "kwdb", "goldendb", "sqlite", "duckdb", "cloudflare-d1"]);
- const MYSQL_FOREIGN_KEY_CHECKS_TRANSFER_PROFILES = new Set(["mysql", "mariadb", "tidb", "oceanbase", "tdsql", "polardb", "greatsql", "custom_mysql"]);
- 
-+const MYSQL_DDL_FAMILY_TYPES = new Set<DatabaseType>(["mysql", "doris", "starrocks", "goldendb", "sundb"]);
-+const POSTGRES_DDL_FAMILY_TYPES = new Set<DatabaseType>(["postgres", "gaussdb", "opengauss", "redshift", "kingbase", "highgo", "uxdb", "kwdb", "vastbase"]);
-+
-+export interface TransferDialectEndpoint {
-+  dbType?: DatabaseType;
-+  driverProfile?: string | null;
-+}
-+
-+function isOceanbaseMysqlProfile(endpoint: TransferDialectEndpoint): boolean {
-+  return endpoint.dbType === "mysql" && endpoint.driverProfile?.trim().toLowerCase() === "oceanbase";
-+}
-+
-+/**
-+ * Whether the "strip NOT NULL constraints" option applies to this transfer pair.
-+ * Mirrors `supports_transfer_strip_not_null` in dbx-core: only cross-dialect
-+ * table creation omits non-PK NOT NULL constraints; same-dialect transfers stay
-+ * on the lossless native DDL reuse path.
-+ */
-+export function supportsTransferStripNotNull(source: TransferDialectEndpoint, target: TransferDialectEndpoint): boolean {
-+  if (!source.dbType || !target.dbType || target.dbType === "mongodb") return false;
-+  if (isOceanbaseMysqlProfile(source) && !isOceanbaseMysqlProfile(target)) return true;
-+  const sameDialectPair = source.dbType === target.dbType || (MYSQL_DDL_FAMILY_TYPES.has(source.dbType) && MYSQL_DDL_FAMILY_TYPES.has(target.dbType)) || (POSTGRES_DDL_FAMILY_TYPES.has(source.dbType) && POSTGRES_DDL_FAMILY_TYPES.has(target.dbType));
-+  return !sameDialectPair;
-+}
-+
- export function supportsTransferUpsert(targetType: DatabaseType | undefined): boolean {
-   return targetType !== "db2" && targetType !== "iris" && targetType !== "xugu";
- }
-```
-
-**File**: `apps/desktop/src/i18n/locales/az.ts` (modified, +2/-0)
-```diff
-@@ -6900,6 +6900,8 @@ export default withEnglishFallback({
-     targetTableNameCase: "Hədəf cədvəl adının hərf registri",
-     targetColumnNameCase: "Hədəf sütun adının hərf registri",
-     quoteTargetColumnNames: "Hədəf sütun adlarını dırnağa al",
-+    stripNotNull: "NOT NULL məhdudiyyətlərini sil",
-+    stripNotNullHint: "Yalnız fərqli dialektlər arası cədvəl yaradarkən tətbiq olunur: əsas açar olmayan sütunlardan NOT NULL məhdudiyyətini çıxarır (boş sətirləri NULL kimi qəbul edən Oracle və oxşar sistemlər üçün). Eyni dialektdə köçürmələr doğma DDL-i dəyişməz saxlayır.",
-     tableNameCasePreserve: "Qoru",
-     tableNameCaseLower: "Kiçik hərflər",
-     tableNameCaseUpper: "Böyük hərflər",
-```
-
-**File**: `apps/desktop/src/i18n/locales/en.ts` (modified, +2/-0)
-```diff
-@@ -9566,6 +9566,8 @@ export default {
-     targetTableNameCase: "Target table name case",
-     targetColumnNameCase: "Target column name case",
-     quoteTargetColumnNames: "Quote target column names",
-+    stripNotNull: "Strip NOT NULL constraints",
-+    stripNotNullHint: "Cross-dialect table creation only: omit NOT NULL constraints on non-primary-key columns (e.g. for dialects like Oracle that treat empty strings as NULL). Same-dialect transfers keep native DDL unchanged.",
-     tableNameCasePreserve: "Preserve",
-     tableNameCaseLower: "Lowercase",
-     tableNameCaseUpper: "Uppercase",
-```
-
-**File**: `apps/desktop/src/i18n/locales/es.ts` (modified, +3/-0)
-```diff
-@@ -8491,6 +8491,9 @@ export default withEnglishFallback({
-     targetTableNameCase: "Mayúsculas/minúsculas de tabla destino",
-     targetColumnNameCase: "Mayúsculas/minúsculas de columna destino",
-     quoteTargetColumnNames: "Citar columnas de destino",
-+    stripNotNull: "Eliminar restricciones NOT NULL",
-+    stripNotNullHint:
-+      "Solo para creación de tablas entre dialectos distintos: omite las restricciones NOT NULL en columnas que no son clave primaria (p. ej., para dialectos como Oracle que tratan las cadenas vacías como NULL). Las transferencias del mismo dialecto conservan el DDL nativo sin cambios.",
-     tableNameCasePreserve: "Conservar",
-     tableNameCaseLower: "Convertir a minúsculas",
-     tableNameCaseUpper: "Convertir a mayúsculas",
-```
-
-**File**: `apps/desktop/src/i18n/locales/fr.ts` (modified, +2/-0)
-```diff
-@@ -8769,6 +8769,8 @@ export default withEnglishFallback({
-     targetTableNameCase: "Casse des noms de tables cibles",
-     targetColumnNameCase: "Casse des noms de colonnes cibles",
-     quoteTargetColumnNames: "Mettre les noms de colonnes cibles entre guillemets",
-+    stripNotNull: "Supprimer les contraintes NOT NULL",
-+    stripNotNullHint: "Uniquement pour la création de tables entre dialectes différents : omet les contraintes NOT NULL sur les colonnes hors clé primaire (par exemple pour Oracle qui traite les chaînes vides comme NULL). Les transferts du même dialecte conservent le DDL natif intact.",
-     tableNameCasePreserve: "Conserver",
-     tableNameCaseLower: "Minuscules",
-     tableNameCaseUpper: "Majuscules",
-```
-
----
-
-### Incident Patch 2: `bfc656ec` (2026-12-14)
-**Commit Message**: fix(sqlserver): preserve TOP ordering for unprojected sort keys (#17047)
-
-Keep unmappable ORDER BY expressions in their original query scope and use bounded pagination when needed. Cover SQL Server first and later pages and reuse the verified PostgreSQL Docker fixture pool in CI.
-
-Closes #17046
-
-**File**: `crates/dbx-driver-postgres/src/postgres.rs` (modified, +20/-29)
-```diff
-@@ -14686,19 +14686,18 @@ cat >&3"#,
-             .unwrap_or(false)
-     }
- 
--    async fn start_docker_postgres() -> Option<DockerPostgres> {
-+    async fn start_docker_postgres() -> Option<(DockerPostgres, Pool)> {
-         start_docker_postgres_image("postgres:16-alpine", &[]).await
-     }
- 
-     #[tokio::test]
-     async fn postgres_temporal_values_follow_server_timezone_and_preserve_grid_write_text() {
--        let Some(container) =
-+        let Some((container, pool)) =
-             start_docker_postgres_image_with_postgres_args("postgres:16-alpine", &[], &["-c", "timezone=Etc/GMT-12"])
-                 .await
-         else {
-             return;
-         };
--        let pool = connect(&container.url(), Duration::from_secs(5)).await.expect("connect postgres");
-         let client = pool.get().await.expect("checkout postgres");
- 
-         let timezone: String = client.query_one("SHOW timezone", &[]).await.unwrap().get(0);
-@@ -14734,19 +14733,19 @@ cat >&3"#,
- 
-     // PostgreSQL 9.3 (pre-pg_sequence/pg_sequence_last_value) only ships an
-     // amd64 image, so Apple Silicon hosts need explicit emulation.
--    async fn start_docker_postgres_9_3() -> Option<DockerPostgres> {
-+    async fn start_docker_postgres_9_3() -> Option<(DockerPostgres, Pool)> {
-         start_docker_postgres_image("postgres:9.3", &["--platform", "linux/amd64"]).await
-     }
- 
--    async fn start_docker_postgres_image(image: &str, extra_args: &[&str]) -> Option<DockerPostgres> {
-+    async fn start_docker_postgres_image(image: &str, extra_args: &[&str]) -> Option<(DockerPostgres, Pool)> {
-         start_docker_postgres_image_with_postgres_args(image, extra_args, &[]).await
-     }
- 
-     async fn start_docker_postgres_image_with_postgres_args(
-         image: &str,
-         extra_args: &[&str],
-         postgres_args: &[&str],
--    ) -> Option<DockerPostgres> {
-+    ) -> Option<(DockerPostgres, Pool)> {
-         if !docker_ready() {
-             eprintln!("skipping docker-backed postgres test because Docker is unavailable");
-             return None;
-@@ -14812,11 +14811,10 @@ cat >&3"#,
-                 tokio::time::sleep(Duration::from_millis(500)).await;
-                 continue;
-             }
--            match connect(&container.url(), Duration::from_secs(2)).await {
--                Ok(pool) => {
--                    drop(pool);
--                    return Some(container);
--                }
-+            // Hand the verified connection to the test. Dropping a disposable
-+            // probe and immediately reopening the Docker relay can hit 57P03.
-+            match connect(&container.url(), Duration::from_secs(5)).await {
-+                Ok(pool) => return Some((container, pool)),
-                 Err(_) if Instant::now() < deadline => tokio::time::sleep(Duration::from_millis(500)).await,
-                 Err(error) => {
-                     let _ = Command::new("docker").args(["logs", "--tail", "30", &container.name]).status();
-@@ -14833,10 +14831,9 @@ cat >&3"#,
-         // the grid used to write `"etl"."t_df_batch"` and fail with 42P01 (#14330).
-         // The lookup must recover the stored spelling and report it, because the
-         // frontend then targets it for every generated UPDATE/DELETE.
--        let Some(container) = start_docker_postgres().await else {
-+        let Some((_container, pool)) = start_docker_postgres().await else {
-             return;
-         };
--        let pool = connect(&container.url(), Duration::from_secs(5)).await.expect("connect postgres");
-         execute_query(&pool, "CREATE SCHEMA \"ETL\"").await.expect("create schema");
-         execute_query(
-             &pool,
-@@ -14856,10 +14853,9 @@ cat >&3"#,
- 
-     #[tokio::test]
-     async fn postgres_dml_returning_preserves_result_rows() {
--        let Some(container) = start_docker_postgres().await else {
-+        let Some((_container, pool)) = start_docker_postgres().await else {
-             return;
-         };
--        let pool = connect(&container.url(), Duration::from_secs(5)).await.expect("connect postgres");
- 
-         execute_query(&pool, "CREATE TABLE dml_returning (id integer PRIMARY KEY, name text NOT NULL)")
-             .await
-@@ -17736,11 +17732,10 @@ cat >&3"#,
- 
-     #[tokio::test]
-     async fn list_sequences_falls_back_on_postgres_9_without_pg_sequence_catalog() {
--        let Some(container) = start_docker_postgres_9_3().await else {
-+        let Some((_container, pool)) = start_docker_postgres_9_3().await else {
-             return;
-         };
- 
--        let pool = connect(&container.url(), Duration::from_secs(5)).await.expect("connect postgres 9.3");
-         execute_query(&pool, "CREATE SEQUENCE demo_seq START 5").await.expect("create sequence");
-         execute_query(&pool, "SELECT nextval('demo_seq')").await.expect("advance sequence");
- 
-@@ -17758,11 +17753,12 @@ cat >&3"#,
-     /// object list must still load instead of returning a catalog error (#15965).
-     #[tokio::test]
-     async fn list_objects_works_on_p
-```
-
-**File**: `crates/dbx-driver-sqlserver/tests/live_sqlserver_top_pagination.rs` (added, +77/-0)
-```diff
-@@ -0,0 +1,77 @@
-+use dbx_driver_sqlserver as sqlserver;
-+use dbx_sql_data::models::connection::DatabaseType;
-+use dbx_sql_data::query_result_sql::{build_paginated_query_sql, PaginatedQuerySqlOptions};
-+use std::time::Duration;
-+
-+async fn connect_sqlserver() -> sqlserver::SqlServerClient {
-+    let host = std::env::var("DBX_TEST_SQLSERVER_HOST").expect("DBX_TEST_SQLSERVER_HOST");
-+    let port = std::env::var("DBX_TEST_SQLSERVER_PORT").ok().and_then(|value| value.parse().ok()).unwrap_or(1433);
-+    let user = std::env::var("DBX_TEST_SQLSERVER_USER").unwrap_or_else(|_| "sa".to_string());
-+    let password = std::env::var("DBX_TEST_SQLSERVER_PASSWORD").expect("DBX_TEST_SQLSERVER_PASSWORD");
-+    let database = std::env::var("DBX_TEST_SQLSERVER_DATABASE").unwrap_or_else(|_| "master".to_string());
-+    sqlserver::connect_with_port_explicit(
-+        &host,
-+        port,
-+        true,
-+        &user,
-+        &password,
-+        Some(&database),
-+        None,
-+        Duration::from_secs(15),
-+    )
-+    .await
-+    .expect("connect to SQL Server")
-+}
-+
-+#[tokio::test]
-+#[ignore = "requires DBX_TEST_SQLSERVER_HOST and DBX_TEST_SQLSERVER_PASSWORD"]
-+async fn sqlserver_top_preserves_order_by_unprojected_column_across_pages() {
-+    let mut client = connect_sqlserver().await;
-+    sqlserver::execute_simple_batch_with_max_rows(
-+        &mut client,
-+        "CREATE TABLE #game_configs (id INT PRIMARY KEY, game_id INT, config VARCHAR(8), updated_at DATETIME);
-+         INSERT INTO #game_configs
-+         SELECT n, n, 'sample', DATEADD(day, n, '20260101')
-+         FROM (VALUES (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),(11),(12)) AS t(n);",
-+        None,
-+    )
-+    .await
-+    .expect("create session-local pagination fixture");
-+
-+    for (cols, order) in [
-+        ("game_id, config", "updated_at DESC"),
-+        ("game_id, config, [id] AS [__DBX_PK_0]", "updated_at DESC"),
-+        ("game_id, config, updated_at", "updated_at DESC"),
-+        ("game_id, config", "DATEADD(day, 1, updated_at) DESC, game_id"),
-+        ("game_id, config", "updated_at ASC"),
-+    ] {
-+        let sql = format!("SELECT TOP 10 {cols} FROM #game_configs ORDER BY {order}");
-+        let baseline = sqlserver::execute_query(&mut client, &sql).await.expect("run original TOP");
-+        assert_eq!(baseline.rows.len(), 10);
-+
-+        for (limit, offset) in [(100, 0), (4, 0), (4, 4), (4, 8), (4, 12)] {
-+            let page = build_paginated_query_sql(PaginatedQuerySqlOptions {
-+                original_sql: sql.clone(),
-+                database_type: Some(DatabaseType::SqlServer),
-+                limit,
-+                offset,
-+            })
-+            .sql
-+            .expect("build page");
-+            let results =
-+                sqlserver::execute_batch_with_max_rows(&mut client, &page, Some(limit)).await.expect("execute page");
-+            let result = results.first().expect("page result");
-+            // Mapped later pages can carry an internal ROW_NUMBER column.
-+            let width = baseline.columns.len();
-+            assert_eq!(result.columns[..width], baseline.columns, "{page}");
-+            let rows = result.rows.iter().map(|row| &row[..width]).collect::<Vec<_>>();
-+            let expected = baseline.rows.iter().skip(offset).take(limit).map(|row| &row[..]).collect::<Vec<_>>();
-+            assert_eq!(rows, expected, "{page}");
-+
-+            if limit == 4 && offset == 0 {
-+                let follow_up = sqlserver::execute_query(&mut client, "SELECT id FROM #game_configs").await.unwrap();
-+                assert_eq!(follow_up.rows.len(), 12, "ROWCOUNT leaked after {page}");
-+            }
-+        }
-+    }
-+}
-```
-
-**File**: `crates/dbx-sql-data/src/query_result_sql.rs` (modified, +54/-40)
-```diff
-@@ -1316,12 +1316,14 @@ pub fn sqlserver_result_offset(sql: &str) -> usize {
- }
- 
- fn add_sql_server_existing_top_pagination(statement: &str, limit: usize, offset: usize) -> String {
--    // Prefer the user's own trailing ORDER BY so wrapping the query in a
--    // derived table does not silently override their requested ordering.
--    // Fall back to the first projection column when it cannot be mapped to
--    // the derived table's output columns (existing behavior).
--    let row_number_order = sql_server_derived_pagination_order(statement)
--        .unwrap_or_else(|| format!("ORDER BY {}", sql_server_default_pagination_order(statement)));
-+    let Some(row_number_order) = sql_server_derived_pagination_order(statement) else {
-+        // Reordering TOP rows by a different column also changes which rows land on each page.
-+        // Keep ORDER BY in its original scope and let the driver skip earlier rows.
-+        if offset == 0 && top_level_top_row_count(statement).is_some_and(|rows| rows <= limit) {
-+            return statement.to_string();
-+        }
-+        return add_sql_server_rowcount_pagination(statement, limit, offset);
-+    };
-     if offset == 0 {
-         let derived_statement = statement_for_sql_suffix(statement);
-         return format!("SELECT TOP ({limit}) * FROM ({derived_statement}) [dbx_page] {row_number_order};");
-@@ -1334,11 +1336,8 @@ fn add_sql_server_existing_top_pagination(statement: &str, limit: usize, offset:
-     )
- }
- 
--/// Reuses the user's trailing ORDER BY as the pagination sort key when every
--/// expression can be expressed against the derived table's output columns.
--/// Returns None when the statement has no ORDER BY, cannot be parsed, or any
--/// sort expression is not an output column or ordinal, so callers keep their
--/// existing deterministic fallback ordering.
-+/// Use a default key only for unordered TOP queries. None means the wrapper
-+/// cannot reproduce the requested order against the derived table's columns.
- fn sql_server_derived_pagination_order(statement: &str) -> Option<String> {
-     let dialect = MsSqlDialect {};
-     let Ok(statements) = Parser::parse_sql(&dialect, statement) else {
-@@ -1350,10 +1349,13 @@ fn sql_server_derived_pagination_order(statement: &str) -> Option<String> {
-     let SetExpr::Select(select) = query.body.as_ref() else {
-         return None;
-     };
--    let OrderByKind::Expressions(order_by_exprs) = &query.order_by.as_ref()?.kind else {
-+    let Some(order_by) = &query.order_by else {
-+        return Some(format!("ORDER BY {}", sql_server_default_pagination_order(statement)));
-+    };
-+    let OrderByKind::Expressions(order_by_exprs) = &order_by.kind else {
-         return None;
-     };
--    if order_by_exprs.is_empty() || !sql_server_derived_table_projection_safe(statement) {
-+    if order_by_exprs.is_empty() {
-         return None;
-     }
- 
-@@ -1380,7 +1382,7 @@ fn sql_server_derived_pagination_order(statement: &str) -> Option<String> {
- /// identifiers already unquoted by the parser) or positional ordinals mapped
- /// to their corresponding output column.
- /// Anything else (functions, unprojected columns, ...) cannot be referenced
--/// from the wrapper and makes the caller fall back to its default ordering.
-+/// from the wrapper.
- fn sql_server_order_expr_output_column(
-     expr: &Expr,
-     output_columns: &[&str],
-@@ -4664,35 +4666,47 @@ mod tests {
-     }
- 
-     #[test]
--    fn paginates_sqlserver_top_clause_falling_back_for_out_of_range_ordinal() {
--        let sql = "SELECT top 100 [ID], [Name] FROM [dbo].[_WorkList] ORDER BY 3 DESC";
--        let result = build_paginated_query_sql(PaginatedQuerySqlOptions {
--            original_sql: sql.to_string(),
--            database_type: Some(DatabaseType::SqlServer),
--            limit: 100,
--            offset: 100,
--        });
--        assert!(result.ok);
--        assert_eq!(
--            result.sql.unwrap(),
--            "SELECT * FROM (SELECT dbx_page_source.*, ROW_NUMBER() OVER (ORDER BY [ID]) AS [__dbx_row_num] FROM (SELECT top 100 [ID], [Name] FROM [dbo].[_WorkList] ORDER BY 3 DESC) dbx_page_source) dbx_page WHERE [__dbx_row_num] > 100 AND [__dbx_row_num] <= 200 ORDER BY [__dbx_row_num];"
--        );
-+    fn sqlserver_top_keeps_unprojected_order_when_first_page_fits() {
-+        for sql in [
-+            "SELECT TOP 10 game_id, config FROM game_configs ORDER BY updated_at DESC",
-+            "SELECT TOP (10) game_id, config, [id] AS [__DBX_PK_0] FROM #game_configs ORDER BY updated_at DESC",
-+            "SELECT TOP 100 [ID] FROM [dbo].[_WorkList] ORDER BY [SerialNumber]",
-+        ] {
-+            let result = build_paginated_query_sql(PaginatedQuerySqlOptions {
-+                original_sql: sql.to_string(),
-+                database_type: Some(DatabaseType::SqlServer),
-+                limit: 100,
-+                offset: 0,
-+            });
-+            assert_eq!(result.sql.as_deref(), Some(sql));
-+        }
-     }
- 
-     #[test]
--    fn paginates_existing_sqlser
-```
-
----
-
-### Incident Patch 3: `bdb8072d` (2026-12-14)
-**Commit Message**: fix(editor): 修复 SQL 函数高亮导致的滚动卡顿和短暂白屏 (#17061)
-
-* fix(editor): avoid backtracking during SQL function highlighting
-
-* fix(editor): refresh function highlights when incremental parsing catches up
-
-**File**: `apps/desktop/src/lib/__tests__/editor/codemirrorSqlFunctionHighlight.spec.ts` (modified, +3/-1)
-```diff
-@@ -2,7 +2,7 @@
- 
- import * as langSql from "@codemirror/lang-sql";
- import { sql } from "@codemirror/lang-sql";
--import { syntaxTree } from "@codemirror/language";
-+import { forceParsing, syntaxTree } from "@codemirror/language";
- import { EditorState } from "@codemirror/state";
- import { Decoration, EditorView, ViewPlugin } from "@codemirror/view";
- import { afterEach, describe, expect, it } from "vitest";
-@@ -31,6 +31,8 @@ function mount(doc: string, theme?: import("@codemirror/state").Extension) {
- }
- 
- function decoratedTexts(editor: EditorView): string[] {
-+  // Under CI load the initial parse can yield before reaching the second call.
-+  expect(forceParsing(editor, editor.state.doc.length, 1000)).toBe(true);
-   return Array.from(editor.dom.querySelectorAll(`.${SQL_FUNCTION_NAME_CLASS}`)).map((node) => node.textContent ?? "");
- }
- 
-```
-
-**File**: `apps/desktop/src/lib/__tests__/editor/sqlFunctionNames.spec.ts` (modified, +6/-0)
-```diff
-@@ -13,6 +13,12 @@ function functionNames(doc: string, databaseType: TestDatabaseType = "oracle"):
- }
- 
- describe("sqlFunctionNameRanges", () => {
-+  it("handles deep indentation before punctuation and comments between names", () => {
-+    const indent = " ".repeat(64);
-+    expect(functionNames(`SELECT type\n${indent}, upper(col) FROM t`, "mysql")).toEqual(["upper"]);
-+    expect(functionNames(`INSERT INTO /* target */ -- table\n${indent}t (a) VALUES (1)`, "mysql")).toEqual([]);
-+  });
-+
-   it("recovers function calls that lang-sql tags as keywords or identifiers", () => {
-     // #16791: `count`/`cast` are Keyword tokens (so they took the keyword colour) and
-     // `nvl`/`upper` are Identifier tokens (so they took the field colour). The grammar
-```
-
-**File**: `apps/desktop/src/lib/editor/codemirrorSqlFunctionHighlight.ts` (modified, +23/-3)
-```diff
-@@ -163,7 +163,27 @@ const NON_FUNCTION_PAREN_WORDS = new Set([
- const TABLE_POSITION_PRECEDING_WORDS = new Set(["alter", "apply", "create", "exists", "from", "function", "index", "insert", "into", "join", "key", "merge", "package", "procedure", "recursive", "references", "sequence", "synonym", "table", "trigger", "truncate", "type", "update", "view", "with"]);
- 
- /** What may sit between a name and the word that introduces it. */
--const ADJACENT_NAME_SEPARATION = /^(?:\s+|--[^\n]*(?:\n|$)|\/\*[\s\S]*?\*\/)*$/;
-+function isNameSeparator(text: string): boolean {
-+  // Scan once. Repeated whitespace groups backtrack exponentially when a
-+  // deeply indented line starts with punctuation before a function call.
-+  let pos = 0;
-+  while (pos < text.length) {
-+    if (/\s/.test(text[pos])) {
-+      pos++;
-+    } else if (text.startsWith("--", pos)) {
-+      const end = text.indexOf("\n", pos + 2);
-+      if (end < 0) return true;
-+      pos = end + 1;
-+    } else if (text.startsWith("/*", pos)) {
-+      const end = text.indexOf("*/", pos + 2);
-+      if (end < 0) return false;
-+      pos = end + 2;
-+    } else {
-+      return false;
-+    }
++test("RocketMQ prefetch switches proxies only on timeout and runs the race tests once", () => {
++  const proxy = "https://goproxy.io|https://goproxy.cn,direct";
++  for (const status of [0, 124, 23]) {
++    withToolStubs((env, commands) => {
++      const result = spawnSync("/bin/bash", [".github/scripts/ci-agent-go.sh", "rocketmq", "rocketmq", "true"], { cwd: root, env, encoding: "utf8" });
++      const [prefetch, ...rest] = commands();
++      assert.equal(prefetch.tool, "timeout");
++      assert.equal(prefetch.env.GOPROXY, proxy);
++      assert.equal(result.status, status === 23 ? 23 : 0, result.stderr);
++      if (status === 23) assert.deepEqual(rest, []);
++      else {
++        assert.equal(rest.length, 2);
++        assert.deepEqual(rest[0].args, ["test", "-race", "./..."]);
++        assert.equal(rest[1].args[0], "build");
++        for (const call of rest) assert.equal(call.env.GOPROXY, status === 124 ? "https://goproxy.cn|https://goproxy.io,direct" : proxy);
++      }
++    }, { CNB_BUILD_ID: "fixture", GOPROXY: proxy, CI_STUB_FAIL: "timeout", CI_STUB_STATUS: String(status) });
 +  }
-+  return true;
-+}
++});
++
+ for (const entry of integrationCases) {
+   test(`live matrix retains ${entry.scenario}/${entry.version} commands without starting any container`, () =>
+     withToolStubs((env, commands) => {
+```
+
+**File**: `.github/scripts/ci-gradle-repositories.test.py` (modified, +19/-0)
+```diff
+@@ -25,6 +25,25 @@ def setUpClass(cls):
+         if cls.gradle is None:
+             raise RuntimeError("Run agents/gradlew --version first to prepare the pinned Gradle distribution")
  
- /** What may sit between two segments of a dotted name. */
- const DOTTED_NAME_SEPARATION = /^\s*\.\s*$/;
-@@ -181,7 +201,7 @@ function introducingWord(doc: Text, tokens: SqlNameToken[], index: number): stri
-   while (head > 0 && DOTTED_NAME_SEPARATION.test(doc.sliceString(tokens[head - 1].to, tokens[head].from))) head -= 1;
-   if (head === 0) return undefined;
-   const before = tokens[head - 1];
--  return ADJACENT_NAME_SEPARATION.test(doc.sliceString(before.to, tokens[head].from)) ? before.text : undefined;
-+  return isNameSeparator(doc.sliceString(before.to, tokens[head].from)) ? before.text : undefined;
++    def test_cnb_appended_plugin_mirror_scope(self):
++        # CNB concatenates its beforeSettings hook with our init script.
++        with tempfile.TemporaryDirectory(prefix="dbx-gradle-cnb-") as directory:
++            root = Path(directory)
++            (root / "settings.gradle").write_text("", encoding="utf-8")
++            combined = root / "combined.gradle"
++            combined.write_text(INIT.read_text(encoding="utf-8") + """
++beforeSettings { settings ->
++    def target = System.getenv('DBX_CI_GRADLE_ROOT')
++    assert settings.settingsDir.canonicalPath == target
++}
++""", encoding="utf-8")
++            result = subprocess.run(
++                [str(self.gradle), "--offline", "--no-daemon", "--project-dir", directory,
++                 "--init-script", str(combined), "help"],
++                cwd=ROOT, env={**os.environ, "DBX_CI_GRADLE_ROOT": str(root.resolve())},
++                capture_output=True, text=True, timeout=120)
++            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
++
+     def test_repository_authentication(self):
+         cases = [
+             ("public-primary", "primary", "mavenCentral()", False, False),
+```
+
+**File**: `.github/scripts/ci-gradle.init.gradle` (modified, +6/-3)
+```diff
+@@ -1,10 +1,11 @@
+ import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+ import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+ 
+-def target = System.getenv('DBX_CI_GRADLE_ROOT')
++// CNB appends a plugin mirror script with its own local named target.
++def dbxGradleRoot = System.getenv('DBX_CI_GRADLE_ROOT')
+ def backup = System.getenv('DBX_CI_GRADLE_SOURCE') == 'backup'
+ def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+-def applies = { File directory -> target != null && directory.canonicalPath == target }
++def applies = { File directory -> dbxGradleRoot != null && directory.canonicalPath == dbxGradleRoot }
+ 
+ beforeSettings { settings ->
+     if (applies(settings.settingsDir)) {
+@@ -41,7 +42,9 @@ projectsEvaluated {
+                     project.configurations.findAll { configuration ->
+                         configuration.canBeResolved &&
+                             (System.getenv('DBX_CI_GRADLE_SCOPE') != 'jdbc' ||
+-                             configuration.name in ['compileClasspath', 'runtimeClasspath', 'annotationProcessor', 'shadow'])
++                             configuration.name in ['compileClasspath', 'runtimeClasspath', 'annotationProcessor', 'shadow'] ||
++                             // CNB invokes JDBC tests directly after packaging, without a second acquisition.
++                             (System.getenv('CNB_BUILD_ID') && configuration.name in ['testCompileClasspath', 'testRuntimeClasspath']))
+                     }.each { configuration ->
+                         def artifacts = configuration.incoming.artifactView {
+                             componentFilter { identifier -> identifier instanceof ModuleComponentIdentifier }
+```
+
+**File**: `.github/scripts/ci-gradle.py` (modified, +14/-3)
+```diff
+@@ -92,14 +92,19 @@ def acquisition_failure(output, timed_out=False):
+     requests = re.findall(r"Could not (?:GET|HEAD) '([^']+)'", section)
+     if timed_out and "* What went wrong:" not in output and not requests:
+         return "transient"
+-    if not requests or not all(public_maven_url(url) for url in requests):
++    # Gradle wraps a rate-limited parent POM fetch in a "Could not parse POM"
++    # diagnostic. Require the actual failed request as well as a public POM.
++    poms = re.findall(r"^\s*>\s*Could not parse POM (\S+)$", section, re.M)
++    resources = re.findall(r"Could not get resource '([^']+)'", section)
++    if not requests or not all(public_maven_url(url) for url in requests + poms + resources):
+         return None
+     network = re.compile(r"timed out|Connection (?:reset|refused)|UnknownHostException|"
+                          r"Temporary failure|Name or service not known|Remote host terminated|"
+                          r"Received status code (?:403|429|500|502|503|504)\b", re.I)
+     context = re.compile(r"^(?:A problem occurred configuring |Could not resolve |"
+-                         r"Repository Gradle Central Plugin Repository is disabled due to earlier error below:$|"
+-                         r"Could not get resource |Could not (?:GET|HEAD) '|"
++                         r"Repository (?:Gradle Central Plugin Repository|MavenRepo) is disabled due to earlier error below:$|"
++                         r"Could not get resource |Could not (?:GET|HEAD) '|Could not parse POM \S+$|"
++                         r"Could not download \S+ \([^)]+\)|"
+                          r"There (?:is|are) \d+ more failure)")
+     details = re.findall(r"^\s*>\s*(.+)$", section, re.M)
+     if not details or any(not context.search(line) and not network.search(line) for line in details):
+@@ -153,6 +158,12 @@ def acquire_and_run(project, scope, command, runner=run_process, sleep=time.slee
+                 print(f"Gradle phase=acquire source={source} attempt={attempt + 1} budget=600s", flush=True)
+                 code, output, timed_out = runner([*wrapper, "dbxCiAcquireDependencies"], project, env, 600)
+                 if code == 0 and not timed_out:
++                    # CNB invokes Gradle tests separately after packaging. Gradle
++                    # caches artifacts by repository, so remember the mirror for this build.
++                    if scope == "jdbc" and env.get("CNB_BUILD_ID"):
++                        marker = project / "build" / "dbx-ci-mirror-build"
++                        marker.parent.mkdir(parents=True, exist_ok=True)
++                        marker.write_text(env["CNB_BUILD_ID"] if source == "backup" else "", encoding="utf-8")
+                     env["DBX_CI_GRADLE_PHASE"] = "execute"
+                     print(f"Gradle phase=execute source={source} offline=true attempts=1", flush=True)
+                     code, _output, _timed_out = runner(command, project, env, None, capture=False)
+```
+
+**File**: `.github/scripts/ci-gradle.test.py` (modified, +22/-2)
+```diff
+@@ -41,7 +41,7 @@ def setUp(self):
+         self.calls = []
+         self.sleeps = []
+ 
+-    def execute(self, responses):
++    def execute(self, responses, scope="agents"):
+         responses = iter(responses)
+ 
+         def run(command, cwd, env, budget, capture=True):
+@@ -55,7 +55,7 @@ def run(command, cwd, env, budget, capture=True):
+ 
+         with patch.dict(os.environ, {"GRADLE_USER_HOME": str(self.home)}):
+             try:
+-                return gradle.acquire_and_run(self.project, "agents", ["original", "test", "shadowJar", "--continue"],
++                return gradle.acquire_and_run(self.project, scope, ["original", "test", "shadowJar", "--continue"],
+                                               runner=run, sleep=self.sleeps.append)
+             finally:
+                 self.assertFalse(list((self.home / "init.d").glob("dbx-ci-acquire-*.gradle")))
+@@ -76,6 +76,14 @@ def test_public_forbidden_switches_once_without_repeating_original(self):
+                          ["primary", "primary", "backup", "backup"])
+         self.assertEqual(self.sleeps, [])
+ 
++    def test_cnb_jdbc_remembers_only_the_current_build_mirror_choice(self):
++        marker = self.project / "build" / "dbx-ci-mirror-build"
++        with patch.dict(os.environ, {"CNB_BUILD_ID": "fixture-build"}):
++            self.assertEqual(self.execute([OK, failure(), OK, OK], scope="jdbc"), 0)
++            self.assertEqual(marker.read_text(), "fixture-build")
++            self.assertEqual(self.execute([OK, OK, OK], scope="jdbc"), 0)
++            self.assertEqual(marker.read_text(), "")
++
+     def test_jdbc_tests_use_the_plugin_directory_and_preserve_the_test_exit_code(self):
+         command = ["./gradlew", "--no-daemon", "test", "--tests", "app.dbx.jdbc.StatementCancelTest"]
+         with patch.object(sys, "argv", ["ci-gradle.py", "jdbc-test", "--", *command]), \
+@@ -90,6 +98,16 @@ def test_transient_retries_once_before_backup(self):
+         self.assertEqual([call[1]["DBX_CI_GRADLE_SOURCE"] for call in self.calls[1:]],
+                          ["primary", "primary", "backup", "backup"])
+ 
++    def test_public_parent_pom_and_jar_rate_limits(self):
++        url = "https://repo.maven.apache.org/maven2/example/a.pom"
++        for detail in [f"Could not parse POM {url}", "Could not download a.jar (example:a:1)"]:
++            with self.subTest(detail=detail):
++                output = failure(429)[1].replace("> Could not resolve example:a:1.", f"> {detail}")
++                self.assertEqual(gradle.acquisition_failure(output), "transient")
++                private = output.replace(url, "https://private.test/a.pom", 1)
++                self.assertIsNone(gradle.acquisition_failure(private))
++        self.assertIsNone(gradle.acquisition_failure(f"> Could not parse POM {url}"))
++
+     def test_plugin_repository_disabled_after_central_rate_limit_uses_backup(self):
+         output = """* What went wrong:
+ A problem occurred configuring root project 'dbx-agents'.
+@@ -101,6 +119,8 @@ def test_plugin_repository_disabled_after_central_rate_limit_uses_backup(self):
+                > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/ant/ant/1.10.17/ant-1.10.17.pom'.
+                   > Received status code 429 from server: Too Many Requests
+ """
++        self.assertEqual(gradle.acquisition_failure(output.replace("Gradle Central Plugin Repository", "MavenRepo")), "transient")
++        self.assertIsNone(gradle.acquisition_failure(output.replace("Gradle Central Plugin Repository", "privateRepo")))
+         limited = (1, output, False)
+         self.assertEqual(self.execute([OK, limited, limited, OK, OK]), 0)
+         self.assertEqual([call[1]["DBX_CI_GRADLE_SOURCE"] for call in self.calls[1:]],
+```
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -2232,6 +2232,7 @@ dependencies = [
+  "windows 0.61.3",
+  "windows-core 0.61.2",
+  "windows-sys 0.61.2",
++ "winreg",
+  "wl-clipboard-rs",
+  "wry",
+  "x11rb",
+```
+
+**File**: `agents/drivers/duckdb/.config/nextest.toml` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++# The in-process mutex in duckdb_worker_process.rs only serializes libtest.
++# Nextest runs each test in a separate process, so serialize these workers here too.
++[test-groups.duckdb-workers]
++max-threads = 1
++
++[[profile.default.overrides]]
++filter = 'binary(=duckdb_worker_process)'
++test-group = 'duckdb-workers'
+```
+
+---
+
+### Incident Patch 2: `b023df21` (2026-12-15)
+**Commit Message**: fix(oracle): keep WM_CONCAT queries on the original result cursor (#17064)
+
+* fix(oracle): keep WM_CONCAT queries on the original result cursor
+
+* style(export): apply oxfmt to multi-query export paths
+
+* test(windows): check Win7 installer and browser release profiles separately
+
+* test(export): verify the shared batch token in multi-query file names
+
+* ci: retry after frontend test timeouts
+
+* ci: rerun after shortcut settings tests timed out
+
+* ci(rust): cap application test builds at two jobs on constrained runners
+
+* Revert "ci(rust): cap application test builds at two jobs on constrained runners"
+
+This reverts commit c6261b25a6884e85b5219827549cda82b2e3bfb5.
+
+* test(oracle): exercise WM_CONCAT with grid and export pagination options
+
+* fix(import): preserve column selection when a delayed workbook preview arrives
+
+A preview that resolves after the mapping step opens could silently reselect skipped columns. Keep the mapping for matching columns while still accepting refreshed preview data. Exercise the delayed first-sheet update before checking the import request.
+
+**File**: `apps/desktop/src/components/import/TableImportDialog.vue` (modified, +17/-2)
+```diff
+@@ -974,12 +974,27 @@ async function loadPreview(fileOrPath = selectedSource.value) {
+   try {
+     const nextPreview = await previewSelectedImportFile(fileOrPath);
+     if (requestId !== previewRequestId) return;
++    // A delayed preview (e.g. the first Excel sheet) can finish after
++    // the user has already edited the mappings. Keep those edits when
++    // the same source still exposes the same ordered set of columns.
++    // Selecting the implicit first sheet by name changes its fingerprint.
++    const previous = preview.value;
++    const keepMapping =
++      (wizardStep.value === "mapping" || wizardStep.value === "review") &&
++      previous &&
++      fileOrPath === selectedSource.value &&
++      previous.filePath === nextPreview.filePath &&
++      previous.fileType === nextPreview.fileType &&
++      previous.columns.length === nextPreview.columns.length &&
++      previous.columns.every((name, index) => name === nextPreview.columns[index]);
+     preview.value = nextPreview;
+     if (sourceFormat.value === "excel" && !selectedSheet.value && nextPreview.sheets?.length) {
+       selectedSheet.value = nextPreview.sheets[0];
+     }
+-    applyAutoMapping();
+-    applySuggestedColumnDataTypes(nextPreview);
++    if (!keepMapping) {
++      applyAutoMapping();
++      applySuggestedColumnDataTypes(nextPreview);
++    }
+   } catch (e: any) {
+     if (requestId !== previewRequestId) return;
+     preview.value = null;
+```
+
+**File**: `apps/desktop/src/components/import/__tests__/TableImportDialog.batchSelection.spec.ts` (modified, +11/-1)
+```diff
+@@ -809,7 +809,14 @@ describe("TableImportDialog batch selection", () => {
+     cols[7] = "erpwlfnumber";
+     cols[10] = "plmwlfnumber";
+     const data = cols.map((_, i) => (i === 6 ? 42 : "text"));
+-    mocks.previewTableImportFile.mockResolvedValue({ ...workbookPreview("First"), sheets: ["First"], columns: cols, rows: [data] });
++    mocks.previewTableImportFile.mockImplementation(async (_, options) => ({
++      ...workbookPreview("First"),
++      sheets: ["First"],
++      columns: cols,
++      rows: [data],
++      // The backend fingerprints parse options, including the selected sheet.
++      sourceFingerprint: options.parseOptions.sheetName ? "explicit-first" : "default-first",
++    }));
+     await mountDialog([new File(["workbook"], "rows.xlsx")], "sqlserver-1");
+     await click("Next");
+     const field = (n: string) => document.querySelector<HTMLInputElement>('input[aria-label="' + n + '"]')!;
+@@ -824,6 +831,9 @@ describe("TableImportDialog batch selection", () => {
+       field(name).click();
+       await flushAsyncUpdates();
+     }
++    // The delayed preview must not reselect the other 32 columns.
++    await vi.waitFor(() => expect(mocks.previewTableImportFile.mock.calls.at(-1)?.[1].parseOptions.sheetName).toBe("First"));
++    await flushAsyncUpdates();
+     const len = field("Length erpwlfnumber");
+     len.value = "255";
+     len.dispatchEvent(new Event("input", { bubbles: true }));
+```
+
+**File**: `crates/dbx-sql-data/src/query_result_sql.rs` (modified, +87/-4)
+```diff
+@@ -255,12 +255,13 @@ pub fn build_query_pagination_execution_plan(
+     }
+ 
+     if let Some(db_type) = options.database_type {
+-        let preserve_oracle_11g_query = db_type == DatabaseType::Oracle
++        let preserve_oracle_query = db_type == DatabaseType::Oracle
+             && options.use_agent_cursor
+-            && server_version.is_some_and(|version| version.trim_start().starts_with("11."))
+-            && oracle_query_joins_hierarchical_subquery(&options.sql);
++            && (oracle_query_uses_wm_concat(&options.sql)
++                || (server_version.is_some_and(|version| version.trim_start().starts_with("11."))
++                    && oracle_query_joins_hierarchical_subquery(&options.sql)));
+         if matches!(db_type, DatabaseType::Oracle | DatabaseType::OceanbaseOracle)
+-            && (preserve_oracle_11g_query || rownum_wrapper_is_unsupported(&options.sql, db_type))
++            && (preserve_oracle_query || rownum_wrapper_is_unsupported(&options.sql, db_type))
+         {
+             if options.use_agent_cursor {
+                 plan.page_limit = Some(options.pagination.limit.max(1));
+@@ -2831,6 +2832,38 @@ fn has_top_level_lock(sql: &str) -> bool {
+     })
  }
  
- /** How far past a name to look for the opening parenthesis. */
-@@ -268,7 +288,7 @@ export function createSqlFunctionHighlight({ ViewPlugin, Decoration, syntaxTree
-         this.decorations = buildDecorations(view);
-       }
-       update(update: import("@codemirror/view").ViewUpdate) {
--        if (!update.docChanged && !update.viewportChanged) return;
-+        if (!update.docChanged && !update.viewportChanged && syntaxTree(update.startState) === syntaxTree(update.state)) return;
-         this.decorations = buildDecorations(update.view);
-       }
-     },
++// Avoid re-evaluating WM_CONCAT in separate ROWNUM windows during load-all
++// and export. A TO_CHAR around the aggregate still consumes its LOB result.
++// Export plans may not carry a server version.
++fn oracle_query_uses_wm_concat(sql: &str) -> bool {
++    const NAME: &str = "WM_CONCAT";
++    if !sql.as_bytes().windows(NAME.len()).any(|word| word.eq_ignore_ascii_case(NAME.as_bytes())) {
++        return false;
++    }
++    let Ok(statements) = Parser::parse_sql(&GenericDialect {}, sql) else {
++        return false;
++    };
++    let [Statement::Query(query)] = statements.as_slice() else {
++        return false;
++    };
++    let matches = |part: &ObjectNamePart, expected: &str| {
++        part.as_ident().is_some_and(|id| {
++            id.value == expected || (id.quote_style.is_none() && id.value.eq_ignore_ascii_case(expected))
++        })
++    };
++    visit_expressions(query, |expr| {
++        let Expr::Function(function) = expr else {
++            return ControlFlow::Continue(());
++        };
++        match function.name.0.as_slice() {
++            [f] if matches(f, NAME) => ControlFlow::Break(()),
++            [schema, f] if matches(schema, "WMSYS") && matches(f, NAME) => ControlFlow::Break(()),
++            _ => ControlFlow::Continue(()),
++        }
++    })
++    .is_break()
++}
++
+ // Oracle 11g can choose a much slower join order when an outer ROWNUM is
+ // added above a derived hierarchy. Keep the original query plan available
+ // while the Agent bounds each page on one retained cursor.
+@@ -7291,6 +7324,56 @@ WHERE u.id = picked.id;
+         assert!(plan.pagination_row_number_column.is_none());
+     }
+ 
++    #[test]
++    fn oracle_wm_concat_keeps_original_sql_for_grid_and_export() {
++        for sql in [
++            "SELECT DISTINCT a.id, TO_CHAR(wm_concat(d.seq + 1 || d.label)) AS items, x.note
++             FROM accounts a LEFT JOIN details d ON d.id = a.id
++             LEFT JOIN (SELECT id, TO_CHAR(body) AS note FROM notes) x ON x.id = a.id
++             GROUP BY a.id, x.note",
++            "SELECT TO_CHAR(WMSYS.WM_CONCAT(label)) AS items FROM details",
++            "SELECT s.items FROM (SELECT TO_CHAR(Wm_Concat(label)) AS items FROM details) s",
++        ] {
++            // The grid sends the server version. The export planner omits it
++            // and asks to preserve the actual SQL on the first page.
++            for (limit, offset, export) in [(100, 0, false), (100, 100, false), (100_000, 0, false), (10_000, 0, true)]
++            {
++                let plan = build_query_pagination_execution_plan(QueryPaginationExecutionPlanOptions {
++                    sql: sql.into(),
++                    query_base_sql: sql.into(),
++                    database_type: Some(DatabaseType::Oracle),
++                    pagination: QueryPagination { limit, offset, session_id: None },
++                    use_agent_cursor: true,
++                    first_page_uses_actual_sql: export,
++                    execution_hint: None,
++                    server_version: (!export).then(|| "11.2.0.4".into()),
++                    server_comment: None,
++                });
++                assert_eq!(plan.sql_to_execute, sql);
++                assert!(plan.use_agent_result_session);
++                assert!(plan.page_sql.is_none());
++                assert_eq!((plan.page_limit, plan.page_offset), (Some(limit), Some(offset)));
++            }
++            assert!(oracle_plan(sql, 100, 100, false).page_sql.is_some());
++        }
++    }
++
++    #[test]
++    fn oracle_wm_concat_cursor_preference_is_specific_to_function_calls() {
++        for sql in [
++            "SELECT 'wm_concat(x)' AS label FROM details",
++            "SELECT wm_concat FROM details /* wm_concat(x) */",
++            "SELECT custom_wm_concat(label) AS items FROM details",
++
+```
+
+---
+
+### Incident Patch 3: `4fc7330a` (2026-12-15)
+**Commit Message**: fix(mysql): 修复 OceanBase OBProxy 的 COM_CHANGE_USER 探测挂起导致连接超时 (#17107)
+
+* fix(mysql): 限时 reset 能力探测并回退禁用 reset，兼容 OceanBase ODP
+
+* ci: retry Rust application tests after runner memory kill
+
+**File**: `crates/dbx-driver-mysql/src/mysql.rs` (modified, +129/-23)
+```diff
+@@ -2763,29 +2763,33 @@ async fn verify_pool_connection_reporting_group_concat_max_len(
+     timeout: Duration,
+     probe_reset: bool,
+ ) -> Result<Option<u64>, MySqlVerifyError> {
+-    match tokio::time::timeout(timeout, async {
++    let (mut conn, value) = match tokio::time::timeout(timeout, async {
+         let mut conn =
+             pool.get_conn().await.map_err(|error| MySqlVerifyError::Connect(mysql_connection_error_message(error)))?;
+         if let Err(error) = conn.ping().await {
+             disconnect_conn_best_effort(conn).await;
+             return Err(MySqlVerifyError::Connect(format!("MySQL ping failed: {error}")));
+         }
+         let value = query_first_column::<u64>(&mut conn, "SELECT @@session.group_concat_max_len").await.ok().flatten();
+-        if probe_reset {
+-            if let Err(error) = probe_pool_connection_reset(&mut conn).await {
+-                disconnect_conn_best_effort(conn).await;
+-                return Err(MySqlVerifyError::ResetUnsupported(error.to_string()));
+-            }
+-        }
+-        Ok(value)
++        Ok((conn, value))
+     })
+     .await
+     {
+-        Ok(result) => result,
++        Ok(result) => result?,
+         Err(_) => {
+-            Err(MySqlVerifyError::Connect(format!("MySQL connection timed out after {} seconds", timeout.as_secs())))
++            return Err(MySqlVerifyError::Connect(format!(
++                "MySQL connection timed out after {} seconds",
++                timeout.as_secs()
++            )));
++        }
++    };
++    if probe_reset {
++        if let Err(reason) = probe_pool_connection_reset_bounded(&mut conn, timeout).await {
++            disconnect_conn_best_effort(conn).await;
++            return Err(MySqlVerifyError::ResetUnsupported(reason));
+         }
+     }
++    Ok(value)
+ }
+ 
+ /// Modes to retry with, in order, after the built-in `group_concat_max_len` setup was
+@@ -3692,6 +3696,17 @@ async fn probe_pool_connection_reset(conn: &mut mysql_async::Conn) -> Result<(),
+     Ok(())
+ }
+ 
++const MYSQL_RESET_PROBE_TIMEOUT: Duration = Duration::from_secs(2);
++
++async fn probe_pool_connection_reset_bounded(conn: &mut mysql_async::Conn, timeout: Duration) -> Result<(), String> {
++    let probe_timeout = timeout.min(MYSQL_RESET_PROBE_TIMEOUT);
++    match tokio::time::timeout(probe_timeout, probe_pool_connection_reset(conn)).await {
++        Ok(Ok(())) => Ok(()),
++        Ok(Err(error)) => Err(error.to_string()),
++        Err(_) => Err(format!("COM_RESET_CONNECTION probe timed out after {} ms", probe_timeout.as_millis())),
++    }
++}
++
+ async fn verify_pool_connection_for_mode_with_display(
+     pool: &MySqlPool,
+     timeout: Duration,
+@@ -3705,7 +3720,7 @@ async fn verify_pool_connection_for_mode_with_display(
+         )));
+     }
+     let mut connected = false;
+-    match tokio::time::timeout(timeout, async {
++    let mut conn = match tokio::time::timeout(timeout, async {
+         let mut conn = pool.get_conn().await.map_err(|e| {
+             let is_transport = mysql_error_is_transport_connect(&e);
+             let message = mysql_connection_error_message(e);
+@@ -3724,26 +3739,31 @@ async fn verify_pool_connection_for_mode_with_display(
+             disconnect_conn_best_effort(conn).await;
+             return Err(MySqlVerifyError::Connect(format!("MySQL connection verification query failed: {e}")));
+         }
+-        if probe_reset {
+-            if let Err(e) = probe_pool_connection_reset(&mut conn).await {
+-                disconnect_conn_best_effort(conn).await;
+-                return Err(MySqlVerifyError::ResetUnsupported(e.to_string()));
+-            }
+-        }
+-        Ok(())
++        Ok(conn)
+     })
+     .await
+     {
+-        Ok(result) => result,
++        Ok(result) => result?,
+         Err(_) => {
+             let message = format!("MySQL connection timed out after {} seconds", display_timeout.as_secs());
+-            if connected {
+-                Err(MySqlVerifyError::Connect(message))
++            return Err(if connected {
++                MySqlVerifyError::Connect(message)
+             } else {
+-                Err(MySqlVerifyError::TransportConnect(message))
+-            }
++                MySqlVerifyError::TransportConnect(message)
++            });
++        }
++    };
++    // Proxies such as OceanBase ODP can ignore COM_RESET_CONNECTION / COM_CHANGE_USER
++    // instead of rejecting it. Give this optional capability probe its own short
++    // budget so a hung reset does not consume the whole connection timeout and can
++    // still fall back to a pool with reset-on-return disabled.
++    if probe_reset {
++        if let Err(reason) = probe_pool_connection_reset_bounded(&mut conn, timeout).await {
++            disconnect_conn_best_effort(conn).await;
++            return Err(MySqlVerifyError::ResetUnsupported(reason));
+         }
+     }
++    Ok(())
+ }
+ 
+ #[cfg(test)]
+@@ -13040,6 +13060,92 @@ mod tests {
+         assert_eq!(abrupt_eof.load(AtomicOrdering::SeqCst), 0);
+     }
+ 
++    #[tokio::test]
++    async fn 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17071** (2026-12-14): improve(editor): 优化查找和替换输入框的 Tab 顺序 (@zipg)
-- **PR #17065** (2026-12-14): feat(transfer): 支持创建 MySQL 目标库并统一数据库对象选择器图标 (@zipg)
-- **PR #17061** (2026-12-14): fix(editor): 修复 SQL 函数高亮导致的滚动卡顿和短暂白屏 (@zipg)
-- **PR #17047** (2026-12-14): fix(sqlserver): 保留 TOP 查询按未选出字段排序的顺序 (@zipg)
-- **PR #17040** (2026-12-14): feat(import): 默认新建表，联动标题行与数据开始行，支持字段全选和长度编辑 (@zipg)
-- **PR #17030** (2026-12-14): fix(grid): 修复 WHERE 和 ORDER BY 补全弹出后输入闪烁、丢字 (@zipg)
+- **PR #17177** (2026-12-15): chore: add CNB cloud development environment (@t8y2)
+- **PR #17162** (2026-12-15): fix(postgres): 修复浏览对象时有数据的表行数显示为 0 的问题 (@zipg)
+- **PR #17159** (2026-12-15): improve(structure): 为表结构和表头的索引图标添加悬停说明 (@zipg)
+- **PR #17158** (2026-12-15): improve(export): 为导出选项“包含筛选”添加说明提示 (@zipg)
+- **PR #17151** (closed): Feat/db2 platform switcher (@201612)
+- **PR #17150** (2026-12-15): fix(mongodb): export all selected collections (@thailoc-dev)
 
 ---
 
@@ -2849,37 +2692,33 @@ Closes #17046
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. transfer): add strip_not_null option to omit non-PK NOT NULL constraints
+## X. windows): 修复已晋升稳定版在卸载列表中仍显示 Beta 版本的问题
 
 **RULE**:
-When implementing operations in `apps/desktop/src/components/transfer/DataTransferDialog.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/ci-agent-go.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a386f06e`: transfer): add strip_not_null option to omit non-PK NOT NULL constraints. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3e38c6b7`: windows): 修复已晋升稳定版在卸载列表中仍显示 Beta 版本的问题. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/components/transfer/DataTransferDialog.vue`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/ci-agent-go.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  supportsTransferStripNotNull,
-const stripNotNull = ref(false);
-const stripNotNullPairSupported = computed(() =>
-  supportsTransferStripNotNull({ dbType: sourceTransferType.value, driverProfile: store.getConfig(sourceConnectionId.value)?.driver_profile }, { dbType: targetTransferType.value, driverProfile: store.getConfig(targetConnectionId.value)?.driver_profile }),
-);
-const showStripNotNullOption = computed(() => transferContent.value !== "dataOnly" && stripNotNullPairSupported.value);
-  stripNotNull.value = false;
-    stripNotNull: showStripNotNullOption.value && stripNotNull.value,
-    stripNotNull: stripNotNullPairSupported.value && stripNotNull.value,
-    stripNotNull: request.stripNotNull === true,
-  stripNotNull.value = config.stripNotNull === true;
-              <div v-if="showStripNotNullOption" class="space-y-1">
-                <div class="flex items-center gap-3">
-                  <Label for="transfer-strip-not-null" class="text-xs">{{ t("transfer.stripNotNull") }}</Label>
-                  <Switch id="transfer-strip-not-null" v-model="stripNotNull" size="sm" />
-                </div>
-                <p class="text-xs text-muted-foreground">{{ t("transfer.stripNotNull
+# A stalled proxy can consume the whole CNB shard before RocketMQ starts.
+# Warm the cache with a bounded request, retaining Go's checksum checks.
+if [[ "$driver" == rocketmq && -n "${CNB_BUILD_ID:-}" && "${GOPROXY:-}" == 'https://goproxy.io|https://goproxy.cn,direct' ]]; then
+  if timeout -k 10s 180s go list -mod=readonly -deps -test ./... >/dev/null; then
+    :
+  else
+    status=$?
+    if [[ "$status" != 124 ]]; then exit "$status"; fi
+    echo "RocketMQ dependency download timed out; trying the secondary Go proxy first" >&2
+    export GOPROXY='https://goproxy.cn|https://goproxy.io,direct'
+  fi
+fi
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2889,4 +2728,4 @@ const showStripNotNullOption = computed(() => transferContent.value !== "dataOnl
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a386f06e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3e38c6b7` are properly handled with clean fallback behavior.

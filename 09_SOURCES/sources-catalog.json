@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "584785ac",
+    "sourceVersion": "68e9e9dd",
     "license": "BSD-3-Clause",
-    "contentHash": "2f48e473b26893389d5002da797a75193a272ac229fa5b32f9ecedef2572cc0c",
-    "lastHarvestedAt": "2026-12-15T04:14:31.841Z",
+    "contentHash": "9ed0fdca9a5e0113c750558f45c65cbade4d66f9abe526156637ecaa257b2ae8",
+    "lastHarvestedAt": "2026-12-15T19:55:00.907Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -6983,10 +6983,10 @@
     "repository": "restatedev/restate",
     "platform": "github",
     "sourceUrl": "https://github.com/restatedev/restate",
-    "sourceVersion": "28e6f2b9",
+    "sourceVersion": "19d1adae",
     "license": "NOASSERTION",
-    "contentHash": "05c8f1c86dd35091751ba4e8277d5d7188a75856de5f5ced5f614999be36c0af",
-    "lastHarvestedAt": "2026-12-12T10:30:27.218Z",
+    "contentHash": "ba9a3dcbc88974263d53edb6be59cbe5e7f3a723732e8723858d89a4ce717844",
+    "lastHarvestedAt": "2026-12-15T19:54:51.475Z",
     "learningId": "learn-github-restatedev-restate"
   },
   "kong-kubernetes-ingress-controller": {
@@ -7163,10 +7163,10 @@
     "repository": "t8y2/dbx",
     "platform": "github",
     "sourceUrl": "https://github.com/t8y2/dbx",
-    "sourceVersion": "b0f522a1",
+    "sourceVersion": "afb9c109",
     "license": "Apache-2.0",
-    "contentHash": "80eafe0617ebe8fe59b144db6fb82e2f0690317bb4e9f1960baeb2d99ff8e406",
-    "lastHarvestedAt": "2026-12-14T13:42:20.601Z",
+    "contentHash": "e60d70baeccc58d003c50243a375106ca9d067879a3a936cc0e0bca6eb3aed32",
+    "lastHarvestedAt": "2026-12-15T19:55:04.536Z",
     "learningId": "learn-github-t8y2-dbx"
   },
   "ouch-org-ouch": {
@@ -9783,10 +9783,10 @@
     "repository": "sozercan/kaset",
     "platform": "github",
     "sourceUrl": "https://github.com/sozercan/kaset",
-    "sourceVersion": "8d39ad05",
+    "sourceVersion": "23ed2dbf",
     "license": "MIT",
-    "contentHash": "7a084e78af603ff105e0d9b3af9324d3200419de177762083c345bc11d4c165e",
-    "lastHarvestedAt": "2026-12-08T22:10:43.074Z",
+    "contentHash": "b3b305e9503ab2b28b7af354287cc42ccbbd57f15f08c085dc7c79d3ce438491",
+    "lastHarvestedAt": "2026-12-15T19:54:55.682Z",
     "learningId": "learn-github-sozercan-kaset"
   },
   "digitalbazaar-pyld": {
