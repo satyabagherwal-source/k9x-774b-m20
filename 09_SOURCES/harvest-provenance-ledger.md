@@ -19242,3 +19242,6 @@ Every entry in this ledger must capture:
 | `learn-dom-k-55be42c2` | `project://solidjs-solid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/solidjs-solid-learnings.md` | 2026-12-15T21:10:02.401Z |
 | `learn-github-vitejs-vite` | `https://github.com/vitejs/vite` | `c88b7c42` | Multi-dimensional audit evidence | 2026-12-15T21:21:57.237Z |
 | `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `273683a8` | Multi-dimensional audit evidence | 2026-12-15T21:22:02.763Z |
+| `learn-github-webpack-webpack` | `https://github.com/webpack/webpack` | `6841deb8` | Multi-dimensional audit evidence | 2026-12-15T21:33:52.286Z |
+| `learn-github-dragonflyoss-dragonfly` | `https://github.com/dragonflyoss/dragonfly` | `4a5cc4e5` | Multi-dimensional audit evidence | 2026-12-15T21:33:55.692Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `9118c104` | Multi-dimensional audit evidence | 2026-12-15T21:34:01.327Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T21:22:16.790Z",
+  "last_updated": "2026-12-15T21:34:09.457Z",
   "total_records": 4144,
   "domains": {
     "A": {
@@ -22638,8 +22638,8 @@
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "d83dba31f29dc5191468ae251293b7e4d903a02728effc5570ad6ae9c469d96d",
-      "created_at": "2026-12-14T15:49:32.148Z"
+      "content_hash": "ec0e219a63359102b3fede1d9460154dd80a7269c8a10d0f65a16aaac3634c90",
+      "created_at": "2026-12-15T21:34:01.977Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant",
@@ -22699,8 +22699,8 @@
       "title": "Technical Construction Intelligence: lancedb-lancedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-learnings-technical-construction-intelligence-lancedb-lancedb-le.md",
       "repository": "lancedb-lancedb-learnings",
-      "content_hash": "0ad28e5588e769284e5e90fd4b7d1d8a7d3085fa74d2a4ad1302270b107c09e6",
-      "created_at": "2026-12-12T18:12:14.091Z"
+      "content_hash": "f486ad04d7d7715347a56f82fe8546ff473d1c9e35f15419e999d0b5fa925bfc",
+      "created_at": "2026-12-15T21:34:09.457Z"
     },
     "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-core-invariants",
@@ -27868,8 +27868,8 @@
       "title": "Technical Construction Intelligence: webpack/webpack Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webpack-webpack-technical-construction-intelligence-webpack-webpack-core-invaria.md",
       "repository": "webpack/webpack",
-      "content_hash": "ed8989aa565ec657929065515e218ee080fad2ab71a4207606b3f98f3d0023dc",
-      "created_at": "2026-12-07T15:49:36.513Z"
+      "content_hash": "0f2319edc9da9640fb530a21a03f816eb1c735775a185c547658270252f06556",
+      "created_at": "2026-12-15T21:33:52.947Z"
     },
     "domain_intelligence-technical-construction-intelligence-electron-electron-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-electron-electron-core-invariants",
@@ -27928,8 +27928,8 @@
       "title": "Technical Construction Intelligence: webpack-webpack-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webpack-webpack-learnings-technical-construction-intelligence-webpack-webpack-le.md",
       "repository": "webpack-webpack-learnings",
-      "content_hash": "3006a899a3951fa9e1a4286d5f4aa6ac197ff1c1ae0f3ca75490f6b6ddc04a09",
-      "created_at": "2026-12-07T15:49:44.343Z"
+      "content_hash": "c438268c37523dd5d904a023a68088c4ed65860b55ee82dfb434376a75f6d8ec",
+      "created_at": "2026-12-15T21:34:06.291Z"
     },
     "domain_intelligence-technical-construction-intelligence-electron-electron-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-electron-electron-learnings-core-invariants",
@@ -31664,8 +31664,8 @@
       "title": "Content & Information Intelligence: dragonflyoss/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dragonflyoss-dragonfly-content-information-intelligence-dragonflyoss-dragonfly-c.md",
       "repository": "dragonflyoss/dragonfly",
-      "content_hash": "c88ae29aeb4a53b6b17662ed2ca4ba25b2b56291bc9d824ea4397697a31f6dbf",
-      "created_at": "2026-12-11T12:21:32.210Z"
+      "content_hash": "e133a4a573a54c13fd7fbddc498bd4fd25b996e0c1252585853f9c0b34cd569f",
+      "created_at": "2026-12-15T21:33:56.358Z"
     },
     "domain_intelligence-content-information-intelligence-dragonflyoss-dragonfly-learnings-core-invariant": {
       "record_id": "domain_intelligence-content-information-intelligence-dragonflyoss-dragonfly-learnings-core-invariant",
@@ -31673,8 +31673,8 @@
       "title": "Content & Information Intelligence: dragonflyoss-dragonfly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dragonflyoss-dragonfly-learnings-content-information-intelligence-dragonflyoss-d.md",
       "repository": "dragonflyoss-dragonfly-learnings",
-      "content_hash": "695d398b1f58d6e867783edc594d759a07eb829e180ae13101439e7db0270f40",
-      "created_at": "2026-12-11T12:21:39.889Z"
+      "content_hash": "82dd335d4856201a0eabe0f3d07f865f23b065e07dd33ecadb3e50c327283ea0",
+      "created_at": "2026-12-15T21:34:08.058Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-core-invariants",

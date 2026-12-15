@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T21:22:17.315Z",
+  "last_updated": "2026-12-15T21:34:09.727Z",
   "total_verified_learnings": 9328,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36182,
+  "total_items": 36189,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219313,8 +219313,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "1215655e",
-      "content_hash": "f9bfa9b0607130029605d073d378f5478b7d1726dd64714a2133de3fbe7b8929",
+      "source_version": "9118c104",
+      "content_hash": "78a01d0ed608fc2ef24ef0a3af10ea437d27d53070710f97604f118836260c90",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -219477,6 +219477,11 @@
           "number": 14013,
           "title": "validate limit and offset in sync queries",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14233,
+          "title": "honor timeout and max_batch_length in execute_namespace_query",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219484,7 +219489,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T15:49:30.715Z",
+      "verified_at": "2026-12-15T21:34:00.967Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219538,10 +219543,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "1215655e",
-      "content_hash": "188bb5b142158ae8b10e8d777c7694c1a4245976b4923032973491773b1fc873",
+      "source_version": "9118c104",
+      "content_hash": "f36e0faf9a97313057a3185afd8b73ea6d0f2c959f1083a78d9a7875523d00ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T15:49:32.633Z"
+      "persisted_at": "2026-12-15T21:34:02.308Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -260074,10 +260079,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "1215655e",
-      "content_hash": "d83dba31f29dc5191468ae251293b7e4d903a02728effc5570ad6ae9c469d96d",
+      "source_version": "9118c104",
+      "content_hash": "ec0e219a63359102b3fede1d9460154dd80a7269c8a10d0f65a16aaac3634c90",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T15:49:32.148Z"
+      "persisted_at": "2026-12-15T21:34:01.977Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb",
@@ -260323,9 +260328,9 @@
       "title": "Technical Construction Intelligence: lancedb-lancedb-learnings Core Invariants",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ad28e5588e769284e5e90fd4b7d1d8a7d3085fa74d2a4ad1302270b107c09e6",
+      "content_hash": "f486ad04d7d7715347a56f82fe8546ff473d1c9e35f15419e999d0b5fa925bfc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T18:12:14.091Z"
+      "persisted_at": "2026-12-15T21:34:09.457Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb-learnings",
@@ -260347,9 +260352,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lancedb-lancedb-learnings",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f6a82d4486c6d2efae544bc9f123b75976a9029433c499e25ac3dda131eca8d",
+      "content_hash": "647572dda50443f171d95ee3cd11fe1cdd1a33f7cbd24992237815cf1f26fc53",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T12:09:26.363Z"
+      "persisted_at": "2026-12-15T21:34:09.727Z"
     },
     "learn-github-thaw-app-thaw": {
       "learning_id": "learn-github-thaw-app-thaw",
@@ -285063,8 +285068,8 @@
       "slug": "webpack-webpack",
       "platform": "github",
       "source_url": "https://github.com/webpack/webpack",
-      "source_version": "a9fab9bd",
-      "content_hash": "e451419abc4a3dac18ea3db17ba14d4adf7698d87201c6b3a5c7ad883ea73c08",
+      "source_version": "6841deb8",
+      "content_hash": "067ebd5ce2a198dc83d4aa1d3139651b40097d0c8100bfdec8b9a8c3f9b99fe0",
       "dossier_path": "07_PROJECT_LEARNING/webpack-webpack-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/webpack-webpack-learnings.md",
       "promoted_rules": [
@@ -285080,8 +285085,8 @@
         },
         {
           "number": 10381,
-          "title": "close more one-pass minifier gaps to terser and fix wrong output",
-          "status": "PROMOTED_AND_VERIFIED"
+          "title": "close more one-pass minifier gaps",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 11064,
@@ -285104,7 +285109,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T15:49:35.656Z",
+      "verified_at": "2026-12-15T21:33:51.925Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285146,10 +285151,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webpack-webpack-technical-construction-intelligence-webpack-webpack-core-invaria.md",
       "title": "Technical Construction Intelligence: webpack/webpack Core Invariants",
       "repository": "webpack/webpack",
-      "source_version": "a9fab9bd",
-      "content_hash": "ed8989aa565ec657929065515e218ee080fad2ab71a4207606b3f98f3d0023dc",
+      "source_version": "6841deb8",
+      "content_hash": "0f2319edc9da9640fb530a21a03f816eb1c735775a185c547658270252f06556",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T15:49:36.513Z"
+      "persisted_at": "2026-12-15T21:33:52.947Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webpack-webpack": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webpack-webpack",
@@ -285158,10 +285163,10 @@
       "relative_path": "08_VERIFICATION/webpack-webpack-verification-protocol-empirical-defect-shield-for-webpack-webpac.md",
       "title": "Verification Protocol: Empirical Defect Shield for webpack/webpack",
       "repository": "webpack/webpack",
-      "source_version": "a9fab9bd",
-      "content_hash": "a672a67811068b3df0598a10bce9e6be0ede57083ba879026aadf7ee85d2bb1f",
+      "source_version": "6841deb8",
+      "content_hash": "caa161c92ab3ab1a4f0a365809bf05071378aac5a8ac0356eedad00f7270ef3d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:49:36.771Z"
+      "persisted_at": "2026-12-15T21:33:53.230Z"
     },
     "learn-github-electron-electron": {
       "learning_id": "learn-github-electron-electron",
@@ -285284,9 +285289,9 @@
       "title": "Technical Construction Intelligence: webpack-webpack-learnings Core Invariants",
       "repository": "webpack-webpack-learnings",
       "source_version": "HEAD",
-      "content_hash": "3006a899a3951fa9e1a4286d5f4aa6ac197ff1c1ae0f3ca75490f6b6ddc04a09",
+      "content_hash": "c438268c37523dd5d904a023a68088c4ed65860b55ee82dfb434376a75f6d8ec",
       "domain_letter": "H",
-      "persisted_at": "2026-12-07T15:49:44.343Z"
+      "persisted_at": "2026-12-15T21:34:06.291Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-webpack-webpack-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-webpack-webpack-learnings",
@@ -285296,9 +285301,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for webpack-webpack-learnings",
       "repository": "webpack-webpack-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d850e6babbe275c4031647a2c3aca1567ff984ec6c32b806a7889ebebe060b9",
+      "content_hash": "85e1e934037bc61147d88c52da93bc52105d2c701437f8f3e99086adb87a010e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T15:49:44.602Z"
+      "persisted_at": "2026-12-15T21:34:06.571Z"
     },
     "candidate_directive-build-make-natives-code-cache-generation-deterministic": {
       "item_id": "candidate_directive-build-make-natives-code-cache-generation-deterministic",
@@ -302013,8 +302018,8 @@
       "slug": "dragonflyoss-dragonfly",
       "platform": "github",
       "source_url": "https://github.com/dragonflyoss/dragonfly",
-      "source_version": "b2d3d85e",
-      "content_hash": "a2a9c0a36ff812031ccd31d7c6a29de86a945b768dac5f57004d5ccd50ed2eb0",
+      "source_version": "4a5cc4e5",
+      "content_hash": "1cb0723c4a9912c63a2aa858bd784096ea11de26af448d826842eda57c5697e6",
       "dossier_path": "07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
       "promoted_rules": [
@@ -302057,6 +302062,11 @@
           "number": 13483,
           "title": "bump github/codeql-action/upload-sarif from 4.39.4 to 4.39.5",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14232,
+          "title": "apply redis TLS config in manager cache and job queue",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -302064,7 +302074,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T12:21:31.032Z",
+      "verified_at": "2026-12-15T21:33:55.279Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302106,10 +302116,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dragonflyoss-dragonfly-content-information-intelligence-dragonflyoss-dragonfly-c.md",
       "title": "Content & Information Intelligence: dragonflyoss/dragonfly Core Invariants",
       "repository": "dragonflyoss/dragonfly",
-      "source_version": "b2d3d85e",
-      "content_hash": "c88ae29aeb4a53b6b17662ed2ca4ba25b2b56291bc9d824ea4397697a31f6dbf",
+      "source_version": "4a5cc4e5",
+      "content_hash": "e133a4a573a54c13fd7fbddc498bd4fd25b996e0c1252585853f9c0b34cd569f",
       "domain_letter": "I",
-      "persisted_at": "2026-12-11T12:21:32.210Z"
+      "persisted_at": "2026-12-15T21:33:56.358Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflyoss-dragonfly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflyoss-dragonfly",
@@ -302118,10 +302128,10 @@
       "relative_path": "08_VERIFICATION/dragonflyoss-dragonfly-verification-protocol-empirical-defect-shield-for-dragonf.md",
       "title": "Verification Protocol: Empirical Defect Shield for dragonflyoss/dragonfly",
       "repository": "dragonflyoss/dragonfly",
-      "source_version": "b2d3d85e",
-      "content_hash": "4f975e15ba8eb745456ee29a5cff9b42738ad2c22e31fd8ade573631242d59c8",
+      "source_version": "4a5cc4e5",
+      "content_hash": "8f2c01e2c2b5e9c7cfd4d33df57b8d4ea852f74224909a8ad1449dfdde4339ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T12:21:32.517Z"
+      "persisted_at": "2026-12-15T21:33:56.649Z"
     },
     "learn-huggingface-xingchen-agi-xing4-0-29b-a4b": {
       "learning_id": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
@@ -302213,9 +302223,9 @@
       "title": "Content & Information Intelligence: dragonflyoss-dragonfly-learnings Core Invariants",
       "repository": "dragonflyoss-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "695d398b1f58d6e867783edc594d759a07eb829e180ae13101439e7db0270f40",
+      "content_hash": "82dd335d4856201a0eabe0f3d07f865f23b065e07dd33ecadb3e50c327283ea0",
       "domain_letter": "I",
-      "persisted_at": "2026-12-11T12:21:39.889Z"
+      "persisted_at": "2026-12-15T21:34:08.058Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflyoss-dragonfly-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflyoss-dragonfly-learnin",
@@ -302225,9 +302235,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dragonflyoss-dragonfly-learnings",
       "repository": "dragonflyoss-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "4531979e91134f5285ae85689c0bf64a97bd4c0ee502bd93bee8f7588a104d64",
+      "content_hash": "960af682770c67311797bb35a821c37ced0d7f03f5c4b0a90b2ae644c44d48eb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T12:21:40.255Z"
+      "persisted_at": "2026-12-15T21:34:08.337Z"
     },
     "learn-huggingface-supersoniclabs-julia-1": {
       "learning_id": "learn-huggingface-supersoniclabs-julia-1",
@@ -359666,15 +359676,15 @@
       "learning_id": "rule-10381",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 10381,
-      "title": "close more one-pass minifier gaps to terser and fix wrong output",
+      "title": "close more one-pass minifier gaps",
       "source_url": "https://github.com/webpack/webpack",
-      "source_version": "4e6cd866",
+      "source_version": "6841deb8",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-24T23:24:48.823Z"
+      "verified_at": "2026-12-15T21:33:51.925Z"
     },
     "candidate_directive-close-more-one-pass-minifier-gaps-to-terser-and-fix-wrong-output": {
       "item_id": "candidate_directive-close-more-one-pass-minifier-gaps-to-terser-and-fix-wrong-output",
@@ -506376,6 +506386,94 @@
       "content_hash": "ed4d6414ca79111d5416abc91b45eb182d960262f2650a89a88008ef0648401c",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T21:22:09.499Z"
+    },
+    "candidate_directive-close-more-one-pass-minifier-gaps": {
+      "item_id": "candidate_directive-close-more-one-pass-minifier-gaps",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y5Q4-close-more-one-pass-minifier-gaps.md",
+      "title": "close more one-pass minifier gaps",
+      "repository": "webpack/webpack",
+      "source_version": "6841deb8",
+      "content_hash": "9fa1a60c93b0c0f2c726265f4f66cc1be8a21be1c44d99a9f5528a09a0e38687",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T21:33:52.637Z"
+    },
+    "rule-14232": {
+      "learning_id": "rule-14232",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14232,
+      "title": "apply redis TLS config in manager cache and job queue",
+      "source_url": "https://github.com/dragonflyoss/dragonfly",
+      "source_version": "4a5cc4e5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T21:33:55.279Z"
+    },
+    "candidate_directive-apply-redis-tls-config-in-manager-cache-and-job-queue": {
+      "item_id": "candidate_directive-apply-redis-tls-config-in-manager-cache-and-job-queue",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YHDS-apply-redis-tls-config-in-manager-cache-and-job-queue.md",
+      "title": "apply redis TLS config in manager cache and job queue",
+      "repository": "dragonflyoss-dragonfly-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d923a0a382a5a05a67a0b11928acdfdf6175d780f065f91746933ea886570b10",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T21:34:07.744Z"
+    },
+    "rule-14233": {
+      "learning_id": "rule-14233",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14233,
+      "title": "honor timeout and max_batch_length in execute_namespace_query",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "9118c104",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T21:34:00.967Z"
+    },
+    "candidate_directive-honor-timeout-and-max_batch_length-in-execute_namespace_query": {
+      "item_id": "candidate_directive-honor-timeout-and-max_batch_length-in-execute_namespace_query",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YCP8-honor-timeout-and-max_batch_length-in-execute_namespace_query.md",
+      "title": "honor timeout and max_batch_length in execute_namespace_query",
+      "repository": "lancedb/lancedb",
+      "source_version": "9118c104",
+      "content_hash": "0261c7ce9f986791a281fc55bdaf27fbc75ec3d3b0b229f8b71ef46ff79556c1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T21:34:01.677Z"
+    },
+    "candidate_directive-javascript-close-more-one-pass-minifier-gaps": {
+      "item_id": "candidate_directive-javascript-close-more-one-pass-minifier-gaps",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YG17-javascript-close-more-one-pass-minifier-gaps.md",
+      "title": "javascript): close more one-pass minifier gaps",
+      "repository": "webpack-webpack-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0dc2ec4e1df86f6b46ef5d0c91fcd88f9bbf4068410dab9fe470cea92a9863a2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T21:34:05.996Z"
+    },
+    "candidate_directive-rust-honor-timeout-and-max_batch_length-in-execute_namespace_query": {
+      "item_id": "candidate_directive-rust-honor-timeout-and-max_batch_length-in-execute_namespace_query",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YIGV-rust-honor-timeout-and-max_batch_length-in-execute_namespace_query.md",
+      "title": "rust): honor timeout and max_batch_length in execute_namespace_query",
+      "repository": "lancedb-lancedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5e2040cf8e20a4ccc31ce3ea1c4eec6213f1050d8eb643045e6df5f6bfbb3e5c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T21:34:09.152Z"
     }
   },
   "ai-builder-brain": {

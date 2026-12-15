@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-15T20:36:18.626Z",
-    "lastVerified": "2026-12-15T20:36:18.626Z",
+    "lastChecked": "2026-12-15T21:33:57.589Z",
+    "lastVerified": "2026-12-15T21:33:57.589Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T21:22:06.554Z",
-    "lastVerified": "2026-12-15T21:22:06.554Z",
+    "lastChecked": "2026-12-15T21:34:05.072Z",
+    "lastVerified": "2026-12-15T21:34:05.072Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -476,12 +476,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "smallstep-cli": {
-    "name": "smallstep/cli",
+    "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T14:07:21.588Z",
-    "lastVerified": "2026-12-15T14:07:21.588Z",
+    "lastChecked": "2026-12-15T21:33:51.966Z",
+    "lastVerified": "2026-12-15T21:33:51.966Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
@@ -490,7 +490,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b685c866"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -1939,14 +1940,14 @@
     "officialUrl": "https://github.com/lancedb/lancedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T15:49:29.043Z",
-    "lastVerified": "2026-12-14T15:49:29.043Z",
+    "lastChecked": "2026-12-15T21:33:59.649Z",
+    "lastVerified": "2026-12-15T21:33:59.649Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "f9bfa9b0607130029605d073d378f5478b7d1726dd64714a2133de3fbe7b8929",
+    "contentHash": "78a01d0ed608fc2ef24ef0a3af10ea437d27d53070710f97604f118836260c90",
     "promotedRulesCount": 1,
-    "recentFixesCount": 22,
+    "recentFixesCount": 27,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3307,11 +3308,21 @@
     "lastVerified": "2026-12-13T17:30:03.932Z"
   },
   "dragonflyoss-dragonfly": {
-    "name": "dragonfly",
+    "name": "dragonflyoss/dragonfly",
     "officialUrl": "https://github.com/dragonflyoss/dragonfly",
-    "lastChecked": "2026-12-14T19:02:13.022Z",
-    "revisionIdentifier": "b2d3d85e",
-    "lastVerified": "2026-12-14T19:02:13.022Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-15T21:33:53.933Z",
+    "lastVerified": "2026-12-15T21:33:53.933Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dragonflyoss-dragonfly",
+    "contentHash": "1cb0723c4a9912c63a2aa858bd784096ea11de26af448d826842eda57c5697e6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "matrixorigin-matrixone": {
     "name": "matrixorigin/matrixone",
@@ -6946,9 +6957,9 @@
   "str4d-rage": {
     "name": "rage",
     "officialUrl": "https://github.com/str4d/rage",
-    "lastChecked": "2026-12-14T06:20:55.801Z",
+    "lastChecked": "2026-12-15T21:33:41.949Z",
     "revisionIdentifier": "39ca692d",
-    "lastVerified": "2026-12-14T06:20:55.801Z"
+    "lastVerified": "2026-12-15T21:33:41.949Z"
   },
   "hf-unsloth-embeddinggemma-2-gguf": {
     "name": "unsloth/embeddinggemma-2-GGUF",
@@ -10764,5 +10775,29 @@
     "lastChecked": "2026-12-15T21:21:52.712Z",
     "revisionIdentifier": "3b772afa",
     "lastVerified": "2026-12-15T21:21:52.712Z"
+  },
+  "webpack-webpack": {
+    "name": "webpack/webpack",
+    "officialUrl": "https://github.com/webpack/webpack",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-15T21:33:50.998Z",
+    "lastVerified": "2026-12-15T21:33:50.998Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-webpack-webpack",
+    "contentHash": "067ebd5ce2a198dc83d4aa1d3139651b40097d0c8100bfdec8b9a8c3f9b99fe0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 22,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "heckj-swiftui-notes": {
+    "name": "swiftui-notes",
+    "officialUrl": "https://github.com/heckj/swiftui-notes",
+    "lastChecked": "2026-12-15T21:33:46.978Z",
+    "revisionIdentifier": "e7884cce",
+    "lastVerified": "2026-12-15T21:33:46.978Z"
   }
 }

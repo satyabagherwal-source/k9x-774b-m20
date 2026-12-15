@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T21:22:02.772Z",
+  "last_updated": "2026-12-15T21:34:01.336Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2976,14 +2976,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webpack-webpack",
-      "content_hash": "e451419abc4a3dac18ea3db17ba14d4adf7698d87201c6b3a5c7ad883ea73c08",
-      "verified_at": "2026-12-07T15:49:35.968Z",
+      "content_hash": "067ebd5ce2a198dc83d4aa1d3139651b40097d0c8100bfdec8b9a8c3f9b99fe0",
+      "verified_at": "2026-12-15T21:33:52.295Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T15:49:35.968Z"
+      "last_updated": "2026-12-15T21:33:52.295Z"
     },
     "rollup/rollup": {
       "repository": "rollup/rollup",
@@ -5391,14 +5391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflyoss-dragonfly",
-      "content_hash": "a2a9c0a36ff812031ccd31d7c6a29de86a945b768dac5f57004d5ccd50ed2eb0",
-      "verified_at": "2026-12-11T12:21:31.449Z",
+      "content_hash": "1cb0723c4a9912c63a2aa858bd784096ea11de26af448d826842eda57c5697e6",
+      "verified_at": "2026-12-15T21:33:55.701Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T12:21:31.449Z"
+      "last_updated": "2026-12-15T21:33:55.701Z"
     },
     "sigstore/cosign": {
       "repository": "sigstore/cosign",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "f9bfa9b0607130029605d073d378f5478b7d1726dd64714a2133de3fbe7b8929",
-      "verified_at": "2026-12-14T15:49:31.201Z",
+      "content_hash": "78a01d0ed608fc2ef24ef0a3af10ea437d27d53070710f97604f118836260c90",
+      "verified_at": "2026-12-15T21:34:01.336Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T15:49:31.201Z"
+      "last_updated": "2026-12-15T21:34:01.336Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",

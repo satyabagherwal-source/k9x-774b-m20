@@ -19209,3 +19209,6 @@
 | `CYCLE-2026-12-15-PROJ-EVOLVE` | `2026-12-15T21:10:02.401Z` | `solidjs-solid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-55BE42C2` [Domain K] | Yes (`042550d2...`) |
 | `CYCLE-20261215-ITPR` | `2026-12-15T21:21:57.231Z` | `vitejs/vite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14230` | Yes (`4c9f7ff0...`) |
 | `CYCLE-20261215-IXZ8` | `2026-12-15T21:22:02.756Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14231` | Yes (`4e16d0e6...`) |
+| `CYCLE-20261215-Y5G7` | `2026-12-15T21:33:52.279Z` | `webpack/webpack` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10381` | Yes (`067ebd5c...`) |
+| `CYCLE-20261215-Y82T` | `2026-12-15T21:33:55.685Z` | `dragonflyoss/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14232` | Yes (`1cb0723c...`) |
+| `CYCLE-20261215-YCFD` | `2026-12-15T21:34:01.321Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14233` | Yes (`78a01d0e...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T12:09:25.418Z",
+  "timestamp": "2026-12-15T21:34:08.977Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lancedb-lancedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lancedb-lancedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T12:09:25.418Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T21:34:08.977Z`  
 > **Learning ID**: `LEARN-EVO-lancedb-lancedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
-> **Source Version**: `d7575307`  
+> **Source Version**: `9118c104`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T12:09:15.257Z  
+> **Timestamp**: 2026-12-15T21:33:59.655Z  
 > **Learning ID**: `learn-github-lancedb-lancedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T12:09:15.251Z  
+> **Harvest Timestamp**: 2026-12-15T21:33:59.649Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12079 stars
+- **Stars / Engagement**: 12089 stars
 
 ---
 
@@ -779,6 +779,8 @@ def _normalize_create_namespace_mode(mode: Optional[str]) -> Optional[str]:
     """Normalize create namespace mode to lowercase (API expects lowercase)."""
     if mode is None:
         return None
+    if not isinstance(mode, str):
+        raise TypeError(f"mode must be a str or None, got {type(mode).__name__}")
     normalized = mode.lower()
     if normalized not in _CREATE_NAMESPACE_MODES:
         raise ValueError(
@@ -792,6 +794,8 @@ def _normalize_drop_namespace_mode(mode: Optional[str]) -> Optional[str]:
     """Normalize drop namespace mode to uppercase (API expects uppercase)."""
     if mode is None:
         return None
+    if not isinstance(mode, str):
+        raise TypeError(f"mode must be a str or None, got {type(mode).__name__}")
     normalized = mode.upper()
     if normalized not in _DROP_NAMESPACE_MODES:
         raise ValueError(
@@ -804,6 +808,10 @@ def _normalize_drop_namespace_behavior(behavior: Optional[str]) -> Optional[str]
     """Normalize drop namespace behavior to uppercase (API expects uppercase)."""
     if behavior is None:
         return None
+    if not isinstance(behavior, str):
+        raise TypeError(
+            f"behavior must be a str or None, got {type(behavior).__name__}"
+        )
     normalized = behavior.upper()
     if normalized not in _DROP_NAMESPACE_BEHAVIORS:
         raise ValueError(
@@ -836,6 +844,14 @@ def check_reranker_result(result):
             "rerank_hybrid must return a pyarrow.Table with a column"
             "named `_relevance_score`"
         )
+
+
+def validate_document_indices(indices, num_documents: int) -> None:
+    """Check returned positions against the documents sent to the reranker."""
+    if any(type(i) is not int or not 0 <= i < num_documents for i in indices):
+        raise ValueError("Reranker returned an invalid document index")
+    if len(set(indices)) != len(indices):
+        raise ValueError("Reranker returned a duplicate document index")
 
 ```
 
@@ -1126,6 +1142,7 @@ def is_vector_column(data_type: pa.DataType) -> bool:
     -------
     bool: True if the column is a vector column.
     """
+    data_type = _unwrap_rank1_tensor_type(data_type)
     if pa.types.is_fixed_size_list(data_type) and (
         pa.types.is_floating(data_type.value_type)
         or pa.types.is_uint8(data_type.value_type)
@@ -1137,6 +1154,7 @@ def is_vector_column(data_type: pa.DataType) -> bool:
 
 
 def infer_vector_column_dim(data_type: pa.DataType) -> Optional[int]:
+    data_type = _unwrap_rank1_tensor_type(data_type)
     if pa.types.is_fixed_size_list(data_type):
         return data_type.list_size
     if pa.types.is_list(data_type):
@@ -1162,10 +1180,7 @@ def _validate_query_vector(query: Any) -> None:
     if isinstance(query, np.ndarray):
         if query.size == 0:
             raise ValueError("Query vector must not be empty")
-        if (
-            query.dtype == object
-            and query.ndim == 1
-            and len(query) 
+
 ```
 
 ### Core Architecture Module: `python/src/util.rs`
@@ -1413,11 +1428,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5722** (2026-12-13): **fix(python): respect embedding batch size for keyword inputs**
-  *Symptoms*: Passing texts by keyword bypassed the batch limit. Split those inputs just like positional inputs and forward the other arguments to each batch.  Fixes #5727
+- **Issue #5853** (2026-12-15): **fix(python): decode file URI paths before connecting**
+  *Symptoms*: `connect(Path.as_uri())` treated percent-encoded characters as literal filenames, creating a different database or failing to find existing tables. Decode explicit `file://` and `file:/` paths before filesystem access; plain paths keep literal percent signs.  Tests create and reopen real databases using spaces, `%`, Unicode, and `#`. All 12 URI regression cases fail without the fix.  Validation: 114 database tests passed; CI-pinned Ruff lint/format and strict API docs build passed. 
 
-- **Issue #5721** (2026-12-13): **fix(python): reject mismatched OCI embedding counts**
-  *Symptoms*: Check each OCI response before assigning vectors. A short response could leave a valid input without an embedding, while extra vectors were silently dropped.  Fixes #5726
+- **Issue #5850** (2026-12-15): **fix(rust): return original _distance and _score from hybrid search**
+  *Symptoms*: ## Summary  A hybrid query run through the Rust core (which the Node SDK uses) returned a `_score` column that held the vector search's normalized distances, and no `_distance` column. For example, with four rows where row 4 does not match the text query:  ``` vector  _distance: 0, 0.02, 2, 0.5 fts     _score:    0.537, 0.388, 0.286, (no match) hybrid  _score:    0, 0.01, 1, 0.25      <- normalized distances ```  Two things caused it:  - `Reranker::merge_results` concatenated the vector and FTS results by column position under the FTS schema, so the vector side's `_distance` column was relabeled `_score`, and the dedup kept the vector copy of each row. - The hybrid query normalized `_distance` and `_score` in place before reranking and never restored them.  This change:  - Makes `merge_results` align columns by name. A column only one side has (`_distance`, `query_index`, `_score`) is taken from that side's row with the same `_rowid`, or null if that side did not return the row. Row order and first-occurrence dedup are unchanged, which the WAL primary-key fusion relies on. - Adds `Reranker::restore_original_scores()`, which defaults to `false`. For a reranker that returns `true`, the hybrid query records each row's `_distance` and `_score` before normalization and, after reranking, puts the original values back into those columns, with null where a search did not return the row. Rerankers still receive normalized scores. The built-in `RRFReranker` (the default) returns `true`
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1434,387 +1449,627 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `439e1f1b` (2026-12-13)
-**Commit Message**: fix(delta): preserve scan schema for empty row streams (#5705)
+### Incident Patch 1: `a5259f41` (2026-12-15)
+**Commit Message**: fix(rust): honor timeout and max_batch_length in execute_namespace_query (#5820)
 
-## Summary
+### Summary
+Enforce `QueryExecutionOptions::timeout` and
+`QueryExecutionOptions::max_batch_length` on the namespace `QueryTable`
+pushdown path (`execute_namespace_query` in
+`rust/lancedb/src/table/query.rs`), which previously ignored `_options`:
 
-An empty row delta used the table schema for Blob V2 columns. A nonempty
-delta ending at the same version returned Blob descriptors instead.
-Consumers combining these Arrow streams could get a schema mismatch.
+1. **Enforce `options.timeout`**:
+- Fail fast with `Error::Timeout` before issuing
+`namespace_client.query_table` when `timeout.is_zero()`.
+- Compute an overflow-safe `deadline` via
+`tokio::time::Instant::now().checked_add(timeout)` and wrap the
+`namespace_client.query_table` RPC in `tokio::time::timeout_at(deadline,
+...)`.
+- Wrap the resulting batch stream with `TimeoutStream::with_deadline`
+(or `TimeoutStream::new_boxed` if `checked_add` overflowed on
+`Duration::MAX`) so stream consumption shares the same timeout budget.
+2. **Enforce `options.max_batch_length`**:
+- Split `parse_arrow_ipc_stream` out of `parse_arrow_ipc_response` and
+wrap the decoded stream with `MaxBatchLengthStream::new_boxed(inner,
+options.max_batch_length as usize)` before constructing
+`DatasetRecordBatchStream`, matching `execute_generic_query`.
 
-Build the empty stream's schema with the row-change projection and an
-empty fragment list. The regression test checks inserted, updated, and
-upserted streams.
+### Testing
+- `cargo test -p lancedb --f
 
-## Testing
-
-- The public API repro failed on main at `59ef4f3d8`.
-- Six delta unit tests and the checkpoint example passed with the fix.
-- Blob-filtered unit tests passed (147 passed, 5 ignored).
-- `cargo fmt --all --check` and `cargo clippy --offline --locked
---profile ci -p lancedb --lib` passed. Clippy emitted four existing
-warnings.
-
-**File**: `rust/lancedb/src/table/delta.rs` (modified, +48/-17)
+**File**: `rust/lancedb/src/table/query.rs` (modified, +220/-13)
 ```diff
-@@ -14,7 +14,9 @@ use lance::Dataset;
- use lance::dataset::delta::{DatasetDelta, DatasetDeltaBuilder};
- use lance::dataset::scanner::DatasetRecordBatchStream;
- use lance::dataset::transaction::{Operation, Transaction};
--use lance_core::{ROW_CREATED_AT_VERSION_FIELD, ROW_ID_FIELD, ROW_LAST_UPDATED_AT_VERSION_FIELD};
-+use lance_core::{
-+    ROW_CREATED_AT_VERSION, ROW_ID, ROW_ID_FIELD, ROW_LAST_UPDATED_AT_VERSION, WILDCARD,
-+};
+@@ -1585,8 +1585,19 @@ async fn execute_namespace_query(
+     table: &NativeTable,
+     namespace_client: Arc<dyn LanceNamespace>,
+     query: &AnyQuery,
+-    _options: QueryExecutionOptions,
++    options: QueryExecutionOptions,
+ ) -> Result<DatasetRecordBatchStream> {
++    if let Some(timeout) = options.timeout
++        && timeout.is_zero()
++    {
++        return Err(Error::Timeout {
++            message: format!("Query timeout after {} ms", timeout.as_millis()),
++        });
++    }
++    let deadline = options
++        .timeout
++        .and_then(|timeout| tokio::time::Instant::now().checked_add(timeout));
++
+     // Build table_id from namespace + table name
+     let mut table_id = table.namespace.clone();
+     table_id.push(table.name.clone());
+@@ -1597,15 +1608,34 @@ async fn execute_namespace_query(
+     ns_request.id = Some(table_id);
  
- use crate::error::{Error, Result};
+     // Call the namespace query_table API
+-    let response_bytes = namespace_client
+-        .query_table(ns_request)
+-        .await
+-        .map_err(|e| Error::Runtime {
+-            message: format!("Failed to execute server-side query: {}", e),
+-        })?;
++    let query_fut = namespace_client.query_table(ns_request);
++    let response_bytes = match (options.timeout, deadline) {
++        (Some(timeout), Some(deadline_instant)) => {
++            tokio::time::timeout_at(deadline_instant, query_fut)
++                .await
++                .map_err(|_| Error::Timeout {
++                    message: format!("Query timeout after {} ms", timeout.as_millis()),
++                })?
++        }
++        _ => query_fut.await,
++    }
++    .map_err(|e| Error::Runtime {
++        message: format!("Failed to execute server-side query: {}", e),
++    })?;
  
-@@ -81,7 +83,6 @@ pub struct TableDelta {
-     delta: DatasetDelta,
-     transactions: Vec<Transaction>,
-     row_change_error: Option<String>,
--    row_schema: SchemaRef,
-     deleted_schema: SchemaRef,
+-    // Parse the Arrow IPC response into a RecordBatchStream
+-    parse_arrow_ipc_response(response_bytes).await
++    // Parse the Arrow IPC response and enforce execution options.
++    let inner = parse_arrow_ipc_stream(response_bytes)?;
++    let inner = MaxBatchLengthStream::new_boxed(inner, options.max_batch_length as usize);
++    let inner = match (options.timeout, deadline) {
++        (Some(timeout), Some(deadline_instant)) => Box::pin(TimeoutStream::with_deadline(
++            inner,
++            timeout,
++            deadline_instant,
++        )),
++        (Some(timeout), None) => TimeoutStream::new_boxed(inner, timeout),
++        (None, _) => inner,
++    };
++    Ok(DatasetRecordBatchStream::new(inner))
  }
  
-@@ -137,7 +138,6 @@ impl TableDelta {
-         };
+ fn unsupported_namespace_fts_feature(query: &FtsQuery) -> Option<&'static str> {
+@@ -1973,7 +2003,9 @@ const ARROW_IPC_FILE_MAGIC: &[u8] = b"ARROW1";
+ /// format. REST/phalanx returns the file format (it begins with the `ARROW1`
+ /// magic); reading that with a `StreamReader` fails with "failed to fill whole
+ /// buffer". Detect the magic and pick the matching reader so both are handled.
+-async fn parse_arrow_ipc_response(bytes: bytes::Bytes) -> Result<DatasetRecordBatchStream> {
++fn parse_arrow_ipc_stream(
++    bytes: bytes::Bytes,
++) -> Result<datafusion_execution::SendableRecordBatchStream> {
+     use arrow_ipc::reader::{FileReader, StreamReader};
+     use std::io::Cursor;
  
-         Ok(Self {
--            row_schema: row_change_schema(&end),
-             deleted_schema: deleted_row_ids_schema(),
-             begin,
-             end,
-@@ -210,7 +210,16 @@ impl TableDelta {
+@@ -2006,10 +2038,16 @@ async fn parse_arrow_ipc_response(bytes: bytes::Bytes) -> Result<DatasetRecordBa
  
-     async fn scan_rows(&self, change: DeltaRowChange) -> Result<DatasetRecordBatchStream> {
-         if self.begin_version == self.end_version {
--            return Ok(empty_stream(self.row_schema.clone()));
-+            // Use the row-change scan projection so the empty stream exposes
-+            // the same Blob descriptors and metadata as a nonempty range.
-+            let mut scanner = self.end.scan();
-+            scanner.with_fragments(Vec::new()).project(&[
-+                WILDCARD,
-+                ROW_ID,
-+                ROW_CREATED_AT_VERSION,
-+                ROW_LAST_UPDATED_AT_VERSION,
-+            ])?;
-+            return Ok(empty_stream(scanner.schema().await?));
-         }
-         self.ensure_row_changes_allowed()?;
-         let rows = match change {
-@@ -403,18 +412,6 @@ fn branch_label(branch: Option<&str>) -> &str {
-     branch.unwrap_or("main")
+     // Create a stream from the batches
+     let stream = futures::stream::iter(batches.into_iter().map(Ok));
+-    let record_batch_stream =
+-        Box::pin(datafusion_physical_plan::stream::RecordBatchStreamAdapter::new(schema, stream));
++    Ok(Box::pin(
++        datafusion_physical_plan::stream::RecordBatchStreamAdapter::new(schema, stream),
++    ))
++}
+ 
+-    Ok(DatasetRecordBatchStream::new(record_batch_stream))
++#[cfg(test)]
++async fn parse_arrow_ipc_response(bytes: bytes::Bytes) -> Result<DatasetRecordBatchStream> {
++    Ok(DatasetRecordBatchStream::new(parse_arrow_ipc_stream(
++        bytes,
++    )?))
  }
  
--fn row_change_schema(end: &Dataset) -> SchemaRef {
--    let base = ArrowSchema::from(end.schema());
--    let mut fields = base.fields().to_vec();
--    fields.push(Arc::new((*ROW_ID_FIELD).clone()));
--    fields.push(Arc::new((*ROW_CREATED_AT_VERSION_FIELD).clone()));
--    fields.push(Arc::new((*ROW_LAST_UPDATED_AT_VERSION_FIELD).clone()));
--    Arc::new(ArrowSchema::new_with_metadata(
--        fields,
--        base.metadata().clone(),
--    ))
--}
--
- fn deleted_row_ids_schema() -> SchemaRef {
-     Arc::new(ArrowSchema::new(vec![Arc::new((*ROW_ID_FIELD).clone())]))
- }
-@@ -428,7 +425,7 @@ fn empty_stream(schema: SchemaRef) -> DatasetRecordBatchStream {
- mod tests {
-     use std::sync::Arc;
- 
--    use arrow_array::{Array, Int32Array, RecordBatch, UInt64Array};
-+    use arrow_array::{Array, Int32Array, RecordBatch, UInt64Array, record_batch};
-     use arrow_schema::{DataType, Field, Schema as ArrowSchema};
-     use futures::TryStreamExt;
-     use lance::dataset::WriteParams;
-@@ -512,6 +509,40 @@ mod tests {
-         }
+ #[cfg(test)]
+@@ -6574,6 +6612,175 @@ mod tests {
+         assert!(matches!(err, Error::InvalidInput { ref message } if message.contains("null")));
      }
  
-+    #[tokio::test]
-+    async fn test_empty_delta_matches_blob_scan_schema() -> Result<()> {
-+        let tmp_dir = tempdir().unwrap();
-+        let conn = connect(tmp_dir.path().to_str().unwrap()).execute().await?;
-+        let schema = Arc::new(ArrowSchema::new(vec![
-+            Field::new("id", DataType::Int32, false),
-+            crate::blob::blob("payload", true),
-+        ]));
-+        let table = conn
-+            .create_empty_table("items", schema)
-+            .storage_option("new_table_enable_stable_row_ids", "true")
-+            .execute()
-+            .await?;
-+        let before = table.version().await?;
-+        let batch = record_batch!(
-+            ("id", Int32, [1]),
-+            ("payload", Binary, [b"hello".as_slice()])
-+        )?;
-+        table.add(batch).execute().await?;
-+        let after = table.version().await?;
-+
-+        let empty = table.delta(after, None).await?;
-+        let changed = table.delta(before, None).await?;
-+        for (empty, changed) in [
-+            (empty.inserted_rows().await?, changed.inserted_rows().await?),
-+            (empty.updated_rows().await?, changed.updated_rows().await?),
-+            (empty.upserted_rows().await?, changed.upserted_rows().await?),
-+        ] {
-+            assert_eq!(empty.schema(), changed.schema());
-+            assert!(empty.try_collect::<Vec<_>>().await?.is_empty());
-+        }
-+        Ok(())
++    #[derive(Debug)]
++    struct DelayedBatchNamespaceClient {
++        payload: bytes::Bytes,
++        delay: Option<std::time::Duration>,
++        query_table_calls: AtomicUsize,
 +    }
 +
-     #[tokio::test]
-     async fn test_delta_streams_versions_tags_and_checkout() {
-         let tmp_dir = tempdir().unwrap();
++    #[async_trait::async_trait]
++    impl LanceNamespace for DelayedBatchNamespaceClient {
++        fn namespace_id(&self) -> String {
++            "delayed-batch".to_string()
++        }
++
++        async fn query_table(&self, _request: NsQueryTableRequest) -> lance::Result<bytes::Bytes> {
++            self.query_table_calls.fetch_add(1, Ordering::SeqCst);
++            if let Some(delay) = self.delay {
++                tokio::time::sleep(delay).await;
++            }
++            Ok(self.payload.clone())
++        }
++    }
++
++    fn ipc_stream_bytes(batch: &RecordBatch) -> bytes::Bytes {
++        let mut buf = Vec::new();
++        {
++            let mut writer =
++                arrow_ipc::writer::StreamWriter::try_new(&mut buf, batch.schema_ref()).unwrap();
++            writer.write
 ```
 
 ---
 
-### Incident Patch 2: `2b8d9943` (2026-12-13)
-**Commit Message**: fix(nodejs): validate offset in queries (#5696)
+### Incident Patch 2: `0a0e40ab` (2026-12-15)
+**Commit Message**: fix(python): make StreamingDataset checkpoints independent of pylance (#5814)
 
-This PR fixes [issue
-#5695](https://github.com/lancedb/lancedb/issues/5695).
+## Problem
+
+`StreamingDataset` checkpoints store a `table_generation` token so a
+resume can tell when the table has been dropped and recreated. On resume
+they also accept a newer table version if the versions in between were
+only compaction. Both checks went through `pylance`:
+
+- The generation was the producing transaction's UUID from
+`lance.dataset(...).read_transaction(v)`. Without `pylance` it fell back
+to a commit-timestamp token (`ts:`).
+- Compaction detection opened the dataset with `to_lance()` and matched
+`LanceOperation` types. Without `pylance`, any version advance counted
+as a data change, so a checkpoint could not resume after `optimize()`.
+- A version with no recorded transaction raised `AttributeError` during
+compaction detection instead of being treated as a data change.
+
+Separately, accepting a compaction-only advance is unsafe when the
+dataset's filter references physical row ids. Compaction renumbers
+`_rowaddr` (and `_rowid`, unless the table uses stable row ids), so the
+same filter can select different rows afterwards. With fragments `[0, 1,
+2]` and `[3, 4]`, `_rowid % 2 = 0` selects 
+
+**File**: `docs/web/training/resuming.mdx` (modified, +1/-1)
+```diff
+@@ -71,7 +71,7 @@ for batch in dataloader:
+ 
+ `load_state_dict()` validates checkpoint provenance (`checkpoint_version`, base-table identity and version, `table_branch`, `filter`, `columns`, `output_schema_fingerprint`, `num_splits`, `shuffle`, `shuffle_seed`, `epoch`, `shuffle_clump_size`, `plan_mode`, `on_transform_error`, `policy_fingerprint`, and any plan- or packing-specific settings) before updating the dataset cursor. If any field mismatches, `load_state_dict()` raises `ValueError` without modifying the dataset's existing cursor.
+ 
+-For built-in 1-phase plans (`split_random` / `split_sequential`) on an Embedded table, non-data-mutating maintenance versions (such as `table.optimize()` compaction) remain resumable, whereas data mutations (`add`, `delete`, `update`, `overwrite`, or older version checkouts) are rejected. Legacy v1 checkpoints saved without `checkpoint_version` remain backward-compatible: fields present in the legacy dictionary are still validated while newly introduced v2 provenance fields are not required.
++For built-in 1-phase plans (`split_random` / `split_sequential`) on an Embedded table, non-data-mutating maintenance versions (such as `table.optimize()` compaction) remain resumable, whereas data mutations (`add`, `delete`, `update`, `overwrite`, or older version checkouts) are rejected. Maintenance versions are also rejected when the dataset's `filter` references `_rowid` or `_rowaddr`, because compaction can renumber them. Legacy v1 checkpoints saved without `checkpoint_version` remain backward-compatible: fields present in the legacy dictionary are still validated while newly introduced v2 provenance fields are not required.
+ 
+ To reproduce the same ordered batches on each rank, keep `world_size`, the loader type, `num_workers`, the batch
+ size, and collation the same as in the run that saved the checkpoint (or pin them explicitly via `policy_fingerprint`).
+```
+
+**File**: `python/python/lancedb/streaming.py` (modified, +103/-29)
+```diff
+@@ -25,6 +25,7 @@
+ import logging
+ import os
+ import random
++import re
+ import threading
+ import time
+ import warnings
+@@ -133,6 +134,17 @@ def _uses_session_store_provider(table) -> bool:
+     "on_transform_error",
+     "policy_fingerprint",
+ )
++# Lance operation names (``Operation::name()``) that never change table rows.
++# Compaction (``Rewrite``) and index builds still have to keep the row count.
++_ROW_PRESERVING_MAINTENANCE_OPERATIONS = frozenset({"Rewrite", "CreateIndex"})
++# Bookkeeping operations that must also leave every summary count unchanged.
++_SUMMARY_PRESERVING_MAINTENANCE_OPERATIONS = frozenset(
++    {"ReserveFragments", "UpdateBases"}
++)
++# Physical row-identity columns. Compaction rewrites row addresses (and row
++# ids, unless the table uses stable row ids), so a filter on them can select
++# different rows after a Rewrite.
++_PHYSICAL_ROW_ID_COLUMN = re.compile(r"\b_row(?:id|addr)\b", re.IGNORECASE)
+ _COMPACTION_NOOP_METADATA_KEYS = (
+     "total_rows",
+     "total_data_file_rows",
+@@ -228,23 +240,25 @@ def _sanitize_uri_for_identity(uri: str) -> str:
+     return f"{parsed.scheme}://{host}{port}{parsed.path}"
+ 
+ 
+-def _generation_for_version(table, version: int) -> Optional[str]:
+-    """Return an immutable generation token for ``version`` on ``table``.
++def _is_memory_table(table) -> bool:
++    conn_uri = getattr(getattr(table, "_conn", None), "uri", None) or ""
++    return str(conn_uri).startswith("memory://")
++
++
++def _version_transaction(table, version: int) -> Optional[dict]:
++    """Return the transaction recorded for ``version``, or None.
+ 
+-    On Embedded Lance tables (non-``memory://``), prefers the transaction UUID
+-    for ``version`` (survives retention cleanup of older manifests) and falls
+-    back to ``table.list_versions()`` timestamps when optional ``pylance`` is
+-    not installed. On ``memory://`` and Enterprise tables, uses the manifest
+-    timestamp for ``version`` from ``table.list_versions()``.
++    None means the version recorded no transaction or it could not be read,
++    for example on Enterprise tables or after the version was cleaned up.
+     """
+-    conn = getattr(table, "_conn", None)
+-    raw_uri = getattr(conn, "uri", None) or getattr(table, "_dataset_uri", "") or ""
+-    if isinstance(table, LanceTable) and not str(raw_uri).startswith("memory://"):
+-        try:
+-            lance_ds = table.to_lance()
+-            return f"tx:{version}:{lance_ds.read_transaction(version).uuid}"
+-        except Exception:
+-            pass
++    try:
++        return table.version_transaction(version).get("transaction")
++    except Exception:
++        return None
++
++
++def _timestamp_generation_for_version(table, version: int) -> Optional[str]:
++    """Return the ``ts:`` generation token for ``version`` from its commit time."""
+     try:
+         for entry in table.list_versions():
+             if entry.get("version") == version:
+@@ -260,6 +274,23 @@ def _generation_for_version(table, version: int) -> Optional[str]:
+     return None
+ 
+ 
++def _generation_for_version(table, version: int) -> Optional[str]:
++    """Return an immutable generation token for ``version`` on ``table``.
++
++    On Embedded tables (non-``memory://``), uses the UUID of the transaction
++    that produced ``version`` (``tx:``), read with
++    ``Table.version_transaction``. It survives retention cleanup of older
++    manifests. On ``memory://`` and Enterprise tables, or when ``version``
++    recorded no transaction, uses the commit time for ``version`` from
++    ``table.list_versions()`` (``ts:``).
++    """
++    if isinstance(table, LanceTable) and not _is_memory_table(table):
++        transaction = _version_transaction(table, version)
++        if transaction is not None and transaction.get("uuid"):
++            return f"tx:{version}:{transaction['uuid']}"
++    return _timestamp_generation_for_version(table, version)
++
++
+ def _compute_table_identity(
+     table, pinned_version: int, *, generation_table=None
+ ) -> tuple[Optional[str], Optional[str]]:
+@@ -410,22 +441,31 @@ def _parse_checkpoint_version(state: dict, source: str) -> int:
+     return version
+ 
+ 
++def _filter_uses_physical_row_ids(filter) -> bool:
++    """Whether a dataset filter references ``_rowid`` or ``_rowaddr``.
++
++    Such a filter may select different rows after compaction, so a saved
++    position would no longer point at the same samples.
++    """
++    return isinstance(filter, str) and bool(_PHYSICAL_ROW_ID_COLUMN.search(filter))
++
++
+ def _is_compaction_only_version_advance(
+     table, saved_version: int, current_version: int
+ ) -> bool:
+     """Return True if every version in (saved_version, current_version] on an
+-    Embedded LanceTable is a non-data-mutating maintenance operation (compaction,
+-    index creation, or fragment reservation).
++    Embedded, non-``memory://`` LanceTable is a non-data-mutating maintenance
++    operation (compaction, index creation, or fragment reservation).
++
++    Each version's operation is read with 
+```
+
+**File**: `python/python/tests/test_elastic_dataloader.py` (modified, +247/-1)
+```diff
+@@ -30,6 +30,7 @@
+   STEPS_PER_EPOCH = 10    (= NUM_ROWS / GLOBAL_BATCH_SIZE)
+ """
+ 
++import contextlib
+ import dataclasses
+ import functools
+ import logging
+@@ -6166,7 +6167,7 @@ def no_pylance(name, *args, **kwargs):
+         checkpoint = source.state_dict()
+         it.close()
+         assert checkpoint["table_generation"] is not None
+-        assert checkpoint["table_generation"].startswith("ts:1:")
++        assert checkpoint["table_generation"].startswith("tx:1:")
+ 
+         db.drop_table("items")
+         replacement = db.create_table("items", pa.table({"id": list(range(100, 108))}))
+@@ -6397,6 +6398,251 @@ def test_checkpoint_provenance_survives_old_version_cleanup(tmp_path):
+     assert [row["id"] for row in target] == list(range(2, 8))
+ 
+ 
++@contextlib.contextmanager
++def _without_pylance():
++    """Make ``import lance`` fail, as when the optional pylance is not installed."""
++    import builtins
++
++    original_import = builtins.__import__
++
++    def no_pylance(name, *args, **kwargs):
++        if name == "lance" or name.startswith("lance."):
++            raise ImportError("simulated missing optional pylance")
++        return original_import(name, *args, **kwargs)
++
++    with patch("builtins.__import__", side_effect=no_pylance):
++        yield
++
++
++def _two_fragment_table(db):
++    table = db.create_table("items", pa.table({"id": list(range(8))}))
++    table.add(pa.table({"id": list(range(8, 16))}))
++    return table
++
++
++def _checkpoint_after(dataset, rows: int) -> dict:
++    it = iter(dataset)
++    for _ in range(rows):
++        next(it)
++    checkpoint = dataset.state_dict()
++    it.close()
++    return checkpoint
++
++
++def test_checkpoint_generation_is_the_version_transaction_uuid(tmp_path):
++    """The generation names the transaction that produced the pinned version."""
++    table = _two_fragment_table(lancedb.connect(tmp_path))
++    with _without_pylance():
++        generation = StreamingDataset(table, num_splits=1).state_dict()[
++            "table_generation"
++        ]
++    uuid = table.version_transaction(2)["transaction"]["uuid"]
++    assert generation == f"tx:2:{uuid}"
++
++
++def test_checkpoint_generation_matches_pylance_transaction_uuid(tmp_path):
++    """Checkpoints saved when generations came from pylance still validate."""
++    lance = pytest.importorskip("lance")
++    table = _two_fragment_table(lancedb.connect(tmp_path))
++    pylance_uuid = lance.dataset(table._dataset_uri).read_transaction(2).uuid
++    assert table.version_transaction(2)["transaction"]["uuid"] == pylance_uuid
++
++
++def test_checkpoint_generation_is_stable_across_reopen(tmp_path):
++    """A checkpoint resumes on a table reopened through a new connection."""
++    table = _two_fragment_table(lancedb.connect(tmp_path))
++    options = dict(num_splits=1, shuffle=False)
++    with _without_pylance():
++        checkpoint = _checkpoint_after(StreamingDataset(table, **options), 3)
++        reopened = lancedb.connect(tmp_path).open_table("items")
++        target = StreamingDataset(reopened, **options)
++        assert (
++            target.state_dict()["table_generation"] == (checkpoint["table_generation"])
++        )
++        target.load_state_dict(checkpoint)
++        assert [row["id"] for row in target] == list(range(3, 16))
++
++
++def test_checkpoint_resumes_after_compaction_without_pylance(tmp_path):
++    """Compaction between save and resume is maintenance, not a data change."""
++    table = _two_fragment_table(lancedb.connect(tmp_path))
++    options = dict(num_splits=4, shuffle_seed=SHUFFLE_SEED)
++    with _without_pylance():
++        checkpoint = _checkpoint_after(StreamingDataset(table, **options), 4)
++
++    saved_version = checkpoint["table_version"]
++    table.optimize()
++    assert table.version > saved_version
++    operations = {
++        table.version_transaction(version)["transaction"]["operation"]
++        for version in range(saved_version + 1, table.version + 1)
++    }
++    assert "Rewrite" in operations
++
++    with _without_pylance():
++        resumed = StreamingDataset(table, **options)
++        assert resumed.state_dict()["table_version"] == table.version
++        resumed.load_state_dict(checkpoint)  # must not raise
++
++
++def test_checkpoint_rejects_compaction_on_memory_table():
++    """Compaction on a memory:// table still counts as a data change."""
++    table = _two_fragment_table(lancedb.connect("memory://"))
++    options = dict(num_splits=1, shuffle=False)
++    checkpoint = _checkpoint_after(StreamingDataset(table, **options), 2)
++    table.optimize()
++    assert table.version > checkpoint["table_version"]
++    target = StreamingDataset(table, **options)
++    with pytest.raises(ValueError, match="table_version mismatch"):
++        target.load_state_dict(checkpoint)
++
++
++@pytest.mark.parametrize("backend", ["local", "memory"])
++def test_checkpoint_rejects_append_after_save_without_pylance(tmp_path, backend):
++    """Appending rows between save and resume is detected as a data change."""
++    db = lancedb.c
+```
+
+---
+
+### Incident Patch 3: `4a9deb2f` (2026-12-15)
+**Commit Message**: fix(python): copy ClientConfig and initialize TimeoutConfig on legacy timeout overrides (#5825)
 
 ## Summary
-
-`StandardQueryBase.offset()` now calls `validateU32Integer(offset,
-"offset")` before the native `offset(u32)` call, the same check
-`limit()` already uses. Fractional, negative, `NaN` and out-of-range
-offsets used to be truncated or wrapped silently by the N-API conversion
-(for example `offset(-1)` returned no rows and `offset(4294967297)`
-skipped one row); they now throw `offset must be an integer between 0
-and 4294967295`. `Query`, `VectorQuery` and `AutoQuery` all share this
-method.
-
-The `offset()` TSDoc gains a `@throws` line, and `docs/src/js` is
-regenerated (`npm run docs`, which runs the typedoc post-process step);
-only the three query class pages change.
-
-## How callers adapt
-
-This tightens the contract: values that were previously truncated or
-wrapped now throw. Pass a non-negative integer up to 4294967295. If a
-caller relied on truncation, convert explicitly first, for example
-`query.offset(Math.floor(value))`.
+- Avoid crashing with `AttributeError` when legacy `connection_timeout`
+or `read_timeout` is passed alongside
+`ClientConfig(timeout_config=None)` (or `{"timeout_config": None}`) in
+`RemoteDBConnection.__init__` and `connect_catalog`.
+- Clone `ClientConfig` and `TimeoutConfig` via `dataclasses.replace`
+before applying legacy timeout overrides so caller-owned `ClientConfig`
+instances are never mutated in place.
 
 ## Testing
+- Added regression coverage in
+`python/python/tests/test_remote_db.py::test_create_client` for
+`timeout_config=None` (both `ClientConfig` and `dict`) and non-mutation
+of shared `ClientConfig` instances across `lancedb.connect` and
+`lancedb.connect_catalog`.
+- Ran `pytest python/tests/test_remote_db.py -k "test_create_client or
+client_config or catalog"`, `pytest python/tests/test_catalog.py
+python/tests/test_function_catalog_pairing.py` (53 passed), `ruff
+check`, and `ruff format --check`.
 
-From `nodejs/`, with a local debug napi build (the native query code is
-identical to this base):
-
-```text
-npx jest
-
-**File**: `docs/src/js/classes/AutoQuery.md` (modified, +4/-0)
+**File**: `python/python/lancedb/catalog.py` (modified, +12/-1)
 ```diff
-@@ -305,6 +305,10 @@ This is useful for pagination.
+@@ -6,6 +6,7 @@
+ import os
+ import warnings
+ from concurrent.futures import ThreadPoolExecutor
++from dataclasses import replace
+ from datetime import timedelta
+ from functools import cached_property
+ from typing import Any, AsyncIterator, Iterator, Optional, Union
+@@ -15,7 +16,7 @@
+ from .authz import AsyncAuthorization, Authorization
+ from .common import URI, sanitize_uri
+ from .db import AsyncConnection, DBConnection
+-from .remote import ClientConfig, OAuthConfig
++from .remote import ClientConfig, OAuthConfig, TimeoutConfig
+ from .remote.db import RemoteDBConnection
  
- `this`
  
-+#### Throws
-+
-+Error if `offset` is not an integer between 0 and 4294967295.
-+
- #### Inherited from
- 
- `StandardQueryBase.offset`
+@@ -382,6 +383,16 @@ def connect_catalog(
+         client_config = ClientConfig(**client_config)
+     if client_config is None:
+         client_config = ClientConfig()
++    if (
++        kwargs.get("connection_timeout") is not None
++        or kwargs.get("read_timeout") is not None
++    ):
++        timeout_config = (
++            replace(client_config.timeout_config)
++            if client_config.timeout_config is not None
++            else TimeoutConfig()
++        )
++        client_config = replace(client_config, timeout_config=timeout_config)
+     for name, field in (
+         ("connection_timeout", "connect_timeout"),
+         ("read_timeout", "read_timeout"),
 ```
 
-**File**: `docs/src/js/classes/Query.md` (modified, +4/-0)
+**File**: `python/python/lancedb/remote/db.py` (modified, +8/-0)
 ```diff
-@@ -379,6 +379,10 @@ This is useful for pagination.
+@@ -163,6 +163,14 @@ def __init__(
+                 stacklevel=2,
+             )
  
- `this`
- 
-+#### Throws
++        if connection_timeout is not None or read_timeout is not None:
++            timeout_config = (
++                replace(client_config.timeout_config)
++                if client_config.timeout_config is not None
++                else TimeoutConfig()
++            )
++            client_config = replace(client_config, timeout_config=timeout_config)
 +
-+Error if `offset` is not an integer between 0 and 4294967295.
-+
- #### Inherited from
- 
- `StandardQueryBase.offset`
+         if connection_timeout is not None:
+             warnings.warn(
+                 "connection_timeout is deprecated and will be removed in a future "
 ```
 
-**File**: `docs/src/js/classes/VectorQuery.md` (modified, +4/-0)
+**File**: `python/python/tests/test_remote_db.py` (modified, +68/-1)
 ```diff
-@@ -570,6 +570,10 @@ This is useful for pagination.
+@@ -50,7 +50,7 @@
+     Query,
+ )
+ from lancedb.index import BTree
+-from lancedb.remote import ClientConfig
++from lancedb.remote import ClientConfig, TimeoutConfig
+ from lancedb.remote.errors import (
+     AlreadyExistsError,
+     ConflictError,
+@@ -6099,6 +6099,73 @@ def test_create_client():
+     with pytest.warns(DeprecationWarning):
+         lancedb.connect(**mandatory_args, request_thread_pool=10)
  
- `this`
- 
-+#### Throws
++    none_timeout_config = ClientConfig(timeout_config=None)
++    with pytest.warns(DeprecationWarning):
++        db = lancedb.connect(
++            **mandatory_args,
++            client_config=none_timeout_config,
++            connection_timeout=5,
++            read_timeout=10,
++        )
++    assert db.client_config is not none_timeout_config
++    assert none_timeout_config.timeout_config is None
++    assert db.client_config.timeout_config is not None
++    assert db.client_config.timeout_config.connect_timeout == timedelta(seconds=5)
++    assert db.client_config.timeout_config.read_timeout == timedelta(seconds=10)
 +
-+Error if `offset` is not an integer between 0 and 4294967295.
++    with pytest.warns(DeprecationWarning):
++        db = lancedb.connect(
++            **mandatory_args,
++            client_config={"timeout_config": None},
++            read_timeout=12,
++        )
++    assert db.client_config.timeout_config is not None
++    assert db.client_config.timeout_config.read_timeout == timedelta(seconds=12)
 +
- #### Inherited from
- 
- `StandardQueryBase.offset`
-```
-
-**File**: `nodejs/__test__/table.test.ts` (modified, +24/-0)
-```diff
-@@ -5604,6 +5604,30 @@ describe("query option validation", () => {
-     // limit(0) still returns no rows from a plain query.
-     expect(await table.query().limit(0).toArray()).toHaveLength(0);
-   });
++    shared_config = ClientConfig(
++        timeout_config=TimeoutConfig(
++            timeout=timedelta(seconds=60),
++            connect_timeout=timedelta(seconds=30),
++        )
++    )
++    with pytest.warns(DeprecationWarning):
++        db = lancedb.connect(
++            **mandatory_args,
++            client_config=shared_config,
++            connection_timeout=7,
++        )
++    assert db.client_config is not shared_config
++    assert db.client_config.timeout_config is not shared_config.timeout_config
++    assert db.client_config.timeout_config.timeout == timedelta(seconds=60)
++    assert db.client_config.timeout_config.connect_timeout == timedelta(seconds=7)
++    assert shared_config.timeout_config.connect_timeout == timedelta(seconds=30)
 +
-+  it("checks offset against the native u32 range", async () => {
-+    const conn = await connect(tmpDir.name);
-+    const table = await conn.createTable("my_table", [
-+      { id: 1n, vector: [0.1, 0.2] },
-+      { id: 2n, vector: [0.3, 0.4] },
-+    ]);
-+    const invalidOffsets = [2.5, -1, NaN, 4294967296];
-+    for (const offset of invalidOffsets) {
-+      expect(() => table.query().offset(offset)).toThrow(
-+        "offset must be an integer between 0 and 4294967295",
-+      );
-+      expect(() => table.vectorSearch([0.1, 0.2]).offset(offset)).toThrow(
-+        "offset must be an integer between 0 and 4294967295",
-+      );
++    catalog_args = {
++        "uri": "db://test",
++        "api_key": "sk_localtest",
++        "host_override": "http://127.0.0.1:1",
 +    }
-+    expect(() => table.query().offset(4294967295)).not.toThrow();
-+    expect(() =>
-+      table.vectorSearch([0.1, 0.2]).offset(4294967295),
-+    ).not.toThrow();
-+    expect(() => table.query().offset(0)).not.toThrow();
-+    expect(() => table.vectorSearch([0.1, 0.2]).offset(0)).not.toThrow();
-+    expect(await table.query().offset(1).toArray()).toHaveLength(1);
-+  });
- });
++    catalog_none_config = ClientConfig(timeout_config=None)
++    with pytest.warns(DeprecationWarning):
++        lancedb.connect_catalog(
++            **catalog_args,
++            client_config=catalog_none_config,
++            connection_timeout=5,
++            read_timeout=10,
++        )
++    assert catalog_none_config.timeout_config is None
++
++    catalog_shared_config = ClientConfig(
++        timeout_config=TimeoutConfig(connect_timeout=timedelta(seconds=30))
++    )
++    with pytest.warns(DeprecationWarning):
++        lancedb.connect_catalog(
++            **catalog_args,
++            client_config=catalog_shared_config,
++            connection_timeout=7,
++        )
++    assert catalog_shared_config.timeout_config.connect_timeout == timedelta(seconds=30)
++
  
- describe("when dealing with branches", () => {
-```
-
-**File**: `nodejs/lancedb/query.ts` (modified, +5/-0)
-```diff
-@@ -1308,8 +1308,13 @@ export class StandardQueryBase<
-    * Set the number of rows to skip before returning results.
-    *
-    * This is useful for pagination.
-+   *
-+   * @throws Error if `offset` is not an integer between 0 and 4294967295.
-    */
-   offset(offset: number): this {
-+    // The native side takes a u32; anything fractional or out of range would
-+    // be silently truncated or wrapped by the N-API conversion.
-+    validateU32Integer(offset, "offset");
-     this.doCall((inner: NativeQueryType) => inner.offset(offset));
-     return this;
-   }
-```
-
----
-
-### Incident Patch 3: `5d5816d8` (2026-12-13)
-**Commit Message**: fix(python): serialize Expr filters to SQL in namespace query pushdown (#5694)
-
-## Summary
-
-Serialize `Expr` filters to SQL in `_query_to_namespace_request()`
-before constructing `QueryTableRequest`.
-
-### Root Cause
-
-`_query_to_namespace_request()` in `python/python/lancedb/namespace.py`
-assigned `kwargs["filter"] = query.filter` directly. Because
-`Query.filter` accepts both SQL strings and `lancedb.expr.Expr` objects
-(e.g. `table.search().where(col("id") >= 2)`), passing an `Expr` with
-`QueryTable` namespace pushdown enabled raised a Pydantic
-`ValidationError` (`Input should be a valid string`) when constructing
-`QueryTableRequest`.
-
-### Fix
-
-- Reuse `lancedb.query._filter_to_sql()` in
-`_query_to_namespace_request()` so `Expr` filters are serialized to SQL
-while string filters remain unchanged.
-- Add regression test `test_namespace_pushdown_expr_filter` in
-`python/python/tests/test_namespace.py` verifying both the transmitted
-SQL predicate and returned rows.
-
-### Verification
-
-- `pytest python/python/tests/test_namespace.py -k "pushdown or
-expr_filter"`: 44 passed (new test fails before fix with
-`ValidationError` and passes after)
-- `ruff check` and `ruff format --check`: passed
-
-
-
-**File**: `python/python/lancedb/namespace.py` (modified, +2/-2)
-```diff
-@@ -137,7 +137,7 @@ def _query_to_namespace_request(
-     QueryTableRequest
-         The namespace QueryTableRequest
-     """
--    from lancedb.query import Query
-+    from lancedb.query import Query, _filter_to_sql
- 
-     if not isinstance(query, Query):
-         raise TypeError(f"Expected Query, got {type(query)}")
-@@ -238,7 +238,7 @@ def _query_to_namespace_request(
-     if query.vector_column is not None:
-         kwargs["vector_column"] = query.vector_column
-     if query.filter is not None:
--        kwargs["filter"] = query.filter
-+        kwargs["filter"] = _filter_to_sql(query.filter)
-     if prefilter is not None:
-         kwargs["prefilter"] = prefilter
-     if full_text_query_request is not None:
-```
-
-**File**: `python/python/tests/test_namespace.py` (modified, +27/-0)
-```diff
-@@ -2354,6 +2354,33 @@ def describe_table(self, request):
-         return self._inner.describe_table(request)
- 
- 
-+def test_namespace_pushdown_expr_filter(tmp_path):
-+    from lancedb.expr import col
-+
-+    source = lancedb.connect(tmp_path).create_table("t", data=PUSHDOWN_DATA)
-+    filters = []
-+
-+    class QueryNamespace(LanceNamespace):
-+        def namespace_id(self):
-+            return f"expr-filter:{tmp_path}"
-+
-+        def describe_table(self, request):
-+            return DescribeTableResponse(location=str(tmp_path / "t.lance"))
-+
-+        def query_table(self, request):
-+            filters.append(request.filter)
-+            return _ipc_file(source.search().where(request.filter).to_arrow())
-+
-+    table = LanceNamespaceDBConnection(
-+        QueryNamespace(), namespace_client_pushdown_operations=["QueryTable"]
-+    ).open_table("t")
-+    predicate = (col("id") >= 2) & (col("id") < 3)
-+    result = table.search().where(predicate).to_arrow()
-+
-+    assert filters == [predicate.to_sql()]
-+    assert result.to_pylist() == [{"id": 2, "text": "row-2"}]
-+
-+
- def test_query_result_uses_custom_namespace_route(tmp_path):
-     from lancedb.exceptions import UnsupportedMetadata
- 
+ @pytest.mark.asyncio
+ async def test_pass_through_headers():
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5722** (2026-12-13): fix(python): respect embedding batch size for keyword inputs (@biru-codeastromer)
-- **PR #5721** (2026-12-13): fix(python): reject mismatched OCI embedding counts (@biru-codeastromer)
-- **PR #5720** (2026-12-13): fix(python): exclude null scores from hybrid rank normalization (@biru-codeastromer)
-- **PR #5719** (2026-12-13): fix(python): preserve Arrow metadata on empty hybrid results (@biru-codeastromer)
-- **PR #5717** (2026-12-13): fix(python): lower Expr projections to SQL in namespace QueryTable pushdown (@LeoLin990405)
-- **PR #5714** (2026-12-13): fix(rust): avoid panics on incompatible float and list coercions in coerce_schema (@LeoLin990405)
+- **PR #5853** (2026-12-15): fix(python): decode file URI paths before connecting (@DevaanshKathuria)
+- **PR #5850** (2026-12-15): fix(rust): return original _distance and _score from hybrid search (@yashwanth1208)
+- **PR #5849** (2026-12-15): fix(python): close Bedrock embedding response streams (@DevaanshKathuria)
+- **PR #5848** (2026-12-15): fix(python): skip empty watsonx embedding requests (@DevaanshKathuria)
+- **PR #5847** (2026-12-15): fix(nodejs): validate blob nullable option (@leninworld)
+- **PR #5845** (2026-12-15): perf(python): read unfiltered StreamingDataset blocks through the native scanner (@sarwarbhuiyan)
 
 ---
 
@@ -1834,72 +2089,72 @@ expr_filter"`: 44 passed (new test fails before fix with
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. delta): preserve scan schema for empty row streams
+## X. rust): honor timeout and max_batch_length in execute_namespace_query
 
 **RULE**:
-When implementing operations in `rust/lancedb/src/table/delta.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/lancedb/src/table/query.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `439e1f1b`: delta): preserve scan schema for empty row streams. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a5259f41`: rust): honor timeout and max_batch_length in execute_namespace_query. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/lancedb/src/table/delta.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/lancedb/src/table/query.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use lance_core::{
-    ROW_CREATED_AT_VERSION, ROW_ID, ROW_ID_FIELD, ROW_LAST_UPDATED_AT_VERSION, WILDCARD,
-};
-            // Use the row-change scan projection so the empty stream exposes
-            // the same Blob descriptors and metadata as a nonempty range.
-            let mut scanner = self.end.scan();
-            scanner.with_fragments(Vec::new()).project(&[
-                WILDCARD,
-                ROW_ID,
-                ROW_CREATED_AT_VERSION,
-                ROW_LAST_UPDATED_AT_VERSION,
-            ])?;
-            return Ok(empty_stream(scanner.schema().await?));
-    use arrow_array::{Array, Int32Array, RecordBatch, UInt64Array, record_batch};
-    #[tokio::test]
-    async fn test_empty_delta_matches_blob_scan_schema() -> Result<()> {
-        let tmp_dir = tempdir().unwrap();
-        let conn = connect(tmp_dir.path().to_str().unwrap()).execute().await?;
-        let schema = Arc::new(ArrowSchema::new(vec![
-            Field::new("id", DataType::Int32, false),
-            crate::blob::blob("payload", true),
-        ]));
-        let table = conn
-            .create_empty_table("items", schema)
-            .storage_option("new_table_enable_stable_row_ids", "true")
-          
+    options: QueryExecutionOptions,
+    if let Some(timeout) = options.timeout
+        && timeout.is_zero()
+    {
+        return Err(Error::Timeout {
+            message: format!("Query timeout after {} ms", timeout.as_millis()),
+        });
+    }
+    let deadline = options
+        .timeout
+        .and_then(|timeout| tokio::time::Instant::now().checked_add(timeout));
+
+    let query_fut = namespace_client.query_table(ns_request);
+    let response_bytes = match (options.timeout, deadline) {
+        (Some(timeout), Some(deadline_instant)) => {
+            tokio::time::timeout_at(deadline_instant, query_fut)
+                .await
+                .map_err(|_| Error::Timeout {
+                    message: format!("Query timeout after {} ms", timeout.as_millis()),
+                })?
+        }
+        _ => query_fut.await,
+    }
+    .map_err(|e| Error::Runtime {
+        message: format!("Failed to execute server-side query: {}", e),
+    })?;
+    // Parse the Arrow IPC response and enforce execution options.
+    let inner = parse_arrow_ipc_stream(response_bytes)?;
+    let inner = MaxBatchLengthStream::new_boxed(inner, options.max_batch_length as usize);
+    let inner = match (options.tim
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use lance_core::{ROW_CREATED_AT_VERSION_FIELD, ROW_ID_FIELD, ROW_LAST_UPDATED_AT_VERSION_FIELD};
-    row_schema: SchemaRef,
-            row_schema: row_change_schema(&end),
-            return Ok(empty_stream(self.row_schema.clone()));
-fn row_change_schema(end: &Dataset) -> SchemaRef {
-    let base = ArrowSchema::from(end.schema());
-    let mut fields = base.fields().to_vec();
-    fields.push(Arc::new((*ROW_ID_FIELD).clone()));
-    fields.push(Arc::new((*ROW_CREATED_AT_VERSION_FIELD).clone()));
-    fields.push(Arc::new((*ROW_LAST_UPDATED_AT_VERSION_FIELD).clone()));
-    Arc::new(ArrowSchema::new_with_metadata(
-        fields,
-        base.metadata().clone(),
-    ))
-}
-
-    use arrow_array::{Array, Int32Array, RecordBatch, UInt64Array};
+    _options: QueryExecutionOptions,
+    let response_bytes = namespace_client
+        .query_table(ns_request)
+        .await
+        .map_err(|e| Error::Runtime {
+            message: format!("Failed to execute server-side query: {}", e),
+        })?;
+    // Parse the Arrow IPC response into a RecordBatchStream
+    parse_arrow_ipc_response(response_bytes).await
+async fn parse_arrow_ipc_response(bytes: bytes::Bytes) -> Result<DatasetRecordBatchStream> {
+    let record_batch_stream =
+        Box::pin(datafusion_physical_plan::stream::RecordBatchStreamAdapter::new(schema, stream));
+    Ok(DatasetRecordBatchStream::new(record_batch_stream))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `439e1f1b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a5259f41` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

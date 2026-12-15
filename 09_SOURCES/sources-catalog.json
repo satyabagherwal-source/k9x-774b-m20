@@ -1893,10 +1893,10 @@
     "repository": "webpack/webpack",
     "platform": "github",
     "sourceUrl": "https://github.com/webpack/webpack",
-    "sourceVersion": "a9fab9bd",
+    "sourceVersion": "6841deb8",
     "license": "MIT",
-    "contentHash": "e451419abc4a3dac18ea3db17ba14d4adf7698d87201c6b3a5c7ad883ea73c08",
-    "lastHarvestedAt": "2026-12-07T15:49:35.959Z",
+    "contentHash": "067ebd5ce2a198dc83d4aa1d3139651b40097d0c8100bfdec8b9a8c3f9b99fe0",
+    "lastHarvestedAt": "2026-12-15T21:33:52.286Z",
     "learningId": "learn-github-webpack-webpack"
   },
   "rollup-rollup": {
@@ -3513,10 +3513,10 @@
     "repository": "dragonflyoss/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflyoss/dragonfly",
-    "sourceVersion": "b2d3d85e",
+    "sourceVersion": "4a5cc4e5",
     "license": "Apache-2.0",
-    "contentHash": "a2a9c0a36ff812031ccd31d7c6a29de86a945b768dac5f57004d5ccd50ed2eb0",
-    "lastHarvestedAt": "2026-12-11T12:21:31.438Z",
+    "contentHash": "1cb0723c4a9912c63a2aa858bd784096ea11de26af448d826842eda57c5697e6",
+    "lastHarvestedAt": "2026-12-15T21:33:55.692Z",
     "learningId": "learn-github-dragonflyoss-dragonfly"
   },
   "sigstore-cosign": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "1215655e",
+    "sourceVersion": "9118c104",
     "license": "Apache-2.0",
-    "contentHash": "f9bfa9b0607130029605d073d378f5478b7d1726dd64714a2133de3fbe7b8929",
-    "lastHarvestedAt": "2026-12-14T15:49:31.188Z",
+    "contentHash": "78a01d0ed608fc2ef24ef0a3af10ea437d27d53070710f97604f118836260c90",
+    "lastHarvestedAt": "2026-12-15T21:34:01.327Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {
