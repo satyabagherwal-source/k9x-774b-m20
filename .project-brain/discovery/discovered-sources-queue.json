@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T11:41:36.611Z",
+  "updated_at": "2026-12-15T12:24:45.301Z",
   "stats": {
-    "total_discovered": 18602,
-    "approved_pending_harvest": 17696,
+    "total_discovered": 18608,
+    "approved_pending_harvest": 17702,
     "harvested_count": 0,
     "rejected_count": 906,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17634,
+      "COMMUNITY_AND_EXPERT": 17640,
       "OFFICIAL_DOCUMENTATION": 551,
       "STANDARDS_AND_SPECIFICATIONS": 235,
       "ENGINEERING_BLOGS": 10,
@@ -402932,6 +402932,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lxml-lxml-learnings.md",
         "fileName": "lxml-lxml-learnings.md"
+      }
+    },
+    "SRC-5B97C755C0DA": {
+      "id": "SRC-5B97C755C0DA",
+      "url": "https://github.com/biomejs/biome/commits/@biomejs/biome@2.6.10/packages/@biomejs/biome",
+      "title": "https://github.com/biomejs/biome/commits/@biomejs/biome@2.6.10/packages/@biomejs/biome",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T12:24:43.819Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md",
+        "fileName": "fb55-htmlparser2-learnings.md"
+      }
+    },
+    "SRC-44D438E2343A": {
+      "id": "SRC-44D438E2343A",
+      "url": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.10.tgz",
+      "title": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.10.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T12:24:44.122Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md",
+        "fileName": "fb55-htmlparser2-learnings.md"
+      }
+    },
+    "SRC-A2AEA6C26CE8": {
+      "id": "SRC-A2AEA6C26CE8",
+      "url": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.10.tgz",
+      "title": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.10.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T12:24:44.478Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md",
+        "fileName": "fb55-htmlparser2-learnings.md"
+      }
+    },
+    "SRC-6230C378EAE3": {
+      "id": "SRC-6230C378EAE3",
+      "url": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.10.tgz",
+      "title": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.10.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T12:24:44.772Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md",
+        "fileName": "fb55-htmlparser2-learnings.md"
+      }
+    },
+    "SRC-19060686AEAA": {
+      "id": "SRC-19060686AEAA",
+      "url": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.10.tgz",
+      "title": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.10.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T12:24:45.036Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md",
+        "fileName": "fb55-htmlparser2-learnings.md"
+      }
+    },
+    "SRC-59906FBB3E49": {
+      "id": "SRC-59906FBB3E49",
+      "url": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.10.tgz",
+      "title": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.10.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-15T12:24:45.301Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md",
+        "fileName": "fb55-htmlparser2-learnings.md"
       }
     }
   }

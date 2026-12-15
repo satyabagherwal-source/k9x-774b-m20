@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T12:00:08.761Z",
+  "last_updated": "2026-12-15T12:24:48.381Z",
   "total_records": 4118,
   "domains": {
     "A": {
@@ -10851,8 +10851,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "3221ed14895b41fca37e3c65a78e01a4545454beb191b1214ed842bea6c00915",
-      "created_at": "2026-12-15T08:50:30.411Z"
+      "content_hash": "d2c34971e5bb1501ae8cf60445ba9da33ac94d309a615a24391652674bbf95ff",
+      "created_at": "2026-12-15T12:24:48.381Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -13194,8 +13194,8 @@
       "title": "Architecture Intelligence: Xudong-Huang/may Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-architecture-intelligence-xudong-huang-may-core-invariants.md",
       "repository": "Xudong-Huang/may",
-      "content_hash": "8d5deb2a8c4803975e9f3aeeaf216b7493bc9d1adb80047091676d3cbd42024f",
-      "created_at": "2026-12-08T15:19:21.563Z"
+      "content_hash": "6f44f415f25c173210b4fc9e85ed2917e7fe698ea768eb58c15b3fd41af04410",
+      "created_at": "2026-12-15T12:24:34.545Z"
     },
     "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-core-inva",
@@ -13230,8 +13230,8 @@
       "title": "Architecture Intelligence: xudong-huang-may-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-learnings-architecture-intelligence-xudong-huang-may-learnings-.md",
       "repository": "xudong-huang-may-learnings",
-      "content_hash": "20db3312591184a4b9c65021413f156c133e1a486f9086f33c76867fdfcc51ea",
-      "created_at": "2026-12-08T15:19:36.065Z"
+      "content_hash": "c99579e1fe01ae18598b8c9fed41f8554d54cd21b2c39632a1e0716677ac1f7c",
+      "created_at": "2026-12-15T12:24:41.798Z"
     },
     "DOM-D-6F87F39B": {
       "record_id": "DOM-D-6F87F39B",
@@ -26475,8 +26475,8 @@
       "title": "Technical Construction Intelligence: fb55/htmlparser2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-htmlparser2-technical-construction-intelligence-fb55-htmlparser2-core-invar.md",
       "repository": "fb55/htmlparser2",
-      "content_hash": "385b79b3d1bb2cea2bcd82e7c312f87a3c6ff8fe78851ec0b54c8c9c967357a3",
-      "created_at": "2026-12-07T07:27:21.213Z"
+      "content_hash": "0af2cd8f655ca7cef794a4fe330af17228d4389c1d5a06d8e5a6d6afb8c98a61",
+      "created_at": "2026-12-15T12:24:35.458Z"
     },
     "domain_intelligence-architecture-intelligence-openziti-zrok-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-openziti-zrok-core-invariants",
@@ -26502,8 +26502,8 @@
       "title": "Technical Construction Intelligence: fb55-htmlparser2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-htmlparser2-learnings-technical-construction-intelligence-fb55-htmlparser2-.md",
       "repository": "fb55-htmlparser2-learnings",
-      "content_hash": "d3cf5745b6b3696a2e77647abeda5ec2333443479840868f92b7da879f0e492a",
-      "created_at": "2026-12-07T07:27:32.199Z"
+      "content_hash": "21afdde235dfd164f14b683da15bf7c64bcfa4d4ff9aa6111f797492e8fcb627",
+      "created_at": "2026-12-15T12:24:46.190Z"
     },
     "domain_intelligence-architecture-intelligence-openziti-zrok-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-openziti-zrok-learnings-core-invariants",

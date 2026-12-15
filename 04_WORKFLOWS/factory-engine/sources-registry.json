@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T12:00:04.824Z",
-    "lastVerified": "2026-12-15T12:00:04.824Z",
+    "lastChecked": "2026-12-15T12:24:40.542Z",
+    "lastVerified": "2026-12-15T12:24:40.542Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -303,8 +303,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T10:59:23.254Z",
-    "lastVerified": "2026-12-15T10:59:23.254Z",
+    "lastChecked": "2026-12-15T12:24:40.533Z",
+    "lastVerified": "2026-12-15T12:24:40.533Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -999,9 +999,9 @@
   "flux-iac-tofu-controller": {
     "name": "tofu-controller",
     "officialUrl": "https://github.com/flux-iac/tofu-controller",
-    "lastChecked": "2026-12-14T09:01:38.334Z",
+    "lastChecked": "2026-12-15T12:24:33.070Z",
     "revisionIdentifier": "2cd1f3fa",
-    "lastVerified": "2026-12-14T09:01:38.334Z"
+    "lastVerified": "2026-12-15T12:24:33.070Z"
   },
   "mimblewimble-grin": {
     "name": "grin",
@@ -2147,8 +2147,8 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T04:41:51.054Z",
-    "lastVerified": "2026-12-15T04:41:51.054Z",
+    "lastChecked": "2026-12-15T12:24:36.161Z",
+    "lastVerified": "2026-12-15T12:24:36.161Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -5035,11 +5035,21 @@
     "lastVerified": "2026-12-15T04:04:23.253Z"
   },
   "xudong-huang-may": {
-    "name": "may",
+    "name": "Xudong-Huang/may",
     "officialUrl": "https://github.com/Xudong-Huang/may",
-    "lastChecked": "2026-12-14T00:12:06.167Z",
-    "revisionIdentifier": "9ce7e57f",
-    "lastVerified": "2026-12-14T00:12:06.167Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-15T12:24:29.462Z",
+    "lastVerified": "2026-12-15T12:24:29.462Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-xudong-huang-may",
+    "contentHash": "3c75c2f3c7154d1414cfbb146ed63a30ca2221ae960cc823ed57b655443fe839",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw": {
     "name": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
@@ -6851,9 +6861,9 @@
   "pathwaycom-serviette": {
     "name": "serviette",
     "officialUrl": "https://github.com/pathwaycom/serviette",
-    "lastChecked": "2026-12-14T06:21:08.325Z",
+    "lastChecked": "2026-12-15T12:24:38.225Z",
     "revisionIdentifier": "53c6382b",
-    "lastVerified": "2026-12-14T06:21:08.325Z"
+    "lastVerified": "2026-12-15T12:24:38.225Z"
   },
   "railwayapp-nixpacks": {
     "name": "nixpacks",
@@ -9838,5 +9848,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "fb55-htmlparser2": {
+    "name": "htmlparser2",
+    "officialUrl": "https://github.com/fb55/htmlparser2",
+    "lastChecked": "2026-12-15T12:24:28.078Z",
+    "revisionIdentifier": "54881563",
+    "lastVerified": "2026-12-15T12:24:28.078Z"
+  },
+  "kruszoneq-macusb": {
+    "name": "macUSB",
+    "officialUrl": "https://github.com/Kruszoneq/macUSB",
+    "lastChecked": "2026-12-15T12:24:30.530Z",
+    "revisionIdentifier": "777ed534",
+    "lastVerified": "2026-12-15T12:24:30.530Z"
   }
 }

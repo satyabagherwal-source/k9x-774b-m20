@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T12:00:01.135Z",
+  "last_updated": "2026-12-15T12:24:34.500Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8961,14 +8961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xudong-huang-may",
-      "content_hash": "59bfeeee127152d5e0101f5db14138d5bb2c7cb27f585357ada08ee789737896",
-      "verified_at": "2026-12-08T15:19:21.028Z",
+      "content_hash": "3c75c2f3c7154d1414cfbb146ed63a30ca2221ae960cc823ed57b655443fe839",
+      "verified_at": "2026-12-15T12:24:33.664Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T15:19:21.028Z"
+      "last_updated": "2026-12-15T12:24:33.664Z"
     },
     "rcbyr/keen-slider": {
       "repository": "rcbyr/keen-slider",
@@ -14091,14 +14091,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fb55-htmlparser2",
-      "content_hash": "b2593b1d4de3866c62200004f65a8308d17dceffb16edb3be598f0162151d012",
-      "verified_at": "2026-12-07T07:27:20.420Z",
+      "content_hash": "586ca1e9277705febf886d71364b2b79950f21765c8472e6817cddd3fac1cc57",
+      "verified_at": "2026-12-15T12:24:34.499Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T07:27:20.420Z"
+      "last_updated": "2026-12-15T12:24:34.499Z"
     },
     "inikulin/parse5": {
       "repository": "inikulin/parse5",

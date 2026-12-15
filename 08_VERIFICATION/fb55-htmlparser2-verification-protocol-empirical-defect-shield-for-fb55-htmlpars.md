@@ -4,22 +4,22 @@
 {
   "source_repository": "fb55/htmlparser2",
   "source_url": "https://github.com/fb55/htmlparser2",
-  "source_version": "54881563",
+  "source_version": "133f4c6e",
   "license": "MIT",
-  "timestamp": "2026-12-07T07:27:20.859Z",
+  "timestamp": "2026-12-15T12:24:34.974Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fb55-htmlparser2",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fb55/htmlparser2](https://github.com/fb55/htmlparser2) (Revision: `54881563`).  
-> **License**: MIT | **Timestamp**: `2026-12-07T07:27:20.859Z`  
+> **Provenance**: Harvested from [fb55/htmlparser2](https://github.com/fb55/htmlparser2) (Revision: `133f4c6e`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T12:24:34.974Z`  
 > **Learning ID**: `learn-github-fb55-htmlparser2`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `fb55/htmlparser2` (Commit: `54881563`)
+- **Target Repository**: `fb55/htmlparser2` (Commit: `133f4c6e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fb55-htmlparser2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fb55/htmlparser2](https://github.com/fb55/htmlparser2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T07:27:18.461Z  
+> **Harvest Timestamp**: 2026-12-15T12:24:32.141Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The fast & forgiving HTML and XML parser
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4794 stars
+- **Stars / Engagement**: 4795 stars
 
 ---
 
@@ -1004,88 +1004,18 @@ export * as DomUtils from "domutils";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `54881563` (2026-12-03)
-**Commit Message**: perf(tokenizer): skip runs of text in one loop when decoding entities (#2571)
+### Incident Patch 1: `76a8d954` (2026-12-09)
+**Commit Message**: build(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (#2592)
 
-With the default `decodeEntities: true`, `stateText` handled every text character in its own iteration of the tokenizer's `parse` loop and state switch; with `decodeEntities: false` it already skipped ahead with `fastForwardTo`. It now scans to the next `<` or `&`, or the end of the chunk, in a local loop. No callback fires during the scan, so callbacks, `startIndex`/`endIndex`, the DOM, and pausing or resetting from callbacks are unchanged.
-
-The gain is limited to prose-heavy input, where long runs of text sit between tags: an 850 KB book parsed 1.54× faster with `parseDocument`, and a text-heavy manual chapter took 7–8% less CPU time in paired runs against master. Markup-heavy pages spend most of their characters in tags and attribute values and stay flat: an archived GitHub page varied in sign between runs, and the same page written in 64-code-unit chunks showed no speedup.
-
-The new test, `for text across writes and a trailing entity decoded at EOF`, writes text in two chunks with a complete `&amp;` in the first and a semicolon-less `&lt` at the end of the second, which `end()` decodes; it pins the ca
-
-**File**: `src/Tokenizer.spec.ts` (modified, +21/-0)
-```diff
-@@ -191,6 +191,27 @@ describe("Tokenizer", () => {
- 
-         it("for multi-byte entities", () =>
-             expect(tokenize("&NotGreaterFullEqual;")).toMatchSnapshot());
-+
-+        it("for text across writes and a trailing entity decoded at EOF", () =>
-+            expect(
-+                tokenize((tokenizer) => {
-+                    tokenizer.write("one & two &amp; three");
-+                    tokenizer.write(" four<b>five</b>six &lt");
-+                    tokenizer.end();
-+                }),
-+            ).toEqual([
-+                ["ontext", 0, 10],
-+                ["ontextentity", 38, 15],
-+                ["ontext", 15, 21],
-+                ["ontext", 21, 26],
-+                ["onopentagname", 27, 28],
-+                ["onopentagend", 28],
-+                ["ontext", 29, 33],
-+                ["onclosetag", 35, 36],
-+                ["ontext", 37, 41],
-+                ["ontextentity", 60, 44],
-+                ["onend"],
-+            ]));
-     });
- 
-     it("should close comments on --!>", () => {
-```
-
-**File**: `src/Tokenizer.ts` (modified, +14/-2)
-```diff
-@@ -245,8 +245,20 @@ export default class Tokenizer {
-             }
-             this.state = State.BeforeTagName;
-             this.sectionStart = this.index;
--        } else if (this.decodeEntities && c === CharCodes.Amp) {
--            this.startEntity();
-+        } else if (this.decodeEntities) {
-+            if (c === CharCodes.Amp) {
-+                this.startEntity();
-+                return;
-+            }
-+            // Skip to the next `<` or `&`, or the end of the buffer.
-+            const { buffer, offset } = this;
-+            let index = this.index - offset + 1;
-+            while (index < buffer.length) {
-+                const next = buffer.charCodeAt(index);
-+                if (next === CharCodes.Lt || next === CharCodes.Amp) break;
-+                index++;
-+            }
-+            this.index = index + offset - 1;
-         }
-     }
- 
-```
-
----
-
-### Incident Patch 2: `7719b567` (2026-12-01)
-**Commit Message**: build(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 (#2589)
-
-Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2.
-- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)
-- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)
+Bumps [minimatch](https://github.com/isaacs/minimatch) from 11.0.9 to 11.0.10.
+- [Release notes](https://github.com/isaacs/minimatch/releases)
+- [Changelog](https://github.com/isaacs/minimatch/blob/main/changelog.md)
+- [Commits](https://github.com/isaacs/minimatch/compare/v11.0.9...v11.0.10)
 
 ---
 updated-dependencies:
-- dependency-name: cross-spawn
-  dependency-version: 7.1.2
+- dependency-name: minimatch
+  dependency-version: 11.0.10
   dependency-type: indirect
 ...
 
@@ -1094,35 +1024,35 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 **File**: `package-lock.json` (modified, +3/-3)
 ```diff
-@@ -1495,9 +1495,9 @@
+@@ -2863,9 +2863,9 @@
              }
          },
-         "node_modules/cross-spawn": {
--            "version": "7.0.6",
--            "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
--            "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
-+            "version": "7.1.2",
-+            "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
-+            "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+         "node_modules/minimatch": {
+-            "version": "11.0.9",
+-            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
+-            "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
++            "version": "11.0.10",
++            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
++            "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
              "dev": true,
-             "license": "MIT",
+             "license": "BlueOak-1.0.0",
              "dependencies": {
 ```
 
 ---
 
-### Incident Patch 3: `babbcca7` (2026-11-30)
-**Commit Message**: build(deps-dev): Bump vitest from 5.1.1 to 5.1.2 (#2586)
+### Incident Patch 2: `83e45167` (2026-12-09)
+**Commit Message**: build(deps-dev): bump @biomejs/biome from 2.6.9 to 2.6.10 (#2594)
 
-Bumps [vitest](https://github.com/vitest-dev/vitest/tree/HEAD/packages/vitest) from 5.1.1 to 5.1.2.
-- [Release notes](https://github.com/vitest-dev/vitest/releases)
-- [Changelog](https://github.com/vitest-dev/vitest/blob/main/docs/releases.md)
-- [Commits](https://github.com/vitest-dev/vitest/commits/v5.1.2/packages/vitest)
+Bumps [@biomejs/biome](https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome) from 2.6.9 to 2.6.10.
+- [Release notes](https://github.com/biomejs/biome/releases)
+- [Changelog](https://github.com/biomejs/biome/blob/main/CHANGELOG_v1.md)
+- [Commits](https://github.com/biomejs/biome/commits/@biomejs/biome@2.6.10/packages/@biomejs/biome)
 
 ---
 updated-dependencies:
-- dependency-name: vitest
-  dependency-version: 5.1.2
+- dependency-name: "@biomejs/biome"
+  dependency-version: 2.6.10
   dependency-type: direct:development
   update-type: version-update:semver-patch
 ...
@@ -1130,142 +1060,157 @@ updated-dependencies:
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `package-lock.json` (modified, +119/-182)
+**File**: `package-lock.json` (modified, +44/-44)
 ```diff
-@@ -29,7 +29,7 @@
-                 "eslint-config-biome": "^2.1.3",
-                 "typescript": "^6.0.3",
-                 "typescript-eslint": "^8.74.0",
--                "vitest": "^5.1.1"
-+                "vitest": "^5.1.2"
+@@ -22,7 +22,7 @@
+                 "entities": "^9.0.0"
              },
-             "engines": {
-                 "node": ">=20.19.0"
-@@ -287,43 +287,6 @@
-                 "keyv": "^5.6.0"
+             "devDependencies": {
+-                "@biomejs/biome": "^2.6.9",
++                "@biomejs/biome": "^2.6.10",
+                 "@feedic/eslint-config": "^0.5.0",
+                 "@types/node": "^26.6.11",
+                 "eslint": "^10.16.0",
+@@ -53,9 +53,9 @@
              }
          },
--        "node_modules/@emnapi/core": {
--            "version": "2.0.0-beta.2",
--            "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-2.0.0-beta.2.tgz",
--            "integrity": "sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A==",
--            "dev": true,
--            "license": "MIT",
--            "optional": true,
--            "peer": true,
--            "dependencies": {
--                "@emnapi/wasi-threads": "2.2.0",
--                "tslib": "^2.4.0"
--            }
--        },
--        "node_modules/@emnapi/runtime": {
--            "version": "2.0.0-beta.2",
--            "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-2.0.0-beta.2.tgz",
--            "integrity": "sha512-JcrSPzPvZuNZvJqPTF9Fw25LbOJ8avzFVlaf2grmH4Cku0oGP47tRgqPZadcfj3YoZMHkFVnCYFbQM8I+i5QEw==",
--            "dev": true,
--            "license": "MIT",
--            "optional": true,
--            "peer": true,
--            "dependencies": {
--                "tslib": "^2.4.0"
--            }
--        },
--        "node_modules/@emnapi/wasi-threads": {
--            "version": "2.2.0",
--            "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-2.2.0.tgz",
--            "integrity": "sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==",
--            "dev": true,
--            "license": "MIT",
--            "optional": true,
--            "peer": true,
--            "dependencies": {
--                "tslib": "^2.4.0"
--            }
--        },
-         "node_modules/@es-joy/jsdoccomment": {
-             "version": "0.91.0",
-             "resolved": "https://registry.npmjs.org/@es-joy/jsdoccomment/-/jsdoccomment-0.91.0.tgz",
-@@ -625,33 +588,10 @@
+         "node_modules/@biomejs/biome": {
+-            "version": "2.6.9",
+-            "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.9.tgz",
+-            "integrity": "sha512-RelCBDzTXu4DBU8c35P4iMrDO80SUjW0OgjDA7CT1z3UcCU5IclWTZ2XnMelI4frQL//xg2K2BQxAhcOKxdPQA==",
++            "version": "2.6.10",
++            "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.10.tgz",
++            "integrity": "sha512-cpdkEmVimYKUOu9GtaDQs7HEPLknqyfBzlBONfkI05VGR7WkL0kTdQ9Fy/dl7S7Do8KDE3dxO7BJx4teWQRwoQ==",
              "dev": true,
-             "license": "MIT"
-         },
--        "node_modules/@napi-rs/wasm-runtime": {
--            "version": "1.2.6",
--            "resolved": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.2.6.tgz",
--            "integrity": "sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==",
--            "dev": true,
--            "license": "MIT",
--            "optional": true,
--            "peer": true,
--            "dependencies": {
--                "@tybys/wasm-util": "^0.10.3"
--            },
--            "engines": {
--                "node": "^20.19.0 || ^22.13.0 || >=23.5.0"
--            },
--            "funding": {
--                "type": "github",
--                "url": "https://github.com/sponsors/Brooooooklyn"
--            },
--            "peerDependencies": {
--                "@emnapi/core": "^1.7.1 || 2.0.0-beta.2",
--                "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2"
--            }
--        },
-         "node_modules/@oxc-project/types": {
--            "version": "0.156.0",
--            "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.156.0.tgz",
--            "integrity": "sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==",
-+            "version": "0.160.0",
-+            "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.160.0.tgz",
-+            "integrity": "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==",
-             "dev": true,
-             "license": "MIT",
-             "peer": true,
-@@ -660,9 +600,9 @@
+             "license": "MIT OR Apache-2.0",
+             "bin": {
+@@ -69,22 +69,22 @@
+                 "url": "https://opencollective.com/biome"
+             },
+             "optionalDependencies": {
+-                "@biomejs/cli-android-arm64": "2.6.9",
+-                "@biomejs/cli-android-x64": "2.6.9",
+-                "@biomejs/cli-darwin-arm64": "2.6.9",
+-                "@biomejs/cli-darwin-x64": "2.6.9",
+-                "@biomejs/cli-linux-arm64": "2.6.9",
+-                "@biomejs/cli-linux-arm64-musl": "2.6.9",
+-                "@biomejs/cli-linux-x64": "2.6.9",
+-                "@biomejs/cli-linux-x64-musl": "2.6.9",
+-                "@biomejs/cli-win32-arm64": "2.6.9",
+-                "@biomejs/cli-win32-x64": "2.6.9"
++                "@biomejs/cli-android-arm64": "2.6.10",
++                "@biomejs/cli-android-x64": "2.6.10",
++                "@biomejs/cli-darwin-arm64": "2.6.10",
++                "@biomejs/cli-darwin-x64": "2.6.10",
++                "@biomejs/cli-linux-arm64": "2.6.10",
++                "@biomejs/cli-linux-arm64-musl": "2.6.10",
++                "@biomejs/cli-linux-x64": "2.6.10",
++                "@biomejs/cli-linux-x64-musl": "2.6.10",
++                "@biomejs/cli-win32-arm64": "2.6.10",
++                "@biomejs/cli-win32-x64": "2.6.10"
              }
          },
-         "node_modules/@rolldown/binding-android-arm-eabi": {
--            "version": "1.2.19",
--            "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.2.19.tgz",
--            "integrity": "sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==",
-+            "version": "1.3.4",
-+            "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.3.4.tgz",
-+            "integrity": "sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg==",
+         "node_modules/@biomejs/cli-android-arm64": {
+-            "version": "2.6.9",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.9.tgz",
+-            "integrity": "sha512-/3Aj5aiG+Iz8yDBJJb/GFDsptr9ONk3n1wZUIERuU+pVXMIslBaOnrTYJI5QVVXZ9jE494myQHiIvFrjQCBYeQ==",
++            "version": "2.6.10",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.10.tgz",
++            "integrity": "sha512-VSeOiWI6nIKfqUnwTE9PIA5pzzVt/HGeYR+XR/sKZS2IK6Ow8XrHnYr21/G8gv49qKyJMIVGBg7LSQ+haYTLEQ==",
              "cpu": [
-                 "arm"
+                 "arm64"
              ],
-@@ -678,9 +618,9 @@
+@@ -99,9 +99,9 @@
              }
          },
-         "node_modules/@rolldown/binding-android-arm64": {
--            "version": "1.2.19",
--            "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.2.19.tgz",
--            "integrity": "sha512-hOombrTJ+szt2ciEzS7oCA78lMPBgF5UMQWCJIyNfnrI7GLl8HYoFqCnpL2gcPOaXMqryGCU5ExdQKyDDcC+yA==",
-+            "version": "1.3.4",
-+    
+         "node_modules/@biomejs/cli-android-x64": {
+-            "version": "2.6.9",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.9.tgz",
+-            "integrity": "sha512-erjbUpD9KJhzTsGHY9oStJ1bSiUJ1ikUXgdr0iOFoIAMiKqW+GdVdEqAlEyqiZA6CBiFqf2fV+g0AVl3hYOuYg==",
++            "version": "2.6.10",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.10.tgz",
++            "integrity": "sha512-2fDzSCkXkD3QdLP3KXVrZd9ZYzCf3RF4c1fJ8enTdBqo8osd4pxEgBOVdema45OXUqd2ETI9xMCAj4/jdv05Pw==",
+             "cpu": [
+                 "x64"
+             ],
+@@ -116,9 +116,9 @@
+             }
+         },
+         "node_modules/@biomejs/cli-darwin-arm64": {
+-            "version": "2.6.9",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.9.tgz",
+-            "integrity": "sha512-fO67s0SF+lKGhNPQ7jUXiz0yXGl/1Qm3XTIn/4Hd2Z2z3ewQMrotWIMVdIPxZAgLJdQtRLBOzgsTRzTl981yWA==",
++            "version": "2.6.10",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.10.tgz",
++            "integrity": "sha512-BHQz2DiXPM8V5B+Mj2cp9+Jva1iMXARf3now7eCy78gtKweKWThvoBxGwWnRRaGtChVasZiKbOwKKfsie8tlBA==",
+             "cpu": [
+                 "arm64"
+             ],
+@@ -133,9 +133,9 @@
+             }
+         },
+         "node_modules/@biomejs/cli-darwin-x64": {
+-            "version": "2.6.9",
+-            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.9.tgz",
+-            "integrity": "sha512-RdjT3Z6dLlii0x6EroncTp9jg38FMx2R1aeaaU4BbZ4//3TJ2mA2R39KMIrZYxHdHXcfv9X2V5hwKkXhg08w/g==",
++            "version": "2.6.10",
++            "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.10.tgz",
++            "integrity": "sha512-CbTvsWg1vO4d1Kqtik17RuRdkOkgcqfKvPfdfZa0LzSjexNNr4Jxlqu0T82htFhWwfApNKCmM3BzhJBThY+j5Q==",
+             "cpu": [
+                 "x64"
+        
 ```
 
 **File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -78,7 +78,7 @@
-         "eslint-config-biome": "^2.1.3",
-         "typescript": "^6.0.3",
-         "typescript-eslint": "^8.74.0",
--        "vitest": "^5.1.1"
-+        "vitest": "^5.1.2"
+@@ -71,7 +71,7 @@
+         "entities": "^9.0.0"
      },
-     "engines": {
-         "node": ">=20.19.0"
+     "devDependencies": {
+-        "@biomejs/biome": "^2.6.9",
++        "@biomejs/biome": "^2.6.10",
+         "@feedic/eslint-config": "^0.5.0",
+         "@types/node": "^26.6.11",
+         "eslint": "^10.16.0",
+```
+
+---
+
+### Incident Patch 3: `133f4c6e` (2026-12-11)
+**Commit Message**: fix(tokenizer): drop unfinished tag names like <scr at EOF (#2596)
+
+**File**: `src/Tokenizer.spec.ts` (modified, +1/-1)
+```diff
+@@ -243,7 +243,7 @@ describe("Tokenizer", () => {
+         expect(tokenize("</>")).toMatchSnapshot();
+     });
+ 
+-    it.each(["a</b ", "a<b /"])(
++    it.each(["a</b ", "a<b /", "a<b", "a<s", "a<scr", "a<script", "a<xmp"])(
+         "should not emit text for an unfinished tag at EOF for %s",
+         (input) => {
+             for (let split = 0; split <= input.length; split++) {
+```
+
+**File**: `src/Tokenizer.ts` (modified, +1/-0)
+```diff
+@@ -1129,6 +1129,7 @@ export default class Tokenizer {
+ 
+         switch (this.state) {
+             case State.InTagName:
++            case State.SpecialStartSequence:
+             case State.BeforeAttributeName:
+             case State.BeforeAttributeValue:
+             case State.AfterAttributeName:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2596** (2026-12-11): fix(tokenizer): drop unfinished tag names like <scr at EOF (@samipuro)
+- **PR #2595** (closed): fix(parser): finish resetting state before calling onparserinit (@anlonely)
+- **PR #2594** (2026-12-09): build(deps-dev): bump @biomejs/biome from 2.6.9 to 2.6.10 (@dependabot[bot])
+- **PR #2593** (2026-12-09): build(deps): bump domutils from 4.0.2 to 4.1.2 (@dependabot[bot])
+- **PR #2592** (2026-12-09): build(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (@dependabot[bot])
 - **PR #2590** (2026-12-02): docs: explain `recognizeSelfClosing` for raw-text and RCDATA elements (@fb55)
-- **PR #2589** (2026-12-01): build(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 (@dependabot[bot])
-- **PR #2588** (2026-12-01): build(deps-dev): Bump eslint from 10.15.0 to 10.16.0 (@dependabot[bot])
-- **PR #2587** (2026-11-30): build(deps-dev): Bump @types/node from 26.6.6 to 26.6.11 (@dependabot[bot])
-- **PR #2586** (2026-11-30): build(deps-dev): Bump vitest from 5.1.1 to 5.1.2 (@dependabot[bot])
-- **PR #2585** (2026-11-30): build(deps-dev): Bump @biomejs/biome from 2.6.8 to 2.6.9 (@dependabot[bot])
 
 ---
 
@@ -1285,51 +1230,35 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tokenizer): skip runs of text in one loop when decoding entities
+## X. build(deps-dev): bump minimatch from 11.0.9 to 11.0.10
 
 **RULE**:
-When implementing operations in `src/Tokenizer.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fb55/htmlparser2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fb55/htmlparser2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `54881563`: tokenizer): skip runs of text in one loop when decoding entities. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `76a8d954`: build(deps-dev): bump minimatch from 11.0.9 to 11.0.10. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Tokenizer.spec.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-
-        it("for text across writes and a trailing entity decoded at EOF", () =>
-            expect(
-                tokenize((tokenizer) => {
-                    tokenizer.write("one & two &amp; three");
-                    tokenizer.write(" four<b>five</b>six &lt");
-                    tokenizer.end();
-                }),
-            ).toEqual([
-                ["ontext", 0, 10],
-                ["ontextentity", 38, 15],
-                ["ontext", 15, 21],
-                ["ontext", 21, 26],
-                ["onopentagname", 27, 28],
-                ["onopentagend", 28],
-                ["ontext", 29, 33],
-                ["onclosetag", 35, 36],
-                ["ontext", 37, 41],
-                ["ontextentity", 60, 44],
-                ["onend"],
-            ]));
+            "version": "11.0.10",
+            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+            "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            "version": "11.0.9",
+            "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
+            "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `54881563` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `76a8d954` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

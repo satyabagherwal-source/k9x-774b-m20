@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/xudong-huang-may-learnings.md`  
 > **Source**: github ([https://github.com/Xudong-Huang/may](https://github.com/Xudong-Huang/may))  
-> **Source Version**: `9ce7e57f`  
+> **Source Version**: `982bc397`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T15:19:19.595Z  
+> **Timestamp**: 2026-12-15T12:24:31.294Z  
 > **Learning ID**: `learn-github-xudong-huang-may`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xudong-huang-may-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Xudong-Huang/may](https://github.com/Xudong-Huang/may))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T15:19:19.589Z  
+> **Harvest Timestamp**: 2026-12-15T12:24:29.462Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2065,690 +2065,172 @@ impl<T> Queue<T> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a43e4bf5` (2026-12-08)
-**Commit Message**: fix: drain released waiters when a timed wait ends
+### Incident Patch 1: `982bc397` (2026-12-12)
+**Commit Message**: fix: detect a coroutine stack overflow from its StackErr
 
-A waiter that timed out or was canceled left its SyncBlocker queued in
-the released state; only a later post/fire/notify popped it. A
-wait_timeout polling loop on a semaphore, SyncFlag or condvar that was
-rarely signaled therefore grew the queue without bound.
+A coroutine that overflows its stack is meant to end the process
+("stack overflow detected", exit code 1), but the overflow was detected
+only by comparing the stack usage with the stack size. Without full usage
+tracking (odd stack size) only a few words at the bottom of the stack are
+sampled, and an overflowing frame need not write them: a frame larger than
+a page reaches the guard page through the compiler's stack probe and leaves
+the bottom of the stack untouched. The process then kept running with a
+coroutine whose stack was abandoned without running any destructor.
 
-Drain released blockers when the wait ends:
-
-- Semaphore: run wakeup_one on every leaving path (timeout, cancel,
-  register-then-acquire, and post-registration stop), not just when a
-  wake raced.
-- SyncFlag: add a released-only drain that re-queues the first live
-  blocker. A wake from SyncFlag's wait means "fired", so live waiters
-  must not be woken; `fire` is level-triggered and the is_fired re-check
-  after the re-queue catches a fire racing with the drain.
-- Condvar: always run notify_one after leaving. Condvars permit spurious
-  wakeups, and notify_one already forward-walks released blockers.
-
-Add SyncBlocker::is_cancelled, regression tests for all three
-primitives, and update the docs that documented the retention as
-intended behavior. Mutex/RwLock are unaffected: their released blockers
-are deferred cnt ticket decrements drained by the next unlock.
-
-Co-Authored-By:
-
-**File**: `src/sync/blocking.rs` (modified, +7/-0)
-```diff
-@@ -288,6 +288,13 @@ impl SyncBlocker {
-         self.status.load(Ordering::Acquire) == UNPARKED
-     }
- 
-+    /// Whether the waiter left via [`leave_wait`] without taking the resource,
-+    /// so its blocker is only waiting to be dropped from a queue.
-+    #[inline]
-+    pub fn is_cancelled(&self) -> bool {
-+        self.status.load(Ordering::Acquire) == CANCELLED
-+    }
-+
-     #[inline]
-     pub fn park(&self, timeout: Option<Duration>) -> Result<(), ParkError> {
-         // the claim word must not be reset here: a producer's `try_hand_off`
-```
-
-**File**: `src/sync/condvar.rs` (modified, +62/-63)
-```diff
-@@ -37,11 +37,12 @@ impl WaitTimeoutResult {
- /// waiter is currently queued.
- pub struct Condvar {
-     // the waiting blocker list
--    // NOTE: a blocker that exits the wait via timeout/cancel without being
--    // notified stays in the queue (leave_wait has marked its status
--    // `CANCELLED`) until a notify pops it, so the signal can be forwarded to
--    // the next live waiter. If a condvar is never notified again, those
--    // blockers are retained for the lifetime of the condvar.
-+    // NOTE: a blocker that exits the wait via timeout/cancel is marked
-+    // `CANCELLED` by `leave_wait`, and the departing waiter then runs
-+    // `notify_one` to drain released blockers from the head of the queue
-+    // (waking the first live waiter is a permitted spurious wakeup). This
-+    // forwards a notification that raced with the departure, and keeps a
-+    // rarely-notified condvar from retaining one blocker per timed-out wait.
-     to_wake: SegQueue<Arc<SyncBlocker>>,
-     // used to verify the same mutex instance
-     mutex: AtomicUsize,
-@@ -82,9 +83,16 @@ impl Condvar {
-         // re-lock below: the re-lock can block indefinitely, and a notify that
-         // pops our blocker while we are blocked must forward the signal to the
-         // next live waiter instead of delivering it to a waiter that is already
--        // leaving. `leave_wait` registers it atomically against the notifier,
--        // and reports whether the signal arrived anyway so it can be forwarded.
--        if ret.is_err() && cur.leave_wait() {
-+        // leaving. `leave_wait` registers it atomically against the notifier;
-+        // the notify below forwards a signal that arrived anyway, or drains
-+        // our released blocker if none did.
-+        //
-+        // The notify runs even when we left first: it drains released blockers
-+        // from the head of the queue, so a condvar that is never notified does
-+        // not retain one blocker per timed-out wait. Condvars permit spurious
-+        // wakeups, so waking the first live waiter here is harmless.
-+        if ret.is_err() {
-+            cur.leave_wait();
-             self.notify_one();
-         }
- 
-@@ -101,7 +109,11 @@ impl Condvar {
-         // canceled waiter: an `Ok` park consumed a notification that has to be
-         // passed on, and the caller has to unwind either way.
-         if cancel_pending() {
--            if ret.is_ok() && cur.leave_wait() {
-+            if ret.is_ok() {
-+                // same release action as above: forward a notification that
-+                // raced with the deferred cancel, and drain our blocker if
-+                // none did
-+                cur.leave_wait();
-                 self.notify_one();
-             }
-             ret = Err(ParkError::Canceled);
-@@ -528,9 +540,25 @@ mod tests {
-         drop(g);
-     }
- 
-+    /// A timed-out waiter must drop its own released blocker: a condvar that
-+    /// is never notified must not retain one blocker per timed-out wait.
-+    #[test]
-+    fn timed_out_waiters_do_not_accumulate() {
-+        let m = Mutex::new(());
-+        let c = Condvar::new();
-+        let mut g = m.lock().unwrap();
-+        for _ in 0..100 {
-+            let (guard, _) = c.wait_timeout(g, Duration::from_millis(1)).unwrap();
-+            g = guard;
-+        }
-+        assert_eq!(c.to_wake.len(), 0);
-+        drop(g);
-+    }
-+
-     // regression: a waiter that timed out before the notify must not
--    // consume the signal meant for the live waiter queued behind it — its
--    // released blocker stays in the queue and notify_one has to skip it
-+    // consume the signal meant for a later live waiter; the timeout path
-+    // drops its own released blocker, so the notify reaches the live waiter
-+    // directly
-     #[test]
-     fn test_timed_out_waiter_forwards_notify() {
-         let m = Arc::new(Mutex::new(()));
-@@ -544,8 +572,8 @@ mod tests {
-         let (tx1, rx1) = channel(); // W1 timed out and left the wait
-         let (tx2, rx2) = channel(); // W2 holds the mutex, about to park
- 
--        // W1: first in the condvar queue, times out before any notify
--        // shows up, so its blocker stays queued in the released state
-+        // W1: first in the condvar queue, times out before any notify shows
-+        // up; its timeout path drops the released blocker
-         let h1 = go!(move || {
-             let g = m1.lock().unwrap();
-             let (g, to) = c1.wait_timeout(g, Duration::from_millis(10)).unwrap();
-@@ -556,9 +584,7 @@ mod tests {
-             tx1.send(()).unwrap();
-         });
- 
--        // wait until W1 has left: its released blocker is queued before W2
--        // exists, so the queue order does not depend on how the two waiters
--        // get scheduled
-+        // wait until W1 has left before W2 exists
-         rx1.recv().unwrap();
- 
-         // W2: second in the queue, must receive the forwarded signal
-@@ -574,7 +600,7 @@ mod tests {
-         // blocker is queued when the notify below po
-```
-
-**File**: `src/sync/semphore.rs` (modified, +17/-15)
-```diff
-@@ -142,8 +142,10 @@ impl Semaphore {
-             self.to_wake.push(cur.clone());
-             if self.try_wait() {
-                 // mark the blocker released so a later wake-up skips it
--                // instead of handing the wake-up to a waiter that is gone
-+                // instead of handing the wake-up to a waiter that is gone;
-+                // drain it now rather than leaving it for a later wake-up
-                 cur.leave_wait();
-+                self.wakeup_one();
-                 return WaitStatus::Acquired;
-             }
- 
-@@ -152,6 +154,7 @@ impl Semaphore {
-             // one that happens afterwards wakes the blocker via `wake_all`.
-             if stop() {
-                 cur.leave_wait();
-+                self.wakeup_one();
-                 return WaitStatus::Stopped;
-             }
- 
-@@ -173,24 +176,22 @@ impl Semaphore {
-                     // consumed for this waiter, so pass it on to the next one
-                     // before unwinding.
-                     if cancel_pending() {
--                        if cur.leave_wait() {
--                            self.wakeup_one();
--                        }
-+                        // drain this blocker and forward a wake-up that
-+                        // raced with the cancel
-+                        cur.leave_wait();
-+                        self.wakeup_one();
-                         trigger_cancel_panic();
-                     }
-                     // advisory wake-up: re-check the counter. If another
-                     // waiter consumed the permit first, register again and
-                     // keep waiting with the remaining time.
-                 }
-                 Err(err) => {
--                    // Leave the wait, then wake the head of the queue: it
--                    // pops this waiter's cancelled blocker (and any other
--                    // cancelled ones before the first live waiter), and passes
--                    // on a wake-up that raced with the timeout. Without it a
--                    // timed-out blocker stayed queued until the next `post`,
--                    // so a semaphore waited on with timeouts and rarely posted
--                    // grew without bound. Wakes are advisory: a live waiter
--                    // woken here re-checks the counter and queues again.
-+                    // Mark this blocker released, then drain from the head of
-+                    // the queue: released blockers (this one, unless a live
-+                    // waiter precedes it) are dropped instead of stranded, and
-+                    // a wake-up that raced with the timeout is passed on to
-+                    // the next live waiter.
-                     cur.leave_wait();
-                     self.wakeup_one();
- 
-@@ -220,9 +221,10 @@ impl Semaphore {
-     /// Same as [`wait`](Self::wait), but returns `false` if the timeout
-     /// expired before a permit became available.
-     ///
--    /// A timed-out waiter leaves its blocker in the internal queue until a
--    /// later wakeup drains it, so a timeout-polling loop retains one blocker
--    /// per timeout until the next `post`.
-+    /// A timed-out waiter leaves the wake-up list when it returns: the timeout
-+    /// path drains released blockers from the head of the queue (stopping at
-+    /// the first live waiter), so a timeout-polling loop does not accumulate
-+    /// one blocker per timeout waiting for the next `post`.
-     ///
-     /// # Panics
-     ///
-```
-
-**File**: `src/sync/sync_flag.rs` (modified, +88/-3)
-```diff
-@@ -80,6 +80,32 @@ impl SyncFlag {
-         }
-     }
- 
-+    /// Drop released blockers from the head of the queue without waking a
-+    /// live waiter.
-+    ///
-+    /// A waiter that times out leaves a released blocker behind; draining it
-+    /// when the wait ends keeps a timeout-polling loop from accumulating one
-+    /// blocker per timeout while the flag stays unfired. The first live
-+    /// blocker is put back and the walk stops: it cannot be dropped, and a
-+    /// later `fire` (or a later timeout) drains the released blockers behind
-+    /// it once it reaches the head.
-+    #[inline]
-+    fn drain_released(&self) {
-+        while let Some(w) = self.to_wake.pop() {
-+            if w.is_cancelled() {
-+                continue;
-+            }
-+            // A live blocker is put back untouched: `fire` is level-triggered,
-+            // so if it raced with the re-push, `is_fired` below broadcasts
-+            // again and collects the waiter the fire may have missed.
-+            self.to_wake.push(w);
-+            if self.is_fired() {
-+                self.wakeup_all();
-+            }
-+            return;
-+        }
-+    }
-+
-     // return false if timeout
-     fn wait_timeout_impl(&self, dur: Option<Duration>) -> bool {
-         // try wait first
-@@ -113,6 +139,10 @@ impl SyncFlag {
-                 // lost for the remaining waiters
-                 if cur.leave_wait() {
-                     self.fire();
-+                } else {
-+                    // no fire consumed this wake: drop the released blockers
-+                    // now instead of waiting for a fire that may never come
-+                    self.drain_released();
-                 }
- 
-                 // now we can safely go with the cancel panic
-@@ -140,9 +170,10 @@ impl SyncFlag {
-     /// Same as [`wait`](Self::wait), but returns `false` if the timeout
-     /// expired before the flag was fired.
-     ///
--    /// A timed-out waiter leaves its blocker in the internal queue until a
--    /// later `fire` pops it, so a timeout-polling loop retains one blocker
--    /// per timeout until the flag is fired.
-+    /// A timed-out waiter leaves the wake-up list when it returns: the timeout
-+    /// path drops released blockers from the head of the queue (putting the
-+    /// first live waiter back), so polling an unfired flag with timeouts does
-+    /// not accumulate one blocker per timeout.
-     ///
-     /// # Panics
-     ///
-@@ -313,4 +344,58 @@ mod tests {
-         // the fired state wakes future waiters immediately
-         flag.wait();
-     }
-+
-+    /// A timed-out waiter must remove its own released blocker: polling an
-+    /// unfired flag must not grow the queue.
-+    #[test]
-+    fn timed_out_waiters_do_not_accumulate() {
-+        let flag = SyncFlag::new();
-+        for _ in 0..1000 {
-+            assert!(!flag.wait_timeout(Duration::from_millis(1)));
-+        }
-+        assert_eq!(flag.to_wake.len(), 0);
-+        // the flag still works afterwards
-+        flag.fire();
-+        assert!(flag.is_fired());
-+        flag.wait();
-+    }
-+
-+    /// The timeout drain must put a live blocker back instead of waking it:
-+    /// the wait returns `true` on any park wake, so a spurious wake would
-+    /// report an unfired flag as fired.
-+    #[test]
-+    fn timeout_drain_does_not_wake_live_waiters() {
-+        use crate::sleep::sleep;
-+        use std::sync::mpsc::{channel, TryRecvError};
-+
-+        let flag = Arc::new(SyncFlag::new());
-+        let (tx, rx) = channel();
-+
-+        let f = flag.clone();
-+        let live = go!(move || {
-+            f.wait();
-+            tx.send(()).unwrap();
-+        });
-+        // wait until the live waiter has enqueued
-+        for _ in 0..1000 {
-+            if flag.to_wake.len() == 1 {
-+                break;
-+            }
-+            sleep(Duration::from_millis(1));
-+        }
-+        assert_eq!(flag.to_wake.len(), 1);
-+
-+        for _ in 0..100 {
-+            assert!(!flag.wait_timeout(Duration::from_millis(1)));
-+        }
-+
-+        // the live waiter is still parked; only its blocker and the last
-+        // timed-out blocker remain queued
-+        assert_eq!(rx.try_recv(), Err(TryRecvError::Empty));
-+        assert!(flag.to_wake.len() <= 2);
-+
-+        flag.fire();
-+        live.join().unwrap();
-+        rx.recv().unwrap();
-+    }
- }
-```
-
----
-
-### Incident Patch 2: `d09874cf` (2026-12-08)
-**Commit Message**: fix: treat generator forced unwind as a cancel window
-
-Dropping a suspended coroutine now force-unwinds its body with
-generator::Error::Cancel (the generator drop behavior pending release).
-That panic bypasses trigger_cancel_panic, so the guards dropped by the
-unwound body poisoned their sync primitives even though the drop is a
-cancellation, not a panic.
-
-CoroutineImpl becomes a Drop wrapper around the generator that raises
-CANCEL_PANICKING for the forced unwind, restoring the previous value so a
-forced drop nested in a cancel window or a user panic leaves the outer
-state intact. The wrapper stays a single pointer so AtomicOption keeps its
-lock-free inline path.
-
-Regression tests cover a suspended drop poisoning a held Mutex and a
-forced drop nested in an unrelated panicking thread.
+The generator already reports the overflow as Error::StackErr in the panic
+data of the finished coroutine. Use that, and keep the usage check next to
+it.
 
 **File**: `CHANGES.md` (modified, +1/-0)
 ```diff
-@@ -1,6 +1,7 @@
- ## Unreleased
+@@ -2,6 +2,7 @@
  
  * update `rcu_cell` to 1.3.4 and clear the io_uring active-request slot with its safe `RcuWeak::compare_exchange_raw` (the exact 1.2.5 pin is no longer needed); update `windows-sys` to 0.101
-+* treat the generator's forced unwind of a dropped suspended coroutine as a coroutine cancellation, so the stack-local guards it drops do not poison the sync primitives (the existing `generator = "0.8.12"` requirement picks up the generator behavior automatically)
+ * treat the generator's forced unwind of a dropped suspended coroutine as a coroutine cancellation, so the stack-local guards it drops do not poison the sync primitives (the existing `generator = "0.8.12"` requirement picks up the generator behavior automatically)
++* detect a coroutine stack overflow from the `StackErr` the coroutine ended with, so the process always exits with `stack overflow detected`; the stack usage sample alone missed overflows whose frames did not write the bottom of the stack, and the process kept running with an abandoned coroutine
  
  ## v0.3.53
  
 ```
 
-**File**: `src/cancel.rs` (modified, +53/-0)
+**File**: `src/coroutine_impl.rs` (modified, +14/-4)
 ```diff
-@@ -19,6 +19,11 @@ use generator::Error;
- // - `poison::done` does not spuriously poison locks whose guards are
- //   dropped by other coroutines during the window
- // - the unwinding coroutine's own drops never re-trigger the cancel panic
-+//
-+// The flag is also set around a generator-initiated forced unwind when a
-+// suspended coroutine is dropped (see `CancelUnwindGuard` and
-+// `CoroutineImpl::drop`); that unwind raises `generator::Error::Cancel`
-+// directly and never goes through `trigger_cancel_panic`.
- thread_local! {
-     static CANCEL_PANICKING: Cell<bool> = const { Cell::new(false) };
- }
-@@ -44,6 +49,34 @@ pub(crate) fn clear_cancel_panic_flag() {
-     CANCEL_PANICKING.with(|f| f.set(false));
- }
+@@ -57,7 +57,9 @@ pub trait EventSource {
+ pub struct Done;
  
-+/// RAII guard that marks a thread as running a forced cancel unwind and
-+/// restores the previous flag value when dropped.
-+///
-+/// The generator force-unwinds a suspended coroutine on drop by raising its
-+/// own `Error::Cancel` panic at the yield point. That bypasses
-+/// `trigger_cancel_panic`, so the coroutine's cancel bit is never set; the
-+/// guard supplies the thread-local half of the cancel window instead. It
-+/// saves and restores the previous value because a forced drop can itself
-+/// occur inside another cancel window.
-+pub(crate) struct CancelUnwindGuard {
-+    prev: bool,
-+}
-+
-+impl CancelUnwindGuard {
-+    #[inline]
-+    pub(crate) fn new() -> Self {
-+        let prev = CANCEL_PANICKING.with(|f| f.replace(true));
-+        CancelUnwindGuard { prev }
-+    }
-+}
-+
-+impl Drop for CancelUnwindGuard {
-+    #[inline]
-+    fn drop(&mut self) {
-+        CANCEL_PANICKING.with(|f| f.set(self.prev));
-+    }
-+}
-+
- // the cancel is implemented by triggering a Cancel panic
- // if drop is called due to a Cancel panic, it's not safe
- // to call Any coroutine API in the drop any more because
-@@ -210,3 +243,23 @@ impl<T: CancelIo> CancelImpl<T> {
+ impl Done {
+-    fn drop_coroutine(co: CoroutineImpl) {
++    /// `overflowed` is set when the coroutine ended with the generator's
++    /// `Error::StackErr`, i.e. it ran into its stack guard page.
++    fn drop_coroutine(co: CoroutineImpl, overflowed: bool) {
+         // assert!(co.is_done(), "unfinished coroutine detected");
+         // just consume the coroutine
+         // destroy the local storage
+@@ -66,7 +68,10 @@ impl Done {
+ 
+         // recycle the coroutine
+         let (size, used) = co.stack_usage();
+-        if used == size {
++        // The usage check alone misses most overflows: without full usage
++        // tracking (odd stack size) only a few words at the bottom of the
++        // stack are sampled, and an overflowing frame need not write them.
++        if overflowed || used == size {
+             eprintln!("stack overflow detected, size={size}");
+             ::std::process::exit(1);
+         }
+@@ -83,7 +88,7 @@ impl Done {
+ 
+ impl EventSource for Done {
+     fn subscribe(&mut self, co: CoroutineImpl) {
+-        Self::drop_coroutine(co);
++        Self::drop_coroutine(co, false);
+     }
  }
  
- pub type Cancel = CancelImpl<CancelIoImpl>;
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn cancel_unwind_guard_nests_and_restores() {
-+        assert!(!cancel_panic_in_flight());
-+        let outer = CancelUnwindGuard::new();
-+        assert!(cancel_panic_in_flight());
-+        {
-+            let _inner = CancelUnwindGuard::new();
-+            assert!(cancel_panic_in_flight());
-+        }
-+        // the inner guard restores the outer window, not the default
-+        assert!(cancel_panic_in_flight());
-+        drop(outer);
-+        assert!(!cancel_panic_in_flight());
-+    }
-+}
-```
-
-**File**: `src/coroutine_impl.rs` (modified, +179/-2)
-```diff
-@@ -1,5 +1,7 @@
- use std::fmt;
- use std::io;
-+use std::mem::ManuallyDrop;
-+use std::ops::{Deref, DerefMut};
- use std::sync::Arc;
- use std::time::Duration;
- 
-@@ -87,7 +89,67 @@ impl EventSource for Done {
- 
- /// coroutines are static generator
- /// the para type is EventResult, the result type is EventSubscriber
--pub type CoroutineImpl = Generator<'static, EventResult, EventSubscriber>;
-+///
-+/// This is a wrapper rather than a plain alias so that dropping a suspended
-+/// coroutine can mark the generator's forced unwind as a cancel window; see
-+/// the `Drop` impl. It must stay a single pointer-sized field: the scheduler
-+/// and the sync primitives store it in `AtomicOption` and rely on that slot
-+/// taking the lock-free inline path.
-+pub struct CoroutineImpl(ManuallyDrop<Generator<'static, EventResult, EventSubscriber>>);
-+
-+// The generator is a single pointer, and the wrapper must not add a field:
-+// `AtomicOption<CoroutineImpl>` must keep its lock-free inline path.
-+const _: () = assert!(std::mem::size_of::<CoroutineImpl>() == std::mem::size_of::<usize>());
-+
-+impl CoroutineImpl {
-+    #[inline]
-+    pub(crate) fn new(gen: Generator<'static, EventResult, EventSubscriber>) -> Self {
-+        CoroutineImpl(ManuallyDrop::new(gen))
-+    }
-+}
-+
-+impl Deref for CoroutineImpl {
-+    type Target = Generator<'static, EventResult, EventSubscriber>;
-+
-+    #[inline]
-+    fn deref(&self) -> &Self::Target {
-+        &self.0
-+    }
-+}
-+
-+impl DerefMut for CoroutineImpl {
-+    #[inline]
-+    fn deref_mut(&mut self) -> &mut Self::Target {
-+        &mut self.0
-+    }
-+}
-+
-+impl fmt::Debug for CoroutineImpl {
-+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-+        fmt::Debug::fmt(&*self.0, f)
-+    }
-+}
-+
-+impl Drop for CoroutineImpl {
-+    fn drop(&mut self) {
-+        // A generator that is not done is force-unwound when dropped: it
-+        // re-raises `generator::Error::Cancel` at the yield point and unwinds
-+        // the coroutine's stack, also while the dropping thread is already
-+        // unwinding another panic. That panic bypasses may's
-+        // `trigger_cancel_panic`, so without this window the guards dropped
-+        // by the body would poison their sync primitives, unlike a normal
-+        // may cancellation. Done generators (including pooled ones) skip it.
-+        let _cancel_window = if self.0.is_done() {
-+            None
-+        } else {
-+            Some(crate::cancel::CancelUnwindGuard::new())
-+        };
-+        // SAFETY: the inner generator is dropped exactly once, here. The
-+        // wrapper never hands ownership out: `Deref` only exposes references,
-+        // so the by-value `Generator::into_raw` cannot be reached through it.
-+        unsafe { ManuallyDrop::drop(&mut self.0) };
-+    }
-+}
- 
- #[inline]
- fn get_co_local(co: &CoroutineImpl) -> *mut CoroutineLocal {
-@@ -321,7 +383,7 @@ impl Builder {
-             co.init_code(closure);
-             co
-         } else {
--            Gn::new_opt(stack_size, closure)
-+            CoroutineImpl::new(Gn::new_opt(stack_size, closure))
-         };
- 
-         let handle = Coroutine::new(name, stack_size);
-@@ -613,3 +675,118 @@ pub(crate) fn run_coroutine(mut co: CoroutineImpl) {
+@@ -658,7 +663,12 @@ pub(crate) fn run_coroutine(mut co: CoroutineImpl) {
+             let local = unsafe { &mut *get_co_local(&co) };
+             let join = local.get_join();
+             // set the panic data
++            let mut overflowed = false;
+             if let Some(panic) = co.get_panic_data() {
++                overflowed = matches!(
++                    panic.downcast_ref::<generator::Error>(),
++                    Some(generator::Error::StackErr)
++                );
+                 join.set_panic_data(panic);
+             }
+             // trigger the join here
+@@ -671,7 +681,7 @@ pub(crate) fn run_coroutine(mut co: CoroutineImpl) {
+             if !std::thread::panicking() {
+                 crate::cancel::clear_cancel_panic_flag();
+             }
+-            Done::drop_coroutine(co);
++            Done::drop_coroutine(co, overflowed);
          }
      }
  }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use crate::coroutine;
-+    use crate::sync::Mutex as CoMutex;
-+    use crate::yield_now::yield_with;
-+    use std::sync::atomic::{AtomicBool, Ordering};
-+    use std::sync::{Arc, Mutex as StdMutex};
-+    use std::time::Instant;
-+
-+    /// Event source that publishes the suspended coroutine to the test thread,
-+    /// which then drops it (and thus causes the generator's forced unwind).
-+    struct Capture(Arc<StdMutex<Option<CoroutineImpl>>>);
-+
-+    impl EventSource for Capture {
-+        fn subscribe(&mut self, co: CoroutineImpl) {
-+            *self.0.lock().unwrap() = Some(co);
-+        }
-+    }
-+
-+    struct DropFlag(Arc<AtomicBool>);
-+
-+    impl Drop for DropFlag {
-+        fn drop(&mut self) {
-+            self.0.store(true, Ordering::SeqCst);
-+        }
-+    }
-+
-+    fn wait_for_suspended(slot: &StdMutex<Option<CoroutineImpl>>) -> CoroutineImpl {
-+        let deadline = Instant::now() + Duration::from_secs(10);
-+        loop {
-+            if let Some(co) = slot.lock().unwrap().take() {
-+                return co;
-+            }
-+            assert!(
-+                Instant::now() < deadline,
-+                "coroutine did not suspend in time"
-+            );
-+            std::thread::sleep(Duration::from_millis(1));
-+        }
-+    }
-+
-+    /// A suspended coroutine that is dropped force-unwinds its body with a
-+    /// generator `Cancel` panic. Its stack-local drops must be treated as a
-+    /// cancellation, not a panic: a `Mutex` guard it held must not poison the
-+    /// mutex.
-+    ///
-+    /// The assertions that require the forced unwind only run when the
-+    /// `generator` dependency actually performs one (generator >= 0.8.14);
-+    /// older versions leave the 
 ```
 
-**File**: `src/pool.rs` (modified, +2/-2)
+**File**: `tests/stack_overflow.rs` (added, +68/-0)
 ```diff
-@@ -15,9 +15,9 @@ pub struct CoroutinePool {
- 
- impl CoroutinePool {
-     fn create_dummy_coroutine() -> CoroutineImpl {
--        Gn::new_opt(config().get_stack_size(), move || {
-+        CoroutineImpl::new(Gn::new_opt(config().get_stack_size(), move || {
-             unreachable!("dummy coroutine should never be called");
--        })
-+        }))
-     }
- 
-     pub fn new() -> Self {
-```
-
----
-
-### Incident Patch 3: `df006497` (2026-12-07)
-**Commit Message**: fix: remove timed-out waiters from the semaphore queue
-
-A waiter that times out leaves its blocker in `to_wake`, cancelled, and only a
-later `post` pops it. A semaphore that is waited on with a timeout and rarely
-posted therefore grows without bound: a consumer waiting in 50 ms slices leaked
-about 10 MiB an hour.
-
-On timeout, leave the wait and then run `wakeup_one`: it pops the cancelled
-blockers at the head of the queue, including this one, and stops at the first
-live waiter. Wake-ups are advisory, so waking that waiter is harmless: it
-re-checks the counter and queues again. It also still passes on a wake-up that
-raced with the timeout, as before.
-
-The new test fails without the change (1000 blockers left queued) and passes
-with it.
-
-**File**: `src/sync/semphore.rs` (modified, +23/-6)
-```diff
-@@ -183,12 +183,16 @@ impl Semaphore {
-                     // keep waiting with the remaining time.
-                 }
-                 Err(err) => {
--                    // A wake-up may have raced with the timeout. Wakes are
--                    // advisory, so there is no permit to return, but the
--                    // woken state must be passed on to the next waiter.
--                    if cur.leave_wait() {
--                        self.wakeup_one();
--                    }
-+                    // Leave the wait, then wake the head of the queue: it
-+                    // pops this waiter's cancelled blocker (and any other
-+                    // cancelled ones before the first live waiter), and passes
-+                    // on a wake-up that raced with the timeout. Without it a
-+                    // timed-out blocker stayed queued until the next `post`,
-+                    // so a semaphore waited on with timeouts and rarely posted
-+                    // grew without bound. Wakes are advisory: a live waiter
-+                    // woken here re-checks the counter and queues again.
-+                    cur.leave_wait();
-+                    self.wakeup_one();
- 
-                     // now we can safely go with the cancel panic
-                     if err == ParkError::Canceled {
-@@ -569,4 +573,17 @@ mod tests {
-             assert!(waiter.join().unwrap(), "buffered permit was lost");
-         }
-     }
+@@ -0,0 +1,68 @@
++//! A coroutine that overflows its stack must end the process.
++//!
++//! The overflow is fatal by design (`stack overflow detected`, exit code 1),
++//! but it used to be detected only from the stack usage sample, which most
++//! overflows do not disturb: the process then kept running with a coroutine
++//! whose stack was abandoned without running any destructor.
++//!
++//! The overflow happens in a child process: this test binary run again with
++//! `MAY_TEST_STACK_OVERFLOW_CHILD` set.
++#![cfg(unix)]
 +
-+    #[test]
-+    fn timed_out_waiters_do_not_accumulate() {
-+        let sem = Semphore::new(0);
-+        for _ in 0..1000 {
-+            assert!(!sem.wait_timeout(Duration::from_millis(1)));
-+        }
-+        // each timed-out waiter removes its own cancelled blocker
-+        assert_eq!(sem.to_wake.len(), 0);
-+        // and the semaphore still works
-+        sem.post();
-+        assert!(sem.wait_timeout(Duration::from_millis(100)));
++use std::process::Command;
++
++const CHILD_ENV: &str = "MAY_TEST_STACK_OVERFLOW_CHILD";
++
++/// Recurse until the stack is exhausted. Each frame is larger than a page
++/// and written once, so it is the compiler's stack probe that reaches the
++/// guard page and the bottom of the stack is left untouched.
++#[inline(never)]
++#[allow(unconditional_recursion)]
++fn recurse(depth: u64) -> u64 {
++    let mut frame = std::mem::MaybeUninit::<[u8; 6000]>::uninit();
++    let first = frame.as_mut_ptr().cast::<u8>();
++    unsafe { first.write_volatile(depth as u8) };
++    let below = std::hint::black_box(recurse(depth + 1));
++    below + u64::from(unsafe { first.read_volatile() })
++}
++
++/// Does nothing unless run as the child of the test below.
++#[test]
++fn overflowing_child() {
++    if std::env::var_os(CHILD_ENV).is_none() {
++        return;
 +    }
- }
++    let handle = may::go!(|| recurse(0));
++    let overflowed = handle.join().is_err();
++    // The join is released just before the process exits, so this line may
++    // or may not be printed; the exit code is what tells the outcomes apart.
++    println!("child survived, join reported an error: {overflowed}");
++    // give a worker thread that is about to end the process the time to do
++    // so before this test, and with it the child, finishes normally
++    std::thread::sleep(std::time::Duration::from_millis(500));
++}
++
++#[test]
++fn stack_overflow_ends_the_process() {
++    let output = Command::new(std::env::current_exe().unwrap())
++        .args([
++            "overflowing_child",
++            "--exact",
++            "--nocapture",
++            "--test-threads=1",
++        ])
++        .env(CHILD_ENV, "1")
++        .output()
++        .unwrap();
++    let stdout = String::from_utf8_lossy(&output.stdout);
++    let stderr = String::from_utf8_lossy(&output.stderr);
++    assert_eq!(
++        output.status.code(),
++        Some(1),
++        "child should exit with code 1\nstdout: {stdout}\nstderr: {stderr}"
++    );
++    assert!(
++        stderr.contains("stack overflow detected"),
++        "child should report the overflow\nstdout: {stdout}\nstderr: {stderr}"
++    );
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #133** (2026-12-14): fix: detect a coroutine stack overflow from its StackErr (@casibbald)
 - **PR #132** (2026-12-08): fix: remove timed-out waiters from the semaphore queue (@casibbald)
 - **PR #131** (2026-10-28): spsc: add Receiver::recv_timeout (@casibbald)
 - **PR #130** (2026-10-28): park: keep sub-millisecond timeouts instead of waiting forever (@casibbald)
 - **PR #129** (2026-10-26): may_queue: keep block allocation and queue teardown off the calling stack (@casibbald)
 - **PR #127** (2026-08-03): Update the generator-rs Version (@BersisSe)
-- **PR #126** (2026-10-28): Fix/spsc lost wakeup (@casibbald)
 
 ---
 
@@ -2768,27 +2250,21 @@ with it.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. drain released waiters when a timed wait ends
+## X. detect a coroutine stack overflow from its StackErr
 
 **RULE**:
-When implementing operations in `src/sync/blocking.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Xudong-Huang/may. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Xudong-Huang/may. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a43e4bf5`: drain released waiters when a timed wait ends. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `982bc397`: detect a coroutine stack overflow from its StackErr. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/sync/blocking.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Whether the waiter left via [`leave_wait`] without taking the resource,
-    /// so its blocker is only waiting to be dropped from a queue.
-    #[inline]
-    pub fn is_cancelled(&self) -> bool {
-        self.status.load(Ordering::Acquire) == CANCELLED
-    }
-
+* detect a coroutine stack overflow from the `StackErr` the coroutine ended with, so the process always exits with `stack overflow detected`; the stack usage sample alone missed overflows whose frames did not write the bottom of the stack, and the process kept running with an abandoned coroutine
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2798,4 +2274,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a43e4bf5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `982bc397` are properly handled with clean fallback behavior.

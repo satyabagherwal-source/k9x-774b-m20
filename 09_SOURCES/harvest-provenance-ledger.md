@@ -19145,3 +19145,5 @@ Every entry in this ledger must capture:
 | `learn-github-revenuecat-purchases-ios` | `https://github.com/RevenueCat/purchases-ios` | `2f856106` | Multi-dimensional audit evidence | 2026-12-15T11:59:53.879Z |
 | `learn-github-kong-kubernetes-ingress-controller` | `https://github.com/Kong/kubernetes-ingress-controller` | `8b8ee782` | Multi-dimensional audit evidence | 2026-12-15T11:59:55.874Z |
 | `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `9d2f49d1` | Multi-dimensional audit evidence | 2026-12-15T12:00:01.126Z |
+| `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `982bc397` | Multi-dimensional audit evidence | 2026-12-15T12:24:33.653Z |
+| `learn-github-fb55-htmlparser2` | `https://github.com/fb55/htmlparser2` | `133f4c6e` | Multi-dimensional audit evidence | 2026-12-15T12:24:34.487Z |

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-02WF",
-    "timestamp": "2026-12-13T02:52:17.199Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "0131b613dc0028590e9be064c57fa828cd8fdb831f239e7ac5ba2341d8288466",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-F96A",
-    "timestamp": "2026-12-13T03:04:05.170Z",
-    "repository": "zeronsh/zeron",
-    "learningId": "learn-github-zeronsh-zeron",
-    "contentHash": "28a9d0af993873d58876aadc9f10be8e3c898fd8a3fbec79db5a70b44ade733e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-BL33",
     "timestamp": "2026-12-13T03:29:13.599Z",
     "repository": "ratatui/ratatui",
@@ -7490,6 +7460,36 @@
     "repository": "tickernelz/opencode-mem",
     "learningId": "learn-github-tickernelz-opencode-mem",
     "contentHash": "c139a2d1135e3aee93b596c71fa01c6175d62c308e0a5d0e9be09b62a78eb20a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-BQEN",
+    "timestamp": "2026-12-15T12:24:33.647Z",
+    "repository": "Xudong-Huang/may",
+    "learningId": "learn-github-xudong-huang-may",
+    "contentHash": "3c75c2f3c7154d1414cfbb146ed63a30ca2221ae960cc823ed57b655443fe839",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261215-BR1T",
+    "timestamp": "2026-12-15T12:24:34.481Z",
+    "repository": "fb55/htmlparser2",
+    "learningId": "learn-github-fb55-htmlparser2",
+    "contentHash": "586ca1e9277705febf886d71364b2b79950f21765c8472e6817cddd3fac1cc57",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

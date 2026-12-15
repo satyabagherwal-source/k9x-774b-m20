@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T12:00:01.131Z",
-  "total_cycles_completed": 18000,
-  "total_learnings_persisted": 18000,
-  "total_rules_promoted": 15331,
+  "last_updated": "2026-12-15T12:24:34.494Z",
+  "total_cycles_completed": 18002,
+  "total_learnings_persisted": 18002,
+  "total_rules_promoted": 15333,
   "history": [
-    {
-      "timestamp": "2026-12-14T12:42:00.370Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T12:59:02.301Z",
-      "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T12:59:05.108Z",
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-15T12:00:01.131Z",
       "repository": "tickernelz/opencode-mem",
       "learningId": "learn-github-tickernelz-opencode-mem",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T12:24:33.660Z",
+      "repository": "Xudong-Huang/may",
+      "learningId": "learn-github-xudong-huang-may",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T12:24:34.494Z",
+      "repository": "fb55/htmlparser2",
+      "learningId": "learn-github-fb55-htmlparser2",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
