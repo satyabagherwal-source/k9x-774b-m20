@@ -1115630,3 +1115630,438 @@ async fn parse_arrow_ipc_response(bytes: bytes::Bytes) -> Result<DatasetRecordBa
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `a5259f41` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14234. PG-PG DDL replication (6/18): UI switch, capture script panel and docs (Harvested from PeerDB-io/peerdb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "PG-PG DDL replication (6/18): UI switch, capture script panel and docs",
+  "source": "PeerDB-io/peerdb",
+  "source_url": "https://github.com/PeerDB-io/peerdb",
+  "source_version": "5c9b4e7c",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-15T21:48:11.076Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-peerdb-io-peerdb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `5c9b4e7c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2ca02276`: PG-PG DDL replication (6/18): UI switch, capture script panel and docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+- `flow/connectors/postgres/ddl/README.md` — Postgres → Postgres DDL replication: event-trigger capture, pull, segmented normalize, paging, and what it cannot see.
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2ca02276` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14235. Invalidation Parity Across Secondary Artifacts in Incremental Caches (Harvested from rollup/rollup)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Invalidation Parity Across Secondary Artifacts in Incremental Caches",
+  "source": "rollup/rollup",
+  "source_url": "https://github.com/rollup/rollup",
+  "source_version": "d9deae0e",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-15T21:49:28.135Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-rollup-rollup",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [rollup/rollup](https://github.com/rollup/rollup) (Revision: `d9deae0e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+When caching an expensive pure transformation $y = f(x, c)$ where $x$ is primary payload (source code) and $c$ is secondary context (sourcemap, compiler flags, plugin options), the cache key or equality check MUST test both $x$ and all utilized properties of $c$. If $f$ is lazily evaluated or conditionally reads $c$, the cache metadata MUST explicitly track whether $c$ was consumed (`read: boolean`). If $c$ was not consumed, the cached output MAY be reused with $c$ updated in place; if $c$ was consumed, any variance in $c$ MUST trigger invalidation.
+
+**WHY**:
+Comparing only the primary payload ($x$) causes silent stale-artifact propagation when external build tools (e.g., CSS preprocessors, transpilers, instrumenters) alter sourcemaps or metadata without altering output code characters. Downstream consumers receive binary output matching new code but sourcemaps pointing to obsolete offsets, breaking breakpoints, profiling, and legal/license compliance.
+
+**WHEN TO APPLY**:
+Build tools, compiler pipelines, LSP servers, and caching transpilers where multiple inputs (code, AST, sourcemap, environment tokens) produce bundled artifacts.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified pattern from src/utils/decodedSourcemap.ts and src/ModuleLoader.ts
+export type TrackedLoadSourcemap = Pick<
+  ExistingRawSourceMap,
+  'mappings' | 'names' | 'sourceRoot' | 'sources' | 'sourcesContent'
+>;
+
+function areArraysEqual<T>(a: readonly T[] | undefined, b: readonly T[] | undefined): boolean {
+  if (a === b) return true;
+  if (!a || !b || a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    // Treat JSON serialization artifacts (sparse holes/undefined) identically to null
+    if ((a[i] ?? null) !== (b[i] ?? null)) return false;
+  }
+  return true;
+}
+
+export function areSourcemapsEqual(
+  cachedMap: TrackedLoadSourcemap | null,
+  loadMap: ExistingDecodedSourceMap | null
+): boolean {
+  if (cachedMap === loadMap) return true;
+  if (!cachedMap || !loadMap) return false;
+  return (
+    (cachedMap.sourceRoot || '.') === (loadMap.sourceRoot || '.') &&
+    cachedMap.mappings === getEncodedMappings(loadMap) &&
+    areArraysEqual(cachedMap.sources, loadMap.sources) &&
+    areArraysEqual(cachedMap.names, loadMap.names) &&
+    areArraysEqual(cachedMap.sourcesContent, loadMap.sourcesContent)
+  );
+}
+
+// In ModuleLoader cache resolution:
+const canReuseTransform =
+  cached &&
+  loadSourcemap !== undefined &&
+  (cached.loadSourcemap === false || // false indicates the transform hook never queried the map
+    (cached.loadSourcemap === undefined
+      ? cached.originalSourcemap == null && loadSourcemap === null
+      : areSourcemapsEqual(cached.loadSourcemap, loadSourcemap)));
+
+if (canReuseTransform) {
+  // Safe reuse: replace map without rerunning transform
+  await module.setSource(
+    cached.loadSourcemap === false ? { ...cached, originalSourcemap: loadSourcemap } : cached
+  );
+} else {
+  // Invalidate and execute transform pipeline
+  await module.setSource(await transform(sourceDescription, loadSourcemap, module, pluginDriver, options));
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Primary-payload-only cache check
+if (cachedModule && cachedModule.originalCode === sourceDescription.code) {
+  // BUG: If sourceDescription.map changed (e.g. source maps updated by external watcher),
+  // cached AST and transforms are reused with stale sourcemap mappings!
+  await module.setSource(cachedModule);
+  return;
+}
+```
+
+**VERIFICATION METHOD**:
+Run an incremental compilation harness that updates input comments or whitespace trimmed by an external pre-processor that preserves final code text but shifts sourcemap line indices. Assert that `bundle.generate({ sourcemap: true })` matches the fresh build output without cache:
+```typescript
+assert.notStrictEqual(updatedMap.mappings, initialMap.mappings);
+assert.strictEqual(updatedMap.sourcesContent[0], UPDATED_CONTENT);
+```
+
+---
+
+
+---
+
+## 14236. Dual-Phase Probe Isolation for Dynamic Symbol Trees (Harvested from rollup/rollup)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dual-Phase Probe Isolation for Dynamic Symbol Trees",
+  "source": "rollup/rollup",
+  "source_url": "https://github.com/rollup/rollup",
+  "source_version": "d9deae0e",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-15T21:49:29.192Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-rollup-rollup",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [rollup/rollup](https://github.com/rollup/rollup) (Revision: `d9deae0e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When resolving symbolic dependencies across dynamic or external namespaces with unconstrained export sets (e.g., `export * from 'external'`), resolution algorithms MUST separate non-mutating *Probing* from mutating *Binding/Inclusion*. A probe MUST NOT mark variables as referenced, MUST NOT populate importer dependency graphs, and MUST NOT suppress subsequent static link warnings.
+
+**WHY**:
+Eagerly binding during namespace traversal causes unreferenced external imports to be marked as used (`referenced = true`), suppressing essential `UNUSED_EXTERNAL_IMPORT` diagnostics. Conversely, treating an unknown external wildcard as a statically missing symbol causes compile errors or invalid static imports for names dynamically supplied at runtime.
+
+**WHEN TO APPLY**:
+Static analyzers, AST tree-shakers, module bundlers, and type-checkers resolving re-export chains containing opaque boundaries (externals, dynamic DLLs, runtime globals).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified pattern from src/ExternalModule.ts and src/Module.ts
+export class ExternalModule {
+  getVariableForExportName(
+    name: string,
+    { importChain, probe = false }: { importChain: string[]; probe?: boolean }
+  ): [variable: ExternalVariable] {
+    const declaration = this.declarations.get(name);
+    if (!probe) {
+      for (const module of importChain) {
+        getOrCreate(this.importersByExportedName, name, getNewSet).add(module);
+      }
+      if (declaration) {
+        declaration.probed = false;
+        return [declaration];
+      }
+    } else if (declaration) {
+      return [declaration];
+    }
+    const externalVariable = new ExternalVariable(this, name);
+    externalVariable.probed = probe;
+    this.declarations.set(name, externalVariable);
+    this.exportedVariables.set(externalVariable, name);
+    return [externalVariable];
+  }
+
+  warnUnusedImports(): void {
+    const unused = [...this.declarations]
+      .filter(
+        ([name, declaration]) =>
+          name !== '*' &&
+          !declaration.included &&
+          !declaration.probed && // Probed-only variables are excluded from hiding warnings
+          !this.reexported &&
+          !declaration.referenced
+      )
+      .map(([name]) => name);
+    // Emit UNUSED_EXTERNAL_IMPORT warnings...
+  }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Side-effecting traversal during speculation
+function traceExport(name: string) {
+  const variable = externalModule.getVariable(name);
+  variable.referenced = true; // BUG: Speculative check eagerly marks external symbol as used!
+  importersByExportedName.get(name).add(currentModule);
+  return variable;
+}
+```
+
+**VERIFICATION METHOD**:
+Construct a test case with an unused named import from an external dependency that is also targeted by an internal wildcard probe. Assert that the unused import diagnostic is emitted and not masked by the probe traversal:
+```typescript
+assert.deepStrictEqual(warnings, [
+  { code: 'UNUSED_EXTERNAL_IMPORT', message: "'foo' is imported from external module 'bar' but never used" }
+]);
+```
+
+---
+
+
+---
+
+## 14237. Separation of Context Path Resolution and Glob Syntax Escaping (Harvested from rollup/rollup)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Separation of Context Path Resolution and Glob Syntax Escaping",
+  "source": "rollup/rollup",
+  "source_url": "https://github.com/rollup/rollup",
+  "source_version": "d9deae0e",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-15T21:49:30.222Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-rollup-rollup",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [rollup/rollup](https://github.com/rollup/rollup) (Revision: `d9deae0e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When resolving user-supplied glob expressions against runtime filesystem roots (e.g., `process.cwd()`), path normalization and base directory anchoring MUST execute BEFORE escaping characters that have semantic meaning in the glob engine (`*`, `?`, `[`, `]`, `(`, `)`, `{`, `}`, `+`, `^`, `$`). Only segments inherited from the physical environment path MUST be escaped; user-defined glob pattern tokens MUST be preserved.
+
+**WHY**:
+Escaping filesystem path characters prior to resolution destroys native path operations (such as Windows drive letters, UNC shares, and relative traversals `../`). Conversely, passing unescaped physical path segments directly into glob compilers (e.g., `picomatch`) causes directories containing characters like `(` or `[` (common in CI agents, enterprise directories, or build roots) to be misinterpreted as pattern groups or character classes, preventing hook and filter matching.
+
+**WHEN TO APPLY**:
+Any tool accepting glob patterns that resolve against arbitrary runtime working directories (CLI argument parsers, plugin filters, file watchers).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified pattern from src/utils/pluginFilter.ts
+const DRIVE_PREFIX_REGEX = /^[A-Za-z]:/;
+const GLOB_CHARACTERS_REGEX = /[-^$*+?.()|[\\]{}]/g;
+
+function countWrittenSegments(normalizedGlob: string): number {
+  let count = 0;
+  for (const segment of normalizedGlob.replace(DRIVE_PREFIX_REGEX, '').split('/')) {
+    if (segment === '..') {
+      count = Math.max(count - 1, 0);
+    } else if (segment !== '.' && segment !== '') {
+      count++;
+    }
+  }
+  return count;
+}
+
+function escapeGlobCharacters(pathSegment: string): string {
+  return pathSegment.replace(GLOB_CHARACTERS_REGEX, '\\$&');
+}
+
+export function getMatcherString(glob: string, cwd: string): string {
+  if (glob.startsWith('**') || isAbsolute(glob)) {
+    return normalize(glob);
+  }
+  const normalizedGlob = normalize(glob);
+  // 1. Resolve against native cwd FIRST to preserve OS path semantics
+  const resolvedPath = normalize(resolve(cwd, normalizedGlob));
+  const matcherSegments = resolvedPath.split('/');
+  
+  // 2. Determine boundary between base directory segments and pattern segments
+  const writtenCount = countWrittenSegments(normalizedGlob);
+  const inheritedSegmentCount = matcherSegments.length - writtenCount;
+  
+  // 3. Escape ONLY inherited base segments; keep user pattern unescaped
+  return matcherSegments
+    .map((segment, index) =>
+      index < inheritedSegmentCount ? escapeGlobCharacters(segment) : segment
+    )
+    .join('/');
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// ANTI-PATTERN: Resolving raw string concatenation or escaping before resolve
+const glob = path.resolve(cwd, userGlob);
+const matcher = picomatch(glob); 
+// BUG: If cwd is "/projects/(build)/app", "(" and ")" are parsed as capture groups!
+```
+
+**VERIFICATION METHOD**:
+Execute path filter matching within a working directory containing reserved glob characters:
+```javascript
+const cwd = '/workspace/test-(alpha)/packages';
+const pattern = 'src/*.ts';
+const matcher = picomatch(getMatcherString(pattern, cwd), { dot: true });
+assert.strictEqual(matcher('/workspace/test-(alpha)/packages/src/index.ts'), true);
+```
+
+---

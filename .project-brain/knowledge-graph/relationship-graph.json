@@ -2,19 +2,19 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-15T21:10:02.395Z",
+  "updated_at": "2026-12-15T21:51:09.871Z",
   "statistics": {
-    "total_nodes": 1002,
+    "total_nodes": 1004,
     "total_edges": 357,
     "domain_distribution": {
       "D": 509,
       "M": 1,
-      "H": 251,
+      "H": 252,
       "J": 31,
       "K": 86,
       "L": 24,
       "G": 1,
-      "F": 62,
+      "F": 63,
       "B": 11,
       "E": 3,
       "I": 21,
@@ -22329,6 +22329,50 @@
       ],
       "created_at": "2026-12-15T21:10:02.395Z",
       "updated_at": "2026-12-15T21:10:02.395Z"
+    },
+    "DOM-H-3BF280C9": {
+      "id": "DOM-H-3BF280C9",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Stale Transformation Cache on Load Sourcemap Mutation (BUG-ROLLUP-LOADMAP-01)",
+      "summary": "The caching subsystem failed to model the input sourcemap as a first-class invalidation variable. It assumed source code identity implies so -> Caching multi-artifact transformation chains requires recording dependency edges on specific sub-properties. If a transform is a pure functi",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://rollup-rollup/rollup-rollup-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T21:49:37.238Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (rollup-rollup)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-15T21:50:19.309Z",
+      "updated_at": "2026-12-15T21:50:19.309Z"
+    },
+    "DOM-F-6EBD3308": {
+      "id": "DOM-F-6EBD3308",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Environment Escaping and Root Traversal in Plugin Hook Filters (BUG-ROLLUP-FILTER-02)",
+      "summary": "Unconditional reference to Node's ambient `process.cwd()` without a browser shim. Incomplete escaping logic that escaped string tokens befor -> Path normalizers must resolve against ambient roots before escaping. Browser compatibility layers must stub missing ambient primitives with ",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://rollup-rollup/rollup-rollup-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T21:49:37.238Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (rollup-rollup)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-15T21:51:09.871Z",
+      "updated_at": "2026-12-15T21:51:09.871Z"
     }
   },
   "edges": [

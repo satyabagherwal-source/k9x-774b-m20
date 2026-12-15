@@ -19245,3 +19245,7 @@ Every entry in this ledger must capture:
 | `learn-github-webpack-webpack` | `https://github.com/webpack/webpack` | `6841deb8` | Multi-dimensional audit evidence | 2026-12-15T21:33:52.286Z |
 | `learn-github-dragonflyoss-dragonfly` | `https://github.com/dragonflyoss/dragonfly` | `4a5cc4e5` | Multi-dimensional audit evidence | 2026-12-15T21:33:55.692Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `9118c104` | Multi-dimensional audit evidence | 2026-12-15T21:34:01.327Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `5c9b4e7c` | Multi-dimensional audit evidence | 2026-12-15T21:48:12.209Z |
+| `learn-github-rollup-rollup` | `https://github.com/rollup/rollup` | `d9deae0e` | Multi-dimensional audit evidence | 2026-12-15T21:49:31.391Z |
+| `learn-dom-h-3bf280c9` | `project://rollup-rollup` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rollup-rollup-learnings.md` | 2026-12-15T21:50:19.316Z |
+| `learn-dom-f-6ebd3308` | `project://rollup-rollup` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rollup-rollup-learnings.md` | 2026-12-15T21:51:09.877Z |

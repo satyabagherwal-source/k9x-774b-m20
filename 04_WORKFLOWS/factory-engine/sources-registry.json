@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-15T21:34:05.072Z",
-    "lastVerified": "2026-12-15T21:34:05.072Z",
+    "lastChecked": "2026-12-15T21:49:36.983Z",
+    "lastVerified": "2026-12-15T21:49:36.983Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,8 +143,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T20:51:44.895Z",
-    "lastVerified": "2026-12-15T20:51:44.895Z",
+    "lastChecked": "2026-12-15T21:48:12.175Z",
+    "lastVerified": "2026-12-15T21:48:12.175Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -563,8 +563,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T14:35:55.159Z",
-    "lastVerified": "2026-12-15T14:35:55.159Z",
+    "lastChecked": "2026-12-15T21:48:07.102Z",
+    "lastVerified": "2026-12-15T21:48:07.102Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -2011,9 +2011,9 @@
   "oramasearch-orama": {
     "name": "orama",
     "officialUrl": "https://github.com/oramasearch/orama",
-    "lastChecked": "2026-12-14T16:05:39.193Z",
+    "lastChecked": "2026-12-15T21:48:09.629Z",
     "revisionIdentifier": "b030e1bd",
-    "lastVerified": "2026-12-14T16:05:39.193Z"
+    "lastVerified": "2026-12-15T21:48:09.629Z"
   },
   "flox-flox": {
     "name": "flox/flox",
@@ -3377,14 +3377,14 @@
     "officialUrl": "https://github.com/PeerDB-io/peerdb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T19:15:05.212Z",
-    "lastVerified": "2026-12-14T19:15:05.212Z",
+    "lastChecked": "2026-12-15T21:48:09.881Z",
+    "lastVerified": "2026-12-15T21:48:09.881Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "6c2d2dd2190bf0118d0ab129df28bcc396c1096397de5828c1da6190099adae1",
+    "contentHash": "b2a27f677934089deb7717fd5b68833a3c4f9434814804b7416e649429dd6ffb",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6995,9 +6995,9 @@
   "railwayapp-nixpacks": {
     "name": "nixpacks",
     "officialUrl": "https://github.com/railwayapp/nixpacks",
-    "lastChecked": "2026-12-14T06:34:30.380Z",
+    "lastChecked": "2026-12-15T21:47:57.106Z",
     "revisionIdentifier": "144b4f9a",
-    "lastVerified": "2026-12-14T06:34:30.380Z"
+    "lastVerified": "2026-12-15T21:47:57.106Z"
   },
   "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
     "name": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
@@ -10799,5 +10799,29 @@
     "lastChecked": "2026-12-15T21:33:46.978Z",
     "revisionIdentifier": "e7884cce",
     "lastVerified": "2026-12-15T21:33:46.978Z"
+  },
+  "rollup-rollup": {
+    "name": "rollup/rollup",
+    "officialUrl": "https://github.com/rollup/rollup",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-15T21:48:05.910Z",
+    "lastVerified": "2026-12-15T21:48:05.910Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rollup-rollup",
+    "contentHash": "e3929c3f3890b2687ba805b9c89d66b80d76518b89919032ed419d53c73a99d7",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 6,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pointfreeco-sqlite-data": {
+    "name": "sqlite-data",
+    "officialUrl": "https://github.com/pointfreeco/sqlite-data",
+    "lastChecked": "2026-12-15T21:48:02.032Z",
+    "revisionIdentifier": "e72164ce",
+    "lastVerified": "2026-12-15T21:48:02.032Z"
   }
 }

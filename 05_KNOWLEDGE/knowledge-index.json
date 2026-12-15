@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T21:34:09.727Z",
+  "last_updated": "2026-12-15T21:51:23.157Z",
   "total_verified_learnings": 9328,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36189,
+  "total_items": 36199,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "81bfaacd3742ceda233993e50f56321a9544ed42fb47795972c55360737f99c3",
+      "content_hash": "6fb59563f45382828e7e1797f585e1622277b761d55edbe74c0e67fa7e1f5345",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T21:22:16.790Z"
+      "persisted_at": "2026-12-15T21:51:21.170Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "33d16b151586e91734a4fbc1811b6c55980e92c89fe8d38942de81d5afd39335",
+      "content_hash": "5ea7e1b2aa2a46d5b95df920e468e0c376974f3b33a533cdd76516615ac000bf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T21:22:17.067Z"
+      "persisted_at": "2026-12-15T21:51:22.687Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c348bab44ecfe9c5f2c9774a5b710dac5247df21f1db171f01ae54152a2c4afd",
+      "content_hash": "1027e71f7377c07b063e5cc3fee369184a2904794a9ccb073861b00d937b41d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T21:22:17.315Z"
+      "persisted_at": "2026-12-15T21:51:23.157Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -237968,8 +237968,8 @@
       "slug": "peerdb-io-peerdb",
       "platform": "github",
       "source_url": "https://github.com/PeerDB-io/peerdb",
-      "source_version": "26fd3c3b",
-      "content_hash": "6c2d2dd2190bf0118d0ab129df28bcc396c1096397de5828c1da6190099adae1",
+      "source_version": "5c9b4e7c",
+      "content_hash": "b2a27f677934089deb7717fd5b68833a3c4f9434814804b7416e649429dd6ffb",
       "dossier_path": "07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
       "promoted_rules": [
@@ -238102,6 +238102,11 @@
           "number": 14033,
           "title": "PG-PG DDL replication (3/18): check installed capture, record the baseline",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14234,
+          "title": "PG-PG DDL replication (6/18): UI switch, capture script panel and docs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238109,7 +238114,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T19:15:06.633Z",
+      "verified_at": "2026-12-15T21:48:11.661Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238163,10 +238168,10 @@
       "relative_path": "08_VERIFICATION/peerdb-io-peerdb-verification-protocol-empirical-defect-shield-for-peerdb-io-pee.md",
       "title": "Verification Protocol: Empirical Defect Shield for PeerDB-io/peerdb",
       "repository": "PeerDB-io/peerdb",
-      "source_version": "26fd3c3b",
-      "content_hash": "cafb06060719dab88fe9c90da648e82613cebe7346986f1201bea3ca1987ddd6",
+      "source_version": "5c9b4e7c",
+      "content_hash": "68165e5afcf1a420594a168da66f568d326eda58873857d91df1f1edc51a98e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T19:15:08.189Z"
+      "persisted_at": "2026-12-15T21:48:14.068Z"
     },
     "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-learnings-core-invariants": {
       "item_id": "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-learnings-core-invariants",
@@ -285337,8 +285342,8 @@
       "slug": "rollup-rollup",
       "platform": "github",
       "source_url": "https://github.com/rollup/rollup",
-      "source_version": "a6d09466",
-      "content_hash": "722bd86262509bbf165c519be736d512996d4b179315e46d71b333f8afa8eda7",
+      "source_version": "d9deae0e",
+      "content_hash": "e3929c3f3890b2687ba805b9c89d66b80d76518b89919032ed419d53c73a99d7",
       "dossier_path": "07_PROJECT_LEARNING/rollup-rollup-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rollup-rollup-learnings.md",
       "promoted_rules": [
@@ -285371,6 +285376,21 @@
           "number": 12795,
           "title": "bare dash values for CLI input and file",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14235,
+          "title": "Invalidation Parity Across Secondary Artifacts in Incremental Caches",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14236,
+          "title": "Dual-Phase Probe Isolation for Dynamic Symbol Trees",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14237,
+          "title": "Separation of Context Path Resolution and Glob Syntax Escaping",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -285378,7 +285398,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T16:00:01.830Z",
+      "verified_at": "2026-12-15T21:49:30.865Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285420,10 +285440,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rollup-rollup-technical-construction-intelligence-rollup-rollup-core-invariants.md",
       "title": "Technical Construction Intelligence: rollup/rollup Core Invariants",
       "repository": "rollup/rollup",
-      "source_version": "db34bb08",
-      "content_hash": "8cae1fc58535b9202464e58aedb06f6c9f6a2eb1a52dd102029d4ed2efe30934",
+      "source_version": "d9deae0e",
+      "content_hash": "d221affcf76b53ae87a0fdd5742e911c3d37d3cf84c3b56753acd8531b0ae718",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T08:41:41.114Z"
+      "persisted_at": "2026-12-15T21:49:33.184Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rollup-rollup": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rollup-rollup",
@@ -285432,10 +285452,10 @@
       "relative_path": "08_VERIFICATION/rollup-rollup-verification-protocol-empirical-defect-shield-for-rollup-rollup.md",
       "title": "Verification Protocol: Empirical Defect Shield for rollup/rollup",
       "repository": "rollup/rollup",
-      "source_version": "a6d09466",
-      "content_hash": "67fbf970d625f735138c1241d209346b79fd4fe9fee379096aeba7b33dbd1f4a",
+      "source_version": "d9deae0e",
+      "content_hash": "bedec7690e8bcf301bca60eb46c315151f26882848ade1201f721ca2b0fc99d6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T16:00:02.984Z"
+      "persisted_at": "2026-12-15T21:49:34.063Z"
     },
     "rule-8032": {
       "learning_id": "rule-8032",
@@ -285471,9 +285491,9 @@
       "title": "Technical Construction Intelligence: rollup-rollup-learnings Core Invariants",
       "repository": "rollup-rollup-learnings",
       "source_version": "HEAD",
-      "content_hash": "7aacea77b92b549691581fb76d4ede8cd10482afb98a4bd742235e6c97b14537",
+      "content_hash": "f870d15187f7bbb4d9d82af0f27e3d48323de35d4fbdf2e9a77cc8334f11c407",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T08:41:51.302Z"
+      "persisted_at": "2026-12-15T21:51:11.998Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rollup-rollup-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rollup-rollup-learnings",
@@ -285483,9 +285503,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rollup-rollup-learnings",
       "repository": "rollup-rollup-learnings",
       "source_version": "HEAD",
-      "content_hash": "759703266a5831b97575d8a5ec4cdda93932f5bc9273156d55d931b81547f15f",
+      "content_hash": "ad2aa33059dd232c65a6228b55b8f314b08fa9986dcefd565eed389ed4b842ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T16:00:20.280Z"
+      "persisted_at": "2026-12-15T21:51:12.860Z"
     },
     "learn-huggingface-liquidai-lfm3-1-7b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
@@ -302310,10 +302330,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "repository": "PeerDB-io/peerdb",
-      "source_version": "26fd3c3b",
-      "content_hash": "b8858e1f379f8e97b9e72ea3f2d2197352334dc26077056be8182df8ca705237",
+      "source_version": "5c9b4e7c",
+      "content_hash": "c4793faf17eeb95eabafe073f3c7a3d156b3dc920e0d86e7df8b858f9d3b79bb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T19:15:07.875Z"
+      "persisted_at": "2026-12-15T21:48:13.170Z"
     },
     "candidate_directive-postgres-keep-sql-null-elements-of-a-json-add-column-default-as-null-on-nulla": {
       "item_id": "candidate_directive-postgres-keep-sql-null-elements-of-a-json-add-column-default-as-null-on-nulla",
@@ -302335,9 +302355,9 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "repository": "peerdb-io-peerdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "65f7918c2d6482865812ca508c21ed0566933c1f0c064d2fd1a62c078ea8fb27",
+      "content_hash": "c1ff682f5580601a497d04098084745480ad35d8800ec84ea889cb8c2aaaf679",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T19:15:13.983Z"
+      "persisted_at": "2026-12-15T21:51:16.146Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-peerdb-io-peerdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-peerdb-io-peerdb-learnings",
@@ -302347,9 +302367,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for peerdb-io-peerdb-learnings",
       "repository": "peerdb-io-peerdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "83718ac7addcdf96b4f210798cd228c25372f852d4e6c0c600f7e8fc09dd3a0c",
+      "content_hash": "a3abe486bbb5a611873a64bbd1d33253fb54c643c9eaada16acc23a58cb90ed5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T19:15:14.264Z"
+      "persisted_at": "2026-12-15T21:51:17.066Z"
     },
     "learn-huggingface-comfy-org-wan-2-2": {
       "learning_id": "learn-huggingface-comfy-org-wan-2-2",
@@ -386695,10 +386715,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/rollup-rollup-agent-contract-rollup-rollup-autonomous-specialist-persona.md",
       "title": "Agent Contract: rollup/rollup Autonomous Specialist Persona",
       "repository": "rollup/rollup",
-      "source_version": "73d63952",
-      "content_hash": "9fb763bd9dc972e62de3f5d488f1093214852706f5f46af34ad993d0bf609b3f",
+      "source_version": "d9deae0e",
+      "content_hash": "d8904a72046a9404bfefe58221b0cec05e725fa5b0d71502fef70a78effa8232",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T08:16:31.057Z"
+      "persisted_at": "2026-12-15T21:49:33.643Z"
     },
     "agent_contract-agent-contract-rollup-rollup-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-rollup-rollup-learnings-autonomous-specialist-persona",
@@ -386708,9 +386728,9 @@
       "title": "Agent Contract: rollup-rollup-learnings Autonomous Specialist Persona",
       "repository": "rollup-rollup-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae459512d48b2c01331536e78ccd116ba42df132a77d8bd6e33956bcbe3f3a1e",
+      "content_hash": "e087d9bf3b5a8f430ad5a358d37c44e68c45b6c67bbe5e8024fd923ec7487c35",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T08:17:35.275Z"
+      "persisted_at": "2026-12-15T21:51:12.451Z"
     },
     "domain_intelligence-content-information-intelligence-iplug2-iplug2-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-iplug2-iplug2-learnings-core-invariants",
@@ -506189,37 +506209,37 @@
       "item_id": "candidate_directive-dual-lock-location-arbitration-state-invalidation-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J83O-dual-lock-location-arbitration-state-invalidation-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KKLW-dual-lock-location-arbitration-state-invalidation-invariant.md",
       "title": "Dual-Lock Location Arbitration & State Invalidation Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e803a3bbd671fc6d0601b4e51092c425af1d34a232fb665cc2ede2596adc3f38",
+      "content_hash": "10a0a81c052ab7926ef1330a1edcc70daf050fc34e2d23e32c50c0c85f959d6c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T21:22:15.891Z"
+      "persisted_at": "2026-12-15T21:51:18.358Z"
     },
     "candidate_directive-static-native-c-runtime-dependency-isolation-invariant": {
       "item_id": "candidate_directive-static-native-c-runtime-dependency-isolation-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J83P-static-native-c-runtime-dependency-isolation-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KKLX-static-native-c-runtime-dependency-isolation-invariant.md",
       "title": "Static Native C-Runtime Dependency Isolation Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf19da438756572c18580eb66c80eed493943f70a0aea4d4dd5c0f1a289975d9",
+      "content_hash": "f8c8b00e0a75655d9b2a10e3ce6bfca9ffb7284935e97e9b873ac3f374265e15",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T21:22:16.198Z"
+      "persisted_at": "2026-12-15T21:51:18.851Z"
     },
     "candidate_directive-immediate-deserialization-buffer-release-invariant": {
       "item_id": "candidate_directive-immediate-deserialization-buffer-release-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J842-immediate-deserialization-buffer-release-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KKLY-immediate-deserialization-buffer-release-invariant.md",
       "title": "Immediate Deserialization Buffer Release Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e74bf61ccf3643b3ec85b25e554d882d1ab87b4a8665da293578dea245baf24e",
+      "content_hash": "59dff6e3bd29dbabd82a10d5e0f7a5c514d7d98be4ded16449817c6541e2f314",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T21:22:16.495Z"
+      "persisted_at": "2026-12-15T21:51:19.332Z"
     },
     "rule-14227": {
       "learning_id": "rule-14227",
@@ -506474,6 +506494,134 @@
       "content_hash": "5e2040cf8e20a4ccc31ce3ea1c4eec6213f1050d8eb643045e6df5f6bfbb3e5c",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T21:34:09.152Z"
+    },
+    "rule-14234": {
+      "learning_id": "rule-14234",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14234,
+      "title": "PG-PG DDL replication (6/18): UI switch, capture script panel and docs",
+      "source_url": "https://github.com/PeerDB-io/peerdb",
+      "source_version": "5c9b4e7c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T21:48:11.661Z"
+    },
+    "candidate_directive-pg-pg-ddl-replication-6-18-ui-switch-capture-script-panel-and-docs": {
+      "item_id": "candidate_directive-pg-pg-ddl-replication-6-18-ui-switch-capture-script-panel-and-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KII7-pg-pg-ddl-replication-6-18-ui-switch-capture-script-panel-and-docs.md",
+      "title": "PG-PG DDL replication (6/18): UI switch, capture script panel and docs",
+      "repository": "peerdb-io-peerdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fadc3daa1e8527283d8a5f158ee93e1fcad31d46022a8f3c91ba76016e213414",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T21:51:15.632Z"
+    },
+    "agent_contract-agent-contract-peerdb-io-peerdb-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-peerdb-io-peerdb-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/peerdb-io-peerdb-agent-contract-peerdb-io-peerdb-autonomous-specialist-persona.md",
+      "title": "Agent Contract: PeerDB-io/peerdb Autonomous Specialist Persona",
+      "repository": "PeerDB-io/peerdb",
+      "source_version": "5c9b4e7c",
+      "content_hash": "6a2a7c0504512392507b5f639d7e8912bf89527c4f19ac0e45d9448db748f2e1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T21:48:13.690Z"
+    },
+    "rule-14235": {
+      "learning_id": "rule-14235",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14235,
+      "title": "Invalidation Parity Across Secondary Artifacts in Incremental Caches",
+      "source_url": "https://github.com/rollup/rollup",
+      "source_version": "d9deae0e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T21:49:30.865Z"
+    },
+    "rule-14236": {
+      "learning_id": "rule-14236",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14236,
+      "title": "Dual-Phase Probe Isolation for Dynamic Symbol Trees",
+      "source_url": "https://github.com/rollup/rollup",
+      "source_version": "d9deae0e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T21:49:30.865Z"
+    },
+    "rule-14237": {
+      "learning_id": "rule-14237",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14237,
+      "title": "Separation of Context Path Resolution and Glob Syntax Escaping",
+      "source_url": "https://github.com/rollup/rollup",
+      "source_version": "d9deae0e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T21:49:30.865Z"
+    },
+    "candidate_directive-invalidation-parity-across-secondary-artifacts-in-incremental-caches": {
+      "item_id": "candidate_directive-invalidation-parity-across-secondary-artifacts-in-incremental-caches",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KEJT-invalidation-parity-across-secondary-artifacts-in-incremental-caches.md",
+      "title": "Invalidation Parity Across Secondary Artifacts in Incremental Caches",
+      "repository": "rollup-rollup-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4c1ec28ae990a24463b985b51b3497460608c7a0b378c7389e5c889e21bc5e62",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T21:51:10.508Z"
+    },
+    "candidate_directive-dual-phase-probe-isolation-for-dynamic-symbol-trees": {
+      "item_id": "candidate_directive-dual-phase-probe-isolation-for-dynamic-symbol-trees",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KEJU-dual-phase-probe-isolation-for-dynamic-symbol-trees.md",
+      "title": "Dual-Phase Probe Isolation for Dynamic Symbol Trees",
+      "repository": "rollup-rollup-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5499ab2cdb6dd3ad2237f9376f996605c1335d3a1c352aaea6c246be3728a536",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-15T21:51:11.030Z"
+    },
+    "candidate_directive-separation-of-context-path-resolution-and-glob-syntax-escaping": {
+      "item_id": "candidate_directive-separation-of-context-path-resolution-and-glob-syntax-escaping",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KEJU-separation-of-context-path-resolution-and-glob-syntax-escaping.md",
+      "title": "Separation of Context Path Resolution and Glob Syntax Escaping",
+      "repository": "rollup-rollup-learnings",
+      "source_version": "HEAD",
+      "content_hash": "34a984ac618cdb0ddb8d9a7be051afdc39a9a52c76618c6f024fbef6d0801a42",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T21:51:11.513Z"
+    },
+    "agent_contract-agent-contract-peerdb-io-peerdb-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-peerdb-io-peerdb-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/peerdb-io-peerdb-learnings-agent-contract-peerdb-io-peerdb-learnings-autonomous-.md",
+      "title": "Agent Contract: peerdb-io-peerdb-learnings Autonomous Specialist Persona",
+      "repository": "peerdb-io-peerdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7adad5873a16c76e1bd4c01ffb98d4d6bf117856443a681eaf2cfb1d282e70bb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T21:51:16.643Z"
     }
   },
   "ai-builder-brain": {

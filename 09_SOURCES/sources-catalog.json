@@ -1903,10 +1903,10 @@
     "repository": "rollup/rollup",
     "platform": "github",
     "sourceUrl": "https://github.com/rollup/rollup",
-    "sourceVersion": "a6d09466",
+    "sourceVersion": "d9deae0e",
     "license": "NOASSERTION",
-    "contentHash": "722bd86262509bbf165c519be736d512996d4b179315e46d71b333f8afa8eda7",
-    "lastHarvestedAt": "2026-12-07T16:00:02.162Z",
+    "contentHash": "e3929c3f3890b2687ba805b9c89d66b80d76518b89919032ed419d53c73a99d7",
+    "lastHarvestedAt": "2026-12-15T21:49:31.391Z",
     "learningId": "learn-github-rollup-rollup"
   },
   "rmax-scrapy-redis": {
@@ -3573,10 +3573,10 @@
     "repository": "PeerDB-io/peerdb",
     "platform": "github",
     "sourceUrl": "https://github.com/PeerDB-io/peerdb",
-    "sourceVersion": "26fd3c3b",
+    "sourceVersion": "5c9b4e7c",
     "license": "AGPL-3.0",
-    "contentHash": "6c2d2dd2190bf0118d0ab129df28bcc396c1096397de5828c1da6190099adae1",
-    "lastHarvestedAt": "2026-12-14T19:15:07.118Z",
+    "contentHash": "b2a27f677934089deb7717fd5b68833a3c4f9434814804b7416e649429dd6ffb",
+    "lastHarvestedAt": "2026-12-15T21:48:12.209Z",
     "learningId": "learn-github-peerdb-io-peerdb"
   },
   "tailscale-tailscale": {

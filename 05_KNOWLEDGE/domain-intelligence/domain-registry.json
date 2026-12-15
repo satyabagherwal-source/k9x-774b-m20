@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T21:34:09.457Z",
-  "total_records": 4144,
+  "last_updated": "2026-12-15T21:51:21.170Z",
+  "total_records": 4146,
   "domains": {
     "A": {
       "total": 44,
@@ -1517,7 +1517,7 @@
       ]
     },
     "F": {
-      "total": 188,
+      "total": 189,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1706,7 +1706,8 @@
         "domain_intelligence-design-intelligence-meshery-meshery-core-invariants",
         "domain_intelligence-design-intelligence-meshery-meshery-learnings-core-invariants",
         "DOM-F-11F41C79",
-        "DOM-F-66DD749B"
+        "DOM-F-66DD749B",
+        "DOM-F-6EBD3308"
       ]
     },
     "G": {
@@ -2362,7 +2363,7 @@
       ]
     },
     "H": {
-      "total": 1091,
+      "total": 1092,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3454,7 +3455,8 @@
         "domain_intelligence-technical-construction-intelligence-louis-cfm-coucou-learnings-core-invariants",
         "DOM-H-675F9622",
         "DOM-H-5AEC24F8",
-        "DOM-H-7CAF8D6E"
+        "DOM-H-7CAF8D6E",
+        "DOM-H-3BF280C9"
       ]
     },
     "I": {
@@ -9914,8 +9916,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "81bfaacd3742ceda233993e50f56321a9544ed42fb47795972c55360737f99c3",
-      "created_at": "2026-12-15T21:22:16.790Z"
+      "content_hash": "6fb59563f45382828e7e1797f585e1622277b761d55edbe74c0e67fa7e1f5345",
+      "created_at": "2026-12-15T21:51:21.170Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -27946,8 +27948,8 @@
       "title": "Technical Construction Intelligence: rollup/rollup Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rollup-rollup-technical-construction-intelligence-rollup-rollup-core-invariants.md",
       "repository": "rollup/rollup",
-      "content_hash": "8cae1fc58535b9202464e58aedb06f6c9f6a2eb1a52dd102029d4ed2efe30934",
-      "created_at": "2026-12-03T08:41:41.114Z"
+      "content_hash": "d221affcf76b53ae87a0fdd5742e911c3d37d3cf84c3b56753acd8531b0ae718",
+      "created_at": "2026-12-15T21:49:33.184Z"
     },
     "domain_intelligence-technical-construction-intelligence-rollup-rollup-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rollup-rollup-learnings-core-invariants",
@@ -27955,8 +27957,8 @@
       "title": "Technical Construction Intelligence: rollup-rollup-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rollup-rollup-learnings-technical-construction-intelligence-rollup-rollup-learni.md",
       "repository": "rollup-rollup-learnings",
-      "content_hash": "7aacea77b92b549691581fb76d4ede8cd10482afb98a4bd742235e6c97b14537",
-      "created_at": "2026-12-03T08:41:51.302Z"
+      "content_hash": "f870d15187f7bbb4d9d82af0f27e3d48323de35d4fbdf2e9a77cc8334f11c407",
+      "created_at": "2026-12-15T21:51:11.998Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-1-7b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-1-7b-gguf-core-invariants",
@@ -31682,8 +31684,8 @@
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "repository": "PeerDB-io/peerdb",
-      "content_hash": "b8858e1f379f8e97b9e72ea3f2d2197352334dc26077056be8182df8ca705237",
-      "created_at": "2026-12-14T19:15:07.875Z"
+      "content_hash": "c4793faf17eeb95eabafe073f3c7a3d156b3dc920e0d86e7df8b858f9d3b79bb",
+      "created_at": "2026-12-15T21:48:13.170Z"
     },
     "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-peerdb-io-peerdb-learnings-core-invariants",
@@ -31691,8 +31693,8 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-learnings-architecture-intelligence-peerdb-io-peerdb-learnings-.md",
       "repository": "peerdb-io-peerdb-learnings",
-      "content_hash": "65f7918c2d6482865812ca508c21ed0566933c1f0c064d2fd1a62c078ea8fb27",
-      "created_at": "2026-12-14T19:15:13.983Z"
+      "content_hash": "c1ff682f5580601a497d04098084745480ad35d8800ec84ea889cb8c2aaaf679",
+      "created_at": "2026-12-15T21:51:16.146Z"
     },
     "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-amir1376-ab-download-manager-core-invariants",
@@ -73785,6 +73787,74 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-15T21:10:02.328Z"
+    },
+    "DOM-H-3BF280C9": {
+      "record_id": "DOM-H-3BF280C9",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Stale Transformation Cache on Load Sourcemap Mutation (BUG-ROLLUP-LOADMAP-01)",
+      "content": "Caching multi-artifact transformation chains requires recording dependency edges on specific sub-properties. If a transform is a pure function only of `code`, record `loadSourcemap = false` to enable safe reuse even when the map drifts.",
+      "content_hash": "2f299d9ee6a47895bd0f8ada542d6df0ef36783cabda4b5c954f735fe21e0a3c",
+      "summary": "The caching subsystem failed to model the input sourcemap as a first-class invalidation variable. It assumed source code identity implies so -> Caching multi-artifact transformation chains requires recording dependency edges on specific sub-properties. If a transform is a pure functi",
+      "provenance": {
+        "source_uri": "project://rollup-rollup/rollup-rollup-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T21:49:37.238Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (rollup-rollup)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `9fe4bcaf`, PR #6721."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T21:50:19.218Z"
+    },
+    "DOM-F-6EBD3308": {
+      "record_id": "DOM-F-6EBD3308",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Environment Escaping and Root Traversal in Plugin Hook Filters (BUG-ROLLUP-FILTER-02)",
+      "content": "Path normalizers must resolve against ambient roots before escaping. Browser compatibility layers must stub missing ambient primitives with valid structural defaults (e.g., returning `'/'` for `cwd()`).",
+      "content_hash": "b984b75568e42d2e0ea49de487079a45bf0a4b36d2554b05f5bfaefc2e973539",
+      "summary": "Unconditional reference to Node's ambient `process.cwd()` without a browser shim. Incomplete escaping logic that escaped string tokens befor -> Path normalizers must resolve against ambient roots before escaping. Browser compatibility layers must stub missing ambient primitives with ",
+      "provenance": {
+        "source_uri": "project://rollup-rollup/rollup-rollup-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-15T21:49:37.238Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (rollup-rollup)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `17b66389`, PR #6733."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-15T21:51:09.788Z"
     }
   }
 }

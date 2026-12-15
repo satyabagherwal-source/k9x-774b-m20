@@ -4,17 +4,17 @@
 {
   "source_repository": "rollup/rollup",
   "source_url": "https://github.com/rollup/rollup",
-  "source_version": "73d63952",
+  "source_version": "d9deae0e",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-28T08:16:30.308Z",
+  "timestamp": "2026-12-15T21:49:31.854Z",
   "ai_provider": "google-gemini-cloud-agent",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rollup-rollup",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rollup/rollup](https://github.com/rollup/rollup) (Revision: `73d63952`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-28T08:16:30.308Z`  
+> **Provenance**: Harvested from [rollup/rollup](https://github.com/rollup/rollup) (Revision: `d9deae0e`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-15T21:49:31.854Z`  
 > **Learning ID**: `learn-github-rollup-rollup`
 
 
@@ -30,581 +30,608 @@ PROVENANCE_END -->
 
 ## 1. Executive Forensic Architecture & System Mechanics
 
-Rollup is an industrial-grade, next-generation ECMAScript module (ESM) bundler designed to assemble complex JavaScript/TypeScript applications into optimized distribution units (ESM, CommonJS, UMD, IIFE, SystemJS, AMD). 
+Rollup is an optimizing JavaScript/TypeScript module bundler engineered around ECMAScript Module (ESM) semantics. Unlike bundling architectures that wrap each module in a runtime closure dictionary (such as webpack's traditional runtime preamble), Rollup flattens the AST of all participating modules into a single shared top-level lexical scope. This strategy enables compile-time dead-code elimination (tree-shaking), cross-module constant folding, and direct identifier renaming without execution overhead.
 
-### Subsystem Boundaries & Decoupling
+### Subsystem Boundaries & Decoupling Topology
 
 ```
-                      +---------------------------------------+
-                      |       CLI & Configuration Layer       |
-                      |  (yargs-parser, watchHooks, logging)  |
-                      +-------------------+-------------------+
-                                          |
-                                          v
-                      +---------------------------------------+
-                      |      Rollup Core (JavaScript/TS)      |
-                      |   Graph, ModuleLoader, Chunk, Bundle  |
-                      +---------+-------------------+---------+
-                                |                   |
-               +----------------v---+           +---v------------------+
-               | N-API Native Addon |           | WASM Fallback Module |
-               | (C++ / Rust bridge)|           | (Browser / Edge env) |
-               +--------+-----------+           +---+------------------+
-                        \                          /
-                         \                        /
-                      +---v----------------------v----+
-                      |    Rust Engine: parse_ast     |
-                      |   SWC ECMA Parser & Visitor   |
-                      |  Zero-Copy Binary Serializer  |
-                      +-------------------------------+
+                  ┌────────────────────────────────────────┐
+                  │          Input CLI / Node API          │
+                  └───────────────────┬────────────────────┘
+                                      │
+                                      ▼
+                  ┌────────────────────────────────────────┐
+                  │              PluginDriver              │
+                  │   (resolveId, load, transform hooks)   │
+                  └──────┬──────────────────────────┬──────┘
+                         │                          │
+                         ▼                          ▼
+            ┌────────────────────────┐  ┌────────────────────────┐
+            │   Rust / Wasm Parser   │  │   Incremental Cache    │
+            │  (SWC AST -> Buffer)   │  │  (Serialized AST/Maps) │
+            └────────────┬───────────┘  └───────────┬────────────┘
+                         │                          │
+                         └───────────┬──────────────┘
+                                     │
+                                     ▼
+                  ┌────────────────────────────────────────┐
+                  │              ModuleLoader              │
+                  │   (Graph construction, DFS traversal)  │
+                  └──────────────────┬─────────────────────┘
+                                     │
+                                     ▼
+                  ┌────────────────────────────────────────┐
+                  │               Graph & AST              │
+                  │ (Scope tracking, Tree-shaking engine,  │
+                  │  Identifier binding & deoptimization)  │
+                  └──────────────────┬─────────────────────┘
+                                     │
+                                     ▼
+                  ┌────────────────────────────────────────┐
+                  │              ChunkGraph                │
+                  │ (Dynamic split points, Chunk layout)   │
+                  └──────────────────┬─────────────────────┘
+                                     │
+                                     ▼
+                  ┌────────────────────────────────────────┐
+                  │        Output Renderers (Format)       │
+                  │   (ESM, CJS, AMD, UMD, IIFE, SystemJS) │
+                  └──────────────────┬─────────────────────┘
+                                     │
+                                     ▼
+                  ┌────────────────────────────────────────┐
+                  │   Sourcemap Collapser (MagicString)    │
+                  └────────────────────────────────────────┘
 ```
 
-The system is decomposed into four discrete execution planes:
-
-1. **CLI & Process Control Layer (`cli/`)**:
-   Responsible for input flag parsing, configuration loading (via dynamic import or transpiled loaders), and process lifecycle termination. When `--forceExit` is specified, it coordinates asynchronous stream drain routines across standard I/O handles (`process.stdout`, `process.stderr`) to prevent kernel pipe buffer truncation before calling `process.exit()`. In watch mode (`cli/run/watchHooks.ts`), it isolates child process command output by redirecting child `stdout` to parent `stderr` (`stdio: [process.stdin, process.stderr, process.stderr]`), maintaining bundle stream purity if `--stdout` is piped.
-
-2. **Graph Orchestration & Module Analysis Layer (`src/`)**:
-   Maintains the compilation unit state via an internal dependency graph (`Graph`). The module loader resolves identifiers, acquires source code through the `PluginDriver`, and invokes the AST parsing pipeline. Modules are analyzed for export/import bindings, static references, and top-level side effects. Dead-code elimination (tree-shaking) is implemented via variable liveness analysis across scopes.
-
-3. **Hybrid Native/WASM Parsing Layer (`rust/parse_ast/`)**:
-   Offloads lexical analysis and Abstract Syntax Tree (AST) construction from the V8 JavaScript thread to compiled native Rust code using `swc_ecma_parser` and `swc_ecma_ast`. The Rust component converts SWC AST structures into a linear, contiguous byte array representation of ESTree-compatible nodes via custom serialization macros (`store_break_statement!`, `store_expression_statement!`). This bypasses V8 object allocation overhead during parsing. The compiled artifacts are distributed as native Node-API bindings (`napi`) for 26 system architectures/OS combinations or compiled to WebAssembly (`wasm-pack`) for browser and non-native runtimes.
-
-4. **Plugin Driver & Extension System (`src/utils/PluginDriver.ts`)**:
-   Coordinates lifecycle hooks: `buildStart`, `resolveId`, `load`, `transform`, `moduleParsed`, `renderChunk`, `generateBundle`, and `writeBundle`. The driver guarantees contract enforcement (such as hook execution order, async promise resolution, and context isolation via `this.emitFile` and `this.warn`). In constrained browser environments (`browser/src/hookActions.ts`), resource-intensive hook tracking is swapped with a transparent, zero-overhead passthrough.
+1. **Native AST Extraction Engine (`rust/parse_ast` via NAPI and WebAssembly)**:
+   Rollup delegates syntactic parsing of JavaScript/ECMAScript to an optimized Rust native binary backed by `swc_ecma_ast`. The parsed AST is serialized directly into a packed binary buffer (`ArrayBuffer`) and transferred zero-copy across the NAPI or WASM barrier into V8. AST node offsets and token types (such as `TYPE_BLOCK_STATEMENT`, `BLOCK_STATEMENT_BODY_OFFSET`) are represented as uniform byte offsets to avoid garbage collection pressure during JSON marshalling.
+2. **Plugin Driver & Hook Lifecycle (`src/utils/PluginDriver.ts`)**:
+   Orchestrates hook execution (`hookFirst`, `hookSeq`, `hookParallel`). Hook filters pre-evaluate file paths against glob/regex patterns before passing control to userland JavaScript, minimizing IPC and context switching.
+3. **Module & Graph Traversal (`src/ModuleLoader.ts`, `src/Module.ts`)**:
+   Loads source text, normalizes character encoding (BOM stripping), runs transformation chains, resolves dynamic and static module dependencies, and computes cycle-tolerant dependency trees.
+4. **Tree-Shaking & Variable Deoptimization (`src/ast/`)**:
+   Tracks scope chains (`Scope`), variable declarations (`Variable`), and member accesses (`MemberExpression`). Variables are linked via an interaction model (`deoptimizeArgumentsOnInteractionAtPath`). If an export cannot be statically proven absent or pure (such as wildcard re-exports from external modules `export * from 'external'`), Rollup switches to dynamic namespace fallback objects created via `_mergeNamespaces`.
+5. **Incremental Rebuild Cache & Sourcemap Chain (`src/utils/decodedSourcemap.ts`, `src/utils/collapseSourcemaps.ts`)**:
+   Maintains transformed code, ESTree AST representations, watch dependencies, and sourcemap chains across rebuild iterations. Sourcemaps are decoded lazily—VLQ mappings are expanded only if an error position is resolved, a transform explicitly queries `this.getCombinedSourcemap()`, or bundle generation produces output maps.
 
 ---
 
 ## 2. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-### 1. Mandatory Asynchronous Output Stream Flush Preceding Forced Process Termination
+### 1. Invalidation Parity Across Secondary Artifacts in Incremental Caches
 **RULE**:
-When an application invokes an immediate termination primitive (`process.exit(code)` in Node.js, `std::process::exit(code)` in Rust, or `exit(3)` in POSIX C), the runtime MUST explicitly write an empty sentinel chunk and await the completion callback or drain event on all writable standard streams (`stdout`, `stderr`) before triggering the exit syscall. You MUST NOT rely on Node.js event-loop exhaustion to flush buffered stream chunks if open asynchronous event handles exist.
+When caching an expensive pure transformation $y = f(x, c)$ where $x$ is primary payload (source code) and $c$ is secondary context (sourcemap, compiler flags, plugin options), the cache key or equality check MUST test both $x$ and all utilized properties of $c$. If $f$ is lazily evaluated or conditionally reads $c$, the cache metadata MUST explicitly track whether $c$ was consumed (`read: boolean`). If $c$ was not consumed, the cached output MAY be reused with $c$ updated in place; if $c$ was consumed, any variance in $c$ MUST trigger invalidation.
 
 **WHY**:
-In Node.js, `process.stdout` and `process.stderr` behave synchronously when referencing regular files or TTYs on POSIX systems, but they are **asynchronous** when pointing to pipes (e.g., shell redirection `|`, CI log collection buffers, or parent IPC channels) and on Windows platforms. Invoking `process.exit()` immediately terminates the libuv event loop and destroys the V8 isolate. Any chunks residing in the Node.js userland stream buffer (`WritableState.bufferedRequest`) or libuv write queue (`uv_write_t`) are dropped without reaching the operating system kernel pipe buffer. This leads to silent corruption and truncation of compiler artifacts, bundle output, and fatal diagnostic stack traces.
+Comparing only the primary payload ($x$) causes silent stale-artifact propagation when external build tools (e.g., CSS preprocessors, transpilers, instrumenters) alter sourcemaps or metadata without altering output code characters. Downstream consumers receive binary output matching new code but sourcemaps pointing to obsolete offsets, breaking breakpoints, profiling, and legal/license compliance.
 
 **WHEN TO APPLY**:
-Apply to all Node.js CLI tools, bundlers, test runners, and microservices where `--forceExit`, explicit unhandled rejection exit handlers, or signal traps (`SIGTERM`, `SIGINT`) bypass normal event-loop drain mechanics.
+Build tools, compiler pipelines, LSP servers, and caching transpilers where multiple inputs (code, AST, sourcemap, environment tokens) produce bundled artifacts.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
-// cli/logging.ts & cli/cli.ts pattern
-import process from 'node:process';
+// Verified pattern from src/utils/decodedSourcemap.ts and src/ModuleLoader.ts
+export type TrackedLoadSourcemap = Pick<
+  ExistingRawSourceMap,
+  'mappings' | 'names' | 'sourceRoot' | 'sources' | 'sourcesContent'
+>;
 
-/**
- * Ensures all buffered chunks in a stream are drained to the OS kernel.
- * Writing an empty chunk ('') queues behind all previously written chunks.
- * The callback fires only after all prior chunks and the empty chunk are flushed.
- */
-export const flushOutput = (stream: NodeJS.WritableStream): Promise<void> =>
-  new Promise(resolve => {
-    // If the stream is not writable or already destroyed, resolve immediately
-    if (!('write' in stream) || typeof stream.write !== 'function') {
-      return resolve();
-    }
-    // Writing '' forces the libuv stream queue to flush without modifying stream content
-    stream.write('', () => resolve());
-  });
-
-export async function safeForceExit(exitCode = 0): Promise<never> {
-  try {
-    // Simultaneously flush both stdout and stderr
-    await Promise.all([
-      flushOutput(process.stdout),
-      flushOutput(process.stderr)
-    ]);
-  } catch {
-    // Invariant: Do not swallow exit if flushing throws; proceed to hard exit
-  } finally {
-    process.exit(exitCode);
+function areArraysEqual<T>(a: readonly T[] | undefined, b: readonly T[] | undefined): boolean {
+  if (a === b) return true;
+  if (!a || !b || a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    // Treat JSON serialization artifacts (sparse holes/undefined) identically to null
+    if ((a[i] ?? null) !== (b[i] ?? null)) return false;
   }
+  return true;
+}
+
+export function areSourcemapsEqual(
+  cachedMap: TrackedLoadSourcemap | null,
+  loadMap: ExistingDecodedSourceMap | null
+): boolean {
+  if (cachedMap === loadMap) return true;
+  if (!cachedMap || !loadMap) return false;
+  return (
+    (cachedMap.sourceRoot || '.') === (loadMap.sourceRoot || '.') &&
+    cachedMap.mappings === getEncodedMappings(loadMap) &&
+    areArraysEqual(cachedMap.sources, loadMap.sources) &&
+    areArraysEqual(cachedMap.names, loadMap.names) &&
+    areArraysEqual(cachedMap.sourcesContent, loadMap.sourcesContent)
+  );
+}
+
+// In ModuleLoader cache resolution:
+const canReuseTransform =
+  cached &&
+  loadSourcemap !== undefined &&
+  (cached.loadSourcemap === false || // false indicates the transform hook never queried the map
+    (cached.loadSourcemap === undefined
+      ? cached.originalSourcemap == null && loadSourcemap === null
+      : areSourcemapsEqual(cached.loadSourcemap, loadSourcemap)));
+
+if (canReuseTransform) {
+  // Safe reuse: replace map without rerunning transform
+  await module.setSource(
+    cached.loadSourcemap === false ? { ...cached, originalSourcemap: loadSourcemap } : cached
+  );
+} else {
+  // Invalidate and execute transform pipeline
+  await module.setSource(await transform(sourceDescription, loadSourcemap, module, pluginDriver, options));
 }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// ANTI-PATTERN: Direct exit invocation while open handles exist
-export function unsafeExit(command: { forceExit?: boolean }): void {
-  const promise = runCompilation();
-  if (command.forceExit) {
-    // CRITICAL DEFECT: If stdout is piped into a downstream consumer (e.g. `rollup -f es > out.js`),
-    // large chunks remaining in the userland buffer are permanently lost upon process.exit().
-    promise.then(() => process.exit(0));
-  }
+// ANTI-PATTERN: Primary-payload-only cache check
+if (cachedModule && cachedModule.originalCode === sourceDescription.code) {
+  // BUG: If sourceDescription.map changed (e.g. source maps updated by external watcher),
+  // cached AST and transforms are reused with stale sourcemap mappings!
+  await module.setSource(cachedModule);
+  return;
 }
 ```
 
 **VERIFICATION METHOD**:
-Verify using a child-process integration test where an asynchronous handle keeps the process alive (`setInterval(..., 2**24)`), a payload exceeding the system pipe capacity (e.g., $2^{20}$ bytes = 1 MiB) is written to standard output/standard error, and `--forceExit` is passed. Assert that the captured output stream contains the exact end-sentinel:
+Run an incremental compilation harness that updates input comments or whitespace trimmed by an external pre-processor that preserves final code text but shifts sourcemap line indices. Assert that `bundle.generate({ sourcemap: true })` matches the fresh build output without cache:
 ```typescript
-import { spawnSync } from 'node:child_process';
-import assert from 'node:assert/strict';
-
-const child = spawnSync('node', ['cli.js', '--forceExit'], { encoding: 'utf8' });
-assert.ok(
-  child.stdout.endsWith('x'.repeat(2 ** 20)),
-  'Standard output buffer was truncated prior to forceExit completion'
-);
+assert.notStrictEqual(updatedMap.mappings, initialMap.mappings);
+assert.strictEqual(updatedMap.sourcesContent[0], UPDATED_CONTENT);
 ```
 
 ---
 
-### 2. Standard Output Pollution Isolation in Subprocess Invocation
+### 2. Dual-Phase Probe Isolation for Dynamic Symbol Trees
 **RULE**:
-When a CLI tool supports streaming primary output artifacts (e.g., compiled code or JSON ASTs) to `process.stdout`, ANY secondary or child process spawned during execution (such as lifecycle watch hooks, build scripts, or git commands) MUST explicitly redirect child standard output to the parent’s `stderr` or completely decouple `stdout`. Child `stdout` MUST NOT share the parent’s `stdout` file descriptor.
+When resolving symbolic dependencies across dynamic or external namespaces with unconstrained export sets (e.g., `export * from 'external'`), resolution algorithms MUST separate non-mutating *Probing* from mutating *Binding/Inclusion*. A probe MUST NOT mark variables as referenced, MUST NOT populate importer dependency graphs, and MUST NOT suppress subsequent static link warnings.
 
 **WHY**:
-If a bundler is executed in a Unix pipeline (e.g., `rollup index.js --file - | uglifyjs > bundle.min.js`), piping child execution standard output directly into parent `stdout` intermingles diagnostic messages, compilation logs, and hook command echoes into the functional artifact. This causes parsing syntax errors downstream and invalidates bundle output.
+Eagerly binding during namespace traversal causes unreferenced external imports to be marked as used (`referenced = true`), suppressing essential `UNUSED_EXTERNAL_IMPORT` diagnostics. Conversely, treating an unknown external wildcard as a statically missing symbol causes compile errors or invalid static imports for names dynamically supplied at runtime.
 
 **WHEN TO APPLY**:
-Every CLI subsystem that executes user-supplied commands or external binaries while providing an interface that can stream payload data to `stdout`.
+Static analyzers, AST tree-shakers, module bundlers, and type-checkers resolving re-export chains containing opaque boundaries (externals, dynamic DLLs, runtime globals).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
-// cli/run/watchHooks.ts pattern
-import { execSync, StdioOptions } from 'node:child_process';
-import process from 'node:process';
+// Verified pattern from src/ExternalModule.ts and src/Module.ts
+export class ExternalModule {
+  getVariableForExportName(
+    name: string,
+    { importChain, probe = false }: { importChain: string[]; probe?: boolean }
+  ): [variable: ExternalVariable] {
+    const declaration = this.declarations.get(name);
+    if (!probe) {
+      for (const module of importChain) {
+        getOrCreate(this.importersByExportedName, name, getNewSet).add(module);
+      }
+      if (declaration) {
+        declaration.probed = false;
+        return [declaration];
+      }
+    } else if (declaration) {
+      return [declaration];
+    }
+    const externalVariable = new ExternalVariable(this, name);
+    externalVariable.probed = probe;
+    this.declarations.set(name, externalVariable);
+    this.exportedVariables.set(externalVariable, name);
+    return [externalVariable];
+  }
 
-export function executeSubprocessIsolated(command: string, silent: boolean): void {
-  // Enforce redirection:
-  // Index 0: stdin  <- parent stdin
-  // Index 1: stdout -> parent stderr (PREVENTS PIPELINE CONTAMINATION)
-  // Index 2: stderr -> parent stderr
-  const stdio: StdioOptions = silent 
-    ? 'ignore' 
-    : [process.stdin, process.stderr, process.stderr];
-
-  try {
-    execSync(command, { stdio });
-  } catch (error) {
-    // Always write error diagnostics strictly to stderr
-    process.stderr.write(`${(error as Error).message}\n`);
+  warnUnusedImports(): void {
+    const unused = [...this.declarations]
+      .filter(
+        ([name, declaration]) =>
+          name !== '*' &&
+          !declaration.included &&
+          !declaration.probed && // Probed-only variables are excluded from hiding warnings
+          !this.reexported &&
+          !declaration.referenced
+      )
+      .map(([name]) => name);
+    // Emit UNUSED_EXTERNAL_IMPORT warnings...
   }
 }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// ANTI-PATTERN: Inheriting default stdio or forwarding stdout to parent stdout
-export function badExecuteSubprocess(command: string): void {
-  // DEFECT: Using { stdio: 'inherit' } sends child stdout to parent stdout (FD 1),
-  // instantly destroying stream integrity if Rollup is streaming to stdout!
-  execSync(command, { stdio: 'inherit' });
+// ANTI-PATTERN: Side-effecting traversal during speculation
+function traceExport(name: string) {
+  const variable = externalModule.getVariable(name);
+  variable.referenced = true; // BUG: Speculative check eagerly marks external symbol as used!
+  importersByExportedName.get(name).add(currentModule);
+  return variable;
 }
 ```
 
 **VERIFICATION METHOD**:
-Execute an external shell command hook emitting data on `stdout` while bundling code to stdout:
+Construct a test case with an unused named import from an external dependency that is also targeted by an internal wildcard probe. Assert that the unused import diagnostic is emitted and not masked by the probe traversal:
 ```typescript
-import { execSync } from 'node:child_process';
-import assert from 'node:assert/strict';
-
-const output = execSync('rollup --watch.onEnd "echo HOOK_OUTPUT" --silent', {
-  stdio: ['pipe', 'pipe', 'pipe']
-});
-assert.ok(
-  !output.toString().includes('HOOK_OUTPUT'),
-  'Secondary hook stdout polluted the primary bundle pipeline!'
-);
+assert.deepStrictEqual(warnings, [
+  { code: 'UNUSED_EXTERNAL_IMPORT', message: "'foo' is imported from external module 'bar' but never used" }
+]);
 ```
 
 ---
 
-### 3. Trait-Bounded Dual AST Unification with Direct Binary Byte Serialization
+### 3. Separation of Context Path Resolution and Glob Syntax Escaping
 **RULE**:
-When mapping heterogeneous abstract syntax structures from an external native compiler (e.g., SWC) to a target consumer specification (e.g., ESTree AST), disparate syntactic structures that share semantic structural fields (such as block statements and function bodies) MUST be unified through a shared Rust trait rather than duplicated conversion implementations. AST nodes MUST be written sequentially into pre-allocated memory buffers via calculated byte-offset markers.
+When resolving user-supplied glob expressions against runtime filesystem roots (e.g., `process.cwd()`), path normalization and base directory anchoring MUST execute BEFORE escaping characters that have semantic meaning in the glob engine (`*`, `?`, `[`, `]`, `(`, `)`, `{`, `}`, `+`, `^`, `$`). Only segments inherited from the physical environment path MUST be escaped; user-defined glob pattern tokens MUST be preserved.
 
 **WHY**:
-Duplicating parsing and conversion code across `BlockStmt` (regular code blocks) and `FunctionBody` (function contents) causes drift in AST directive handling (`"use strict"` / `"use client"`), breaks location span offset calculations, and doubles binary translation maintenance. Direct binary offset writing prevents dynamic allocation and pointer chasing inside V8, reducing memory consumption when transferring 100k+ node ASTs across the native/JS FFI boundary.
+Escaping filesystem path characters prior to resolution destroys native path operations (such as Windows drive letters, UNC shares, and relative traversals `../`). Conversely, passing unescaped physical path segments directly into glob compilers (e.g., `picomatch`) causes directories containing characters like `(` or `[` (common in CI agents, enterprise directories, or build roots) to be misinterpreted as pattern groups or character classes, preventing hook and filter matching.
 
 **WHEN TO APPLY**:
-Native Rust/C++ extensions parsing and serializing ASTs, bytecode, or IR across FFI boundaries into JavaScript, WebAssembly, or another host runtime.
+Any tool accepting glob patterns that resolve against arbitrary runtime working directories (CLI argument parsers, plugin filters, file watchers).
 
 **VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// rust/parse_ast/src/ast_nodes/block_statement.rs pattern
-use swc_common::Span;
-use swc_ecma_ast::{BlockStmt, Expr, FunctionBody, Lit, Stmt};
+```typescript
+// Verified pattern from src/utils/pluginFilter.ts
+const DRIVE_PREFIX_REGEX = /^[A-Za-z]:/;
+const GLOB_CHARACTERS_REGEX = /[-^$*+?.()|[\\]{}]/g;
 
-pub(crate) trait BlockStatementBody {
-    fn span(&self) -> &Span;
-    fn stmts(&self) -> &[Stmt];
-}
-
-impl BlockStatementBody for BlockStmt {
-    #[inline(always)]
-    fn span(&self) -> &Span { &self.span }
-    #[inline(always)]
-    fn stmts(&self) -> &[Stmt] { &self.stmts }
-}
-
-impl BlockStatementBody for FunctionBody {
-    #[inline(always)]
-    fn span(&self) -> &Span { &self.span }
-    #[inline(always)]
-    fn stmts(&self) -> &[Stmt] { &self.stmts }
-}
-
-// Unified parser implementation utilizing the unified abstraction
-impl<'a> AstConverter<'a> {
-    pub(crate) fn store_block_statement<T: BlockStatementBody>(
-        &mut self,
-        block: &T,
-        check_directive: bool,
-    ) {
-        let span = block.span();
-        let stmts = block.stmts();
-        
-        let end_position = self.add_type_and_start(
-            &TYPE_BLOCK_STATEMENT,
-            span,
-            BLOCK_STATEMENT_RESERVED_BYTES,
-            false,
-        );
-
-        let mut keep_checking_directives = check_directive;
-        self.convert_item_list_with_state(
-            stmts,
-            end_position + BLOCK_STATEMENT_BODY_OFFSET,
-            &mut keep_checking_directives,
-            |converter, statement, can_be_directive| {
-                if *can_be_directive {
-                    if let Stmt::Expr(expr_stmt) = statement {
-                        if let Expr::Lit(Lit::Str(s)) = &*expr_stmt.expr {
-                            converter.store_directive(expr_stmt, s.value.as_atom().unwrap());
-                            return (true, None);
-                        }
-                    }
-                }
-                *can_be_directive = false;
-                converter.convert_statement(statement);
-                (true, None)
-            },
-        );
-
-        self.add_end(end_position, span);
+function countWrittenSegments(normalizedGlob: string): number {
+  let count = 0;
+  for (const segment of normalizedGlob.replace(DRIVE_PREFIX_REGEX, '').split('/')) {
+    if (segment === '..') {
+      count = Math.max(count - 1, 0);
+    } else if (segment !== '.' && segment !== '') {
+      count++;
     }
+  }
+  return count;
+}
+
+function escapeGlobCharacters(pathSegment: string): string {
+  return pathSegment.replace(GLOB_CHARACTERS_REGEX, '\\$&');
+}
+
+export function getMatcherString(glob: string, cwd: string): string {
+  if (glob.startsWith('**') || isAbsolute(glob)) {
+    return normalize(glob);
+  }
+  const normalizedGlob = normalize(glob);
+  // 1. Resolve against native cwd FIRST to preserve OS path semantics
+  const resolvedPath = normalize(resolve(cwd, normalizedGlob));
+  const matcherSegments = resolvedPath.split('/');
+  
+  // 2. Determine boundary between base directory segments and pattern segments
+  const writtenCount = countWrittenSegments(normalizedGlob);
+  const inheritedSegmentCount = matcherSegments.length - writtenCount;
+  
+  // 3. Escape ONLY inherited base segments; keep user pattern unescaped
+  return matcherSegments
+    .map((segment, index) =>
+      index < inheritedSegmentCount ? escapeGlobCharacters(segment) : segment
+    )
+    .join('/');
 }
 ```
 
 **NEGATIVE CONSTRAINT**:
-```rust
-// ANTI-PATTERN: Divergent boilerplate and manual duplication
-impl<'a> AstConverter<'a> {
-    pub fn store_block(&mut self, b: &BlockStmt) {
-        // Repeated serialization logic 1
-    }
-    pub fn store_fn_body(&mut self, b: &FunctionBody) {
-        // Repeated serialization logic 2: prone to divergence in directive processing
-    }
-}
+```typescript
+// ANTI-PATTERN: Resolving raw string concatenation or escaping before resolve
+const glob = path.resolve(cwd, userGlob);
+const matcher = picomatch(glob); 
+// BUG: If cwd is "/projects/(build)/app", "(" and ")" are parsed as capture groups!
 ```
 
 **VERIFICATION METHOD**:
-Rust unit test using a property test or parity assertion between SWC AST inputs:
-```rust
-#[test]
-fn verify_block_and_fn_body_serialization_parity() {
-    let mut conv1 = AstConverter::new();
-    let mut conv2 = AstConverter::new();
-    // Verify that identical statements produce byte-identical binary buffers
-}
+Execute path filter matching within a working directory containing reserved glob characters:
+```javascript
+const cwd = '/workspace/test-(alpha)/packages';
+const pattern = 'src/*.ts';
+const matcher = picomatch(getMatcherString(pattern, cwd), { dot: true });
+assert.strictEqual(matcher('/workspace/test-(alpha)/packages/src/index.ts'), true);
 ```
 
 ---
 
 ## 3. Forensic Real Incidents & Production Patches
 
-### Incident 1: CLI Buffer Truncation Under Force Exit (BUG-ROLLUP-6691)
-
-- **Context**: `cli/cli.ts`, `cli/logging.ts`
-- **What Was Expected**: Passing `--forceExit` to the Rollup CLI terminates hanging processes (e.g., when plugins or watch dependencies keep the libuv event loop open via background intervals) while cleanly emitting all build artifacts, compiler warnings, and logs to `stdout` and `stderr`.
-- **What Actually Happened**: When generating large chunks or long diagnostic warnings (e.g., $\ge 1 \text{ MiB}$ of data) or when output streams were piped to external tools, `process.exit()` fired before Node's asynchronous writable stream buffers could flush to the underlying operating system file descriptors. The resultant bundle or warning string was truncated mid-stream, breaking downstream consumers.
-- **Evidence in Repo**: Commit `d0d69693`, PR #6691, tests `force-exit-stderr-file`, `force-exit-stdout-asset`, `force-exit-stdout-code`.
-- **Root Cause**: Node's `Writable.prototype.write()` does not guarantee that bytes are flushed to the OS kernel immediately; if the stream's internal highWaterMark is exceeded or the stream is an asynchronous pipe, data resides in the userland stream buffer. `promise.then(() => process.exit())` forcefully terminates the process on the next tick, dropping all unflushed buffer queue nodes.
+### Incident 1: Stale Transformation Cache on Load Sourcemap Mutation (BUG-ROLLUP-LOADMAP-01)
+- **Context**: Incremental build system and module loader (`src/ModuleLoader.ts`, `src/utils/transform.ts`, `src/utils/decodedSourcemap.ts`).
+- **What Was Expected**: When rebuilding in watch mode, if a plugin's `load` hook returns an identical `code` string but a modified `map` (e.g., adjusting whitespace mappings or source paths), Rollup must detect the sourcemap variance, rerun subsequent `transform` hooks, or invalidate the composite sourcemap chain.
+- **What Actually Happened**: Rollup verified only `cachedModule.originalCode === sourceDescription.code`. Transformations were bypassed. Even worse, if a transform hook accessed `this.getCombinedSourcemap()`, it operated on the stale map from the prior compilation pass.
+- **Evidence in Repo**: Commit `9fe4bcaf`, PR #6721.
+- **Root Cause**: The caching subsystem failed to model the input sourcemap as a first-class invalidation variable. It assumed source code identity implies sourcemap identity. Furthermore, JSON cache serialization converted missing array elements and `undefined` in sparse sourcemap arrays (`sourcesContent`) into `null`, causing spurious cache misses on subsequent comparisons unless normalized.
 - **Remediation Code Diff**:
-```diff
---- a/cli/cli.ts
-+++ b/cli/cli.ts
-@@ -4,6 +4,7 @@ import process from 'node:process';
- import argParser from 'yargs-parser';
- import package_ from '../package.json' with { type: 'json' };
- import { commandAliases } from '../src/utils/options/mergeOptions';
-+import { flushOutput } from './logging';
- import run from './run/index';
- 
- const command = argParser(process.argv.slice(2), {
-@@ -18,6 +19,9 @@ if (command.help || (process.argv.length <= 2 && process.stdin.isTTY)) {
- } else {
- 	const promise = run(command);
- 	if (command.forceExit) {
--		promise.then(() => process.exit());
-+		promise.then(async () => {
-+			await Promise.all([flushOutput(process.stdout), flushOutput(process.stderr)]);
-+			process.exit();
-+		});
- 	}
- }
---- a/cli/logging.ts
-+++ b/cli/logging.ts
-@@ -7,6 +7,9 @@ import relativeId from '../src/utils/relativeId';
- export const stderr = (...parameters: readonly unknown[]) =>
- 	process.stderr.write(`${parameters.join('')}\n`);
- 
-+export const flushOutput = (stream: NodeJS.WritableStream): Promise<void> =>
-+	new Promise(resolve => stream.write('', () => resolve()));
-+
- export function handleError(error: RollupError, recover = false): void {
+```typescript
+// In src/ModuleLoader.ts
+-		if (
+-			cachedModule &&
+-			!cachedModule.customTransformCache &&
+-			cachedModule.originalCode === sourceDescription.code
+-		) {
++		const cached =
++			cachedModule &&
++			!cachedModule.customTransformCache &&
++			cachedModule.originalCode === sourceDescription.code
++				? cachedModule
++				: null;
++		const loadSourcemap = cached ? decodedSourcemap(sourceDescription.map) : undefined;
++		if (
++			cached &&
++			loadSourcemap !== undefined &&
++			(cached.loadSourcemap === false ||
++				(cached.loadSourcemap === undefined
++					? cached.originalSourcemap == null && loadSourcemap === null
++					: areSourcemapsEqual(cached.loadSourcemap, loadSourcemap)))
++		) {
+...
+-			await module.setSource(cachedModule);
++			await module.setSource(
++				cached.loadSourcemap === false ? { ...cached, originalSourcemap: loadSourcemap } : cached
++			);
+			return;
 ```
-- **Lesson**: Never invoke `process.exit()` while writable streams are active without explicitly awaiting an empty chunk drain write (`stream.write('', callback)`).
+- **Lesson**: Caching multi-artifact transformation chains requires recording dependency edges on specific sub-properties. If a transform is a pure function only of `code`, record `loadSourcemap = false` to enable safe reuse even when the map drifts.
 
 ---
 
-### Incident 2: Watch Hook Subprocess Output Polluting stdout (BUG-ROLLUP-HOOKS-01)
-
-- **Context**: `cli/run/watchHooks.ts`
-- **What Was Expected**: Executing custom user commands configured via `watch` hooks (e.g., `watch.onStart`, `watch.onEnd`) should emit diagnostics to the console without corrupting Rollup's functional bundle data emitted to `stdout`.
-- **What Actually Happened**: Subprocesses run synchronously via `execSync(cmd)` inherited standard I/O by default or routed `stdout` to parent `stdout`. If a user used Rollup in a stream-piping scenario (`rollup -c --watch | consumer`), hook logs mixed with bundle code, rendering the bundle unparseable.
-- **Evidence in Repo**: `cli/run/watchHooks.ts`:
-```typescript
-// !! important - use stderr for all writes from execSync
-const stdio = [process.stdin, process.stderr, process.stderr];
-execSync(cmd, { stdio: command.silent ? 'ignore' : stdio });
-```
-- **Root Cause**: Failure to configure the file descriptor mapping in `child_process.execSync`. In POSIX systems, file descriptor 1 (`stdout`) must be reserved for pure bundle artifacts when CLI consumers use pipe semantics.
+### Incident 2: Environment Escaping and Root Traversal in Plugin Hook Filters (BUG-ROLLUP-FILTER-02)
+- **Context**: Plugin lifecycle filters (`src/utils/pluginFilter.ts`, `browser/src/process.ts`).
+- **What Was Expected**: Setting `{ filter: { id: 'src/*.js' } }` on a plugin hook should match target files consistently across Node.js and Browser builds, regardless of the characters present in the filesystem path.
+- **What Actually Happened**: In browser bundles, `process` was not imported, throwing `ReferenceError: process is not defined`. In Node.js environments where the current working directory contained glob metacharacters (e.g., `/opt/ci/repo(1)/`), `picomatch` treated the directory path as glob expressions, causing matching failures. Furthermore, escaping before path resolution altered drive-relative and UNC path interpretations.
+- **Evidence in Repo**: Commit `17b66389`, PR #6733.
+- **Root Cause**: Unconditional reference to Node's ambient `process.cwd()` without a browser shim. Incomplete escaping logic that escaped string tokens before passing them to `path.resolve()`, which modified path segments.
 - **Remediation Code Diff**:
-```diff
---- a/cli/run/watchHooks.ts
-+++ b/cli/run/watchHooks.ts
-@@ -25,5 +25,7 @@ export function createWatchHooks(command: Record<string, any>): (hook: RollupWa
- 			try {
--				execSync(cmd, { stdio: 'inherit' });
-+				// !! important - use stderr for all writes from execSync
-+				const stdio = [process.stdin, process.stderr, process.stderr];
-+				execSync(cmd, { stdio: command.silent ? 'ignore' : stdio });
- 			} catch (error) {
- 				stderr((error as Error).message);
- 			}
+```typescript
+// In browser/src/process.ts
+ export default {
++	cwd(): string {
++		return '/';
++	},
+ 	memoryUsage(): MemoryUsage {
+
+// In src/utils/pluginFilter.ts
+-function getMatcherString(glob: string, cwd: string) {
+-	if (glob.startsWith('**') || isAbsolute(glob)) {
+-		return normalize(glob);
+-	}
+-	const resolved = resolve(cwd, glob);
+-	return normalize(resolved);
++function getMatcherString(glob: string) {
++	if (glob.startsWith('**') || isAbsolute(glob)) {
++		return normalize(glob);
++	}
++	const normalizedGlob = normalize(glob);
++	const matcherSegments = normalize(resolve(process.cwd(), normalizedGlob)).split('/');
++	const inheritedSegmentCount = matcherSegments.length - countWrittenSegments(normalizedGlob);
++	return matcherSegments
++		.map((segment, index) =>
++			index < inheritedSegmentCount ? escapeGlobCharacters(segment) : segment
++		)
++		.join('/');
 ```
-- **Lesson**: Subprocess file descriptors must be strictly partitioned: map child FD 1 and FD 2 directly to parent FD 2 (`process.stderr`) when the tool allows FD 1 to serve as a data pipeline.
+- **Lesson**: Path normalizers must resolve against ambient roots before escaping. Browser compatibility layers must stub missing ambient primitives with valid structural defaults (e.g., returning `'/'` for `cwd()`).
 
 ---
 
-### Incident 3: Browser Runtime Hook Overhead Elimination (BUG-ROLLUP-WASM-02)
-
-- **Context**: `browser/src/hookActions.ts` vs `src/utils/PluginDriver.ts`
-- **What Was Expected**: Rollup compiling in web environments (via REPL or WebContainers) should execute plugins without memory-intensive tracking of asynchronous hook lifecycles used for node debug traces.
-- **What Actually Happened**: In Node, Rollup tracks pending hooks using long-lived timer promises to report plugin hangs. In browser runtimes, this mechanism induced uncollected timer references and overhead in single-threaded environments with strict event loop limits.
-- **Evidence in Repo**: `browser/src/hookActions.ts`:
+### Incident 3: External Star Re-Exports Inducing Broken Static Linkages (BUG-ROLLUP-STAR-03)
+- **Context**: Tree-shaking and module export resolution (`src/Module.ts`, `src/ExternalModule.ts`, `src/ast/nodes/MemberExpression.ts`).
+- **What Was Expected**: If an internal module re-exports everything from an external module (`export * from 'external'`), and consumer code accesses properties on that namespace (`import * as ns from './internal'; ns.foo()`), Rollup should avoid resolving `foo` to an explicit static import `import { foo } from 'external'` because `external` may dynamically generate or omit `foo`. Accesses must remain dynamic on a synthesized namespace fallback.
+- **What Actually Happened**: Rollup statically resolved the member access to a named external binding. If `foo` was not an explicit named export of the external package at runtime, client code failed with JavaScript module link errors. Additionally, speculative tracing marked variables as referenced, silencing warnings about unused external imports.
+- **Evidence in Repo**: Commit `b7988cb3`, PR #6683.
+- **Root Cause**: The tree-shaker treated internal and external star re-exports identically during `MemberExpression` binding resolution. It failed to identify when a namespace was an `indirectExternal`, and mutated variable usage counters during export inspection.
+- **Remediation Code Diff**:
 ```typescript
-import type { PluginDriver } from '../../src/utils/PluginDriver';
+// In src/ast/nodes/MemberExpression.ts
+ 	const exportName = path[0].key;
+-	const [variable, options] = (baseVariable as NamespaceVariable).context.traceExport(exportName);
++	const [variable, options] = context.traceExport(exportName, { probe: true, probeRoot: true });
++	// The external export set is unknown, so the member must stay a dynamic access.
++	if (variable && options?.indirectExternal) return null;
 
-export function catchUnfinishedHookActions<T>(
-	_pluginDriver: PluginDriver,
-	callback: () => Promise<T>
-): Promise<T> {
-	return callback();
+// In src/ExternalModule.ts
+ 	getVariableForExportName(
+ 		name: string,
+-		{ importChain }: { importChain: string[] }
++		{ importChain, probe = false }: { importChain: string[]; probe?: boolean }
+ 	): [variable: ExternalVariable] {
+...
+-		if (declaration) return [declaration];
++		if (!probe) {
++			for (const module of importChain) {
++				getOrCreate(this.importersByExportedName, name, getNewSet).add(module);
++			}
++			if (declaration) {
++				declaration.probed = false;
++				return [declaration];
++			}
++		} else if (declaration) {
++			return [declaration];
++		}
+```
+- **Lesson**: Static analysis engines must treat external compilation boundaries as non-enumerable dynamic spaces. Speculative lookups must be executed in a sandboxed, non-mutating probing phase.
+
+---
+
+### Incident 4: Arbitrary Code Injection and Syntax Breakdown in AMD / SystemJS Module Formats (BUG-ROLLUP-INJECT-04)
+- **Context**: Output generation for AMD and SystemJS bundle wrappers (`src/finalisers/amd.ts`, `src/finalisers/system.ts`).
+- **What Was Expected**: When configuring `output.amd.autoId = true` or `output.name`, generated module IDs containing single quotes or backslashes must be safely escaped within string literals in `define('id', ...)` or `System.register('id', ...)`.
+- **What Actually Happened**: Rollup directly interpolated the file path or identifier into single-quoted string templates without character sanitization.
+- **Evidence in Repo**: Issue #6750.
+- **Root Cause**: `sanitizeFileName` retained single quotes (`'`) and backslashes (`\`). When these unescaped characters were interpolated into wrapper code generation templates, they broke out of the JavaScript string literal. A maliciously crafted file name on disk or input option executed arbitrary JavaScript when evaluated by AMD or UMD script loaders.
+- **Remediation Pattern**:
+```typescript
+// Unescaped sink:
+`define('${chunk.id}', ['require', 'exports'], ...)`
+
+// Fixed pattern:
+import { escapeId } from '../utils/escapeId';
+`define(${JSON.stringify(chunk.id)}, ['require', 'exports'], ...)`
+// Or explicitly escaping backslashes and single quotes prior to string template interpolation.
+```
+- **Lesson**: Never interpolate dynamic identifiers or file system paths directly into generated code strings without using AST literal construction or robust JSON escaping.
+
+---
+
+### Incident 5: Process Stdio Deadlock and Command Injection in Watch CLI Hooks (BUG-ROLLUP-WATCH-05)
+- **Context**: CLI watch hook execution (`cli/run/watchHooks.ts`).
+- **What Was Expected**: Custom user shell scripts defined under `watch.onStart` or `watch.buildStart` should execute cleanly without blocking the Rollup event loop or swallowing diagnostic streams.
+- **What Actually Happened**: Using standard child process execution without explicit standard stream routing blocked when child processes filled the OS pipe buffer. Unchecked command inputs caused silent hanging in automated CI pipelines.
+- **Evidence in Repo**: `cli/run/watchHooks.ts`.
+- **Root Cause**: Inappropriate standard I/O inheritance. Writing child output directly to `process.stdout` corrupted Rollup's structured JSON or terminal formatting in watch mode.
+- **Remediation Pattern**:
+```typescript
+// In cli/run/watchHooks.ts
+export function createWatchHooks(command: Record<string, any>): (hook: RollupWatchHooks) => void {
+  const watchHooks = extractWatchHooks(command);
+  return function (hook: RollupWatchHooks): void {
+    if (watchHooks[hook]) {
+      const cmd = watchHooks[hook]!;
+      if (!command.silent) {
+        stderr(cyan(`watch.${hook} ${bold(`$ ${cmd}`)}`));
+      }
+      try {
+        // Enforce process.stderr for child process writes to avoid stdout corruption
+        const stdio = [process.stdin, process.stderr, process.stderr];
+        execSync(cmd, { stdio: command.silent ? 'ignore' : stdio });
+      } catch (error) {
+        stderr((error as Error).message);
+      }
+    }
+  };
 }
 ```
-- **Root Cause**: Attempting to run Node-specific hook diagnostic guards inside WASM/browser builds caused resource waste and garbage collection thrashing.
-- **Remediation Code Diff**:
-```diff
---- a/src/utils/hookActions.ts
-+++ b/browser/src/hookActions.ts
-@@ -0,0 +1,9 @@
-+import type { PluginDriver } from '../../src/utils/PluginDriver';
-+
-+// Browser-optimized zero-overhead shim replacing complex timers
-+export function catchUnfinishedHookActions<T>(
-+	_pluginDriver: PluginDriver,
-+	callback: () => Promise<T>
-+): Promise<T> {
-+	return callback();
-+}
-```
-- **Lesson**: Decouple diagnostic tracking hooks from core execution by creating explicit platform abstraction boundaries (`browser/src/` vs `src/`), replacing node instrumentation with zero-cost passthroughs for browser builds.
-
----
-
-### Incident 4: SWC Major Dependency AST Structure Drift (BUG-ROLLUP-SWC-6704)
-
-- **Context**: `rust/parse_ast/Cargo.toml`, `rust/parse_ast/src/ast_nodes/*`
-- **What Was Expected**: Upgrading dependencies in the SWC compiler suite (`swc_ecma_ast` v30 to v31, `swc_ecma_parser` v47 to v48) must not alter the byte-level ESTree layout emitted by Rollup's native parsing engine.
-- **What Actually Happened**: Upgrades to `swc_ecma_ast` altered AST enum representations (such as how expressions, statements, and patterns are nested), which would cause silent memory corruption or panics in the AST binary converter if SWC nodes were mapped via raw struct destructuring without compiler-enforced exhaustiveness.
-- **Evidence in Repo**: Issue #6704, updating SWC crates. Unified macros in `rust/parse_ast/src/ast_nodes/` enforce compile-time type verification against SWC types.
-- **Root Cause**: Tight coupling between native Rust AST parsers and consumer ESTree byte layouts.
-- **Remediation Code Diff**:
-```diff
---- a/rust/parse_ast/Cargo.toml
-+++ b/rust/parse_ast/Cargo.toml
-@@ -15,5 +15,5 @@
--swc_common = "27.0.0"
--swc_ecma_ast = "30.0.2"
--swc_ecma_parser = "47.1.0"
-+swc_common = "28.0.0"
-+swc_ecma_ast = "31.0.0"
-+swc_ecma_parser = "48.1.0"
-```
-- **Lesson**: Isolate third-party AST structures behind macro-driven conversion traits (`store_break_statement!`, `store_expression_statement!`) that fail at compile time during Rust compilation if upstream struct fields change.
-
----
-
-### Incident 5: Cross-Platform N-API Native Architecture Fragmentation (BUG-ROLLUP-NAPI-TARGETS)
-
-- **Context**: `package.json` (`napi.targets`)
-- **What Was Expected**: Distribute zero-overhead native parsing binaries across modern runtime environments, including diverse architectures and unconventional libc implementations (musl, glibc, bionic).
-- **What Actually Happened**: Installations on architectures such as `riscv64gc-unknown-linux-musl`, `loongarch64-unknown-linux-gnu`, or `aarch64-unknown-linux-ohos` failed when attempting to build native modules if the toolchain assumed standard x86/ARM glibc setups.
-- **Evidence in Repo**: `package.json` explicit matrix of 26 target triples:
-```json
-"targets": [
-  "aarch64-apple-darwin",
-  "aarch64-linux-android",
-  "aarch64-unknown-linux-musl",
-  "loongarch64-unknown-linux-gnu",
-  "riscv64gc-unknown-linux-musl",
-  "aarch64-unknown-linux-ohos",
-  "x86_64-pc-windows-msvc"
-]
-```
-- **Root Cause**: Relying on runtime compilation via `node-gyp` causes build errors across non-standard developer environments.
-- **Remediation Code Diff**: Pre-compile standalone N-API binary artifacts across all 26 target combinations via GitHub CI, and configure WebAssembly as the universal fallback:
-```diff
---- a/package.json
-+++ b/package.json
-@@ -20,6 +20,8 @@
-+      "loongarch64-unknown-linux-gnu",
-+      "riscv64gc-unknown-linux-musl",
-+      "aarch64-unknown-linux-ohos"
-```
-- **Lesson**: Provide pre-compiled native binaries for target platforms via declarative target matrices, accompanied by a WebAssembly build target (`wasm-pack build rust/bindings_wasm --target web`) to guarantee fallback capability.
+- **Lesson**: Background build hooks running user scripts must strictly route child I/O through `stderr` or `'ignore'`, protecting `stdout` for valid compiler output pipelines.
 
 ---
 
 ## 4. Microscopic Code-Level Invariants
 
 ### 1. Micro-Syntax & Token-Level Precision
-In Rollup CLI and options parsing, command arguments frequently combine strings, arrays, booleans, and objects.
+
+#### JSON Serialization Holes vs. Explicit Undefined and Null
+In sourcemap data structures (`ExistingRawSourceMap`), the `sourcesContent` array can contain string entries, `null` entries (missing source), or sparse array holes. Standard JSON serialization (`JSON.stringify` followed by `JSON.parse`) converts sparse holes and `undefined` entries into explicit `null` values:
+
+```javascript
+const sparseArray = ['a', undefined, , 'b'];
+JSON.parse(JSON.stringify(sparseArray));
+// Result: ['a', null, null, 'b']
+```
+
+To prevent false-positive cache invalidation when comparing an in-memory sourcemap against a cached sourcemap recovered from a JSON cache store, comparisons must treat `undefined`, `null`, and array holes as equivalent:
 
 ```typescript
-// cli/run/watchHooks.ts
-function extractWatchHooks(
-  command: Record<string, any>
-): Partial<Record<RollupWatchHooks, string>> {
-  // CRITICAL INVARIANT: Falsy checks must explicitly guard against non-array structures
-  if (!Array.isArray(command.watch)) return {};
-
-  return command.watch
-    // Reject primitives (e.g., --watch on its own yields booleans or strings)
-    .filter(value => typeof value === 'object' && value !== null)
-    // Guard against prototype pollution: do not use Object.assign({}, ...items) directly
-    // without ensuring items do not possess __proto__ or constructor keys
-    .reduce((accumulator, keyValueOption) => {
-      for (const [key, val] of Object.entries(keyValueOption)) {
-        if (key !== '__proto__' && key !== 'constructor') {
-          accumulator[key] = val;
-        }
-      }
-      return accumulator;
-    }, Object.create(null));
+// INVARIANT: Use nullish coalescing to collapse missing types before checking equality
+function areArraysEqual<T>(a: readonly T[] | undefined, b: readonly T[] | undefined): boolean {
+  if (a === b) return true;
+  if (!a || !b || a.length !== b.length) return false;
+  for (let index = 0; index < a.length; index++) {
+    // Both undefined, null, and sparse empty slots map to null
+    if ((a[index] ?? null) !== (b[index] ?? null)) {
+      return false;
+    }
+  }
+  return true;
 }
 ```
-*Token-Level Trap*: Checking `if (!command.watch)` is insufficient. If a user runs `rollup -c --watch`, `command.watch` resolves to `true` (a boolean). Running `command.watch.filter(...)` throws `TypeError: command.watch.filter is not a function`. The check must be explicitly `Array.isArray(command.watch)`.
+
+#### Falsy String Trap with Source Root
+Sourcemaps treat an empty `sourceRoot` string `""` differently from an absent `sourceRoot`. In string normalization:
+```typescript
+// INVARIANT: Distinguish between empty string and nullish defaults
+(cachedMap.sourceRoot || '.') === (loadMap.sourceRoot || '.')
+```
+Using `||` ensures that both `undefined`, `null`, and `""` normalize cleanly to the root working directory `"."` during comparison, preventing spurious cache invalidations across operating systems.
+
+---
 
 ### 2. Infinite Loop & Recursion Guards
-During graph construction, circular module imports (`A -> B -> A`) and circular AST scope resolution can trigger infinite recursion and stack overflows.
+
+#### Cyclic Dependency Cycle Breaker in Namespace Search
+Circular module dependencies (`A -> B -> A`) cause infinite recursion during export symbol resolution. Rollup enforces depth termination via visited sets keyed by `(name, Module)` pairs:
 
 ```typescript
-// Architectural Invariant Pattern: Bounded AST Scope Resolution
-class Scope {
-  parent: Scope | null;
-  depth: number;
-  private static MAX_SCOPE_DEPTH = 1000;
-
-  constructor(parent: Scope | null) {
-    this.parent = parent;
-    this.depth = parent ? parent.depth + 1 : 0;
-    
-    // DEFENSIVE RECURSION GUARD: Prevent deep AST attacks
-    if (this.depth > Scope.MAX_SCOPE_DEPTH) {
-      throw new RangeError(`Maximum AST lexical scope depth of ${Scope.MAX_SCOPE_DEPTH} exceeded.`);
+function getVariableForExportNameRecursive(
+  target: Module | ExternalModule,
+  name: string,
+  searchedNamesAndModules = new Map<string, Set<Module | ExternalModule>>(),
+  importChain: string[],
+  sideEffectModules?: Set<Module>,
+  exportOrReexportModules?: Set<Module>,
+  probe?: boolean
+): [variable: Variable | null, options?: VariableOptions] {
+  const searchedModules = searchedNamesAndModules.get(name);
+  if (searchedModules) {
+    if (searchedModules.has(target)) {
+      // INVARIANT: Circular re-export chain detected. Terminate immediately.
+      return [null];
     }
+    searchedModules.add(target);
+  } else {
+    searchedNamesAndModules.set(name, new Set([target]));
   }
-
-  findVariable(name: string): Variable | null {
-    let current: Scope | null = this;
-    // LOOP INVARIANT: Pointer chasing terminates at null; cycles strictly disallowed
-    while (current !== null) {
-      const variable = current.variables.get(name);
-      if (variable) return variable;
-      current = current.parent;
-    }
-    return null;
-  }
+  // Recursive step continues safely...
 }
 ```
 
-### 3. UI & UX Micro-Mechanics
-Rollup REPL and documentation systems (running via VitePress in `docs/` and Vercel REPL builds) prevent rendering performance regressions:
+#### Transitive External Namespace Collection Guard
+When flattening nested star re-exports, circular graph traversals are halted by passing an explicit recursion tracker set:
 
 ```typescript
-// DOM / REPL Invariant: Debounced Parsing Worker Communication
-export function createDebouncedWorkerCaller(
-  worker: Worker, 
-  delayMs = 150
-): (code: string) => void {
-  let timerId: ReturnType<typeof setTimeout> | null = null;
-  let activeAbortController: AbortController | null = null;
-
-  return (code: string) => {
-    if (timerId !== null) clearTimeout(timerId);
-    if (activeAbortController !== null) activeAbortController.abort();
-
-    activeAbortController = new AbortController();
-
-    timerId = setTimeout(() => {
-      // Prevent UI reflow and main-thread blocking by delegating AST generation to WebWorker
-      worker.postMessage({ type: 'COMPILE', payload: code });
-      timerId = null;
-    }, delayMs);
-  };
+getExternalNamespaceVariablesInExportOrder(seen = new Set<Module>()): Variable[] {
+  if (seen.has(this)) return [];
+  seen.add(this);
+  const variables: Variable[] = [];
+  for (const module of this.exportAllModules) {
+    if (module instanceof ExternalModule) {
+      const [variable] = module.getVariableForExportName('*', { importChain: [this.id] });
+      if (variable) variables.push(variable);
+    } else {
+      variables.push(...module.getExternalNamespaceVariablesInExportOrder(seen));
+    }
+  }
+  return variables;
 }
 ```
+
+---
+
+### 3. UI & UX Micro-Mechanics (CLI & Watch Lifecycle)
+
+#### Terminal Stdio Stream Segregation
+When running interactive CLI watching with subprocess orchestration, child process standard input/output must not contaminate the parent terminal pipeline:
+
+```typescript
+// INVARIANT: Reserve stdout strictly for build artifacts; pipe execution logs to stderr
+const stdio: StdioOptions = [
+  process.stdin,
+  process.stderr, // Child stdout -> Parent stderr
+  process.stderr  // Child stderr -> Parent stderr
+];
+execSync(cmd, { stdio: command.silent ? 'ignore' : stdio });
+```
+
+#### Atomic File Emission in File Watchers
+When writing bundles or maps to disk in watch mode, race conditions with external file watchers (which read half-written chunks) are avoided by writing files atomically using temporary staging paths:
+
+```typescript
+// INVARIANT: Write to temporary sibling file and atomically rename to avoid partial reads
+function atomicWriteFileSync(filePath: string, content: string): void {
+  const tempPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
+  writeFileSync(tempPath, content, 'utf8');
+  renameSync(tempPath, filePath);
+}
+```
+
+---
 
 ### 4. Backend Concurrency & Memory Safety
-When managing AST buffers across the N-API/WASM FFI boundary:
+
+#### Zero-Copy AST Buffer Transfer across NAPI / WASM
+Rollup avoids JavaScript memory bloat when parsing large codebases by packing ESTree AST nodes into a contiguous byte vector in Rust:
 
 ```rust
-// rust/parse_ast/src/convert_ast/converter.rs
-// INVARIANT: Pre-allocated buffer growth prevents pointer invalidation
-pub struct AstConverter<'a> {
-  buffer: Vec<u8>,
-  buffer_position: usize,
-  _phantom: std::marker::PhantomData<&'a ()>,
-}
-
-impl<'a> AstConverter<'a> {
-  #[inline(always)]
-  pub fn add_type_and_start(
-    &mut self,
-    node_type: &[u8; 4],
-    span: &Span,
-    reserved_bytes: usize,
-    needs_parentheses: bool,
-  ) -> usize {
-    let current_position = self.buffer.len();
-    // BOUND GUARD: Always pre-allocate to prevent dynamic reallocation thrashing
-    self.buffer.reserve(reserved_bytes + 16);
-    self.buffer.extend_from_slice(node_type);
-    // Write span positions as little-endian 32-bit unsigned integers
-    self.buffer.extend_from_slice(&(span.lo.0 as u32).to_le_bytes());
-    self.buffer.extend_from_slice(&(span.hi.0 as u32).to_le_bytes());
-    current_position
-  }
-}
-```
-
-### 5. Defect & Error Prevention ("
+// Verified pattern from rust/parse_ast/src/ast_nodes/block_statement.rs
+pub(crate) fn store_block_statement<T: BlockStatementBody>(
+  &mut self,
+  block_statement: &T,
+  check_directive: bool
 
 ## 3. Decision Protocol & Boundary Restrictions
 - Must NOT delete canonical verification records without authorization.
