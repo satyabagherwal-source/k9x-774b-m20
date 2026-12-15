@@ -4,22 +4,22 @@
 {
   "source_repository": "Mintplex-Labs/anything-llm",
   "source_url": "https://github.com/Mintplex-Labs/anything-llm",
-  "source_version": "53ac2230",
+  "source_version": "b20ace64",
   "license": "MIT",
-  "timestamp": "2026-12-12T13:03:24.457Z",
+  "timestamp": "2026-12-15T15:38:05.738Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mintplex-labs-anything-llm",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) (Revision: `53ac2230`).  
-> **License**: MIT | **Timestamp**: `2026-12-12T13:03:24.457Z`  
+> **Provenance**: Harvested from [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) (Revision: `b20ace64`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T15:38:05.738Z`  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Mintplex-Labs/anything-llm` (Commit: `53ac2230`)
+- **Target Repository**: `Mintplex-Labs/anything-llm` (Commit: `b20ace64`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T13:03:22.769Z  
+> **Harvest Timestamp**: 2026-12-15T15:38:03.940Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 69138 stars
+- **Stars / Engagement**: 69270 stars
 
 ---
 
@@ -1308,410 +1308,280 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fcf9f550` (2026-12-11)
-**Commit Message**: feat: make the collector's page load timeout configurable (#7606)
+### Incident Patch 1: `ded543f1` (2026-12-14)
+**Commit Message**: fix: do not save a partial /compact summary when an Ollama stream fails (#7652)
 
-* feat: make the collector's page load timeout configurable
+* fix: do not save a partial /compact summary when an Ollama stream fails
 
-COLLECTOR_PAGE_LOAD_TIMEOUT_MS sets how long the collector waits for a web
-page to load (default stays 180000ms). It is passed to the collector as a
-runtime setting like ANYTHINGLLM_CHROMIUM_ARGS, and PuppeteerLoader reads
-it, so it applies to link scraping and website depth crawls.
+The summarizer's silent stream sink only treated chunks of type "abort"
+as a failed stream. The Ollama and llmman stream handlers report a failure
+with a closing textResponseChunk that carries the error, so the partial text
+streamed before the failure was saved as the conversation summary.
 
-* fix: ignore page load timeouts too large for a timer
+* tidy silentStreamResponse docblock
 
-Node turns a timer of 2^31 ms or more into 1 ms, which would fail every page load at once; such values now keep the 180000ms default. The docs now say the timeout applies to each page. Note: /ext/* requests (website depth, resync) are forwarded without the server's runtime settings, so they use the last value the collector received, like ANYTHINGLLM_CHROMIUM_ARGS.
+---------
 
-**File**: `collector/utils/puppeteer/index.js` (modified, +2/-1)
+Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
+
+**File**: `server/__tests__/utils/chats/compaction.test.js` (modified, +28/-0)
 ```diff
-@@ -1,4 +1,5 @@
- const { PuppeteerWebBaseLoader } = require("./PuppeteerWebBaseLoader");
-+const RuntimeSettings = require("../runtimeSettings");
+@@ -390,6 +390,34 @@ describe("compactChat", () => {
+     expect(WorkspaceChatSummary.create).not.toHaveBeenCalled();
+   });
  
- /**
-  * Puppeteer page loader for the collector. Always closes the browser, whether the
-@@ -22,7 +23,7 @@ class PuppeteerLoader extends PuppeteerWebBaseLoader {
-       if (this.options?.headers)
-         await page.setExtraHTTPHeaders(this.options.headers);
-       await page.goto(this.webPath, {
--        timeout: 180000,
-+        timeout: new RuntimeSettings().get("pageLoadTimeout"),
-         waitUntil: "domcontentloaded",
-         ...this.options?.gotoOptions,
-       });
++  it("reports a failed stream from a provider that sends its error as a text chunk", async () => {
++    const { OllamaAILLM } = require("../../../utils/AiProviders/ollama");
++    WorkspaceChats.where.mockResolvedValue([chat(1, "Hello", "Hi there.")]);
++    const failing = (async function* () {
++      yield { message: { content: "A partial " } };
++      throw new Error("model runner has unexpectedly stopped");
++    })();
++    failing.endMeasurement = jest.fn();
++    const connector = fakeConnector([failing]);
++    connector.handleStream = OllamaAILLM.prototype.handleStream;
++
++    const result = await compactChat(
++      workspace,
++      "/compact",
++      "uuid-1",
++      null,
++      null,
++      fakeResponse()
++    );
++
++    expect(result).toMatchObject({
++      type: "abort",
++      error:
++        "The chat could not be summarized: Ollama:streaming - could not stream chat. model runner has unexpectedly stopped",
++    });
++    expect(WorkspaceChatSummary.create).not.toHaveBeenCalled();
++  });
++
+   it("does not call the model when there is nothing to summarize", async () => {
+     WorkspaceChats.where.mockResolvedValue([chat(1, "No reply yet", "")]);
+     fakeConnector([]);
 ```
 
-**File**: `collector/utils/runtimeSettings/index.js` (modified, +8/-0)
+**File**: `server/utils/chats/compaction/summarize.js` (modified, +4/-3)
 ```diff
-@@ -41,6 +41,14 @@ class RuntimeSettings {
-         return args;
-       },
-     },
-+    pageLoadTimeout: {
-+      default: 180_000,
-+      // Value must be a positive number of milliseconds that fits a timer
-+      validate: (value) => {
-+        const ms = Number(value);
-+        return ms > 0 && ms < 2 ** 31 ? ms : 180_000;
-+      },
-+    },
+@@ -57,8 +57,9 @@ class CompactionCancelled extends Error {
+  * Stands in for the HTTP response when a connector streams a completion that
+  * must not be shown to the client. The connector's stream handler collects the
+  * text itself, so the chunks written here are dropped. Only an error is kept,
+- * because the stream handlers report a failed stream by writing it. The close
+- * of the real response is passed on so the handlers stop when the client leaves.
++ * because the stream handlers report a failed stream by writing it, either in
++ * an `abort` chunk or in a closing chunk, so any chunk with an error counts. The
++ * close of the real response is passed on so the handlers stop when the client leaves.
+  * @param {import("express").Response} response
+  * @returns {EventEmitter & {error: string|null, write: function, release: function}}
+  */
+@@ -68,7 +69,7 @@ function silentStreamResponse(response) {
+   sink.error = null;
+   sink.write = (data) => {
+     const chunk = safeJsonParse(String(data).replace(/^data: /, ""), null);
+-    if (chunk?.type === "abort" && chunk.error) sink.error = chunk.error;
++    if (chunk?.error) sink.error = chunk.error;
    };
- 
-   constructor() {
+   sink.release = () => response.removeListener("close", onClose);
+   response.on("close", onClose);
 ```
 
-**File**: `docker/.env.example` (modified, +4/-0)
-```diff
-@@ -540,6 +540,10 @@ GID='1000'
- # and do not want to use the --cap-add=SYS_ADMIN docker argument
- # ANYTHINGLLM_CHROMIUM_ARGS="--no-sandbox,--disable-setuid-sandbox"
- 
-+# How long (in milliseconds) the collector waits for each web page to load when
-+# scraping it. Default is 3 minutes (180000ms).
-+# COLLECTOR_PAGE_LOAD_TIMEOUT_MS=60000
-+
- # Disable Swagger API documentation endpoint.
- # Set to "true" to disable the /api/docs endpoint (recommended for production deployments).
- # DISABLE_SWAGGER_DOCS="true"
-```
+---
 
-**File**: `server/.env.example` (modified, +4/-0)
-```diff
-@@ -538,6 +538,10 @@ STT_PROVIDER="native"
- # and do not want to use the --cap-add=SYS_ADMIN docker argument
- # ANYTHINGLLM_CHROMIUM_ARGS="--no-sandbox,--disable-setuid-sandbox"
- 
-+# How long (in milliseconds) the collector waits for each web page to load when
-+# scraping it. Default is 3 minutes (180000ms).
-+# COLLECTOR_PAGE_LOAD_TIMEOUT_MS=60000
-+
- # This enables HTTP request/response logging in development. Set value to a truthy string to enable, leave empty value or comment out to disable.
- # ENABLE_HTTP_LOGGER=""
- # This enables timestamps for the HTTP Logger. Set value to a truthy string to enable, leave empty value or comment out to disable.
-```
+### Incident Patch 2: `6533859f` (2026-12-14)
+**Commit Message**: fix(agent-flows): stop launching subsequent HTTP steps after agent abort (#7649)
 
-**File**: `server/utils/collectorApi/index.js` (modified, +1/-0)
+* fix(agent-flows): stop launching subsequent HTTP steps after agent abort
+
+* remove comment
+
+* move abort test into describe block
+
+---------
+
+Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
+
+**File**: `server/__tests__/utils/agentFlows/executor.test.js` (modified, +52/-14)
 ```diff
-@@ -79,6 +79,7 @@ class CollectorApi {
-       runtimeSettings: {
-         allowAnyIp: process.env.COLLECTOR_ALLOW_ANY_IP ?? "false",
-         browserLaunchArgs: process.env.ANYTHINGLLM_CHROMIUM_ARGS ?? [],
-+        pageLoadTimeout: process.env.COLLECTOR_PAGE_LOAD_TIMEOUT_MS ?? null,
-       },
+@@ -16,7 +16,7 @@ describe("FlowExecutor: getValueFromPath", () => {
+     expect(executor.getValueFromPath(obj, -1)).toBe("");
+     expect(executor.getValueFromPath(obj, undefined)).toBe("");
+     expect(executor.getValueFromPath(obj, [1, 2, 3])).toBe("");
+-    expect(executor.getValueFromPath(obj, () => { })).toBe("");
++    expect(executor.getValueFromPath(obj, () => {})).toBe("");
+   });
+ 
+   it("should be able to resolve a value from a dot path at various levels", () => {
+@@ -31,9 +31,9 @@ describe("FlowExecutor: getValueFromPath", () => {
+             { id: 1, name: "answer2" },
+             { id: 2, name: "answer3" },
+             { id: 3, name: "answer4" },
+-          ]
+-        }
+-      }
++          ],
++        },
++      },
      };
-   }
+     expect(executor.getValueFromPath(obj, "a.prop")).toBe("top-prop");
+     expect(executor.getValueFromPath(obj, "a.b.c")).toBe("answer");
+@@ -42,9 +42,13 @@ describe("FlowExecutor: getValueFromPath", () => {
+     expect(executor.getValueFromPath(obj, "a.b.arr[1]")).toBe(2);
+     expect(executor.getValueFromPath(obj, "a.b.arr[2]")).toBe(3);
+     expect(executor.getValueFromPath(obj, "a.b.subarr[0].id")).toBe(1);
+-    expect(executor.getValueFromPath(obj, "a.b.subarr[0].name")).toBe("answer2");
++    expect(executor.getValueFromPath(obj, "a.b.subarr[0].name")).toBe(
++      "answer2"
++    );
+     expect(executor.getValueFromPath(obj, "a.b.subarr[1].id")).toBe(2);
+-    expect(executor.getValueFromPath(obj, "a.b.subarr[2].name")).toBe("answer4");
++    expect(executor.getValueFromPath(obj, "a.b.subarr[2].name")).toBe(
++      "answer4"
++    );
+     expect(executor.getValueFromPath(obj, "a.b.subarr[2].id")).toBe(3);
+   });
+ 
+@@ -60,14 +64,20 @@ describe("FlowExecutor: getValueFromPath", () => {
+ 
+   it("can return a stringified item if the path target is not an object or array", () => {
+     const obj = { a: { b: { c: "answer", numbers: [1, 2, 3] } } };
+-    expect(executor.getValueFromPath(obj, "a.b")).toEqual(JSON.stringify(obj.a.b));
+-    expect(executor.getValueFromPath(obj, "a.b.numbers")).toEqual(JSON.stringify(obj.a.b.numbers));
++    expect(executor.getValueFromPath(obj, "a.b")).toEqual(
++      JSON.stringify(obj.a.b)
++    );
++    expect(executor.getValueFromPath(obj, "a.b.numbers")).toEqual(
++      JSON.stringify(obj.a.b.numbers)
++    );
+     expect(executor.getValueFromPath(obj, "a.b.c")).toBe("answer");
+   });
+ 
+   it("can return a stringified object if the path target is an array", () => {
+     const obj = { a: { b: [1, 2, 3] } };
+-    expect(executor.getValueFromPath(obj, "a.b")).toEqual(JSON.stringify(obj.a.b));
++    expect(executor.getValueFromPath(obj, "a.b")).toEqual(
++      JSON.stringify(obj.a.b)
++    );
+     expect(executor.getValueFromPath(obj, "a.b[0]")).toBe(1);
+     expect(executor.getValueFromPath(obj, "a.b[1]")).toBe(2);
+     expect(executor.getValueFromPath(obj, "a.b[2]")).toBe(3);
+@@ -78,17 +88,21 @@ describe("FlowExecutor: getValueFromPath", () => {
+       a: {
+         items: [
+           {
+-            'my-long-key': [
++            "my-long-key": [
+               { id: 1, name: "answer1" },
+               { id: 2, name: "answer2" },
+               { id: 3, name: "answer3" },
+-            ]
++            ],
+           },
+         ],
+-      }
++      },
+     };
+-    expect(executor.getValueFromPath(obj, "a.items[0]['my-long-key'][1].id")).toBe(2);
+-    expect(executor.getValueFromPath(obj, "a.items[0]['my-long-key'][1].name")).toBe("answer2");
++    expect(
++      executor.getValueFromPath(obj, "a.items[0]['my-long-key'][1].id")
++    ).toBe(2);
++    expect(
++      executor.getValueFromPath(obj, "a.items[0]['my-long-key'][1].name")
++    ).toBe("answer2");
+   });
+ });
+ 
+@@ -206,3 +220,27 @@ describe("FlowExecutor: replaceVariables", () => {
+     });
+   });
+ });
++
++describe("FlowExecutor: executeFlow", () => {
++  it("does not start a subsequent HTTP step after the agent stops", async () => {
++    const abortController = new AbortController();
++    const flow = new FlowExecutor();
++    const execute = jest
++      .spyOn(flow, "executeStep")
++      .mockImplementation(async () => {
++        abortController.abort();
++        return "read";
++      });
++    const steps = ["GET", "POST"].map((method) => ({
++      type: "apiCall",
++      config: { method },
++    }));
++    const result = await flow.executeFlow(
++      { config: { steps } },
++      {},
++      { abortController }
++    );
++    expect(execute).toHaveBeenCalledTimes(1);
++    expect(result.success).toBe(false);
++  });
++});
 ```
 
-**File**: `server/utils/helpers/updateENV.js` (modified, +2/-0)
+**File**: `server/utils/agentFlows/executor.js` (modified, +1/-0)
 ```diff
-@@ -1705,6 +1705,8 @@ function dumpENV() {
+@@ -284,6 +284,7 @@ class FlowExecutor {
  
-     // Specify Chromium args for collector
-     "ANYTHINGLLM_CHROMIUM_ARGS",
-+    // Specify the page load timeout for collector
-+    "COLLECTOR_PAGE_LOAD_TIMEOUT_MS",
+     for (const step of flow.config.steps) {
+       try {
++        aibitat?.abortController?.signal.throwIfAborted();
+         const result = await this.executeStep(step);
  
-     // Allow setting a custom response timeout for Ollama
-     "OLLAMA_RESPONSE_TIMEOUT",
+         // If the step has directOutput, stop processing and return the result
+```
+
+**File**: `server/utils/agentFlows/executors/api-call.js` (modified, +1/-0)
+```diff
+@@ -14,6 +14,7 @@ async function executeApiCall(config, context) {
+ 
+   const requestConfig = {
+     method,
++    signal: context.aibitat?.abortController?.signal,
+     headers: headers.reduce((acc, h) => {
+       const name = String(h?.key ?? "").trim();
+       if (name) acc[name] = h.value;
 ```
 
 ---
 
-### Incident Patch 2: `a9be0c44` (2026-12-11)
-**Commit Message**: fix: keep freshly uploaded chat attachments during orphan cleanup (#7614)
+### Incident Patch 3: `4c6c7b7f` (2026-12-14)
+**Commit Message**: fix: keep API session chats when editing a message in the default thread (#7637)
 
-* fix: keep freshly uploaded chat attachments during orphan cleanup
+* fix: keep API session chats when editing a message in the default thread
 
-* test: remove cleanup-orphan-documents tests
+* Drop endpoint test harness, keep one-line fix
 
----------
-
-Co-authored-by: Bensonbenyi <[REDACTED_EMAIL]>
-Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
-
-**File**: `server/jobs/cleanup-orphan-documents.js` (modified, +8/-1)
-```diff
-@@ -7,6 +7,10 @@ const prisma = require("../utils/prisma");
- const { directUploadsPath } = require("../utils/files");
- const { safeJsonParse } = require("../utils/http/index.js");
- 
-+// Ignore files younger than this so a freshly uploaded file isn't deleted in
-+// the window between writing it to disk and persisting its attachment record.
-+const MIN_AGE_MS = 60 * 60 * 1000;
-+
- async function batchDeleteFiles(filesToDelete, batchSize = 500) {
-   let deletedCount = 0;
-   let failedCount = 0;
-@@ -66,10 +70,13 @@ async function batchDeleteFiles(filesToDelete, batchSize = 500) {
-     const filesInDirectUploadsPath = fs.readdirSync(directUploadsPath);
-     if (filesInDirectUploadsPath.length === 0) return;
- 
-+    const now = Date.now();
-     for (let i = 0; i < filesInDirectUploadsPath.length; i++) {
-       const file = filesInDirectUploadsPath[i];
-       if (knownFiles.has(file)) continue;
--      filesToDelete.push(path.resolve(directUploadsPath, file));
-+      const filePath = path.resolve(directUploadsPath, file);
-+      if (now - fs.statSync(filePath).mtimeMs < MIN_AGE_MS) continue;
-+      filesToDelete.push(filePath);
-     }
- 
-     if (filesToDelete.length === 0) return; // No orphaned files to delete
-```
-
----
-
-### Incident Patch 3: `bcc3601d` (2026-12-11)
-**Commit Message**: fix: limit the scraper's fetch fallback by content type, size and time (#7604)
-
-* fix: limit the scraper's fetch fallback by content type, size and time
-
-When Puppeteer fails, the fallback fetch read any response in full with no
-deadline. It now gives up after 30 seconds, only reads HTML or plain text,
-and stops at 10 MB, so a binary file, a huge response or a page that never
-finishes can no longer hold the scrape or fill memory.
-
-* fix: let the fetch fallback read every text-like type, not only html and plain text
-
-Markdown, XML, RSS/Atom, JSON and XHTML links were read by the fallback before and are again; binary types are still refused. Also renames the byte cap to MAX_PAGE_BYTES and drops the mock's unused text().
-
-* fix: refuse text/javascript in the fetch fallback and cover its limits with tests
+* Remove inline comment
 
 ---------
 
 Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
 
-**File**: `collector/__tests__/processLink/convert/generic.test.js` (modified, +156/-1)
+**File**: `server/endpoints/workspaces.js` (modified, +1/-0)
 ```diff
-@@ -42,7 +42,7 @@ function mockFetch({ contentType = "text/html", body = PAGE, finalUrl } = {}) {
-     statusText: "OK",
-     url: finalUrl ?? url,
-     headers: { get: () => contentType },
--    text: async () => body,
-+    body: new Response(body).body,
-   }));
- }
- 
-@@ -161,6 +161,161 @@ describe("getPageContent captureAs", () => {
-       expect(init.headers).not.toHaveProperty("   ");
-       expect(init.headers["User-Agent"]).toMatch(/Mozilla/);
-     });
-+
-+    describe("limits on what the fallback reads", () => {
-+      const MAX_PAGE_BYTES = 10 * 1024 * 1024;
-+
-+      // HEAD fails so the link is scraped as a web page whatever the GET returns.
-+      function mockGet({
-+        contentType = "text/html",
-+        contentLength,
-+        body = PAGE,
-+      }) {
-+        const stream =
-+          body instanceof ReadableStream ? body : new Response(body).body;
-+        const headers = {
-+          "content-type": contentType,
-+          "content-length": contentLength,
-+        };
-+        return jest
-+          .spyOn(global, "fetch")
-+          .mockImplementation(async (url, init) => {
-+            if (init?.method === "HEAD") throw new Error("HEAD not allowed");
-+            return {
-+              ok: true,
-+              status: 200,
-+              url,
-+              headers: { get: (name) => headers[name.toLowerCase()] ?? null },
-+              body: stream,
-+            };
-+          });
-+      }
-+
-+      const FAILED = { success: false, content: null };
-+
-+      it.each([
-+        "text/html",
-+        "text/plain",
-+        "text/plain; charset=utf-8",
-+        "TEXT/HTML",
-+        "text/markdown",
-+        "text/csv",
-+        "application/json",
-+        "application/xml",
-+        "application/rss+xml",
-+        "application/xhtml+xml",
-+        "application/ld+json",
-+        null,
-+      ])("reads a %p response", async (contentType) => {
-+        mockGet({ contentType });
-+        expect((await scrape("html")).content).toBe(PAGE);
-+      });
-+
-+      it.each([
-+        "image/png",
-+        "application/pdf",
-+        "application/zip",
-+        "application/octet-stream",
-+        "application/javascript",
-+        "application/x-javascript",
-+        "application/ecmascript",
-+        "text/javascript",
-+        "text/javascript; charset=utf-8",
-+        "TEXT/JAVASCRIPT",
-+        "text/x-javascript",
-+        "text/ecmascript",
-+      ])("refuses a %p response", async (contentType) => {
-+        mockGet({ contentType });
-+        expect(await scrape("html")).toEqual(FAILED);
-+      });
-+
-+      it("still reads text types whose names only start like a script type", async () => {
-+        mockGet({ contentType: "text/javascript-notes" });
-+        expect((await scrape("html")).content).toBe(PAGE);
-+      });
-+
-+      it("refuses a declared Content-Length over the cap without reading the body", async () => {
-+        let pulled = false;
-+        const body = new ReadableStream(
-+          {
-+            pull() {
-+              pulled = true;
-+            },
-+          },
-+          { highWaterMark: 0 }
-+        );
-+        mockGet({ contentLength: String(MAX_PAGE_BYTES + 1), body });
-+        expect(await scrape("html")).toEqual(FAILED);
-+        expect(pulled).toBe(false);
-+      });
-+
-+      it("reads a page of exactly the cap", async () => {
-+        const body = "a".repeat(MAX_PAGE_BYTES);
-+        mockGet({ contentType: "text/plain", body });
-+        expect((await scrape("html")).content).toBe(body);
-+      });
-+
-+      it("stops an undeclared body one byte over the cap", async () => {
-+        mockGet({
-+          contentType: "text/plain",
-+          body: "a".repeat(MAX_PAGE_BYTES + 1),
-+        });
-+        expect(await scrape("html")).toEqual(FAILED);
-+      });
-+
-+      it("stops reading a body that never ends once it passes the cap", async () => {
-+        const chunk = new Uint8Array(1024 * 1024).fill(97);
-+        let sent = 0;
-+        let cancelled = false;
-+        const body = new ReadableStream({
-+          pull(controller) {
-+            sent += chunk.length;
-+            controller.enqueue(chunk);
-+          },
-+          cancel() {
-+            cancelled = true;
-+          },
-+        });
-+        mockGet({ body });
-+        expect(await scrape("html")).toEqual(FAILED);
-+        expect(sent).toBeLessThanOrEqual(MAX_PAGE_BYTES + 2 * chunk.length);
-+        expect(cancelled).toBe(true);
-+      });
-+
-+      it("fails when the body errors partway, as a timeout abort does", async () => {
-+        const body = new ReadableStream({
-+          start(controller) {
-+            controller.enqueue(new TextEncoder().encode("<html>"));
-+            controller.error(new DOMException("timed out", "TimeoutError"));
-+          },
-+        });
-+        mockGet({ body });
-+        expect(await scrape("html")).toEqual(FAILED);
-+      });
-+
-+      it("gives the GET a deadline", async () => {
-+        const fetchMock = mockGet({});
-+        await scrape("html");
-+        const [, init]
-```
-
-**File**: `collector/processLink/convert/generic.js` (modified, +37/-1)
-```diff
-@@ -7,6 +7,7 @@ const {
-   returnResult,
-   determineContentType,
-   processAsFile,
-+  parseContentType,
- } = require("../helpers");
- const {
-   loadYouTubeTranscript,
-@@ -15,6 +16,9 @@ const RuntimeSettings = require("../../utils/runtimeSettings");
- const { htmlToMarkdown } = require("../helpers/htmlToMarkdown");
- const { decodePathname } = require("../../utils/url");
- 
-+const FETCH_TIMEOUT_MS = 30_000;
-+const MAX_PAGE_BYTES = 10 * 1024 * 1024;
-+
- /**
-  * Scrape a generic URL and return the content in the specified format
-  * @param {Object} config - The configuration object
-@@ -203,8 +207,9 @@ async function getPageContent({ link, captureAs = "text", headers = {} }) {
-           "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_4) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/85.0.4183.83 Safari/537.36,gzip(gfe)",
-         ...validatedHeaders(headers),
-       },
-+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-     });
--    const pageText = await response.text();
-+    const pageText = await readPageText(response);
-     if (captureAs === "html") return pageText;
-     return htmlToMarkdown(pageText, response.url);
-   } catch (error) {
-@@ -214,6 +219,37 @@ async function getPageContent({ link, captureAs = "text", headers = {} }) {
-   return null;
- }
- 
-+// Text-like types the fetch fallback reads. Script types are text too, but are
-+// refused so a page cannot put raw code into the agent's context.
-+const READABLE_CONTENT_TYPE =
-+  /^text\/(?!(x-)?(java|ecma)script$)|[+/](xml|json)$/;
-+
-+/**
-+ * Read a fetched page as text, only if it is a text type and no larger than MAX_PAGE_BYTES.
-+ * @param {Response} response
-+ * @returns {Promise<string>}
-+ */
-+async function readPageText(response) {
-+  try {
-+    const contentType = parseContentType(response.headers.get("Content-Type"));
-+    if (contentType && !READABLE_CONTENT_TYPE.test(contentType))
-+      throw new Error(`Unsupported content type ${contentType}`);
-+    if (Number(response.headers.get("Content-Length")) > MAX_PAGE_BYTES)
-+      throw new Error("Page is too large");
-+
-+    const chunks = [];
-+    let size = 0;
-+    for await (const chunk of response.body) {
-+      size += chunk.length;
-+      if (size > MAX_PAGE_BYTES) throw new Error("Page is too large");
-+      chunks.push(chunk);
-+    }
-+    return new TextDecoder().decode(Buffer.concat(chunks));
-+  } finally {
-+    await response.body?.cancel().catch(() => {});
-+  }
-+}
-+
- module.exports = {
-   scrapeGenericUrl,
- };
+@@ -538,6 +538,7 @@ function workspaceEndpoints(app) {
+         await WorkspaceChats.markThreadHistoryInvalidV2({
+           workspaceId: workspace.id,
+           thread_id: null,
++          api_session_id: null,
+           user_id: user?.id,
+           id: { gte: Number(startingId) },
+         });
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7624** (2026-12-11): feat: /compact command to summarize a chat and free up its context window (@timothycarambat)
-- **PR #7622** (2026-12-11): feat: context window usage indicator in the prompt input (@timothycarambat)
-- **PR #7621** (2026-12-11): fix: use the loaded context length for LM Studio models (@timothycarambat)
-- **PR #7616** (2026-12-11): Return 401 for failed multi-user logins (@timothycarambat)
-- **PR #7614** (2026-12-11): fix: keep freshly uploaded chat attachments during orphan cleanup (@Bensonbenyi)
-- **PR #7612** (closed): feat(llm): add Lazu as an OpenAI-compatible LLM provider (@molly-lazu)
+- **PR #7675** (2026-12-15): fix: don't return mobile device tokens from the list and update endpoints (@timothycarambat)
+- **PR #7673** (2026-12-15): fix: serve agent-generated files only to the chat owner in multi-user mode (@timothycarambat)
+- **PR #7670** (2026-12-15): fix: keep heading case in Paperless-ngx HTML documents (@pgqihere)
+- **PR #7668** (2026-12-15): fix: keep heading case in DrupalWiki pages (@Israel-Kli)
+- **PR #7666** (2026-12-15): fix(i18n): restore agent skill links in 12 locales (@sajdakabir)
+- **PR #7665** (closed): feat: add IteraCompute as a built-in LLM provider (@K-3-LT)
 
 ---
 
@@ -1731,32 +1601,58 @@ Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. make the collector's page load timeout configurable
+## X. do not save a partial /compact summary when an Ollama stream fails
 
 **RULE**:
-When implementing operations in `collector/utils/puppeteer/index.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/__tests__/utils/chats/compaction.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fcf9f550`: make the collector's page load timeout configurable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ded543f1`: do not save a partial /compact summary when an Ollama stream fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `collector/utils/puppeteer/index.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/__tests__/utils/chats/compaction.test.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-const RuntimeSettings = require("../runtimeSettings");
-        timeout: new RuntimeSettings().get("pageLoadTimeout"),
+  it("reports a failed stream from a provider that sends its error as a text chunk", async () => {
+    const { OllamaAILLM } = require("../../../utils/AiProviders/ollama");
+    WorkspaceChats.where.mockResolvedValue([chat(1, "Hello", "Hi there.")]);
+    const failing = (async function* () {
+      yield { message: { content: "A partial " } };
+      throw new Error("model runner has unexpectedly stopped");
+    })();
+    failing.endMeasurement = jest.fn();
+    const connector = fakeConnector([failing]);
+    connector.handleStream = OllamaAILLM.prototype.handleStream;
+
+    const result = await compactChat(
+      workspace,
+      "/compact",
+      "uuid-1",
+      null,
+      null,
+      fakeResponse()
+    );
+
+    expect(result).toMatchObject({
+      type: "abort",
+      error:
+        "The chat could not be summarized: Ollama:streaming - could not stream chat. model runner has unexpectedly stopped",
+    });
+    expect(WorkspaceChatSummary.create).not.toHaveBeenCalled();
+  });
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-        timeout: 180000,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fcf9f550` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ded543f1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

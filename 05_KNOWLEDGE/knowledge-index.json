@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T15:21:03.864Z",
+  "last_updated": "2026-12-15T15:38:16.621Z",
   "total_verified_learnings": 9325,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36044,
+  "total_items": 36051,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113654,10 +113654,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "repository": "Mintplex-Labs/anything-llm",
-      "source_version": "53ac2230",
-      "content_hash": "930ca3a21fd28af4415b34a4e7bee7260bbfcc7edbe6ba985173ab83e3581cb9",
+      "source_version": "b20ace64",
+      "content_hash": "357fbd736216b9326d7c7b1c1e5ae7fee68a643889312fad9c7696e541ad5e0f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T13:03:24.698Z"
+      "persisted_at": "2026-12-15T15:38:06.019Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm",
@@ -113666,10 +113666,10 @@
       "relative_path": "08_VERIFICATION/mintplex-labs-anything-llm-verification-protocol-empirical-defect-shield-for-min.md",
       "title": "Verification Protocol: Empirical Defect Shield for Mintplex-Labs/anything-llm",
       "repository": "Mintplex-Labs/anything-llm",
-      "source_version": "53ac2230",
-      "content_hash": "ef8c55580f9ae569390c07b738748a19e1f1e4873d643198c7921c22f7637dba",
+      "source_version": "b20ace64",
+      "content_hash": "63131e41a5032a9834ff0f8b9b74a577bced7256f88720580eb20def57f86aef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T13:03:24.924Z"
+      "persisted_at": "2026-12-15T15:38:06.355Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariants",
@@ -113691,9 +113691,9 @@
       "title": "Technical Construction Intelligence: mintplex-labs-anything-llm-learnings Core Invariants",
       "repository": "mintplex-labs-anything-llm-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4eb71d8d0149dffc174c7a1db58604fa904a9872ff196d8064c2ad83d49b09a",
+      "content_hash": "8a51b653ebb382f08303acb8f18a77446fb363a4dee728636ae993edafdaf231",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T13:03:29.596Z"
+      "persisted_at": "2026-12-15T15:38:16.353Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm-lea",
@@ -113703,9 +113703,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mintplex-labs-anything-llm-learnings",
       "repository": "mintplex-labs-anything-llm-learnings",
       "source_version": "HEAD",
-      "content_hash": "220d7dcfcdb47b86bf5653b4f66d7634f1a48242f12c1a1f2f880ea129a4725c",
+      "content_hash": "e36bb58f875aa2b92cf6eaff1992effb5286e6c69063668db766cfa773c6e40d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T13:03:29.822Z"
+      "persisted_at": "2026-12-15T15:38:16.621Z"
     },
     "candidate_directive-editor-add-scoped-ios-account-deletion": {
       "item_id": "candidate_directive-editor-add-scoped-ios-account-deletion",
@@ -228474,8 +228474,8 @@
       "slug": "moby-buildkit",
       "platform": "github",
       "source_url": "https://github.com/moby/buildkit",
-      "source_version": "686edfa5",
-      "content_hash": "f87a454a7ba8c7f8eedcf05c1b44ceb24f8fd899317b00757db02a0b2b628516",
+      "source_version": "abe3fd4e",
+      "content_hash": "1c16e39dda565b570feef6f0c3c44ff84fbccae085827e76f6bcefbd0811f3b1",
       "dossier_path": "07_PROJECT_LEARNING/moby-buildkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/moby-buildkit-learnings.md",
       "promoted_rules": [
@@ -228548,6 +228548,11 @@
           "number": 13525,
           "title": "Empirical Invariant Guard in mountopts_linux.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14186,
+          "title": "fix skipped status review issues",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228555,7 +228560,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T17:01:17.294Z",
+      "verified_at": "2026-12-15T15:38:01.504Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228597,10 +228602,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "repository": "moby/buildkit",
-      "source_version": "686edfa5",
-      "content_hash": "a7af383f8ac4b475add56fe267fd25cd7eb5f33042c65ff7b0db5965003d1c4c",
+      "source_version": "abe3fd4e",
+      "content_hash": "b9b7038c4c0ccc6edaab42bf59792db4dc4de483c02d3e6fd0cc590069a99d71",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T17:01:18.558Z"
+      "persisted_at": "2026-12-15T15:38:02.539Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit",
@@ -228609,10 +228614,10 @@
       "relative_path": "08_VERIFICATION/moby-buildkit-verification-protocol-empirical-defect-shield-for-moby-buildkit.md",
       "title": "Verification Protocol: Empirical Defect Shield for moby/buildkit",
       "repository": "moby/buildkit",
-      "source_version": "686edfa5",
-      "content_hash": "897b549ec9b2b83a563471eb323957f733ef10d0fe73e3784a0911c0bbd25a72",
+      "source_version": "abe3fd4e",
+      "content_hash": "c6cd27481bae2689e4044174ce1f47c1025c979d907d9fee87ea37430a2a12b4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T17:01:18.902Z"
+      "persisted_at": "2026-12-15T15:38:02.799Z"
     },
     "learn-github-tailscale-tailscale": {
       "learning_id": "learn-github-tailscale-tailscale",
@@ -229115,9 +229120,9 @@
       "title": "Architecture Intelligence: moby-buildkit-learnings Core Invariants",
       "repository": "moby-buildkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "229ab5f0744ef4def8b28c68e518f3fe2cfe68b7bdb2678405d4fdbc541fb8b5",
+      "content_hash": "e0bb5bcc98630aadf7f26c68231db1032c3d051c0e0ec654b7edebce18ab928a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T23:29:37.217Z"
+      "persisted_at": "2026-12-15T15:38:14.793Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit-learnings",
@@ -229127,9 +229132,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for moby-buildkit-learnings",
       "repository": "moby-buildkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "f22dd27334a4ee1ed6118138bbddc4efb5b2deb600f03545dbffb248a6d25288",
+      "content_hash": "3db49a70099ece42f666c555ef406dff10eb8b07f234efa2107cd521ed8564a4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T23:29:37.481Z"
+      "persisted_at": "2026-12-15T15:38:15.052Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants",
@@ -253274,8 +253279,8 @@
       "slug": "mintplex-labs-anything-llm",
       "platform": "github",
       "source_url": "https://github.com/Mintplex-Labs/anything-llm",
-      "source_version": "53ac2230",
-      "content_hash": "dcd4b20e9099bfcf7b6367fef0d6e60e7a65d491f896377d2328b5dfb5370b99",
+      "source_version": "b20ace64",
+      "content_hash": "4baf7e0ab436ffb0c0b6c0770f2ff5fab234311eec95d8b667af2bd39345de45",
       "dossier_path": "07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
       "promoted_rules": [
@@ -253358,6 +253363,11 @@
           "number": 13695,
           "title": "make the collector's page load timeout configurable",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14187,
+          "title": "do not save a partial /compact summary when an Ollama stream fails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -253365,7 +253375,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T13:03:23.849Z",
+      "verified_at": "2026-12-15T15:38:05.055Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -327135,14 +327145,19 @@
       "slug": "sindresorhus-got",
       "platform": "github",
       "source_url": "https://github.com/sindresorhus/got",
-      "source_version": "c196ad00",
-      "content_hash": "a5d3b1a6d867a439aba3786adefc686b04eda6f137af29c550b6199ff8c444fe",
+      "source_version": "566cf21b",
+      "content_hash": "81bd3429f76c62fa61f4010889f698e731157e503ab40c68866caaa6133bd81b",
       "dossier_path": "07_PROJECT_LEARNING/sindresorhus-got-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sindresorhus-got-learnings.md",
       "promoted_rules": [
         {
           "number": 9625,
           "title": "Empirical Invariant Guard in create.ts",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14185,
+          "title": "documentation drift in the hooks, timeout, https and cache contracts",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -327151,7 +327166,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-20T19:25:02.317Z",
+      "verified_at": "2026-12-15T15:37:56.326Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -327193,10 +327208,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sindresorhus-got-technical-construction-intelligence-sindresorhus-got-core-invar.md",
       "title": "Technical Construction Intelligence: sindresorhus/got Core Invariants",
       "repository": "sindresorhus/got",
-      "source_version": "c196ad00",
-      "content_hash": "2397845ef5a6a2c4631214a17592d3796565803bff31429d17e2677b2fe7a771",
+      "source_version": "566cf21b",
+      "content_hash": "510ef45a2cf4d6bf5e97b9b8fdf651131cfe0a0778f8ffdd0fb99b3a5b2121d3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-20T19:25:02.891Z"
+      "persisted_at": "2026-12-15T15:37:57.288Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sindresorhus-got": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sindresorhus-got",
@@ -327205,10 +327220,10 @@
       "relative_path": "08_VERIFICATION/sindresorhus-got-verification-protocol-empirical-defect-shield-for-sindresorhus-.md",
       "title": "Verification Protocol: Empirical Defect Shield for sindresorhus/got",
       "repository": "sindresorhus/got",
-      "source_version": "c196ad00",
-      "content_hash": "f01e281ba5719f114acd942f07f78ad1d8fac480d4a1dedc57011ab032f351fe",
+      "source_version": "566cf21b",
+      "content_hash": "d62932f0170168007ac04a9c06b88d4c0cc2a029ca27f10731932d13f469a4dc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-20T19:25:03.051Z"
+      "persisted_at": "2026-12-15T15:37:57.682Z"
     },
     "learn-github-stikdebug-stikdebug": {
       "learning_id": "learn-github-stikdebug-stikdebug",
@@ -327327,9 +327342,9 @@
       "title": "Technical Construction Intelligence: sindresorhus-got-learnings Core Invariants",
       "repository": "sindresorhus-got-learnings",
       "source_version": "HEAD",
-      "content_hash": "94f8b1a2705b992b52f9e1a6994434a8236a135a6bb3a4a8469e98f5f1432f56",
+      "content_hash": "f2d1f331b3494fd530ec700de36418694296e0e04417fba0c83692df19e45106",
       "domain_letter": "H",
-      "persisted_at": "2026-11-20T19:25:16.787Z"
+      "persisted_at": "2026-12-15T15:38:11.353Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sindresorhus-got-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sindresorhus-got-learnings",
@@ -327339,9 +327354,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sindresorhus-got-learnings",
       "repository": "sindresorhus-got-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c8e3582fe1f9965870b14e59b2851116c4dcbac2d7ecf1155ff52dcf270f901",
+      "content_hash": "b6f4dc086c4f91d7da5b1d0dc62cd0472451f47f8291c58cd2ae923dcc7f00ac",
       "domain_letter": "K",
-      "persisted_at": "2026-11-20T19:25:16.963Z"
+      "persisted_at": "2026-12-15T15:38:11.616Z"
     },
     "domain_intelligence-technical-construction-intelligence-stikdebug-stikdebug-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-stikdebug-stikdebug-learnings-core-invariant",
@@ -504349,6 +504364,96 @@
       "content_hash": "99399fd588eb3255a2a142ed9aaa25820ad8a098ae5765505c67769900f5f401",
       "domain_letter": "D",
       "persisted_at": "2026-12-15T15:21:00.016Z"
+    },
+    "rule-14185": {
+      "learning_id": "rule-14185",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14185,
+      "title": "documentation drift in the hooks, timeout, https and cache contracts",
+      "source_url": "https://github.com/sindresorhus/got",
+      "source_version": "566cf21b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T15:37:56.326Z"
+    },
+    "candidate_directive-documentation-drift-in-the-hooks-timeout-https-and-cache-contracts": {
+      "item_id": "candidate_directive-documentation-drift-in-the-hooks-timeout-https-and-cache-contracts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8QGU-documentation-drift-in-the-hooks-timeout-https-and-cache-contracts.md",
+      "title": "documentation drift in the hooks, timeout, https and cache contracts",
+      "repository": "sindresorhus-got-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a898fc3962fe802e07d0973a058b3920d0c41292fb1949ae3f98845dadf62278",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-15T15:38:11.071Z"
+    },
+    "rule-14186": {
+      "learning_id": "rule-14186",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14186,
+      "title": "fix skipped status review issues",
+      "source_url": "https://github.com/moby/buildkit",
+      "source_version": "abe3fd4e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T15:38:01.504Z"
+    },
+    "candidate_directive-fix-skipped-status-review-issues": {
+      "item_id": "candidate_directive-fix-skipped-status-review-issues",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8JMQ-fix-skipped-status-review-issues.md",
+      "title": "fix skipped status review issues",
+      "repository": "moby/buildkit",
+      "source_version": "abe3fd4e",
+      "content_hash": "92233ac8db5f7ef6de8a2389caaae376fc50f6b40183bdd86bbc60e370b36ae9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T15:38:02.211Z"
+    },
+    "rule-14187": {
+      "learning_id": "rule-14187",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14187,
+      "title": "do not save a partial /compact summary when an Ollama stream fails",
+      "source_url": "https://github.com/Mintplex-Labs/anything-llm",
+      "source_version": "b20ace64",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-15T15:38:05.055Z"
+    },
+    "candidate_directive-do-not-save-a-partial-compact-summary-when-an-ollama-stream-fails": {
+      "item_id": "candidate_directive-do-not-save-a-partial-compact-summary-when-an-ollama-stream-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8UB1-do-not-save-a-partial-compact-summary-when-an-ollama-stream-fails.md",
+      "title": "do not save a partial /compact summary when an Ollama stream fails",
+      "repository": "mintplex-labs-anything-llm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "05c01f19f8262524520607394f8ea43d9063aef2183058ae32c0dc1cc9d54989",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-15T15:38:16.046Z"
+    },
+    "candidate_directive-solver-fix-skipped-status-review-issues": {
+      "item_id": "candidate_directive-solver-fix-skipped-status-review-issues",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8T3U-solver-fix-skipped-status-review-issues.md",
+      "title": "solver: fix skipped status review issues",
+      "repository": "moby-buildkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "94d5a6e1a857d63670607415198c2bef4f8421f59f85008cde27de66470239f5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-15T15:38:14.496Z"
     }
   },
   "ai-builder-brain": {

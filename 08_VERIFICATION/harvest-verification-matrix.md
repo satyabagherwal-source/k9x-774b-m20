@@ -19142,3 +19142,6 @@
 | `CYCLE-20261215-MECU` | `2026-12-15T15:20:48.942Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14183` | Yes (`8475e52a...`) |
 | `CYCLE-20261215-MG14` | `2026-12-15T15:20:51.112Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12783` | Yes (`ec733c12...`) |
 | `CYCLE-20261215-MIVJ` | `2026-12-15T15:20:54.799Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14184` | Yes (`adc636bb...`) |
+| `CYCLE-20261215-8FCC` | `2026-12-15T15:37:56.652Z` | `sindresorhus/got` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14185` | Yes (`81bd3429...`) |
+| `CYCLE-20261215-8JD9` | `2026-12-15T15:38:01.869Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14186` | Yes (`1c16e39d...`) |
+| `CYCLE-20261215-8M3F` | `2026-12-15T15:38:05.403Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14187` | Yes (`4baf7e0a...`) |

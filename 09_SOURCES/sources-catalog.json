@@ -2113,10 +2113,10 @@
     "repository": "moby/buildkit",
     "platform": "github",
     "sourceUrl": "https://github.com/moby/buildkit",
-    "sourceVersion": "686edfa5",
+    "sourceVersion": "abe3fd4e",
     "license": "Apache-2.0",
-    "contentHash": "f87a454a7ba8c7f8eedcf05c1b44ceb24f8fd899317b00757db02a0b2b628516",
-    "lastHarvestedAt": "2026-12-11T17:01:17.729Z",
+    "contentHash": "1c16e39dda565b570feef6f0c3c44ff84fbccae085827e76f6bcefbd0811f3b1",
+    "lastHarvestedAt": "2026-12-15T15:38:01.873Z",
     "learningId": "learn-github-moby-buildkit"
   },
   "microsoft-agent-governance-toolkit": {
@@ -6473,10 +6473,10 @@
     "repository": "Mintplex-Labs/anything-llm",
     "platform": "github",
     "sourceUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "sourceVersion": "53ac2230",
+    "sourceVersion": "b20ace64",
     "license": "MIT",
-    "contentHash": "dcd4b20e9099bfcf7b6367fef0d6e60e7a65d491f896377d2328b5dfb5370b99",
-    "lastHarvestedAt": "2026-12-12T13:03:24.145Z",
+    "contentHash": "4baf7e0ab436ffb0c0b6c0770f2ff5fab234311eec95d8b667af2bd39345de45",
+    "lastHarvestedAt": "2026-12-15T15:38:05.407Z",
     "learningId": "learn-github-mintplex-labs-anything-llm"
   },
   "shadcn-ui-taxonomy": {
@@ -9553,10 +9553,10 @@
     "repository": "sindresorhus/got",
     "platform": "github",
     "sourceUrl": "https://github.com/sindresorhus/got",
-    "sourceVersion": "c196ad00",
+    "sourceVersion": "566cf21b",
     "license": "MIT",
-    "contentHash": "a5d3b1a6d867a439aba3786adefc686b04eda6f137af29c550b6199ff8c444fe",
-    "lastHarvestedAt": "2026-11-20T19:25:02.521Z",
+    "contentHash": "81bd3429f76c62fa61f4010889f698e731157e503ab40c68866caaa6133bd81b",
+    "lastHarvestedAt": "2026-12-15T15:37:56.656Z",
     "learningId": "learn-github-sindresorhus-got"
   },
   "sdwebimage-sdwebimageswiftui": {

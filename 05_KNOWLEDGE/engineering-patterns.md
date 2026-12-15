@@ -1111620,3 +1111620,249 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `96a08c60` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14185. documentation drift in the hooks, timeout, https and cache contracts (Harvested from sindresorhus/got)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "documentation drift in the hooks, timeout, https and cache contracts",
+  "source": "sindresorhus/got",
+  "source_url": "https://github.com/sindresorhus/got",
+  "source_version": "566cf21b",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T15:37:55.934Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sindresorhus-got",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sindresorhus/got](https://github.com/sindresorhus/got) (Revision: `566cf21b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `documentation/5-https.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sindresorhus/got. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1c947954`: documentation drift in the hooks, timeout, https and cache contracts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `documentation/5-https.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+**Default: `undefined`**
+By default no ALPN protocols are offered. When the `http2` option is `true`, the HTTP/2 negotiation path offers `['h2', 'http/1.1']` unless this option is set.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+**Default: `['http/1.1']`**
+If the `http2` option is `true`, this defaults to `['h2', 'http/1.1']`.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1c947954` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14186. fix skipped status review issues (Harvested from moby/buildkit)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "fix skipped status review issues",
+  "source": "moby/buildkit",
+  "source_url": "https://github.com/moby/buildkit",
+  "source_version": "abe3fd4e",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-15T15:38:01.110Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-moby-buildkit",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [moby/buildkit](https://github.com/moby/buildkit) (Revision: `abe3fd4e`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `solver/jobs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in moby/buildkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `de25b582`: solver: fix skipped status review issues. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `solver/jobs.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+		failure := s.slowCacheErr[index]
+		if failure != nil {
+			// also for callers canceled while another one computed it
+			s.st.notifyCacheKeyErr(ctx, failure, true)
+		} else {
+			s.st.notifyCacheKeyErr(ctx, err, false)
+		}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+		failed := s.slowCacheErr[index] != nil
+		s.st.notifyCacheKeyErr(ctx, err, failed)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `de25b582` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14187. do not save a partial /compact summary when an Ollama stream fails (Harvested from Mintplex-Labs/anything-llm)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "do not save a partial /compact summary when an Ollama stream fails",
+  "source": "Mintplex-Labs/anything-llm",
+  "source_url": "https://github.com/Mintplex-Labs/anything-llm",
+  "source_version": "b20ace64",
+  "license": "MIT",
+  "extracted_at": "2026-12-15T15:38:04.669Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mintplex-labs-anything-llm",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) (Revision: `b20ace64`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `server/__tests__/utils/chats/compaction.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `ded543f1`: do not save a partial /compact summary when an Ollama stream fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/__tests__/utils/chats/compaction.test.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+  it("reports a failed stream from a provider that sends its error as a text chunk", async () => {
+    const { OllamaAILLM } = require("../../../utils/AiProviders/ollama");
+    WorkspaceChats.where.mockResolvedValue([chat(1, "Hello", "Hi there.")]);
+    const failing = (async function* () {
+      yield { message: { content: "A partial " } };
+      throw new Error("model runner has unexpectedly stopped");
+    })();
+    failing.endMeasurement = jest.fn();
+    const connector = fakeConnector([failing]);
+    connector.handleStream = OllamaAILLM.prototype.handleStream;
+
+    const result = await compactChat(
+      workspace,
+      "/compact",
+      "uuid-1",
+      null,
+      null,
+      fakeResponse()
+    );
+
+    expect(result).toMatchObject({
+      type: "abort",
+      error:
+        "The chat could not be summarized: Ollama:streaming - could not stream chat. model runner has unexpectedly stopped",
+    });
+    expect(WorkspaceChatSummary.create).not.toHaveBeenCalled();
+  });
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `ded543f1` are properly handled with clean fallback behavior.

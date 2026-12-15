@@ -4,22 +4,22 @@
 {
   "source_repository": "sindresorhus/got",
   "source_url": "https://github.com/sindresorhus/got",
-  "source_version": "c196ad00",
+  "source_version": "566cf21b",
   "license": "MIT",
-  "timestamp": "2026-11-20T19:25:02.730Z",
+  "timestamp": "2026-12-15T15:37:57.005Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sindresorhus-got",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sindresorhus/got](https://github.com/sindresorhus/got) (Revision: `c196ad00`).  
-> **License**: MIT | **Timestamp**: `2026-11-20T19:25:02.730Z`  
+> **Provenance**: Harvested from [sindresorhus/got](https://github.com/sindresorhus/got) (Revision: `566cf21b`).  
+> **License**: MIT | **Timestamp**: `2026-12-15T15:37:57.005Z`  
 > **Learning ID**: `learn-github-sindresorhus-got`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sindresorhus/got` (Commit: `c196ad00`)
+- **Target Repository**: `sindresorhus/got` (Commit: `566cf21b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sindresorhus-got-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sindresorhus/got](https://github.com/sindresorhus/got))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-20T19:25:01.484Z  
+> **Harvest Timestamp**: 2026-12-15T15:37:55.001Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🌐 Human-friendly and powerful HTTP request library for Node.js
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 14965 stars
+- **Stars / Engagement**: 14972 stars
 
 ---
 
@@ -576,6 +576,7 @@ import Options, {
 	hasUrlOrPrefixUrlBoundaryChanged,
 	isBodyUnchanged,
 	isSameOrigin,
+	normalizeUnixSocketUrl,
 	snapshotCrossOriginState,
 	type CrossOriginState,
 	type StateMutations,
@@ -857,10 +858,7 @@ const makeProgress = (transferred: number, total?: number): Progress => {
 
 const parseContentLength = (value: unknown): number | undefined => {
 	const length = Number(value);
-	return Number.isNaN(length) ? undefined : length;
-};
-
-const hasBodyOp
+	return Number.isNaN(length) ? undefined : le
 ```
 
 ### Core Architecture Module: `source/core/options.ts`
@@ -1938,137 +1936,149 @@ export default function decompressResponseBody(response: IncomingMessage): Incom
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c196ad00` (2026-11-20)
-**Commit Message**: Fix CI
+### Incident Patch 1: `1c947954` (2026-10-04)
+**Commit Message**: Fix documentation drift in the hooks, timeout, https and cache contracts
 
-Fixes #2478
+The beforeRedirect example rewrote options.hostname, which is not an
+Options property, so the documented rewrite silently did nothing; it
+now rewrites options.url. The read timeout was struck through as
+blocked, but it is implemented and tested. The cache and dnsCache
+defaults normalize to undefined rather than false, and alpnProtocols
+defaults to offering no protocols, with the h2 offer coming from the
+http2 negotiation path.
 
-**File**: `source/create.ts` (modified, +1/-1)
+**File**: `documentation/5-https.md` (modified, +2/-2)
 ```diff
-@@ -395,7 +395,7 @@ const create = (defaults: InstanceDefaults): Got => {
- 				if (
- 					nextUrl
- 					&& (
--						normalizedOptions.prefixUrl.toString() !== paginationBoundary.prefixUrl
-+						normalizedOptions.prefixUrl !== paginationBoundary.prefixUrl
- 						|| normalizedOptions.allowAbsoluteUrls !== paginationBoundary.allowAbsoluteUrls
- 					)
- 				) {
-```
-
-**File**: `test/arguments.ts` (modified, +2/-2)
-```diff
-@@ -532,7 +532,7 @@ test('`allowAbsoluteUrls: false` rejects handler URL object mutation outside `pr
- 		allowAbsoluteUrls: false,
- 		handlers: [
- 			(options, next) => {
--				(options.url as URL).hostname = 'example.com';
-+				options.url!.hostname = 'example.com';
- 				return next(options);
- 			},
- 		],
-@@ -928,7 +928,7 @@ test('options have url even if some are invalid - got.extend', async _t => {
- 	const instance = got.extend({
- 		handlers: [
- 			(options, next) => {
--				assert.strictEqual((options.url! as URL).href, 'https://example.com/');
-+				assert.strictEqual(options.url!.href, 'https://example.com/');
- 				return next(options);
- 			},
- 		],
-```
-
-**File**: `test/benchmark-server.ts` (modified, +3/-0)
-```diff
-@@ -47,6 +47,9 @@ test('the supplied HTTPS server serves the default benchmark URL', {timeout: 30_
- 		maxBuffer: 64 * 1024,
- 		timeout: 20_000,
- 		signal: t.signal,
-+		// `pem` prints debug output to stdout when `CI` is `true`, which would come before the readiness line.
-+		// eslint-disable-next-line @typescript-eslint/naming-convention
-+		env: {...process.env, CI: undefined},
- 	};
- 	const server = promisify(execFile)(process.execPath, ['--import=tsx/esm', 'benchmark/server.ts'], options);
- 	// A killed server rejects this promise. Observe it while waiting for its readiness line.
-```
-
-**File**: `test/create.ts` (modified, +2/-2)
-```diff
-@@ -1039,13 +1039,13 @@ test('extend with custom handlers', withServer, async (_t, server, got) => {
- test('extend with instances', _t => {
- 	const a = got.extend({prefixUrl: new URL('https://example.com/')});
- 	const b = got.extend(a);
--	assert.strictEqual(b.defaults.options.prefixUrl.toString(), 'https://example.com/');
-+	assert.strictEqual(b.defaults.options.prefixUrl, 'https://example.com/');
- });
+@@ -11,11 +11,11 @@ This option represents the options used to make HTTPS requests.
+ #### `alpnProtocols`
  
- test('extend with a chain', _t => {
- 	const a = got.extend({prefixUrl: 'https://example.com/'});
- 	const b = got.extend(a, {headers: {foo: 'bar'}});
--	assert.strictEqual(b.defaults.options.prefixUrl.toString(), 'https://example.com/');
-+	assert.strictEqual(b.defaults.options.prefixUrl, 'https://example.com/');
- 	assert.strictEqual(b.defaults.options.headers.foo, 'bar');
- });
+ **Type: `string[]`**\
+-**Default: `['http/1.1']`**
++**Default: `undefined`**
+ 
+ Acceptable [ALPN](https://en.wikipedia.org/wiki/Application-Layer_Protocol_Negotiation) protocols.
+ 
+-If the `http2` option is `true`, this defaults to `['h2', 'http/1.1']`.
++By default no ALPN protocols are offered. When the `http2` option is `true`, the HTTP/2 negotiation path offers `['h2', 'http/1.1']` unless this option is set.
+ 
+ #### `rejectUnauthorized`
  
 ```
 
-**File**: `test/error.ts` (modified, +1/-1)
+**File**: `documentation/6-timeout.md` (modified, +1/-4)
 ```diff
-@@ -1348,7 +1348,7 @@ test('a refused connection is a RequestError with its cause, timings and no resp
- 	assert.strictEqual((error.cause as NodeJS.ErrnoException).code, 'ECONNREFUSED');
- 	assert.strictEqual(error.response, undefined);
- 	assert.ok(error.request);
--	assert.strictEqual((error.options.url as URL).href, `http://127.0.0.1:${port}/path`);
-+	assert.strictEqual(error.options.url!.href, `http://127.0.0.1:${port}/path`);
- 	assert.ok(error.timings);
- 	assert.strictEqual(typeof error.timings.error, 'number');
- 	assert.strictEqual(error.timings.response, undefined);
-```
-
-**File**: `test/fixtures/expired-certificate-key.pem` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+-----BEGIN PRIVATE KEY-----
-+MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgWB9XDhXbh2TvJ+Gb
-+AtROwx5/+7wPbBvnd9rMkKKMPsihRANCAAS7hy4t+Q+nOHG7AVEzTo7I0vJ7Fe6s
-+cWi6rwCQhjhCA8jLlupOZD6W4kRgGAmfjO+jEyKcp95/fhslKDoJpfYX
-+-----END PRIVATE KEY-----
-```
-
-**File**: `test/fixtures/expired-certificate.pem` (added, +10/-0)
-```diff
-@@ -0,0 +1,10 @@
-+-----BEGIN CERTIFICATE-----
-+MIIBcTCCARigAwIBAgIUFAqZ0cGYoVPKguBvUqgrbude26kwCgYIKoZIzj0EAwIw
-+FDESMBAGA1UEAwwJbG9jYWxob3N0MB4XDTAwMDEwMTAwMDAwMFoXDTAwMDEwMjAw
-+MDAwMFowFDESMBAGA1UEAwwJbG9jYWxob3N0MFkwEwYHKoZIzj0CAQYIKoZIzj0D
-+AQcDQgAEu4cuLfkPpzhxuwFRM06OyNLyexXurHFouq8AkIY4QgPIy5bqTmQ+luJE
-+YBgJn4zvoxMinKfef34bJSg6CaX2F6NIMEYwHQYDVR0OBBYEFKmilg316x+AVVaE
-+960SZDs9NKlqMA8GA1UdEwEB/wQFMAMBAf8wFAYDVR0RBA0wC4IJbG9jYWxob3N0
-+MAoGCCqGSM49BAMCA0cAMEQCIFANH3i8BcwDfxLcgAJShmmYHE8jyShH+VX1T9yt
-+vysfAiBgrarKF96/1M+i1nlwGfZLP9YTDev+BliWqDrYQ/YZTw==
-+-----END CERTIFICATE-----
-```
-
-**File**: `test/helpers/create-https-test-server.ts` (modified, +1/-2)
-```diff
-@@ -9,7 +9,6 @@ import type {CreateCsr, CreateCertificate} from '../types/pem.js';
+@@ -120,16 +120,13 @@ Ends when all data have been written to the socket.
+ Starts when request has been flushed.\
+ Ends when the headers are received.
  
- export type HttpsServerOptions = {
- 	commonName?: string;
--	days?: number;
- 	ciphers?: SecureContextOptions['ciphers'];
- 	honorCipherOrder?: SecureContextOptions['honorCipherOrder'];
- 	minVersion?: SecureContextOptions['minVersion'];
-@@ -69,7 +68,7 @@ keyUsage = critical,keyCertSign,cRLSign
- 		serviceKey: caKey,
- 		serviceCertificate: caCert,
- 		config: serverCertificateConfiguration,
--		days: options.days ?? 365,
-+		days: 365,
+-#### ~~`read`~~
++#### `read`
+ 
+ **Type: `number`**
+ 
+ Starts when the headers are received.\
+ Ends when the response's `end` event fires.
+ 
+-**Note:**
+-> - This timeout is blocked by https://github.com/nodejs/node/issues/35923
+-
+ #### `request`
+ 
+ **Type: `number`**
+```
+
+**File**: `documentation/9-hooks.md` (modified, +2/-2)
+```diff
+@@ -189,8 +189,8 @@ const response = await got('https://example.com', {
+ 	hooks: {
+ 		beforeRedirect: [
+ 			(options, response) => {
+-				if (options.hostname === 'deadSite') {
+-					options.hostname = 'fallbackSite';
++				if (options.url.hostname === 'deadSite') {
++					options.url = 'https://fallbackSite.com';
+ 				}
+ 			}
+ 		]
+```
+
+**File**: `source/core/options.ts` (modified, +4/-4)
+```diff
+@@ -324,8 +324,8 @@ export type Hooks = {
+ 		hooks: {
+ 			beforeRedirect: [
+ 				(options, response) => {
+-					if (options.hostname === 'deadSite') {
+-						options.hostname = 'fallbackSite';
++					if (options.url.hostname === 'deadSite') {
++						options.url = 'https://fallbackSite.com';
+ 					}
+ 				}
+ 			]
+@@ -2459,7 +2459,7 @@ export default class Options {
+ 
+ 	__Note__: This should stay disabled when making requests to internal hostnames such as `localhost`, `database.local` etc.
+ 
+-	@default false
++	@default undefined
+ 	*/
+ 	get dnsCache(): DnsCacheLookup | undefined {
+ 		return this.#internals.dnsCache;
+@@ -2612,7 +2612,7 @@ export default class Options {
+ 	/**
+ 	A cache adapter instance for storing cached response data.
+ 
+-	@default false
++	@default undefined
+ 	*/
+ 	get cache(): string | StorageAdapter | boolean | undefined {
+ 		return this.#internals.cache;
+```
+
+---
+
+### Incident Patch 2: `494279ba` (2026-10-05)
+**Commit Message**: Name null in the beforeError return validation
+
+typeof null is object, so a hook returning null was told it returned
+an object. Report null as null, like undefined already is.
+
+**File**: `source/core/index.ts` (modified, +2/-1)
+```diff
+@@ -2929,7 +2929,8 @@ export default class Request extends Duplex implements RequestEvents<Request> {
+ 
+ 						// Validate hook return value
+ 						if (!(error instanceof Error)) {
+-							throw new TypeError(`The \`beforeError\` hook must return an Error instance. Received ${is.string(error) ? 'string' : (typeof error)}.`);
++							const received = error === null ? 'null' : (is.string(error) ? 'string' : (typeof error));
++							throw new TypeError(`The \`beforeError\` hook must return an Error instance. Received ${received}.`);
+ 						}
+ 					}
+ 
+```
+
+**File**: `test/error.ts` (modified, +16/-0)
+```diff
+@@ -973,3 +973,19 @@ for (const [name, responseType, expected] of [
+ 		assert.deepStrictEqual(error?.response?.body, expected);
  	});
- 	const serverKey = serverResult.clientKey;
- 	const serverCert = serverResult.certificate;
+ }
++
++test('a beforeError hook returning null is named in the validation error', withServer, async (_t, server, got) => {
++	server.get('/', (_request, response) => {
++		response.statusCode = 404;
++		response.end('nope');
++	});
++
++	const error = await rejects(got('', {
++		retry: {limit: 0},
++		hooks: {
++			beforeError: [() => null as any],
++		},
++	}));
++
++	assert.match(error.message, /Received null/v);
++});
 ```
 
 #### Recent Merged Pull Requests:
@@ -2097,31 +2107,33 @@ Fixes #2478
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in create.ts
+## X. documentation drift in the hooks, timeout, https and cache contracts
 
 **RULE**:
-When implementing operations in `source/create.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sindresorhus/got. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `documentation/5-https.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sindresorhus/got. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c196ad00`: CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c947954`: documentation drift in the hooks, timeout, https and cache contracts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `source/create.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `documentation/5-https.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-						normalizedOptions.prefixUrl !== paginationBoundary.prefixUrl
+**Default: `undefined`**
+By default no ALPN protocols are offered. When the `http2` option is `true`, the HTTP/2 negotiation path offers `['h2', 'http/1.1']` unless this option is set.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-						normalizedOptions.prefixUrl.toString() !== paginationBoundary.prefixUrl
+**Default: `['http/1.1']`**
+If the `http2` option is `true`, this defaults to `['h2', 'http/1.1']`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c196ad00` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c947954` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

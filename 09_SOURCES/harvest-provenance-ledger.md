@@ -19175,3 +19175,6 @@ Every entry in this ledger must capture:
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `e7a7d5c8` | Multi-dimensional audit evidence | 2026-12-15T15:20:48.948Z |
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `2912f3f0` | Multi-dimensional audit evidence | 2026-12-15T15:20:51.118Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `9cd3baea` | Multi-dimensional audit evidence | 2026-12-15T15:20:54.805Z |
+| `learn-github-sindresorhus-got` | `https://github.com/sindresorhus/got` | `566cf21b` | Multi-dimensional audit evidence | 2026-12-15T15:37:56.656Z |
+| `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `abe3fd4e` | Multi-dimensional audit evidence | 2026-12-15T15:38:01.873Z |
+| `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `b20ace64` | Multi-dimensional audit evidence | 2026-12-15T15:38:05.407Z |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T15:21:03.082Z",
+  "last_updated": "2026-12-15T15:38:16.046Z",
   "directives": [
     {
       "id": "CD-001",
@@ -151741,6 +151741,68 @@
       "source_repo": "gravitl-netmaker",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C67007-empirical-invariant-guard-in-hosts-go.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-8QGU",
+      "directive_title": "documentation drift in the hooks, timeout, https and cache contracts",
+      "source_repo": "sindresorhus-got-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8QGU-documentation-drift-in-the-hooks-timeout-https-and-cache-contracts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-8JMQ",
+      "directive_title": "fix skipped status review issues",
+      "source_repo": "moby/buildkit",
+      "source_commit": "abe3fd4e",
+      "staged_file": "11_INBOX/candidate-directives/CD-8JMQ-fix-skipped-status-review-issues.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8UB1",
+      "directive_title": "do not save a partial /compact summary when an Ollama stream fails",
+      "source_repo": "mintplex-labs-anything-llm-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8UB1-do-not-save-a-partial-compact-summary-when-an-ollama-stream-fails.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F5F915",
+      "directive_title": "documentation drift in the hooks, timeout, https and cache contracts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sindresorhus-got",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F5F915-documentation-drift-in-the-hooks-timeout.md",
+      "staged_date": "2026-12-15"
+    },
+    {
+      "id": "CD-8T3U",
+      "directive_title": "solver: fix skipped status review issues",
+      "source_repo": "moby-buildkit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8T3U-solver-fix-skipped-status-review-issues.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-15",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-AC8712",
+      "directive_title": "do not save a partial /compact summary when an Ollama stream fails",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mintplex-labs-anything-llm",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AC8712-do-not-save-a-partial-compact-summary-wh.md",
       "staged_date": "2026-12-15"
     }
   ]

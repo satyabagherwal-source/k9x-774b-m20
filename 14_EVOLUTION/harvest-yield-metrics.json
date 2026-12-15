@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T15:20:54.813Z",
-  "total_cycles_completed": 18028,
-  "total_learnings_persisted": 18028,
-  "total_rules_promoted": 15355,
+  "last_updated": "2026-12-15T15:38:05.413Z",
+  "total_cycles_completed": 18031,
+  "total_learnings_persisted": 18031,
+  "total_rules_promoted": 15358,
   "history": [
-    {
-      "timestamp": "2026-12-14T15:34:23.755Z",
-      "repository": "mitmproxy/mitmproxy",
-      "learningId": "learn-github-mitmproxy-mitmproxy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T15:49:15.404Z",
-      "repository": "OpenMOSS-Team/MOSS-Image-Base",
-      "learningId": "learn-huggingface-openmoss-team-moss-image-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-14T15:49:18.478Z",
-      "repository": "xevrion/hatchzip",
-      "learningId": "learn-github-xevrion-hatchzip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-14T15:49:25.676Z",
       "repository": "kgateway-dev/kgateway",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-15T15:20:54.813Z",
       "repository": "StarRocks/starrocks",
       "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T15:37:56.662Z",
+      "repository": "sindresorhus/got",
+      "learningId": "learn-github-sindresorhus-got",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T15:38:01.880Z",
+      "repository": "moby/buildkit",
+      "learningId": "learn-github-moby-buildkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-15T15:38:05.413Z",
+      "repository": "Mintplex-Labs/anything-llm",
+      "learningId": "learn-github-mintplex-labs-anything-llm",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
