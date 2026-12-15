@@ -19134,3 +19134,7 @@
 | `CYCLE-20261215-0N6L` | `2026-12-15T14:35:54.333Z` | `hmlongco/Factory` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hmlongco-factory-learnings.md` | Yes (`59cac8ff...`) |
 | `CYCLE-20261215-0QQ4` | `2026-12-15T14:35:58.924Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14178` | Yes (`7ab2accc...`) |
 | `CYCLE-20261215-MTSH` | `2026-12-15T14:53:09.329Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14179` | Yes (`02181cce...`) |
+| `CYCLE-20261215-4NNO` | `2026-12-15T15:07:01.188Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`7beec0bd...`) |
+| `CYCLE-20261215-4UY9` | `2026-12-15T15:07:10.641Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14180` | Yes (`14208cf5...`) |
+| `CYCLE-20261215-4W6A` | `2026-12-15T15:07:12.226Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14181` | Yes (`ebb1323a...`) |
+| `CYCLE-20261215-4YCQ` | `2026-12-15T15:07:15.050Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14182` | Yes (`4116bb1a...`) |

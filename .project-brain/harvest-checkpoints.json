@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-15T14:53:09.348Z",
+  "last_updated": "2026-12-15T15:07:15.070Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3801,14 +3801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-defguard-defguard",
-      "content_hash": "a417a54f45ecfed449659433d4a7ee788bea3b5830320ae1e96c60ddb438a263",
-      "verified_at": "2026-12-14T18:16:07.122Z",
+      "content_hash": "ebb1323a5df3b13ddd45a556b4ca01ccbc37a048d38d7b7a13670db6bb95f100",
+      "verified_at": "2026-12-15T15:07:12.245Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T18:16:07.122Z"
+      "last_updated": "2026-12-15T15:07:12.245Z"
     },
     "tamagui/tamagui": {
       "repository": "tamagui/tamagui",
@@ -9471,14 +9471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yvgude-lean-ctx",
-      "content_hash": "335abf32e1f1f3c00ae2e8a630750195a7788d4b7d40636814d8d7bac7864d61",
-      "verified_at": "2026-12-14T01:37:36.021Z",
+      "content_hash": "7beec0bdcba889b37fe4953fc702162bf9f93ba7feacaf73fd1dbaa88266ed62",
+      "verified_at": "2026-12-15T15:07:01.317Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T01:37:36.021Z"
+      "last_updated": "2026-12-15T15:07:01.317Z"
     },
     "gkd-kit/gkd": {
       "repository": "gkd-kit/gkd",
@@ -11046,14 +11046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-loft-sh-vcluster",
-      "content_hash": "4d95a88e8f0a717b169b4ad4d95f3175b81fc21b7dbe815c0344df42a9ae492d",
-      "verified_at": "2026-12-14T11:33:07.994Z",
+      "content_hash": "14208cf56c512a8aae3e27628a70a0870897d993994a6b8f8ab127b14db63b4e",
+      "verified_at": "2026-12-15T15:07:10.660Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T11:33:07.994Z"
+      "last_updated": "2026-12-15T15:07:10.660Z"
     },
     "arkivanov/Decompose": {
       "repository": "arkivanov/Decompose",
@@ -22371,14 +22371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-shayanabbas1-dbdelve",
-      "content_hash": "62ca7565f9a9836445bcbbed6712c731b7060f0f507dfcde0b5d874864e9bac9",
-      "verified_at": "2026-12-14T07:57:38.760Z",
+      "content_hash": "4116bb1ab8ab9f4b2495a0a3043f1dc58d56e431e0826fb9d2bb765356a5d90a",
+      "verified_at": "2026-12-15T15:07:15.069Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T07:57:38.760Z"
+      "last_updated": "2026-12-15T15:07:15.069Z"
     },
     "SteelmanLabs/Dexter-1-0.8B": {
       "repository": "SteelmanLabs/Dexter-1-0.8B",

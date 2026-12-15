@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-15T14:53:18.582Z",
+  "last_updated": "2026-12-15T15:07:26.380Z",
   "total_records": 4124,
   "domains": {
     "A": {
@@ -14733,8 +14733,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "repository": "loft-sh/vcluster",
-      "content_hash": "8e0f446cd63da6beddafa1a00be6bf1818030fc8ab695d62785c0fa2a311edce",
-      "created_at": "2026-12-14T11:33:08.624Z"
+      "content_hash": "d82c84355803a0b94de3010c9cbb0e0e4f4e4f7157eba5caf85493aa48b0f27a",
+      "created_at": "2026-12-15T15:07:11.648Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants",
@@ -14802,8 +14802,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-learnings-deployment-operations-intelligence-loft-sh-vcluster-l.md",
       "repository": "loft-sh-vcluster-learnings",
-      "content_hash": "fb5720b1e02d4c48773d8bc0dbf7d036250bc72c9cf9480d8ad09c7670cff1b2",
-      "created_at": "2026-12-14T11:33:15.701Z"
+      "content_hash": "d8a20d80ae1708c122a1973f65ad570ce6db8c61f06d98432e06bd5b241a2af8",
+      "created_at": "2026-12-15T15:07:23.408Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -26667,8 +26667,8 @@
       "title": "Human & Need Intelligence: DefGuard/defguard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-human-need-intelligence-defguard-defguard-core-invariants.md",
       "repository": "DefGuard/defguard",
-      "content_hash": "0dfa5f385c7afac12296dbebb55eae01cf4ddd6714e95aa0f930f2c3b2bd446b",
-      "created_at": "2026-12-14T18:16:07.785Z"
+      "content_hash": "269845eb9975ab68b6714d14bf6a47eaa23ca719a60c606e5b73ceeeb98e06a1",
+      "created_at": "2026-12-15T15:07:13.162Z"
     },
     "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants",
@@ -26685,8 +26685,8 @@
       "title": "Human & Need Intelligence: defguard-defguard-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-learnings-human-need-intelligence-defguard-defguard-learnings-.md",
       "repository": "defguard-defguard-learnings",
-      "content_hash": "f1e17c202cb49f121f2c615cc16f6fe3615b9e466270090a0684531585aeda04",
-      "created_at": "2026-12-04T16:28:46.871Z"
+      "content_hash": "121c9abbd6a96639469dadabcaec7bc15b1bcaf68d7407d9ed76e679fe6d75c5",
+      "created_at": "2026-12-15T15:07:26.380Z"
     },
     "domain_intelligence-architecture-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-databendlabs-databend-core-invariants",
@@ -42554,8 +42554,8 @@
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "repository": "yvgude/lean-ctx",
-      "content_hash": "342a5164a09c1b6d99e5b6c4e7bc254d76df1f14a33146728018b96fc1a73bde",
-      "created_at": "2026-12-14T01:37:36.896Z"
+      "content_hash": "f414df57fe9183586e18e326ab4b0c2a5e5184520b6f8f8b3349fb72d8ea6e68",
+      "created_at": "2026-12-15T15:07:02.221Z"
     },
     "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -42563,8 +42563,8 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-learnings-technical-construction-intelligence-yvgude-lean-ctx-le.md",
       "repository": "yvgude-lean-ctx-learnings",
-      "content_hash": "e154d728b2ffc4105a93b5ace6d8754aabea4af1ec8491f173aff2d616888efe",
-      "created_at": "2026-12-14T01:37:47.334Z"
+      "content_hash": "84948a52b903b94f5bf258217f653dbf2bb400c3424398144b3c77e527c0e01a",
+      "created_at": "2026-12-15T15:07:21.226Z"
     },
     "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants",
@@ -71704,8 +71704,8 @@
       "title": "Content & Information Intelligence: ShayanAbbas1/dbdelve Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-content-information-intelligence-shayanabbas1-dbdelve-core-.md",
       "repository": "ShayanAbbas1/dbdelve",
-      "content_hash": "2015ab4c0b7267d51ca92d58920c7cc9f65ed0505d5d93f66a3e3971bb60815e",
-      "created_at": "2026-12-14T07:57:39.640Z"
+      "content_hash": "25ba9f22d1eaaf17f65ca1c3fa864a0c5d214b1a22c730f41482eb36627a98f9",
+      "created_at": "2026-12-15T15:07:15.959Z"
     },
     "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",

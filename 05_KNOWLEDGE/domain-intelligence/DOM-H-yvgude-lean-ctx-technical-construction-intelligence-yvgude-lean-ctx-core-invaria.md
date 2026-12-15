@@ -4,24 +4,24 @@
 {
   "source_repository": "yvgude/lean-ctx",
   "source_url": "https://github.com/yvgude/lean-ctx",
-  "source_version": "6ba07141",
+  "source_version": "74f0abce",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T01:37:36.489Z",
+  "timestamp": "2026-12-15T15:07:01.826Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yvgude-lean-ctx",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yvgude/lean-ctx](https://github.com/yvgude/lean-ctx) (Revision: `6ba07141`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T01:37:36.489Z`  
+> **Provenance**: Harvested from [yvgude/lean-ctx](https://github.com/yvgude/lean-ctx) (Revision: `74f0abce`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T15:07:01.826Z`  
 > **Learning ID**: `learn-github-yvgude-lean-ctx`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yvgude/lean-ctx:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yvgude/lean-ctx](https://github.com/yvgude/lean-ctx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T01:37:34.815Z  
+> **Harvest Timestamp**: 2026-12-15T15:06:59.938Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: LeanCTX is the Context Gateway for AI Systems. Select task-relevant context, apply supported controls, connect local knowledge and inspect recorded evidence. Open-source Engine: CLI, MCP, hooks and supported proxy paths.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3987 stars
+- **Stars / Engagement**: 3988 stars
 
 ---
 
@@ -2460,58 +2460,62 @@ pub(crate) fn build(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6ba07141` (2026-12-13)
-**Commit Message**: Merge pull request #2331 from yvgude/release/3.12.19
+### Incident Patch 1: `74f0abce` (2026-12-14)
+**Commit Message**: Merge pull request #2336 from yvgude/release/3.12.20
 
-chore(release): 3.12.19
+chore(release): 3.12.20
 
-**File**: `CHANGELOG.md` (modified, +22/-0)
+**File**: `CHANGELOG.md` (modified, +26/-0)
 ```diff
-@@ -6,6 +6,28 @@ Current positioning: [LeanCTX Engine — Context Gateway for AI Systems](docs/PO
+@@ -6,6 +6,32 @@ Current positioning: [LeanCTX Engine — Context Gateway for AI Systems](docs/PO
  
  ## [Unreleased]
  
-+## [3.12.19] — 2026-12-13
++## [3.12.20] — 2026-12-14
 +
 +### Fixed
 +
-+- **A literal `cd` that opens a `for` body no longer blocks git (#2329).**
-+  `for d in a b; do cd /abs/path && git fetch; done` was refused as a lean-ctx
-+  state change. A `cd` with one literal absolute path straight after `do`, in
-+  a single `for` loop, is now followed like a `cd` outside a loop; `while`,
-+  `until`, nested loops, functions and relative or expanded targets stay
-+  unknown. When git is refused only because the run directory cannot be told,
-+  the refusal now says so and suggests `git -C DIR`.
-+- **`${p#*/}` and `${p%/*}` on literal values are worked out (#2320).**
-+  `p=a/3; gh pr view ${p#*/} -R o/${p%/*}` was refused as running a program on
-+  lean-ctx's own state. Prefix and suffix removals (`#`, `##`, `%`, `%%`) on
-+  literal values are now computed per value; a value that cannot be worked out
-+  keeps the fail-closed reading, and its refusal names the expansion instead of
-+  the state directory.
-+- **An unresolvable `$(…)` names the word, not the records directory
-+  (#2319).** A command whose path comes from a command substitution was
-+  reported as reading `~/.local/share/lean-ctx` agent records; the refusal now
-+  names the word that could not be resolved and asks for a literal path.
++- **`auto_update_mcp = false` is honoured everywhere (#2335).** Codex,
++  Antigravity CLI and CodeBuddy setup still install their hooks but no longer
++  create or refresh the lean-ctx MCP entry, so hand-written MCP config stays as
++  it is. `lean-ctx doctor` reports MCP wiring as "managed manually" instead of
++  failing; hook checks are still enforced.
++- **Provenance store cleans up after crashed writers (#2334).** Writers remove
++  leftover `.provenance.jsonl.<hex>.tmp` files while holding the store lock,
++  and an unchanged mutation no longer rewrites the file.
 +
- ## [3.12.18] — 2026-12-12
++### Changed
++
++- **`canonicalize_bounded` reuses a bounded worker pool (#2333).** Path
++  canonicalisation no longer spawns one OS thread per call. A fixed pool of
++  2–8 workers serves calls; capped overflow threads start only when workers
++  stall on a hung mount, and a saturated pool falls back to the input path at
++  once, with the same `[SECURITY]` warning as a timeout.
++
++### Added
++
++- **pi: `LEAN_CTX_GREP=bgrep` (#2332).** `ctx_grep` in pi-lean-ctx can run a
++  ripgrep-compatible `bgrep` instead of `rg`; any other value keeps `rg`.
++
+ ## [3.12.19] — 2026-12-13
  
  ### Fixed
 ```
 
-**File**: `PUBLIC-EXPORT-RECEIPT.json` (modified, +85/-64)
+**File**: `PUBLIC-EXPORT-RECEIPT.json` (modified, +103/-96)
 ```diff
 @@ -338,11 +338,11 @@
     "size": 1033
    },
    {
--   "blob": "96d5bccb4ccf7167b0a72d96a8fd2144bd2dff79",
-+   "blob": "bd7b8968b7e1dab7b1b3d292c1e0dc6d6d51a300",
+-   "blob": "bd7b8968b7e1dab7b1b3d292c1e0dc6d6d51a300",
++   "blob": "57cea31cb51c02013b52d4f12cbbf4154d2a2802",
     "mode": "100644",
     "path": "CHANGELOG.md",
--   "sha256": "a7bc501d060cf00b24716eb176c3707aa2cde4d766efff35de3cd7e85f39e24c",
--   "size": 1390892
-+   "sha256": "8d33cec35697ac6e17394e02ace395f233315bd5a6c49abc8ead22b487f2a56c",
-+   "size": 1392150
+-   "sha256": "8d33cec35697ac6e17394e02ace395f233315bd5a6c49abc8ead22b487f2a56c",
+-   "size": 1392150
++   "sha256": "bfff2cc0bd17db543466f9526b62882860688a55000d12a97024b10cfdf12344",
++   "size": 1393293
    },
    {
     "blob": "77a7c7a520af8fc8b4df372eb5bd5fddcefbfecf",
@@ -2519,14 +2523,14 @@ chore(release): 3.12.19
     "size": 525
    },
    {
--   "blob": "9641bb764f43886734998976a3abd4f0c7beefa7",
-+   "blob": "137fbd8fc2b5628458e97280bdb0eda5af11401a",
+-   "blob": "137fbd8fc2b5628458e97280bdb0eda5af11401a",
++   "blob": "e0b06627a3ffa824bd19bd3a9e99a9b7fa151210",
     "mode": "100644",
     "path": "PUBLISH_MANIFEST.toml",
--   "sha256": "5d64ae6a1601b54e9cdcad26f00f63912995bdeedbed8f5c66f7c9cac30b31d5",
--   "size": 364442
-+   "sha256": "aa4d72224393de99d2681ca69694e404f456f0d642c6f9f26055a0feb985397b",
-+   "size": 364619
+-   "sha256": "aa4d72224393de99d2681ca69694e404f456f0d642c6f9f26055a0feb985397b",
+-   "size": 364619
++   "sha256": "827c80c130ab60a28c613187854ed468df7cffd613ad4698f380e66b1198ed18",
++   "size": 364775
    },
    {
     "blob": "58725d8dad38291c288002337bb31a63380568a7",
@@ -2534,12 +2538,12 @@ chore(release): 3.12.19
     "size": 38653
    },
    {
--   "blob": "83e917cf14272a0bb6682fdf825845e75a8cc078",
-+   "blob": "ff8ad16a733d63f544c46c6a77e858bcbe0525d4",
+-   "blob": "ff8ad16a733d63f544c46c6a77e858bcbe0525d4",
++   "blob": "6dbe7de8207ff486addf38fff6c618fd83811f0c",
     "mode": "100644",
     "path": "SBOM.cdx.json",
--   "sha256": "b586dff1a71d6a5f101eea8215f4043ea8bae9103e1b322cd14983bd232eee0a",
-+   "sha256": "fc0d441bd6fbe13bff4bc0d5ea27a2e5a8ef26f3c5ae16bd9ef4d554e6b668f5",
+-   "sha256": "fc0d441bd6fbe13bff4bc0d5ea27a2e5a8ef26f3c5ae16bd9ef4d554e6b668f5",
++   "sha256": "c8d69b0310479576b3085f674ccdda1785c8203552bba59215f2b2c05bc2c60d",
     "size": 691635
    },
    {
@@ -2547,12 +2551,12 @@ chore(release): 3.12.19
     "size": 32430
    },
    {
--   "blob": "ecb2e79ca4a4bda6d317a1d4f223f46675f4f2f6",
-+   "blob": "ddb0cbba5cec8ce6a62cbb71a1b198b51c182cf6",
+-   "blob": "ddb0cbba5cec8ce6a62cbb71a1b198b51c182cf6",
++   "blob": "6a732226489c7b61fbb9d0ee8b58ad9c1839b428",
     "mode": "100644",
     "path": "THIRD_PARTY_NOTICES",
--   "sha256": "89b1438813061be0614eb34322d3eab0d8b024d51a4b06ba54a9b3547a27ee67",
-+   "sha256": "ea2505792cf946c777a9b51b7ed856f97b6f0e852ac4e6489674b451d6055bab",
+-   "sha256": "ea2505792cf946c777a9b51b7ed856f97b6f0e852ac4e6489674b451d6055bab",
++   "sha256": "eb60deb358ee50d3a6a012055a120999a8deb414a050d5657d27f3f38353e45e",
     "size": 333772
    },
    {
@@ -2560,113 +2564,110 @@ chore(release): 3.12.19
     "size": 533613
    },
    {
--   "blob": "4bb622546c428f129cdd161e513132ee924a730d",
-+   "blob": "c17fad3ac45923b2ba84c7adae5587fba3b146fa",
+-   "blob": "c17fad3ac45923b2ba84c7adae5587fba3b146fa",
++   "blob": "024c558ec28349436ba93039f514ea6cfa5e98ec",
     "mode": "100644",
     "path": "aur/lean-ctx/.SRCINFO",
--   "sha256": "2d4b8b9ef921ed005ea91cf4b314458df7c27388735d9ac5995b1a19873f9a39",
-+   "sha256": "0f5cfb43d9b1e6c0992c1cd3796b0e82c3a804b691fcf82c358424293b05a10b",
+-   "sha256": "0f5cfb43d9b1e6c0992c1cd3796b0e82c3a804b691fcf82c358424293b05a10b",
++   "sha256": "71fdb04012aa192be4d688d716eeed13e3a7935ef74887851b8049cfa378e169",
     "size": 597
    },
    {
--   "blob": "7e80e0078989cdb47947fe722532ab5fbcd9d624",
-+   "blob": "f082365511aed809eed55acf1fd993c563d3b2d7",
+-   "blob": "f082365511aed809eed55acf1fd993c563d3b2d7",
++   "blob": "a2ef268bffc4a6fe450e1de7fe9ea3ee9eeb4bac",
     "mode": "100644",
     "path": "aur/lean-ctx/PKGBUILD",
--   "sha256": "0f81f6abb6e9c0e377452342419231d5d94b5c22627df0329819f748706408e8",
-+   "sha256": "0066ee33e8ba96053d6cf3c71ef1ca7442f6e807de407c34ebe87a7e14972d33",
+-   "sha256": "0066ee33e8ba96053d6cf3c71ef1ca7442f6e807de407c34ebe87a7e14972d33",
++   "sha256": "8f39d5df520e6e92ba1d43f18dd12defc6fb8ad68b5d9bbcf3a981a2155ae744",
     "size": 2097
    },
    {
-@@ -4160,18 +4160,18 @@
+@@ -4160,17 +4160,17 @@
     "size": 193663
    },
    {
--   "blob": "a4071c42cf65f7c90ddf3f36bdbb90d9011c7aa2",
-+   "blob": "5d689c52fc9496c6ede8c0b8567487077948f7d6",
+-   "blob": "5d689c52fc9496c6ede8c0b8567487077948f7d6",
++   "blob": "4cb73b9135b93cd9700f9a3996cef8264ab93ba8",
     "mode": "100644",
     "path": "legal/third-party-assets.toml",
--   "sha256": "e5c25c17e0da5dea0baa5231e7f7c07ae79793d9c5c70c16477de4c83cfd97d9",
-+   "sha256": "5ea3596a929418a845f1b2a58f44800e979b729ee97b4c425e485d9e28ac67ad",
+-   "sha256": "5ea3596a929418a845f1b2a58f44800e979b729ee97b4c425e485d9e28ac67ad",
++   "sha256": "8d70b753d00d891542aa571b5dfca38645caf4bd8b879c08bbbf5731fe054711",
     "size": 5871
    },
    {
--   "blob": "88c5bf8025451c982e657e34c4b1d67adda041f2",
-+   "blob": "4dcf2b80dbd81e33157d2614b1d82cd14ae1094a",
+-   "blob": "4dcf2b80dbd81e33157d2614b1d82cd14ae1094a",
++   "blob": "542341a44a0abba844b8aadbe661b3e5303cf951",
     "mode": "100644",
     "path": "legal/third-party-notices-approval.toml",
--   "sha256": "09808c12ef40edfbf6d0e8ae4697c7df6b567083f43489df99964c9235115f26",
--   "size": 614
-+   "sha256": "bd358b39326cd3c1076806ea33f3118c342492666a8cdd5b05ad5e7d7301ae11",
-+   "size": 560
+-   "sha256": "bd358b39326cd3c1076806ea33f3118c342492666a8cdd5b05ad5e7d7301ae11",
++   "sha256": "546cb8c628f3113221c077e1645108c8839566957cde963ca5c45e47d773a748",
+    "size": 560
    },
    {
-    "blob": "64da25f6eb2438401d53e4f0b10c6fc8b8522145",
 @@ -4195,10 +4195,10 @@
     "size": 606
    },
    {
--   "blob": "addeaeead83656ce1ee1a2eb1d2f228e408570a7",
-+   "blob": "f646e08b2a5ca8889548c3500f2043ed29db9510",
+-   "blob": "f646e08b2a5ca8889548c3500f2043ed29db9510",
++   "blob": "902b2bef9058bb1efb89b2a30882f8bcb58b2a53",
     "mode": "100644",
     "path": "packages/lean-ctx-bin/package.json",
--   "sha256": "95b7886f039dbdaf5057d42d92110b7e8a51770e747ee7e9840f278109c34955",
-+   "sha256": "d95772c009d09406ba83952226ed389d4039fabf04e5b32a1a4ebb6b3da0966e",
+-   "sha256": "d95772c009d09406ba83952226ed389d4039fabf04e5b32a1a4ebb6b3da0966e",
++   "sha256": "39aa783886dac6acd5169180667923578eba22822f3b6062ba9a82146ef4d7a4",
     "size": 977
    },
    {
-@@ -4559,10 +4559,10 @@
-    "size": 25633
+@@ -4489,11 +4489,11 @@
+    "size": 183
    },
    {
--   "blob": "c14e7889dcd4ea9acd053beaeb26bb2b2c691287",
-+   "blob": "af90bc018a8028822bb0cde20246964b73d1cab8",
+-   "blob": "f7b54355795cafffd8e62848c181e9a22fcd2ba7",
++   "blob": "e50a943b1790d2baca7dce3a5d2c5594afb1095a",
     "mode": "100644",
-    "path": "packages/pi-lean-ctx/extensions/mcp-cache.ts",
--   "sha256": "c52ed924f6d69a202218323a85bd3b1efa6336189133b38f7eb493f1f0d66df4",
-+   "sha256": "cb7a16e0bb03c0cc7b79c6fc54cd8b50602b5fa85ae40747d042832f9939c244",
-    "size": 12726
+    "path": "packages/pi-lean-ctx/README.md",
+-   "sha256": "1a893e77fba779661f32a34ef7887b7a2a062d7954a9203566f706464004278e",
+-   "size": 17284
++   "sha256": "1c7a7a94430b3f8955a4a07851407971646cdb8d1704f3ef8b98f4187ae000f9",
++   "size": 17635
    },
    {
-@@ -4587,17 +4587,17 @@
-    "size": 443
+    "blob": "d01251cf791bd0d1c5ab107fdb8ee01f0fea1dc7",
+@@ -4517,11 +4517,11 @@
+    "size": 1464
    },
    {
--   "blob": "4adbf29186a0b689587e61c217307806a1a344be",
-+   "blob": "c82878db21de3ccf818998837b4bd1d7d2348824",
+-   "blob": "63b8749cb3d6681d779194e2e86887fb04a2d615",
++   "blob": "d5d0a72c43e60d17a2827ea228d3c23500986655",
     "mode": "100644",
-    "path": "packages/pi-lean-ctx/package-lock.json",
--   "sha256": "e2b17ebd39897fa13ec150a599c4216012edddc6ac33a694824403c93bddbc3e",
-+   "sha256": "edf29abff5d303120fb62e894bf505b3d4327b80cd649d05ccb835d51c0e24e7",
-    "size": 147270
+    "path": "packages/pi-lean-ctx/extensions/exec-result.ts",
+-   "sha256": "3222fea39eee7372c543ef4f03c286f0d64d4662e1d15c926403a13e74705acd",
+-   "size": 4788
++   "sha256": "7594cebb3ea630ec479787dfd74b4f34ffc77c75f7a7f848930eee796919858b",
++   "size": 5878
    },
    {
--   "blob": "b348195e7828f87cdaa330318e93ecc5943c72c2",
-+   "blob": "104e063fb824163a30a4dddf6f7e7b3aaaba3830",
+    "blob": "2d205638bbef87f2e3972b7e06ecca9e6d966115",
+@@ -4538,11 +4538,11 @@
+    "size": 8363
+   },
+   {
+-   "blob": "4ca604f9330303253a39e6f9a70805a04ba511c8",
++   "blob": "49e0a8c3a47788b9799e50889fa21335a541618f",
     "mode": "100644",
-    "path": "packages/pi-lean-ctx/package.json",
--   "sha256": "8fb6d806b938dee3b823e4f69c475d92e6de61dff28810278db800c
+ 
 ```
 
-**File**: `PUBLISH_MANIFEST.toml` (modified, +3/-0)
+**File**: `PUBLISH_MANIFEST.toml` (modified, +2/-0)
 ```diff
-@@ -293,6 +293,7 @@ new_paths = [
-   "rust/crates/lean-ctx-shell-policy/src/tests_interpreter_heredoc.rs",
-   "rust/crates/lean-ctx-shell-policy/src/tests_gh2276.rs",
-   "rust/crates/lean-ctx-shell-policy/src/tests_gh2276_followup.rs",
-+  "rust/crates/lean-ctx-shell-policy/src/tests_gh2320.rs",
-   "rust/crates/lean-ctx-tasks/Cargo.toml",
-   "rust/crates/lean-ctx-tasks/src/board.rs",
-   "rust/crates/lean-ctx-tasks/src/lib.rs",
-@@ -3439,6 +3440,8 @@ new_paths = [
-   "rust/crates/lean-ctx-shell-policy/src/gh2231_tests.rs",
-   "rust/crates/lean-ctx-shell-policy/src/db_tool_escapes.rs",
-   "rust/crates/lean-ctx-shell-policy/src/tests_gh2310.rs",
-+  "rust/crates/lean-ctx-shell-policy/src/tests_gh2319.rs",
-+  "rust/crates/lean-ctx-shell-policy/src/tests_gh2329.rs",
-   # Decision layer D1 (owner 12.11.; own work, Apache-2.0): decision records,
-   # the shared pre-edit hook and `lean-ctx decisions`.
-   "rust/crates/lean-ctx-hooks/src/hook_handlers/pre_edit_hook.rs",
+@@ -609,6 +609,8 @@ new_paths = [
+   # Split from registry.rs for the LOC gate (3.12.10 release fix; own work, Apache-2.0).
+   "rust/src/core/agents/registry_logical_session.rs",
+   "rust/src/core/agents/types/lineage_tests.rs",
++  # Split from pathutil.rs for the LOC gate (#2333 canonicalize pool; 3.12.20 release fix; own work, Apache-2.0).
++  "rust/src/core/pathutil/canon_pool.rs",
+   # Decision suggestions drafted from the local git history (MR 5!501; own work, Apache-2.0).
+   "rust/crates/lean-ctx/src/cli/dispatch/decisions_suggest.rs",
+   "rust/crates/lean-ctx-engine-ext/src/core/decision_history.rs",
 ```
 
 **File**: `SBOM.cdx.json` (modified, +8/-8)
@@ -2675,8 +2676,8 @@ chore(release): 3.12.19
          "registry+https://github.com/rust-lang/crates.io-index#zip@9.0.5",
          "registry+https://github.com/rust-lang/crates.io-index#zstd@0.14.3"
        ],
--      "ref": "path+file://./rust#lean-ctx-engine@3.12.18"
-+      "ref": "path+file://./rust#lean-ctx-engine@3.12.19"
+-      "ref": "path+file://./rust#lean-ctx-engine@3.12.19"
++      "ref": "path+file://./rust#lean-ctx-engine@3.12.20"
      },
      {
        "dependsOn": [
@@ -2684,18 +2685,18 @@ chore(release): 3.12.19
    ],
    "metadata": {
      "component": {
--      "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.18",
-+      "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.19",
+-      "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.19",
++      "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.20",
        "components": [
          {
--          "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.18 bin-target-0",
-+          "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.19 bin-target-0",
+-          "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.19 bin-target-0",
++          "bom-ref": "path+file://./rust#lean-ctx-engine@3.12.20 bin-target-0",
            "name": "lean_ctx",
--          "purl": "pkg:cargo/lean-ctx-engine@3.12.18?download_url=file://.#src/lib.rs",
-+          "purl": "pkg:cargo/lean-ctx-engine@3.12.19?download_url=file://.#src/lib.rs",
+-          "purl": "pkg:cargo/lean-ctx-engine@3.12.19?download_url=file://.#src/lib.rs",
++          "purl": "pkg:cargo/lean-ctx-engine@3.12.20?download_url=file://.#src/lib.rs",
            "type": "library",
--          "version": "3.12.18"
-+          "version": "3.12.19"
+-          "version": "3.12.19"
++          "version": "3.12.20"
          }
        ],
        "description": "LeanCTX | OSS library: the open-source runtime for the Context Gateway for AI agents behind the lean-ctx CLI, MCP server and proxy integrations.",
@@ -2703,12 +2704,12 @@ chore(release): 3.12.19
          }
        ],
        "name": "lean-ctx-engine",
--      "purl": "pkg:cargo/lean-ctx-engine@3.12.18?download_url=file://.",
-+      "purl": "pkg:cargo/lean-ctx-engine@3.12.19?download_url=file://.",
+-      "purl": "pkg:cargo/lean-ctx-engine@3.12.19?download_url=file://.",
++      "purl": "pkg:cargo/lean-ctx-engine@3.12.20?download_url=file://.",
        "scope": "required",
        "type": "library",
--      "version": "3.12.18"
-+      "version": "3.12.19"
+-      "version": "3.12.19"
++      "version": "3.12.20"
      },
      "properties": [
        {
@@ -2716,8 +2717,8 @@ chore(release): 3.12.19
        },
        {
          "name": "leanctx:cargo-lock-sha256",
--        "value": "0654274bf7a3f473db096cef0081f4026c0c8d2a194ac8f8830e89aa27a07009"
-+        "value": "4f50cc77fba5060eb80fced667970888f4c64aca541799b8b57462ae2ac46d3b"
+-        "value": "4f50cc77fba5060eb80fced667970888f4c64aca541799b8b57462ae2ac46d3b"
++        "value": "46f1676958d42eb56a9dbf36fb36248484ddda33359db8282cd51f6ad2cb182f"
        }
      ],
      "tools": [
@@ -2729,21 +2730,21 @@ chore(release): 3.12.19
  Schema: leanctx.third-party-notices/v1
  Status: GENERATED AND APPROVED
  Content-Digest-Scope: SHA-256 of this file with the Content-Digest value zeroed
--Content-Digest: sha256:5df09610f2965455923b1888525a038a27aeac5b217e4aa79bfbd19810407937
-+Content-Digest: sha256:08b0416754f5ef38c39b4eca9a8e266fce3802bfd9972f9fa39f13057067b6e3
+-Content-Digest: sha256:08b0416754f5ef38c39b4eca9a8e266fce3802bfd9972f9fa39f13057067b6e3
++Content-Digest: sha256:ae28a25f4a01da89982d7457dc919835825e30ea9c78c736be9f63c70ed3bef0
  Source inventory: rust/Cargo.lock + cargo metadata --locked --offline --all-features + SBOM.cdx.json + legal/third-party-assets.toml + packages/pi-lean-ctx/package-lock.json
  Generation command: cargo metadata --locked --offline --all-features --manifest-path rust/Cargo.toml --format-version 1
  Approval contract: legal/third-party-notices-approval.toml binds approved_content_sha256 to this file's exact SHA-256
--Cargo.lock SHA-256: 0654274bf7a3f473db096cef0081f4026c0c8d2a194ac8f8830e89aa27a07009
-+Cargo.lock SHA-256: 4f50cc77fba5060eb80fced667970888f4c64aca541799b8b57462ae2ac46d3b
+-Cargo.lock SHA-256: 4f50cc77fba5060eb80fced667970888f4c64aca541799b8b57462ae2ac46d3b
++Cargo.lock SHA-256: 46f1676958d42eb56a9dbf36fb36248484ddda33359db8282cd51f6ad2cb182f
  Cargo metadata inventory SHA-256: 261992e61db006b3b4665f4dcf76ebc3d7dc7b38e16b85422b9dfdcb9b9ab18d
--SBOM.cdx.json SHA-256: b586dff1a71d6a5f101eea8215f4043ea8bae9103e1b322cd14983bd232eee0a
-+SBOM.cdx.json SHA-256: fc0d441bd6fbe13bff4bc0d5ea27a2e5a8ef26f3c5ae16bd9ef4d554e6b668f5
+-SBOM.cdx.json SHA-256: fc0d441bd6fbe13bff4bc0d5ea27a2e5a8ef26f3c5ae16bd9ef4d554e6b668f5
++SBOM.cdx.json SHA-256: c8d69b0310479576b3085f674ccdda1785c8203552bba59215f2b2c05bc2c60d
  SBOM components: 561
--Asset manifest SHA-256: e5c25c17e0da5dea0baa5231e7f7c07ae79793d9c5c70c16477de4c83cfd97d9
--npm package-lock.json SHA-256: e2b17ebd39897fa13ec150a599c4216012edddc6ac33a694824403c93bddbc3e
-+Asset manifest SHA-256: 5ea3596a929418a845f1b2a58f44800e979b729ee97b4c425e485d9e28ac67ad
-+npm package-lock.json SHA-256: edf29abff5d303120fb62e894bf505b3d4327b80cd649d05ccb835d51c0e24e7
+-Asset manifest SHA-256: 5ea3596a929418a845f1b2a58f44800e979b729ee97b4c425e485d9e28ac67ad
+-npm package-lock.json SHA-256: edf29abff5d303120fb62e894bf505b3d4327b80cd649d05ccb835d51c0e24e7
++Asset manifest SHA-256: 8d70b753d00d891542aa571b5dfca38645caf4bd8b879c08bbbf5731fe054711
++npm package-lock.json SHA-256: ec69a460f92608b7271f9ac1b48b5f983942be8e7481cf6e97086e122858ca8d
  Bundled MCP SDK: @modelcontextprotocol/sdk 1.32.1 (sha512-2DdE+SJDtzLEEWzY1ZjY7Q+VcPhcV1KisD3zI4u0XZyktsjHum1mwbMI+JaulUBi2OZk+KJAi2uPXzxichPkdw==)
  Cargo graph packages: 628
  Third-party Cargo packages: 601
@@ -2754,8 +2755,8 @@ chore(release): 3.12.19
 @@ -1,6 +1,6 @@
  pkgbase = lean-ctx
  	pkgdesc = LeanCTX | OSS — open-source Context Gateway for AI Systems. Context selection, supported controls, and evidence through local integration paths.
--	pkgver = 3.12.17
-+	pkgver = 3.12.18
+-	pkgver = 3.12.18
++	pkgver = 3.12.19
  	pkgrel = 1
  	url = https://leanctx.com
  	arch = x86_64
@@ -2763,10 +2764,10 @@ chore(release): 3.12.19
  	makedepends = gcc
  	depends = gcc-libs
  	depends = onnxruntime
--	source = lean-ctx-3.12.17.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.17/lean-ctx-3.12.17-source.tar.gz
--	sha256sums = 0339221d918c58474a2e96fcff2fc473db5e0dbafc3850e9f1db0243fc14e46d
-+	source = lean-ctx-3.12.18.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.18/lean-ctx-3.12.18-source.tar.gz
-+	sha256sums = f95eb0f37d3ca19a047ed5e76e269b1db3167b5c1ba0762eb9f54ef3796ee418
+-	source = lean-ctx-3.12.18.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.18/lean-ctx-3.12.18-source.tar.gz
+-	sha256sums = f95eb0f37d3ca19a047ed5e76e269b1db3167b5c1ba0762eb9f54ef3796ee418
++	source = lean-ctx-3.12.19.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v3.12.19/lean-ctx-3.12.19-source.tar.gz
++	sha256sums = b53685bcafe6189e5d724324ade018589770334e2ac7b88bc58943b671ab0877
  
  pkgname = lean-ctx
 ```
@@ -2776,8 +2777,8 @@ chore(release): 3.12.19
 @@ -1,6 +1,6 @@
  # Maintainer: Yves Gugger <yves@pounce.ch>
  pkgname=lean-ctx
--pkgver=3.12.17
-+pkgver=3.12.18
+-pkgver=3.12.18
++pkgver=3.12.19
  pkgrel=1
  pkgdesc="LeanCTX | OSS — open-source Context Gateway for AI Systems. Context selection, supported controls, and evidence through local integration paths."
  arch=('x86_64' 'aarch64')
@@ -2785,8 +2786,8 @@ chore(release): 3.12.19
  # resolver finds it — no manual install, no runtime download.
  depends=('gcc-libs' 'onnxruntime')
  source=("$pkgname-$pkgver.tar.gz::https://github.com/yvgude/lean-ctx/releases/download/v$pkgver/lean-ctx-$pkgver-source.tar.gz")
--sha256sums=('0339221d918c58474a2e96fcff2fc473db5e0dbafc3850e9f1db0243fc14e46d')
-+sha256sums=('f95eb0f37d3ca19a047ed5e76e269b1db3167b5c1ba0762eb9f54ef3796ee418')
+-sha256sums=('f95eb0f37d3ca19a047ed5e76e269b1db3167b5c1ba0762eb9f54ef3796ee418')
++sha256sums=('b53685bcafe6189e5d724324ade018589770334e2ac7b88bc58943b671ab0877')
  
  prepare() {
    cd "$pkgname-$pkgver/rust"
@@ -2798,14 +2799,14 @@ chore(release): 3.12.19
  
  [inputs]
  cargo_lock = "rust/Cargo.lock"
--cargo_lock_sha256 = "0654274bf7a3f473db096cef0081f4026c0c8d2a194ac8f8830e89aa27a07009"
-+cargo_lock_sha256 = "4f50cc77fba5060eb80fced667970888f4c64aca541799b8b57462ae2ac46d3b"
+-cargo_lock_sha256 = "4f50cc77fba5060eb80fced667970888f4c64aca541799b8b57462ae2ac46d3b"
++cargo_lock_sha256 = "46f1676958d42eb56a9dbf36fb36248484ddda33359db8282cd51f6ad2cb182f"
  sbom = "SBOM.cdx.json"
--sbom_sha256 = "b586dff1a71d6a5f101eea8215f4043ea8bae9103e1b322cd14983bd232eee0a"
-+sbom_sha256 = "fc0d441bd6fbe13bff4bc0d5ea27a2e5a8ef26f3c5ae16bd9ef4d554e6b668f5"
+-sbom_sha256 = "fc0d441bd6fbe13bff4bc0d5ea27a2e5a8ef26f3c5ae16bd9ef4d554e6b668f5"
++sbom_sha256 = "c8d69b0310479576b3085f674ccdda1785c8203552bba59215f2b2c05bc2c60d"
  npm_lock = "packages/pi-lean-ctx/package-lock.json"
--npm_lock_sha256 = "e2b17ebd39897fa13ec150a599c4216012edddc6ac33a694824403c93bddbc3e"
-+npm_lock_sha256 = "edf29abff5d303120fb62e894bf505b3d4327b80cd649d05ccb835d51c0e24e7"
+-npm_lock_sha256 = "edf29abff5d303120fb62e894bf505b3d4327b80cd649d05ccb835d51c0e24e7"
++npm_lock_sha256 = "ec69a460f92608b7271f9ac1b48b5f983942be8e7481cf6e97086e122858ca8d"
  
  [license_texts]
  mit = """
@@ -2813,87 +2814,373 @@ chore(release): 3.12.19
 
 ---
 
-### Incident Patch 2: `bc11dfa4` (2026-12-13)
-**Commit Message**: chore(release): 3.12.19
+### Incident Patch 2: `a1e7243a` (2026-12-14)
+**Commit Message**: chore(release): 3.12.20
 
-Exported from private source 223c5f3f7f45518c4b2993fd40968fa1759e432f (release/3.12.19).
+Exported from private source 5f6dee33d9576ada8a64bc8ea4f5009aa0a2abb6 (release/3.12.20).
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `PUBLIC-EXPORT-RECEIPT.json` (modified, +8/-8)
+**File**: `PUBLIC-EXPORT-RECEIPT.json` (modified, +18/-11)
 ```diff
-@@ -19819,18 +19819,18 @@
-    "size": 5315
+@@ -443,11 +443,11 @@
+    "size": 525
    },
    {
--   "blob": "a5ded4d08a240a35ddbc9b3579b4836fdad22282",
-+   "blob": "5e31fa60b68ad321b7de5bb22ecd03b9e5209ad1",
+-   "blob": "137fbd8fc2b5628458e97280bdb0eda5af11401a",
++   "blob": "e0b06627a3ffa824bd19bd3a9e99a9b7fa151210",
     "mode": "100644",
-    "path": "rust/crates/lean-ctx-shell-policy/src/tests_gh2319.rs",
--   "sha256": "83a496b5564d120ece20880e1daa533c38ff4e7aa52da41ffa3495e17cddf9d9",
--   "size": 2933
-+   "sha256": "4ff53816ec5912fbdc8d5217739a657d123efa300c8440992e22e51cf0584ea5",
-+   "size": 3093
+    "path": "PUBLISH_MANIFEST.toml",
+-   "sha256": "aa4d72224393de99d2681ca69694e404f456f0d642c6f9f26055a0feb985397b",
+-   "size": 364619
++   "sha256": "827c80c130ab60a28c613187854ed468df7cffd613ad4698f380e66b1198ed18",
++   "size": 364775
    },
    {
--   "blob": "6bf40113e77dd491be0cdbd29d590220a142e70e",
-+   "blob": "6b7efda8a5fcf13b692b019f4dca0d10166b5141",
+    "blob": "58725d8dad38291c288002337bb31a63380568a7",
+@@ -32342,11 +32342,18 @@
+    "size": 34454
+   },
+   {
+-   "blob": "5cf55914610b6e3bb4274cab3a9f852b6e36bb05",
++   "blob": "8ace11fdc44a5505d42ca771cf9794a889cf054f",
     "mode": "100644",
-    "path": "rust/crates/lean-ctx-shell-policy/src/tests_gh2320.rs",
--   "sha256": "00718b9f5a30182cffee7e3376750279d609eb02209cd12054f0fe4db9540380",
--   "size": 4657
-+   "sha256": "f22cb0b992d53533c3ae0e543b8de518a0c9aa3da8a47c40bad2840125337491",
-+   "size": 4817
+    "path": "rust/src/core/pathutil.rs",
+-   "sha256": "fa3b3a2f18fb7e4472bc2d7280a0800308606c6290f2acb8fca73642556dec57",
+-   "size": 70340
++   "sha256": "5c76eda72d98e525bd7bb0dcc383412bb4432611b0f02f6af86ff1545b2e3d51",
++   "size": 56653
++  },
++  {
++   "blob": "3cb61120e4937156a824659f6bd76b065a5f34c0",
++   "mode": "100644",
++   "path": "rust/src/core/pathutil/canon_pool.rs",
++   "sha256": "85bf23532ace1d5b7a4cc8981922f3c29843cedfa03e04d8bc80829b5c970905",
++   "size": 12921
    },
    {
-    "blob": "5ae5e34c9f729675cd03243d99e7f51554351e46",
-@@ -39683,7 +39683,7 @@
+    "blob": "0517a57da3d137047aeeeb4e9745897d66ebaa25",
+@@ -39076,10 +39083,10 @@
+    "size": 2901
+   },
+   {
+-   "blob": "79f3d8c7678b3de0f47ba167504ba968bbea9e7c",
++   "blob": "c41c99b33763a208ff3ef099fbd2a4df90385803",
+    "mode": "100644",
+    "path": "tests/delivery/test_check_release_tag.py",
+-   "sha256": "aa17e18c8679918f6ec52c9c9c4c05e79c7f03c0242e296aa5dadf410de243ba",
++   "sha256": "a6ca56b8142f58abdeea23c7d0dab3c5e6fc6f4313ff8a42e542d360430be8b8",
+    "size": 3100
+   },
+   {
+@@ -39681,9 +39688,9 @@
+    "sha256": "d8ece87e85f847ba6ef03ac36623f3fa5675f01c3cd01ee22a4c8362eec48dda"
+   }
   ],
-  "manifest_sha256": "aa4d72224393de99d2681ca69694e404f456f0d642c6f9f26055a0feb985397b",
+- "manifest_sha256": "aa4d72224393de99d2681ca69694e404f456f0d642c6f9f26055a0feb985397b",
++ "manifest_sha256": "827c80c130ab60a28c613187854ed468df7cffd613ad4698f380e66b1198ed18",
   "schema": 1,
-- "source_commit": "9df34e5d46a15a973b27d5b9c0965531d7cf45e8",
-+ "source_commit": "223c5f3f7f45518c4b2993fd40968fa1759e432f",
+- "source_commit": "7bc5962531c02f2b1a99c166abac6185ba1ec819",
++ "source_commit": "5f6dee33d9576ada8a64bc8ea4f5009aa0a2abb6",
   "tool_sha256": "86ea08dc440cce975409b9f805c74bf5beb402284f3200800381def3714c8f3c",
-- "tree_sha256": "5c65275066ac8fbfbe52a8926a4d680447b2f1e2f14b60fc2eddbd647cc9f575"
-+ "tree_sha256": "1391dbcf671bf5baf370c351d34d3af1ab768b064e2e9549b5a886285e5a6eed"
+- "tree_sha256": "5bbc488301b4439c1043efba8100fdc3c0452dc871f2878497d2724abf48c1c4"
++ "tree_sha256": "9a28380ac0f7c8528d96ced83cdff9445a1ff2ae18bbec06e7a0078b410f61db"
  }
 ```
 
-**File**: `rust/crates/lean-ctx-shell-policy/src/tests_gh2319.rs` (modified, +3/-0)
+**File**: `PUBLISH_MANIFEST.toml` (modified, +2/-0)
 ```diff
-@@ -60,6 +60,9 @@ fn gh2319_literal_values_run() {
+@@ -609,6 +609,8 @@ new_paths = [
+   # Split from registry.rs for the LOC gate (3.12.10 release fix; own work, Apache-2.0).
+   "rust/src/core/agents/registry_logical_session.rs",
+   "rust/src/core/agents/types/lineage_tests.rs",
++  # Split from pathutil.rs for the LOC gate (#2333 canonicalize pool; 3.12.20 release fix; own work, Apache-2.0).
++  "rust/src/core/pathutil/canon_pool.rs",
+   # Decision suggestions drafted from the local git history (MR 5!501; own work, Apache-2.0).
+   "rust/crates/lean-ctx/src/cli/dispatch/decisions_suggest.rs",
+   "rust/crates/lean-ctx-engine-ext/src/core/decision_history.rs",
+```
+
+**File**: `rust/src/core/pathutil.rs` (modified, +1/-351)
+```diff
+@@ -127,253 +127,7 @@ fn canonicalize_bounded_in(
      }
  }
  
-+/// Unix only: a Windows data dir spells `\` separators, which POSIX
-+/// shell text reads as escapes, so the literal path never reaches the check.
-+#[cfg(unix)]
- #[test]
- fn gh2319_literal_records_read_keeps_the_records_message() {
-     let _lock = lean_ctx::core::data_dir::test_env_lock();
+-/// Bounded, reused worker pool for [`canonicalize_bounded_with`] (#2333).
+-///
+-/// Before, every bounded canonicalize spawned a fresh OS thread; parallel
+-/// indexing/globbing then meant one thread per path (EAGAIN under
+-/// `RLIMIT_NPROC`) plus abandoned threads whenever the timeout fired.
+-///
+-/// Dispatch, in order:
+-/// 1. an idle worker exists, or the workers made progress within
+-///    `STALL_AFTER` → enqueue on the bounded queue (a burst of fast lookups is
+-///    absorbed by the fixed workers instead of spawning);
+-/// 2. every worker busy and none made progress for `STALL_AFTER` (possibly
+-///    hung on a dead mount) → one-off overflow thread,
+-///    capped by a global in-flight limit, so healthy paths are not starved
+-///    behind hung workers (the pre-#2333 behaviour, but bounded);
+-/// 3. overflow cap reached → enqueue anyway (waits behind busy workers until
+-///    the caller's timeout);
+-/// 4. queue full too → [`Outcome::Saturated`] immediately.
+-///
+-/// Thread count is therefore bounded by `workers + overflow_cap`, the caller
+-/// never blocks longer than its timeout, and a spawn failure only shrinks
+-/// capacity (it never panics). Jobs whose caller already timed out are skipped
+-/// by the worker instead of being resolved for nobody.
+-mod canon_pool {
+-    use std::panic::{AssertUnwindSafe, catch_unwind};
+-    use std::path::{Path, PathBuf};
+-    use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
+-    use std::sync::mpsc::{self, Receiver, SyncSender, TrySendError};
+-    use std::sync::{Arc, Mutex, OnceLock, PoisonError};
+-    use std::time::{Duration, Instant};
+-
+-    const MIN_WORKERS: usize = 2;
+-    const MAX_WORKERS: usize = 8;
+-    const QUEUE_CAPACITY: usize = 64;
+-    const OVERFLOW_CAP: usize = 32;
+-    /// Workers that neither claimed nor finished a job for this long count as
+-    /// stalled; only then may a call bypass them with an overflow thread.
+-    const STALL_AFTER: Duration = Duration::from_millis(25);
+-
+-    pub(super) enum Outcome {
+-        Done(PathBuf),
+-        TimedOut,
+-        Saturated,
+-    }
+-
+-    struct Job {
+-        path: PathBuf,
+-        resolve: fn(&Path) -> PathBuf,
+-        deadline: Instant,
+-        reply: SyncSender<PathBuf>,
+-    }
+-
+-    pub(super) struct CanonPool {
+-        queue: SyncSender<Job>,
+-        idle: Arc<AtomicUsize>,
+-        /// Pool start; `progress_ms` counts from here.
+-        epoch: Instant,
+-        /// Milliseconds since `epoch` of the last job a worker claimed or
+-        /// finished.
+-        progress_ms: Arc<AtomicU64>,
+-        overflow_in_flight: Arc<AtomicUsize>,
+-        overflow_cap: usize,
+-        spawned: Arc<AtomicUsize>,
+-    }
+-
+-    pub(super) fn global() -> &'static CanonPool {
+-        static POOL: OnceLock<CanonPool> = OnceLock::new();
+-        POOL.get_or_init(|| {
+-            let workers = std::thread::available_parallelism()
+-                .map_or(MIN_WORKERS, std::num::NonZeroUsize::get)
+-                .clamp(MIN_WORKERS, MAX_WORKERS);
+-            CanonPool::new(workers, QUEUE_CAPACITY, OVERFLOW_CAP)
+-        })
+-    }
+-
+-    /// Decrements the overflow in-flight counter when an overflow thread ends,
+-    /// including by unwinding.
+-    struct InFlightGuard(Arc<AtomicUsize>);
+-
+-    impl Drop for InFlightGuard {
+-        fn drop(&mut self) {
+-            self.0.fetch_sub(1, Ordering::AcqRel);
+-        }
+-    }
+-
+-    impl CanonPool {
+-        pub(super) fn new(workers: usize, queue_capacity: usize, overflow_cap: usize) -> Self {
+-            let (queue, rx) = mpsc::sync_channel::<Job>(queue_capacity);
+-            let rx = Arc::new(Mutex::new(rx));
+-            let idle = Arc::new(AtomicUsize::new(0));
+-            let epoch = Instant::now();
+-            let progress_ms = Arc::new(AtomicU64::new(0));
+-            let spawned = Arc::new(AtomicUsize::new(0));
+-            for _ in 0..workers {
+-                let rx = Arc::clone(&rx);
+-                let idle_w = Arc::clone(&idle);
+-                let progress_w = Arc::clone(&progress_ms);
+-                // Count the worker idle before it exists so a dispatch racing
+-                // its start still enqueues; undone if the spawn fails.
+-                idle.fetch_add(1, Ordering::AcqRel);
+-                let spawn = std::thread::Builder::new()
+-                    .name("canonicalize-bounded".into())
+-                    .spawn(move || worker_loop(&rx, &idle_w, &progress_w, epoch));
+-                match spawn {
+-                    Ok(_) => {
+-                        spawned.fetch_add(1, Ordering::Relaxed);
+-                    }
+-                    Err(e) => {
+-                        idle.fetch_sub(1, Ordering::AcqRel);
+-                        tracing::debug!("canonicalize pool: worker spawn failed: {e}");
+-                    }
+-                }
+-            }
+-            Self {
+-                queue,
+-                idle,
+-                epoch,
+
 ```
 
-**File**: `rust/crates/lean-ctx-shell-policy/src/tests_gh2320.rs` (modified, +3/-0)
+**File**: `rust/src/core/pathutil/canon_pool.rs` (added, +355/-0)
 ```diff
-@@ -44,6 +44,9 @@ fn gh2320_repro_and_controls_run() {
+@@ -0,0 +1,355 @@
++// SPDX-License-Identifier: Apache-2.0
++//! Bounded, reused worker pool for [`super::canonicalize_bounded_with`] (#2333).
++//!
++//! Before, every bounded canonicalize spawned a fresh OS thread; parallel
++//! indexing/globbing then meant one thread per path (EAGAIN under
++//! `RLIMIT_NPROC`) plus abandoned threads whenever the timeout fired.
++//!
++//! Dispatch, in order:
++//! 1. an idle worker exists, or the workers made progress within
++//!    `STALL_AFTER` → enqueue on the bounded queue (a burst of fast lookups is
++//!    absorbed by the fixed workers instead of spawning);
++//! 2. every worker busy and none made progress for `STALL_AFTER` (possibly
++//!    hung on a dead mount) → one-off overflow thread,
++//!    capped by a global in-flight limit, so healthy paths are not starved
++//!    behind hung workers (the pre-#2333 behaviour, but bounded);
++//! 3. overflow cap reached → enqueue anyway (waits behind busy workers until
++//!    the caller's timeout);
++//! 4. queue full too → [`Outcome::Saturated`] immediately.
++//!
++//! Thread count is therefore bounded by `workers + overflow_cap`, the caller
++//! never blocks longer than its timeout, and a spawn failure only shrinks
++//! capacity (it never panics). Jobs whose caller already timed out are skipped
++//! by the worker instead of being resolved for nobody.
++
++use std::panic::{AssertUnwindSafe, catch_unwind};
++use std::path::{Path, PathBuf};
++use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
++use std::sync::mpsc::{self, Receiver, SyncSender, TrySendError};
++use std::sync::{Arc, Mutex, OnceLock, PoisonError};
++use std::time::{Duration, Instant};
++
++const MIN_WORKERS: usize = 2;
++const MAX_WORKERS: usize = 8;
++const QUEUE_CAPACITY: usize = 64;
++const OVERFLOW_CAP: usize = 32;
++/// Workers that neither claimed nor finished a job for this long count as
++/// stalled; only then may a call bypass them with an overflow thread.
++const STALL_AFTER: Duration = Duration::from_millis(25);
++
++pub(super) enum Outcome {
++    Done(PathBuf),
++    TimedOut,
++    Saturated,
++}
++
++struct Job {
++    path: PathBuf,
++    resolve: fn(&Path) -> PathBuf,
++    deadline: Instant,
++    reply: SyncSender<PathBuf>,
++}
++
++pub(super) struct CanonPool {
++    queue: SyncSender<Job>,
++    idle: Arc<AtomicUsize>,
++    /// Pool start; `progress_ms` counts from here.
++    epoch: Instant,
++    /// Milliseconds since `epoch` of the last job a worker claimed or
++    /// finished.
++    progress_ms: Arc<AtomicU64>,
++    overflow_in_flight: Arc<AtomicUsize>,
++    overflow_cap: usize,
++    spawned: Arc<AtomicUsize>,
++}
++
++pub(super) fn global() -> &'static CanonPool {
++    static POOL: OnceLock<CanonPool> = OnceLock::new();
++    POOL.get_or_init(|| {
++        let workers = std::thread::available_parallelism()
++            .map_or(MIN_WORKERS, std::num::NonZeroUsize::get)
++            .clamp(MIN_WORKERS, MAX_WORKERS);
++        CanonPool::new(workers, QUEUE_CAPACITY, OVERFLOW_CAP)
++    })
++}
++
++/// Decrements the overflow in-flight counter when an overflow thread ends,
++/// including by unwinding.
++struct InFlightGuard(Arc<AtomicUsize>);
++
++impl Drop for InFlightGuard {
++    fn drop(&mut self) {
++        self.0.fetch_sub(1, Ordering::AcqRel);
++    }
++}
++
++impl CanonPool {
++    pub(super) fn new(workers: usize, queue_capacity: usize, overflow_cap: usize) -> Self {
++        let (queue, rx) = mpsc::sync_channel::<Job>(queue_capacity);
++        let rx = Arc::new(Mutex::new(rx));
++        let idle = Arc::new(AtomicUsize::new(0));
++        let epoch = Instant::now();
++        let progress_ms = Arc::new(AtomicU64::new(0));
++        let spawned = Arc::new(AtomicUsize::new(0));
++        for _ in 0..workers {
++            let rx = Arc::clone(&rx);
++            let idle_w = Arc::clone(&idle);
++            let progress_w = Arc::clone(&progress_ms);
++            // Count the worker idle before it exists so a dispatch racing
++            // its start still enqueues; undone if the spawn fails.
++            idle.fetch_add(1, Ordering::AcqRel);
++            let spawn = std::thread::Builder::new()
++                .name("canonicalize-bounded".into())
++                .spawn(move || worker_loop(&rx, &idle_w, &progress_w, epoch));
++            match spawn {
++                Ok(_) => {
++                    spawned.fetch_add(1, Ordering::Relaxed);
++                }
++                Err(e) => {
++                    idle.fetch_sub(1, Ordering::AcqRel);
++                    tracing::debug!("canonicalize pool: worker spawn failed: {e}");
++                }
++            }
++        }
++        Self {
++            queue,
++            idle,
++            epoch,
++            progress_ms,
++            overflow_in_flight: Arc::new(AtomicUsize::new(0)),
++            overflow_cap,
++            spawned,
++        }
++    }
++
++    /// Total OS threads this pool has ever spawned (workers + overflow).
++    pub(super) fn threads_spawned(&self) -> usize {
++        self.spawned.load(Ordering::Relaxed)
++    }
++
++    pub(su
+```
+
+**File**: `tests/delivery/test_check_release_tag.py` (modified, +1/-1)
+```diff
+@@ -37,7 +37,7 @@ def assert_tag_rejected(self, tag):
+                 GATE.verify_tag(tag, root)
  
- /// A removal worked out on a literal value that lands in lean-ctx's state
- /// is refused like the literal path.
-+/// Unix only: a Windows data dir spells `\` separators, which POSIX
-+/// shell text reads as escapes, so the literal path never reaches the check.
-+#[cfg(unix)]
- #[test]
- fn gh2320_worked_out_value_naming_the_state_is_refused() {
-     let _lock = lean_ctx::core::data_dir::test_env_lock();
+     def test_current_repository_tag_matches_all_release_versions(self):
+-        self.assertEqual(GATE.verify_tag("v3.12.20", ROOT), "3.12.19")
++        self.assertEqual(GATE.verify_tag("v3.12.20", ROOT), "3.12.20")
+ 
+     def test_accepts_strict_prerelease_when_every_manifest_matches(self):
+         temporary, root = self.fixture_root("3.9.11-rc.1")
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2336** (2026-12-14): chore(release): 3.12.20 (@yvgude)
 - **PR #2331** (2026-12-13): chore(release): 3.12.19 (@yvgude)
 - **PR #2330** (2026-12-12): chore(release): approved status for 3.12.18 third-party notices (@yvgude)
 - **PR #2328** (closed): fix: treat interpreter called by path as a heavy command (@SajjadPSavoji)
 - **PR #2325** (2026-12-12): chore(release): 3.12.18 (@yvgude)
 - **PR #2315** (2026-12-09): chore(release): 3.12.17 (@yvgude)
-- **PR #2314** (closed): fix(cli): launch findings from the 09.12. end-to-end test (@yvgude)
 
 ---
 
@@ -2919,7 +3206,7 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yvgude/lean-ctx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6ba07141`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `74f0abce`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2927,27 +3214,32 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## [3.12.19] — 2026-12-13
+## [3.12.20] — 2026-12-14
 
 ### Fixed
 
-- **A literal `cd` that opens a `for` body no longer blocks git (#2329).**
-  `for d in a b; do cd /abs/path && git fetch; done` was refused as a lean-ctx
-  state change. A `cd` with one literal absolute path straight after `do`, in
-  a single `for` loop, is now followed like a `cd` outside a loop; `while`,
-  `until`, nested loops, functions and relative or expanded targets stay
-  unknown. When git is refused only because the run directory cannot be told,
-  the refusal now says so and suggests `git -C DIR`.
-- **`${p#*/}` and `${p%/*}` on literal values are worked out (#2320).**
-  `p=a/3; gh pr view ${p#*/} -R o/${p%/*}` was refused as running a program on
-  lean-ctx's own state. Prefix and suffix removals (`#`, `##`, `%`, `%%`) on
-  literal values are now computed per value; a value that cannot be worked out
-  keeps the fail-closed reading, and its refusal names the expansion instead of
-  the state directory.
-- **An unresolvable `$(…)` names the word, not the records directory
-  (#2319).** A command whose path comes from a command substitution was
-  reported as reading `~/.local/share/lean-ctx` agent records; the refusal now
-  names the word tha
+- **`auto_update_mcp = false` is honoured everywhere (#2335).** Codex,
+  Antigravity CLI and CodeBuddy setup still install their hooks but no longer
+  create or refresh the lean-ctx MCP entry, so hand-written MCP config stays as
+  it is. `lean-ctx doctor` reports MCP wiring as "managed manually" instead of
+  failing; hook checks are still enforced.
+- **Provenance store cleans up after crashed writers (#2334).** Writers remove
+  leftover `.provenance.jsonl.<hex>.tmp` files while holding the store lock,
+  and an unchanged mutation no longer rewrites the file.
+
+### Changed
+
+- **`canonicalize_bounded` reuses a bounded worker pool (#2333).** Path
+  canonicalisation no longer spawns one OS thread per call. A fixed pool of
+  2–8 workers serves calls; capped overflow threads start only when workers
+  stall on a hung mount, and a saturated pool falls back to the input path at
+  once, with the same `[SECURITY]` warning as a timeout.
+
+### Added
+
+- **pi: `LEAN_CTX_GREP=bgrep` (#2332).** `ctx_grep` in pi-lean-ctx can run a
+  ripgrep-compatible `bgrep` instead of `rg`; any other value keeps `rg`.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2957,7 +3249,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6ba07141` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `74f0abce` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

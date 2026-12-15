@@ -19167,3 +19167,7 @@ Every entry in this ledger must capture:
 | `learn-github-hmlongco-factory` | `https://github.com/hmlongco/Factory` | `1d76e44c` | Multi-dimensional audit evidence | 2026-12-15T14:35:54.340Z |
 | `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `db1a5960` | Multi-dimensional audit evidence | 2026-12-15T14:35:58.930Z |
 | `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `1a67e810` | Multi-dimensional audit evidence | 2026-12-15T14:53:09.336Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `74f0abce` | Multi-dimensional audit evidence | 2026-12-15T15:07:01.194Z |
+| `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `ab9e4d57` | Multi-dimensional audit evidence | 2026-12-15T15:07:10.648Z |
+| `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `09ab542f` | Multi-dimensional audit evidence | 2026-12-15T15:07:12.233Z |
+| `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `a6c7e3d3` | Multi-dimensional audit evidence | 2026-12-15T15:07:15.056Z |

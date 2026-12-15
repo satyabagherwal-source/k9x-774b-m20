@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-15T14:53:18.912Z",
+  "last_updated": "2026-12-15T15:07:27.078Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-15T08:50:31.172Z",
@@ -473,7 +473,7 @@
       "staged_for_review": 1
     },
     "loft-sh-vcluster-learnings.md": {
-      "processed_at": "2026-12-14T11:33:14.405Z",
+      "processed_at": "2026-12-15T15:07:22.001Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1128,7 +1128,7 @@
       "staged_for_review": 1
     },
     "yvgude-lean-ctx-learnings.md": {
-      "processed_at": "2026-12-14T01:37:45.668Z",
+      "processed_at": "2026-12-15T15:07:19.624Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1348,7 +1348,7 @@
       "staged_for_review": 1
     },
     "defguard-defguard-learnings.md": {
-      "processed_at": "2026-12-14T18:16:15.702Z",
+      "processed_at": "2026-12-15T15:07:24.553Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4908,7 +4908,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11040,
+  "total_dossiers_evaluated": 11043,
   "total_canonical_promoted": 981,
-  "total_staged_for_review": 8221
+  "total_staged_for_review": 8224
 }

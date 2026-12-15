@@ -2443,10 +2443,10 @@
     "repository": "DefGuard/defguard",
     "platform": "github",
     "sourceUrl": "https://github.com/DefGuard/defguard",
-    "sourceVersion": "d042184f",
+    "sourceVersion": "09ab542f",
     "license": "NOASSERTION",
-    "contentHash": "a417a54f45ecfed449659433d4a7ee788bea3b5830320ae1e96c60ddb438a263",
-    "lastHarvestedAt": "2026-12-14T18:16:07.110Z",
+    "contentHash": "ebb1323a5df3b13ddd45a556b4ca01ccbc37a048d38d7b7a13670db6bb95f100",
+    "lastHarvestedAt": "2026-12-15T15:07:12.233Z",
     "learningId": "learn-github-defguard-defguard"
   },
   "tamagui-tamagui": {
@@ -6233,10 +6233,10 @@
     "repository": "yvgude/lean-ctx",
     "platform": "github",
     "sourceUrl": "https://github.com/yvgude/lean-ctx",
-    "sourceVersion": "6ba07141",
+    "sourceVersion": "74f0abce",
     "license": "Apache-2.0",
-    "contentHash": "335abf32e1f1f3c00ae2e8a630750195a7788d4b7d40636814d8d7bac7864d61",
-    "lastHarvestedAt": "2026-12-14T01:37:35.904Z",
+    "contentHash": "7beec0bdcba889b37fe4953fc702162bf9f93ba7feacaf73fd1dbaa88266ed62",
+    "lastHarvestedAt": "2026-12-15T15:07:01.194Z",
     "learningId": "learn-github-yvgude-lean-ctx"
   },
   "gkd-kit-gkd": {
@@ -7333,10 +7333,10 @@
     "repository": "loft-sh/vcluster",
     "platform": "github",
     "sourceUrl": "https://github.com/loft-sh/vcluster",
-    "sourceVersion": "af39310d",
+    "sourceVersion": "ab9e4d57",
     "license": "Apache-2.0",
-    "contentHash": "4d95a88e8f0a717b169b4ad4d95f3175b81fc21b7dbe815c0344df42a9ae492d",
-    "lastHarvestedAt": "2026-12-14T11:33:07.985Z",
+    "contentHash": "14208cf56c512a8aae3e27628a70a0870897d993994a6b8f8ab127b14db63b4e",
+    "lastHarvestedAt": "2026-12-15T15:07:10.648Z",
     "learningId": "learn-github-loft-sh-vcluster"
   },
   "arkivanov-decompose": {
@@ -14773,10 +14773,10 @@
     "repository": "ShayanAbbas1/dbdelve",
     "platform": "github",
     "sourceUrl": "https://github.com/ShayanAbbas1/dbdelve",
-    "sourceVersion": "735c982c",
+    "sourceVersion": "a6c7e3d3",
     "license": "GPL-3.0",
-    "contentHash": "62ca7565f9a9836445bcbbed6712c731b7060f0f507dfcde0b5d874864e9bac9",
-    "lastHarvestedAt": "2026-12-14T07:57:38.748Z",
+    "contentHash": "4116bb1ab8ab9f4b2495a0a3043f1dc58d56e431e0826fb9d2bb765356a5d90a",
+    "lastHarvestedAt": "2026-12-15T15:07:15.056Z",
     "learningId": "learn-github-shayanabbas1-dbdelve"
   },
   "hf-steelmanlabs-dexter-1-0.8b": {

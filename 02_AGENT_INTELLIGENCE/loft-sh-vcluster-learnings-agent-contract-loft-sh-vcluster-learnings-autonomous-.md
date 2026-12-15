@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T11:33:15.195Z",
+  "timestamp": "2026-12-15T15:07:22.777Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-loft-sh-vcluster-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [loft-sh-vcluster-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T11:33:15.195Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-15T15:07:22.777Z`  
 > **Learning ID**: `LEARN-EVO-loft-sh-vcluster-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source**: github ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
-> **Source Version**: `af39310d`  
+> **Source Version**: `ab9e4d57`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T11:33:06.328Z  
+> **Timestamp**: 2026-12-15T15:07:08.526Z  
 > **Learning ID**: `learn-github-loft-sh-vcluster`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T11:33:06.323Z  
+> **Harvest Timestamp**: 2026-12-15T15:07:08.518Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,7 @@ PROVENANCE_END -->
 - **Description**: vCluster creates tenant clusters: fully isolated environments delivered as managed Kubernetes, or as the foundation for Slurm, Ray, Run:ai and inference clusters. Each gets its own API server, CRDs and RBAC, and runs on an existing cluster or standalone on bare metal. CNCF Certified Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11443 stars
+- **Stars / Engagement**: 11446 stars
 
 ---
 
@@ -1393,512 +1393,539 @@ func toTLSConfig(certificates *Certificates) (*tls.Config, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af39310d` (2026-12-14)
-**Commit Message**: chore(deps): update module go.opentelemetry.io/otel/sdk to v1.47.0 [security] (#2820)
+### Incident Patch 1: `f32473c0` (2026-12-14)
+**Commit Message**: fix(metrics): decode kubelet metrics by upstream Content-Type (#4307)
 
-Co-authored-by: ops-dependency-updater[bot] <362065877+ops-dependency-updater[bot]@users.noreply.github.com>
-Monorepo-Commit: 17e312588eaaeb119167e78522d1ec369c6cecb8
+The metrics proxy always parsed kubelet responses as Prometheus text
+format. If metrics are returned from upstream in a non-text format like
+protobuf the decoding fails and an error is reported back to the caller.
 
-**File**: `go.mod` (modified, +1/-1)
+This change picks the decoder by inspecting the upstream response
+content-type for an appropriate type e.g. Protobuf and falls back to
+text if it is not recognized.
+
+It also add tests covering protobuf and text decoding, content-type mismatches,
+empty bodies, and various upstream/client format combinations.
+
+Co-authored-by: Steve Gargan <[REDACTED_EMAIL]>
+
+**File**: `pkg/server/filters/metrics.go` (modified, +50/-6)
 ```diff
-@@ -279,7 +279,7 @@ require (
- 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.69.0 // indirect
- 	go.opentelemetry.io/otel v1.47.0 // indirect
- 	go.opentelemetry.io/otel/metric v1.47.0 // indirect
--	go.opentelemetry.io/otel/sdk v1.45.0 // indirect
-+	go.opentelemetry.io/otel/sdk v1.47.0 // indirect
- 	go.opentelemetry.io/otel/trace v1.47.0 // indirect
- 	go.opentelemetry.io/proto/otlp v1.11.0 // indirect
- 	go.uber.org/multierr v1.11.0 // indirect
-```
-
-**File**: `go.sum` (modified, +4/-4)
-```diff
-@@ -567,10 +567,10 @@ go.opentelemetry.io/otel/log v1.47.0 h1:cOTS1CcLbSQeZKanGJ+0JpF/+t4PELi3O3bbl2lq
- go.opentelemetry.io/otel/log v1.47.0/go.mod h1:9byitSQ5pLC6PpqwGXjqdMKya6ZTswHRZh2vvXT33nw=
- go.opentelemetry.io/otel/metric v1.47.0 h1:4PptaldXx3Eat1XjMZ68pPJEs5wrhlemctZE9a3UdWY=
- go.opentelemetry.io/otel/metric v1.47.0/go.mod h1:ADGSXxRrXM6bjbvLo535EstVFlPpPYZm4LBKixjDHwU=
--go.opentelemetry.io/otel/sdk v1.45.0 h1:4VVSMgQ83dUgW2aoX5f6JgLvHwIvzcuLnF9lUdCSpCw=
--go.opentelemetry.io/otel/sdk v1.45.0/go.mod h1:Sr40LgXV7DsKMMJMKOhUWOgMWTfAaqvm2kF0g7ilwuA=
--go.opentelemetry.io/otel/sdk/metric v1.45.0 h1:oVFszMfyj1Am6s24Vtc7wBb8BKLcwepJjNEYILuiE3o=
--go.opentelemetry.io/otel/sdk/metric v1.45.0/go.mod h1:vUWUxDZvu1WVRj8JA8S0AdhsPrZoDpA2DdZauIh4mDA=
-+go.opentelemetry.io/otel/sdk v1.47.0 h1:zWXEr4j2lFefG87TU6Yg8a7ngfohIKFZHKp0Hf5hC6I=
-+go.opentelemetry.io/otel/sdk v1.47.0/go.mod h1:VUc24kiOeoGsxG8G9ULx3fWKvB7jMhnGE8Oi607lgR0=
-+go.opentelemetry.io/otel/sdk/metric v1.47.0 h1:lfISg2j93VT6yqdk9OfUaZmw/GfcZqCCV3jdXtsPnKw=
-+go.opentelemetry.io/otel/sdk/metric v1.47.0/go.mod h1:ypLp+mW1Nt2x+Szt3b5/i1syodyts49lMOwxpDI3VGw=
- go.opentelemetry.io/otel/trace v1.47.0 h1:JOjX/Oci8K94QHddo+bbfya/Ai/nf6/dt9ZfrFNWSrM=
- go.opentelemetry.io/otel/trace v1.47.0/go.mod h1:jNaSLa2PZEYFG6fRjJABAu+bw4FS08uDmPg28lTghu0=
- go.opentelemetry.io/proto/otlp v1.11.0 h1:5rrYs0Ykyj50sdU/JU0x8etU+LubXWb+gED6TbEdMIk=
-```
-
-**File**: `vendor/go.opentelemetry.io/otel/sdk/internal/attrnorm/dedup.go` (modified, +524/-22)
-```diff
-@@ -28,40 +28,142 @@ type rawValue struct {
- 	slice    any
- }
- 
--// Value returns value with all map values deduplicated and whether it changed.
-+type valueChanges uint8
-+
-+const (
-+	depthLimitChanged valueChanges = 1 << iota
-+	deduplicationChanged
-+)
-+
-+// ValueDedup returns value with all map values deduplicated and whether
-+// it changed.
- //
- // Duplicate map keys are resolved using last-value-wins semantics.
--func Value(value attribute.Value) (attribute.Value, bool) {
-+func ValueDedup(value attribute.Value) (attribute.Value, bool) {
- 	switch value.Type() {
- 	case attribute.SLICE:
--		return deduplicateSliceValue(value)
-+		return sliceValueDedup(value)
- 	case attribute.MAP:
--		return deduplicateMapValue(value)
-+		return mapValueDedup(value)
- 	default:
- 		return value, false
- 	}
- }
- 
--// KeyValue returns kv with all map values deduplicated and whether it changed.
--func KeyValue(kv attribute.KeyValue) (attribute.KeyValue, bool) {
--	value, changed := Value(kv.Value)
-+// ValueDedupLimitDepth returns value with all map values
-+// deduplicated and all array and map values limited to depthLimit. The boolean
-+// results report depth limiting and deduplication changes, respectively.
-+//
-+// Duplicate map keys are resolved using last-value-wins semantics. Depth
-+// starts at one for value and increments when descending into an array element
-+// or map value. An array or map beyond a non-negative depthLimit is replaced by
-+// an empty value. A negative depthLimit disables depth limiting.
-+func ValueDedupLimitDepth(
-+	value attribute.Value,
-+	depthLimit int,
-+) (attribute.Value, bool, bool) {
-+	if depthLimit < 0 {
-+		value, deduplicated := ValueDedup(value)
-+		return value, false, deduplicated
-+	}
-+
-+	// Keep the common scalar and primitive-array cases in this wrapper. Routing
-+	// them through the recursive, multi-result transform adds measurable
-+	// overhead to the dominant simple attribute path.
-+	switch value.Type() {
-+	case attribute.BOOLSLICE,
-+		attribute.INT64SLICE,
-+		attribute.FLOAT64SLICE,
-+		attribute.STRINGSLICE,
-+		attribute.BYTESLICE:
-+		if depthLimit == 0 {
-+			return attribute.Value{}, true, false
-+		}
-+		return value, false, false
-+	case attribute.SLICE, attribute.MAP:
-+	default:
-+		return value, false, false
-+	}
-+
-+	value, changes := valueDedupLimitDepth(value, depthLimit)
-+	return value, changes&depthLimitChanged != 0, changes&deduplicationChanged != 0
-+}
-+
-+// ValueLimitDepth returns value with all array and map values limited to
-+// depthLimit. Map keys are not deduplicated.
-+//
-+// Depth starts at one for value and increments when descending into an array
-+// element or map value. An array or map beyond a non-negative depthLimit is
-+// replaced by an empty value. A negative depthLimit disables depth limiting.
-+func ValueLimitDepth(value attribute.Value, depthLimit int) (attribute.Value, bool) {
-+	if depthLimit < 0 {
-+		return value, false
-+	}
-+
-+	switch value.Type() {
-+	case attribute.BOOLSLICE,
-+		attribute.INT64SLICE,
-+		attribute.FLOAT64SLICE,
-+		attribute.STRINGSLICE,
-+		attribute.BYTESLICE:
-+		if depthLimit == 0 {
-+			return attribute.Value{}, true
-+		}
-+		return value, false
-+	case attribute.SLICE, attribute.MAP:
-+	default:
-+		return value, false
-+	}
-+
-+	return valueLimitDepth(value, depthLimit)
-+}
-+
-+// KeyValueDedup returns kv with all map values deduplicated and whether
-+// it changed.
-+func KeyValueDedup(kv attribute.KeyValue) (attribute.KeyValue, bool) {
-+	value, changed := ValueDedup(kv.Value)
- 	if changed {
- 		kv.Value = value
- 	}
- 	return kv, changed
- }
- 
--// KeyValues returns kvs with all map values deduplicated and whether they changed.
-+// KeyValueDedupLimitDepth returns kv with all map values
-+// deduplicated and all array and map values limited to depthLimit. The boolean
-+// results report depth limiting and deduplication changes, respectively.
-+func KeyValueDedupLimitDepth(
-+	kv attribute.KeyValue,
-+	depthLimit int,
-+) (attribute.KeyValue, bool, bool) {
-+	value, depthLimited, deduplicated := ValueDedupLimitDepth(kv.Value, depthLimit)
-+	if depthLimited || deduplicated {
-+		kv.Value = value
-+	}
-+	return kv, depthLimited, deduplicated
-+}
-+
-+// KeyValueLimitDepth returns kv with all array and map values limited to
-+// depthLimit. Map keys are not deduplicated.
-+func KeyValueLimitDepth(kv attribute.KeyValue, depthLimit int) (attribute.KeyValue, bool) {
-+	value, changed := ValueLimitDepth(kv.Value, depthLimit)
-+	if changed {
-+		kv.Value = value
-+	}
-+	return kv, changed
-+}
-+
-+// KeyValuesDedup returns kvs with all map values deduplicated and whether
-+// they changed.
- //
- // The returned slice is the original kvs slice if no value needs
- // deduplication. Top-level keys in kvs are not deduplicated.
--func KeyValues(kvs []attribute.KeyValue) ([]attribute.KeyValue, bool) {
-+func KeyValuesDedup(kvs []attribute.KeyValue) ([]attribute.KeyValue, bool) {
- 	// Preserve the caller's slice on the common no-op path. Once a changed
- 	// value is found, copy the prior values exactly once and f
-```
-
-**File**: `vendor/go.opentelemetry.io/otel/sdk/internal/attrnorm/truncate.go` (modified, +284/-100)
-```diff
-@@ -7,7 +7,7 @@
- package attrnorm
- 
- import (
--	"slices"
-+	"reflect"
- 	"strings"
- 	"unicode/utf8"
- 
-@@ -16,53 +16,34 @@ import (
- 
- // Truncate returns a truncated version of attr. Only string, string slice,
- // byte slice, slice, and map attribute values are truncated. String values are
--// truncated to at most a length of limit. Each string slice value is truncated
--// in this fashion (the slice length itself is unaffected), and byte slice
--// values are truncated to at most limit bytes. For slice and map attribute
--// values, the limit is applied recursively to contained values.
-+// truncated according to limit. Each string slice value is truncated in this
-+// fashion (the slice length itself is unaffected), and byte slice values are
-+// truncated to at most limit bytes. For slice and map attribute values, the
-+// limit is applied recursively to contained values.
- //
- // No truncation is performed for a negative limit.
- func Truncate(limit int, attr attribute.KeyValue) attribute.KeyValue {
- 	if limit < 0 {
- 		return attr
- 	}
-+
-+	// Keep scalar cases in this wrapper. Routing them through the recursive,
-+	// multi-result transform adds measurable overhead to the dominant simple
-+	// attribute path.
- 	switch attr.Value.Type() {
- 	case attribute.STRING:
--		v := attr.Value.AsString()
--		return attr.Key.String(truncate(limit, v))
--	case attribute.STRINGSLICE:
--		v := attr.Value.AsStringSlice()
--		for i := range v {
--			v[i] = truncate(limit, v[i])
--		}
--		return attr.Key.StringSlice(v)
-+		attr.Value = attribute.StringValue(truncate(limit, attr.Value.AsString()))
- 	case attribute.BYTESLICE:
--		v := attr.Value.AsString()
--		if len(v) > limit {
--			return attr.Key.ByteSlice([]byte(v[:limit]))
-+		s := attr.Value.AsString()
-+		if len(s) > limit {
-+			attr.Value = attribute.ByteSliceValue([]byte(s[:limit]))
- 		}
--		return attr
-+	case attribute.STRINGSLICE:
-+		attr.Value, _ = truncateStringSliceValue(limit, attr.Value)
- 	case attribute.SLICE:
--		v := attr.Value.AsSlice()
--		if !slices.ContainsFunc(v, func(e attribute.Value) bool { return needsTruncation(limit, e) }) {
--			return attr
--		}
--		newV := make([]attribute.Value, len(v))
--		for i, elem := range v {
--			newV[i] = TruncateValue(limit, elem)
--		}
--		return attr.Key.Slice(newV...)
-+		attr.Value, _ = truncateSliceValue(limit, attr.Value)
- 	case attribute.MAP:
--		v := attr.Value.AsMap()
--		if !slices.ContainsFunc(v, func(kv attribute.KeyValue) bool { return needsTruncation(limit, kv.Value) }) {
--			return attr
--		}
--		newV := make([]attribute.KeyValue, len(v))
--		for i, elem := range v {
--			elem.Value = TruncateValue(limit, elem.Value)
--			newV[i] = elem
--		}
--		return attr.Key.Map(newV...)
-+		attr.Value, _ = truncateMapValue(limit, attr.Value)
- 	}
- 	return attr
- }
-@@ -76,101 +57,289 @@ func TruncateValue(limit int, v attribute.Value) attribute.Value {
- 		return v
- 	}
- 
-+	// Match Truncate's direct scalar path to avoid paying for the recursive,
-+	// multi-result transform when no composite traversal is needed.
- 	switch v.Type() {
- 	case attribute.STRING:
- 		return attribute.StringValue(truncate(limit, v.AsString()))
-+	case attribute.BYTESLICE:
-+		s := v.AsString()
-+		if len(s) > limit {
-+			return attribute.ByteSliceValue([]byte(s[:limit]))
-+		}
- 	case attribute.STRINGSLICE:
--		ss := v.AsStringSlice()
--		for i := range ss {
--			ss[i] = truncate(limit, ss[i])
-+		v, _ = truncateStringSliceValue(limit, v)
-+	case attribute.SLICE:
-+		v, _ = truncateSliceValue(limit, v)
-+	case attribute.MAP:
-+		v, _ = truncateMapValue(limit, v)
-+	}
-+	return v
-+}
-+
-+// truncateValue traverses composite values once and rebuilds them lazily on
-+// the first changed child. Recursion provides O(depth) temporary stack space
-+// without forcing a heap allocation on the common no-op path.
-+func truncateValue(limit int, v attribute.Value) (attribute.Value, bool) {
-+	switch v.Type() {
-+	case attribute.STRING:
-+		s := v.AsString()
-+		truncated := truncate(limit, s)
-+		if truncated != s {
-+			return attribute.StringValue(truncated), true
- 		}
--		return attribute.StringSliceValue(ss)
-+	case attribute.STRINGSLICE:
-+		return truncateStringSliceValue(limit, v)
- 	case attribute.BYTESLICE:
- 		// len(v.AsString()) is identical to len(v.AsByteSlice()) but
- 		// avoids allocating the full slice before truncation.
- 		s := v.AsString()
--		if limit >= 0 && len(s) > limit {
--			return attribute.ByteSliceValue([]byte(s[:limit]))
-+		if len(s) > limit {
-+			return attribute.ByteSliceValue([]byte(s[:limit])), true
- 		}
- 	case attribute.SLICE:
--		sl := v.AsSlice()
--		if !slices.ContainsFunc(sl, func(e attribute.Value) bool { return needsTruncation(limit, e) }) {
--			return v
-+		return truncateSliceValue(limit, v)
-+	case attribute.MAP:
-+		return truncateMapValue(limit, v)
-+	}
-+	return v, false
-+}
-+
-+func truncateStringSliceValue(limit int, value attribute.Value) (attribute.Value, bool) {
-+	storage := valueStorage(value)
-+	switch values := storage.(type) {
-+	case [0]string:
-+		return value, false
-+	case [1]string:
-+
-```
-
-**File**: `vendor/go.opentelemetry.io/otel/sdk/internal/x/x.go` (modified, +2/-2)
-```diff
-@@ -34,9 +34,9 @@ func newFeature[T any](suffix []string, parse func(string) (T, bool)) Feature[T]
- // feature.
- func (f Feature[T]) Keys() []string { return f.keys }
- 
--// Lookup returns the user configured value for the feature and true if the
-+// Lookup returns the user-configured value for the feature and true if the
- // user has enabled the feature. Otherwise, if the feature is not enabled, a
--// zero-value and false are returned.
-+// zero value and false are returned.
- func (f Feature[T]) Lookup() (v T, ok bool) {
- 	// https://github.com/open-telemetry/opentelemetry-specification/blob/62effed618589a0bec416a87e559c0a9d96289bb/specification/configuration/sdk-environment-variables.md#parsing-empty-value
- 	//
-```
-
-**File**: `vendor/go.opentelemetry.io/otel/sdk/resource/resource.go` (modified, +4/-1)
-```diff
-@@ -90,7 +90,7 @@ func NewSchemaless(attrs ...attribute.KeyValue) *Resource {
- 		return &Resource{}
- 	}
- 
--	attrs, _ = attrnorm.KeyValues(attrs)
-+	attrs, _ = attrnorm.KeyValuesDedup(attrs)
- 
- 	// Ensure attributes comply with the specification:
- 	// https://github.com/open-telemetry/opentelemetry-specification/blob/v1.20.0/specification/common/README.md#attribute
-@@ -120,6 +120,9 @@ func (r *Resource) String() string {
- 
- // MarshalLog is the marshaling function used by the logging system to represent this Resource.
- func (r *Resource) MarshalLog() any {
-+	if r == nil {
-+		r = Empty()
-+	}
- 	return struct {
- 		Attributes attribute.Set
- 		SchemaURL  string
-```
-
-**File**: `vendor/go.opentelemetry.io/otel/sdk/trace/internal/observ/batch_span_processor.go` (modified, +6/-0)
-```diff
-@@ -47,6 +47,8 @@ type BSP struct {
- 	processedQueueFullOpts []metric.AddOption
- }
- 
-+// NewBSP creates new instrumentation for a BatchSpanProcessor.
-+// It returns nil if observability is not enabled.
- func NewBSP(id int64, qLen func() int64, qMax int64) (*BSP, error) {
- 	if !x.Observability.Enabled() {
- 		return nil, nil
-@@ -108,12 +110,16 @@ func NewBSP(id int64, qLen func() int64, qMax int64) (*BSP, error) {
- 	}, err
- }
- 
-+// Shutdown unregisters the callbacks registered by NewBSP.
- func (b *BSP) Shutdown() error { return b.reg.Unregister() }
- 
-+// Processed records n spans as having finished processing successfully.
- func (b *BSP) Processed(ctx context.Context, n int64) {
- 	b.processed.Add(ctx, n, b.processedOpts...)
- }
- 
-+// ProcessedQueueFull records n spans as having finished processing with a
-+// queue-full error.
- func (b *BSP) ProcessedQueueFull(ctx context.Context, n int64) {
- 	b.processed.Add(ctx, n, b.processedQueueFullOpts...)
- }
-```
-
-**File**: `vendor/go.opentelemetry.io/otel/sdk/trace/internal/observ/simple_span_processor.go` (modified, +5/-35)
-```diff
-@@ -6,7 +6,6 @@ package observ
- import (
- 	"context"
+@@ -4,8 +4,10 @@ import (
+ 	"bytes"
+ 	"compress/gzip"
+ 	"encoding/json"
++	"errors"
  	"fmt"
--	"sync"
+ 	"io"
++	"mime"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"path"
+@@ -97,8 +99,8 @@ func WithMetricsProxy(h http.Handler, registerCtx *synccontext.RegisterContext)
+ 	})
+ }
  
- 	"go.opentelemetry.io/otel"
- 	"go.opentelemetry.io/otel/attribute"
-@@ -17,22 +16,10 @@ import (
- 	"go.opentelemetry.io/otel/semconv/v1.43.0/otelconv"
+-func rewritePrometheusMetrics(ctx *synccontext.SyncContext, req *http.Request, data []byte) ([]byte, error) {
+-	metricsFamilies, err := MetricsDecode(data)
++func rewritePrometheusMetrics(ctx *synccontext.SyncContext, req *http.Request, respHeader http.Header, data []byte) ([]byte, error) {
++	metricsFamilies, err := MetricsDecodeWithHeader(data, respHeader)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+@@ -281,7 +283,7 @@ func handleNodeRequest(ctx *synccontext.RegisterContext, w http.ResponseWriter,
+ 	// now rewrite the metrics
+ 	newData := data
+ 	if IsKubeletMetrics(req.URL.Path) {
+-		newData, err = rewritePrometheusMetrics(ctx.ToSyncContext("node-request"), req, data)
++		newData, err = rewritePrometheusMetrics(ctx.ToSyncContext("node-request"), req, header, data)
+ 		if err != nil {
+ 			return false, err
+ 		}
+@@ -502,6 +504,50 @@ func rewritePods(ctx *synccontext.SyncContext, data []byte) ([]byte, error) {
+ 	return json.MarshalIndent(podList, "", "  ")
+ }
+ 
++const protobufMediaType = "application/vnd.google.protobuf"
++
++// MetricsDecodeWithHeader decodes Prometheus metrics according to the Content-Type of the
++// upstream response. Delimited protobuf is decoded as such, the non-delimited protobuf encodings
++// (text, compact-text) are rejected as unsupported and everything else is treated as Prometheus
++// text format.
++func MetricsDecodeWithHeader(data []byte, header http.Header) ([]*dto.MetricFamily, error) {
++	format := expfmt.ResponseFormat(header)
++	if format.FormatType() != expfmt.TypeProtoDelim {
++		// expfmt.ResponseFormat reports non-delimited protobuf encodings as unknown, so check the
++		// media type to avoid feeding them to the text parser
++		if mediaType, _, err := mime.ParseMediaType(header.Get("Content-Type")); err == nil && mediaType == protobufMediaType {
++			return nil, fmt.Errorf("unsupported upstream metrics format %q", header.Get("Content-Type"))
++		}
++
++		return MetricsDecode(data)
++	}
++
++	// accept UTF-8 names; ResponseFormat drops escaping, so NewDecoder would validate as legacy
++	decoder := expfmt.NewDecoder(bytes.NewReader(data), format.WithEscapingScheme(model.NoEscaping))
++	metricFamilies := []*dto.MetricFamily{}
++	for {
++		fam := &dto.MetricFamily{}
++		if err := decoder.Decode(fam); err != nil {
++			if errors.Is(err, io.EOF) {
++				break
++			}
++
++			return nil, fmt.Errorf("reading protobuf format failed: %w", err)
++		}
++
++		metricFamilies = append(metricFamilies, fam)
++	}
++
++	sortMetricFamilies(metricFamilies)
++	return metricFamilies, nil
++}
++
++func sortMetricFamilies(fams []*dto.MetricFamily) {
++	sort.Slice(fams, func(i, j int) bool {
++		return fams[i].GetName() < fams[j].GetName()
++	})
++}
++
+ func MetricsDecode(data []byte) ([]*dto.MetricFamily, error) {
+ 	parser := expfmt.NewTextParser(model.UTF8Validation)
+ 	metricFamilies, err := parser.TextToMetricFamilies(strings.NewReader(string(data)))
+@@ -519,9 +565,7 @@ func MetricsDecode(data []byte) ([]*dto.MetricFamily, error) {
+ 
+ 		metricFamiliesArr = append(metricFamiliesArr, fam)
+ 	}
+-	sort.Slice(metricFamiliesArr, func(i int, j int) bool {
+-		return *metricFamiliesArr[i].Name < *metricFamiliesArr[j].Name
+-	})
++	sortMetricFamilies(metricFamiliesArr)
+ 
+ 	return metricFamiliesArr, nil
+ }
+```
+
+**File**: `pkg/server/filters/metrics_test.go` (modified, +368/-0)
+```diff
+@@ -1,12 +1,24 @@
+ package filters
+ 
+ import (
++	"bytes"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"testing"
+ 
+ 	"github.com/loft-sh/vcluster/pkg/scheme"
++	syncertesting "github.com/loft-sh/vcluster/pkg/syncer/testing"
++	testingutil "github.com/loft-sh/vcluster/pkg/util/testing"
++	"github.com/loft-sh/vcluster/pkg/util/translate"
++	dto "github.com/prometheus/client_model/go"
++	"github.com/prometheus/common/expfmt"
++	"gotest.tools/v3/assert"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/apimachinery/pkg/runtime/serializer"
++	"k8s.io/apimachinery/pkg/types"
++	"k8s.io/utils/ptr"
  )
  
--var measureAttrsPool = sync.Pool{
--	New: func() any {
--		// "component.name" + "component.type" + "error.type"
--		const n = 1 + 1 + 1
--		s := make([]attribute.KeyValue, 0, n)
--		// Return a pointer to a slice instead of a slice itself
--		// to avoid allocations on every call.
--		return &s
--	},
--}
--
- // SSP is the instrumentation for an OTel SDK SimpleSpanProcessor.
- type SSP struct {
- 	spansProcessedCounter metric.Int64Counter
- 	addOpts               []metric.AddOption
--	attrs                 []attribute.KeyValue
+ func TestParseKubeletContainerLogsPath(t *testing.T) {
+@@ -473,3 +485,359 @@ func TestHasDotSegment(t *testing.T) {
+ 		}
+ 	}
  }
- 
- // SSPComponentName returns the component name attribute for a
-@@ -70,29 +57,12 @@ func NewSSP(id int64) (*SSP, error) {
- 	return &SSP{
- 		spansProcessedCounter: spansProcessedCounter.Inst(),
- 		addOpts:               addOpts,
--		attrs:                 attrs,
- 	}, err
- }
- 
--// SpanProcessed records that a span has been processed by the SimpleSpanProcessor.
--// If err is non-nil, it records the processing error as an attribute.
--func (ssp *SSP) SpanProcessed(ctx context.Context, err error) {
--	ssp.spansProcessedCounter.Add(ctx, 1, ssp.addOption(err)...)
--}
--
--func (ssp *SSP) addOption(err error) []metric.AddOption {
--	if err == nil {
--		return ssp.addOpts
--	}
--	attrs := measureAttrsPool.Get().(*[]attribute.KeyValue)
--	defer func() {
--		clear(*attrs)
--		*attrs = (*attrs)[:0] // reset the slice for reuse
--		measureAttrsPool.Put(attrs)
--	}()
--	*attrs = append(*attrs, ssp.attrs...)
--	*attrs = append(*attrs, semconv.ErrorType(err))
--	// Do not inefficiently make a copy of attrs by using
--	// WithAttributes instead of WithAttributeSet.
--	return []metric.AddOption{metric.WithAttributeSet(attribute.NewSet(*attrs...))}
-+// SpanProcessed records that a span has been submitted to the exporter by the
-+// SimpleSpanProcessor. Per the semantic conventions, this count is recorded at
-+// submission time and MUST NOT be affected by the export outcome.
-+func (ssp *SSP) SpanProcessed(ctx context.Context) {
-+	ssp.spansProcessedCounter.Add(ctx, 1, ssp.addOpts...)
- }
++
++const (
++	kubeletProtoContentType = "application/vnd.google.protobuf; proto=io.prometheus.client.MetricFamily; encoding=delimited; escaping=underscores"
++	kubeletTextContentType  = "text/plain; version=0.0.4; charset=utf-8"
++
++	protobufTextContentType        = "application/vnd.google.protobuf; proto=io.prometheus.client.MetricFamily; encoding=text"
++	protobufCompactTextContentType = "application/vnd.google.protobuf; proto=io.prometheus.client.MetricFamily; encoding=compact-text"
++)
++
++func testGaugeFamily(name, help, pod string, value float64) *dto.MetricFamily {
++	metricType := dto.MetricType_GAUGE
++	metric := &dto.Metric{Gauge: &dto.Gauge{Value: &value}}
++	if pod != "" {
++		podLabel, podValue := "pod", pod
++		metric.Label = []*dto.LabelPair{{Name: &podLabel, Value: &podValue}}
++	}
++
++	return &dto.MetricFamily{
++		Name:   &name,
++		Help:   &help,
++		Type:   &metricType,
++		Metric: []*dto.Metric{metric},
++	}
++}
++
++func encodeTestFamilies(t *testing.T, format expfmt.Format, fams ...*dto.MetricFamily) []byte {
++	t.Helper()
++
++	buf := &bytes.Buffer{}
++	encoder := expfmt.NewEncoder(buf, format)
++	for _, fam := range fams {
++		assert.NilError(t, encoder.Encode(fam), "encode family %s", fam.GetName())
++	}
++
++	return buf.Bytes()
++}
++
++func TestMetricsDecodeWithHeader(t *testing.T) {
++	// deliberately unsorted so we verify that both formats are sorted alphabetically
++	protoBody := encodeTestFamilies(t, expfmt.NewFormat(expfmt.TypeProtoDelim),
++		testGaugeFamily("zz_metric", "last", "pod-a", 1),
++		testGaugeFamily("aa_metric", "first", "", 2),
++	)
++	textBody := encodeTestFamilies(t, expfmt.NewFormat(expfmt.TypeTextPlain),
++		testGaugeFamily("zz_metric", "last", "pod-a", 1),
++		testGaugeFamily("aa_metric", "first", "", 2),
++	)
++
++	tests := []struct {
++		name        string
++		contentType string
++		body        []byte
++		wantNames   []string
++		wantErr     string
++	}{
++		{
++			name:        "protobuf as returned by the kubelet",
++			contentType: kubeletProtoContentType,
++			body:        protoBody,
++			wantNames:   []string{"aa_metric", "zz_metric"},
++		},
++		{
++			name:        "protobuf without escaping parameter",
++			contentType: string(expfmt.NewFormat(expfmt.TypeProtoDelim)),
++			body:        protoBody,
++			wantNames:   []string{"aa_metric", "zz_metric"},
++		},
++		{
++			name:        "text format",
++			contentType: kubeletTextContentType,
++			body:        textBody,
++			wantNames:   []string{"aa_metric", "zz_metric"},
++		},
++		{
++			name:        "missing content type falls back to text",
++			contentType: "",
++			body:        textBody,
++			wantNames:   []string{"aa_metric", "zz_metric"},
++		},
++		{
++			name:        "empty protobuf body",
++			contentType: kubeletProtoContentType,
++			body:        nil,
++			wantNames:   []string{},
++		},
++		{
++			name:        "text body with protobuf content type fails",
++			contentType: kubeletProtoContentType,
++			body:        textBody,
++			wantErr:     "reading protobuf format failed",
++		},
++		{
++			name:        "protobuf body with text content type fails",
++			contentType: kubeletTextContentType,
++			body:        protoBody,
++			wantErr:     "reading text format failed",
++		},
++		{
++			name:        "protobuf text encoding is unsupported",
++			contentType: protobufTextContentType,
++			body:        textBody,
++			wantErr:     "unsupported upstream metrics format",
++		},
++		{
++			name:        "protobuf compact-text encoding is unsupported",
++			contentType: protobufCompactTextContentType,
++			body:        textBody,
++			wantErr:     "unsupported upstream metrics format",
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			header := http.Header{}
++			if tt.contentType != "" {
++				header.Set("Content-Type", tt.contentType)
++			}
++
++			fams, err := MetricsDecodeWithHeader(tt.body, header)
++			if tt.wantErr != "" {
++				assert.ErrorContains(t, err, tt.wantErr)
++				return
++			}
++			assert.NilError(t, err)
++
++			gotNames := []string{}
++			for _, fam := range fams {
++				gotNames = append(gotNames, fam.GetName())
++			}
++			assert.DeepEqual(t, gotNames, tt.wantNames)
++
++			// check labels and values survived decoding
++			for _, fam := range fams {
++				if fam.GetName() != "zz_metric" {
++	
 ```
 
 ---
 
-### Incident Patch 2: `af8be690` (2026-12-14)
-**Commit Message**: fix(deps): bump the kubernetes 1.36 and 1.35 images to v1.36.8 and v1.35.12 (#2908)
+### Incident Patch 2: `2a13a780` (2026-12-14)
+**Commit Message**: fix(pods): log pods running on nodes outside the node selector (#2930)
 
-Monorepo-Commit: 5707ddefe027b79c7c028224e1006e90e0ee61ca
+* fix(pods): log pods running on nodes outside the node selector
 
-**File**: `config/default_extra_values.go` (modified, +2/-2)
+* test(pods): give the host pod its own namespace in the node selector test
+
+Monorepo-Commit: 00de6fb43bade253a1086196a801cda731255639
+
+**File**: `pkg/controllers/resources/pods/syncer.go` (modified, +5/-0)
 ```diff
-@@ -30,8 +30,8 @@ func (s StoreType) Shared() bool {
- // K8SVersionMap holds the supported k8s api servers
- var K8SVersionMap = map[string]string{
- 	"1.37": "ghcr.io/loft-sh/kubernetes:v1.37.4",
--	"1.36": "ghcr.io/loft-sh/kubernetes:v1.36.6",
--	"1.35": "ghcr.io/loft-sh/kubernetes:v1.35.10",
-+	"1.36": "ghcr.io/loft-sh/kubernetes:v1.36.8",
-+	"1.35": "ghcr.io/loft-sh/kubernetes:v1.35.12",
- }
+@@ -585,6 +585,11 @@ func (s *podSyncer) warnIfHostNodeOutsideSelector(ctx *synccontext.SyncContext,
+ 		return nil
+ 	}
  
- // K8SEtcdVersionMap holds the supported etcd
++	// the event only reaches the tenant: log it too, so a platform admin sees it in the syncer logs
++	ctx.Log.Infof(
++		"Warning: host pod %s/%s (virtual pod %s/%s) runs on node %s, which does not match sync.fromHost.nodes.selector.labels; delete the pod to reschedule it",
++		pObj.Namespace, pObj.Name, vObj.Namespace, vObj.Name, pObj.Spec.NodeName,
++	)
+ 	s.EventRecorder().Eventf(
+ 		vObj,
+ 		nil,
+```
+
+**File**: `pkg/controllers/resources/pods/syncer_nodename_test.go` (modified, +16/-0)
+```diff
+@@ -2,14 +2,19 @@ package pods
+ 
+ import (
+ 	"context"
++	"fmt"
+ 	"maps"
++	"slices"
++	"strings"
+ 	"testing"
+ 	"time"
+ 
++	"github.com/go-logr/logr/funcr"
+ 	"github.com/loft-sh/vcluster/pkg/specialservices"
+ 	"github.com/loft-sh/vcluster/pkg/syncer/synccontext"
+ 	syncertesting "github.com/loft-sh/vcluster/pkg/syncer/testing"
+ 	syncertypes "github.com/loft-sh/vcluster/pkg/syncer/types"
++	"github.com/loft-sh/vcluster/pkg/util/loghelper"
+ 	testingutil "github.com/loft-sh/vcluster/pkg/util/testing"
+ 	"github.com/loft-sh/vcluster/pkg/util/translate"
+ 	"gotest.tools/assert"
+@@ -196,13 +201,24 @@ func TestEnsureNodeWarnsAboutHostPodOutsideNodeSelector(t *testing.T) {
+ 			syncer.GenericTranslator = recordingTranslator{GenericTranslator: syncer.GenericTranslator, recorder: recorder}
+ 			assert.NilError(t, pClient.Create(context.Background(), &corev1.Node{ObjectMeta: metav1.ObjectMeta{Name: "node-1", Labels: tc.nodeLabels}}))
+ 
++			var logLines []string
++			syncCtx.Log = loghelper.NewFromExisting(funcr.New(func(_, args string) {
++				logLines = append(logLines, args)
++			}, funcr.Options{}), "test")
++
+ 			pPod := testPod("legacy-host", "node-1")
++			// a host namespace distinct from the virtual one, so the log must name each pod's own namespace
++			pPod.Namespace = "vcluster-host"
+ 			pPod.Spec.NodeSelector = tc.podNodeSelector
+ 
+ 			requeue, err := syncer.ensureNode(syncCtx, pPod, vPod.DeepCopy())
+ 			assert.NilError(t, err)
+ 			assert.Equal(t, requeue, tc.wantRequeue)
+ 
++			wantLog := fmt.Sprintf("Warning: host pod %s/%s (virtual pod %s/%s) runs on node node-1, which does not match sync.fromHost.nodes.selector.labels", pPod.Namespace, pPod.Name, vPod.Namespace, vPod.Name)
++			loggedWarning := slices.ContainsFunc(logLines, func(line string) bool { return strings.Contains(line, wantLog) })
++			assert.Equal(t, loggedWarning, tc.wantEvent != "", "syncer log lines: %v", logLines)
++
+ 			select {
+ 			case event := <-recorder.Events:
+ 				assert.Equal(t, event, tc.wantEvent)
+```
+
+---
+
+### Incident Patch 3: `2bb3af7b` (2026-12-14)
+**Commit Message**: fix(syncer): keep tenant endpointslices when their host copy is synced again (#2929)
+
+* fix(syncer): keep tenant endpointslices when their host copy is synced again
+
+* test(syncer): cover removing and restoring the endpointslice service-name label
+
+* fix(syncer): keep a re-created endpointslice when its host copy is synced again
+
+Monorepo-Commit: 0508856227e8711030cc81657c2b749f6d42b208
+
+**File**: `pkg/controllers/resources/endpointslices/syncer.go` (modified, +14/-0)
+```diff
+@@ -209,6 +209,8 @@ func (s *endpointSliceSyncer) ReconcileStart(ctx *synccontext.SyncContext, req c
+ 			if err != nil {
+ 				return true, fmt.Errorf("error deleting endpointSlice from host %s: %w", eps.Name, err)
+ 			}
++			// the tenant may create an EndpointSlice under the same name again before the object cache cleanup runs
++			forgetHostEndpointSlice(ctx, hostEps)
+ 			return true, nil
+ 		}
+ 
+@@ -266,6 +268,7 @@ func (s *endpointSliceSyncer) ReconcileStart(ctx *synccontext.SyncContext, req c
+ 			if err != nil {
+ 				return true, fmt.Errorf("error deleting endpointSlice %s/%s: %w", endpointSlice.Namespace, endpointSlice.Name, err)
+ 			}
++			forgetHostEndpointSlice(ctx, endpointSlice)
+ 		}
+ 
+ 		return true, nil
+@@ -319,5 +322,16 @@ func (s *endpointSliceSyncer) deleteManagedHostEndpointSlice(ctx *synccontext.Sy
+ 		return fmt.Errorf("error deleting host endpointSlice %s/%s: %w", hostEps.Namespace, hostEps.Name, err)
+ 	}
+ 
++	forgetHostEndpointSlice(ctx, hostEps)
+ 	return nil
+ }
++
++// forgetHostEndpointSlice removes a host EndpointSlice that ReconcileStart deleted from the object cache.
++// ReconcileStart skips the object cache update, so the cache would keep the deleted host copy while the virtual
++// object exists. Once the slice syncs again, SyncToHost would then see the cached copy as a host object someone
++// else deleted and delete the tenant's EndpointSlice instead of creating its host copy again.
++func forgetHostEndpointSlice(ctx *synccontext.SyncContext, hostEps *discoveryv1.EndpointSlice) {
++	if ctx.ObjectCache != nil {
++		ctx.ObjectCache.Host().Delete(hostEps)
++	}
++}
+```
+
+**File**: `pkg/controllers/resources/endpointslices/syncer_test.go` (modified, +228/-0)
+```diff
+@@ -16,6 +16,7 @@ import (
+ 	"gotest.tools/assert"
+ 	corev1 "k8s.io/api/core/v1"
+ 	discoveryv1 "k8s.io/api/discovery/v1"
++	kerrors "k8s.io/apimachinery/pkg/api/errors"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+@@ -672,6 +673,233 @@ func TestSync(t *testing.T) {
+ 			},
+ 			Sync: reconcileStart,
+ 		},
++		{
++			// ENGCP-2206: the host copy deleted while the service was missing stayed in the object cache, so the
++			// next sync took it for a host object someone deleted and deleted the tenant's EndpointSlice
++			Name: "Tenant EndpointSlice relabelled to a missing service and back to a valid service is kept and synced again",
++			InitialVirtualState: []runtime.Object{
++				baseEndpointSlice,
++				&corev1.Service{ObjectMeta: metav1.ObjectMeta{Name: "test-svc", Namespace: baseEndpointSlice.Namespace}},
++				&corev1.Service{ObjectMeta: metav1.ObjectMeta{Name: "other", Namespace: baseEndpointSlice.Namespace}},
++			},
++			InitialPhysicalState: []runtime.Object{
++				testSvcHostService,
++				otherHostService,
++			},
++			ExpectedVirtualState: map[schema.GroupVersionKind][]runtime.Object{
++				discoveryv1.SchemeGroupVersion.WithKind("EndpointSlice"): {
++					retargetedEndpointSlice,
++				},
++			},
++			ExpectedPhysicalState: map[schema.GroupVersionKind][]runtime.Object{
++				discoveryv1.SchemeGroupVersion.WithKind("EndpointSlice"): {
++					syncedRetargetedEndpointSlice,
++				},
++			},
++			Sync: func(ctx *synccontext.RegisterContext) {
++				_, fakeSyncer := newFakeSyncer(t, ctx)
++				syncController, err := syncer.NewSyncController(ctx, fakeSyncer)
++				assert.NilError(t, err)
++
++				vKey := types.NamespacedName{Namespace: baseEndpointSlice.Namespace, Name: baseEndpointSlice.Name}
++				hKey := types.NamespacedName{Namespace: syncedSnapshot.Namespace, Name: syncedSnapshot.Name}
++				reconcile := func() {
++					_, err := syncController.Reconcile(ctx, ctrl.Request{NamespacedName: vKey})
++					assert.NilError(t, err)
++				}
++				relabel := func(service string) {
++					vEps := &discoveryv1.EndpointSlice{}
++					assert.NilError(t, ctx.VirtualManager.GetClient().Get(ctx, vKey, vEps))
++					vEps.Labels[translate.K8sServiceNameLabel] = service
++					assert.NilError(t, ctx.VirtualManager.GetClient().Update(ctx, vEps))
++				}
++
++				// the host copy is created for the valid service
++				reconcile()
++				assert.NilError(t, ctx.HostManager.GetClient().Get(ctx, hKey, &discoveryv1.EndpointSlice{}))
++
++				// the host copy is deleted while the service does not exist
++				relabel("other-invalid")
++				reconcile()
++				err = ctx.HostManager.GetClient().Get(ctx, hKey, &discoveryv1.EndpointSlice{})
++				assert.Assert(t, kerrors.IsNotFound(err), "expected host copy to be deleted, got %v", err)
++
++				// the host copy is created again once the label names a valid service
++				relabel("other")
++				reconcile()
++			},
++		},
++		{
++			// the same as above, but the host copy is deleted because the tenant service gets a selector
++			Name: "Tenant EndpointSlice is kept and synced again after its service gets a selector and loses it again",
++			InitialVirtualState: []runtime.Object{
++				baseEndpointSlice,
++				&corev1.Service{ObjectMeta: metav1.ObjectMeta{Name: "test-svc", Namespace: baseEndpointSlice.Namespace}},
++			},
++			InitialPhysicalState: []runtime.Object{
++				testSvcHostService,
++			},
++			ExpectedVirtualState: map[schema.GroupVersionKind][]runtime.Object{
++				discoveryv1.SchemeGroupVersion.WithKind("EndpointSlice"): {
++					baseEndpointSlice,
++				},
++			},
++			ExpectedPhysicalState: map[schema.GroupVersionKind][]runtime.Object{
++				discoveryv1.SchemeGroupVersion.WithKind("EndpointSlice"): {
++					syncedSnapshot,
++				},
++			},
++			Sync: func(ctx *synccontext.RegisterContext) {
++				_, fakeSyncer := newFakeSyncer(t, ctx)
++				syncController, err := syncer.NewSyncController(ctx, fakeSyncer)
++				assert.NilError(t, err)
++
++				vKey := types.NamespacedName{Namespace: baseEndpointSlice.Namespace, Name: baseEndpointSlice.Name}
++				hKey := types.NamespacedName{Namespace: syncedSnapshot.Namespace, Name: syncedSnapshot.Name}
++				svcKey := types.NamespacedName{Namespace: baseEndpointSlice.Namespace, Name: "test-svc"}
++				reconcile := func() {
++					_, err := syncController.Reconcile(ctx, ctrl.Request{NamespacedName: vKey})
++					assert.NilError(t, err)
++				}
++				setSelector := func(selector map[string]string) {
++					svc := &corev1.Service{}
++					assert.NilError(t, ctx.VirtualManager.GetClient().Get(ctx, svcKey, svc))
++					svc.Spec.Selector = selector
++					assert.NilError(t, ctx.VirtualManager.GetClient().Update(ctx, svc))
++				}
++
++				// the host copy is created for the service without a selector
++				reconcile()
++				assert.NilError(t, ctx.HostManager.GetClient().Get(ctx, hKey, &discoveryv1.EndpointSlice{}))
++
++				// the host copy is deleted while Kubernetes manages the endpoints of the service
++				setSelector(map[string]string{"app": "test"})
++				re
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4320** (2026-12-11): fix(syncer): stop tenant labels from forging helm releases or retargeting endpointslices on the host (backport v0.35 oss) (@loft-bot)
-- **PR #4319** (2026-12-10): fix(syncer): stop tenant labels from forging helm releases or retargeting endpointslices on the host (backport v0.36 oss) (@loft-bot)
-- **PR #4318** (2026-12-10): fix(syncer): skip host objects that belong to another virtual object (backport v0.35 oss) (@loft-bot)
-- **PR #4317** (2026-12-10): fix(syncer): skip host objects that belong to another virtual object (backport v0.36 oss) (@loft-bot)
-- **PR #4316** (2026-12-10): fix(syncer): apply the node selector to pods that set nodeName (backport v0.35 oss) (@loft-bot)
-- **PR #4315** (2026-12-10): fix(syncer): apply the node selector to pods that set nodeName (backport v0.36 oss) (@loft-bot)
+- **PR #4328** (2026-12-15): fix(pods): log pods running on nodes outside the node selector (backport v0.36 oss) (@loft-bot)
+- **PR #4327** (2026-12-14): fix(syncer): keep tenant endpointslices when their host copy is synced again (backport v0.36 oss) (@loft-bot)
+- **PR #4326** (2026-12-14): fix(deps): bump the default kubernetes image to v1.36.8 and the 1.35 entry to v1.35.12 (backport v0.36 oss) (@loft-bot)
+- **PR #4325** (2026-12-14): fix(deps): bump the default kubernetes image to v1.36.8 and the 1.35 entry to v1.35.12 (backport v0.35 oss) (@loft-bot)
+- **PR #4322** (2026-12-14): fix(node): node authorization uses URL name (backport v0.36 oss) (@loft-bot)
+- **PR #4321** (2026-12-14): fix(node): node authorization uses URL name (backport v0.35 oss) (@loft-bot)
 
 ---
 
@@ -1918,31 +1945,53 @@ Monorepo-Commit: 5707ddefe027b79c7c028224e1006e90e0ee61ca
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update module go.opentelemetry.io/otel/sdk to v1.47.0 [security]
+## X. metrics): decode kubelet metrics by upstream Content-Type
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/server/filters/metrics.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af39310d`: deps): update module go.opentelemetry.io/otel/sdk to v1.47.0 [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f32473c0`: metrics): decode kubelet metrics by upstream Content-Type. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/server/filters/metrics.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	go.opentelemetry.io/otel/sdk v1.47.0 // indirect
+	"errors"
+	"mime"
+func rewritePrometheusMetrics(ctx *synccontext.SyncContext, req *http.Request, respHeader http.Header, data []byte) ([]byte, error) {
+	metricsFamilies, err := MetricsDecodeWithHeader(data, respHeader)
+		newData, err = rewritePrometheusMetrics(ctx.ToSyncContext("node-request"), req, header, data)
+const protobufMediaType = "application/vnd.google.protobuf"
+
+// MetricsDecodeWithHeader decodes Prometheus metrics according to the Content-Type of the
+// upstream response. Delimited protobuf is decoded as such, the non-delimited protobuf encodings
+// (text, compact-text) are rejected as unsupported and everything else is treated as Prometheus
+// text format.
+func MetricsDecodeWithHeader(data []byte, header http.Header) ([]*dto.MetricFamily, error) {
+	format := expfmt.ResponseFormat(header)
+	if format.FormatType() != expfmt.TypeProtoDelim {
+		// expfmt.ResponseFormat reports non-delimited protobuf encodings as unknown, so check the
+		// media type to avoid feeding them to the text parser
+		if mediaType, _, err := mime.ParseMediaType(header.Get("Content-Type")); err == nil && mediaType == protobufMediaType {
+			return nil, fmt.Errorf("unsupported upstream metrics format %q
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	go.opentelemetry.io/otel/sdk v1.45.0 // indirect
+func rewritePrometheusMetrics(ctx *synccontext.SyncContext, req *http.Request, data []byte) ([]byte, error) {
+	metricsFamilies, err := MetricsDecode(data)
+		newData, err = rewritePrometheusMetrics(ctx.ToSyncContext("node-request"), req, data)
+	sort.Slice(metricFamiliesArr, func(i int, j int) bool {
+		return *metricFamiliesArr[i].Name < *metricFamiliesArr[j].Name
+	})
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af39310d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f32473c0` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions
