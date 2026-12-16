@@ -1,14 +1,14 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T00:25:36.469Z",
+  "last_updated": "2026-12-16T00:39:05.678Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-16T00:25:34.163Z",
+      "processed_at": "2026-12-16T00:39:00.484Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-16T00:11:52.977Z",
+      "processed_at": "2026-12-16T00:39:02.751Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -1448,8 +1448,8 @@
       "staged_for_review": 1
     },
     "astral-sh-ruff-learnings.md": {
-      "processed_at": "2026-12-14T10:23:01.907Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-16T00:38:57.757Z",
+      "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "hf-moonshotai-kimi-k3.1-pro-learnings.md": {
@@ -4928,7 +4928,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11157,
+  "total_dossiers_evaluated": 11160,
   "total_canonical_promoted": 994,
-  "total_staged_for_review": 8324
+  "total_staged_for_review": 8326
 }

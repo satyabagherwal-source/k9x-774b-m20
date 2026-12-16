@@ -19243,3 +19243,4 @@
 | `CYCLE-20261216-L497` | `2026-12-16T00:11:41.899Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14259` | Yes (`56184339...`) |
 | `CYCLE-20261216-L4R9` | `2026-12-16T00:11:42.549Z` | `mswjs/msw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14260` | Yes (`b936b18e...`) |
 | `CYCLE-20261216-2OM8` | `2026-12-16T00:25:21.440Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14261` | Yes (`50c9cde6...`) |
+| `CYCLE-20261216-K0BU` | `2026-12-16T00:38:49.770Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14262` | Yes (`0b051279...`) |

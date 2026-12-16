@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T00:25:35.433Z",
+  "last_updated": "2026-12-16T00:39:04.642Z",
   "total_records": 4149,
   "domains": {
     "A": {
@@ -9919,8 +9919,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "df4f6264793e3c1b7328ac7bcdc7b5dcfa270b9a37f1350c8a0cebd5bca5ab0a",
-      "created_at": "2026-12-16T00:11:54.272Z"
+      "content_hash": "2b3df188c9f4cd443d331b35bf4c9c20b088115368c92e6e795c28a364dd6003",
+      "created_at": "2026-12-16T00:39:04.642Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -9964,8 +9964,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "b6072bd01cb62aecd4e25bc7caa0813997fe987780d57858d4b106293a4e2938",
-      "created_at": "2026-12-16T00:25:35.433Z"
+      "content_hash": "f807e38cb90e66301cf17b96aa5da564e0e7066b834c4f9cf53031b4b0f21d69",
+      "created_at": "2026-12-16T00:39:01.741Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -25848,8 +25848,8 @@
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "repository": "astral-sh/ruff",
-      "content_hash": "6fcd40f40e3539a2a9a15d3d0d1891dcf24ed33f30d80bd57073f3e88e5a128b",
-      "created_at": "2026-12-14T10:20:40.157Z"
+      "content_hash": "5daf4172719bf5d6da278b5a9749bf15f6f913d56d74e77dff117e8b88abd6fa",
+      "created_at": "2026-12-16T00:38:50.681Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -25857,8 +25857,8 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-learnings-technical-construction-intelligence-astral-sh-ruff-lear.md",
       "repository": "astral-sh-ruff-learnings",
-      "content_hash": "55f93f8208e44fd6f7573e7944b6811f08097343a59fa41b7405fef71d2b88e3",
-      "created_at": "2026-12-14T10:23:04.531Z"
+      "content_hash": "b1ba30f10a17de1b0c51794f00631f90f9771fbde355c413cd4b6700245bc37c",
+      "created_at": "2026-12-16T00:38:59.736Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar",

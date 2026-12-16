@@ -19276,3 +19276,4 @@ Every entry in this ledger must capture:
 | `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `c36aac26` | Multi-dimensional audit evidence | 2026-12-16T00:11:41.905Z |
 | `learn-github-mswjs-msw` | `https://github.com/mswjs/msw` | `82d330fd` | Multi-dimensional audit evidence | 2026-12-16T00:11:42.555Z |
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `329ef487` | Multi-dimensional audit evidence | 2026-12-16T00:25:21.446Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `b3347b3b` | Multi-dimensional audit evidence | 2026-12-16T00:38:49.777Z |

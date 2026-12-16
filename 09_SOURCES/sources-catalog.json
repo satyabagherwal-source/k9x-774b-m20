@@ -7623,10 +7623,10 @@
     "repository": "astral-sh/ruff",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/ruff",
-    "sourceVersion": "56fa04b1",
+    "sourceVersion": "b3347b3b",
     "license": "MIT",
-    "contentHash": "d50d6482b501d54dfeef8776d6343cd44f1385dab56204ea132c44f521580ff3",
-    "lastHarvestedAt": "2026-12-14T10:20:38.808Z",
+    "contentHash": "0b0512793e4192e65bb6307fa0cf4783215c20c90e615a0f88dccd4b76cc77b0",
+    "lastHarvestedAt": "2026-12-16T00:38:49.777Z",
     "learningId": "learn-github-astral-sh-ruff"
   },
   "touchlab-kampkit": {

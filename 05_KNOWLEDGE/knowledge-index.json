@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T00:25:36.139Z",
+  "last_updated": "2026-12-16T00:39:05.357Z",
   "total_verified_learnings": 9328,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36257,
+  "total_items": 36259,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "df4f6264793e3c1b7328ac7bcdc7b5dcfa270b9a37f1350c8a0cebd5bca5ab0a",
+      "content_hash": "2b3df188c9f4cd443d331b35bf4c9c20b088115368c92e6e795c28a364dd6003",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:11:54.272Z"
+      "persisted_at": "2026-12-16T00:39:04.642Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5256d455684bbed14709a21e5123a4102963914e83c69b84f96afa9111bfd346",
+      "content_hash": "321c6ed817d2ca18f7a27fc3ceb6d3f2e10f08b32cde4d93dcdcef9688e733b4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:11:54.523Z"
+      "persisted_at": "2026-12-16T00:39:05.036Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ebdabe4d2d33c6abcb52780f7ec9f898e6e580f36dfd1fd12cce4b3c6ef3cac7",
+      "content_hash": "f36c2b42c29fc2b352d404c6bc970f454433da8483c3f0c9c2d868e39ce7679b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:11:54.744Z"
+      "persisted_at": "2026-12-16T00:39:05.357Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6072bd01cb62aecd4e25bc7caa0813997fe987780d57858d4b106293a4e2938",
+      "content_hash": "f807e38cb90e66301cf17b96aa5da564e0e7066b834c4f9cf53031b4b0f21d69",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T00:25:35.433Z"
+      "persisted_at": "2026-12-16T00:39:01.741Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2781d4c5be91cf3024a8095e7fd8f1f535c52efc10fc438f1c18d1248fc8379a",
+      "content_hash": "ab10ae3b5b295bdef8fe250b2ccf1116b20fd8011ac51192e10d9e0f2a12a37e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:25:36.139Z"
+      "persisted_at": "2026-12-16T00:39:02.425Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -242592,8 +242592,8 @@
       "slug": "astral-sh-ruff",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/ruff",
-      "source_version": "56fa04b1",
-      "content_hash": "d50d6482b501d54dfeef8776d6343cd44f1385dab56204ea132c44f521580ff3",
+      "source_version": "b3347b3b",
+      "content_hash": "0b0512793e4192e65bb6307fa0cf4783215c20c90e615a0f88dccd4b76cc77b0",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "promoted_rules": [
@@ -242691,6 +242691,11 @@
           "number": 13964,
           "title": "Dynamic Threshold-Based Hybrid Inline Representation for Set Elements",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14262,
+          "title": "Use GitHub OIDC for PR security reviews",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242698,7 +242703,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T10:20:38.446Z",
+      "verified_at": "2026-12-16T00:38:49.237Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242752,10 +242757,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-ruff-verification-protocol-empirical-defect-shield-for-astral-sh-ruff.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/ruff",
       "repository": "astral-sh/ruff",
-      "source_version": "56fa04b1",
-      "content_hash": "b2e9eedfec3a90c03bf43010089054ed4368c6903f8f86d360ec933d30687098",
+      "source_version": "b3347b3b",
+      "content_hash": "3079f57e064ea39966f9f0feebe2912f0745b84f96cfe972dd7a49d6d008d09e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T10:20:40.454Z"
+      "persisted_at": "2026-12-16T00:38:51.053Z"
     },
     "learn-github-react-native-webrtc-react-native-webrtc": {
       "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
@@ -242870,9 +242875,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-ruff-learnings",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "0174aaf1e244506a74a5c10b71f55b801230df537b795884fde9503663817686",
+      "content_hash": "028a82b49233cb3d15498119a216a38d1074bc46945da9dae49e628007380c90",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T10:23:04.857Z"
+      "persisted_at": "2026-12-16T00:39:00.097Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant",
@@ -272988,10 +272993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "repository": "astral-sh/ruff",
-      "source_version": "56fa04b1",
-      "content_hash": "6fcd40f40e3539a2a9a15d3d0d1891dcf24ed33f30d80bd57073f3e88e5a128b",
+      "source_version": "b3347b3b",
+      "content_hash": "5daf4172719bf5d6da278b5a9749bf15f6f913d56d74e77dff117e8b88abd6fa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T10:20:40.157Z"
+      "persisted_at": "2026-12-16T00:38:50.681Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -273001,9 +273006,9 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "55f93f8208e44fd6f7573e7944b6811f08097343a59fa41b7405fef71d2b88e3",
+      "content_hash": "b1ba30f10a17de1b0c51794f00631f90f9771fbde355c413cd4b6700245bc37c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T10:23:04.531Z"
+      "persisted_at": "2026-12-16T00:38:59.736Z"
     },
     "rule-8730": {
       "learning_id": "rule-8730",
@@ -465632,9 +465637,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "66f20c4faeac1eab10b26f385f531460f98e72822bb300237422273cebffb9ca",
+      "content_hash": "38bc142a82733881ac27dfb8c8e4bf3a8eade795cf40ce1a0c6059b2fad81fb9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T00:25:35.809Z"
+      "persisted_at": "2026-12-16T00:39:02.103Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -492418,13 +492423,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2Z40-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-K98G-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee56330c0aa5711c4ca2a627c3e9a377f50d0d0c237234d1d498a684c12ce562",
+      "content_hash": "7aac8c52d97440225c0fe4934737db417486216a9efc40fb2964f3a2aba23538",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T00:25:35.041Z"
+      "persisted_at": "2026-12-16T00:39:01.344Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -506324,37 +506329,37 @@
       "item_id": "candidate_directive-dual-lock-location-arbitration-state-invalidation-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LD5T-dual-lock-location-arbitration-state-invalidation-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KAW4-dual-lock-location-arbitration-state-invalidation-invariant.md",
       "title": "Dual-Lock Location Arbitration & State Invalidation Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "818282acb4c278da56bbb1305d6fa3917e699b44f0145241fc0a691d7028577c",
+      "content_hash": "4712e47e3cfb40c5facddc2e067236f5e78f077c35e52621b3b689703913c078",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T00:11:53.454Z"
+      "persisted_at": "2026-12-16T00:39:03.462Z"
     },
     "candidate_directive-static-native-c-runtime-dependency-isolation-invariant": {
       "item_id": "candidate_directive-static-native-c-runtime-dependency-isolation-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LD65-static-native-c-runtime-dependency-isolation-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KAW5-static-native-c-runtime-dependency-isolation-invariant.md",
       "title": "Static Native C-Runtime Dependency Isolation Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2948ae5a2493e684e7d55dfd39a155511760896df93c7f4b9685428e904fcca",
+      "content_hash": "533a459c99869e769f49316387bdbee740e1447ca39ebc5c87b0c89cf3b631fc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:11:53.727Z"
+      "persisted_at": "2026-12-16T00:39:03.873Z"
     },
     "candidate_directive-immediate-deserialization-buffer-release-invariant": {
       "item_id": "candidate_directive-immediate-deserialization-buffer-release-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LD66-immediate-deserialization-buffer-release-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KAW6-immediate-deserialization-buffer-release-invariant.md",
       "title": "Immediate Deserialization Buffer Release Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "527dd1e53824287e9965b79a7d22e2ad8c6978c90430c2df15ebda15d800fe1d",
+      "content_hash": "56abe1dc82a1af195339ec3c34c3e2607e0cb49b77f7b629691d51fda4478f65",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:11:54.002Z"
+      "persisted_at": "2026-12-16T00:39:04.255Z"
     },
     "rule-14227": {
       "learning_id": "rule-14227",
@@ -507479,6 +507484,32 @@
       "content_hash": "0e355ca33f69138c61ba915bf9d13843eba64a390c678075e12bbbfbac4a4e1c",
       "domain_letter": "I",
       "persisted_at": "2026-12-16T00:25:30.726Z"
+    },
+    "rule-14262": {
+      "learning_id": "rule-14262",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14262,
+      "title": "Use GitHub OIDC for PR security reviews",
+      "source_url": "https://github.com/astral-sh/ruff",
+      "source_version": "b3347b3b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T00:38:49.237Z"
+    },
+    "candidate_directive-use-github-oidc-for-pr-security-reviews": {
+      "item_id": "candidate_directive-use-github-oidc-for-pr-security-reviews",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K7PY-use-github-oidc-for-pr-security-reviews.md",
+      "title": "Use GitHub OIDC for PR security reviews",
+      "repository": "astral-sh-ruff-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f504d8a3bb84f0fd65b824d77a5d0b67117139c409633594803077355908d870",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T00:38:59.352Z"
     }
   },
   "ai-builder-brain": {

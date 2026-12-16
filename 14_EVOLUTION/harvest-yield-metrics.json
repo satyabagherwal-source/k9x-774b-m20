@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T00:25:21.455Z",
-  "total_cycles_completed": 18116,
-  "total_learnings_persisted": 18116,
-  "total_rules_promoted": 15438,
+  "last_updated": "2026-12-16T00:38:49.784Z",
+  "total_cycles_completed": 18117,
+  "total_learnings_persisted": 18117,
+  "total_rules_promoted": 15439,
   "history": [
-    {
-      "timestamp": "2026-12-15T00:36:51.317Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T00:48:37.882Z",
       "repository": "1jehuang/jcode",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-16T00:25:21.455Z",
       "repository": "zed-industries/zed",
       "learningId": "learn-github-zed-industries-zed",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T00:38:49.784Z",
+      "repository": "astral-sh/ruff",
+      "learningId": "learn-github-astral-sh-ruff",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
