@@ -2253,10 +2253,10 @@
     "repository": "Automattic/harper",
     "platform": "github",
     "sourceUrl": "https://github.com/Automattic/harper",
-    "sourceVersion": "a08c1db8",
+    "sourceVersion": "faec6108",
     "license": "Apache-2.0",
-    "contentHash": "b7b824190d666fee8246ffdbc565e86b35674f4ea9814fe1d2195a475e3a84f9",
-    "lastHarvestedAt": "2026-12-11T01:45:36.192Z",
+    "contentHash": "089840beabe8ea5224514ed73624584593a37444e5e3e30738599156f6fc3b51",
+    "lastHarvestedAt": "2026-12-16T07:02:00.525Z",
     "learningId": "learn-github-automattic-harper"
   },
   "sudheerj-reactjs-interview-questions": {
@@ -10405,8 +10405,8 @@
     "sourceUrl": "https://huggingface.co/lodestones/Kromoss",
     "sourceVersion": "hf-lodestones-kromoss",
     "license": "Open-Source",
-    "contentHash": "3a3738d4d376aedbd4766d4020b3ee976328b848b2b2ea9aaf880bd0f8be96f4",
-    "lastHarvestedAt": "2026-12-08T04:28:43.446Z",
+    "contentHash": "e825a483cd10aea2a8f48f1fc371f41427b8208cd8f7868d1f4c05517d970dcf",
+    "lastHarvestedAt": "2026-12-16T07:01:58.083Z",
     "learningId": "learn-huggingface-lodestones-kromoss"
   },
   "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16": {
@@ -13433,10 +13433,10 @@
     "repository": "alejandrobujan/tendedero",
     "platform": "github",
     "sourceUrl": "https://github.com/alejandrobujan/tendedero",
-    "sourceVersion": "9a8da34d",
+    "sourceVersion": "30dcee2e",
     "license": "NOASSERTION",
-    "contentHash": "6ba3c6d51131f78133129e754f96c08517e5f26096e2f6de78556f33db4b9e49",
-    "lastHarvestedAt": "2026-12-09T08:15:15.360Z",
+    "contentHash": "4b7c58f85967d6d861257beac1514f21e059ec4ed0efb7f26b40fbb7432c2582",
+    "lastHarvestedAt": "2026-12-16T07:02:05.206Z",
     "learningId": "learn-github-alejandrobujan-tendedero"
   },
   "hf-inclusionai-lingsante-3.1-air-vl": {

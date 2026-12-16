@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T06:50:06.490Z",
+  "last_updated": "2026-12-16T07:02:13.684Z",
   "total_verified_learnings": 9330,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36449,
+  "total_items": 36454,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -249378,8 +249378,8 @@
       "slug": "automattic-harper",
       "platform": "github",
       "source_url": "https://github.com/Automattic/harper",
-      "source_version": "a08c1db8",
-      "content_hash": "b7b824190d666fee8246ffdbc565e86b35674f4ea9814fe1d2195a475e3a84f9",
+      "source_version": "faec6108",
+      "content_hash": "089840beabe8ea5224514ed73624584593a37444e5e3e30738599156f6fc3b51",
       "dossier_path": "07_PROJECT_LEARNING/automattic-harper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/automattic-harper-learnings.md",
       "promoted_rules": [
@@ -249482,6 +249482,11 @@
           "number": 13365,
           "title": "take on a life on its/their own → of its/their own",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14331,
+          "title": "keep parallel lint reports from interleaving",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249489,7 +249494,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T01:45:35.785Z",
+      "verified_at": "2026-12-16T07:02:00.099Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249531,10 +249536,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-automattic-harper-quality-verification-intelligence-automattic-harper-core-invar.md",
       "title": "Quality & Verification Intelligence: Automattic/harper Core Invariants",
       "repository": "Automattic/harper",
-      "source_version": "a08c1db8",
-      "content_hash": "6241ca3f546636e6671d6934f020c9c756e70c20e2916121d9d7bd1dd96e79f5",
+      "source_version": "faec6108",
+      "content_hash": "c80e73bbb1d2cb741d1917d9f30738558a0d06481cfc75dbf5d7f34e2291c8e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T01:45:36.952Z"
+      "persisted_at": "2026-12-16T07:02:01.346Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-automattic-harper": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-automattic-harper",
@@ -249543,10 +249548,10 @@
       "relative_path": "08_VERIFICATION/automattic-harper-verification-protocol-empirical-defect-shield-for-automattic-h.md",
       "title": "Verification Protocol: Empirical Defect Shield for Automattic/harper",
       "repository": "Automattic/harper",
-      "source_version": "a08c1db8",
-      "content_hash": "eaacc4b1306af7bbfcd698c8e98decd8531bab4cad63a51c3bdce68c5a86a13b",
+      "source_version": "faec6108",
+      "content_hash": "c88d171e015d4fac189ce75efc097d2e8203e9a4194f26b033883883b89c7f10",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T01:45:37.314Z"
+      "persisted_at": "2026-12-16T07:02:02.400Z"
     },
     "learn-github-kotest-kotest": {
       "learning_id": "learn-github-kotest-kotest",
@@ -249915,9 +249920,9 @@
       "title": "Quality & Verification Intelligence: automattic-harper-learnings Core Invariants",
       "repository": "automattic-harper-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5b8e4dc83b0d4726e52bc6308a2c891e2f9fa9a129ea14037cea646ef6d1168",
+      "content_hash": "4ca1ea3ece634ecdfed7767b5e51b333f278361fbc216017ca78d7e28c7cf851",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T13:55:31.607Z"
+      "persisted_at": "2026-12-16T07:02:10.953Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-automattic-harper-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-automattic-harper-learnings",
@@ -249927,9 +249932,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for automattic-harper-learnings",
       "repository": "automattic-harper-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a38718488c2afdf8bdb72874de59d97b610661bb95cb9d2ac3f3ee33f0750a2",
+      "content_hash": "ad5ebc781da0b5d8b8c9c2d1c251caa5e9a2fbe8b6b239908affe6fa69efe3b1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T01:45:53.684Z"
+      "persisted_at": "2026-12-16T07:02:11.270Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-phocinae-phocinae-largha-150m-v1-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-phocinae-phocinae-largha-150m-v1-learnings-co",
@@ -295025,7 +295030,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/lodestones/Kromoss",
       "source_version": "hf-lodestones-kromoss",
-      "content_hash": "3a3738d4d376aedbd4766d4020b3ee976328b848b2b2ea9aaf880bd0f8be96f4",
+      "content_hash": "e825a483cd10aea2a8f48f1fc371f41427b8208cd8f7868d1f4c05517d970dcf",
       "dossier_path": "07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md",
       "promoted_rules": [],
@@ -295034,7 +295039,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T04:28:43.132Z",
+      "verified_at": "2026-12-16T07:01:57.615Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -295051,9 +295056,9 @@
       "title": "Research & Knowledge Intelligence: lodestones/Kromoss Core Invariants",
       "repository": "lodestones/Kromoss",
       "source_version": "hf-lodestones-kromoss",
-      "content_hash": "52caa6f029ce3fe5ccf4a36f079837900d0aff10a4bc3a8748dd573d47005c36",
+      "content_hash": "a0d2a77af13ff72052261fcc9b1530834084f60674b0a55772a9783baa54fcdc",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T04:28:43.721Z"
+      "persisted_at": "2026-12-16T07:01:58.503Z"
     },
     "rule-8995": {
       "learning_id": "rule-8995",
@@ -295089,9 +295094,9 @@
       "title": "Research & Knowledge Intelligence: hf-lodestones-kromoss-learnings Core Invariants",
       "repository": "hf-lodestones-kromoss-learnings",
       "source_version": "HEAD",
-      "content_hash": "b57286244362de1747f716ed1501f17f3d052f5c46cea7687604e2a19477aaee",
+      "content_hash": "9e0a641affaf451d3781a16f17b6e7e2e99033d387d21e23dbbddf2a667b5041",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T04:29:02.542Z"
+      "persisted_at": "2026-12-16T07:02:12.057Z"
     },
     "domain_intelligence-architecture-intelligence-opentofu-opentofu-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-opentofu-opentofu-learnings-core-invariants",
@@ -364164,8 +364169,8 @@
       "slug": "alejandrobujan-tendedero",
       "platform": "github",
       "source_url": "https://github.com/alejandrobujan/tendedero",
-      "source_version": "9a8da34d",
-      "content_hash": "6ba3c6d51131f78133129e754f96c08517e5f26096e2f6de78556f33db4b9e49",
+      "source_version": "30dcee2e",
+      "content_hash": "4b7c58f85967d6d861257beac1514f21e059ec4ed0efb7f26b40fbb7432c2582",
       "dossier_path": "07_PROJECT_LEARNING/alejandrobujan-tendedero-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/alejandrobujan-tendedero-learnings.md",
       "promoted_rules": [
@@ -364188,6 +364193,11 @@
           "number": 13090,
           "title": "Interactive Multi-Input Hit-Test Pass-Through Boundary Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14332,
+          "title": "The cross trashes screenshots in a folder you chose, too",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -364195,7 +364205,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T08:15:15.040Z",
+      "verified_at": "2026-12-16T07:02:04.763Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -364237,10 +364247,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-alejandrobujan-tendedero-content-information-intelligence-alejandrobujan-tendede.md",
       "title": "Content & Information Intelligence: alejandrobujan/tendedero Core Invariants",
       "repository": "alejandrobujan/tendedero",
-      "source_version": "483e54ba",
-      "content_hash": "88ead1a6774a5a33a01e46609203fe931687811ab889cccfa416a72e34f65af6",
+      "source_version": "30dcee2e",
+      "content_hash": "1f29f5afd623a702fad941dbe98d9f202222c30806ea6890c8b412fe5739c064",
       "domain_letter": "I",
-      "persisted_at": "2026-11-25T07:22:25.312Z"
+      "persisted_at": "2026-12-16T07:02:06.066Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-alejandrobujan-tendedero": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-alejandrobujan-tendedero",
@@ -364249,10 +364259,10 @@
       "relative_path": "08_VERIFICATION/alejandrobujan-tendedero-verification-protocol-empirical-defect-shield-for-aleja.md",
       "title": "Verification Protocol: Empirical Defect Shield for alejandrobujan/tendedero",
       "repository": "alejandrobujan/tendedero",
-      "source_version": "9a8da34d",
-      "content_hash": "ca419a306e4b4138d006324a37e4f43e4800f8151fc2c058d84c1a438abf9cf8",
+      "source_version": "30dcee2e",
+      "content_hash": "e1104c4fdc67be4e4653d2a6b7635a3857b61e1e20df591a4da233b0b2ab7d43",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T08:15:16.736Z"
+      "persisted_at": "2026-12-16T07:02:06.457Z"
     },
     "rule-10481": {
       "learning_id": "rule-10481",
@@ -364288,9 +364298,9 @@
       "title": "Content & Information Intelligence: alejandrobujan-tendedero-learnings Core Invariants",
       "repository": "alejandrobujan-tendedero-learnings",
       "source_version": "HEAD",
-      "content_hash": "916b0f5f093b5059aaa839cb1c976c5061c0fd61d77202ba6a5aa4ebadefa56e",
+      "content_hash": "92361c5a99920f8a30e1cd0443bf92a8610d85ac64836e54ebb4bbe34907ca22",
       "domain_letter": "I",
-      "persisted_at": "2026-11-25T07:22:41.857Z"
+      "persisted_at": "2026-12-16T07:02:13.312Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-alejandrobujan-tendedero-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-alejandrobujan-tendedero-learn",
@@ -364300,9 +364310,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for alejandrobujan-tendedero-learnings",
       "repository": "alejandrobujan-tendedero-learnings",
       "source_version": "HEAD",
-      "content_hash": "be513d457deb58bb632221c06a3590b03b93b92cf01769d7592a67a769113366",
+      "content_hash": "6e92666e11c7304c3688768319f51f173fba09518c9bfc98857dc7e4c0adee1c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T08:17:36.793Z"
+      "persisted_at": "2026-12-16T07:02:13.684Z"
     },
     "candidate_directive-deps-bump-gorilla-websocket-to-fix-go-2026-6278": {
       "item_id": "candidate_directive-deps-bump-gorilla-websocket-to-fix-go-2026-6278",
@@ -510285,6 +510295,70 @@
       "content_hash": "6ab33d086c727d5cdc97797dbbdc0817bbf9ee46ccaded0880e0d3bb6da2291f",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T06:50:05.759Z"
+    },
+    "rule-14331": {
+      "learning_id": "rule-14331",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14331,
+      "title": "keep parallel lint reports from interleaving",
+      "source_url": "https://github.com/Automattic/harper",
+      "source_version": "faec6108",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T07:02:00.099Z"
+    },
+    "candidate_directive-keep-parallel-lint-reports-from-interleaving": {
+      "item_id": "candidate_directive-keep-parallel-lint-reports-from-interleaving",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8SFO-keep-parallel-lint-reports-from-interleaving.md",
+      "title": "keep parallel lint reports from interleaving",
+      "repository": "Automattic/harper",
+      "source_version": "faec6108",
+      "content_hash": "807a45d6f745f959aba833a03ed9ac5828d18f04b536caed4c6490fe69981229",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T07:02:00.949Z"
+    },
+    "rule-14332": {
+      "learning_id": "rule-14332",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14332,
+      "title": "The cross trashes screenshots in a folder you chose, too",
+      "source_url": "https://github.com/alejandrobujan/tendedero",
+      "source_version": "30dcee2e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T07:02:04.763Z"
+    },
+    "candidate_directive-the-cross-trashes-screenshots-in-a-folder-you-chose-too": {
+      "item_id": "candidate_directive-the-cross-trashes-screenshots-in-a-folder-you-chose-too",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-91OD-the-cross-trashes-screenshots-in-a-folder-you-chose-too.md",
+      "title": "The cross trashes screenshots in a folder you chose, too",
+      "repository": "alejandrobujan-tendedero-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7918750749d4ea3f4674b553d7ac358a874b2d436e06a97d5f4376c49521be08",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T07:02:12.926Z"
+    },
+    "candidate_directive-cli-keep-parallel-lint-reports-from-interleaving": {
+      "item_id": "candidate_directive-cli-keep-parallel-lint-reports-from-interleaving",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8ZOK-cli-keep-parallel-lint-reports-from-interleaving.md",
+      "title": "cli): keep parallel lint reports from interleaving",
+      "repository": "automattic-harper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d3a10ae51441253ca56329460cc9d0e42988cba2159055f967437e78a5429b39",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T07:02:10.341Z"
     }
   },
   "ai-builder-brain": {

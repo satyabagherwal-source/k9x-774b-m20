@@ -19368,3 +19368,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-16T06:49:50.507Z |
 | `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `8da9b57c` | Multi-dimensional audit evidence | 2026-12-16T06:49:52.715Z |
 | `learn-github-nihildigit-piko` | `https://github.com/NihilDigit/piko` | `a136658f` | Multi-dimensional audit evidence | 2026-12-16T06:49:57.733Z |
+| `learn-huggingface-lodestones-kromoss` | `https://huggingface.co/lodestones/Kromoss` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-16T07:01:58.083Z |
+| `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `faec6108` | Multi-dimensional audit evidence | 2026-12-16T07:02:00.525Z |
+| `learn-github-alejandrobujan-tendedero` | `https://github.com/alejandrobujan/tendedero` | `30dcee2e` | Multi-dimensional audit evidence | 2026-12-16T07:02:05.206Z |

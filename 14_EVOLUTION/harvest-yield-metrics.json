@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T06:49:57.741Z",
-  "total_cycles_completed": 18203,
-  "total_learnings_persisted": 18203,
-  "total_rules_promoted": 15512,
+  "last_updated": "2026-12-16T07:02:05.214Z",
+  "total_cycles_completed": 18206,
+  "total_learnings_persisted": 18206,
+  "total_rules_promoted": 15514,
   "history": [
-    {
-      "timestamp": "2026-12-15T12:42:15.697Z",
-      "repository": "volcengine/OpenViking",
-      "learningId": "learn-github-volcengine-openviking",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T13:00:12.018Z",
-      "repository": "0xCUB3/wBlock",
-      "learningId": "learn-github-0xcub3-wblock",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T13:00:14.276Z",
-      "repository": "fb55/css-select",
-      "learningId": "learn-github-fb55-css-select",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T13:00:15.878Z",
       "repository": "pingcap/tidb",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-16T06:49:57.741Z",
       "repository": "NihilDigit/piko",
       "learningId": "learn-github-nihildigit-piko",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T07:01:58.091Z",
+      "repository": "lodestones/Kromoss",
+      "learningId": "learn-huggingface-lodestones-kromoss",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T07:02:00.532Z",
+      "repository": "Automattic/harper",
+      "learningId": "learn-github-automattic-harper",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T07:02:05.214Z",
+      "repository": "alejandrobujan/tendedero",
+      "learningId": "learn-github-alejandrobujan-tendedero",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

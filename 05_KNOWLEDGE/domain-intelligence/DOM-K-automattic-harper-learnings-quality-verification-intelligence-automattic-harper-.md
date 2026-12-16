@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T13:55:31.267Z",
+  "timestamp": "2026-12-16T07:02:10.171Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-automattic-harper-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [automattic-harper-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T13:55:31.267Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T07:02:10.171Z`  
 > **Learning ID**: `LEARN-EVO-automattic-harper-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from automattic-harper-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source**: github ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
-> **Source Version**: `15b85dfd`  
+> **Source Version**: `faec6108`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T13:55:12.848Z  
+> **Timestamp**: 2026-12-16T07:01:58.660Z  
 > **Learning ID**: `learn-github-automattic-harper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T13:55:12.842Z  
+> **Harvest Timestamp**: 2026-12-16T07:01:58.651Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -54,15 +54,15 @@ The following architectural invariants have been empirically discovered and reco
 - **Repository / Resource**: `Automattic/harper`
 - **Description**: Offline, privacy-first grammar checker. Fast, open-source, Rust-powered
 - **Primary Language / Ecosystem**: Rust
-- **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 17979 stars
+- **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
+- **Stars / Engagement**: 18407 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: package.json, Cargo.toml, README.md, Dockerfile.
+- Entry configurations inspected via direct stream: package.json, Cargo.toml, README.md.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `fuzz/fuzz_targets/fuzz_harper_core_markdown.rs`
@@ -1436,11 +1436,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5008** (2026-11-22): **"TEARDOWN" doesn't get flagged to correct to "TEAR DOWN"**
-  *Symptoms*: <img width="658" height="48" alt="image" src="https://github.com/user-attachments/assets/706b19aa-b1d9-4196-9f36-6869d97a7814" />  > I FINALLY **TEARDOWN** A VR6! Volkswagen's CRAZY Engine Idea From The 90's Was A HUGE SUCCESS!  "tear down" is a verb while "teardown" is a noun. `PhrasalVerbAsCompoundNoun` is the linter that handles this.  May be the same as #5006 but it might be related to using all-caps, which the other bug doesn't.
+- **Issue #5168** (2026-12-06): **TheirToThere false positive**
+  *Symptoms*: ## What got flagged? This would violate <ins>their</ins> right as rational creatures to ...  ## Why is this incorrect? It's a possessive pronoun that means "belonging to them," and here it shows that the right belongs to the people the phrase is talking about.  The tool recognizes it as a "TheirToThere" rule, but "violate there right" and "violate there's right" wouldn't make any sense.  Posting it here because the builtin extension report failed to submit  ## Example of correct usage  their essays: the essays belong to the students there's a problem: there is a problem there wasn't: shows that something exists (or doesn't)
 
-- **Issue #5006** (2026-11-22): **"Fallback" does not get corrected to "fall back" in some contexts**
-  *Symptoms*: <img width="512" height="72" alt="image" src="https://github.com/user-attachments/assets/9487776c-cae3-4d64-abbd-63c4abf02e48" />  > If the syscall does not work **fallback** to APE loader or /bin/sh if FD_CLOEXEC is not set and the fd has a path.  "fall back" is a verb, "fallback" is a noun. `PhrasalVerbAsCompoundNoun` is the linter that handles this.
+- **Issue #5151** (2026-12-06): **Possible wrong irregulat form suggestion**
+  *Symptoms*: ## What got flagged? Peridot takes notes through slitted eyes, Ruby’s fists bop the counter in repetition as Diamond tracks her pen across a tablet with the precision of a woman calculating whether murder charges are worth the satisfaction, and Sapphire’s head droops.  <img width="2605" height="308" alt="image" src="https://github.com/user-attachments/assets/d734760e-cdff-40b5-9871-d3c34dbe84ff" />  ## Why is this incorrect? Says slitted should be slit. I'm unsure, let me know.  ## Example of correct usage Unsure.
+  **Post-Mortem & Fix Analysis**:
+  > Confirmed. Another good find. Thank you!
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1457,122 +1459,144 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `15b85dfd` (2026-11-26)
-**Commit Message**: fix(core): don't flag ASCII arrows as dashes (#5072)
+### Incident Patch 1: `f21e5af3` (2026-12-14)
+**Commit Message**: fix(cli): keep parallel lint reports from interleaving (#5031)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Co-authored-by: Andrew Dunbar <[REDACTED_EMAIL]>
+Hold the stdout lock while printing each input's report so reports of files linted in parallel no longer mix together.
 
-**File**: `harper-core/src/linting/dashes.rs` (modified, +90/-2)
+Fixes #4513
+
+**File**: `harper-cli/src/lint_reporter.rs` (modified, +5/-0)
 ```diff
-@@ -34,7 +34,20 @@ impl ExprLinter for Dashes {
-         &self.expr
+@@ -32,6 +32,11 @@ pub fn single_input_report(
+         return;
      }
  
--    fn match_to_lint(&self, matched_tokens: &[Token], _source: &[char]) -> Option<Lint> {
-+    fn match_to_lint_with_context(
-+        &self,
-+        matched_tokens: &[Token],
-+        _source: &[char],
-+        context: Option<(&[Token], &[Token])>,
-+    ) -> Option<Lint> {
-+        // The hyphens in ASCII arrows like `-->` and `<--` aren't dashes.
-+        if let Some((before, after)) = context
-+            && (before.last().is_some_and(|t| t.kind.is_less_than())
-+                || after.first().is_some_and(|t| t.kind.is_greater_than()))
-+        {
-+            return None;
++    // Inputs may be linted in parallel, so hold the stdout lock while this input's report is
++    // printed to keep it from interleaving with reports from other threads.
++    // The lock is reentrant, so the `println!`s below can still take it.
++    let _stdout_lock = std::io::stdout().lock();
++
+     let FullInputInfo { input, doc, source } = input_info;
+     let (lint_count_before, lint_count_after) = lint_count;
+ 
+```
+
+**File**: `harper-cli/tests/output_format.rs` (modified, +51/-0)
+```diff
+@@ -166,3 +166,54 @@ fn default_format_unchanged() {
+         "default format should include lint count summary"
+     );
+ }
++
++/// Regression test for #4513: files in a directory are linted in parallel,
++/// but each file's report must still be printed in one piece.
++#[test]
++fn directory_reports_do_not_interleave() {
++    let dir = tempfile::tempdir().unwrap();
++    let file_count = 32;
++    for i in 0..file_count {
++        let mut f = std::fs::File::create(dir.path().join(format!("f{i}.md"))).unwrap();
++        write!(f, "{BAD_INPUT}").unwrap();
++    }
++
++    let output = harper_cli()
++        .args([
++            "--no-color",
++            "lint",
++            "--format",
++            "default",
++            dir.path().to_str().unwrap(),
++        ])
++        .output()
++        .unwrap();
++
++    let stdout = String::from_utf8_lossy(&output.stdout);
++
++    // Each report starts with a "<path>: N lints" line and ends with a "rules:" line
++    // followed by the rule counts. No other report may start in between.
++    let mut lines = stdout.lines();
++    let mut reports = 0;
++    while let Some(line) = lines.next() {
++        if !line.ends_with(" lints") {
++            continue;
 +        }
++        reports += 1;
++        loop {
++            let line = lines
++                .next()
++                .unwrap_or_else(|| panic!("report cut short:\n{stdout}"));
++            assert!(
++                !line.ends_with(" lints"),
++                "a report started inside another one:\n{stdout}"
++            );
++            if line == "rules:" {
++                lines.next();
++                break;
++            }
++        }
++    }
 +
-         let span = matched_tokens.span()?;
-         let lint_kind = LintKind::Formatting;
- 
-@@ -65,7 +78,9 @@ impl ExprLinter for Dashes {
- 
- #[cfg(test)]
- mod tests {
--    use crate::linting::tests::{assert_suggestion_count, assert_suggestion_result};
-+    use crate::linting::tests::{
-+        assert_no_lints, assert_suggestion_count, assert_suggestion_result,
-+    };
- 
-     use super::Dashes;
-     use super::{EM_DASH, EN_DASH};
-@@ -97,4 +112,77 @@ mod tests {
-     fn no_lint_for_long_hyphen_sequences() {
-         assert_suggestion_count("'There is no box' ------ Scott", Dashes::default(), 0);
++    assert_eq!(reports, file_count, "missing reports:\n{stdout}");
++}
+```
+
+---
+
+### Incident Patch 2: `7829ab52` (2026-12-14)
+**Commit Message**: fix(core): check the word before "to" for -d forms in InflectedVerbAfterTo (#5101)
+
+The -ed branch only lints when the word before "to" is an adjective or a
+verb, but the -d branch linted unconditionally, so participles used as
+adjectives after a prepositional "to" ("connections to organized crime")
+were flagged.
+
+Fixes #5055
+
+**File**: `harper-core/src/linting/inflected_verb_after_to.rs` (modified, +30/-2)
+```diff
+@@ -99,9 +99,10 @@ impl<T: Dictionary> Linter for InflectedVerbAfterTo<T> {
+                 if ed && ed_specific_heuristics() == ExpectsInfinitive {
+                     lint_from_stem(&chars[..chars.len() - 2]);
+                 };
++                // "-d" past forms ("organized", "expired") are just as often participles
++                // used as adjectives, so they need the same check as "-ed" ones.
+                 let d = check_stem(&chars[..chars.len() - 1]);
+-                // Add -d specific heuristics when needed
+-                if d {
++                if d && ed_specific_heuristics() == ExpectsInfinitive {
+                     lint_from_stem(&chars[..chars.len() - 1]);
+                 };
+             }
+@@ -301,4 +302,31 @@ mod tests {
+             0,
+         );
      }
 +
 +    #[test]
-+    fn ignores_right_arrow() {
-+        assert_no_lints("Go from A --> B now.", Dashes::default());
-+    }
-+
-+    #[test]
-+    fn ignores_left_arrow() {
-+        assert_no_lints("Go from A <-- B now.", Dashes::default());
-+    }
-+
-+    #[test]
-+    fn ignores_bidirectional_arrow() {
-+        assert_no_lints("Go from A <--> B now.", Dashes::default());
-+    }
-+
-+    #[test]
-+    fn ignores_long_right_arrow() {
-+        assert_no_lints("Go from A ---> B now.", Dashes::default());
-+    }
-+
-+    #[test]
-+    fn ignores_long_left_arrow() {
-+        assert_no_lints("Go from A <--- B now.", Dashes::default());
-+    }
-+
-+    #[test]
-+    fn ignores_long_bidirectional_arrow() {
-+        assert_no_lints("Go from A <---> B now.", Dashes::default());
-+    }
-+
-+    #[test]
-+    fn ignores_longer_right_arrow() {
-+        assert_no_lints("Go from A ----> B now.", Dashes::default());
-+    }
-+
-+    #[test]
-+    fn ignores_single_hyphen_arrow() {
-+        assert_no_lints("Go from A -> B now.", Dashes::default());
-+    }
-+
-+    #[test]
-+    fn ignores_unspaced_arrow() {
-+        assert_no_lints("Click File-->Save now.", Dashes::default());
-+    }
-+
-+    #[test]
-+    fn ignores_arrow_at_start() {
-+        assert_no_lints("--> Start here.", Dashes::default());
-+    }
-+
-+    #[test]
-+    fn ignores_arrow_at_end() {
-+        assert_no_lints("Start here -->", Dashes::default());
-+    }
-+
-+    #[test]
-+    fn catches_dash_separated_from_angle_bracket() {
-+        assert_suggestion_result(
-+            "The result -- > 5 in most cases",
-+            Dashes::default(),
-+            &format!("The result {EN_DASH} > 5 in most cases"),
++    fn issue_5055_dont_flag_to_organized_crime() {
++        assert_lint_count(
++            "Al Capone had connections to organized crime.",
++            InflectedVerbAfterTo::new(FstDictionary::curated()),
++            0,
 +        );
 +    }
 +
 +    #[test]
-+    fn catches_dash_alongside_arrow() {
++    fn dont_flag_d_participle_after_noun() {
++        assert_lint_count(
++            "The company has a commitment to localized content.",
++            InflectedVerbAfterTo::new(FstDictionary::curated()),
++            0,
++        );
++    }
++
++    #[test]
++    fn corrects_d_ending_after_verb() {
 +        assert_suggestion_result(
-+            "Go from A --> B -- quickly",
-+            Dashes::default(),
-+            &format!("Go from A --> B {EN_DASH} quickly"),
++            "I had to organized the files.",
++            InflectedVerbAfterTo::new(FstDictionary::curated()),
++            "I had to organize the files.",
 +        );
 +    }
  }
@@ -1580,41 +1604,76 @@ Co-authored-by: Andrew Dunbar <[REDACTED_EMAIL]>
 
 ---
 
-### Incident Patch 2: `b166c194` (2026-11-26)
-**Commit Message**: fix: clarify `message` shown to user (#5073)
+### Incident Patch 3: `64ebbaf1` (2026-12-14)
+**Commit Message**: fix(core): don't suggest Oxford comma for compound subject after an imperative (#5100)
 
-**File**: `harper-core/src/linting/pay_for_price.rs` (modified, +6/-6)
+In "Make no mistake, he and I are done." OxfordComma read "mistake, he and
+I" as a three-item list and asked for a comma before "and". Skip the match
+when the sentence opens with an imperative verb, the matched span has a
+single comma, a subject pronoun follows that comma, and a verb follows the
+span.
+
+Fixes #5091
+
+Co-authored-by: Matt Van Horn <[REDACTED_EMAIL]>
+
+**File**: `harper-core/src/linting/oxford_commas/oxford_comma.rs` (modified, +28/-4)
 ```diff
-@@ -35,14 +35,14 @@ impl ExprLinter for PayForPrice {
+@@ -73,10 +73,25 @@ impl Linter for OxfordComma {
+             let sentence = &sentence[skip..];
  
-     fn match_to_lint(&self, matched_tokens: &[Token], _source: &[char]) -> Option<Lint> {
-         let span = matched_tokens[2..4].span()?;
--        let lint_kind = LintKind::Usage;
--        let suggestions = vec![Suggestion::Remove];
--        let message = "You `pay for` things or services, but just `pay prices/fees`, etc with no preposition.".to_owned();
+             for match_span in self.expr.iter_matches(sentence, document.get_source()) {
+-                let lint = self.match_to_lint(
+-                    &sentence[match_span.start..match_span.end],
+-                    document.get_source(),
+-                );
++                let matched = &sentence[match_span.start..match_span.end];
++                let mut prefix = sentence[..match_span.start]
++                    .iter()
++                    .filter(|t| !t.kind.is_whitespace());
++                // An imperative's object can look like the first item of a compound subject.
++                if prefix.next().is_some_and(|t| t.kind.is_verb_lemma())
++                    && prefix.all(|t| t.kind.is_determiner())
++                    && matched.iter_commas().count() == 1
++                    && matched
++                        .iter()
++                        .skip_while(|t| !t.kind.is_comma())
++                        .any(|t| t.kind.is_subject_pronoun() && !t.kind.is_object_pronoun())
++                    && sentence[match_span.end..]
++                        .first_non_whitespace()
++                        .is_some_and(|t| t.kind.is_verb())
++                {
++                    continue;
++                }
++                let lint = self.match_to_lint(matched, document.get_source());
+                 lints.extend(lint);
+             }
+         }
+@@ -95,6 +110,15 @@ mod tests {
+ 
+     use super::OxfordComma;
+ 
++    #[test]
++    fn allows_compound_subject_after_imperative() {
++        assert_lint_count(
++            "Make no mistake, he and I are done.",
++            OxfordComma::default(),
++            0,
++        );
++    }
 +
-         Some(Lint {
-             span,
--            lint_kind,
--            suggestions,
--            message,
-+            lint_kind: LintKind::Usage,
-+            suggestions: vec![Suggestion::Remove],
-+            message:
-+                "Omit 'for' before a price or fee (e.g., pay the price, not pay for the price)."
-+                    .to_owned(),
-             ..Default::default()
-         })
-     }
+     #[test]
+     fn fruits() {
+         assert_lint_count(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5073** (2026-11-26): fix: clarify `message` shown to user (@hippietrail)
-- **PR #5072** (2026-11-26): fix(core): don't flag ASCII arrows as dashes (@pyrooka)
-- **PR #5068** (2026-11-25): ci: move Mac CI to the xcode-27.2-v4 image (@mokagio)
-- **PR #5066** (2026-11-25): chore(deps): bump globset from 0.4.20 to 0.4.21 (@dependabot[bot])
-- **PR #5064** (2026-11-25): chore(deps): bump unicode-script from 0.5.8 to 0.5.9 (@dependabot[bot])
-- **PR #5063** (2026-11-24): fix: don't flag `una` or `deque` for wrong negative prefix (@hippietrail)
+- **PR #5244** (2026-12-16): chore(deps): bump open from 5.4.4 to 5.4.5 (@dependabot[bot])
+- **PR #5243** (2026-12-16): chore(deps): bump pulldown-cmark from 0.13.4 to 0.13.6 (@dependabot[bot])
+- **PR #5239** (2026-12-15): feat: pandoras box → pandora's box (@hippietrail)
+- **PR #5238** (2026-12-15): feat: cats out of the bag → cat's out of the bag (@hippietrail)
+- **PR #5217** (closed): fix(core): don't flag a year after a quantifier in QuantifierNumeralConflict (@O1sumitkumar)
+- **PR #5214** (2026-12-10): feat: take on a life on its/their own → of its/their own (@hippietrail)
 
 ---
 
@@ -1634,72 +1693,35 @@ Co-authored-by: Andrew Dunbar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): don't flag ASCII arrows as dashes
+## X. cli): keep parallel lint reports from interleaving
 
 **RULE**:
-When implementing operations in `harper-core/src/linting/dashes.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `harper-cli/src/lint_reporter.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `15b85dfd`: core): don't flag ASCII arrows as dashes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f21e5af3`: cli): keep parallel lint reports from interleaving. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/src/linting/dashes.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-cli/src/lint_reporter.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    fn match_to_lint_with_context(
-        &self,
-        matched_tokens: &[Token],
-        _source: &[char],
-        context: Option<(&[Token], &[Token])>,
-    ) -> Option<Lint> {
-        // The hyphens in ASCII arrows like `-->` and `<--` aren't dashes.
-        if let Some((before, after)) = context
-            && (before.last().is_some_and(|t| t.kind.is_less_than())
-                || after.first().is_some_and(|t| t.kind.is_greater_than()))
-        {
-            return None;
-        }
+    // Inputs may be linted in parallel, so hold the stdout lock while this input's report is
+    // printed to keep it from interleaving with reports from other threads.
+    // The lock is reentrant, so the `println!`s below can still take it.
+    let _stdout_lock = std::io::stdout().lock();
 
-    use crate::linting::tests::{
-        assert_no_lints, assert_suggestion_count, assert_suggestion_result,
-    };
-
-    #[test]
-    fn ignores_right_arrow() {
-        assert_no_lints("Go from A --> B now.", Dashes::default());
-    }
-
-    #[test]
-    fn ignores_left_arrow() {
-        assert_no_lints("Go from A <-- B now.", Dashes::default());
-    }
-
-    #[test]
-    fn ignores_bidirectional_arrow() {
-        assert_no_lints("Go from A <--> B now.", Dashes::default());
-    }
-
-    #[test]
-    fn ignores_long_right_arrow() {
-        assert_no_lints("Go from A ---> B now.", Dashes::default());
-    }
-
-    #[test]
-    fn ignores_long_left_arrow() {
-        assert_no_lints("Go from A <--- B now.", Dashes:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    fn match_to_lint(&self, matched_tokens: &[Token], _source: &[char]) -> Option<Lint> {
-    use crate::linting::tests::{assert_suggestion_count, assert_suggestion_result};
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `15b85dfd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f21e5af3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-0J82",
-    "timestamp": "2026-12-14T03:36:18.002Z",
-    "repository": "BAAI/bge-base-en-v1.5",
-    "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
-    "contentHash": "ee1b0add32281a8d134490fa564f9f8a3ad055f899e20e6672f996c9afda3b9f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-EZZU",
-    "timestamp": "2026-12-14T03:47:32.922Z",
-    "repository": "google/gemma-4-31B-it",
-    "learningId": "learn-huggingface-google-gemma-4-31b-it",
-    "contentHash": "5131cb4c3f637f07ffffc7761cf076e4c3bbd2689e0e03a3ec1649c79b6b4eb6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-VP2X",
-    "timestamp": "2026-12-14T04:00:31.929Z",
-    "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
-    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
-    "contentHash": "3ce1525046941a43131fa805a802217455029a3ece9509f93a213726f1f70bb4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-VRC1",
     "timestamp": "2026-12-14T04:00:34.849Z",
     "repository": "domcyrus/rustnet",
@@ -7490,6 +7445,51 @@
     "repository": "NihilDigit/piko",
     "learningId": "learn-github-nihildigit-piko",
     "contentHash": "45df087cf1a30dc71f230867b041111ba9613cf721a7020d41ecdbce3ee66a76",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-8Q7Y",
+    "timestamp": "2026-12-16T07:01:58.078Z",
+    "repository": "lodestones/Kromoss",
+    "learningId": "learn-huggingface-lodestones-kromoss",
+    "contentHash": "e825a483cd10aea2a8f48f1fc371f41427b8208cd8f7868d1f4c05517d970dcf",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-8S3R",
+    "timestamp": "2026-12-16T07:02:00.519Z",
+    "repository": "Automattic/harper",
+    "learningId": "learn-github-automattic-harper",
+    "contentHash": "089840beabe8ea5224514ed73624584593a37444e5e3e30738599156f6fc3b51",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-8VPT",
+    "timestamp": "2026-12-16T07:02:05.201Z",
+    "repository": "alejandrobujan/tendedero",
+    "learningId": "learn-github-alejandrobujan-tendedero",
+    "contentHash": "4b7c58f85967d6d861257beac1514f21e059ec4ed0efb7f26b40fbb7432c2582",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

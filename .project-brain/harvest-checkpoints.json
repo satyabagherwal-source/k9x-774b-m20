@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T06:49:57.746Z",
+  "last_updated": "2026-12-16T07:02:05.219Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3516,14 +3516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-automattic-harper",
-      "content_hash": "b7b824190d666fee8246ffdbc565e86b35674f4ea9814fe1d2195a475e3a84f9",
-      "verified_at": "2026-12-11T01:45:36.202Z",
+      "content_hash": "089840beabe8ea5224514ed73624584593a37444e5e3e30738599156f6fc3b51",
+      "verified_at": "2026-12-16T07:02:00.535Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T01:45:36.202Z"
+      "last_updated": "2026-12-16T07:02:00.535Z"
     },
     "sudheerj/reactjs-interview-questions": {
       "repository": "sudheerj/reactjs-interview-questions",
@@ -15621,14 +15621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lodestones-kromoss",
-      "content_hash": "3a3738d4d376aedbd4766d4020b3ee976328b848b2b2ea9aaf880bd0f8be96f4",
-      "verified_at": "2026-12-08T04:28:43.454Z",
+      "content_hash": "e825a483cd10aea2a8f48f1fc371f41427b8208cd8f7868d1f4c05517d970dcf",
+      "verified_at": "2026-12-16T07:01:58.095Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T04:28:43.454Z"
+      "last_updated": "2026-12-16T07:01:58.095Z"
     },
     "HemmingwayAI/Hemmingway-1": {
       "repository": "HemmingwayAI/Hemmingway-1",
@@ -20271,14 +20271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alejandrobujan-tendedero",
-      "content_hash": "6ba3c6d51131f78133129e754f96c08517e5f26096e2f6de78556f33db4b9e49",
-      "verified_at": "2026-12-09T08:15:15.369Z",
+      "content_hash": "4b7c58f85967d6d861257beac1514f21e059ec4ed0efb7f26b40fbb7432c2582",
+      "verified_at": "2026-12-16T07:02:05.218Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T08:15:15.369Z"
+      "last_updated": "2026-12-16T07:02:05.218Z"
     },
     "inclusionAI/LingSante-3.1-air-VL": {
       "repository": "inclusionAI/LingSante-3.1-air-VL",

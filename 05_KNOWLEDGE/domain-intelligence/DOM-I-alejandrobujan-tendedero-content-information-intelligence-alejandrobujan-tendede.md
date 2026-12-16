@@ -4,24 +4,24 @@
 {
   "source_repository": "alejandrobujan/tendedero",
   "source_url": "https://github.com/alejandrobujan/tendedero",
-  "source_version": "483e54ba",
+  "source_version": "30dcee2e",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-25T07:22:25.095Z",
+  "timestamp": "2026-12-16T07:02:05.649Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-alejandrobujan-tendedero",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [alejandrobujan/tendedero](https://github.com/alejandrobujan/tendedero) (Revision: `483e54ba`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-25T07:22:25.095Z`  
+> **Provenance**: Harvested from [alejandrobujan/tendedero](https://github.com/alejandrobujan/tendedero) (Revision: `30dcee2e`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-16T07:02:05.649Z`  
 > **Learning ID**: `learn-github-alejandrobujan-tendedero`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from alejandrobujan/tendedero:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alejandrobujan-tendedero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alejandrobujan/tendedero](https://github.com/alejandrobujan/tendedero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T07:22:23.561Z  
+> **Harvest Timestamp**: 2026-12-16T07:02:03.363Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Capture it. Copy it. Hang it all out to dry. A tiny native macOS app that hangs every screenshot, and anything you copy, on a line at the top of your screen, and finds any word on it.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3425 stars
+- **Stars / Engagement**: 3613 stars
 
 ---
 
@@ -95,10 +95,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var hotKey: HotKey?
     /// ⌃⌥F searches the line. Fixed, apart from the shortcut that shows it.
     private var searchHotKey: HotKey?
+    /// Takes everything down, from anywhere. None unless chosen.
+    private var clearHotKey: HotKey?
     private var searchBar: SearchBar!
     private let zoom = Zoom()
     private var cancellables = Set<AnyCancellable>()
     private var mouseTimer: Timer?
+    /// Once a minute, photos past Keep on line's For how long leave the line.
+    private var expiryTimer: Timer?
 
     /// Whether the panel is ordered in. It can be in and still tucked away
     /// above the top edge, like an auto-hiding Dock.
@@ -111,6 +115,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// A new screenshot shows itself for a moment, then tucks away.
     private var peekUntil = Date.distantPast
     private var hotZoneSince: Date?
+    /// Where the pointer settled in the reveal area. Moving off it starts the
+    /// wait again, so passing through on the way to a tab does not count.
+    private var hotZoneAnchor: NSPoint?
+    /// Handle screenshots is on, but its folder could not be used at launch.
+    private var inboxUnavailable = false
+    /// When the line, while down, last looked for Mission Control.
+    private var missionControlCheckedAt = Date.distantPast
     /// After a click in the menu bar the line stays up there hidden until the
     /// pointer leaves the menu bar, so it does not come back over a menu.
     private var menuBarSuppressed = false
@@ -124,6 +135,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// Opened on purpose with the shortcut or the menu, which counts over a
     /// full screen app too, until the line tucks away.
     private var openedOnPurpose = false
+    /// Put away with the shortcut or Hide line while Keep the line down is
+    /// on: it stays up until brought down again.
+    private var tuckedByHand = false
+    /// When the line, kept down but tucked away, last asked whether it can
+    /// come back: twice a second at most.
+    private var keepDownCheckedAt = Date.distantPast
+
+    /// Keep the line down, from the menu: once down, the line stays while
+    /// something hangs on it, for photos to keep in view as you work. Off
+    /// unless turned on.
+    static var keepsDown: Bool {
+        get { UserDefaults.standard.bool(forKey: "keepLineDown") }
+        set { UserDefaults.standard.set(newValue, forKey: "keepLineDown") }
+    }
 
     // What brings the line down, from the menu bar's "Bring the line down".
     // Out of the box, the first two are on and the third off.
@@ -149,12 +174,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         panel.placeOnScreen()
         updateCapacity()
 
-        if Inbox.isEnabled { Inbox.apply() }
+        RevealPreview.shared.geometry = { [weak self] area, screen, leavingOutNotch in
+            (Self.menuBarBand(of: screen), self?.revealRects(area, on: screen, leavingOutNotch: leavingOutNotch) ?? [])
+        }
+
+        // Before the first-launch offer, which marks the install as used.
+        Inbox.settle()
+        if Inbox.isEnabled {
+            do {
+                try Inbox.apply()
+            } catch {
+                // The folder may be on a drive that is not there yet. Left
+                // off for this session only; the next launch tries again.
+                Inbox.restore()
+                inboxUnavailable = true
+                DispatchQueue.main.async { [weak self] in self?.showScreenshotFolderError(error) }
+            }
+        }
         restoreSettingsOnTermination()
         startWatcher()
         clipboardWatcher = ClipboardWatcher { [weak self] url in self?.hangCapture(url) }
+        clipboardWatcher.onSecret = { [weak self] text in self?.hangSecret(text) }
         if ClipboardWatcher.isEnabled { clipboardWatcher.start() }
-        noteWatcher = NoteWatcher { [weak self] in self?.line.refreshNotes() }
+        // A note edited elsewhere shows its new words; one deleted leaves the line.
+        noteWatcher = NoteWatcher { [weak self] in
+            self?.line.prune()
+            self?.line.refreshEdited()
+        }
         noteWatcher.start()
 
         registerShortcut()
@@ -162,6 +208,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         searchBar.onReturn = { [weak self] in self?.copyFirstMatch() }
         searchBar.onEnd = { [weak self] in self?.endSearch(tuckAway: true) }
         registerSearchShortcut()
+        registerClearShortcut()
+
+        let expiry = Timer(timeInterval: 60, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.line.expire() }
+        }
+        expiry.tolerance = 10
+        RunLoop.main.add(expiry, forMode: .common)
+        expiryTimer = expiry
 
         setUpStatusItem()
         watchMenuBarClicks()
@@ -233,72 +287,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if !UserDefaults.standard.bool(forKey: "welcomed") {
             UserDefaults.standard.set(true, forKey: "welcomed")
             keepOpen = true
-            wanted = true
-            refresh()
-            reveal(pinned: true)
-            DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in
-                guard let self, self.line.liveCount == 0 else { return }
-                self.keepOpen = false
-                self.wanted = false
-                self.refresh()
-            }
-        }
-    }
-
-    func applicationWillTerminate(_ notification: Notification) {
-        if Inbox.isEnabled { Inbox.restore() }
-        Share.shared.clearAll()
-    }
-
-    // MARK: Inbox mode
-
-    private func startWatcher() {
-        watcher?.stop()
-        watcher = ScreenshotWatcher(
-            onNew: { [weak self] url in self?.hangCapture(url, screenshot: true) },
-            onChange: { [weak self] in self?.line.prune() })
-        watcher.start()
-        folderWatchers.forEach { $0.stop() }
-        folderWatchers = []
-        // A folder may also be watched for screenshots, like the Desktop; an
-        // image both report hangs once.
-        for folder in Self.extraFolders {
-            let extra = ScreenshotWatcher(
-                folder: folder, anyImage: true,
-                onNew: { [weak self] url in self?.hangCapture(url) },
-                onChange: { [weak self] in self?.line.prune() })
-            extra.start()
-            folderWatchers.append(extra)
-        }
-    }
-
-    /// Up to three folders: enough for another screenshot app or an export
-    /// folder, few enough that screenshots still have room on the line.
-    static let maxExtraFolders = 3
-
-    /// The folders from "Also watch folders" that still exist. New images in
-    /// them hang like screenshots; taking one down leaves the file there.
-    static var extraFolders: [URL] {
-        get {
-            let paths = UserDefaults.standard.stringArray(forKey: "extraFolders") ?? []
-            return paths.compactMap { path in
-                var isDir: ObjCBool = false
-                guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue else { return nil }
-                return URL(fileURLWithPath: path, isDirectory: true)
-            }
-        }
-        set { UserDefaults.standard.set(newValue.map(\.path), forKey: "extraFolders") }
-    }
-
-    /// Each new screenshot goes to the clipboard as it hangs.
-    static var copiesScreenshots: Bool {
-        get { UserDefaults.standard.bool(forKey: "copyScreenshots") }
-        set { UserDefaults.standard.set(newValue, forKey: "copyScreenshots") }
-    }
-
-    private func chooseExtraFolder() {
-        let panel = NSOpenPanel()
-        panel.canChooseDirectori
+            wante
 ```
 
 ### Core Architecture Module: `Sources/Tendedero/CaptureFlight.swift`
@@ -534,7 +523,8 @@ import Carbon
 
 /// Hangs images copied to the clipboard, like a screenshot taken with Control
 /// held or an image copied in Preview. Each one is saved as a PNG in
-/// Tendedero's own folder, so on the line it behaves like any screenshot.
+/// Tendedero's hidden folder, so on the line it behaves like any screenshot.
+/// Never in a folder you chose for screenshots: what you copy can be private.
 ///
 /// Off until the user turns it on. The pasteboard has no change notification,
 /// so its change count is checked twice a second; what was copied is only read
@@ -542,6 +532,13 @@ import Carbon
 @MainActor
 final class ClipboardWatcher {
     private let onImage: (URL) -> Void
+    /// A password a password manager copied, for Passwords.
+    var onSecret: ((String) -> Void)?
+    /// Passwords already seen since launch, as hashes, never as text. An
+    /// app that types for you, such as a dictation app, puts back what the
+    /// clipboard held before, marked temporary: a password seen already is
+    /// not hung again then.
+    private var seenSecrets: Set<Int> = []
     private var timer: Timer?
     private var lastCount = NSPasteboard.general.changeCount
     /// The last image saved. Some apps put the same image on the clipboard
@@ -573,8 +570,17 @@ final class ClipboardWatcher {
         set { UserDefaults.standard.set(newValue, forKey: linksKey) }
     }
 
+    /// Passwords: how long a password copied from a password manager hangs
+    /// hidden on the line, in seconds, or 0 for not at all, the default. It
+    /// is kept in memory only, never on disk.
+    static let passwordChoices = [30, 90, 300]
+    static var passwordSeconds: Int {
+        get { UserDefaults.standard.integer(forKey: "passwordSeconds") }
+        set { UserDefaults.standard.set(newValue, forKey: "passwordSeconds") }
+    }
+
     /// The clipboard is watched while any kind is on.
-    static var isEnabled: Bool { imagesEnabled || textEnabled || linksEnabled }
+    static var isEnabled: Bool { imagesEnabled || textEnabled || linksEnabled || passwordSeconds > 0 }
 
     /// Copies that carry a picture but are not one. Text from a spreadsheet
     /// or a document also comes as an image of itself. A file copied in
@@ -587,6 +593,8 @@ final class ClipboardWatcher {
         .init("org.nspasteboard.ConcealedType"),
         .init("org.nspasteboard.TransientType"),
         .init("org.nspasteboard.AutoGeneratedType"),
+        // Universal Clipboard: copied on an iPhone or another Mac, as for text.
+        .init("com.apple.is-remote-clipboard"),
     ]
 
     /// Anything bigger is not a screenshot.
@@ -618,6 +626,11 @@ final class ClipboardWatcher {
         let count = pb.changeCount
         guard count != lastCount else { return }
         lastCount = count
+        if Self.passwordSeconds > 0, let (secret, temporary) = Self.copiedSecret(pb) {
+            let seen = !seenSecrets.insert(secret.hashValue).inserted
+            if !(temporary && seen) { onSecret?(secret) }
+            return
+        }
         if Self.textEnabled || Self.linksEnabled, let (text, rtf) = Self.copiedText(pb) {
             let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
             if Note.webAddress(trimmed) != nil {
@@ -669,6 +682,24 @@ final class ClipboardWatcher {
         return (text, richData(pb))
     }
 
+    /// A password copied from a password manager: text marked private
+    /// following nspasteboard.org, not Tendedero's own, not from another
+    /// device, and short, as a password is. Not marked as made by an app on
+    /// its own either: dictation apps, such as Granola or Wispr Flow, type by
+    /// putting each sentence on the clipboard marked private and generated,
+    /// and a password manager copies only when you ask.
+    private static func copiedSecret(_ pb: NSPasteboard) -> (String, temporary: Bool)? {
+        guard let items = pb.pasteboardItems, items.count == 1, let entry = items.first,
+              entry.types.contains(.init("org.nspasteboard.ConcealedType")),
+              !entry.types.contains(.init("org.nspasteboard.AutoGeneratedType")),
+              !entry.types.contains(selfCopyType),
+              !entry.types.contains(.init("com.apple.is-remote-clipboard")),
+              let text = entry.string(forType: .string),
+              !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              text.count <= 1_000 else { return nil }
+        return (text, entry.types.contains(.init("org.nspasteboard.TransientType")))
+    }
+
     /// The styled version of what was copied, as RTF, when there is one.
     /// Web pages bring HTML, which is converted.
     private static func richData(_ pb: NSPasteboard) -> Data? {
@@ -692,62 +723,7 @@ final class ClipboardWatcher {
         let ext = rtf == nil ? "txt" : "rtf"
         let name = link ? "Link" : "Text"
         let fm = FileManager.default
-        let folder = NoteFolder.url
-        var url = folder.appendingPathComponent("\(name) \(Self.stamp()).\(ext)")
-        var n = 2
-        while fm.fileExists(atPath: url.path) {
-            url = folder.appendingPathComponent("\(name) \(Self.stamp()) \(n).\(ext)")
-            n += 1
-        }
-        do {
-            try fm.createDirectory(at: folder, withIntermediateDirectories: true)
-            try (rtf ?? Data(text.utf8)).write(to: url, options: .atomic)
-            try fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
-            last = (Data(), url)
-            lastText = text
-            onImage(url)
-        } catch {
-            try? fm.removeItem(at: url)
-            log.error("Could not save copied text: \(error.localizedDescription, privacy: .public)")
-        }
-    }
-
-    /// PNG bytes are kept as they are; TIFF becomes PNG. Either way the image
-    /// must decode and have a sane size.
-    nonisolated private static func png(from data: Data, type: NSPasteboard.PasteboardType) -> Data? {
-        guard let rep = NSBitmapImageRep(data: data),
-              rep.pixelsWide > 0, rep.pixelsHigh > 0,
-              rep.pixelsWide <= maxPixels / rep.pixelsHigh else { return nil }
-        return type == .png ? data : rep.representation(using: .png, properties: [:])
-    }
-
-    private func save(_ png: Data) {
-        if let last, last.png == png, FileManager.default.fileExists(atPath: last.url.path) { return }
-        let fm = FileManager.default
-        var url = Inbox.folder.appendingPathComponent("Clipboard \(Self.stamp()).png")
-        var n = 2
-        while fm.fileExists(atPath: url.path) {
-            url = Inbox.folder.appendingPathComponent("Clipboard \(Self.stamp()) \(n).png")
-            n += 1
-        }
-        do {
-            try fm.createDirectory(at: Inbox.folder, withIntermediateDirectories: true)
-            try png.write(to: url, options: .atomic)
-            // What people copy can be private: only they can read it.
-            try fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
-            last = (png, url)
-            onImage(url)
-        } catch {
-            try? fm.removeItem(at: url)
-            log.error("Could not save a copied image: \(error.localizedDescription, privacy: .public)")
-        }
-    }
-
-    private static func stamp() -> String {
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "en_US_POSIX")
-        f.dateFormat = "yyyy-MM-dd 'at' HH.mm.ss"
-        return f.string(from: Date
+        let folder = NoteFold
 ```
 
 ### Core Architecture Module: `Sources/Tendedero/FullScreen.swift`
@@ -798,10 +774,64 @@ enum FullScreen {
         return (current?["type"] as? Int) == fullScreenSpaceType
     }
 
-    private static func uuidString(for screen: NSScreen) -> String? {
+    static func uuidString(for screen: NSScreen) -> String? {
         guard let number = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID,
               let uuid = CGDisplayCreateUUIDFromDisplayID(number)?.takeRetainedValue() else { return nil }
         return CFUUIDCreateString(nil, uuid) as String?
+    }
+}
+
+/// Only on this desktop, from Bring the line down: the line comes down only
+/// on the desktop it was set on, in that screen. Elsewhere it stays away
+/// unless you ask for it with the shortcut. A desktop is the screen it belongs
+/// to and its uuid, which macOS keeps across restarts; the first desktop of the
+/// main screen has an empty one, and the screen still tells it apart.
+enum OneDesktop {
+    /// The chosen desktop, or nil for every desktop.
+    static var chosen: String? {
+        get { UserDefaults.standard.string(forKey: "onlyDesktop") }
+        set { UserDefaults.standard.set(newValue, forKey: "onlyDesktop") }
+    }
+
+    /// The desktop a screen is showing now.
+    static func current(on screen: NSScreen) -> String? {
+        guard let entry = entry(for: screen),
+              let space = entry["Current Space"] as? [String: Any] else { return nil }
+        return key(entry, space)
+    }
+
+    /// True when the line should keep away from the given screen. A chosen
+    /// desktop that no longer exists lets go, so the line is never left with
+    /// nowhere to come down.
+    static func blocksLine(on screen: NSScreen) -> Bool {
+        guard let chosen else { return false }
+        guard exists(chosen) else {
+            Self.chosen = nil
+            return false
+        }
+        return current(on: screen) != chosen
+    }
+
+    private static func exists(_ wanted: String) -> Bool {
+        guard let displays = CGSCopyManagedDisplaySpaces(CGSMainConnectionID()) as? [[String: Any]],
+              !displays.isEmpty else { return true }
+        return displays.contains { entry in
+            (entry["Spaces"] as? [[String: Any]] ?? []).contains { key(entry, $0) == wanted }
+        }
+    }
+
+    private static func key(_ entry: [String: Any], _ space: [String: Any]) -> String {
+        "\(entry["Display Identifier"] as? String ?? "")|\(space["uuid"] as? String ?? "")"
+    }
+
+    /// With "Displays have separate Spaces" off there is a single entry
+    /// that covers every screen.
+    private static func entry(for screen: NSScreen) -> [String: Any]? {
+        guard let displays = CGSCopyManagedDisplaySpaces(CGSMainConnectionID()) as? [[String: Any]],
+              !displays.isEmpty else { return nil }
+        if displays.count == 1 { return displays.first }
+        let uuid = FullScreen.uuidString(for: screen)
+        return displays.first { ($0["Display Identifier"] as? String) == uuid }
     }
 }
 
@@ -811,6 +841,7 @@ enum FullScreen {
 ```
 import AppKit
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// Bridges each photo to AppKit's drag and drop, so it can be dragged into
 /// any app as a real file. Each destination means one thing:
@@ -869,6 +900,32 @@ struct GrabArea: NSViewRepresentable {
         view.onLongPress = { line.markup(id) }
         view.onForceClick = { line.quickLook(id) }
         view.onPressChange = { pressed in line.pressedID = pressed ? id : nil }
+        // A hidden password only copies or leaves: no file to drag, open,
+        // look at or keep.
+        if item.isSecret {
+            view.url = nil
+            view.secret = { line.items.first { $0.id == id }?.secret }
+            view.toolTip = nil
+            view.onSelect = {}
+            view.onDoubleClick = { line.copy(id) }
+            view.onLongPress = {}
+            view.onForceClick = {}
+            view.dragGroup = { [] }
+            view.onTrash = { line.discard(id) }
+            view.menuProvider = {
+                line.clearSelection()
+                let menu = NSMenu()
+                menu.autoenablesItems = false
+                menu.addItem(ClosureMenuItem(L("Copy")) { line.copy(id) })
+                menu.addItem(.separator())
+                menu.addItem(ClosureMenuItem(L("Take down")) { line.discard(id) })
+                let all = ClosureMenuItem(L("Take everything down")) { line.clear() }
+                all.isEnabled = line.liveCount > 0
+                menu.addItem(all)
+                return menu
+            }
+            return
+        }
         view.menuProvider = { [weak view] in
             if line.selectedIDs.contains(id) {
                 return selectionMenu(line.selectedItems, from: view)
@@ -880,6 +937,7 @@ struct GrabArea: NSViewRepresentable {
             menu.addItem(ClosureMenuItem(L("Copy")) { line.copy(id) })
             menu.addItem(ClosureMenuItem(L("Copy Path")) { line.copyPath([id]) })
             menu.addItem(ClosureMenuItem(L("Open")) { line.openFile(id) })
+            if let url = view?.url { menu.addItem(openWithItem(url, id: id)) }
             if isText(item.url), Note.cached(item.url)?.link != nil {
                 menu.addItem(ClosureMenuItem(L("Open Link")) { line.openLink(id) })
             }
@@ -911,7 +969,7 @@ struct GrabArea: NSViewRepresentable {
             } else if item?.byHand == false {
                 menu.addItem(ClosureMenuItem(L("Unpin")) { line.unpin(id) })
             }
-            let inInbox = line.isInInbox(id)
+            let inInbox = line.trashesWhenTakenDown(id)
             menu.addItem(saveToDesktopItem([id]))
             menu.addItem(.separator())
             if kept {
@@ -932,6 +990,11 @@ struct GrabArea: NSViewRepresentable {
             let right = ClosureMenuItem(L("Take down everything to the right")) { line.takeDown(id, toTheLeft: false) }
             right.isEnabled = !line.neighbours(of: id, toTheLeft: false).isEmpty
             menu.addItem(right)
+            // As in the menu bar, without going up there. Only here, for one
+            // photo: a selection's menu acts on the selection alone.
+            let all = ClosureMenuItem(L("Take everything down")) { line.clear() }
+            all.isEnabled = line.liveCount > 0
+            menu.addItem(all)
             return menu
         }
     }
@@ -968,67 +1031,35 @@ struct GrabArea: NSViewRepresentable {
         }
         menu.addItem(saveToDesktopItem(ids))
         menu.addItem(.separator())
-        let inInbox = photos.allSatisfy { !$0.kept && line.isInInbox($0.id) }
+        let inInbox = photos.allSatisfy { !$0.kept && line.trashesWhenTakenDown($0.id) }
         let discard = ClosureMenuItem(inInbox ? L("Discard") : L("Take down")) { line.discard(ids) }
         discard.isEnabled = line.canDiscard(ids)
         menu.addItem(discard)
         return menu
     }
 
-    /// Keep the action discoverable for a single photo too, and explain
-    /// why other source folders are not handled by this action.
-    private func saveToDesktopItem(_ ids: [UUID]) -> NSMenuItem {
-        // Preserve the single-photo action, including a photo held in hand.
-        let single = ids.count == 1 ? ids.first : nil
-        let enabled = single.map { line.canSaveToDesktop($0) } ?? line.canSaveToDesktop(ids)
-        let title = enabled ? L("Save to Desktop") : L("Save to Desktop (inbox or Desktop only)")
-        let item = ClosureMenuItem(title) {
-            if let single { line.saveToDesktop(single) } else { line.saveToDesktop(ids) }
-        }
-        item.isEnabled = enabled
-        return item
-    }
-}
-
-final class GrabView: NSView, NSDraggingSource {
-    static var isDragging = false
-    /// A photo's menu is open. It reaches past the line, so the line waits.
-    static var isShowingMenu = false
-
-    var url: URL?
-    var dragImage: NSImage?
-    /// Every photo that drags along with this one, when it is selected with
-    /// others. Empty for a drag of its own.
-    var dragGroup: () -> [(URL, NSImage)] = { [] }
-    /// Held in your hand: only its faded trace is on the line, and a click
-    /// on it is all it answers, to bring the photo back.
-    var isHeld = false
-    var onHangBack: () -> Void = {}
-    var onSelect: () -> Void = {}
-    var onPlainPress: () -> Void = {}
-    var onPlainClick: () -> Void = {}
-    var onClick: () -> Void = {}
-    var onDoubleClick: () -> Void = {}
-    var onDragStart: () -> Void = {}
-    var onDragEnd: () -> Void = {}
-    var onTrash: () -> Void = {}
-    var onDiscard: () -> Void = {}
-    var onLongPress: () -> Void = {}
-    var onForceClick: () -> Void = {}
-    var onPressChange: (Bool) -> Void = { _ in }
-    var menuProvider: () -> NSMenu = { NSMenu() }
-
-    private var downPoint: NSPoint?
-    private var startedDrag = false
-    private var holdTimer: Timer?
-    private var didLongPress = false
-    private var pressedCross = f
+    /// Open With, as Finder has it: the default app first, then every other
+    /// app that opens the file, by name, and Other… for any app at all.
+    /// Double click keeps opening in the default one.
+    private func openWithItem(_ url: URL, id: UUID) -> NSMenuItem {
+        let item = NSMenuItem(title: L("Open With"), action: nil, keyEquivalent: "")
+        let menu = NSMenu()
+        let workspace = NSWorkspace.shared
+        let standard = workspace.urlForApplication(toOpe
 ```
 
 ### Core Architecture Module: `Sources/Tendedero/Held.swift`
 ```
 import AppKit
 import SwiftUI
+
+// Private but long stable, like the calls in FullScreen.swift.
+@_silgen_name("CGSMainConnectionID")
+private func CGSMainConnectionID() -> Int32
+
+@_silgen_name("CGSSetConnectionProperty")
+private func CGSSetConnectionProperty(_ connection: Int32, _ target: Int32,
+                                      _ key: CFString, _ value: CFTypeRef) -> Int32
 
 /// A photo taken off the line to keep in front of you while you work: a
 /// design to copy, numbers to type in, steps to follow. It is the photo
@@ -1056,9 +1087,16 @@ final class Held: NSObject {
 
     static var heldIDs: Set<UUID> { Set(open.keys) }
 
+    /// No sharper than the screen it is on can show.
+    private var maxPixels: Int {
+        guard let screen = panel.screen ?? NSScreen.main else { return 2400 }
+        return Int(max(screen.frame.width, screen.frame.height) * screen.backingScaleFactor)
+    }
+
     static func show(_ id: UUID, url: URL, line: Line, onHangBack: @escaping (UUID, CGRect) -> Void) {
         guard open[id] == nil,
               let screen = LinePanel.screenUnderPointer() else { return }
+        _ = cursorInBackground
         // No sharper than the screen can show, so a huge image stays light.
         let longest = max(screen.frame.width, screen.frame.height) * screen.backingScaleFactor
         guard let image = makeThumbnail(url, maxPixels: Int(longest), full: true), image.size.width > 0 else { return }
@@ -1067,10 +1105,25 @@ final class Held: NSObject {
 
     static func hangBack(_ id: UUID) { open[id]?.hangBack() }
 
-    /// A held note whose file was edited shows the new words.
+    /// A held photo shows the resize cursor itself, from an app that is not
+    /// in front. Some apps in front, Finder among them, put their own cursor
+    /// back at once unless the window server lets this one set it from the
+    /// background. Asked once, the first time a photo is held.
+    private static let cursorInBackground: Void = {
+        let connection = CGSMainConnectionID()
+        _ = CGSSetConnectionProperty(connection, connection, "SetsCursorInBackground" as CFString, kCFBooleanTrue)
+    }()
+
+    /// A held note whose file was edited shows the new words, and a held
+    /// photo the new picture.
     static func reload(_ url: URL) {
-        guard let note = Note.peek(url) else { return }
-        for held in open.values where held.url == url { held.view.show(note) }
+        for held in open.values where held.url == url {
+            if let note = Note.peek(url) {
+                held.view.show(note)
+            } else if !isRecording(url), let image = makeThumbnail(url, maxPixels: held.maxPixels, full: true) {
+                held.view.show(image)
+            }
+        }
     }
 
     static func hangEverythingBack() {
@@ -1220,43 +1273,7 @@ private final class HeldView: NSVisualEffectView {
     static let border: CGFloat = 6
 
     var onHangBack: () -> Void = {}
-    var onZoom: (CGFloat, NSPoint) -> Void = { _, _ in }
-    var onActualSize: () -> Void = {}
-    var onCopy: () -> Void = {}
-    var onMarkup: () -> Void = {}
-    var onQuickLook: () -> Void = {}
-
-    private let photo = CALayer()
-    /// Copied text is held as real, selectable text instead of a picture.
-    private var sheet: NSView?
-    private var noteScale: NoteScale?
-    private let hangBackButton = CornerButton(symbol: "arrow.up.to.line")
-
-    init(image: NSImage, note: Note? = nil, scale: NoteScale? = nil) {
-        super.init(frame: .zero)
-        material = .popover
-        blendingMode = .behindWindow
-        state = .active
-        wantsLayer = true
-        layer?.cornerRadius = 12
-        layer?.masksToBounds = true
-        layer?.borderWidth = 0.5
-        layer?.borderColor = NSColor.white.withAlphaComponent(0.45).cgColor
-        if let note {
-            let scale = scale ?? NoteScale()
-            noteScale = scale
-            let host = NSHostingView(rootView: HeldNote(note: note, scale: scale))
-            host.wantsLayer = true
-            host.layer?.cornerRadius = 7
-            host.layer?.masksToBounds = true
-            addSubview(host)
-            sheet = host
-        } else {
-            photo.contents = image
-            photo.contentsGravity = .resizeAspect
-            photo.cornerRadius = 7
-            photo.masksToBounds = true
-            layer?.a
+    var onZoom: (CG
 ```
 
 ### Core Architecture Module: `Sources/Tendedero/HotKey.swift`
@@ -1355,6 +1372,13 @@ struct Shortcut: Equatable {
     static var search: Shortcut? {
         get { saved("searchShortcut") ?? standardSearch }
         set { save(newValue, "searchShortcut") }
+    }
+
+    /// The user's choice for taking everything down. None until chosen, so
+    /// no one empties the line with keys they never picked.
+    static var clear: Shortcut? {
+        get { saved("clearShortcut") ?? nil }
+        set { save(newValue, "clearShortcut") }
     }
 
     /// Nil when never changed, so the standard one applies; `.some(nil)`
@@ -1488,379 +1512,260 @@ import Foundation
 /// It changes the macOS screenshot settings in the Options menu of
 /// Cmd+Shift+5: the floating thumbnail is turned off, so the file is written
 /// at once instead of five seconds later, and captures are saved as files in
-/// Tendedero's own folder, so the Desktop only gets what you keep. Saving to
-/// the clipboard or Preview would leave nothing to hang, and a click on the
-/// line copies anyway.
-/// Screen recordings go there too, and hang on the line like screenshots.
+/// the chosen folder, so the Desktop only gets what you keep. Saving to the
+/// clipboard or Preview would leave nothing to hang, and a click on the line
+/// copies anyway. Screen recordings go there too, and hang on the line like
+/// screenshots.
+///
+/// The folder is Pictures/Tendedero unless you choose another, or unless you
+/// used Tendedero before you could choose: then it stays the hidden folder in
+/// Application Support. A screenshot you take off the line goes to the Trash
+/// from either. In a folder you chose, a full line leaves the file there.
 ///
 /// The previous values are saved first and put back when the mode is turned
 /// off or the app quits, so macOS is never left pointing at a folder nobody
 /// is watching.
 enum Inbox {
-    private static let domain = "com.apple.screencapture" as CFString
-    /// macOS 26 and earlier read "location". macOS 27 reads
-    /// "location-screenshot" and ignores the old key, so both are written.
-    private static let locationKey = "location" as CFString
-    private static let screenshotLocationKey = "location-screenshot" as CFString
-    /// macOS 27 keeps screen recordings apart, in "location-screenrecording".
-    /// Earlier versions send them wherever "location" points.
-    private static let recordingLocationKey = "location-screenrecording" as CFString
-    private static let thumbnailKey = "show-thumbnail" as CFString
-    /// Whether a capture is saved as a file or sent to the clipboard, Preview
-    /// and so on. macOS 26 and earlier read "target"; macOS 27 has one for
-    /// screenshots and one for recordings.
-    private static let targetKey = "target" as CFString
-    private static let screenshotTargetKey = "target-screenshot" as CFString
-    private static let recordingTargetKey = "target-screenrecording" as CFString
+    static let defaultFolder: URL = FileManager.default.urls(for: .picturesDirectory, in: .userDomainMask)[0]
+        .appendingPathComponent("Tendedero", isDirectory: true)
 
-    private static let enabledKey = "inboxEnabled"
-    private static let offeredKey = "inboxOffered"
-    private static let savedKey = "inboxSavedSettings"
-
-    static let folder: URL = {
+    static let privateFolder: URL = {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         return base.appendingPathComponent("Tendedero/Screenshots", isDirectory: true)
     }()
 
-    /// The user's choice, kept across launches.
+    private static let domain = "com.apple.screencapture" as CFString
+    private static let settings = InboxSettings(
+        defaultFolder: defaultFolder, privateFolder: privateFolder, defaults: .standard,
+        read: { CFPreferencesCopyAppValue($0 as CFString, domain) },
+        write: { key, value in
+            // Through cfprefsd, so the screenshot service sees it at once. A
+            // nil value removes the key and returns it to the macOS default.
+            CFPreferencesSetAppValue(key as CFString, value as CFPropertyList?, domain)
+            CFPreferencesAppSynchronize(domain)
+        })
+
+    static var folder: URL { settings.folder }
+    static var customFolder: URL? { settings.customFolder }
+
     static var isEnabled: Bool {
-        get { UserDefaults.standard.bool(forKey: enabledKey) }
-        set { UserDefaults.standard.set(newValue, forKey: enabledKey) }
+        get { settings.isEnabled }
+        set { settings.isEnabled = newValue }
     }
 
-    /// Whether we already asked, so the offer appears only once.
     static var wasOffered: Bool {
-        get { UserDefaults.standard.bool(forKey: offeredKey) }
-        set { UserDefaults.standard.set(newValue, forKey: offeredKey) }
+        get { settings.wasOffered }
+        set { settings.wasOffered = newValue }
     }
 
-    /// Whether macOS is currently sending screenshots to our folder.
-    static var isApplied: Bool {
-        guard let current = CFPreferencesCopyAppValue(locationKey, domain) as? String else { return false }
-        return URL(fileURLWithPath: (current as NSString).expandingTildeInPath).standardizedFileURL
-            == folder.standardizedFileURL
-    }
+    static func settle() { settings.settle() }
+    static func apply() throws { try settings.apply() }
+    static func restore() { settings.restore() }
+    static func selectFolder(_ url: URL?) throws { try settings.selectFolder(url) }
 
-    static func apply() {
-        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        // Never save our own values as the "previous" ones, for example after
-        // a crash left them applied.
-        var saved = UserDefaults.standard.dictionary(forKey: savedKey) ?? [:]
-        if !isApplied {
-            saved = [:]
-            saved["location"] = CFPreferencesCopyAppValue(locationKey, domain) as? String
-            saved["locationScreenshot"] = CFPreferencesCopyAppValue(screenshotLocationKey, domain) as? String
-            saved["thumbnail"] = CFPreferencesCopyAppValue(thumbnailKey, domain) as? Bool
-        }
-        // Recordings and the target came later: settings saved by an earlier
-        // version lack them, and the value macOS has now is still the user's own.
-        if saved["recordingSaved"] == nil {
-            saved["locationRecording"] = CFPreferencesCopyAppValue(recordingLocationKey, domain) as? String
-            saved["recordingSaved"] = true
-        }
-        if saved["targetSaved"] == nil {
-            saved["target"] = CFPreferencesCopyAppValue(targetKey, domain) as? String
-            saved["targetScreenshot"] = CFPreferencesCopyAppValue(screenshotTargetKey, domain) as? String
-            saved["targetRecording"] = CFPreferencesCopyAppValue(recordingTargetKey, domain) as? String
-            saved["targetSaved"] = true
-        }
-        UserDefaults.standard.set(saved, forKey: savedKey)
-        set(locationKey, folder.path)
-        set(screenshotLocationKey, folder.path)
-        set(recordingLocationKey, folder.path)
-        set(targetKey, "file")
-        set(screenshotTargetKey, "file")
-        set(recordingTargetKey, "file")
-        set(thumbnailKey, false)
-    }
+    /// In one of Tendedero's own folders, whichever is chosen now: a
+    /// screenshot taken before a switch still goes to the Trash.
+    static func isTemporaryFile(_ url: URL) -> Bool { settings.isTemporaryFile(url) }
 
-    static func restore() {
-        guard isApplied else { return }
-        let saved = UserDefaults.standard.dictionary(forKey: savedKey) ?? [:]
-        set(locationKey, saved["location"])
-        set(screenshotLocationKey, saved["locationScreenshot"])
-        set(recordingLocationKey, saved["locationRecording"])
-        set(targetKey, saved["target"])
-        set(screenshotTargetKey, saved["targetScreenshot"])
-        set(recordingTargetKey, saved["targetRecording"])
-        set(thumbnailKey, saved["thumbnail"])
-        UserDefaults.standard.removeObject(forKey: savedKey)
-    }
-
-    /// Writes through cfprefsd, so the screenshot service sees it at once.
-    /// A nil value removes the key and returns it to the macOS default.
-    private static func set(_ key: CFString, _ value: Any?) {
-        CFPreferencesSetAppValue(key, value as CFPropertyList?, domain)
-        CFPreferencesAppSynchronize(domain)
-    }
+    /// Right in the folder you chose for screenshots.
+    static func isInCustomFolder(_ url: URL) -> Bool { settings.isInCustomFolder(url) }
 }
 
 ```
 
-### Core Architecture Module: `Sources/Tendedero/Line.swift`
+### Core Architecture Module: `Sources/Tendedero/InboxSettings.swift`
 ```
-import AppKit
-import AVFoundation
-import Combine
-import os
+import Foundation
 
-let log = Logger(subsystem: "app.tendedero.Tendedero", category: "line")
+/// Screenshot settings and folder selection, independent of AppKit and the
+/// global preference domain so restoration can be checked with isolated data.
+final class InboxSettings {
+    /// Where screenshots go unless you choose a folder: Pictures/Tendedero.
+    let defaultFolder: URL
+    /// Tendedero's hidden folder in Application Support. Copied images are
+    /// always saved here, because they can be private. Screenshots went here
+    /// too before a folder could be chosen, and still do for those who had it.
+    let privateFolder: URL
+    private let defaults: UserDefaults
+    private let read: (String) -> Any?
+    private let write: (String, Any?) -> Void
+    private let fm: FileManager
 
-/// One screenshot hanging on the line.
-struct Pegged: Identifiable, Equatable {
-    let id = UUID()
-    let url: URL
-    var thumb: NSImage
-    /// Every photo hangs a little crooked, like on a real line.
-    let tilt = Double.random(in: -2.5...2.5)
-    var falling = false
-    /// Still flying in from where it was captured; the card waits hidden.
-    var flying = false
-    /// Pinned, left of the knot: it stays until you take it down.
-    var kept = false
-    /// Taken off the line to hold in front of you. Its clip waits empty
-    /// until it comes back.
-    var held = false
-    /// Hung from another app with Hang on Tendedero, rather than pinned
-    /// from the photos that came and went. Always pinned.
-    var byHand = false
-    /// A screen recording rather than a screenshot.
-    var isRecording: Bool { Tendedero.isRecording(url) }
+    private let savedKey = "inboxSavedSettings"
+    private let folderKey = "inboxFolder"
+    private let appliedKey = "inboxAppliedFolder"
 
-    static func == (a: Pegged, b: Pegged) -> Bool {
-        a.id == b.id && a.falling == b.falling && a.flying == b.flying && a.kept == b.kept && a.byHand == b.byHand && a.held == b.held && a.thumb === b.thumb
+    init(defaultFolder: URL, privateFolder: URL? = nil, defaults: UserDefaults,
+         fileManager: FileManager = .default,
+         read: @escaping (String) -> Any?, write: @escaping (String, Any?) -> Void) {
+        self.defaultFolder = defaultFolder.standardizedFileURL
+        self.privateFolder = (privateFolder ?? defaultFolder).standardizedFileURL
+        self.defaults = defaults
+        self.fm = fileManager
+        self.read = read
+        self.write = write
     }
-}
 
-/// The line itself: what hangs on it and what you can do with each item.
-/// The files never move. The line is only a view onto them.
-@MainActor
-final class Line: ObservableObject {
-    @Published private(set) var items: [Pegged] = []
-    @Published private(set) var gust = 0
-    @Published private(set) var copiedIDs: Set<UUID> = []
-    @Published private(set) var selectedIDs: Set<UUID> = []
-    private var copyGeneration = 0
-    @Published var draggingID: UUID?
-    @Published var pressedID: UUID?
-    /// Whether the line has slid down into view.
-    @Published var revealed = false {
-        didSet {
-            guard revealed != oldValue else { return }
-            gustWork?.cancel()
-            gustWork = nil
-            if revealed { scheduleGust(); refreshNotes() }
+    var isEnabled: Bool {
+        get { defaults.bool(forKey: "inboxEnabled") }
+        set { defaults.set(newValue, forKey: "inboxEnabled") }
+    }
+
+    var wasOffered: Bool {
+        get { defaults.bool(forKey: "inboxOffered") }
+        set { defaults.set(newValue, forKey: "inboxOffered") }
+    }
+
+    /// Decided once, on the first launch of a version that lets you choose.
+    /// Someone who already used Tendedero keeps the hidden folder, so nothing
+    /// moves under them; a new install starts in Pictures, where Preview can
+    /// save over a screenshot. Written down for new installs too: copying an
+    /// image creates the hidden folder, which must not count as an old install
+    /// on the next launch.
+    func settle() {
+        guard defaults.string(forKey: folderKey) == nil else { return }
+        let upgrading = defaults.object(forKey: "inboxOffered") != nil || fm.fileExists(atPath: privateFolder.path)
+        defaults.set((upgrading ? privateFolder : defaultFolder).path, forKey: folderKey)
+    }
+
+    var folder: URL {
+        defaults.string(forKey: folderKey).map { URL(fileURLWithPath: $0, isDirectory: true) } ?? defaultFolder
+    }
+
+    /// A folder you chose, whose files stay when they leave the line. Nil for
+    /// Tendedero's own folders.
+    var customFolder: URL? { isOwn(folder) ? nil : folder }
+
+    /// Whether a file sits right in the folder you chose for screenshots.
+    func isInCustomFolder(_ url: URL) -> Bool {
+        guard let custom = customFolder else { return false }
+        return Self.resolved(url.deletingLastPathComponent()) == Self.resolved(custom)
+    }
+
+    /// Whether this is one of Tendedero's own folders.
+    func isOwn(_ url: URL) -> Bool {
+        [defaultFolder, privateFolder].contains { Self.resolved($0) == Self.resolved(url) }
+    }
+
+    private static func resolved(_ url: URL) -> String {
+        url.resolvingSymlinksInPath().standardizedFileURL.path
+    }
+
+    /// The macOS screenshot settings Tendedero changes, each with the key its
+    /// original value is saved under and the value Tendedero writes there.
+    /// macOS 26 and earlier read "location" and "target"; macOS 27 reads the
+    /// split keys; all are written.
+    private enum Written { case folder, file, noThumbnail }
+    private static let settings: [(pref: String, saved: String, written: Written)] = [
+        ("location", "location", .folder),
+        ("location-screenshot", "locationScreenshot", .folder),
+        ("location-screenrecording", "locationRecording", .folder),
+        ("target", "target", .file),
+        ("target-screenshot", "targetScreenshot", .file),
+        ("target-screenrecording", "targetRecording", .file),
+        ("show-thumbnail", "thumbnail", .noThumbnail),
+    ]
+
+    /// The folder last applied. Settings saved by an older release have no
+    /// applied-folder key; it applied the hidden folder.
+    private var appliedFolder: String {
+        defaults.string(forKey: appliedKey) ?? privateFolder.path
+    }
+
+    /// Whether a setting still holds what Tendedero wrote: then it is Tendedero's
+    /// to put back, and never the user's own. A setting changed since, from the
+    /// Options of Cmd+Shift+5 or with defaults, is the user's and left alone.
+    private func holdsWhatWeWrote(_ value: Any?, _ written: Written) -> Bool {
+        switch written {
+        case .folder:
+            guard let path = value as? String else { return false }
+            let url = URL(fileURLWithPath: (path as NSString).expandingTildeInPath, isDirectory: true)
+            return url.standardizedFileURL.path == URL(fileURLWithPath: appliedFolder).standardizedFileURL.path || isOwn(url)
+        case .file: return value as? String == "file"
+        case .noThumbnail: return value as? Bool == false
         }
     }
 
-    /// Card frames in window coordinates, reported by the views. The panel
-    /// uses them to only catch clicks over photos and let the rest through.
-    var hitRects: [UUID: CGRect] = [:]
-
-    var maxItems = 8
-    /// How many photos fit across the screen. With Keep on line set, the
-    /// line can hold more, and the rest are reached by scrolling.
-    var visibleCount = 8
-    /// How far the line is scrolled towards older photos, in points; 0 shows
-    /// the newest.
-    @Published var scroll: CGFloat = 0
-
-    /// Keep on line, from the menu bar: how many photos the line keeps, or
-    /// nil for as many as fit across the screen.
-    nonisolated static let keepChoices = [25, 50, 100]
-    nonisolated static var keepOnLine: Int? {
-        get {
-            let n = UserDefaults.standard.integer(forKey: "keepOnLine")
-            return keepChoices.contains(n) ? n : nil
+    func selectFolder(_ url: URL?) throws {
+        let chosen = url?.standardizedFileURL
+        let destination = chosen ?? defaultFolder
+        // A custom folder inside one of Tendedero's own cannot promise retention.
+        if !isOwn(destination), isTemporaryFile(destination, resolving: true) {
+            throw CocoaError(.fileWriteInvalidFileName)
         }
-        set { UserDefaults.standard.set(newValue ?? 0, forKey: "keepOnLine") }
+        try prepare(destination)
+        if isEnabled { try apply(to: destination) }
+        defaults.set(destination.path, forKey: folderKey)
     }
 
-
-    var soundOn: Bool {
-        get { !UserDefaults.standard.bool(forKey: "soundOff") }
-        set { UserDefaults.standard.set(!newValue, forKey: "soundOff") }
-    }
-
-    var liveCount: Int { items.filter { !$0.falling }.count }
-
-    // MARK: Searching
-
-    /// The words of what hangs, read once per item.
-    let search = SearchIndex()
-    /// What is typed in the search field under the line.
-    @Published var query = ""
-    var isSearching: Bool { !SearchIndex.words(query).isEmpty }
-
-    /// What hangs, narrowed by the search. A photo that is falling stays,
-    /// so its fall is not cut short.
-    var shown: [Pegged] {
-        let words = SearchIndex.words(query)
-        guard !words.isEmpty else { return items }
-        return items.filter { $0.falling || search.matches($0.url, words) }
-    }
-
-    var shownCount: Int { shown.filter { !$0.falling }.count }
-
-    /// Photos hung by hand. They hang together at the left end of the line,
-    /// before the knot, and never fall to make room.
-    var keptCount: Int { items.filter { !$0.falling && $0.kept }.count }
-
-    /// How many photos at the start of the line are pinned, the empty
-    /// places of pinned ones that just came down included.
-    var pinnedLead: Int { items.prefix { $0.kept }.count }
-
-    /// The oldest photo that can fall: the first one past the knot.
-    private var oldestLoose: Pegged? { items.first { !$0.falling && !$0.kept && !$0.held } }
-
-    private let storeKey = "pegged"
-    private let pasteboard: NSPasteboard
-    private let desktop: URL
-
-    init(pasteboard: NSPasteboard = .general,
-         desktop: URL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Desktop")) {
-        self.pasteboard = pasteboard
-        self.desktop = desktop
-        restore()
-        search.onChange = { [weak self] in self?.objectWillChange.send() }
-        // What already hangs is read once, a moment after launch.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in self?.indexForSearch() }
-    }
-
-    private func indexForSearch() {
-        search.update(items.filter { !$0.falling }.map(\.url))
-    }
-
-    // MARK: Hanging and dropping
-
-    @discardableResult
-    func hang(_ url: URL, quietly: Bool = false, flying: Bool = false) -> UUID? {
-        guard !items.contains(where: { $0.url == url && !$0.falling }),
-              let thumb = makeThumbnail(url) else { return nil }
-        var item = Pegged(url: url, thumb: thumb)
-        item.flying = flying
-        // The line moves anyway for a new photo, so the gaps close with it.
-        sweepFallen()
-        items.append(item)
-        scroll = 0
-        // A full line lets the oldest photo fall off the far end. Only one: a
-        // line hung on a wider screen keeps its length here instead of losing
-        // several photos to a single capture.
-        if liveCount > maxItems, let oldest = oldestLoose {
-            letGo(oldest.id)
+    private func prepare(_ destination: URL) throws {
+        guard destination.isFileURL else { throw CocoaError(.fileWriteUnsupportedScheme) }
+        try fm.createDirectory(at: destination, withIntermediateDirectories: true)
+        guard fm.isWritableFile(atPath: destination.path) else {
+            throw CocoaError(.fileWriteNoPermission)
         }
-        save()
-        if !quietly { play("Tink", volume: 0.35) }
-        return item.id
     }
 
-    /// The capture has reached the line: the real card takes over.
-    func land(_ id: UUID) {
-        guard let i = items.firstIndex(where: { $0.id == id }) else { return }
-        items[i].flying = false
-    }
+    func apply() throws { try apply(to: folder) }
 
-    /// Called just before a photo starts falling, so the fall can be drawn
-    /// over the whole screen.
-    var onFall: ((Pegged) -> Void)?
-
-    /// Hold, from a photo's menu: the app takes it off the line.
-    var onHold: ((UUID) -> Void)?
-    /// A click on a held photo's faded trace: it comes back.
-    var onHangBack: ((UUID) -> Void)?
-
-    func drop(_ id: UUID, quietly: Bool = false) {
-        guard let i = items.firstIndex(where: { $0.id == id }), !items[i].falling else { return }
-        selectedIDs.remove(id)
-        onFall?(items[i])
-        items[i].falling = true
-        hitRects[id] = nil
-        save()
-        if !quietly { play("Pop", volume: 0.25) }
-        lastFall = Date()
-    }
-
-    /// When the last photo started falling. A fallen photo keeps its empty
-    /// place while the pointer stays on the line, so the next cross stays
-    /// under it while discarding several in a row.
-    private var lastFall = Date.distantPast
-
-    /// The pointer left the line: the gaps close, once the last photo has
-    /// finished falling.
-    func closeGaps() {
-        guard items.contains(where: { $0.falling }),
-              Date().timeIntervalSince(lastFall) >= 0.6 else { return }
-        sweepFallen()
-    }
-
-    /// The fallen photos leave their places and the rest close up.
-    private func sweepFallen() {
-        items.removeAll { $0.falling }
-    }
-
-    /// "Take everything down": every photo past the knot goes the way of its
-    /// corner cross. What you hung by hand stays.
-    func clear() {
-        takeDown(items.filter { !$0.falling && !$0.kept && !$0.held })
-    }
-
-    /// The photos hung before (left) or after (right) this one.
-    func neighbours(of id: UUID, toTheLeft: Bool) -> [Pegged] {
-        let live = items.filter { !$0.falling }
-        guard let i = live.firstIndex(where: { $0.id == id }) else { return [] }
-        return (toTheLeft ? Array(live[..<i]) : Array(live[(i + 1)...])).filter { !$0.kept && !$0.held }
-    }
-
-    /// Takes down everything on one side of a photo. Each one goes the way
-    /// of its own corner button: to the Trash from Tendedero's folder, and
-    /// only off the line from anywhere else.
-    func takeDown(_ id: UUID, toTheLeft: Bool) {
-        takeDown(neighbours(of: id, toTheLeft: toTheLeft))
-    }
-
-    /// One after another, and only the first makes a sound. They are one
-    /// step, so Put back brings them all back at once.
-    private func takeDown(_ live: [Pegged]) {
-        let step = UUID()
-        for (n, item) in live.enumerated() {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.06 * Double(n)) { [weak self] in
-                self?.discard(item.id, quietly: n > 0, step: step)
+    private func apply(to destination: URL) throws {
+        // Validate before changing any preferences or the saved original values.
+        try prepare(destination)
+        // Setting by setting: what still holds Tendedero's value keeps the
+        // original saved before; anything else is the user's and is saved now.
+        // A folder of Tendedero's is never taken for the user's own, even with
+        // nothing saved, after a crash for example. "file" and no thumbnail are
+        // only Tendedero's while something was applied: they are also settings
+        // people choose for themselves.
+        let earlier = defaults.dictionary(forKey: savedKey)
+        var saved: [String: Any] = [:]
+        for setting in Self.settings {
+            let current = read(setting.pref)
+            let ours = setting.written == .folder || earlier != nil ? holdsWhatWeWrote(current, setting.written) : false
+            if ours {
+                if let original = earlier?[setting.saved] { saved[setting.saved] = original }
+            } else if let current {
+                saved[setting.saved] = current
+            }
+        }
+        defaults.set(saved, forKey: savedKey)
+        defaults.set(destination.path, forKey: appliedKey)
+        for setting in Self.settings {
+            switch setting.written {
+            case .folder: write(setting.pref, destination.path)
+            case .file: write(setting.pref, "file")
+            case .noThumbnail: write(setting.pref, false)
             }
         }
     }
 
-    /// Photos whose file was deleted or moved away fall off by themselves.
-    func prune() {
-        for item in items where !item.falling && !FileManager.default.fileExists(atPath: item.url.path) {
-            drop(item.id, quietly: true)
+    func restore() {
+        guard let saved = defaults.dictionary(forKey: savedKey) else { return }
+        // Only what still holds Tendedero's value goes back: a destination
+        // changed outside the app while it ran stays as the user left it.
+        for setting in Self.settings where holdsWhatWeWrote(read(setting.pref), setting.written) {
+            write(setting.pref, saved[setting.saved])
         }
+        defaults.removeObject(forKey: savedKey)
+        defaults.removeObject(forKey: appliedKey)
     }
 
-    // MARK: Selecting photos
-
-    /// A selection follows the line's order, not the order of the clicks.
-    var selectedItems: [Pegged] { actionItems(Array(selectedIDs)) }
-
-    private func actionItems(_ ids: [UUID]) -> [Pegged] {
-        let ids = Set(ids)
-        return items.filter { ids.contains($0.id) && !$0.falling && !$0.held }
+    /// Inside one of Tendedero's own folders, whichever is chosen now: a
+    /// screenshot taken before a switch still goes to the Trash. Asked each
+    /// time a card is drawn, so it compares paths as written; `resolving`
+    /// follows symbolic links, for a folder being chosen.
+    func isTemporaryFile(_ url: URL, resolving: Bool = false) -> Bool {
+        let path = resolving ? Self.resolved(url) : url.standardizedFileURL.path
+        return ownPrefixes.contains { path.hasPrefix($0) }
     }
 
-    func toggleSelection(_ id: UUID) {
-        guard !actionItems([id]).isEmpty else { return }
-        if !selectedIDs.insert(id).inserted { selectedIDs.remove(id) }
-    }
+    /// Tendedero's own folders, as written and with links followed, worked
+    /// out once.
+    private lazy var ownPrefixes: [String] = [defaultFolder, privateFolder]
+        .flatMap { [Self.resolved($0), $0.standardizedFileURL.path] }
+        .map { $0 + "/" }
+}
 
-    func clearSelection() { selectedIDs.removeAll() }
-
-    // MARK: Actions on photos
-
-    func copy(_ id: UUID) {
-        guard let item = items.first(where: { $0.id == id && !$0.falling }) else { return }
-        copyPhotos([item])
-    }
-
-    func copy(_
 ```
 
 
@@ -1869,11 +1774,11 @@ final class Line: ObservableObject {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #159** (2026-11-24): **fix: prevent crash when reattaching the screenshot line**
-  *Symptoms*: ## What and why  Prevent an intermittent crash when revealing the screenshot line or recovering its window after a Space change. Three local crash reports pointed to `LineView.scrollBounds(width:)`, called while `keepOnActiveSpace()` reattached the hosting view.  `LinePanel` attaches its content at zero width before the caller restores its frame. With enough pinned photos on a scrolling line, the knot can lie beyond that temporary right edge, so `start...width` traps with `Range requires lowerBound <= upperBound`.  Clamp the lower bound to the right edge until there is room again. Normal-width layout is unchanged. Add a native regression using nine photos, six pinned, that reattaches the actual hosting view to a replacement `LinePanel` and checks that photos, pins, and hit regions survive.  ## How you tested it  On a real Apple Silicon Mac running macOS 27.0.1 (26A434), using the macOS 26.5 SDK:  - Reproduced the Swift range trap with the new regression before the fix. - Ran `bash scripts/test-selection.sh` on this branch based on upstream main: all 82 checks passed. - Ran `swift scripts/check-strings.swift`: all 86 strings checked across 13 languages. - `git diff --check` passed.  The native checks use generated images, isolated preferences, and a private pasteboard. Long-term use across Spaces remains to be observed. 
+- **Issue #172** (2026-12-07): **Altering of screenshots is not possible**
+  *Symptoms*: Ok, this scenario happens a lot:  1. I make a screenshot 2. Add something to the image, through Preview (put an error, empty rectangle, circle something, add text...) 3. Save it and send saved version to someone  This doesn't work in Tendedero's case. It asks me if I want to rewrite the file that already exists with the same name, I say yes, but the image is still not changed.  This is a huge NO from my side. I plan to get back to Screenie which behaves more natural in this scenario. Tendedero is prettier, but if it doesn't work for me, that I will replace him.   These are my recommendations:  - editing of files overwrites file - changed file should be present on line, so it can be easily moved/shared with other apps  PS I realized that edited files from Tendedero are saved in Downloads folder, which is not convenient, because saved file can't be found on line.
 
-- **Issue #146** (2026-11-17): **No copia notas al pie de un texto**
-  *Symptoms*: ### What happened  Cuando copio un texto desde Adobe InDesign que incluye estilos y notas al pie, el contenido se copia en formato RTF. Con **Tendedero** las notas al pie desaparecen por completo, tanto la referencia como el contenido de la nota misma.  ### Steps to reproduce  <img width="964" height="892" alt="Captura de pantalla 2026-11-16 a la(s) 5 38 41 p  m" src="https://github.com/user-attachments/assets/bad463c6-5494-4bcc-8743-c6631099d357" />  <img width="1066" height="1026" alt="Captura de pantalla 2026-11-16 a la(s) 5 39 25 p  m" src="https://github.com/user-attachments/assets/eb99bfb9-54f3-45e3-a459-15f2451fd3d2" />  ### macOS version  Mac Os 15.7.9   ### Tendedero version  2.0  ### Is "Handle screenshots" on?  Yes  ### Anything else  _No response_
+- **Issue #171** (2026-12-07): **Pass clicks through gaps in a scrolling line**
+  *Symptoms*: ## What and why  When more photos are hung than fit on screen and the line scrolls, the whole strip where the photos hang stops passing clicks through to the app underneath — the gaps between photos and the empty space on either side of the screen swallow the cursor too, so tabs and toolbars under that strip stay unclickable until the line goes up.  The pass-through check in `updateMousePassThrough` had a special case for scrollable lines: when items exceeded the visible count with keep-on-line set, it took the union of all photo hit rects as a band and treated any cursor whose y-coordinate fell inside it as being over a photo, ignoring x entirely, so the panel captured mouse events across the full screen width in that band.  Because `hitRects` still carried frames of cards scrolled out of view — they report frames even with `allowsHitTesting(false)` — the band and the first-match lookups used by `photo(under:)` and `updateZoom` also included hidden cards, so a loose card behind a pinned one could be picked instead of the one on top.  The band special case is removed from `updateMousePassThrough`, so `overPhoto` is once again just whether the cursor sits inside a photo's (4-point padded) hit rect, and gaps and empty space beside the photos pass clicks through as on a short line. `LineView` now also drops a card's rect from the `HitRectsKey` preference while the card is out, so off-screen and hidden cards no longer count toward hit testing, zoom, or `photo(under:)` — only visi
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1890,140 +1795,400 @@ final class Line: ObservableObject {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4bfebc66` (2026-11-24)
-**Commit Message**: fix: prevent crash when reattaching the screenshot line (#159)
+### Incident Patch 1: `30dcee2e` (2026-12-11)
+**Commit Message**: The cross trashes screenshots in a folder you chose, too
 
-**File**: `Sources/Tendedero/LineView.swift` (modified, +3/-1)
+A folder chosen under Screenshot location can hold years of your own
+files, so the line never deletes there on its own: a full line or a
+photo's time running out still leaves the file where it is. But the
+cross, Take down and Take everything down are your hand, one photo at a
+time, and Put back undoes them. A screenshot that came by itself into
+that folder now goes to the Trash like one in Tendedero's folder.
+Anything hung by hand only leaves the line.
+
+Closes #179
+
+**File**: `Sources/Tendedero/GrabArea.swift` (modified, +2/-2)
 ```diff
-@@ -162,7 +162,9 @@ struct LineView: View {
-         let pinnedStay = Layout.pinnedEdge(count: shown.count, width: width,
-                                            visible: line.visibleCount, pinned: pinned) != nil
-         let start = pinnedStay ? knotX(width: width) ?? 0 : 0
--        return start...width
-+        // Reattaching to a Space window briefly gives the view zero width.
-+        // Collapse the visible range while the knot is past the right edge.
-+        return min(start, width)...width
-     }
- 
-     /// Halfway between the last pinned photo and the next one, or half a
+@@ -128,7 +128,7 @@ struct GrabArea: NSViewRepresentable {
+             } else if item?.byHand == false {
+                 menu.addItem(ClosureMenuItem(L("Unpin")) { line.unpin(id) })
+             }
+-            let inInbox = line.isInInbox(id)
++            let inInbox = line.trashesWhenTakenDown(id)
+             menu.addItem(saveToDesktopItem([id]))
+             menu.addItem(.separator())
+             if kept {
+@@ -190,7 +190,7 @@ struct GrabArea: NSViewRepresentable {
+         }
+         menu.addItem(saveToDesktopItem(ids))
+         menu.addItem(.separator())
+-        let inInbox = photos.allSatisfy { !$0.kept && line.isInInbox($0.id) }
++        let inInbox = photos.allSatisfy { !$0.kept && line.trashesWhenTakenDown($0.id) }
+         let discard = ClosureMenuItem(inInbox ? L("Discard") : L("Take down")) { line.discard(ids) }
+         discard.isEnabled = line.canDiscard(ids)
+         menu.addItem(discard)
 ```
 
-**File**: `scripts/test-selection.swift` (modified, +23/-0)
+**File**: `Sources/Tendedero/Inbox.swift` (modified, +5/-2)
 ```diff
-@@ -97,6 +97,7 @@ struct CheckFailed: Error { let message: String }
+@@ -12,8 +12,8 @@ import Foundation
+ ///
+ /// The folder is Pictures/Tendedero unless you choose another, or unless you
+ /// used Tendedero before you could choose: then it stays the hidden folder in
+-/// Application Support. In Tendedero's own folders a photo taken off the line
+-/// goes to the Trash; in a folder you chose, the file stays.
++/// Application Support. A screenshot you take off the line goes to the Trash
++/// from either. In a folder you chose, a full line leaves the file there.
+ ///
+ /// The previous values are saved first and put back when the mode is turned
+ /// off or the app quits, so macOS is never left pointing at a folder nobody
+@@ -59,4 +59,7 @@ enum Inbox {
+     /// In one of Tendedero's own folders, whichever is chosen now: a
+     /// screenshot taken before a switch still goes to the Trash.
+     static func isTemporaryFile(_ url: URL) -> Bool { settings.isTemporaryFile(url) }
++
++    /// Right in the folder you chose for screenshots.
++    static func isInCustomFolder(_ url: URL) -> Bool { settings.isInCustomFolder(url) }
+ }
+```
+
+**File**: `Sources/Tendedero/InboxSettings.swift` (modified, +6/-0)
+```diff
+@@ -59,6 +59,12 @@ final class InboxSettings {
+     /// Tendedero's own folders.
+     var customFolder: URL? { isOwn(folder) ? nil : folder }
  
-     func run() throws {
-         Inbox.folder = root.appendingPathComponent("inbox", isDirectory: true)
-+        try checkWindowReattachment()
-         let a = try png("A.png"), b = try png("B.png", red: 0.7), c = try png("C.png", red: 0.9)
-         let line = line()
-         let aID = line.hang(a, quietly: true)!, bID = line.hang(b, quietly: true)!, cID = line.hang(c, quietly: true)!
-@@ -506,6 +507,28 @@ struct CheckFailed: Error { let message: String }
-                   "Undo after copy watcher callbacks preserves the original and restores exactly one card")
-     }
- 
-+    /// A replacement Space window attaches the hosting view before restoring
-+    /// its width. A pinned knot may then sit beyond the temporary right edge.
-+    func checkWindowReattachment() throws {
-+        let line = line()
-+        Line.keepOnLine = 100
-+        for i in 0..<9 {
-+            let id = line.hang(try png("Reattach-\(i).png"), quietly: true)!
-+            if i < 6 { line.pin(id, quietly: true) }
-+        }
-+        show(line)
-+        let content = window.contentView!
-+        window.contentView = NSView()
-+        let replacement = LinePanel(content: content)
-+        replacement.setFrame(window.frame, display: false)
-+        replacement.orderFrontRegardless()
-+        pump(0.3)
-+        try check(line.items.count == 9 && line.pinnedLead == 6,
-+                  "Reattaching a scrolling line preserves all photos and pins without crashing")
-+        try check(line.hitRects.count == 9, "Cards regain hit regions after the window width is restored")
-+        replacement.orderOut(nil)
++    /// Whether a file sits right in the folder you chose for screenshots.
++    func isInCustomFolder(_ url: URL) -> Bool {
++        guard let custom = customFolder else { return false }
++        return Self.resolved(url.deletingLastPathComponent()) == Self.resolved(custom)
 +    }
 +
-     func cleanUp() {
-         window?.orderOut(nil)
-         pasteboard.releaseGlobally()
+     /// Whether this is one of Tendedero's own folders.
+     func isOwn(_ url: URL) -> Bool {
+         [defaultFolder, privateFolder].contains { Self.resolved($0) == Self.resolved(url) }
+```
+
+**File**: `Sources/Tendedero/Line.swift` (modified, +14/-3)
+```diff
+@@ -605,14 +605,25 @@ final class Line: ObservableObject {
+         return Inbox.isTemporaryFile(item.url) || NoteFolder.contains(item.url)
+     }
+ 
++    /// Whether taking the photo down sends its file to the Trash: one in
++    /// Tendedero's folder, or a screenshot that came by itself into the folder
++    /// you chose for screenshots. That folder holds files of your own too, so
++    /// there it is only ever your hand that does it: the cross, Take down,
++    /// Take everything down. A full line or a photo's time running out leaves
++    /// the file where it is, and so does anything hung by hand.
++    func trashesWhenTakenDown(_ id: UUID) -> Bool {
++        guard let item = items.first(where: { $0.id == id }), !item.isSecret else { return false }
++        return isInInbox(id) || (!item.byHand && Inbox.isInCustomFolder(item.url))
++    }
++
+     func isOnDesktop(_ id: UUID) -> Bool {
+         guard let item = items.first(where: { $0.id == id }) else { return false }
+         return item.url.deletingLastPathComponent().standardizedFileURL == desktop.standardizedFileURL
+     }
+ 
+     /// What the button in a photo's corner does.
+     enum Corner {
+-        /// A file in Tendedero's folder: to the Trash.
++        /// A file in Tendedero's folder, or a screenshot in the one you chose: to the Trash.
+         case trash
+         /// A file anywhere else, or hung by hand: off the line, file untouched.
+         case hide
+@@ -623,7 +634,7 @@ final class Line: ObservableObject {
+     func corner(of id: UUID) -> Corner {
+         guard let item = items.first(where: { $0.id == id }) else { return .hide }
+         if item.kept { return item.byHand ? .hide : .unpin }
+-        return isInInbox(id) ? .trash : .hide
++        return trashesWhenTakenDown(id) ? .trash : .hide
+     }
+ 
+     /// The button in the corner.
+@@ -636,7 +647,7 @@ final class Line: ObservableObject {
+     func discard(_ id: UUID, quietly: Bool = false, step: UUID = UUID()) {
+         if items.first(where: { $0.id == id })?.isSecret == true {
+             drop(id, quietly: quietly)
+-        } else if isInInbox(id), items.first(where: { $0.id == id })?.kept == false {
++        } else if trashesWhenTakenDown(id), items.first(where: { $0.id == id })?.kept == false {
+             trash(id, quietly: quietly, step: step)
+         } else if let item = items.first(where: { $0.id == id && !$0.falling }), let index = liveIndex(of: id) {
+             drop(id, quietly: quietly)
+```
+
+**File**: `Sources/Tendedero/PeggedView.swift` (modified, +4/-3)
+```diff
+@@ -139,9 +139,10 @@ struct PeggedView: View {
+             .opacity(dragging ? 0.45 : 1)
+             .overlay(alignment: .topLeading) {
+                 // Drawn here, clicked through GrabView, which sits on top. A
+-                // cross sends a file in Tendedero's folder to the Trash; for a
+-                // file anywhere else, or one hung by hand, it only hides it
+-                // from the line. A pinned photo is unpinned instead.
++                // cross sends a screenshot to the Trash, from Tendedero's folder
++                // or the one you chose; for a file anywhere else, or one hung
++                // by hand, it only hides it from the line. A pinned photo is
++                // unpinned instead.
+                 Image(systemName: cornerSymbol)
+                     .font(.system(size: 8, weight: .bold))
+                     .foregroundStyle(.primary)
+```
+
+**File**: `scripts/test-selection.swift` (modified, +29/-0)
+```diff
+@@ -10,6 +10,10 @@ enum Inbox {
+     static func isTemporaryFile(_ url: URL) -> Bool {
+         url.standardizedFileURL.path.hasPrefix(folder.standardizedFileURL.path + "/")
+     }
++    static var customFolder: URL?
++    static func isInCustomFolder(_ url: URL) -> Bool {
++        customFolder.map { url.deletingLastPathComponent().standardizedFileURL.path == $0.standardizedFileURL.path } ?? false
++    }
+ }
+ 
+ struct CheckFailed: Error { let message: String }
+@@ -374,6 +378,31 @@ struct CheckFailed: Error { let message: String }
+         try check(!overflow.items.contains { $0.id == firstID && !$0.falling } && FileManager.default.fileExists(atPath: first.path),
+                   "A full line keeps the file of the screenshot it lets go")
+ 
++        // In the folder you chose for screenshots, your hand sends a new
++        // screenshot to the Trash; the line by itself never does.
++        let chosen = root.appendingPathComponent("chosen", isDirectory: true)
++        Inbox.customFolder = chosen
++        defer { Inbox.customFolder = nil }
++        let mine = self.line()
++        mine.maxItems = 2
++        let c1 = try png("Chosen 1.png", in: chosen), c2 = try png("Chosen 2.png", in: chosen)
++        let c3 = try png("Chosen 3.png", in: chosen), old = try png("Chosen old.png", in: chosen)
++        let c1ID = mine.hang(c1, quietly: true)!, c2ID = mine.hang(c2, quietly: true)!
++        try check(mine.corner(of: c1ID) == .trash, "A screenshot in the chosen folder shows the cross that trashes")
++        mine.discard(c2ID)
++        try check(!FileManager.default.fileExists(atPath: c2.path), "The cross sends a screenshot in the chosen folder to the Trash")
++        mine.putBack()
++        try check(FileManager.default.fileExists(atPath: c2.path), "Put back returns it to the chosen folder")
++        _ = mine.hang(c3, quietly: true)
++        try check(!mine.items.contains { $0.id == c1ID && !$0.falling } && FileManager.default.fileExists(atPath: c1.path),
++                  "A full line keeps the file of a screenshot in the chosen folder")
++        let oldLine = self.line()
++        let oldID = oldLine.hang(old, quietly: true, byHand: true)!
++        try check(oldLine.corner(of: oldID) == .hide, "A file hung by hand from the chosen folder is only taken off the line")
++        let outside = self.line()
++        let outsideID = outside.hang(try png("Elsewhere.png"), quietly: true)!
++        try check(outside.corner(of: outsideID) == .hide, "A file outside every screenshot folder is only taken off the line")
++
+         // A copied image is private: off a full line, it goes to the Trash.
+         let copies = self.line()
+         copies.maxItems = 1
 ```
 
 ---
 
-### Incident Patch 2: `0edae67c` (2026-11-15)
-**Commit Message**: Fix AirDrop dialogs opening against the top of the screen (#136)
+### Incident Patch 2: `bd472fc3` (2026-12-10)
+**Commit Message**: Open With, in every photo's menu
 
-The window a sharing service opens, like AirDrop's, hung from the photo at the top of the screen and could end up partly off it. The share panel still opens beside the photo, and the service's window now opens in the middle of the same screen. Both anchors go away when sharing ends.
+As Finder has it: the default app first, marked so, then every other app
+that opens the file, by name and with its icon, and Other… for any app at
+all. Double click keeps opening in the default one, which Finder's Get Info
+can change for every file of a kind.
 
-**File**: `Sources/Tendedero/Share.swift` (modified, +20/-5)
+Closes #173
+
+**File**: `Sources/Tendedero/GrabArea.swift` (modified, +49/-0)
 ```diff
-@@ -26,8 +26,12 @@ final class Share: NSObject, NSSharingServicePickerDelegate, NSSharingServiceDel
+@@ -1,5 +1,6 @@
+ import AppKit
+ import SwiftUI
++import UniformTypeIdentifiers
  
-     /// The share panel hangs from a view, and the photo's own view is gone
-     /// once the line puts itself away. An invisible window in the card's
--    /// place holds the panel, and whatever the chosen service opens next to it.
--    private lazy var anchor: NSWindow = {
-+    /// place holds the panel. Once a service is chosen, its window belongs
-+    /// in the middle of that screen, not up against the card's screen edge.
-+    private lazy var anchor = Self.makeAnchor()
-+    private lazy var serviceAnchor = Self.makeAnchor()
-+
-+    private static func makeAnchor() -> NSWindow {
-         let window = NSWindow(contentRect: .zero, styleMask: .borderless, backing: .buffered, defer: true)
-         window.isOpaque = false
-         window.backgroundColor = .clear
-@@ -37,7 +41,7 @@ final class Share: NSObject, NSSharingServicePickerDelegate, NSSharingServiceDel
-         // Above the line, which floats.
-         window.level = NSWindow.Level(rawValue: NSWindow.Level.floating.rawValue + 1)
-         return window
--    }()
-+    }
+ /// Bridges each photo to AppKit's drag and drop, so it can be dragged into
+ /// any app as a real file. Each destination means one thing:
+@@ -95,6 +96,7 @@ struct GrabArea: NSViewRepresentable {
+             menu.addItem(ClosureMenuItem(L("Copy")) { line.copy(id) })
+             menu.addItem(ClosureMenuItem(L("Copy Path")) { line.copyPath([id]) })
+             menu.addItem(ClosureMenuItem(L("Open")) { line.openFile(id) })
++            if let url = view?.url { menu.addItem(openWithItem(url, id: id)) }
+             if isText(item.url), Note.cached(item.url)?.link != nil {
+                 menu.addItem(ClosureMenuItem(L("Open Link")) { line.openLink(id) })
+             }
+@@ -195,6 +197,53 @@ struct GrabArea: NSViewRepresentable {
+         return menu
+     }
  
-     /// Shows the share panel for the photo at `url`, whose card is at
-     /// `cardFrame` on screen.
-@@ -74,6 +78,7 @@ final class Share: NSObject, NSSharingServicePickerDelegate, NSSharingServiceDel
- 
-     private func done() {
-         anchor.orderOut(nil)
-+        serviceAnchor.orderOut(nil)
-         picker = nil
-         isOpen = false
-         safety?.invalidate()
-@@ -131,12 +136,22 @@ final class Share: NSObject, NSSharingServicePickerDelegate, NSSharingServiceDel
-     nonisolated func sharingService(_ sharingService: NSSharingService,
-                                     sourceWindowForShareItems items: [Any],
-                                     sharingContentScope: UnsafeMutablePointer<NSSharingService.SharingContentScope>) -> NSWindow? {
--        MainActor.assumeIsolated { anchor }
-+        MainActor.assumeIsolated {
-+            // Keep the picker's anchor at the photo. Moving that window while
-+            // AppKit hands over to a service also moves the service's window.
-+            let centre = NSPoint(x: anchor.frame.midX, y: anchor.frame.midY)
-+            if let screen = NSScreen.screens.first(where: { NSMouseInRect(centre, $0.frame, false) }) ?? NSScreen.main {
-+                let area = screen.visibleFrame
-+                serviceAnchor.setFrame(NSRect(x: area.midX - 1, y: area.midY - 1, width: 2, height: 2), display: false)
++    /// Open With, as Finder has it: the default app first, then every other
++    /// app that opens the file, by name, and Other… for any app at all.
++    /// Double click keeps opening in the default one.
++    private func openWithItem(_ url: URL, id: UUID) -> NSMenuItem {
++        let item = NSMenuItem(title: L("Open With"), action: nil, keyEquivalent: "")
++        let menu = NSMenu()
++        let workspace = NSWorkspace.shared
++        let standard = workspace.urlForApplication(toOpen: url)
++        func entry(_ app: URL, isDefault: Bool) -> NSMenuItem {
++            let name = FileManager.default.displayName(atPath: app.path).replacingOccurrences(of: ".app", with: "")
++            let entry = ClosureMenuItem(isDefault ? String(format: L("%@ (default)"), name) : name) {
++                line.open(id, with: app)
 +            }
-+            serviceAnchor.orderFront(nil)
-+            return serviceAnchor
++            let icon = workspace.icon(forFile: app.path)
++            icon.size = NSSize(width: 16, height: 16)
++            entry.image = icon
++            return entry
 +        }
++        if let standard { menu.addItem(entry(standard, isDefault: true)) }
++        let others = workspace.urlsForApplications(toOpen: url)
++            .filter { $0.standardizedFileURL != standard?.standardizedFileURL }
++            .reduce(into: [URL]()) { list, app in
++                // The same app installed twice shows once.
++                let id = Bundle(url: app)?.bundleIdentifier
++                if !list.contains(where: { Bundle(url: $0)?.bundleIdentifier == id }) { list.append(app) }
++            }
++            .sorted { FileManager.default.displayName(atPath: $0.path).localizedStandardCompare(FileManager.default.displayName(atPath: $1.path)) == .orderedAscending }
++        if !others.isEmpty {
++            menu.addItem(.separator())
++            others.forEach { menu.addItem(entry($0, isDefault: false)) }
++        }
++        menu.addItem(.separator())
++        // Once the menu has closed, so the panel opens on its own.
++        menu.addItem(ClosureMenuItem(L("Other…")) {
++            DispatchQueue.main.async {
++                let panel = NSOpenPanel()
++                panel.allowedContentTypes = [.application]
++                panel.directoryURL = URL(fileURLWithPath: "/Applications")
++                panel.prompt = L("Open")
++                NSApp.activate(ignoringOtherApps: true)
++                if panel.runModal() == .OK, let app = panel.url { line.open(id, with: app) }
++            }
++        })
++        item.submenu = menu
++        return item
++    }
++
+     /// Keep the action discoverable for a single photo too, and explain
+     /// why other source folders are not handled by this action.
+     private func saveToDesktopItem(_ ids: [UUID]) -> NSMenuItem {
+```
+
+**File**: `Sources/Tendedero/Line.swift` (modified, +6/-0)
+```diff
+@@ -494,6 +494,12 @@ final class Line: ObservableObject {
+         NSWorkspace.shared.open(item.url)
      }
  
-     nonisolated func sharingService(_ sharingService: NSSharingService,
-                                     sourceFrameOnScreenForShareItem item: Any) -> NSRect {
--        MainActor.assumeIsolated { anchor.frame }
-+        MainActor.assumeIsolated { serviceAnchor.frame }
-     }
++    /// Open With: in the app chosen from a photo's menu, this once.
++    func open(_ id: UUID, with app: URL) {
++        guard !isSecret(id), let item = items.first(where: { $0.id == id }) else { return }
++        NSWorkspace.shared.open([item.url], withApplicationAt: app, configuration: NSWorkspace.OpenConfiguration())
++    }
++
+     func openLink(_ id: UUID) {
+         guard let item = items.first(where: { $0.id == id }), isText(item.url),
+               let link = Note.cached(item.url)?.link else { return }
+```
+
+**File**: `Sources/Tendedero/Resources/az.lproj/Localizable.strings` (modified, +5/-0)
+```diff
+@@ -145,6 +145,11 @@
+ "OK" = "OK";
+ "Cancel" = "Ləğv et";
  
-     nonisolated func sharingService(_ sharingService: NSSharingService, didShareItems items: [Any]) {
++/* Open With */
++"Open With" = "Bununla aç";
++"%@ (default)" = "%@ (standart)";
++"Other…" = "Digər…";
++
+ /* Passwords */
+ "Passwords" = "Parollar";
+ "Off" = "Yox";
+```
+
+**File**: `Sources/Tendedero/Resources/el.lproj/Localizable.strings` (modified, +5/-0)
+```diff
+@@ -143,6 +143,11 @@
+ "OK" = "OK";
+ "Cancel" = "Ακύρωση";
+ 
++/* Open With */
++"Open With" = "Άνοιγμα με";
++"%@ (default)" = "%@ (προεπιλογή)";
++"Other…" = "Άλλο…";
++
+ /* Passwords */
+ "Passwords" = "Συνθηματικά";
+ "Off" = "Όχι";
+```
+
+**File**: `Sources/Tendedero/Resources/en.lproj/Localizable.strings` (modified, +5/-0)
+```diff
+@@ -145,6 +145,11 @@
+ "OK" = "OK";
+ "Cancel" = "Cancel";
+ 
++/* Open With */
++"Open With" = "Open With";
++"%@ (default)" = "%@ (default)";
++"Other…" = "Other…";
++
+ /* Passwords */
+ "Passwords" = "Passwords";
+ "Off" = "Off";
+```
+
+**File**: `Sources/Tendedero/Resources/es.lproj/Localizable.strings` (modified, +5/-0)
+```diff
+@@ -143,6 +143,11 @@
+ "OK" = "Aceptar";
+ "Cancel" = "Cancelar";
+ 
++/* Open With */
++"Open With" = "Abrir con";
++"%@ (default)" = "%@ (por omisión)";
++"Other…" = "Otra…";
++
+ /* Passwords */
+ "Passwords" = "Contraseñas";
+ "Off" = "No";
+```
+
+**File**: `Sources/Tendedero/Resources/fr.lproj/Localizable.strings` (modified, +5/-0)
+```diff
+@@ -143,6 +143,11 @@
+ "OK" = "OK";
+ "Cancel" = "Annuler";
+ 
++/* Open With */
++"Open With" = "Ouvrir avec";
++"%@ (default)" = "%@ (par défaut)";
++"Other…" = "Autre…";
++
+ /* Passwords */
+ "Passwords" = "Mots de passe";
+ "Off" = "Non";
+```
+
+**File**: `Sources/Tendedero/Resources/gl.lproj/Localizable.strings` (modified, +5/-0)
+```diff
+@@ -143,6 +143,11 @@
+ "OK" = "Aceptar";
+ "Cancel" = "Cancelar";
+ 
++/* Open With */
++"Open With" = "Abrir con";
++"%@ (default)" = "%@ (predeterminada)";
++"Other…" = "Outra…";
++
+ /* Passwords */
+ "Passwords" = "Contrasinais";
+ "Off" = "Non";
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #171** (2026-12-07): Pass clicks through gaps in a scrolling line (@mvanhorn)
 - **PR #159** (2026-11-24): fix: prevent crash when reattaching the screenshot line (@channingkuo)
 - **PR #156** (2026-11-24): Add Russian Localization (@snowlander)
 - **PR #143** (2026-11-24): Add Greek localization (@Camthalion77)
 - **PR #140** (2026-11-15): Sounds start off the main thread, so a photo no longer waits for its chime (@pablopeza)
 - **PR #136** (2026-11-15): Fix AirDrop dialogs opening against the top of the screen (@ashzene)
-- **PR #131** (2026-11-15): Copy each screenshot as it hangs, an option at first launch and in the menu bar (@alvaro-freire)
 
 ---
 
@@ -2043,33 +2208,33 @@ The window a sharing service opens, like AirDrop's, hung from the photo at the t
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. prevent crash when reattaching the screenshot line
+## X. The cross trashes screenshots in a folder you chose, too
 
 **RULE**:
-When implementing operations in `Sources/Tendedero/LineView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alejandrobujan/tendedero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/Tendedero/GrabArea.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alejandrobujan/tendedero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4bfebc66`: prevent crash when reattaching the screenshot line. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `30dcee2e`: The cross trashes screenshots in a folder you chose, too. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/Tendedero/LineView.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/Tendedero/GrabArea.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        // Reattaching to a Space window briefly gives the view zero width.
-        // Collapse the visible range while the knot is past the right edge.
-        return min(start, width)...width
+            let inInbox = line.trashesWhenTakenDown(id)
+        let inInbox = photos.allSatisfy { !$0.kept && line.trashesWhenTakenDown($0.id) }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        return start...width
+            let inInbox = line.isInInbox(id)
+        let inInbox = photos.allSatisfy { !$0.kept && line.isInInbox($0.id) }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4bfebc66` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `30dcee2e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

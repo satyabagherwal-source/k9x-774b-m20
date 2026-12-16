@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T06:12:38.045Z",
-    "lastVerified": "2026-12-16T06:12:38.045Z",
+    "lastChecked": "2026-12-16T07:02:09.438Z",
+    "lastVerified": "2026-12-16T07:02:09.438Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T06:50:01.912Z",
-    "lastVerified": "2026-12-16T06:50:01.912Z",
+    "lastChecked": "2026-12-16T07:02:09.450Z",
+    "lastVerified": "2026-12-16T07:02:09.450Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -687,11 +687,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "automattic-harper": {
-    "name": "harper",
+    "name": "Automattic/harper",
     "officialUrl": "https://github.com/Automattic/harper",
-    "lastChecked": "2026-12-14T19:26:31.552Z",
-    "revisionIdentifier": "a08c1db8",
-    "lastVerified": "2026-12-14T19:26:31.552Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-16T07:01:58.651Z",
+    "lastVerified": "2026-12-16T07:01:58.651Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-automattic-harper",
+    "contentHash": "089840beabe8ea5224514ed73624584593a37444e5e3e30738599156f6fc3b51",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-black-forest-labs-flux.1-dev": {
     "name": "black-forest-labs/FLUX.1-dev",
@@ -1669,8 +1679,8 @@
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T01:03:00.651Z",
-    "lastVerified": "2026-12-16T01:03:00.651Z",
+    "lastChecked": "2026-12-16T07:02:04.478Z",
+    "lastVerified": "2026-12-16T07:02:04.478Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
@@ -4609,9 +4619,9 @@
   "amrdeveloper-gql": {
     "name": "GQL",
     "officialUrl": "https://github.com/AmrDeveloper/GQL",
-    "lastChecked": "2026-12-15T02:08:24.545Z",
+    "lastChecked": "2026-12-16T07:02:06.961Z",
     "revisionIdentifier": "3a76cfee",
-    "lastVerified": "2026-12-15T02:08:24.545Z"
+    "lastVerified": "2026-12-16T07:02:06.961Z"
   },
   "tokio-rs-console": {
     "name": "console",
@@ -5926,9 +5936,9 @@
   "cycloidio-terracognita": {
     "name": "terracognita",
     "officialUrl": "https://github.com/cycloidio/terracognita",
-    "lastChecked": "2026-12-15T04:29:20.586Z",
+    "lastChecked": "2026-12-16T07:02:02.005Z",
     "revisionIdentifier": "802bd4b5",
-    "lastVerified": "2026-12-15T04:29:20.586Z"
+    "lastVerified": "2026-12-16T07:02:02.005Z"
   },
   "olric-data-olric": {
     "name": "olric",
@@ -11972,6 +11982,40 @@
     "contentHash": "45df087cf1a30dc71f230867b041111ba9613cf721a7020d41ecdbce3ee66a76",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-lodestones-kromoss": {
+    "name": "lodestones/Kromoss",
+    "officialUrl": "https://huggingface.co/lodestones/Kromoss",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T07:01:56.981Z",
+    "lastVerified": "2026-12-16T07:01:56.981Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-lodestones-kromoss",
+    "contentHash": "e825a483cd10aea2a8f48f1fc371f41427b8208cd8f7868d1f4c05517d970dcf",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "alejandrobujan-tendedero": {
+    "name": "alejandrobujan/tendedero",
+    "officialUrl": "https://github.com/alejandrobujan/tendedero",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-16T07:02:03.363Z",
+    "lastVerified": "2026-12-16T07:02:03.363Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-alejandrobujan-tendedero",
+    "contentHash": "4b7c58f85967d6d861257beac1514f21e059ec4ed0efb7f26b40fbb7432c2582",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

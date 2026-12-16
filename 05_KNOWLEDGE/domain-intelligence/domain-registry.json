@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T06:50:06.097Z",
+  "last_updated": "2026-12-16T07:02:13.312Z",
   "total_records": 4171,
   "domains": {
     "A": {
@@ -20023,8 +20023,8 @@
       "title": "Quality & Verification Intelligence: Automattic/harper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-automattic-harper-quality-verification-intelligence-automattic-harper-core-invar.md",
       "repository": "Automattic/harper",
-      "content_hash": "6241ca3f546636e6671d6934f020c9c756e70c20e2916121d9d7bd1dd96e79f5",
-      "created_at": "2026-12-11T01:45:36.952Z"
+      "content_hash": "c80e73bbb1d2cb741d1917d9f30738558a0d06481cfc75dbf5d7f34e2291c8e3",
+      "created_at": "2026-12-16T07:02:01.346Z"
     },
     "domain_intelligence-content-information-intelligence-kotest-kotest-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kotest-kotest-core-invariants",
@@ -20050,8 +20050,8 @@
       "title": "Quality & Verification Intelligence: automattic-harper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-automattic-harper-learnings-quality-verification-intelligence-automattic-harper-.md",
       "repository": "automattic-harper-learnings",
-      "content_hash": "f5b8e4dc83b0d4726e52bc6308a2c891e2f9fa9a129ea14037cea646ef6d1168",
-      "created_at": "2026-11-26T13:55:31.607Z"
+      "content_hash": "4ca1ea3ece634ecdfed7767b5e51b333f278361fbc216017ca78d7e28c7cf851",
+      "created_at": "2026-12-16T07:02:10.953Z"
     },
     "DOM-D-04705777": {
       "record_id": "DOM-D-04705777",
@@ -30070,8 +30070,8 @@
       "title": "Research & Knowledge Intelligence: lodestones/Kromoss Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lodestones-kromoss-research-knowledge-intelligence-lodestones-kromoss-core-in.md",
       "repository": "lodestones/Kromoss",
-      "content_hash": "52caa6f029ce3fe5ccf4a36f079837900d0aff10a4bc3a8748dd573d47005c36",
-      "created_at": "2026-12-08T04:28:43.721Z"
+      "content_hash": "a0d2a77af13ff72052261fcc9b1530834084f60674b0a55772a9783baa54fcdc",
+      "created_at": "2026-12-16T07:01:58.503Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-lodestones-kromoss-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-lodestones-kromoss-learnings-core-invariants",
@@ -30079,8 +30079,8 @@
       "title": "Research & Knowledge Intelligence: hf-lodestones-kromoss-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lodestones-kromoss-learnings-research-knowledge-intelligence-hf-lodestones-kr.md",
       "repository": "hf-lodestones-kromoss-learnings",
-      "content_hash": "b57286244362de1747f716ed1501f17f3d052f5c46cea7687604e2a19477aaee",
-      "created_at": "2026-12-08T04:29:02.542Z"
+      "content_hash": "9e0a641affaf451d3781a16f17b6e7e2e99033d387d21e23dbbddf2a667b5041",
+      "created_at": "2026-12-16T07:02:12.057Z"
     },
     "domain_intelligence-architecture-intelligence-opentofu-opentofu-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-opentofu-opentofu-learnings-core-invariants",
@@ -45955,8 +45955,8 @@
       "title": "Content & Information Intelligence: alejandrobujan/tendedero Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-alejandrobujan-tendedero-content-information-intelligence-alejandrobujan-tendede.md",
       "repository": "alejandrobujan/tendedero",
-      "content_hash": "88ead1a6774a5a33a01e46609203fe931687811ab889cccfa416a72e34f65af6",
-      "created_at": "2026-11-25T07:22:25.312Z"
+      "content_hash": "1f29f5afd623a702fad941dbe98d9f202222c30806ea6890c8b412fe5739c064",
+      "created_at": "2026-12-16T07:02:06.066Z"
     },
     "domain_intelligence-content-information-intelligence-alejandrobujan-tendedero-learnings-core-invaria": {
       "record_id": "domain_intelligence-content-information-intelligence-alejandrobujan-tendedero-learnings-core-invaria",
@@ -45964,8 +45964,8 @@
       "title": "Content & Information Intelligence: alejandrobujan-tendedero-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-alejandrobujan-tendedero-learnings-content-information-intelligence-alejandrobuj.md",
       "repository": "alejandrobujan-tendedero-learnings",
-      "content_hash": "916b0f5f093b5059aaa839cb1c976c5061c0fd61d77202ba6a5aa4ebadefa56e",
-      "created_at": "2026-11-25T07:22:41.857Z"
+      "content_hash": "92361c5a99920f8a30e1cd0443bf92a8610d85ac64836e54ebb4bbe34907ca22",
+      "created_at": "2026-12-16T07:02:13.312Z"
     },
     "DOM-D-D8C77758": {
       "record_id": "DOM-D-D8C77758",
