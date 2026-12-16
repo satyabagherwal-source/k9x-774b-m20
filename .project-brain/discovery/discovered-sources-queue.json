@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T14:07:24.409Z",
+  "updated_at": "2026-12-16T14:21:19.038Z",
   "stats": {
-    "total_discovered": 19304,
-    "approved_pending_harvest": 18359,
+    "total_discovered": 19308,
+    "approved_pending_harvest": 18363,
     "harvested_count": 0,
     "rejected_count": 945,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18321,
+      "COMMUNITY_AND_EXPERT": 18325,
       "OFFICIAL_DOCUMENTATION": 560,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -418103,6 +418103,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nginx-kubernetes-ingress-learnings.md",
         "fileName": "nginx-kubernetes-ingress-learnings.md"
+      }
+    },
+    "SRC-99A19C215D3D": {
+      "id": "SRC-99A19C215D3D",
+      "url": "https://example.com/image.png",
+      "title": "https://example.com/image.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T14:21:16.119Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
+        "fileName": "mattermost-mattermost-learnings.md"
+      }
+    },
+    "SRC-0D23E69F1129": {
+      "id": "SRC-0D23E69F1129",
+      "url": "https://app.coderabbit.ai/change-stack/kubernetes-sigs/aws-load-balancer-controller/pull/5016?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "title": "https://app.coderabbit.ai/change-stack/kubernetes-sigs/aws-load-balancer-controller/pull/5016?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T14:21:18.324Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
+        "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
+      }
+    },
+    "SRC-4E9E899574D8": {
+      "id": "SRC-4E9E899574D8",
+      "url": "https://app.codecov.io/gh/kubernetes-sigs/aws-load-balancer-controller/pull/5016?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/kubernetes-sigs/aws-load-balancer-controller/pull/5016?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T14:21:18.704Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
+        "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
+      }
+    },
+    "SRC-3744DB9585F2": {
+      "id": "SRC-3744DB9585F2",
+      "url": "https://app.codecov.io/gh/kubernetes-sigs/aws-load-balancer-controller/commit/a087b1ec0366625d86cec185243fccbf04386159?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/kubernetes-sigs/aws-load-balancer-controller/commit/a087b1ec0366625d86cec185243fccbf04386159?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T14:21:19.038Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
+        "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
       }
     }
   }

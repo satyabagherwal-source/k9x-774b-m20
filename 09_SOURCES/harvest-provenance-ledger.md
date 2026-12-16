@@ -19470,3 +19470,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-fastvideo-fasth3-omni-comfy` | `https://huggingface.co/FastVideo/FastH3-Omni-Comfy` | `hf-fastvid` | Multi-dimensional audit evidence | 2026-12-16T14:07:05.703Z |
 | `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `a9145f6f` | Multi-dimensional audit evidence | 2026-12-16T14:07:09.042Z |
 | `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `706c1f31` | Multi-dimensional audit evidence | 2026-12-16T14:07:17.364Z |
+| `learn-huggingface-baidu-unlimited-ocr-2` | `https://huggingface.co/baidu/Unlimited-OCR-2` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-16T14:20:59.226Z |
+| `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `a97e664e` | Multi-dimensional audit evidence | 2026-12-16T14:21:07.694Z |
+| `learn-github-kubernetes-sigs-aws-load-balancer-controller` | `https://github.com/kubernetes-sigs/aws-load-balancer-controller` | `6915c742` | Multi-dimensional audit evidence | 2026-12-16T14:21:09.815Z |

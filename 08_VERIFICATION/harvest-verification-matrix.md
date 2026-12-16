@@ -19437,3 +19437,6 @@
 | `CYCLE-20261216-FG0W` | `2026-12-16T14:07:05.696Z` | `FastVideo/FastH3-Omni-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastvideo-fasth3-omni-comfy-learnings.md` | Yes (`5062efda...`) |
 | `CYCLE-20261216-FILO` | `2026-12-16T14:07:09.036Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14426` | Yes (`1a5c26c1...`) |
 | `CYCLE-20261216-FP0T` | `2026-12-16T14:07:17.357Z` | `nginx/kubernetes-ingress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14427` | Yes (`672e26e7...`) |
+| `CYCLE-20261216-XB6C` | `2026-12-16T14:20:59.220Z` | `baidu/Unlimited-OCR-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-2-learnings.md` | Yes (`f479232f...`) |
+| `CYCLE-20261216-XHPI` | `2026-12-16T14:21:07.686Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14428` | Yes (`6d1b4058...`) |
+| `CYCLE-20261216-XJCG` | `2026-12-16T14:21:09.808Z` | `kubernetes-sigs/aws-load-balancer-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14429` | Yes (`c2d06ebe...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T14:50:19.710Z",
+  "timestamp": "2026-12-16T14:21:16.613Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mattermost-mattermost-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mattermost-mattermost-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T14:50:19.710Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T14:21:16.613Z`  
 > **Learning ID**: `LEARN-EVO-mattermost-mattermost-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mattermost-mattermost-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source**: github ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
-> **Source Version**: `b88f85b6`  
+> **Source Version**: `a97e664e`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T14:50:07.647Z  
+> **Timestamp**: 2026-12-16T14:21:05.519Z  
 > **Learning ID**: `learn-github-mattermost-mattermost`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T14:50:07.639Z  
+> **Harvest Timestamp**: 2026-12-16T14:21:05.511Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Mattermost is an open source platform for secure collaboration across the entire software development lifecycle..
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 39838 stars
+- **Stars / Engagement**: 39869 stars
 
 ---
 
@@ -102,7 +102,8 @@ func userCreatePostPermissionCheckWithContext(c *Context, channelId string) {
 }
 
 func postHardenedModeCheckWithContext(where string, c *Context, props model.StringInterface) {
-	if appErr := app.PostHardenedModeCheckWithApp(c.App, c.AppContext.Session().IsIntegration(), props); appErr != nil {
+	if err := app.PostHardenedModeCheckWithApp(c.App, c.AppContext.Session().IsIntegration(), props); err != nil {
+		appErr := model.AsAppError(err)
 		appErr.Where = where
 		c.Err = appErr
 	}
@@ -363,7 +364,7 @@ func updateIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 	}
 
 	auditRec := c.MakeAuditRecord(model.AuditEventUpdateIncomingHook, model.AuditStatusFail)
-	model.AddEventParameterToAuditRec(auditRec, "hook_id", c.Params.HookId)
+	auditRec.AddEventParameter("hook_id", c.Params.HookId)
 	model.AddEventParameterAuditableToAuditRec(auditRec, "updated_hook", &updatedHook)
 	defer c.LogAuditRec(auditRec)
 	c.LogAudit("attempt")
@@ -531,14 +532,14 @@ func getIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 
 	auditRec := c.MakeAuditRecord(model.AuditEventGetIncomingHook, model.AuditStatusFail)
 	defer c.LogAuditRec(auditRec)
-	model.AddEventParameterToAuditRec(auditRec, "hook_id", c.Params.HookId)
+	auditRec.AddEventParameter("hook_id", c.Params.HookId)
 	auditRec.AddMeta("hook_id", hook.Id)
 	auditRec.AddMeta("hook_display", hook.DisplayName)
 	auditRec.AddMeta("channel_id", hook.ChannelId)
 	auditRec.AddMeta("team_id", hook.TeamId)
 	c.LogAudit("attempt")
 
-	channe
+	channel, err = c.App.GetChannel(c.AppCon
 ```
 
 ### Core Architecture Module: `server/channels/api4/webhook_local.go`
@@ -1899,1284 +1900,116 @@ func (w *searchEngineWatcher) startIfInactive(ctx context.Context, timer *time.T
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `21ed4bf2` (2026-12-10)
-**Commit Message**: [MM-72863] Cap plugin bundles installed from a URL and stop buffering them in memory (#40853)
+### Incident Patch 1: `ce27e4da` (2026-12-15)
+**Commit Message**: Fix flaky TestCreatePost/MM-40016 (#40877)
 
-* [MM-72863] Cap plugin bundles installed from a URL and stream them to a temp file
+The subtest fires 1000 concurrent UpdatePost calls, each of which reads
+the post from the database. The test's private store allows up to 100
+open connections, so the burst can open far more connections than
+Postgres' max_connections (500) leaves available when other tests and
+packages run in parallel, and UpdatePost fails with
+"pq: sorry, too many clients already".
 
-POST /api/v4/plugins/install_from_url (and its local-mode route) read the
-whole response into memory with no size limit, so a large or endless
-response could exhaust server memory. The Marketplace install shares the
-same download path.
+Cap the subtest's own connection pool at 10 so the 1000 goroutines still
+run concurrently at the app layer but share a small number of
+connections.
 
-downloadFromURL now streams the response into a temp file through
-io.LimitReader, rejects a Content-Length above the limit before reading the
-body, resets the file between retry attempts, and returns the file with a
-cleanup that closes and removes it. An oversized response returns
-ErrDownloadTooLarge without retrying, which install_from_url maps to a 413.
+Tests-only change. Verified with `go test -run
+'^TestCreatePost$/^MM-40016' -race -count=100`.
 
-The limit is max(FileSettings.MaxFileSize, 1 GiB), moved from web into
-app.MaxPluginBundleSize so plugin uploads and URL/Marketplace installs share
-one cap.
+Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+Co-authored-by: Maria A Nunez <[REDACTED_EMAIL]>
+
+**File**: `server/channels/app/post_test.go` (modified, +8/-0)
+```diff
+@@ -1568,6 +1568,14 @@ func TestCreatePost(t *testing.T) {
+ 		mainHelper.Parallel(t)
+ 		th := Setup(t).InitBasic(t)
+ 
++		// The 1000 goroutines below would otherwise each grab their own connection (up to the
++		// pool cap of 100) and exhaust Postgres' max_connections, which is shared with every
++		// other test running in parallel.
++		masterDB := th.SQLStore.GetInternalMasterDB()
++		originalMaxOpenConns := masterDB.Stats().MaxOpenConnections
++		masterDB.SetMaxOpenConns(10)
++		t.Cleanup(func() { masterDB.SetMaxOpenConns(originalMaxOpenConns) })
++
+ 		channelForPreview := th.CreateChannel(t, th.BasicTeam)
+ 
+ 		for range 20 {
+```
+
+---
+
+### Incident Patch 2: `f2ae636a` (2026-12-15)
+**Commit Message**: MM-73031 Hide U+FFFC when rendering post messages (#41041)
+
+* MM-73031 Hide U+FFFC when rendering post messages
+
+Object replacement characters left behind by pasted rich content were
+rendered as visible boxes. Strip them in formatText, matching mobile.
 
 Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
 
-* fix(plugins): avoid overflow in download size limit
+* Strip U+FFFC after applying entity sentinels
 
-When MaxFileSize is set to the largest int64, maxBytes+1 overflowed to a
-negative value, io.LimitReader read nothing, and an empty file was
-returned as a succe
+Entity offsets are computed on the raw message, so stripping U+FFFC first
+shifted them and dropped entities that follow the character.
 
-**File**: `api/v4/source/plugins.yaml` (modified, +6/-1)
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+
+**File**: `webapp/channels/src/utils/text_formatting.test.ts` (modified, +14/-0)
 ```diff
-@@ -96,7 +96,8 @@
-       summary: Install plugin from url
-       description: >
-         Supply a URL to a plugin compressed in a .tar.gz file. Plugins must be
--        enabled in the server's config settings.
-+        enabled in the server's config settings. The plugin bundle can be at
-+        most 1 GiB, or `FileSettings.MaxFileSize` when that is larger.
- 
- 
-         ##### Permissions
-@@ -131,6 +132,8 @@
-           $ref: "#/components/responses/BadRequest"
-         "403":
-           $ref: "#/components/responses/Forbidden"
-+        "413":
-+          $ref: "#/components/responses/TooLarge"
-         "501":
-           $ref: "#/components/responses/NotImplemented"
-   "/api/v4/plugins/{plugin_id}":
-@@ -353,6 +356,8 @@
-           $ref: "#/components/responses/Forbidden"
-         "404":
-           $ref: "#/components/responses/NotFound"
-+        "413":
-+          $ref: "#/components/responses/TooLarge"
-         "501":
-           $ref: "#/components/responses/NotImplemented"
-     get:
-```
-
-**File**: `docs/main/administration-guide/configure/manage-plugins.mdx` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ Plugin availability and the actions you can take depend on a few configuration s
- 
- <Note>
- 
--If you receive a `Received invalid response from the server` error when uploading a plugin, a proxy or load balancer in front of Mattermost is likely rejecting the request because of its size. Increase its request size limit. From Mattermost v12.3, plugin uploads are limited to 1 GiB, or to the [maximum file size](/administration-guide/configure/environment-configuration-settings#maximum-file-size) when that is set higher. To upload a larger plugin bundle, increase the maximum file size.
-+If you receive a `Received invalid response from the server` error when uploading a plugin, a proxy or load balancer in front of Mattermost is likely rejecting the request because of its size. Increase its request size limit. From Mattermost v12.3, plugin bundles are limited to 1 GiB, or to the [maximum file size](/administration-guide/configure/environment-configuration-settings#maximum-file-size) when that is set higher. The limit applies whether you upload a bundle, install it from a URL, or install it from the Marketplace. A larger bundle installed from a URL or the Marketplace is rejected with a `Plugin bundle is too large` error. To install a larger plugin bundle, increase the maximum file size.
- 
- </Note>
- 
-```
-
-**File**: `server/channels/api4/plugin.go` (modified, +8/-3)
-```diff
-@@ -4,7 +4,6 @@
- package api4
- 
- import (
--	"bytes"
- 	"encoding/json"
- 	"io"
- 	"net/http"
-@@ -15,6 +14,7 @@ import (
- 
- 	"github.com/mattermost/mattermost/server/public/model"
- 	"github.com/mattermost/mattermost/server/public/shared/mlog"
-+	"github.com/mattermost/mattermost/server/v8/channels/app"
- 	"github.com/mattermost/mattermost/server/v8/channels/store"
- 	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
- )
-@@ -117,13 +117,18 @@ func installPluginFromURL(c *Context, w http.ResponseWriter, r *http.Request) {
- 	downloadURL := r.URL.Query().Get("plugin_download_url")
- 	model.AddEventParameterToAuditRec(auditRec, "url", downloadURL)
- 
--	pluginFileBytes, err := c.App.DownloadFromURL(downloadURL)
-+	pluginFile, cleanup, err := c.App.DownloadFromURL(downloadURL, app.MaxPluginBundleSize(c.App.Config()))
-+	if errors.Is(err, app.ErrDownloadTooLarge) {
-+		c.Err = model.NewAppError("installPluginFromURL", "api.plugin.install.file_too_large.app_error", nil, "", http.StatusRequestEntityTooLarge).Wrap(err)
-+		return
-+	}
- 	if err != nil {
- 		c.Err = model.NewAppError("installPluginFromURL", "api.plugin.install.download_failed.app_error", nil, "", http.StatusBadRequest).Wrap(err)
- 		return
- 	}
-+	defer cleanup()
- 
--	installPlugin(c, w, bytes.NewReader(pluginFileBytes), force)
-+	installPlugin(c, w, pluginFile, force)
- 	auditRec.Success()
- }
- 
-```
-
-**File**: `server/channels/api4/plugin_test.go` (modified, +129/-0)
-```diff
-@@ -20,7 +20,9 @@ import (
- 	"os"
- 	"path/filepath"
- 	"slices"
-+	"strconv"
- 	"strings"
-+	"sync/atomic"
- 	"testing"
- 	"time"
- 
-@@ -32,6 +34,7 @@ import (
- 	"github.com/mattermost/mattermost/server/public/plugin"
- 	"github.com/mattermost/mattermost/server/public/plugin/utils"
- 	"github.com/mattermost/mattermost/server/v8"
-+	"github.com/mattermost/mattermost/server/v8/channels/app"
- 	"github.com/mattermost/mattermost/server/v8/channels/testlib"
- 	"github.com/mattermost/mattermost/server/v8/channels/utils/fileutils"
- 	"github.com/mattermost/mattermost/server/v8/channels/web"
-@@ -497,6 +500,96 @@ func TestUploadPluginSizeLimit(t *testing.T) {
- 	})
- }
- 
-+func TestInstallPluginFromURLSizeLimit(t *testing.T) {
-+	mainHelper.Parallel(t)
-+	th := Setup(t)
-+
-+	const gib = 1024 * 1024 * 1024
-+	th.App.UpdateConfig(func(cfg *model.Config) {
-+		*cfg.PluginSettings.Enable = true
-+		*cfg.PluginSettings.EnableUploads = true
-+		*cfg.PluginSettings.AllowInsecureDownloadURL = true
-+		*cfg.FileSettings.MaxFileSize = 10 * 1024 * 1024
-+	})
-+
-+	// Claims a bundle of the given size but only sends a few bytes of it.
-+	testServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		w.Header().Set("Content-Length", r.URL.Query().Get("size"))
-+		w.WriteHeader(http.StatusOK)
-+		_, _ = w.Write([]byte("not a full bundle"))
-+		w.(http.Flusher).Flush()
-+		panic(http.ErrAbortHandler)
-+	}))
-+	t.Cleanup(testServer.Close)
-+	bundleURL := func(size int64) string { return fmt.Sprintf("%s/?size=%d", testServer.URL, size) }
-+
-+	th.TestForSystemAdminAndLocal(t, func(t *testing.T, client *model.Client4) {
-+		_, resp, err := client.InstallPluginFromURL(context.Background(), bundleURL(gib+1), false)
-+		require.Error(t, err)
-+		CheckRequestEntityTooLargeStatus(t, resp)
-+		CheckErrorID(t, err, "api.plugin.install.file_too_large.app_error")
-+	}, "bundle over 1 GiB is rejected when MaxFileSize is lower")
-+
-+	t.Run("MaxFileSize above 1 GiB raises the limit", func(t *testing.T) {
-+		th.App.UpdateConfig(func(cfg *model.Config) { *cfg.FileSettings.MaxFileSize = 2 * gib })
-+
-+		_, resp, err := th.SystemAdminClient.InstallPluginFromURL(context.Background(), bundleURL(gib+1), false)
-+		require.Error(t, err)
-+		CheckBadRequestStatus(t, resp)
-+		CheckErrorID(t, err, "api.plugin.install.download_failed.app_error")
-+
-+		_, resp, err = th.SystemAdminClient.InstallPluginFromURL(context.Background(), bundleURL(2*gib+1), false)
-+		require.Error(t, err)
-+		CheckRequestEntityTooLargeStatus(t, resp)
-+		CheckErrorID(t, err, "api.plugin.install.file_too_large.app_error")
-+	})
-+}
-+
-+func TestInstallPluginFromURLRemovesTempFiles(t *testing.T) {
-+	// Not parallel: t.Setenv redirects the download temp files for the whole process.
-+	tmpDir := t.TempDir()
-+	th := Setup(t)
-+	t.Setenv("TMPDIR", tmpDir)
-+
-+	th.App.UpdateConfig(func(cfg *model.Config) {
-+		*cfg.PluginSettings.Enable = true
-+		*cfg.PluginSettings.EnableUploads = true
-+		*cfg.PluginSettings.AllowInsecureDownloadURL = true
-+	})
-+
-+	path, _ := fileutils.FindDir("tests")
-+	tarData, err := os.ReadFile(filepath.Join(path, "testplugin.tar.gz"))
-+	require.NoError(t, err)
-+
-+	testServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		if r.URL.Path == "/bad.tar.gz" {
-+			_, _ = w.Write([]byte("not a gzip file"))
-+			return
-+		}
-+		_, _ = w.Write(tarData)
-+	}))
-+	t.Cleanup(testServer.Close)
-+
-+	requireNoTempFiles := func(t *testing.T) {
-+		t.Helper()
-+		leftovers, globErr := filepath.Glob(filepath.Join(tmpDir, "mattermost-download-*"))
-+		require.NoError(t, globErr)
-+		assert.Empty(t, leftovers)
-+	}
-+
-+	manifest, _, err := th.SystemAdminClient.InstallPluginFromURL(context.Background(), testServer.URL+"/testplugin.tar.gz", true)
-+	require.NoError(t, err)
-+	t.Cleanup(func() { _, _ = th.SystemAdminClient.RemovePlugin(context.Background(), manifest.Id) })
-+	assert.Equal(t, "testplugin", manifest.Id)
-+	requireNoTempFiles(t)
-+
-+	_, resp, err := th.SystemAdminClient.InstallPluginFromURL(context.Background(), testServer.URL+"/bad.tar.gz", true)
-+	require.Error(t, err)
-+	CheckBadRequestStatus(t, resp)
-+	CheckErrorID(t, err, "app.plugin.extract.app_error")
-+	requireNoTempFiles(t)
-+}
-+
- func TestUploadPluginRemovesMultipartTempFiles(t *testing.T) {
- 	// Not parallel: t.Setenv redirects the multipart temp files for the whole process.
- 	tmpDir := t.TempDir()
-@@ -1854,6 +1947,42 @@ func TestInstallMarketplacePlugin(t *testing.T) {
- 		require.NoError(t, err)
- 	}, "verify, install and remove plugin")
- 
-+	th.TestForSystemAdminAndLocal(t, func(t *testing.T, client *model.Client4) {
-+		var downloads atomic.Int32
-+		oversizedPluginServer := httptest.NewServer(http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
-+			downloads.Add(1)
-+			res.Header().Set("Content-Length", strconv.FormatInt(app.MaxPluginBundleSize(th.App.Config())+1, 10))
-+			res.WriteHeader(http.StatusOK)
-+			res.(http.Flusher).Flush()
-+			panic(http.ErrAbortHandler)
-+		}))
-+		defer oversizedPluginS
-```
-
-**File**: `server/channels/app/download.go` (modified, +60/-15)
-```diff
-@@ -5,8 +5,8 @@ package app
- 
- import (
- 	"io"
--	"net/http"
- 	"net/url"
-+	"os"
- 	"time"
- 
- 	"github.com/pkg/errors"
-@@ -21,47 +21,92 @@ const (
- 	HTTPRequestTimeout = 1 * time.Hour
- )
- 
--func (a *App) DownloadFromURL(downloadURL string) ([]byte, error) {
--	return a.Srv().downloadFromURL(downloadURL)
-+// ErrDownloadTooLarge is returned when a download exceeds the size limit passed to DownloadFromURL.
-+var ErrDownloadTooLarge = errors.New("download exceeds the size limit")
-+
-+// DownloadFromURL downloads at most maxBytes from downloadURL into a temporary file,
-+// positioned at its start. The caller must call cleanup once done with the file.
-+func (a *App) DownloadFromURL(downloadURL string, maxBytes int64) (file *os.File, cleanup func(), err error) {
-+	return a.Srv().downloadFromURL(downloadURL, maxBytes)
- }
- 
--func (s *Server) downloadFromURL(downloadURL string) ([]byte, error) {
-+func (s *Server) downloadFromURL(downloadURL string, maxBytes int64) (_ *os.File, _ func(), retErr error) {
- 	if !model.IsValidHTTPURL(downloadURL) {
--		return nil, errors.Errorf("invalid url %s", downloadURL)
-+		return nil, nil, errors.Errorf("invalid url %s", downloadURL)
- 	}
- 
- 	u, err := url.ParseRequestURI(downloadURL)
- 	if err != nil {
--		return nil, errors.Errorf("failed to parse url %s", downloadURL)
-+		return nil, nil, errors.Errorf("failed to parse url %s", downloadURL)
- 	}
- 	if !*s.platform.Config().PluginSettings.AllowInsecureDownloadURL && u.Scheme != "https" {
--		return nil, errors.Errorf("insecure url not allowed %s", downloadURL)
-+		return nil, nil, errors.Errorf("insecure url not allowed %s", downloadURL)
- 	}
- 
- 	client := s.HTTPService().MakeClient(true)
- 	client.Timeout = HTTPRequestTimeout
- 
--	var resp *http.Response
--	err = utils.ProgressiveRetry(func() error {
--		resp, err = client.Get(downloadURL)
-+	file, err := os.CreateTemp("", "mattermost-download-*")
-+	if err != nil {
-+		return nil, nil, errors.Wrap(err, "failed to create download file")
-+	}
-+	cleanup := func() {
-+		_ = file.Close()
-+		_ = os.Remove(file.Name())
-+	}
-+	defer func() {
-+		if retErr != nil {
-+			cleanup()
-+		}
-+	}()
- 
-+	// Retrying would only download the same oversized response again.
-+	tooLarge := false
-+	retryErr := utils.ProgressiveRetry(func() error {
-+		if err := file.Truncate(0); err != nil {
-+			return errors.Wrap(err, "failed to reset download file")
-+		}
-+		if _, err := file.Seek(0, io.SeekStart); err != nil {
-+			return errors.Wrap(err, "failed to reset download file")
-+		}
-+
-+		resp, err := client.Get(downloadURL)
- 		if err != nil {
- 			return errors.Wrapf(err, "failed to fetch from %s", downloadURL)
- 		}
-+		defer resp.Body.Close()
- 
- 		if !(resp.StatusCode >= 200 && resp.StatusCode < 300) {
- 			_, _ = io.Copy(io.Discard, resp.Body)
--			_ = resp.Body.Close()
- 			return errors.Errorf("failed to fetch from %s", downloadURL)
- 		}
- 
-+		if resp.ContentLength > maxBytes {
-+			tooLarge = true
-+			return nil
-+		}
-+
-+		_, err = io.Copy(file, utils.NewLimitedReaderWithError(resp.Body, maxBytes))
-+		if errors.Is(err, utils.ErrSizeLimitExceeded) {
-+			tooLarge = true
-+			return nil
-+		}
-+		if err != nil {
-+			return errors.Wrapf(err, "failed to download from %s", downloadURL)
-+		}
-+
- 		return nil
- 	})
--	if err != nil {
--		return nil, errors.Wrap(err, "download failed after multiple retries.")
-+	if retryErr != nil {
-+		return nil, nil, errors.Wrap(retryErr, "download failed after multiple retries.")
-+	}
-+	if tooLarge {
-+		return nil, nil, ErrDownloadTooLarge
- 	}
- 
--	defer resp.Body.Close()
-+	if _, err := file.Seek(0, io.SeekStart); err != nil {
-+		return nil, nil, errors.Wrap(err, "failed to rewind download file")
-+	}
- 
--	return io.ReadAll(resp.Body)
-+	return file, cleanup, nil
- }
-```
-
-**File**: `server/channels/app/download_test.go` (modified, +135/-37)
-```diff
-@@ -4,69 +4,167 @@
- package app
- 
- import (
--	"fmt"
-+	"bytes"
-+	"io"
-+	"math"
- 	"net/http"
- 	"net/http/httptest"
-+	"os"
-+	"path/filepath"
-+	"strconv"
-+	"sync/atomic"
- 	"testing"
-+	"time"
- 
-+	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- )
- 
- func TestDownloadFromURL(t *testing.T) {
--	mainHelper.Parallel(t)
-+	// Not parallel: t.Setenv redirects the download temp files for the whole process.
- 	th := Setup(t)
-+	tmpDir := t.TempDir()
-+	t.Setenv("TMPDIR", tmpDir)
- 
--	app := th.App
--	app.Config().PluginSettings.AllowInsecureDownloadURL = new(true)
-+	th.App.Config().PluginSettings.AllowInsecureDownloadURL = new(true)
- 
--	// To keep track of how many times an endpoint is retried. This needs to be reset
--	// for each test run.
--	retries := 0
-+	const maxBytes = 1024
-+	var requests atomic.Int32
- 
- 	mux := http.NewServeMux()
- 	mux.HandleFunc("/succeeds-after-retry", func(w http.ResponseWriter, r *http.Request) {
--		if retries < 2 {
-+		if requests.Add(1) <= 2 {
- 			http.Error(w, "Request Timed out", http.StatusGatewayTimeout)
--			retries++
- 			return
- 		}
--
- 		_, _ = w.Write([]byte("Your request is successful."))
- 	})
--
- 	mux.HandleFunc("/fails-forever", func(w http.ResponseWriter, r *http.Request) {
-+		requests.Add(1)
- 		http.Error(w, "This would fail forever", http.StatusInternalServerError)
- 	})
--
-+	mux.HandleFunc("/partial-then-complete", func(w http.ResponseWriter, r *http.Request) {
-+		if requests.Add(1) == 1 {
-+			// Promise more than is sent, so the client sees the connection drop mid-body.
-+			w.Header().Set("Content-Length", "100")
-+			_, _ = w.Write(bytes.Repeat([]byte("x"), 50))
-+			w.(http.Flusher).Flush()
-+			panic(http.ErrAbortHandler)
-+		}
-+		_, _ = w.Write([]byte("complete"))
-+	})
-+	mux.HandleFunc("/exactly-at-limit", func(w http.ResponseWriter, r *http.Request) {
-+		requests.Add(1)
-+		_, _ = w.Write(bytes.Repeat([]byte("a"), maxBytes))
-+	})
-+	mux.HandleFunc("/content-length-over-limit", func(w http.ResponseWriter, r *http.Request) {
-+		requests.Add(1)
-+		w.Header().Set("Content-Length", strconv.Itoa(maxBytes+1))
-+		w.WriteHeader(http.StatusOK)
-+		w.(http.Flusher).Flush()
-+		// Hold the body back: a client that waits for it instead of checking Content-Length stalls here.
-+		select {
-+		case <-r.Context().Done():
-+		case <-time.After(5 * time.Second):
-+		}
-+	})
-+	// Bounded so a client that ignores the limit finishes instead of hanging the test.
-+	const endlessBytes = 64 * 1024 * 1024
-+	var endlessSent atomic.Int64
-+	mux.HandleFunc("/endless-chunked", func(w http.ResponseWriter, r *http.Request) {
-+		requests.Add(1)
-+		endlessSent.Store(0)
-+		chunk := bytes.Repeat([]byte("z"), 64*1024)
-+		for endlessSent.Load() < endlessBytes {
-+			n, err := w.Write(chunk)
-+			endlessSent.Add(int64(n))
-+			if err != nil {
-+				return
-+			}
-+			w.(http.Flusher).Flush()
-+		}
-+	})
- 	testServer := httptest.NewServer(mux)
-+	t.Cleanup(testServer.Close)
- 
--	tests := []struct {
--		name        string
--		downloadURL string
--		wantErr     bool
--	}{
--		{
--			name:        "Should succeed after two retries",
--			downloadURL: fmt.Sprintf("%s/succeeds-after-retry", testServer.URL),
--			wantErr:     false,
--		},
--		{
--			name:        "Should not retry forever",
--			downloadURL: fmt.Sprintf("%s/fails-forever", testServer.URL),
--			wantErr:     true,
--		},
-+	requireNoTempFiles := func(t *testing.T) {
-+		t.Helper()
-+		leftovers, err := filepath.Glob(filepath.Join(tmpDir, "mattermost-download-*"))
-+		require.NoError(t, err)
-+		assert.Empty(t, leftovers)
- 	}
- 
--	for _, tt := range tests {
--		t.Run(tt.name, func(t *testing.T) {
--			retries = 0 // reset the retires
--			_, err := th.App.DownloadFromURL(tt.downloadURL)
-+	download := func(t *testing.T, path string) (*os.File, func(), error) {
-+		t.Helper()
-+		requests.Store(0)
-+		return th.App.DownloadFromURL(testServer.URL+path, maxBytes)
-+	}
- 
--			if tt.wantErr {
--				require.Error(t, err)
--			} else {
--				require.NoError(t, err)
--			}
--		})
-+	readAndCleanup := func(t *testing.T, file *os.File, cleanup func()) string {
-+		t.Helper()
-+		data, err := io.ReadAll(file)
-+		require.NoError(t, err)
-+		cleanup()
-+		requireNoTempFiles(t)
-+		return string(data)
- 	}
-+
-+	t.Run("succeeds after two retries", func(t *testing.T) {
-+		file, cleanup, err := download(t, "/succeeds-after-retry")
-+		require.NoError(t, err)
-+		assert.Equal(t, "Your request is successful.", readAndCleanup(t, file, cleanup))
-+		assert.EqualValues(t, 3, requests.Load())
-+	})
-+
-+	t.Run("does not retry forever", func(t *testing.T) {
-+		_, _, err := download(t, "/fails-forever")
-+		require.Error(t, err)
-+		assert.NotErrorIs(t, err, ErrDownloadTooLarge)
-+		assert.Greater(t, requests.Load(), int32(1))
-+		requireNoTempFiles(t)
-+	})
-+
-+	t.Run("discards a partial download before retrying", func(t *testing.T) {
-+		file, cleanup, err := download(t, "/partial-then-complete")
-+		require.NoError(t, err)
-+		assert.Equal(t, "complete", readAndCleanup(t, file, cleanup))
-+		assert.EqualValues(t, 2, requests.Load())
-+	})
-
-```
-
-**File**: `server/channels/app/plugin_install.go` (modified, +16/-3)
-```diff
-@@ -74,8 +74,8 @@
- package app
- 
- import (
--	"bytes"
- 	"cmp"
-+	"errors"
- 	"fmt"
- 	"io"
- 	"net/http"
-@@ -93,6 +93,15 @@ import (
- // fileStorePluginFolder is the folder name in the file store of the plugin bundles installed.
- const fileStorePluginFolder = "plugins"
- 
-+// minPluginBundleSize keeps typical plugin bundles installable when
-+// FileSettings.MaxFileSize is set low to restrict post attachments.
-+const minPluginBundleSize = 1024 * 1024 * 1024
-+
-+// MaxPluginBundleSize is the largest plugin bundle that can be uploaded or installed from a URL.
-+func MaxPluginBundleSize(cfg *model.Config) int64 {
-+	return max(*cfg.FileSettings.MaxFileSize, minPluginBundleSize)
-+}
-+
- // installPluginFromClusterMessage is called when a peer activates a plugin in the filestore,
- // signalling all other servers to do the same.
- func (ch *Channels) installPluginFromClusterMessage(pluginID string) {
-@@ -341,15 +350,19 @@ func (ch *Channels) InstallMarketplacePlugin(request *model.InstallMarketplacePl
- 			if prepackagedVersion.LessThan(marketplaceVersion) { // Always true if no prepackaged plugin was found
- 				logger.Debug("Found upgraded plugin from remote marketplace", mlog.String("version", plugin.Manifest.Version), mlog.String("download_url", plugin.DownloadURL))
- 
--				downloadedPluginBytes, err := ch.srv.downloadFromURL(plugin.DownloadURL)
-+				downloadedPluginFile, cleanup, err := ch.srv.downloadFromURL(plugin.DownloadURL, MaxPluginBundleSize(ch.cfgSvc.Config()))
-+				if errors.Is(err, ErrDownloadTooLarge) {
-+					return nil, model.NewAppError("InstallMarketplacePlugin", "api.plugin.install.file_too_large.app_error", nil, "", http.StatusRequestEntityTooLarge).Wrap(err)
-+				}
- 				if err != nil {
- 					return nil, model.NewAppError("InstallMarketplacePlugin", "app.plugin.install_marketplace_plugin.app_error", nil, "", http.StatusInternalServerError).Wrap(err)
- 				}
-+				defer cleanup()
- 				signature, err := plugin.DecodeSignature()
- 				if err != nil {
- 					return nil, model.NewAppError("InstallMarketplacePlugin", "app.plugin.signature_decode.app_error", nil, "", http.StatusNotImplemented).Wrap(err)
- 				}
--				pluginFile = bytes.NewReader(downloadedPluginBytes)
-+				pluginFile = downloadedPluginFile
- 				signatureFile = signature
- 			} else {
- 				logger.Debug("Preferring pre-packaged plugin over version in remote marketplace", mlog.String("version", plugin.Manifest.Version), mlog.String("download_url", plugin.DownloadURL))
-```
-
-**File**: `server/channels/utils/file.go` (modified, +7/-1)
-```diff
-@@ -6,6 +6,7 @@ package utils
- import (
- 	"errors"
- 	"io"
-+	"math"
- )
- 
- var ErrSizeLimitExceeded = errors.New("size limit exceeded")
-@@ -15,8 +16,13 @@ type LimitedReaderWithError struct {
- }
- 
- func NewLimitedReaderWithError(reader io.Reader, maxBytes int64) *LimitedReaderWithError {
-+	// Read one byte past the limit to detect an oversized input, unless that would overflow.
-+	n := maxBytes
-+	if n < math.MaxInt64 {
-+		n++
-+	}
- 	return &LimitedReaderWithError{
--		limitedReader: &io.LimitedReader{R: reader, N: maxBytes + 1},
-+		limitedReader: &io.LimitedReader{R: reader, N: n},
- 	}
- }
- 
-```
-
----
-
-### Incident Patch 2: `19fc7bd0` (2026-12-10)
-**Commit Message**: Remove the retired built-in move-thread feature (#40836)
-
-* Remove the retired built-in move-thread feature and MoveThreadsEnabled flag
-
-* Remove the moveThread audit event from the audit log schema docs
-
-**File**: `api/v4/source/posts.yaml` (modified, +0/-55)
-```diff
-@@ -1314,61 +1314,6 @@
-           $ref: "#/components/responses/Forbidden"
-         "404":
-           $ref: "#/components/responses/NotFound"
--  "/api/v4/posts/{post_id}/move":
--    post:
--      tags:
--        - posts
--      summary: Move a post (and any posts within that post's thread)
--      description: >
--        Move a post/thread to another channel.
--
--        THIS IS A BETA FEATURE. The API is subject to change without notice.
--
--        ##### Permissions
--
--        Must have `read_channel` permission for the channel the post is in.
--        Must have `write_post` permission for the channel the post is being moved to.
--
--
--        __Minimum server version__: 9.3
--      operationId: MoveThread
--      parameters:
--        - name: post_id
--          in: path
--          description: The identifier of the post to move
--          required: true
--          schema:
--            type: string
--      requestBody:
--        content:
--          application/json:
--            schema:
--              type: object
--              required:
--                - channel_id
--              properties:
--                channel_id:
--                  type: string
--                  description: The channel identifier of where the post/thread is to be moved
--        description: The channel identifier of where the post/thread is to be moved
--        required: true
--      responses:
--        "200":
--          description: Post moved successfully
--          content:
--            application/json:
--              schema:
--                $ref: "#/components/schemas/StatusOK"
--        "400":
--          $ref: "#/components/responses/BadRequest"
--        "401":
--          $ref: "#/components/responses/Unauthorized"
--        "403":
--          $ref: "#/components/responses/Forbidden"
--        "404":
--          $ref: "#/components/responses/NotFound"
--        "501":
--          $ref: "#/components/responses/NotImplemented"
- 
-   "/api/v4/posts/{post_id}/restore/{restore_version_id}":
-     post:
-```
-
-**File**: `docs/main/administration-guide/comply/embedded-json-audit-log-schema.mdx` (modified, +0/-4)
-```diff
-@@ -531,10 +531,6 @@ The following tables list the comprehensive audit event types (`event_name` valu
- <td>Deleting scheduled posts</td>
- </tr>
- <tr>
--<td><code>moveThread</code></td>
--<td>Moving message threads</td>
--</tr>
--<tr>
- <td><code>patchPost</code></td>
- <td>Updating post properties</td>
- </tr>
-```
-
-**File**: `e2e-tests/cypress/tests/support/api/cloud_default_config.json` (modified, +0/-9)
-```diff
-@@ -442,14 +442,5 @@
-     "ExportSettings": {
-         "Directory": "./export",
-         "RetentionDays": 30
--    },
--    "WranglerSettings": {
--        "PermittedWranglerRoles": [],
--        "AllowedEmailDomain": [],
--        "MoveThreadMaxCount": 100,
--        "MoveThreadToAnotherTeamEnable": false,
--        "MoveThreadFromPrivateChannelEnable": false,
--        "MoveThreadFromDirectMessageChannelEnable": false,
--        "MoveThreadFromGroupMessageChannelEnable": false
-     }
- }
-```
-
-**File**: `e2e-tests/cypress/tests/support/api/on_prem_default_config.json` (modified, +0/-9)
-```diff
-@@ -585,14 +585,5 @@
-     "ExportSettings": {
-         "Directory": "./export",
-         "RetentionDays": 30
--    },
--    "WranglerSettings": {
--        "PermittedWranglerRoles": [],
--        "AllowedEmailDomain": [],
--        "MoveThreadMaxCount": 100,
--        "MoveThreadToAnotherTeamEnable": false,
--        "MoveThreadFromPrivateChannelEnable": false,
--        "MoveThreadFromDirectMessageChannelEnable": false,
--        "MoveThreadFromGroupMessageChannelEnable": false
-     }
- }
-```
-
-**File**: `e2e-tests/playwright/lib/src/server/default_feature_flags.ts` (modified, +0/-1)
-```diff
-@@ -34,7 +34,6 @@ export const defaultFeatureFlags: Record<string, string> = {
-     MmBlocksEnabled: 'true',
-     MobileEphemeralMode: 'false',
-     MobileSSOCodeExchange: 'false',
--    MoveThreadsEnabled: 'false',
-     NormalizeLdapDNs: 'false',
-     NotificationMonitoring: 'true',
-     OpenIdAttributeSync: 'true',
-```
-
-**File**: `e2e-tests/playwright/lib/src/ui/components/channels/post_dot_menu.ts` (modified, +0/-2)
-```diff
-@@ -17,7 +17,6 @@ export default class PostDotMenu {
-     readonly removeFromSavedMenuItem;
-     readonly pinToChannelMenuItem;
-     readonly unpinFromChannelMenuItem;
--    readonly moveThreadMenuItem;
-     readonly copyLinkMenuItem;
-     readonly editMenuItem;
-     readonly copyTextMenuItem;
-@@ -40,7 +39,6 @@ export default class PostDotMenu {
-         this.removeFromSavedMenuItem = getMenuItem('Remove from Saved');
-         this.pinToChannelMenuItem = getMenuItem('Pin to Channel');
-         this.unpinFromChannelMenuItem = getMenuItem('Unpin from Channel');
--        this.moveThreadMenuItem = getMenuItem('Move Thread');
-         this.copyLinkMenuItem = getMenuItem('Copy Link');
-         this.editMenuItem = getMenuItem('Edit');
-         this.copyTextMenuItem = getMenuItem('Copy Text');
-```
-
-**File**: `e2e-tests/playwright/lib/src/ui/components/system_console/sidebar.ts` (modified, +0/-2)
-```diff
-@@ -244,7 +244,6 @@ class SiteConfigurationCategory extends SidebarCategory {
-     readonly emoji: SidebarSection;
-     readonly posts: SidebarSection;
-     readonly contentFlagging: SidebarSection;
--    readonly moveThread: SidebarSection;
-     readonly fileSharingAndDownloads: SidebarSection;
-     readonly publicLinks: SidebarSection;
-     readonly notices: SidebarSection;
-@@ -259,7 +258,6 @@ class SiteConfigurationCategory extends SidebarCategory {
-         this.emoji = this.section('Emoji');
-         this.posts = this.section('Posts');
-         this.contentFlagging = this.section('Data Spillage Handling');
--        this.moveThread = this.section('Move Thread (Beta)');
-         this.fileSharingAndDownloads = this.section('File Sharing and Downloads');
-         this.publicLinks = this.section('Public Links');
-         this.notices = this.section('Notices');
-```
-
-**File**: `e2e-tests/playwright/specs/accessibility/channels/intro_channel.spec.ts` (modified, +3/-14)
-```diff
-@@ -27,7 +27,6 @@ test('Post actions tab support', async ({pw, axe}) => {
-     // # Create and sign in a new user
-     const {user, adminClient} = await pw.initSetup();
-     const config = await adminClient.getConfig();
--    const license = await adminClient.getClientLicenseOld();
- 
-     // # Log in a user in new browser context
-     const {page, channelsPage} = await pw.testBrowser.login(user);
-@@ -85,19 +84,9 @@ test('Post actions tab support', async ({pw, axe}) => {
-     await channelsPage.postDotMenu.remindMenuItem.press('ArrowDown');
-     await expect(channelsPage.postDotMenu.pinToChannelMenuItem).toBeFocused();
- 
--    if (config.FeatureFlags.MoveThreadsEnabled && license.IsLicensed === 'true') {
--        // * Should move focus to Move Thread after arrow down
--        await channelsPage.postDotMenu.pinToChannelMenuItem.press('ArrowDown');
--        await expect(channelsPage.postDotMenu.moveThreadMenuItem).toBeFocused();
--
--        // * Should move focus to Copy Text after arrow down
--        await channelsPage.postDotMenu.moveThreadMenuItem.press('ArrowDown');
--        await expect(channelsPage.postDotMenu.copyTextMenuItem).toBeFocused();
--    } else {
--        // * Should move focus to Copy Text after arrow down
--        await channelsPage.postDotMenu.pinToChannelMenuItem.press('ArrowDown');
--        await expect(channelsPage.postDotMenu.copyTextMenuItem).toBeFocused();
--    }
-+    // * Should move focus to Copy Text after arrow down
-+    await channelsPage.postDotMenu.pinToChannelMenuItem.press('ArrowDown');
-+    await expect(channelsPage.postDotMenu.copyTextMenuItem).toBeFocused();
- 
-     // * Should move focus to Copy Link after arrow down
-     await channelsPage.postDotMenu.copyTextMenuItem.press('ArrowDown');
-```
-
----
-
-### Incident Patch 3: `7a3e58aa` (2026-12-10)
-**Commit Message**: Fix custom emoji pages being skipped and reduce emoji picker load cost (#40827)
-
-* Fix custom emoji pages being skipped in the emoji picker
-
-InfiniteLoader calls loadMoreItems again whenever the row count changes,
-so a second call could start while the previous page was still in flight.
-Both calls read the same customEmojiPage and both incremented it, which
-refetched one page and skipped the next. Those emoji stayed missing from
-the picker for the rest of the session.
-
-Guard the handler so only one page is requested at a time.
-
-* Reduce per-emoji work when loading custom emojis into the picker
-
-Each arriving emoji copied the whole custom emoji store, so a page of 200
-copied it 200 times. On a server with 41k custom emojis a full load spent
-about 160 seconds copying objects, during which the browser is unresponsive.
-
-Merge each batch with a single copy of state, and return the existing state
-when a batch adds nothing so subscribers are not notified.
-
-EmojiMap copied every custom emoji into an array on construction, and it is
-reconstructed whenever the store changes; iterate the map directly instead.
-getUpdatedCategoriesAndAllEmojis built each entry with two object copies
-where one s
-
-**File**: `webapp/channels/src/components/emoji_picker/components/emoji_picker_current_results.test.tsx` (modified, +109/-2)
-```diff
-@@ -3,13 +3,28 @@
- 
- import React from 'react';
- 
--import {CATEGORIES_CONTAINER_HEIGHT, EMOJI_CONTAINER_HEIGHT} from 'components/emoji_picker/constants';
-+import type {CustomEmoji} from '@mattermost/types/emojis';
- 
--import {renderWithContext} from 'tests/react_testing_utils';
-+import {CATEGORIES_CONTAINER_HEIGHT, CUSTOM_EMOJIS_PER_PAGE, EMOJI_CONTAINER_HEIGHT} from 'components/emoji_picker/constants';
-+
-+import {act, renderWithContext} from 'tests/react_testing_utils';
- import {WindowSizes} from 'utils/constants';
- 
- import EmojiPickerCurrentResults from './emoji_picker_current_results';
- 
-+let mockLoadMoreItems: () => Promise<void>;
-+
-+jest.mock('react-window-infinite-loader', () => ({
-+    __esModule: true,
-+    default: ({children, loadMoreItems}: {
-+        children: (childProps: {onItemsRendered: () => void; ref: () => void}) => React.ReactNode;
-+        loadMoreItems: () => Promise<void>;
-+    }) => {
-+        mockLoadMoreItems = loadMoreItems;
-+        return <>{children({onItemsRendered: () => {}, ref: () => {}})}</>;
-+    },
-+}));
-+
- describe('EmojiPickerCurrentResults', () => {
-     const baseProps = {
-         categoryOrEmojisRows: [],
-@@ -63,4 +78,96 @@ describe('EmojiPickerCurrentResults', () => {
-         expect(getListStyle(container).height).toBe('100px');
-         expect(getListStyle(container).width).toBe('100px');
+@@ -104,6 +104,20 @@ describe('formatText', () => {
+         const output = formatText('some text\nand some more ![](https://example.com/image.png)', {}, emptyEmojiMap);
+         expect(output).toContain('<br/>');
      });
 +
-+    describe('loading custom emoji pages', () => {
-+        const fullPage = () => new Array(CUSTOM_EMOJIS_PER_PAGE).fill({id: 'emojiId'}) as CustomEmoji[];
++    test.each([
++        ['inline text', 'before\uFFFCafter', {}, '<p>beforeafter</p>'],
++        ['its own paragraph', 'first\n\n\uFFFC\n\nlast', {}, '<p>first</p>\n<p>last</p>'],
++        ['inline code', '**bold**\uFFFC `co\uFFFCde`', {}, '<p><strong>bold</strong> <span class="codespan__pre-wrap"><code>code</code></span></p>'],
++        ['plain text without markdown', 'before\uFFFCafter', {markdown: false}, 'beforeafter'],
++    ])('should hide object replacement characters in %s', (_, text, options, expected) => {
++        expect(formatText(text, options, emptyEmojiMap)).toBe(expected);
++    });
 +
-+        test('should request the page once when called again while a page is in flight', async () => {
-+            const resolvers: Array<(result: {data: CustomEmoji[]}) => void> = [];
-+            const getCustomEmojis = jest.fn(() => new Promise<{data: CustomEmoji[]}>((resolve) => {
-+                resolvers.push(resolve);
-+            }));
-+            const incrementEmojiPickerPage = jest.fn();
-+
-+            renderWithContext(
-+                <EmojiPickerCurrentResults
-+                    {...baseProps}
-+                    customEmojisEnabled={true}
-+                    getCustomEmojis={getCustomEmojis}
-+                    incrementEmojiPickerPage={incrementEmojiPickerPage}
-+                />,
-+            );
-+
-+            const first = mockLoadMoreItems();
-+            const second = mockLoadMoreItems();
-+
-+            resolvers.forEach((resolve) => resolve({data: fullPage()}));
-+            await Promise.all([first, second]);
-+
-+            expect(getCustomEmojis).toHaveBeenCalledTimes(1);
-+            expect(getCustomEmojis).toHaveBeenCalledWith(0, CUSTOM_EMOJIS_PER_PAGE);
-+            expect(incrementEmojiPickerPage).toHaveBeenCalledTimes(1);
-+        });
-+
-+        test('should pick up a skipped call once the page moves on', async () => {
-+            const resolvers: Array<(result: {data: CustomEmoji[]}) => void> = [];
-+            const getCustomEmojis = jest.fn(() => new Promise<{data: CustomEmoji[]}>((resolve) => {
-+                resolvers.push(resolve);
-+            }));
-+
-+            const renderAtPage = (customEmojiPage: number) => (
-+                <EmojiPickerCurrentResults
-+                    {...baseProps}
-+                    customEmojisEnabled={true}
-+                    customEmojiPage={customEmojiPage}
-+                    getCustomEmojis={getCustomEmojis}
-+                />
-+            );
-+
-+            const {rerender} = renderWithContext(renderAtPage(0));
-+
-+            const first = mockLoadMoreItems();
-+            const skipped = mockLoadMoreItems();
-+
-+            resolvers.forEach((resolve) => resolve({data: fullPage()}));
-+            await Promise.all([first, skipped]);
-+
-+            // InfiniteLoader will not ask for the skipped range again, so the next page has to come from the retry
-+            await act(async () => {
-+                rerender(renderAtPage(1));
-+            });
-+
-+            expect(getCustomEmojis).toHaveBeenCalledTimes(2);
-+            expect(getCustomEmojis).toHaveBeenNthCalledWith(2, 1, CUSTOM_EMOJIS_PER_PAGE);
-+        });
-+
-+        test('should request the next page once the page in flight resolves', async () => {
-+            const getCustomEmojis = jest.fn().mockResolvedValue({data: fullPage()});
-+
-+            const {rerender} = renderWithContext(
-+                <EmojiPickerCurrentResults
-+                    {...baseProps}
-+                    customEmojisEnabled={true}
-+                    getCustomEmojis={getCustomEmojis}
-+                />,
-+            );
-+
-+            await mockLoadMoreItems();
-+
-+            rerender(
-+                <EmojiPickerCurrentResults
-+                    {...baseProps}
-+                    customEmojisEnabled={true}
-+                    customEmojiPage={1}
-+                    getCustomEmojis={getCustomEmojis}
-+                />,
-+            );
-+
-+            await mockLoadMoreItems();
-+
-+            expect(getCustomEmojis).toHaveBeenCalledTimes(2);
-+            expect(getCustomEmojis).t
++    test('should keep entities after an object replacement character', () => {
++        const entities = [{id: '1:7', start: 1, end: 7, type_ids: ['ticket'], matcher_id: 'ticket', value: 'ticket'}];
++        expect(formatText('\uFFFCticket', {entities}, emptyEmojiMap)).toBe('<p><span data-entity="1:7" data-entity-type="ticket" data-entity-value="ticket">ticket</span></p>');
++    });
+ });
+ 
+ describe('autolinkAtMentions', () => {
 ```
 
-**File**: `webapp/channels/src/components/emoji_picker/components/emoji_picker_current_results.tsx` (modified, +35/-6)
+**File**: `webapp/channels/src/utils/text_formatting.tsx` (modified, +3/-0)
 ```diff
-@@ -2,7 +2,7 @@
- // See LICENSE.txt for license information.
- 
- import throttle from 'lodash/throttle';
--import React, {forwardRef, memo, useCallback, useMemo} from 'react';
-+import React, {forwardRef, memo, useCallback, useEffect, useMemo, useRef} from 'react';
- import {useSelector} from 'react-redux';
- import AutoSizer from 'react-virtualized-auto-sizer';
- import {FixedSizeList} from 'react-window';
-@@ -81,21 +81,50 @@ const EmojiPickerCurrentResults = forwardRef<InfiniteLoader, Props>(({categoryOr
-         return index < categoryOrEmojisRows.length;
-     };
- 
-+    // Overlapping calls read the same customEmojiPage and each increment it, which refetches that page and skips the next
-+    const isLoadingMore = useRef(false);
-+    const missedLoadMore = useRef(false);
-+
-     const handleLoadMoreItems = async () => {
-         if (customEmojisEnabled === false) {
-             return;
-         }
- 
--        const {data} = await getCustomEmojis(customEmojiPage, CUSTOM_EMOJIS_PER_PAGE);
--
--        // If data came back empty, or data is less than the perPage, then we know there are no more pages
--        if (!data || data.length < CUSTOM_EMOJIS_PER_PAGE) {
-+        if (isLoadingMore.current) {
-+            missedLoadMore.current = true;
-             return;
-         }
- 
--        incrementEmojiPickerPage();
-+        isLoadingMore.current = true;
-+
-+        try {
-+            const {data} = await getCustomEmojis(customEmojiPage, CUSTOM_EMOJIS_PER_PAGE);
-+
-+            // If data came back empty, or data is less than the perPage, then we know there are no more pages
-+            if (!data || data.length < CUSTOM_EMOJIS_PER_PAGE) {
-+                return;
-+            }
-+
-+            incrementEmojiPickerPage();
-+        } finally {
-+            isLoadingMore.current = false;
-+        }
-     };
- 
-+    // InfiniteLoader records a range as requested even when the call above returns early, so it will not ask for that
-+    // range again on its own. Retry once the next page is in props, rather than from the call that was skipped.
-+    const loadMoreItemsRef = useRef(handleLoadMoreItems);
-+    loadMoreItemsRef.current = handleLoadMoreItems;
-+
-+    useEffect(() => {
-+        if (!missedLoadMore.current || isLoadingMore.current) {
-+            return;
-+        }
-+
-+        missedLoadMore.current = false;
-+        loadMoreItemsRef.current();
-+    }, [customEmojiPage]);
-+
-     const context = useMemo(() => ({
-         cursorRowIndex,
-         cursorEmojiId,
-```
-
-**File**: `webapp/channels/src/components/emoji_picker/utils/index.ts` (modified, +34/-38)
-```diff
-@@ -52,52 +52,49 @@ function convertEmojisToUserSkinTone(emojiIds: string[], allEmojis: Record<strin
-     });
- }
- 
--function isEmojiIdEqual(firstEmoji: Emoji, secondEmoji: Emoji): boolean {
--    const firstEmojiId = isSystemEmoji(firstEmoji) ? firstEmoji.unified : firstEmoji.id;
--    const secondEmojId = isSystemEmoji(secondEmoji) ? secondEmoji.unified : secondEmoji.id;
--    return firstEmojiId === secondEmojId;
-+function getEmojiId(emoji: Emoji): string {
-+    return isSystemEmoji(emoji) ? emoji.unified : emoji.id;
- }
- 
- export function getFilteredEmojis(allEmojis: Record<string, Emoji>, filter: string, recentEmojisString: string[], userSkinTone: string): Emoji[] {
--    const filteredEmojisWithRecent = Object.values(allEmojis).filter((emoji) => {
-+    const lowercaseFilter = filter.toLowerCase();
-+
-+    const recentEmojiIds = new Set(
-+        convertEmojisToUserSkinTone(recentEmojisString, allEmojis, userSkinTone).
-+            map((emoji) => getEmojiId(emoji)),
-+    );
-+
-+    const matchedRecentEmojis: Emoji[] = [];
-+    const matchedOtherEmojis: Emoji[] = [];
-+
-+    for (const emoji of Object.values(allEmojis)) {
-         const aliases = isSystemEmoji(emoji) ? emoji.short_names : [emoji.name];
- 
-+        let matched = false;
-         for (let i = 0; i < aliases.length; i++) {
--            if (aliases[i].toLowerCase().includes(filter.toLowerCase())) {
--                return true;
-+            if (aliases[i].toLowerCase().includes(lowercaseFilter)) {
-+                matched = true;
-+                break;
-             }
-         }
- 
--        return false;
--    });
--
--    // Form a separate array of recent emojis
--    const recentEmojis = convertEmojisToUserSkinTone(recentEmojisString, allEmojis, userSkinTone);
--
--    const filteredRecentEmojis = filteredEmojisWithRecent.filter((emoji) => {
--        return recentEmojis.some((recentEmojis) => isEmojiIdEqual(recentEmojis, emoji));
--    });
--
--    const sortedRecentEmojis = filteredRecentEmojis.sort((firstEmoji, secondEmoji) =>
--        compareEmojis(firstEmoji, secondEmoji, filter),
--    );
--
--    // Seprate out recent emojis from the rest of the emoji result
--    const filtertedEmojisMinusRecent = filteredEmojisWithRecent.filter((emoji) => {
--        return !recentEmojis.some((recentEmojis) => isEmojiIdEqual(recentEmojis, emoji));
--    });
-+        if (!matched || !emojiMatchesSkin(emoji, userSkinTone)) {
-+            continue;
-+        }
- 
--    const sortedFiltertedEmojisMinusRecent = filtertedEmojisMinusRecent.sort((firstEmoji, secondEmoji) =>
--        compareEmojis(firstEmoji, secondEmoji, filter),
--    );
-+        if (recentEmojiIds.has(getEmojiId(emoji))) {
-+            matchedRecentEmojis.push(emoji);
-+        } else {
-+            matchedOtherEmojis.push(emoji);
-+        }
-+    }
- 
--    const filteredEmojis = [...sortedRecentEmojis, ...sortedFiltertedEmojisMinusRecent];
-+    const byRelevance = (firstEmoji: Emoji, secondEmoji: Emoji) => compareEmojis(firstEmoji, secondEmoji, filter);
- 
--    const filteredEmojisUserSkinTone = filteredEmojis.filter((emoji) => {
--        return emojiMatchesSkin(emoji, userSkinTone);
--    });
-+    matchedRecentEmojis.sort(byRelevance);
-+    matchedOtherEmojis.sort(byRelevance);
- 
--    return filteredEmojisUserSkinTone;
-+    return [...matchedRecentEmojis, ...matchedOtherEmojis];
- }
- 
- function getEmojisByCategory(
-@@ -150,11 +147,10 @@ export function getUpdatedCategoriesAndAllEmojis(
- 
-         // populate allEmojis with emoji objects
-         categoryEmojis.forEach((currentEmoji: Emoji) => {
--            const currentEmojiId = isSystemEmoji(currentEmoji) ? currentEmoji.unified.toLowerCase() : currentEmoji.id;
--            allEmojis[currentEmojiId] = {...allEmojis[currentEmojiId], ...currentEmoji};
--
--            if (!isSystemEmoji(currentEmoji)) {
--                allEmojis[currentEmojiId] = {...allEmojis[currentEmojiId], category: 'custom'};
-+            if (isSystemEmoji(currentEmoji)) {
-+                allEmojis[currentEmoji.unified.toLowerCase()] = {...currentEmoji};
-+            } else {
-+                allEmojis[currentEmoji.id] = {...currentEmoji, category: 'custom'};
-             }
-         });
-     });
-```
-
-**File**: `webapp/channels/src/packages/mattermost-redux/src/reducers/entities/emojis.ts` (modified, +29/-3)
-```diff
-@@ -20,7 +20,7 @@ export function customEmoji(state: IDMappedObjects<CustomEmoji> = {}, action: MM
-     case EmojiTypes.RECEIVED_CUSTOM_EMOJIS: {
-         const emojis: CustomEmoji[] = action.data;
- 
--        return emojis.reduce(storeEmoji, state);
-+        return storeEmojis(state, emojis);
+@@ -327,6 +327,9 @@ export function formatText(
+     if (options.entities && options.entities.length > 0 && !output.includes('\uE000') && !output.includes('\uE001')) {
+         output = applyEntitySentinels(output, options.entities);
      }
-     case EmojiTypes.DELETED_CUSTOM_EMOJI: {
-         const emoji: CustomEmoji = action.data;
-@@ -47,7 +47,14 @@ export function customEmoji(state: IDMappedObjects<CustomEmoji> = {}, action: MM
-     case PostTypes.RECEIVED_POSTS: {
-         const posts: Post[] = Object.values(action.data.posts);
- 
--        return posts.reduce(storeEmojisForPost, state);
-+        const emojis: CustomEmoji[] = [];
-+        for (const post of posts) {
-+            if (post.metadata?.emojis) {
-+                emojis.push(...post.metadata.emojis);
-+            }
-+        }
 +
-+        return storeEmojis(state, emojis);
-     }
++    // U+FFFC is left behind when rich content is pasted from other apps and renders as a visible box
++    output = output.replace(/\uFFFC/g, '');
+     const hasPhrases = (/"([^"]*)"/).test(options.searchTerm || '');
  
-     default:
-@@ -67,12 +74,31 @@ function storeEmoji(state: IDMappedObjects<CustomEmoji>, emoji: CustomEmoji) {
-     };
- }
- 
-+// Merges a batch into the store with a single copy of state
-+function storeEmojis(state: IDMappedObjects<CustomEmoji>, emojis: CustomEmoji[]): IDMappedObjects<CustomEmoji> {
-+    let nextState: IDMappedObjects<CustomEmoji> | undefined;
-+
-+    for (const emoji of emojis) {
-+        if (!emoji || state[emoji.id] || nextState?.[emoji.id]) {
-+            continue;
-+        }
-+
-+        if (!nextState) {
-+            nextState = {...state};
-+        }
-+
-+        nextState[emoji.id] = emoji;
-+    }
-+
-+    return nextState ?? state;
-+}
-+
- function storeEmojisForPost(state: IDMappedObjects<CustomEmoji>, post: Post): IDMappedObjects<CustomEmoji> {
-     if (!post.metadata || !post.metadata.emojis) {
-         return state;
-     }
- 
--    return post.metadata.emojis.reduce(storeEmoji, state);
-+    return storeEmojis(state, post.metadata.emojis);
- }
- 
- function nonExistentEmoji(state: Set<string> = new Set(), action: MMReduxAction): Set<string> {
-```
-
-**File**: `webapp/channels/src/utils/emoji_map.ts` (modified, +4/-12)
-```diff
-@@ -10,13 +10,9 @@ import {EmojiIndicesByAlias, EmojiIndicesByUnicode, Emojis} from 'utils/emoji';
- // that it can be used in for..of loops
- export default class EmojiMap {
-     public customEmojis: Map<string, CustomEmoji>; // This should probably be private
--    private customEmojisArray: Array<[string, CustomEmoji]>;
- 
-     constructor(customEmojis: Map<string, CustomEmoji>) {
-         this.customEmojis = customEmojis;
--
--        // Store customEmojis to an array so we can iterate it more easily
--        this.customEmojisArray = [...customEmojis];
-     }
- 
-     has(name: string): boolean {
-@@ -44,10 +40,9 @@ export default class EmojiMap {
-     }
- 
-     [Symbol.iterator](): Iterator<[string, Emoji]> {
--        const customEmojisArray = this.customEmojisArray;
-+        const customEmojisIterator = this.customEmojis.values();
- 
-         let systemIndex = 0;
--        let customIndex = 0;
- 
-         return {
-             next(): IteratorResult<[string, Emoji]> {
-@@ -61,12 +56,9 @@ export default class EmojiMap {
-                 }
- 
-                 // Then we loop through custom emojis
--                if (customIndex < customEmojisArray.length) {
--                    const customEmoji = customEmojisArray[customIndex][1] as CustomEmoji;
--
--                    customIndex += 1;
--
--                    return {value: [customEmoji.name, customEmoji]};
-+                const customEmoji = customEmojisIterator.next();
-+                if (!customEmoji.done) {
-+                    return {value: [customEmoji.value.name, customEmoji.value]};
-                 }
- 
-                 // When we have looped through all, we return done
+     if (options.searchMatches && !hasPhrases) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40953** (closed): Test: temporary file (@edgarbellot)
-- **PR #40950** (closed): [release-11.7] fix(e2e): create the permissions migration job through the API (@amyblais)
-- **PR #40949** (2026-12-11): Automated cherry pick of #40871 (@mattermost-build)
-- **PR #40948** (2026-12-11): drip: go 1.27: generic AuditRecord.AddEventParameter methods (MM-70632) (@cursor[bot])
-- **PR #40940** (2026-12-11): Automated cherry pick of #40826 (@mattermost-code)
-- **PR #40939** (2026-12-11): Automated cherry pick of #40912 (@mattermost-code)
+- **PR #41096** (2026-12-16): Automated cherry pick of #40824 (@mattermost-code)
+- **PR #41091** (2026-12-16): Update latest patch version to 12.2.2 (@unified-ci-app[bot])
+- **PR #41089** (2026-12-16): Automated cherry pick of #40991 (@mattermost-build)
+- **PR #41088** (2026-12-16): Automated cherry pick of #41041 (@mattermost-build)
+- **PR #41087** (2026-12-16): Automated cherry pick of #40989 (@mattermost-build)
+- **PR #41078** (2026-12-15): MM-72542: Keep only product terms in the translation glossary (@lieut-data)
 
 ---
 
@@ -3196,36 +2029,38 @@ where one s
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MM-72863] Cap plugin bundles installed from a URL and stop buffering them in me
+## X. flaky TestCreatePost/MM-40016
 
 **RULE**:
-When implementing operations in `api/v4/source/plugins.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/channels/app/post_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `21ed4bf2`: [MM-72863] Cap plugin bundles installed from a URL and stop buffering them in memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ce27e4da`: flaky TestCreatePost/MM-40016. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/v4/source/plugins.yaml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/channels/app/post_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        enabled in the server's config settings. The plugin bundle can be at
-        most 1 GiB, or `FileSettings.MaxFileSize` when that is larger.
-        "413":
-          $ref: "#/components/responses/TooLarge"
-        "413":
-          $ref: "#/components/responses/TooLarge"
+		// The 1000 goroutines below would otherwise each grab their own connection (up to the
+		// pool cap of 100) and exhaust Postgres' max_connections, which is shared with every
+		// other test running in parallel.
+		masterDB := th.SQLStore.GetInternalMasterDB()
+		originalMaxOpenConns := masterDB.Stats().MaxOpenConnections
+		masterDB.SetMaxOpenConns(10)
+		t.Cleanup(func() { masterDB.SetMaxOpenConns(originalMaxOpenConns) })
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        enabled in the server's config settings.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `21ed4bf2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ce27e4da` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

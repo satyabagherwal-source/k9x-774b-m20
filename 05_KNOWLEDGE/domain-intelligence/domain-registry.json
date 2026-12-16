@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T14:07:25.161Z",
+  "last_updated": "2026-12-16T14:21:20.081Z",
   "total_records": 4220,
   "domains": {
     "A": {
@@ -30789,8 +30789,8 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-2-research-knowledge-intelligence-baidu-unlimited-ocr-2-c.md",
       "repository": "baidu/Unlimited-OCR-2",
-      "content_hash": "270e2927ee328977633420f5084aad084e9beba60d771eccc2b79e1dea18efe7",
-      "created_at": "2026-12-08T09:50:56.171Z"
+      "content_hash": "be79101e1977d86479481f8160159a60c5287de057a8c2d5334d4d1c20a9fd25",
+      "created_at": "2026-12-16T14:20:59.744Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-2-learnings-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-2-learnings-core-invarian",
@@ -30798,8 +30798,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-2-learnings-research-knowledge-intelligence-hf-baidu-unli.md",
       "repository": "hf-baidu-unlimited-ocr-2-learnings",
-      "content_hash": "36caa0aae0906f2496ac1f678f72a70c80e19b67c71d5b3b84b12b9d7e0be7e2",
-      "created_at": "2026-12-08T09:51:12.585Z"
+      "content_hash": "85f9e4d980840f09d706ddeea923174775cafe464838bbede1705f1be5124956",
+      "created_at": "2026-12-16T14:21:14.933Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ccore-qwen3-5-4b-3d-coder-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ccore-qwen3-5-4b-3d-coder-core-invariants",
@@ -33139,8 +33139,8 @@
       "title": "Architecture Intelligence: mattermost/mattermost Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-architecture-intelligence-mattermost-mattermost-core-invar.md",
       "repository": "mattermost/mattermost",
-      "content_hash": "a77836dca1e6847a0e3ddfaf4e6cba0448ba095dfca0ad59b6749f3250879d3a",
-      "created_at": "2026-12-11T14:50:10.560Z"
+      "content_hash": "42d764c678264a29dacc82f5dd0980ad9046f11a3bb2cf0bcd1ff22e19925b52",
+      "created_at": "2026-12-16T14:21:08.875Z"
     },
     "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-learnings-core-invariant",
@@ -33166,8 +33166,8 @@
       "title": "Architecture Intelligence: mattermost-mattermost-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-learnings-architecture-intelligence-mattermost-mattermost-.md",
       "repository": "mattermost-mattermost-learnings",
-      "content_hash": "014bfac88caebd1ea6c7634bd207b5038de41f643a1d6211e5ca2b6d1eb58f0a",
-      "created_at": "2026-12-11T14:50:20.275Z"
+      "content_hash": "40cbf62c912d1e0064de5f9edc3183cb183f24e08dae54514e35f9a59c25575a",
+      "created_at": "2026-12-16T14:21:17.304Z"
     },
     "domain_intelligence-architecture-intelligence-nervjs-taro-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nervjs-taro-core-invariants",
@@ -45944,8 +45944,8 @@
       "title": "Quality & Verification Intelligence: kubernetes-sigs/aws-load-balancer-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kubernetes-sigs-aws-load-balancer-controller-quality-verification-intelligence-k.md",
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
-      "content_hash": "007204391afe6d2e3317f9a931a6bfea274e78fb6d6a226529d65467b15e0e4e",
-      "created_at": "2026-11-25T07:13:06.530Z"
+      "content_hash": "5eeb523907196f393517b6905c50360a6922f2cb82727c49725b57a902a83fef",
+      "created_at": "2026-12-16T14:21:10.760Z"
     },
     "DOM-K-7A10FB7B": {
       "record_id": "DOM-K-7A10FB7B",
@@ -45995,8 +45995,8 @@
       "title": "Quality & Verification Intelligence: kubernetes-sigs-aws-load-balancer-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kubernetes-sigs-aws-load-balancer-controller-learnings-quality-verification-inte.md",
       "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
-      "content_hash": "590f4403caab601d840c65bd9422d2b08fcba8561a88db151ad09c16bf8b943d",
-      "created_at": "2026-11-25T07:13:42.312Z"
+      "content_hash": "011bf5ee746370b344aaeca41bfe767722529662447ad69e72e4313140775fa4",
+      "created_at": "2026-12-16T14:21:20.081Z"
     },
     "domain_intelligence-content-information-intelligence-alejandrobujan-tendedero-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-alejandrobujan-tendedero-core-invariants",

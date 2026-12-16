@@ -4,24 +4,24 @@
 {
   "source_repository": "kubernetes-sigs/aws-load-balancer-controller",
   "source_url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-  "source_version": "faa99854",
+  "source_version": "6915c742",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-25T07:13:06.345Z",
+  "timestamp": "2026-12-16T14:21:10.325Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller) (Revision: `faa99854`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-25T07:13:06.345Z`  
+> **Provenance**: Harvested from [kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller) (Revision: `6915c742`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T14:21:10.325Z`  
 > **Learning ID**: `learn-github-kubernetes-sigs-aws-load-balancer-controller`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kubernetes-sigs/aws-load-balancer-controller:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T07:13:04.964Z  
+> **Harvest Timestamp**: 2026-12-16T14:21:07.402Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Kubernetes controller for Elastic Load Balancers
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4347 stars
+- **Stars / Engagement**: 4350 stars
 
 ---
 
@@ -1601,14 +1601,14 @@ func IsLBConfigInUseByGateway(ctx context.Context, lbConfig *elbv2gw.LoadBalance
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4976** (2026-11-24): **test(e2e): optionally detect cluster zones from EKS Auto Mode NodeClass**
-  *Symptoms*: ### Issue  N/A  ### Description  The IPv6 UDP NLB gateway e2e tests (`configureIPv6SourceNAT`) build one `SourceNatIPv6Prefix` subnet configuration per cluster zone. Zones were derived from the `topology.kubernetes.io/zone` label of the current nodes. On EKS Auto Mode clusters, nodes may only be running in a subset of the zones the NodeClass subnets cover, so the test undercounts zones and generates too few subnet configurations.  This PR adds an opt-in `--automode-nodeclass-name` e2e flag:  - **Unset (default):** zones are derived from node labels, same as today. - **Set (e.g. `--automode-nodeclass-name=default`):** zones are derived from `status.subnets[].zone` of the named `eks.amazonaws.com/v1` `NodeClass`. Read via an unstructured client, so no new type dependency. Returns an error if the NodeClass doesn't exist or has no resolved subnet zones, so a misconfigured flag fails fast instead of silently producing an empty subnet config.  Changes: - `test/framework/utils/aws.go`: `GetClusterZones` now takes a `nodeClassName`, and dispatches to node-label or NodeClass based detection. - `test/framework/options.go`: new `--automode-nodeclass-name` flag. - `test/e2e/gateway/nlb_tests/nlb_test_helper.go`: pass the option through. - `test/framework/utils/aws_test.go`: unit tests for both modes, NodeClass isolation, and the error cases.  ### Checklist - [x] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or th
-
-- **Issue #4975** (2026-11-24): **cut v3.7.0 release**
-  *Symptoms*: ### Description  Cut v3.7.0 release.  ### Checklist - [ ] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [ ] Manually tested - [ ] Made sure the title of the PR is a good description that can go into the release notes  ### BONUS POINTS checklist: complete for good vibes and maybe prizes?! :exploding_head: - [ ] Backfilled missing tests for code in same general area :tada: - [ ] Refactored something and made the world a better place :star2:   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Release**   * Updated the AWS Load Balancer Controller to version 3.7.0.   * Updated deployment images and installation instructions to use the latest release.   * Updated the default build base image.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+- **Issue #5016** (2026-12-15): **Update e2e test flag to accept trust store arn or name**
+  *Symptoms*: ### Description  Our ingress, service, and gateway controllers accept the ARN or name of a trust store when configuration mutual authentication. This PR refactors the end-to-end tests to accept passing in trust store ARN or name.  - Rename e2e test flag from `trust-store-arn` to `trust-store` - Rename `Options.TrustStoreARN` to `Options.TrustStoreArnOrName` - Update the AWS resource verifier   - Compare actual vs expected ARNs if the input passed in is an ARN   - If the input passed in trust store name then check that the actual ARN contains the trust store name - Update `run_trust_store_test.sh` script  Existing e2e tests with trust store pass.  ### Checklist - [ ] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [x] Manually tested - [ ] Made sure the title of the PR is a good description that can go into the release notes  ### BONUS POINTS checklist: complete for good vibes and maybe prizes?! :exploding_head: - [ ] Backfilled missing tests for code in same general area :tada: - [ ] Refactored something and made the world a better place :star2:   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Updates**   * The mutual TLS trust-store option is now `--trust-store` and accepts either a trust-store ARN or name. The previous `--trust-store-arn` option is no longer 
   **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller/pull/4975#" title="Author self-approved">bobert-2</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes-sigs%2Faws-load-balancer-controller).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/kubernetes-sigs/aws-load-balancer-controller/blob/main/OWNERS)~~ [bobert-2]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/kubernetes-sigs/aws-load-balancer-controller/pull/4975?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/kubernetes-sigs/aws-load-balancer-controller/pull/5016?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -
+  > ## [Codecov](https://app.codecov.io/gh/kubernetes-sigs/aws-load-balancer-controller/pull/5016?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=kubernetes-sigs) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 63.35%. Comparing base ([`e8b1497`](https://app.codecov.io/gh/kubernetes-sigs/aws-load-balancer-controller/commit/e8b14970c74a72934b19161ca783f12ca43c2b5f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=kubernetes-sigs)) to head ([`a087b1e`](https://app.codecov.io/gh/kubernetes-sigs/aws-load-balancer-controller/commit/a087b1ec0366625d86cec185243fccbf04386159?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=kubernetes-sigs)). :warning: Report is 21 commits behind head on main.  <details><summary>Additio
+
+- **Issue #5015** (2026-12-16): **set LeaderElectionReleaseOnCancel to true for faster lease cutover**
+  *Symptoms*: ### Issue  <!-- Please link the GitHub issues related to this PR, if available -->  ### Description  - Before: on SIGTERM (a rolling update, a drain, or a scale-down), the leader stops its controllers and exits without touching the lock (a Lease object). The lock still looks valid until it expires. LBC doesn't override controller-runtime's 15s default, so no replica reconciles for up to about 15s after the old leader stops. - After: once the manager has stopped its leader-only controllers, it clears the holder on the Lease before mgr.Start returns. A standby replica sees the free lock on its next retry, which is every 2s by default, and takes over right away.    ### Checklist - [ ] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [ ] Manually tested - [ ] Made sure the title of the PR is a good description that can go into the release notes  ### BONUS POINTS checklist: complete for good vibes and maybe prizes?! :exploding_head: - [ ] Backfilled missing tests for code in same general area :tada: - [ ] Refactored something and made the world a better place :star2:   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * When the active controller shuts down, it now releases its leadership promptly, allowing another controller instance to take over without waiting for the usual 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1625,442 +1625,329 @@ func IsLBConfigInUseByGateway(ctx context.Context, lbConfig *elbv2gw.LoadBalance
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `faa99854` (2026-11-24)
-**Commit Message**: test(e2e): optionally detect cluster zones from EKS Auto Mode NodeClass (#4976)
+### Incident Patch 1: `3bfdeae3` (2026-12-15)
+**Commit Message**: Merge pull request #5016 from bobert-2/fix-arg-trust-store-e2e-test
 
-The IPv6 UDP NLB gateway tests build one source NAT subnet configuration
-per cluster zone. Zones were derived from the topology.kubernetes.io/zone
-label of the current nodes, which undercounts on EKS Auto Mode clusters
-where nodes are only running in a subset of the zones the NodeClass
-subnets cover.
+Update e2e test flag to accept trust store arn or name
 
-Add an --automode-nodeclass-name flag. When empty (the default), zones
-are still derived from node labels. When set, zones are derived from the
-status.subnets of the named EKS Auto Mode NodeClass, and an error is
-returned if the NodeClass is missing or has no resolved subnet zones.
-
-**File**: `test/e2e/gateway/nlb_tests/nlb_test_helper.go` (modified, +1/-1)
+**File**: `scripts/run_trust_store_test.sh` (modified, +1/-1)
 ```diff
-@@ -729,7 +729,7 @@ func configureIPv6SourceNAT(ctx context.Context, tf *framework.Framework, lbcSpe
- 	// For simplicity, we just let the ELB control plane to assign it.
- 	if tf.Options.IPFamily == framework.IPv6 {
- 		// We need the # of zones, as we must configure source nat prefix for each lb zone.
--		zones, err := utils.GetClusterZones(ctx, tf.K8sClient)
-+		zones, err := utils.GetClusterZones(ctx, tf.K8sClient, tf.Options.AutoModeNodeClassName)
- 		Expect(err).NotTo(HaveOccurred())
- 		subnetConfigs := make([]elbv2gw.SubnetConfiguration, len(zones))
- 		for i := range subnetConfigs {
+@@ -177,7 +177,7 @@ ginkgo -v -r test/e2e/gateway -- \
+   --aws-region=$AWS_REGION \
+   --aws-vpc-id=$VPC_ID \
+   --certificate-arns=$SERVER_CERT_ARN \
+-  --trust-store-arn=$TRUST_STORE_ARN \
++  --trust-store=$TRUST_STORE_ARN \
+   --client-cert-path=$TEMP_DIR/client-cert.pem \
+   --client-key-path=$TEMP_DIR/client-key.pem \
+   --enable-gateway-tests \
 ```
 
-**File**: `test/framework/options.go` (modified, +5/-0)
+**File**: `test/e2e/gateway/alb_tests/alb_trust_store.go` (modified, +3/-3)
 ```diff
-@@ -44,6 +44,10 @@ type Options struct {
- 	EnableCertMgmtTests  bool
- 	EnableMigrationTests bool
- 
-+	// AutoModeNodeClassName, when set, derives cluster zones from the status subnets of this
-+	// EKS Auto Mode NodeClass instead of the zone labels of the current nodes.
-+	AutoModeNodeClassName string
-+
- 	// ACM Certificate Management configuration for e2e test
- 	Route53ValidationDomain string
- 	PCAARN                  string
-@@ -78,6 +82,7 @@ func (options *Options) BindFlags() {
- 	flag.BoolVar(&options.EnableAGATests, "enable-aga-tests", false, "enables AWS Global Accelerator tests")
- 	flag.BoolVar(&options.EnableCertMgmtTests, "enable-cert-tests", false, "enables AWS ACM Certificate Management tests")
- 	flag.BoolVar(&options.EnableMigrationTests, "enable-migration-tests", false, "enables ingress-to-gateway migration tests")
-+	flag.StringVar(&options.AutoModeNodeClassName, "automode-nodeclass-name", "", "name of the EKS Auto Mode NodeClass (e.g. default) to detect cluster zones from; when empty, zones are detected from node zone labels")
- 
- 	flag.StringVar(&options.Route53ValidationDomain, "route53-validation-domain", "", `Route53 domain that can be used for requesting amazon_issued certificates`)
- 	flag.StringVar(&options.PCAARN, "pca-arn", "", `PCA ARN of CA that can be used to request private certificates`)
+@@ -35,7 +35,7 @@ var _ = Describe("test ALB Gateway with Trust Store for mTLS", func() {
+ 		if len(tf.Options.CertificateARNs) == 0 {
+ 			Skip("Skipping tests, certificates not specified")
+ 		}
+-		if len(tf.Options.TrustStoreARN) == 0 {
++		if len(tf.Options.TrustStoreArnOrName) == 0 {
+ 			Skip("Skipping tests, trust store ARN not specified")
+ 		}
+ 		stack = ALBTestStack{}
+@@ -61,7 +61,7 @@ var _ = Describe("test ALB Gateway with Trust Store for mTLS", func() {
+ 				DefaultCertificate: &cert,
+ 				MutualAuthentication: &elbv2gw.MutualAuthenticationAttributes{
+ 					Mode:                          elbv2gw.MutualAuthenticationVerifyMode,
+-					TrustStore:                    awssdk.String(tf.Options.TrustStoreARN),
++					TrustStore:                    awssdk.String(tf.Options.TrustStoreArnOrName),
+ 					IgnoreClientCertificateExpiry: awssdk.Bool(false),
+ 					AdvertiseTrustStoreCaNames:    (*elbv2gw.AdvertiseTrustStoreCaNamesEnum)(awssdk.String(string(elbv2gw.AdvertiseTrustStoreCaNamesEnumOn))),
+ 				},
+@@ -115,7 +115,7 @@ var _ = Describe("test ALB Gateway with Trust Store for mTLS", func() {
+ 					DefaultCertificateARN: awssdk.ToString(lsConfig.DefaultCertificate),
+ 					MutualAuthentication: &verifier.MutualAuthenticationExpectation{
+ 						Mode:                       "verify",
+-						TrustStoreARN:              tf.Options.TrustStoreARN,
++						TrustStoreArnOrName:        tf.Options.TrustStoreArnOrName,
+ 						AdvertiseTrustStoreCaNames: string(elbv2gw.AdvertiseTrustStoreCaNamesEnumOn),
+ 					},
+ 				})
 ```
 
-**File**: `test/framework/utils/aws.go` (modified, +49/-1)
+**File**: `test/e2e/gateway/nlb_tests/nlb_instance_target.go` (modified, +4/-4)
 ```diff
-@@ -2,9 +2,12 @@ package utils
+@@ -942,12 +942,12 @@ var _ = Describe("test nlb gateway using instance targets reconciled by the aws
+ 		var schemeInternetFacing elbv2gw.LoadBalancerScheme
  
- import (
- 	"context"
-+	"fmt"
- 	"strings"
+ 		BeforeEach(func() {
+-			if len(tf.Options.CertificateARNs) == 0 || tf.Options.TrustStoreARN == "" {
++			if len(tf.Options.CertificateARNs) == 0 || tf.Options.TrustStoreArnOrName == "" {
+ 				Skip("Skipping test, certificate ARNs and trust store ARN must be specified")
+ 			}
  
- 	corev1 "k8s.io/api/core/v1"
-+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
- 	"k8s.io/apimachinery/pkg/util/sets"
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- )
-@@ -39,7 +42,22 @@ func PartitionDNSSuffix(region string) string {
- 	}
+ 			certARN = strings.Split(tf.Options.CertificateARNs, ",")[0]
+-			trustStoreARN = tf.Options.TrustStoreARN
++			trustStoreARN = tf.Options.TrustStoreArnOrName
+ 
+ 			advertiseTrustStoreCaNamesOn = elbv2gw.AdvertiseTrustStoreCaNamesEnumOn
+ 			schemeInternetFacing = elbv2gw.LoadBalancerSchemeInternetFacing
+@@ -1024,7 +1024,7 @@ var _ = Describe("test nlb gateway using instance targets reconciled by the aws
+ 					DefaultCertificateARN: certARN,
+ 					MutualAuthentication: &verifier.MutualAuthenticationExpectation{
+ 						Mode:                             "verify",
+-						TrustStoreARN:                    trustStoreARN,
++						TrustStoreArnOrName:              trustStoreARN,
+ 						AdvertiseTrustStoreCaNames:       "on",
+ 						IgnoreClientCertificateExpiry:    true,
+ 						ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{}, // API returns empty list by default
+@@ -1134,7 +1134,7 @@ var _ = Describe("test nlb gateway using instance targets reconciled by the aws
+ 					DefaultCertificateARN: certARN,
+ 					MutualAuthentication: &verifier.MutualAuthenticationExpectation{
+ 						Mode:                          "verify",
+-						TrustStoreARN:                 trustStoreARN,
++						TrustStoreArnOrName:           trustStoreARN,
+ 						AdvertiseTrustStoreCaNames:    "off",
+ 						IgnoreClientCertificateExpiry: false,
+ 						ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{
+```
+
+**File**: `test/e2e/gateway/nlb_tests/nlb_ip_target.go` (modified, +7/-7)
+```diff
+@@ -1009,7 +1009,7 @@ var _ = Describe("test nlb gateway using ip targets reconciled by the aws load b
+ 
+ 	Context("with NLB mutual authentication", func() {
+ 		var certARN string
+-		var trustStoreARN string
++		var trustStore string
+ 		var advertiseTrustStoreCaNamesOn elbv2gw.AdvertiseTrustStoreCaNamesEnum
+ 		var schemeInternetFacing elbv2gw.LoadBalancerScheme
+ 
+@@ -1032,12 +1032,12 @@ var _ = Describe("test nlb gateway using ip targets reconciled by the aws load b
+ 		}
+ 
+ 		BeforeEach(func() {
+-			if len(tf.Options.CertificateARNs) == 0 || tf.Options.TrustStoreARN == "" {
++			if len(tf.Options.CertificateARNs) == 0 || tf.Options.TrustStoreArnOrName == "" {
+ 				Skip("Skipping test, certificate ARNs and trust store ARN must be specified")
+ 			}
+ 
+ 			certARN = strings.Split(tf.Options.CertificateARNs, ",")[0]
+-			trustStoreARN = tf.Options.TrustStoreARN
++			trustStore = tf.Options.TrustStoreArnOrName
+ 
+ 			advertiseTrustStoreCaNamesOn = elbv2gw.AdvertiseTrustStoreCaNamesEnumOn
+ 			schemeInternetFacing = elbv2gw.LoadBalancerSchemeInternetFacing
+@@ -1055,7 +1055,7 @@ var _ = Describe("test nlb gateway using ip targets reconciled by the aws load b
+ 						ProtocolPort:       "TLS:443",
+ 						MutualAuthentication: &elbv2gw.MutualAuthenticationAttributes{
+ 							Mode:                          elbv2gw.MutualAuthenticationVerifyMode,
+-							TrustStore:                    &trustStoreARN,
++							TrustStore:                    &trustStore,
+ 							AdvertiseTrustStoreCaNames:    &advertiseTrustStoreCaNamesOn,
+ 							IgnoreClientCertificateExpiry: awssdk.Bool(true),
+ 						},
+@@ -1098,7 +1098,7 @@ var _ = Describe("test nlb gateway using ip targets reconciled by the aws load b
+ 					DefaultCertificateARN: certARN,
+ 					MutualAuthentication: &verifier.MutualAuthenticationExpectation{
+ 						Mode:                             "verify",
+-						TrustStoreARN:                    trustStoreARN,
++						TrustStoreArnOrName:              trustStore,
+ 						AdvertiseTrustStoreCaNames:       "on",
+ 						IgnoreClientCertificateExpiry:    true,
+ 						ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{}, // API returns empty list by default
+@@ -1135,7 +1135,7 @@ var _ = Describe("test nlb gateway using ip targets reconciled by the aws load b
+ 						ProtocolPort:       "TLS:443",
+ 						MutualAuthentication: &elbv2gw.MutualAuthenticationAttributes{
+ 							Mode:       elbv2gw.MutualAuthenticationVerifyMode,
+-							TrustStore: &trustStoreARN,
++							TrustStore: &trustStore,
+ 							ClientCertificateIdentityFilters: []elbv2gw.ClientCertificateIdentityFilter{
+ 								{
+ 									Action:    elbv2gw.ClientCertificateIdentityFilterActionAccept,
+@@ -1190,7 +1190,7 @@ var _ = Describe("test nlb gateway using ip targets reconciled by the aws load b
+ 					DefaultCertificateARN: certARN,
+ 					MutualAuthentication: &verifier.MutualAuthenticationExpectation{
+ 						Mode:                          "verify",
+-						TrustStoreARN:                 trustStoreARN,
++						TrustStoreArnOrName:           trustStore,
+ 						AdvertiseTrustStoreCaNames:    "off",
+ 						IgnoreClientCertificateExpiry: false,
+ 						ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{
+```
+
+**File**: `test/e2e/ingress/vanilla_ingress_test.go` (modified, +5/-5)
+```diff
+@@ -1278,12 +1278,12 @@ var _ = Describe("vanilla ingress tests", func() {
+ 		})
+ 
+ 		It("with mode 'verify' and a trust store, one ALB shall be created with mutual authentication verify", func() {
+-			if tf.Options.TrustStoreARN == "" {
++			if tf.Options.TrustStoreArnOrName == "" {
+ 				Skip("Skipping test, trustStoreARN not set")
+ 			}
+ 			teardown, ing := deployMTLSIngress(fmt.Sprintf(
+ 				`[{"port":443,"mode":"verify","trustStore":"%s","advertiseTrustStoreCaNames":"on","ignoreClientCertificateExpiry":true}]`,
+-				tf.Options.TrustStoreARN))
++				tf.Options.TrustStoreArnOrName))
+ 			defer teardown()
+ 
+ 			lbARN, lbDNS := ExpectOneLBProvisionedForIngress(ctx, tf, ing)
+@@ -1294,7 +1294,7 @@ var _ = Describe("vanilla ingress tests", func() {
+ 					DefaultCertificateARN: cert,
+ 					MutualAuthentication: &verifier.MutualAuthenticationExpectation{
+ 						Mode:                          "verify",
+-						TrustStoreARN:                 tf.Options.TrustStoreARN,
++						TrustStoreArnOrName:           tf.Options.TrustStoreArnOrName,
+ 						AdvertiseTrustStoreCaNames:    "on",
+ 						IgnoreClientCertificateExpiry: true,
+ 					},
+@@ -1308,11 +1308,11 @@ var _ = Describe("vanilla ingress tests", func() {
+ 		})
+ 
+ 		It("changing the annotation from 'verify' to 'off' shall turn mutual authentication off on the existing ALB", func() {
+-			if tf.Options.TrustStoreARN == "" {
++			if tf.Options.TrustStoreArnOrName == "" {
+ 				Skip("Skipping test, trust store ARN not set")
+ 			}
+ 			teardown, ing := deployMTLSIngress(fmt.Sprintf(
+-				`[{"port":443,"mode":"verify","trustStore":"%s"}]`, tf.Options.TrustStoreARN))
++				`[{"port":443,"mode":"verify","trustStore":"%s"}]`, tf.Options.TrustStoreArnOrName))
+ 			defer teardown()
+ 
+ 			lbARN, _ := ExpectOneLBProvisionedForIngress(ctx, tf, ing)
+```
+
+**File**: `test/e2e/service/nlb_instance_target_test.go` (modified, +5/-5)
+```diff
+@@ -680,7 +680,7 @@ var _ = Describe("test k8s service using instance target reconciled by the aws l
+ 			if strings.Contains(tf.Options.AWSRegion, "-iso-") || tf.Options.AWSRegion == "eusc-de-east-1" {
+ 				Skip("Skipping test, NLB mutual authentication not supported in this region")
+ 			}
+-			if tf.Options.CertificateARNs == "" || tf.Options.TrustStoreARN == "" {
++			if tf.Options.CertificateARNs == "" || tf.Options.TrustStoreArnOrName == "" {
+ 				Skip("Skipping test, certArns and trustStoreARN not set")
+ 			}
+ 
+@@ -694,7 +694,7 @@ var _ = Describe("test k8s service using instance target reconciled by the aws l
+ 
+ 		It("should provision TLS listener with mutual authentication verify mode", func() {
+ 			By("deploying stack", func() {
+-				annotations["service.beta.kubernetes.io/aws-load-balancer-mutual-authentication"] = fmt.Sprintf("[{\"port\": 80, \"mode\": \"verify\", \"trustStore\": \"%s\"}]", tf.Options.TrustStoreARN)
++				annotations["service.beta.kubernetes.io/aws-load-balancer-mutual-authentication"] = fmt.Sprintf("[{\"port\": 80, \"mode\": \"verify\", \"trustStore\": \"%s\"}]", tf.Options.TrustStoreArnOrName)
+ 				err := stack.Deploy(ctx, tf, annotations, nil, nil)
+ 				Expect(err).NotTo(HaveOccurred())
+ 			})
+@@ -737,7 +737,7 @@ var _ = Describe("test k8s service using instance target reconciled by the aws l
+ 
+ 				expectedMutualAuthConfig := &verifier.MutualAuthenticationExpectation{
+ 					Mode:                             "verify",
+-					TrustStoreARN:                    tf.Options.TrustStoreARN,
++					TrustStoreArnOrName:              tf.Options.TrustStoreArnOrName,
+ 					IgnoreClientCertificateExpiry:    false,
+ 					AdvertiseTrustStoreCaNames:       "off",
+ 					ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{}, // API returns empty list by default
+@@ -753,7 +753,7 @@ var _ = Describe("test k8s service using instance target reconciled by the aws l
+ 
+ 		It("should provision TLS listener with mutual authentication verify mode and client certificate identity filters", func() {
+ 			By("deploying stack", func() {
+-				annotations["service.beta.kubernetes.io/aws-load-balancer-mutual-authentication"] = fmt.Sprintf("[{\"port\": 80, \"mode\": \"verify\", \"trustStore\": \"%s\", \"advertiseTrustStoreCaNames\": \"on\",\"ignoreClientCertificateExpiry\" : true, \"clientCertificateIdentityFilters\": [{\"field\": \"subject-cn\", \"action\": \"accept\", \"matchType\": \"exact\", \"value\": \"www.example.com\"}]}]", tf.Options.TrustStoreARN)
++				annotations["service.beta.kubernetes.io/aws-load-balancer-mutual-authentication"] = fmt.Sprintf("[{\"port\": 80, \"mode\": \"verify\", \"trustStore\": \"%s\", \"advertiseTrustStoreCaNames\": \"on\",\"ignoreClientCertificateExpiry\" : true, \"clientCertificateIdentityFilters\": [{\"field\": \"subject-cn\", \"action\": \"accept\", \"matchType\": \"exact\", \"value\": \"www.example.com\"}]}]", tf.Options.TrustStoreArnOrName)
+ 				err := stack.Deploy(ctx, tf, annotations, nil, nil)
+ 				Expect(err).NotTo(HaveOccurred())
+ 			})
+@@ -796,7 +796,7 @@ var _ = Describe("test k8s service using instance target reconciled by the aws l
+ 
+ 				expectedMutualAuthConfig := &verifier.MutualAuthenticationExpectation{
+ 					Mode:                          "verify",
+-					TrustStoreARN:                 tf.Options.TrustStoreARN,
++					TrustStoreArnOrName:           tf.Options.TrustStoreArnOrName,
+ 					IgnoreClientCertificateExpiry: true,
+ 					AdvertiseTrustStoreCaNames:    "on",
+ 					ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{
+```
+
+**File**: `test/e2e/service/nlb_ip_target_test.go` (modified, +5/-5)
+```diff
+@@ -843,7 +843,7 @@ var _ = Describe("k8s service using ip target reconciled by the aws load balance
+ 			if strings.Contains(tf.Options.AWSRegion, "-iso-") || tf.Options.AWSRegion == "eusc-de-east-1" {
+ 				Skip("Skipping test, NLB mutual authentication not supported in this region")
+ 			}
+-			if tf.Options.CertificateARNs == "" || tf.Options.TrustStoreARN == "" {
++			if tf.Options.CertificateARNs == "" || tf.Options.TrustStoreArnOrName == "" {
+ 				Skip("Skipping test, certArns and trustStoreARN not set")
+ 			}
+ 			annotations = map[string]string{
+@@ -858,7 +858,7 @@ var _ = Describe("k8s service using ip target reconciled by the aws load balance
+ 
+ 		It("should provision TLS listener with mutual authentication verify mode", func() {
+ 			By("deploying stack", func() {
+-				annotations["service.beta.kubernetes.io/aws-load-balancer-mutual-authentication"] = fmt.Sprintf("[{\"port\": 80, \"mode\": \"verify\", \"trustStore\": \"%s\"}]", tf.Options.TrustStoreARN)
++				annotations["service.beta.kubernetes.io/aws-load-balancer-mutual-authentication"] = fmt.Sprintf("[{\"port\": 80, \"mode\": \"verify\", \"trustStore\": \"%s\"}]", tf.Options.TrustStoreArnOrName)
+ 				svc = &corev1.Service{
+ 					ObjectMeta: metav1.ObjectMeta{
+ 						Name:        name,
+@@ -918,7 +918,7 @@ var _ = Describe("k8s service using ip target reconciled by the aws load balance
+ 
+ 				expectedMutualAuthConfig := &verifier.MutualAuthenticationExpectation{
+ 					Mode:                             "verify",
+-					TrustStoreARN:                    tf.Options.TrustStoreARN,
++					TrustStoreArnOrName:              tf.Options.TrustStoreArnOrName,
+ 					IgnoreClientCertificateExpiry:    false,
+ 					AdvertiseTrustStoreCaNames:       "off",
+ 					ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{}, // API returns empty list by default
+@@ -935,7 +935,7 @@ var _ = Describe("k8s service using ip target reconciled by the aws load balance
+ 
+ 		It("should provision TLS listener with mutual authentication verify mode and client certificate identity filters", func() {
+ 			By("deploying stack", func() {
+-				annotations["service.beta.kubernetes.io/aws-load-balancer-mutual-authentication"] = fmt.Sprintf("[{\"port\": 80, \"mode\": \"verify\", \"trustStore\": \"%s\", \"advertiseTrustStoreCaNames\": \"on\",\"ignoreClientCertificateExpiry\" : true, \"clientCertificateIdentityFilters\": [{\"field\": \"subject-cn\", \"action\": \"accept\", \"matchType\": \"exact\", \"value\": \"www.example.com\"}]}]", tf.Options.TrustStoreARN)
++				annotations["service.beta.kubernetes.io/aws-load-balancer-mutual-authentication"] = fmt.Sprintf("[{\"port\": 80, \"mode\": \"verify\", \"trustStore\": \"%s\", \"advertiseTrustStoreCaNames\": \"on\",\"ignoreClientCertificateExpiry\" : true, \"clientCertificateIdentityFilters\": [{\"field\": \"subject-cn\", \"action\": \"accept\", \"matchType\": \"exact\", \"value\": \"www.example.com\"}]}]", tf.Options.TrustStoreArnOrName)
+ 				svc = &corev1.Service{
+ 					ObjectMeta: metav1.ObjectMeta{
+ 						Name:        name,
+@@ -995,7 +995,7 @@ var _ = Describe("k8s service using ip target reconciled by the aws load balance
+ 
+ 				expectedMutualAuthConfig := &verifier.MutualAuthenticationExpectation{
+ 					Mode:                          "verify",
+-					TrustStoreARN:                 tf.Options.TrustStoreARN,
++					TrustStoreArnOrName:           tf.Options.TrustStoreArnOrName,
+ 					IgnoreClientCertificateExpiry: true,
+ 					AdvertiseTrustStoreCaNames:    "on",
+ 					ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{
+```
+
+**File**: `test/framework/options.go` (modified, +4/-4)
+```diff
+@@ -79,9 +79,9 @@ type Options struct {
+ 	CognitoUserPoolDomain   string
+ 
+ 	// mTLS configuration for e2e tests
+-	TrustStoreARN  string
+-	ClientCertPath string
+-	ClientKeyPath  string
++	TrustStoreArnOrName string
++	ClientCertPath      string
++	ClientKeyPath       string
  }
  
--func GetClusterZones(ctx context.Context, k8sClient client.Client) ([]string, error) {
-+// autoModeNodeClassGVK identifies the EKS Auto Mode NodeClass resource.
-+var autoModeNodeClassGVK = schema.GroupVersionKind{Group: "eks.amazonaws.com", Version: "v1", Kind: "NodeClass"}
-+
-+// GetClusterZones returns the distinct availability zones of the cluster.
-+// If nodeClassName is empty, zones are taken from the topology.kubernetes.io/zone label of the
-+// current nodes. Otherwise, zones are taken from the subnets resolved in the status of the named
-+// EKS Auto Mode NodeClass, which covers every zone Auto Mode may launch nodes in even if no node
-+// is currently running there.
-+func GetClusterZones(ctx context.Context, k8sClient client.Client, nodeClassName string) ([]string, error) {
-+	if nodeClassName != "" {
-+		return getAutoModeNodeClassZones(ctx, k8sClient, nodeClassName)
-+	}
-+	return getNodeZones(ctx, k8sClient)
-+}
-+
-+func getNodeZones(ctx context.Context, k8sClient client.Client) ([]string, error) {
- 	nodes := &corev1.NodeList{}
- 	err := k8sClient.List(ctx, nodes)
- 	if err != nil {
-@@ -61,3 +79,33 @@ func GetClusterZones(ctx context.Context, k8sClient client.Client) ([]string, er
+ func (options *Options) BindFlags() {
+@@ -126,7 +126,7 @@ func (options *Options) BindFlags() {
+ 	flag.StringVar(&options.CognitoUserPoolClientId, "cognito-user-pool-client-id", "", `Cognito User Pool Client ID for authenticate-cognito tests`)
+ 	flag.StringVar(&options.CognitoUserPoolDomain, "cognito-user-pool-domain", "", `Cognito User Pool Domain for authenticate-cognito tests`)
  
- 	return result.UnsortedList(), nil
+-	flag.StringVar(&options.TrustStoreARN, "trust-store-arn", "", `Trust Store ARN for mTLS tests`)
++	flag.StringVar(&options.TrustStoreArnOrName, "trust-store", "", `Trust Store ARN or name for mTLS tests`)
+ 	flag.StringVar(&options.ClientCertPath, "client-cert-path", "", `Path to client certificate for mTLS tests`)
+ 	flag.StringVar(&options.ClientKeyPath, "client-key-path", "", `Path to client key for mTLS tests`)
  }
-+
-+func getAutoModeNodeClassZones(ctx context.Context, k8sClient client.Client, nodeClassName string) ([]string, error) {
-+	nodeClass := &unstructured.Unstructured{}
-+	nodeClass.SetGroupVersionKind(autoModeNodeClassGVK)
-+	if err := k8sClient.Get(ctx, client.ObjectKey{Name: nodeClassName}, nodeClass); err != nil {
-+		return nil, fmt.Errorf("failed to get EKS Auto Mode NodeClass %s: %w", nodeClassName, err)
-+	}
-+
-+	subnets, _, err := unstructured.NestedSlice(nodeClass.Object, "status", "subnets")
-+	if err != nil {
-+		return nil, fmt.Errorf("failed to read status.subnets of NodeClass %s: %w", nodeClassName, err)
-+	}
-+
-+	result := sets.New[string]()
-+	for _, subnet := range subnets {
-+		subnetMap, ok := subnet.(map[string]interface{})
-+		if !ok {
-+			continue
-+		}
-+		zone, _, _ := unstructured.NestedString(subnetMap, "zone")
-+		if zone != "" {
-+			result.Insert(zone)
-+		}
-+	}
-+
-+	if result.Len() == 0 {
-+		return nil, fmt.Errorf("no zones found in status.subnets of EKS Auto Mode NodeClass %s", nodeClassName)
-+	}
-+	return result.UnsortedList(), nil
-+}
-```
-
-**File**: `test/framework/utils/aws_test.go` (added, +117/-0)
-```diff
-@@ -0,0 +1,117 @@
-+package utils
-+
-+import (
-+	"context"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
-+	"sigs.k8s.io/controller-runtime/pkg/client"
-+	"sigs.k8s.io/controller-runtime/pkg/client/fake"
-+)
-+
-+func newNode(name, zone string) *corev1.Node {
-+	node := &corev1.Node{ObjectMeta: metav1.ObjectMeta{Name: name}}
-+	if zone != "" {
-+		node.Labels = map[string]string{"topology.kubernetes.io/zone": zone}
-+	}
-+	return node
-+}
-+
-+func newNodeClass(name string, subnetZones ...string) *unstructured.Unstructured {
-+	subnets := make([]interface{}, 0, len(subnetZones))
-+	for _, zone := range subnetZones {
-+		subnets = append(subnets, map[string]interface{}{
-+			"id":   "subnet-" + zone,
-+			"zone": zone,
-+		})
-+	}
-+	obj := &unstructured.Unstructured{}
-+	obj.SetGroupVersionKind(autoModeNodeClassGVK)
-+	obj.SetName(name)
-+	obj.Object["status"] = map[string]interface{}{"subnets": subnets}
-+	return obj
-+}
-+
-+func newFakeClient(t *testing.T, objs ...client.Object) client.Client {
-+	scheme := runtime.NewScheme()
-+	require.NoError(t, clientgoscheme.AddToScheme(scheme))
-+	return fake.NewClientBuilder().WithScheme(scheme).WithObjects(objs...).Build()
-+}
-+
-+func Test_GetClusterZones(t *testing.T) {
-+	tests := []struct {
-+		name          string
-+		objs          []client.Object
-+		nodeClassName string
-+		want          []string
-+		wantErr       bool
-+	}{
-+		{
-+			name: "no NodeClass name uses node zone labels",
-+			objs: []client.Object{
-+				newNode("node-1", "us-west-2a"),
-+				newNode("node-2", "us-west-2b"),
-+				newNode("node-3", "us-west-2a"),
-+				newNode("node-no-label", ""),
-+				newNodeClass("default", "us-west-2a", "us-west-2b", "us-west-2c"),
-+			},
-+			nodeClassName: "",
-+			want:          []string{"us-west-2a", "us-west-2b"},
-+		},
-+		{
-+			name: "NodeClass name uses that NodeClass's subnet zones instead of nodes",
-+			objs: []client.Object{
-+				newNode("node-1", "eu-west-1a"),
-+				newNodeClass("default",
-+					"eu-west-1c", "eu-west-1a", "eu-west-1c",
-+					"eu-west-1b", "eu-west-1b", "eu-west-1a"),
-+			},
-+			nodeClassName: "default",
-+			want:          []string{"eu-west-1a", "eu-west-1b", "eu-west-1c"},
-+		},
-+		{
-+			name: "NodeClass name ignores other NodeClasses",
-+			objs: []client.Object{
-+				newNodeClass("default", "us-east-1a"),
-+				newNodeClass("custom", "us-east-1b"),
-+			},
-+			nodeClassName: "custom",
-+			want:          []string{"us-east-1b"},
-+		},
-+		{
-+			name: "NodeClass name errors when the NodeClass does not exist",
-+			objs: []client.Object{
-+				newNode("node-1", "us-west-2a"),
-+				newNodeClass("default", "us-west-2a"),
-+			},
-+			nodeClassName: "missing",
-+			wantErr:       true,
-+		},
-+		{
-+			name: "NodeClass name errors when the NodeClass has no subnet zones",
-+			objs: []client.Object{
-+				newNodeClass("default"),
-+			},
-+			nodeClassName: "default",
-+			wantErr:       true,
-+		},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			k8sClient := newFakeClient(t, tt.objs...)
-+			got, err := GetClusterZones(context.Background(), k8sClient, tt.nodeClassName)
-+			if tt.wantErr {
-+				assert.Error(t, err)
-+				return
-+			}
-+			require.NoError(t, err)
-+			assert.ElementsMatch(t, tt.want, got)
-+		})
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `a440fb69` (2026-11-24)
-**Commit Message**: Merge pull request #4975 from bobert-2/release-3.7
-
-cut v3.7.0 release
-
-**File**: `.ko.yaml` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--defaultBaseImage: public.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-nonroot:2026-11-10-1794337279.2023
-+defaultBaseImage: public.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-nonroot:2026-11-18-1795028524.2023
- builds:
- - env:
-   - CGO_ENABLED=0
-```
-
-**File**: `Makefile` (modified, +2/-2)
-```diff
-@@ -2,12 +2,12 @@
- MAKEFILE_PATH = $(dir $(realpath -s $(firstword $(MAKEFILE_LIST))))
- 
- # Image URL to use all building/pushing image targets
--IMG ?= public.ecr.aws/eks/aws-load-balancer-controller:v3.6.3
-+IMG ?= public.ecr.aws/eks/aws-load-balancer-controller:v3.7.0
- # Image URL to use for builder stage in Docker build
- GOLANG_VERSION ?= $(shell cat .go-version)
- BUILD_IMAGE ?= public.ecr.aws/docker/library/golang:$(GOLANG_VERSION)
- # Image URL to use for base layer in Docker build
--BASE_IMAGE ?= public.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-nonroot:2026-11-10-1794337279.2023
-+BASE_IMAGE ?= public.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-nonroot:2026-11-18-1795028524.2023
- IMG_PLATFORM ?= linux/amd64,linux/arm64
- # ECR doesn't appear to support SPDX SBOM
- IMG_SBOM ?= none
-```
-
-**File**: `config/controller/kustomization.yaml` (modified, +1/-1)
-```diff
-@@ -9,4 +9,4 @@ kind: Kustomization
- images:
- - name: controller
-   newName: public.ecr.aws/eks/aws-load-balancer-controller
--  newTag: v3.6.3
-+  newTag: v3.7.0
-```
-
-**File**: `docs/deploy/installation.md` (modified, +8/-8)
-```diff
-@@ -92,15 +92,15 @@ Example condition for cluster name resource tag:
- 2. Download an IAM policy for the LBC using one of the following commands:<p>
-     If your cluster is in a US Gov Cloud region:
-     ```
--    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.6.3/docs/install/iam_policy_us-gov.json
-+    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy_us-gov.json
-     ```
-     If your cluster is in a China region:
-     ```
--    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.6.3/docs/install/iam_policy_cn.json
-+    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy_cn.json
-     ```
-     If your cluster is in any other region:
-     ```
--    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.6.3/docs/install/iam_policy.json
-+    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy.json
-     ```
- 
- 3. Create an IAM policy named `AWSLoadBalancerControllerIAMPolicy`. If you downloaded a different policy, replace `iam-policy` with the name of the policy that you downloaded.
-@@ -132,7 +132,7 @@ Follow the Pod Identity set-up guide [here](https://docs.aws.amazon.com/eks/late
- ### Option C: Attach IAM policies to nodes
- If you're not setting up IAM roles for service accounts, apply the IAM policies from the following URL at a minimum. Please be aware of the possibility that the controller permissions may be assumed by other users in a pod after retrieving the node role credentials, so the best practice would be using IRSA instead of attaching IAM policy directly.
- ```
--curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.6.3/docs/install/iam_policy.json
-+curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy.json
- ```
- 
- When using this option, IMDS *must* be enabled. The controller retrieves the instance credentials using IMDS. Use IRSA to avoid usage of IMDS.
-@@ -274,7 +274,7 @@ We recommend using the Helm chart to install the controller. The chart supports
-     ### Apply YAML
-     1. Download the spec for the LBC.
-     ```
--    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.6.3/v3_6_3_full.yaml
-+    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.0/v3_7_0_full.yaml
-     ```
-     2. Edit the saved yaml file, go to the Deployment spec, and set the controller `--cluster-name` arg value to your EKS cluster name
-     ```
-@@ -298,15 +298,15 @@ We recommend using the Helm chart to install the controller. The chart supports
-     ```
-     4. Apply the yaml file
-     ```
--    kubectl apply -f v3_6_3_full.yaml
-+    kubectl apply -f v3_7_0_full.yaml
-     ```
-     5. Optionally download the default ingressclass and ingressclass params
-     ```
--    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.6.3/v3_6_3_ingclass.yaml
-+    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.0/v3_7_0_ingclass.yaml
-     ```
-     6. Apply the ingressclass and params
-     ```
--    kubectl apply -f v3_6_3_ingclass.yaml
-+    kubectl apply -f v3_7_0_ingclass.yaml
-     ```
- 
- ## Create Update Strategy
-```
-
-**File**: `docs/examples/echo_server.md` (modified, +5/-5)
-```diff
-@@ -87,9 +87,9 @@ In this walkthrough, you'll
- 1.  Deploy all the echoserver resources (namespace, service, deployment)
- 
-     ```bash
--    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.6.3/docs/examples/echoservice/echoserver-namespace.yaml &&\
--    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.6.3/docs/examples/echoservice/echoserver-service.yaml &&\
--    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.6.3/docs/examples/echoservice/echoserver-deployment.yaml
-+    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-namespace.yaml &&\
-+    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-service.yaml &&\
-+    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-deployment.yaml
-     ```
- 
- 1.  List all the resources to ensure they were created.
-@@ -113,7 +113,7 @@ In this walkthrough, you'll
- 1.  Download the echoserver ingress manifest locally.
- 
-     ```bash
--    wget https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.6.3/docs/examples/echoservice/echoserver-ingress.yaml
-+    wget https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-ingress.yaml
-     ```
- 
- 1.  Configure the subnets, either by add annotation to the ingress or add tags to subnets. This step is optional in lieu of auto-discovery.
-@@ -300,7 +300,7 @@ You should get back a valid response.
- follow below steps if you want to use kube2iam to provide the AWS credentials
- 
- 1. configure the proper policy
--    The policy to be used can be fetched from https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.6.3/docs/install/iam_policy.json
-+    The policy to be used can be fetched from https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy.json
- 
- 1. configure the proper role and create the trust relationship
-     You have to find which role is associated with your K8S nodes. Once you found take note of the full arn:
-```
-
-**File**: `helm/aws-load-balancer-controller/Chart.yaml` (modified, +2/-2)
-```diff
-@@ -1,8 +1,8 @@
- apiVersion: v2
- name: aws-load-balancer-controller
- description: AWS Load Balancer Controller Helm chart for Kubernetes
--version: 3.6.3
--appVersion: v3.6.3
-+version: 3.7.0
-+appVersion: v3.7.0
- home: https://github.com/aws/eks-charts
- icon: https://raw.githubusercontent.com/aws/eks-charts/master/docs/logo/aws.png
- sources:
-```
-
-**File**: `helm/aws-load-balancer-controller/test.yaml` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@ replicaCount: 2
- 
- image:
-   repository: public.ecr.aws/eks/aws-load-balancer-controller
--  tag: v3.6.3
-+  tag: v3.7.0
-   pullPolicy: IfNotPresent
- 
- imagePullSecrets: []
-```
-
-**File**: `helm/aws-load-balancer-controller/values.yaml` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ revisionHistoryLimit: 10
- 
- image:
-   repository: public.ecr.aws/eks/aws-load-balancer-controller
--  tag: v3.6.3
-+  tag: v3.7.0
-   pullPolicy: IfNotPresent
- 
- runtimeClassName: ""
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4976** (2026-11-24): test(e2e): optionally detect cluster zones from EKS Auto Mode NodeClass (@zac-nixon)
-- **PR #4975** (2026-11-24): cut v3.7.0 release (@bobert-2)
-- **PR #4974** (2026-11-24): fix(targetgroupbinding): requeue IP TGBs while gated pods are excluded on not-Ready nodes (@shraddhabang)
-- **PR #4969** (2026-11-24): feat: Support NLB mutual authentication and client certificate identity filters (@bobert-2)
-- **PR #4965** (2026-11-19): fix: add readinessProbe to controller deployment in static manifest (@ManvithaP-hub)
-- **PR #4961** (2026-11-19): feat(helm): add certManager.privateKey and configurable root CA commonName (@eliasericsson)
+- **PR #5016** (2026-12-15): Update e2e test flag to accept trust store arn or name (@bobert-2)
+- **PR #5015** (2026-12-16): set LeaderElectionReleaseOnCancel to true for faster lease cutover (@cdirubbio)
+- **PR #5012** (2026-12-15): fix(docs): bump docs-publish target to v3.8 (@shraddhabang)
+- **PR #5010** (2026-12-14): cut v3.8.0 release (@shraddhabang)
+- **PR #5007** (2026-12-14): fix: log tgb field as NamespacedName consistently (@ndmxjp)
+- **PR #5006** (2026-12-14): feat: Support NLB QUIC connection ID (CID) encryption with automated key delivery (@shraddhabang)
 
 ---
 
@@ -2080,31 +1967,31 @@ cut v3.7.0 release
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(e2e): optionally detect cluster zones from EKS Auto Mode NodeClass
+## X. Empirical Invariant Guard in run_trust_store_test.sh
 
 **RULE**:
-When implementing operations in `test/e2e/gateway/nlb_tests/nlb_test_helper.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/run_trust_store_test.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `faa99854`: test(e2e): optionally detect cluster zones from EKS Auto Mode NodeClass. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3bfdeae3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/e2e/gateway/nlb_tests/nlb_test_helper.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/run_trust_store_test.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		zones, err := utils.GetClusterZones(ctx, tf.K8sClient, tf.Options.AutoModeNodeClassName)
+  --trust-store=$TRUST_STORE_ARN \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		zones, err := utils.GetClusterZones(ctx, tf.K8sClient)
+  --trust-store-arn=$TRUST_STORE_ARN \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `faa99854` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3bfdeae3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

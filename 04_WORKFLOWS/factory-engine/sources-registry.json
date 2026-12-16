@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T14:07:21.190Z",
-    "lastVerified": "2026-12-16T14:07:21.190Z",
+    "lastChecked": "2026-12-16T14:21:14.114Z",
+    "lastVerified": "2026-12-16T14:21:14.114Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-16T12:50:43.603Z",
+    "lastChecked": "2026-12-16T14:21:10.654Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-16T12:50:43.603Z"
+    "lastVerified": "2026-12-16T14:21:10.654Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -463,14 +463,14 @@
     "officialUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T09:56:21.763Z",
-    "lastVerified": "2026-12-15T09:56:21.763Z",
+    "lastChecked": "2026-12-16T14:21:07.402Z",
+    "lastVerified": "2026-12-16T14:21:07.402Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
-    "contentHash": "85bbdd6253384f51d0b03d1766a9ff1196c4babfdc4b0b5f5928196055381e68",
+    "contentHash": "c2d06ebe8593feb016ca37bf74141997c5e42c721084ea994401e1e58556678e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -949,14 +949,14 @@
     "officialUrl": "https://github.com/mattermost/mattermost",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-13T08:53:52.486Z",
-    "lastVerified": "2026-12-13T08:53:52.486Z",
+    "lastChecked": "2026-12-16T14:21:05.511Z",
+    "lastVerified": "2026-12-16T14:21:05.511Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mattermost-mattermost",
-    "contentHash": "1d95e7cd6491bc409f3319630f93eead6994675b76771052625a42a1670244d4",
-    "promotedRulesCount": 3,
-    "recentFixesCount": 12,
+    "contentHash": "6d1b4058d6136838b01a486a01e0f7f21671b524d1e0043e1b21bbeee7c18464",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1208,12 +1208,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "freenet-freenet-core": {
-    "name": "freenet/freenet-core",
+    "name": "freenet-core",
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T05:44:43.149Z",
-    "lastVerified": "2026-12-16T05:44:43.149Z",
+    "lastChecked": "2026-12-16T14:21:05.408Z",
+    "lastVerified": "2026-12-16T14:21:05.408Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
@@ -1222,7 +1222,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a640682a"
   },
   "tursodatabase-turso": {
     "name": "tursodatabase/turso",
@@ -2305,12 +2306,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "zeronsh-zeron": {
-    "name": "zeronsh/zeron",
+    "name": "zeron",
     "officialUrl": "https://github.com/zeronsh/zeron",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T00:09:54.470Z",
-    "lastVerified": "2026-12-15T00:09:54.470Z",
+    "lastChecked": "2026-12-16T14:20:55.441Z",
+    "lastVerified": "2026-12-16T14:20:55.441Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zeronsh-zeron",
@@ -2319,7 +2320,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "83e15135"
   },
   "hf-comfy-org-qwen-image-2.1": {
     "name": "Comfy-Org/Qwen-Image-2.1",
@@ -5993,9 +5995,9 @@
   "olric-data-olric": {
     "name": "olric",
     "officialUrl": "https://github.com/olric-data/olric",
-    "lastChecked": "2026-12-15T06:48:00.913Z",
+    "lastChecked": "2026-12-16T14:21:08.309Z",
     "revisionIdentifier": "f70c1572",
-    "lastVerified": "2026-12-15T06:48:00.913Z"
+    "lastVerified": "2026-12-16T14:21:08.309Z"
   },
   "vercel-labs-opensrc": {
     "name": "opensrc",
@@ -12615,6 +12617,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy",
     "contentHash": "5062efda74ac346944f25e5a12618f5a4f00395b50d954592b5b82520647e464",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-baidu-unlimited-ocr-2": {
+    "name": "baidu/Unlimited-OCR-2",
+    "officialUrl": "https://huggingface.co/baidu/Unlimited-OCR-2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T14:20:58.027Z",
+    "lastVerified": "2026-12-16T14:20:58.027Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
+    "contentHash": "f479232f1971272bf0fa2a89644bd0443f92eb05f176b2cb658d2729477d0772",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

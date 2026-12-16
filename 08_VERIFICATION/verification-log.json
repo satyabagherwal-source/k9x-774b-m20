@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-LHYI",
-    "timestamp": "2026-12-14T11:48:29.610Z",
-    "repository": "weaviate/weaviate",
-    "learningId": "learn-github-weaviate-weaviate",
-    "contentHash": "2cde2455428fb9a1a0df99c8252ca99d32650008d3568b2000e9b586d2ba60c2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-8KZE",
-    "timestamp": "2026-12-14T12:06:26.618Z",
-    "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
-    "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
-    "contentHash": "5edd1abd954f67bc49f1ffebfe576aa85c668674910393c076d61486d5d09d3a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-8NXR",
-    "timestamp": "2026-12-14T12:06:30.447Z",
-    "repository": "meta/folly",
-    "learningId": "learn-github-meta-folly",
-    "contentHash": "3f8bd3a9b6b5b845b545d483ee980e1f7e37203e04203e5c50e7232808229fda",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-8YIX",
     "timestamp": "2026-12-14T12:06:44.169Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7445,51 @@
     "repository": "nginx/kubernetes-ingress",
     "learningId": "learn-github-nginx-kubernetes-ingress",
     "contentHash": "672e26e7be50ca22d896f09d0099dde4a12f226bebf064bc4005bc5406e5acdd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-XB6C",
+    "timestamp": "2026-12-16T14:20:59.220Z",
+    "repository": "baidu/Unlimited-OCR-2",
+    "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
+    "contentHash": "f479232f1971272bf0fa2a89644bd0443f92eb05f176b2cb658d2729477d0772",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-XHPI",
+    "timestamp": "2026-12-16T14:21:07.686Z",
+    "repository": "mattermost/mattermost",
+    "learningId": "learn-github-mattermost-mattermost",
+    "contentHash": "6d1b4058d6136838b01a486a01e0f7f21671b524d1e0043e1b21bbeee7c18464",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-XJCG",
+    "timestamp": "2026-12-16T14:21:09.808Z",
+    "repository": "kubernetes-sigs/aws-load-balancer-controller",
+    "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
+    "contentHash": "c2d06ebe8593feb016ca37bf74141997c5e42c721084ea994401e1e58556678e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

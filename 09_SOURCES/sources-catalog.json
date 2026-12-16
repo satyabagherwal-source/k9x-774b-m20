@@ -2333,10 +2333,10 @@
     "repository": "mattermost/mattermost",
     "platform": "github",
     "sourceUrl": "https://github.com/mattermost/mattermost",
-    "sourceVersion": "eafd89bc",
+    "sourceVersion": "a97e664e",
     "license": "NOASSERTION",
-    "contentHash": "1d95e7cd6491bc409f3319630f93eead6994675b76771052625a42a1670244d4",
-    "lastHarvestedAt": "2026-12-13T08:55:18.727Z",
+    "contentHash": "6d1b4058d6136838b01a486a01e0f7f21671b524d1e0043e1b21bbeee7c18464",
+    "lastHarvestedAt": "2026-12-16T14:21:07.694Z",
     "learningId": "learn-github-mattermost-mattermost"
   },
   "chaos-mesh-chaos-mesh": {
@@ -6703,10 +6703,10 @@
     "repository": "kubernetes-sigs/aws-load-balancer-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-    "sourceVersion": "1091d982",
+    "sourceVersion": "6915c742",
     "license": "Apache-2.0",
-    "contentHash": "85bbdd6253384f51d0b03d1766a9ff1196c4babfdc4b0b5f5928196055381e68",
-    "lastHarvestedAt": "2026-12-15T09:56:33.454Z",
+    "contentHash": "c2d06ebe8593feb016ca37bf74141997c5e42c721084ea994401e1e58556678e",
+    "lastHarvestedAt": "2026-12-16T14:21:09.815Z",
     "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller"
   },
   "qdrant-qdrant": {
@@ -10915,8 +10915,8 @@
     "sourceUrl": "https://huggingface.co/baidu/Unlimited-OCR-2",
     "sourceVersion": "hf-baidu-unlimited-ocr-2",
     "license": "Open-Source",
-    "contentHash": "26217527f325956ea8886905a9200952ff2b24a74c84e2ffc0fbe83febbaafb9",
-    "lastHarvestedAt": "2026-12-08T09:50:55.873Z",
+    "contentHash": "f479232f1971272bf0fa2a89644bd0443f92eb05f176b2cb658d2729477d0772",
+    "lastHarvestedAt": "2026-12-16T14:20:59.226Z",
     "learningId": "learn-huggingface-baidu-unlimited-ocr-2"
   },
   "joooook-12306-mcp": {

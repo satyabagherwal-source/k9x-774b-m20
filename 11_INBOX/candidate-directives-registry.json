@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T14:07:24.827Z",
+  "last_updated": "2026-12-16T14:21:19.670Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156562,6 +156562,46 @@
       "source_repo": "nginx-kubernetes-ingress",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-ADA112-prevent-skipping-nginx-reloads-when-a-re.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-XORX",
+      "directive_title": "flaky TestCreatePost/MM-40016",
+      "source_repo": "mattermost-mattermost-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XORX-flaky-testcreatepost-mm-40016.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-XQYD",
+      "directive_title": "Empirical Invariant Guard in run_trust_store_test.sh",
+      "source_repo": "kubernetes-sigs-aws-load-balancer-controller-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XQYD-empirical-invariant-guard-in-run_trust_store_test-sh.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-2C7E45",
+      "directive_title": "flaky TestCreatePost/MM-40016",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mattermost-mattermost",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2C7E45-flaky-testcreatepost-mm-40016.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-REV-43950E",
+      "directive_title": "Empirical Invariant Guard in run_trust_store_test.sh",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kubernetes-sigs-aws-load-balancer-controller",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-43950E-empirical-invariant-guard-in-run-trust-s.md",
       "staged_date": "2026-12-16"
     }
   ]

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T14:07:17.371Z",
-  "total_cycles_completed": 18290,
-  "total_learnings_persisted": 18290,
-  "total_rules_promoted": 15615,
+  "last_updated": "2026-12-16T14:21:09.823Z",
+  "total_cycles_completed": 18293,
+  "total_learnings_persisted": 18293,
+  "total_rules_promoted": 15617,
   "history": [
-    {
-      "timestamp": "2026-12-15T21:48:12.218Z",
-      "repository": "PeerDB-io/peerdb",
-      "learningId": "learn-github-peerdb-io-peerdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T21:49:31.400Z",
-      "repository": "rollup/rollup",
-      "learningId": "learn-github-rollup-rollup",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T22:03:34.149Z",
-      "repository": "zenbu-labs/terminal-browser",
-      "learningId": "learn-github-zenbu-labs-terminal-browser",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T22:15:27.354Z",
       "repository": "databendlabs/databend",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-16T14:07:17.371Z",
       "repository": "nginx/kubernetes-ingress",
       "learningId": "learn-github-nginx-kubernetes-ingress",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T14:20:59.235Z",
+      "repository": "baidu/Unlimited-OCR-2",
+      "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T14:21:07.706Z",
+      "repository": "mattermost/mattermost",
+      "learningId": "learn-github-mattermost-mattermost",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T14:21:09.823Z",
+      "repository": "kubernetes-sigs/aws-load-balancer-controller",
+      "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
