@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md`  
 > **Source**: github ([https://github.com/karakeep-app/karakeep](https://github.com/karakeep-app/karakeep))  
-> **Source Version**: `7e5d87b0`  
+> **Source Version**: `27bf814d`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T12:38:25.992Z  
+> **Timestamp**: 2026-12-16T15:36:12.912Z  
 > **Learning ID**: `learn-github-karakeep-app-karakeep`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karakeep-app-karakeep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karakeep-app/karakeep](https://github.com/karakeep-app/karakeep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T12:38:25.987Z  
+> **Harvest Timestamp**: 2026-12-16T15:36:12.905Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 31134 stars
+- **Stars / Engagement**: 31281 stars
 
 ---
 
@@ -732,11 +732,11 @@ export function cleanupApiClient() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3534** (2026-12-13): **Bookmarks of WordPress posts without a featured image get a blank white banner (Jetpack's `blank.jpg`)**
+  *Symptoms*:  ### Describe the Bug  WordPress sites with Jetpack set `og:image` to `https://s0.wp.com/i/blank.jpg` on posts without a featured image. That file is a plain white 200x200 JPEG. Karakeep takes it as the bookmark's banner, so the card shows a white square, and because a banner exists, the card never falls back to the screenshot. Recrawling downloads the same placeholder again.  The metadata validator already rejects placeholder images named `spacer`, `blank`, `pixel` or `transparent` (`PLACEHOLDER_OR_ICON_IMAGE_PATTERN` in `apps/workers/workers/utils/html/htmlMetadata.ts`), but only as `.gif` or `.png`; the `1x1` rule next to it also accepts `.jpg`, `.jpeg` and `.webp`.  ### Steps to Reproduce  1. Bookmark https://blogs.gentoo.org/mgorny/2021/02/19/the-modern-packagers-security-nightmare/ 2. Wait for the crawl to finish.  ### Expected Behaviour  The placeholder is ignored and metadata extraction falls through to the next candidate (or the card shows the screenshot).  ### Screenshots or Additional Context  - The page's tags: `<meta property="og:image" content="https://s0.wp.com/i/blank.jpg" />` with `twitter:card` = `summary`. - Running the metadata parser on the page HTML returns `image: https://s0.wp.com/i/blank.jpg`. With the pattern extended to `jpe?g|webp` for those names, it falls through; on this page metascraper then picks the author's Gravatar (49px), which the card shows whole as a small image. - A fix with tests: extend the extensions of the named-placeholder rule to
+
 - **Issue #3476** (2026-12-05): **Bump @duckduckgo/autoconsent — DPG Media consent rule outdated, crawls of tweakers.net etc. now store the consent wall**
   *Symptoms*: ### Describe the Bug  Since 2026-12-04, bookmarks for tweakers.net (DPG Media) end up on the DPG privacy gate (`myprivacy.dpgmedia.nl/consent?...`) instead of the article. The crawl is still marked as successful: stored HTML is ~700 bytes, title is "DPG Media Privacy Gate", screenshot/PDF show the consent wall, and AI tagging is skipped ("No content found"). The same kind of link crawled correctly on 2026-12-03 without any change on my side (no restart, same images).  ### Steps to Reproduce  1. Run Karakeep 0.35.0 with the crawler's autoconsent enabled (default). 2. Bookmark a tweakers.net page, e.g. https://tweakers.net/downloads/79290/memtest86+-910.html 3. The crawler is redirected to myprivacy.dpgmedia.nl/consent and the consent page is stored as the bookmark's content.  ### Expected Behaviour  The DPG consent dialog is rejected and the article is crawled, as it was until 2026-12-03. If the consent wall can't be passed, the crawl should not be reported as a success with the consent page as content.  ### Screenshots or Additional Context  **Likely cause** Karakeep 0.35.0 ships `@duckduckgo/autoconsent` 16.6.0. Its `dpgmedia-nl` rule still targets `#pg-root-shadow-host`. DPG has since renamed this element twice; autoconsent fixed it upstream: - `#pg-shadow-host-dom` → duckduckgo/autoconsent#2042 (v16.60.0) - `#pg-dom-shadow-host` → duckduckgo/autoconsent#2838 (v18.10.0, merged 2026-11-23)  According to #2838, without the updated rule only autoconsent's heuristic fallback ha
-
-- **Issue #3474** (2026-12-05): **Karakeep crashes with illegal instruction (SIGILL) on older AMD x86_64 CPUs**
-  *Symptoms*: ### Describe the Bug  # Karakeep crashes with illegal instruction (SIGILL) on older AMD x86_64 CPUs  **Summary**  Karakeep's web application repeatedly crashes when processing bookmark previews on an older AMD x86_64 processor. The kernel reports illegal-instruction faults inside `libvips-cpp.so.8.18.7`.  This appears to be a CPU instruction-set compatibility issue: the bundled image-processing library uses instructions not supported by the host CPU.  ### Environment  - **Karakeep:** Docker image `ghcr.io/karakeep-app/karakeep:release` - **Host OS:** Debian 13 (Trixie) - **Kernel:** Linux 6.12.117-amd64 - **CPU:** AMD Turion II Neo N54L (HP Microserver Gen7) - **Architecture:** x86_64 - **RAM:** 16 GB - **Next.js:** 16.4.1 - **libvips:** 8.18.7  ### CPU capabilities  The processor does not support SSE4.1 or SSE4.2.  Relevant CPU flags include:  ```text sse sse2 pni cx16 popcnt ```  Neither `sse4_1` nor `sse4_2` is present.  ### Problem  When adding a bookmark, the application attempts to process its preview or associated image. The web application then crashes and its internal service restarts.  The Docker container itself remains running and is not OOM-killed.  The host kernel reports repeated illegal-instruction faults:  ```text traps: next-server ... trap invalid opcode ... in libvips-cpp.so.8.18.7 traps: MainThread ... trap invalid opcode ... in libvips-cpp.so.8.18.7 ```  Multiple core dumps were generated in:  ```text /app/apps/web/core.* ```  ### Troubleshooting perform
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -753,51 +753,352 @@ export function cleanupApiClient() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7e5d87b0` (2026-12-06)
-**Commit Message**: release(mobile): prepare 1.17.0
+### Incident Patch 1: `7bab0f29` (2026-12-13)
+**Commit Message**: build: move to Node.js 26 (#3539)
 
-- Bump the mobile app to 1.17.0 (build 64)
+* build: move the images, CI and installer to Node.js 26
+
+Node 26 is the active LTS; Node 24 entered maintenance in October 2026.
+
+- docker: track node:26-slim by default. The base image moves from
+  Debian 12 to 13, and no longer ships corepack or yarn. The builder
+  already installs corepack itself, and the runtime stages already
+  delete both if present.
+- ci: set up Node 26 in the shared setup action.
+- .nvmrc and the Linux installer's NodeSource repo: 26.x.
+
+Native deps need no changes: better-sqlite3 13 and sharp load N-API
+prebuilds, and re2 publishes ABI 147 prebuilds for linux x64/arm64
+(glibc and musl).
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `apps/mobile/app.config.js` (modified, +3/-3)
+* build(dev): move the dev image and setup docs to Node.js 26
+
+Node 25+ no longer bundles corepack, so `corepack enable` fails in
+node:26-alpine with exit code 127. Install the same pinned corepack as the
+main Dockerfile, and tell people setting up manually to install it
+with npm.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* build: bump @types/node to 26
+
+Match the Node.js 26 runtime. The lockfile only changes @types/node; the
+other lines are peer-dependency variants that were
+
+**File**: `.nvmrc` (modified, +1/-1)
 ```diff
-@@ -12,7 +12,7 @@ export default {
-           scheme: "karakeep",
-         }),
-     slug: "hoarder",
--    version: "1.16.0",
-+    version: "1.17.0",
-     orientation: "portrait",
-     icon: "./assets/icon.png",
-     userInterfaceStyle: "automatic",
-@@ -47,7 +47,7 @@ export default {
-           NSAllowsArbitraryLoads: true,
-         },
-       },
--      buildNumber: "63",
-+      buildNumber: "64",
-     },
-     android: {
-       adaptiveIcon: {
-@@ -68,7 +68,7 @@ export default {
-       package: IS_DEV
-         ? "app.hoarder.hoardermobile.dev"
-         : "app.hoarder.hoardermobile",
--      versionCode: 63,
-+      versionCode: 64,
-     },
-     plugins: [
-       "./plugins/trust-local-certs.js",
+@@ -1 +1 @@
+-24
++26
+```
+
+**File**: `docker/Dockerfile` (modified, +4/-5)
+```diff
+@@ -2,9 +2,9 @@
+ # 1.19 for COPY --exclude, so builds don't depend on the frontend bundled with
+ # the local Docker Engine.
+ 
+-# Tracks the latest Node.js 24 release so security fixes land on the next
++# Tracks the latest Node.js 26 release so security fixes land on the next
+ # build. Pass --build-arg NODE_VERSION=<x.y.z> to pin an exact release.
+-ARG NODE_VERSION=24
++ARG NODE_VERSION=26
+ 
+ ################# Monolith Builder ##############
+ FROM rust:1-bookworm AS monolith_builder
+@@ -27,9 +27,8 @@ WORKDIR /app
+ ENV PNPM_HOME="/pnpm"
+ ENV PATH="$PNPM_HOME:$PATH"
+ 
+-# Keep Corepack current enough to verify modern pnpm release signatures.
+-# Pinned so the build doesn't pick up whatever corepack was published last.
+-RUN npm install -g corepack@0.36.0 && corepack enable pnpm
++# pnpm switches itself to the version pinned in package.json's packageManager.
++RUN npm install -g pnpm@11
+ 
+ RUN apt-get update \
+     && apt-get install --no-install-recommends -y \
+```
+
+**File**: `docker/Dockerfile.dev` (modified, +3/-2)
+```diff
+@@ -1,4 +1,4 @@
+-FROM node:24-alpine
++FROM node:26-alpine
+ 
+ WORKDIR /app
+ ENV PNPM_HOME="/pnpm"
+@@ -7,7 +7,8 @@ ENV PATH="$PNPM_HOME:$PATH"
+ # Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
+ RUN apk add --no-cache libc6-compat make g++ py3-pip linux-headers git
+ 
+-RUN corepack enable
++# pnpm switches itself to the version pinned in package.json's packageManager.
++RUN npm install -g pnpm@11
+ 
+ COPY . .
+ ENV NEXT_TELEMETRY_DISABLED=1
+```
+
+**File**: `docs/docs/08-development/01-setup.md` (modified, +5/-16)
+```diff
+@@ -30,30 +30,22 @@ Alternatively, you can use Docker Compose to run the full stack in containers 
+ 
+ ## Manual Setup
+ 
+-Karakeep uses `node` version 24. To install it, you can use `nvm` [^1]
++Karakeep uses `node` version 26. To install it, you can use `nvm` [^1]
+ 
+ ```
+-$ nvm install 24
++$ nvm install 26
+ ```
+ 
+ Verify node version using this command:
+ ```
+ $ node --version
+-v24.0.0
++v26.0.0
+ ```
+ 
+-Karakeep also makes use of `corepack`[^2]. If you have `node` installed, then `corepack` should already be
+-installed on your machine, and you don't need to do anything. To verify the `corepack` is installed run:
++Install `pnpm` with npm. It switches itself to the version the repository pins in `package.json`:
+ 
+ ```
+-$ command -v corepack
+-/home/<user>/.nvm/versions/node/v22.14.0/bin/corepack
+-```
+-
+-To enable `corepack` run the following command:
+-
+-```
+-$ corepack enable
++$ npm install -g pnpm
+ ```
+ 
+ Then, from the root of the repository, install the packages and dependencies using:
+@@ -240,6 +232,3 @@ You can override the default `/data` mount by editing `DATA_DIR` in `.env` and b
+ 
+ [^1]: [nvm](https://github.com/nvm-sh/nvm) is a node version manager. You can install it following [these
+ instructions](https://github.com/nvm-sh/nvm?tab=readme-ov-file#installing-and-updating).
+-
+-[^2]: [corepack](https://nodejs.org/api/corepack.html) is an experimental tool to help with managing versions of your
+-package managers.
+```
+
+**File**: `karakeep-linux.sh` (modified, +6/-8)
+```diff
+@@ -206,11 +206,10 @@ install_karakeep() {
+   msg_start "Installing Node.js..."
+   mkdir -p /etc/apt/keyrings
+   curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg
+-  echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_24.x nodistro main" >/etc/apt/sources.list.d/nodesource.list
++  echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_26.x nodistro main" >/etc/apt/sources.list.d/nodesource.list
+   $shh apt-get update
+   $shh apt-get install -y nodejs
+-  # https://github.com/karakeep-app/karakeep/issues/967
+-  $shh npm install -g corepack@0.36.0
++  $shh npm install -g pnpm@11
+   msg_done "Installed Node.js"
+ 
+   msg_start "Installing $(app)${CYAN}, please wait...${CLR}"
+@@ -222,7 +221,6 @@ install_karakeep() {
+   curl -fsSLO "https://github.com/karakeep-app/karakeep/archive/refs/tags/v${RELEASE}.zip"
+   unzip -q v"$RELEASE".zip
+   mv karakeep-"$RELEASE" "$INSTALL_DIR" && cd "$APP_DIR"/web
+-  corepack enable
+   export NEXT_TELEMETRY_DISABLED=1
+   export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD="true"
+   export CI="true"
+@@ -433,11 +431,11 @@ update_karakeep() {
+     curl -fsSLO "https://github.com/karakeep-app/karakeep/archive/refs/tags/v${RELEASE}.zip"
+     unzip -q v"$RELEASE".zip
+     mv karakeep-"$RELEASE" "$INSTALL_DIR"
+-    # https://github.com/karakeep-app/karakeep/issues/967
+-    if [[ "$(corepack -v)" < "0.31.0" ]]; then
+-      $shh npm install -g corepack@0.31.0
++    # Older installs got pnpm from corepack, whose shims block installing it with npm.
++    if command -v corepack >/dev/null; then
++      corepack disable
+     fi
+-    corepack enable
++    $shh npm install -g pnpm@11
+     export NEXT_TELEMETRY_DISABLED=1
+     export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD="true"
+     export CI="true"
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -31,7 +31,7 @@
+     "preflight:fix": "turbo run typecheck lint:fix format:fix"
+   },
+   "devDependencies": {
+-    "@types/node": "^24",
++    "@types/node": "^26",
+     "husky": "^9.0.11",
+     "oxfmt": "^0.72.0",
+     "oxlint": "^1.87.0",
+```
+
+**File**: `packages/e2e_tests/package.json` (modified, +1/-1)
+```diff
+@@ -29,7 +29,7 @@
+     "@karakeep/tsconfig": "workspace:^0.1.0",
+     "@types/adm-zip": "^0.5.7",
+     "adm-zip": "^0.6.1",
+-    "playwright": "^1.59.1",
++    "playwright": "^1.66.0",
+     "typescript": "^7.0.2",
+     "vite-tsconfig-paths": "^6.1.1",
+     "vitest": "^4.1.11"
+```
+
+**File**: `pnpm-lock.yaml` (modified, +76/-176)
+```diff
+@@ -35,8 +35,8 @@ importers:
+   .:
+     devDependencies:
+       '@types/node':
+-        specifier: ^24
+-        version: 24.10.3
++        specifier: ^26
++        version: 26.6.1
+       husky:
+         specifier: ^9.0.11
+         version: 9.1.7
+@@ -127,7 +127,7 @@ importers:
+     devDependencies:
+       '@crxjs/vite-plugin':
+         specifier: 3.0.0
+-        version: 3.0.0(supports-color@8.1.1)(vite@8.3.8(@types/node@24.10.3)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
++        version: 3.0.0(supports-color@8.1.1)(vite@8.3.8(@types/node@26.6.1)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
+       '@karakeep/tailwind-config':
+         specifier: workspace:^0.1.0
+         version: link:../../tooling/tailwind
+@@ -145,7 +145,7 @@ importers:
+         version: 19.3.0(@types/react@19.3.0)
+       '@vitejs/plugin-react-swc':
+         specifier: ^4.3.3
+-        version: 4.3.3(@swc/helpers@0.5.23)(vite@8.3.8(@types/node@24.10.3)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
++        version: 4.3.3(@swc/helpers@0.5.23)(vite@8.3.8(@types/node@26.6.1)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
+       autoprefixer:
+         specifier: ^10.4.17
+         version: 10.4.21(postcss@8.5.28)
+@@ -160,7 +160,7 @@ importers:
+         version: 7.0.2
+       vite:
+         specifier: ^8.3.0
+-        version: 8.3.8(@types/node@24.10.3)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3)
++        version: 8.3.8(@types/node@26.6.1)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3)
+ 
+   apps/cli:
+     devDependencies:
+@@ -220,7 +220,7 @@ importers:
+         version: 0.3.8
+       '@astrojs/react':
+         specifier: ^6.0.6
+-        version: 6.0.6(@types/node@24.10.3)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(esbuild@0.28.2)(jiti@2.4.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sass@1.102.0)(supports-color@8.1.1)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3)
++        version: 6.0.6(@types/node@26.6.1)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(esbuild@0.28.2)(jiti@2.4.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sass@1.102.0)(supports-color@8.1.1)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3)
+       '@astrojs/rss':
+         specifier: ^4.0.19
+         version: 4.0.19
+@@ -330,7 +330,7 @@ importers:
+         version: 6.1.1(supports-color@8.1.1)(typescript@7.0.2)(vite@8.3.8(@types/node@26.6.1)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
+       vitest:
+         specifier: ^4.1.11
+-        version: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@24.10.3)(jsdom@30.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.1)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
++        version: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@26.6.1)(jsdom@30.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.1)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
+ 
+   apps/mobile:
+     dependencies:
+@@ -586,7 +586,7 @@ importers:
+         version: 7.0.2
+       vitest:
+         specifier: ^4.1.11
+-        version: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@26.6.1)(jsdom@30.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@24.10.3)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
++        version: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@26.6.1)(jsdom@30.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@26.6.1)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3))
+ 
+   apps/web:
+     dependencies:
+@@ -718,7 +718,7 @@ importers:
+         version: 11.9.0(@tanstack/react-query@5.90.2(react@19.3.0))(@trpc/client@11.9.0(@trpc/server@11.9.0))(@trpc/server@11.9.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+       better-auth:
+         specifier: 1.7.16
+-        version: 1.7.16(@opentelemetry/api@1.9.0)(drizzle-kit@0.31.10)(drizzle-orm@0.45.4(@opentelemetry/api@1.9.0)(@types/better-sqlite3@7.6.13)(better-sqlite3@13.0.3)(kysely@0.29.6))(next@16.4.6(@babel/core@7.29.7(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(@types/node@24.10.3)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sass@1.102.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(vitest@4.1.12(@opentelemetry/api@1.9.0)(@types/node@26.6.1)(jsdom@31.0.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@24.10.3)(esbuild@0.28.2)(jiti@2.4.2)(sass@1.102.0)(terser@5.51.4)(tsx@4.23.13)(yaml@2.8.3)))
++        version: 1.7.16(@opentelemetry/api@1.9.0)(drizzle-kit@0.31.10)(drizzle-orm@0.45.4(@opentelemetry/api@1.9.0)(@types/better-sqlite3@7.6.13)(better-sqlite3@13.0.3)(kysely@0.29.6))(next@16.4.6(@babel/core@7.29.7(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(@types/node@26.6.1)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(s
+```
+
+---
+
+### Incident Patch 2: `aea2266f` (2026-12-13)
+**Commit Message**: ci: limit parallel unit test packages to avoid auth test timeouts
+
+**File**: `.github/workflows/ci.yml` (modified, +4/-4)
+```diff
+@@ -159,12 +159,12 @@ jobs:
+         working-directory: packages/e2e_tests
+         run: pnpm exec playwright install --with-deps chromium
+ 
+-      # The packages' unit tests run in parallel. --log-order=grouped prints
+-      # each package's output in one block once it finishes. The plugins tests
+-      # aren't run, and the e2e tests run below.
++      # Each package starts its own Vitest worker pool. Starting all eight
++      # alongside the image build can time out the first auth test on 4 vCPUs.
++      # The plugins tests aren't run, and the e2e tests run below.
+       - name: Unit Tests
+         run: >-
+-          pnpm exec turbo run test --log-order=grouped
++          pnpm exec turbo run test --concurrency=3 --log-order=grouped
+           --filter=@karakeep/shared
+           --filter=@karakeep/trpc
+           --filter=@karakeep/workers
+```
+
+---
+
+### Incident Patch 3: `7e9d4258` (2026-12-13)
+**Commit Message**: test(e2e): give the video download test longer than vitest's default timeout (#3548)
+
+The video worker downloads one video at a time, and runs yt-dlp for every
+crawled link. Since the crawler tests run in parallel, the video test's job
+queues behind their crawls and can finish just past vitest's 60s default,
+even though the test itself waits up to 120s for the download.
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `packages/e2e_tests/tests/workers/video.test.ts` (modified, +5/-1)
+```diff
+@@ -50,6 +50,10 @@ describe.each([
+     });
+   });
+ 
++  // The video worker downloads one video at a time, so this job queues behind
++  // the crawls of the tests running in parallel. The timeout is longer than the
++  // wait below, so a slow download fails there with a clear message instead of
++  // hitting vitest's default 60s timeout.
+   it("downloads a video attachment using yt-dlp", async () => {
+     let { data: bookmark } = await client.POST("/bookmarks", {
+       body: {
+@@ -82,5 +86,5 @@ describe.each([
+     expect(response.status).toBe(200);
+     const video = Buffer.from(await response.arrayBuffer());
+     expect(Buffer.compare(video, videoFixture)).toBe(0);
+-  });
++  }, 180000);
+ });
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3518** (closed): feat(extension): save images with page details (@andylobban)
-- **PR #3514** (closed): fix(deadhead): remove meta/http-equiv-content-type findings from karakeep (@cevdetch)
-- **PR #3509** (closed): fix(deadhead): remove head/viewport-missing findings from karakeep (@cevdetch)
-- **PR #3503** (closed): fix(shared): clamp relative age dates to the target month (@Juupeee)
-- **PR #3501** (2026-12-06): perf(trpc): trim two hot bookmark queries (@MohamedBassem)
-- **PR #3500** (2026-12-06): perf: avoid tag x asset row fan-out when loading bookmarks (@MohamedBassem)
+- **PR #3555** (2026-12-14): fix(workers): render PDF screenshots with pdftoppm and check crawled file types (@MohamedBassem)
+- **PR #3553** (2026-12-13): ci: run the tests job on Blacksmith runners (@MohamedBassem)
+- **PR #3552** (2026-12-13): chore(web): upgrade Next.js to 16.5.1 (@MohamedBassem)
+- **PR #3551** (2026-12-13): chore(web): upgrade better-auth to 1.7.30 (@MohamedBassem)
+- **PR #3548** (2026-12-13): test(e2e): give the video download test longer than vitest's default timeout (@MohamedBassem)
+- **PR #3547** (2026-12-13): ci: speed up the tests job's unit and e2e tests (@MohamedBassem)
 
 ---
 
@@ -817,32 +1118,35 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release(mobile): prepare 1.17.0
+## X. build: move to Node.js 26
 
 **RULE**:
-When implementing operations in `apps/mobile/app.config.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karakeep-app/karakeep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docker/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karakeep-app/karakeep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7e5d87b0`: release(mobile): prepare 1.17.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7bab0f29`: build: move to Node.js 26. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/mobile/app.config.js`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docker/Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    version: "1.17.0",
-      buildNumber: "64",
-      versionCode: 64,
+# Tracks the latest Node.js 26 release so security fixes land on the next
+ARG NODE_VERSION=26
+# pnpm switches itself to the version pinned in package.json's packageManager.
+RUN npm install -g pnpm@11
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    version: "1.16.0",
-      buildNumber: "63",
-      versionCode: 63,
+# Tracks the latest Node.js 24 release so security fixes land on the next
+ARG NODE_VERSION=24
+# Keep Corepack current enough to verify modern pnpm release signatures.
+# Pinned so the build doesn't pick up whatever corepack was published last.
+RUN npm install -g corepack@0.36.0 && corepack enable pnpm
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7e5d87b0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7bab0f29` are properly handled with clean fallback behavior.

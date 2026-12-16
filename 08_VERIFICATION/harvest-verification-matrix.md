@@ -19448,3 +19448,7 @@
 | `CYCLE-20261216-SE3H` | `2026-12-16T15:13:08.957Z` | `projectcontour/contour` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14433` | Yes (`f67152bd...`) |
 | `CYCLE-20261216-SFG1` | `2026-12-16T15:13:10.705Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14434` | Yes (`53fa8448...`) |
 | `CYCLE-20261216-SIG9` | `2026-12-16T15:13:14.601Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14435` | Yes (`b814963b...`) |
+| `CYCLE-20261216-LWUB` | `2026-12-16T15:36:06.275Z` | `tencent/Hy-SimulMT-30B-A3B-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-simulmt-30b-a3b-fp8-learnings.md` | Yes (`c6a5e00c...`) |
+| `CYCLE-20261216-LZ8O` | `2026-12-16T15:36:09.384Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14436` | Yes (`cbea132b...`) |
+| `CYCLE-20261216-M3M9` | `2026-12-16T15:36:15.057Z` | `karakeep-app/karakeep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14437` | Yes (`f04d323e...`) |
+| `CYCLE-20261216-M8FH` | `2026-12-16T15:36:21.293Z` | `apache/incubator-pegasus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14438` | Yes (`89caaacd...`) |

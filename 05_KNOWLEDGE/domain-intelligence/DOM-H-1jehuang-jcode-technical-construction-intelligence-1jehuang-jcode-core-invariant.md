@@ -4,23 +4,23 @@
 {
   "source_repository": "1jehuang/jcode",
   "source_url": "https://github.com/1jehuang/jcode",
-  "source_version": "67932a83",
+  "source_version": "d3fbc680",
   "license": "MIT",
-  "timestamp": "2026-12-13T14:05:00.864Z",
+  "timestamp": "2026-12-16T15:36:09.925Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-1jehuang-jcode",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `67932a83`).  
-> **License**: MIT | **Timestamp**: `2026-12-13T14:05:00.864Z`  
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `d3fbc680`).  
+> **License**: MIT | **Timestamp**: `2026-12-16T15:36:09.925Z`  
 > **Learning ID**: `learn-github-1jehuang-jcode`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
 - **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T14:04:58.868Z  
+> **Harvest Timestamp**: 2026-12-16T15:36:07.240Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22557 stars
+- **Stars / Engagement**: 22641 stars
 
 ---
 
@@ -526,8 +526,9 @@ pub(crate) use turn_ownership::{
     RuntimeMutationLease, TurnLease, TurnObserver, TurnPublicationPin,
 };
 mod turn_streaming_mpsc;
+pub use tools::tool_error_result;
+pub use turn_streaming_mpsc::{JCODE_NATIVE_TOOLS, take_relayed_round};
 mod utils;
-
 use self::streaming::{send_stream_keepalive_mpsc, stream_keepalive_ticker};
 use self::tools::{
     cap_sdk_tool_content_for_history, cap_tool_output_for_history, print_tool_summary,
@@ -563,7 +564,6 @@ pub use jcode_agent_runtime::{
     SoftInterruptQueue, SoftInterruptSource, StreamError,
 };
 
-const JCODE_NATIVE_TOOLS: &[&str] = &["selfdev", "desktop_selfdev", "communicate"];
 static JCODE_REPO_SOURCE_STATE: LazyLock<(Option<String>, Option<bool>)> = LazyLock::new(|| {
     crate::build::get_repo_dir()
         .map(|repo_dir| {
@@ -714,7 +714,7 @@ pub struct Agent {
     /// it never begins or ends one (that was a phantom zero-turn session plus
     /// sync file I/O on every reconnect's accept path).
     telemetry_session_deferred: bool,
-    /// Whether reasoning effort was 
+    /// Whether r
 ```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/cache_monitor.rs`
@@ -1044,7 +1044,10 @@ impl Agent {
     // The gateway may have executed tools before rejecting the next inference.
     // Prepare the next continuation, never replay the failed turn here.
     pub(super) fn checkpoint_relay_error(&mut self, message: &str) {
-        if self.provider.name() == "serverless" && Self::is_context_limit_error(message) {
+        if self.provider.name() == "serverless"
+            && crate::network_retry::hosted_turn_stop(message).is_none()
+            && Self::is_context_limit_error(message)
+        {
             self.checkpoint_relay("context rejection");
         }
     }
@@ -1141,6 +1144,11 @@ impl Agent {
     /// Performs a synchronous hard compaction and resets provider session state,
     /// allowing the caller to retry the same turn immediately.
     pub(super) fn try_auto_compact_after_context_limit(&mut self, error: &str) -> bool {
+        if self.provider.owns_agent_loop()
+            || crate::network_retry::hosted_turn_stop(error).is_some()
+        {
+            return false;
+        }
         if crate::provider::openai_request::is_openai_encrypted_content_too_large_error(error)
             && self.try_recover_oversized_openai_native_compaction()
         {
@@ -1186,14 +1194,7 @@ impl Agent {
                         }
                     };
                     let post_tokens = manager.token_estimate_with(all_messages) as u64;
-                    self.last_recovery_compaction = Some((pre_tokens, post_tokens, dropped));
-                    (dropped, usage_pct)
-                };
-                self.sync_session_compaction_state_from_manager(&manager);
-                (dropped, usage_pct)
-            }
-            Err(_) => {
-         
+                    self.last_recovery_compaction = Some((pr
 ```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/conversation_reset.rs`
@@ -1217,6 +1218,7 @@ impl Agent {
         new_session.mark_active_unregistered();
         new_session.model = Some(self.provider_model());
         new_session.provider_key = self.provider_key_for_new_session();
+        new_session.capture_route(self.provider.as_ref());
         new_session.is_canary = preserve_canary;
         new_session.testing_build = preserve_testing_build;
         new_session.is_debug = preserve_debug;
@@ -1319,11 +1321,11 @@ impl Agent {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2574** (2026-12-06): **master tip 32dae07db red: rustfmt drift, unused imports and a broken setup-hints test on top of the stale Cargo.lock**
-  *Symptoms*: ### Summary Master tip 32dae07db fails its own Format, Quality Guardrails and Build & Test gates beyond the already-reported stale Cargo.lock (#2561). Three new classes:  1. rustfmt drift in `crates/jcode-app-core/src/serverless_client/conversation.rs` (`cargo fmt -- --check` fails). 2. `cargo clippy --all-targets --all-features -- -D warnings` fails in `jcode-setup-hints`: unused `use std::process::Command` imports in `crates/jcode-setup-hints/src/keymap/macos_hotkeys.rs` (`read_symbolic_hotkeys`, `read_ghostty_keybinds`) and `crates/jcode-setup-hints/src/keymap/terminal.rs` (`read_ghostty_keybinds`), all superseded by `jcode_env::command`; plus `field_reassign_with_default` in `setup_hints_tests.rs`. 3. `setup_hints_tests::first_three_launches_can_include_hotkey_notice_too` fails: it builds a state with `hotkey_configured: true` but relies on `startup_spawn_hint_dismissed` being false, while the Default impl flips it to true (opt-in suppression), so `startup_hints_for_launch` returns None.  The size-budget ratchets also fail after the +31 LOC growth in `src/cli/provider_init.rs` and the new 1283-LOC `src/cli/provider_init_tests.rs` from this tip's serverless routing change.  ### Steps to reproduce 1. `git checkout 32dae07db` 2. `cargo fmt -- --check` (fails on conversation.rs) 3. `cargo clippy --all-targets --all-features -- -D warnings` (fails in jcode-setup-hints) 4. `cargo test -p jcode-setup-hints --lib` (first_three_launches_can_include_hotkey_notice_too panics)  ### E
+- **Issue #2711** (2026-12-16): **sdk/typescript: event listeners and accept timer leak when sendMessage fails**
+  *Symptoms*: `JcodeClient.run()` opens `this.events(sessionId)` and then awaits `sendMessage()`. If the write throws (for example EPIPE on a broken transport, or a closed client), `stream.return()` is never called.  The stream's `"event"` and `"close"` listeners stay attached to the client, and every later event is buffered into a queue nobody reads.  `sendMessage()` and `sendMessageWithReminder()` have the same shape. They call `waitForEvent()` for `message_accepted`, which attaches `"event"` and `"close"` listeners and a 10s timer. Then they call `notify()`.  If `notify()` throws, nothing cancels the waiter, so both listeners and the timer remain until the timeout fires.  Repro: connect a client, make `transport.write` throw, then call `client.run(...)` or `client.sendMessage(...)` in a loop. `client.listenerCount("event")` grows by one or two per failed call.  Expected: a failed send leaves the listener counts unchanged and clears the timer.  Affected: `sdk/typescript/src/client.ts`. `globalEvents()` is not affected because its child-connection catch already closes the child. 
 
-- **Issue #2572** (2026-12-06): **Windows build fails after lock fix: jcode-sys power-plan module needs Win32_System_Registry feature**
-  *Symptoms*: Commit e8f74cbb6 (jcode-sys: safe wrappers for Windows hotkey listener and power-plan lid action) imports six Power\* functions from `windows_sys::Win32::System::Power` in `crates/jcode-sys/src/windows.rs:707`:  ```rust use windows_sys::Win32::System::Power::{     PowerGetActiveScheme, PowerReadACValueIndex, PowerReadDCValueIndex, PowerSetActiveScheme,     PowerWriteACValueIndex, PowerWriteDCValueIndex, }; ```  In windows-sys 0.59.0 those six symbols are cfg-gated on `Win32_System_Registry`, not `Win32_System_Power` (see the crate source: `#[cfg(feature = "Win32_System_Registry")] windows_targets::link!("powrprof.dll" ... fn PowerGetActiveScheme(...))`). `crates/jcode-sys/Cargo.toml` declares `Win32_System_Power` but not `Win32_System_Registry`, so every `cargo build/test` that compiles jcode-sys fails:  ``` error[E0432]: unresolved imports `windows_sys::Win32::System::Power::PowerGetActiveScheme`, ...   --> crates\jcode-sys\src\windows.rs:708:9 ```  Master never noticed because its Windows jobs die earlier: `cargo metadata --locked` fails on the stale lock (#2561) before any Windows compilation starts. The break is visible on any branch carrying the lock fix (#2562): PRs #2568/#2570/#2571 Windows jobs hit E0432 in the "Run Windows hotkey and power tests" step.  Fix: add `"Win32_System_Registry"` to the windows-sys features list in `crates/jcode-sys/Cargo.toml` (one line). The power-plan wrappers only use these six imports plus `GUID`, so no other feature is missing.  Repro: 
+- **Issue #2699** (2026-12-16): **swarm await_members never matches stopped workers (status 'unknown') and fires late timeout notices**
+  *Symptoms*: ## Problem  `swarm await_members` does not end when its workers finish and are stopped. It runs until its timeout. Then jcode posts a late notice to the session:  > A swarm await you started just resolved. Review the result and continue if useful.  The notice shows `timed out · 0/2 matched · 2 unknown`.  ## Steps  1. Run `/implement-spec <issue>`. The agent spawns swarm workers and calls `await_members` with a timeout. 2. The workers finish. The coordinator stops them. 3. Wait for the timeout.  ## Expected  The await ends when its workers reach a terminal state. A worker that was stopped and removed counts as `stopped`. No late notice comes after the work is done.  ## Actual  - When a worker is stopped, jcode removes it from the swarm list. - The await then cannot find the worker and marks it `unknown`. - `unknown` is not in the default `target_status` set (ready, completed, stopped, failed), so the await never matches. - Each await runs to its full timeout. One spec run started several awaits, so the session got several late "resolved" notices, hours after the work ended. - The notice says "you started", but the agent started the await, not the user.  ## Suggested fix  - Treat a removed or unknown member as terminal (`stopped`), or - Cancel pending awaits when all their members are stopped or removed. - Do not post a "resolved" notice for an await whose members all ended earlier.  Related: #589 (terminated workers reported as `unknown`).  jcode v1.4.1-dev (5d312f438), Linux.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1340,446 +1342,441 @@ impl Agent {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `67932a83` (2026-12-13)
-**Commit Message**: Checkpoint serverless relay history at context thresholds and on overflow without replaying tools
+### Incident Patch 1: `2e2c5b67` (2026-12-16)
+**Commit Message**: fix: release SDK event streams and acceptance timers on send failure (fixes #2711)
 
-**File**: `crates/jcode-app-core/src/agent/compaction.rs` (modified, +33/-1)
+Apply the cleanup and regression tests contributed by @kvnloo in #2712 (35949d99f). Reproduced all three failed-write leaks before the patch. npm run check passes all 100 SDK tests.
+
+Co-authored-by: kvnloo <[REDACTED_EMAIL]>
+
+**File**: `sdk/typescript/src/client.ts` (modified, +36/-15)
 ```diff
-@@ -58,6 +58,36 @@ impl Agent {
-         event
+@@ -628,8 +628,13 @@ export class JcodeClient extends EventEmitter {
+           options.acceptTimeoutMs ?? 10_000,
+         )
+       : undefined;
+-    this.notify({ req: "send_message", session_id: sessionId, content, images });
+-    await accepted;
++    try {
++      this.notify({ req: "send_message", session_id: sessionId, content, images });
++    } catch (error) {
++      accepted?.cancel();
++      throw error;
++    }
++    await accepted?.promise;
+   }
+ 
+   /** Submit a hidden recovery continuation without awaiting message acceptance. */
+@@ -657,14 +662,19 @@ export class JcodeClient extends EventEmitter {
+           options.acceptTimeoutMs ?? 10_000,
+         )
+       : undefined;
+-    this.notify({
+-      req: "send_message",
+-      session_id: sessionId,
+-      content,
+-      images,
+-      ...(reminder ? { system_reminder: reminder } : {}),
+-    });
+-    await accepted;
++    try {
++      this.notify({
++        req: "send_message",
++        session_id: sessionId,
++        content,
++        images,
++        ...(reminder ? { system_reminder: reminder } : {}),
++      });
++    } catch (error) {
++      accepted?.cancel();
++      throw error;
++    }
++    await accepted?.promise;
+   }
+ 
+   /** Write a request without expecting a request-level reply. */
+@@ -674,13 +684,18 @@ export class JcodeClient extends EventEmitter {
+     this.transport.write(encodeFrame({ v: API_VERSION_MAJOR, id, ...request }));
+   }
+ 
+-  /** Resolve on the first event matching `predicate`, or on timeout. */
++  /**
++   * Resolve on the first event matching `predicate`, or on timeout.
++   * `cancel()` releases the listeners and timer for a caller that no longer
++   * awaits the promise, such as when the write that would trigger it failed.
++   */
+   private waitForEvent(
+     predicate: (frame: ServerFrame) => boolean,
+     timeoutMs: number,
+-  ): Promise<void> {
+-    return new Promise<void>((resolve) => {
+-      const finish = () => {
++  ): { promise: Promise<void>; cancel: () => void } {
++    let finish!: () => void;
++    const promise = new Promise<void>((resolve) => {
++      finish = () => {
+         clearTimeout(timer);
+         this.off("event", onEvent);
+         this.off("close", finish);
+@@ -696,6 +711,7 @@ export class JcodeClient extends EventEmitter {
+       this.on("event", onEvent);
+       this.once("close", finish);
+     });
++    return { promise, cancel: finish };
+   }
+ 
+   async cancel(sessionId: string): Promise<void> {
+@@ -1373,7 +1389,12 @@ export class JcodeClient extends EventEmitter {
+     options: RunOptions = {},
+   ): Promise<TurnResult> {
+     const stream = this.events(sessionId);
+-    await this.sendMessage(sessionId, content, options.images ?? []);
++    try {
++      await this.sendMessage(sessionId, content, options.images ?? []);
++    } catch (error) {
++      await stream.return?.(undefined as never);
++      throw error;
++    }
+     const result: TurnResult = {
+       text: "", finalText: "", messages: [], reasoning: "", toolCalls: [], usage: undefined,
+     };
+```
+
+**File**: `sdk/typescript/test/send-cleanup.test.ts` (added, +101/-0)
+```diff
+@@ -0,0 +1,101 @@
++import { test, mock } from "node:test";
++import assert from "node:assert/strict";
++import { JcodeClient } from "../dist/index.js";
++import { startMockHarness, type MockOptions } from "./mock-harness.ts";
++
++/** Make the next transport write fail the way a broken pipe does. */
++function breakWrites(client: JcodeClient): void {
++  (client as any).transport.write = () => {
++    throw new Error("EPIPE");
++  };
++}
++
++async function withClient(
++  body: (client: JcodeClient, server: Awaited<ReturnType<typeof startMockHarness>>) => Promise<void>,
++  onRequest?: MockOptions["onRequest"],
++): Promise<void> {
++  const server = await startMockHarness({ onRequest });
++  const client = await JcodeClient.connect({ socketPath: server.socketPath });
++  try {
++    await body(client, server);
++  } finally {
++    client.close();
++    await server.close();
++  }
++}
++
++function listenerCounts(client: JcodeClient): { event: number; close: number } {
++  return { event: client.listenerCount("event"), close: client.listenerCount("close") };
++}
++
++test("run() releases its event stream when sendMessage fails", async () => {
++  await withClient(async (client) => {
++    const before = listenerCounts(client);
++    breakWrites(client);
++    await assert.rejects(client.run("s1", "hi"), /EPIPE/);
++    assert.deepEqual(listenerCounts(client), before);
++  });
++});
++
++for (const [name, send] of [
++  ["sendMessage()", (c: JcodeClient) => c.sendMessage("s1", "hi")],
++  ["sendMessageWithReminder()", (c: JcodeClient) => c.sendMessageWithReminder("s1", "hi", [], "remember")],
++] as const) {
++  test(`${name} releases its accept waiter and timer when the write fails`, async () => {
++    await withClient(async (client) => {
++      const before = listenerCounts(client);
++      const timers: unknown[] = [];
++      const cleared: unknown[] = [];
++      const realSet = globalThis.setTimeout;
++      const realClear = globalThis.clearTimeout;
++      mock.method(globalThis, "setTimeout", (...args: Parameters<typeof setTimeout>) => {
++        const timer = realSet(...args);
++        timers.push(timer);
++        return timer;
++      });
++      mock.method(globalThis, "clearTimeout", (timer: Parameters<typeof clearTimeout>[0]) => {
++        cleared.push(timer);
++        return realClear(timer);
++      });
++      try {
++        breakWrites(client);
++        await assert.rejects(send(client), /EPIPE/);
++      } finally {
++        mock.restoreAll();
++      }
++      assert.deepEqual(listenerCounts(client), before);
++      assert.ok(timers.length > 0, "an accept timer was armed");
++      for (const timer of timers) assert.ok(cleared.includes(timer), "accept timer was cleared");
++    });
++  });
++}
++
++test("run() still completes a normal turn and leaves no listeners behind", async () => {
++  await withClient(
++    async (client) => {
++      const before = listenerCounts(client);
++      const turn = await client.run("s1", "hi");
++      assert.equal(turn.text, "ok");
++      assert.deepEqual(listenerCounts(client), before);
++    },
++    (request, send) => {
++      if (request.req !== "send_message") return;
++      send({ v: 1, ev: "message_accepted", session_id: "s1" });
++      send({ v: 1, ev: "text_delta", session_id: "s1", text: "ok" });
++      send({ v: 1, ev: "turn_done", session_id: "s1" });
++    },
++  );
++});
++
++test("sendMessage() resolves on message_accepted and leaves no listeners behind", async () => {
++  await withClient(
++    async (client) => {
++      const before = listenerCounts(client);
++      await client.sendMessage("s1", "hi");
++      assert.deepEqual(listenerCounts(client), before);
++    },
++    (request, send) => {
++      if (request.req === "send_message") send({ v: 1, ev: "message_accepted", session_id: "s1" });
++    },
++  );
++});
+```
+
+---
+
+### Incident Patch 2: `48353583` (2026-12-16)
+**Commit Message**: fix: test hibernation notices with optional memory samples (fixes #2619)
+
+Check the rendered memory label against the samples actually captured. Cover absent or partial samples explicitly alongside the measured-memory rendering case. Reproduced the no-sample failure on Linux, without changing runtime measurements.
+
+**File**: `crates/jcode-tui/src/tui/app/idle_hibernation.rs` (modified, +15/-1)
+```diff
+@@ -506,7 +506,11 @@ mod tests {
+             .map(|cell| cell.symbol())
+             .collect();
+         assert!(screen.contains("Hibernated"));
+-        assert!(screen.contains("private mem"));
++        let state = &app.idle_hibernation;
++        assert_eq!(
++            screen.contains("private mem"),
++            state.rss_before.is_some() && state.rss_after.is_some()
++        );
+         let snapshot = app.hibernation_frame().unwrap().clone();
+         app.enter_idle_hibernation(Some(&Buffer::empty(Rect::new(0, 0, 5, 5))));
+         assert_eq!(app.hibernation_frame().unwrap(), &snapshot);
+@@ -609,6 +613,16 @@ mod tests {
+         }
      }
  
-+    // A relay summary request would execute another hosted agent turn. Use
-+    // the same thresholds, but build a synchronous local checkpoint instead.
-+    pub(super) fn preflight_relay_context(&mut self) {
-+        let compaction = self.registry.compaction();
-+        let due = {
-+            let Ok(manager) = compaction.try_read() else {
-+                return;
-+            };
-+            let history = self.session.provider_messages();
-+            manager.should_compact_with(history)
-+                || manager.hard_context_usage_with(history) >= crate::compaction::CRITICAL_THRESHOLD
-+        };
-+        if due {
-+            self.checkpoint_relay("threshold");
-+        }
-+    }
-+
-+    // The gateway may have executed tools before rejecting the next inference.
-+    // Prepare the next continuation, never replay the failed turn here.
-+    pub(super) fn checkpoint_relay_error(&mut self, message: &str) {
-+        if self.provider.name() == "serverless" && Self::is_context_limit_error(message) {
-+            self.checkpoint_relay("context rejection");
-+        }
-+    }
-+
-+    fn checkpoint_relay(&mut self, reason: &str) {
-+        let (notice, _) = self.request_manual_compaction();
-+        logging::info(&format!("Serverless checkpoint ({reason}): {notice}"));
-+    }
-+
-     pub fn request_manual_compaction(&mut self) -> (String, bool) {
-         if self.provider.name() == "serverless" {
-             // A summary request through this relay would start another real
-@@ -408,7 +438,9 @@ impl Agent {
-         cache_read_input_tokens: Option<u64>,
-         cache_creation_input_tokens: Option<u64>,
-     ) {
--        if !self.provider.uses_jcode_compaction() || input_tokens == 0 {
-+        if input_tokens == 0
-+            || (!self.provider.uses_jcode_compaction() && self.provider.name() != "serverless")
-+        {
-             return;
-         }
-         let observed = self.effective_context_tokens_from_usage(
-```
-
-**File**: `crates/jcode-app-core/src/agent/stream_request_preparation.rs` (modified, +1/-0)
-```diff
-@@ -7,6 +7,7 @@ impl Agent {
-     /// visible user input, never harness reminders or a synthesized inference prompt.
-     pub(in crate::agent) fn native_agent_messages(&mut self) -> Vec<Message> {
-         if self.provider.name() == "serverless" {
-+            self.preflight_relay_context();
-             // Send the active native history, including any restored summary.
-             // The gateway reconciles this prefix with its own tool rounds.
-             let (messages, _) = self.messages_for_provider();
-```
-
-**File**: `crates/jcode-app-core/src/agent/turn_loops.rs` (modified, +9/-2)
-```diff
-@@ -211,7 +211,10 @@ impl Agent {
-             self.sync_bound_account_route();
-             let mut stream = match completion {
-                 Ok(stream) => stream,
--                Err(e) if self.provider.owns_agent_loop() => return Err(e),
-+                Err(e) if self.provider.owns_agent_loop() => {
-+                    self.checkpoint_relay_error(&crate::util::format_error_chain(&e));
-+                    return Err(e);
-+                }
-                 Err(e) => {
-                     let err_chain = crate::util::format_error_chain(&e);
-                     if self.try_auto_compact_after_context_limit(&err_chain) {
-@@ -315,7 +318,10 @@ impl Agent {
-             while let Some(event) = stream.next().await {
-                 let event = match event {
-                     Ok(event) => event,
--                    Err(e) if self.provider.owns_agent_loop() => return Err(e),
-+                    Err(e) if self.provider.owns_agent_loop() => {
-+                        self.checkpoint_relay_error(&crate::util::format_error_chain(&e));
-+                        return Err(e);
-+                    }
-                     Err(e) => {
-                         let err_str = crate::util::format_error_chain(&e);
-                         usage_recorder.finish();
-@@ -843,6 +849,7 @@ impl Agent {
-                             eprintln!("[trace] stream_error {}", message);
-                         }
-                         usage_recorder.finish();
-+                        self.checkpoint_relay_error(&message);
-                         if self.try_auto_compact_after_context_limit(&message) {
-                             log_agent_provider_stream_lifecycle(
-                                 logging::LogLevel::Warn,
-```
-
-**File**: `crates/jcode-app-core/src/agent/turn_streaming_mpsc.rs` (modified, +6/-1)
-```diff
-@@ -235,7 +235,10 @@ impl Agent {
-                             self.sync_bound_account_route();
-                             match result {
-                                 Ok(stream) => break stream,
--                                Err(e) if self.provider.owns_agent_loop() => return Err(e),
-+                                Err(e) if self.provider.owns_agent_loop() => {
-+                                    self.checkpoint_relay_error(&crate::util::format_error_chain(&e));
-+                                    return Err(e);
-+                                }
-                                 Err(e) => {
-                                     let err_chain = crate::util::format_error_chain(&e);
-                                     if self.try_auto_compact_after_context_limit(&err_chain) {
-@@ -461,6 +464,7 @@ impl Agent {
-                     Ok(event) => event,
-                     Err(e) if self.provider.owns_agent_loop() => {
-                         usage_recorder.finish();
-+                        self.checkpoint_relay_error(&crate::util::format_error_chain(&e));
-                         return Err(e);
-                     }
-                     Err(e) => {
-@@ -1147,6 +1151,7 @@ impl Agent {
-                         retry_after_secs,
-                     } => {
-                         usage_recorder.finish();
-+                        self.checkpoint_relay_error(&message);
-                         if self.try_auto_compact_after_context_limit(&message) {
-                             log_agent_provider_stream_lifecycle(
-                                 logging::LogLevel::Warn,
-```
-
-**File**: `crates/jcode-app-core/src/agent_tests/native_agent_route.rs` (modified, +49/-0)
-```diff
-@@ -160,6 +160,7 @@ async fn native_acp_agent_errors_do_not_replay_tasks() {
- 
- #[derive(Default)]
- struct ServerlessRelayProvider {
-+    overflow: bool,
-     requests: Mutex<Vec<(Vec<Message>, String)>>,
- }
- 
-@@ -189,6 +190,11 @@ impl Provider for ServerlessRelayProvider {
-             .lock()
-             .unwrap()
-             .push((messages.to_vec(), system.to_string()));
-+        if self.overflow {
-+            anyhow::bail!(
-+                "turn failed (502 Bad Gateway): prompt is too long: 1514615 tokens > 1000000 maximum"
++    #[test]
++    fn idle_hibernation_notice_omits_memory_without_both_samples() {
++        for (before, after) in [(None, None), (Some(1), None), (None, Some(1))] {
++            assert_eq!(
++                hibernation_notice(before, after),
++                "💤 Hibernated · type to resume"
 +            );
 +        }
-         Ok(Box::pin(futures::stream::iter([
-             Ok(StreamEvent::TextDelta("relay final answer".into())),
-             Ok(StreamEvent::MessageEnd {
-@@ -198,6 +204,49 @@ impl Provider for ServerlessRelayProvider {
-     }
- }
- 
-+#[tokio::test]
-+async fn serverless_relay_checkpoints_usage_and_rejections_without_replay() {
-+    let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
-+    for streaming in [false, true] {
-+        for overflow in [false, true] {
-+            let provider = Arc::new(ServerlessRelayProvider {
-+                overflow,
-+                ..Default::default()
-+            });
-+            let mut agent = Agent::new(provider.clone(), Registry::empty());
-+            for _ in 0..20 {
-+                agent.add_message(Role::User, user_text("prior user"));
-+                agent.add_message(Role::Assistant, user_text("prior reply"));
-+            }
-+            agent.add_message(Role::User, user_text("latest task"));
-+            let before = agent.session.messages.len();
-+            if !overflow {
-+                agent
-+                    .registry
-+                    .compaction()
-+                    .write()
-+                    .await
-+                    .set_budget(1_000_000);
-+                agent.update_compaction_usage_from_stream(919_103, None, None);
-+            }
-+            let result = if streaming {
-+                let (tx, _rx) = tokio_mpsc::unbounded_channel();
-+                agent.run_turn_streaming_mpsc(tx).await
-+            } else {
-+                agent.run_turn(false).await.map(|_| ())
-+            };
-+            assert_eq!(result.is_err(), overflow);
-+            let requests = provider.requests.lock().unwrap();
-+            assert_eq!(requests.len(), 1);
-+            assert_eq!(requests[0].0.len() < before, !overflow);
-+            assert!(agent.session.compaction.is_some());
-+            assert!(agent.session.messages.len() >= before);
-+            agent.add_message(Role::User, user_text("continue"));
-+            assert!(agent.native_agent_messages().len() < before);
-+        }
 +    }
-+}
 +
- #[tokio::test]
- async fn serverless_relay_manual_compaction_does_not_execute_another_turn() {
-     let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
+     #[test]
+     fn idle_hibernation_notice_shows_measured_rss_on_one_status_row() {
+         let _render_lock = crate::tui::ui::render_state_test_lock();
 ```
 
 ---
 
-### Incident Patch 2: `88ef5689` (2026-12-13)
-**Commit Message**: Compact native serverless agent loops and carry reduced history across gateway turns
+### Incident Patch 3: `34f55da5` (2026-12-16)
+**Commit Message**: fix: isolate picker writes and flicker state in parallel TUI tests (fixes #2623)
 
-**File**: `crates/jcode-app-core/src/agent/compaction.rs` (modified, +6/-0)
-```diff
-@@ -1,6 +1,12 @@
- use super::*;
- 
- impl Agent {
-+    pub(crate) async fn gateway_continuation_history(&mut self) -> Vec<Message> {
-+        let compaction = self.registry.compaction();
-+        let mut manager = compaction.write().await;
-+        manager.messages_for_api_with(self.session.provider_messages())
-+    }
-+
-     /// Flush an idle session before optional process replacement. Never abandon
-     /// a pending compaction or lose a completed summary that has not been polled.
-     pub(crate) fn checkpoint_idle_runtime_upgrade(&mut self) -> Result<()> {
-```
+Keep two model pickers in private homes and guard redraw assertions against concurrent flicker notices. Strip the temporary picker pin override from the lock-order child, which otherwise inherits it mid-test. Three eight-thread runs passed with 390 tests each.
 
-**File**: `crates/jcode-app-core/src/serverless_runtime.rs` (modified, +6/-0)
+**File**: `crates/jcode-tui/src/tui/app/tests/remote_startup_input_02/part_01_additional_tests.rs` (modified, +5/-0)
 ```diff
-@@ -419,6 +419,12 @@ impl ByokTenantProvider {
+@@ -2,6 +2,11 @@ use super::*;
  
- #[async_trait::async_trait]
- impl Provider for ByokTenantProvider {
-+    // The gateway owns the native tool loop and sees its full history. The
-+    // submitting relay only sees final answers and cannot compact these rounds.
-+    fn supports_compaction(&self) -> bool {
-+        true
-+    }
-+
-     async fn complete(
-         &self,
-         messages: &[crate::message::Message],
-```
-
-**File**: `crates/jcode-app-core/src/serverless_runtime/conversation.rs` (modified, +50/-1)
-```diff
-@@ -297,8 +297,10 @@ pub(super) async fn execute(agent: &mut Agent) -> Result<TurnResult> {
-         drain.abort();
-     }
-     result?;
-+    // A fresh agent restores this context next turn. Don't resurrect the
-+    // entire transcript that just triggered compaction.
-+    let messages = agent.gateway_continuation_history().await;
-     let session = agent.session_for_history();
--    let messages = session.messages_for_provider_uncached();
-     let response = session
-         .messages
-         .iter()
-@@ -349,6 +351,7 @@ mod tests {
-     struct ObservingProvider {
-         requests: Arc<Mutex<Vec<(Vec<Message>, String)>>>,
-         tool_first: bool,
-+        reject_first: Option<&'static str>,
-     }
- 
-     #[async_trait::async_trait]
-@@ -365,6 +368,11 @@ mod tests {
-                 requests.push((messages.to_vec(), system.to_string()));
-                 requests.len()
-             };
-+            if step == 1
-+                && let Some(error) = self.reject_first
-+            {
-+                anyhow::bail!(error);
-+            }
-             if self.tool_first && step == 1 {
-                 return Ok(Box::pin(futures::stream::iter(vec![
-                     Ok(StreamEvent::ToolUseStart { id: "gateway-env-1".into(), name: "env".into() }),
-@@ -380,6 +388,9 @@ mod tests {
-                 }),
-             ])))
-         }
-+        fn supports_compaction(&self) -> bool {
-+            self.reject_first.is_some()
-+        }
-         fn name(&self) -> &str {
-             "mock-native-conversation"
-         }
-@@ -399,6 +410,44 @@ mod tests {
-         }
-     }
- 
-+    #[tokio::test]
-+    async fn gateway_retries_context_overflow_and_saves_reduced_history() {
-+        let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
-+        for error in [
-+            "Stream error: invalid_request_error (context_length_exceeded): Your input exceeds the context window of this model.",
-+            "Anthropic API error (400 Bad Request): prompt is too long: 1478156 tokens > 1000000 maximum",
-+        ] {
-+            let observed = Arc::new(ObservingProvider {
-+                reject_first: Some(error),
-+                ..Default::default()
-+            });
-+            let mut session = Session::create(None, None);
-+            session.use_external_store();
-+            for i in 0..41 {
-+                let role = if i % 2 == 0 {
-+                    Role::User
-+                } else {
-+                    Role::Assistant
-+                };
-+                session.add_message(
-+                    role.clone(),
-+                    text_message(role, format!("turn {i}")).content,
-+                );
-+            }
-+            let registry = crate::serverless_runtime::serverless_registry(observed.clone()).await;
-+            let mut agent = Agent::new_with_session(observed.clone(), registry, session, None);
-+            let result = execute(&mut agent).await.unwrap();
-+            assert_eq!(result.response, "native answer");
-+            let requests = observed.requests.lock().unwrap();
-+            assert_eq!(requests.len(), 2);
-+            assert!(requests[1].0.len() < requests[0].0.len());
-+            let saved = result.context.unwrap().history;
-+            assert!(saved.len() < requests[0].0.len());
-+            assert!(saved.iter().any(|m| m.to_string().contains("turn 40")));
-+            assert!(saved.last().unwrap().to_string().contains("native answer"));
-+        }
-+    }
-+
-     #[tokio::test]
-     async fn gateway_provider_receives_native_history_and_legacy_second_turn_is_tenant_scoped() {
-         let _guard = crate::storage::lock_test_env();
-```
-
-**File**: `crates/jcode-app-core/src/serverless_runtime/worker_inference.rs` (modified, +5/-0)
-```diff
-@@ -61,6 +61,11 @@ impl Provider for WorkerInference {
-         )
-         .await
-     }
-+    fn supports_compaction(&self) -> bool {
-+        // An agent-style worker manages its own conversation. Raw inference
-+        // workers rely on the gateway to keep the native history in budget.
-+        !self.owns_loop
-+    }
-     fn owns_agent_loop(&self) -> bool {
-         self.owns_loop
-     }
-```
-
-**File**: `crates/jcode-app-core/src/serverless_runtime_tests.rs` (modified, +9/-0)
-```diff
-@@ -757,6 +757,15 @@ async fn byok_exact_route_missing_account_and_legacy_proxy_never_fetch_primary()
-     }
- }
- 
-+#[tokio::test]
-+async fn byok_gateway_compacts_both_native_providers() {
-+    for (provider, server) in [byok_mock(vec![]).await, openai_mock(vec![]).await] {
-+        assert!(provider.supports_compaction());
-+        assert!(provider.uses_jcode_compaction());
-+        server.await.unwrap();
-+    }
+ #[test]
+ fn test_model_picker_copilot_selection_prefixes_model() {
++    // Enter persists picker usage. Do not write into another test's home.
++    with_temp_jcode_home(check_copilot_selection_prefix);
 +}
 +
- #[tokio::test]
- async fn byok_exact_route_forks_own_model_and_account_state() {
-     let (provider, server) = byok_mock(vec![]).await;
++fn check_copilot_selection_prefix() {
+     let mut app = create_test_app();
+     configure_test_remote_models_with_copilot(&mut app);
+ 
 ```
 
----
-
-### Incident Patch 3: `ff01781d` (2026-12-13)
-**Commit Message**: Skip local MCP announcements when the provider owns the agent loop
-
-**File**: `crates/jcode-app-core/src/agent/turn_execution.rs` (modified, +7/-6)
+**File**: `crates/jcode-tui/src/tui/app/tests/state_model_poke_03.rs` (modified, +53/-53)
 ```diff
-@@ -851,13 +851,14 @@ impl Agent {
-     /// Announce MCP tools that became available after the tool list locked,
-     /// by appending a note to the transcript before the next user message.
-     ///
--    /// Only used on the fixed `mcp` search/call surface (providers
--    /// without native deferred loading, in any mode but `eager`). The cached
--    /// tool list must never change, so this appended note, which carries
--    /// each tool's input schema, is how the model learns about servers that
--    /// finished connecting mid-session. Each tool is announced once.
-+    /// Only used on the fixed `mcp` search/call surface. Agents that own
-+    /// their loop receive no local tools, so advertising local names would
-+    /// tell them to call tools they cannot access (including on serverless).
-     pub(crate) async fn announce_late_mcp_tools(&mut self) {
--        if self.mcp_tools_mode == crate::config::McpToolsMode::Eager || self.native_deferred_mcp() {
-+        if self.provider.owns_agent_loop()
-+            || self.mcp_tools_mode == crate::config::McpToolsMode::Eager
-+            || self.native_deferred_mcp()
-+        {
-             return;
-         }
-         let current = self.build_filtered_tool_definitions_raw().await;
-```
-
-**File**: `crates/jcode-app-core/src/agent_tests/native_agent_route.rs` (modified, +26/-0)
-```diff
-@@ -198,6 +198,32 @@ impl Provider for ServerlessRelayProvider {
-     }
+@@ -470,65 +470,65 @@ impl Provider for CountingModelRoutesProvider {
+ 
+ #[test]
+ fn test_subagent_model_large_catalog_uses_cached_searchable_picker() {
+-    ensure_test_jcode_home_if_unset();
+-    clear_persisted_test_ui_state();
+-    crate::tui::ui::clear_test_render_state_for_tests();
++    with_temp_jcode_home(|| {
++        crate::tui::ui::clear_test_render_state_for_tests();
+ 
+-    let calls = StdArc::new(AtomicUsize::new(0));
+-    let provider: Arc<dyn Provider> = Arc::new(CountingModelRoutesProvider {
+-        calls: StdArc::clone(&calls),
+-        route_count: 400,
+-        delay: Duration::from_millis(25),
+-    });
+-    let rt = tokio::runtime::Runtime::new().unwrap();
+-    let registry = rt.block_on(crate::tool::Registry::new(provider.clone()));
+-    let mut app = App::new_for_test_harness(provider, registry);
+-    app.queue_mode = false;
+-    app.diff_mode = crate::config::DiffDisplayMode::Inline;
++        let calls = StdArc::new(AtomicUsize::new(0));
++        let provider: Arc<dyn Provider> = Arc::new(CountingModelRoutesProvider {
++            calls: StdArc::clone(&calls),
++            route_count: 400,
++            delay: Duration::from_millis(25),
++        });
++        let rt = tokio::runtime::Runtime::new().unwrap();
++        let registry = rt.block_on(crate::tool::Registry::new(provider.clone()));
++        let mut app = App::new_for_test_harness(provider, registry);
++        app.queue_mode = false;
++        app.diff_mode = crate::config::DiffDisplayMode::Inline;
++
++        for c in "/subagent-model".chars() {
++            app.handle_key(KeyCode::Char(c), KeyModifiers::empty())
++                .unwrap();
++        }
++        wait_for_model_picker_load(&mut app);
+ 
+-    for c in "/subagent-model".chars() {
+-        app.handle_key(KeyCode::Char(c), KeyModifiers::empty())
+-            .unwrap();
+-    }
+-    wait_for_model_picker_load(&mut app);
++        let picker = app
++            .inline_interactive_state
++            .as_ref()
++            .expect("subagent model picker should be open");
++        assert!(picker.preview);
++        assert_eq!(picker.entries.len(), 401, "400 models plus inherit");
++        assert!(matches!(
++            picker.entries[0].action,
++            crate::tui::PickerAction::SubagentModelChoice { inherit: true }
++        ));
++        let calls_after_load = calls.load(Ordering::SeqCst);
+ 
+-    let picker = app
+-        .inline_interactive_state
+-        .as_ref()
+-        .expect("subagent model picker should be open");
+-    assert!(picker.preview);
+-    assert_eq!(picker.entries.len(), 401, "400 models plus inherit");
+-    assert!(matches!(
+-        picker.entries[0].action,
+-        crate::tui::PickerAction::SubagentModelChoice { inherit: true }
+-    ));
+-    let calls_after_load = calls.load(Ordering::SeqCst);
++        for _ in 0..10 {
++            app.handle_key(KeyCode::Down, KeyModifiers::empty())
++                .unwrap();
++        }
++        assert_eq!(
++            calls.load(Ordering::SeqCst),
++            calls_after_load,
++            "navigation must not rebuild or re-query the model catalog"
++        );
+ 
+-    for _ in 0..10 {
+-        app.handle_key(KeyCode::Down, KeyModifiers::empty())
++        app.handle_key(KeyCode::Char('3'), KeyModifiers::empty())
+             .unwrap();
+-    }
+-    assert_eq!(
+-        calls.load(Ordering::SeqCst),
+-        calls_after_load,
+-        "navigation must not rebuild or re-query the model catalog"
+-    );
+-
+-    app.handle_key(KeyCode::Char('3'), KeyModifiers::empty())
+-        .unwrap();
+-    let picker = app.inline_interactive_state.as_ref().unwrap();
+-    assert!(
+-        !picker.filtered.is_empty(),
+-        "typed input should filter models"
+-    );
+-    assert!(picker.filtered.len() < picker.entries.len());
++        let picker = app.inline_interactive_state.as_ref().unwrap();
++        assert!(
++            !picker.filtered.is_empty(),
++            "typed input should filter models"
++        );
++        assert!(picker.filtered.len() < picker.entries.len());
+ 
+-    app.handle_key(KeyCode::Enter, KeyModifiers::empty())
+-        .unwrap();
+-    app.handle_key(KeyCode::Enter, KeyModifiers::empty())
+-        .unwrap();
+-    assert!(app.session.subagent_model.is_some());
+-    assert_eq!(app.provider.model(), "counting-a");
++        app.handle_key(KeyCode::Enter, KeyModifiers::empty())
++            .unwrap();
++        app.handle_key(KeyCode::Enter, KeyModifiers::empty())
++            .unwrap();
++        assert!(app.session.subagent_model.is_some());
++        assert_eq!(app.provider.model(), "counting-a");
++    });
  }
  
-+#[tokio::test]
-+async fn serverless_relay_does_not_announce_local_mcp_tools() {
-+    let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
-+    let registry = Registry::empty();
-+    register_fake_deferred_mcp_surface(&registry).await;
-+    registry
-+        .register(
-+            "mcp__local__private".into(),
-+            Arc::new(FakeMcpTool {
-+                name: "private".into(),
-+            }),
-+        )
-+        .await;
-+    let mut agent = Agent::new(Arc::new(ServerlessRelayProvider::default()), registry);
-+    let initial_messages = agent.session.messages.len();
-+    for mode in [
-+        crate::config::McpToolsMode::Auto,
-+        crate::config::McpToolsMode::OnDemand,
-+    ] {
-+        agent.mcp_tools_mode = mode;
-+        agent.announce_late_mcp_tools().await;
-+        assert!(agent.announced_mcp_tools.is_empty());
-+        assert_eq!(agent.session.messages.len(), initial_messages);
-+    }
-+}
-+
- #[tokio::test]
- async fn serverless_relay_outer_agent_forwards_native_history_and_saved_system() {
-     let _sandbox = crate::auth::test_sandbox::AuthTestSandbox::new().unwrap();
+ #[test]
+```
+
+**File**: `crates/jcode-tui/src/tui/ui_tests/basic/frame_flicker.rs` (modified, +6/-0)
+```diff
+@@ -47,6 +47,8 @@ fn test_reset_available_hint_renders_and_keeps_redrawing_at_deep_idle() {
+ 
+ #[test]
+ fn test_redraw_interval_uses_low_frequency_during_remote_startup_phase() {
++    let _lock = viewport_snapshot_test_lock();
++    clear_flicker_frame_history_for_tests();
+     let idle = TestState {
+         anim_elapsed: 10.0,
+         display_messages: vec![DisplayMessage::system("seed".to_string())],
+@@ -68,6 +70,8 @@ fn test_redraw_interval_uses_low_frequency_during_remote_startup_phase() {
+ 
+ #[test]
+ fn test_cold_cache_warning_keeps_redrawing_at_deep_idle() {
++    let _lock = viewport_snapshot_test_lock();
++    clear_flicker_frame_history_for_tests();
+     // Regression: the notification line renders a `🧊 cache cold` warning once
+     // the prompt cache TTL expires, but the cache only goes cold long after the
+     // 30s deep-idle cutoff. Without a dedicated wakeup the idle loop short-
+@@ -169,6 +173,8 @@ fn test_cold_cache_warning_keeps_redrawing_at_deep_idle() {
+ 
+ #[test]
+ fn test_active_swarm_spinner_keeps_redrawing_at_deep_idle() {
++    let _lock = viewport_snapshot_test_lock();
++    clear_flicker_frame_history_for_tests();
+     // Regression: the swarm strip/dock animates a 12.5 fps status spinner for
+     // active agents off the wall clock. A coordinator that is just watching
+     // its agents goes deep-idle itself, and without a dedicated wakeup the
+```
+
+**File**: `crates/jcode-tui/src/tui/ui_tests/pinned_todo_regressions.rs` (modified, +2/-0)
+```diff
+@@ -77,6 +77,8 @@ fn pinned_config_and_app_reset_lock_order_does_not_deadlock() {
+     let name = name.split_once("::").unwrap().1;
+     let mut child = jcode_env::command(std::env::current_exe().unwrap())
+         .args(["--exact", name, "--nocapture"])
++        // A concurrent picker preview may have temporarily disabled pinning.
++        .env_remove("JCODE_PIN_TODOS")
+         .env(CHILD, "1")
+         .stdout(std::process::Stdio::piped())
+         .stderr(std::process::Stdio::piped())
 ```
 
 #### Recent Merged Pull Requests:
@@ -1808,58 +1805,80 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Checkpoint serverless relay history at context thresholds and on overflow withou
+## X. release SDK event streams and acceptance timers on send failure (fixes #2711)
 
 **RULE**:
-When implementing operations in `crates/jcode-app-core/src/agent/compaction.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `sdk/typescript/src/client.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `67932a83`: Checkpoint serverless relay history at context thresholds and on overflow without replaying tools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2e2c5b67`: release SDK event streams and acceptance timers on send failure (fixes #2711). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-app-core/src/agent/compaction.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sdk/typescript/src/client.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // A relay summary request would execute another hosted agent turn. Use
-    // the same thresholds, but build a synchronous local checkpoint instead.
-    pub(super) fn preflight_relay_context(&mut self) {
-        let compaction = self.registry.compaction();
-        let due = {
-            let Ok(manager) = compaction.try_read() else {
-                return;
-            };
-            let history = self.session.provider_messages();
-            manager.should_compact_with(history)
-                || manager.hard_context_usage_with(history) >= crate::compaction::CRITICAL_THRESHOLD
-        };
-        if due {
-            self.checkpoint_relay("threshold");
-        }
+    try {
+      this.notify({ req: "send_message", session_id: sessionId, content, images });
+    } catch (error) {
+      accepted?.cancel();
+      throw error;
     }
-
-    // The gateway may have executed tools before rejecting the next inference.
-    // Prepare the next continuation, never replay the failed turn here.
-    pub(super) fn checkpoint_relay_error(&mut self, message: &str) {
-        if self.provider.name() == "serverless" && Self::is_context_limit_error(message) {
-            self.checkpoint_relay("context rejection");
-        }
+    await accepted?.promise;
+    try {
+      this.notify({
+        req: "send_message",
+        session_id: sessionId,
+        content,
+        images,
+        ...(reminder ? { system_reminder: reminder } : {}),
+      });
+    } catch (error) {
+      accepted?.cancel();
+      throw error;
     }
-
-    fn checkpoint_relay(&mut self, reason: &str) {
-        let (notice, _) = self.request_manual_compaction();
-        logging::inf
+    await accepted?.promise;
+  /**
+   * Resolve on the first event matching `predicate`, or on timeout.
+   * `cancel()` releases the listeners and timer for a caller that no longer
+   * awaits the promise, such as when the write that would trigger it failed.
+   */
+  ): { promise: Promise<void>; cancel: () => void } {
+    let finish!: () => void;
+    const promise = new Promise<void>((resolve) => {
+      finish = () => {
+    return { promise, cancel: finish };
+    try {
+      await this.sendMessage(sessionId, content, options.images ?? []);
+    } catch (error) {
+      await stream.return?.(undefined as never);
+      throw error;
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        if !self.provider.uses_jcode_compaction() || input_tokens == 0 {
+    this.notify({ req: "send_message", session_id: sessionId, content, images });
+    await accepted;
+    this.notify({
+      req: "send_message",
+      session_id: sessionId,
+      content,
+      images,
+      ...(reminder ? { system_reminder: reminder } : {}),
+    });
+    await accepted;
+  /** Resolve on the first event matching `predicate`, or on timeout. */
+  ): Promise<void> {
+    return new Promise<void>((resolve) => {
+      const finish = () => {
+    await this.sendMessage(sessionId, content, options.images ?? []);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `67932a83` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2e2c5b67` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

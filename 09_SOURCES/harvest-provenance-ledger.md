@@ -19481,3 +19481,7 @@ Every entry in this ledger must capture:
 | `learn-github-projectcontour-contour` | `https://github.com/projectcontour/contour` | `0b291e23` | Multi-dimensional audit evidence | 2026-12-16T15:13:08.963Z |
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `d81f576a` | Multi-dimensional audit evidence | 2026-12-16T15:13:10.711Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `16f7fffb` | Multi-dimensional audit evidence | 2026-12-16T15:13:14.607Z |
+| `learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8` | `https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-16T15:36:06.281Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `d3fbc680` | Multi-dimensional audit evidence | 2026-12-16T15:36:09.390Z |
+| `learn-github-karakeep-app-karakeep` | `https://github.com/karakeep-app/karakeep` | `27bf814d` | Multi-dimensional audit evidence | 2026-12-16T15:36:15.065Z |
+| `learn-github-apache-incubator-pegasus` | `https://github.com/apache/incubator-pegasus` | `889436ba` | Multi-dimensional audit evidence | 2026-12-16T15:36:21.299Z |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T15:13:24.318Z",
+  "last_updated": "2026-12-16T15:36:32.417Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156709,6 +156709,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-66C57E-apis-projectcontour-v1-add-panicthreshol.md",
       "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-MCEE",
+      "directive_title": "release SDK event streams and acceptance timers on send failure (fixes #2711)",
+      "source_repo": "1jehuang-jcode-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MCEE-release-sdk-event-streams-and-acceptance-timers-on-send-failure-fixes-2711.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-M419",
+      "directive_title": "move to Node.js 26",
+      "source_repo": "karakeep-app/karakeep",
+      "source_commit": "27bf814d",
+      "staged_file": "11_INBOX/candidate-directives/CD-M419-move-to-node-js-26.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-M8SW",
+      "directive_title": "build(thirdparty): download the juicefs hadoop jar like other deps",
+      "source_repo": "apache/incubator-pegasus",
+      "source_commit": "889436ba",
+      "staged_file": "11_INBOX/candidate-directives/CD-M8SW-build-thirdparty-download-the-juicefs-hadoop-jar-like-other-deps.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-6BA348",
+      "directive_title": "release SDK event streams and acceptance timers on send failure (fixes #2711)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "1jehuang-jcode",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6BA348-release-sdk-event-streams-and-acceptance.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-MH0G",
+      "directive_title": "build: move to Node.js 26",
+      "source_repo": "karakeep-app-karakeep-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MH0G-build-move-to-node-js-26.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
     }
   ]
 }

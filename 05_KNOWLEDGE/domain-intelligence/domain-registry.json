@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T15:13:24.625Z",
+  "last_updated": "2026-12-16T15:36:32.821Z",
   "total_records": 4220,
   "domains": {
     "A": {
@@ -12339,8 +12339,8 @@
       "title": "Technical Construction Intelligence: karakeep-app/karakeep Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-karakeep-app-karakeep-technical-construction-intelligence-karakeep-app-karakeep-.md",
       "repository": "karakeep-app/karakeep",
-      "content_hash": "9520a06f42e291af2ff42334fbda2c73973df60bc8d382967f7e4e8c5528b0dc",
-      "created_at": "2026-12-09T12:38:28.169Z"
+      "content_hash": "6eb042ba14efa3167fa64b103a6db0a341bc4bbaa793fce0a9f971e0a27a33e6",
+      "created_at": "2026-12-16T15:36:16.010Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-7": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-7",
@@ -12357,8 +12357,8 @@
       "title": "Technical Construction Intelligence: karakeep-app-karakeep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-karakeep-app-karakeep-learnings-technical-construction-intelligence-karakeep-app.md",
       "repository": "karakeep-app-karakeep-learnings",
-      "content_hash": "5bebc3bfaf579f4219c930b4a53d91bc09ed7473d2b8a9f4ff582cad2e817656",
-      "created_at": "2026-12-09T12:38:42.735Z"
+      "content_hash": "a941826b85f4e5ea6cf246643e4d616c08cd70113363b930d3848b185ae66d69",
+      "created_at": "2026-12-16T15:36:32.821Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-core-invariants",
@@ -27231,8 +27231,8 @@
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "faa44da988b56072cbf14dc53f55301e3c78f7fb95a36626a3a425df6616f9dd",
-      "created_at": "2026-12-13T14:05:01.167Z"
+      "content_hash": "a630cd3c757445e477a5af9bcd339c1d6c71c31447a791e480e152a4072cb624",
+      "created_at": "2026-12-16T15:36:10.349Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants",
@@ -27300,8 +27300,8 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-learnings-technical-construction-intelligence-1jehuang-jcode-lear.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "804290a879abc684c521300a440422b2a2532246c7310ef5b10a6944e7f3b8df",
-      "created_at": "2026-12-13T14:05:11.316Z"
+      "content_hash": "9a99fb4c15264845ac8dc88bf3e15db02491ebf6251bce85f35111579bc13f81",
+      "created_at": "2026-12-16T15:36:26.873Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants",
@@ -31119,8 +31119,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy-SimulMT-30B-A3B-FP8 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-simulmt-30b-a3b-fp8-research-knowledge-intelligence-tencent-hy-sim.md",
       "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
-      "content_hash": "a7bccf0d9c5073f89191e20d431492eb5adbf766b4b09dfe685c6a173beef232",
-      "created_at": "2026-12-08T11:45:09.103Z"
+      "content_hash": "2f42465cd5596c734291a8acdf739421f8670fb651235c8b370ef9f19819a277",
+      "created_at": "2026-12-16T15:36:06.786Z"
     },
     "DOM-D-E5720888": {
       "record_id": "DOM-D-E5720888",
@@ -31179,8 +31179,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy-simulmt-30b-a3b-fp8-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-simulmt-30b-a3b-fp8-learnings-research-knowledge-intelligence-hf-t.md",
       "repository": "hf-tencent-hy-simulmt-30b-a3b-fp8-learnings",
-      "content_hash": "d0d65f08f616fbe27f5d231abfb92a56ebb2e4bb4ea96d69ef9d26cc43763218",
-      "created_at": "2026-12-08T11:48:04.409Z"
+      "content_hash": "e5533a17d8b4168e57b281b8ebaf395d5cc2b59895702e8b90faae6792c0bf59",
+      "created_at": "2026-12-16T15:36:28.570Z"
     },
     "domain_intelligence-research-knowledge-intelligence-audio-cpp-audio-cpp-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-audio-cpp-audio-cpp-gguf-core-invariants",
@@ -66345,8 +66345,8 @@
       "title": "Content & Information Intelligence: apache/incubator-pegasus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-incubator-pegasus-content-information-intelligence-apache-incubator-pegas.md",
       "repository": "apache/incubator-pegasus",
-      "content_hash": "ee9afa8c5e0270491570a0e5e59316d1680c386284d97e03dfc3a1b922d32e24",
-      "created_at": "2026-12-10T04:40:59.401Z"
+      "content_hash": "e6a15e306345d92dc2b5e79b10d36974b6d67b369d3369e191211accb3f9a5dd",
+      "created_at": "2026-12-16T15:36:22.213Z"
     },
     "domain_intelligence-content-information-intelligence-apache-incubator-pegasus-learnings-core-invaria": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-incubator-pegasus-learnings-core-invaria",

@@ -2493,10 +2493,10 @@
     "repository": "karakeep-app/karakeep",
     "platform": "github",
     "sourceUrl": "https://github.com/karakeep-app/karakeep",
-    "sourceVersion": "7e5d87b0",
+    "sourceVersion": "27bf814d",
     "license": "AGPL-3.0",
-    "contentHash": "bbed116b1f270bdc5c2b20d5f76cc09cbd92a2da54feb057ee18513be20a806e",
-    "lastHarvestedAt": "2026-12-09T12:38:27.577Z",
+    "contentHash": "f04d323e5534bbffbacdcfd5c6957b3c2efc26f6a90bc102ba31fc24b9e2168e",
+    "lastHarvestedAt": "2026-12-16T15:36:15.065Z",
     "learningId": "learn-github-karakeep-app-karakeep"
   },
   "authzed-spicedb": {
@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "0cc049e7",
+    "sourceVersion": "d3fbc680",
     "license": "MIT",
-    "contentHash": "f67b17f22058baffc4b0886d983fb468a76bb097b1bafca63aa420794a61b856",
-    "lastHarvestedAt": "2026-12-15T00:48:37.875Z",
+    "contentHash": "cbea132b9029f9a09f8a47f4a877143223104a9b33400b10f5cee687608d63ff",
+    "lastHarvestedAt": "2026-12-16T15:36:09.390Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {
@@ -5723,10 +5723,10 @@
     "repository": "apache/incubator-pegasus",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/incubator-pegasus",
-    "sourceVersion": "44b3dafe",
+    "sourceVersion": "889436ba",
     "license": "Apache-2.0",
-    "contentHash": "eb638033bf8e0b1e2e5ea154b8ba79cb732c2418d0cd6bfeea7bdb5eaacd123b",
-    "lastHarvestedAt": "2026-12-10T04:40:58.660Z",
+    "contentHash": "89caaacd6138d788eb3a679ed11bf1667aec06eb2165c4adb6a20f5f1d0e2612",
+    "lastHarvestedAt": "2026-12-16T15:36:21.299Z",
     "learningId": "learn-github-apache-incubator-pegasus"
   },
   "benoitvallon-react-native-nw-react-calculator": {
@@ -11395,8 +11395,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8",
     "sourceVersion": "hf-tencent-hy-simulmt-30b-a3b-fp8",
     "license": "Open-Source",
-    "contentHash": "34fc2eea7f9192ae4ce910639c77c22586be353b2dc8d6bad5c21b49307b9d10",
-    "lastHarvestedAt": "2026-12-08T11:45:08.680Z",
+    "contentHash": "c6a5e00ce06edad6602e769ace11b625023482048fe4f137b786d9776033e71d",
+    "lastHarvestedAt": "2026-12-16T15:36:06.281Z",
     "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8"
   },
   "hf-prithivmlmods-gender-classifier-mini": {

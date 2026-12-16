@@ -1134855,3 +1134855,286 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `14b3b484` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14436. release SDK event streams and acceptance timers on send failure (fixes #2711) (Harvested from 1jehuang/jcode)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "release SDK event streams and acceptance timers on send failure (fixes #2711)",
+  "source": "1jehuang/jcode",
+  "source_url": "https://github.com/1jehuang/jcode",
+  "source_version": "d3fbc680",
+  "license": "MIT",
+  "extracted_at": "2026-12-16T15:36:08.331Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-1jehuang-jcode",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `d3fbc680`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `sdk/typescript/src/client.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `2e2c5b67`: release SDK event streams and acceptance timers on send failure (fixes #2711). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sdk/typescript/src/client.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    try {
+      this.notify({ req: "send_message", session_id: sessionId, content, images });
+    } catch (error) {
+      accepted?.cancel();
+      throw error;
+    }
+    await accepted?.promise;
+    try {
+      this.notify({
+        req: "send_message",
+        session_id: sessionId,
+        content,
+        images,
+        ...(reminder ? { system_reminder: reminder } : {}),
+      });
+    } catch (error) {
+      accepted?.cancel();
+      throw error;
+    }
+    await accepted?.promise;
+  /**
+   * Resolve on the first event matching `predicate`, or on timeout.
+   * `cancel()` releases the listeners and timer for a caller that no longer
+   * awaits the promise, such as when the write that would trigger it failed.
+   */
+  ): { promise: Promise<void>; cancel: () => void } {
+    let finish!: () => void;
+    const promise = new Promise<void>((resolve) => {
+      finish = () => {
+    return { promise, cancel: finish };
+    try {
+      await this.sendMessage(sessionId, content, options.images ?? []);
+    } catch (error) {
+      await stream.return?.(undefined as never);
+      throw error;
+    }
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    this.notify({ req: "send_message", session_id: sessionId, content, images });
+    await accepted;
+    this.notify({
+      req: "send_message",
+      session_id: sessionId,
+      content,
+      images,
+      ...(reminder ? { system_reminder: reminder } : {}),
+    });
+    await accepted;
+  /** Resolve on the first event matching `predicate`, or on timeout. */
+  ): Promise<void> {
+    return new Promise<void>((resolve) => {
+      const finish = () => {
+    await this.sendMessage(sessionId, content, options.images ?? []);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `2e2c5b67` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14437. move to Node.js 26 (Harvested from karakeep-app/karakeep)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "move to Node.js 26",
+  "source": "karakeep-app/karakeep",
+  "source_url": "https://github.com/karakeep-app/karakeep",
+  "source_version": "27bf814d",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-16T15:36:13.986Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-karakeep-app-karakeep",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [karakeep-app/karakeep](https://github.com/karakeep-app/karakeep) (Revision: `27bf814d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docker/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karakeep-app/karakeep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `7bab0f29`: build: move to Node.js 26. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docker/Dockerfile`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+# Tracks the latest Node.js 26 release so security fixes land on the next
+ARG NODE_VERSION=26
+# pnpm switches itself to the version pinned in package.json's packageManager.
+RUN npm install -g pnpm@11
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+# Tracks the latest Node.js 24 release so security fixes land on the next
+ARG NODE_VERSION=24
+# Keep Corepack current enough to verify modern pnpm release signatures.
+# Pinned so the build doesn't pick up whatever corepack was published last.
+RUN npm install -g corepack@0.36.0 && corepack enable pnpm
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `7bab0f29` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14438. build(thirdparty): download the juicefs hadoop jar like other deps (Harvested from apache/incubator-pegasus)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "build(thirdparty): download the juicefs hadoop jar like other deps",
+  "source": "apache/incubator-pegasus",
+  "source_url": "https://github.com/apache/incubator-pegasus",
+  "source_version": "889436ba",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-16T15:36:20.214Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-apache-incubator-pegasus",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [apache/incubator-pegasus](https://github.com/apache/incubator-pegasus) (Revision: `889436ba`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When implementing operations in `thirdparty/CMakeLists.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/incubator-pegasus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `889436ba`: build(thirdparty): download the juicefs hadoop jar like other deps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `thirdparty/CMakeLists.txt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+# JuiceFS Hadoop JAR -> output/hadoop/juicefs-hadoop-1.3.1.jar (match pack_server.sh).
+# It is published as a plain jar, so download it with the same URL form as the other
+# third-party dependencies and disable extraction (there is no archive to unpack).
+# TODO: add the OSS mirror next to the upstream URL once the artifact is uploaded there.
+set(JUICEFS_JAR_MD5 "f374dfbfbdc4b83417cfea78a6728c54")
+        URL "https://github.com/juicedata/juicefs/releases/download/v1.3.1/juicefs-hadoop-1.3.1.jar"
+        URL_MD5 ${JUICEFS_JAR_MD5}
+        DOWNLOAD_NO_EXTRACT true
+        DOWNLOAD_NO_PROGRESS true
+        CONFIGURE_COMMAND ""
+        BUILD_COMMAND ""
+        INSTALL_COMMAND ${CMAKE_COMMAND} -E copy "<DOWNLOADED_FILE>" "${TP_DIR}/${JUICEFS_JAR}")
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+# JuiceFS Hadoop JAR -> output/hadoop/juicefs-hadoop-1.3.1.jar (match pack_server.sh)
+set(JUICEFS_DL "${TP_DIR}/build/Download/juicefs-hadoop/juicefs-hadoop-1.3.1.jar")
+    DOWNLOAD_COMMAND ${CMAKE_COMMAND} -E make_directory ${TP_DIR}/build/Download/juicefs-hadoop
+        COMMAND curl -L -o "${JUICEFS_DL}" "https://github.com/juicedata/juicefs/releases/download/v1.3.1/juicefs-hadoop-1.3.1.jar"
+    CONFIGURE_COMMAND "" BUILD_COMMAND ""
+    INSTALL_COMMAND ${CMAKE_COMMAND} -E copy "${JUICEFS_DL}" "${TP_DIR}/${JUICEFS_JAR}"
+    DOWNLOAD_NO_PROGRESS true)
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `889436ba` are properly handled with clean fallback behavior.

@@ -4,17 +4,17 @@
 {
   "source_repository": "1jehuang/jcode",
   "source_url": "https://github.com/1jehuang/jcode",
-  "source_version": "0cc049e7",
+  "source_version": "d3fbc680",
   "license": "MIT",
-  "timestamp": "2026-12-15T00:48:38.327Z",
+  "timestamp": "2026-12-16T15:36:09.925Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-1jehuang-jcode",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `0cc049e7`).  
-> **License**: MIT | **Timestamp**: `2026-12-15T00:48:38.327Z`  
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `d3fbc680`).  
+> **License**: MIT | **Timestamp**: `2026-12-16T15:36:09.925Z`  
 > **Learning ID**: `learn-github-1jehuang-jcode`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T00:48:35.811Z  
+> **Harvest Timestamp**: 2026-12-16T15:36:07.240Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22609 stars
+- **Stars / Engagement**: 22641 stars
 
 ---
 
@@ -524,8 +524,9 @@ pub(crate) use turn_ownership::{
     RuntimeMutationLease, TurnLease, TurnObserver, TurnPublicationPin,
 };
 mod turn_streaming_mpsc;
+pub use tools::tool_error_result;
+pub use turn_streaming_mpsc::{JCODE_NATIVE_TOOLS, take_relayed_round};
 mod utils;
-
 use self::streaming::{send_stream_keepalive_mpsc, stream_keepalive_ticker};
 use self::tools::{
     cap_sdk_tool_content_for_history, cap_tool_output_for_history, print_tool_summary,
@@ -561,7 +562,6 @@ pub use jcode_agent_runtime::{
     SoftInterruptQueue, SoftInterruptSource, StreamError,
 };
 
-const JCODE_NATIVE_TOOLS: &[&str] = &["selfdev", "desktop_selfdev", "communicate"];
 static JCODE_REPO_SOURCE_STATE: LazyLock<(Option<String>, Option<bool>)> = LazyLock::new(|| {
     crate::build::get_repo_dir()
         .map(|repo_dir| {
@@ -712,7 +712,7 @@ pub struct Agent {
     /// it never begins or ends one (that was a phantom zero-turn session plus
     /// sync file I/O on every reconnect's accept path).
     telemetry_session_deferred: bool,
-    /// Whether reasoning effort was 
+    /// Whether r
 ```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/cache_monitor.rs`
@@ -1042,7 +1042,10 @@ impl Agent {
     // The gateway may have executed tools before rejecting the next inference.
     // Prepare the next continuation, never replay the failed turn here.
     pub(super) fn checkpoint_relay_error(&mut self, message: &str) {
-        if self.provider.name() == "serverless" && Self::is_context_limit_error(message) {
+        if self.provider.name() == "serverless"
+            && crate::network_retry::hosted_turn_stop(message).is_none()
+            && Self::is_context_limit_error(message)
+        {
             self.checkpoint_relay("context rejection");
         }
     }
@@ -1139,6 +1142,11 @@ impl Agent {
     /// Performs a synchronous hard compaction and resets provider session state,
     /// allowing the caller to retry the same turn immediately.
     pub(super) fn try_auto_compact_after_context_limit(&mut self, error: &str) -> bool {
+        if self.provider.owns_agent_loop()
+            || crate::network_retry::hosted_turn_stop(error).is_some()
+        {
+            return false;
+        }
         if crate::provider::openai_request::is_openai_encrypted_content_too_large_error(error)
             && self.try_recover_oversized_openai_native_compaction()
         {
@@ -1184,14 +1192,7 @@ impl Agent {
                         }
                     };
                     let post_tokens = manager.token_estimate_with(all_messages) as u64;
-                    self.last_recovery_compaction = Some((pre_tokens, post_tokens, dropped));
-                    (dropped, usage_pct)
-                };
-                self.sync_session_compaction_state_from_manager(&manager);
-                (dropped, usage_pct)
-            }
-            Err(_) => {
-         
+                    self.last_recovery_compaction = Some((pr
 ```
 
 ### Core Architecture Module: `crates/jcode-app-core/src/agent/conversation_reset.rs`
@@ -1215,6 +1216,7 @@ impl Agent {
         new_session.mark_active_unregistered();
         new_session.model = Some(self.provider_model());
         new_session.provider_key = self.provider_key_for_new_session();
+        new_session.capture_route(self.provider.as_ref());
         new_session.is_canary = preserve_canary;
         new_session.testing_build = preserve_testing_build;
         new_session.is_debug = preserve_debug;
@@ -1317,11 +1319,11 @@ impl Agent {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2574** (2026-12-06): **master tip 32dae07db red: rustfmt drift, unused imports and a broken setup-hints test on top of the stale Cargo.lock**
-  *Symptoms*: ### Summary Master tip 32dae07db fails its own Format, Quality Guardrails and Build & Test gates beyond the already-reported stale Cargo.lock (#2561). Three new classes:  1. rustfmt drift in `crates/jcode-app-core/src/serverless_client/conversation.rs` (`cargo fmt -- --check` fails). 2. `cargo clippy --all-targets --all-features -- -D warnings` fails in `jcode-setup-hints`: unused `use std::process::Command` imports in `crates/jcode-setup-hints/src/keymap/macos_hotkeys.rs` (`read_symbolic_hotkeys`, `read_ghostty_keybinds`) and `crates/jcode-setup-hints/src/keymap/terminal.rs` (`read_ghostty_keybinds`), all superseded by `jcode_env::command`; plus `field_reassign_with_default` in `setup_hints_tests.rs`. 3. `setup_hints_tests::first_three_launches_can_include_hotkey_notice_too` fails: it builds a state with `hotkey_configured: true` but relies on `startup_spawn_hint_dismissed` being false, while the Default impl flips it to true (opt-in suppression), so `startup_hints_for_launch` returns None.  The size-budget ratchets also fail after the +31 LOC growth in `src/cli/provider_init.rs` and the new 1283-LOC `src/cli/provider_init_tests.rs` from this tip's serverless routing change.  ### Steps to reproduce 1. `git checkout 32dae07db` 2. `cargo fmt -- --check` (fails on conversation.rs) 3. `cargo clippy --all-targets --all-features -- -D warnings` (fails in jcode-setup-hints) 4. `cargo test -p jcode-setup-hints --lib` (first_three_launches_can_include_hotkey_notice_too panics)  ### E
+- **Issue #2711** (2026-12-16): **sdk/typescript: event listeners and accept timer leak when sendMessage fails**
+  *Symptoms*: `JcodeClient.run()` opens `this.events(sessionId)` and then awaits `sendMessage()`. If the write throws (for example EPIPE on a broken transport, or a closed client), `stream.return()` is never called.  The stream's `"event"` and `"close"` listeners stay attached to the client, and every later event is buffered into a queue nobody reads.  `sendMessage()` and `sendMessageWithReminder()` have the same shape. They call `waitForEvent()` for `message_accepted`, which attaches `"event"` and `"close"` listeners and a 10s timer. Then they call `notify()`.  If `notify()` throws, nothing cancels the waiter, so both listeners and the timer remain until the timeout fires.  Repro: connect a client, make `transport.write` throw, then call `client.run(...)` or `client.sendMessage(...)` in a loop. `client.listenerCount("event")` grows by one or two per failed call.  Expected: a failed send leaves the listener counts unchanged and clears the timer.  Affected: `sdk/typescript/src/client.ts`. `globalEvents()` is not affected because its child-connection catch already closes the child. 
 
-- **Issue #2572** (2026-12-06): **Windows build fails after lock fix: jcode-sys power-plan module needs Win32_System_Registry feature**
-  *Symptoms*: Commit e8f74cbb6 (jcode-sys: safe wrappers for Windows hotkey listener and power-plan lid action) imports six Power\* functions from `windows_sys::Win32::System::Power` in `crates/jcode-sys/src/windows.rs:707`:  ```rust use windows_sys::Win32::System::Power::{     PowerGetActiveScheme, PowerReadACValueIndex, PowerReadDCValueIndex, PowerSetActiveScheme,     PowerWriteACValueIndex, PowerWriteDCValueIndex, }; ```  In windows-sys 0.59.0 those six symbols are cfg-gated on `Win32_System_Registry`, not `Win32_System_Power` (see the crate source: `#[cfg(feature = "Win32_System_Registry")] windows_targets::link!("powrprof.dll" ... fn PowerGetActiveScheme(...))`). `crates/jcode-sys/Cargo.toml` declares `Win32_System_Power` but not `Win32_System_Registry`, so every `cargo build/test` that compiles jcode-sys fails:  ``` error[E0432]: unresolved imports `windows_sys::Win32::System::Power::PowerGetActiveScheme`, ...   --> crates\jcode-sys\src\windows.rs:708:9 ```  Master never noticed because its Windows jobs die earlier: `cargo metadata --locked` fails on the stale lock (#2561) before any Windows compilation starts. The break is visible on any branch carrying the lock fix (#2562): PRs #2568/#2570/#2571 Windows jobs hit E0432 in the "Run Windows hotkey and power tests" step.  Fix: add `"Win32_System_Registry"` to the windows-sys features list in `crates/jcode-sys/Cargo.toml` (one line). The power-plan wrappers only use these six imports plus `GUID`, so no other feature is missing.  Repro: 
+- **Issue #2699** (2026-12-16): **swarm await_members never matches stopped workers (status 'unknown') and fires late timeout notices**
+  *Symptoms*: ## Problem  `swarm await_members` does not end when its workers finish and are stopped. It runs until its timeout. Then jcode posts a late notice to the session:  > A swarm await you started just resolved. Review the result and continue if useful.  The notice shows `timed out · 0/2 matched · 2 unknown`.  ## Steps  1. Run `/implement-spec <issue>`. The agent spawns swarm workers and calls `await_members` with a timeout. 2. The workers finish. The coordinator stops them. 3. Wait for the timeout.  ## Expected  The await ends when its workers reach a terminal state. A worker that was stopped and removed counts as `stopped`. No late notice comes after the work is done.  ## Actual  - When a worker is stopped, jcode removes it from the swarm list. - The await then cannot find the worker and marks it `unknown`. - `unknown` is not in the default `target_status` set (ready, completed, stopped, failed), so the await never matches. - Each await runs to its full timeout. One spec run started several awaits, so the session got several late "resolved" notices, hours after the work ended. - The notice says "you started", but the agent started the await, not the user.  ## Suggested fix  - Treat a removed or unknown member as terminal (`stopped`), or - Cancel pending awaits when all their members are stopped or removed. - Do not post a "resolved" notice for an await whose members all ended earlier.  Related: #589 (terminated workers reported as `unknown`).  jcode v1.4.1-dev (5d312f438), Linux.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1338,258 +1340,441 @@ impl Agent {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `77b2bf87` (2026-12-14)
-**Commit Message**: refactor(tui): group reload notices and remote dispatch policies
+### Incident Patch 1: `2e2c5b67` (2026-12-16)
+**Commit Message**: fix: release SDK event streams and acceptance timers on send failure (fixes #2711)
 
-**File**: `crates/jcode-tui/src/tui/app/remote/server_events.rs` (modified, +2/-40)
+Apply the cleanup and regression tests contributed by @kvnloo in #2712 (35949d99f). Reproduced all three failed-write leaks before the patch. npm run check passes all 100 SDK tests.
+
+Co-authored-by: kvnloo <[REDACTED_EMAIL]>
+
+**File**: `sdk/typescript/src/client.ts` (modified, +36/-15)
 ```diff
-@@ -9,35 +9,14 @@ use super::*;
- #[path = "server_events_event_dispatch.rs"]
- mod event_dispatch;
- pub(in crate::tui::app) use event_dispatch::handle_server_event;
-+#[cfg(test)]
- use event_dispatch::should_defer_history_for_runtime_identity_with_allow;
+@@ -628,8 +628,13 @@ export class JcodeClient extends EventEmitter {
+           options.acceptTimeoutMs ?? 10_000,
+         )
+       : undefined;
+-    this.notify({ req: "send_message", session_id: sessionId, content, images });
+-    await accepted;
++    try {
++      this.notify({ req: "send_message", session_id: sessionId, content, images });
++    } catch (error) {
++      accepted?.cancel();
++      throw error;
++    }
++    await accepted?.promise;
+   }
  
- #[cfg(test)]
- #[path = "turn_identity_tests.rs"]
- mod turn_identity_tests;
+   /** Submit a hidden recovery continuation without awaiting message acceptance. */
+@@ -657,14 +662,19 @@ export class JcodeClient extends EventEmitter {
+           options.acceptTimeoutMs ?? 10_000,
+         )
+       : undefined;
+-    this.notify({
+-      req: "send_message",
+-      session_id: sessionId,
+-      content,
+-      images,
+-      ...(reminder ? { system_reminder: reminder } : {}),
+-    });
+-    await accepted;
++    try {
++      this.notify({
++        req: "send_message",
++        session_id: sessionId,
++        content,
++        images,
++        ...(reminder ? { system_reminder: reminder } : {}),
++      });
++    } catch (error) {
++      accepted?.cancel();
++      throw error;
++    }
++    await accepted?.promise;
+   }
  
--// These gateway rejections require a different route or a later attempt, not
--// another copy of the same prompt. Keep structured failover offers separate.
--fn hosted_route_rejection(message: &str) -> Option<&'static str> {
--    let (_, failure) = message.split_once("turn failed (")?;
--    let (_, detail) = failure.split_once("): turn execution or persistence failed: ")?;
--    match detail.trim() {
--        "selected serverless account is cooling down" => Some(
--            "Jcode received your message, but this account is temporarily unavailable. Wait for it to recover or choose another account with /model.",
--        ),
--        "selected serverless account has exhausted its usage quota" => Some(
--            "Jcode received your message, but this account is out of quota. Check /account for the reset or choose another account with /model.",
--        ),
--        detail
--            if detail.starts_with("OpenAI API error 400 ")
--                && detail.contains("not supported when using Codex with a ChatGPT account") =>
--        {
--            Some(
--                "Jcode received your message, but this ChatGPT account cannot use the selected model. Choose a supported model with /model.",
--            )
--        }
--        _ => None,
--    }
--}
-+use event_dispatch::{hosted_route_rejection, should_defer_history_for_runtime_identity};
+   /** Write a request without expecting a request-level reply. */
+@@ -674,13 +684,18 @@ export class JcodeClient extends EventEmitter {
+     this.transport.write(encodeFrame({ v: API_VERSION_MAJOR, id, ...request }));
+   }
  
- use crate::tool::selfdev::ReloadContext;
- use crate::tui::TuiState;
-@@ -47,29 +26,12 @@ use crate::tui::app::remote::swarm_plan_core::RemoteSwarmPlanSnapshot;
- use crate::tui::app::remote::swarm_status_core::swarm_status_transition_notice;
- use crate::tui::app::{KvCacheMissReason, KvCacheMissSample};
+-  /** Resolve on the first event matching `predicate`, or on timeout. */
++  /**
++   * Resolve on the first event matching `predicate`, or on timeout.
++   * `cancel()` releases the listeners and timer for a caller that no longer
++   * awaits the promise, such as when the write that would trigger it failed.
++   */
+   private waitForEvent(
+     predicate: (frame: ServerFrame) => boolean,
+     timeoutMs: number,
+-  ): Promise<void> {
+-    return new Promise<void>((resolve) => {
+-      const finish = () => {
++  ): { promise: Promise<void>; cancel: () => void } {
++    let finish!: () => void;
++    const promise = new Promise<void>((resolve) => {
++      finish = () => {
+         clearTimeout(timer);
+         this.off("event", onEvent);
+         this.off("close", finish);
+@@ -696,6 +711,7 @@ export class JcodeClient extends EventEmitter {
+       this.on("event", onEvent);
+       this.once("close", finish);
+     });
++    return { promise, cancel: finish };
+   }
  
--fn allow_runtime_identity_mismatch() -> bool {
--    jcode_env::var_os("JCODE_ALLOW_SERVER_VERSION_MISMATCH").is_some()
--}
--
- #[path = "release_comparison.rs"]
- mod release_comparison;
- #[cfg(test)]
- use release_comparison::parse_release_semver;
- use release_comparison::{client_release_version, server_release_is_older_than_client};
- 
--fn should_defer_history_for_runtime_identity(
--    server_has_update: Option<bool>,
--    server_version: Option<&str>,
--) -> bool {
--    let client_detected_stale =
--        server_release_is_older_than_client(server_version, &client_release_version());
--    should_defer_history_for_runtime_identity_with_allow(
--        server_has_update,
--        client_detected_stale,
--        allow_runtime_identity_mismatch(),
--    )
--}
--
- #[cfg(test)]
- #[path = "kv_cache_miss_tests.rs"]
- mod kv_cache_miss_tests;
+   async cancel(sessionId: string): Promise<void> {
+@@ -1373,7 +1389,12 @@ export class JcodeClient extends EventEmitter {
+     options: RunOptions = {},
+   ): Promise<TurnResult> {
+     const stream = this.events(sessionId);
+-    await this.sendMessage(sessionId, content, options.images ?? []);
++    try {
++      await this.sendMessage(sessionId, content, options.images ?? []);
++    } catch (error) {
++      await stream.return?.(undefined as never);
++      throw error;
++    }
+     const result: TurnResult = {
+       text: "", finalText: "", messages: [], reasoning: "", toolCalls: [], usage: undefined,
+     };
 ```
 
-**File**: `crates/jcode-tui/src/tui/app/remote/server_events_event_dispatch.rs` (modified, +41/-0)
+**File**: `sdk/typescript/test/send-cleanup.test.ts` (added, +101/-0)
 ```diff
-@@ -239,3 +239,44 @@ pub(super) fn should_defer_history_for_runtime_identity_with_allow(
-         None => false,
-     }
- }
+@@ -0,0 +1,101 @@
++import { test, mock } from "node:test";
++import assert from "node:assert/strict";
++import { JcodeClient } from "../dist/index.js";
++import { startMockHarness, type MockOptions } from "./mock-harness.ts";
 +
-+// These gateway rejections require a different route or a later attempt, not
-+// another copy of the same prompt. Keep structured failover offers separate.
-+pub(super) fn hosted_route_rejection(message: &str) -> Option<&'static str> {
-+    let (_, failure) = message.split_once("turn failed (")?;
-+    let (_, detail) = failure.split_once("): turn execution or persistence failed: ")?;
-+    match detail.trim() {
-+        "selected serverless account is cooling down" => Some(
-+            "Jcode received your message, but this account is temporarily unavailable. Wait for it to recover or choose another account with /model.",
-+        ),
-+        "selected serverless account has exhausted its usage quota" => Some(
-+            "Jcode received your message, but this account is out of quota. Check /account for the reset or choose another account with /model.",
-+        ),
-+        detail
-+            if detail.starts_with("OpenAI API error 400 ")
-+                && detail.contains("not supported when using Codex with a ChatGPT account") =>
-+        {
-+            Some(
-+                "Jcode received your message, but this ChatGPT account cannot use the selected model. Choose a supported model with /model.",
-+            )
++/** Make the next transport write fail the way a broken pipe does. */
++function breakWrites(client: JcodeClient): void {
++  (client as any).transport.write = () => {
++    throw new Error("EPIPE");
++  };
++}
++
++async function withClient(
++  body: (client: JcodeClient, server: Awaited<ReturnType<typeof startMockHarness>>) => Promise<void>,
++  onRequest?: MockOptions["onRequest"],
++): Promise<void> {
++  const server = await startMockHarness({ onRequest });
++  const client = await JcodeClient.connect({ socketPath: server.socketPath });
++  try {
++    await body(client, server);
++  } finally {
++    client.close();
++    await server.close();
++  }
++}
++
++function listenerCounts(client: JcodeClient): { event: number; close: number } {
++  return { event: client.listenerCount("event"), close: client.listenerCount("close") };
++}
++
++test("run() releases its event stream when sendMessage fails", async () => {
++  await withClient(async (client) => {
++    const before = listenerCounts(client);
++    breakWrites(client);
++    await assert.rejects(client.run("s1", "hi"), /EPIPE/);
++    assert.deepEqual(listenerCounts(client), before);
++  });
++});
++
++for (const [name, send] of [
++  ["sendMessage()", (c: JcodeClient) => c.sendMessage("s1", "hi")],
++  ["sendMessageWithReminder()", (c: JcodeClient) => c.sendMessageWithReminder("s1", "hi", [], "remember")],
++] as const) {
++  test(`${name} releases its accept waiter and timer when the write fails`, async () => {
++    await withClient(async (client) => {
++      const before = listenerCounts(client);
++      const timers: unknown[] = [];
++      const cleared: unknown[] = [];
++      const realSet = globalThis.setTimeout;
++      const realClear = globalThis.clearTimeout;
++      mock.method(globalThis, "setTimeout", (...args: Parameters<typeof setTimeout>) => {
++        const timer = realSet(...args);
++        timers.push(timer);
++        return timer;
++      });
++      mock.method(globalThis, "clearTimeout", (timer: Parameters<typeof clearTimeout>[0]) => {
++        cleared.push(timer);
++        return realClear(timer);
++      });
++      try {
++        breakWrites(client);
++        await assert.rejects(send(client), /EPIPE/);
++      } finally {
++        mock.restoreAll();
++      }
++      assert.deepEqual(listenerCounts(client), before);
++      assert.ok(timers.length > 0, "an accept timer was armed");
++      for (const timer of timers) assert.ok(cleared.includes(timer), "accept timer was cleared");
++    });
++  });
++}
++
++test("run() still completes a normal turn and leaves no listeners behind", async () => {
++  await withClient(
++    async (client) => {
++      const before = listenerCounts(client);
++      const turn = await client.run("s1", "hi");
++      assert.equal(turn.text, "ok");
++      assert.deepEqual(listenerCounts(client), before);
++    },
++    (request, send) => {
++      if (request.req !== "send_message") return;
++      send({ v: 1, ev: "message_accepted", session_id: "s1" });
++      send({ v: 1, ev: "text_delta", session_id: "s1", text: "ok" });
++      send({ v: 1, ev: "turn_done", session_id: "s1" });
++    },
++  );
++});
++
++test("sendMessage() resolves on message_accepted and leaves no listeners behind", async () => {
++  await withClient(
++    async (client) => {
++      const before = listenerCounts(client);
++      await client.sendMessage("s1", "hi");
++      assert.deepEqual(listenerCounts(client), before);
++    },
++    (request, send) => {
++      if (request.req === "send_message") send({ v: 1, ev: "message_accepted", session_id: "s1" });
++    },
++  );
++});
+```
+
+---
+
+### Incident Patch 2: `48353583` (2026-12-16)
+**Commit Message**: fix: test hibernation notices with optional memory samples (fixes #2619)
+
+Check the rendered memory label against the samples actually captured. Cover absent or partial samples explicitly alongside the measured-memory rendering case. Reproduced the no-sample failure on Linux, without changing runtime measurements.
+
+**File**: `crates/jcode-tui/src/tui/app/idle_hibernation.rs` (modified, +15/-1)
+```diff
+@@ -506,7 +506,11 @@ mod tests {
+             .map(|cell| cell.symbol())
+             .collect();
+         assert!(screen.contains("Hibernated"));
+-        assert!(screen.contains("private mem"));
++        let state = &app.idle_hibernation;
++        assert_eq!(
++            screen.contains("private mem"),
++            state.rss_before.is_some() && state.rss_after.is_some()
++        );
+         let snapshot = app.hibernation_frame().unwrap().clone();
+         app.enter_idle_hibernation(Some(&Buffer::empty(Rect::new(0, 0, 5, 5))));
+         assert_eq!(app.hibernation_frame().unwrap(), &snapshot);
+@@ -609,6 +613,16 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn idle_hibernation_notice_omits_memory_without_both_samples() {
++        for (before, after) in [(None, None), (Some(1), None), (None, Some(1))] {
++            assert_eq!(
++                hibernation_notice(before, after),
++                "💤 Hibernated · type to resume"
++            );
 +        }
-+        _ => None,
 +    }
-+}
 +
-+fn allow_runtime_identity_mismatch() -> bool {
-+    jcode_env::var_os("JCODE_ALLOW_SERVER_VERSION_MISMATCH").is_some()
-+}
-+
-+pub(super) fn should_defer_history_for_runtime_identity(
-+    server_has_update: Option<bool>,
-+    server_version: Option<&str>,
-+) -> bool {
-+    let client_detected_stale =
-+        server_release_is_older_than_client(server_version, &client_release_version());
-+    should_defer_history_for_runtime_identity_with_allow(
-+        server_has_update,
-+        client_detected_stale,
-+        allow_runtime_identity_mismatch(),
-+    )
-+}
+     #[test]
+     fn idle_hibernation_notice_shows_measured_rss_on_one_status_row() {
+         let _render_lock = crate::tui::ui::render_state_test_lock();
 ```
 
-**File**: `crates/jcode-tui/src/tui/app/state_ui_messages.rs` (modified, +1/-21)
+---
+
+### Incident Patch 3: `34f55da5` (2026-12-16)
+**Commit Message**: fix: isolate picker writes and flicker state in parallel TUI tests (fixes #2623)
+
+Keep two model pickers in private homes and guard redraw assertions against concurrent flicker notices. Strip the temporary picker pin override from the lock-order child, which otherwise inherits it mid-test. Three eight-thread runs passed with 390 tests each.
+
+**File**: `crates/jcode-tui/src/tui/app/tests/remote_startup_input_02/part_01_additional_tests.rs` (modified, +5/-0)
 ```diff
-@@ -1,3 +1,4 @@
-+use crate::tui::reload_notice::reload_notice_rank;
- #[path = "state_ui_messages_tool_durations.rs"]
- mod tool_durations;
- use tool_durations::carry_over_tool_durations;
-@@ -1204,24 +1205,3 @@ impl App {
-         );
-     }
+@@ -2,6 +2,11 @@ use super::*;
+ 
+ #[test]
+ fn test_model_picker_copilot_selection_prefixes_model() {
++    // Enter persists picker usage. Do not write into another test's home.
++    with_temp_jcode_home(check_copilot_selection_prefix);
++}
++
++fn check_copilot_selection_prefix() {
+     let mut app = create_test_app();
+     configure_test_remote_models_with_copilot(&mut app);
+ 
+```
+
+**File**: `crates/jcode-tui/src/tui/app/tests/state_model_poke_03.rs` (modified, +53/-53)
+```diff
+@@ -470,65 +470,65 @@ impl Provider for CountingModelRoutesProvider {
+ 
+ #[test]
+ fn test_subagent_model_large_catalog_uses_cached_searchable_picker() {
+-    ensure_test_jcode_home_if_unset();
+-    clear_persisted_test_ui_state();
+-    crate::tui::ui::clear_test_render_state_for_tests();
++    with_temp_jcode_home(|| {
++        crate::tui::ui::clear_test_render_state_for_tests();
+ 
+-    let calls = StdArc::new(AtomicUsize::new(0));
+-    let provider: Arc<dyn Provider> = Arc::new(CountingModelRoutesProvider {
+-        calls: StdArc::clone(&calls),
+-        route_count: 400,
+-        delay: Duration::from_millis(25),
+-    });
+-    let rt = tokio::runtime::Runtime::new().unwrap();
+-    let registry = rt.block_on(crate::tool::Registry::new(provider.clone()));
+-    let mut app = App::new_for_test_harness(provider, registry);
+-    app.queue_mode = false;
+-    app.diff_mode = crate::config::DiffDisplayMode::Inline;
++        let calls = StdArc::new(AtomicUsize::new(0));
++        let provider: Arc<dyn Provider> = Arc::new(CountingModelRoutesProvider {
++            calls: StdArc::clone(&calls),
++            route_count: 400,
++            delay: Duration::from_millis(25),
++        });
++        let rt = tokio::runtime::Runtime::new().unwrap();
++        let registry = rt.block_on(crate::tool::Registry::new(provider.clone()));
++        let mut app = App::new_for_test_harness(provider, registry);
++        app.queue_mode = false;
++        app.diff_mode = crate::config::DiffDisplayMode::Inline;
++
++        for c in "/subagent-model".chars() {
++            app.handle_key(KeyCode::Char(c), KeyModifiers::empty())
++                .unwrap();
++        }
++        wait_for_model_picker_load(&mut app);
+ 
+-    for c in "/subagent-model".chars() {
+-        app.handle_key(KeyCode::Char(c), KeyModifiers::empty())
+-            .unwrap();
+-    }
+-    wait_for_model_picker_load(&mut app);
++        let picker = app
++            .inline_interactive_state
++            .as_ref()
++            .expect("subagent model picker should be open");
++        assert!(picker.preview);
++        assert_eq!(picker.entries.len(), 401, "400 models plus inherit");
++        assert!(matches!(
++            picker.entries[0].action,
++            crate::tui::PickerAction::SubagentModelChoice { inherit: true }
++        ));
++        let calls_after_load = calls.load(Ordering::SeqCst);
+ 
+-    let picker = app
+-        .inline_interactive_state
+-        .as_ref()
+-        .expect("subagent model picker should be open");
+-    assert!(picker.preview);
+-    assert_eq!(picker.entries.len(), 401, "400 models plus inherit");
+-    assert!(matches!(
+-        picker.entries[0].action,
+-        crate::tui::PickerAction::SubagentModelChoice { inherit: true }
+-    ));
+-    let calls_after_load = calls.load(Ordering::SeqCst);
++        for _ in 0..10 {
++            app.handle_key(KeyCode::Down, KeyModifiers::empty())
++                .unwrap();
++        }
++        assert_eq!(
++            calls.load(Ordering::SeqCst),
++            calls_after_load,
++            "navigation must not rebuild or re-query the model catalog"
++        );
+ 
+-    for _ in 0..10 {
+-        app.handle_key(KeyCode::Down, KeyModifiers::empty())
++        app.handle_key(KeyCode::Char('3'), KeyModifiers::empty())
+             .unwrap();
+-    }
+-    assert_eq!(
+-        calls.load(Ordering::SeqCst),
+-        calls_after_load,
+-        "navigation must not rebuild or re-query the model catalog"
+-    );
+-
+-    app.handle_key(KeyCode::Char('3'), KeyModifiers::empty())
+-        .unwrap();
+-    let picker = app.inline_interactive_state.as_ref().unwrap();
+-    assert!(
+-        !picker.filtered.is_empty(),
+-        "typed input should filter models"
+-    );
+-    assert!(picker.filtered.len() < picker.entries.len());
++        let picker = app.inline_interactive_state.as_ref().unwrap();
++        assert!(
++            !picker.filtered.is_empty(),
++            "typed input should filter models"
++        );
++        assert!(picker.filtered.len() < picker.entries.len());
+ 
+-    app.handle_key(KeyCode::Enter, KeyModifiers::empty())
+-        .unwrap();
+-    app.handle_key(KeyCode::Enter, KeyModifiers::empty())
+-        .unwrap();
+-    assert!(app.session.subagent_model.is_some());
+-    assert_eq!(app.provider.model(), "counting-a");
++        app.handle_key(KeyCode::Enter, KeyModifiers::empty())
++            .unwrap();
++        app.handle_key(KeyCode::Enter, KeyModifiers::empty())
++            .unwrap();
++        assert!(app.session.subagent_model.is_some());
++        assert_eq!(app.provider.model(), "counting-a");
++    });
  }
--
--/// 1 = UI-only reconnect/reload notice, 2 = resume directive/summary.
--fn reload_notice_rank(message: &DisplayMessage) -> Option<u8> {
--    if message.role != "system" || message.title.is_some() || !message.tool_calls.is_empty() {
--        return None;
--    }
--    let content = message.content.as_str();
--    if content.starts_with("✓ Reconnected successfully")
--        || content.starts_with("Reload complete - continuing")
--    {
--        return Some(1);
--    }
--    let stripped = content.strip_prefix("[auto] ").unwrap_or(content);
--    if content.starts_with("[auto] Your session was interrupted by a server reload")
--        || stripped.starts_with("Reload succeeded (")
--        || stripped.starts_with("Reload complete.")
--    {
--        return Some(2);
--    }
--    None
--}
-```
-
-**File**: `crates/jcode-tui/src/tui/mod.rs` (modified, +1/-2)
-```diff
-@@ -6,6 +6,7 @@ pub mod account_picker;
- pub(crate) mod app;
- pub mod jarvis;
- pub mod justrust_status;
-+mod reload_notice;
- pub(crate) mod screen_context;
- pub mod sync_wait_ratio;
  
-@@ -1856,9 +1857,7 @@ impl InlineInteractiveState {
-             "total_estimate_bytes": entries_bytes + filtered_bytes + filter_bytes,
-         })
-     }
--}
+ #[test]
+```
+
+**File**: `crates/jcode-tui/src/tui/ui_tests/basic/frame_flicker.rs` (modified, +6/-0)
+```diff
+@@ -47,6 +47,8 @@ fn test_reset_available_hint_renders_and_keeps_redrawing_at_deep_idle() {
  
--impl InlineInteractiveState {
-     pub fn schema(&self) -> InlineInteractiveSchema {
-         if self.is_agent_target_picker() {
-             InlineInteractiveSchema {
+ #[test]
+ fn test_redraw_interval_uses_low_frequency_during_remote_startup_phase() {
++    let _lock = viewport_snapshot_test_lock();
++    clear_flicker_frame_history_for_tests();
+     let idle = TestState {
+         anim_elapsed: 10.0,
+         display_messages: vec![DisplayMessage::system("seed".to_string())],
+@@ -68,6 +70,8 @@ fn test_redraw_interval_uses_low_frequency_during_remote_startup_phase() {
+ 
+ #[test]
+ fn test_cold_cache_warning_keeps_redrawing_at_deep_idle() {
++    let _lock = viewport_snapshot_test_lock();
++    clear_flicker_frame_history_for_tests();
+     // Regression: the notification line renders a `🧊 cache cold` warning once
+     // the prompt cache TTL expires, but the cache only goes cold long after the
+     // 30s deep-idle cutoff. Without a dedicated wakeup the idle loop short-
+@@ -169,6 +173,8 @@ fn test_cold_cache_warning_keeps_redrawing_at_deep_idle() {
+ 
+ #[test]
+ fn test_active_swarm_spinner_keeps_redrawing_at_deep_idle() {
++    let _lock = viewport_snapshot_test_lock();
++    clear_flicker_frame_history_for_tests();
+     // Regression: the swarm strip/dock animates a 12.5 fps status spinner for
+     // active agents off the wall clock. A coordinator that is just watching
+     // its agents goes deep-idle itself, and without a dedicated wakeup the
 ```
 
-**File**: `crates/jcode-tui/src/tui/reload_notice.rs` (added, +39/-0)
+**File**: `crates/jcode-tui/src/tui/ui_tests/pinned_todo_regressions.rs` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,39 @@
-+use super::DisplayMessage;
-+
-+/// 1 = UI-only reconnect/reload notice, 2 = resume directive/summary.
-+pub(super) fn reload_notice_rank(message: &DisplayMessage) -> Option<u8> {
-+    if message.role != "system" || message.title.is_some() || !message.tool_calls.is_empty() {
-+        return None;
-+    }
-+    let content = message.content.as_str();
-+    if content.starts_with("✓ Reconnected successfully")
-+        || content.starts_with("Reload complete - continuing")
-+    {
-+        return Some(1);
-+    }
-+    let stripped = content.strip_prefix("[auto] ").unwrap_or(content);
-+    if content.starts_with("[auto] Your session was interrupted by a server reload")
-+        || stripped.starts_with("Reload succeeded (")
-+        || stripped.starts_with("Reload complete.")
-+    {
-+        return Some(2);
-+    }
-+    None
-+}
-+
-+/// Extract the `Build: before → after` transition from a reload continuation
-+/// directive so the collapsed notice can still show the version change.
-+pub(super) fn reload_build_transition(content: &str) -> Option<(&str, &str)> {
-+    let line = content
-+        .lines()
-+        .find_map(|line| line.trim().strip_prefix("Build: "))?;
-+    let (before, after) = line.split_once(" → ")?;
-+    let after = after
-+        .split(". ")
-+        .next()
-+        .unwrap_or(after)
-+        .trim()
-+        .trim_end_matches('.');
-+    let before = before.trim();
-+    (!before.is_empty() && !after.is_empty()).then_some((before, after))
-+}
-```
-
-**File**: `crates/jcode-tui/src/tui/ui_messages.rs` (modified, +1/-17)
-```diff
-@@ -1,3 +1,4 @@
-+use crate::tui::reload_notice::reload_build_transition;
- #[path = "ui_messages_overnight_progress.rs"]
- mod overnight_progress;
- use overnight_progress::{
-@@ -4440,20 +4441,3 @@ mod tests;
- #[cfg(test)]
- #[path = "ui_messages/kv_cache_footer_tests.rs"]
- mod kv_cache_footer_tests;
--
--/// Extract the `Build: before → after` transition from a reload continuation
--/// directive so the collapsed notice can still show the version change.
--fn reload_build_transition(content: &str) -> Option<(&str, &str)> {
--    let line = content
--        .lines()
--        .find_map(|line| line.trim().strip_prefix("Build: "))?;
--    let (before, after) = line.split_once(" → ")?;
--    let after = after
--        .split(". ")
--        .next()
--        .unwrap_or(after)
--        .trim()
--        .trim_end_matches('.');
--    let before = before.trim();
--    (!before.is_empty() && !after.is_empty()).then_some((before, after))
--}
+@@ -77,6 +77,8 @@ fn pinned_config_and_app_reset_lock_order_does_not_deadlock() {
+     let name = name.split_once("::").unwrap().1;
+     let mut child = jcode_env::command(std::env::current_exe().unwrap())
+         .args(["--exact", name, "--nocapture"])
++        // A concurrent picker preview may have temporarily disabled pinning.
++        .env_remove("JCODE_PIN_TODOS")
+         .env(CHILD, "1")
+         .stdout(std::process::Stdio::piped())
+         .stderr(std::process::Stdio::piped())
 ```
 
 #### Recent Merged Pull Requests:
@@ -1618,50 +1803,80 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tui): group reload notices and remote dispatch policies
+## X. release SDK event streams and acceptance timers on send failure (fixes #2711)
 
 **RULE**:
-When implementing operations in `crates/jcode-tui/src/tui/app/remote/server_events.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `sdk/typescript/src/client.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `77b2bf87`: tui): group reload notices and remote dispatch policies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2e2c5b67`: release SDK event streams and acceptance timers on send failure (fixes #2711). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-tui/src/tui/app/remote/server_events.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sdk/typescript/src/client.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#[cfg(test)]
-use event_dispatch::{hosted_route_rejection, should_defer_history_for_runtime_identity};
+    try {
+      this.notify({ req: "send_message", session_id: sessionId, content, images });
+    } catch (error) {
+      accepted?.cancel();
+      throw error;
+    }
+    await accepted?.promise;
+    try {
+      this.notify({
+        req: "send_message",
+        session_id: sessionId,
+        content,
+        images,
+        ...(reminder ? { system_reminder: reminder } : {}),
+      });
+    } catch (error) {
+      accepted?.cancel();
+      throw error;
+    }
+    await accepted?.promise;
+  /**
+   * Resolve on the first event matching `predicate`, or on timeout.
+   * `cancel()` releases the listeners and timer for a caller that no longer
+   * awaits the promise, such as when the write that would trigger it failed.
+   */
+  ): { promise: Promise<void>; cancel: () => void } {
+    let finish!: () => void;
+    const promise = new Promise<void>((resolve) => {
+      finish = () => {
+    return { promise, cancel: finish };
+    try {
+      await this.sendMessage(sessionId, content, options.images ?? []);
+    } catch (error) {
+      await stream.return?.(undefined as never);
+      throw error;
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// These gateway rejections require a different route or a later attempt, not
-// another copy of the same prompt. Keep structured failover offers separate.
-fn hosted_route_rejection(message: &str) -> Option<&'static str> {
-    let (_, failure) = message.split_once("turn failed (")?;
-    let (_, detail) = failure.split_once("): turn execution or persistence failed: ")?;
-    match detail.trim() {
-        "selected serverless account is cooling down" => Some(
-            "Jcode received your message, but this account is temporarily unavailable. Wait for it to recover or choose another account with /model.",
-        ),
-        "selected serverless account has exhausted its usage quota" => Some(
-            "Jcode received your message, but this account is out of quota. Check /account for the reset or choose another account with /model.",
-        ),
-        detail
-            if detail.starts_with("OpenAI API error 400 ")
-                && detail.contains("not supported when using Codex with a ChatGPT account") =>
-        {
-            Some(
-                "Jcode received your message, but this ChatGPT account cannot use the selected model. Choose a supported model with /model.",
-    
+    this.notify({ req: "send_message", session_id: sessionId, content, images });
+    await accepted;
+    this.notify({
+      req: "send_message",
+      session_id: sessionId,
+      content,
+      images,
+      ...(reminder ? { system_reminder: reminder } : {}),
+    });
+    await accepted;
+  /** Resolve on the first event matching `predicate`, or on timeout. */
+  ): Promise<void> {
+    return new Promise<void>((resolve) => {
+      const finish = () => {
+    await this.sendMessage(sessionId, content, options.images ?? []);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `77b2bf87` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2e2c5b67` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

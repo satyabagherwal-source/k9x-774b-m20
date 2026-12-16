@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-47WV",
-    "timestamp": "2026-12-14T12:59:02.287Z",
-    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1214",
-    "contentHash": "e446c9b1a887ef5664e27d58e0f45bbe396ed81e90f33cf0b5eaa0bb7e0bf718",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-4A2V",
-    "timestamp": "2026-12-14T12:59:05.095Z",
-    "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
-    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
-    "contentHash": "c7f6008f655ff75d54e94600593726ee2514852c5fc95609d141dd01d3078065",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-4I37",
-    "timestamp": "2026-12-14T12:59:15.475Z",
-    "repository": "chaos-mesh/chaos-mesh",
-    "learningId": "learn-github-chaos-mesh-chaos-mesh",
-    "contentHash": "c9a83421e44396ac5ba692a744f42b1a196887e79831bb664d39a6a49eebdc78",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-4M01",
-    "timestamp": "2026-12-14T12:59:20.545Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "fd7e97d422479feb1258da92621e7b746f02bef76d4b79650834937822a78f16",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-R3KW",
     "timestamp": "2026-12-14T13:16:49.760Z",
     "repository": "vllm-sr/d3",
@@ -7490,6 +7430,66 @@
     "repository": "ytsaurus/ytsaurus",
     "learningId": "learn-github-ytsaurus-ytsaurus",
     "contentHash": "b814963b4d34efb22173f41c89b6d5cb2d83b7e6fc37d394ae1264079eb1256e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-LWUB",
+    "timestamp": "2026-12-16T15:36:06.275Z",
+    "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
+    "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
+    "contentHash": "c6a5e00ce06edad6602e769ace11b625023482048fe4f137b786d9776033e71d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-LZ8O",
+    "timestamp": "2026-12-16T15:36:09.384Z",
+    "repository": "1jehuang/jcode",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "cbea132b9029f9a09f8a47f4a877143223104a9b33400b10f5cee687608d63ff",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-M3M9",
+    "timestamp": "2026-12-16T15:36:15.057Z",
+    "repository": "karakeep-app/karakeep",
+    "learningId": "learn-github-karakeep-app-karakeep",
+    "contentHash": "f04d323e5534bbffbacdcfd5c6957b3c2efc26f6a90bc102ba31fc24b9e2168e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-M8FH",
+    "timestamp": "2026-12-16T15:36:21.293Z",
+    "repository": "apache/incubator-pegasus",
+    "learningId": "learn-github-apache-incubator-pegasus",
+    "contentHash": "89caaacd6138d788eb3a679ed11bf1667aec06eb2165c4adb6a20f5f1d0e2612",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
