@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T00:11:54.744Z",
+  "last_updated": "2026-12-16T00:25:36.139Z",
   "total_verified_learnings": 9328,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36255,
+  "total_items": 36257,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "39c4e96299fbee439c0edebe5f43ba54ee2f20511b22349f9a94edd2641f5842",
+      "content_hash": "b6072bd01cb62aecd4e25bc7caa0813997fe987780d57858d4b106293a4e2938",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T23:08:36.020Z"
+      "persisted_at": "2026-12-16T00:25:35.433Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4be46f28ef2c8a1defdd78c94950a53b211ef369cf01c5dcbf5519998d7f026c",
+      "content_hash": "2781d4c5be91cf3024a8095e7fd8f1f535c52efc10fc438f1c18d1248fc8379a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:08:36.804Z"
+      "persisted_at": "2026-12-16T00:25:36.139Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "765043dcc6914d029a31b39a13e8e8281c28b6b8ad9dcb9ba552ec8cfa3dc37d",
+      "content_hash": "a41ef3c6c07b963d84b5d555da2bfffac31bc505e01b90e3521a6517c99d4489",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:00:16.056Z"
+      "persisted_at": "2026-12-16T00:25:33.382Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9ad11448b2d96d19dca6938d0ca16572fa502192a9e3be18f99896f5f1d781c",
+      "content_hash": "94d43ebf9129ae3345a99a78a55236f83b863d2d4ab7410710cc83c3431726e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:00:16.337Z"
+      "persisted_at": "2026-12-16T00:25:33.762Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -242307,8 +242307,8 @@
       "slug": "zed-industries-zed",
       "platform": "github",
       "source_url": "https://github.com/zed-industries/zed",
-      "source_version": "2d4d2e44",
-      "content_hash": "e480735bdc1e96a48f611107311ba4c0e76b65c5c3b10883186dc634dd5ba6cc",
+      "source_version": "329ef487",
+      "content_hash": "50c9cde67c08cf98eec983e871bf385d0abaeb500570e8092540605693ba7806",
       "dossier_path": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "promoted_rules": [
@@ -242426,6 +242426,11 @@
           "number": 13958,
           "title": "Fix uncommenting after multibyte characters",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14261,
+          "title": "Move screen capture from GPUI into a Zed crate",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242433,7 +242438,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T10:04:31.337Z",
+      "verified_at": "2026-12-16T00:25:20.983Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242475,10 +242480,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "repository": "zed-industries/zed",
-      "source_version": "2d4d2e44",
-      "content_hash": "f871d02a2eed4afbaf3d4bbb339374e05150043c419dacbdfada729e66f82487",
+      "source_version": "329ef487",
+      "content_hash": "de0751b67b342a1f28599e194787ca9174b6d193e0cf284eaad8b5c59ba5e4bb",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T10:04:32.316Z"
+      "persisted_at": "2026-12-16T00:25:22.349Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed",
@@ -242487,10 +242492,10 @@
       "relative_path": "08_VERIFICATION/zed-industries-zed-verification-protocol-empirical-defect-shield-for-zed-industr.md",
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries/zed",
       "repository": "zed-industries/zed",
-      "source_version": "2d4d2e44",
-      "content_hash": "5892d9952e5e47f7a3ec48e57b7ce29a76a0f63ae4b498074ab0d2e543d77985",
+      "source_version": "329ef487",
+      "content_hash": "6a02fd3061c88c470c8bf3d1a7b9f3222e9fc5f9b10df32872211e11d982e4c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T10:04:32.548Z"
+      "persisted_at": "2026-12-16T00:25:22.824Z"
     },
     "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp": {
       "item_id": "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp",
@@ -242512,9 +242517,9 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "0c195b6aa6bd3067ad2737b72c13061a8c798fb0ef6221c59e243a7ead0a1d53",
+      "content_hash": "53fce4849d4c765e88837c34acece1ea36097695ed7e64a61af9587068b92113",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T10:04:49.294Z"
+      "persisted_at": "2026-12-16T00:25:31.139Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings",
@@ -242524,9 +242529,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries-zed-learnings",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0367fece9cd49b624c968a01600da678876d2bc4a7428212dfa42c8527f08e6",
+      "content_hash": "04d652889786388d3186c8998e0092203d1ded9665a68bdffc221ca2d8c56aed",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T10:04:49.519Z"
+      "persisted_at": "2026-12-16T00:25:31.513Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor",
@@ -465627,9 +465632,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f14b31f043a8c473259c619e77a594535b486d9c738a5c2ce83a81d5f8bf39c",
+      "content_hash": "66f20c4faeac1eab10b26f385f531460f98e72822bb300237422273cebffb9ca",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T23:08:36.436Z"
+      "persisted_at": "2026-12-16T00:25:35.809Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -492413,13 +492418,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BYPR-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2Z40-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c17ac442b763a4a3a40c32ce000c3615cd19391aa898d57345000eea24bd819d",
+      "content_hash": "ee56330c0aa5711c4ca2a627c3e9a377f50d0d0c237234d1d498a684c12ce562",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T23:08:35.589Z"
+      "persisted_at": "2026-12-16T00:25:35.041Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -493950,13 +493955,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6ETC-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2XI7-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae4719fe3c0dd967bafb3b0e14929d5edada721ee2549284795137020f25ed61",
+      "content_hash": "7f7fa2b7900ee1f3165490f32ca968e65c9da9552f26b66dbb4af48aa655a7e8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:00:15.745Z"
+      "persisted_at": "2026-12-16T00:25:32.960Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -507448,6 +507453,32 @@
       "content_hash": "b947719064a8d887ee9cdbfc08cd2a9faee23c21cd5df17f4ac4e30ff93ed258",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T00:11:52.222Z"
+    },
+    "rule-14261": {
+      "learning_id": "rule-14261",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14261,
+      "title": "Move screen capture from GPUI into a Zed crate",
+      "source_url": "https://github.com/zed-industries/zed",
+      "source_version": "329ef487",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T00:25:20.983Z"
+    },
+    "candidate_directive-move-screen-capture-from-gpui-into-a-zed-crate": {
+      "item_id": "candidate_directive-move-screen-capture-from-gpui-into-a-zed-crate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2VRY-move-screen-capture-from-gpui-into-a-zed-crate.md",
+      "title": "Move screen capture from GPUI into a Zed crate",
+      "repository": "zed-industries-zed-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0e355ca33f69138c61ba915bf9d13843eba64a390c678075e12bbbfbac4a4e1c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T00:25:30.726Z"
     }
   },
   "ai-builder-brain": {

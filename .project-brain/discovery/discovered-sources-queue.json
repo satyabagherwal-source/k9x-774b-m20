@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T00:11:51.826Z",
+  "updated_at": "2026-12-16T00:25:29.944Z",
   "stats": {
-    "total_discovered": 18962,
-    "approved_pending_harvest": 18040,
+    "total_discovered": 18965,
+    "approved_pending_harvest": 18043,
     "harvested_count": 0,
     "rejected_count": 922,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17987,
+      "COMMUNITY_AND_EXPERT": 17990,
       "OFFICIAL_DOCUMENTATION": 555,
       "STANDARDS_AND_SPECIFICATIONS": 236,
       "ENGINEERING_BLOGS": 11,
@@ -410740,6 +410740,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mswjs-msw-learnings.md",
         "fileName": "mswjs-msw-learnings.md"
+      }
+    },
+    "SRC-C63D95AFDCFE": {
+      "id": "SRC-C63D95AFDCFE",
+      "url": "https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767",
+      "title": "https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:25:29.440Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
+        "fileName": "zed-industries-zed-learnings.md"
+      }
+    },
+    "SRC-507347F6F0CC": {
+      "id": "SRC-507347F6F0CC",
+      "url": "https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9",
+      "title": "https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:25:29.654Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
+        "fileName": "zed-industries-zed-learnings.md"
+      }
+    },
+    "SRC-77F4DDE85BA1": {
+      "id": "SRC-77F4DDE85BA1",
+      "url": "https://github.com/zed-industries/gpui/blob/8b275c12f6cf8a08607308fdada607dc163741e9/RELEASE_NOTES.md",
+      "title": "https://github.com/zed-industries/gpui/blob/8b275c12f6cf8a08607308fdada607dc163741e9/RELEASE_NOTES.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:25:29.944Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
+        "fileName": "zed-industries-zed-learnings.md"
       }
     }
   }

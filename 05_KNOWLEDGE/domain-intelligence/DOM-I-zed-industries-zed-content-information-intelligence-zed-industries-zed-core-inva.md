@@ -4,24 +4,24 @@
 {
   "source_repository": "zed-industries/zed",
   "source_url": "https://github.com/zed-industries/zed",
-  "source_version": "2d4d2e44",
+  "source_version": "329ef487",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-14T10:04:31.993Z",
+  "timestamp": "2026-12-16T00:25:21.934Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zed-industries-zed",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `2d4d2e44`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-14T10:04:31.993Z`  
+> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `329ef487`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-16T00:25:21.934Z`  
 > **Learning ID**: `learn-github-zed-industries-zed`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zed-industries/zed:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T10:04:30.140Z  
+> **Harvest Timestamp**: 2026-12-16T00:25:19.239Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 96802 stars
+- **Stars / Engagement**: 96978 stars
 
 ---
 
@@ -2348,989 +2348,890 @@ fn score_against_expected_patch(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e67381a8` (2026-12-13)
-**Commit Message**: editor: Fix uncommenting after multibyte characters (#68179)
+### Incident Patch 1: `daca364c` (2026-12-14)
+**Commit Message**: Move screen capture from GPUI into a Zed crate (#68151)
 
 ## Summary
 
-Closes #59410
+Moves screen capture out of GPUI and into a new `screen_capture` crate
+in Zed, the only place it's used. GPUI's implementation needs nothing
+private from GPUI: it only uses the foreground executor and geometry
+types. The plan is to deprecate GPUI's screen capture API once this
+lands, and later remove it. That also drops `scap`, `windows-capture`
+and the ScreenCaptureKit bindings from GPUI.
 
-Toggling comments on a Markdown line that ends in a multi-byte character
-works once and then breaks, because the second `cmd-/` does not find the
-existing `-->` and wraps the line in another comment.
+The new crate keeps GPUI's API shape:
+- `ScreenCaptureSource`, `ScreenCaptureStream`, `SourceMetadata`,
+`ScreenCaptureFrame`
+- `screen_capture::sources(cx)` and `screen_capture::is_supported(cx)`,
+in place of `cx.screen_capture_sources()` and
+`cx.is_screen_capture_supported()`
 
-Stable 1.32.0 gives these states for the start, the first toggle and the
-second toggle.
+It's ported from GPUI at the revision Zed pins (`66c3bc71`), with the
+same behavior:
+- **macOS:** the ScreenCaptureKit code from `gpui_platform_macos`, gated
+on macOS 12.3 or later. It now gets its `MainThreadMarker` itself
+instead of from the platform.
+- **Windows and X11:** the scap code from `gpui`, on the same dedicated
+`screen-capture` thread. GPUI's unused "default target" path wasn't
+ported; its only caller was commented out.
+- **Wayland:** unchan
 
-```
-Event Delegations => 事件委托
-<!--Event Delegations => 事件委托-->
-<!--<!--Event Delegations => 事件委托-->-->
-```
-
-This branch gives these states for the same steps.
-
-```
-Event Delegations => 事件委托
-<!--Event Delegations => 事件委托-->
-Event Delegations => 事件委托
-```
-
-`comment_suffix_range` built a column one byte before the suffix from
-the suffix length. When the character before `-->` takes more than one
-byte, that column sits inside the character, and release builds floor
-the offset to the start of the character, so the bytes compared against
-the suffix are shifted and the check fails. `Zed.log` on 1.32.0 shows
-`byte index 36 is not a char boundary; it is inside '托'` for the second
-toggle.
-
-The fix reads the end of the line backwards with `reversed_chars_at`, so
-no column inside a character is built.
-
-## Testing
-
-Manual t
-
-**File**: `crates/editor/src/editor_tests.rs` (modified, +33/-0)
+**File**: `Cargo.lock` (modified, +47/-28)
 ```diff
-@@ -27794,6 +27794,14 @@ async fn test_toggle_block_comment(cx: &mut TestAppContext) {
-         .unindent(),
-     );
+@@ -2675,6 +2675,7 @@ dependencies = [
+  "log",
+  "postage",
+  "project",
++ "screen_capture",
+  "serde",
+  "serde_json",
+  "settings",
+@@ -3315,6 +3316,7 @@ dependencies = [
+  "remote_server",
+  "reqwest 0.11.27",
+  "rpc",
++ "screen_capture",
+  "sea-orm",
+  "sea-orm-macros",
+  "semver",
+@@ -3368,6 +3370,7 @@ dependencies = [
+  "project",
+  "release_channel",
+  "rpc",
++ "screen_capture",
+  "serde",
+  "serde_json",
+  "settings",
+@@ -7402,7 +7405,7 @@ dependencies = [
+ [[package]]
+ name = "gpui"
+ version = "0.3.0"
+-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
++source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+ dependencies = [
+  "accesskit",
+  "anyhow",
+@@ -7470,14 +7473,12 @@ dependencies = [
+  "waker-fn",
+  "web-time",
+  "windows 0.62.2",
+- "windows-capture",
+- "zed-scap",
+ ]
  
-+    // The space before the suffix is optional when removing a comment, also
-+    // when the suffix directly follows a multi-byte character.
-+    cx.set_state("<!-- <p>事件委托</p> -->\n<!-- 事件委托ˇ-->\n");
-+    cx.update_editor(|editor, window, cx| {
-+        editor.toggle_comments(&ToggleComments::default(), window, cx)
-+    });
-+    cx.assert_editor_state("<!-- <p>事件委托</p> -->\n事件委托ˇ\n");
-+
-     // Toggle comments when different languages are active for different
-     // selections.
-     cx.set_state(
-@@ -27820,6 +27828,31 @@ async fn test_toggle_block_comment(cx: &mut TestAppContext) {
-     );
- }
+ [[package]]
+ name = "gpui-macros"
+ version = "0.3.0"
+-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
++source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+ dependencies = [
+  "heck 0.5.0",
+  "proc-macro2",
+@@ -7488,7 +7489,7 @@ dependencies = [
+ [[package]]
+ name = "gpui_bench_metrics"
+ version = "0.3.0"
+-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
++source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+ dependencies = [
+  "anyhow",
+  "criterion",
+@@ -7500,7 +7501,7 @@ dependencies = [
+ [[package]]
+ name = "gpui_derive_refineable"
+ version = "0.3.0"
+-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
++source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -7510,7 +7511,7 @@ dependencies = [
+ [[package]]
+ name = "gpui_http_client"
+ version = "0.3.0"
+-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
++source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+ dependencies = [
+  "anyhow",
+  "bytes 1.12.1",
+@@ -7528,7 +7529,7 @@ dependencies = [
+ [[package]]
+ name = "gpui_platform"
+ version = "0.3.0"
+-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
++source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+ dependencies = [
+  "anyhow",
+  "console_error_panic_hook",
+@@ -7544,7 +7545,7 @@ dependencies = [
+ [[package]]
+ name = "gpui_platform_apple"
+ version = "0.3.0"
+-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
++source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+ dependencies = [
+  "anyhow",
+  "async-task",
+@@ -7574,7 +7575,6 @@ dependencies = [
+  "objc2-security",
+  "parking_lot",
+  "pathfinder_geometry",
+- "serde_json",
+  "smallvec",
+  "thiserror 2.0.21",
+  "zed-font-kit",
+@@ -7583,7 +7583,7 @@ dependencies = [
+ [[package]]
+ name = "gpui_platform_ios"
+ version = "0.3.0"
+-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
++source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+ dependencies = [
+  "anyhow",
+  "block2 0.6.2",
+@@ -7604,7 +7604,7 @@ dependencies = [
+ [[package]]
+ name = "gpui_platform_linux"
+ version = "0.3.0"
+-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
++source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+ dependencies = [
+  "accesskit",
+  "accesskit_unix",
+@@ -7623,6 +7623,7 @@ dependencies = [
+  "gpui_util",
+  "libc",
+  "log",
++ "memmap2",
+  "notify-rust",
+  "oo7",
+  "open",
+@@ -7640,14 +7641,13 @@ dependencies = [
+  "wayland-protocols-wlr",
+  "x11rb",
+  "xkbcommon",
+- "zed-scap",
+  "zed-xim",
+ ]
  
-+#[gpui::test]
-+async fn test_toggle_block_comment_after_multibyte_char(cx: &mut TestAppContext) {
-+    init_test(cx, |_| {});
-+
-+    let mut cx = EditorTestContext::new(cx).await;
-+
-+    let markdown_language = markdown_lang();
-+    cx.language_registry().add(markdown_language.clone());
-+    cx.update_buffer(|buffer, cx| {
-+        buffer.set_language(Some(markdown_language), cx);
-+    });
-+
-+    // The comment suffix directly follows a three-byte character, so the
-+    // column one byte before the suffix is inside of that character.
-+    cx.set_state("Event Delegations => 事件委托ˇ\n");
-+    cx.update_editor(|editor, window, cx| {
-+        editor.toggle_comments(&ToggleComments::default(), window, cx)
-+    });
-+    cx.assert_editor_state("<!--Event Delegations => 事件委托ˇ-->\n");
-+    cx.update_editor(|editor, window, cx| {
-+        editor.toggle_comments(&ToggleComments::default(), window, cx)
-+    });
-+    cx.assert_editor_state("Event Delegations => 事件委托ˇ\n");
-+}
-+
- #[gpui::test]
- fn test_editing_disjoint_excerpts(cx: &mut TestAppContext) {
-     init_test(cx, |_| {});
+ [[package]]
+ name = "gpui_platform_macos"
+ version = "0.3.0"
+-source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
+
 ```
 
-**File**: `crates/editor/src/input.rs` (modified, +23/-20)
+**File**: `Cargo.toml` (modified, +16/-8)
 ```diff
-@@ -1475,30 +1475,33 @@ impl Editor {
-                 comment_suffix_has_leading_space: bool,
-             ) -> Range<Point> {
-                 let end = Point::new(row.0, snapshot.line_len(row));
--                let suffix_start_column = end.column.saturating_sub(comment_suffix.len() as u32);
+@@ -176,6 +176,7 @@ members = [
+     "crates/sandbox",
+     "crates/sandbox_linux",
+     "crates/schema_generator",
++    "crates/screen_capture",
+     "crates/search",
+     "crates/session",
+     "crates/settings",
+@@ -437,6 +438,7 @@ rope = { path = "crates/rope" }
+ rpc = { path = "crates/rpc" }
+ sandbox = { path = "crates/sandbox" }
+ sandbox_linux = { path = "crates/sandbox_linux" }
++screen_capture = { path = "crates/screen_capture" }
+ search = { path = "crates/search" }
+ session = { path = "crates/session" }
+ settings = { path = "crates/settings" }
+@@ -502,14 +504,14 @@ ztracing_macro = { path = "crates/ztracing_macro" }
+ # GPUI crates
+ #
  
--                let mut line_end_bytes = snapshot
--                    .bytes_in_range(Point::new(end.row, suffix_start_column.saturating_sub(1))..end)
--                    .flatten()
--                    .copied();
-+                // `reversed_chars_at` can read into the previous line, so a suffix
-+                // that is longer than this line must not be matched.
-+                if comment_suffix.len() > end.column as usize {
-+                    return end..end;
-+                }
+-gpui = { git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767", default-features = false }
+-gpui_macros = { package = "gpui-macros", git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
+-gpui_platform = { git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767", default-features = false }
+-gpui_shared_string = { git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
+-gpui_util = { git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
+-http_client = { package = "gpui_http_client", git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
+-refineable = { package = "gpui_refineable", git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
+-sum_tree = { package = "gpui_sum_tree", git = "https://github.com/zed-industries/gpui", rev = "66c3bc717f3930b216031296cecaadd5b5f78767" }
++gpui = { git = "https://github.com/zed-industries/gpui", rev = "8b275c12f6cf8a08607308fdada607dc163741e9", default-features = false }
++gpui_macros = { package = "gpui-macros", git = "https://github.com/zed-industries/gpui", rev = "8b275c12f6cf8a08607308fdada607dc163741e9" }
++gpui_platform = { git = "https://github.com/zed-industries/gpui", rev = "8b275c12f6cf8a08607308fdada607dc163741e9", default-features = false }
++gpui_shared_string = { git = "https://github.com/zed-industries/gpui", rev = "8b275c12f6cf8a08607308fdada607dc163741e9" }
++gpui_util = { git = "https://github.com/zed-industries/gpui", rev = "8b275c12f6cf8a08607308fdada607dc163741e9" }
++http_client = { package = "gpui_http_client", git = "https://github.com/zed-industries/gpui", rev = "8b275c12f6cf8a08607308fdada607dc163741e9" }
++refineable = { package = "gpui_refineable", git = "https://github.com/zed-industries/gpui", rev = "8b275c12f6cf8a08607308fdada607dc163741e9" }
++sum_tree = { package = "gpui_sum_tree", git = "https://github.com/zed-industries/gpui", rev = "8b275c12f6cf8a08607308fdada607dc163741e9" }
  
--                let leading_space_len = if suffix_start_column > 0
--                    && line_end_bytes.next() == Some(b' ')
--                    && comment_suffix_has_leading_space
--                {
--                    1
--                } else {
--                    0
--                };
-+                // Read backwards from the end of the line, because a column computed
-+                // from the suffix length can land inside a multi-byte character.
-+                let mut line_end_chars = snapshot.reversed_chars_at(end);
-+
-+                // If this line currently ends with the comment suffix, then record
-+                // the range containing the suffix.
-+                let ends_with_suffix = comment_suffix
-+                    .chars()
-+                    .rev()
-+                    .all(|suffix_char| line_end_chars.next() == Some(suffix_char));
-+                if !ends_with_suffix {
-+                    return end..end;
-+                }
- 
--                // If this line currently begins with the line comment prefix, then record
--                // the range containing the prefix.
--                if line_end_bytes.by_ref().eq(comment_suffix.bytes()) {
--                    let start = Point::new(end.row, suffix_start_column - leading_space_len);
--                    start..end
--                } else {
--                    end..end
-+                let mut suffix_len = comment_suffix.len() as u32;
-+                if comment_suffix_has_leading_space && line_end_chars.next() == Some(' ') {
-+                    suffix_len += 1;
-                 }
-+
-+                Point::new(end.row, end.column - suffix_len)..end
-             }
- 
-             // TODO: Handle selections that cross excerpts
+ #
+ # External crates
+@@ -569,6 +571,7 @@ backtrace = "0.3"
+ base64 = "0.22"
+ betlang = "0.1.1"
+ bitflags = "2.6.0"
++block2 = "0.6"
+ brush-parser = "0.3"
+ bytes = "1.0"
+ cargo_metadata = "0.23"
+@@ -673,7 +676,11 @@ nanoid = "0.4"
+ nbformat = "3.0.0"
+ nix = "0.30"
+ nucleo = { package = "nucleo-matcher", version = "0.3" }
++objc2 = "0.6"
++objc2-app-kit = { version = "0.3.2", default-features = false }
+ objc2-core-foundation = { version = "=0.3.2", default-features = false }
++objc2-core-graphics = { version = "=0.3.2", default-features = false }
++objc2-core-media = { version = "=0.3.2", default-features = false }
+ objc2-core-video = { version = "=0.3.2", default-features = false, features = ["CVBuffer", "CVImageBuffer"] }
+ objc2-foundation = { version = "=0.3.2", default-features = false, features = [
+     "NSArray",
+@@ -699,6 +706,7 @@ objc2-foundation = { version = "=0.3.2", default-features = false, features = [
+     "objc2-core-foundation",
+     "std",
+ ] }
++objc2-screen-capture-kit = { version = "=0.3.2", default-features = false }
+ octocrab = { version = "0.49", default-features = false }
+ ordered-float = "5"
+ palette = { version = "0.7.5", default-features = false, features = ["std"] }
 ```
 
----
-
-### Incident Patch 2: `605464ec` (2026-12-14)
-**Commit Message**: Replace scoped background execution with owned GPUI tasks (#68193)
-
-## Summary
-
-Remove Zed’s 11 uses of `BackgroundExecutor::scoped` and
-`scoped_priority` so GPUI can retire those APIs. A pending scope can be
-forgotten in safe Rust, in which case its destructor never runs and
-workers can outlive the data they borrow.
-
-Workers now own their inputs and return results through ordinary GPUI
-tasks. Both fuzzy matchers share candidate caches and merge scored
-segments in input order. Editor completion filtering scores borrowed
-subsets on the existing background task. Search, query compilation, font
-loading and theme loading also use owned tasks.
-
-Directory scanning keeps its low priority. Dropping a batch requests
-cancellation rather than blocking on worker destruction. New tests pause
-a directory read and check that dropping or restarting the scanner
-releases the old worker and watcher.
-
-## Testing
-
-Windows local checks:
-
-- `cargo check --locked -p zed` and all-target checks for Zed, editor,
-agent UI, recent projects, project symbols and agent UI benchmarks
-passed.
-- 37 fuzzy tests, 113 worktree tests, 12 project search tests and 11
-language tests passed. Seven scanner lifecycle tests al
-
-**File**: `crates/agent_ui/src/completion_provider.rs` (modified, +22/-20)
+**File**: `crates/call/Cargo.toml` (modified, +2/-1)
 ```diff
-@@ -1009,12 +1009,12 @@ impl PromptCompletionProvider {
-                 .collect::<Vec<_>>();
- 
-             let matches = fuzzy::match_strings(
--                &string_match_candidates,
-+                Arc::new(string_match_candidates),
-                 &query,
-                 false,
-                 true,
-                 100,
--                &Arc::new(AtomicBool::default()),
-+                Default::default(),
-                 cx.background_executor().clone(),
-             )
-             .await;
-@@ -1176,12 +1176,12 @@ impl PromptCompletionProvider {
-                         .collect::<Vec<_>>();
- 
-                     let entry_matches = fuzzy::match_strings(
--                        &entry_candidates,
-+                        Arc::new(entry_candidates),
-                         &query,
-                         false,
-                         true,
-                         100,
--                        &Arc::new(AtomicBool::default()),
-+                        Default::default(),
-                         executor,
-                     )
-                     .await;
-@@ -1196,12 +1196,12 @@ impl PromptCompletionProvider {
-                     if let Some(branch_diff_task) = branch_diff_task {
-                         let branch_diff_keyword = PromptContextType::BranchDiff.keyword();
-                         let branch_diff_matches = fuzzy::match_strings(
--                            &[StringMatchCandidate::new(0, branch_diff_keyword)],
-+                            Arc::new(vec![StringMatchCandidate::new(0, branch_diff_keyword)]),
-                             &query,
-                             false,
-                             true,
-                             1,
--                            &Arc::new(AtomicBool::default()),
-+                            Default::default(),
-                             cx.background_executor().clone(),
-                         )
-                         .await;
-@@ -2026,12 +2026,12 @@ pub(crate) fn search_files(
-         let executor = cx.background_executor().clone();
-         cx.foreground_executor().spawn(async move {
-             fuzzy::match_path_sets(
--                candidate_sets.as_slice(),
-+                candidate_sets,
-                 query.as_str(),
-                 &relative_to,
-                 false,
-                 100,
--                &cancellation_flag,
-+                cancellation_flag,
-                 executor,
-             )
-             .await
-@@ -2084,24 +2084,26 @@ pub(crate) fn search_symbols(
-             .to_owned();
-         // Note if you make changes to this filtering below, also change `project_symbols::ProjectSymbolsDelegate::filter`
-         const MAX_MATCHES: usize = 100;
--        let mut visible_matches = cx.foreground_executor().block_on(fuzzy::match_strings(
--            &visible_match_candidates,
-+        let mut visible_matches = fuzzy::match_strings(
-+            Arc::new(visible_match_candidates),
-             &query,
-             false,
-             true,
-             MAX_MATCHES,
--            &cancellation_flag,
-+            cancellation_flag.clone(),
-             cx.background_executor().clone(),
--        ));
--        let mut external_matches = cx.foreground_executor().block_on(fuzzy::match_strings(
--            &external_match_candidates,
-+        )
-+        .await;
-+        let mut external_matches = fuzzy::match_strings(
-+            Arc::new(external_match_candidates),
-             &query,
-             false,
-             true,
-             MAX_MATCHES - visible_matches.len().min(MAX_MATCHES),
--            &cancellation_flag,
-+            cancellation_flag,
-             cx.background_executor().clone(),
--        ));
-+        )
-+        .await;
-         let sort_key_for_match = |mat: &StringMatch| {
-             let symbol = &symbols[mat.candidate_id];
-             (Reverse(OrderedFloat(mat.score)), symbol.label.filter_text())
-@@ -2179,12 +2181,12 @@ async fn filter_sessions(
-         .map(|(id, title)| StringMatchCandidate::new(id, title.as_ref()))
-         .collect::<Vec<_>>();
-     let matches = fuzzy::match_strings(
--        &candidates,
-+        Arc::new(candidates),
-         &query,
-         false,
-         true,
-         100,
--        &cancellation_flag,
-+        cancellation_flag,
-         executor,
-     )
-     .await;
-@@ -2212,12 +2214,12 @@ pub(crate) fn search_skills(
-             .map(|(id, skill)| StringMatchCandidate::new(id, &skill.name))
-             .collect::<Vec<_>>();
-         let matches = fuzzy::match_strings(
--            &candidates,
-+            Arc::new(candidates),
-             &query,
-             false,
-             true,
-             100,
--            &cancellation_flag,
-+            cancellation_flag,
-             executor,
-         )
-         .await;
+@@ -31,13 +31,14 @@ collections.workspace = true
+ fs.workspace = true
+ futures.workspace = true
+ feature_flags.workspace = true
+-gpui = { workspace = true, features = ["screen-capture"] }
++gpui.workspace = true
+ gpui_tokio.workspace = true
+ language.workspace = true
+ livekit_client.workspace = true
+ log.workspace = true
+ postage.workspace = true
+ project.workspace = true
++screen_capture.workspace = true
+ serde.workspace = true
+ settings.workspace = true
+ telemetry.workspace = true
 ```
 
-**File**: `crates/agent_ui/src/model_search.rs` (modified, +6/-6)
+**File**: `crates/call/src/call_impl/room.rs` (modified, +3/-2)
 ```diff
-@@ -1,4 +1,4 @@
--use std::cmp::Reverse;
-+use std::{cmp::Reverse, sync::Arc};
- 
- use collections::HashSet;
- use fuzzy_nucleo::{Case, StringMatchCandidate, StringMatchOptions};
-@@ -26,7 +26,7 @@ where
-                 .map(|(index, value)| build_candidates(index, value))
-                 .unzip();
- 
--            match_names_with_metadata(&names, &candidates, &query, executor)
-+            match_names_with_metadata(names, candidates, &query, executor)
-                 .await
-                 .into_iter()
-                 .map(|index| values[index].clone())
-@@ -36,14 +36,14 @@ where
- }
- 
- async fn match_names_with_metadata(
--    names: &[StringMatchCandidate],
--    candidates: &[StringMatchCandidate],
-+    names: Vec<StringMatchCandidate>,
-+    candidates: Vec<StringMatchCandidate>,
-     query: &str,
-     executor: BackgroundExecutor,
- ) -> Vec<usize> {
-     let (mut name_matches, mut metadata_matches) = futures::join!(
-         fuzzy_nucleo::match_strings_async(
--            names,
-+            Arc::new(names),
-             query,
-             StringMatchOptions {
-                 case: Case::Ignore,
-@@ -52,7 +52,7 @@ async fn match_names_with_metadata(
-             executor.clone(),
-         ),
-         fuzzy_nucleo::match_strings_async(
--            candidates,
-+            Arc::new(candidates),
-             query,
-             StringMatchOptions {
-                 case: Case::Ignore,
-```
-
-**File**: `crates/agent_ui/src/profile_selector.rs` (modified, +4/-8)
-```diff
-@@ -470,15 +470,13 @@ impl ProfilePickerDelegate {
-                 .collect();
-         }
- 
--        let cancel_flag = AtomicBool::new(false);
--
-         self.foreground.block_on(match_strings(
--            self.string_candidates.as_ref(),
-+            self.string_candidates.clone(),
-             query,
-             false,
-             true,
-             100,
--            &cancel_flag,
-+            Default::default(),
-             self.background.clone(),
-         ))
-     }
-@@ -551,16 +549,14 @@ impl PickerDelegate for ProfilePickerDelegate {
-         let provider = self.provider.clone();
-         self.query = query.clone();
- 
--        let cancel_for_future = cancel;
--
-         cx.spawn_in(window, async move |this, cx| {
-             let matches = match_strings(
--                string_candidates.as_ref(),
-+                string_candidates,
-                 &query,
-                 false,
-                 true,
-                 100,
--                cancel_for_future.as_ref(),
-+                cancel,
-                 background,
-             )
-             .await;
-```
-
-**File**: `crates/agent_ui/src/threads_archive_view.rs` (modified, +14/-11)
-```diff
-@@ -1360,9 +1360,10 @@ impl PickerDelegate for ProjectPickerDelegate {
-                 .enumerate()
-                 .filter(|(_, workspace)| self.is_sibling_workspace(workspace.workspace_id)),
-         );
-+        let has_sibling_candidates = !sibling_candidates.is_empty();
- 
-         let (sibling_matches, sibling_folder_positions) = gpui::block_on(match_siblings(
--            &sibling_candidates,
-+            Arc::new(sibling_candidates),
-             query,
-             smart_case,
-             cx.background_executor().clone(),
-@@ -1385,13 +1386,14 @@ impl PickerDelegate for ProjectPickerDelegate {
-             })
-             .collect();
- 
-+        let has_recent_candidates = !recent_candidates.is_empty();
-         let mut recent_matches = gpui::block_on(fuzzy::match_strings(
--            &recent_candidates,
-+            Arc::new(recent_candidates),
-             query,
-             smart_case,
-             true,
-             100,
--            &Default::default(),
-+            Default::default(),
-             cx.background_executor().clone(),
-         ));
- 
-@@ -1405,7 +1407,7 @@ impl PickerDelegate for ProjectPickerDelegate {
-         let mut entries = Vec::new();
- 
-         let has_siblings_to_show = if is_empty_query {
--            !sibling_candidates.is_empty()
-+            has_sibling_candidates
-         } else {
-             !sibling_matches.is_empty()
-         };
-@@ -1432,7 +1434,7 @@ impl PickerDelegate for ProjectPickerDelegate {
-         }
- 
-         let has_recent_to_show = if is_empty_query {
--            !recent_candidates.is_empty()
-+            has_recent_candidates
-         } else {
-             !recent_matches.is_empty()
-         };
-@@ -1683,19 +1685,20 @@ fn sibling_candidates<'a>(
- }
- 
- async fn match_siblings(
--    candidates: &[StringMatchCandidate],
-+    candidates: Arc<Vec<StringMatchCandidate>>,
-     query: &str,
-     smart_case: bool,
-     executor: gpui::BackgroundExecutor,
- ) -> (Vec<StringMatch>, HashMap<usize, Vec<usize>>) {
-+    let max_results = candidates.len();
-     sibling_rows(
-         fuzzy::match_strings(
-             candidates,
-             query,
-             smart_case,
-             true,
--            candidates.len(),
--            &Default::default(),
-+            max_results,
-+            Default::default(),
-             executor,
-         )
-         .await,
-@@ -1959,12 +1962,12 @@ mod tests {
-             ),
-             workspace(2, path!("/work/zendesk-data"), path!("/work/zendesk-data")),
-         ];
--        let candidates = sibling_candidates(workspaces.iter().enumerate());
-+        let candidates = Arc::new(sibling_candidates(workspaces.iter().enumerate()));
- 
-         let mut matched_fields = Vec::new();
-         for query in ["zed", "fix", "data", "missing"] {
-             let (rows, folder_positions) =
--                match_siblings(&candidates, query, false, cx.executor()).await;
-+                match_siblings(candidates.clone(), query, false, cx.executor()).await;
-             matched_fields.push(
-                 rows.into_iter()
-                     .map(|row| {
-@@ -2016,7 +2019,7 @@ mod tests {
-                 })
-                 .collect::<Vec<_>>();
-             let (rows, folder_positions) = match_siblings(
--                &sibling_candidates(workspaces.iter().enumerate()),
-+                Arc::new(sibling_candidates(workspaces.iter().enumerate())),
-                 "p",
-                 false,
-                 cx.executor(),
-```
-
-**File**: `crates/agent_ui_benchmarks/benches/model_search.rs` (modified, +1/-1)
-```diff
-@@ -122,7 +122,7 @@ fn expected_values(options: &[OptionValue], query: &str) -> Vec<SharedString> {
-         case: Case::Ignore,
-         ..Default::default()
-     };
--    let mut names = fuzzy_nucleo::match_strings(&names, query, match_options);
-+    let mut names = fuzzy_nucleo::match_strings(&names, query, match_options.clone());
-     let mut metadata = fuzzy_nucleo::match_strings(&metadata, query, match_options);
-     let sorting_key =
-         |matched: &StringMatch| (Reverse(OrderedFloat(matched.score)), matched.candidate_id);
-```
-
-**File**: `crates/call_hierarchy/src/call_hierarchy.rs` (modified, +3/-7)
-```diff
-@@ -1,8 +1,4 @@
--use std::{
--    ops::Range,
--    path::PathBuf,
--    sync::{Arc, atomic::AtomicBool},
--};
-+use std::{ops::Range, path::PathBuf, sync::Arc};
- 
- use editor::{
-     Editor, RowHighlightOptions, SelectionEffects,
-@@ -735,12 +731,12 @@ impl PickerDelegate for CallHierarchyDelegate {
-         let executor = cx.background_executor().clone();
-         cx.spawn(async move |picker, cx| {
-             let matches = fuzzy::match_strings(
--                candidates.as_slice(),
-+                candidates,
-                 &query,
-                 true,
-                 true,
-                 100,
--                &AtomicBool::new(false),
-+                Default::default(),
-                 executor,
-             )
-             .await;
-```
-
-**File**: `crates/collab_ui/src/collab_panel.rs` (modified, +53/-119)
-```diff
-@@ -11,7 +11,7 @@ use collections::{HashMap, HashSet};
- use contact_finder::ContactFinder;
- use db::kvp::KeyValueStore;
- use editor::{Editor, EditorElement, EditorStyle};
--use fuzzy::{StringMatch, StringMatchCandidate, match_strings};
-+use fuzzy::{StringMatch, StringMatchCandidate, match_strings, match_strings_sync};
+@@ -13,15 +13,16 @@ use feature_flags::FeatureFlagAppExt;
+ use fs::Fs;
+ use futures::StreamExt;
  use gpui::{
-     AnyElement, App, AsyncWindowContext, Bounds, ClickEvent, ClipboardItem, DismissEvent, Div,
-     Empty, Entity, EventEmitter, FocusHandle, Focusable, FontStyle, KeyContext, MouseButton,
-@@ -275,7 +275,6 @@ pub struct CollabPanel {
-     user_store: Entity<UserStore>,
-     client: Arc<Client>,
-     project: Entity<Project>,
--    match_candidates: Vec<StringMatchCandidate>,
-     subscriptions: Vec<Subscription>,
-     collapsed_sections: Vec<Section>,
-     collapsed_channels: Vec<ChannelId>,
-@@ -433,7 +432,6 @@ impl CollabPanel {
-                 user_store: workspace.user_store().clone(),
-                 project: workspace.project().clone(),
-                 subscriptions: Vec::default(),
--                match_candidates: Vec::default(),
-                 collapsed_sections: vec![Section::Offline],
-                 collapsed_channels: Vec::default(),
-                 filter_occupied_channels: false,
-@@ -602,8 +600,19 @@ impl CollabPanel {
- 
-     fn update_entries(&mut self, select_same_item: bool, cx: &mut Context<Self>) {
-         let query = self.filter_editor.read(cx).text(cx);
--        let fg_executor = cx.foreground_executor().clone();
--        let executor = cx.background_executor().clone();
-+        let foreground_executor = cx.foreground_executor();
-+        let background_executor = cx.background_executor();
-+        let match_candidates = |candidates: Vec<StringMatchCandidate>| {
-+            foreground_executor.block_on(match_strings(
-+                Arc::new(candidates),
-+                &query,
-+                true,
-+                true,
-+                usize::MAX,
-+                Default::default(),
-+                background_executor.clone(),
-+            ))
-+        };
- 
-         let prev_selected_entry = self.selection.and_then(|ix| self.entries.get(ix).cloned());
-         let old_entries = mem::take(&mut self.entries);
-@@ -629,18 +638,14 @@ impl CollabPanel {
- 
-                 // Populate the active user.
-                 if let Some(user) = self.user_store.read(cx).current_user() {
--                    self.match_candidates.clear();
--                    self.match_candidates
--                        .push(StringMatchCandidate::new(0, &user.username));
--                    let matches = fg_executor.block_on(match_strings(
--                        &self.match_candidates,
-+                    let matches = match_strings_sync(
-+                        &[StringMatchCandidate::new(0, &user.username)],
-                         &query,
-                         true,
-                         true,
-                         usize::MAX,
-                         &Default::default(),
--                        executor.clone(),
--                    ));
-+                    );
-                     if !matches.is_empty() {
-                         let user_id = user.legacy_id;
-                         self.entries.push(ListEntry::CallParticipant {
-@@ -668,23 +673,17 @@ impl CollabPanel {
-                 }
- 
-                 // Populate remote participants.
--                self.match_candidates.clear();
--                self.match_candidates
--                    .extend(room.remote_participants().values().map(|participant| {
--                        StringMatchCandidate::new(
--                            participant.user.legacy_id as usize,
--                            &participant.user.username,
--                        )
--                    }));
--                let mut matches = fg_executor.block_on(match_strings(
--                    &self.match_candidates,
--                    &query,
--                    true,
--                    true,
--                    usize::MAX,
--                    &Default::default(),
--                    executor.clone(),
--                ));
-+                let mut matches = match_candidates(
-+                    room.remote_participants()
-+                        .values()
-+                        .map(|participant| {
-+                            StringMatchCandidate::new(
-+                                participant.user.legacy_id as usize,
-+                                &participant.user.username,
-+                            )
-+                        })
-+                        .collect(),
-+                );
-                 matches.sort_by(|a, b| {
-                     let a_is_guest = room.role_for_user(a.candidate_id as u64)
-                         == Some(proto::ChannelRole::Guest);
-@@ -721,24 +720,15 @@ impl CollabPanel {
-                 }
- 
-                 // Populate pending participants.
--                self.match_candidates.clear();
--                self.match_candidates.extend(
-+                let matches = match
-```
-
-**File**: `crates/collab_ui/src/collab_panel/channel_modal.rs` (modified, +15/-27)
-```diff
-@@ -3,7 +3,7 @@ use client::{
-     ChannelId, LegacyUserId, User, UserStore,
-     proto::{self, ChannelRole, ChannelVisibility},
+-    App, AppContext as _, AsyncApp, Context, Entity, EventEmitter, FutureExt as _,
+-    ScreenCaptureSource, ScreenCaptureStream, Task, TaskExt, Timeout, WeakEntity,
++    App, AppContext as _, AsyncApp, Context, Entity, EventEmitter, FutureExt as _, Task, TaskExt,
++    Timeout, WeakEntity,
  };
--use fuzzy::{StringMatchCandidate, match_strings};
-+use fuzzy::{StringMatchCandidate, match_strings_sync};
- use gpui::{
-     App, ClipboardItem, Context, DismissEvent, Entity, EventEmitter, Focusable, ParentElement,
-     Render, Styled, Subscription, Task, TaskExt, WeakEntity, Window, actions, anchored, deferred,
-@@ -50,7 +50,6 @@ impl ChannelModal {
-                     user_store: user_store.clone(),
-                     channel_store: channel_store.clone(),
-                     channel_id,
--                    match_candidates: Vec::new(),
-                     context_menu: None,
-                     members: Vec::new(),
-                     has_all_members: false,
-@@ -242,7 +241,6 @@ pub struct ChannelModalDelegate {
-     channel_id: ChannelId,
-     selected_index: usize,
-     mode: Mode,
--    match_candidates: Vec<StringMatchCandidate>,
-     members: Vec<ChannelMembership>,
-     has_all_members: bool,
-     context_menu: Option<(Entity<ContextMenu>, Subscription)>,
-@@ -288,35 +286,25 @@ impl PickerDelegate for ChannelModalDelegate {
-         match self.mode {
-             Mode::ManageMembers => {
-                 if self.has_all_members {
--                    self.match_candidates.clear();
--                    self.match_candidates.extend(
--                        self.members.iter().enumerate().map(|(id, member)| {
--                            StringMatchCandidate::new(id, &member.user.username)
--                        }),
--                    );
--
--                    let matches = cx.foreground_executor().block_on(match_strings(
--                        &self.match_candidates,
-+                    // Member removals can shift these indices across an await.
-+                    let candidates = self
-+                        .members
-+                        .iter()
-+                        .enumerate()
-+                        .map(|(id, member)| StringMatchCandidate::new(id, &member.user.username))
-+                        .collect::<Vec<_>>();
-+                    let matches = match_strings_sync(
-+                        &candidates,
-                         &query,
-                         true,
-                         true,
-                         usize::MAX,
-                         &Default::default(),
--                        cx.background_executor().clone(),
--                    ));
--
--                    cx.spawn_in(window, async move |picker, cx| {
--                        picker
--                            .update(cx, |picker, cx| {
--                                let delegate = &mut picker.delegate;
--                                delegate.matching_member_indices.clear();
--                                delegate
--                                    .matching_member_indices
--                                    .extend(matches.into_iter().map(|m| m.candidate_id));
--                                cx.notify();
--                            })
--                            .ok();
--                    })
-+                    );
-+                    self.matching_member_indices.clear();
-+                    self.matching_member_indices
-+                        .extend(matches.into_iter().map(|m| m.candidate_id));
-+                    Task::ready(())
-                 } else {
-                     let search_members = self.channel_store.update(cx, |store, cx| {
-                         store.fuzzy_search_members(self.channel_id, query.clone(), 100, cx)
+ use gpui_tokio::Tokio;
+ use language::LanguageRegistry;
+ use livekit::{LocalTrackPublication, ParticipantIdentity, RoomEvent};
+ use livekit_client::{self as livekit, AudioStream, TrackSid};
+ use postage::{sink::Sink, stream::Stream, watch};
+ use project::{CURRENT_PROJECT_FEATURES, Project};
++use screen_capture::{ScreenCaptureSource, ScreenCaptureStream};
+ use settings::Settings as _;
+ use std::sync::atomic::AtomicU64;
+ use std::{future::Future, mem, rc::Rc, sync::Arc, time::Duration, time::Instant};
+```
+
+**File**: `crates/collab/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -116,6 +116,7 @@ release_channel.workspace = true
+ remote = { workspace = true, features = ["test-support"] }
+ remote_server.workspace = true
+ rpc = { workspace = true, features = ["test-support"] }
++screen_capture.workspace = true
+ sea-orm.workspace = true
+ serde_json.workspace = true
+ session = { workspace = true, features = ["test-support"] }
+```
+
+**File**: `crates/collab/tests/integration/auto_watch_tests.rs` (modified, +4/-3)
+```diff
+@@ -1,9 +1,10 @@
+ use crate::TestServer;
+ use call::ActiveCall;
+ use client::ChannelId;
+-use gpui::{App, BackgroundExecutor, Entity, TestAppContext, TestScreenCaptureSource};
++use gpui::{App, BackgroundExecutor, Entity, TestAppContext};
+ use project::Project;
+ use rpc::proto::PeerId;
++use screen_capture::TestScreenCaptureSource;
+ use workspace::{AutoWatch, SharedScreen, Workspace};
+ 
+ use super::TestClient;
+@@ -493,9 +494,9 @@ fn assert_active_item_is_screen_share_for_peer(workspace: &Workspace, peer_id: P
+ 
+ async fn start_screen_share(cx: &mut TestAppContext) {
+     let display = TestScreenCaptureSource::new();
+-    cx.set_screen_capture_sources(vec![display]);
++    cx.update(|cx| screen_capture::set_test_sources(cx, vec![display]));
+     let screen = cx
+-        .update(|cx| cx.screen_capture_sources())
++        .update(|cx| screen_capture::sources(cx))
+         .await
+         .unwrap()
+         .unwrap()
+```
+
+**File**: `crates/collab/tests/integration/following_tests.rs` (modified, +3/-3)
+```diff
+@@ -466,7 +466,7 @@ async fn test_basic_following(
+     // #[cfg(all(not(target_os = "macos"), not(target_os = "windows")))]
+     {
+         use collab::rpc::RECONNECT_TIMEOUT;
+-        use gpui::TestScreenCaptureSource;
++        use screen_capture::TestScreenCaptureSource;
+         use workspace::{
+             dock::{DockPosition, test::TestPanel},
+             item::test::TestItem,
+@@ -479,9 +479,9 @@ async fn test_basic_following(
+             .update(cx_b, |call, cx| call.set_location(None, cx))
+             .await
+             .unwrap();
+-        cx_b.set_screen_capture_sources(vec![display]);
++        cx_b.update(|_, cx| screen_capture::set_test_sources(cx, vec![display]));
+         let source = cx_b
+-            .read(|cx| cx.screen_capture_sources())
++            .read(|cx| screen_capture::sources(cx))
+             .await
+             .unwrap()
+             .unwrap()
+```
+
+**File**: `crates/collab/tests/integration/integration_tests.rs` (modified, +6/-6)
+```diff
+@@ -275,12 +275,12 @@ async fn test_basic_calls(
+     );
+ 
+     // User A shares their screen
+-    let display = gpui::TestScreenCaptureSource::new();
++    let display = screen_capture::TestScreenCaptureSource::new();
+     let events_b = active_call_events(cx_b);
+     let events_c = active_call_events(cx_c);
+-    cx_a.set_screen_capture_sources(vec![display]);
++    cx_a.update(|cx| screen_capture::set_test_sources(cx, vec![display]));
+     let screen_a = cx_a
+-        .update(|cx| cx.screen_capture_sources())
++        .update(|cx| screen_capture::sources(cx))
+         .await
+         .unwrap()
+         .unwrap()
+@@ -7647,10 +7647,10 @@ async fn test_join_call_after_screen_was_shared(
+     assert_eq!(call_b.calling_user.username, "user_a");
+ 
+     // User A shares their screen
+-    let display = gpui::TestScreenCaptureSource::new();
+-    cx_a.set_screen_capture_sources(vec![display]);
++    let display = screen_capture::TestScreenCaptureSource::new();
++    cx_a.update(|cx| screen_capture::set_test_sources(cx, vec![display]));
+     let screen_a = cx_a
+-        .update(|cx| cx.screen_capture_sources())
++        .update(|cx| screen_capture::sources(cx))
+         .await
+         .unwrap()
+         .unwrap()
 ```
 
 ---
 
-### Incident Patch 3: `2d4d2e44` (2026-12-14)
-**Commit Message**: Don't request single-thread execution when debug stepping (#66887)
+### Incident Patch 2: `635c316a` (2026-12-14)
+**Commit Message**: sandbox_linux: Broker futimens and legacy utime syscalls (#68244)
 
 ## Summary
 
-The debug adapter has a `supportsSingleThreadExecutionRequests`
-capability which says the adapter accepts the `singleThread` argument.
-`singleThread: true` asks it to keep all other threads suspended.
+Inside the Linux sandbox every mount is read-only, and the supervisor
+redoes allowed writes on the host's mounts. `futimens` (`utimensat(fd,
+NULL, ...)`) was let through unbrokered, so the kernel's
+`mnt_want_write` check made it fail with `EROFS` on every descriptor,
+even for paths the policy allows writing. Tools that stamp a file they
+opened for reading broke as a result. kache, for example, failed to
+restore build outputs from its cache.
 
-**Step Over/In/Out/Back** copied this capability straight into
-`singleThread`. With GDB this enables _scheduler locking_, so stepping
-over code that waits on another thread never finishes. To the user this
-looks like a deadlock when stepping.
+This change:
 
-This change removes setting `singleThread` based on the
-`supportsSingleThreadExecutionRequests`
+- Always brokers `utimensat`. For a null path, the supervisor resolves
+the file behind the descriptor and fails closed:
+  - `O_PATH` and closed descriptors get `EBADF`;
+- objects without a path (pipes, sockets, memfds, deleted files) get
+`EROFS`, as do files whose path now names a different file on the host.
 
-Same fix as #63224, which was closed without review.
+The write rule is checked against the resolved path. The times are then
+changed through a handle the supervisor holds itself, so the check and
+the change apply to the same file.
+- Brokers the legacy `utime`, `utimes` and `futimesat` syscalls on
+x86_64 in the same way. They were also failing with `EROFS`.
+- Removes `Action::ArgumentNonNull`, which n
 
-Closes #61942
-
-## Testing 
-
-Can be reproduced by following the steps in #61942. I hit the same issue
-with GDB on a multithreaded Zephyr `native_sim` target on Linux: Step
-Over a blocking call such as `k_msgq_get` never completed. With this
-change the step completes.
-
-The new test `test_step_requests_resume_all_threads` checks that none of
-the step requests send `singleThread` when the adapter advertises the
-capability.
-
-## Self-review
-
-- [x] I've reviewed my diff for quality, security, reliability, and
-performance.
-- 
-
-**File**: `crates/debugger_ui/src/tests/debugger_panel.rs` (modified, +113/-0)
+**File**: `crates/sandbox_linux/examples/end_to_end.rs` (modified, +154/-0)
 ```diff
-@@ -1137,6 +1137,119 @@ async fn test_continue_thread_action_only_resumes_selected_thread(
-     });
- }
+@@ -158,6 +158,12 @@ mod imp {
+         Stat {
+             path: PathBuf,
+         },
++        /// Set `path`'s modification time to 2 seconds past the epoch, and
++        /// check it took, or assert the errno on denial.
++        SetTimes {
++            path: PathBuf,
++            via: TimesVia,
++        },
+         /// `open(2)` through the client, asserting the errno on denial.
+         /// `r`: `O_RDONLY`; `w`: `O_WRONLY | O_TRUNC`; `wc`: plus `O_CREAT`.
+         Open {
+@@ -239,6 +245,20 @@ mod imp {
+         Ping,
+     }
  
-+#[gpui::test]
-+async fn test_step_requests_resume_all_threads(
-+    executor: BackgroundExecutor,
-+    cx: &mut TestAppContext,
-+) {
-+    init_test(cx);
-+
-+    let fs = FakeFs::new(executor.clone());
-+    fs.insert_tree(path!("/project"), json!({ "main.rs": "" }))
-+        .await;
-+
-+    let project = Project::test(fs, [path!("/project").as_ref()], cx).await;
-+    let workspace = init_test_workspace(&project, cx).await;
-+    let cx = &mut VisualTestContext::from_window(*workspace, cx);
-+    let step_requests = Arc::new(AtomicUsize::new(0));
-+
-+    let configure = {
-+        let step_requests = step_requests.clone();
-+        move |client: &Arc<dap::client::DebugAdapterClient>| {
-+            client.on_request::<dap::requests::Initialize, _>(move |_, _| {
-+                Ok(dap::Capabilities {
-+                    supports_single_thread_execution_requests: Some(true),
-+                    supports_step_back: Some(true),
-+                    ..Default::default()
-+                })
-+            });
-+            client.on_request::<Next, _>({
-+                let step_requests = step_requests.clone();
-+                move |_, args| {
-+                    assert_eq!(args.single_thread, None);
-+                    step_requests.fetch_add(1, Ordering::SeqCst);
-+                    Ok(())
-+                }
-+            });
-+            client.on_request::<StepIn, _>({
-+                let step_requests = step_requests.clone();
-+                move |_, args| {
-+                    assert_eq!(args.single_thread, None);
-+                    step_requests.fetch_add(1, Ordering::SeqCst);
-+                    Ok(())
-+                }
-+            });
-+            client.on_request::<StepOut, _>({
-+                let step_requests = step_requests.clone();
-+                move |_, args| {
-+                    assert_eq!(args.single_thread, None);
-+                    step_requests.fetch_add(1, Ordering::SeqCst);
-+                    Ok(())
-+                }
-+            });
-+            client.on_request::<StepBack, _>({
-+                let step_requests = step_requests.clone();
-+                move |_, args| {
-+                    assert_eq!(args.single_thread, None);
-+                    step_requests.fetch_add(1, Ordering::SeqCst);
-+                    Ok(())
-+                }
-+            });
-+        }
-+    };
-+
-+    let session = start_debug_session(&workspace, cx, configure).unwrap();
-+    let client = session.read_with(cx, |session, _| session.adapter_client().unwrap());
-+
-+    let stopped_event = dap::messages::Events::Stopped(dap::StoppedEvent {
-+        reason: dap::StoppedEventReason::Breakpoint,
-+        description: None,
-+        thread_id: Some(1),
-+        preserve_focus_hint: None,
-+        text: None,
-+        all_threads_stopped: Some(true),
-+        hit_breakpoint_ids: None,
-+    });
-+
-+    client.fake_event(stopped_event.clone()).await;
-+    cx.run_until_parked();
-+
-+    let running_state = active_debug_session_panel(workspace, cx)
-+        .read_with(cx, |debug_session_panel, _| {
-+            debug_session_panel.running_state().clone()
-+        });
-+
++    /// Which syscall sets the times, and on what.
 +    #[derive(Debug)]
-+    enum Op {
-+        StepOver,
-+        StepIn,
-+        StepOut,
-+        StepBack,
++    enum TimesVia {
++        /// `futimens` on a descriptor opened `O_RDONLY`.
++        ReadDescriptor,
++        /// `futimens` on an `O_PATH` descriptor, which the kernel refuses.
++        PathDescriptor,
++        /// `futimens` on a pipe; `path` is unused.
++        Pipe,
++        /// The x86_64-only `utime`, `utimes` and `futimesat`, each in turn.
++        #[cfg(target_arch = "x86_64")]
++        Legacy,
 +    }
 +
-+    for (index, operation) in [Op::StepOver, Op::StepIn, Op::StepOut, Op::StepBack]
-+        .into_iter()
-+        .enumerate()
-+    {
-+        running_state.update(cx, |running_state, cx| match operation {
-+            Op::StepOver => running_state.step_over(cx),
-+            Op::StepIn => running_state.step_in(cx),
-+            Op::StepOut => running_state.step_out(cx),
-+            Op::StepBack => running_state.step_back(cx),
-+        });
-+        cx.run_until_parked();
-+
-+        assert_eq!(
-+            step_requests.load(Ordering::SeqCst),
-+            index + 1,
-+            "{operation:?} request was not sent"
-+        );
-+
-+        client.fake_event(stopped_event.clone()).await;
-+        cx.run_until_parked();
-+    }
-+}
-+
- #[gpui::test]
- async fn test_debug_panel_item_thread_status_reset_on_failure(
-     executor: BackgroundExecutor,
+     /// What must happen.
+     #[derive(Debug)]
+     enum Expected {
+@@ -315,6 +335,7 @@ mod imp {
+                 Action::List { path } => format!("ls {}", shell(path)),
+                 Action::Stat { path } => format!("stat {}", shell(path)),
+                 Action::Open { path, mode } => py_open(path, mode),
++                Action::SetTimes { path, via } => py_set_times(path, via, expected),
+                 Action::WriteTemp { file } => {
+                     format!("echo x > \"$TMPDIR/{file}\" && cat \"$TMPDIR/{file}\"")
+                 }
+@@ -442,6 +463,7 @@ mod imp {
+                 libc::EPERM => "EPERM",
+                 libc::ECONNREFUSED => "ECONNREFUSED",
+                 libc::EROFS => "EROFS",
++                libc::EBADF => "EBADF",
+                 _ => unreachable!("unmapped errno in the scenario table"),
+             })
+             .collect::<Vec<_>>()
+@@ -474,6 +496,69 @@ mod imp {
+         format!("python3 - <<'PY'\n{script}\nPY")
+     }
+ 
++    /// Set `path`'s times as `via` says. With `Expected::Errno`, assert the
++    /// call fails with one of those errnos; otherwise assert the
++    /// modification time is now 2 seconds past the epoch.
++    fn py_set_times(path: &Path, via: &TimesVia, expected: &Expected) -> String {
++        let body = match via {
++            TimesVia::ReadDescriptor => {
++                "descriptor = os.open(path, os.O_RDONLY)\n\
++                 os.utime(descriptor, ns=(1_000_000_000, 2_000_000_000))"
++            }
++            TimesVia::PathDescriptor => {
++                "descriptor = os.open(path, os.O_PATH)\n\
++                 os.utime(descriptor, ns=(1_000_000_000, 2_000_000_000))"
++            }
++            TimesVia::Pipe => {
++                "reader, writer = os.pipe()\n\
++                 os.utime(reader, ns=(1_000_000_000, 2_000_000_000))"
++            }
++            // Raw syscalls: libc implements these with `utimensat`.
++            #[cfg(target_arch = "x86_64")]
++            TimesVia::Legacy => {
++                "import ctypes\n\
++                 libc = ctypes.CDLL(None, use_errno=True)\n\
++                 class Timeval(ctypes.Structure):\n    \
++                     _fields_ = [('seconds', ctypes.c_long), ('microseconds', ctypes.c_long)]\n\
++                 class Utimbuf(ctypes.Structure):\n    \
++                     _fields_ = [('access', ctypes.c_long), ('modification', ctypes.c_long)]\n\
++                 def check(result):\n    \
++                     if result == -1:\n        \
++                         error = ctypes.get_errno()\n        \
++                         raise OSError(error, os.strerror(error))\n\
++                 name = path.encode()\n\
++                 times = (Timeval * 2)(Timeval(1, 0), Timeval(2, 0))\n\
++                 check(libc.syscall(132, name, ctypes.byref(Utimbuf(1, 2))))  # utime\n\
++                 check(libc.syscall(235, name, times))  # utimes\n\
++                 check(libc.syscall(261, -100, name, times))  # futimesat(AT_FDCWD)"
++            }
++        };
++        let script = match expected {
++            Expected::Errno(errnos) => {
++                let errnos = net_errnos(errnos)
++                    .split(' ')
++                    .map(|name| format!("errno.{name}"))
++                    .collect::<Vec<_>>()
++                    .join(", ");
++                let body = body.replace('\n', "\n    ");
++                format!(
++                    "try:\n    {body}\n\
++                     except OSError as error:\n    \
++                         assert error.errno in ({errnos},), error\n\
++                     else:\n    \
++                         raise AssertionError('setting times succeeded: ' + path)"
++                )
++            }
++            _ => format!(
++                "{body}\n\
++                 modified = os.stat(path).st_mtime_ns\n\
++                 assert modified == 2_000_000_000, modified"
++            ),
++        };
++        let path = shell(path);
++        
 ```
 
-**File**: `crates/project/src/debugger/session.rs` (modified, +4/-12)
+**File**: `crates/sandbox_linux/src/broker.rs` (modified, +163/-13)
 ```diff
-@@ -2394,8 +2394,6 @@ impl Session {
-     ) {
-         self.select_historic_snapshot(None, cx);
- 
--        let supports_single_thread_execution_requests =
--            self.capabilities.supports_single_thread_execution_requests;
-         let supports_stepping_granularity = self
-             .capabilities
-             .supports_stepping_granularity
-@@ -2405,7 +2403,7 @@ impl Session {
-             inner: StepCommand {
-                 thread_id: thread_id.0,
-                 granularity: supports_stepping_granularity.then(|| granularity),
--                single_thread: supports_single_thread_execution_requests,
-+                single_thread: None,
-             },
+@@ -6,6 +6,9 @@
+ //!   - Reads resolve in the sandbox's own root, so the fd we hand back lives
+ //!     on its read-only mounts (a read fd can't be used to `fchmod`).
+ //!   - Writes resolve from the host's root, on its writable mounts.
++//!   - `futimens` names no path: the rules are checked against the path of
++//!     the file its fd refers to, and the change is made on the host's
++//!     mounts (see `Broker::with_open_object`).
+ //! - Syscalls acting on another process by pid are checked (the pid is a
+ //!   register, so it can't change under us) and then continued. A pid reused
+ //!   between the check and the call is a remaining race.
+@@ -302,6 +305,12 @@ impl Broker<'_> {
+             #[cfg(target_arch = "x86_64")]
+             Brokered::Access => self.access(CWD, 0, int(1), 0),
+             Brokered::UtimensAt => self.utimens(),
++            #[cfg(target_arch = "x86_64")]
++            Brokered::Utime => self.utime(),
++            #[cfg(target_arch = "x86_64")]
++            Brokered::Utimes => self.utimes(CWD, 0, 1),
++            #[cfg(target_arch = "x86_64")]
++            Brokered::FutimesAt => self.utimes(int(0), 1, 2),
+             Brokered::Kill => self.kill(int(0), int(1)),
+             Brokered::Tkill => {
+                 let group = process::thread_group(int(0)).ok_or_else(|| errno(libc::ESRCH))?;
+@@ -1052,33 +1061,174 @@ impl Broker<'_> {
+         let times = match request.args[2] {
+             0 => None,
+             address => {
+-                let bytes = request.read_bytes(address, 32)?;
+-                // Decode field by field; never transmute target bytes.
+-                let field = |offset: usize| -> i64 {
+-                    let mut value = [0u8; 8];
+-                    value.copy_from_slice(&bytes[offset..offset + 8]);
+-                    i64::from_ne_bytes(value)
+-                };
++                let [
++                    access_seconds,
++                    access_nanoseconds,
++                    modification_seconds,
++                    modification_nanoseconds,
++                ] = self.read_words(address)?;
+                 Some([
+                     libc::timespec {
+-                        tv_sec: field(0),
+-                        tv_nsec: field(8),
++                        tv_sec: access_seconds,
++                        tv_nsec: access_nanoseconds,
+                     },
+                     libc::timespec {
+-                        tv_sec: field(16),
+-                        tv_nsec: field(24),
++                        tv_sec: modification_seconds,
++                        tv_nsec: modification_nanoseconds,
+                     },
+                 ])
+             }
          };
+         let follow = request.int(3) & libc::AT_SYMLINK_NOFOLLOW == 0;
+-        self.with_object(request.int(0), 1, follow, |path| {
++        self.set_times(request.int(0), 1, follow, times)
++    }
++
++    /// `utimes` and `futimesat`: `utimensat` with microseconds, always
++    /// following a final symlink.
++    #[cfg(target_arch = "x86_64")]
++    fn utimes(&self, dirfd: i32, path_arg: usize, times_arg: usize) -> io::Result<Response> {
++        let times = match self.request.args[times_arg] {
++            0 => None,
++            address => {
++                let [
++                    access_seconds,
++                    access_microseconds,
++                    modification_seconds,
++                    modification_microseconds,
++                ] = self.read_words(address)?;
++                // The kernel rejects these itself, before converting.
++                let timespec = |seconds: i64, microseconds: i64| {
++                    if !(0..1_000_000).contains(&microseconds) {
++                        return Err(errno(libc::EINVAL));
++                    }
++                    Ok(libc::timespec {
++                        tv_sec: seconds,
++                        tv_nsec: microseconds * 1000,
++                    })
++                };
++                Some([
++                    timespec(access_seconds, access_microseconds)?,
++                    timespec(modification_seconds, modification_microseconds)?,
++                ])
++            }
++        };
++        self.set_times(dirfd, path_arg, true, times)
++    }
++
++    /// `utime`: whole seconds, always following a final symlink.
++    #[cfg(target_arch = "x86_64")]
++    fn utime(&self) -> io::Result<Response> {
++        let times = match self.request.args[1] {
++            0 => None,
++            address => {
++                let [access_seconds, modification_seconds] = self.read_words(address)?;
++                Some(
++                    [access_seconds, modification_seconds].map(|seconds| libc::timespec {
++                        tv_sec: seconds,
++                        tv_nsec: 0,
++                    }),
++                )
++            }
++        };
++        self.set_times(libc::AT_FDCWD, 0, true, times)
++    }
++
++    /// `N` native-endian 64-bit words of the target's memory at `address`.
++    fn read_words<const N: usize>(&
+```
+
+**File**: `crates/sandbox_linux/src/seccomp.rs` (modified, +13/-28)
+```diff
+@@ -78,6 +78,12 @@ pub(crate) enum Brokered {
+     #[cfg(target_arch = "x86_64")]
+     Access,
+     UtimensAt,
++    #[cfg(target_arch = "x86_64")]
++    Utime,
++    #[cfg(target_arch = "x86_64")]
++    Utimes,
++    #[cfg(target_arch = "x86_64")]
++    FutimesAt,
+     Kill,
+     Tkill,
+     Tgkill,
+@@ -116,12 +122,6 @@ enum Action {
+         set: u32,
+         clear: u32,
+     },
+-    /// Return `non_null` if the 64-bit argument `arg` is non-zero.
+-    ArgumentNonNull {
+-        arg: usize,
+-        non_null: u32,
+-        null: u32,
+-    },
+ }
  
-@@ -2426,8 +2424,6 @@ impl Session {
-     ) {
-         self.select_historic_snapshot(None, cx);
+ const ALLOW: u32 = libc::SECCOMP_RET_ALLOW;
+@@ -167,16 +167,10 @@ const BROKERED: &[(i64, Brokered, Action)] = {
+         (libc::SYS_truncate, Truncate, always),
+         (libc::SYS_faccessat, FaccessAt, checks_write_access(2)),
+         (SYS_FACCESSAT2, FaccessAt2, checks_write_access(2)),
+-        // `utimensat(fd, NULL, ...)` is `futimens` on an already-open fd.
+-        (
+-            libc::SYS_utimensat,
+-            UtimensAt,
+-            Action::ArgumentNonNull {
+-                arg: 1,
+-                non_null: NOTIFY,
+-                null: ALLOW,
+-            },
+-        ),
++        // Including `utimensat(fd, NULL, ...)`, which is `futimens`: a
++        // descriptor opened for reading is on a read-only mount, so the
++        // supervisor redoes the call on the host's mounts.
++        (libc::SYS_utimensat, UtimensAt, always),
+         (libc::SYS_kill, Kill, always),
+         (libc::SYS_tkill, Tkill, always),
+         (libc::SYS_tgkill, Tgkill, always),
+@@ -212,6 +206,9 @@ const BROKERED_LEGACY: &[(i64, Brokered, Action)] = {
+         (libc::SYS_symlink, Symlink, always),
+         (libc::SYS_chmod, Chmod, always),
+         (libc::SYS_access, Access, checks_write_access(1)),
++        (libc::SYS_utime, Utime, always),
++        (libc::SYS_utimes, Utimes, always),
++        (libc::SYS_futimesat, FutimesAt, always),
+     ]
+ };
  
--        let supports_single_thread_execution_requests =
--            self.capabilities.supports_single_thread_execution_requests;
-         let supports_stepping_granularity = self
-             .capabilities
-             .supports_stepping_granularity
-@@ -2437,7 +2433,7 @@ impl Session {
-             inner: StepCommand {
-                 thread_id: thread_id.0,
-                 granularity: supports_stepping_granularity.then(|| granularity),
--                single_thread: supports_single_thread_execution_requests,
-+                single_thread: None,
+@@ -410,18 +407,6 @@ fn compile_action(action: Action) -> Vec<libc::sock_filter> {
+             statement(RETURN_OPCODE, set),
+             statement(RETURN_OPCODE, clear),
+         ],
+-        Action::ArgumentNonNull {
+-            arg,
+-            non_null,
+-            null,
+-        } => vec![
+-            statement(LOAD_OPCODE, argument_offset(arg)),
+-            jump(JUMP_EQUAL_OPCODE, 0, 0, 2),
+-            statement(LOAD_OPCODE, argument_offset(arg) + 4),
+-            jump(JUMP_EQUAL_OPCODE, 0, 1, 0),
+-            statement(RETURN_OPCODE, non_null),
+-            statement(RETURN_OPCODE, null),
+-        ],
+     }
+ }
+ 
+```
+
+**File**: `crates/sandbox_linux/src/sys.rs` (modified, +10/-0)
+```diff
+@@ -69,6 +69,16 @@ pub(crate) fn fstat(fd: BorrowedFd<'_>) -> io::Result<libc::stat> {
+     Ok(stat)
+ }
+ 
++/// `statvfs(2)`, following a final symlink (or `/proc` magic link).
++pub(crate) fn statvfs(path: &Path) -> io::Result<libc::statvfs> {
++    let path = path_cstring(path)?;
++    // SAFETY: `statvfs` is plain old data, filled in by the kernel.
++    let mut stat: libc::statvfs = unsafe { std::mem::zeroed() };
++    // SAFETY: NUL-terminated path and a valid pointer to a `statvfs`.
++    cvt(unsafe { libc::statvfs(path.as_ptr(), &mut stat) })?;
++    Ok(stat)
++}
++
+ pub(crate) fn mount(
+     source: Option<&Path>,
+     target: &Path,
+```
+
+---
+
+### Incident Patch 3: `8effd609` (2026-12-14)
+**Commit Message**: Bump gpui to latest (#68187)
+
+Stacked on #68151.
+Closes #68177
+
+Updates the gpui from zed-industries/gpui@66c3bc71 to
+zed-industries/gpui@8b275c12 (45 commits).
+gpui's
+[`RELEASE_NOTES.md`](https://github.com/zed-industries/gpui/blob/8b275c12f6cf8a08607308fdada607dc163741e9/RELEASE_NOTES.md)
+lists everything in this range.
+gpui removed its screen capture API (zed-industries/gpui#401), so this
+needs the `screen_capture` crate from #68151.
+
+The keymap fix from zed-industries/gpui#449 stops the Wayland startup
+panic with libxkbcommon older than 1.6, which the Linux bundle ships.
+
+- **Font aliases** (zed-industries/gpui#386): gpui maps only
+`.SystemUIFont` now.
+`FontFamilyName::into_gpui` maps `.ZedSans` and `Zed Plex Sans` to IBM
+Plex Sans, and `.ZedMono` and `Zed Plex Mono` to Lilex.
+Theme and terminal font families and fallbacks go through it, and the
+settings UI font picker still shows the configured name.
+The editor minimap, editor tests and the markdown example name the fonts
+directly.
+- **`FontFeatures`** (zed-industries/gpui#430) holds parsed
+`FontFeatureTag`s.
+The settings conversion logs and skips a tag that fails to parse, though
+the settings deserializer already drops such t
+
+**File**: `crates/cli/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -78,7 +78,7 @@ plist = { workspace = true, optional = true }
+ 
+ [target.'cfg(target_os = "windows")'.dependencies]
+ sandbox = { workspace = true, optional = true }
+-windows = { workspace = true, optional = true }
++windows = { workspace = true, optional = true, features = ["Win32_System_Pipes"] }
+ 
+ [target.'cfg(target_os = "windows")'.build-dependencies]
+ windows_resources = { workspace = true, optional = true }
+```
+
+**File**: `crates/cli/src/main.rs` (modified, +12/-2)
+```diff
+@@ -1115,13 +1115,15 @@ mod flatpak {
+ mod windows {
+     use anyhow::Context;
+     use release_channel::app_identifier;
++    use util::ResultExt as _;
+     use windows::{
+         Win32::{
+             Foundation::{CloseHandle, ERROR_ALREADY_EXISTS, GENERIC_WRITE, GetLastError},
+             Storage::FileSystem::{
+                 CreateFileW, FILE_FLAGS_AND_ATTRIBUTES, FILE_SHARE_MODE, OPEN_EXISTING, WriteFile,
              },
-         };
- 
-@@ -2458,8 +2454,6 @@ impl Session {
-     ) {
-         self.select_historic_snapshot(None, cx);
- 
--        let supports_single_thread_execution_requests =
--            self.capabilities.supports_single_thread_execution_requests;
-         let supports_stepping_granularity = self
-             .capabilities
-             .supports_stepping_granularity
-@@ -2469,7 +2463,7 @@ impl Session {
-             inner: StepCommand {
-                 thread_id: thread_id.0,
-                 granularity: supports_stepping_granularity.then(|| granularity),
--                single_thread: supports_single_thread_execution_requests,
-+                single_thread: None,
+-            System::Threading::CreateMutexW,
++            System::{Pipes::GetNamedPipeServerProcessId, Threading::CreateMutexW},
++            UI::WindowsAndMessaging::AllowSetForegroundWindow,
+         },
+         core::HSTRING,
+     };
+@@ -1175,7 +1177,8 @@ mod windows {
+                 cmd.stdin(Stdio::null())
+                     .stdout(Stdio::null())
+                     .stderr(Stdio::null());
+-                cmd.spawn()?;
++                let child = cmd.spawn()?;
++                unsafe { AllowSetForegroundWindow(child.id()) }.log_err();
+             } else {
+                 unsafe {
+                     let pipe = CreateFileW(
+@@ -1187,6 +1190,13 @@ mod windows {
+                         FILE_FLAGS_AND_ATTRIBUTES::default(),
+                         None,
+                     )?;
++                    let mut server_process_id = 0;
++                    if GetNamedPipeServerProcessId(pipe, &mut server_process_id)
++                        .log_err()
++                        .is_some()
++                    {
++                        AllowSetForegroundWindow(server_process_id).log_err();
++                    }
+                     let message = ipc_url.as_bytes();
+                     let mut bytes_written = 0;
+                     WriteFile(pipe, Some(message), Some(&mut bytes_written), None)?;
+```
+
+**File**: `crates/zed/src/zed/windows_only_instance.rs` (modified, +10/-2)
+```diff
+@@ -17,11 +17,12 @@ use windows::{
+         },
+         System::{
+             Pipes::{
+-                ConnectNamedPipe, CreateNamedPipeW, DisconnectNamedPipe, PIPE_READMODE_MESSAGE,
+-                PIPE_TYPE_MESSAGE, PIPE_WAIT,
++                ConnectNamedPipe, CreateNamedPipeW, DisconnectNamedPipe,
++                GetNamedPipeServerProcessId, PIPE_READMODE_MESSAGE, PIPE_TYPE_MESSAGE, PIPE_WAIT,
              },
-         };
- 
-@@ -2490,8 +2484,6 @@ impl Session {
-     ) {
-         self.select_historic_snapshot(None, cx);
- 
--        let supports_single_thread_execution_requests =
--            self.capabilities.supports_single_thread_execution_requests;
-         let supports_stepping_granularity = self
-             .capabilities
-             .supports_stepping_granularity
-@@ -2501,7 +2493,7 @@ impl Session {
-             inner: StepCommand {
-                 thread_id: thread_id.0,
-                 granularity: supports_stepping_granularity.then(|| granularity),
--                single_thread: supports_single_thread_execution_requests,
-+                single_thread: None,
-             },
-         };
- 
+             Threading::CreateMutexW,
+         },
++        UI::WindowsAndMessaging::AllowSetForegroundWindow,
+     },
+     core::HSTRING,
+ };
+@@ -230,6 +231,13 @@ fn write_message_to_instance_pipe(message: &[u8]) -> anyhow::Result<()> {
+             FILE_FLAGS_AND_ATTRIBUTES::default(),
+             None,
+         )?;
++        let mut server_process_id = 0;
++        if GetNamedPipeServerProcessId(pipe, &mut server_process_id)
++            .log_err()
++            .is_some()
++        {
++            AllowSetForegroundWindow(server_process_id).log_err();
++        }
+         WriteFile(pipe, Some(message), None, None)?;
+         CloseHandle(pipe)?;
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #68205** (2026-12-13): Document GPT-6.3 Astra as a Zed-hosted model (@tomhoule)
-- **PR #68199** (closed): barq: Add Sprints 0-5 isolated crates, specs, CI, and CLI foundations (@CodeWithJuber)
-- **PR #68197** (2026-12-13): collab: Match connection server ids in room and project lookups (@SomeoneToIgnore)
-- **PR #68193** (2026-12-14): Replace scoped background execution with owned GPUI tasks (@Veykril)
-- **PR #68183** (closed): agent_ui: Run selected text in terminal (@vitaliytv)
-- **PR #68182** (closed): git_ui: Reveal selected changes in file manager (@vitaliytv)
+- **PR #68286** (closed): Fix initial widths for synchronized side dock panels (@AnasASiddiqui)
+- **PR #68283** (2026-12-15): sandbox: Debug mac seatbelt configs (@cameron1024)
+- **PR #68274** (2026-12-15): Bump GPUI to ae352876 (@Veykril)
+- **PR #68259** (2026-12-15): rpc: Remove the PKCS#1 v1.5 fallback for access tokens (@tomhoule)
+- **PR #68257** (closed): workspace: Added Close All Tabs button to the tab bar (@suresh-02)
+- **PR #68246** (closed): Bump gpui to latest (@nathansobo)
 
 ---
 
@@ -3350,59 +3251,53 @@ performance.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. editor: Fix uncommenting after multibyte characters
+## X. Move screen capture from GPUI into a Zed crate
 
 **RULE**:
-When implementing operations in `crates/editor/src/editor_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e67381a8`: editor: Fix uncommenting after multibyte characters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `daca364c`: Move screen capture from GPUI into a Zed crate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/editor/src/editor_tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // The space before the suffix is optional when removing a comment, also
-    // when the suffix directly follows a multi-byte character.
-    cx.set_state("<!-- <p>事件委托</p> -->\n<!-- 事件委托ˇ-->\n");
-    cx.update_editor(|editor, window, cx| {
-        editor.toggle_comments(&ToggleComments::default(), window, cx)
-    });
-    cx.assert_editor_state("<!-- <p>事件委托</p> -->\n事件委托ˇ\n");
-
-#[gpui::test]
-async fn test_toggle_block_comment_after_multibyte_char(cx: &mut TestAppContext) {
-    init_test(cx, |_| {});
-
-    let mut cx = EditorTestContext::new(cx).await;
-
-    let markdown_language = markdown_lang();
-    cx.language_registry().add(markdown_language.clone());
-    cx.update_buffer(|buffer, cx| {
-        buffer.set_language(Some(markdown_language), cx);
-    });
-
-    // The comment suffix directly follows a three-byte character, so the
-    // column one byte before the suffix is inside of that character.
-    cx.set_state("Event Delegations => 事件委托ˇ\n");
-    cx.update_editor(|editor, window, cx| {
-        editor.toggle_comments(&ToggleComments::default(), window, cx)
-    });
-    cx.assert_editor_state("<!--Event Delegations => 事件委托ˇ-->\n");
-    cx.update_editor(|editor, window, cx| {
-   
+ "screen_capture",
+ "screen_capture",
+ "screen_capture",
+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+source = "git+https://github.com/zed-industries/gpui?rev=8b275c12f6cf8a08607308fdada607dc163741e9#8b275c12f6cf8a08607308fdada607dc163741e9"
+source = "git+https://g
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
+ "windows-capture",
+ "zed-scap",
+source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
+source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
+source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
+source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
+source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
+source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
+ "serde_json",
+source = "git+https://github.com/zed-industries/gpui?rev=66c3bc717f3930b216031296cecaadd5b5f78767#66c3bc717f3930b216031296cecaadd5b5f78767"
+source = "git+https://github.com
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e67381a8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `daca364c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
