@@ -19341,3 +19341,7 @@ Every entry in this ledger must capture:
 | `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `7e63f4ed` | Multi-dimensional audit evidence | 2026-12-16T04:53:39.965Z |
 | `learn-github-meta-docusaurus` | `https://github.com/facebook/docusaurus` | `30c5a951` | Multi-dimensional audit evidence | 2026-12-16T04:53:43.087Z |
 | `learn-github-sceneview-sceneview` | `https://github.com/sceneview/sceneview` | `d31d7096` | Multi-dimensional audit evidence | 2026-12-16T04:53:44.676Z |
+| `learn-huggingface-autogluon-chronos-2` | `https://huggingface.co/autogluon/chronos-2` | `hf-autoglu` | Multi-dimensional audit evidence | 2026-12-16T05:05:27.855Z |
+| `learn-github-neuralnomadsai-codenomad` | `https://github.com/NeuralNomadsAI/CodeNomad` | `2c332aa1` | Multi-dimensional audit evidence | 2026-12-16T05:05:31.255Z |
+| `learn-github-lingyired-status-trio` | `https://github.com/lingyired/status-trio` | `066c15c4` | Multi-dimensional audit evidence | 2026-12-16T05:05:36.499Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `4bdf9436` | Multi-dimensional audit evidence | 2026-12-16T05:05:48.623Z |

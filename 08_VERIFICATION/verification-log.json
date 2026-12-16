@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-L027",
-    "timestamp": "2026-12-14T00:36:15.631Z",
-    "repository": "nezhahq/nezha",
-    "learningId": "learn-github-nezhahq-nezha",
-    "contentHash": "2adfcd628475b00679ebce267db0a7a1b7f3d6eccde21f4e511982ed823c0234",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-ZCXP",
-    "timestamp": "2026-12-14T00:47:25.501Z",
-    "repository": "NaiveAI/Naive-N0.5-Flash",
-    "learningId": "learn-huggingface-naiveai-naive-n0-5-flash",
-    "contentHash": "68c8ff8751610a7eef6f0ef15269263d44b56c7de67a8a71d35c48c9a71375dd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-EAU8",
-    "timestamp": "2026-12-14T00:59:02.624Z",
-    "repository": "openai/clip-vit-base-patch32",
-    "learningId": "learn-huggingface-openai-clip-vit-base-patch32",
-    "contentHash": "9c60bebe8dce6257ab06bdd3a5b0b5a8fc0233eeb3a9096f3fbd8078f9b70d79",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-EMSN",
-    "timestamp": "2026-12-14T00:59:18.119Z",
-    "repository": "trinodb/trino",
-    "learningId": "learn-github-trinodb-trino",
-    "contentHash": "d6b4ba31912f0c0b07fab22be5e01dadbf221cf84c40b196ff53a409646273b6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-TDJ6",
     "timestamp": "2026-12-14T01:10:45.954Z",
     "repository": "sentence-transformers/all-mpnet-base-v2",
@@ -7490,6 +7430,66 @@
     "repository": "sceneview/sceneview",
     "learningId": "learn-github-sceneview-sceneview",
     "contentHash": "94beb5c6a6d8bec42865a66db64418b5d9c230fd0140bdabe2b652b3306c64b0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-2WIX",
+    "timestamp": "2026-12-16T05:05:27.849Z",
+    "repository": "autogluon/chronos-2",
+    "learningId": "learn-huggingface-autogluon-chronos-2",
+    "contentHash": "5f273958c7eb852c80eef0577097b22cec3af0b3083dd77a0b8b5bc4c1eeb62b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-2Z5C",
+    "timestamp": "2026-12-16T05:05:31.248Z",
+    "repository": "NeuralNomadsAI/CodeNomad",
+    "learningId": "learn-github-neuralnomadsai-codenomad",
+    "contentHash": "a20ae41c225776f887dc65461bdd566711d39279450d65deaec1959f1911d6ca",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-3371",
+    "timestamp": "2026-12-16T05:05:36.493Z",
+    "repository": "lingyired/status-trio",
+    "learningId": "learn-github-lingyired-status-trio",
+    "contentHash": "37c21509ecd31edba870d6a612a3e9162a23345999a33adda6bcc602015a5d30",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-3CJS",
+    "timestamp": "2026-12-16T05:05:48.616Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "0441c26bac1d282a60b17bc13e79181b22ed188ef37814c57c5dd1c0329f6d96",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

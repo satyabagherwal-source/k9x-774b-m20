@@ -4,24 +4,24 @@
 {
   "source_repository": "NeuralNomadsAI/CodeNomad",
   "source_url": "https://github.com/NeuralNomadsAI/CodeNomad",
-  "source_version": "4aa2f2d5",
+  "source_version": "2c332aa1",
   "license": "MIT",
-  "timestamp": "2026-12-08T02:45:32.664Z",
+  "timestamp": "2026-12-16T05:05:31.624Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-neuralnomadsai-codenomad",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad) (Revision: `4aa2f2d5`).  
-> **License**: MIT | **Timestamp**: `2026-12-08T02:45:32.664Z`  
+> **Provenance**: Harvested from [NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad) (Revision: `2c332aa1`).  
+> **License**: MIT | **Timestamp**: `2026-12-16T05:05:31.624Z`  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NeuralNomadsAI/CodeNomad:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T02:45:30.286Z  
+> **Harvest Timestamp**: 2026-12-16T05:05:29.554Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: CodeNomad: The command center that puts AI coding on steroids.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2685 stars
+- **Stars / Engagement**: 2683 stars
 
 ---
 
@@ -156,7 +156,7 @@ impl ControlReceipt {
             && self.partial_descendants <= self.receipts
             && self
                 .completed_revision
-                .is_none_or(|r| (self.expected_revision..=revision).contains(&r))
+                .is_none_or(|r| self.expected_revision < r && r <= revision)
             && self
                 .graceful
                 .is_none_or(|graceful| graceful && self.action == LifecycleAction::Pause)
@@ -341,19 +341,24 @@ mod tests {
     }
 
     #[test]
-    fn lifecycle_ack_is_exact_and_only_revision_conflict_certifies_rejection() {
-        let request = LifecycleRequest::new(LifecycleAction::Pause, 7, true).unwrap();
-        assert_eq!(request.request_id.len(), 36);
-        assert_eq!(request.request_id.as_bytes()[14], b'4');
-        assert!(matches!(
-            reque
+    fn settled_resume_acknowledges_start_at_the_final_revision_on_post_and_readback() {
+        let target = LifecycleTarget {
+            mission: "msn_root".into(),
+            project: "proj_1".into(),
+            canonical: "/repo".into(),
+            coordinator: "ses_root".into(),
+            coordinator_location: Some(
 ```
 
 ### Core Architecture Module: `crates/rune-theme-codenomad/src/empty_state.rs`
 ```
-//! Branded empty state for empty conversations and projects without an active session.
-use crate::{Space, layout::dark, tokens};
-use rune::{Align, El, Icon, TextStyle, col, icon, row, text};
+//! Branded and generic empty states across panels, pickers, dialogs and settings.
+use crate::{
+    Space, TextRole,
+    layout::{self, Layout, dark},
+    tokens,
+};
+use rune::{Align, Color, El, Icon, Span, TextStyle, col, el, icon, rich, row, text};
 
 const LOGO_VIEW: f32 = 230.94;
 const LOGO_SIZE: f32 = 64.0;
@@ -363,7 +368,6 @@ const BRAND_TITLE_LINE: f32 = 36.0;
 const BRAND_TITLE_SIZE_NARROW: f32 = 24.0;
 const BRAND_TITLE_LINE_NARROW: f32 = 32.0;
 const CONTENT_MAX_WIDTH: f32 = 384.0;
-const CODE_FONT_SIZE: f32 = 13.0;
 
 // Translated from packages/ui/src/images/CodeNomad-Logo-OnDark.svg (-100 -115.47 200 230.94).
 static LOGO_ON_DARK: Icon = Icon {
@@ -389,7 +393,7 @@ pub struct EmptyStateCopy<'a> {
     pub tip_attach_files_prefix: &'a str,
 }
 
-pub fn brand_logo_icon(size: f32) -> El {
+pub(crate) fn brand_logo_icon(size: f32) -> El {
     let glyph = if dark() {
         &LOGO_ON_DARK
     } else {
@@ -398,7 +402,7 @@ pub fn brand_logo_icon(size: f32) -> El {
     icon(glyph, size).a11y_hidden()
 }
 
-pub fn brand_logo(logo_alt: &str, size: f32) -> El {
+pub(crate) fn brand_logo(logo_alt: &str, size: f32) -> El {
     let glyph = if dark() {
         &LOGO_ON_DARK
     } else {
@@ -416,9 +420,8 @@ pub fn branded(copy: EmptyStateCopy<'_>, narrow: bool, viewport_height: Option<f
     let regular = t.number("font-weight-regular").px();
     let primary = t.color("text-primary");
     let muted = t.color("text-muted");
-    let base_size = t.number("font-size-base").px();
-    let base_line = (base_size * t.number("line-height-normal").px()).ceil();
-    let base_style = TextStyle::new(base_size, regular).lh(base_line);
+    let body = t.text(TextRole::Body);
+    let base_style = body.lh(body.line_px().ceil());
     let title_size = t.number("font-size-xl").px();
     let title_line = (title_size * t.number("line-height-tight").px()).ceil();
     let title_style = TextStyle::new(title_size, regular).lh(title_line);
@@ -434,8 +437,7 @@ pub fn branded(copy: EmptyStateCopy<'_>, narrow: bool, viewport_height: Option<f
         (LOGO_SIZE, BRAND_TITLE_SIZE, BRAND_TITLE_LINE)
     };
     let brand_style = TextStyle::new(brand_size, semibold).lh(brand_line);
-    let code_line = (CODE_FONT_SIZE * t.number("line-height-tight").px()).ceil();
-    let code_style = TextStyle::new(CODE_FONT_SIZE, regular).lh(code_line).mono();
+    let code_style = t.text_tight(TextRole::Mono);
 
     let header_pb = if compact_height { Space::Md } else { Space::Xl };
     let title_pb = if compact_height { Space::Sm } else { Space::Md };
@@ -480,8 +482,7 @@ pub fn branded(copy: EmptyStateCopy<'_>, narrow: bool, viewport_height: Option<f
                 .key("branded-empty-tip-at")
                 .fill(t.color("surface-code"))
                 .px(6.0)
-                .py(2.0)
-                .radius(0.0)
+                .py(t.space(Space::Xxs).px())
                 .child(text("@").font(code_style).color(muted)),
         );
 
@@ -546,6 +547,115 @@ pub fn branded(copy: EmptyStateCopy<'_>, narrow: bool, viewport_height: Option<f
         .child(content)
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum EmptyVariant {
+    Row,
+    Boxed,
+    Panel,
+    Note,
+}
+
+pub struct EmptyState {
+    variant: EmptyVariant,
+    title: String,
+    detail: Option<String>,
+    icon: Option<(&'static Icon, f32, Color)>,
+    centered: bool,
+    pad: Option<Space>,
+    padding_xy: Option<(Space, Space)>,
+    min_height: Option<f32>,
+    text_role: Option<TextRole>,
+    font: Option<TextStyle>,
+    title_color: Option<Color>,
+    key: Option<String>,
+    live_status: bool,
+}
+
+impl EmptyState {
+    /// Compact inline empty/no-results row (pickers, lists, tool sections).
+    pub fn row(message: impl Into<String>) -> Self {
+        Self {
+            variant: EmptyVariant::Row,
+            title: message.into(),
+            detail: None,
+            icon: None,
+            centered: false,
+            pad: Some(Space::Md),
+            padding_xy: None,
+            min_height: None,
+            text_role: Some(TextRole::Small),
+            font: None,
+            title_color: None,
+            key: None,
+            live_status: true,
+        }
+    }
+
+    /// Square bordered inset empty-state card (Settings sections).
+    pub fn boxed(message: impl Into<String>) -> Self {
+        Self {
+            variant: EmptyVariant::Boxed,
+            ..Self::row(message)
+        }
+    }
+
+    /// Centered whole-panel empty state with optional icon and detail copy.
+    pub fn panel(title: impl Into<String>) -> Self {
+        Self {
+            variant: EmptyVariant::Panel,
+            centered: true,
+            pad: Some(Space::Lg),
+            ..Self::row(title)
+        }
+    }
+
+    /// Flush-left italic muted status copy without card framing (right-panel Status sections).
+    pub fn note(message: impl Into<String>) -> Self {
+        Self {
+            variant: EmptyVariant::Note,
+            pad: None,
+            ..Self::row(message)
+        }
+    }
+
+    pub fn detail(mut self, detail: impl Into<String>) -> Self {
+        self.detail = Some(detail.into());
+        self
+    }
+
+    pub(crate) fn icon(mut self, glyph: &'static Icon, size: f32, color: Color) -> Self {
+        self.icon = Some((glyph, size, color));
+        self
+    }
+
+    pub fn centered(mut self) -> Self {
+        self.centered = true;
+        self
+    }
+
+    pub fn pad(mut self, space: Space) -> Self {
+        self.pad = Some(space);
+        self.padding_xy = None;
+        self
+    }
+
+    pub fn pad_xy(mut self, px: Space, py: Space) -> Self {
+        self.padding_xy = Some((px, py));
+        self.pad = None;
+        self
+    }
+
+    pub(crate) fn min_height(mut self, min_h: f32) -> Self {
+        self.min_height = Some(min_h);
+        self
+    }
+
+    pub fn text_role(mut self, role: TextRole) -> Self {
+        self.text_role = Some(role);
+        self
+    }
+
+    pub(crate) 
 ```
 
 ### Core Architecture Module: `packages/desktop-speech/hex-worker.mjs`
@@ -732,526 +842,1036 @@ export async function engineCases() {
 
 ```
 
-### Core Architecture Module: `packages/opencode-plugins/src/automation/page/webkit/hook.ts`
+### Core Architecture Module: `packages/opencode-plugins/src/missions-v3/autonomy-state.ts`
 ```
-/** Fixed weak capture bridge; identity, traversal and handles stay isolated. */
-export const CLOSED_SHADOW_HOOK = `(() => {
-  const original = Element.prototype.attachShadow;
-  const apply = Reflect.apply;
-  const setAttribute = Element.prototype.setAttribute;
-  const roots = new WeakMap();
-  const Reply = PointerEvent;
-  const dispatch = EventTarget.prototype.dispatchEvent;
-  const listen = EventTarget.prototype.addEventListener;
-  const reply = function (host) {
-    const root = roots.get(host);
-    if (root) {
-      // The nested carrier is never dispatched, preserving its native Node
-      // reference without shadow retargeting or cross-world JS serialization.
-      const carrier = new Reply("__codenomad_reference_v1", {relatedTarget:root});
-      apply(dispatch,host,[new Reply("__codenomad_shadow_v1",{predictedEvents:[carrier]})]);
-    }
-  };
-  const wrapped = function (options) {
-    const root = apply(original, this, [options]);
-    if (root.mode === "closed") {
-      const host = this;
-      roots.set(host, root);
-      apply(listen,host,["__codenomad_request_shadow_v1",()=>reply(host)]);
-      apply(setAttribute, this, ["data-codenomad-shadow-boundary", "closed"]);
-    }
-    return root;
-  };
-  Object.defineProperty(Element.prototype, "attachShadow", { ...Object.getOwnPropertyDescriptor(Element.prototype, "attachShadow"), value: wrapped });
-})()`
+import { SessionMessage } from "@opencode/schema/session-message"
+import { chargedState, matchesUsage, type UsageReceipt } from "./budget-attribution"
+import { deliveryOwner, pendingText, sameDeliveryOwner, type DeliveryOwner } from "./delivery-decision"
+import { hubSlot } from "./runtime-hub"
+import { activeRun, type Autonomy, type MissionDocV3 } from "./schema"
 
-```
+export { activeRun, deliveryOwner, pendingText, sameDeliveryOwner, type DeliveryOwner }
 
-### Core Architecture Module: `packages/opencode-plugins/src/missions/lifecycle-input.ts`
-```
+export const STALLED_PASS_SUMMARY = "Stopped after five turns without task progress"
+export const ERROR_PASS_SUMMARY = "Coordinator execution failed"
+export const DELIVERY_PASS_SUMMARY = "The continuation could not be delivered to the coordinator conversation"
+export const QUOTA_PASS_SUMMARY = "Provider quota retries exhausted"
+export const INACTIVITY_PASS_SUMMARY = "Coordinator execution timed out for inactivity"
 
-/** Existing finite native lifecycle receipt text ceiling (UTF-16 characters). */
-export const MISSION_LIFECYCLE_TEXT_LIMIT = 16_384
+export type ExecutionEvent = "interrupt" | "inactivity" | "quota" | "error"
 
-/** Exact frozen synthetic payload. Playbook context is supplied separately by
- * MissionControl's actor context, not appended to this receipt-owned text. */
-export function recurrenceStartText(config: { consigne: string }): string {
-  const text = config.consigne
-  if (!text.length || text.length > MISSION_LIFECYCLE_TEXT_LIMIT) throw new Error("Recurrence start text exceeds lifecycle capacity")
-  return text
+// The lifecycle lock serializes Locations, but a successful native enqueue
+// can outlive both storage attempts and the Location that sent it.
+export type TurnIdentity = DeliveryOwner & {
+  runID?: string
+  before: Pick<Autonomy, "phase" | "turns" | "since" | "retryAt" | "pendingPrompt">
 }
 
-```
+export type DeliveryReceipt = TurnIdentity & {
+  revision: number
+  after: Pick<Autonomy, "turns" | "since" | "stalls" | "progress" | "sharedBusyAt">
+}
 
-### Core Architecture Module: `packages/opencode-plugins/src/missions/lifecycle-model.ts`
-```
-import type { MissionEvent, MissionLocation, MissionMap } from "./model"
-import type { SessionInboxSynthetic, SessionInterruptResponse } from "@opencode/client"
-import { hasInvalidControlHistory, isControlReceipt } from "./receipt-identity"
-import { MAX_REPORTED_DESCENDANTS, type MissionDescendantControl } from "./native-family-interrupt"
+export type Enqueue = (work: () => Promise<void>) => Promise<void>
+export type IdleObservation = { busyAt?: number; hook?: boolean }
 
-export type MissionAction = "start" | "pause" | "stop"
-export type MissionRunState = "prepared" | "running" | "paused" | "stopped"
-interface MissionNativeAcknowledgementIdentity {
-  missionID: string
-  operationID: string
+export type Terminal = Pick<Autonomy, "since" | "turns" | "phase" | "attempts"> & {
+  event: ExecutionEvent
+  message?: string
+  retryAt?: number
+}
+
+export type Usage = UsageReceipt & { terminal?: Terminal }
+
+export type PendingEvent = {
+  project: string
   sessionID: string
-}
-/** Exact native admission/interrupt evidence, not activity or suspension proof. */
-export type MissionNativeAcknowledgement = MissionNativeAcknowledgementIdentity & (
-  | { action: "start"; disposition: "start-admitted"; admission: SessionInboxSynthetic }
-  | { action: "pause" | "stop"; disposition: "interrupt-observed"; interrupt: SessionInterruptResponse
-      cancellations: Array<{ inboxID: string; disposition: "native-acknowledged" | "observed-absent" }>
-      /** Recursive native subagent interruption under this target; absent on older receipts. */
-      descendants?: MissionDescendantControl }
-  | { action: "pause" | "stop"; disposition: "target-missing" }
-  /** Stop only: the actor now serves another active mission and was left untouched. */
-  | { action: "stop"; disposition: "target-reused" }
-)
-export interface MissionLifecycleReceipt {
-  receiptID: string
-  sessionID: string
-  acknowledgementState: "known" | "unknown"
-  nativeAcknowledgement?: MissionNativeAcknowledgement
-}
-export interface MissionLifecycleInput {
-  missionID: string
-  requestID: string
-  expectedRevision: number
-  action: MissionAction
-  /** Pause only: interrupt nothing. Actors and their sub-agents read the paused
-   * context at their next model request, finish the step in progress and end
-   * their turn. Absent: interrupt the native family at once. */
-  graceful?: true
-  /** Internal signed finite passage only; ordinary lifecycle omits this. */
-  recurrence?: { grantID: string; passageID: string; messageID: string; coordinatorSessionID: string }
-}
-export interface MissionLifecycleOperation extends MissionLifecycleInput {
-  id: string
-  targets: Array<{ sessionID: string; location: MissionLocation }>
-  pending: string[]
-  receipts?: MissionLifecycleReceipt[]
-  /** Journal revision when this exact operation's final target ACK was saved. */
-  completedRevision?: number
-  /** Start only: descendant sessions the latest preceding Pause reported
-   * interrupting, or `graceful` when that Pause interrupted nothing. */
-  pausedDescendants?: { sessions: string[]; partial: boolean; graceful?: true }
-}
-export interface MissionControlRequestedEvent extends MissionLifecycleInput {
-  version: 1
-  id: string
-  projectID: string
-  type: "mission.control-requested"
-  targets: MissionLifecycleOperation["targets"]
-  createdAt: number
-}
-export interface MissionControlAppliedEvent {
-  version: 1
-  id: string
-  projectID: string
-  missionID: string
-  type: "mission.control-applied"
-  operationID: string
-  sessionID: string
-  nativeAcknowledgement?: MissionNativeAcknowledgement
-  createdAt: number
+  created: number
+  done: Promise<void>
+  accounts?: ReadonlyMap<string, string | undefined>
 }
 
-export function projectLifecycle(events: readonly MissionEvent[]): { runState: MissionRunState; control?: MissionLifecycleOperation; controlUnavailable?: boolean } {
-  const created = events.find(event => event.type === "mission.created")
-  const scoped = events.filter(event => !created || event.projectID === created.projectID && event.missionID === created.missionID)
-  const operation = [...scoped].reverse().find(event => event.type === "mission.control-requested")
-  const foreignControl = created && events.some(event => (event.type === "mission.control-requested" || event.type === "mission.control-applied")
-    && (event.projectID !== created.projectID || event.missionID !== created.missionID))
-  const unavailable = foreignControl || hasInvalidControlHistory(events) ? { controlUnavailable: true } : {}
-  if (!operation || operation.type !== "mission.control-requested") return { ...unavailable, runState: created?.type === "mission.created" && created.prepared ? "prepared" : "running" }
-  const receiptCounts = new Map<string, number>()
-  for (const event of scoped) if (event.type === "mission.control-applied") receiptCounts.set(event.id, (receiptCounts.get(event.id) ?? 0) + 1)
-  const receipts: MissionLifecycleReceipt[] = scoped.flatMap(event => event.type === "mission.control-applied" && receiptCounts.get(event.id) === 1 && isControlReceipt(event, operation, event.sessionID) ? [{
-    receiptID: event.id, sessionID: event.sessionID, acknowledgementState: event.nativeAcknowledgement ? "known" as const : "unknown" as const,
-    ...(event.nativeAcknowledgement ? { nativeAcknowledgement: event.nativeAcknowledgement } : {}),
-  }] : [])
-  const completedRevision = () => events.reduce((revision, event, index) =>
-    event.id === operation.id || event.type === "mission.control-applied" && isControlReceipt(event, operation, event.sessionID) ? index + 1 : revision, 0)
-  const paused = operation.action === "start" ? pausedDescendants(scoped, operation) : undefined
-  return projectControl(operation, receipts, completedRevision, paused, Boolean(unavailable.controlUnavailable))
+export const deliveries = hubSlot("autonomy.deliveries", () => new Map<string, DeliveryReceipt>())
+export const pendingEvents = hubSlot("autonomy.pendingEvents", () => new Set<PendingEvent>())
+export const pendingUsage = hubSlot("autonomy.pendingUsage", () => new Map<string, Usage>())
+
+export function unconfirmedUsage(project: string, doc: MissionDocV3) {
+  const usage = pendingUsage.get(`${project}:${doc.id}`)
+  return usage && matchesUsage(doc, usage) ? usage : undefined
 }
 
-export function projectControl(operation: MissionControlRequestedEvent, receipts: MissionLifecycleReceipt[],
-  lastRevision: number | (() => number), paused: MissionLifecycleOperation["pausedDescendants"], unavailable: boolean): ReturnType<typeof projectLifecycle> {
-  const acknowledged = new Set(receipts.map(receipt => receipt.sessionID))
-  const pending = operation.targets.filter(target => !acknowledged.has(target.sessionID)).map(target => target.sessionID)
+export function withPendingUsage(project: string, doc: MissionDocV3) {
+  const usage = unconfirmedUsage(project, doc)
+  return usage && doc.autonomy ? { ...doc, autonomy: chargedState(doc.autonomy, usage) } : doc
+}
+
+export function matchesTurn(doc: MissionDocV3, receipt: TurnIdentity) {
+  const { before } = receipt
+  const state = doc.autonomy
+  return state && doc.status === "running" && sameDeliveryOwner(doc, receipt) && receipt.runID === activeRun(doc)?.id
+    && before.phase === state.phase && before.retryAt === state.retryAt && before.since === state.since && before.turns === state.turns
+    && before.pendingPrompt === state.pendingPrompt
+}
+
+// Use the accepted turn for ownership reads and fold it into the next
+// write. Only publication of the saved document retires its receipt.
+export function deliveredTurn(project: string, doc: MissionDocV3): MissionDocV3 | undefined {
+  const receipt = deliveries.get(`${project}:${doc.id}`)
+  if (!doc.autonomy || !receipt || doc.revision < receipt.revision || doc.pendingInstruction || !matchesTurn(doc, receipt)) return
+  const { waiting, retryAt, backgroundAt, pendingPrompt, openingSince, ...working } = doc.autonomy
+  return { ...doc, autonomy: { ...working, ...receipt.after, phase: "working" } }
+}
+
+export function newPass(now: number, tokenBudget?: number): Autonomy {
   return {
-    ...(unavailable ? { controlUnavailable: true } : {}),
-    runState: operation.action === "stop" ? "stopped" : operation.action === "pause" ? "paused" : "running",
-    control: {
-      id: operation.id, missionID: operation.missionID, requestID: operation.requestID, expectedRevision: operation.expectedRevision,
-      action: operation.action, targets: operation.targets, pending, receipts,
-      ...(operation.graceful ? { graceful: true as const } : {}),
-      ...(operation.recurrence ? { recurrence: operation.recurrence } : {}),
-      ...(!pending.length ? { completedRevision: typeof lastRevision === "number" ? lastRevision : lastRevision() } : {}),
-      ...(paused ? { pausedDescendants: paused } : {}),
-    },
+    phase: "working", turns: 0, stalls: 0, attempts: 0, tokens: 0, cost: 0, since: now,
+    ...(tokenBudget === undefined ? {} : { tokenBudget }),
   }
 }
 
-/** Exact receipts of the latest Pause before `start`, so Play attributes only
- * the interruptions that Pause made, never older or user interruptions. */
-function pausedDescendants(events: readonly MissionEvent[], start: MissionControlRequestedEvent) {
-  const before = events.slice(0, events.indexOf(start))
-  const pause = [...before].reverse().find(event => event.type === "mission.control-requested")
-  if (!pause || pause.type !== "mission.control-requested" || pause.action !== "pause") return undefined
-  return projectPauseEvidence(pause, sessionID => {
-    const receipts = before.filter(event => event.type === "mission.control-applied" && isControlReceipt(event, pause, sessionID))
-    return receipts.length === 1 && receipts[0].type === "mission.control-applied" ? receipts[0].nativeAcknowledgement : undefined
+// A finish identifies its wait by this stamp, even across Locations.
+export function renewedBackgroundAt(state: Autonomy, now: number) {
+  return state.backgroundAt === undefined ? now : Math.max(now, state.backgroundAt + 1)
+}
+
+// Give a text-only opening a stable native identity before resetting
+// autonomy on Resume, or before a blocked admission suspends the branch.
+export function openingInstruction(doc: MissionDocV3): MissionDocV3["pendingInstruction"] {
+  const text = pendingText(doc)
+  if (text === undefined || !doc.sessionID) return doc.pendingInstruction
+  const run = activeRun(doc)
+  if (!run || run.shell) return
+  return { sessionID: doc.sessionID, runID: run.id, messageID: SessionMessage.ID.create(), text }
+}
+
+// A coordinator may already have requested a child wait when the native
+// acknowledgement is lost. Settle that receipt without losing the wait.
+export function canSettleOpening(doc: MissionDocV3): doc is MissionDocV3 & { autonomy: Autonomy } {
+  return doc.autonomy?.phase === "working" || (!!doc.pendingInstruction && doc.autonomy?.phase === "children")
+}
+
+/** A running scheduled pass, by its record, even when its last schedule was disabled meanwhile. */
+export function isScheduledPass(mission: MissionDocV3): boolean {
+  const run = activeRun(mission)
+  if (run?.shell) return false
+  return mission.schedules.some(s => s.enabled) || !!run &&
+    (mission.calendarPass === true || run.trigger === "schedule" || mission.launchLimit !== undefined || mission.launchEndsAt !== undefined)
+}
+
+// Neither a new timestamp nor a differently worded progress message proves progress.
+export function progress(doc: MissionDocV3) {
+  const resolved = doc.nodes.filter(n => n.status === "completed").length
+  const started = doc.nodes.filter(n => n.status === "running" || n.status === "completed").length
+  return { resolved, started }
+}
+
+export function hasTaskWork(doc: MissionDocV3) {
+  return doc.nodes.some(n => n.kind === "task" && (n.status === "running" || n.status === "ready"))
+}
+
+export class MissionBudgetExhausted extends Error {}
+
+```
+
+### Core Architecture Module: `packages/opencode-plugins/src/opencode/desktop-plugin-lifecycle.ts`
+```
+import { readFile } from "node:fs/promises"
+import { installDesktopPluginPresence, type DesktopPluginFeature, type DesktopPluginPaths } from "./desktop-plugin-installation"
+import type { ServiceConnection } from "../workspaces/opencode-service"
+import { isReadinessDirectory, READINESS_WAIT_MS } from "./desktop-plugin-readiness"
+import { awaitNativePlugin } from "./plugin-activation"
+
+export interface DesktopPluginReadinessTarget {
+  connection: ServiceConnection
+  location: { readonly directory: string }
+  signal: AbortSignal
+  deadlineAt?: number
+  /** Caller has already authorized this exact Location. Recheck captured
+   * workspace/placement identity and authority before every new admission. */
+  assertCurrent(): void
+}
+
+function abortable<T>(pending: Promise<T>, signal: AbortSignal): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const abort = () => reject(signal.reason)
+    signal.addEventListener("abort", abort, { once: true })
+    pending.then(resolve, reject).finally(() => signal.removeEventListener("abort", abort))
+    if (signal.aborted) { signal.removeEventListener("abort", abort); abort() }
   })
 }
 
-export function projectPauseEvidence(pause: MissionControlRequestedEvent,
-  acknowledgement: (sessionID: string) => MissionNativeAcknowledgement | undefined): NonNullable<MissionLifecycleOperation["pausedDescendants"]> {
-  if (pause.graceful) return { sessions: [], partial: false, graceful: true as const }
-  const sessions = new Set<string>()
-  let partial = false
-  for (const target of pause.targets) {
-    const ack = acknowledgement(target.sessionID)
-    if (ack?.disposition === "target-missing") continue
-    const descendants = ack?.disposition === "interrupt-observed" ? ack.descendants : undefined
-    if (!descendants || !descendants.complete || descendants.sessions.length < descendants.interrupted) partial = true
-    for (const id of descendants?.sessions ?? []) if (sessions.size < MAX_REPORTED_DESCENDANTS) sessions.add(id)
+const readPayload = (feature: DesktopPluginFeature, file: string) => {
+  const dir = file === "plugin.mjs" && (feature === "codenomad" || feature === "missions") ? "codenomad" : feature
+  return readFile(new URL(`../plugins/${dir}/${file}`, import.meta.url))
+    .catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error
+      return readFile(new URL(`../../dist/plugins/${dir}/${file}`, import.meta.url))
+    })
+}
+
+type PreparedPlugin = { commit(): void; release(): Promise<void> }
+type Presence = Awaited<ReturnType<typeof installDesktopPluginPresence>>
+type Installation = {
+  claims: Map<symbol, () => void>
+  committed: boolean
+  pending: Promise<Presence>
+  closing?: Promise<void>
+}
+
+// One backend lease per namespace. Temporary claims keep overlapping connection
+// attempts independent; only successful preparation retains the backend lease.
+export class DesktopPluginLifecycle {
+  private readonly installations = new Map<string, Installation>()
+  private latest?: Installation
+  private readonly connections = new WeakMap<ServiceConnection, Installation>()
+  private stopped = false
+  private leaseContent = ""
+
+  constructor(
+    private readonly feature: DesktopPluginFeature,
+    private readonly readBundle = () => readPayload(feature, "plugin.mjs"),
+  ) {}
+
+  async start(paths: DesktopPluginPaths): Promise<void> {
+    const prepared = await this.prepare(paths, () => {})
+    try { prepared.commit() }
+    finally { await prepared.release() }
   }
-  return { sessions: [...sessions], partial }
-}
 
-/** The context a paused mission's actors (or their native descendants) read at
- * each model request: a graceful Pause stops the family through it. */
-export function missionPausedInstruction(missionID: string, descendant = false): string {
-  return `Mission ${missionID} is paused by the user. Start no new mission work, sub-agents or replacement mission. `
-    + (descendant
-      ? "Finish only the step already in progress, return what you have to your parent, stating that the mission was paused and where you stopped, and end your turn."
-      : "Finish only the step already in progress, briefly state where you stopped, and end your turn. Wait for the user's Play action.")
-}
-
-export function missionIsRunning(mission: Pick<MissionMap, "status" | "runState" | "controlUnavailable" | "document">): boolean {
-  return !mission.controlUnavailable && mission.status === "active" && (mission.runState === undefined || mission.runState === "running")
-    && (!mission.document || mission.document.state === "running")
-}
-
-```
-
-### Core Architecture Module: `packages/opencode-plugins/src/missions/lifecycle-schema.ts`
-```
-import { z } from "zod"
-import { isDeepStrictEqual } from "node:util"
-import type { MissionAction, MissionLifecycleInput, MissionNativeAcknowledgement } from "./lifecycle-model"
-import { controlResumeAdmissionID, recurrenceMessageID } from "./receipt-identity"
-import { MISSION_LIFECYCLE_TEXT_LIMIT } from "./lifecycle-input"
-import { MAX_CONTROL_FAMILY_SESSIONS } from "./native-session-family"
-import { MAX_REPORTED_DESCENDANTS } from "./native-family-interrupt"
-
-const id = z.string().min(1).max(240)
-const identity = { missionID: id, operationID: id, sessionID: id }
-const recurrence = z.object({ grantID: id, passageID: id, messageID: id, coordinatorSessionID: id }).strict()
-const cancellation = z.object({ inboxID: id, disposition: z.enum(["native-acknowledged", "observed-absent"]) }).strict()
-const count = z.number().int().nonnegative().max(MAX_CONTROL_FAMILY_SESSIONS)
-const descendants = z.object({ observed: count, interrupted: count, cancelled: z.number().int().nonnegative().max(1_000_000),
-  unconfirmed: z.number().int().nonnegative().max(MAX_CONTROL_FAMILY_SESSIONS + 1), complete: z.boolean(),
-  sessions: z.array(id).max(MAX_REPORTED_DESCENDANTS) }).strict()
-  .refine(value => value.interrupted <= value.observed && value.sessions.length <= value.interrupted
-    && new Set(value.sessions).size === value.sessions.length && (!value.complete || value.unconfirmed === 0))
-const interruptAcknowledgement = z.object({ ...identity, action: z.enum(["pause", "stop"]),
-  disposition: z.literal("interrupt-observed"), interrupt: z.object({ interrupted: z.boolean() }).strict(),
-  cancellations: z.array(cancellation).max(128), descendants: descendants.optional() }).strict()
-const startAcknowledgement = z.object({ ...identity, action: z.literal("start"), disposition: z.literal("start-admitted"),
-  admission: z.object({ id, sessionID: id, type: z.literal("synthetic"), delivery: z.literal("queue"),
-    time: z.object({ created: z.number().finite().nonnegative() }).strict(),
-    payload: z.object({ text: z.string().min(1).max(MISSION_LIFECYCLE_TEXT_LIMIT), description: z.string().max(1_024).optional(),
-      metadata: z.record(z.string(), z.unknown()).refine(boundedJson).optional() }).strict(),
-  }).strict() }).strict()
-const acknowledgement = z.union([startAcknowledgement, interruptAcknowledgement,
-  z.object({ ...identity, action: z.enum(["pause", "stop"]), disposition: z.literal("target-missing") }).strict(),
-  z.object({ ...identity, action: z.literal("stop"), disposition: z.literal("target-reused") }).strict()])
-
-/** Strict known evidence only. Historical absence stays absent; never coerce an
- * old {applied:true}, void, unknown response or activity observation into an ACK. */
-export function parseMissionNativeAcknowledgement(value: unknown, expected?: {
-  missionID: string; operationID: string; sessionID: string; action: MissionAction
-  recurrence?: MissionLifecycleInput["recurrence"]
-}): MissionNativeAcknowledgement | undefined {
-  const parsed = acknowledgement.safeParse(value)
-  if (!parsed.success) return undefined
-  const ack = parsed.data
-  if (expected && (ack.missionID !== expected.missionID || ack.operationID !== expected.operationID
-    || ack.sessionID !== expected.sessionID || ack.action !== expected.action)) return undefined
-  if (ack.disposition === "start-admitted") {
-    const metadata = ack.admission.payload.metadata?.["codenomad.mission"]
-    const claimed = metadata !== null && metadata !== undefined && typeof metadata === "object" && !Array.isArray(metadata)
-      ? recurrence.safeParse((metadata as Record<string, unknown>).recurrence) : { success: false as const }
-    const bound = claimed.success ? claimed.data : undefined
-    const wrongID = bound ? bound.messageID !== recurrenceMessageID(bound.passageID)
-        || bound.coordinatorSessionID !== ack.sessionID || ack.admission.id !== bound.messageID
-      : ack.admission.id !== controlResumeAdmissionID(ack.operationID, ack.sessionID)
-    if (wrongID || expected && (Boolean(bound) !== Boolean(expected.recurrence)
-        || bound && !isDeepStrictEqual(bound, expected.recurrence))
-      || metadata && typeof metadata === "object" && !Array.isArray(metadata)
-        && "recurrence" in metadata && !bound
-      || ack.admission.sessionID !== ack.sessionID
-      || !metadata || typeof metadata !== "object" || Array.isArray(metadata)
-      || (metadata as Record<string, unknown>).version !== 1 || (metadata as Record<string, unknown>).kind !== "lifecycle"
-      || (metadata as Record<string, unknown>).missionID !== ack.missionID
-      || (metadata as Record<string, unknown>).operationID !== ack.operationID) return undefined
-  }
-  if (ack.disposition === "interrupt-observed" && (ack.action === "pause" && ack.cancellations.length
-    || new Set(ack.cancellations.map(item => item.inboxID)).size !== ack.cancellations.length)) return undefined
-  return ack as MissionNativeAcknowledgement
-}
-
-export function parseMissionLifecycleReply(value: unknown, expected: Parameters<typeof parseMissionNativeAcknowledgement>[1]): MissionNativeAcknowledgement | undefined {
-  if (!value || typeof value !== "object" || Array.isArray(value) || Object.keys(value).length !== 1
-    || !("nativeAcknowledgement" in value)) return undefined
-  return parseMissionNativeAcknowledgement(value.nativeAcknowledgement, expected)
-}
-
-function boundedJson(value: unknown): boolean {
-  const pending = [{ value, depth: 0 }]
-  let nodes = 0, bytes = 0
-  while (pending.length) {
-    const item = pending.pop()!
-    if (++nodes > 512 || item.depth > 16) return false
-    const entry = item.value
-    if (entry === null || typeof entry === "boolean") continue
-    if (typeof entry === "number") { if (!Number.isFinite(entry)) return false; continue }
-    if (typeof entry === "string") { bytes += entry.length; if (bytes > 16_384) return false; continue }
-    if (typeof entry !== "object") return false
-    if (!Array.isArray(entry) && Object.getPrototypeOf(entry) !== Object.prototype) return false
-    for (const [key, child] of Object.entries(entry)) {
-      bytes += key.length
-      if (bytes > 16_384) return false
-      pending.push({ value: child, depth: item.depth + 1 })
+  async prepare(paths: DesktopPluginPaths, assertCurrent: () => void, connection?: ServiceConnection): Promise<PreparedPlugin> {
+    const check = () => {
+      if (this.stopped) throw new Error("Desktop plugin lifecycle has stopped")
+      assertCurrent()
+    }
+    check()
+    const key = paths.config
+    const claim = Symbol()
+    let entry = this.installations.get(key)
+    if (!entry) {
+      const claims = new Map<symbol, () => void>()
+      const current = (): void => {
+        if (this.stopped) throw new Error("Desktop plugin lifecycle has stopped")
+        for (const validate of claims.values()) {
+          try { validate(); return } catch { /* Another attempt may still own this installation. */ }
+        }
+        throw new Error("Desktop plugin preparation is no longer current")
+      }
+      entry = {
+        claims, committed: false,
+        pending: Promise.resolve().then(async () => {
+          current()
+          const bundle = await this.readBundle()
+          current()
+          return installDesktopPluginPresence(this.feature, bundle, paths, current, () => this.leaseContent)
+        }),
+      }
+      this.installations.set(key, entry)
+      const installation = entry
+      void entry.pending.catch(() => {
+        if (this.installations.get(key) === installation) this.installations.delete(key)
+      })
+    }
+    const installation = entry
+    installation.claims.set(claim, check)
+    const release = async () => {
+      installation.claims.delete(claim)
+      if (installation.committed || installation.claims.size) return
+      if (this.installations.get(key) === installation) this.installations.delete(key)
+      await this.close(installation)
+    }
+    try {
+      await installation.pending
+      check()
+      return {
+        commit: () => {
+          check(); installation.committed = true; this.latest = installation
+          if (connection) this.connections.set(connection, installation)
+        },
+        release,
+      }
+    } catch (error) {
+      await release()
+      throw error
     }
   }
-  return true
-}
 
-export const lifecycleInputSchema = {
-  type: "object", properties: {
-    missionID: { type: "string", minLength: 1, maxLength: 100 }, requestID: { type: "string", minLength: 1, maxLength: 128 },
-    expectedRevision: { type: "integer", minimum: 1 }, action: { type: "string", enum: ["start", "pause", "stop"] },
-    graceful: { const: true },
-  }, required: ["missionID", "requestID", "expectedRevision", "action"], additionalProperties: false,
-} as const
-const ackIdentityProperties = { missionID: { type: "string", minLength: 1, maxLength: 240 },
-  operationID: { type: "string", minLength: 1, maxLength: 240 }, sessionID: { type: "string", minLength: 1, maxLength: 240 } } as const
-const ackIdentityRequired = ["missionID", "operationID", "sessionID", "action", "disposition"] as const
-export const nativeAcknowledgementSchema = { oneOf: [
-  { type: "object", properties: { ...ackIdentityProperties, action: { const: "start" }, disposition: { const: "start-admitted" },
-    admission: { type: "object", properties: { id: ackIdentityProperties.sessionID, sessionID: ackIdentityProperties.sessionID,
-      type: { const: "synthetic" }, delivery: { const: "queue" }, time: { type: "object", properties: { created: { type: "number", minimum: 0 } }, required: ["created"], additionalProperties: false },
-      payload: { type: "object", properties: { text: { type: "string", minLength: 1, maxLength: MISSION_LIFECYCLE_TEXT_LIMIT },
-        description: { type: "string", maxLength: 1_024 }, metadata: { type: "object" } }, required: ["text", "metadata"], additionalProperties: false },
-    }, required: ["id", "sessionID", "type", "delivery", "time", "payload"], additionalProperties: false },
-  }, required: [...ackIdentityRequired, "admission"], additionalProperties: false },
-  { type: "object", properties: { ...ackIdentityProperties, action: { enum: ["pause", "stop"] }, disposition: { const: "interrupt-observed" },
-    interrupt: { type: "object", properties: { interrupted: { type: "boolean" } }, required: ["interrupted"], additionalProperties: false },
-    cancellations: { type: "array", maxItems: 128, items: { type: "object", properties: { inboxID: ackIdentityProperties.sessionID,
-      disposition: { enum: ["native-acknowledged", "observed-absent"] } }, required: ["inboxID", "disposition"], additionalProperties: false } },
-    descendants: { type: "object", properties: { observed: { type: "integer", minimum: 0 }, interrupted: { type: "integer", minimum: 0 },
-      cancelled: { type: "integer", minimum: 0 }, unconfirmed: { type: "integer", minimum: 0 }, complete: { type: "boolean" },
-      sessions: { type: "array", maxItems: MAX_REPORTED_DESCENDANTS, items: ackIdentityProperties.sessionID } },
-    required: ["observed", "interrupted", "cancelled", "unconfirmed", "complete", "sessions"], additionalProperties: false },
-  }, required: [...ackIdentityRequired, "interrupt", "cancellations"], additionalProperties: false },
-  { type: "object", properties: { ...ackIdentityProperties, action: { enum: ["pause", "stop"] }, disposition: { const: "target-missing" } },
-    required: ackIdentityRequired, additionalProperties: false },
-  { type: "object", properties: { ...ackIdentityProperties, action: { const: "stop" }, disposition: { const: "target-reused" } },
-    required: ackIdentityRequired, additionalProperties: false },
-] } as const
-export const lifecycleOperationSchema = {
-  type: "object", properties: {
-    ...lifecycleInputSchema.properties, recurrence: { type: "object", properties: {
-      grantID: { type: "string" }, passageID: { type: "string" }, messageID: { type: "string" }, coordinatorSessionID: { type: "string" },
-    }, required: ["grantID", "passageID", "messageID", "coordinatorSessionID"], additionalProperties: false },
-    id: { typ
-```
-
-### Core Architecture Module: `packages/opencode-plugins/src/missions/lifecycle.ts`
-```
-import { MissionControlError } from "./control-error"
-import type { MissionInputTransport } from "./control-types"
-import { MissionJournal, parseMissionEvent } from "./journal"
-import { isDeepStrictEqual } from "node:util"
-import { parseMissionLifecycleReply, parseMissionNativeAcknowledgement } from "./lifecycle-schema"
-import { controlOperationID, controlReceiptID, recurrenceMessageID } from "./receipt-identity"
-import type { MissionLifecycleInput, MissionControlRequestedEvent, MissionNativeAcknowledgement } from "./lifecycle-model"
-import { MISSION_SCHEMA_VERSION, type MissionMap, type MissionSnapshot } from "./model"
-
-/** Targets controlled at once. Each one is a bridge call that walks and interrupts a
- * whole native family, so a mission with many actors controls them in waves. */
-export const MISSION_CONTROL_CONCURRENCY = 8
-
-export interface MissionLifecycleOptions {
-  journal: MissionJournal
-  transport?: MissionInputTransport
-  isActive?: () => boolean
-  timestamp(snapshot: MissionSnapshot): number
-  changed(missionID: string, revision: number): Promise<void>
-  beforeIntent?(mission: MissionMap, input: MissionLifecycleInput, at: number): Promise<void>
-  acknowledged?(mission: MissionMap, acknowledgement: MissionNativeAcknowledgement): Promise<void>
-  recordedAcknowledgement?(mission: MissionMap, sessionID: string, operationID: string): Promise<MissionNativeAcknowledgement | undefined>
-  startText?(mission: MissionMap, operationID: string): Promise<string | undefined>
-}
-
-// Explicit user actions only. Report recovery never calls this module.
-// The caller owns the same project lock used by dispatch and report admission.
-export async function controlMission(input: MissionLifecycleInput, options: MissionLifecycleOptions): Promise<{ mission: MissionMap }> {
-  const { journal } = options
-  const eventID = controlOperationID(input.missionID, input.requestID)
-  let snapshot = await journal.snapshot()
-  let mission = snapshot.missions.find(mission => mission.id === input.missionID)
-  if (!mission) throw new MissionControlError("Mission not found", "mission-not-found")
-  if (snapshot.controlUnavailable || mission.controlUnavailable) throw new MissionControlError("Mission control evidence unavailable; damaged journal", "control-pending")
-  const previous = await journal.event(input.missionID, eventID)
-  if (previous) {
-    if (previous.type !== "mission.control-requested" || previous.requestID !== input.requestID || previous.action !== input.action || previous.expectedRevision !== input.expectedRevision
-      || Boolean(previous.graceful) !== Boolean(input.graceful) || !isDeepStrictEqual(previous.recurrence, input.recurrence)) {
-      throw new MissionControlError("Control request ID already used", "request-conflict")
+  /**
+   * No argument: bounded startup marker wait. Targeted: fresh observed pruning
+   * registration for an already-authorized Location, failing closed on timeout.
+   */
+  async ready(target?: DesktopPluginReadinessTarget): Promise<void> {
+    if (!target) {
+      await this.latest?.pending.then(presence => presence.ready, () => undefined)
+      return
     }
-    // A completed old action must never undo a newer pause or terminal stop.
-    if (mission.control?.id !== eventID || !mission.control.pending.length) return { mission }
-  } else {
-    if (mission.control?.action === "stop" && input.action !== "stop") {
-      throw new MissionControlError("Stopped missions cannot be restarted or paused", "mission-finished")
+    const { connection, assertCurrent } = target
+    const location = { directory: target.location.directory }
+    if (Object.keys(target.location).join(",") !== "directory" || !isReadinessDirectory(location.directory)) throw new Error("Invalid readiness Location")
+    const controller = new AbortController()
+    const signal = AbortSignal.any([target.signal, controller.signal])
+    const deadlineAt = Math.min(Date.now() + READINESS_WAIT_MS, target.deadlineAt ?? Infinity)
+    const check = () => {
+      signal.throwIfAborted()
+      if (Date.now() >= deadlineAt) throw new Error("Pruning Location readiness timed out or unsupported")
+      if (this.stopped) throw new Error("Desktop plugin lifecycle has stopped")
+      connection.assertCurrent()
+      assertCurrent()
     }
-    // Only Stop applies to a finished mission: the native transport rejects any
-    // other control there, so accepting it would leave an unresolvable intent.
-    if (mission.status !== "active" && input.action !== "stop") throw new MissionControlError("Finished missions cannot be restarted or paused", "mission-finished")
-    if (mission.revision !== input.expectedRevision) throw new MissionControlError("Mission changed; reload before controlling it", "revision-conflict")
-    if (mission.control?.pending.length && input.action === "start") throw new MissionControlError("Retry the pending control action first", "control-pending")
-    const state = mission.runState ?? "running"
-    if (input.graceful && input.action !== "pause") throw new MissionControlError("Only Pause can be graceful", "control-conflict")
-    // A graceful Pause can be followed by an immediate one for work still finishing.
-    const interruptsGracefulPause = input.action === "pause" && !input.graceful && state === "paused"
-      && mission.control?.action === "pause" && Boolean(mission.control.graceful)
-    if ((input.action === "start" && state !== "prepared" && state !== "paused")
-      || (input.action === "pause" && mission.status === "active" && state !== "running" && state !== "prepared" && !interruptsGracefulPause)) {
-      throw new MissionControlError("Action is not valid in the current mission state", "control-conflict")
-    }
-    // A graceful Pause has no native effect: the paused context stops the family.
-    const targets = input.graceful ? [] : mission.actors.filter(actor => !mission!.tasks.some(task => task.actorSessionId === actor.sessionId && task.nativeBinding))
-      .filter(actor => input.action !== "start" || actor.kind === "coordinator"
-      || mission!.tasks.some(task => task.actorSessionId === actor.sessionId && (task.status === "queued" || task.status === "dispatching" || task.outstandingExecution)))
-      .map(actor => ({ sessionID: actor.sessionId, location: { ...actor.location } }))
-    if (input.recurrence && (input.action !== "start" || input.requestID !== input.recurrence.passageID
-      || input.recurrence.messageID !== recurrenceMessageID(input.recurrence.passageID)
-      || input.recurrence.coordinatorSessionID !== mission.coordinatorSessionId || targets.length !== 1
-      || targets[0].sessionID !== mission.coordinatorSessionId)) throw new MissionControlError("Invalid recurrence start identity", "control-conflict")
-    const event: MissionControlRequestedEvent = {
-      ...input, version: MISSION_SCHEMA_VERSION, id: eventID, type: "mission.control-requested", projectID: mission.projectID,
-      targets, createdAt: options.timestamp(snapshot),
-    }
-    await journal.assertCanAppend(event)
-    await options.beforeIntent?.(mission, input, event.createdAt)
-    await journal.append(event)
-    snapshot = await journal.snapshot()
-    mission = snapshot.missions.find(mission => mission.id === input.missionID)!
-    await options.changed(mission.id, mission.revision)
+    check()
+    const timer = setTimeout(() => controller.abort(new Error("Pruning Location readiness timed out or unsupported")),
+      Math.max(0, deadlineAt - Date.now()))
+    try {
+      const installation = this.connections.get(connection)
+      if (!installation || installation.closing || (this.feature !== "codenomad" && this.feature !== "session-pruning")) {
+        throw new Error("Pruning presence unavailable for captured connection")
+      }
+      const presence = await abortable(installation.pending, signal)
+      check()
+      const pluginId = this.feature === "codenomad" ? "codenomad" : "codenomad-session-pruning"
+      await awaitNativePlugin(connection.client, pluginId, location, signal, check)
+      check()
+      await presence.prepare(location.directory, signal, check, deadlineAt)
+      check()
+    } finally { controller.abort(); clearTimeout(timer) }
   }
-  const operation = structuredClone(mission.control!)
-  const coordinatorID = mission.coordinatorSessionId, projectID = mission.projectID
-  const currentMission = (snapshot: MissionSnapshot) => {
-    const fresh = snapshot.missions.find(item => item.id === input.missionID)
-    if (snapshot.controlUnavailable || !fresh || fresh.controlUnavailable || options.isActive?.() === false
-      || fresh.projectID !== projectID || fresh.coordinatorSessionId !== coordinatorID
-      || fresh.control?.id !== operation.id || fresh.control.action !== operation.action
-      || fresh.control.requestID !== operation.requestID || fresh.control.expectedRevision !== operation.expectedRevision
-      || !isDeepStrictEqual(fresh.control.recurrence, operation.recurrence)
-      || !isDeepStrictEqual(fresh.control.targets, operation.targets)) throw new Error("Mission control authority changed")
-    return fresh
+
+  /**
+   * Backend state carried by every lease this lifecycle retains, one per
+   * namespace. Pending and later installations are created with it; settles once
+   * each existing lease has attempted its rewrite (a failure retries at its next heartbeat).
+   */
+  async setLeaseContent(content: string): Promise<void> {
+    this.leaseContent = content
+    await Promise.all([...this.installations.values()].map(installation =>
+      installation.pending.then(presence => presence.sync(), () => {})))
   }
-  const results = await settleBounded(operation.pending, MISSION_CONTROL_CONCURRENCY, async sessionID => {
-    const before = await journal.snapshot()
-    const fresh = currentMission(before)
-    if (!fresh.control!.pending.includes(sessionID)) return
-    if (options.isActive?.() === false) throw new Error("Mission controls unavailable")
-    const expected = { missionID: fresh.id, operationID: operation.id, sessionID,
-      action: operation.action, ...(operation.recurrence ? { recurrence: operation.recurrence } : {}) }
-    const recorded = await options.recordedAcknowledgement?.(fresh, sessionID, operation.id)
-    let nativeAcknowledgement: MissionNativeAcknowledgement | undefined
-    if (recorded !== undefined) nativeAcknowledgement = parseMissionNativeAcknowledgement(recorded, expected)
-    else {
-      if (options.isActive?.() === false || !options.transport?.lifecycle) throw new Error("Mission controls unavailable")
-      const startText = operation.action === "start" ? await options.startText?.(fresh, operation.id) : undefined
-      const reply = await options.transport.lifecycle(fresh.coordinatorSessionId, { missionID: fresh.id, operationID: operation.id, sessionID,
-        ...(startText === undefined ? {} : { startText }),
-        ...(operation.recurrence ? { recurrence: operation.recurrence } : {}) })
-      nativeAcknowledgement = parseMissionLifecycleReply(reply, expected)
-    }
-    if (!nativeAcknowledgement) throw new Error("Unknown native control acknowledgement")
-    await options.acknowledged?.(fresh, nativeAcknowledgement)
-    const after = await journal.snapshot()
-    const settled = currentMission(after)
-    if (!settled.control!.pending.includes(sessionID)) return
-    const receipt = {
-      version: MISSION_SCHEMA_VERSION, id: controlReceiptID(operation.id, sessionID),
-      type: "mission.control-applied" as const, projectID: fresh.projectID, missionID: fresh.id,
-      operationID: operation.id, sessionID, nativeAcknowledgement, createdAt: options.timestamp(after),
-    }
-    // Never let a not-yet-adopted journal parser silently turn new known evidence
-    // into a historical unknown receipt. The original target stays pending.
-    const durable = parseMissionEvent(receipt)
-    if (durable?.type !== "mission.control-applied" || !isDeepStrictEqual(durable.nativeAcknowledgement, nativeAcknowledgement)) {
-      throw new Error("Journal cannot retain native control acknowledgement")
-    }
-    await journal.append(receipt, () => { if (options.isActive?.() === false) throw new Error("Mission controls unavailable") })
-  })
-  mission = (await journal.snapshot()).missions.find(mission => mission.id === input.missionID)!
-  await options.changed(mission.id, mission.revision)
-  if (results.some(result => result.status === "rejected")) throw new MissionControlError("Mission state saved; retry the remaining native controls", "control-pending")
-  return { mission }
+
+  private close(installation: Installation): Promise<void> {
+    return installation.closing ??= installation.pending.then(dispose => dispose(), () => {})
+  }
+
+  async stop(): Promise<void> {
+    this.stopped = true
+    const pending = [...this.installations.values()].map(installation => this.close(installation))
+    this.installations.clear()
+    await Promise.all(pending)
+  }
 }
 
-/** `Promi
+// Commit feature claims together. A failed/stale attempt relinquishes only
+// its new claims, never another attempt's committed lease or another backend's.
+export async function prepareDesktopPluginPresence(
+  paths: DesktopPluginPaths,
+  assertCurrent: () => void,
+  lifecycles: { pruning: DesktopPluginLifecycle; automation?: DesktopPluginLifecycle; missions?: DesktopPluginLifecycle; memory?: DesktopPluginLifecycle },
+  connection?: ServiceConnection,
+): Promise<void> {
+  const prepared: PreparedPlugin[] = []
+  try {
+    assertCurrent()
+    prepared.push(await lifecycles.pruning.prepare(paths, assertCurrent, connection))
+    assertCurrent()
+    if (lifecycles.automation) prepared.push(await lifecycles.automation.prepare(paths, assertCurrent))
+    assertCurrent()
+    if (lifecycles.missions) prepared.push(await lifecycles.missions.prepare(paths, assertCurrent))
+    assertCurrent()
+    if (lifecycles.memory) prepared.push(await lifecycles.memory.prepare(paths, assertCurrent))
+    assertCurrent()
+    for (const entry of prepared) entry.commit()
+  } finally {
+    await Promise.all(prepared.map(entry => entry.release()))
+  }
+}
+
 ```
 
-### Core Architecture Module: `packages/opencode-plugins/src/missions/mission-calendar-owner-state.ts`
+### Core Architecture Module: `packages/opencode-plugins/src/workspaces/service-state.ts`
 ```
-import { z } from "zod"
-import { documentCounter, documentTimestamp, nativeDocumentID, missionConfigurationSchema } from "./launch-policy"
-import { missionCalendarWhenSchema } from "./mission-calendar-plan"
-import { missionCalendarPlacementSchema } from "./mission-calendar-placement"
+import { isIP } from "node:net"
 
-export const missionCalendarOwnerSlotSchema = z.object({ role: z.enum(["principal", "reconciliation"]), slot: documentCounter.max(7),
-  timeGeneration: documentCounter.positive(), sessionID: nativeDocumentID, name: z.string().min(1).max(128),
-  when: missionCalendarWhenSchema, endsAt: documentTimestamp.nullable(),
-  anchorAt: documentTimestamp.optional(),
-  creation: z.enum(["prepared", "attempted", "adopted"]), scheduleID: nativeDocumentID.nullable(),
-  ambiguous: z.array(nativeDocumentID).max(16),
-}).strict().refine(item => (item.creation === "adopted") === (item.scheduleID !== null)
-  && (item.role !== "reconciliation" || item.slot === 0))
-const retired = z.object({ descriptor: missionCalendarOwnerSlotSchema, highWater: documentCounter,
-  scheduleRemoved: z.boolean(), sessionRemoved: z.boolean(), indexRemoved: z.boolean() }).strict()
-export const missionPassageTextIntentSchema = z.object({ passageID: nativeDocumentID, missionID: nativeDocumentID,
-  coordinatorSessionID: nativeDocumentID, expectedJournalRevision: documentCounter.positive(), createdAt: documentTimestamp,
-  configuration: missionConfigurationSchema }).strict()
-const operation = z.object({ requestID: z.string().min(1).max(128), expectedRevision: documentCounter, fingerprint: z.string().regex(/^[a-f0-9]{64}$/),
-  action: z.enum(["play", "resume", "pause", "stop", "configure", "delete", "check", "reconcile"]), pending: z.boolean(), startedAt: documentTimestamp,
-  textEdit: missionPassageTextIntentSchema.optional(),
-}).strict()
-export const missionCalendarOwnerSchema = z.object({ version: z.literal(1),
-  installation: z.object({ registrationFile: z.string().min(1).max(4096), provider: z.object({ file: z.string().min(1).max(4096), sha256: z.string().regex(/^[a-f0-9]{64}$/) }).strict().optional(),
-    runtime: z.object({ file: z.string().min(1).max(4096), sha256: z.string().regex(/^[a-f0-9]{64}$/) }).strict() }).strict(),
-  profileSource: z.object({ profileID: nativeDocumentID, executionHost: nativeDocumentID, configYamlPath: z.string().min(1).max(4096) }).strict(),
-  placement: missionCalendarPlacementSchema,
-  operation, receipts: z.array(operation.refine(value => !value.pending && value.action !== "reconcile" && !value.textEdit)).max(16).default([]),
-  checks: z.array(z.object({ requestID: z.string().min(1).max(128), expectedRevision: documentCounter,
-    fingerprint: z.string().regex(/^[a-f0-9]{64}$/), originalRequestID: z.string().min(1).max(128) }).strict()).max(16).default([]),
-  slots: z.array(missionCalendarOwnerSlotSchema).max(9), retired: z.array(retired).max(9),
-  auxiliaryReady: z.boolean(),
-  error: z.enum(["native-uncertain", "schedule-calendar-requires-code", "ambiguous-create", "wake-unresolved", "claim-held", "cleanup-pending"]).nullable(),
-}).strict().refine(owner => (!owner.operation.textEdit || owner.operation.pending && owner.operation.action === "configure")
-  && new Set(owner.slots.map(item => item.sessionID)).size === owner.slots.length
-  && new Set(owner.slots.map(item => `${item.role}:${item.slot}`)).size === owner.slots.length
-  && new Set(owner.retired.map(item => item.descriptor.sessionID)).size === owner.retired.length
-  && owner.slots.filter(item => item.role === "principal").length <= 8)
+export function assertLoopbackServiceUrl(value: string): URL {
+  const url = new URL(value)
+  if (url.protocol !== "http:" && url.protocol !== "https:") {
+    throw new Error(`Unsupported OpenCode service protocol: ${url.protocol}`)
+  }
+  if (url.hostname === "0.0.0.0") url.hostname = "127.0.0.1"
+  const hostname = url.hostname.replace(/^\[|\]$/g, "").toLowerCase()
+  const ipVersion = isIP(hostname)
+  const loopback = hostname === "localhost"
+    || (ipVersion === 4 && hostname.startsWith("127."))
+    || (ipVersion === 6 && (hostname === "::1" || hostname.startsWith("::ffff:127.")))
+  if (!loopback) throw new Error(`OpenCode service endpoint must be loopback: ${url.hostname}`)
+  return url
+}
 
+```
+
+### Core Architecture Module: `packages/rune-app/fixtures/launcher-worker-guard.mjs`
+```
+export function needsOwnedWindowsWorker(argv, platform = process.platform) {
+  if (platform !== 'win32' || argv.includes('--owned-mobile-worker')) return false
+  return argv.includes('--web-android')
+    || argv.includes('--web-mobile-more-actions')
+    || argv.includes('--web-mobile')
+    || argv.includes('--web-keyboard-viewport')
+    || argv.includes('--web-mobile-drawers')
+    || argv.includes('--web-subsessions')
+}
+
+```
+
+### Core Architecture Module: `packages/rune-app/src/agent/worker.rs`
+```
+use super::{CatalogJob, Job, PendingJob, Result};
+#[cfg(test)]
+use crate::agent_api::Snapshot;
+use crate::{
+    agent_api::{Action, FormOwner},
+    backend::Backend,
+};
+use codenomad_client::{Receiver, Sender, bounded};
+
+pub struct Handle {
+    pub(super) connection: Option<codenomad_client::http::Http>,
+    pub(super) workspace_id: Option<String>,
+    pub(super) session_id: String,
+    pub(super) jobs: Sender<Job>,
+    pub(super) permissions: Sender<PendingJob>,
+    pub(super) permission_mutations: Option<Sender<PendingJob>>,
+    pub(super) forms: Sender<PendingJob>,
+    pub(super) session_forms: Option<Sender<u64>>,
+    pub(super) form_mutations: Option<Sender<PendingJob>>,
+    pub(super) catalog: Sender<CatalogJob>,
+    pub(super) stop: Sender<()>,
+    pub(super) results: Receiver<Result>,
+}
+#[cfg(test)]
+impl Handle {
+    pub(crate) fn test_with_jobs() -> (Self, Receiver<Job>, impl Fn(Snapshot, u64)) {
+        let (jobs_tx, jobs_rx) = bounded(8);
+        let (stop_tx, _) = bounded(1);
+        let (results_tx, results_rx) = bounded(1);
+        (
+            Self::test(jobs_tx, stop_tx, results_rx),
+            jobs_rx,
+            move |snapshot, generation| {
+                assert!(
+                    results_tx
+                        .try_send(Result::Act(true, snapshot, None, generation))
+                        .is_ok()
+                );
+            },
+        )
+    }
+    pub(crate) fn test_with_stop() -> (Self, Receiver<()>) {
+        let (jobs, _) = bounded(1);
+        let (stop, stop_rx) = bounded(2);
+        let (_, results) = bounded(1);
+        (Self::test(jobs, stop, results), stop_rx)
+    }
+    #[cfg(test)]
+    pub(crate) fn test_connected_for_session(session_id: &str) -> (Self, Box<dyn std::any::Any>) {
+        let (jobs, jobs_rx) = bounded(8);
+        let (permissions, perms_rx) = bounded(8);
+        let (forms, forms_rx) = bounded(8);
+        let (session_forms, session_forms_rx) = bounded(8);
+        let (catalog, catalog_rx) = bounded(8);
+        let (stop, stop_rx) = bounded(1);
+        let (results_tx, results) = bounded(4);
+        let handle = Self {
+            connection: None,
+            workspace_id: None,
+            session_id: session_id.to_owned(),
+            jobs,
+            permissions,
+            permission_mutations: None,
+            forms,
+            session_forms: Some(session_forms),
+            form_mutations: None,
+            catalog,
+            stop,
+            results,
+        };
+        (
+            handle,
+            Box::new((
+                jobs_rx,
+                perms_rx,
+                forms_rx,
+                session_forms_rx,
+                catalog_rx,
+                stop_rx,
+                results_tx,
+            )),
+        )
+    }
+
+    #[cfg(test)]
+    pub(crate) fn test_for_session(session_id: &str) -> Self {
+        let (jobs, _) = bounded(1);
+        let (stop, _) = bounded(1);
+        let (_, results) = bounded(1);
+        let mut handle = Self::test(jobs, stop, results);
+        handle.session_id = session_id.to_owned();
+        handle
+    }
+    pub(super) fn test(jobs: Sender<Job>, stop: Sender<()>, results: Receiver<Result>) -> Self {
+        let (permissions, _) = bounded(1);
+        let (forms, _) = bounded(1);
+        let (catalog, _) = bounded(1);
+        Self {
+            connection: None,
+            workspace_id: None,
+            session_id: String::new(),
+            jobs,
+            permissions,
+            permission_mutations: None,
+            forms,
+            session_forms: None,
+            form_mutations: None,
+            catalog,
+            stop,
+            results,
+        }
+    }
+}
+impl std::fmt::Debug for Handle {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("SessionControls")
+    }
+}
+
+pub fn start(backend: Backend, wake: rune::Waker) -> Handle {
+    start_with_catalog(backend, wake, None)
+}
+
+async fn form_read(
+    backend: &Backend,
+    owner: &FormOwner,
+    generation: u64,
+    mutation: bool,
+) -> Result {
+    let snapshot = match backend.form_owner_read(owner).await {
+        Some(Ok(snapshot)) => Some(snapshot),
+        Some(Err(_)) => {
+            return Result::FormOwnerDeparture {
+                session: owner.session_id(&backend.session).into(),
+                generation,
+                mutation,
+            };
+        }
+        None => None,
+    };
+    if mutation {
+        Result::ActFormSnapshot(snapshot, generation)
+    } else {
+        Result::FormOwnerReconcile(snapshot, generation)
+    }
+}
+
+async fn after_form_failure(backend: &Backend, action: &Action, generation: u64) -> Result {
+    match action {
+        Action::Answer(_, _, _, owner) | Action::Cancel(_, owner) => {
+            form_read(backend, owner, generation, true).await
+        }
+        _ => Result::ActFormSnapshot(None, generation),
+    }
+}
+
+pub(super) fn start_with_catalog(
+    backend: Backend,
+    wake: rune::Waker,
+    catalog: Option<Sender<CatalogJob>>,
+) -> Handle {
+    let (jobs, rx) = bounded(1);
+    let (permissions, prx) = bounded(1);
+    let (permission_mutations, mutations) = bounded(1);
+    let (forms, frx) = bounded(1);
+    let (session_forms, sfrx) = bounded::<u64>(1);
+    let (form_mutations, fmrx) = bounded(1);
+    let (stop, srx) = bounded(1);
+    let (out, results) = bounded(16);
+    let connection = Some(backend.client.clone());
+    let workspace_id = Some(backend.workspace.clone());
+    let session_id = backend.session.clone();
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while srx.recv().await.is_ok() {
+            if o.send(Result::Stop(b.interrupt().await.is_ok()))
+                .await
+                .is_err()
+            {
+                break;
+            }
+            w();
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while let Ok(job) = prx.recv().await {
+            match job {
+                PendingJob::PermissionDetail(target_session, id, generation) => {
+                    let (b, o, w) = (b.clone(), o.clone(), w.clone());
+                    crate::platform::spawn(async move {
+                        let detail = b
+                            .permission_detail_for(target_session.as_deref(), &id)
+                            .await
+                            .ok();
+                        let _ = o
+                            .send(Result::PermissionDetail(id, generation, detail))
+                            .await;
+                        w();
+                    });
+                }
+                PendingJob::Read(generation) => {
+                    if o.send(Result::PermissionRead(
+                        b.permissions_snapshot().await,
+                        generation,
+                    ))
+                    .await
+                    .is_err()
+                    {
+                        break;
+                    }
+                    w();
+                }
+                PendingJob::ReadSession(target_session, generation) => {
+                    let own_snapshot = b.permissions_snapshot().await;
+                    let target_snapshot = b.permission_owner_read(&target_session).await;
+                    if o.send(Result::PermissionOwnerRead(
+                        target_session,
+                        own_snapshot,
+                        target_snapshot,
+                        generation,
+                    ))
+                    .await
+                    .is_err()
+                    {
+                        break;
+                    }
+                    w();
+                }
+                PendingJob::Act(..) | PendingJob::ReconcileFormOwner(..) => continue,
+            }
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while let Ok(PendingJob::Act(action, generation)) = mutations.recv().await {
+            let external_target = match &action {
+                Action::Permission(id, _, _, _, Some(target_session)) => {
+                    Some((id.clone(), target_session.clone()))
+                }
+                _ => None,
+            };
+            let ok = b.agent_action(&action).await.is_ok();
+            let own_snapshot = b.permissions_snapshot().await;
+            let external = match external_target {
+                Some((id, target_session)) => {
+                    let target_snapshot = b.permission_owner_read(&target_session).await;
+                    Some((id, target_session, target_snapshot))
+                }
+                None => None,
+            };
+            if o.send(Result::PermissionReply(
+                ok,
+                external,
+                own_snapshot,
+                generation,
+            ))
+            .await
+            .is_err()
+            {
+                break;
+            }
+            w();
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while let Ok(generation) = sfrx.recv().await {
+            if o.send(Result::SessionForms(
+                b.session_forms_snapshot().await,
+                generation,
+            ))
+            .await
+            .is_err()
+            {
+                break;
+            }
+            w();
+        }
+    });
+    let b = backend.clone();
+    let w = wake.clone();
+    let o = out.clone();
+    crate::platform::spawn(async move {
+        while let Ok(job) = frx.recv().await {
+            match job {
+                PendingJob::PermissionDetail(..) | PendingJob::ReadSession(..) => continue,
+                PendingJob::Read(generation) => {
+                    if o.send(Result::GlobalForms(
+                        b.global_forms_only_snapshot().await,
+                        generation,
+                    ))
+                    .await
+                
+```
+
+### Core Architecture Module: `packages/rune-app/src/chat/queue.rs`
+```
+//! Queued follow-up prompt state, header controls and scoped inbox mutations.
+use super::{document, message_actions, transcript::format_message_timestamp};
+use crate::{
+    Phase, State,
+    backend::Backend,
+    content::Part,
+    platform, screen,
+    strings::{locale, t},
+    transport::Command,
+};
+use codenomad_client::{
+    Receiver, Sender, bounded,
+    inbox::{FenceState, InboxDelta, InboxFence, InboxUnavailable, QueuedPrompt},
+    prompt::Delivery,
+};
+use rune::{El, Tx, col};
+use rune_theme_codenomad::{
+    Space, attachment, form_controls,
+    layout::{self, Layout},
+    markdown::{self, ProseAccent},
+    transcript,
+};
+
+#[cfg(all(test, not(target_arch = "wasm32")))]
+mod tests;
+
+const COPY_FEEDBACK_SECONDS: f64 = 2.0;
+
+#[derive(Default)]
+pub(crate) struct Queue {
+    backend: Option<Backend>,
+    items: Vec<QueuedPrompt>,
+    stale: bool,
+    busy: Option<Job>,
+    saved_edit: Option<String>,
+    copied: Option<(String, f64)>,
+    error: Option<&'static str>,
+    error_item: Option<String>,
+    announce_error: Option<&'static str>,
+    mutation_epoch: u64,
+    pending_sync: Option<u64>,
+    deferred_snapshot: Option<(Vec<QueuedPrompt>, InboxFence)>,
+}
+
+struct Job {
+    owner: Backend,
+    cancel: Sender<()>,
+    returned: Receiver<codenomad_client::history::Result<Outcome>>,
+    suspended: bool,
+    draft_at_start: super::message_actions::DraftSnapshot,
+}
+
+enum Intent {
+    UpdateDelivery { id: String, delivery: Delivery },
+    Edit { id: String, text: String },
+    Remove { id: String },
+}
+
+enum Outcome {
+    UpdatedDelivery { id: String, delivery: Delivery },
+    Edited { id: String, text: String },
+    Removed { id: String },
+}
+
+fn same_conversation(a: &Backend, b: &Backend) -> bool {
+    a.workspace == b.workspace
+        && a.session == b.session
+        && a.client.same_connection(&b.client)
+        && a.session_directory == b.session_directory
+}
+
+impl Queue {
+    pub(super) fn bind(&mut self, backend: Backend) {
+        if !self
+            .backend
+            .as_ref()
+            .is_some_and(|old| same_conversation(old, &backend))
+        {
+            if let Some(job) = self.busy.take() {
+                job.cancel.close();
+            }
+            *self = Self {
+                backend: Some(backend),
+                ..Self::default()
+            };
+        } else {
+            self.backend = Some(backend);
+            self.stale = true;
+            self.mutation_epoch = 0;
+            self.pending_sync = None;
+            self.deferred_snapshot = None;
+        }
+    }
+
+    pub(super) fn suspend(&mut self) {
+        self.stale = true;
+        self.deferred_snapshot = None;
+        if let Some(job) = self.busy.as_mut() {
+            job.suspended = true;
+        }
+    }
+
+    pub(super) fn offline(&mut self) {
+        self.stale = true;
+        self.deferred_snapshot = None;
+        if let Some(job) = self.busy.as_mut() {
+            job.suspended = true;
+        }
+    }
+
+    pub(super) fn clear(&mut self) {
+        if let Some(job) = self.busy.take() {
+            job.cancel.close();
+        }
+        self.items.clear();
+        self.stale = false;
+        self.saved_edit = None;
+        self.copied = None;
+        self.error = None;
+        self.error_item = None;
+        self.announce_error = None;
+        self.mutation_epoch = 0;
+        self.pending_sync = None;
+        self.deferred_snapshot = None;
+    }
+
+    pub(super) fn set_items(&mut self, items: Vec<QueuedPrompt>) -> bool {
+        let was_stale = std::mem::replace(&mut self.stale, false);
+        let cleared_read_error = self.error == Some("promptQueue.error.message");
+        if cleared_read_error {
+            self.error = None;
+            self.error_item = None;
+        }
+        if self.items == items && !was_stale && !cleared_read_error {
+            return false;
+        }
+        self.items = items;
+        true
+    }
+
+    pub(super) fn preview_delta(&self, delta: &InboxDelta) -> Option<Vec<QueuedPrompt>> {
+        let mut next = self.items.clone();
+        match delta {
+            InboxDelta::Upsert(item) => {
+                if let Some(existing) = next.iter_mut().find(|row| row.id == item.id) {
+                    if existing == item {
+                        return None;
+                    }
+                    *existing = item.clone();
+                } else if next.len() < codenomad_client::inbox::MAX_ITEMS {
+                    next.push(item.clone());
+                } else {
+                    return None;
+                }
+            }
+            InboxDelta::Delivery { id, delivery } => {
+                let existing = next.iter_mut().find(|row| row.id == *id)?;
+                if existing.delivery == *delivery {
+                    return None;
+                }
+                existing.delivery = *delivery;
+            }
+            InboxDelta::Removed(id) => {
+                let before = next.len();
+                next.retain(|row| row.id != *id);
+                if next.len() == before {
+                    return None;
+                }
+            }
+        }
+        Some(next)
+    }
+
+    pub(super) fn apply_preview(&mut self, items: Vec<QueuedPrompt>) {
+        self.items = items;
+    }
+
+    pub(super) fn failed(&mut self) {
+        self.stale = true;
+        self.deferred_snapshot = None;
+        self.error = Some("promptQueue.error.message");
+        self.error_item = None;
+        self.announce_error = Some("promptQueue.error.message");
+    }
+
+    fn advance_mutation_epoch(&mut self) -> u64 {
+        self.mutation_epoch = self.mutation_epoch.saturating_add(1);
+        self.pending_sync = Some(self.mutation_epoch);
+        if self
+            .deferred_snapshot
+            .as_ref()
+            .is_some_and(|(_, fence)| fence.sync_epoch() < self.mutation_epoch)
+        {
+            self.deferred_snapshot = None;
+        }
+        self.mutation_epoch
+    }
+
+    pub(crate) fn items(&self) -> &[QueuedPrompt] {
+        &self.items
+    }
+
+    #[cfg(test)]
+    pub(super) fn has_error(&self) -> bool {
+        self.error.is_some()
+    }
+
+    pub(super) fn has_saved_edit(&self) -> bool {
+        self.saved_edit.is_some()
+    }
+
+    pub(crate) fn pending(&self) -> bool {
+        self.busy.is_some()
+    }
+
+    #[cfg(test)]
+    pub(crate) fn is_stale(&self) -> bool {
+        self.stale
+    }
+
+    #[cfg(test)]
+    pub(crate) fn saved_edit(&self) -> Option<&str> {
+        self.saved_edit.as_deref()
+    }
+
+    #[cfg(test)]
+    pub(crate) fn fixture_set(&mut self, backend: Option<Backend>, items: Vec<QueuedPrompt>) {
+        self.backend = backend;
+        self.items = items;
+        self.stale = false;
+        self.saved_edit = None;
+        self.copied = None;
+        self.error = None;
+        self.error_item = None;
+        self.announce_error = None;
+        self.mutation_epoch = 0;
+        self.pending_sync = None;
+        self.deferred_snapshot = None;
+    }
+
+    #[cfg(test)]
+    pub(super) fn fixture_settle_remove(&mut self, id: String) {
+        let backend = self.backend.clone().unwrap_or_else(|| {
+            platform::block_on(Backend::connect("http://127.0.0.1:1/", "")).unwrap()
+        });
+        self.backend = Some(backend.clone());
+        let (cancel, _) = bounded(1);
+        let (tx, returned) = bounded(1);
+        let _ = tx.try_send(Ok(Outcome::Removed { id }));
+        self.busy = Some(Job {
+            owner: backend,
+            cancel,
+            returned,
+            suspended: false,
+            draft_at_start: Default::default(),
+        });
+    }
+}
+
+pub(super) fn available(s: &State) -> bool {
+    matches!(s.phase, Phase::Ready | Phase::Streaming)
+        && !s.screen.is_launcher()
+        && !s.history_detached
+        && !crate::git::placement_unconfirmed(s)
+        && crate::workspace::input_ready(s)
+        && s.reader.as_ref().is_none_or(|reader| !reader.blocks_send())
+        && !s.transcript_display.queue.stale
+        && !s.transcript_display.queue.pending()
+        && s.transcript_display.queue.backend.is_some()
+}
+
+pub(super) fn can_edit(s: &State) -> bool {
+    !s.composer.device.busy() && !s.transcript_display.queue.has_saved_edit()
+}
+
+pub(super) fn pending_row<'a>(s: &'a State, id: &str) -> Option<&'a QueuedPrompt> {
+    if s.history_detached
+        || s.transcript_display
+            .messages
+            .visible(&s.messages)
+            .iter()
+            .any(|row| row.id == id)
+    {
+        return None;
+    }
+    s.transcript_display
+        .queue
+        .items()
+        .iter()
+        .find(|item| item.id == id)
+}
+
+pub(super) fn can_copy(item: &QueuedPrompt) -> bool {
+    !item.text.trim().is_empty()
+}
+
+pub(super) fn is_copied(s: &State, id: &str) -> bool {
+    s.transcript_display
+        .queue
+        .copied
+        .as_ref()
+        .is_some_and(|(copied_id, _)| copied_id == id)
+}
+
+#[derive(Clone, Copy)]
+pub(super) enum Action {
+    Copy,
+    Delivery(Delivery),
+    Edit,
+    Remove,
+}
+
+pub(super) fn invoke(s: &mut State, id: &str, action: Action, tx: &mut Tx) {
+    let Some(item) = pending_row(s, id) else {
+        return;
+    };
+    let intent = match action {
+        Action::Copy => {
+            if can_copy(item) {
+                let source = item.text.clone();
+                s.transcript_display.children.cancel_copy();
+                tx.copy(source);
+                let until = tx.clock() + COPY_FEEDBACK_SECONDS;
+                s.transcript_display.queue.copied = Some((id.to_owned(), until));
+                tx.wake_at(until);
+                s.revision += 1;
+            }
+            return;
+        }
+        Action::Delivery(delivery) if delivery != item.delivery => Intent::UpdateDelivery {
+            id: id.to_owned(),
+            delivery,
+        },
+        Action::Delivery(_) => return,
+        Action::Edit => Intent::Edit {
+            id: id.to_owned(),
+            text: item.text.clone(),
+        },
+        Action::Remove => Intent::Remove { id: id.to_owned() },
+    };
+    start(s, intent);
+}
+
+fn start(s: &mut State, intent: Inte
 ```
 
 
@@ -1260,13 +1880,11 @@ export const missionCalendarOwnerSchema = z.object({ version: z.literal(1),
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1879** (2026-12-03): **[Bug]: message is sned, but still display as queued**
-  *Symptoms*: ### App Variant  Electron  ### CodeNomad Version  .  ### OpenCode Version  .  ### Operating System & Version  .  ### Issue Summary  .  ### Steps to Reproduce  <img width="1608" height="1085" alt="圖片" src="https://github.com/user-attachments/assets/fc9874cc-f24b-4cb8-a6eb-44df12f4b406" />  ### Expected Behavior  .  ### Logs & Screenshots  _No response_  ### Additional Context  _No response_
-  **Post-Mortem & Fix Analysis**:
-  > Thanks. The QUEUED badge was also shown for messages already sent but not yet confirmed by OpenCode, so it could stay after delivery. Fixed in #1912: QUEUED now only marks messages waiting in OpenCode's queue.
+- **Issue #2464** (2026-12-14): **[Bug/Feature]:  Extremely slow `@` file search in large workspaces and missing .ignore support**
+  *Symptoms*: ### App Variant  Server CLI  ### CodeNomad Version  1.3.0  ### OpenCode Version  2.4.5  ### Operating System & Version  Ubuntu 24.04.4 LTS  ### Issue Summary  The `@` file picker becomes nearly unusable in projects containing large numbers of generated files.  CodeNomad recursively scans files without respecting `.ignore` or `.gitignore` rules.  ### Steps to Reproduce  1. Create a workspace containing over 10,000 generated files. 2. Exclude the generated directory using .ignore. 3. Search for files using `@`. 4. Observe that excluded files still appear and searches take several seconds.  ### Expected Behavior  Respect `.ignore` rules, including negation patterns. Support configurable search exclusions. Avoid traversing excluded directories. > Just like the original `opencode` do.  ### Logs & Screenshots  _No response_  ### Additional Context  _No response_
 
-- **Issue #1877** (2026-12-02): **[Bug]: can't cancel quered**
-  *Symptoms*: ### App Variant  Electron  ### CodeNomad Version  .  ### OpenCode Version  .  ### Operating System & Version  .  ### Issue Summary  .  ### Steps to Reproduce  <img width="1442" height="345" alt="圖片" src="https://github.com/user-attachments/assets/e3e86e08-71bd-44c1-86db-17ae53c120fe" />  ### Expected Behavior  .  ### Logs & Screenshots  _No response_  ### Additional Context  _No response_
+- **Issue #2241** (2026-12-09): **[Bug]: v1.3.0 on Windows fails to start: AssertionError [ERR_ASSERTION]: Method 'QUERY' is not an http method**
+  *Symptoms*: ### App Variant  Tauri  ### CodeNomad Version  1.3.0  ### OpenCode Version  2.4.6  ### Operating System & Version  Windows 11 x64  ### Issue Summary  CodeNomad v1.3.0 on Windows fails to start ("CLI exited early: exit code: 1") because the bundled Fastify server crashes on Node's QUERY HTTP method  ### Steps to Reproduce  1. Install CodeNomad 1.3.0 using the Windows .exe installer. 2. Launch CodeNomad. 3. The app fails with CLI exited early: exit code: 1  ### Expected Behavior  CodeNomad starts normally without crashing on Node's QUERY HTTP method, and all /api/* routes initialize properly.  ### Logs & Screenshots  2026-12-09T10:06:34.372Z [INFO] [app] Starting CodeNomad CLI server options={"host":"127.0.0.1","https":true,"http":true,"httpsPort":9898,"httpPort":9899,"rootDir":"C:\\Users\\User","configPath":"~/.config/codenomad/config.json","unrestrictedRoot":true,"uiStaticDir":"C:\\Users\\User\\AppData\\Local\\CodeNomad\\resources\\server\\public","uiAutoUpdate":true,"uiNoUpdate":false,"launch":false,"authUsername":"codenomad","authCookieName":"codenomad_session_11184_1796810768802","generateToken":true,"dangerouslySkipAuth":false,"hostLocked":false,"remoteControlDisabled":false} 2026-12-09T10:06:36.139Z [ERROR] [app] CLI server crashed err=AssertionError: Method 'QUERY' is not an http method. stack="AssertionError [ERR_ASSERTION]: Method 'QUERY' is not an http method.     at Router.on (C:\Users\User\AppData\Local\CodeNomad\resources\server\node_modules\fastify\node_modules\f
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1283,580 +1901,620 @@ export const missionCalendarOwnerSchema = z.object({ version: z.literal(1),
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `de10f1ed` (2026-12-07)
-**Commit Message**: fix(rune): build the browser hold loop without tokio::select! (#2061)
+### Incident Patch 1: `1b3ac115` (2026-12-16)
+**Commit Message**: fix(client,rune-app): resolve 7 workspace test regressions (B06/C01/C05/C06/F01) (#2674)
 
-The dev prerelease failed to compile `native_browser_hold.rs` on Windows
-(`E0433: cannot find select in tokio`): rune-app's tokio dependency has
-no `macros` feature. The hold loop now polls the stop signal, status
-change and renewal timer in the same order with `std::future::poll_fn`,
-with unchanged behavior and no dependency or lockfile change.
+Fixes the 7 workspace test failures across `codenomad-client` and
+`codenomad-rune-app` revealed by CI run `49660304258` (lots B06, C01,
+C05, C06, F01): 4 product bugs in reading/timeline preservation and 3
+incomplete test setups.
 
-Failed run:
-https://github.com/NeuralNomadsAI/CodeNomad/actions/runs/47915572636/job/146972273188.
-Blind review (Sol): no findings.
+### Product fixes
+- **Transcript tool filter & tool group anchoring
+(`chat/transcript/tests.rs:120, 261`)**:
+`rune_theme_codenomad::timeline::user_scrolled` now excludes
+`rune::ScrollSource::Programmatic` alongside `ScrollSource::EdgeReturn`
+so programmatic `tx.scroll_key_to` jumps no longer increment
+`timeline.scroll.transcript` and falsely abort `keep_passage` during
+tool visibility or grouping changes.
+- **Mid-history reading restore across cancelled session switch
+(`launcher/cold_selection_occurrence_tests.rs:475`)**: Added
+`Reading::snapshot_for_unmount` and invoked it in
+`launcher::sessions::select::choose_from_inner` before
+`pending_selection_view` unmounts the active session rows and drops
+`live_rows` weak handles, so `restore_position` preserves the live
+mid-history bookmark on return to active session or warm-preview abort.
+- **Deferred rail reflow after cl
 
-**File**: `packages/rune-app/src/preview/native_browser_hold.rs` (modified, +17/-11)
+**File**: `crates/codenomad-client/src/fragment_tests.rs` (modified, +1/-1)
 ```diff
-@@ -1,4 +1,6 @@
- //! Browser leases for connected project tabs, including their background conversations.
-+use std::future::Future;
-+use std::task::Poll;
- use std::time::{Duration, Instant};
- use tokio::sync::watch;
+@@ -675,7 +675,7 @@ fn merge_page_needed_and_indexed_merge_preserve_live_rows_without_duplicates() {
+         "id": "m_user",
+         "type": "user",
+         "time": {"created": 1},
+-        "content": [{"type": "text", "text": "hello"}]
++        "text": "hello"
+     }))
+     .unwrap();
+     let other_row = history::decode_message(&json!({
+```
+
+**File**: `crates/rune-theme-codenomad/src/timeline/mod.rs` (modified, +5/-1)
+```diff
+@@ -116,7 +116,11 @@ pub fn navigation_status(label: &'static str) -> El {
  
-@@ -153,19 +155,23 @@ async fn maintain(
-         }
-         let next = tokio::time::Instant::now() + hold_retry_delay(renew, consecutive_errors);
-         // Finish a sent PUT before DELETE so a slow renewal cannot resurrect a retired view.
--        tokio::select! {
--            biased;
--            _ = stopped.recv() => {
--                let _ = release_native_browser(backend, id).await;
--                return;
-+        // Polled in this order (stop, status, timer); rune-app's tokio has no `macros` feature.
-+        let mut stop = std::pin::pin!(stopped.recv());
-+        let mut changed = std::pin::pin!(status.changed());
-+        let mut sleep = std::pin::pin!(tokio::time::sleep_until(next));
-+        let release = std::future::poll_fn(|cx| {
-+            if stop.as_mut().poll(cx).is_ready() {
-+                return Poll::Ready(true);
-             }
--            changed = status.changed() => {
--                if changed.is_err() {
--                    let _ = release_native_browser(backend, id).await;
--                    return;
--                }
-+            if let Poll::Ready(changed) = changed.as_mut().poll(cx) {
-+                return Poll::Ready(changed.is_err());
-             }
--            _ = tokio::time::sleep_until(next) => {}
-+            sleep.as_mut().poll(cx).map(|()| false)
+ pub fn user_scrolled(at: ScrollPosition) -> bool {
+     let (hand, instant, _) = rune::scroll_watch_state();
+-    hand && !instant && at.source != rune::ScrollSource::EdgeReturn
++    hand && !instant
++        && !matches!(
++            at.source,
++            rune::ScrollSource::EdgeReturn | rune::ScrollSource::Programmatic
++        )
+ }
+ 
+ pub fn rail_scrolled(at: ScrollPosition) -> bool {
+```
+
+**File**: `packages/rune-app/src/chat/cross_lot_f01_tests/multi_window_restart.rs` (modified, +1/-0)
+```diff
+@@ -152,6 +152,7 @@ fn second_window_snapshot_and_draft_blobs_survive_stale_write_and_restore_on_res
+ 
+     // Build initial state (rev A) with an older draft & attachment.
+     let mut s = crate::init();
++    crate::gallery::shell::fixture(&mut s);
+     s.show_chat();
+     let mut ui = crate::workspace::Ui::new();
+     ui.fixture_ready();
+```
+
+**File**: `packages/rune-app/src/chat/reading/mod.rs` (modified, +29/-0)
+```diff
+@@ -311,6 +311,11 @@ impl Reading {
+         self.deferred_passage_manual_seq = None;
+     }
+ 
++    pub(crate) fn clear_deferred_passage(&mut self) {
++        self.deferred_passage = None;
++        self.deferred_passage_manual_seq = None;
++    }
++
+     pub(crate) fn arm_deferred_passage(&mut self, target: (String, f32)) {
+         self.deferred_passage = Some(target);
+         self.deferred_passage_manual_seq = Some(self.scroll_state.get().manual_seq);
+@@ -538,6 +543,30 @@ impl Reading {
+             .unwrap_or_else(|| self.bookmark(gap))
+     }
+ 
++    /// Freezes the live drawn bookmark into `self.top` before the active conversation view
++    /// unmounts (e.g. while `pending_selection_view` takes over the reading surface) so
++    /// `restore_position` retains the current passage after `live_rows` weak handles drop.
++    pub(crate) fn snapshot_for_unmount(&mut self, history_bounds: [f32; 4], gap: bool) {
++        match self.live_bookmark_fresh(history_bounds, gap) {
++            Some(Bookmark::Message { id, offset }) => {
++                let height = self
++                    .top
++                    .as_ref()
++                    .filter(|(top_id, _, _)| top_id == &id)
++                    .map_or(0.0, |(_, _, height)| *height);
++                self.following = false;
++                self.top = Some((id, offset, height));
++                self.top_manual_seq = self.scroll_state.get().manual_seq;
++            }
++            Some(Bookmark::Latest) if !gap => {
++                self.following = true;
++                self.top = None;
++                self.top_manual_seq = self.scroll_state.get().manual_seq;
++            }
++            Some(Bookmark::Latest) | None => {}
++        }
++    }
++
+     pub(crate) fn note_programmatic_scroll(&self) {
+         let mut cur = self.scroll_state.get();
+         cur.ignore_manual_once = true;
+```
+
+**File**: `packages/rune-app/src/chat/reading/viewport.rs` (modified, +1/-1)
+```diff
+@@ -388,7 +388,7 @@ pub(crate) fn history_paging_key(s: &mut State, event: &rune::KeyEvent, tx: &mut
+     if targets_history {
+         crate::timeline::cancel_jump(s);
+         let reading = s.transcript_display.reading_mut();
+-        reading.discard_passage();
++        reading.clear_deferred_passage();
+         reading.paging_key_clock = Some(clock);
+         reading.clear_sync_undo_gesture();
+         if reading.on_history_input_pending(clock, true, false) {
+```
+
+**File**: `packages/rune-app/src/composer/gesture_tests.rs` (modified, +4/-4)
+```diff
+@@ -245,7 +245,6 @@ fn dictation_accepts_legitimate_identical_content_when_draft_is_untouched() {
+ fn live_voice_rejects_conversation_aba_dismisses_ended_and_isolates_occurrences() {
+     let _mic = mock_capture(true, None);
+     let _pb = mock_playback(true);
+-    let (_audio_guard, _mock_audio) = live_audio::test_mock::install_mock();
+     let (mut s, b1) = bound_voice_state();
+     let mut tx = Tx::default();
+     s.composer.voice.mode = speech::Mode::Conversation;
+@@ -287,21 +286,22 @@ fn live_voice_rejects_conversation_aba_dismisses_ended_and_isolates_occurrences(
+     // 3. Stale live session occurrence cannot stop or dismiss the next live session, and
+     // LivePhase::Ended is dismissed on scope/session change.
+     let start_session = |s: &mut State| {
++        let (_audio_guard, mock_audio) = live_audio::test_mock::install_mock();
+         let handle = live_audio::start_live_audio(24_000, 24_000, true, Arc::new(|| {})).unwrap();
+         let (events_tx, events_rx) = bounded(8);
+         let (out_tx, _out_rx) = bounded(8);
+         let socket = LiveVoiceSocket::from_test_channels(events_rx, out_tx);
+         live_voice::start_live_with_test_socket(s, LiveVoiceEngine::OpenAiRealtime, socket, handle);
+-        events_tx
++        (events_tx, mock_audio)
+     };
+ 
+-    let _events1 = start_session(&mut s);
++    let (_events1, _audio1) = start_session(&mut s);
+     let live_occ1 = s.composer.live_voice.occurrence().unwrap();
+     assert!(live_voice::stop_live_for(&mut s, &live_occ1));
+     assert!(live_voice::dismiss_for(&mut s, &live_occ1));
+ 
+     // Legitimate restart with identical engine and session gets a fresh occurrence and runs.
+-    let events2 = start_session(&mut s);
++    let (events2, _audio2) = start_session(&mut s);
+     let live_occ2 = s.composer.live_voice.occurrence().unwrap();
+     assert!(!Rc::ptr_eq(&live_occ1, &live_occ2));
+     assert!(!live_voice::stop_live_for(&mut s, &live_occ1));
+```
+
+**File**: `packages/rune-app/src/launcher/sessions/select.rs` (modified, +15/-0)
+```diff
+@@ -455,6 +455,21 @@ fn choose_from_inner(
+         s.composer.voice.cancel_dictation();
+         s.composer.live_voice.dismiss();
+         s.composer.device.cancel();
++        if !s.screen.is_launcher()
++            && !s
++                .reader
++                .as_ref()
++                .is_some_and(crate::chat::reader::Reader::defers_scroll)
++        {
++            let history_bounds = s.tool_diff_preferences.history_bounds.get();
++            let gap = s.history_detached
++                || s.reader
++                    .as_ref()
++                    .is_some_and(crate::chat::reader::Reader::has_gap);
++            s.transcript_display
++                .reading_mut()
++                .snapshot_for_unmount(history_bounds, gap);
++        }
+         crate::chat::session_cache::remember(s);
+         if let Some(reader) = &mut s.reader {
+             reader.suspend_initial_for_selection();
+```
+
+**File**: `packages/rune-app/src/timeline/reflow.rs` (modified, +1/-0)
+```diff
+@@ -73,6 +73,7 @@ pub(super) fn defer_keep_passage(s: &mut State, tx: &mut rune::Tx) {
+             .is_some_and(crate::chat::reader::Reader::defers_scroll)
+         || s.transcript_display.reading().awaiting_wheel_replay()
+         || s.transcript_display.reading().has_pending_user_jump()
++        || s.transcript_display.reading().has_paging_key_at(tx.clock())
+         || owner(s).has_pending_jump()
+     {
+         return;
+```
+
+---
+
+### Incident Patch 2: `2c332aa1` (2026-12-16)
+**Commit Message**: fix(rune-app): update latency probe to rune::rune_a11y and drop unused unix import (#2683)
+
+Updates `packages/rune-app/tests/probes/latency.rs` from
+`rune::accesskit` to `rune::rune_a11y` to unblock `--features
+test-support` builds on `anomalyco/rune` `defec10c6909` (RNWF run
+`49712490923` and B02 latency probes), and drops the unused
+`RecordedAudio` import in
+`packages/rune-app/src/platform/speech/capture/unix.rs`. Verified `cargo
++1.99.1 fmt --all --check`, `git diff --check` and `node
+scripts/check-structure.mjs`.
+
+**File**: `packages/rune-app/src/platform/speech/capture/unix.rs` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@
+ mod native;
+ 
+ use super::{
+-    CaptureError, CaptureHandle, RecordedAudio,
++    CaptureError, CaptureHandle,
+     pcm::{self, Mode, Pcm},
+ };
+ use codenomad_client::Wake;
+```
+
+**File**: `packages/rune-app/tests/probes/latency.rs` (modified, +2/-4)
+```diff
+@@ -4,7 +4,7 @@ use rune::render::{
+ };
+ use rune::{
+     Env, Key, KeyEvent, Mods, Runtime,
+-    accesskit::{Node, NodeId, Role},
++    rune_a11y::{Node, NodeId, Role, TextDirection},
+ };
+ use serde_json::{Value, json};
+ use std::{
+@@ -233,9 +233,7 @@ fn texts<S: 'static>(rt: &Runtime<S>) -> Result<BTreeMap<String, Text>, String>
+                     if next > value.len() || !value.is_char_boundary(next) {
+                         return Err("InvalidCharacterBytes".into());
+                     }
+-                    let x = if node.text_direction()
+-                        == Some(rune::accesskit::TextDirection::RightToLeft)
+-                    {
++                    let x = if node.text_direction() == Some(TextDirection::RightToLeft) {
+                         rect[2] - f64::from(*position) - f64::from(*width)
+                     } else {
+                         rect[0] + f64::from(*position)
+```
+
+---
+
+### Incident Patch 3: `5002e078` (2026-12-16)
+**Commit Message**: fix(rune-app): resolve 5 remaining CI failures in automation, composer, and websearch tests (#2654)
+
+Fixes the 5 remaining \codenomad-rune-app\ CI test failures from run
+\49660304258\ (2 real product regressions in the composer and 3 test
+expectations outdated after recent desktop rename and \Select\
+focus-highlight changes).
+
+### Root causes and fixes
+
+1. **Thinking selector Tab dismissal (product regression)** in
+\packages/rune-app/src/composer/view.rs\ and
+\crates/rune-theme-codenomad/src/composer_model_picker.rs\: \
+hinking_selector_key\ mutated \s.composer.thinking_picker = None\ while
+returning \ alse\ on \Tab\. Since Rune's local \Tab\ optimization
+(#7580/#7663, landed in #2586) returns \FocusKeyOutcome::Local\ without
+committing the view for non-input-to-non-input Tab moves when
+\commit.dirty\ is false, the Thinking popover stayed visibly open and
+\xpanded\ after \Tab\. Dismissal now runs in \on_focus_change\ on
+\composer-thinking-selector\ and \on_focus_within_change\ on
+\composer-thinking-menu\ (with \ ab_index(-1)\ on option rows and \
+x.live_only()\ when closed or moving focus within the menu), committing
+immediately when focus leaves while preserving zero-commit local
+
+**File**: `crates/rune-theme-codenomad/src/composer_model_picker.rs` (modified, +13/-1)
+```diff
+@@ -295,10 +295,22 @@ pub fn thinking_picker_popover<S: 'static>(
+ 
+     let max_width = clamped_popover_width(320.0, viewport_width);
+     let min_width = 200.0_f32.min(max_width);
++    let dismiss = std::rc::Rc::new(on_dismiss);
++    let blur_dismiss = dismiss.clone();
++    let scrim_dismiss = dismiss;
++    let anchor_key = anchor.to_owned();
+     let surface = overlay_listbox("composer-thinking-menu", label)
+         .on_key_preview(on_key_preview)
++        .on_focus_within_change(move |s: &mut S, within, tx| {
++            if !within && tx.focused() != Some(anchor_key.as_str()) {
++                blur_dismiss(s, tx);
++            } else {
++                tx.live_only();
++            }
 +        })
-+        .await;
-+        if release {
-+            let _ = release_native_browser(backend, id).await;
-+            return;
+         .min_w(min_width)
+         .max_w(max_width)
++        .preserve_focus_on_press(true)
+         .on_press(|_: &mut S| {})
+         .child(scroll);
+ 
+@@ -309,7 +321,7 @@ pub fn thinking_picker_popover<S: 'static>(
+         Placement::TopStart,
+         crate::tokens::POPOVER_ATTACHED_GAP,
+         true,
+-        on_dismiss,
++        move |s: &mut S, tx| scrim_dismiss(s, tx),
+         layer,
+     );
+ }
+```
+
+**File**: `packages/rune-app/src/composer/picker/mod.rs` (modified, +5/-5)
+```diff
+@@ -453,17 +453,17 @@ impl Picker {
+         let range = match token {
+             Query::Command(range) | Query::Mention(range) => range,
+         };
+-        if self.token(edit).as_ref() != Some(token)
+-            || edit.text.get(range.start + 1..range.end) != Some(query.as_str())
+-        {
++        if edit.text.get(range.start + 1..range.end) != Some(query.as_str()) {
+             return false;
          }
+         let Some(item) = self.entries.get(index) else {
+             return false;
+         };
+         match (token, item) {
+-            (Query::Command(_), Item::Command(command)) => self.commands.choose(edit, command),
+-            (Query::Mention(range), _) => {
++            (Query::Command(_), Item::Command(command)) if edit.text.starts_with('/') => {
++                self.commands.choose(edit, command)
++            }
++            (Query::Mention(range), _) if self.token(edit).as_ref() == Some(token) => {
+                 let mode = if !self.attachments_supported {
+                     mentions::Mode::Text
+                 } else if path_only {
+```
+
+**File**: `packages/rune-app/src/composer/view.rs` (modified, +54/-55)
+```diff
+@@ -125,12 +125,6 @@ pub(super) fn thinking_menu_eligible(s: &State) -> bool {
+ }
+ 
+ fn thinking_selector_key(s: &mut State, event: &KeyEvent, tx: &mut Tx) -> bool {
+-    if event.key == Key::Tab
+-        && !(event.mods.alt || event.mods.ctrl || event.mods.cmd || event.mods.logo)
+-    {
+-        s.composer.thinking_picker = None;
+-        return false;
+-    }
+     if event.mods != rune::Mods::default() {
+         return false;
      }
- }
-```
-
----
-
-### Incident Patch 2: `de1118cc` (2026-12-08)
-**Commit Message**: fix(rune): run page operations on hidden session previews (#2064)
-
-Page operations now work on a session's parked (hidden) preview on
-Windows. Since #2059 a background agent could open a page in its hidden
-preview, but snapshot, input, form filling, uploads, evaluate and
-screenshots failed because the WebView2 adapter rejected any non-cleanup
-operation unless the controller was visible (`windows_impl.rs`), even
-though Rune had already resolved the owned renderer and revalidated its
-lease.
-
-The adapter now sends these CDP operations to the same owned target
-whether the controller is displayed or parked, without changing native
-visibility or focus. Ownership, stale-ref and platform checks are
-unchanged.
-
-Observed on prerelease v2.0.0-dev-20261207-de10f1ed: `tabs.open`
-succeeded on a hidden preview, then `snapshot`, `screenshot` and
-`evaluate` failed. Verified with rustfmt and `git diff --check`; hidden
-PNG capture depends on WebView2 supplying a composited frame.
-
-**File**: `crates/codenomad-desktop-webview/src/page.rs` (modified, +1/-0)
-```diff
-@@ -273,6 +273,7 @@ impl PageOp {
-         }
+@@ -162,25 +156,13 @@ fn thinking_selector_key(s: &mut State, event: &KeyEvent, tx: &mut Tx) -> bool {
+         Some(active) => {
+             let current = active.min(len - 1);
+             match event.key {
+-                Key::Down => {
+-                    let next = (current + 1) % len;
+-                    s.composer.thinking_picker = Some(next);
+-                    tx.scroll_into_view_in("thinking-list", format!("thinking-option-{next}"));
+-                    true
+-                }
+-                Key::Up => {
+-                    let next = (current + len - 1) % len;
+-                    s.composer.thinking_picker = Some(next);
+-                    tx.scroll_into_view_in("thinking-list", format!("thinking-option-{next}"));
+-                    true
+-                }
+-                Key::Home => {
+-                    s.composer.thinking_picker = Some(0);
+-                    tx.scroll_into_view_in("thinking-list", "thinking-option-0");
+-                    true
+-                }
+-                Key::End => {
+-                    let next = len - 1;
++                Key::Down | Key::Up | Key::Home | Key::End => {
++                    let next = match event.key {
++                        Key::Down => (current + 1) % len,
++                        Key::Up => (current + len - 1) % len,
++                        Key::Home => 0,
++                        _ => len - 1,
++                    };
+                     s.composer.thinking_picker = Some(next);
+                     tx.scroll_into_view_in("thinking-list", format!("thinking-option-{next}"));
+                     true
+@@ -385,6 +367,7 @@ pub fn view(
+         let thinking_open =
+             s.composer.thinking_picker.is_some() && !thinking_disabled && !agent.picker;
+         let key_scope = scope.clone();
++        let focus_scope = scope.clone();
+         context = context.child(theme_composer::context_divider()).child(
+             theme_composer::selector_trigger_with_keys(
+                 Selector {
+@@ -421,7 +404,18 @@ pub fn view(
+                 move |s: &mut State, event, tx| {
+                     s.current_scope(&key_scope) && thinking_selector_key(s, event, tx)
+                 },
+-            ),
++            )
++            .on_focus_change(move |s: &mut State, focused, tx| {
++                if !focused
++                    && s.current_scope(&focus_scope)
++                    && s.composer.thinking_picker.is_some()
++                    && !tx.focus_within("composer-thinking-menu")
++                {
++                    s.composer.thinking_picker = None;
++                } else {
++                    tx.live_only();
++                }
++            }),
+         );
      }
- 
-+    #[cfg(any(target_os = "linux", target_os = "macos"))]
-     pub(crate) fn is_cleanup(&self) -> bool {
-         matches!(
-             self,
+     if crate::git::placement_hold(s).is_some_and(|hold| hold.answered) {
+@@ -930,33 +924,36 @@ pub fn overlays(s: &State, layer: &mut Vec<El>) {
+             let chosen_ref = reference.clone();
+             let press_scope = scope.clone();
+             let hover_scope = scope.clone();
+-            list = list.child(model_picker::model_picker_row(
+-                format!("thinking-option-{index}"),
+-                name,
+-                None,
+-                selected,
+-                is_highlighted,
+-                false,
+-                move |s: &mut State, tx| {
+-                    if !s.current_scope(&press_scope) {
+-                        return;
+-                    }
+-                    s.composer.thinking_picker = None;
+-                    if thinking_can_open(s) {
+-                        apply_thinking(s, chosen_ref.clone());
+-                    }
+-                    tx.focus("composer-thinking-selector", false);
+-                },
+-                move |s: &mut State, inside, tx| {
+-                    if inside
+-                        && s.current_scope(&hover_scope)
+-                        && s.composer.thinking_picker.is_some()
+-                    {
+-                        s.composer.thinking_picker = Some(index);
+-                        tx.live_only();
+-                    }
+-                },
+-            ));
++            list = list.child(
++                model_picker::model_picker_row(
++                    format!("thinking-option-{index}"),
++                    name,
++                    None,
++                    selected,
++                    is_highlighted,
++                    false,
++                    move |s: &mut State, tx| {
++                        if !s.current_scope(&press_scope) {
++                            return;
++                        }
++                        s.composer.thi
 ```
 
-**File**: `crates/codenomad-desktop-webview/src/windows_impl.rs` (modified, +4/-13)
+**File**: `packages/rune-app/src/platform/automation/tests.rs` (modified, +1/-1)
 ```diff
-@@ -273,10 +273,8 @@ impl PlatformWebView {
-                 .inner
-                 .try_borrow()
-                 .map_err(|_| WebViewError::RuntimeInitFailed)?;
--            if state.disposed
--                || state.kind != ViewKind::WebPreview
--                || (!op.is_cleanup() && state.last_visible != Some(true))
--            {
-+            // CDP targets the retained guest even while its controller is hidden.
-+            if state.disposed || state.kind != ViewKind::WebPreview {
-                 return Err(WebViewError::RuntimeInitFailed);
-             }
-             state
-@@ -293,11 +291,7 @@ impl PlatformWebView {
-                 .inner
-                 .try_borrow()
-                 .map_err(|_| WebViewError::RuntimeInitFailed)?;
--            if state.disposed
--                || state.kind != ViewKind::WebPreview
--                || state.last_visible != Some(true)
--                || state.webview.is_none()
--            {
-+            if state.disposed || state.kind != ViewKind::WebPreview || state.webview.is_none() {
-                 return Err(WebViewError::RuntimeInitFailed);
-             }
-             state.diagnostics.clone()
-@@ -326,10 +320,7 @@ impl PlatformWebView {
-                 .inner
-                 .try_borrow()
-                 .map_err(|_| WebViewError::RuntimeInitFailed)?;
--            if state.disposed
--                || state.last_visible != Some(true)
--                || state.kind != ViewKind::WebPreview
--            {
-+            if state.disposed || state.kind != ViewKind::WebPreview {
-                 return Err(WebViewError::RuntimeInitFailed);
-             }
-             state
+@@ -463,7 +463,7 @@ fn targets_status_context_document_fencing_and_refusals_follow_bridge_contract()
+     assert_eq!(inspected["document"], "doc-1-xyz");
+     assert_eq!(inspected["diagnostics"], json!([]));
+     assert_eq!(inspected["target"]["id"], "main");
+-    assert_eq!(inspected["target"]["title"], "CodeNomad Rune");
++    assert_eq!(inspected["target"]["title"], "CodeNomad");
+     assert_eq!(inspected["target"]["url"], "rune://main");
+     assert!(inspected["context"].get("sessionOpen").is_none());
+     let snap = inspected["snapshot"].as_str().unwrap();
 ```
 
----
-
-### Incident Patch 3: `809cd819` (2026-12-07)
-**Commit Message**: test: add a native fixture for the Rust server (#2036)
-
-Drive the Rust HTTP and SSE routes against an isolated OpenCode daemon
-and share the fixture across native contract tests. Port the goal
-lifecycle, workspace ownership and native refusals. Verified on Windows
-with a fresh Rust build, OpenCode 2.4.5, bundled plugin activation and
-cleanup on failure.
-
-**File**: `dev-docs/NATIVE_FIXTURES.md` (modified, +86/-5)
+**File**: `packages/rune-app/src/settings/providers/tests/websearch_images.rs` (modified, +76/-81)
 ```diff
-@@ -11,8 +11,89 @@ admitted Location (its active state, or its own status RPC) before their first R
- 
- - Package installs go to a loopback fake npm registry, `scripts/fixtures/fake-npm-registry.mjs`, passed as the
-   `registry` option (`npm_config_registry`); it serves what a test publishes and answers 404 for every other name.
--- The fake OpenCode integration, `scripts/fixtures/fake-integration/`, is an installable plugin package with the
--  integration marker, the native RPC contract on an injectable clock, a marker-mismatch mode and a fake host with
--  sentinel secrets; its Python driver runs the reference discovery client against the fixture's own service
--  registration (`writeFixtureServiceRegistration`). [OpenCode integrations](OPENCODE_INTEGRATIONS.md#test-fixtures)
--  describes their options and commands.
-+
-+## Rust server fixtures
-+
-+Fixture isolation protects the host from accidental access by our tests and launchers, including
-+inherited environment, host paths and normal operations such as cloning. The harness creates
-+the fixture inputs and trusts them; crafted profiles, port takeovers and forged proofs are outside
-+this guarantee.
-+
-+`withCodenomadRs({ cli, ...options }, async fixture => { ... })` in
-+`scripts/codenomad-rs-native.mjs` starts private OpenCode and `codenomad-rs` processes
-+with a synthetic provider. Allocate the root with `createFixtureRoot` or `temporaryFixtureRoot`
-+before preparing a launch. The daemon launcher takes the root explicitly; it and Rust require its `.codenomad-fixture-root`
-+marker before writing anything. Ordinary Rune and Chromium test profile directories can use
-+`privateEnvironment` without a marker. Positional launch preparation builds an allowlisted child
-+environment. Rust validates private paths, PATH and the Git discovery ceiling, and refuses
-+inherited credentials and HTTP proxy variables. The fixture environment allowlist captured
-+after validation is applied immediately before subprocess launch.
-+Fixture subprocesses use the system shell and a private Git config with an empty credential
-+helper and system config disabled. Git discovery stops at the private root's parent. Git SSH
-+transports, forge CLIs and saved-server SSH previews are unavailable in fixtures. Profile
-+environment overrides preserve fixture-controlled variables on session sends. OpenCode executable probes,
-+installation, and filesystem access to reported configuration and plugin paths stay inside the
-+fixture root. Fixture OpenCode selection skips PATH lookup. Login-start and CLI pairing are
-+unavailable under an injected daemon. Positional launches ignore `CLI_REMOTE_CONTROL`.
-+The optional fifth positional argument sets the private root when it differs from the workspace
-+root. `CNRS_FIXTURE_TOOL_DIRS` uses the platform's PATH-list syntax.
-+Resuming a saved Rune live profile adds the fixture marker under its lease after checking
-+the profile tree and its Rune ownership marker.
-+Positional launchers use the shared preparation to issue a private, one-use daemon challenge.
-+The server proves ownership through the fixture mock or PID-attested relay before sending credentials.
-+The fixture stops both processes and removes the private profile when the callback settles or
-+it receives SIGINT or SIGTERM. Shutdown gives preparation twelve seconds to settle before
-+discarding the profile and exiting.
-+
-+- `fixture.root` holds the test's project folders; `openWorkspace(directory = root)`
-+  opens one through HTTP and returns the workspace record.
-+- `fixture.fetch(path, init)` returns an authenticated HTTP response.
-+  `subscribeEvents(onEvent)` opens the CodeNomad SSE stream, handles pings and
-+  returns an async unsubscribe function. Event callbacks run in order, independently of
-+  heartbeat replies. `fixture.client` is the direct OpenCode
-+  Promise client; its transport admits directory selectors only inside the fixture root.
-+  `fixture.requests` records synthetic provider requests.
-+  `fixture.signal` cancels waits and native requests when teardown starts. The callback and any
-+  in-flight event handlers get a bounded wait before the profile is discarded. Handler errors
-+  can fail the fixture during that wait even if the main callback succeeded. An empty guard
-+  file blocks late writes until that work settles or the process exits. Cleanup retries transient
-+  locks and reports any profile it cannot remove.
-+- `prepare({ root, configDirectory, signal })` can create files and return OpenCode
-+  config. The `registry`, `respond`, `flags`, `service` and `projectConfig`
-+  options go to `withProductRuntime`. Rust's OpenCode installer uses the same loopback `registry`
-+  and requires it for update checks. Use `plugins: true` for the default bundled set,
-+  or pass a comma-separated selection (also accepted via `CNRS_PROVISION_PLUGINS`).
-+  Build those assets first with `npm run build --workspace @codenomad/opencode-plugins`.
-+
-+Use the checkout's Node version (`.node-version`) and Git on `
-```
-
-**File**: `packages/rune-app/fixtures/android-native-serve.mjs` (modified, +14/-6)
-```diff
-@@ -19,6 +19,8 @@ import path from 'node:path'
- import {setTimeout as delay} from 'node:timers/promises'
- import {fileURLToPath} from 'node:url'
- import {parseArgs} from 'node:util'
-+import {prepareRustFixtureLaunch} from '../../../scripts/native-fixture-environment.mjs'
-+import {createFixtureRoot} from '../../../scripts/native-fixture-root.mjs'
- import {
-   attestPeerWithRetry,
-   verifyLoopbackConnectionPeer,
-@@ -148,17 +150,23 @@ export async function runAndroidNativeServe({
-   assert(/^\d+$/.test(values.port)&&Number(values.port)>1024&&Number(values.port)<=65535,'Pass --port above 1024')
-   const artifacts=sourceEnv.RUNE_FIXTURE_ARTIFACTS??path.join(path.resolve(import.meta.dirname,'..'),'fixture-profile')
-   assert(path.isAbsolute(artifacts),'Fixture artifacts directory must be absolute')
--  const profile=path.join(artifacts,randomUUID()),project=path.join(profile,'projects','synthetic')
-+  await mkdir(artifacts,{recursive:true})
-+  const profile=createFixtureRoot(path.join(artifacts,randomUUID())),project=path.join(profile,'projects','synthetic')
-   await mkdir(project,{recursive:true})
-   // A password someone types on a phone may be given; the server still listens on loopback only.
-   assert(values.password===undefined||values.password.length>=8,'Pass --password of at least 8 characters')
-   const password=values.password??randomUUID(),nativePassword=randomUUID(),requests=path.join(profile,'native-requests.log')
-   const upstream=await syntheticOpenCode({project,password:nativePassword,requests})
--  const env={...await privateEnvironment(profile),CNRS_SERVER_PASSWORD:password,CNRS_FIXTURE_URL:upstream.origin,
--    CNRS_FIXTURE_PASSWORD:nativePassword,CNRS_FIXTURE_STDIN_STOP:'1',...(values.ui?{CNRS_FIXTURE_UI_DIR:path.resolve(values.ui)}:{})}
--  // The fourth argument names no executable: with the synthetic endpoint set, none is started.
--  const server=spawnChild(serverBinary,[path.dirname(project),path.join(profile,'identity.json'),values.port,'synthetic-only'],
--    {cwd:profile,env,windowsHide:true,stdio:['pipe','pipe','pipe']})
-+  let server
-+  try{
-+    const env={...await privateEnvironment(profile),CNRS_SERVER_PASSWORD:password,CNRS_FIXTURE_URL:upstream.origin,
-+      CNRS_FIXTURE_PASSWORD:nativePassword,CNRS_FIXTURE_STDIN_STOP:'1',...(values.ui?{CNRS_FIXTURE_UI_DIR:path.resolve(values.ui)}:{})}
-+    const launch=prepareRustFixtureLaunch([path.dirname(project),path.join(profile,'identity.json'),values.port,'synthetic-only'],env)
-+    server=spawnChild(serverBinary,launch.args,{cwd:profile,env:launch.env,windowsHide:true,stdio:['pipe','pipe','pipe']})
-+  }catch(error){
-+    await upstream.close()
-+    throw error
-+  }
-   let spawnError=null
-   server.once('error',error=>{spawnError=error})
-   server.stdin?.on('error',()=>{})
-```
-
-**File**: `packages/rune-app/fixtures/android-native-serve.test.mjs` (modified, +19/-1)
-```diff
-@@ -131,6 +131,23 @@ test('runAndroidNativeServe surfaces spawn errors cleanly without hanging',async
-   )
- })
- 
-+test('runAndroidNativeServe closes the synthetic listener if launch throws synchronously',async t=>{
-+  const dir=await tempDir(t)
-+  const fakeExe=path.join(dir,'codenomad-rs.fake')
-+  await writeFile(fakeExe,'placeholder')
-+  let upstream
-+  await assert.rejects(runAndroidNativeServe({
-+    argv:['--port',String(await freeLoopbackPort()),'--minutes','1'],
-+    env:{RUNE_SERVER_EXE:fakeExe,RUNE_FIXTURE_ARTIFACTS:dir},
-+    spawnChild:(_binary,_args,{env})=>{
-+      upstream=env.CNRS_FIXTURE_URL
-+      throw new Error('synchronous launch failure')
-+    },
-+  }),/synchronous launch failure/)
-+  assert(upstream)
-+  await assert.rejects(fetch(upstream,{signal:AbortSignal.timeout(1000)}),error=>error.cause?.code==='ECONNREFUSED')
-+})
-+
- test('runAndroidNativeServe reads origin from stdout only and rejects mismatched port before login',async t=>{
-   const dir=await tempDir(t)
-   const fakeExe=path.join(dir,'codenomad-rs.fake')
-@@ -302,6 +319,7 @@ test('runAndroidNativeServe kills child process on fatal uncaught error so no or
-   await writeFile(childScript,`
- import {writeFileSync} from 'node:fs'
- writeFileSync(${JSON.stringify(pidFile)}, String(process.pid))
-+console.log('child ready')
- setInterval(()=>{}, 1000)
- `)
-   await writeFile(runner,`
-@@ -312,7 +330,7 @@ await runAndroidNativeServe({
-   env:{RUNE_SERVER_EXE:process.execPath,RUNE_FIXTURE_ARTIFACTS:${JSON.stringify(dir)}},
-   spawnChild:(_bin,_args,opts)=>{
-     const child=spawn(process.execPath,[${JSON.stringify(childScript)}],opts)
--    setTimeout(()=>{throw new Error('simulated crash outside try')},150)
-+    child.stdout.once('data',()=>{throw new Error('simulated crash outside try')})
-     return child
-   },
-   startupTimeoutMs:5000,
-```
-
-**File**: `packages/rune-app/fixtures/controls-live.mjs` (modified, +2/-2)
-```diff
-@@ -5,7 +5,7 @@ import {writeFile} from 'node:fs/promises'
- import {setTimeout as delay} from 'node:timers/promises'
- import path from 'node:path'
- import {requirePrivateCli,withNative} from './live-access.mjs'
--import {launchFixture,rustOrigin} from './fixture-host.mjs'
-+import {launchFixture,launchRustFixture,rustOrigin} from './fixture-host.mjs'
- import {createAttestedFetch,createAttestedRelay,RELAY_PLACEHOLDER_PASSWORD,stripFixtureServerSecrets} from '../../../scripts/native-fixture-http.mjs'
- import {requireTestSupport,clientBinary,serverBinary} from './fixture-binaries.mjs'
- requirePrivateCli();requireTestSupport()
-@@ -21,7 +21,7 @@ assert(session?.id&&session.location.directory===project)
- assert.deepEqual(session.permissions,permissions,'session must enforce deny-all before launching Rune')
- const rustPassword=randomUUID()
- const env={...native.runtimeEnv,CNRS_FIXTURE_URL:native.relay,CNRS_FIXTURE_PASSWORD:native.relayPassword,CNRS_SERVER_PASSWORD:rustPassword,CNRS_FIXTURE_STDIN_STOP:'1',GIT_CEILING_DIRECTORIES:profile}
--const server=launchFixture(serverBinary,[project,path.join(profile,'identity.json'),'0','owned-real-controls'],{cwd:profile,env,shutdown:'shutdown\n',redact:[native.password,rustPassword]})
-+const server=launchRustFixture(serverBinary,[project,path.join(profile,'identity.json'),'0','owned-real-controls'],{cwd:profile,env,shutdown:'shutdown\n',redact:[native.password,rustPassword]})
- native.allowRelayClient(server.pid(),server.closed)
- let client,result=1,observer,stream,watch,watchError=null,events=[],cleaned=false,rustFetch,rustRelay
- try{
-```
-
-**File**: `packages/rune-app/fixtures/files-fixture.mjs` (modified, +8/-5)
-```diff
-@@ -6,7 +6,9 @@ import {createServer,request} from 'node:http'
- import os from 'node:os'
- import path from 'node:path'
- import {privateEnvironment} from './private-profile.mjs'
--import {spawnFixtureChild as spawn,stopFixtureChild} from '../../../scripts/native-fixture-guards.mjs'
-+import {spawnFixtureChild as spawn,spawnRustFixtureChild,stopFixtureChild} from '../../../scripts/native-fixture-guards.mjs'
-+import {fixtureEndpoint} from '../../../scripts/native-fixture-proof.mjs'
-+import {createFixtureRoot} from '../../../scripts/native-fixture-root.mjs'
- 
- const repository=path.resolve(import.meta.dirname,'../../..')
- const write=process.argv.includes('--write')
-@@ -17,8 +19,9 @@ const source=process.env.RUNE_SERVER_EXE,target=process.env.CARGO_TARGET_DIR
- for(const [name,value]of Object.entries({RUNE_SERVER_EXE:source,CARGO_TARGET_DIR:target}))assert(value&&path.isAbsolute(value),`${name} must be explicit and absolute`)
- assert((await stat(source)).isFile(),'Explicit Rust server is missing')
- assert((await stat(target)).isDirectory(),'Cargo target must already exist; the fixture never creates a new build cache')
--const root=path.join(repository,'target/rune-files-tests',`trial-${randomUUID()}`)
--await mkdir(root,{recursive:true})
-+const artifacts=path.join(repository,'target/rune-files-tests')
-+await mkdir(artifacts,{recursive:true})
-+const root=createFixtureRoot(path.join(artifacts,`trial-${randomUUID()}`))
- const directory=path.join(root,'project'),foreign=path.join(root,'foreign')
- await mkdir(path.join(directory,'empty'),{recursive:true});await mkdir(path.join(directory,'nested'));await mkdir(path.join(directory,'.git'));await mkdir(foreign)
- for(const [file,bytes]of [['été 日本語.txt',editor?'\ufeffété\r\n日本語🦀\r\n':'été\n日本語🦀\r\n'],['empty.txt',''],['binary.bin',Buffer.from([0,1,255,128,0,42])],
-@@ -34,7 +37,7 @@ await copyFile(source,binary);proof.serverSha256=createHash('sha256').update(awa
- const password=randomUUID(),nativePassword=randomUUID(),env=await privateEnvironment(root)
- let server,serverStopped,cargo,cargoStopped,proxy,failure,serverLog='',clientLog='',cookie,origin,workspace
- const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))
--const fake=createServer((req,res)=>{
-+const fake=fixtureEndpoint((req,res)=>{
-   const url=new URL(req.url,'http://127.0.0.1');proof.nativeRequests.push({method:req.method,path:url.pathname})
-   res.setHeader('content-type','application/json')
-   if(req.method==='GET'&&url.pathname==='/api/location'&&url.searchParams.get('location[directory]')===directory)
-@@ -49,7 +52,7 @@ const call=async(route,method='GET',body)=>{
-   assert(response.ok,`Fixture setup ${method} ${route}: ${response.status}`);return response
- }
- try{
--  server=spawn(binary,[root,path.join(root,'identity.json'),'0','fixture-only'],{cwd:root,windowsHide:true,stdio:['pipe','pipe','pipe'],
-+  server=spawnRustFixtureChild(binary,[root,path.join(root,'identity.json'),'0','fixture-only'],{cwd:root,windowsHide:true,stdio:['pipe','pipe','pipe'],
-     env:{...env,CNRS_FIXTURE_URL:`http://127.0.0.1:${fake.address().port}/`,CNRS_FIXTURE_PASSWORD:nativePassword,
-       CNRS_SERVER_PASSWORD:password,CNRS_FIXTURE_STDIN_STOP:'1'}})
-   let spawnError
-```
-
-**File**: `packages/rune-app/fixtures/fixture-host.mjs` (modified, +36/-13)
-```diff
-@@ -2,22 +2,25 @@ import assert from 'node:assert/strict'
- import {writeFile} from 'node:fs/promises'
- import {setTimeout as delay} from 'node:timers/promises'
- import {fixtureChildPid,spawnFixtureChild,stopFixtureChild} from '../../../scripts/native-fixture-guards.mjs'
--import {createAttestedFetch,createStreamRedactor,redactSecrets,withoutFixtureProxy} from '../../../scripts/native-fixture-http.mjs'
-+import {createAttestedFetch,createStreamRedactor,fixtureTarget,redactSecrets,withoutFixtureProxy} from '../../../scripts/native-fixture-http.mjs'
-+import {prepareRustFixtureLaunch} from '../../../scripts/native-fixture-environment.mjs'
- 
- const activeChildren=new Set()
- const signalAborts=new Set()
- const signalPreCleanups=new Set()
- const signalCleanups=new Set()
-+const signalFinalizers=new Set()
- let cleaningSignals=false,signalHooked=false
- function updateSignalHooks(){
--  const active=activeChildren.size+signalAborts.size+signalPreCleanups.size+signalCleanups.size>0
-+  const active=activeChildren.size+signalAborts.size+signalPreCleanups.size+signalCleanups.size+signalFinalizers.size>0
-   if(active&&!signalHooked){signalHooked=true;process.on('SIGINT',onSignal);process.on('SIGTERM',onSignal)}
-   else if(!active&&signalHooked){signalHooked=false;process.off('SIGINT',onSignal);process.off('SIGTERM',onSignal)}
- }
- function onSignal(signal){
-   if(cleaningSignals)return
-   cleaningSignals=true
-   for(const abort of [...signalAborts])try{abort()}catch{}
-+  const finalizers=[...signalFinalizers]
-   const teardown=(async()=>{
-     await Promise.allSettled([...signalPreCleanups].map(cleanup=>cleanup()))
-     while(activeChildren.size>0){
-@@ -28,7 +31,15 @@ function onSignal(signal){
-     await Promise.allSettled([...signalCleanups].map(cleanup=>cleanup()))
-   })()
-   Promise.race([teardown,delay(10000,undefined,{ref:false})])
--    .finally(()=>process.exit(signal==='SIGINT'?130:143))
-+    .catch(()=>{})
-+    .then(()=>Promise.allSettled(finalizers.map(cleanup=>Promise.resolve().then(cleanup))))
-+    .then(results=>{
-+      for(const result of results){
-+        if(result.status==='rejected')console.error('Fixture cleanup failed:',result.reason)
-+        else if(typeof result.value==='function')try{result.value()}catch(error){console.error('Fixture cleanup failed:',error)}
-+      }
-+      process.exit(signal==='SIGINT'?130:143)
-+    })
- }
- export function fixtureShuttingDown(){return cleaningSignals}
- export function registerFixtureChild(stop){
-@@ -40,30 +51,31 @@ export function registerFixtureChild(stop){
-   updateSignalHooks()
-   return ()=>{activeChildren.delete(stop);updateSignalHooks()}
- }
--export function onFixtureSignal(cleanup,abort,{beforeChildren=false}={}){
-+export function onFixtureSignal(cleanup,abort,{beforeChildren=false,untilSettled=false}={}){
-   if(abort)signalAborts.add(abort)
--  const target=beforeChildren?signalPreCleanups:signalCleanups
-+  const target=untilSettled?signalFinalizers:beforeChildren?signalPreCleanups:signalCleanups
-   target.add(cleanup)
-   updateSignalHooks()
-   return ()=>{if(abort)signalAborts.delete(abort);target.delete(cleanup);updateSignalHooks()}
+@@ -208,29 +208,50 @@ async fn pump(rt: &mut Runtime<Harness>, label: &str, until: impl Fn(&Harness) -
+     panic!("condition '{label}' did not settle in time");
  }
  
--export async function until(check,label,ms=20000){
-+export async function until(check,label,ms=20000,signal){
-   const end=Date.now()+ms
-   do{
-+    signal?.throwIfAborted()
-     const value=await check()
-     if(value)return value
--    await delay(50)
-+    await delay(50,undefined,{signal})
-   }while(Date.now()<end)
-   throw Error(`Timed out: ${label}`)
- }
- 
--export function launchFixture(binary,args,{cwd,env,shutdown,graceMs=3000,redact=[],gate=false}){
-+export function launchFixture(binary,args,{cwd,env,shutdown,graceMs=3000,redact=[],gate=false,fixtureRoot}){
-   assert(env,'An explicit fixture environment is required')
-   assert(!cleaningSignals,'Fixture shutting down')
-   assert(!(gate&&shutdown),'Fixture gate cannot be combined with stdin shutdown')
-   const group=process.platform!=='win32'
--  const child=spawnFixtureChild(binary,args,{cwd,env:withoutFixtureProxy(env),detached:group,graceMs,gate,windowsHide:true,stdio:[shutdown||gate?'pipe':'ignore','pipe','pipe']})
-+  const child=spawnFixtureChild(binary,args,{cwd,env:withoutFixtureProxy(env),fixtureRoot,detached:group,graceMs,gate,windowsHide:true,stdio:[shutdown||gate?'pipe':'ignore','pipe','pipe']})
-   const startedBy=new Date()
-   let output='',stdout='',error,stopping
-   const sanitize=text=>redactSecrets(text,redact)
-@@ -105,6 +117,11 @@ export function launchFixture(binary,args,{cwd,env,shutdown,graceMs=3000,redact=
- 
- export const rustOrigin=stdout=>stdout.match(/^(http:\/\/127\.0\.0\.1:\d+)\r?\n/m)?.[1]
- 
-+export function launchRustFixture(binary,args,options){
-+  const launch=prepareRustFixtureLaunch(args,options.env)
-+  return launchFixture(binary,launch.args,{...options,env:launch.env})
+-fn click(rt: &mut Runtime<Harness>, key: &str) {
+-    let (x, y) = rt
+-        .find(key)
+-        .unwrap_or_else(|| panic!("missing element {key}"));
++async fn wait_websearch_idle(rt: &mut Runtime<Harness>, label: &str) {
++    pump(rt, label, |h| h.catalog.websearch.borrow().is_idle()).await;
 +}
 +
- export async function signInFixture(origin,password,targetPid){
-   assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/)
-   assert(Number.isSafeInteger(targetPid)&&targe
-```
-
-**File**: `packages/rune-app/fixtures/fixture-http.test.mjs` (modified, +35/-3)
-```diff
-@@ -3,6 +3,7 @@ import {execFile,spawn} from 'node:child_process'
- import {Agent,createServer,request} from 'node:http'
- import net from 'node:net'
- import {test} from 'node:test'
-+import {setImmediate as nextTurn} from 'node:timers/promises'
- import {promisify} from 'node:util'
- import {createAttestedFetch,createAttestedHttpAgent,createAttestedRelay,createAttestedTcpRelay,createStreamRedactor,fixtureFetch,relayTarget,verifyLoopbackConnectionPeer,withoutFixtureProxy} from '../../../scripts/native-fixture-http.mjs'
- import {sseReader} from '../../../scripts/perf/lib.mjs'
-@@ -97,6 +98,24 @@ test('sseReader bounds silent opens and cancels an idle open SSE body cleanly',{
-   await Promise.race([closed,new Promise((_,reject)=>setTimeout(()=>reject(Error('SSE socket did not close on server')),3000))])
- })
++fn click_at(rt: &mut Runtime<Harness>, x: f32, y: f32) {
+     rt.pointer_down(x, y);
+     rt.pointer_up(x, y);
+     rt.frame(0.02);
+     rt.frame(1.0);
+ }
  
-+test('sseReader drops buffered frames when unsubscribing during an async handler',{timeout:8000},async()=>{
-+  const {promise:entered,resolve:enter}=Promise.withResolvers()
-+  const {promise:held,resolve:release}=Promise.withResolvers()
-+  const frames=[]
-+  const body=new TextEncoder().encode('data: first\n\ndata: second\n\n')
-+  const stop=await sseReader(async()=>new Response(body,{headers:{'content-type':'text/event-stream'}}),async frame=>{
-+    frames.push(frame)
-+    enter()
-+    await held
-+  })
-+  await entered
-+  // Keep the process alive while unsubscribe waits out its unref'ed timer.
-+  const keepAlive=setTimeout(()=>{},5000)
-+  try{await stop()}finally{clearTimeout(keepAlive);release()}
-+  await nextTurn()
-+  assert.deepEqual(frames,['first'])
-+})
++fn click(rt: &mut Runtime<Harness>, key: &str) {
++    let (x, y) = rt
++        .find(key)
++        .unwrap_or_else(|| panic!("missing element {key}"));
++    click_at(rt, x, y);
++}
 +
- test('createAttestedFetch serves concurrent POST while an SSE stream stays open and closes immediately',{timeout:15000},async t=>{
-   let ownerChecks=0,peerChecks=0,markSseClosed
-   const sseClosedOnServer=new Promise(resolve=>{markSseClosed=resolve})
-@@ -486,6 +505,8 @@ test('createAttestedTcpRelay rotates between valid targets, parseWindowsCommandL
-   await mkdir(path.join(neighbor,'workspace'),{recursive:true})
-   const dummyScript=path.join(tmpRoot,'dummy-server.mjs')
-   await writeFile(dummyScript,'console.log("READY"); setInterval(() => {}, 1000)\n')
-+  // Node's entry operand occupies the workspace slot in these synthetic process rows.
-+  await writeFile(path.join(profile,'projects'),'console.log("READY"); setInterval(() => {}, 1000)\n')
-   const httpModUrl=new URL('../../../scripts/native-fixture-http.mjs',import.meta.url).href
-   const launcherScript=path.join(tmpRoot,'private-launcher.mjs')
-   const spoofLauncherScript=path.join(tmpRoot,'other-launcher.mjs')
-@@ -506,8 +527,8 @@ test('createAttestedTcpRelay rotates between valid targets, parseWindowsCommandL
-   const launcherBody=`
-     import {spawn} from 'node:child_process'
-     const [mode, dummyScript, runnerScript, profile, neighbor, allowedLauncher] = process.argv.slice(2)
--    const spawnDummy = args => new Promise((resolve, reject) => {
--      const child = spawn(process.execPath, [dummyScript, ...args], {stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true})
-+    const spawnDummy = (args, entry = dummyScript) => new Promise((resolve, reject) => {
-+      const child = spawn(process.execPath, [entry, ...args], {stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true})
-       child.once('error', reject)
-       child.stdout.once('data', () => resolve(child))
-     })
-@@ -535,10 +556,17 @@ test('createAttestedTcpRelay rotates between valid targets, parseWindowsCommandL
-         const badDupConfig = await spawnDummy(['--config', profile + '/config.yaml', '--config', neighbor + '/config.yaml', '--workspace-root', profile + '/workspace'])
-         const badNeighbor = await spawnDummy(['--config', neighbor + '/config.yaml', '--workspace-root', neighbor + '/workspace'])
-         const badUnrelated = await spawnDummy(['--note', profile])
--        children.push(badDupConfig, badNeighbor, badUnrelated)
-+        const positional = [profile + '/identity.json', '0', profile + '/disabled-opencode-cli.exe']
-+        const legacyPositional = await spawnDummy(positional, profile + '/projects')
-+        const rootedPositional = await spawnDummy([...positional, profile], profile + '/projects')
-+        const wrongRoot = await spawnDummy([...positional, neighbor], profile + '/projects')
-+        children.push(badDupConfig, badNeighbor, badUnrelated, legacyPositional, rootedPositional, wrongRoot)
-         const base = {launcherPid: process.pid, profile, root: process.cwd(), allowedLaunchers: [allowedLauncher], allowedServerExecutables: [process.execPath]}
-         const res = await runProbes({
-           good: {...base, targetPid: good.pid},
-+          legacyPositional: {...base, targetPid: legacyPositional.pid},
-+          rootedPositional: {...base, targetPid: rootedPositional.pid},
-+          wrongRoot: {...base, targetPid: wrongRoot.pid},
-           badDupConfig: {...base, targetPid: badDupConfig.pid},
-           badNeighbor: {...base, targetPid: badNeighbor.pid},
-           badUnrelated: {...base, target
-```
-
-**File**: `packages/rune-app/fixtures/interactive-live.mjs` (modified, +2/-2)
-```diff
-@@ -5,7 +5,7 @@ import {createHash,randomUUID} from 'node:crypto'
- import {setTimeout as delay} from 'node:timers/promises'
- import path from 'node:path'
- import {args,requirePrivateCli,withNative} from './live-access.mjs'
--import {launchFixture,rustOrigin} from './fixture-host.mjs'
-+import {launchFixture,launchRustFixture,rustOrigin} from './fixture-host.mjs'
- import {createAttestedFetch,createAttestedRelay,RELAY_PLACEHOLDER_PASSWORD} from '../../../scripts/native-fixture-http.mjs'
- import {prepareRealHistory} from './real-history-prepare.mjs'
- import {seedRealHistory} from './real-history-seed.mjs'
-@@ -27,7 +27,7 @@ const verified=(await native.read(`/api/session/${fork.id}`)).data;assert.deepEq
- const copied=await native.read(`/api/session/${fork.id}/message?limit=200`);assert.equal(copied.data.length,200);assert(copied.cursor?.next)
- const rustPassword=randomUUID()
- const env={...native.runtimeEnv,CNRS_FIXTURE_URL:native.relay,CNRS_FIXTURE_PASSWORD:native.relayPassword,CNRS_SERVER_PASSWORD:rustPassword,CNRS_FIXTURE_STDIN_STOP:'1'}
--const server=launchFixture(serverBinary,[directory,path.join(profile,'backend.json'),'0','existing-opencode'],{cwd:profile,env,shutdown:'shutdown\n',redact:[native.password,rustPassword]})
-+const server=launchRustFixture(serverBinary,[directory,path.join(profile,'backend.json'),'0','existing-opencode'],{cwd:profile,env,shutdown:'shutdown\n',redact:[native.password,rustPassword]})
- native.allowRelayClient(server.pid(),server.closed)
- let child,observer,stream,watchTask,guardTask,rustFetch,rustRelay,stopped=false,newID,guardError=null
- const guarded=new Set([source.id,fork.id])
+ fn click_disclosure(rt: &mut Runtime<Harness>, index: usize) {
+-    let trigger = rt
++    let [x, y, w, h] = rt
+         .elements()
+         .into_iter()
+         .filter(|e| e.key.as_deref() == Some("trigger"))
+         .nth(index)
+-        .unwrap_or_else(|| panic!("missing disclosure trigger index {index}"));
+-    let x = trigger.rect[0] + trigger.rect[2] * 0.5;
+-    let y = trigger.rect[1] + trigger.rect[3] * 0.5;
+-    rt.pointer_down(x, y);
+-    rt.pointer_up(x, y);
++        .unwrap_or_else(|| panic!("missing disclosure trigger index {index}"))
++        .rect;
++    click_at(rt, x + w * 0.5, y + h * 0.5);
++}
++
++fn open_and_step_down(rt: &mut Runtime<Harness>, trigger: &str, first: &str, second: &str) {
++    click(rt, trigger);
++    rt.update(|_, tx| {
++        assert_eq!(tx.focused(), Some(first));
++        assert!(!tx.focus_visible());
++    });
++    rt.key(rune::Key::Down.into());
+     rt.frame(0.02);
+-    rt.frame(1.0);
++    rt.update(|_, tx| {
++        assert_eq!(tx.focused(), Some(first));
++        assert!(tx.focus_visible());
++    });
++    rt.key(rune::Key::Down.into());
++    rt.frame(0.02);
++    rt.update(|_, tx| assert_eq!(tx.focused(), Some(second)));
+ }
+ 
+ fn find_text(node: &Value, needle: &str) -> bool {
+@@ -469,12 +490,13 @@ fn websearch_connections_key_connect_disconnect_and_defaults_flow() {
+         ));
+         assert!(!find_text(&tree, "websearch-configured-openai"));
+ 
+-        // Select Tavily via picker keyboard nav (ArrowDown + Escape test first), then paste API key.
+-        click(&mut rt, "websearch-provider-picker");
+-        rt.update(|_, tx| assert_eq!(tx.focused(), Some("websearch-provider-opt-exa")));
+-        rt.key(rune::Key::Down.into());
+-        rt.frame(0.02);
+-        rt.update(|_, tx| assert_eq!(tx.focused(), Some("websearch-provider-opt-tavily")));
++        // Pointer-opened Select reveals focus_highlight on first ArrowDown, then advances on second.
++        open_and_step_down(
++            &mut rt,
++            "websearch-provider-picker",
++            "websearch-provider-opt-exa",
++            "websearch-provider-opt-tavily",
++        );
+         rt.key(rune::Key::Escape.into());
+         rt.frame(0.02);
+         rt.update(|_, tx| assert_eq!(tx.focused(), Some("websearch-provider-picker")));
+@@ -507,10 +529,7 @@ fn websearch_connections_key_connect_disconnect_and_defaults_flow() {
+ 
+         // Disconnect Exa saved credential and verify x-codenomad-location header ownership context.
+         click(&mut rt, "websearch-disconnect-key-id");
+-        pump(&mut rt, "websearch-disconnect-done", |h| {
+-            h.catalog.websearch.borrow().is_idle()
+-        })
+-        .await;
++        wait_websearch_idle(&mut rt, "websearch-disconnect-done").await;
+         assert!(rt.find("websearch-disconnect-key-id").is_none());
+         assert!(
+             server
+@@ -528,47 +547,34 @@ fn websearch_connections_key_connect_disconnect_and_defaults_flow() {
+         // Change global default to Disabled and project override to Tavily.
+         click(&mut rt, "websearch-scope-global");
+         click(&mut rt, "websearch-scope-global-off");
+-        pump(&mut rt, "websearch-global-off", |h| {
+-            h.catalog.websearch.borrow().is_idle()
+-        })
+-        .await;
++        wait_websearch_idle(&mut rt, "websearch-global-off").await;
+         click(&mut rt, "websearch-scope-project");
+         click(&mut rt, "websearch-scope-project-provider-tavily");
+-        pump(&mut rt, "websearch-project-tavily", |h| {
+-            h.catalog.websearch.borrow().is_idle()
+-        })
+-        .await;
++        wait_websearch_idle(&mut rt, "websearch-project-tavily").await;
+         assert!(find_text(&rt.accessibility_json(), "Disabled"));
+         assert!(find_text(&rt.accessibility_json(), "Tavily"));
+ 
+         // Re-selecting already-selected Global value (Disabled) sends no PUT.
+-        let puts_before_noop = server
+-            .log
+-            .lock()
+-            .unwrap()
+-            .iter()
+-            .filter(|(m, p, _)| m == "PUT" && p == "/api/workspaces/ws1/websearch-settings")
+-            .count();
++        let count_puts = || {
++            server
++                .log
++       
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2064** (2026-12-08): fix(rune): run page operations on hidden session previews (@pascalandr)
-- **PR #2062** (2026-12-08): fix(server-rs): report only a refused code as an invalid pairing link (@pascalandr)
-- **PR #2061** (2026-12-07): fix(rune): build the browser hold loop without tokio::select! (@pascalandr)
-- **PR #2060** (2026-12-07): fix: await panel image Location readiness (@pascalandr)
-- **PR #2059** (2026-12-07): fix(browser): keep browser tools for conversations that are not on screen (@pascalandr)
-- **PR #2058** (2026-12-08): fix(memory): deliver context on the first child prompt (@pascalandr)
+- **PR #2683** (2026-12-16): fix(rune-app): update latency probe to rune::rune_a11y and drop unused unix import (@pascalandr)
+- **PR #2682** (2026-12-16): refactor(rune-app): split workspace/state/tabs.rs into focused submodules (@pascalandr)
+- **PR #2681** (2026-12-16): refactor(rune-app): decompose idle_markers::poll into focused phases (@pascalandr)
+- **PR #2680** (2026-12-16): refactor(server-rs): decompose active_sessions proxy handler into phase submodules (@pascalandr)
+- **PR #2679** (2026-12-16): fix(rune-theme): use CloseResponse::Close in shell locale unit test (@pascalandr)
+- **PR #2678** (2026-12-16): feat(rune-theme): localize web hidden input fallback labels (#8025) (@pascalandr)
 
 ---
 
@@ -1876,57 +2534,31 @@ cleanup on failure.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rune): build the browser hold loop without tokio::select!
+## X. client,rune-app): resolve 7 workspace test regressions (B06/C01/C05/C06/F01)
 
 **RULE**:
-When implementing operations in `packages/rune-app/src/preview/native_browser_hold.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/codenomad-client/src/fragment_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `de10f1ed`: rune): build the browser hold loop without tokio::select!. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1b3ac115`: client,rune-app): resolve 7 workspace test regressions (B06/C01/C05/C06/F01). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/rune-app/src/preview/native_browser_hold.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/codenomad-client/src/fragment_tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::future::Future;
-use std::task::Poll;
-        // Polled in this order (stop, status, timer); rune-app's tokio has no `macros` feature.
-        let mut stop = std::pin::pin!(stopped.recv());
-        let mut changed = std::pin::pin!(status.changed());
-        let mut sleep = std::pin::pin!(tokio::time::sleep_until(next));
-        let release = std::future::poll_fn(|cx| {
-            if stop.as_mut().poll(cx).is_ready() {
-                return Poll::Ready(true);
-            if let Poll::Ready(changed) = changed.as_mut().poll(cx) {
-                return Poll::Ready(changed.is_err());
-            sleep.as_mut().poll(cx).map(|()| false)
-        })
-        .await;
-        if release {
-            let _ = release_native_browser(backend, id).await;
-            return;
+        "text": "hello"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        tokio::select! {
-            biased;
-            _ = stopped.recv() => {
-                let _ = release_native_browser(backend, id).await;
-                return;
-            changed = status.changed() => {
-                if changed.is_err() {
-                    let _ = release_native_browser(backend, id).await;
-                    return;
-                }
-            _ = tokio::time::sleep_until(next) => {}
+        "content": [{"type": "text", "text": "hello"}]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `de10f1ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1b3ac115` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

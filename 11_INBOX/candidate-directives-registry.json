@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T04:53:59.018Z",
+  "last_updated": "2026-12-16T05:05:55.450Z",
   "directives": [
     {
       "id": "CD-001",
@@ -154798,6 +154798,59 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-3G9I",
+      "directive_title": "client,rune-app): resolve 7 workspace test regressions (B06/C01/C05/C06/F01)",
+      "source_repo": "neuralnomadsai-codenomad-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3G9I-client-rune-app-resolve-7-workspace-test-regressions-b06-c01-c05-c06-f01.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-33HN",
+      "directive_title": "bound blocking reads after timeouts",
+      "source_repo": "lingyired/status-trio",
+      "source_commit": "066c15c4",
+      "staged_file": "11_INBOX/candidate-directives/CD-33HN-bound-blocking-reads-after-timeouts.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-3CTG",
+      "directive_title": "Fix shifted values in COPY FROM without a column list",
+      "source_repo": "MaterializeInc/materialize",
+      "source_commit": "4bdf9436",
+      "staged_file": "11_INBOX/candidate-directives/CD-3CTG-fix-shifted-values-in-copy-from-without-a-column-list.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-7E4FBB",
+      "directive_title": "client,rune-app): resolve 7 workspace test regressions (B06/C01/C05/C06/F01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "neuralnomadsai-codenomad",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7E4FBB-client-rune-app-resolve-7-workspace-test.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-3HTL",
+      "directive_title": "battery): bound blocking reads after timeouts",
+      "source_repo": "lingyired-status-trio-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-3HTL-battery-bound-blocking-reads-after-timeouts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
     }
   ]
 }

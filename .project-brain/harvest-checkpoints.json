@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T04:53:44.686Z",
+  "last_updated": "2026-12-16T05:05:48.633Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3231,14 +3231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autogluon-chronos-2",
-      "content_hash": "2f0060ab2d3352a19055a27e000490a4857bda7e0f71cd810b0539877bf64b95",
-      "verified_at": "2026-12-08T02:33:17.408Z",
+      "content_hash": "5f273958c7eb852c80eef0577097b22cec3af0b3083dd77a0b8b5bc4c1eeb62b",
+      "verified_at": "2026-12-16T05:05:27.864Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T02:33:17.408Z"
+      "last_updated": "2026-12-16T05:05:27.864Z"
     },
     "deeplethe/solid-glass": {
       "repository": "deeplethe/solid-glass",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "88e2b237f966b72c89ee01e506db368d8029cc779b3041db9b6888085878e333",
-      "verified_at": "2026-12-15T00:21:48.170Z",
+      "content_hash": "0441c26bac1d282a60b17bc13e79181b22ed188ef37814c57c5dd1c0329f6d96",
+      "verified_at": "2026-12-16T05:05:48.632Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T00:21:48.170Z"
+      "last_updated": "2026-12-16T05:05:48.632Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",
@@ -18831,14 +18831,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lingyired-status-trio",
-      "content_hash": "74dafaa7b6f1f5fd9b0edb8757fafaa64b607f0a0e416d9e88a5cf2f61d75031",
-      "verified_at": "2026-12-09T06:26:13.796Z",
+      "content_hash": "37c21509ecd31edba870d6a612a3e9162a23345999a33adda6bcc602015a5d30",
+      "verified_at": "2026-12-16T05:05:36.509Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T06:26:13.796Z"
+      "last_updated": "2026-12-16T05:05:36.509Z"
     },
     "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF": {
       "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
@@ -21486,14 +21486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-neuralnomadsai-codenomad",
-      "content_hash": "46812d497f4b1ba194cb89b1e1908b8ccea3d127612795f8e0c71a689b760411",
-      "verified_at": "2026-12-14T17:13:45.075Z",
+      "content_hash": "a20ae41c225776f887dc65461bdd566711d39279450d65deaec1959f1911d6ca",
+      "verified_at": "2026-12-16T05:05:31.265Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T17:13:45.075Z"
+      "last_updated": "2026-12-16T05:05:31.265Z"
     },
     "black-forest-labs/flung-8b": {
       "repository": "black-forest-labs/flung-8b",

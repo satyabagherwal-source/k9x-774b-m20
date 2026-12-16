@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T04:53:59.334Z",
+  "last_updated": "2026-12-16T05:05:55.746Z",
   "total_records": 4167,
   "domains": {
     "A": {
@@ -16232,8 +16232,8 @@
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "9f08867651f0c2c7bf1ce1430313ccaa48ef7ecd0dbdb466b38e403ab6589cc7",
-      "created_at": "2026-12-13T20:16:56.801Z"
+      "content_hash": "a67459b72218a09fb42e56ec06ed87521224109ad5e99f58193f80a1c5f45f37",
+      "created_at": "2026-12-16T05:05:49.267Z"
     },
     "DOM-K-C3DCBF34": {
       "record_id": "DOM-K-C3DCBF34",
@@ -16472,8 +16472,8 @@
       "title": "Technical Construction Intelligence: lingyired/status-trio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lingyired-status-trio-technical-construction-intelligence-lingyired-status-trio-.md",
       "repository": "lingyired/status-trio",
-      "content_hash": "5377ad74a5a34527d9c3000bbbc61c21bb54b44f46fc8390d3cd339291e9c192",
-      "created_at": "2026-11-28T20:46:50.197Z"
+      "content_hash": "6f162704c117ceb33f71872b931fdb1f1e56fbc8e1980a5d11074637d28c44c1",
+      "created_at": "2026-12-16T05:05:37.188Z"
     },
     "domain_intelligence-design-intelligence-naiveai-naive-n0-5-flash-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-naiveai-naive-n0-5-flash-core-invariants",
@@ -16490,8 +16490,8 @@
       "title": "Technical Construction Intelligence: lingyired-status-trio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lingyired-status-trio-learnings-technical-construction-intelligence-lingyired-st.md",
       "repository": "lingyired-status-trio-learnings",
-      "content_hash": "32cd5e03a09311fb0b0940456a6f8eb25d1d7cdb116aa579c1fc3eeff512435f",
-      "created_at": "2026-11-28T20:46:54.125Z"
+      "content_hash": "fd874653ef08b67951e9bc17329430066ebbb1bd63fa64d29f7eca29c9598254",
+      "created_at": "2026-12-16T05:05:55.746Z"
     },
     "DOM-H-87566B56": {
       "record_id": "DOM-H-87566B56",
@@ -29727,8 +29727,8 @@
       "title": "Research & Knowledge Intelligence: autogluon/chronos-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autogluon-chronos-2-research-knowledge-intelligence-autogluon-chronos-2-core-.md",
       "repository": "autogluon/chronos-2",
-      "content_hash": "44f31476246a9bbaafe25528604eaf73d5843da4c46fbee1934c1f26a5aff3f9",
-      "created_at": "2026-12-08T02:33:17.677Z"
+      "content_hash": "99df9c3ebf078b2e17ed04f0f8105fe9fc8dc3fe3f7b112bf67d0f0b7905ad1a",
+      "created_at": "2026-12-16T05:05:28.217Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autogluon-chronos-2-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-autogluon-chronos-2-learnings-core-invariants",
@@ -29736,8 +29736,8 @@
       "title": "Research & Knowledge Intelligence: hf-autogluon-chronos-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autogluon-chronos-2-learnings-research-knowledge-intelligence-hf-autogluon-ch.md",
       "repository": "hf-autogluon-chronos-2-learnings",
-      "content_hash": "640baae7e2acca716c4968313220cc3c0a482cd2d2151318604075b383165de6",
-      "created_at": "2026-12-08T02:33:35.095Z"
+      "content_hash": "05c01bff80557b007528d1ac576724e65f583d556494866b6f344a81131700c5",
+      "created_at": "2026-12-16T05:05:54.659Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-moss-image-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-moss-image-core-invariants",
@@ -61829,8 +61829,8 @@
       "title": "Architecture Intelligence: NeuralNomadsAI/CodeNomad Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-architecture-intelligence-neuralnomadsai-codenomad-core.md",
       "repository": "NeuralNomadsAI/CodeNomad",
-      "content_hash": "e70d90ca88d41178ba61b0a0e92a272dd80b5a624fcb91226cc4f16f43bcb7d8",
-      "created_at": "2026-12-08T02:45:33.084Z"
+      "content_hash": "8a88fc7304173f0ed8f53936a0c4c7743b4513c12d3a72beb6477c081587b7b6",
+      "created_at": "2026-12-16T05:05:31.933Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-co",
@@ -61847,8 +61847,8 @@
       "title": "Architecture Intelligence: neuralnomadsai-codenomad-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-neuralnomadsai-codenomad-learnings-architecture-intelligence-neuralnomadsai-code.md",
       "repository": "neuralnomadsai-codenomad-learnings",
-      "content_hash": "5b0fe581792ddd8b704c509db2d030553519941e96cafdef1856f0239f56535d",
-      "created_at": "2026-12-08T02:45:50.333Z"
+      "content_hash": "0fe1521dee67711659d06f863c24c60263ce4281816fed15ecc9fbc02a5d6932",
+      "created_at": "2026-12-16T05:05:53.722Z"
     },
     "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le": {
       "record_id": "domain_intelligence-technical-construction-intelligence-addy0-com-free-open-technical-seo-crawler-le",

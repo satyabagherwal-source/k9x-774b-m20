@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source**: github ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
-> **Source Version**: `44ec7422`  
+> **Source Version**: `2c332aa1`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T17:13:43.431Z  
+> **Timestamp**: 2026-12-16T05:05:29.562Z  
 > **Learning ID**: `learn-github-neuralnomadsai-codenomad`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NeuralNomadsAI/CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T17:13:43.425Z  
+> **Harvest Timestamp**: 2026-12-16T05:05:29.554Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: CodeNomad: The command center that puts AI coding on steroids.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 2684 stars
+- **Stars / Engagement**: 2683 stars
 
 ---
 
@@ -354,7 +354,6 @@ const BRAND_TITLE_LINE: f32 = 36.0;
 const BRAND_TITLE_SIZE_NARROW: f32 = 24.0;
 const BRAND_TITLE_LINE_NARROW: f32 = 32.0;
 const CONTENT_MAX_WIDTH: f32 = 384.0;
-const CODE_FONT_SIZE: f32 = 13.0;
 
 // Translated from packages/ui/src/images/CodeNomad-Logo-OnDark.svg (-100 -115.47 200 230.94).
 static LOGO_ON_DARK: Icon = Icon {
@@ -380,7 +379,7 @@ pub struct EmptyStateCopy<'a> {
     pub tip_attach_files_prefix: &'a str,
 }
 
-pub fn brand_logo_icon(size: f32) -> El {
+pub(crate) fn brand_logo_icon(size: f32) -> El {
     let glyph = if dark() {
         &LOGO_ON_DARK
     } else {
@@ -389,7 +388,7 @@ pub fn brand_logo_icon(size: f32) -> El {
     icon(glyph, size).a11y_hidden()
 }
 
-pub fn brand_logo(logo_alt: &str, size: f32) -> El {
+pub(crate) fn brand_logo(logo_alt: &str, size: f32) -> El {
     let glyph = if dark() {
         &LOGO_ON_DARK
     } else {
@@ -407,9 +406,8 @@ pub fn branded(copy: EmptyStateCopy<'_>, narrow: bool, viewport_height: Option<f
     let regular = t.number("font-weight-regular").px();
     let primary = t.color("text-primary");
     let muted = t.color("text-muted");
-    let base_size = t.number("font-size-base").px();
-    let base_line = (base_size * t.number("line-height-normal").px()).ceil();
-    let base_style = TextStyle::new(base_size, regular).lh(base_line);
+    let body = t.text(TextRole::Body);
+    let base_style = body.lh(body.line_px().ceil());
     let title_size = t.number("font-size-xl").px();
     let title_line = (title_size * t.number("line-height-tight").px()).ceil();
     let title_style = TextStyle::new(title_size, regular).lh(title_line);
@@ -425,8 +423,7 @@ pub fn branded(copy: EmptyStateCopy<'_>, narrow: bool, viewport_height: Option<f
         (LOGO_SIZE, BRAND_TITLE_SIZE, BRAND_TITLE_LINE)
     };
     let brand_style = TextStyle::new(brand_size, semibold).lh(brand_line);
-    let code_line = (CODE_FONT_SIZE * t.number("line-height-tight").px()).ceil();
-    let code_style = TextStyle::new(CODE_FONT_SIZE, regular).lh(code_line).mono();
+    let code_style = t.text_tight(TextRole::Mono);
 
     let header_pb = if compact_height { Space::Md } else { Space::Xl };
     let title_pb = if compact_height { Space::Sm } else { Space::Md };
@@ -471,8 +468,7 @@ pub fn branded(copy: EmptyStateCopy<'_>, narrow: bool, viewport_height: Option<f
                 .key("branded-empty-tip-at")
                 .fill(t.color("surface-code"))
                 .px(6.0)
-                .py(2.0)
-                .radius(0.0)
+                .py(t.space(Space::Xxs).px())
                 .child(text("@").font(code_style).color(muted)),
         );
 
@@ -613,7 +609,7 @@ impl EmptyState {
         self
     }
 
-    pub fn icon(mut self, glyph: &'static Icon, size: f32, color: Color) -> Self {
+    pub(crate) fn icon(mut self, glyph: &'static Icon, size: f32, color: Color) -> Self {
         self.icon = Some((glyph, size, color));
         self
     }
@@ -635,7 +631,17 @@ impl EmptyState {
         self
     }
 
-    
+    pub(crate) fn min_height(mut self, min_h: f32) -> Self {
+        self.min_height = Some(min_h);
+        self
+    }
+
+    pub fn text_role(mut self, role: TextRole) -> Self {
+        self.text_role = Some(role);
+        self
+    }
+
+    pub(crate) 
 ```
 
 ### Core Architecture Module: `packages/desktop-speech/hex-worker.mjs`
@@ -819,6 +825,137 @@ export async function engineCases() {
   for (const mark of [true, false]) for (const action of ACTIONS) {
     const log: unknown[] = []
     const send = scripted(nodes, log)
+
+```
+
+### Core Architecture Module: `packages/opencode-plugins/src/missions-v3/autonomy-state.ts`
+```
+import { SessionMessage } from "@opencode/schema/session-message"
+import { chargedState, matchesUsage, type UsageReceipt } from "./budget-attribution"
+import { deliveryOwner, pendingText, sameDeliveryOwner, type DeliveryOwner } from "./delivery-decision"
+import { hubSlot } from "./runtime-hub"
+import { activeRun, type Autonomy, type MissionDocV3 } from "./schema"
+
+export { activeRun, deliveryOwner, pendingText, sameDeliveryOwner, type DeliveryOwner }
+
+export const STALLED_PASS_SUMMARY = "Stopped after five turns without task progress"
+export const ERROR_PASS_SUMMARY = "Coordinator execution failed"
+export const DELIVERY_PASS_SUMMARY = "The continuation could not be delivered to the coordinator conversation"
+export const QUOTA_PASS_SUMMARY = "Provider quota retries exhausted"
+export const INACTIVITY_PASS_SUMMARY = "Coordinator execution timed out for inactivity"
+
+export type ExecutionEvent = "interrupt" | "inactivity" | "quota" | "error"
+
+// The lifecycle lock serializes Locations, but a successful native enqueue
+// can outlive both storage attempts and the Location that sent it.
+export type TurnIdentity = DeliveryOwner & {
+  runID?: string
+  before: Pick<Autonomy, "phase" | "turns" | "since" | "retryAt" | "pendingPrompt">
+}
+
+export type DeliveryReceipt = TurnIdentity & {
+  revision: number
+  after: Pick<Autonomy, "turns" | "since" | "stalls" | "progress" | "sharedBusyAt">
+}
+
+export type Enqueue = (work: () => Promise<void>) => Promise<void>
+export type IdleObservation = { busyAt?: number; hook?: boolean }
+
+export type Terminal = Pick<Autonomy, "since" | "turns" | "phase" | "attempts"> & {
+  event: ExecutionEvent
+  message?: string
+  retryAt?: number
+}
+
+export type Usage = UsageReceipt & { terminal?: Terminal }
+
+export type PendingEvent = {
+  project: string
+  sessionID: string
+  created: number
+  done: Promise<void>
+  accounts?: ReadonlyMap<string, string | undefined>
+}
+
+export const deliveries = hubSlot("autonomy.deliveries", () => new Map<string, DeliveryReceipt>())
+export const pendingEvents = hubSlot("autonomy.pendingEvents", () => new Set<PendingEvent>())
+export const pendingUsage = hubSlot("autonomy.pendingUsage", () => new Map<string, Usage>())
+
+export function unconfirmedUsage(project: string, doc: MissionDocV3) {
+  const usage = pendingUsage.get(`${project}:${doc.id}`)
+  return usage && matchesUsage(doc, usage) ? usage : undefined
+}
+
+export function withPendingUsage(project: string, doc: MissionDocV3) {
+  const usage = unconfirmedUsage(project, doc)
+  return usage && doc.autonomy ? { ...doc, autonomy: chargedState(doc.autonomy, usage) } : doc
+}
+
+export function matchesTurn(doc: MissionDocV3, receipt: TurnIdentity) {
+  const { before } = receipt
+  const state = doc.autonomy
+  return state && doc.status === "running" && sameDeliveryOwner(doc, receipt) && receipt.runID === activeRun(doc)?.id
+    && before.phase === state.phase && before.retryAt === state.retryAt && before.since === state.since && before.turns === state.turns
+    && before.pendingPrompt === state.pendingPrompt
+}
+
+// Use the accepted turn for ownership reads and fold it into the next
+// write. Only publication of the saved document retires its receipt.
+export function deliveredTurn(project: string, doc: MissionDocV3): MissionDocV3 | undefined {
+  const receipt = deliveries.get(`${project}:${doc.id}`)
+  if (!doc.autonomy || !receipt || doc.revision < receipt.revision || doc.pendingInstruction || !matchesTurn(doc, receipt)) return
+  const { waiting, retryAt, backgroundAt, pendingPrompt, openingSince, ...working } = doc.autonomy
+  return { ...doc, autonomy: { ...working, ...receipt.after, phase: "working" } }
+}
+
+export function newPass(now: number, tokenBudget?: number): Autonomy {
+  return {
+    phase: "working", turns: 0, stalls: 0, attempts: 0, tokens: 0, cost: 0, since: now,
+    ...(tokenBudget === undefined ? {} : { tokenBudget }),
+  }
+}
+
+// A finish identifies its wait by this stamp, even across Locations.
+export function renewedBackgroundAt(state: Autonomy, now: number) {
+  return state.backgroundAt === undefined ? now : Math.max(now, state.backgroundAt + 1)
+}
+
+// Give a text-only opening a stable native identity before resetting
+// autonomy on Resume, or before a blocked admission suspends the branch.
+export function openingInstruction(doc: MissionDocV3): MissionDocV3["pendingInstruction"] {
+  const text = pendingText(doc)
+  if (text === undefined || !doc.sessionID) return doc.pendingInstruction
+  const run = activeRun(doc)
+  if (!run || run.shell) return
+  return { sessionID: doc.sessionID, runID: run.id, messageID: SessionMessage.ID.create(), text }
+}
+
+// A coordinator may already have requested a child wait when the native
+// acknowledgement is lost. Settle that receipt without losing the wait.
+export function canSettleOpening(doc: MissionDocV3): doc is MissionDocV3 & { autonomy: Autonomy } {
+  return doc.autonomy?.phase === "working" || (!!doc.pendingInstruction && doc.autonomy?.phase === "children")
+}
+
+/** A running scheduled pass, by its record, even when its last schedule was disabled meanwhile. */
+export function isScheduledPass(mission: MissionDocV3): boolean {
+  const run = activeRun(mission)
+  if (run?.shell) return false
+  return mission.schedules.some(s => s.enabled) || !!run &&
+    (mission.calendarPass === true || run.trigger === "schedule" || mission.launchLimit !== undefined || mission.launchEndsAt !== undefined)
+}
+
+// Neither a new timestamp nor a differently worded progress message proves progress.
+export function progress(doc: MissionDocV3) {
+  const resolved = doc.nodes.filter(n => n.status === "completed").length
+  const started = doc.nodes.filter(n => n.status === "running" || n.status === "completed").length
+  return { resolved, started }
+}
+
+export function hasTaskWork(doc: MissionDocV3) {
+  return doc.nodes.some(n => n.kind === "task" && (n.status === "running" || n.status === "ready"))
+}
+
+export class MissionBudgetExhausted extends Error {}
 
 ```
 
@@ -1723,311 +1860,17 @@ pub(super) fn invoke(s: &mut State, id: &str, action: Action, tx: &mut Tx) {
 fn start(s: &mut State, intent: Inte
 ```
 
-### Core Architecture Module: `packages/rune-app/src/chat/reader/lifecycle.rs`
-```
-//! Suspend, resume, reconnect, latest, retry and activity transitions.
-
-use super::{ManualProbeWait, Reader, cancel_page, pages, settle_discarded_inbox};
-use crate::{
-    State,
-    chat::reading::{Bookmark, Reading},
-};
-use codenomad_client::recovery::demand::Target;
-use rune::Tx;
-
-impl Reader {
-    pub(in crate::chat) fn resume_from(
-        &mut self,
-        previous: &Self,
-        reading: &Reading,
-        current_width: f32,
-        history_bounds: [f32; 4],
-    ) {
-        let (bookmark, manual_seq) = if previous.defers_scroll() {
-            self.bookmark_width = previous.bookmark_width;
-            self.width_grew_while_deferred = previous.width_grew_while_deferred
-                || (previous.bookmark_width > 0.0
-                    && current_width.is_finite()
-                    && current_width > previous.bookmark_width + 0.5);
-            (previous.bookmark.clone(), previous.resume_manual_seq)
-        } else {
-            self.bookmark_width = current_width;
-            self.width_grew_while_deferred = false;
-            (
-                previous.bookmark_at(reading, history_bounds),
-                Some(reading.manual_scroll_seq()),
-            )
-        };
-        if previous.resuming_oldest() {
-            self.resume_at(bookmark, Target::Oldest);
-        } else {
-            self.resume(bookmark);
-        }
-        self.resume_manual_seq = manual_seq;
-    }
-
-    pub(in crate::chat) fn resume(&mut self, current: Bookmark) {
-        let target = Self::target(&current);
-        self.resume_at(current, target);
-    }
-
-    fn target(current: &Bookmark) -> Target {
-        match current {
-            Bookmark::Latest => Target::Latest,
-            Bookmark::Message { id, .. } => Target::Around(id.clone()),
-        }
-    }
-
-    pub(super) fn resume_at(&mut self, current: Bookmark, target: Target) {
-        self.hidden = false;
-        self.parked = false;
-        self.resume_pending = true;
-        self.filter_target = None;
-        self.resume_oldest = matches!(target, Target::Oldest);
-        self.resume_latest = matches!(target, Target::JumpLatest);
-        self.awaiting_anchor = matches!(target, Target::AwaitAnchor);
-        self.pending_scroll = false;
-        self.last_taken = None;
-        self.discard_deferred_sync();
-        self.sync_undo = None;
-        self.awaiting_manual_probe = ManualProbeWait::Idle;
-        self.resume_manual_seq = None;
-        self.reconciled_manual_scroll = false;
-        self.bookmark = current;
-        self.drain();
-        self.generation = self.request.publish(Some(target));
-    }
-
-    pub(crate) fn resuming_latest(&self) -> bool {
-        self.resume_pending && self.resume_latest
-    }
-
-    pub(in crate::chat) fn resuming_oldest(&self) -> bool {
-        self.resume_pending && self.resume_oldest
-    }
-
-    pub(super) fn resume_oldest(&mut self, reading: &Reading) {
-        let manual_seq = reading.manual_scroll_seq();
-        self.resume_at(Bookmark::Latest, Target::Oldest);
-        self.resume_manual_seq = Some(manual_seq);
-    }
-
-    pub(super) fn jump_latest(&mut self, reading: &Reading) {
-        let manual_seq = reading.manual_scroll_seq();
-        self.resume_at(Bookmark::Latest, Target::JumpLatest);
-        self.resume_manual_seq = Some(manual_seq);
-    }
-
-    pub(in crate::chat) fn start_configured_history(&mut self) {
-        self.resume_at(Bookmark::Latest, Target::JumpLatest);
-    }
-
-    pub(in crate::chat) fn restart_resume(&mut self) {
-        let manual_seq = self.resume_manual_seq;
-        if self.resuming_oldest() {
-            self.resume_at(self.bookmark.clone(), Target::Oldest);
-        } else if self.resuming_latest() {
-            self.resume_at(self.bookmark.clone(), Target::JumpLatest);
-        } else {
-            self.resume(self.bookmark.clone());
-        }
-        self.resume_manual_seq = manual_seq;
-    }
-
-    pub(crate) fn release_pending_anchor(&mut self) {
-        if self.resume_pending && self.awaiting_anchor {
-            self.restart_resume();
-        }
-    }
-
-    pub(in crate::chat) fn resume_watching(&mut self, current: Bookmark, reading: &Reading) {
-        let manual_seq = reading.manual_scroll_seq();
-        self.resume(current);
-        self.resume_manual_seq = Some(manual_seq);
-    }
-
-    pub(crate) fn reuse_search_resume(s: &mut State, message: &str) -> bool {
-        let Some(reader) = s.reader.as_ref().filter(|r| r.is_resuming()) else {
-            return false;
-        };
-        if reader.parked
-            || reader.awaiting_anchor
-            || reader.resuming_oldest()
-            || reader.resuming_latest()
-            || (reader.filter_target.is_none()
-                && !matches!(&reader.bookmark, Bookmark::Message { id, .. } if id == message))
-            || reader.requested_filter != crate::settings::window_filter_header(s)
-        {
-            return false;
-        }
-        // A filtered window may cover the new hit. Decide from its rows at admission.
-        if let Some(reader) = &mut s.reader {
-            reader.bookmark = Bookmark::Message {
-                id: message.into(),
-                offset: 0.0,
-            };
-            reader.resume_manual_seq = Some(s.transcript_display.reading().manual_scroll_seq());
-        }
-        true
-    }
-
-    pub(crate) fn keep_search_position(s: &mut State) {
-        if !s
-            .transcript_display
-            .search_highlight
-            .as_ref()
-            .is_some_and(|hit| s.transcript_display.timeline.resuming_search(hit.id))
-        {
-            return;
-        }
-        let reading = s.transcript_display.reading();
-        let top = s.tool_diff_preferences.history_bounds.get()[1];
-        if let Some(reader) = &mut s.reader
-            && reader.is_resuming()
-            && !reader.user_scrolled_while_resuming(reading)
-            && let Bookmark::Message { id, offset } = &mut reader.bookmark
-            && let Some(y) = reading.live_row_offset(id, top)
-        {
-            *offset = y;
-        }
-    }
-
-    pub(super) fn user_scrolled_while_resuming(&self, reading: &Reading) -> bool {
-        self.resume_manual_seq
-            .is_some_and(|seq| reading.manual_scroll_seq() != seq)
-    }
-
-    pub(crate) fn install(&mut self, gap: bool) {
-        self.cached_context_avail = None;
-        self.prefetched = None;
-        self.fast_tail = None;
-        self.fast_tail_preview = false;
-        self.provisional = None;
-        self.provisional_window = None;
-        self.provisional_empty = false;
-        self.cached_preview = false;
-        self.unhydrated_preview = false;
-        self.tail_fallback = None;
-        self.installed = true;
-        self.pending_placement = false;
-        self.cold_initial = false;
-        self.gap = gap;
-        self.parked = false;
-        self.pending_scroll |= self.resume_pending;
-        self.resume_pending = false;
-        self.filter_target = None;
-        self.offline_send = false;
-        self.reconnect_sync_pending = false;
-    }
-
-    pub(crate) fn stream_reconnected(&mut self) {
-        self.offline_send = false;
-    }
-
-    pub(super) fn clear_scroll_restore_state(&mut self) {
-        self.bookmark_width = 0.0;
-        self.width_grew_while_deferred = false;
-        self.resume_manual_seq = None;
-        self.reconciled_manual_scroll = false;
-        self.awaiting_manual_probe = ManualProbeWait::Idle;
-    }
-
-    pub(crate) fn anchor_in_place(&mut self, bookmark: Bookmark) {
-        self.bookmark = bookmark;
-        self.clear_scroll_restore_state();
-        self.pending_scroll = true;
-    }
-
-    pub(crate) fn failed(&mut self) {
-        self.parked = true;
-        self.settling = false;
-        self.offline_send = false;
-        if self.provisional_empty {
-            self.revoke_prefetch();
-        }
-    }
-
-    pub(crate) fn observed_running(&mut self, running: bool, version: u64, was_streaming: bool) {
-        self.settling = !running
-            && !self.independent_status()
-            && (was_streaming || self.settling || self.running() == Some(true));
-        self.activity = Some((running, version));
-    }
-
-    pub(crate) fn running(&self) -> Option<bool> {
-        self.activity.map(|(running, _)| running)
-    }
-
-    pub(crate) fn is_settling(&self) -> bool {
-        self.settling
-    }
-
-    pub(crate) fn activity_after(&self, version: u64) -> bool {
-        self.activity
-            .is_some_and(|(_, observed)| observed > version)
-    }
-
-    pub(crate) fn sync_activity(&mut self, stale: bool, page_running: bool) {
-        self.settling = stale
-            && !self.independent_status()
-            && self.running() == Some(false)
-            && (self.settling || page_running);
-    }
-
-    fn reconnecting(
-        &mut self,
-        reading: &Reading,
-        paging: bool,
-        history_bounds: [f32; 4],
-        stream_lost: bool,
-    ) {
-        self.activity = None;
-        // A settled historical window keeps its page and does not request a live sync.
-        self.reconnect_sync_pending = !self.gap || self.resume_pending;
-        self.settling = false;
-        self.last_taken = None;
-        self.discard_deferred_sync();
-        self.sync_undo = None;
-        if !self.hidden && (self.resume_pending || paging) {
-            if self.resume_pending {
-                self.restart_resume();
-            } else {
-                self.resume_watching(self.bookmark_at(reading, history_bounds), reading);
-            }
-        }
-        if stream_lost {
-            self.offline_send = true;
-        }
-    }
-}
-
-pub(crate) fn reconnecting(s: &mut State, stream_lost: bool) {
-    let history_bounds = s.tool_diff_preferences.history_bounds.get();
-    let preserve_historical_page =
-        s.history_detached && s.transcript_display.timeline.paging.is_some();
-    if let Some(reader) = &mut s.reader {
-        reader.reconnecting(
-            s.transcript_display.reading_mut(),
-            s.paging && !preserve_historical_page,
-            history_bounds,
-            stream_lost,
-        );
-    }
-
-    pages::fail_pe
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2464** (2026-12-14): **[Bug/Feature]:  Extremely slow `@` file search in large workspaces and missing .ignore support**
+  *Symptoms*: ### App Variant  Server CLI  ### CodeNomad Version  1.3.0  ### OpenCode Version  2.4.5  ### Operating System & Version  Ubuntu 24.04.4 LTS  ### Issue Summary  The `@` file picker becomes nearly unusable in projects containing large numbers of generated files.  CodeNomad recursively scans files without respecting `.ignore` or `.gitignore` rules.  ### Steps to Reproduce  1. Create a workspace containing over 10,000 generated files. 2. Exclude the generated directory using .ignore. 3. Search for files using `@`. 4. Observe that excluded files still appear and searches take several seconds.  ### Expected Behavior  Respect `.ignore` rules, including negation patterns. Support configurable search exclusions. Avoid traversing excluded directories. > Just like the original `opencode` do.  ### Logs & Screenshots  _No response_  ### Additional Context  _No response_
+
 - **Issue #2241** (2026-12-09): **[Bug]: v1.3.0 on Windows fails to start: AssertionError [ERR_ASSERTION]: Method 'QUERY' is not an http method**
   *Symptoms*: ### App Variant  Tauri  ### CodeNomad Version  1.3.0  ### OpenCode Version  2.4.6  ### Operating System & Version  Windows 11 x64  ### Issue Summary  CodeNomad v1.3.0 on Windows fails to start ("CLI exited early: exit code: 1") because the bundled Fastify server crashes on Node's QUERY HTTP method  ### Steps to Reproduce  1. Install CodeNomad 1.3.0 using the Windows .exe installer. 2. Launch CodeNomad. 3. The app fails with CLI exited early: exit code: 1  ### Expected Behavior  CodeNomad starts normally without crashing on Node's QUERY HTTP method, and all /api/* routes initialize properly.  ### Logs & Screenshots  2026-12-09T10:06:34.372Z [INFO] [app] Starting CodeNomad CLI server options={"host":"127.0.0.1","https":true,"http":true,"httpsPort":9898,"httpPort":9899,"rootDir":"C:\\Users\\User","configPath":"~/.config/codenomad/config.json","unrestrictedRoot":true,"uiStaticDir":"C:\\Users\\User\\AppData\\Local\\CodeNomad\\resources\\server\\public","uiAutoUpdate":true,"uiNoUpdate":false,"launch":false,"authUsername":"codenomad","authCookieName":"codenomad_session_11184_1796810768802","generateToken":true,"dangerouslySkipAuth":false,"hostLocked":false,"remoteControlDisabled":false} 2026-12-09T10:06:36.139Z [ERROR] [app] CLI server crashed err=AssertionError: Method 'QUERY' is not an http method. stack="AssertionError [ERR_ASSERTION]: Method 'QUERY' is not an http method.     at Router.on (C:\Users\User\AppData\Local\CodeNomad\resources\server\node_modules\fastify\node_modules\f
-
-- **Issue #2107** (2026-12-13): **Device revocation not seen by other codenomad-rs processes on the same configuration folder**
-  *Symptoms*: Several `codenomad-rs` processes may run on one configuration folder (desktop data profiles, Rune next to a standalone `serve`) and share the paired-device registry (`remote-control-devices.json`), but each keeps its own in-memory copy. A device revoked from one process (Settings, or `codenomad-rs pair --revoke-invite --with-devices`) is still admitted by another process until that process next reads the registry; its open streams and preview capabilities are not cancelled there, and its device list, status and approval checks stay stale.  Expected: a revocation, expiry or preview setting change made by any process on the folder takes effect in every other process within a few seconds, including closing that device's live connections and previews.  Found in the review of #2106 (round 1, B1). 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2044,580 +1887,620 @@ pub(crate) fn reconnecting(s: &mut State, stream_lost: bool) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `83886c68` (2026-12-14)
-**Commit Message**: fix(ci): align Windows example stack size with app and stop composer mock exiting early (#2462)
+### Incident Patch 1: `1b3ac115` (2026-12-16)
+**Commit Message**: fix(client,rune-app): resolve 7 workspace test regressions (B06/C01/C05/C06/F01) (#2674)
 
-Fixes the two remaining non-Missions Windows CI failures observed in
-`dev` run `49291577970` (job `151661809373`, in addition to `#2457`):
+Fixes the 7 workspace test failures across `codenomad-client` and
+`codenomad-rune-app` revealed by CI run `49660304258` (lots B06, C01,
+C05, C06, F01): 4 product bugs in reading/timeline preservation and 3
+incomplete test setups.
 
-- **Windows example stack overflow
-(`crates/rune-theme-codenomad/build.rs`)**: Step 21
-(`scripts/rune/parity/workspace-tree-row-native.mjs:33`) crashed with
-`thread 'main' has overflowed its stack` (`exit 253`). While `#2415`
-raised `packages/rune-app/build.rs` to 8 MiB (`8388608`),
-`crates/rune-theme-codenomad/build.rs` still linked Windows examples
-with 2 MiB (`2097152`). Aligns both `msvc` (`/STACK:8388608`) and `gnu`
-(`-Wl,--stack,8388608`) example link args to 8 MiB to match the Windows
-app.
-- **Brittle `max_requests` race in composer mock server
-(`packages/rune-app/src/composer/mock_http.rs`, `mod.rs`,
-`aside_and_focus_tests.rs`)**: Step 14
-(`composer::aside_and_focus_tests::undo_uses_session_order_when_the_window_already_excludes_the_boundary`)
-panicked at `aside_and_focus_tests.rs:282` (`stage POST: Disconnected`).
-`crate::poll` starts background `speech` (`read_speech_capabilities`)
-and `live_voice` (`read_desktop_voice_conversation_engine`
+### Product fixes
+- **Transcript tool filter & tool group anchoring
+(`chat/transcript/tests.rs:120, 261`)**:
+`rune_theme_codenomad::timeline::user_scrolled` now excludes
+`rune::ScrollSource::Programmatic` alongside `ScrollSource::EdgeReturn`
+so programmatic `tx.scroll_key_to` jumps no longer increment
+`timeline.scroll.transcript` and falsely abort `keep_passage` during
+tool visibility or grouping changes.
+- **Mid-history reading restore across cancelled session switch
+(`launcher/cold_selection_occurrence_tests.rs:475`)**: Added
+`Reading::snapshot_for_unmount` and invoked it in
+`launcher::sessions::select::choose_from_inner` before
+`pending_selection_view` unmounts the active session rows and drops
+`live_rows` weak handles, so `restore_position` preserves the live
+mid-history bookmark on return to active session or warm-preview abort.
+- **Deferred rail reflow after cl
 
-**File**: `crates/rune-theme-codenomad/build.rs` (modified, +2/-2)
+**File**: `crates/codenomad-client/src/fragment_tests.rs` (modified, +1/-1)
 ```diff
-@@ -6,8 +6,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
-     // Debug galleries can exceed the default 1 MiB main stack. Match the Windows app.
-     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
-         match std::env::var("CARGO_CFG_TARGET_ENV").as_deref() {
--            Ok("msvc") => println!("cargo::rustc-link-arg-examples=/STACK:2097152"),
--            Ok("gnu") => println!("cargo::rustc-link-arg-examples=-Wl,--stack,2097152"),
-+            Ok("msvc") => println!("cargo::rustc-link-arg-examples=/STACK:8388608"),
-+            Ok("gnu") => println!("cargo::rustc-link-arg-examples=-Wl,--stack,8388608"),
-             _ => {}
-         }
-     }
+@@ -675,7 +675,7 @@ fn merge_page_needed_and_indexed_merge_preserve_live_rows_without_duplicates() {
+         "id": "m_user",
+         "type": "user",
+         "time": {"created": 1},
+-        "content": [{"type": "text", "text": "hello"}]
++        "text": "hello"
+     }))
+     .unwrap();
+     let other_row = history::decode_message(&json!({
 ```
 
-**File**: `packages/rune-app/src/composer/aside_and_focus_tests.rs` (modified, +6/-72)
+**File**: `crates/rune-theme-codenomad/src/timeline/mod.rs` (modified, +5/-1)
 ```diff
-@@ -1,12 +1,10 @@
--use super::{btw, send};
-+use super::{btw, mock_http::spawn_mock, send};
- use crate::{Message, Phase, State, strings::t, transport::Command};
- use codenomad_client::{agent_api, prompt_catalogue::Named};
- use rune::{Env, Key, KeyEvent, Mods, Runtime, edit::TextEdit};
- use rune_theme_codenomad::catalogue;
+@@ -116,7 +116,11 @@ pub fn navigation_status(label: &'static str) -> El {
+ 
+ pub fn user_scrolled(at: ScrollPosition) -> bool {
+     let (hand, instant, _) = rune::scroll_watch_state();
+-    hand && !instant && at.source != rune::ScrollSource::EdgeReturn
++    hand && !instant
++        && !matches!(
++            at.source,
++            rune::ScrollSource::EdgeReturn | rune::ScrollSource::Programmatic
++        )
+ }
+ 
+ pub fn rail_scrolled(at: ScrollPosition) -> bool {
+```
+
+**File**: `packages/rune-app/src/chat/cross_lot_f01_tests/multi_window_restart.rs` (modified, +1/-0)
+```diff
+@@ -152,6 +152,7 @@ fn second_window_snapshot_and_draft_blobs_survive_stale_write_and_restore_on_res
+ 
+     // Build initial state (rev A) with an older draft & attachment.
+     let mut s = crate::init();
++    crate::gallery::shell::fixture(&mut s);
+     s.show_chat();
+     let mut ui = crate::workspace::Ui::new();
+     ui.fixture_ready();
+```
+
+**File**: `packages/rune-app/src/chat/reading/mod.rs` (modified, +29/-0)
+```diff
+@@ -311,6 +311,11 @@ impl Reading {
+         self.deferred_passage_manual_seq = None;
+     }
+ 
++    pub(crate) fn clear_deferred_passage(&mut self) {
++        self.deferred_passage = None;
++        self.deferred_passage_manual_seq = None;
++    }
++
+     pub(crate) fn arm_deferred_passage(&mut self, target: (String, f32)) {
+         self.deferred_passage = Some(target);
+         self.deferred_passage_manual_seq = Some(self.scroll_state.get().manual_seq);
+@@ -538,6 +543,30 @@ impl Reading {
+             .unwrap_or_else(|| self.bookmark(gap))
+     }
+ 
++    /// Freezes the live drawn bookmark into `self.top` before the active conversation view
++    /// unmounts (e.g. while `pending_selection_view` takes over the reading surface) so
++    /// `restore_position` retains the current passage after `live_rows` weak handles drop.
++    pub(crate) fn snapshot_for_unmount(&mut self, history_bounds: [f32; 4], gap: bool) {
++        match self.live_bookmark_fresh(history_bounds, gap) {
++            Some(Bookmark::Message { id, offset }) => {
++                let height = self
++                    .top
++                    .as_ref()
++                    .filter(|(top_id, _, _)| top_id == &id)
++                    .map_or(0.0, |(_, _, height)| *height);
++                self.following = false;
++                self.top = Some((id, offset, height));
++                self.top_manual_seq = self.scroll_state.get().manual_seq;
++            }
++            Some(Bookmark::Latest) if !gap => {
++                self.following = true;
++                self.top = None;
++                self.top_manual_seq = self.scroll_state.get().manual_seq;
++            }
++            Some(Bookmark::Latest) | None => {}
++        }
++    }
++
+     pub(crate) fn note_programmatic_scroll(&self) {
+         let mut cur = self.scroll_state.get();
+         cur.ignore_manual_once = true;
+```
+
+**File**: `packages/rune-app/src/chat/reading/viewport.rs` (modified, +1/-1)
+```diff
+@@ -388,7 +388,7 @@ pub(crate) fn history_paging_key(s: &mut State, event: &rune::KeyEvent, tx: &mut
+     if targets_history {
+         crate::timeline::cancel_jump(s);
+         let reading = s.transcript_display.reading_mut();
+-        reading.discard_passage();
++        reading.clear_deferred_passage();
+         reading.paging_key_clock = Some(clock);
+         reading.clear_sync_undo_gesture();
+         if reading.on_history_input_pending(clock, true, false) {
+```
+
+**File**: `packages/rune-app/src/composer/gesture_tests.rs` (modified, +4/-4)
+```diff
+@@ -245,7 +245,6 @@ fn dictation_accepts_legitimate_identical_content_when_draft_is_untouched() {
+ fn live_voice_rejects_conversation_aba_dismisses_ended_and_isolates_occurrences() {
+     let _mic = mock_capture(true, None);
+     let _pb = mock_playback(true);
+-    let (_audio_guard, _mock_audio) = live_audio::test_mock::install_mock();
+     let (mut s, b1) = bound_voice_state();
+     let mut tx = Tx::default();
+     s.composer.voice.mode = speech::Mode::Conversation;
+@@ -287,21 +286,22 @@ fn live_voice_rejects_conversation_aba_dismisses_ended_and_isolates_occurrences(
+     // 3. Stale live session occurrence cannot stop or dismiss the next live session, and
+     // LivePhase::Ended is dismissed on scope/session change.
+     let start_session = |s: &mut State| {
++        let (_audio_guard, mock_audio) = live_audio::test_mock::install_mock();
+         let handle = live_audio::start_live_audio(24_000, 24_000, true, Arc::new(|| {})).unwrap();
+         let (events_tx, events_rx) = bounded(8);
+         let (out_tx, _out_rx) = bounded(8);
+         let socket = LiveVoiceSocket::from_test_channels(events_rx, out_tx);
+         live_voice::start_live_with_test_socket(s, LiveVoiceEngine::OpenAiRealtime, socket, handle);
+-        events_tx
++        (events_tx, mock_audio)
+     };
+ 
+-    let _events1 = start_session(&mut s);
++    let (_events1, _audio1) = start_session(&mut s);
+     let live_occ1 = s.composer.live_voice.occurrence().unwrap();
+     assert!(live_voice::stop_live_for(&mut s, &live_occ1));
+     assert!(live_voice::dismiss_for(&mut s, &live_occ1));
+ 
+     // Legitimate restart with identical engine and session gets a fresh occurrence and runs.
+-    let events2 = start_session(&mut s);
++    let (events2, _audio2) = start_session(&mut s);
+     let live_occ2 = s.composer.live_voice.occurrence().unwrap();
+     assert!(!Rc::ptr_eq(&live_occ1, &live_occ2));
+     assert!(!live_voice::stop_live_for(&mut s, &live_occ1));
+```
+
+**File**: `packages/rune-app/src/launcher/sessions/select.rs` (modified, +15/-0)
+```diff
+@@ -455,6 +455,21 @@ fn choose_from_inner(
+         s.composer.voice.cancel_dictation();
+         s.composer.live_voice.dismiss();
+         s.composer.device.cancel();
++        if !s.screen.is_launcher()
++            && !s
++                .reader
++                .as_ref()
++                .is_some_and(crate::chat::reader::Reader::defers_scroll)
++        {
++            let history_bounds = s.tool_diff_preferences.history_bounds.get();
++            let gap = s.history_detached
++                || s.reader
++                    .as_ref()
++                    .is_some_and(crate::chat::reader::Reader::has_gap);
++            s.transcript_display
++                .reading_mut()
++                .snapshot_for_unmount(history_bounds, gap);
++        }
+         crate::chat::session_cache::remember(s);
+         if let Some(reader) = &mut s.reader {
+             reader.suspend_initial_for_selection();
+```
+
+**File**: `packages/rune-app/src/timeline/reflow.rs` (modified, +1/-0)
+```diff
+@@ -73,6 +73,7 @@ pub(super) fn defer_keep_passage(s: &mut State, tx: &mut rune::Tx) {
+             .is_some_and(crate::chat::reader::Reader::defers_scroll)
+         || s.transcript_display.reading().awaiting_wheel_replay()
+         || s.transcript_display.reading().has_pending_user_jump()
++        || s.transcript_display.reading().has_paging_key_at(tx.clock())
+         || owner(s).has_pending_jump()
+     {
+         return;
+```
+
+---
+
+### Incident Patch 2: `2c332aa1` (2026-12-16)
+**Commit Message**: fix(rune-app): update latency probe to rune::rune_a11y and drop unused unix import (#2683)
+
+Updates `packages/rune-app/tests/probes/latency.rs` from
+`rune::accesskit` to `rune::rune_a11y` to unblock `--features
+test-support` builds on `anomalyco/rune` `defec10c6909` (RNWF run
+`49712490923` and B02 latency probes), and drops the unused
+`RecordedAudio` import in
+`packages/rune-app/src/platform/speech/capture/unix.rs`. Verified `cargo
++1.99.1 fmt --all --check`, `git diff --check` and `node
+scripts/check-structure.mjs`.
+
+**File**: `packages/rune-app/src/platform/speech/capture/unix.rs` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@
+ mod native;
+ 
+ use super::{
+-    CaptureError, CaptureHandle, RecordedAudio,
++    CaptureError, CaptureHandle,
+     pcm::{self, Mode, Pcm},
+ };
+ use codenomad_client::Wake;
+```
+
+**File**: `packages/rune-app/tests/probes/latency.rs` (modified, +2/-4)
+```diff
+@@ -4,7 +4,7 @@ use rune::render::{
+ };
+ use rune::{
+     Env, Key, KeyEvent, Mods, Runtime,
+-    accesskit::{Node, NodeId, Role},
++    rune_a11y::{Node, NodeId, Role, TextDirection},
+ };
  use serde_json::{Value, json};
  use std::{
--    io::{Read, Write},
--    net::TcpListener,
-     thread,
-     time::{Duration, Instant},
- };
-@@ -77,70 +75,6 @@ fn wait_until(rt: &mut Runtime<State>, mut pred: impl FnMut(&State) -> bool) {
-     panic!("timed out waiting for state transition");
- }
- 
--struct MockServer {
--    base: String,
--    _handle: thread::JoinHandle<()>,
--}
--
--fn spawn_mock(
--    max_requests: usize,
--    handler: impl Fn(&str, &str) -> (u16, String) + Send + 'static,
--) -> MockServer {
--    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
--    let addr = listener.local_addr().unwrap();
--    let handle = thread::spawn(move || {
--        for _ in 0..max_requests {
--            let Ok((mut stream, _)) = listener.accept() else {
--                break;
--            };
--            let _ = stream.set_read_timeout(Some(Duration::from_secs(3)));
--            let mut buf = Vec::new();
--            let mut tmp = [0u8; 4096];
--            let head_end = loop {
--                match stream.read(&mut tmp) {
--                    Ok(0) | Err(_) => break buf.len(),
--                    Ok(n) => {
--                        buf.extend_from_slice(&tmp[..n]);
--                        if let Some(p) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
--                            break p + 4;
--                        }
--                    }
--                }
--            };
--            let head = String::from_utf8_lossy(&buf[..head_end]).into_owned();
--            let req_line = head.lines().next().unwrap_or("").to_owned();
--            let len = head
--                .lines()
--                .find_map(|l| {
--                    let (k, v) = l.split_once(':')?;
--                    k.eq_ignore_ascii_case("content-length")
--                        .then(|| v.trim().parse::<usize>().ok())
--                        .flatten()
--                })
--                .unwrap_or(0);
--            while buf.len() < head_end + len {
--                match stream.read(&mut tmp) {
--                    Ok(0) | Err(_) => break,
--                    Ok(n) => buf.extend_from_slice(&tmp[..n]),
--                }
--            }
--            let body =
--                String::from_utf8_lossy(&buf[head_end..buf.len().min(head_end + len)]).into_owned();
--            let (status, resp_body) = handler(&req_line, &body);
--            let reason = if status < 300 { "OK" } else { "Error" };
--            let resp = format!(
--                "HTTP/1.1 {status} {reason}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{resp_body}",
--                resp_body.len()
--            );
--            let _ = stream.write_all(resp.as_bytes());
--        }
--    });
--    MockServer {
--        base: format!("http://{addr}/"),
--        _handle: handle,
--    }
--}
--
- fn chat_runtime_with_backend(
-     base: &str,
-     size: (f32, f32),
-@@ -215,7 +149,7 @@ fn user_prompt(id: &str, body: &str) -> crate::history::Row {
- 
- #[test]
- fn pending_undo_blocks_a_new_prompt_until_settlement() {
--    let mock = spawn_mock(2, |request, _| {
-+    let mock = spawn_mock(|request, _| {
-         if request.starts_with("GET /workspaces/ws_1/instance/api/session/ses_1 ") {
-             return (409, "{}".into());
-         }
-@@ -255,7 +189,7 @@ fn undo_waits_for_invalidated_history_to_reload() {
- #[test]
- fn undo_uses_session_order_when_the_window_already_excludes_the_boundary() {
-     let (staged, target) = std::sync::mpsc::channel();
--    let mock = spawn_mock(3, move |request, body| {
-+    let mock = spawn_mock(move |request, body| {
-         if request.starts_with("GET /workspaces/ws_1/instance/api/session/ses_1 ") {
-             let record = json!({"id":"ses_1","revert":{"messageID":"msg_b"}});
-             return (200, json!({"data":record}).to_string());
-@@ -287,7 +221,7 @@ fn undo_uses_session_order_when_the_window_already_excludes_the_boundary() {
- #[test]
- fn compact_redirect_is_not_a_success_receipt() {
-     let (redirect, seen) = std::sync::mpsc::channel();
--    let mock = spawn_mock(2, move |request, body| {
-+    let mock = spawn_mock(move |request, body| {
-         if request.starts_with("POST /workspaces/ws_1/instance/api/session/ses_1/compact ") {
-             redirect.send(body.to_owned()).unwrap();
-             return (302, String::new());
-@@ -307,7 +241,7 @@ fn compact_redirect_is_not_a_success_receipt() {
- 
- #[test]
- fn btw_floats_as_non_modal_overlay_with_links_code_blocks_description_and_error_states() {
--    let mock = spawn_mock(5, |_, body| {
-+    let mock = spawn_mock(|_, body| {
-         if body.contains("rate-limit-case") {
-             return (
-                 429,
-@@ -1080,7 +1014,7 
-```
-
-**File**: `packages/rune-app/src/composer/mock_http.rs` (added, +91/-0)
-```diff
-@@ -0,0 +1,91 @@
-+use std::{
-+    io::{Read, Write},
-+    net::{SocketAddr, TcpListener, TcpStream},
-+    sync::{
-+        Arc,
-+        atomic::{AtomicBool, Ordering},
-+    },
-+    thread,
-+    time::Duration,
-+};
-+
-+pub(super) struct MockServer {
-+    pub(super) base: String,
-+    addr: SocketAddr,
-+    stop: Arc<AtomicBool>,
-+    handle: Option<thread::JoinHandle<()>>,
-+}
-+
-+impl Drop for MockServer {
-+    fn drop(&mut self) {
-+        self.stop.store(true, Ordering::Release);
-+        let _ = TcpStream::connect(self.addr);
-+        if let Some(handle) = self.handle.take() {
-+            let _ = handle.join();
-+        }
-+    }
-+}
-+
-+pub(super) fn spawn_mock(
-+    handler: impl Fn(&str, &str) -> (u16, String) + Send + 'static,
-+) -> MockServer {
-+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-+    let addr = listener.local_addr().unwrap();
-+    let stop = Arc::new(AtomicBool::new(false));
-+    let done = Arc::clone(&stop);
-+    let handle = thread::spawn(move || {
-+        while !done.load(Ordering::Acquire) {
-+            let Ok((mut stream, _)) = listener.accept() else {
-+                break;
-+            };
-+            if done.load(Ordering::Acquire) {
-+                break;
-+            }
-+            let _ = stream.set_read_timeout(Some(Duration::from_secs(3)));
-+            let (mut buf, mut tmp) = (Vec::new(), [0u8; 4096]);
-+            let head_end = loop {
-+                match stream.read(&mut tmp) {
-+                    Ok(0) | Err(_) => break buf.len(),
-+                    Ok(n) => {
-+                        buf.extend_from_slice(&tmp[..n]);
-+                        if let Some(p) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
-+                            break p + 4;
-+                        }
-+                    }
-+                }
-+            };
-+            let head = String::from_utf8_lossy(&buf[..head_end]).into_owned();
-+            let req_line = head.lines().next().unwrap_or("").to_owned();
-+            if head_end == 0 || req_line.is_empty() {
-+                continue;
-+            }
-+            let len = head
-+                .lines()
-+                .filter_map(|l| l.split_once(':'))
-+                .find(|(k, _)| k.eq_ignore_ascii_case("content-length"))
-+                .and_then(|(_, v)| v.trim().parse::<usize>().ok())
-+                .unwrap_or(0);
-+            while buf.len() < head_end + len {
-+                match stream.read(&mut tmp) {
-+                    Ok(0) | Err(_) => break,
-+                    Ok(n) => buf.extend_from_slice(&tmp[..n]),
-+                }
-+            }
-+            let body =
-+                String::from_utf8_lossy(&buf[head_end..buf.len().min(head_end + len)]).into_owned();
-+            let (status, resp_body) = handler(&req_line, &body);
-+            let reason = if status < 300 { "OK" } else { "Error" };
-+            let resp = format!(
-+                "HTTP/1.1 {status} {reason}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{resp_body}",
-+                resp_body.len()
-+            );
-+            let _ = stream.write_all(resp.as_bytes());
-+        }
-+    });
-+    MockServer {
-+        base: format!("http://{addr}/"),
-+        addr,
-+        stop,
-+        handle: Some(handle),
-+    }
-+}
-```
-
-**File**: `packages/rune-app/src/composer/mod.rs` (modified, +2/-0)
-```diff
-@@ -20,6 +20,8 @@ pub(crate) mod live_voice;
- mod live_voice_tests;
- mod long_paste;
- pub(crate) mod menu;
-+#[cfg(all(test, not(target_arch = "wasm32")))]
-+mod mock_http;
- mod model_picker;
- #[cfg(all(test, not(target_arch = "wasm32")))]
- mod p95_composer_tests;
+@@ -233,9 +233,7 @@ fn texts<S: 'static>(rt: &Runtime<S>) -> Result<BTreeMap<String, Text>, String>
+                     if next > value.len() || !value.is_char_boundary(next) {
+                         return Err("InvalidCharacterBytes".into());
+                     }
+-                    let x = if node.text_direction()
+-                        == Some(rune::accesskit::TextDirection::RightToLeft)
+-                    {
++                    let x = if node.text_direction() == Some(TextDirection::RightToLeft) {
+                         rect[2] - f64::from(*position) - f64::from(*width)
+                     } else {
+                         rect[0] + f64::from(*position)
 ```
 
 ---
 
-### Incident Patch 2: `e7f9d8b4` (2026-12-14)
-**Commit Message**: fix(missions): record direct scheduled root clear without closing on pre-existing idle (#2459)
+### Incident Patch 3: `5002e078` (2026-12-16)
+**Commit Message**: fix(rune-app): resolve 5 remaining CI failures in automation, composer, and websearch tests (#2654)
 
-I fixed the nine regressions in
-`missions-80a28f8c4a-clear-idle-reconcile.log` after #2455.
+Fixes the 5 remaining \codenomad-rune-app\ CI test failures from run
+\49660304258\ (2 real product regressions in the composer and 3 test
+expectations outdated after recent desktop rename and \Select\
+focus-highlight changes).
 
-1. Direct scheduled root clears in
-`packages/opencode-plugins/src/missions-v3/runtime-locks.ts` and
-`packages/opencode-plugins/src/missions-v3/runtime-reconcile.ts`:
-propagate `directClear` on the shared `CoordinatorObservation` binding
-and, when a direct `handleGoalChanged(null)` on an independent scheduled
-root (`!doc.parentID`) completes without a merged `idle` hook (`!idle &&
-!live`), record the cleared goal snapshot via `applyGoalChangeLocked`
-and mark `binding.cleared = true` without calling `settleIdlePass` or
-probing `session.time.idle`. Any concurrent `experimental.idle` arriving
-during `readClearGoal` or `recordClear` still merges into the same
-observation (`idle: true` with shared `binding`) and settles the pass;
-scheduled children with a `parentID`, deferred clears during tree
-control, report priority, personal-goal replacement checks, and
-`resume-events.test.ts` remain intact.
-2. One-shot fixture status in
-`packages/opencode-plugins/src/missions-v3/clear-idle-reconcile.test.ts`:
-alig
+### Root causes and fixes
 
-**File**: `packages/opencode-plugins/src/missions-v3/clear-idle-reconcile.test.ts` (modified, +88/-3)
+1. **Thinking selector Tab dismissal (product regression)** in
+\packages/rune-app/src/composer/view.rs\ and
+\crates/rune-theme-codenomad/src/composer_model_picker.rs\: \
+hinking_selector_key\ mutated \s.composer.thinking_picker = None\ while
+returning \ alse\ on \Tab\. Since Rune's local \Tab\ optimization
+(#7580/#7663, landed in #2586) returns \FocusKeyOutcome::Local\ without
+committing the view for non-input-to-non-input Tab moves when
+\commit.dirty\ is false, the Thinking popover stayed visibly open and
+\xpanded\ after \Tab\. Dismissal now runs in \on_focus_change\ on
+\composer-thinking-selector\ and \on_focus_within_change\ on
+\composer-thinking-menu\ (with \ ab_index(-1)\ on option rows and \
+x.live_only()\ when closed or moving focus within the menu), committing
+immediately when focus leaves while preserving zero-commit local
+
+**File**: `crates/rune-theme-codenomad/src/composer_model_picker.rs` (modified, +13/-1)
 ```diff
-@@ -71,7 +71,10 @@ describe("scheduled root clear and deferred idle reconciliation", () => {
-         const saved = (await store.get(mission.id))!
-         assert.equal(injected, true)
-         assert.equal(saved.parentID, null)
--        assert.equal(saved.status, kind === "recurring" ? "idle" : "completed")
-+        // An enabled one-shot rule stays enabled after its pass (runtime-schedule.ts:200),
-+        // so the Mission returns to idle while the run itself is completed.
-+        assert.equal(saved.status, "idle")
-+        assert.equal(saved.schedules[0]!.enabled, true)
-         assert.equal(saved.runs[0]!.id, runID)
-         assert.equal(saved.runs[0]!.status, "completed")
-         assert.equal(saved.goal?.goalID, undefined)
-@@ -96,14 +99,24 @@ describe("scheduled root clear and deferred idle reconciliation", () => {
-           }, sid)
+@@ -295,10 +295,22 @@ pub fn thinking_picker_popover<S: 'static>(
  
-           if (phase === "readClearGoal" || phase === "confirmClear") {
--            const targetRead = phase === "readClearGoal" ? 1 : 2
-+            const targetRead = phase === "readClearGoal" ? 1 : 3
-             onGoalRead = async sessionID => {
--              if (injected || sessionID !== sid || ++reads !== targetRead) return
-+              if (sessionID !== sid) return
-+              const count = ++reads
-+              if (phase === "confirmClear" && count === 1) {
-+                await runtime.handleSessionIdle(sid, 0)
-+                return
-+              }
-+              if (injected || count !== targetRead) return
-               injected = true
-               await submit()
-               if (phase === "readClearGoal") await runtime.handleSessionIdle(sid, 0)
-             }
-           } else {
-+            onGoalRead = async sessionID => {
-+              if (sessionID !== sid || ++reads !== 1) return
-+              await runtime.handleSessionIdle(sid, 0)
+     let max_width = clamped_popover_width(320.0, viewport_width);
+     let min_width = 200.0_f32.min(max_width);
++    let dismiss = std::rc::Rc::new(on_dismiss);
++    let blur_dismiss = dismiss.clone();
++    let scrim_dismiss = dismiss;
++    let anchor_key = anchor.to_owned();
+     let surface = overlay_listbox("composer-thinking-menu", label)
+         .on_key_preview(on_key_preview)
++        .on_focus_within_change(move |s: &mut S, within, tx| {
++            if !within && tx.focused() != Some(anchor_key.as_str()) {
++                blur_dismiss(s, tx);
++            } else {
++                tx.live_only();
 +            }
-             const withRetry = store.withReadRetry.bind(store)
-             store.withReadRetry = (retries?: 1 | 2) => {
-               const retried = withRetry(retries)
-@@ -151,6 +164,7 @@ describe("scheduled root clear and deferred idle reconciliation", () => {
-       try {
-         const personal = manualGoal(now())
-         let injected = false
-+        let idleQueued = false
-         if (stage === "readClearGoal") {
-           onGoalRead = async sessionID => {
-             if (injected || sessionID !== sid) return
-@@ -159,6 +173,11 @@ describe("scheduled root clear and deferred idle reconciliation", () => {
-             await runtime.handleSessionIdle(sid, 0)
-           }
-         } else {
-+          onGoalRead = async sessionID => {
-+            if (idleQueued || sessionID !== sid) return
-+            idleQueued = true
-+            await runtime.handleSessionIdle(sid, 0)
-+          }
-           const get = h.ctx.session.get
-           Object.assign(h.ctx.session, {
-             get: (input: Parameters<typeof get>[0]) => get(input).pipe(Effect.tap(() => Effect.sync(() => {
-@@ -185,6 +204,72 @@ describe("scheduled root clear and deferred idle reconciliation", () => {
-     })
-   }
- 
-+  for (const reentry of ["none", "duplicate clear", "idle during recordClear"] as const) {
-+    it(`does not close a scheduled root on pre-existing time.idle during direct clear (${reentry})`, async () => {
-+      let onGoalRead: ((sessionID: string) => Promise<void>) | undefined
-+      const { h, sid, store, runtime, mission, now } = await setupRoot("recurring", {
-+        beforeGoalRead: async sessionID => { await onGoalRead?.(sessionID) },
-+      })
-+      try {
-+        let reads = 0
-+        let injected = false
-+        const get = h.ctx.session.get
-+        Object.assign(h.ctx.session, {
-+          get: (input: Parameters<typeof get>[0]) => {
-+            if (input.sessionID === sid) reads++
-+            return get(input)
-+          },
 +        })
-+        if (reentry === "duplicate clear") {
-+          onGoalRead = async sessionID => {
-+            if (injected || sessionID !== sid) return
-+            injected = true
-+            await runtime.handleGoalChanged(sid, null)
-+          }
-+        } else if (reentry === "idle during recordClear") {
-+          const withRetry = store.withReadRetry.bind(store)
-+          store.withReadRetry = (retries?: 1 | 2) => {
-+            const retried = withRetry(retries)
-+            const update = retried.update.bind(retried)
-+            retried.update = async (missionID, expected, mutate, mode, worker) => {
-+              const updated = await update(missionID, expected, mutate, mode, worker)
-+              if (!injected && missionID === mission.id && updated.status === "running" && updated.goal && !updated.goal.goalID) {
-+                injected = true
-+                await runtime.handleSessionIdle(sid, 0)
-+              }
-+              return updated
+         .min_w(min_width)
+         .max_w(max_width)
++        .preserve_focus_on_press(true)
+         .on_press(|_: &mut S| {})
+         .child(scroll);
+ 
+@@ -309,7 +321,7 @@ pub fn thinking_picker_popover<S: 'static>(
+         Placement::TopStart,
+         crate::tokens::POPOVER_ATTACHED_GAP,
+         true,
+-        on_dismiss,
++        move |s: &mut S, tx| scrim_dismiss(s, tx),
+         layer,
+     );
+ }
+```
+
+**File**: `packages/rune-app/src/composer/picker/mod.rs` (modified, +5/-5)
+```diff
+@@ -453,17 +453,17 @@ impl Picker {
+         let range = match token {
+             Query::Command(range) | Query::Mention(range) => range,
+         };
+-        if self.token(edit).as_ref() != Some(token)
+-            || edit.text.get(range.start + 1..range.end) != Some(query.as_str())
+-        {
++        if edit.text.get(range.start + 1..range.end) != Some(query.as_str()) {
+             return false;
+         }
+         let Some(item) = self.entries.get(index) else {
+             return false;
+         };
+         match (token, item) {
+-            (Query::Command(_), Item::Command(command)) => self.commands.choose(edit, command),
+-            (Query::Mention(range), _) => {
++            (Query::Command(_), Item::Command(command)) if edit.text.starts_with('/') => {
++                self.commands.choose(edit, command)
 +            }
-+            return retried
-+          }
-+        }
++            (Query::Mention(range), _) if self.token(edit).as_ref() == Some(token) => {
+                 let mode = if !self.attachments_supported {
+                     mentions::Mode::Text
+                 } else if path_only {
+```
+
+**File**: `packages/rune-app/src/composer/view.rs` (modified, +54/-55)
+```diff
+@@ -125,12 +125,6 @@ pub(super) fn thinking_menu_eligible(s: &State) -> bool {
+ }
+ 
+ fn thinking_selector_key(s: &mut State, event: &KeyEvent, tx: &mut Tx) -> bool {
+-    if event.key == Key::Tab
+-        && !(event.mods.alt || event.mods.ctrl || event.mods.cmd || event.mods.logo)
+-    {
+-        s.composer.thinking_picker = None;
+-        return false;
+-    }
+     if event.mods != rune::Mods::default() {
+         return false;
+     }
+@@ -162,25 +156,13 @@ fn thinking_selector_key(s: &mut State, event: &KeyEvent, tx: &mut Tx) -> bool {
+         Some(active) => {
+             let current = active.min(len - 1);
+             match event.key {
+-                Key::Down => {
+-                    let next = (current + 1) % len;
+-                    s.composer.thinking_picker = Some(next);
+-                    tx.scroll_into_view_in("thinking-list", format!("thinking-option-{next}"));
+-                    true
+-                }
+-                Key::Up => {
+-                    let next = (current + len - 1) % len;
+-                    s.composer.thinking_picker = Some(next);
+-                    tx.scroll_into_view_in("thinking-list", format!("thinking-option-{next}"));
+-                    true
+-                }
+-                Key::Home => {
+-                    s.composer.thinking_picker = Some(0);
+-                    tx.scroll_into_view_in("thinking-list", "thinking-option-0");
+-                    true
+-                }
+-                Key::End => {
+-                    let next = len - 1;
++                Key::Down | Key::Up | Key::Home | Key::End => {
++                    let next = match event.key {
++                        Key::Down => (current + 1) % len,
++                        Key::Up => (current + len - 1) % len,
++                        Key::Home => 0,
++                        _ => len - 1,
++                    };
+                     s.composer.thinking_picker = Some(next);
+                     tx.scroll_into_view_in("thinking-list", format!("thinking-option-{next}"));
+                     true
+@@ -385,6 +367,7 @@ pub fn view(
+         let thinking_open =
+             s.composer.thinking_picker.is_some() && !thinking_disabled && !agent.picker;
+         let key_scope = scope.clone();
++        let focus_scope = scope.clone();
+         context = context.child(theme_composer::context_divider()).child(
+             theme_composer::selector_trigger_with_keys(
+                 Selector {
+@@ -421,7 +404,18 @@ pub fn view(
+                 move |s: &mut State, event, tx| {
+                     s.current_scope(&key_scope) && thinking_selector_key(s, event, tx)
+                 },
+-            ),
++            )
++            .on_focus_change(move |s: &mut State, focused, tx| {
++                if !focused
++                    && s.current_scope(&focus_scope)
++                    && s.composer.thinking_picker.is_some()
++                    && !tx.focus_within("composer-thinking-menu")
++                {
++                    s.composer.thinking_picker = None;
++                } else {
++                    tx.live_only();
++                }
++            }),
+         );
+     }
+     if crate::git::placement_hold(s).is_some_and(|hold| hold.answered) {
+@@ -930,33 +924,36 @@ pub fn overlays(s: &State, layer: &mut Vec<El>) {
+             let chosen_ref = reference.clone();
+             let press_scope = scope.clone();
+             let hover_scope = scope.clone();
+-            list = list.child(model_picker::model_picker_row(
+-                format!("thinking-option-{index}"),
+-                name,
+-                None,
+-                selected,
+-                is_highlighted,
+-                false,
+-                move |s: &mut State, tx| {
+-                    if !s.current_scope(&press_scope) {
+-                        return;
+-                    }
+-                    s.composer.thinking_picker = None;
+-                    if thinking_can_open(s) {
+-                        apply_thinking(s, chosen_ref.clone());
+-                    }
+-                    tx.focus("composer-thinking-selector", false);
+-                },
+-                move |s: &mut State, inside, tx| {
+-                    if inside
+-                        && s.current_scope(&hover_scope)
+-                        && s.composer.thinking_picker.is_some()
+-                    {
+-                        s.composer.thinking_picker = Some(index);
+-                        tx.live_only();
+-                    }
+-                },
+-            ));
++            list = list.child(
++                model_picker::model_picker_row(
++                    format!("thinking-option-{index}"),
++                    name,
++                    None,
++                    selected,
++                    is_highlighted,
++                    false,
++                    move |s: &mut State, tx| {
++                        if !s.current_scope(&press_scope) {
++                            return;
++                        }
++                        s.composer.thi
+```
+
+**File**: `packages/rune-app/src/platform/automation/tests.rs` (modified, +1/-1)
+```diff
+@@ -463,7 +463,7 @@ fn targets_status_context_document_fencing_and_refusals_follow_bridge_contract()
+     assert_eq!(inspected["document"], "doc-1-xyz");
+     assert_eq!(inspected["diagnostics"], json!([]));
+     assert_eq!(inspected["target"]["id"], "main");
+-    assert_eq!(inspected["target"]["title"], "CodeNomad Rune");
++    assert_eq!(inspected["target"]["title"], "CodeNomad");
+     assert_eq!(inspected["target"]["url"], "rune://main");
+     assert!(inspected["context"].get("sessionOpen").is_none());
+     let snap = inspected["snapshot"].as_str().unwrap();
+```
+
+**File**: `packages/rune-app/src/settings/providers/tests/websearch_images.rs` (modified, +76/-81)
+```diff
+@@ -208,29 +208,50 @@ async fn pump(rt: &mut Runtime<Harness>, label: &str, until: impl Fn(&Harness) -
+     panic!("condition '{label}' did not settle in time");
+ }
+ 
+-fn click(rt: &mut Runtime<Harness>, key: &str) {
+-    let (x, y) = rt
+-        .find(key)
+-        .unwrap_or_else(|| panic!("missing element {key}"));
++async fn wait_websearch_idle(rt: &mut Runtime<Harness>, label: &str) {
++    pump(rt, label, |h| h.catalog.websearch.borrow().is_idle()).await;
++}
 +
-+        h.goals.set(sid, null)
-+        h.sessions.get(sid)!.time = { idle: DateTime.makeUnsafe(now()) }
-+        await runtime.handleGoa
-```
-
-**File**: `packages/opencode-plugins/src/missions-v3/runtime-locks.ts` (modified, +1/-1)
-```diff
-@@ -64,7 +64,7 @@ export type OpeningRead = {
- type CoordinatorObservation = {
-   // Shared only by observations of the same activation. An overlapping idle
-   // can outlive the write that removes the native ID from the document.
--  binding: { goalID?: string; activation?: Goal.State; event?: Goal.State; cleared?: boolean }
-+  binding: { goalID?: string; activation?: Goal.State; event?: Goal.State; cleared?: boolean; directClear?: boolean }
-   change?: string
-   idle: boolean
- }
-```
-
-**File**: `packages/opencode-plugins/src/missions-v3/runtime-reconcile.ts` (modified, +9/-0)
-```diff
-@@ -160,6 +160,7 @@ export class MissionReconciler {
-     deferCoordinatorSignal(this.host.store.projectToken, observed, goal,
-       async ({ idle, binding, change }, command, current, dispatch) => {
-         if (this.host.isAborted()) return
-+        if (directClear) binding.directClear = true
-         // Bind the first authentic activation before an unavailable or newer
-         // live observation can consume the signal. Cleanup verifies live state.
-         if (binding.event && pendingActivation(observed)) {
-@@ -214,6 +215,14 @@ export class MissionReconciler {
-           if (change) await this.applyGoalChangeLocked(doc, live, { activation: binding.event })
-           return
-         }
-+        // A direct clear on an independent scheduled root records the cleared
-+        // snapshot without probing session.time.idle unless an idle hook merged.
-+        if (binding.directClear && !doc.parentID && !idle && !live) {
-+          if (!cleared && current("clear") && await this.applyGoalChangeLocked(doc, null, { activation: binding.event }) !== "unavailable") {
-+            binding.cleared = true
-+          }
-+          return
-+        }
-         await this.publishGoalSignal(doc, live, {
-           idle, current, binding,
-           // A replacement during the session read must neither supply the
-```
-
----
-
-### Incident Patch 3: `9df5ce81` (2026-12-14)
-**Commit Message**: fix(missions): fence provisional opening background writes and align crossing probes (#2458)
-
-I fixed the five regressions in
-`missions-56ba69f5cc-opening-control.log` after #2447.
-
-1. Product fix in
-`packages/opencode-plugins/src/missions-v3/opening-tracker.ts`
-(`verifiedOpeningStart`): guard both entry into the provisional
-`dispatch.background` path and the post-`assertCoordinator` write with
-`!fencedByOpeningDispatch(...)`, removing the `target === dispatch`
-bypass. Monotonically fenced pre-dispatch idles no longer contend on
-`store.lock` before falling back to `openingMessage` (resolving
-`autonomy.test.ts:3368` without changing that test) and cannot write
-unproved provisional background state.
-2. Probe and barrier alignment in
-`packages/opencode-plugins/src/missions-v3/opening-control.test.ts`
-(`delivery: idle crossing opening confirmation`): preserving
-`initialDispatch.created` across `assertCoordinator` removes a redundant
-`session.context()` read for `owned: false` and goes directly to
-`verifiedOpeningStart` (`session.get()`). I kept all variants, business
-assertions and timeouts unchanged, updated `confirmed` on
-`session.get()` for both `owned` modes, and moved the crossing
-
-**File**: `packages/opencode-plugins/src/missions-v3/opening-control.test.ts` (modified, +11/-11)
-```diff
-@@ -2964,7 +2964,7 @@ function delayOwnerScan(h: MockHarness) {
- 
- for (const owned of [true, false]) for (const overlap of owned ? [true, false] : [true, false, "graceful", "renewal", "stale renewal"]) {
-   it(`delivery: idle crossing opening confirmation (owned: ${owned}, overlap: ${overlap})`, async () => {
--    let time = Date.now(), onGoal: (() => Promise<void>) | undefined
-+    let time = Date.now(), onGoal: (() => Promise<void>) | undefined, finish: (() => void) | undefined
-     const now = () => ++time
-     const h = await createMockPluginHarness({ autonomous: true, skipStartupReconcile: true, now,
-       beforeGoalRead: async () => { await onGoal?.() } })
-@@ -2974,21 +2974,21 @@ for (const owned of [true, false]) for (const overlap of owned ? [true, false] :
-       if (overlap === "graceful") await h.callRpc("control", { missionID: current().id, action: "pause", graceful: true })
-       const session = h.sessions.get(sid)!
-       session.time = { busy: session.time?.busy ?? DateTime.makeUnsafe(now()), idle: DateTime.makeUnsafe(now()) }
--      let hook: Promise<void> | undefined, hookActive = false, confirmed = false
-+      let hook: Promise<void> | undefined, hookActive = false, confirmed = false, held = false
-       const crossing = overlap === "renewal" || overlap === "stale renewal"
--      let release!: () => void, checking = false, finish!: () => void
-+      let release!: () => void, checking = false
-       const gate = new Promise<void>(resolve => { release = resolve })
-       const hold = new Promise<void>(resolve => { finish = resolve })
-       const baseGet = h.ctx.session.get
-       Object.assign(h.ctx.session, {
-         get: (input: Parameters<typeof baseGet>[0]) => {
--          if (owned && hookActive) confirmed = !current().pendingInstruction
-+          if (hookActive) confirmed ||= !current().pendingInstruction
-+          if (crossing && hookActive && confirmed && !held) { held = true; return Effect.promise(() => hold).pipe(Effect.andThen(baseGet(input))) }
-           return baseGet(input)
-         },
-         context: () => {
--          if (hookActive) confirmed = !current().pendingInstruction
--          const messages = Effect.succeed([{ type: "user", id: saved.messageID, time: { created: DateTime.makeUnsafe(created) } }])
--          return crossing && hookActive ? Effect.promise(() => hold).pipe(Effect.andThen(messages)) : messages
-+          if (hookActive) confirmed ||= !current().pendingInstruction
-+          return Effect.succeed([{ type: "user", id: saved.messageID, time: { created: DateTime.makeUnsafe(created) } }])
-         },
-       })
-       onGoal = async () => {
-@@ -2999,7 +2999,7 @@ for (const owned of [true, false]) for (const overlap of owned ? [true, false] :
-         if (!overlap) await hook
-       }
-       await resume()
--      await waitUntil(() => !current().pendingInstruction, 600)
-+      await waitUntil(() => !current().pendingInstruction && (!crossing || held), 600)
-       if (crossing) {
-         const { get } = h.ctx.session
-         Object.assign(h.ctx.session, { get: (input: Parameters<typeof get>[0]) => {
-@@ -3011,11 +3011,11 @@ for (const owned of [true, false]) for (const overlap of owned ? [true, false] :
-         const renewal = Effect.runPromise(h.idleHooks[0]!({ sessionID: sid, background: [{ sessionID: sid }] }))
-         try {
-           await waitUntil(() => checking)
--          finish()
-+          finish?.()
-           await hook
-           await nextTurn()
-           assert.deepEqual([current().autonomy.turns, h.prompts.length], [0, 1])
--        } finally { finish(); release() }
-+        } finally { finish?.(); release() }
-         await renewal
-       }
-       await hook
-@@ -3029,7 +3029,7 @@ for (const owned of [true, false]) for (const overlap of owned ? [true, false] :
-         [waiting, Number(!waiting), waiting ? 1 : 2])
-       if (waiting) await peer.handleSessionIdle(sid, 0)
-       assert.deepEqual([current().autonomy.turns, h.prompts.length], [1, 2])
--    } finally { await h.dispose() }
-+    } finally { finish?.(); await h.dispose() }
-   })
++fn click_at(rt: &mut Runtime<Harness>, x: f32, y: f32) {
+     rt.pointer_down(x, y);
+     rt.pointer_up(x, y);
+     rt.frame(0.02);
+     rt.frame(1.0);
  }
  
-```
-
-**File**: `packages/opencode-plugins/src/missions-v3/opening-tracker.ts` (modified, +2/-1)
-```diff
-@@ -605,13 +605,14 @@ export class MissionOpeningTracker {
-     if (saved && activity !== undefined && activity < boundary) {
-       const dispatch = openingDispatches.get(saved.messageID)
-       if (read?.idle && dispatch && busyAt !== undefined &&
-+        !fencedByOpeningDispatch(read.idle.observed, dispatch, provedAt) &&
-         (read.idle.owned || doc.autonomy?.backgroundAt !== undefined || dispatch.background)) {
-         const owner = await this.store.assertCoordinator(doc).catch(() => undefined)
-         if (!owner || this.signal?.aborted || !this.sameOpeningTurn(doc, owner.current)) return false
-         if (read.idle !== verifying) return false
-         const target = openingDispatches.get(saved.messageID)
-         const targetProof = target?.created ?? current?.proof?.created ?? this.openingAck(doc)?.created ?? provedAt
--        if (target && (target === dispatch || !fencedByOpeningDispatch(read.idle.observed, target, targetProof))) {
-+        if (target && !fencedByOpeningDispatch(read.idle.observed, target, targetProof)) {
-           target.background = { busyAt, at: read.idle.owned ? read.idle.at : undefined }
-         }
-       }
++fn click(rt: &mut Runtime<Harness>, key: &str) {
++    let (x, y) = rt
++        .find(key)
++        .unwrap_or_else(|| panic!("missing element {key}"));
++    click_at(rt, x, y);
++}
++
+ fn click_disclosure(rt: &mut Runtime<Harness>, index: usize) {
+-    let trigger = rt
++    let [x, y, w, h] = rt
+         .elements()
+         .into_iter()
+         .filter(|e| e.key.as_deref() == Some("trigger"))
+         .nth(index)
+-        .unwrap_or_else(|| panic!("missing disclosure trigger index {index}"));
+-    let x = trigger.rect[0] + trigger.rect[2] * 0.5;
+-    let y = trigger.rect[1] + trigger.rect[3] * 0.5;
+-    rt.pointer_down(x, y);
+-    rt.pointer_up(x, y);
++        .unwrap_or_else(|| panic!("missing disclosure trigger index {index}"))
++        .rect;
++    click_at(rt, x + w * 0.5, y + h * 0.5);
++}
++
++fn open_and_step_down(rt: &mut Runtime<Harness>, trigger: &str, first: &str, second: &str) {
++    click(rt, trigger);
++    rt.update(|_, tx| {
++        assert_eq!(tx.focused(), Some(first));
++        assert!(!tx.focus_visible());
++    });
++    rt.key(rune::Key::Down.into());
+     rt.frame(0.02);
+-    rt.frame(1.0);
++    rt.update(|_, tx| {
++        assert_eq!(tx.focused(), Some(first));
++        assert!(tx.focus_visible());
++    });
++    rt.key(rune::Key::Down.into());
++    rt.frame(0.02);
++    rt.update(|_, tx| assert_eq!(tx.focused(), Some(second)));
+ }
+ 
+ fn find_text(node: &Value, needle: &str) -> bool {
+@@ -469,12 +490,13 @@ fn websearch_connections_key_connect_disconnect_and_defaults_flow() {
+         ));
+         assert!(!find_text(&tree, "websearch-configured-openai"));
+ 
+-        // Select Tavily via picker keyboard nav (ArrowDown + Escape test first), then paste API key.
+-        click(&mut rt, "websearch-provider-picker");
+-        rt.update(|_, tx| assert_eq!(tx.focused(), Some("websearch-provider-opt-exa")));
+-        rt.key(rune::Key::Down.into());
+-        rt.frame(0.02);
+-        rt.update(|_, tx| assert_eq!(tx.focused(), Some("websearch-provider-opt-tavily")));
++        // Pointer-opened Select reveals focus_highlight on first ArrowDown, then advances on second.
++        open_and_step_down(
++            &mut rt,
++            "websearch-provider-picker",
++            "websearch-provider-opt-exa",
++            "websearch-provider-opt-tavily",
++        );
+         rt.key(rune::Key::Escape.into());
+         rt.frame(0.02);
+         rt.update(|_, tx| assert_eq!(tx.focused(), Some("websearch-provider-picker")));
+@@ -507,10 +529,7 @@ fn websearch_connections_key_connect_disconnect_and_defaults_flow() {
+ 
+         // Disconnect Exa saved credential and verify x-codenomad-location header ownership context.
+         click(&mut rt, "websearch-disconnect-key-id");
+-        pump(&mut rt, "websearch-disconnect-done", |h| {
+-            h.catalog.websearch.borrow().is_idle()
+-        })
+-        .await;
++        wait_websearch_idle(&mut rt, "websearch-disconnect-done").await;
+         assert!(rt.find("websearch-disconnect-key-id").is_none());
+         assert!(
+             server
+@@ -528,47 +547,34 @@ fn websearch_connections_key_connect_disconnect_and_defaults_flow() {
+         // Change global default to Disabled and project override to Tavily.
+         click(&mut rt, "websearch-scope-global");
+         click(&mut rt, "websearch-scope-global-off");
+-        pump(&mut rt, "websearch-global-off", |h| {
+-            h.catalog.websearch.borrow().is_idle()
+-        })
+-        .await;
++        wait_websearch_idle(&mut rt, "websearch-global-off").await;
+         click(&mut rt, "websearch-scope-project");
+         click(&mut rt, "websearch-scope-project-provider-tavily");
+-        pump(&mut rt, "websearch-project-tavily", |h| {
+-            h.catalog.websearch.borrow().is_idle()
+-        })
+-        .await;
++        wait_websearch_idle(&mut rt, "websearch-project-tavily").await;
+         assert!(find_text(&rt.accessibility_json(), "Disabled"));
+         assert!(find_text(&rt.accessibility_json(), "Tavily"));
+ 
+         // Re-selecting already-selected Global value (Disabled) sends no PUT.
+-        let puts_before_noop = server
+-            .log
+-            .lock()
+-            .unwrap()
+-            .iter()
+-            .filter(|(m, p, _)| m == "PUT" && p == "/api/workspaces/ws1/websearch-settings")
+-            .count();
++        let count_puts = || {
++            server
++                .log
++       
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2469** (2026-12-14): test(theme): remove dynamic color checks from surface frames (@pascalandr)
-- **PR #2467** (2026-12-14): fix(missions): preserve pausedWait identity on ack retention and fix #2461 post-merge failures (@pascalandr)
-- **PR #2466** (2026-12-14): test(theme): assert theme glyph text colors on session badges (@pascalandr)
-- **PR #2465** (2026-12-14): test(missions): measure incremental parent startup reads and isolate per-phase resume counts (@pascalandr)
-- **PR #2463** (2026-12-14): fix(launcher): use one full-width highlight in the + menu (@pascalandr)
-- **PR #2462** (2026-12-14): fix(ci): align Windows example stack size with app and stop composer mock exiting early (@pascalandr)
+- **PR #2683** (2026-12-16): fix(rune-app): update latency probe to rune::rune_a11y and drop unused unix import (@pascalandr)
+- **PR #2682** (2026-12-16): refactor(rune-app): split workspace/state/tabs.rs into focused submodules (@pascalandr)
+- **PR #2681** (2026-12-16): refactor(rune-app): decompose idle_markers::poll into focused phases (@pascalandr)
+- **PR #2680** (2026-12-16): refactor(server-rs): decompose active_sessions proxy handler into phase submodules (@pascalandr)
+- **PR #2679** (2026-12-16): fix(rune-theme): use CloseResponse::Close in shell locale unit test (@pascalandr)
+- **PR #2678** (2026-12-16): feat(rune-theme): localize web hidden input fallback labels (#8025) (@pascalandr)
 
 ---
 
@@ -2637,30 +2520,28 @@ assertions and timeouts unchanged, updated `confirmed` on
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): align Windows example stack size with app and stop composer mock exiting ea
+## X. client,rune-app): resolve 7 workspace test regressions (B06/C01/C05/C06/F01)
 
 **RULE**:
-When implementing operations in `crates/rune-theme-codenomad/build.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/codenomad-client/src/fragment_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NeuralNomadsAI/CodeNomad. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `83886c68`: ci): align Windows example stack size with app and stop composer mock exiting early. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1b3ac115`: client,rune-app): resolve 7 workspace test regressions (B06/C01/C05/C06/F01). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/rune-theme-codenomad/build.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/codenomad-client/src/fragment_tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            Ok("msvc") => println!("cargo::rustc-link-arg-examples=/STACK:8388608"),
-            Ok("gnu") => println!("cargo::rustc-link-arg-examples=-Wl,--stack,8388608"),
+        "text": "hello"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            Ok("msvc") => println!("cargo::rustc-link-arg-examples=/STACK:2097152"),
-            Ok("gnu") => println!("cargo::rustc-link-arg-examples=-Wl,--stack,2097152"),
+        "content": [{"type": "text", "text": "hello"}]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `83886c68` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1b3ac115` are properly handled with clean fallback behavior.

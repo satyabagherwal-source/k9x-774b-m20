@@ -4,24 +4,24 @@
 {
   "source_repository": "MaterializeInc/materialize",
   "source_url": "https://github.com/MaterializeInc/materialize",
-  "source_version": "1c793a9f",
+  "source_version": "4bdf9436",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-13T20:16:56.535Z",
+  "timestamp": "2026-12-16T05:05:48.965Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-materializeinc-materialize",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `1c793a9f`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-13T20:16:56.535Z`  
+> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `4bdf9436`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-16T05:05:48.965Z`  
 > **Learning ID**: `learn-github-materializeinc-materialize`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from MaterializeInc/materialize:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T20:16:54.741Z  
+> **Harvest Timestamp**: 2026-12-16T05:05:46.892Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1095,13 +1095,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41635** (2026-12-13): **test: add regression tests for two fixed bugs**
-  *Symptoms*: Two bugs were fixed by changes that added no test for the reported case. This adds one test for each.  - **[SQL-243](https://linear.app/materializeinc/issue/SQL-243)** (fixed by #37833): `make_timestamp` with negative seconds returned a timestamp instead of an error. A new record in `dates-times.slt` expects the error. Fails on v26.35.0. - **[SQL-257](https://linear.app/materializeinc/issue/SQL-257)** (fixed when #39558 and #39559 moved read-then-writes to the OCC path): an `INSERT ... SELECT` that read a table through a view missed a write to that table that committed while it waited for its read. A new `test/cluster` workflow, adapted from the issue's repro, stalls the read on a cluster without a working replica, writes to the table, and checks that both rows were copied. Fails on v26.45.1 with the OCC path off, its production default then.  Closes: [SQL-243](https://linear.app/materializeinc/issue/SQL-243) Closes: [SQL-257](https://linear.app/materializeinc/issue/SQL-257)  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #41670** (2026-12-15): **ci: Retry up to 4 times automatically**
+  *Symptoms*: Happens more often with the move to Spot instances, see https://buildkite.com/materialize/test/builds/147164#01a27ab2-ed2e-43b7-9ef1-28ebcec81267
 
-- **Issue #41634** (2026-12-13): **limits: Verify that product limit tests exercise the intended operators**
-  *Symptoms*: Use join inputs without known unique keys and check optimized plans so tests fail if the optimizer removes the operators they measure.  Allow slow EXPLAINs to finish and isolate sink tables across runs to avoid false limits from timeouts or stale sink state.  Closes: [QAR-210](https://linear.app/materializeinc/issue/QAR-210)
-  **Post-Mortem & Fix Analysis**:
-  > ### 1. MEDIUM -- `RowsJoinCross` passes its new plan check without ever forming the cross product  `test/limits/mzcompose.py:1798`  `SELECT COUNT(*) FROM rows_input AS a1 CROSS JOIN rows_input AS a2` needs no columns, so projection pushdown arranges both inputs as `Project ()` (arity 0). Each input collapses to a single `()` record with diff N, and the `CrossJoin` multiplies two diffs. The `("CrossJoin",)` check passes and certifies the 2.0.0 series, but the find-limit result for this scenario measures `rows_input` hydration, not cross-join scaling.  <details> <summary>Details</summary>  Observed on a merge-base build (v26.56.0-dev, 1c026f7ad) with the PR's `create_rows_view` at 4M rows:  ``` cte l0 =   ArrangeBy keys=[[]] // { arity: 0 }     Project () // { arity: 0 }       ReadStorage materialize.public.rows_input ...     CrossJoin type=differential // { arity: 0 }       Get l0       Get l0 ```  The query returned `16000000000000` (1.6e13 pairs) in 71 ms. On the same data, the `RowsJ
+- **Issue #41665** (2026-12-15): **console tests: Wait for modal focus in app password tests**
+  *Symptoms*: The dialog can take focus between the click on Name and the first keystroke, leaving the required field empty and blocking submission. Wait for the dialog to take focus before interacting with the form.  https://buildkite.com/materialize/test/builds/147022#01a26e4c-4f2e-4e51-b503-3264e911858c https://buildkite.com/materialize/test/builds/146335#01a24a1d-e3a6-4bf6-91be-423b5ab10e2d https://buildkite.com/materialize/test/builds/146300#01a2458b-3870-420a-87f4-c4f16f3981a0
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1118,318 +1116,164 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fb6425bd` (2026-12-13)
-**Commit Message**: test: add regression tests for two fixed bugs (#41635)
+### Incident Patch 1: `f9a566e5` (2026-12-15)
+**Commit Message**: sql: Fix shifted values in COPY FROM without a column list (#41657)
 
-Two bugs were fixed by changes that added no test for the reported case.
-This adds one test for each.
+### Motivation
 
-- **[SQL-243](https://linear.app/materializeinc/issue/SQL-243)** (fixed
-by #37833): `make_timestamp` with negative seconds returned a timestamp
-instead of an error. A new record in `dates-times.slt` expects the
-error. Fails on v26.35.0.
-- **[SQL-257](https://linear.app/materializeinc/issue/SQL-257)** (fixed
-when #39558 and #39559 moved read-then-writes to the OCC path): an
-`INSERT ... SELECT` that read a table through a view missed a write to
-that table that committed while it waited for its read. A new
-`test/cluster` workflow, adapted from the issue's repro, stalls the read
-on a cluster without a working replica, writes to the table, and checks
-that both rows were copied. Fails on v26.45.1 with the OCC path off, its
-production default then.
+Closes: [SS-361](https://linear.app/materializeinc/issue/SS-361)
 
-Closes: [SQL-243](https://linear.app/materializeinc/issue/SQL-243)
-Closes: [SQL-257](https://linear.app/materializeinc/issue/SQL-257)
+`COPY INTO t FROM '<url>'` (CSV or Parquet, also from S3) without a
+column list could store a file's values in the wrong columns when two
+columns of `t` had the same type and `DEFAULT`, either silently or
+failing with `failed to decode Row from a record batch`.
+
+### Description
+
+Without a column list, `plan_copy_item` now takes every table column
+from the file in table order, where it used to plan each column as its
+`DEFAULT`, and parallel-workload goes back to `COPY INTO` without a
+column list.
+
+### Verification
+
+`copy-s3-roundtrip-minio.td` now dumps a table whose first two columns
+share a type and a `DEFAULT` to CSV and Parquet and loads both back
+without a column list, and roundtrips a table with a `DEFAULT now()`
+column.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ---------
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-**File**: `test/cluster/mzcompose.py` (modified, +73/-0)
+**File**: `misc/python/materialize/parallel_workload/action.py` (modified, +2/-13)
 ```diff
-@@ -3584,6 +3584,79 @@ def workflow_test_dropped_role_begin(c: Composition) -> None:
-             raise AssertionError("query succeeded after its role was dropped")
- 
- 
-+def workflow_test_read_then_write_through_view_serializable(c: Composition) -> None:
-+    """A read-then-write that reads a table through a view must see a write to
-+    that table that commits while the read-then-write waits for its read."""
-+    c.down(destroy_volumes=True)
-+    c.up("materialized")
-+
-+    c.sql("""
-+        CREATE TABLE t (id int);
-+        CREATE TABLE u (id int);
-+        INSERT INTO u VALUES (1);
-+        CREATE VIEW v AS SELECT * FROM u;
-+        CREATE CLUSTER stalled REPLICAS (
-+            dummy (
-+                STORAGECTL ADDRESSES ['nowhere:2100'],
-+                STORAGE ADDRESSES ['nowhere:2103'],
-+                COMPUTECTL ADDRESSES ['nowhere:2101'],
-+                COMPUTE ADDRESSES ['nowhere:2102'],
-+                WORKERS 1
-+            )
-+        );
-+        """)
-+
-+    cluster_id = c.sql_query("SELECT id FROM mz_clusters WHERE name = 'stalled'")[0][0]
-+
-+    # The reads that the coordinator waits for on `stalled`: a pending peek on
-+    # the coordinator's path, a subscribe on the OCC path.
-+    def pending_reads() -> set[str]:
-+        dump = json.loads(
-+            c.exec(
-+                "materialized",
-+                "curl",
-+                "-s",
-+                "localhost:6878/api/coordinator/dump",
-+                capture=True,
-+            ).stdout
-+        )
-+        reads = {
-+            peek
-+            for peek, state in dump.get("pending_peeks", {}).items()
-+            if f"cluster_id: User({cluster_id[1:]})," in state
-+        }
-+        instance = dump["controller"]["compute"]["instances"][cluster_id]
-+        return reads | set(instance["instance"]["subscribes"])
-+
-+    # The read waits until the cluster gets a real replica.
-+    def insert_from_view() -> None:
-+        with c.sql_connection() as conn:
-+            conn.autocommit = True
-+            conn.execute("SET cluster = stalled")
-+            conn.execute("INSERT INTO t SELECT * FROM v")
-+
-+    reads_before = pending_reads()
-+    thread = PropagatingThread(target=insert_from_view)
-+    thread.start()
-+    deadline = time.time() + 60
-+    while not pending_reads() - reads_before:
-+        assert time.time() < deadline, "the INSERT ... SELECT never started its read"
-+        time.sleep(0.5)
-+    c.sql("INSERT INTO u VALUES (2)")
-+    assert thread.is_alive(), "the INSERT ... SELECT finished without a replica"
-+
-+    c.sql("CREATE CLUSTER REPLICA stalled.running SIZE 'scale=1,workers=1'")
-+    thread.join(timeout=60)
-+    assert not thread.is_alive(), "the INSERT ... SELECT did not finish"
-+
-+    # It commits after the write to u, so it must have copied both rows.
-+    result = c.sql_query("SELECT id FROM t ORDER BY id")
-+    assert result == [(1,), (2,)], result
-+
-+    # Leave no replica that points nowhere for the workflows that follow.
-+    c.sql("DROP CLUSTER stalled CASCADE")
-+
-+
- def workflow_test_pgwire_metrics(c: Composition) -> None:
-     """Test metrics collected in the Adapter frontend, i.e., `pgwire.rs`"""
- 
+@@ -1074,20 +1074,12 @@ def errors_to_ignore(self, exe: Executor) -> list[str]:
+                 # CSV cannot distinguish NULL from the empty string, so the
+                 # roundtrip can produce NULLs for NOT NULL columns.
+                 "violates not-null constraint",
++                "failed to decode Row from a record batch",
+                 "timeout: error trying to connect",
+                 # COPY TO CSV writes a large-year date that COPY FROM CSV then
+                 # fails to parse back.
+                 # See https://linear.app/materializeinc/issue/SS-345
+                 "expected_dur_like_tokens can only be called with",
+-                # TODO: Reenable when SS-361 is fixed. A COPY FROM without a
+-                # column list plans every target column as its DEFAULT, and
+-                # that projection only acts as identity by accident. Expression
+-                # memoization collapses two identical default literals, so any
+-                # table with two same-type nullable columns (their defaults are
+-                # identical typed nulls) decodes a shifted row. Shifts that are
+-                # type-incompatible fail here, type-compatible ones are
+-                # inserted silently.
+-                "failed to decode Row from a record batch",
+             ]
+         )
+         if exe.db.complexity == Complexity.DDL:
+@@ -1114,10 +1106,7 @@ def run(self, exe: Executor) -> bool:
+                 return False
+             s3_obj = self.rng.choice(candidates)
+         table = s3_obj.table
+-        # TODO: Reenable the implicit column list when SS-361 is fixed:
+-        # https://linear.app/materializeinc/issue/SS-361
+-        columns = ", ".join(column.name(True) for column in s3_obj.columns)
+-        from_query = f"COPY INTO {table} ({columns}) FROM 's3://{s3_obj.bucket}/{s3_obj.key}' (FORMAT {s3_obj.format.upper()}, AWS CONNECTION = aws_conn)"
++        from_query = f"COPY INTO {table} FROM 's3://{s3_obj.bucket}/{s3_obj.key}' (FORMAT {s3_obj.format.upper()}, AWS CONNECTION = aws_conn)"
+         exe.execute(from_query, explainable=False, http=Http.NO, fetch=False)
+         # We don't know how many rows the file contained, resync the estimate
+         # from the table itself.
 ```
 
-**File**: `test/sqllogictest/dates-times.slt` (modified, +3/-0)
+**File**: `src/sql/src/plan/query.rs` (modified, +4/-1)
 ```diff
-@@ -2017,6 +2017,9 @@ SELECT make_timestamp(2020, 13, 1, 0, 0, 0)
- query error timestamp out of range
- SELECT make_timestamp(2020, 1, 1, 12, 60, 0)
+@@ -479,7 +479,10 @@ pub fn plan_copy_item(
+     //
+     // Note: This method is called for both `COPY INTO <table> FROM` and `COPY <expr> TO <external>`
+     // so it's not always guaranteed that our `item` is a table.
+-    let mfp = if let Some(table_defaults) = item.writable_table_details() {
++    let mfp = if item.writable_table_details().is_some() && columns.is_empty() {
++        // No column list means the source data has every column, in table order.
++        Some(MapFilterProject::new(table_desc.arity()))
++    } else if let Some(table_defaults) = item.writable_table_details() {
+         let mut table_defaults = table_defaults.to_vec();
  
-+query error timestamp out of range
-+SELECT make_timestamp(2000, 1, 1, 0, 0, -0.5)
+         for default in &mut table_defaults {
+```
+
+**File**: `test/testdrive/copy-s3-roundtrip-minio.td` (modified, +32/-0)
+```diff
+@@ -596,3 +596,35 @@ $ s3-verify-data bucket=copytos3 key=parquet_test/10 sort-rows=true
+ 
+ > SELECT COUNT(*) FROM (SELECT * FROM t_scalars_from_parquet EXCEPT SELECT * FROM t_scalars_src) AS diff
+ 0
 +
- # Ambiguous all-numeric dates follow the pinned DateStyle 'ISO, MDY': a one- or
- # two-digit leading field starts a month-day-year date, and a two-digit year is
- # windowed into 1970..=2069 (SQL-461).
++# Regression test for SS-361: without a column list every column comes from the
++# file and no DEFAULT is evaluated, also for two columns with the same DEFAULT.
++> CREATE TABLE t_defaults (a BIGINT DEFAULT 0, b BIGINT DEFAULT 0, c BIGINT)
++> INSERT INTO t_defaults VALUES (10, 20, 30)
++
++> COPY t_defaults TO 's3://copytos3/roundtrip/defaults_csv'
++  WITH (AWS CONNECTION = aws_conn, FORMAT = 'csv')
++
++> COPY t_defaults TO 's3://copytos3/roundtrip/defaults_parquet'
++  WITH (AWS CONNECTION = aws_conn, FORMAT = 'parquet')
++
++> COPY INTO t_defaults FROM 's3://copytos3/roundtrip/defaults_csv' (FORMAT CSV, AWS CONNECTION = aws_conn)
++
++> COPY INTO t_defaults FROM 's3://copytos3/roundtrip/defaults_parquet' (FORMAT PARQUET, AWS CONNECTION = aws_conn)
++
++> SELECT * FROM t_defaults
++10 20 30
++10 20 30
++10 20 30
++
++> CREATE TABLE t_default_now (a BIGINT, ts TIMESTAMPTZ DEFAULT now(), c BIGINT)
++> INSERT INTO t_default_now VALUES (1, '2020-01-01 00:00:00+00', 3)
++
++> COPY t_default_now TO 's3://copytos3/roundtrip/default_now'
++  WITH (AWS CONNECTION = aws_conn, FORMAT = 'csv')
++
++> COPY INTO t_default_now FROM 's3://copytos3/roundtrip/default_now' (FORMAT CSV, AWS CONNECTION = aws_conn)
++
++> SELECT * FROM t_default_now
++1 "2020-01-01 00:00:00 UTC" 3
++1 "2020-01-01 00:00:00 UTC" 3
 ```
 
 ---
 
-### Incident Patch 2: `f2db5e13` (2026-12-13)
-**Commit Message**: ci: Nightly fixes (2026-12-13) (#41622)
+### Incident Patch 2: `b11bacdb` (2026-12-15)
+**Commit Message**: ci: Require the pinned zizmor version (#41623)
 
-Based on https://buildkite.com/materialize/nightly/builds/19468 and
-https://buildkite.com/materialize/nightly/builds/19467
+Fail with the install hint before linting so local runs use the same
+checks as CI.
 
-Closes: [QAR-215](https://linear.app/materializeinc/issue/QAR-215)
+Closes: [QAR-223](https://linear.app/materializeinc/issue/QAR-223)
 
-**File**: `ci/nightly/pipeline.template.yml` (modified, +2/-1)
+**File**: `ci/test/lint-main/checks/check-zizmor.sh` (modified, +2/-2)
 ```diff
-@@ -555,7 +555,7 @@ steps:
-         label: "testdrive with AlloyDB"
-         depends_on: build-x86_64
-         timeout_in_minutes: 60
--        parallelism: 2
-+        parallelism: 3
-         inputs: [test/testdrive]
-         plugins:
-           - ./ci/plugins/mzcompose:
-@@ -1366,6 +1366,7 @@ steps:
-           - ./ci/plugins/mzcompose:
-               composition: platform-checks
-               args: [--scenario=PreflightCheckRollback, "--seed=$BUILDKITE_JOB_ID"]
-+        skip: "flaky due to https://linear.app/materializeinc/issue/DB-85"
+@@ -19,8 +19,8 @@ cd "$(dirname "$0")/../../../.."
  
-       - id: checks-0dt-restart-entire-mz-forced-migrations
-         topics: [0dt-migration, copy-to-s3, debezium, iceberg, kafka, kafka-sink, mysql, postgres, sql-server, ssh-tunnel]
-```
-
-**File**: `ci/plugins/cloudtest/hooks/command` (modified, +3/-8)
-```diff
-@@ -87,13 +87,7 @@ cleanup() {
-   trap '' SIGTERM SIGINT
- 
-   echo "--- Post command steps"
--  # Buildkite exposes no way to check if a test timed out (and wasn't cancelled manually), so we have to calculate it ourselves
--  START_TIME=$(date -d "$STEP_START_TIMESTAMP" +%s)
--  END_TIME=$(date +%s)
--  ELAPSED=$((END_TIME - START_TIME))
--  if [ $ELAPSED -ge $((BUILDKITE_TIMEOUT * 60)) ]; then
--    printf "\n%s" "$BUILDKITE_LABEL: test timed out" >> run.log
--  fi
-+  ci_log_timeout "$1" "$STEP_START_TIMESTAMP"
- 
-   if [ -n "${CI_COVERAGE_ENABLED:-}" ]; then
-       ci_uncollapsed_heading "cloudtest: Fetching binaries for coverage"
-@@ -215,7 +209,8 @@ cleanup() {
-   exit "$CI_ANNOTATE_ERRORS_RESULT"
- }
- 
--trap cleanup EXIT SIGTERM SIGINT
-+trap 'cleanup exit' EXIT
-+trap 'cleanup signal' SIGTERM SIGINT
- 
- # When cancelled, always count as failed!
- TEST_RESULT=1
-```
-
-**File**: `ci/plugins/mzcompose/hooks/command` (modified, +12/-23)
-```diff
-@@ -139,13 +139,7 @@ cleanup() {
-   # Keep running cleanup, even if we get cancelled
-   trap '' SIGTERM SIGINT
- 
--  # Buildkite exposes no way to check if a test timed out (and wasn't cancelled manually), so we have to calculate it ourselves
--  START_TIME=$(date -d "$STEP_START_TIMESTAMP" +%s)
--  END_TIME=$(date +%s)
--  ELAPSED=$((END_TIME - START_TIME))
--  if [ $ELAPSED -ge $((BUILDKITE_TIMEOUT * 60)) ]; then
--    printf "\n%s\n" "$BUILDKITE_LABEL: test timed out" >> run.log
--  fi
-+  ci_log_timeout "$1" "$STEP_START_TIMESTAMP"
- 
-   # A composition that holds resources outside of Docker, such as a Cloud
-   # region, can declare a `ci-cleanup` workflow. It runs here, before the Docker
-@@ -398,23 +392,17 @@ cleanup() {
-       fi
-   fi
- 
--  if [ "$BUILDKITE_STEP_KEY" = "terraform-aws" ]; then
--      if ! mzcompose run aws-temporary --no-setup --no-test --no-run-mz-debug; then
--          CI_ANNOTATE_ERRORS_RESULT=1
--      fi
--  elif [ "$BUILDKITE_STEP_KEY" = "terraform-aws-upgrade" ]; then
--      if ! mzcompose run aws-upgrade --no-setup --no-test --no-run-mz-debug; then
--          CI_ANNOTATE_ERRORS_RESULT=1
--      fi
--  elif [ "$BUILDKITE_STEP_KEY" = "terraform-gcp" ]; then
--      if ! mzcompose run gcp-temporary --no-setup --no-test --no-run-mz-debug; then
--          CI_ANNOTATE_ERRORS_RESULT=1
--      fi
--  elif [ "$BUILDKITE_STEP_KEY" = "terraform-azure" ]; then
--      if ! mzcompose run azure-temporary --no-setup --no-test --no-run-mz-debug; then
-+  case "$BUILDKITE_STEP_KEY" in
-+    terraform-aws|terraform-aws-upgrade|terraform-gcp|terraform-azure)
-+      # Docker forwards cancellation into the container despite the shell's
-+      # trap. Ignore it there too so cleanup can finish terraform destroy.
-+      if ! bin/ci-builder run "$builder" env --ignore-signal=TERM,INT \
-+          bin/mzcompose --find "$BUILDKITE_PLUGIN_MZCOMPOSE_COMPOSITION" \
-+          run "$service" --no-setup --no-test --no-run-mz-debug; then
-           CI_ANNOTATE_ERRORS_RESULT=1
-       fi
--  fi
-+      ;;
-+  esac
-   rm -rf ~/.kube # Remove potential state from E2E Terraform tests
- 
-   ci_unimportant_heading ":docker: Cleaning up after mzcompose"
-@@ -471,7 +459,8 @@ cleanup() {
-   exit "$CI_ANNOTATE_ERRORS_RESULT"
- }
- 
--trap cleanup EXIT SIGTERM SIGINT
-+trap 'cleanup exit' EXIT
-+trap 'cleanup signal' SIGTERM SIGINT
- 
- # When cancelled, always count as failed!
- TEST_RESULT=1
-```
-
-**File**: `misc/shlib/shlib.bash` (modified, +26/-0)
-```diff
-@@ -128,6 +128,32 @@ ci_uncollapse_current_section() {
-     fi
- }
- 
-+ci_log_timeout() {
-+    local reason=$1 hook_start=$2 minutes=${BUILDKITE_TIMEOUT:-}
-+    [[ $minutes =~ ^[1-9][0-9]*$ ]] || return 0
-+
-+    # Buildkite counts checkout time before the command hook starts. Capture
-+    # the signal time before the lookup so it can't push a cancellation past
-+    # the deadline.
-+    local end start started_at token
-+    end=$(date +%s%3N)
-+    token=${BUILDKITE_CI_API_KEY:-${BUILDKITE_TOKEN:-}}
-+    if [[ $reason == signal && -n $token ]]; then
-+        if ! started_at=$(curl -fsS --max-time 5 --header @- \
-+            "https://api.buildkite.com/v2/organizations/$BUILDKITE_ORGANIZATION_SLUG/jobs/$BUILDKITE_JOB_ID" \
-+            <<<"Authorization: Bearer $token" | jq -er '.started_at | strings | select(length > 0)') ||
-+            ! start=$(date -d "$started_at" +%s%3N); then
-+            echo "Could not read job start time, using command hook start" >&2
-+        fi
-+    fi
-+    if [[ -z ${start:-} ]]; then
-+        start=$(date -d "$hook_start" +%s%3N)
-+    fi
-+    if (( end - start >= minutes * 60 * 1000 )); then
-+        printf "\n%s\n" "$BUILDKITE_LABEL: test timed out" >> run.log
-+    fi
-+}
-+
- ci_try_passed=0
- ci_try_total=0
- 
-```
-
-**File**: `test/0dt/mzcompose.py` (modified, +1/-1)
-```diff
-@@ -3092,6 +3092,7 @@ def workflow_ddl(c: Composition) -> None:
-         > CREATE TABLE t4 (a INT);
-         """))
- 
-+    c.await_mz_deployment_status(DeploymentStatus.READY_TO_PROMOTE, "mz_new")
-     with c.override(
-         Testdrive(
-             materialize_url="postgres://materialize@mz_new:6875",
-@@ -3156,7 +3157,6 @@ def workflow_ddl(c: Composition) -> None:
-             <TIMESTAMP> 1 2 a
-             """))
- 
--        c.await_mz_deployment_status(DeploymentStatus.READY_TO_PROMOTE, "mz_new")
-         # mz_old runs without a restart policy, so its container exits once
-         # the fence stops environmentd. The loop below asserts exactly that.
-         c.promote_mz("mz_new", retire_mz_service=None)
+ # renovate: datasource=github-releases depName=zizmorcore/zizmor
+ zizmor_version=1.33.1
+-if ! zizmor --version >/dev/null 2>/dev/null; then
+-  echo "lint: zizmor is not installed"
++if ! installed=$(zizmor --version 2>/dev/null) || [[ "$installed" != "zizmor $zizmor_version" ]]; then
++  echo "lint: expected zizmor $zizmor_version, found ${installed:-nothing}"
+   echo "hint: Install with \`cargo install --locked zizmor@$zizmor_version\`"
+   exit 1
+ fi
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41635** (2026-12-13): test: add regression tests for two fixed bugs (@ggevay)
-- **PR #41634** (2026-12-13): limits: Verify that product limit tests exercise the intended operators (@def-)
-- **PR #41630** (2026-12-13): ci: Annotate SIGABRT in testdrive and balancerd (@def-)
-- **PR #41628** (2026-12-13): tests: Stop pinning system parameters in test harnesses (@def-)
-- **PR #41625** (2026-12-13): sqlsmith: Print queries that fail when the target replica exits (@def-)
-- **PR #41622** (2026-12-13): ci: Nightly fixes (2026-12-13) (@def-)
+- **PR #41670** (2026-12-15): ci: Retry up to 4 times automatically (@def-)
+- **PR #41665** (2026-12-15): console tests: Wait for modal focus in app password tests (@def-)
+- **PR #41664** (closed): ci: Record command step attempts in test analytics (@def-)
+- **PR #41663** (2026-12-15): test: Wait for the queried cluster's readings in Console lag history test (@def-)
+- **PR #41662** (2026-12-15): ci: Bump max open files for orchestratord test (@def-)
+- **PR #41660** (closed): storage: support tagged GTIDs in MySQL sources (@peterdukelarsen)
 
 ---
 
@@ -1449,63 +1293,44 @@ Closes: [QAR-215](https://linear.app/materializeinc/issue/QAR-215)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: add regression tests for two fixed bugs
+## X. sql: Fix shifted values in COPY FROM without a column list
 
 **RULE**:
-When implementing operations in `test/cluster/mzcompose.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `misc/python/materialize/parallel_workload/action.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fb6425bd`: test: add regression tests for two fixed bugs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f9a566e5`: sql: Fix shifted values in COPY FROM without a column list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/cluster/mzcompose.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `misc/python/materialize/parallel_workload/action.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-def workflow_test_read_then_write_through_view_serializable(c: Composition) -> None:
-    """A read-then-write that reads a table through a view must see a write to
-    that table that commits while the read-then-write waits for its read."""
-    c.down(destroy_volumes=True)
-    c.up("materialized")
-
-    c.sql("""
-        CREATE TABLE t (id int);
-        CREATE TABLE u (id int);
-        INSERT INTO u VALUES (1);
-        CREATE VIEW v AS SELECT * FROM u;
-        CREATE CLUSTER stalled REPLICAS (
-            dummy (
-                STORAGECTL ADDRESSES ['nowhere:2100'],
-                STORAGE ADDRESSES ['nowhere:2103'],
-                COMPUTECTL ADDRESSES ['nowhere:2101'],
-                COMPUTE ADDRESSES ['nowhere:2102'],
-                WORKERS 1
-            )
-        );
-        """)
-
-    cluster_id = c.sql_query("SELECT id FROM mz_clusters WHERE name = 'stalled'")[0][0]
-
-    # The reads that the coordinator waits for on `stalled`: a pending peek on
-    # the coordinator's path, a subscribe on the OCC path.
-    def pending_reads() -> set[str]:
-        dump = json.loads(
-            c.exec(
-                "materialized",
-                "curl",
-                "-s",
-              
+                "failed to decode Row from a record batch",
+        from_query = f"COPY INTO {table} FROM 's3://{s3_obj.bucket}/{s3_obj.key}' (FORMAT {s3_obj.format.upper()}, AWS CONNECTION = aws_conn)"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                # TODO: Reenable when SS-361 is fixed. A COPY FROM without a
+                # column list plans every target column as its DEFAULT, and
+                # that projection only acts as identity by accident. Expression
+                # memoization collapses two identical default literals, so any
+                # table with two same-type nullable columns (their defaults are
+                # identical typed nulls) decodes a shifted row. Shifts that are
+                # type-incompatible fail here, type-compatible ones are
+                # inserted silently.
+                "failed to decode Row from a record batch",
+        # TODO: Reenable the implicit column list when SS-361 is fixed:
+        # https://linear.app/materializeinc/issue/SS-361
+        columns = ", ".join(column.name(True) for column in s3_obj.columns)
+        from_query = f"COPY INTO {table} ({columns}) FROM 's3://{s3_obj.bucket}/{s3_obj.key}' (FORMAT {s3_obj.format.upper()}, AWS CONNECTION = aws_conn)"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fb6425bd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f9a566e5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

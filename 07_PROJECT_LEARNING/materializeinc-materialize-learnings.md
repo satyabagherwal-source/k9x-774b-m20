@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source**: github ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
-> **Source Version**: `d07991a7`  
+> **Source Version**: `4bdf9436`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T00:21:46.439Z  
+> **Timestamp**: 2026-12-16T05:05:46.898Z  
 > **Learning ID**: `learn-github-materializeinc-materialize`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T00:21:46.433Z  
+> **Harvest Timestamp**: 2026-12-16T05:05:46.892Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6425 stars
+- **Stars / Engagement**: 6424 stars
 
 ---
 
@@ -1081,11 +1081,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41656** (2026-12-14): **compute: Forward a subscribe's DroppedAt only once every part dropped it**
-  *Symptoms*: ### Motivation  When a replica drops a subscribe, each worker reports `DroppedAt` on its own. `PartitionedComputeState` forwarded the first report right away, at both merge levels: workers within a process, and processes within a replica. The controller treats `DroppedAt` as the replica collection's frontiers reaching the empty antichain, and releases the per-replica read holds on the subscribe's storage inputs. A worker that had not handled the drop yet could still be running the dataflow. If its persist source had not opened its reader and taken its snapshot by then, the inputs could compact past the subscribe's as-of, and the import halted the process with `cannot serve requested as_of`.  This showed up on a replica under heavy memory pressure, triggered by the hydration history collector's read-then-write subscribe. The collector abandons that subscribe after 300 s. Under swap, workers drift minutes apart, so one worker dropped the subscribe while the worker that owns the shard source's snapshot was still inside a long step. The halt came about three minutes after the abandon, with no reconnect or rehydration of the replica in between.  ### Change  The merged `DroppedAt` now waits until every part has ended the subscribe, the same way merged batch frontiers and copy-to responses already wait. Batches stay suppressed after the first part's `DroppedAt`. The merged `DroppedAt` carries the upper of the last merged batch, as the protocol requires.  Nothing depends on getting `
+- **Issue #41670** (2026-12-15): **ci: Retry up to 4 times automatically**
+  *Symptoms*: Happens more often with the move to Spot instances, see https://buildkite.com/materialize/test/builds/147164#01a27ab2-ed2e-43b7-9ef1-28ebcec81267
 
-- **Issue #41645** (2026-12-14): **ci: Nightly fixes (2026-12-14)**
-  *Symptoms*: Based on https://buildkite.com/materialize/nightly/builds/19489
+- **Issue #41665** (2026-12-15): **console tests: Wait for modal focus in app password tests**
+  *Symptoms*: The dialog can take focus between the click on Name and the first keystroke, leaving the required field empty and blocking submission. Wait for the dialog to take focus before interacting with the form.  https://buildkite.com/materialize/test/builds/147022#01a26e4c-4f2e-4e51-b503-3264e911858c https://buildkite.com/materialize/test/builds/146335#01a24a1d-e3a6-4bf6-91be-423b5ab10e2d https://buildkite.com/materialize/test/builds/146300#01a2458b-3870-420a-87f4-c4f16f3981a0
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1102,289 +1102,164 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4b4d1279` (2026-12-14)
-**Commit Message**: fix(deps): update dependency motion to v15 (#41606)
+### Incident Patch 1: `f9a566e5` (2026-12-15)
+**Commit Message**: sql: Fix shifted values in COPY FROM without a column list (#41657)
 
-This PR contains the following updates:
+### Motivation
 
-| Package | Change |
-[Age](https://docs.renovatebot.com/merge-confidence/) |
-[Confidence](https://docs.renovatebot.com/merge-confidence/) |
-|---|---|---|---|
-| [motion](https://redirect.github.com/motiondivision/motion) |
-[`^14.9.0` →
-`^15.0.0`](https://renovatebot.com/diffs/npm/motion/14.14.0/15.0.2) |
-![age](https://developer.mend.io/api/mc/badges/age/npm/motion/15.0.2?slim=true)
-|
-![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/motion/14.14.0/15.0.2?slim=true)
-|
+Closes: [SS-361](https://linear.app/materializeinc/issue/SS-361)
 
----
+`COPY INTO t FROM '<url>'` (CSV or Parquet, also from S3) without a
+column list could store a file's values in the wrong columns when two
+columns of `t` had the same type and `DEFAULT`, either silently or
+failing with `failed to decode Row from a record batch`.
 
-### Release Notes
+### Description
 
-<details>
-<summary>motiondivision/motion (motion)</summary>
+Without a column list, `plan_copy_item` now takes every table column
+from the file in table order, where it used to plan each column as its
+`DEFAULT`, and parallel-workload goes back to `COPY INTO` without a
+column list.
 
-###
-[`v15.0.2`](https://redirect.github.com/motiondivision/motion/blob/HEAD/CHANGELOG.md#1502-2026-12-08)
+### Verification
 
-[Compare
-Source](https://redirect.github.com/motiondivision/motion/compare/v15.0.1...v15.0.2)
+`copy-s3-roundtrip-minio.td` now dumps a table whose first two columns
+share a type and a `DEFAULT` to CSV and Parquet and loads both back
+without a column list, and roundtrips a table with a `DEFAULT now()`
+column.
 
-##### Changed
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-- Adjusting adaptive acceleration rules.
+---------
 
-###
-[`v15.0.1`](https://redirect.github.com/motiondivision/motion/blob/HEAD/CHANGELOG.md#1501-2026-12-04)
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-[Compare
-Source](https://redirect.github.com/motiondivision/motion/compare/v15.0.0...v15.0.1)
-
-##### Fixed
-
-- `Reorder`: Initial drag event being swallowed before 
-
-**File**: `console/package.json` (modified, +1/-1)
+**File**: `misc/python/materialize/parallel_workload/action.py` (modified, +2/-13)
 ```diff
-@@ -94,7 +94,7 @@
-     "lodash.debounce": "^4.0.8",
-     "markdown-table": "^3.0.4",
-     "mitt": "^3.0.1",
--    "motion": "^14.9.0",
-+    "motion": "^15.0.0",
-     "oidc-client-ts": "^3.5.0",
-     "openapi-fetch": "^0.17.0",
-     "papaparse": "^5.7.0",
+@@ -1074,20 +1074,12 @@ def errors_to_ignore(self, exe: Executor) -> list[str]:
+                 # CSV cannot distinguish NULL from the empty string, so the
+                 # roundtrip can produce NULLs for NOT NULL columns.
+                 "violates not-null constraint",
++                "failed to decode Row from a record batch",
+                 "timeout: error trying to connect",
+                 # COPY TO CSV writes a large-year date that COPY FROM CSV then
+                 # fails to parse back.
+                 # See https://linear.app/materializeinc/issue/SS-345
+                 "expected_dur_like_tokens can only be called with",
+-                # TODO: Reenable when SS-361 is fixed. A COPY FROM without a
+-                # column list plans every target column as its DEFAULT, and
+-                # that projection only acts as identity by accident. Expression
+-                # memoization collapses two identical default literals, so any
+-                # table with two same-type nullable columns (their defaults are
+-                # identical typed nulls) decodes a shifted row. Shifts that are
+-                # type-incompatible fail here, type-compatible ones are
+-                # inserted silently.
+-                "failed to decode Row from a record batch",
+             ]
+         )
+         if exe.db.complexity == Complexity.DDL:
+@@ -1114,10 +1106,7 @@ def run(self, exe: Executor) -> bool:
+                 return False
+             s3_obj = self.rng.choice(candidates)
+         table = s3_obj.table
+-        # TODO: Reenable the implicit column list when SS-361 is fixed:
+-        # https://linear.app/materializeinc/issue/SS-361
+-        columns = ", ".join(column.name(True) for column in s3_obj.columns)
+-        from_query = f"COPY INTO {table} ({columns}) FROM 's3://{s3_obj.bucket}/{s3_obj.key}' (FORMAT {s3_obj.format.upper()}, AWS CONNECTION = aws_conn)"
++        from_query = f"COPY INTO {table} FROM 's3://{s3_obj.bucket}/{s3_obj.key}' (FORMAT {s3_obj.format.upper()}, AWS CONNECTION = aws_conn)"
+         exe.execute(from_query, explainable=False, http=Http.NO, fetch=False)
+         # We don't know how many rows the file contained, resync the estimate
+         # from the table itself.
 ```
 
-**File**: `console/yarn.lock` (modified, +21/-23)
+**File**: `src/sql/src/plan/query.rs` (modified, +4/-1)
 ```diff
-@@ -7025,13 +7025,12 @@ __metadata:
-   languageName: node
-   linkType: hard
+@@ -479,7 +479,10 @@ pub fn plan_copy_item(
+     //
+     // Note: This method is called for both `COPY INTO <table> FROM` and `COPY <expr> TO <external>`
+     // so it's not always guaranteed that our `item` is a table.
+-    let mfp = if let Some(table_defaults) = item.writable_table_details() {
++    let mfp = if item.writable_table_details().is_some() && columns.is_empty() {
++        // No column list means the source data has every column, in table order.
++        Some(MapFilterProject::new(table_desc.arity()))
++    } else if let Some(table_defaults) = item.writable_table_details() {
+         let mut table_defaults = table_defaults.to_vec();
  
--"framer-motion@npm:14.14.0":
--  version: 14.14.0
--  resolution: "framer-motion@npm:14.14.0"
-+"framer-motion@npm:15.0.2":
-+  version: 15.0.2
-+  resolution: "framer-motion@npm:15.0.2"
-   dependencies:
--    motion-dom: "npm:14.14.0"
--    motion-utils: "npm:14.7.0"
--    tslib: "npm:^2.4.0"
-+    motion-dom: "npm:15.0.2"
-+    motion-utils: "npm:15.0.0"
-   peerDependencies:
-     react: ^18.0.0 || ^19.0.0
-     react-dom: ^18.0.0 || ^19.0.0
-@@ -7043,7 +7042,7 @@ __metadata:
-       optional: true
-     remix:
-       optional: true
--  checksum: 10c0/405c7ac033bcc308a2444f54526cfc100b2a4373db66ec6d0da5b97c799802490c72a4623d1929a52642470ce6b5c451a1f15806d8bb8c9498a2e5b3d88825e3
-+  checksum: 10c0/49f42a6e2d4a21b295c1d9198732e44de78477cc9b3c8371ae247ff5dffe3ecbe9ae985c8730d30b4e04f23d2639761a1a4f888d5b25b5eae1c7fbb8fa87cb41
-   languageName: node
-   linkType: hard
- 
-@@ -8745,7 +8744,7 @@ __metadata:
-     miragejs: "npm:^0.1.48"
-     mitt: "npm:^3.0.1"
-     module-alias: "npm:^2.3.5"
--    motion: "npm:^14.9.0"
-+    motion: "npm:^15.0.0"
-     msw: "npm:^3.0.2"
-     oidc-client-ts: "npm:^3.5.0"
-     openapi-fetch: "npm:^0.17.0"
-@@ -9164,28 +9163,27 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"motion-dom@npm:14.14.0":
--  version: 14.14.0
--  resolution: "motion-dom@npm:14.14.0"
-+"motion-dom@npm:15.0.2":
-+  version: 15.0.2
-+  resolution: "motion-dom@npm:15.0.2"
-   dependencies:
--    motion-utils: "npm:14.7.0"
--  checksum: 10c0/8a320425f280d2b413bc4da3b161da30d192180e5b367c4379e17eccdb6070089c71ab794267f073ff4dbeea31b75dfdbfd45d44d9888865fc0b0d22d3ec13c5
-+    motion-utils: "npm:15.0.0"
-+  checksum: 10c0/aed1e1e8056df355b02e11a50d2fb2319101eae518c3f85d3cc8fd7f511a6b235dea35ac1c5d6ec3189c6770ffb7a0691770d477874354e161e3e96f4ea111e5
-   languageName: node
-   linkType: hard
- 
--"motion-utils@npm:14.7.0":
--  version: 14.7.0
--  resolution: "motion-utils@npm:14.7.0"
--  checksum: 10c0/99f4fff3c164998a053ae698f171858735631d4da980d27de67817899a708b2d6ba7246a8fb007b1d883dfd90ee06cfaa1dcfb55abb00511c8e169eb0bd14769
-+"motion-utils@npm:15.0.0":
-+  version: 15.0.0
-+  resolution: "motion-utils@npm:15.0.0"
-+  checksum: 10c0/caa96496d2ccfbfbcc4dc177a1629c50068d566dfcffe4217c4e5eccdcd54430e39ebae1252c068d4d882d5c7e981291b082b81995f8f27cd798c79cfd0e1b17
-   languageName: node
-   linkType: hard
- 
--"motion@npm:^14.9.0":
--  version: 14.14.0
--  resolution: "motion@npm:14.14.0"
-+"motion@npm:^15.0.0":
-+  version: 15.0.2
-+  resolution: "motion@npm:15.0.2"
-   dependencies:
--    framer-motion: "npm:14.14.0"
--    tslib: "npm:^2.4.0"
-+    framer-motion: "npm:15.0.2"
-   peerDependencies:
-     react: ^18.0.0 || ^19.0.0
-     react-dom: ^18.0.0 || ^19.0.0
-@@ -9197,7 +9195,7 @@ __metadata:
-       optional: true
-     remix:
-       optional: true
--  checksum: 10c0/1edade40f79b69a1ad187e2023b869a49575c92f25a30cd3781d574e484aea077e0d239cb2243b4b2b72421b13f430f7491ce8d2782a30158b8378308d090322
-+  checksum: 10c0/11fe290e2af7c51827faa93695d9375a48aa1bbe614e34251f3dbcead9cbcff464003f66372921c7fbcf9ba1b7c27f5b9cc821bbef44d4411169ca89920755d6
-   languageName: node
-   linkType: hard
- 
+         for default in &mut table_defaults {
 ```
 
----
-
-### Incident Patch 2: `394f73a0` (2026-12-14)
-**Commit Message**: feature-benchmark: Stabilize clusterd memory in the single-table MySQL load (#41640)
-
-The eight-worker source runs in materialized. The separate clusterd
-reads the table for the final count(*). Depending on the read timestamp,
-persist can use batch metadata or fetch the data. A fetch added about 39
-MiB to the blob cache per iteration in local runs. The minimum memory
-sample therefore depended on how many warmups fetched data.
-
-Check count(f2) alongside the row count. The column is nullable, so the
-query needs the data on both paths. Bump the scenario version to
-distinguish the changed query and keep all regression gates in place.
-
-Closes: [QAR-256](https://linear.app/materializeinc/issue/QAR-256)
-
-**File**: `misc/python/materialize/feature_benchmark/scenarios/benchmark_main.py` (modified, +8/-2)
+**File**: `test/testdrive/copy-s3-roundtrip-minio.td` (modified, +32/-0)
 ```diff
-@@ -2156,6 +2156,9 @@ class MySqlInitialLoadMultiWorkerSingleTable(MySqlCdc):
-     # single INSERT suffices.
-     MAX_SCALE = 6
+@@ -596,3 +596,35 @@ $ s3-verify-data bucket=copytos3 key=parquet_test/10 sort-rows=true
  
-+    def version(self) -> ScenarioVersion:
-+        return ScenarioVersion.create(1, 1, 0)
+ > SELECT COUNT(*) FROM (SELECT * FROM t_scalars_from_parquet EXCEPT SELECT * FROM t_scalars_src) AS diff
+ 0
 +
-     def shared(self) -> Action:
-         # The PK is a CHAR(26) holding the base-36 sequence value, left-padded to a
-         # fixed width so the keys sort lexicographically.
-@@ -2179,6 +2182,9 @@ def before(self) -> Action:
-             """)
- 
-     def benchmark(self) -> MeasurementSource:
-+        # Once the read timestamp reaches the batch upper, persist can answer
-+        # count(*) from metadata. Also count the nullable f2 column so each
-+        # iteration loads the snapshot into clusterd's blob cache.
-         return Td(f"""
- > CREATE SECRET IF NOT EXISTS mysqlpass AS '${{arg.mysql-root-password}}'
- > CREATE CONNECTION IF NOT EXISTS mysql_conn TO MYSQL (
-@@ -2195,9 +2201,9 @@ def benchmark(self) -> MeasurementSource:
- > CREATE TABLE pk_table FROM SOURCE mz_source_mysqlcdc (REFERENCE public.pk_table);
-   /* A */
- 
--> SELECT count(*) FROM pk_table
-+> SELECT count(*), count(f2) FROM pk_table
-   /* B */
--{self.n()}
-+{self.n()} {self.n()}
-             """)
- 
- 
++# Regression test for SS-361: without a column list every column comes from the
++# file and no DEFAULT is evaluated, also for two columns with the same DEFAULT.
++> CREATE TABLE t_defaults (a BIGINT DEFAULT 0, b BIGINT DEFAULT 0, c BIGINT)
++> INSERT INTO t_defaults VALUES (10, 20, 30)
++
++> COPY t_defaults TO 's3://copytos3/roundtrip/defaults_csv'
++  WITH (AWS CONNECTION = aws_conn, FORMAT = 'csv')
++
++> COPY t_defaults TO 's3://copytos3/roundtrip/defaults_parquet'
++  WITH (AWS CONNECTION = aws_conn, FORMAT = 'parquet')
++
++> COPY INTO t_defaults FROM 's3://copytos3/roundtrip/defaults_csv' (FORMAT CSV, AWS CONNECTION = aws_conn)
++
++> COPY INTO t_defaults FROM 's3://copytos3/roundtrip/defaults_parquet' (FORMAT PARQUET, AWS CONNECTION = aws_conn)
++
++> SELECT * FROM t_defaults
++10 20 30
++10 20 30
++10 20 30
++
++> CREATE TABLE t_default_now (a BIGINT, ts TIMESTAMPTZ DEFAULT now(), c BIGINT)
++> INSERT INTO t_default_now VALUES (1, '2020-01-01 00:00:00+00', 3)
++
++> COPY t_default_now TO 's3://copytos3/roundtrip/default_now'
++  WITH (AWS CONNECTION = aws_conn, FORMAT = 'csv')
++
++> COPY INTO t_default_now FROM 's3://copytos3/roundtrip/default_now' (FORMAT CSV, AWS CONNECTION = aws_conn)
++
++> SELECT * FROM t_default_now
++1 "2020-01-01 00:00:00 UTC" 3
++1 "2020-01-01 00:00:00 UTC" 3
 ```
 
 ---
 
-### Incident Patch 3: `384d8c71` (2026-12-14)
-**Commit Message**: ci: Nightly fixes (2026-12-14) (#41645)
+### Incident Patch 2: `b11bacdb` (2026-12-15)
+**Commit Message**: ci: Require the pinned zizmor version (#41623)
 
-Based on https://buildkite.com/materialize/nightly/builds/19489
+Fail with the install hint before linting so local runs use the same
+checks as CI.
 
-**File**: `misc/python/materialize/checks/all_checks/metric_sink.py` (modified, +2/-1)
+Closes: [QAR-223](https://linear.app/materializeinc/issue/QAR-223)
+
+**File**: `ci/test/lint-main/checks/check-zizmor.sh` (modified, +2/-2)
 ```diff
-@@ -9,11 +9,12 @@
- from textwrap import dedent
+@@ -19,8 +19,8 @@ cd "$(dirname "$0")/../../../.."
  
- from materialize.checks.actions import Testdrive
--from materialize.checks.checks import Check
-+from materialize.checks.checks import Check, disabled
- from materialize.checks.executors import Executor
- from materialize.mz_version import MzVersion
- 
- 
-+@disabled("https://linear.app/materializeinc/issue/SQL-680")
- class MetricSink(Check):
-     """Boot has to re-parse a metric sink's `create_sql` back into a catalog
-     item, rebuild the dependency edge to the relation it reads, and re-render
-```
-
-**File**: `test/cloudtest/node_recovery/test_k8s_node_recovery.py` (modified, +10/-8)
-```diff
-@@ -265,17 +265,19 @@ def test_unreplicated_storage_cluster_on_failing_node(
-         expected_state="live data after to node recovery",
-     )
- 
--    recovered_index = get_current_counter_index(mz)
-+    # TODO: Reenable when CPU-368 is fixed
-+    # recovered_index = get_current_counter_index(mz)
- 
-     mz.revive_suspended_k8s_node(suspended_node_name)
- 
--    validate_state(
--        mz,
--        recovered_index + REQUIRED_PROGRESS,
--        must_exceed_reached_index=True,
--        timeout_in_sec=TD_TIMEOUT_SHORT,
--        expected_state="no issues after node recovery",
--    )
-+    # TODO: Reenable when CPU-368 is fixed
-+    # validate_state(
-+    #     mz,
-+    #     recovered_index + REQUIRED_PROGRESS,
-+    #     must_exceed_reached_index=True,
-+    #     timeout_in_sec=TD_TIMEOUT_SHORT,
-+    #     expected_state="no issues after node recovery",
-+    # )
- 
- 
- @pytest.mark.node_recovery
-```
-
-**File**: `test/upsert/kafka-upsert-debezium-sources.td` (modified, +3/-3)
-```diff
-@@ -254,9 +254,9 @@ id   creature      partition  offset
- 3    triceratops   0          7
- 4    chicken       0          10
- 
--> ALTER CONNECTION kafka_conn SET (broker = 'abcd') WITH (validate = false);
--
--> ALTER CONNECTION kafka_conn SET (broker = '${testdrive.kafka-addr}') WITH (validate = true);
-+# TODO: Reenable when CPU-369 is fixed
-+# > ALTER CONNECTION kafka_conn SET (broker = 'abcd') WITH (validate = false);
-+# > ALTER CONNECTION kafka_conn SET (broker = '${testdrive.kafka-addr}') WITH (validate = true);
- 
- > SELECT * FROM doin_upsert_tbl WHERE id = 3
- id creature
+ # renovate: datasource=github-releases depName=zizmorcore/zizmor
+ zizmor_version=1.33.1
+-if ! zizmor --version >/dev/null 2>/dev/null; then
+-  echo "lint: zizmor is not installed"
++if ! installed=$(zizmor --version 2>/dev/null) || [[ "$installed" != "zizmor $zizmor_version" ]]; then
++  echo "lint: expected zizmor $zizmor_version, found ${installed:-nothing}"
+   echo "hint: Install with \`cargo install --locked zizmor@$zizmor_version\`"
+   exit 1
+ fi
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41656** (2026-12-14): compute: Forward a subscribe's DroppedAt only once every part dropped it (@DAlperin)
-- **PR #41645** (2026-12-14): ci: Nightly fixes (2026-12-14) (@def-)
-- **PR #41643** (2026-12-14): mcp: refuse an unknown tools/list cursor on 2026-07-28 (DEX-216) (@bobbyiliev)
-- **PR #41640** (2026-12-14): feature-benchmark: Stabilize clusterd memory in the single-table MySQL load (@def-)
-- **PR #41639** (2026-12-14): ci: Only notify on each failure once to #team-testing-bots (@def-)
-- **PR #41636** (2026-12-13): testdrive: Cancel SQL statements that time out (@def-)
+- **PR #41670** (2026-12-15): ci: Retry up to 4 times automatically (@def-)
+- **PR #41665** (2026-12-15): console tests: Wait for modal focus in app password tests (@def-)
+- **PR #41664** (closed): ci: Record command step attempts in test analytics (@def-)
+- **PR #41663** (2026-12-15): test: Wait for the queried cluster's readings in Console lag history test (@def-)
+- **PR #41662** (2026-12-15): ci: Bump max open files for orchestratord test (@def-)
+- **PR #41660** (closed): storage: support tagged GTIDs in MySQL sources (@peterdukelarsen)
 
 ---
 
@@ -1404,28 +1279,41 @@ Based on https://buildkite.com/materialize/nightly/builds/19489
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency motion to v15
+## X. sql: Fix shifted values in COPY FROM without a column list
 
 **RULE**:
-When implementing operations in `console/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `misc/python/materialize/parallel_workload/action.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4b4d1279`: deps): update dependency motion to v15. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f9a566e5`: sql: Fix shifted values in COPY FROM without a column list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `console/package.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `misc/python/materialize/parallel_workload/action.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "motion": "^15.0.0",
+                "failed to decode Row from a record batch",
+        from_query = f"COPY INTO {table} FROM 's3://{s3_obj.bucket}/{s3_obj.key}' (FORMAT {s3_obj.format.upper()}, AWS CONNECTION = aws_conn)"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    "motion": "^14.9.0",
+                # TODO: Reenable when SS-361 is fixed. A COPY FROM without a
+                # column list plans every target column as its DEFAULT, and
+                # that projection only acts as identity by accident. Expression
+                # memoization collapses two identical default literals, so any
+                # table with two same-type nullable columns (their defaults are
+                # identical typed nulls) decodes a shifted row. Shifts that are
+                # type-incompatible fail here, type-compatible ones are
+                # inserted silently.
+                "failed to decode Row from a record batch",
+        # TODO: Reenable the implicit column list when SS-361 is fixed:
+        # https://linear.app/materializeinc/issue/SS-361
+        columns = ", ".join(column.name(True) for column in s3_obj.columns)
+        from_query = f"COPY INTO {table} ({columns}) FROM 's3://{s3_obj.bucket}/{s3_obj.key}' (FORMAT {s3_obj.format.upper()}, AWS CONNECTION = aws_conn)"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4b4d1279` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f9a566e5` are properly handled with clean fallback behavior.
