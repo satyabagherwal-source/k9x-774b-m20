@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T00:39:05.678Z",
+  "last_updated": "2026-12-16T00:51:00.020Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T00:39:00.484Z",
@@ -918,7 +918,7 @@
       "staged_for_review": 0
     },
     "zarf-dev-zarf-learnings.md": {
-      "processed_at": "2026-12-14T22:29:54.449Z",
+      "processed_at": "2026-12-16T00:50:58.390Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1243,7 +1243,7 @@
       "staged_for_review": 1
     },
     "jestjs-jest-learnings.md": {
-      "processed_at": "2026-11-12T21:31:22.990Z",
+      "processed_at": "2026-12-16T00:50:54.519Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1873,7 +1873,7 @@
       "staged_for_review": 0
     },
     "wcandillon-react-native-skia-learnings.md": {
-      "processed_at": "2026-12-09T02:22:58.881Z",
+      "processed_at": "2026-12-16T00:50:56.934Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4928,7 +4928,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11160,
+  "total_dossiers_evaluated": 11163,
   "total_canonical_promoted": 994,
-  "total_staged_for_review": 8326
+  "total_staged_for_review": 8329
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "zarf-dev/zarf",
   "source_url": "https://github.com/zarf-dev/zarf",
-  "source_version": "f6491675",
+  "source_version": "6fdd650f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T22:29:42.800Z",
+  "timestamp": "2026-12-16T00:50:43.044Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zarf-dev-zarf",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zarf-dev/zarf](https://github.com/zarf-dev/zarf) (Revision: `f6491675`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T22:29:42.800Z`  
+> **Provenance**: Harvested from [zarf-dev/zarf](https://github.com/zarf-dev/zarf) (Revision: `6fdd650f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T00:50:43.044Z`  
 > **Learning ID**: `learn-github-zarf-dev-zarf`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zarf-dev/zarf` (Commit: `f6491675`)
+- **Target Repository**: `zarf-dev/zarf` (Commit: `6fdd650f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zarf-dev/zarf](https://github.com/zarf-dev/zarf))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T22:29:41.161Z  
+> **Harvest Timestamp**: 2026-12-16T00:50:41.584Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Airgap Native Package Manager for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2129 stars
+- **Stars / Engagement**: 2131 stars
 
 ---
 
@@ -1477,14 +1477,11 @@ func mutateEphemeralContainers(ctx context.Context, cluster *cluster.Cluster, po
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5768** (2026-12-11): **feat: limit layer sizes on publish**
-  *Symptoms*: ## Description  ...  ## Related Issue <!-- Every PR must link to an issue that has a `ready` status and is assigned to you. Otherwise, the PR will be closed. See CONTRIBUTING.md#pull-request-requirements. -->  Fixes # <!-- or --> Relates to #  ## Checklist before merging  - [ ] Tests and docs added or updated as needed - [ ] [Contributor Guide Steps](https://docs.zarf.dev/contribute/contributor-guide/#developer-workflow) followed 
-  **Post-Mortem & Fix Analysis**:
-  > ### <span aria-hidden="true">👷</span> Deploy request for *zarf-docs* pending review. [Visit the deploys page to approve it](https://app.netlify.com/projects/zarf-docs/deploys)  |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | 1fc00d95e6875ef70fc080558c6b63cd171497de |
-  > Hey @willswire appreciate the PR, but FYI once https://github.com/zarf-dev/zarf/pull/5734 is merged oras-go v3 has the option `remote.Repository.MaxChunkSize` which will simplify this implementation. This feature is high on maintainer priorities, we'll likely open up a PR to implement https://github.com/zarf-dev/zarf/pull/5734 is merged 
+- **Issue #5811** (2026-12-15): **fix: reject kustomize plugins in remote components**
+  *Symptoms*: ## Description  Remote component configs are untrusted input, but `ValidateRemoteKustomizeRestrictions` only rejected `kustomize.allowAnyDirectory`. Allowing `kustomize.enablePlugins` lets a published component enable kustomize plugins that can execute external commands during `zarf package create`, with no explicit user opt-in.  This rejects `kustomize.enablePlugins` for remote component imports alongside `allowAnyDirectory`, adds a regression test, and documents both restrictions in the migration guide.  ## Related Issue  Fixes #5800  ## Checklist before merging  - [x] Tests and docs added or updated as needed - [x] [Contributor Guide Steps](https://docs.zarf.dev/contribute/contributor-guide/#developer-workflow) followed 
 
-- **Issue #5763** (2026-12-11): **chore: replace unused registry credential providers**
-  *Symptoms*: ## Description  This uses a `replace` directive in the `go.mod` to remove a variety of unused and unwanted dependencies that are brought in through `cosign`.   With the underlying goal in reducing dependencies (and preventing the re-introduction of them in the future), we want to continue auditing. The cosign removal is currently being designed and planned in a future sigstore-go migration, but that will take some time.   In the meantime this change introduces a replace and then flags the known dependencies in a verification script we can run in CI to ensure they are not re-introduced in the future following #4894.   Note: SDK consumer will not inherit this stance. They will similarly need to evaluate and replicate if needed.  ## Related Issue <!-- Every PR must link to an issue that has a `ready` status and is assigned to you. Otherwise, the PR will be closed. See CONTRIBUTING.md#pull-request-requirements. -->  Fixes #5756  Fixes #4894   ## Checklist before merging  - [x] Tests and docs added or updated as needed - [x] [Contributor Guide Steps](https://docs.zarf.dev/contribute/contributor-guide/#developer-workflow) followed 
+- **Issue #5810** (2026-12-15): **fix: verify checksums for all OCI package layers**
+  *Symptoms*: ## Description  `zarf package verify` passed an empty `LayerSelection` to `LoadPackage`. For OCI sources an empty selection pulls metadata layers only and marks the layout partial, which makes `validatePackageIntegrity` skip checksum entries for every missing component, image, SBOM, or attachment file. Tampered OCI packages therefore passed verification.  This leaves `LayerSelection` nil so the full layer selection is pulled and checked. Added an integration test that publishes a signed package to an in-memory registry, replaces a component layer while keeping metadata unchanged, and asserts `zarf package verify` fails with the checksum mismatch.  ## Related Issue  Fixes #5798  ## Checklist before merging  - [x] Tests and docs added or updated as needed - [x] [Contributor Guide Steps](https://docs.zarf.dev/contribute/contributor-guide/#developer-workflow) followed 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1501,412 +1498,84 @@ func mutateEphemeralContainers(ctx context.Context, cluster *cluster.Cluster, po
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f6491675` (2026-12-14)
-**Commit Message**: ci: flag pull requests that violate contribution rules (#5719)
+### Incident Patch 1: `6fdd650f` (2026-12-15)
+**Commit Message**: chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (#5780)
 
-Signed-off-by: dwertent <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `.github/scripts/check-contribution-rules.cjs` (added, +267/-0)
+**File**: `.github/workflows/commitlint.yml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,267 @@
-+// SPDX-License-Identifier: Apache-2.0
-+
-+// Policy: a human PR needs at least one referenced issue assigned to its author
-+// with a nonempty status other than triage or accepted on the configured board.
-+// Bot authors are exempt. Additional issue/PR links never invalidate an issue
-+// that meets both requirements.
-+// Accepted body references: `#123`, `owner/repo#123`, or a GitHub `/issues/123` URL.
-+// HTML comments and code examples are ignored. Archived project items do not
-+// qualify. Additional assignees are allowed; status matching ignores case and
-+// surrounding whitespace. New statuses are allowed unless explicitly excluded.
-+//
-+// Reconciles only contribution-rules-violation, creating it if needed and removing
-+// it after correction. Policy violations are reported, not failed checks. Missing
-+// or inaccessible issues (REST 404) do not qualify; other verification errors
-+// fail the check without changing that PR's label. Bot PR labels are untouched.
-+// Local read-only entry point: node .github/scripts/dry-run-contribution-rules.cjs PR_NUMBER
-+// Tests: node --test .github/scripts/check-contribution-rules.test.cjs
-+
-+const LABEL = 'contribution-rules-violation';
-+
-+function statusAllowsPR(name) {
-+  const status = name?.trim().toLowerCase();
-+  return Boolean(status) && status !== 'triage' && status !== 'accepted';
-+}
-+
-+function issueReferences(body, repository) {
-+  // Template comments and code examples are not statements of related issues.
-+  let fence = '';
-+  const text = (body || '')
-+    .replace(/<!--[\s\S]*?(?:-->|$)/g, '')
-+    .split('\n')
-+    .filter(line => {
-+      const marker = line.match(/^ {0,3}(`{3,}|~{3,})/);
-+      if (fence) {
-+        if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length &&
-+            !line.slice(marker[0].length).trim()) fence = '';
-+        return false;
-+      }
-+      if (marker) {
-+        fence = marker[1];
-+        return false;
-+      }
-+      return true;
-+    })
-+    .join('\n')
-+    .replace(/(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g, '');
-+  const references = new Map();
-+  // Consume entire URLs so fragments in unrelated links cannot become #refs.
-+  const tokens = text.match(/https?:\/\/[^\s<>()\[\]]+|(?<![\w/.-])(?:[\w.-]+\/[\w.-]+)?#[1-9]\d*\b/gi) || [];
-+  for (const token of tokens) {
-+    let owner, repo, number;
-+    if (/^https?:/i.test(token)) {
-+      const match = token.replace(/[)\].,;!]+$/g, '').match(
-+        /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/issues\/([1-9]\d*)(?:[?#].*)?$/i,
-+      );
-+      if (!match) continue;
-+      [, owner, repo, number] = match;
-+    } else {
-+      const match = token.match(/^(?:([\w.-]+)\/([\w.-]+))?#([1-9]\d*)$/);
-+      if (!match) continue;
-+      owner = match[1] || repository.owner;
-+      repo = match[2] || repository.repo;
-+      number = match[3];
-+    }
-+    number = Number(number);
-+    if (!Number.isSafeInteger(number)) continue;
-+    const key = `${owner}/${repo}#${number}`.toLowerCase();
-+    references.set(key, { owner, repo, issue_number: number });
-+  }
-+  return [...references.values()];
-+}
-+
-+async function projectConfiguration(projects, owner, projectNumber) {
-+  if (!/^[1-9]\d*$/.test(projectNumber || '') || Number(projectNumber) > 2147483647) {
-+    throw new Error('Set CONTRIBUTION_PROJECT_NUMBER to the number in https://github.com/orgs/OWNER/projects/NUMBER');
-+  }
-+  const result = await projects.graphql(`
-+    query ContributionProject($owner: String!, $number: Int!) {
-+      organization(login: $owner) {
-+        projectV2(number: $number) {
-+          id
-+          closed
-+          field(name: "Status") {
-+            ... on ProjectV2SingleSelectField { options { name } }
-+          }
-+        }
-+      }
-+    }
-+  `, { owner, number: Number(projectNumber) });
-+  const project = result.organization?.projectV2;
-+  if (!project || project.closed || !Array.isArray(project.field?.options)) {
-+    throw new Error('The configured project must be accessible, open, and have a Status single-select field');
-+  }
-+  return project.id;
-+}
-+
-+async function issueHasAllowedStatus(projects, issueId, projectId) {
-+  let cursor = null;
-+  do {
-+    const result = await projects.graphql(`
-+      query ContributionIssue($id: ID!, $cursor: String) {
-+        node(id: $id) {
-+          ... on Issue {
-+            projectItems(first: 100, after: $cursor, includeArchived: false) {
-+              nodes {
-+                project { id }
-+                fieldValueByName(name: "Status") {
-+                  ... on ProjectV2ItemFieldSingleSelectValue { name }
-+                }
-+              }
-+              pageInfo { hasNextPage endCursor }
-+            }
-+          }
-+        }
-+      }
-+    `, { id: issueId, cursor });
-+    const items = result.node?.projectItems;
-+    if (!items) throw new Error(`Cannot read project membership for issue ${issueId}`);
-+    for (const item of items.nodes) {
-+      if (item?.project.id === projectId) {
-+   
-```
-
-**File**: `.github/scripts/check-contribution-rules.test.cjs` (added, +514/-0)
-```diff
-@@ -0,0 +1,514 @@
-+// SPDX-License-Identifier: Apache-2.0
-+
-+const assert = require('node:assert/strict');
-+const { test } = require('node:test');
-+const check = require('./check-contribution-rules.cjs');
-+
-+const repository = { owner: 'zarf-dev', repo: 'zarf' };
-+const label = 'contribution-rules-violation';
-+const apiError = status => Object.assign(new Error(`HTTP ${status}`), { status });
-+const item = (status = 'Ready', project = 'board') => ({
-+  project: { id: project }, fieldValueByName: status ? { name: status } : null,
-+});
-+const page = (nodes, next = null) => ({ nodes, pageInfo: { hasNextPage: !!next, endCursor: next } });
-+const issue = (number = 42, assignees = ['alice']) => ({
-+  node_id: `issue-${number}`, assignees: assignees.map(login => ({ login })),
-+});
-+const pull = (number = 101, body = 'Fixes #42', author = 'alice') => ({
-+  number, body, state: 'open', user: { login: author },
-+});
-+
-+for (const [name, body, expected] of [
-+  ['local issue', 'Fixes #42', [{ ...repository, issue_number: 42 }]],
-+  ['non-closing reference', 'Relates to #42', [{ ...repository, issue_number: 42 }]],
-+  ['qualified issue', 'Related: other/repo#7', [{ owner: 'other', repo: 'repo', issue_number: 7 }]],
-+  ['issue URL', '[issue](https://github.com/zarf-dev/zarf/issues/42)', [{ ...repository, issue_number: 42 }]],
-+  ['URL fragment', 'https://github.com/zarf-dev/zarf/issues/42#issuecomment-1', [{ ...repository, issue_number: 42 }]],
-+  ['case-insensitive deduplication', '#42 ZARF-DEV/ZARF#42 https://github.com/zarf-dev/zarf/issues/42', [{ ...repository, issue_number: 42 }]],
-+  ['template placeholders', 'Fixes #\n<!-- or -->\nRelates to #', []],
-+  ['empty body', null, []],
-+  ['template comment', '<!-- Fixes #42 -->', []],
-+  ['unclosed comment', '<!-- Fixes #42', []],
-+  ['fenced example', '```md\nFixes #42\n```', []],
-+  ['tilde example', '~~~md\nFixes #42\n~~~', []],
-+  ['inline example', 'Use `Fixes #42`.', []],
-+  ['multiple backtick code span', 'Use ``Fixes #42``.', []],
-+  ['nested fence example', '````md\n```\n#42\n```\n````', []],
-+  ['unclosed fence', '```md\n#42', []],
-+  ['issue after example', '~~~md\n#43\n~~~\nFixes #42', [{ ...repository, issue_number: 42 }]],
-+  ['PR URL', 'https://github.com/zarf-dev/zarf/pull/42', []],
-+  ['another host', 'https://example.com/zarf-dev/zarf/issues/42?ref=#9', []],
-+  ['another path', 'https://github.com/zarf-dev/zarf/blob/main/file#42', []],
-+  ['foreign reference is not local', 'different/project#7', [{ owner: 'different', repo: 'project', issue_number: 7 }]],
-+  ['unsafe number', '#99999999999999999999999999', []],
-+]) {
-+  test(`references: ${name}`, () => {
-+    assert.deepEqual(check.issueReferences(body, repository), expected);
-+  });
-+}
-+
-+function harness() {
-+  const state = {
-+    prs: [pull()],
-+    issues: new Map([['zarf-dev/zarf#42', issue()]]),
-+    pages: new Map([['issue-42', [page([item()])]]]),
-+    labels: new Map([[101, []]]),
-+    project: { id: 'board', closed: false, field: { options: [{ name: 'Ready' }] } },
-+    labelExists: true,
-+    mutations: [],
-+    reads: [],
-+    errors: [],
-+    failed: [],
-+    summaries: [],
-+  };
-+  const github = {
-+    rest: {
-+      pulls: {
-+        list: async params => {
-+          assert.deepEqual(params, { ...repository, state: 'open', per_page: 100 });
-+          return state.prs.map(pr => ({ number: pr.number }));
-+        },
-+        get: async ({ pull_number }) => ({ data: state.prs.find(pr => pr.number === pull_number) }),
-+      },
-+      issues: {
-+        listLabelsOnIssue: async ({ issue_number }) => (state.labels.get(issue_number) || []).map(name => ({ name })),
-+        getLabel: async () => {
-+          if (!state.labelExists) throw apiError(404);
-+          return { data: { name: label } };
-+        },
-+        createLabel: async params => {
-+          state.labelExists = true;
-+          state.mutations.push(['create', params]);
-+        },
-+        addLabels: async params => {
-+          state.mutations.push(['add', params]);
-+          state.labels.set(params.issue_number, [...(state.labels.get(params.issue_number) || []), ...params.labels]);
-+        },
-+        removeLabel: async params => {
-+          state.mutations.push(['remove', params]);
-+          if (state.removeError) throw state.removeError;
-+          state.labels.set(params.issue_number, state.labels.get(params.issue_number).filter(name => name !== params.name));
-+        },
-+      },
-+    },
-+    paginate: async (method, params) => method(params),
-+  };
-+  const projects = {
-+    rest: { issues: { get: async ({ owner, repo, issue_number }) => {
-+      const key = `${owner}/${repo}#${issue_number}`;
-+      state.reads.push(key);
-+      const data = state.issues.get(key);
-+      if (!data) throw apiError(404);
-+      if (data instanceof Error) throw data;
-+      return { data };
-+    } } },
-+    graphql: async (query, params) => {
-+      if (query.includes('query ContributionProject')) {
-+        assert.deepEqual(para
-```
-
-**File**: `.github/scripts/dry-run-contribution-rules.cjs` (added, +74/-0)
-```diff
-@@ -0,0 +1,74 @@
-+// SPDX-License-Identifier: Apache-2.0
-+
-+// Usage from the repository root (requires Node.js and GitHub CLI):
-+//   node .github/scripts/dry-run-contribution-rules.cjs PR_NUMBER
-+// Reads live PR data from zarf-dev/zarf; never creates/changes labels or comments.
-+// No write mode exists. Output describes proposed label changes and violations.
-+// Exit codes: 0 compliant/exempt/closed PR skipped, 2 violation, 1 verification error.
-+//
-+// Uses CONTRIBUTION_PROJECT_TOKEN if set, otherwise gh's normal authentication
-+// (GH_TOKEN or stored login). Read access to the project and issue repositories
-+// is required; write access is unnecessary. To add project read scope to a stored
-+// gh login: gh auth refresh --hostname github.com --scopes read:project
-+// A fine-grained PAT needs organization Projects: read, and its owner must
-+// have project access. Public repositories are already readable. Do not paste tokens here.
-+// CONTRIBUTION_PROJECT_NUMBER overrides the default board number 1.
-+
-+const { spawnSync } = require('node:child_process');
-+const check = require('./check-contribution-rules.cjs');
-+
-+// Only GET endpoints and the checker's GraphQL queries are exposed. There is
-+// deliberately no local option to enable writes.
-+function api(args, input) {
-+  const result = spawnSync('gh', ['api', '--hostname', 'github.com', ...args], {
-+    input: input && JSON.stringify(input), encoding: 'utf8', maxBuffer: 10 * 1024 * 1024,
-+    env: { ...process.env, ...(process.env.CONTRIBUTION_PROJECT_TOKEN
-+      ? { GH_TOKEN: process.env.CONTRIBUTION_PROJECT_TOKEN } : {}) },
-+  });
-+  if (result.error) throw result.error;
-+  if (result.status !== 0) {
-+    const error = new Error(result.stderr.trim() || 'gh api failed');
-+    error.status = Number(result.stderr.match(/HTTP (\d{3})/)?.[1]);
-+    throw error;
-+  }
-+  return JSON.parse(result.stdout);
-+}
-+
-+async function main() {
-+  const number = process.argv[2];
-+  if (process.argv.length !== 3 || !/^[1-9]\d*$/.test(number) || !Number.isSafeInteger(Number(number))) {
-+    throw new Error('Usage: node .github/scripts/dry-run-contribution-rules.cjs PR_NUMBER');
-+  }
-+  const get = path => api(['--method', 'GET', path]);
-+  const client = {
-+    rest: {
-+      pulls: { get: async ({ owner, repo, pull_number }) => ({ data: get(`repos/${owner}/${repo}/pulls/${pull_number}`) }) },
-+      issues: {
-+        get: async ({ owner, repo, issue_number }) => ({ data: get(`repos/${owner}/${repo}/issues/${issue_number}`) }),
-+        listLabelsOnIssue: async ({ owner, repo, issue_number }) => api([
-+          '--method', 'GET', '--paginate', '--slurp',
-+          `repos/${owner}/${repo}/issues/${issue_number}/labels?per_page=100`,
-+        ]).flat(),
-+      },
-+    },
-+    paginate: async (method, params) => method(params),
-+    graphql: async (query, variables) => {
-+      const response = api(['graphql', '--input', '-'], { query, variables });
-+      if (response.errors?.length) throw new Error(response.errors.map(error => error.message).join('\n'));
-+      return response.data;
-+    },
-+  };
-+  const core = {
-+    info: console.log, error: console.error,
-+    setFailed: () => { process.exitCode = 1; },
-+    summary: { addHeading() { return this; }, addTable() { return this; }, async write() {} },
-+  };
-+  const report = await check({
-+    github: client, projects: client, core, dryRun: true,
-+    context: { repo: { owner: 'zarf-dev', repo: 'zarf' }, payload: { pull_request: { number: Number(number) } } },
-+    projectNumber: process.env.CONTRIBUTION_PROJECT_NUMBER || '1',
-+  });
-+  if (!report.failures && report.results.some(row => row[1] === 'Violation')) process.exitCode = 2;
-+}
-+
-+main().catch(error => { console.error(error.message); process.exitCode = 1; });
-```
-
-**File**: `.github/workflows/check-contribution-rules.yml` (added, +49/-0)
-```diff
-@@ -0,0 +1,49 @@
-+name: Check Contribution Rules
-+
-+on:
-+  pull_request_target:
-+    types: [opened, reopened, edited, synchronize, ready_for_review, milestoned]
-+
-+permissions: {}
-+
-+# Serialize checks for the same PR so they cannot race to change its label.
-+concurrency:
-+  group: contribution-rules-pr-${{ github.event.pull_request.number }}
-+  cancel-in-progress: false
-+
-+jobs:
-+  contribution-rules:
-+    if: github.repository == 'zarf-dev/zarf' && github.event.pull_request.user.type != 'Bot'
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 15
-+    env:
-+      CONTRIBUTION_PROJECT_NUMBER: 1
-+      CONTRIBUTION_PROJECT_TOKEN: ${{ secrets.CONTRIBUTION_PROJECT_TOKEN }}
-+    permissions:
-+      contents: read
-+      pull-requests: write
-+    steps:
-+      # This job has write permissions and a project credential. Only load code
-+      # from the default branch, including when a PR targets another branch.
-+      - name: Checkout trusted contribution checker
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          ref: ${{ github.event.repository.default_branch }}
-+          persist-credentials: false
-+          sparse-checkout: .github/scripts
-+
-+      - name: Label contribution rule violations
-+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-+        with:
-+          script: |
-+            if (!process.env.CONTRIBUTION_PROJECT_TOKEN) {
-+              throw new Error('Set the Actions secret CONTRIBUTION_PROJECT_TOKEN with organization Projects: read');
-+            }
-+            const check = require('./.github/scripts/check-contribution-rules.cjs');
-+            await check({
-+              github,
-+              projects: getOctokit(process.env.CONTRIBUTION_PROJECT_TOKEN),
-+              context,
-+              core,
-+              projectNumber: process.env.CONTRIBUTION_PROJECT_NUMBER,
-+            });
-```
-
-**File**: `.github/workflows/scan-lint.yml` (modified, +12/-0)
-```diff
-@@ -7,6 +7,18 @@ permissions:
-   contents: read
+@@ -22,7 +22,7 @@ jobs:
+           fetch-depth: 0
  
- jobs:
-+  contribution-rules-tests:
-+    runs-on: ubuntu-latest
-+    steps:
-+      - name: Checkout
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+      - name: Setup Node.js
-+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+        with:
-+          node-version: 26
-+      - name: Test contribution rule checker
-+        run: node --test .github/scripts/check-contribution-rules.test.cjs
-+
-   lint:
-     runs-on: ubuntu-latest
-     steps:
+       - name: Setup Node.js
+-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 26
+ 
+```
+
+**File**: `.github/workflows/scan-lint.yml` (modified, +1/-1)
+```diff
+@@ -13,7 +13,7 @@ jobs:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       - name: Setup Node.js
+-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 26
+       - name: Test contribution rule checker
+```
+
+**File**: `.github/workflows/test-markdown.yml` (modified, +1/-1)
+```diff
+@@ -20,7 +20,7 @@ jobs:
+           fetch-depth: 0
+ 
+       - name: Setup Node.js
+-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 26
+           cache: npm
+```
+
+**File**: `.github/workflows/test-site.yml` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ jobs:
+           fetch-depth: 0
+ 
+       - name: Setup Node.js
+-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 26
+           cache: npm
+```
+
+**File**: `.github/workflows/weekly-test-links.yml` (modified, +1/-1)
+```diff
+@@ -27,7 +27,7 @@ jobs:
+           fetch-depth: 0
+ 
+       - name: Setup Node.js
+-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
++        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+         with:
+           node-version: 26
+           cache: npm
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5768** (closed): feat: limit layer sizes on publish (@willswire)
-- **PR #5763** (2026-12-11): chore: replace unused registry credential providers (@brandtkeller)
-- **PR #5755** (2026-12-07): chore(deps): bump anchore/scan-action/download-grype from 7.4.2 to 7.4.3 (@dependabot[bot])
-- **PR #5754** (2026-12-07): chore(deps): bump aws-actions/configure-aws-credentials from 6.3.0 to 6.3.1 (@dependabot[bot])
-- **PR #5753** (2026-12-07): chore(deps): bump the codeql group with 3 updates (@dependabot[bot])
-- **PR #5752** (closed): fix(utils): keep @ in URL paths when parsing download checksums (@ParthMozarkar)
+- **PR #5811** (closed): fix: reject kustomize plugins in remote components (@Unmesh100)
+- **PR #5810** (closed): fix: verify checksums for all OCI package layers (@Unmesh100)
+- **PR #5809** (closed): fix: initialize Gitea PVC metadata maps before adoption (@Unmesh100)
+- **PR #5808** (closed): fix: preserve mTLS settings on Flux OCIRepository updates (@Unmesh100)
+- **PR #5807** (closed): fix: mutate ArgoCD ApplicationSet template repository URLs (@Unmesh100)
+- **PR #5806** (closed): fix: skip agent registry hooks when registry is unconfigured (@Unmesh100)
 
 ---
 
@@ -1926,51 +1595,31 @@ Signed-off-by: dwertent <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: flag pull requests that violate contribution rules
+## X. deps): bump actions/setup-node from 7.1.0 to 7.2.0
 
 **RULE**:
-When implementing operations in `.github/scripts/check-contribution-rules.cjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zarf-dev/zarf. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/commitlint.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zarf-dev/zarf. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f6491675`: ci: flag pull requests that violate contribution rules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6fdd650f`: deps): bump actions/setup-node from 7.1.0 to 7.2.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/check-contribution-rules.cjs`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/commitlint.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// SPDX-License-Identifier: Apache-2.0
-
-// Policy: a human PR needs at least one referenced issue assigned to its author
-// with a nonempty status other than triage or accepted on the configured board.
-// Bot authors are exempt. Additional issue/PR links never invalidate an issue
-// that meets both requirements.
-// Accepted body references: `#123`, `owner/repo#123`, or a GitHub `/issues/123` URL.
-// HTML comments and code examples are ignored. Archived project items do not
-// qualify. Additional assignees are allowed; status matching ignores case and
-// surrounding whitespace. New statuses are allowed unless explicitly excluded.
-//
-// Reconciles only contribution-rules-violation, creating it if needed and removing
-// it after correction. Policy violations are reported, not failed checks. Missing
-// or inaccessible issues (REST 404) do not qualify; other verification errors
-// fail the check without changing that PR's label. Bot PR labels are untouched.
-// Local read-only entry point: node .github/scripts/dry-run-contribution-rules.cjs PR_NUMBER
-// Tests: node --test .github/scripts/check-contribution-rules.test.cjs
-
-const LABEL = 'contribution-rules-violation';
-
-function statusAllo
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f6491675` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6fdd650f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

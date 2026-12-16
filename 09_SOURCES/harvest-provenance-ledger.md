@@ -19277,3 +19277,7 @@ Every entry in this ledger must capture:
 | `learn-github-mswjs-msw` | `https://github.com/mswjs/msw` | `82d330fd` | Multi-dimensional audit evidence | 2026-12-16T00:11:42.555Z |
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `329ef487` | Multi-dimensional audit evidence | 2026-12-16T00:25:21.446Z |
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `b3347b3b` | Multi-dimensional audit evidence | 2026-12-16T00:38:49.777Z |
+| `learn-github-jestjs-jest` | `https://github.com/jestjs/jest` | `a47fa649` | Multi-dimensional audit evidence | 2026-12-16T00:50:38.538Z |
+| `learn-github-wcandillon-react-native-skia` | `https://github.com/wcandillon/react-native-skia` | `f0f9029c` | Multi-dimensional audit evidence | 2026-12-16T00:50:39.944Z |
+| `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `6fdd650f` | Multi-dimensional audit evidence | 2026-12-16T00:50:42.708Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `9f47d857` | Multi-dimensional audit evidence | 2026-12-16T00:50:50.591Z |

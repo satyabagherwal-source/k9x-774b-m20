@@ -19244,3 +19244,7 @@
 | `CYCLE-20261216-L4R9` | `2026-12-16T00:11:42.549Z` | `mswjs/msw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14260` | Yes (`b936b18e...`) |
 | `CYCLE-20261216-2OM8` | `2026-12-16T00:25:21.440Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14261` | Yes (`50c9cde6...`) |
 | `CYCLE-20261216-K0BU` | `2026-12-16T00:38:49.770Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14262` | Yes (`0b051279...`) |
+| `CYCLE-20261216-Z77O` | `2026-12-16T00:50:38.532Z` | `jestjs/jest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14263` | Yes (`72a9900a...`) |
+| `CYCLE-20261216-Z8AQ` | `2026-12-16T00:50:39.938Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13880` | Yes (`b3d22b6d...`) |
+| `CYCLE-20261216-ZAFI` | `2026-12-16T00:50:42.702Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13026` | Yes (`6f69978b...`) |
+| `CYCLE-20261216-ZGII` | `2026-12-16T00:50:50.586Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14264` | Yes (`83097395...`) |

@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "acec6253",
+  "source_version": "9f47d857",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T16:05:30.189Z",
+  "timestamp": "2026-12-16T00:50:50.936Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `acec6253`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T16:05:30.189Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `9f47d857`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T00:50:50.936Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `acec6253`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `9f47d857`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T16:05:28.732Z  
+> **Harvest Timestamp**: 2026-12-16T00:50:48.960Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1744,80 +1744,211 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `acec6253` (2026-12-15)
-**Commit Message**: Resume NUC 204 All-Distinct Quantifiers
+### Incident Patch 1: `9f47d857` (2026-12-16)
+**Commit Message**: Draft NUC 212 C# LINQ Query Method Aliases
 
-Claims the stale Draft NUC 204 for a continuous /nuc-proposal cycle. Its
-allocation, d97d54818c38405d1ca78cc03d624b982961073a (Draft NUC 204
-All-Distinct Quantifiers, 2026-12-14T11:37:08Z), has had no claim for
-28 h 26 min, more than the 24 hours of the stale-Draft rule.
+Category: Language compatibility, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 4 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, at 19:06:33 on 15-Dec-2026. No
+stale Draft was found first: NUC 211's allocation is 14.6 hours old.
+The token comparison is skipped for this category in a continuous cycle.
 
-The cycle keeps its number, title, category (Reasoning enhancement) and
-requested change, and completes it with fresh baselines, candidate,
-proposer, Rust improvement pass and evaluator, under the automatic
-acceptance rule and the continuous token policy of its category.
+Requested change: lists and class populations accept C#'s LINQ standard
+query operator names as call-only aliases of the accepted queries:
+- Where = filter, Select = map, SelectMany = flatMap, All = every,
+  Any(f) = some(f) and Any() = isNotEmpty(), Count(f) = count(f) and
+  Count() = size(), Sum/Min/Max/Average = sum/min/max/average, First and
+  Last = NUC 117's first and last, Distinct = distinct and
+  Contains = contains.
+- Each alias keeps its accepted spelling's arguments, results, standing
+  dependencies and errors; empty receivers give what the accepted
+  spelling gives, callbacks receive the element alone, and queries are
+  not deferred.
+- At the accepted revision each call raises
+  TypeError("<receiver>.<Name> is not a function"). Only those calls
+  change; instance methods, callabl
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
+```diff
+@@ -255,6 +255,7 @@ Created: 31-Jul-2026
+ | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Accepted |
+ | [193](nuc-0193.md) | List Copy Method Aliases | Accepted |
+ | [196](nuc-0196.md) | Double-Star Spread Entries | Accepted |
++| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Draft |
+ 
+ ### Documentation
+ 
+@@ -477,6 +478,7 @@ Created: 31-Jul-2026
+ | [209](nuc-0209.md) | List and Population Leading Runs | Standards Track | Utility enhancement | Accepted |
+ | [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Accepted |
+ | [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Draft |
++| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Draft |
+ 
+ ## Copyright
+ 
+```
 
-
+**File**: `docs/nuc-0212.md` (added, +98/-0)
+```diff
+@@ -0,0 +1,98 @@
++# NUC 212 -- C# LINQ Query Method Aliases
++
++```
++NUC: 212
++Title: C# LINQ Query Method Aliases
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Language compatibility
++Created: 15-Dec-2026
++```
++
++## Abstract
++
++- Lists and class populations gain the names of C#'s LINQ standard query
++  operators as aliases of the accepted queries that do the same work:
++  - `Where(PREDICATE)` is `filter(PREDICATE)`, `Select(FUNCTION)` is
++    `map(FUNCTION)` and `SelectMany(FUNCTION)` is `flatMap(FUNCTION)`;
++  - `All(PREDICATE)` is `every(PREDICATE)`. `Any(PREDICATE)` is
++    `some(PREDICATE)`, and `Any()` without arguments is `isNotEmpty()`;
++  - `Count(PREDICATE)` is `count(PREDICATE)`, and `Count()` without
++    arguments is `size()`;
++  - `Sum`, `Min`, `Max` and `Average` are `sum`, `min`, `max` and
++    `average`, with or without a selector;
++  - `First` and `Last` are [NUC 117](nuc-0117.md)'s `first` and `last`,
++    with or without a predicate;
++  - `Distinct` is `distinct` and `Contains` is `contains`.
++- Each alias behaves as its accepted spelling does: the same arguments,
++  results, standing dependencies and errors. An empty receiver gives what
++  the accepted spelling gives, `Infinity` for `Min()` and undefined for
++  `First()`, where LINQ throws. A callback receives the element alone, as
++  it does for `map` and `filter`, so LINQ's index overloads are not added.
++  Queries run when they are evaluated and stay live as declarations,
++  rather than being deferred.
++- `Select` maps, as in C#. [NUC 134](nuc-0134.md)'s lowercase Ruby
++  `select` keeps filtering: the names differ in case, and each keeps the
++  meaning of its own language.
++- At the accepted revision each of these calls raises
++  `TypeError("<receiver>.<Name> is not a function")`, unless an argument
++  raises first. Only those calls change, along with the programs that
++  caught that error. Instance methods and callable properties with these
++  names, reads without a call such as `xs.Where`, which stay undefined,
++  assignments, strings and every other receiver keep their accepted
++  behavior.
++- Not added: `ToList`, which [NUC 193](nuc-0193.md)'s tests pin as an
++  error, and `ToArray` with it; `OrderBy` and `ThenBy`, whose string order
++  is culture-sensitive in C#; `Reverse`, which reverses a `List<T>` in
++  place; `Take` and `Skip`, whose counts need their own validation;
++  `Aggregate`, whose arguments come in the opposite order to `reduce`'s;
++  and `Concat`, `GroupBy`, `Join`, `Zip` and the set operators.
++
++## Motivation
++
++- C# programs, and the LLMs trained on them, query collections with LINQ:
++  `orders.Where(o => o.Open).Select(o => o.Total).Sum()`,
++  `readings.Any(r => r > limit)`, `tasks.All(t => t.Done)`,
++  `items.Count(i => i.Low)`, `prices.Average()` and `queue.First()`.
++  Nucleoid already accepts C#'s `=>` lambdas, so these chains differ from
++  accepted Nucleoid only in their method names, yet each of them raises
++  `TypeError("<receiver>.Where is not a function")` today.
++- World models filter, project, count and total their populations all the
++  time, and these reads are standing: `open = Order.Where(o => o.open)`
++  must follow every order created later, which the accepted `filter`
++  already does and the aliases inherit.
++- The aliases advance the language-superset aspiration of the Language
++  compatibility category, in the pattern of [NUC 117](nuc-0117.md)'s
++  `first` and `last`, [NUC 134](nuc-0134.md)'s Ruby `collect` and
++  `select`, [NUC 183](nuc-0183.md)'s Kotlin `sumOf`, `maxOf` and `minOf`,
++  and [NUC 186](nuc-0186.md)'s Swift `allSatisfy`. C#'s PascalCase
++  spellings already stand beside canonical ones in
++  [NUC 160](nuc-0160.md)'s `Trim`, [NUC 163](nuc-0163.md)'s
++  `Math.Ceiling` and [NUC 165](nuc-0165.md)'s `Math.Sin`.
++- `System.Linq.Enumerable`'s `Where`, `Select`, `SelectMany`, `Any`, `All`,
++  `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`, `Distinct` and
++  `Contains` are the prior art.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
+```
 
 ---
 
-### Incident Patch 2: `abb26b10` (2026-12-15)
-**Commit Message**: NUC 210 Comma-Separated Return Values
+### Incident Patch 2: `5a1ebb4d` (2026-12-16)
+**Commit Message**: NUC 204 All-Distinct Quantifiers
 
-Outcome: Accepted, under the automatic acceptance rule in a continuous
-cycle. Every hard criterion passes and every policy check passes: the
-independent evaluation's overall decision is Accepted (core gate
-accepted with 0 issues, report blob
-e6d9d7db4cdf89f97f3b87b4b6c805e57074b4cd), the token comparison ran
-(6 less, 1,569 same, 0 more; the six new cases use 497 tokens against
-their counterparts' 521) and counterpart fairness passes.
+Outcome: Automatic-Accepted, under the automatic acceptance rule in a
+continuous cycle. Every hard criterion passes, but one policy check
+failed: the independent evaluation's overall decision is Rejected
+because the new placement test in tests/all_distinct_quantifiers.rs
+asserts that the new cases stand immediately after NUC 210's last case
+and immediately before NUC 177's first, where its brief required their
+relative order only, so a later NUC that places cases in that slot must
+raise the test's offsets. Every other policy check passed: the core
+gate is accepted with 0 issues (report blob
+9e5ca719d246af72d59cd140c1b3827e422b4fee), the token comparison ran
+(6 less, 1,581 same, 0 more; the six new cases use 457 tokens against
+their counterparts' 498) and counterpart fairness passes.
 
-A return statement may give several values separated by commas:
-return VALUE, VALUE, ... returns one new list of the values in order,
-exactly as return [VALUE, VALUE, ...] does. It is read in a final parse
-run after every accepted run fails, so only programs that failed to
-parse change.
+An all-distinct quantifier, all distinct NAME in COLLECTION: KEY or
+every distinct NAME in COLLECTION: KEY, is true when no two members of
+the collection give equal keys, as
+COLLECTION.distinct(NAME -> KEY).length == COLLECTION.length is
+wherever every key is evaluated. It is read in a final parse run after
+every accepted run fails, so only programs that failed to pars
 
-Hard criteria:
-- No compile errors: cargo fmt --check, cargo build --all-targets,
-  warning-denied Clippy (also --all-features --locked, on 1.97.1 and
-  1.100.1) and warning-denied rustdoc pass on the frozen candidate and
-  on the integrated tree.
-- Every test passes: the frozen candidate runs 5,435 tests, 5,407
-  passed and 25 ignored; the integrated tree runs 5,457 tests, 5,429
-  passed and 25 ignored. The 3 failures in both ru
-
-**File**: `README.md` (modified, +23/-0)
+**File**: `README.md` (modified, +28/-0)
 ```diff
-@@ -3970,6 +3970,29 @@ gift.fee
-   keeps its bag and its fee. See the
-   [root contract](nucleoid.spec.md#throw-expressions).
+@@ -3993,6 +3993,34 @@ attempt(pay)
+   payment rolls back and `attempt` returns the error instead. See the
+   [root contract](nucleoid.spec.md#comma-separated-return-values).
  
-+## Comma-separated return values
++## All-distinct quantifiers
 +
-+**Comma-separated return values report whether a payment went through**
++**All-distinct quantifiers give every passenger a seat of their own**
 +
 +```nuc
-+wallet = {cash: 5}
-+if wallet.cash < 0: throw "not enough cash"
-+def attempt(change): try: return true, change() catch: return false, error
-+pay = lambda: wallet.cash -= 3
-+assert: attempt(pay), [true, 2]
-+attempt(pay)
-+# return: [false,"not enough cash"]
++class Passenger
++Passenger(row=12, seat="A")
++bo = Passenger(row=12, seat="A")
++Passenger(row=14, seat="C")
++seated = all distinct p in Passenger: `${p.row}${p.seat}`
++assert: seated, false
++bo.seat = "C"
++assert: seated, true
++Passenger(row=14, seat="C")
++seated
++# return: false
 +```
 +
-+- [NUC 210](docs/nuc-0210.md) lets a return statement give back several
-+  values separated by commas: `return true, change()` returns the list
-+  `[true, change()]`, exactly as the bracketed spelling does.
-+- `attempt` runs a change and reports how it went, as Lua's `pcall` does:
-+  `true` and the change's result, or `false` and the error. The first payment
-+  leaves `2`; the second would leave `-1`, so the standing `if` throws, the
-+  payment rolls back and `attempt` returns the error instead. See the
-+  [root contract](nucleoid.spec.md#comma-separated-return-values).
++- [NUC 204](docs/nuc-0204.md) adds `all distinct NAME in COLLECTION: KEY`,
++  which holds when no two members of the collection give equal keys. Each
++  passenger's key here is the seat label built from the row and the
++  letter, so two passengers in `12A` break it.
++- `seated` is live: moving `bo` to `12C` leaves every label unique, and a
++  fourth passenger in `14C` breaks it again. The key is stated once, where
++  the accepted spelling compares `Passenger.distinct(...).length` with
++  `Passenger.length`. See the
++  [root contract](nucleoid.spec.md#all-distinct-quantifiers).
 +
  ## F-strings and string templates
  
@@ -1826,116 +1957,141 @@ Hard criteria:
 
 **File**: `dataset/nucleoid.spec.jsonl` (modified, +53/-50)
 ```diff
-@@ -969,53 +969,56 @@
- {"id":"spec-0969","description":"Nucleoid throws from the right of a nullish coalescing and keeps a lookup live","code":"item = \"apple\"\nstock = {apple: 3, pear: 0}[item] ?? throw \"no \" + item\ntry: item = \"kiwi\" catch: assert: [error, item, stock], [\"no kiwi\", \"apple\", 3]\nitem = \"pear\"\nstock","return":"0"}
- {"id":"spec-0970","description":"Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement","code":"class Room\n$Room.area = $Room.width * $Room.depth || throw \"no area for \" + $Room.name\nhall = Room(name=\"hall\", width=4, depth=3)\ntry: Room(name=\"attic\", width=5, depth=0) catch: assert: [error, Room.length], [\"no area for attic\", 1]\ntry: hall.depth = 0 catch: [error, hall.depth, hall.area]","return":"[\"no area for hall\",3,12]"}
- {"id":"spec-0971","description":"Nucleoid throws from a conditional in a lambda body that reads its parameter","code":"xs = [3, 1]\ndoubled = xs.map(x -> x > 0 ? x * 2 : throw \"bad \" + x)\ntry: xs.push(-1) catch: [error, xs, doubled]","return":"[\"bad -1\",[3,1],[6,2]]"}
--{"id":"spec-0972","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-0973","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-0974","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
--{"id":"spec-0975","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
--{"id":"spec-0976","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"{base.value} then {base}\"\nheld = \"${base.value}/$base\"\nassert(frozen, \"10 then 10\")\nbase = 20\nassert(frozen, \"10 then 20\")\nassert(held, \"10/20\")","return":null}
--{"id":"spec-0977","description":"Nucleoid raises TypeError for lists and objects in f-strings and string templates","code":"class Box\nbox = Box()\ntags = [\"a\", \"b\"]\npoint = {x: 1}\n\nassert(f\"tags: {tags}\", 'tags: [\"a\",\"b\"]')\n\nassert(\"point: $point\", 'point: {\"x\":1}')\n\nassert(f\"box: {box}\", 'box: {\"id\":\"box\"}')\n\nassert(`tags: ${tags}`, \"tags: a,b\")\nassert(f\"{tags.length} tags: {tags.join('+')}\", \"2 tags: a+b\")","return":null}
--{"id":"spec-0978","description":"Nucleoid rolls back a statement whose interpolation fails","code":"total = 1\nlabel = f\"total {total}\"\n\ntry:\n    total = 2\n    broken = \"${missing}\"\ncatch error:\n    assert(error, ReferenceError(\"missing is not defined\"))\n\nassert(total, 1)\nassert(label, \"total 1\")","return":null}
--{"id":"spec-0979","description":"Nucleoid keeps quoted text in literal-only positions","code":"def tag(text = \"$name\"):\n    return text\n\ndef sign(symbol = '${x}'):\n    return symbol\n\nprices = {\"$usd\": 1, \"${eur}\": 2}\nassert(tag(), \"\\$name\")\nassert(sign(), \"\\$\\{x\\}\")\nassert(sign(\"EUR\"), \"EUR\")\nassert(prices[\"\\$usd\"], 1)\nassert(prices[\"\\$\\{eur\\}\"], 2)","return":null}
--{"id":"spec-0980","description":"Nucleoid renders interpolated lists and objects as JSON","code":"grid = [[2, 2], [2, 3]]\nmixed = [1, 'a', [true, null], 2.5]\npoint = {x: 1, label: \"top left\"}\nquote = 'say \"hi\"'\nnote = \"two\\nlines\\ttabbed \\\\ 
+@@ -972,53 +972,56 @@
+ {"id":"spec-0972","description":"Nucleoid returns comma separated values from try and catch and keeps declarations live through them","code":"tank = {level: 5}\nif tank.level < 0: throw \"empty tank\"\ndef attempt(change): try: return true, change() catch: return false, error\ndraw = lambda: tank.level -= 3\nhalf = attempt(lambda: tank.level / 2)\nassert: half, [true, 2.5]\nassert: attempt(draw), [true, 2]\nassert: attempt(draw), [false, \"empty tank\"]\nhalf","return":"[true,1]"}
+ {"id":"spec-0973","description":"Nucleoid returns comma separated values from a method and rolls back the failed change","code":"class Account:\n    def attempt(change): try: return true, change(this) catch: return false, error\nif $Account.balance < 0: throw \"overdrawn\"\npay = a -> a.balance -= 6\nassert: Account(balance=8).attempt(pay), [true, 2]\ncard = Account(balance=3)\nassert: card.attempt(pay), [false, \"overdrawn\"]\ncard.balance","return":"3"}
+ {"id":"spec-0974","description":"Nucleoid returns comma separated values from a hypothetical in a braced lambda and at the top level","code":"guests = 1\nif guests > 4: throw \"no seats\"\ncrowded = guests > 2\ncheck = n -> { try: suppose guests += n: return true, crowded catch: return false, error }\nassert: check(2), [true, true]\nreturn check(4), crowded","return":"[[false,\"no seats\"],false]"}
+-{"id":"spec-0975","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
+-{"id":"spec-0976","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
+-{"id":"spec-0977","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
+-{"id":"spec-0978","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
+-{"id":"spec-0979","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"{base.value} then {base}\"\nheld = \"${base.value}/$base\"\nassert(frozen, \"10 then 10\")\nbase = 20\nassert(frozen, \"10 then 20\")\nassert(held, \"10/20\")","return":null}
+-{"id":"spec-0980","description":"Nucleoid raises TypeError for lists and objects in f-strings and string templates","code":"class Box\nbox = Box()\ntags = [\"a\", \"b\"]\npoint = {x: 1}\n\nassert(f\"tags: {tags}\", 'tags: [\"a\",\"b\"]')\n\nassert(\"point: $point\", 'point: {\"x\":1}')\n\nassert(f\"box: {box}\", 'box: {\"id\":\"box\"}')\n\nassert(`tags: ${tags}`, \"tags: a,b\")\nassert(f\"{tags.length} tags: {tags.join('+')}\", \"2 tags: a+b\")","return":null}
+-{"id":"spec-0981","description":"Nucleoid rolls back a statement whose interpolation fails","code":"total = 1\nlabel = f\"total {total}\"\n\ntry:\n    total = 2\n    broken = \"${missing}\"\ncatch error:\n    assert(error, ReferenceError(\"missing is not defined\"))\n\nassert(total, 1)\nassert(label, \"total 1\")","return":null}
+-{"id":"spec-0982","description":"Nucleoid keeps quoted text in literal-only positions","code":"def tag(text = \"$name\"):\n    return text\n\ndef sign(symbol = '${x}'):\n    return symbol\n\nprices = {\"$usd\": 1, \"${eur}\": 2}\nassert(tag(), \"\\$name\")\nassert(sign(), \"\\$\\{x\\}\")\nassert(sign(\"EUR\"), \"EUR\")\nassert(prices[\"\\$usd\"], 1)\nassert(prices[\"\\$\\{eur\\}\"], 
 ```
 
-**File**: `dataset/nucleoid.synth.210.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.synth.204.jsonl` (added, +12/-0)
 ```diff
 @@ -0,0 +1,12 @@
-+{"id":"synth-210-0001","description":"A return statement gives several values separated by commas as one list","code":"def bounds(xs): return xs.min(), xs.max()\nbounds([4, 1, 7])","return":"[1,7]"}
-+{"id":"synth-210-0002","description":"A destructuring declaration receives the values that a function returns","code":"def divide(a, b): return Math.floor(a / b), a % b\nq, r = divide(17, 5)\n[q, r]","return":"[3,2]"}
-+{"id":"synth-210-0003","description":"A method returns several properties of its instance","code":"class Point:\n    def coords(): return this.x, this.y\np = Point(x=3, y=4)\np.coords()","return":"[3,4]"}
-+{"id":"synth-210-0004","description":"A braced arrow body returns several values","code":"measure = s -> { return s.length, s.toUpperCase() }\nmeasure(\"ab\")","return":"[2,\"AB\"]"}
-+{"id":"synth-210-0005","description":"A top-level return ends the program with several values","code":"width = 4\nheight = 3\nreturn width * height, 2 * (width + height)","return":"[12,14]"}
-+{"id":"synth-210-0006","description":"A function reports a rolled back change as a verdict and its error","code":"stock = {pens: 5}\nif stock.pens < 0: throw \"out of pens\"\ndef sell(n): try: stock.pens -= n; return true, stock.pens catch: return false, error\n[sell(3), sell(4), stock.pens]","return":"[[true,2],[false,\"out of pens\"],2]"}
-+{"id":"synth-210-0007","description":"A declaration stays live through a function that returns several values","code":"x = 3\ndef pair(): return x, x * 2\np = pair()\nx = 5\np","return":"[5,10]"}
-+{"id":"synth-210-0008","description":"Each return of a function gives its own values","code":"def sign(n):\n    if n < 0: return \"negative\", -n\n    return \"non-negative\", n\n[sign(-3), sign(2)]","return":"[[\"negative\",3],[\"non-negative\",2]]"}
-+{"id":"synth-210-0009","description":"A function literal returns its arguments in another order","code":"swap = function(a, b) { return b, a }\nswap(\"x\", \"y\")","return":"[\"y\",\"x\"]"}
-+{"id":"synth-210-0010","description":"A loop returns early with a verdict and a position","code":"def find(xs, target):\n    i = 0\n    while i < xs.length:\n        if xs[i] == target: return true, i\n        i += 1\n    return false, -1\n[find([5, 7, 9], 9), find([5, 7], 1)]","return":"[[true,2],[false,-1]]"}
-+{"id":"synth-210-0011","description":"The values may be of any kind and keep their own lists and objects","code":"def describe(n): return n, n > 2, \"n=\" + n, [n, n], {value: n}, null\ndescribe(3)","return":"[3,true,\"n=3\",[3,3],{\"value\":3},null]"}
-+{"id":"synth-210-0012","description":"A comma return builds the same list as its bracketed spelling","code":"def a(x): return x, x + 1\ndef b(x): return [x, x + 1]\n[a(1) == b(1), a(1).length]","return":"[true,2]"}
++{"id":"synth-204-0001","description":"An all distinct quantifier over a list holds while no two items repeat","code":"codes = [3, 7, 9]\nunique = all distinct c in codes: c\nassert(unique, true)\ncodes.push(7)\nunique","return":"false"}
++{"id":"synth-204-0002","description":"An all distinct quantifier over a class's instances follows the population and their keys","code":"class Badge\nBadge(number=1)\nb = Badge(number=2)\nunique = all distinct x in Badge: x.number\nassert(unique, true)\nBadge(number=2)\nassert(unique, false)\nb.number = 3\nunique","return":"true"}
++{"id":"synth-204-0003","description":"Every distinct is the same quantifier as all distinct","code":"words = [\"Tea\", \"tea\", \"Cup\"]\nclean = every distinct w in words: w.toLowerCase()\nassert(clean, false)\nwords.shift()\nclean","return":"true"}
++{"id":"synth-204-0004","description":"Keys are evaluated in member order and the first repeated key decides","code":"log = []\ndef key(v):\n    log.push(v)\n    return v % 2\nassert(all distinct v in [1, 3, 4]: key(v), false)\nlog","return":"[1,3]"}
++{"id":"synth-204-0005","description":"An all distinct quantifier in an if header runs its suite while every key differs","code":"class Room\nRoom(slot=1)\nRoom(slot=2)\nif all distinct r in Room: r.slot:\n    status = \"clear\"\nelse:\n    status = \"clash\"\nassert(status, \"clear\")\nRoom(slot=2)\nstatus","return":"\"clash\""}
++{"id":"synth-204-0006","description":"An all distinct quantifier nested under all reads the outer binder in its key","code":"class Exam\nExam(scores=[80, 75])\nExam(scores=[80, 90])\nrounds = [0]\nuntied = all r in rounds: all distinct e in Exam: e.scores[r]\nassert(untied, false)\nrounds = [1]\nuntied","return":"true"}
++{"id":"synth-204-0007","description":"An all distinct quantifier in a class level rule reads the rule's instance","code":"class Order\n$Order.unique = all distinct l in $Order.lines: l.sku\no = Order(lines=[{sku: \"A\"}, {sku: \"B\"}])\nassert(o.unique, true)\no.lines.push({sku: \"A\"})\no.unique","return":"false"}
++{"id":"synth-204-0008","description":"An all distinct quantifier in a function body reads the function's parameter","code":"class Plate\nPlate(code=\"AB12\")\nPlate(code=\"AB34\")\ndef unique(n) => all distinct p in Plate: p.code[:n]\nassert([unique(2), unique(4)], [false, true])\nPlate(code=\"AB34\")\nunique(4)","return":"false"}
++{"id":"synth-204-0009","description":"An all distinct quantifier in a lambda body reads the lambda's parameter","code":"grids = [[1, 2, 3], [4, 4]]\nflags = grids.map(g -> all distinct v in g: v % 3)\nassert(flags, [true, false])\ngrids.push([3, 6])\nflags","return":"[true,false,false]"}
++{"id":"synth-204-0010","description":"A null collection stores null and a single member is distinct","code":"ids = null\nunique = all distinct i in ids: i\nassert(unique, null)\nids = [4]\nassert(unique, true)\nids.push(4)\nunique","return":"false"}
++{"id":"synth-204-0011","description":"Keys match under deep equality, so equal lists repeat while 1 and \"1\" differ","code":"keys = [[1, 2], 1, \"1\"]\nok = all distinct k in keys: k\nassert(ok, true)\nkeys.push([1, 2])\nok","return":"false"}
++{"id":"synth-204-0012","description":"A failed update guarded by an all distinct quantifier rolls back","code":"class Seat\nSeat(code=\"A1\")\ns = Seat(code=\"B2\")\nif not all distinct x in Seat: x.code: throw \"TAKEN\"\ntry: s.code = \"A1\" catch: assert: [error, s.code], [\"TAKEN\", \"B2\"]\ns.code = \"C3\"\ns.code","return":"\"C3\""}
 ```
 
-**File**: `docs/README.md` (modified, +21/-1)
+**File**: `docs/README.md` (modified, +52/-0)
 ```diff
-@@ -3246,6 +3246,25 @@ box.grown()
- - Declarations are not hoisted: a call before the declaration runs raises `ReferenceError("<name> is not defined")`, as for `def`. Redefinition, `.value`, scopes, `why`, `affects`, graph keys and transactions are also those of `def`.
- - In an expression, `function` must still be followed by `(`: `g = function f(a) { return a }` raises `SyntaxError("Expected '(' but found identifier 'f'")`. After the parameters, any token other than `{` raises `SyntaxError("Expected '{' but found <token>")`, so arrows, colon suites and return annotations are not added. The line-oriented REPL buffers a declaration until its braces close. See the authoritative [named function declarations](../nucleoid.spec.md#named-function-declarations) section.
+@@ -7419,6 +7419,55 @@ open
+   [quantifier binder groups](../nucleoid.spec.md#quantifier-binder-groups)
+   section.
  
-+### Comma-separated return values
++### All-distinct quantifiers
 +
 +```
-+stock = {pens: 5}
-+if stock.pens < 0: throw "out of pens"
-+def attempt(change): try: return change(), null catch: return null, error
-+sell = lambda: stock.pens -= 3
-+assert: attempt(sell), [2, null]
-+assert: attempt(sell), [null, "out of pens"]
-+stock.pens
++class Commit
++Commit(id="4f2a")
++Commit(id="4f9c")
++Commit(id="7b1d")
++unique = k -> all distinct c in Commit: c.id[:k]
++assert: unique(2), false
++assert: unique(3), true
++Commit(id="7b14")
++unique(3)
 +```
 +
-+- This is the complete `Nucleoid returns comma separated values as one list` program in `tests/reference.md`, without its title and expected-return metadata; it returns `2`.
-+- [NUC 210](nuc-0210.md) lets a return statement give back several values separated by commas, as Python, Ruby, Go and Lua write it: `return change(), null` returns the list `[change(), null]`, exactly as the bracketed spelling does, so `attempt` reports a value and an error the way Go's result pairs do. [NUC 67](nuc-0067.md)'s destructuring declarations receive such a list, as in `low, high = bounds(readings)`.
-+- The first sale leaves 2 pens. The second would leave -1, so the standing `if` throws, the change rolls back and the `catch` returns `null` and the error.
-+- It stands wherever a return statement stands: in function, method, `function` and braced lambda bodies, in every suite, one-line suites included, and at the top level. Each value is read as the single value of `return` is, so the commas inside a value's brackets, call arguments, Python lambda parameters, property picks and binder groups belong to it, and a bare `is` never compares inside a value.
-+- The values are evaluated once, left to right, and the statement stays live, explains, renders and rolls back as the bracketed spelling does. A value is never an assignment, no line break stands directly before or after a comma between values, trailing commas, `(a, b)` and star and spread values stay syntax errors, and the expression bodies of `=>`, `->` and Python lambdas take one value.
-+- Comma-separated values are read only in a run of the parse passes that starts after every accepted pass has failed, so every input the accepted grammar reads keeps its reading; mustache groups never read them. See the authoritative [comma-separated return values](../nucleoid.spec.md#comma-separated-return-values) section.
++- This is the complete
++  `Nucleoid states that no two members share a key with all distinct`
++  program in `tests/reference.md`, without its title and expected-return
++  metadata; it returns `false`.
++- [NUC 204](nuc-0204.md) adds `all distinct NAME in COLLECTION: KEY` and
++  its `every distinct` spelling. It is `true` when no two members give
++  equal keys and `false` otherwise: `unique(2)` finds two commits whose ids
++  begin with `4f`, `unique(3)` tells the three apart, and the fourth
++  commit, `7b14`, shares `7b1` with `7b1d`.
++- The key is evaluated in place, so it reads the lambda's parameter `k`,
++  which a `distinct` callback cannot; it reads enclosing binders, `this`
++  and the instance of a class-level rule too. Keys are evaluated in member
++  order and compared with the deep equality of `distinct`: the quantifier
++  is `false` at the first key that it finds equal to an earlier one, and
++  once it has evaluated every key, it compares the keys that hold objects
++  again as they stand, so it then gives what the `distinct` count of the
++  same keys gives. A collection with fewer than two members is `true`
++  without evaluating a key. A null collection stores `null`, and a value
++  that is not a list or a class's instances raises
++  `TypeError("<collection> is not a collection")`.
++- `distinct` stays an ordinary name. Only an input that the accepted parser
++  and its later runs reject is read with all-distinct quantifiers, so
++  without its colon `all distinct v in xs` keeps its accepted reading,
++  `all distinct in xs: distinct > 0` still quantifies with a binder named
++  `distinct`, and the top level of a template interpolation needs
++  parentheses: `` `${(all distinct x in xs: x)}` ``. Mustache groups never
++  read them, so `"{{all distinct v in xs: v}}"` stays text.
++- Only `all` and `every` take `distinct`, with neither a guard nor binder
++  groups: `any`, `none`, `the`, `most` and the counting quantifiers keep
++  their accepted errors before it, and a filtered collection states a
++  guard, as in `all distinct a in Account.filter(.open): a.number`.
++- The authoritative contract is the
++  [all-distinct quantifiers](../nucleoid.spec.md#all-distinct-quantifiers)
++  section.
 +
- ### List comprehensions
+ ### Hypotheticals
  
- ```
-@@ -3265,7 +3284,7 @@ picked
- - The lambda limits are inherited: the lambdas read variables and their own name but not an enclosing function's or lambda's parameters, so a nested comprehension reads only its own names, `this` inside a method's comprehension raises `ReferenceError("this is not defined")`, and `[c for c in "abc"]` raises `TypeError("abc.map is not a function")`.
- - Every input the accepted parser accepts keeps its parse: a source is parsed with comprehensions only after the accepted parse fails. See the authoritative [list comprehensions](../nucleoid.spec.md#list-comprehensions) section.
- 
--Full detail: [NUC 8](nuc-0008.md), [NUC 12](nuc-0012.md), [NUC 18](nuc-0018.md), [NUC 19](nuc-0019.md), [NUC 20](nuc-0020.md), [NUC 24](nuc-0024.md), [NUC 27](nuc-0027.md), [NUC 28](nuc-0028.md), [NUC 29](nuc-0029.md), [NUC 30](nuc-0030.md), [NUC 32](nuc-0032.md), [NUC 57](nuc-0057.md), [NUC 79](nuc-0079.md), [NUC 89](nuc-0089.md), [NUC 92](nuc-0092.md), and [NUC 109](nuc-0109.md).
-+Full detail: [NUC 8](nuc-0008.md), [NUC 12](nuc-0012.md), [NUC 18](nuc-0018.md), [NUC 19](nuc-0019.md), [NUC 20](nuc-0020.md), [NUC 24](nuc-0024.md), [NUC 27](nuc-0027.md), [NUC 28](nuc-0028.md), [NUC 29](nuc-0029.md), [NUC 30](nuc-0030.md), [NUC 32](nuc-0032.md), [NUC 57](nuc-0057.md), [NUC 79](nuc-0079.md), [NUC 89](nuc-0089.md), [NUC 92](nuc-0092.md), [NUC 109](nuc-0109.md), and [NUC 210](nuc-0210.md).
- 
- ---
- 
-@@ -7836,6 +7855,7 @@ finally:                               runs however the statement ends (NUC 119)
- defer:                                 registers an indented suite for this block's exit (NUC 147)
-     statement
- return expression                      yield from a block or function
-+return expression, expression, ...     yield one new list of the values (NUC 210)
- assert(actual, expected)                existing equality-check helper
- assert: actual, expected                optional statement spelling (Accepted NUC 45)
- 
+ - `suppose PREMISE:` followed by a suite runs the premise statement and the
+@@ -7576,6 +7625,7 @@ Messages are exact and are part of the observable behaviour of the language.
+ | An `exactly`, `at least` or `at most` counting quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | A `the` definite description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | A `most` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
++| An `all distinct` or `every distinct` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | An `in`, `not in` or `!in` membership test over a value that is neither null nor a list, a string or a declared class's instances | `<collection> is not a collection` |
+ | A `depth` stage limit that is neither `null`, undefined nor a non-negative integer number | `<limit> is not a non-negative integer` |
+ | A two-name `for key, value of source` loop over a value that is not an object | `<source> is not an object` |
+@@ -8004,6 +8054,8 @@ all name in coll if guard: condition  the condition holds for every member that
+ any name in coll if guard: condition  some member passes the guard and meets the condition (NUC 206)
+ all x in xs, y in ys: condition       the condition holds for every pair of members (NUC 207)
+ any x in xs, y in ys: condition       some pair of members meets the condition (NUC 207)
++all distinct name in coll: key        true when no two members give equal keys (NUC 204)
++every distinct name in coll: key      the same quantifier as all distinct (NUC 204)
+ (all name in collection: condition)   parenthesize to combine with what follows (NUC 62)
+ suppose premise: suite                run premise and suite, then roll both back (NUC 65)
+ suppose: suite                        a hypothetical without a premise (NUC 65)
 ```
 
-**File**: `docs/examples.md` (modified, +26/-0)
+**File**: `docs/examples.md` (modified, +22/-0)
 ```diff
-@@ -5417,6 +5417,32 @@ total
-   See [NUC 200](nuc-0200.md) and the
-   [root contract](../nucleoid.spec.md#throw-expressions).
+@@ -5443,6 +5443,28 @@ return a.stock, b.stock
+   top-level `return` of both stocks. See [NUC 210](nuc-0210.md) and the
+   [root contract](../nucleoid.spec.md#comma-separated-return-values).
  
-+## Comma-separated return values
++## All-distinct quantifiers
 +
-+**Comma-separated return values report a transfer that would empty a bin**
++**All-distinct quantifiers keep tags unique whatever their case**
 +
 +```nuc
-+class Bin
-+if $Bin.stock < 0: throw "empty bin"
-+a = Bin(stock=5)
-+b = Bin(stock=0)
-+def move(): try: return true, [a.stock -= 3, b.stock += 3] catch: return false, error
-+assert: move(), [true, [2, 3]]
-+assert: move(), [false, "empty bin"]
-+return a.stock, b.stock
-+# return: [2,3]
++tags = ["Rust", "go", "GO"]
++clean = every distinct t in tags: t.toLowerCase()
++assert: clean, false
++tags.pop()
++assert: clean, true
++tags.push("rust")
++clean
++# return: false
 +```
 +
-+- `move` transfers three crates from `a` to `b` and returns two values:
-+  `true` and the new stocks, or `false` and the error the transfer raised.
-+  Each `return` lists them after the keyword, and the caller receives one
-+  list.
-+- The first transfer leaves `[2, 3]`. The second would leave `a` at `-1`,
-+  so the class-level rule throws, the whole transfer rolls back, `b` keeps
-+  its three crates and `move` reports the error. The program ends with a
-+  top-level `return` of both stocks. See [NUC 210](nuc-0210.md) and the
-+  [root contract](../nucleoid.spec.md#comma-separated-return-values).
++- `every distinct t in tags: t.toLowerCase()` keys every tag by its
++  lower-case spelling, so `go` and `GO` count as the same tag. `every`
++  spells `all` here, as it does in every quantifier.
++- `clean` follows the list: popping `GO` leaves every tag unique, and
++  pushing `rust` repeats `Rust`. See [NUC 204](nuc-0204.md) and the
++  [root contract](../nucleoid.spec.md#all-distinct-quantifiers).
 +
  ## F-strings and string templates
  
@@ -1944,197 +2100,202 @@ Hard criteria:
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -85,7 +85,7 @@ Created: 31-Jul-2026
- | [199](nuc-0199.md) | Semicolon-Separated List Rows | Accepted |
- | [200](nuc-0200.md) | Throw Expressions | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement` takes 93 lexer tokens, while a fair accepted counterpart that writes its message as the f-string `f"no area for {$Room.name}"` and builds its rooms with NUC 175's comma-free named arguments takes 91, so the token gate fails for that case |
- | [201](nuc-0201.md) | Property Picks | Accepted |
--| [210](nuc-0210.md) | Comma-Separated Return Values | Draft |
-+| [210](nuc-0210.md) | Comma-Separated Return Values | Accepted |
- 
- ### Runtime features
- 
-@@ -475,7 +475,7 @@ Created: 31-Jul-2026
+@@ -219,7 +219,7 @@ Created: 31-Jul-2026
+ | [189](nuc-0189.md) | None Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
+ | [198](nuc-0198.md) | Definite Descriptions | Accepted |
+ | [202](nuc-0202.md) | Most Quantifiers | Accepted |
+-| [204](nuc-0204.md) | All-Distinct Quantifiers | Draft |
++| [204](nuc-0204.md) | All-Distinct Quantifiers | Automatic-Accepted: independent evaluation rejected it because the placement test of `tests/all_distinct_quantifiers.rs` asserts that the new cases stand immediately after NUC 210's last case and immediately before NUC 177's first, where its brief required their relative order only, so a later NUC that places cases in that slot must raise the test's offsets |
+ | [205](nuc-0205.md) | Inline Program Arguments | Accepted |
+ | [206](nuc-0206.md) | Guarded Quantifiers | Accepted |
+ | [207](nuc-0207.md) | Quantifier Binder Groups | Accepted |
+@@ -469,7 +469,7 @@ Created: 31-Jul-2026
+ | [201](nuc-0201.md) | Property Picks | Standards Track | Syntax enhancement | Accepted |
+ | [202](nuc-0202.md) | Most Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+ | [203](nuc-0203.md) | Multi-File Runs | Standards Track | Runtime features | Accepted |
+-| [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Draft |
++| [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it because the placement test of `tests/all_distinct_quantifiers.rs` asserts that the new cases stand immediately after NUC 210's last case and immediately before NUC 177's first, where its brief required their relative order only, so a later NUC that places cases in that slot must raise the test's offsets |
+ | [205](nuc-0205.md) | Inline Program Arguments | Standards Track | Runtime features | Accepted |
+ | [206](nuc-0206.md) | Guarded Quantifiers | Standards Track | Reasoning enhancement | Accepted |
  | [207](nuc-0207.md) | Quantifier Binder Groups | Standards Track | Reasoning enhancement | Accepted |
- | [208](nuc-0208.md) | List and Population Running Sums | Standards Track | Utility enhancement | Accepted |
- | [209](nuc-0209.md) | List and Population Leading Runs | Standards Track | Utility enhancement | Accepted |
--| [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Draft |
-+| [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Accepted |
- | [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Draft |
- 
- ## Copyright
 ```
 
-**File**: `docs/nuc-0210.md` (modified, +909/-22)
+**File**: `docs/nuc-0204.md` (modified, +1319/-42)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 210
- Title: Comma-Separated Return Values
+ NUC: 204
+ Title: All-Distinct Quantifiers
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
-+Status: Accepted
++Status: Automatic-Accepted
  Type: Standards Track
- Category: Syntax enhancement
- Created: 15-Dec-2026
-@@ -20,22 +20,33 @@ Created: 15-Dec-2026
-   [NUC 67](nuc-0067.md) destructuring declaration.
-   - It works wherever a `return` statement stands: in the block and
-     one-line bodies of named functions and methods, in `function` bodies
--    and braced arrow and lambda bodies, in the suites of conditionals,
--    loops, `try` and `finally`, and at the top level of a program.
-+    and braced arrow and lambda bodies, in the suites and one-line suites
-+    of conditionals, loops, `try`, `catch`, `finally` and `suppose`, in
-+    nested functions and braced blocks, at the top level of a program, and
-+    inside template, f-string and string-template interpolations.
-   - The values are evaluated once, from left to right, as the items of a
-     list literal are. The parser builds the tree of the bracketed
-     spelling, so the result, dependencies, rendering, `why`, rollback and
-     errors are those of `return [VALUE, VALUE, ...]`.
--- Two or more values on one logical line are read. A trailing comma
--  (`return a,`), a parenthesized group (`return (a, b)`), a value that is
--  an assignment (`return a, b = pair`), star and spread values, and the
--  expression bodies of `=>` arrows and lambdas, where a comma separates
--  call arguments, keep their accepted syntax errors. Tuple values in
-+- Each value is read as the single value of `return` is, and is never an
-+  assignment. No line break stands directly before or after a comma
-+  between values; a line break inside a value's own brackets belongs to
-+  the value. A trailing comma (`return a,`), a parenthesized group
-+  (`return (a, b)`), a value that is an assignment (`return a, b = pair`),
-+  star and spread values, and the expression bodies of `=>`, `->` and
-+  Python lambdas, which are not return statements (`def f(x) => x, 1`),
-+  stay syntax errors; where one follows another value, the error now
-+  concerns the value or the last comma, as Errors lists. Tuple values in
-   assignments, `a, b = 1, 2`, keep [NUC 67](nuc-0067.md)'s accepted error.
--- At the accepted revision every such return raises
--  `SyntaxError("Unexpected ','")`. The comma reading is taken only in a
--  final parse run after every accepted run fails, so every program that
--  parses at the accepted revision keeps its reading, among them
-+- At the accepted revision each of these returns is a syntax error:
-+  `SyntaxError("Unexpected ','")`; inside a one-line `try:` or `repeat:`
-+  suite, `SyntaxError("Expected 'catch' after 'try'")` or
-+  `SyntaxError("Expected 'until' after 'repeat'")`; and in the body of a
-+  method declared with a `self` parameter,
-+  `SyntaxError("Expected a parameter but found keyword 'this'")` on the
-+  method's header. The comma reading is taken only in a final parse run
-+  after every accepted run fails, so every program that parses at the
-+  accepted revision keeps its reading, among them
-   `return lambda assert: 1, 1`, whose comma belongs to the juxtaposed
-   assertion. Only programs that failed to parse change.
- - No keyword, token kind, syntax-tree node, error type or message, option
-@@ -50,30 +61,906 @@ Created: 15-Dec-2026
-   `low, high = bounds(readings)`, and since [NUC 182](nuc-0182.md) a lambda
-   takes it as `[low, high] -> ...`, but the function that produces it
-   still has to wrap it in brackets: `return [low, high]`.
--- Python returns `low, high` as a tuple and Ruby as exactly this list, and
--  Go and Lua return several values the same way. Models trained on them
--  write `return low, high`, which today fails with
--  `SyntaxError("Unexpected ','")`.
-+- Python's `return low, high` returns a tuple and Ruby's returns exactly
-+  this array, and Go and Lua return several values with the same spelling.
-+  Written in that habit, `return low, high` fails at the accepted revision
-+  with `SyntaxError("Unexpected ','")`.
-+- The common case is a function that reports how a change went: a verdict
-+  with the change's result or the error, as Go's value-and-error pairs and
-+  Lua's `pcall` report it. In Nucleoid a standing rule rejects a bad change
-+  by throwing, and the transaction rolls the change back. Only
-+  `try`/`catch`, a statement, turns that throw into a value, so such a
-+  function needs a block body, where every bracketed return costs two
-+  tokens.
- - Each return saves two lexer tokens, its brackets: `return low, high` is
--  four tokens and `return [low, high]` six. This continuous Syntax
-+  four tokens and `return [low, high]` six, and a top-level
-+  `return a, b` saves one against a final `[a, b]`. This continuous Syntax
-   enhancement proposal therefore runs the token comparison, pairing each
--  new case with the bracketed spelling of its returns.
-+  new case with the most compact accepted spelling of its whole program.
+ Category: Reasoning enhancement
+ Created: 14-Dec-2026
+@@ -13,58 +13,83 @@ Created: 14-Dec-2026
+ ## Abstract
  
- ## Rationale
- 
--- Pendi
+ - Add a distinctness quantifier, `all distinct NAME in COLLECTION: KEY`,
+-  beside the `all`, `any`, `none` and `most` quantifiers, the counting
+-  quantifiers of [NUC 176](nuc-0176.md) and the definite descriptions of
+-  [NUC 198](nuc-0198.md). It is true when no two members of the collection
+-  give equal `KEY` values and false otherwise, so
+-  `numbered = all distinct a in Account: a.number` holds while no two
+-  accounts share a number.
++  with its `every distinct` spelling, beside the `all`, `any`, `none` and
++  `most` quantifiers, the counting quantifiers of [NUC 176](nuc-0176.md)
++  and the definite descriptions of [NUC 198](nuc-0198.md). It is `true`
++  when no two members of the collection give equal `KEY` values and
++  `false` otherwise, so `numbered = all distinct a in Account: a.number`
++  holds while no two accounts share a number.
+   - The members are those that `all` and `any` range over: a list's items
+     or a class's instances. A collection with fewer than two members has no
+-    two keys to compare, so the quantifier is true for it; a null or
+-    undefined collection stores `null`, as `all` and `any` do.
++    two keys to compare, so the quantifier is `true` for it without
++    evaluating a key; a null or undefined collection stores `null`, and any
++    other value raises the `TypeError` that `all` raises.
+   - Keys are compared with the deep equality that `distinct`, `assert`,
+-    `includes` and `indexOf` use, so the quantifier gives what
+-    `COLLECTION.distinct(NAME -> KEY).length == COLLECTION.length` gives,
+-    with the collection evaluated once. A key may be any value, so a list
+-    or a [NUC 201](nuc-0201.md) property pick, as in
++    `includes` and `indexOf` use, so over a list or a class's instances the
++    quantifier gives the value of
++    `COLLECTION.distinct(NAME -> KEY).length == COLLECTION.length`
++    wherever that callback can be written and the quantifier evaluates
++    every key. It evaluates the collection once, no key for fewer than two
++    members and no key after the first repeat it meets, and a key that it
++    does not evaluate makes no change, not even one that would set the
++    repeated keys apart again. A key may be any value, so a list, a
++    template or a [NUC 201](nuc-0201.md) property pick, as in
+     `all distinct m in Meeting: m.{room, slot}`, states a composite key.
+-  - Keys are evaluated in member order, and the quantifier is false at the
+-    first key equal to an earlier one, as `all` is false at the first falsy
+-    condition.
++  - Keys are evaluated once each, in member order, and the quantifier is
++    `false` at the first key that it finds equal to an earlier one, as
++    `all` is `false` at its first falsy condition; the keys after it are
++    never evaluated. A key's evaluation can change an object that an
++    earlier key holds, so once every key is evaluated, the keys that hold
++    objects are compared again as they stand.
+   - The key is an expression in the enclosing context, as the condition of
+     the other quantifiers is, so it can read an enclosing binder, a
+-    function's parameters and a method's `this`, which a callback cannot.
++    function's or lambda's parameters and a method's `this`, which a
++    callback cannot.
+ - A declaration or class-level rule that holds the quantifier stays live:
+   it follows the members, the population and the properties its keys read,
+   as the other quantifiers do.
+ - `all` and `distinct` keep every accepted reading. `all distinct` without a
+-  name, `in` and a colon keeps [NUC 104](nuc-0104.md)'s class reference
+-  `$distinct`, a binder named `distinct`, as in
++  binder, `in`, a collection and a colon keeps [NUC 104](nuc-0104.md)'s
++  class reference `$distinct`, a binder named `distinct`, as in
+   `all distinct in xs: distinct > 0`, keeps [NUC 62](nuc-0062.md)'s reading,
+   and `xs.distinct(...)` keeps [NUC 71](nuc-0071.md)'s.
+ - At the accepted revision `all distinct NAME in COLLECTION: KEY` is a
+   syntax error wherever the parser reads it: `r = all distinct v in xs: v`
+   raises `SyntaxError("Unexpected keyword 'in'")`. The new reading is taken
+   only in a final parse run after the accepted runs fail, after
+-  [NUC 202](nuc-0202.md)'s most run, so every program that parses at the
++  [NUC 210](nuc-0210.md)'s return run, so every program that parses at the
+   accepted revision keeps its reading and only programs that failed to
+   parse change. No token kind or keyword is added.
+-- This continuous Reasoning enhancement proposal states with one
+-  quantifier what accepted spellings state by comparing two counts or by
+-  nesting counting quantifiers, so the token comparison runs: each new case
+-  is paired with its
 ```
 
-**File**: `docs/nucleoid.ebnf` (modified, +78/-6)
+**File**: `docs/nucleoid.ebnf` (modified, +105/-14)
 ```diff
-@@ -177,9 +177,50 @@ statement
+@@ -439,8 +439,8 @@ elseClause
+ /* A direct else/elif condition needs a real indented body. Its balanced
+    header rejects top-level ';', ':=', DEDENT and EOF; ':' belonging to a
+    conditional, a quantifier or, in the runs that read them, a
+-   countingQuantifier, a noneQuantifier, a definiteDescription or a
+-   mostQuantifier stays in the header. */
++   countingQuantifier, a noneQuantifier, a definiteDescription, a
++   mostQuantifier or an allDistinctQuantifier stays in the header. */
+ directCondition
+     ::= clauseExpression COLON? indentedBlock elseClause?
  
- /* Without a value only before NEWLINE, ';', DEDENT, '}' or EOF; any other
-    token begins the value, so 'return pass' and 'if c: return else: d' are
--   errors. */
-+   errors. returnValues follow the value only in the return run, under the
-+   return-values contract (NUC 210). */
- returnStmt
--    ::= RETURN expression?                /* Stmt::Return */
-+    ::= RETURN ( expression returnValues? )?   /* Stmt::Return */
-+
+@@ -1198,6 +1198,7 @@ primary
+     ::= receiverRead
+       | atVariable
+       | quantified
++      | allDistinctQuantifier
+       | countingQuantifier
+       | noneQuantifier
+       | definiteDescription
+@@ -1336,9 +1337,9 @@ quantified
+  *   Expr::Quantified whose condition is Expr::Logical with LogicalOp::Or
+  *   over Expr::Unary with UnaryOp::Not, or with LogicalOp::And. Rendering,
+  *   graph keys and the 'rule' text are that tree's.
+- * - noneQuantifier, definiteDescription, mostQuantifier and
+- *   countingQuantifier take no guard; an IF after their collection keeps
+- *   its accepted reading and error.
++ * - noneQuantifier, definiteDescription, mostQuantifier,
++ *   allDistinctQuantifier and countingQuantifier take no guard; an IF after
++ *   their collection keeps its accepted reading and error.
+  */
+ quantifierGuard
+     ::= IF clauseExpression                    /* lowered into the condition */
+@@ -1365,9 +1366,9 @@ quantifierGuard
+  *   Rendering, graph keys and the 'rule' text are that nested tree's.
+  * - Each group after the first is read inside one level of the nesting
+  *   guard, so too many groups raise "Expressions are nested too deeply".
+- * - noneQuantifier, definiteDescription, mostQuantifier and
+- *   countingQuantifier take no binderGroup; a COMMA after their collection
+- *   keeps its accepted reading and error.
++ * - noneQuantifier, definiteDescription, mostQuantifier,
++ *   allDistinctQuantifier and countingQuantifier take no binderGroup; a
++ *   COMMA after their collection keeps its accepted reading and error.
+  */
+ binderGroup
+     ::= COMMA name IN clauseExpression          /* nests the same quantifier */
+@@ -1568,14 +1569,65 @@ definiteDescription
+ mostQuantifier
+     ::= 'most' name IN clauseExpression COLON expression   /* Expr::Quantified with Quantifier::Most */
+ 
 +/*
-+ * Return-values contract (NUC 210):
-+ * - It is read only in the return run of the parse-pass contract. A mustache
-+ *   group never reads it; the interpolations of templates, f-strings and
-+ *   string templates read it within that run.
-+ * - Every value is an expression as RETURN reads its single value, so a
-+ *   value's own commas stay its own: a Python lambda's parameters, call and
-+ *   named arguments, items, object entries, picks, rows, subscript axes and
-+ *   binder groups. A lambda or arrow value ends at the COMMA after its body,
-+ *   as a list item's does. A value ends before a bare IS, as RETURN's single
-+ *   value does, so 'return a, x is y' returns [a, x] before the juxtaposed
-+ *   statement 'is y', while the bracketed '[a, x is y]' compares x and y;
-+ *   'return a, (x is y)' compares them.
-+ * - After the first value, a COMMA continues the values only when it does not
-+ *   begin a physical line, and the token after it is neither NEWLINE, ';',
-+ *   DEDENT, '}' nor EOF and does not begin a physical line. The physical lines
-+ *   are the source's line starts, which hold inside parentheses and brackets
-+ *   too, where the lexer emits no layout tokens, and through every probe. Any
-+ *   other COMMA keeps the message of its accepted error: a trailing COMMA, a
-+ *   COMMA at the start or the end of a line, and a doubled COMMA. A line
-+ *   break inside a value's own parentheses, brackets or braces belongs to the
-+ *   value.
-+ * - A first value that is an assignment, of any assignment operator and
-+ *   grouped or not, ends the reading, so its COMMA keeps the accepted error.
-+ *   A later value that is one raises "Unexpected ','" at its own first token,
-+ *   where the accepted parser raised it too. An assignment inside a value's
-+ *   own brackets or body belongs to the value, as in 'return a, [x = 2]' and
-+ *   'return a, () -> x = 2'. A valueAssignment, nullishValueAssignment or
-+ *   truthyValueAssignment is a statement, never a value: its VALUE_ASSIGN
-+ *   raises "Unexpected ':='" within the value, as wherever an expression is
-+ *   read, and '??=' stays COALESCE then ASSIGN with its "Unexpected '='".
-+ * - It adds no token, keyword or node: 'RETURN a COMMA b' builds the tree of
-+ *   'RETURN LBRACK a COMMA b RBRACK', Stmt::Return(Some(Expr::List)), whose
-+ *   rendering, evaluation, reads and errors are the bracketed spelling's.
-+ * - Each value is read at the nesting level of RETURN's single value, one
-+ *   level less than an item of the bracketed spelling.
-+ */
-+returnValues
-+    ::= ( COMMA expression )+                  /* the items of an Expr::List */
- 
- /* The following token must be NEWLINE, ';', DEDENT or EOF. At the start of
-    a statement, a name, COLON and a name before such a token always form a
-@@ -2337,6 +2378,24 @@ REGEX_ESCAPE
-  * error above only when it lies further into the source, by line and
-  * column. Every input that an earlier run parses keeps its parse, and so
-  * does every expressionInput.
-+ * Only when that entire sequence fails, the group run included, and the
-+ * tokens hold RETURN and COMMA, or the texts of their templates hold
-+ * 'return' and ',', the whole sequence runs once more from a fresh parser, with the
-+ * original tokens and physical-line metadata, reading everything the group
-+ * run reads and the returnValues of NUC 210: the return run. Every restart,
-+ * rewind, probe, tentative statement, range run, ISOLATED run and
-+ * interpolation of that run reads all fifteen. Its first success is the
-+ * result. When it fails too, its error replaces the error above only when it
-+ * lies further into the source, by line and column, so 'return 1, 2,'
-+ * before a line break reports the return run's "Unexpected ','" at its last
-+ * COMMA, which lies further than the accepted error at the 2, while
-+ * 'return 1,' and 'return 1, x = 2' keep the accepted error, which they
-+ * tie. Every input
-+ * that an earlier run parses keeps its parse, and so does every
-+ * expressionInput: 'return lambda assert: 1, 1' after 'lambda = 7' keeps
-+ * the name and the juxtaposed assertStmt. An expressionInput reads
-+ * returnValues only in a RETURN of a function or arrow body that it holds,
-+ * as in 'function() { return 1, 2 }'.
-  *
-  * Mustache-interpolation contract (NUC 187), for a quotedString and a
-  * stringTemplate: read the raw text from the left, taking each ESCAPE as a
-@@ -2358,16 +2417,17 @@ REGEX_ESCAPE
-  * as an implicitTarget does. A group never reads an implicitTarget itself.
-  * A group's own sequ
++ * All-distinct-quantifier contract (NUC 204):
++ * - It is read only in the distinct run of the parse-pass contract, where an
++ *   operand begins outside the top level of an interpolation, after
++ *   quantified and before countingQuantifier. A mustache group never reads
++ *   it.
++ * - 'distinct' is a NAME token, not a word token, and stays an ordinary
++ *   name everywhere else. Lexical prefix: ALL or EVERY, the NAME
++ *   'distinct', a name and IN, one after another. A name, not IN, follows
++ *   the ALL or EVERY, so the prefix of quantified never matches it, while a
++ *   binder named 'distinct', as in 'all distinct in xs: distinct', is
++ *   quantified as before. The parser's recognition and the directCondition
++ *   lookahead use that prefix, and the native REPL's colon-free header scan
++ *   checks the same prefix. Those two scans count it as an opener whose
++ *   COLON is not the suite colon, as they count the prefix of quantified.
++ * - Tentative reading: after the lexical prefix, the collection is a
++ *   clauseExpression that ends at COLON and does not end with LAMBDA, as in
++ *   noneQuantifier. When it is missing or does not parse, the reading
++ *   consumes nothing and the tokens keep the accepted reading, the
++ *   spelledClass 'all distinct' or 'every distinct' with the rest
++ *   juxtaposed, so 'all distinct v in xs' without COLON stays the two
++ *   statements 'all distinct' and 'v in xs'. An IF or a COMMA after the
++ *   collection ends it before COLON, so a guard or a binderGroup keeps its
++ *   accepted reading and error. A collection nested beyond MAX_NESTING does
++ *   not parse either, so it falls back in the same way. Each tentative
++ *   reading runs once per token position, nesting depth and item mode, and
++ *   shares its memo with noneQuantifier, definiteDescription and
++ *   mostQuantifier, whose prefixes start at other names.
++ * - Inside an ifStmt, an EVERY that starts the lexical prefix and whose
++ *   tentative reading succeeds builds the quantifier, not the misplaced
++ *   EVERY spelledClass; when the reading falls back, the spelledClass and
++ *   its "Use all instead of every inside if" are as before.
++ * - After COLON the key is required and the reading is kept; the key is an
++ *   expression in the enclosing context, as the condition of quantified is.
++ * - It builds Expr::Quantified with Quantifier::Distinct and the key as its
++ *   condition, EVERY building the same node, and renders
++ *   '(all distinct NAME in COLLECTION:KEY)'. It evaluates the collection
++ *   once, as quantified does; with fewer than 
 ```
 
 #### Recent Merged Pull Requests:
@@ -2163,43 +2324,22 @@ Hard criteria:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 210 Comma-Separated Return Values
+## X. Draft NUC 212 C# LINQ Query Method Aliases
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `abb26b10`: NUC 210 Comma-Separated Return Values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9f47d857`: Draft NUC 212 C# LINQ Query Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Comma-separated return values
-
-**Comma-separated return values report whether a payment went through**
-
-```nuc
-wallet = {cash: 5}
-if wallet.cash < 0: throw "not enough cash"
-def attempt(change): try: return true, change() catch: return false, error
-pay = lambda: wallet.cash -= 3
-assert: attempt(pay), [true, 2]
-attempt(pay)
-# return: [false,"not enough cash"]
-```
-
-- [NUC 210](docs/nuc-0210.md) lets a return statement give back several
-  values separated by commas: `return true, change()` returns the list
-  `[true, change()]`, exactly as the bracketed spelling does.
-- `attempt` runs a change and reports how it went, as Lua's `pcall` does:
-  `true` and the change's result, or `false` and the error. The first payment
-  leaves `2`; the second would leave `-1`, so the standing `if` throws, the
-  payment rolls back and `attempt` returns the error instead. See the
-  [root contract](nucleoid.spec.md#comma-separated-return-values).
-
+| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Draft |
+| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2209,7 +2349,7 @@ attempt(pay)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `abb26b10` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9f47d857` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

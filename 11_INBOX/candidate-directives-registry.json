@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T00:39:04.255Z",
+  "last_updated": "2026-12-16T00:50:59.207Z",
   "directives": [
     {
       "id": "CD-001",
@@ -124937,15 +124937,15 @@
       "staged_date": "2026-12-09"
     },
     {
-      "id": "CD-81KB",
+      "id": "CD-ZAP0",
       "directive_title": "bump actions/setup-node from 7.1.0 to 7.2.0",
-      "source_repo": "zama-ai-tfhe-rs-learnings",
-      "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-81KB-bump-actions-setup-node-from-7-1-0-to-7-2-0.md",
-      "status": "QUARANTINED_REJECT",
-      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-14",
-      "domain_letter": "H"
+      "source_repo": "zarf-dev/zarf",
+      "source_commit": "6fdd650f",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZAP0-bump-actions-setup-node-from-7-1-0-to-7-2-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
     },
     {
       "id": "CD-6RHR",
@@ -124990,15 +124990,15 @@
       "staged_date": "2026-12-09"
     },
     {
-      "id": "CD-72EE",
+      "id": "CD-ZN5Z",
       "directive_title": "deps): bump actions/setup-node from 7.1.0 to 7.2.0",
-      "source_repo": "wcandillon-react-native-skia-learnings",
+      "source_repo": "zarf-dev-zarf-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-72EE-deps-bump-actions-setup-node-from-7-1-0-to-7-2-0.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZN5Z-deps-bump-actions-setup-node-from-7-1-0-to-7-2-0.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-09",
-      "domain_letter": "H"
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
     },
     {
       "id": "CD-74KC",
@@ -143992,14 +143992,14 @@
       "staged_date": "2026-12-13"
     },
     {
-      "id": "CD-8BK7",
+      "id": "CD-ZLV7",
       "directive_title": "🔭): bound GPU error storage and distinguish truncated messages",
-      "source_repo": "shopify-react-native-skia-learnings",
+      "source_repo": "wcandillon-react-native-skia-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-8BK7-bound-gpu-error-storage-and-distinguish-truncated-messages.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZLV7-bound-gpu-error-storage-and-distinguish-truncated-messages.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-13",
+      "date_staged": "2026-12-16",
       "domain_letter": "H"
     },
     {
@@ -153649,6 +153649,57 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3908C6-stream-popover-fix-missing-archive-icon-.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-Z7HV",
+      "directive_title": "keep `process.exitCode` inside the test sandbox",
+      "source_repo": "jestjs/jest",
+      "source_commit": "a47fa649",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z7HV-keep-process-exitcode-inside-the-test-sandbox.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-ZGS7",
+      "directive_title": "Draft NUC 212 C# LINQ Query Method Aliases",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "9f47d857",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZGS7-draft-nuc-212-c-linq-query-method-aliases.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ZKS4",
+      "directive_title": "jest-util): keep `process.exitCode` inside the test sandbox",
+      "source_repo": "jestjs-jest-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZKS4-jest-util-keep-process-exitcode-inside-the-test-sandbox.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-64068B",
+      "directive_title": "🔭): bound GPU error storage and distinguish truncated messages",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "wcandillon-react-native-skia",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-64068B--bound-gpu-error-storage-and-distinguish.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-REV-884E4B",
+      "directive_title": "deps): bump actions/setup-node from 7.1.0 to 7.2.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zarf-dev-zarf",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-884E4B-deps-bump-actions-setup-node-from-7-1-0-.md",
       "staged_date": "2026-12-16"
     }
   ]

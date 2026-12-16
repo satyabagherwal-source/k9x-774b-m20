@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T00:39:05.357Z",
-  "total_verified_learnings": 9328,
+  "last_updated": "2026-12-16T00:50:59.787Z",
+  "total_verified_learnings": 9329,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36259,
+  "total_items": 36269,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -233184,25 +233184,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-technical-construction-intelligence-wcandillon-react-n.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wcandillon-react-native-skia-technical-construction-intelligence-wcandillon-reac.md",
       "title": "Technical Construction Intelligence: wcandillon/react-native-skia Core Invariants",
       "repository": "wcandillon/react-native-skia",
       "source_version": "f0f9029c",
-      "content_hash": "91a524bd5ea474231f4f83ca17ec59a24d83f2bdd27af8d7d9cfa54a0649567a",
+      "content_hash": "96e0bdcb2e89495cd718c4eb9593542597939fc5f0f862d4c3d4e02120b22344",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T19:18:23.338Z"
+      "persisted_at": "2026-12-16T00:50:40.586Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wcandillon-react-native-skia": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wcandillon-react-native-skia",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/shopify-react-native-skia-verification-protocol-empirical-defect-shield-for-wcan.md",
+      "relative_path": "08_VERIFICATION/wcandillon-react-native-skia-verification-protocol-empirical-defect-shield-for-w.md",
       "title": "Verification Protocol: Empirical Defect Shield for wcandillon/react-native-skia",
       "repository": "wcandillon/react-native-skia",
       "source_version": "f0f9029c",
-      "content_hash": "fb17f6e981829c7ffa6aad4ed2440944d23306546013d132bca4cae831164682",
+      "content_hash": "29a71c5afecb963ab679b29d6d340d9e5d555fa8ff3ffa298d1a6d5a2ba06db1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T19:18:23.600Z"
+      "persisted_at": "2026-12-16T00:50:40.878Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-edge0-145b-nvfp4-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-edge0-145b-nvfp4-learnings-core-invaria",
@@ -236976,8 +236976,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "acec6253",
-      "content_hash": "f35cee120386dda2c34f497bfef9e5223a8d6c1f494d0156bbc633d0414ffa34",
+      "source_version": "9f47d857",
+      "content_hash": "83097395a628c58654f532c0ec9ec42c211ed3b08b2a5fb28f8746f54a9b4aba",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -237565,6 +237565,11 @@
           "number": 14147,
           "title": "Draft NUC 211 List and Population Rotation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14264,
+          "title": "Draft NUC 212 C# LINQ Query Method Aliases",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237572,7 +237577,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T16:05:29.262Z",
+      "verified_at": "2026-12-16T00:50:50.249Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237626,10 +237631,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "acec6253",
-      "content_hash": "38b5097f566e0b243d84ab9aea6c0e2ce2b7556533e66ce5e2e2a363f15632ed",
+      "source_version": "9f47d857",
+      "content_hash": "14fe39b5fe582875d4bbe7cd66c4d4f1cfa8494d2f984ed660e717b1c984c06f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T16:05:30.874Z"
+      "persisted_at": "2026-12-16T00:50:51.549Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -239705,10 +239710,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a19961b3",
-      "content_hash": "a42e018ce5a0bcde5f0724d51d7c9b491718e4c2a722c2018d2d58aedf833475",
+      "source_version": "9f47d857",
+      "content_hash": "826eb1ea3729386ee927364e280e907a09649eb7956d87b9dee4a80a75cba4c7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T21:08:42.099Z"
+      "persisted_at": "2026-12-16T00:50:51.223Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -284141,9 +284146,9 @@
       "title": "Technical Construction Intelligence: wcandillon-react-native-skia-learnings Core Invariants",
       "repository": "wcandillon-react-native-skia-learnings",
       "source_version": "HEAD",
-      "content_hash": "297c087fbebae4ac4baf3581dbee63a158118aff72620af6a5be1f2fbc375fc2",
+      "content_hash": "5b5ab6349157ac93116ee61afbfda5658c0f5199f1a843d6ac8d9a60b1aedf6c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T02:23:03.009Z"
+      "persisted_at": "2026-12-16T00:50:57.845Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wcandillon-react-native-skia-l": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wcandillon-react-native-skia-l",
@@ -284153,9 +284158,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for wcandillon-react-native-skia-learnings",
       "repository": "wcandillon-react-native-skia-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b3c8d7c86886c8e7b91c9e9fb819546ce6ea5fe7d1f6c20278ac7bfb06a3093",
+      "content_hash": "7763ba0b33db085616af57c006576064022356183f61a2cd2052178ea45d6756",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T02:23:03.299Z"
+      "persisted_at": "2026-12-16T00:50:58.112Z"
     },
     "learn-github-mfontanini-presenterm": {
       "learning_id": "learn-github-mfontanini-presenterm",
@@ -287995,8 +288000,8 @@
       "slug": "zarf-dev-zarf",
       "platform": "github",
       "source_url": "https://github.com/zarf-dev/zarf",
-      "source_version": "f6491675",
-      "content_hash": "afb99bb2eae14aecf86f3948e7acfae55665bd7d0a13905568a4b44843a548d0",
+      "source_version": "6fdd650f",
+      "content_hash": "6f69978b06ee19b0119e174cde9285fd2f2cada9b4ad901ad8f7d30dc24438f2",
       "dossier_path": "07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
       "promoted_rules": [
@@ -288046,6 +288051,11 @@
           "status": "PROMOTED_AND_VERIFIED"
         },
         {
+          "number": 13026,
+          "title": "bump actions/setup-node from 7.1.0 to 7.2.0",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
           "number": 13575,
           "title": "omit package values from diagnostics",
           "status": "PROMOTED_AND_VERIFIED"
@@ -288056,7 +288066,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T22:29:41.927Z",
+      "verified_at": "2026-12-16T00:50:42.370Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288098,10 +288108,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-architecture-intelligence-zarf-dev-zarf-core-invariants.md",
       "title": "Architecture Intelligence: zarf-dev/zarf Core Invariants",
       "repository": "zarf-dev/zarf",
-      "source_version": "f6491675",
-      "content_hash": "9acd75db7c163230a44fe227b88ecc73a8336ca4a1ebd522b90d7326b2ad2eec",
+      "source_version": "6fdd650f",
+      "content_hash": "b5c6b197cde14deff235332de35694d477720db16590f9e2f7b2e082450d287f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T22:29:43.106Z"
+      "persisted_at": "2026-12-16T00:50:43.346Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf",
@@ -288110,10 +288120,10 @@
       "relative_path": "08_VERIFICATION/zarf-dev-zarf-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf.md",
       "title": "Verification Protocol: Empirical Defect Shield for zarf-dev/zarf",
       "repository": "zarf-dev/zarf",
-      "source_version": "f6491675",
-      "content_hash": "2c7ce8add08ebbf1b0164aaacd945810ce56907a6209d3499d892459fc7bbbbe",
+      "source_version": "6fdd650f",
+      "content_hash": "7e307e07690efb9f348dfc401b233e61edb29253aed2566063dbef844bac4726",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T22:29:43.387Z"
+      "persisted_at": "2026-12-16T00:50:43.637Z"
     },
     "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants",
@@ -288197,9 +288207,9 @@
       "title": "Architecture Intelligence: zarf-dev-zarf-learnings Core Invariants",
       "repository": "zarf-dev-zarf-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b91c8ec9b3da616afb5eaa93cd00719184740f64071622c6940778981badf8b",
+      "content_hash": "57fb231fab1d4e82282824c1056cbadfe428aebada2f969f1ad8b933fd7b5be6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T22:29:56.354Z"
+      "persisted_at": "2026-12-16T00:50:59.526Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf-learnings",
@@ -288209,9 +288219,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zarf-dev-zarf-learnings",
       "repository": "zarf-dev-zarf-learnings",
       "source_version": "HEAD",
-      "content_hash": "b435ffe4a23c5e300704338c8db8c5dcc3f72f47cc260203a650ca25352b247f",
+      "content_hash": "fd6f1ea1bb52d0997f91e46d8a3fbac7ac8c7953554d631f50a65e6c23a13bb0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T22:29:56.613Z"
+      "persisted_at": "2026-12-16T00:50:59.787Z"
     },
     "learn-huggingface-facebook-sam-3d-body-dinov3": {
       "learning_id": "learn-huggingface-facebook-sam-3d-body-dinov3",
@@ -460906,26 +460916,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 13026,
       "title": "bump actions/setup-node from 7.1.0 to 7.2.0",
-      "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "1c32b6a5",
+      "source_url": "https://github.com/zarf-dev/zarf",
+      "source_version": "6fdd650f",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-14T21:25:41.585Z"
+      "verified_at": "2026-12-16T00:50:42.370Z"
     },
     "candidate_directive-bump-actions-setup-node-from-7-1-0-to-7-2-0": {
       "item_id": "candidate_directive-bump-actions-setup-node-from-7-1-0-to-7-2-0",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-81KB-bump-actions-setup-node-from-7-1-0-to-7-2-0.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZAP0-bump-actions-setup-node-from-7-1-0-to-7-2-0.md",
       "title": "bump actions/setup-node from 7.1.0 to 7.2.0",
-      "repository": "zama-ai-tfhe-rs-learnings",
-      "source_version": "HEAD",
-      "content_hash": "da8b73f55ca511628b18d5a5119f9d890567bde79ca4f1ccf9f5f0d475b91590",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-14T21:25:53.772Z"
+      "repository": "zarf-dev/zarf",
+      "source_version": "6fdd650f",
+      "content_hash": "5257641adccfbbeb4df16557d2f33f80dbaba632fcfc2a4da5ea8e856ea40042",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T00:50:43.045Z"
     },
     "rule-13027": {
       "learning_id": "rule-13027",
@@ -460995,13 +461005,13 @@
       "item_id": "candidate_directive-deps-bump-actions-setup-node-from-7-1-0-to-7-2-0",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-72EE-deps-bump-actions-setup-node-from-7-1-0-to-7-2-0.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZN5Z-deps-bump-actions-setup-node-from-7-1-0-to-7-2-0.md",
       "title": "deps): bump actions/setup-node from 7.1.0 to 7.2.0",
-      "repository": "wcandillon-react-native-skia-learnings",
+      "repository": "zarf-dev-zarf-learnings",
       "source_version": "HEAD",
-      "content_hash": "326940e0d84d8599f1624a0c78164246a6aeb1d9d821f52035541a3291aea023",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-09T02:23:02.637Z"
+      "content_hash": "455bbf84c2a45b718560bb7f50535b56511090b7518f8d4c9641ae2226e13da0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T00:50:59.207Z"
     },
     "candidate_directive-docs-fix-bfl-and-isaac-lab-documentation-links": {
       "item_id": "candidate_directive-docs-fix-bfl-and-isaac-lab-documentation-links",
@@ -493605,13 +493615,13 @@
       "item_id": "candidate_directive-bound-gpu-error-storage-and-distinguish-truncated-messages",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8BK7-bound-gpu-error-storage-and-distinguish-truncated-messages.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZLV7-bound-gpu-error-storage-and-distinguish-truncated-messages.md",
       "title": "🔭): bound GPU error storage and distinguish truncated messages",
-      "repository": "shopify-react-native-skia-learnings",
+      "repository": "wcandillon-react-native-skia-learnings",
       "source_version": "HEAD",
-      "content_hash": "88d77c9ec97a7a6d5a94e82681dacf115b007d7d3eaebed8169b2431b632c2ba",
+      "content_hash": "4ce029f43cc763e4a80a32b689203efafdc5c17e5360c9f82de28242ff68921d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T19:18:28.239Z"
+      "persisted_at": "2026-12-16T00:50:57.524Z"
     },
     "rule-13881": {
       "learning_id": "rule-13881",
@@ -507510,6 +507520,151 @@
       "content_hash": "f504d8a3bb84f0fd65b824d77a5d0b67117139c409633594803077355908d870",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T00:38:59.352Z"
+    },
+    "learn-github-jestjs-jest": {
+      "learning_id": "learn-github-jestjs-jest",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "jestjs/jest",
+      "repository": "jestjs/jest",
+      "slug": "jestjs-jest",
+      "platform": "github",
+      "source_url": "https://github.com/jestjs/jest",
+      "source_version": "a47fa649",
+      "content_hash": "72a9900a82ec630e3510f4fc04cb13af85485707681575ccc21d0387f80fef98",
+      "dossier_path": "07_PROJECT_LEARNING/jestjs-jest-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/jestjs-jest-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 14263,
+          "title": "keep `process.exitCode` inside the test sandbox",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-16T00:50:38.106Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-14263": {
+      "learning_id": "rule-14263",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14263,
+      "title": "keep `process.exitCode` inside the test sandbox",
+      "source_url": "https://github.com/jestjs/jest",
+      "source_version": "a47fa649",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T00:50:38.106Z"
+    },
+    "candidate_directive-keep-process-exitcode-inside-the-test-sandbox": {
+      "item_id": "candidate_directive-keep-process-exitcode-inside-the-test-sandbox",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z7HV-keep-process-exitcode-inside-the-test-sandbox.md",
+      "title": "keep `process.exitCode` inside the test sandbox",
+      "repository": "jestjs/jest",
+      "source_version": "a47fa649",
+      "content_hash": "3d94304e1ab1df3ad499353821711b2ffc05fa14c2b1323cb73ca178398b8a36",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T00:50:38.900Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-jestjs-jest-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-jestjs-jest-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-jestjs-jest-quality-verification-intelligence-jestjs-jest-core-invariants.md",
+      "title": "Quality & Verification Intelligence: jestjs/jest Core Invariants",
+      "repository": "jestjs/jest",
+      "source_version": "a47fa649",
+      "content_hash": "dba080963dc2f20d3e035f2319daff4a9cdf8baf1053146aa372c6de7f1b925b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T00:50:39.217Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-jestjs-jest": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jestjs-jest",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/jestjs-jest-verification-protocol-empirical-defect-shield-for-jestjs-jest.md",
+      "title": "Verification Protocol: Empirical Defect Shield for jestjs/jest",
+      "repository": "jestjs/jest",
+      "source_version": "a47fa649",
+      "content_hash": "aff14869d95cdad96121ecfa3cc2df5a97a508be3200ea78955547c0d51c6d60",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T00:50:39.538Z"
+    },
+    "rule-14264": {
+      "learning_id": "rule-14264",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14264,
+      "title": "Draft NUC 212 C# LINQ Query Method Aliases",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "9f47d857",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T00:50:50.249Z"
+    },
+    "candidate_directive-draft-nuc-212-c-linq-query-method-aliases": {
+      "item_id": "candidate_directive-draft-nuc-212-c-linq-query-method-aliases",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZGS7-draft-nuc-212-c-linq-query-method-aliases.md",
+      "title": "Draft NUC 212 C# LINQ Query Method Aliases",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "9f47d857",
+      "content_hash": "5a70d52a41254d99d71edb9a125f6e8db60fa1000f9b363d01171d4993714677",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T00:50:50.936Z"
+    },
+    "candidate_directive-jest-util-keep-process-exitcode-inside-the-test-sandbox": {
+      "item_id": "candidate_directive-jest-util-keep-process-exitcode-inside-the-test-sandbox",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZKS4-jest-util-keep-process-exitcode-inside-the-test-sandbox.md",
+      "title": "jest-util): keep `process.exitCode` inside the test sandbox",
+      "repository": "jestjs-jest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c94aa96edd2d287ffc64bc58ab8be754c036fce748043e57a12c1059ba9670f5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T00:50:56.117Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-jestjs-jest-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-jestjs-jest-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-jestjs-jest-learnings-quality-verification-intelligence-jestjs-jest-learnings-co.md",
+      "title": "Quality & Verification Intelligence: jestjs-jest-learnings Core Invariants",
+      "repository": "jestjs-jest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "797bbb63d2e283cdc3954ccd3ed25151c6d7233d0a0d53ad32eea9e9e12530ed",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T00:50:56.398Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-jestjs-jest-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jestjs-jest-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/jestjs-jest-learnings-verification-protocol-empirical-defect-shield-for-jestjs-j.md",
+      "title": "Verification Protocol: Empirical Defect Shield for jestjs-jest-learnings",
+      "repository": "jestjs-jest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "89de320c22a6ea91f8238c505c86926465aaa177d90960e803d5e70469cbca86",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T00:50:56.656Z"
     }
   },
   "ai-builder-brain": {

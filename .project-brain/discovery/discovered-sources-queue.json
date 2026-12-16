@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T00:38:58.762Z",
+  "updated_at": "2026-12-16T00:50:55.691Z",
   "stats": {
-    "total_discovered": 18968,
-    "approved_pending_harvest": 18046,
+    "total_discovered": 18975,
+    "approved_pending_harvest": 18053,
     "harvested_count": 0,
     "rejected_count": 922,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17993,
+      "COMMUNITY_AND_EXPERT": 18000,
       "OFFICIAL_DOCUMENTATION": 555,
       "STANDARDS_AND_SPECIFICATIONS": 236,
       "ENGINEERING_BLOGS": 11,
@@ -410872,6 +410872,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
         "fileName": "astral-sh-ruff-learnings.md"
+      }
+    },
+    "SRC-2F0D64F9886C": {
+      "id": "SRC-2F0D64F9886C",
+      "url": "https://api.easycla.lfx.linuxfoundation.org/v2/repository-provider/github/sign/35323119/15062869/16618",
+      "title": "https://api.easycla.lfx.linuxfoundation.org/v2/repository-provider/github/sign/35323119/15062869/16618",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:50:54.661Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jestjs-jest-learnings.md",
+        "fileName": "jestjs-jest-learnings.md"
+      }
+    },
+    "SRC-3B209C1021AC": {
+      "id": "SRC-3B209C1021AC",
+      "url": "https://s3.amazonaws.com/cla-project-logo-prod/cla-not-signed.svg?v=2",
+      "title": "https://s3.amazonaws.com/cla-project-logo-prod/cla-not-signed.svg?v=2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:50:54.811Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jestjs-jest-learnings.md",
+        "fileName": "jestjs-jest-learnings.md"
+      }
+    },
+    "SRC-4FBD60EA468E": {
+      "id": "SRC-4FBD60EA468E",
+      "url": "https://easycla.lfx.linuxfoundation.org/",
+      "title": "https://easycla.lfx.linuxfoundation.org/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:50:54.969Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jestjs-jest-learnings.md",
+        "fileName": "jestjs-jest-learnings.md"
+      }
+    },
+    "SRC-48175241CBAC": {
+      "id": "SRC-48175241CBAC",
+      "url": "https://app.netlify.com/projects/jestjs/deploys/6b1da463c327efd95c55c4c0",
+      "title": "https://app.netlify.com/projects/jestjs/deploys/6b1da463c327efd95c55c4c0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:50:55.155Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jestjs-jest-learnings.md",
+        "fileName": "jestjs-jest-learnings.md"
+      }
+    },
+    "SRC-C6D5CA56FA73": {
+      "id": "SRC-C6D5CA56FA73",
+      "url": "https://deploy-preview-16618--jestjs.netlify.app/",
+      "title": "https://deploy-preview-16618--jestjs.netlify.app/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:50:55.297Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jestjs-jest-learnings.md",
+        "fileName": "jestjs-jest-learnings.md"
+      }
+    },
+    "SRC-47457C3231A8": {
+      "id": "SRC-47457C3231A8",
+      "url": "https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTE2NjE4LS1qZXN0anMubmV0bGlmeS5hcHAifQ.-xmxetEuO_hUa4_pE9-MXUVhYhfxjGPcPVD9fXYy5FY",
+      "title": "https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTE2NjE4LS1qZXN0anMubmV0bGlmeS5hcHAifQ.-xmxetEuO_hUa4_pE9-MXUVhYhfxjGPcPVD9fXYy5FY",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:50:55.434Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jestjs-jest-learnings.md",
+        "fileName": "jestjs-jest-learnings.md"
+      }
+    },
+    "SRC-3CDF4794E999": {
+      "id": "SRC-3CDF4794E999",
+      "url": "https://github.com/jestjs/jest/pull/16610",
+      "title": "https://github.com/jestjs/jest/pull/16610",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:50:55.691Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jestjs-jest-learnings.md",
+        "fileName": "jestjs-jest-learnings.md"
       }
     }
   }

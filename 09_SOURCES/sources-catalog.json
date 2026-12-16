@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "acec6253",
+    "sourceVersion": "9f47d857",
     "license": "Apache-2.0",
-    "contentHash": "f35cee120386dda2c34f497bfef9e5223a8d6c1f494d0156bbc633d0414ffa34",
-    "lastHarvestedAt": "2026-12-15T16:05:29.649Z",
+    "contentHash": "83097395a628c58654f532c0ec9ec42c211ed3b08b2a5fb28f8746f54a9b4aba",
+    "lastHarvestedAt": "2026-12-16T00:50:50.591Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4463,10 +4463,10 @@
     "repository": "zarf-dev/zarf",
     "platform": "github",
     "sourceUrl": "https://github.com/zarf-dev/zarf",
-    "sourceVersion": "f6491675",
+    "sourceVersion": "6fdd650f",
     "license": "Apache-2.0",
-    "contentHash": "afb99bb2eae14aecf86f3948e7acfae55665bd7d0a13905568a4b44843a548d0",
-    "lastHarvestedAt": "2026-12-14T22:29:42.298Z",
+    "contentHash": "6f69978b06ee19b0119e174cde9285fd2f2cada9b4ad901ad8f7d30dc24438f2",
+    "lastHarvestedAt": "2026-12-16T00:50:42.708Z",
     "learningId": "learn-github-zarf-dev-zarf"
   },
   "vlcn-io-cr-sqlite": {
@@ -10193,10 +10193,10 @@
     "repository": "wcandillon/react-native-skia",
     "platform": "github",
     "sourceUrl": "https://github.com/wcandillon/react-native-skia",
-    "sourceVersion": "97efb063",
+    "sourceVersion": "f0f9029c",
     "license": "MIT",
-    "contentHash": "0005f70a0700ce836881cd225c9b714bd482300a0d2506e9cca372e2d278d671",
-    "lastHarvestedAt": "2026-12-09T02:22:44.341Z",
+    "contentHash": "b3d22b6df059ab37ea20afe9138e7c683c225a69468916233971221e0c6c00ff",
+    "lastHarvestedAt": "2026-12-16T00:50:39.944Z",
     "learningId": "learn-github-wcandillon-react-native-skia"
   },
   "testing-library-dom-testing-library": {
@@ -10213,10 +10213,10 @@
     "repository": "jestjs/jest",
     "platform": "github",
     "sourceUrl": "https://github.com/jestjs/jest",
-    "sourceVersion": "aa88f7cf",
+    "sourceVersion": "a47fa649",
     "license": "MIT",
-    "contentHash": "1271782d4bacf61b24edaf0a4142517378fa3ace1c5941642619fccec8e3ee5f",
-    "lastHarvestedAt": "2026-11-12T21:30:57.139Z",
+    "contentHash": "72a9900a82ec630e3510f4fc04cb13af85485707681575ccc21d0387f80fef98",
+    "lastHarvestedAt": "2026-12-16T00:50:38.538Z",
     "learningId": "learn-github-jestjs-jest"
   },
   "avajs-ava": {

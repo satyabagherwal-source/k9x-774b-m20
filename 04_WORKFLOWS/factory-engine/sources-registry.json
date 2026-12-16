@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T00:38:57.456Z",
-    "lastVerified": "2026-12-16T00:38:57.456Z",
+    "lastChecked": "2026-12-16T00:50:54.310Z",
+    "lastVerified": "2026-12-16T00:50:54.310Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -319,22 +319,21 @@
     "lastVerified": "2026-12-15T16:05:21.462Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T00:00:08.397Z",
-    "lastVerified": "2026-12-16T00:00:08.397Z",
+    "lastChecked": "2026-12-16T00:50:48.960Z",
+    "lastVerified": "2026-12-16T00:50:48.960Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "f35cee120386dda2c34f497bfef9e5223a8d6c1f494d0156bbc633d0414ffa34",
-    "promotedRulesCount": 0,
+    "contentHash": "83097395a628c58654f532c0ec9ec42c211ed3b08b2a5fb28f8746f54a9b4aba",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "acec6253"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1605,9 +1604,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-15T18:29:13.764Z",
+    "lastChecked": "2026-12-16T00:50:38.919Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-15T18:29:13.764Z"
+    "lastVerified": "2026-12-16T00:50:38.919Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -2924,12 +2923,12 @@
     "lastVerified": "2026-12-15T19:54:53.583Z"
   },
   "xerj-org-xerj": {
-    "name": "xerj-org/xerj",
+    "name": "xerj",
     "officialUrl": "https://github.com/xerj-org/xerj",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T19:52:34.247Z",
-    "lastVerified": "2026-12-14T19:52:34.247Z",
+    "lastChecked": "2026-12-16T00:50:41.710Z",
+    "lastVerified": "2026-12-16T00:50:41.710Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-xerj-org-xerj",
@@ -2938,7 +2937,8 @@
     "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4206aa77"
   },
   "gitoxidelabs-gitoxide": {
     "name": "GitoxideLabs/gitoxide",
@@ -4175,12 +4175,12 @@
     "officialUrl": "https://github.com/zarf-dev/zarf",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-14T22:29:41.161Z",
-    "lastVerified": "2026-12-14T22:29:41.161Z",
+    "lastChecked": "2026-12-16T00:50:41.584Z",
+    "lastVerified": "2026-12-16T00:50:41.584Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zarf-dev-zarf",
-    "contentHash": "afb99bb2eae14aecf86f3948e7acfae55665bd7d0a13905568a4b44843a548d0",
+    "contentHash": "6f69978b06ee19b0119e174cde9285fd2f2cada9b4ad901ad8f7d30dc24438f2",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -7720,12 +7720,12 @@
     "lastVerified": "2026-12-14T10:18:07.026Z"
   },
   "tokio-rs-tokio": {
-    "name": "tokio-rs/tokio",
+    "name": "tokio",
     "officialUrl": "https://github.com/tokio-rs/tokio",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T10:44:22.098Z",
-    "lastVerified": "2026-12-14T10:44:22.098Z",
+    "lastChecked": "2026-12-16T00:50:28.814Z",
+    "lastVerified": "2026-12-16T00:50:28.814Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tokio-rs-tokio",
@@ -7734,7 +7734,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c0187b1b"
   },
   "hf-speridlabs-iris-3b": {
     "name": "speridlabs/iris-3b",
@@ -11121,5 +11122,39 @@
     "lastChecked": "2026-12-16T00:38:47.434Z",
     "revisionIdentifier": "0e0ea1ff",
     "lastVerified": "2026-12-16T00:38:47.434Z"
+  },
+  "jestjs-jest": {
+    "name": "jestjs/jest",
+    "officialUrl": "https://github.com/jestjs/jest",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-16T00:50:36.673Z",
+    "lastVerified": "2026-12-16T00:50:36.673Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-jestjs-jest",
+    "contentHash": "72a9900a82ec630e3510f4fc04cb13af85485707681575ccc21d0387f80fef98",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "wcandillon-react-native-skia": {
+    "name": "wcandillon/react-native-skia",
+    "officialUrl": "https://github.com/wcandillon/react-native-skia",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-16T00:50:38.710Z",
+    "lastVerified": "2026-12-16T00:50:38.710Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-wcandillon-react-native-skia",
+    "contentHash": "b3d22b6df059ab37ea20afe9138e7c683c225a69468916233971221e0c6c00ff",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T00:39:04.642Z",
-  "total_records": 4149,
+  "last_updated": "2026-12-16T00:50:59.526Z",
+  "total_records": 4151,
   "domains": {
     "A": {
       "total": 44,
@@ -3805,7 +3805,7 @@
       ]
     },
     "K": {
-      "total": 331,
+      "total": 333,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4137,7 +4137,9 @@
         "domain_intelligence-quality-verification-intelligence-trufflesecurity-trufflehog-learnings-core-inva",
         "DOM-K-80E49DAD",
         "DOM-K-55BE42C2",
-        "DOM-K-601DC360"
+        "DOM-K-601DC360",
+        "domain_intelligence-quality-verification-intelligence-jestjs-jest-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-jestjs-jest-learnings-core-invariants"
       ]
     },
     "L": {
@@ -16065,10 +16067,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: wcandillon/react-native-skia Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-technical-construction-intelligence-wcandillon-react-n.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wcandillon-react-native-skia-technical-construction-intelligence-wcandillon-reac.md",
       "repository": "wcandillon/react-native-skia",
-      "content_hash": "91a524bd5ea474231f4f83ca17ec59a24d83f2bdd27af8d7d9cfa54a0649567a",
-      "created_at": "2026-12-13T19:18:23.338Z"
+      "content_hash": "96e0bdcb2e89495cd718c4eb9593542597939fc5f0f862d4c3d4e02120b22344",
+      "created_at": "2026-12-16T00:50:40.586Z"
     },
     "DOM-D-AF708B11": {
       "record_id": "DOM-D-AF708B11",
@@ -17912,8 +17914,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "a42e018ce5a0bcde5f0724d51d7c9b491718e4c2a722c2018d2d58aedf833475",
-      "created_at": "2026-12-14T21:08:42.099Z"
+      "content_hash": "826eb1ea3729386ee927364e280e907a09649eb7956d87b9dee4a80a75cba4c7",
+      "created_at": "2026-12-16T00:50:51.223Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -27702,8 +27704,8 @@
       "title": "Technical Construction Intelligence: wcandillon-react-native-skia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wcandillon-react-native-skia-learnings-technical-construction-intelligence-wcand.md",
       "repository": "wcandillon-react-native-skia-learnings",
-      "content_hash": "297c087fbebae4ac4baf3581dbee63a158118aff72620af6a5be1f2fbc375fc2",
-      "created_at": "2026-12-09T02:23:03.009Z"
+      "content_hash": "5b5ab6349157ac93116ee61afbfda5658c0f5199f1a843d6ac8d9a60b1aedf6c",
+      "created_at": "2026-12-16T00:50:57.845Z"
     },
     "domain_intelligence-market-business-intelligence-mfontanini-presenterm-core-invariants": {
       "record_id": "domain_intelligence-market-business-intelligence-mfontanini-presenterm-core-invariants",
@@ -28243,8 +28245,8 @@
       "title": "Architecture Intelligence: zarf-dev/zarf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-architecture-intelligence-zarf-dev-zarf-core-invariants.md",
       "repository": "zarf-dev/zarf",
-      "content_hash": "9acd75db7c163230a44fe227b88ecc73a8336ca4a1ebd522b90d7326b2ad2eec",
-      "created_at": "2026-12-14T22:29:43.106Z"
+      "content_hash": "b5c6b197cde14deff235332de35694d477720db16590f9e2f7b2e082450d287f",
+      "created_at": "2026-12-16T00:50:43.346Z"
     },
     "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants",
@@ -28270,8 +28272,8 @@
       "title": "Architecture Intelligence: zarf-dev-zarf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-learnings-architecture-intelligence-zarf-dev-zarf-learnings-core-i.md",
       "repository": "zarf-dev-zarf-learnings",
-      "content_hash": "6b91c8ec9b3da616afb5eaa93cd00719184740f64071622c6940778981badf8b",
-      "created_at": "2026-12-14T22:29:56.354Z"
+      "content_hash": "57fb231fab1d4e82282824c1056cbadfe428aebada2f969f1ad8b933fd7b5be6",
+      "created_at": "2026-12-16T00:50:59.526Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam-3d-body-dinov3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam-3d-body-dinov3-core-invariants",
@@ -73968,6 +73970,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-15T23:48:32.381Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-jestjs-jest-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-jestjs-jest-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: jestjs/jest Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-jestjs-jest-quality-verification-intelligence-jestjs-jest-core-invariants.md",
+      "repository": "jestjs/jest",
+      "content_hash": "dba080963dc2f20d3e035f2319daff4a9cdf8baf1053146aa372c6de7f1b925b",
+      "created_at": "2026-12-16T00:50:39.217Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-jestjs-jest-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-jestjs-jest-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: jestjs-jest-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-jestjs-jest-learnings-quality-verification-intelligence-jestjs-jest-learnings-co.md",
+      "repository": "jestjs-jest-learnings",
+      "content_hash": "797bbb63d2e283cdc3954ccd3ed25151c6d7233d0a0d53ad32eea9e9e12530ed",
+      "created_at": "2026-12-16T00:50:56.398Z"
     }
   }
 }
