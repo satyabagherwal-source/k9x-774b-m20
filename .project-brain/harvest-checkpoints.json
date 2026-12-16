@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T05:56:54.699Z",
+  "last_updated": "2026-12-16T06:12:34.687Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -12891,14 +12891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
-      "content_hash": "8db7a8e81aed840000db8d871a28c78de0bbdccdc11e3a3d7aca3eec4337cde0",
-      "verified_at": "2026-12-08T03:33:48.709Z",
+      "content_hash": "903250ff8759b64ab3ac378395cb2000d9468d6c6cdbe212f18f415a5e34b05e",
+      "verified_at": "2026-12-16T06:12:26.695Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T03:33:48.709Z"
+      "last_updated": "2026-12-16T06:12:26.696Z"
     },
     "rickclephas/KMP-NativeCoroutines": {
       "repository": "rickclephas/KMP-NativeCoroutines",
@@ -19611,14 +19611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kianuni-erosion-cn",
-      "content_hash": "c4646f3e44815155bf43c0eceaf096932d26966489e43b965baf11ed291cd67a",
-      "verified_at": "2026-12-06T05:59:06.440Z",
+      "content_hash": "ac2b9cb3dc4feb18319c3087bd4483cea903d5257d7a96146734784453faff7f",
+      "verified_at": "2026-12-16T06:12:34.686Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T05:59:06.440Z"
+      "last_updated": "2026-12-16T06:12:34.686Z"
     },
     "tencent/Hy4": {
       "repository": "tencent/Hy4",

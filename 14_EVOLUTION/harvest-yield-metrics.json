@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T05:56:54.696Z",
-  "total_cycles_completed": 18194,
-  "total_learnings_persisted": 18194,
-  "total_rules_promoted": 15507,
+  "last_updated": "2026-12-16T06:12:34.683Z",
+  "total_cycles_completed": 18196,
+  "total_learnings_persisted": 18196,
+  "total_rules_promoted": 15508,
   "history": [
-    {
-      "timestamp": "2026-12-15T11:23:02.773Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T11:40:54.519Z",
-      "repository": "lxml/lxml",
-      "learningId": "learn-github-lxml-lxml",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T11:59:50.898Z",
       "repository": "ntex-rs/ntex",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-16T05:56:54.696Z",
       "repository": "Checkmarx/kics",
       "learningId": "learn-github-checkmarx-kics",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T06:12:26.693Z",
+      "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+      "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T06:12:34.683Z",
+      "repository": "Kianuni/Erosion-CN",
+      "learningId": "learn-github-kianuni-erosion-cn",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -8565,8 +8565,8 @@
     "sourceUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
     "sourceVersion": "hf-meta-models-muse-spark-open-816b-a42b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "8db7a8e81aed840000db8d871a28c78de0bbdccdc11e3a3d7aca3eec4337cde0",
-    "lastHarvestedAt": "2026-12-08T03:33:48.701Z",
+    "contentHash": "903250ff8759b64ab3ac378395cb2000d9468d6c6cdbe212f18f415a5e34b05e",
+    "lastHarvestedAt": "2026-12-16T06:12:26.687Z",
     "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4"
   },
   "rickclephas-kmp-nativecoroutines": {
@@ -13013,10 +13013,10 @@
     "repository": "Kianuni/Erosion-CN",
     "platform": "github",
     "sourceUrl": "https://github.com/Kianuni/Erosion-CN",
-    "sourceVersion": "3122b58c",
+    "sourceVersion": "82ee34b4",
     "license": "GPL-3.0",
-    "contentHash": "c4646f3e44815155bf43c0eceaf096932d26966489e43b965baf11ed291cd67a",
-    "lastHarvestedAt": "2026-12-06T05:59:06.429Z",
+    "contentHash": "ac2b9cb3dc4feb18319c3087bd4483cea903d5257d7a96146734784453faff7f",
+    "lastHarvestedAt": "2026-12-16T06:12:34.677Z",
     "learningId": "learn-github-kianuni-erosion-cn"
   },
   "hf-tencent-hy4": {

@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T05:17:32.523Z",
-    "lastVerified": "2026-12-16T05:17:32.523Z",
+    "lastChecked": "2026-12-16T06:12:38.045Z",
+    "lastVerified": "2026-12-16T06:12:38.045Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T05:56:58.452Z",
-    "lastVerified": "2026-12-16T05:56:58.452Z",
+    "lastChecked": "2026-12-16T06:12:38.413Z",
+    "lastVerified": "2026-12-16T06:12:38.413Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -239,9 +239,9 @@
   "herdrdev-herdr": {
     "name": "herdr",
     "officialUrl": "https://github.com/herdrdev/herdr",
-    "lastChecked": "2026-12-14T18:33:52.572Z",
+    "lastChecked": "2026-12-16T06:12:22.921Z",
     "revisionIdentifier": "fc0f99a5",
-    "lastVerified": "2026-12-14T18:33:52.572Z"
+    "lastVerified": "2026-12-16T06:12:22.921Z"
   },
   "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
     "name": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
@@ -1369,8 +1369,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T00:11:43.847Z",
-    "lastVerified": "2026-12-16T00:11:43.847Z",
+    "lastChecked": "2026-12-16T06:12:32.883Z",
+    "lastVerified": "2026-12-16T06:12:32.883Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -4379,9 +4379,9 @@
   "qovery-replibyte": {
     "name": "Replibyte",
     "officialUrl": "https://github.com/Qovery/Replibyte",
-    "lastChecked": "2026-12-15T01:24:07.949Z",
+    "lastChecked": "2026-12-16T06:12:35.556Z",
     "revisionIdentifier": "5504db91",
-    "lastVerified": "2026-12-15T01:24:07.949Z"
+    "lastVerified": "2026-12-16T06:12:35.556Z"
   },
   "embassy-rs-embassy": {
     "name": "embassy-rs/embassy",
@@ -5706,9 +5706,9 @@
   "snyk-driftctl": {
     "name": "driftctl",
     "officialUrl": "https://github.com/snyk/driftctl",
-    "lastChecked": "2026-12-15T03:36:20.111Z",
+    "lastChecked": "2026-12-16T06:12:30.424Z",
     "revisionIdentifier": "724f896a",
-    "lastVerified": "2026-12-15T03:36:20.111Z"
+    "lastVerified": "2026-12-16T06:12:30.424Z"
   },
   "yugabyte-yugabyte-db": {
     "name": "yugabyte/yugabyte-db",
@@ -11846,6 +11846,40 @@
     "contentHash": "02a4bc407b072798e1318004e6d62e9541905c9a814890fcb272b1c497105923",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-meta-models-muse-spark-open-816b-a42b-nvfp4": {
+    "name": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+    "officialUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T06:12:25.748Z",
+    "lastVerified": "2026-12-16T06:12:25.748Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
+    "contentHash": "903250ff8759b64ab3ac378395cb2000d9468d6c6cdbe212f18f415a5e34b05e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kianuni-erosion-cn": {
+    "name": "Kianuni/Erosion-CN",
+    "officialUrl": "https://github.com/Kianuni/Erosion-CN",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-16T06:12:33.073Z",
+    "lastVerified": "2026-12-16T06:12:33.073Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kianuni-erosion-cn",
+    "contentHash": "ac2b9cb3dc4feb18319c3087bd4483cea903d5257d7a96146734784453faff7f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

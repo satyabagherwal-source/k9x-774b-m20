@@ -19359,3 +19359,5 @@ Every entry in this ledger must capture:
 | `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `763b8a75` | Multi-dimensional audit evidence | 2026-12-16T05:56:44.354Z |
 | `learn-github-yazinsai-openoats` | `https://github.com/yazinsai/OpenOats` | `769130e2` | Multi-dimensional audit evidence | 2026-12-16T05:56:49.808Z |
 | `learn-github-checkmarx-kics` | `https://github.com/Checkmarx/kics` | `65ff306a` | Multi-dimensional audit evidence | 2026-12-16T05:56:54.689Z |
+| `learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-16T06:12:26.687Z |
+| `learn-github-kianuni-erosion-cn` | `https://github.com/Kianuni/Erosion-CN` | `82ee34b4` | Multi-dimensional audit evidence | 2026-12-16T06:12:34.677Z |

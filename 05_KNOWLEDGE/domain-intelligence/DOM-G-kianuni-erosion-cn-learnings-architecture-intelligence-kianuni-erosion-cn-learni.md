@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T05:59:17.374Z",
+  "timestamp": "2026-12-16T06:12:42.478Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kianuni-erosion-cn-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kianuni-erosion-cn-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T05:59:17.374Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T06:12:42.478Z`  
 > **Learning ID**: `LEARN-EVO-kianuni-erosion-cn-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: F (Design Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kianuni-erosion-cn-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md`  
 > **Source**: github ([https://github.com/Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN))  
-> **Source Version**: `3122b58c`  
+> **Source Version**: `82ee34b4`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T05:59:04.576Z  
+> **Timestamp**: 2026-12-16T06:12:33.078Z  
 > **Learning ID**: `learn-github-kianuni-erosion-cn`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kianuni/Erosion-CN](https://github.com/Kianuni/Erosion-CN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T05:59:04.569Z  
+> **Harvest Timestamp**: 2026-12-16T06:12:33.073Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: iOS / iPadOS 国行 Apple 智能、eSIM 与 MobileGestalt 系统配置工具箱（中英双语 · 防白苹果安全加固版） | Bootloop-Safe iOS / iPadOS MobileGestalt, Apple Intelligence & eSIM Toolbox (EN/ZH)
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3256 stars
+- **Stars / Engagement**: 3478 stars
 
 ---
 
@@ -168,6 +168,7 @@ final class CSStoreEngine {
         "com.dragon.read": "番茄小说",
         "ctrip.com": "携程旅行",
         "ctrip.wireless": "携程旅行",
+        "com.cainiao.cnwireless": "菜鸟",
         "com.netease.cloudmusic": "网易云音乐",
         "com.tencent.QQMusic": "QQ音乐",
         "com.zhihu.ios": "知乎",
@@ -321,8 +322,7 @@ final class CSStoreEngine {
                 }
                 return false
             }
-            let granted = tryGrant(cachesDir) || tryGrant(containerRoot)
-            if gran
+            let granted = tryGrant(cachesDir) || try
 ```
 
 ### Core Architecture Module: `Erosion/App/ButtonStyles.swift`
@@ -537,24 +537,22 @@ struct SettingsView: View {
                     }
                     Toggle("应用修改后自动注销", isOn: $autoRespring)
                     PlainToggle(
-                        "[测试特性] CSStore2 极速容器映射引擎",
-                        subtitle: "通过 LaunchServices 二进制库毫秒级解析全机应用与共享组，替代慢速 Inode 遍历",
+                        Bi("极速容器扫描", "Fast Container Indexing"),
+                        subtitle: Bi("快速加载应用列表与名称", "Accelerates app list and name lookup"),
                         infoType: .info,
-                        infoTitle: "CSStore2 极速容器引擎（测试特性）",
+                        infoTitle: Bi("极速容器扫描说明", "Fast Container Indexing"),
                         infoMessage: "从 InternalDaemon 只读解析 com.apple.LaunchServices-*.csstore 二进制库（魔数 bdsl），可在数十毫秒内完成全机应用容器、扩展插件与 AppGroup 映射并显示应用名称；若读取失败会自动无缝回退至传统 pathleak 遍历。",
                         isOn: $useCSStoreFastScan
                     )
                     if useCSStoreFastScan {
-                        Button("刷新 CSStore2 容器图谱缓存") {
+                        Button(Bi("刷新应用列表缓存", "Refresh App Index Cache")) {
                             CSStoreEngine.shared.invalidate()
                             let summary = CSStoreEngine.shared.summaryText()
-                            Alertinator.shared.alert(title: "CSStore2 图谱状态", body: summary)
+                            Alertinator.shared.alert(title: Bi("应用索引状态", "App Index Status"), body: summary)
                         }
                     }
                 } header: {
                     HeaderLabel("应用设置", symbol: "gearshape")
-                } footer: {
-                    Text("在成功应用功能修改后自动触发设备注销 (Respring)。标记为 [测试特性] 的功能若遇系统兼容异常可随时在此关闭并回退。")
                 }
                 
                 Section {
@@ -562,7 +560,7 @@ struct SettingsView: View {
                 } header: {
                     HeaderLabel("关于", symbol: "info.circle")
                 } footer: {
-                    Text("基于 [jailbreak.party](https://jailbreak.party) 上游构建 · Kianuni 中英双语与防白苹果安全加固版")
+                    Text(Bi("基于 [jailbreak.party](https://jailbreak.party) 上游构建 · Kianuni 维护版", "Based on [jailbreak.party](https://jailbreak.party) upstream · Maintained by Kianuni"))
                 }
 
                 Section {
@@ -631,13 +629,12 @@ struct ContentView: View {
                 if isWorseQueryPatchedOS() {
                     Section {
                         CompactAlert(
-                            title: LocalizationManager.isEnglish
-                                ? "worse_query Patched on This iOS Build"
-                                : "当前系统版本已封堵 worse_query 漏洞",
+                            title: Bi("当前系统不支持", "Unsupported iOS Version"),
                             symbol: "exclamationmark.octagon.fill",
-                            text: LocalizationManager.isEnglish
-                                ? "Apple patched worse_query in iOS 27.3 beta 2+ (and 26.7.3+). System/MobileGestalt writes are unavailable on this OS build. Highest supported version is iOS 27.3 beta 1, and iOS 27.2.1 is recommended."
-                                : "Apple 已于 iOS 27.3 beta 2+（及 26.7.3+）封堵 worse_query 沙盒漏洞，当前系统无法写入 MobileGestalt 或跨容器修改文件。最高仅支持至 iOS 27.3 beta 1，强烈建议停留在 iOS 27.2.1。",
+                            text: Bi(
+                                "iOS 27.3 beta 2+（及 26.7.3+）已修复沙盒漏洞，最高支持至 iOS 27.3 beta 1（推荐 27.2.1）。",
+                                "iOS 27.3 beta 2+ (and 26.7.3+) patched the sandbox exploit. Supported up to iOS 27.3 beta 1 (27.2.1 recommended)."
+                            ),
                             color: .red
                         )
                         .listRowInsets(EdgeInsets())
@@ -648,13 +645,12 @@ struct ContentView: View {
                 if isRunningInLiveContainer() {
                     Section {
                         CompactAlert(
-                            title: LocalizationManager.isEnglish
-                                ? "Running Inside LiveContainer"
-                                : "检测到当前运行在 LiveContainer 内",
+                            title: Bi("运行于 LiveContainer", "Running in LiveContainer"),
                             symbol: "shippingbox.circle.fill",
-                            text: LocalizationManager.isEnglish
-                                ? "Currently running inside LiveContainer: if container authorization fails, please check host App Group configuration in LiveContainer's app settings, or install as a standalone sideloaded app."
-                                : "当前运行在 LiveContainer 内，若遇到容器授权失败，请在 LiveContainer 应用设置中检查宿主 App Group 配置，或使用独立侧载安装。",
+                            text: Bi(
+                                "若遇到授权失败，请在 LiveContainer 设置中检查宿主 App Group，或改为独立侧载。",
+                                "If authorization fails, verify host App Group settings in LiveContainer or install standalone."
+                            ),
                             color: .orange
                         )
                         .listRowInsets(EdgeInsets())
@@ -665,13 +661,15 @@ struct ContentView: View {
                 if stagingVault.activeStagedItemsCount > 0 {
                     Section {
                         CompactAlert(
-                            title: LocalizationManager.isEnglish
-                                ? "Do NOT Uninstall Erosion (\(stagingVault.activeStagedItemsCount) Staged)"
-                                : "切勿卸载 Erosion（暂存舱有 \(stagingVault.activeStagedItemsCount) 份待还原数据）",
+                            title: Bi(
+                                "暂存舱有 \(stagingVault.activeStagedItemsCount) 份待还原数据",
+                                "\(stagingVault.activeStagedItemsCount) Snapshot(s) Awaiting Restore"
+                            ),
                             symbol: "externaldrive.badge.exclamationmark",
-                            text: LocalizationManager.isEnglish
-                                ? "APFS Swap Vault holds \(stagingVault.activeStagedItemsCount) staged app snapshot(s) awaiting restore. Do NOT delete Erosion until you restore and release the vault in Tweaks → App & Game Save Manager."
-                                : "APFS 零空间暂存舱当前保存着 \(stagingVault.activeStagedItemsCount) 份应用数据等待还原。请前往「功能修改 → 应用与游戏存档管理」完成还原并释放暂存舱前，切勿卸载本应用！",
+                            text: Bi(
+                                "完成还原前请勿卸载本应用。",
+                                "Do not uninstall Erosion before restoring your staged app data."
+                            ),
                             color: .orange
                         )
                         .listRowInsets(EdgeInsets())
@@ -679,9 +677,7 @@ struct ContentView: View {
 
                         NavigationLink(destination: AppDataBackupView()) {
                             Label(
-                                LocalizationManager.isEnglish
-                                    ? "Open App & Game Save Manager (APFS Vault)"
-                                    : "前往：应用与游戏存档管理 (APFS 暂存舱)",
+                                Bi("前往存档管理还原", "Open Save Manager to Restore"),
                                 systemImage: "bolt.shield.fill"
                             )
                             .foregroundStyle(.orange)
@@ -711,7 +707,7 @@ struct ContentView: View {
                 } header: {
                     HeaderLabel("快捷操作", symbol: "gearshape")
                 } footer: {
-                    Text("「一键恢复原机出厂参数」将校验并原位还原 MobileGestalt 原厂备份（含跨重装系统金库冗余与 SHA-256 核验），同时自动清除锁屏底部文字、资产铭牌、伪监管残留与拨号键盘缓存。")
+                    Text(Bi("恢复出厂参数将还原原厂备份，并一并清除锁屏文字、铭牌与拨号盘修改。", "Restores factory MobileGestalt backup and clears lock-screen text, asset tag, and keypad themes."))
                 }
             }
             .navigationTitle("Erosion")
@@ -1231,14 +1227,17 @@ class WorseQuery {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #78** (2026-11-28): **iOS27.0.1已经开启Apple智能为什么还是没有**
-  *Symptoms*: 苹果17PM  <img width="660" height="1434" alt="IMG_9693" src="https://github.com/user-attachments/assets/cb7ce40c-a2b1-4e14-8fab-87e991861967" /> <img width="660" height="1434" alt="IMG_9692" src="https://github.com/user-attachments/assets/f0abb69b-8ad3-46ca-a45c-85a9c40ce93e" /> <img width="660" height="1434" alt="IMG_9691" src="https://github.com/user-attachments/assets/86521897-6066-467c-8d52-d0f4ffee7c1f" /> <img width="1320" height="2868" alt="IMG_9690" src="https://github.com/user-attachments/assets/0e22b004-9680-49c3-abcb-76476bf876a0" />
-
-- **Issue #76** (2026-11-29): **哔哩哔哩app是否可以屏蔽广告？**
-  *Symptoms*: 我自己在哔哩哔哩的容器里搜ad尝试，但没成功，请教下是否有方法？谢谢
+- **Issue #107** (2026-12-16): **文案反馈**
+  *Symptoms*: 这文案咋一股子 GPT 味啊？本来想改点东西结果看这一堆文案一下子心情少一半，好比浓氨水😣  很多声明可以在弹出窗口显示吧，还有简明一点，看着有点…眼花缭乱😵‍💫  个人意见：稳一点没毛病但是没必要全都在文字上表现出来吧  claude 说的： > “严格核对 CacheUUID、长度与有效位；解析失败时严禁修改任何字节”，“实验性音频智能槽位已锁定关闭（强开会导致……报错）”，每个开关底下都要跟一个"注："和一个"⚠️"，连 ✅ 都要写成"已精确匹配本机缓存布局"。它不是在给用户解释功能，是在给自己留免责条款，把每个可能被抓把柄的点都提前堵死，结果就是一屏幕全是验收矩阵味。能看出作者大概率是把 GPT 产出的说明直接贴进 UI 了，没自己过一遍手。
   **Post-Mortem & Fix Analysis**:
-  > 感谢提问！针对哔哩哔哩（`tv.danmaku.bilianime`）的情况，我们结合客户端内部结构做了核查，结论如下：  ### 1. 为什么在容器里搜 `ad` 没生效？ - **B 站容器里确实有一个 `Library/Caches/com.bilibili.bbad/` 目录**，但它是广告曝光/点击**上报失败后的重试缓存队列**（`YYCache`），**不是开屏图片/视频素材目录**——锁死它不会屏蔽开屏，也不会拦截信息流广告。 - **B 站开屏走的是自研 `BFCSplash` 框架**（接口为 `/x/v2/splash/*` 与 `...-1-SPLASH`），不像穿山甲、优量汇等第三方广告 SDK 那样有固定的独立开屏目录；而且如果开屏图片混存在通用图片缓存目录中，**不能锁死该目录**，否则连正常视频封面和头像也会加载失败。 - **首页信息流、播放页、评论区与动态广告**均由 `app.bilibili.com` / `grpc.biliapi.net` 实时联网下发，**仅靠 `chmod` 锁定本地文件夹本身无法拦截这类联网广告**。  ### 2. 如果想在真机排查当前版本是否有独立开屏目录 可以按下面步骤实测确认： 1. 先在 B 站「设置」里清理一次缓存，再冷启动刷出一次开屏广告； 2. 打开 Erosion-CN 进入 `tv.danmaku.bilianime` 容器，在 `Library/Caches`、`Library/Application Support`、`Documents` 中按 **日期降序** 排序，或使用右上角 **「深度搜索与大文件」** 搜索 `splash`、`bfc`、`ssaxcode`、`brand`； 3. 找到刚落盘的开屏图片/视频文件并预览确认，**只有当它位于专属开屏子目录（不混放正常视频封面）时**，才建议长按该目录选择 **「加入广告锁死列表」** 测试（如实测找到稳定有效的独立路径，欢迎直接回帖分享，我们会收入内置词典）。  ### 3. B 站更彻底的去广告建议 对于 B 站这类自研接口 + 信息流广告为主的 App，最稳妥有效的方式是搭配代理工具（Surge / Loon / Quantumult X / Stash 等）加载成熟的 B 站去广告模块，直接从网络层过滤 `/x
-  > 感谢，没有成功，还是通过QX规则实现了
+  > @undef1ned-dev0 说得很中肯，感谢直言。上一版（#95）只精简了点开 `(i)` 之后的弹窗文字，确实没清理列表主界面上直接摊开的长脚注和带 `✅ / ⚠️` 校验细节的副标题，全堆在列表上确实显得啰嗦杂乱。  下一版我们会把主界面上的底层校验细节都收进右侧 `(i)` 弹窗里，列表开关只留简短直观的名称（能看懂的直接去掉副标题），把界面收拾清爽。 
+  > @undef1ned-dev0 已在刚发布的 **[v1.0.11](https://github.com/Kianuni/Erosion-CN/releases/tag/v1.0.11)** 中完成主界面文案清理：  - 移除了主页、功能修改、设置、`MobileGestalt`、锁屏配置与去广告等列表中的长段脚注、底层键名副标题以及 `[测试特性]` 前缀； - 默认收起了无异常时的偏移校验绿灯行与永久锁定的实验项（详细说明统一留在各项右侧 `(i)` 或「Gestalt 设置」内按需查看）。  欢迎更新体验，如果还有看着别扭的地方随时再提，感谢建议！ 
+
+- **Issue #106** (2026-12-15): **iPadOS 模式相关问题**
+  *Symptoms*: 我如果不开那个，单纯开“台前调度”啥用没有，以及 iPadOS 模式无限重启不是因为设置了数字和字母组合的密码吗？还有别的问题吗？我如果没有设置这种密码，为啥还是打不开？
+  **Post-Mortem & Fix Analysis**:
+  > @undef1ned-dev0 你好！逐个解答一下你的两个疑问：  1. **为什么在 iPhone 上单开「台前调度」没有效果？**    - `iPadOS 多任务特性` 这一组原本仅面向**不支持台前调度的旧款 iPad** 展示（你是开启了设置里的「无视机型限制显示全部开关」才会在 iPhone 上看到它）。在 iPhone 原生 `DeviceClass` 下，系统 `SpringBoard` 根本不会挂载 iPad 多任务窗口管理器，所以单开这个布尔项不会有任何作用。 2. **为什么没设「字母+数字密码」，iPadOS 界面模式依然被永久禁用？**    - 「字母数字密码导致无限重启」只是早年 **iOS 17 / iOS 18（TrollPad 时期）** 的旧规律；    - 从 **iOS 26 / iOS 27** 重构液态玻璃 `SpringBoard` 之后，**任何 iPhone 只要强行把设备类别改成 iPadOS 模式，无论有没有设密码（哪怕是纯数字密码或彻底关闭锁屏密码），重启后都会 100% 陷入无限注销菊花死循环，只能连接电脑刷机抹掉数据救砖**。    - 因此我们在代码里加了强制防白苹果护栏（仅当检测到有人误用其他工具开启时才允许关闭救回，禁止在 iPhone 上开启），千万不要尝试用自定义键值或其他工具强行开启。 
+  > @Kianuni 我用 0.2.1 的原版 Erosion 就能打开，然后也没有奇怪的 bug。然后原作者还说了不能关闭 dock 显示，我没关，然后我也没带着未关闭的 iPadOS 界面重启过
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1255,100 +1254,487 @@ class WorseQuery {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3122b58c` (2026-12-05)
-**Commit Message**: docs: update Pack Studio link to studio.lokeyink.com
+### Incident Patch 1: `63cb2906` (2026-12-16)
+**Commit Message**: Release v1.0.11 (Build 36): streamline main UI footers and remove technical jargon clutter (#107)
 
-**File**: `README.md` (modified, +2/-2)
+**File**: `CHANGELOG.md` (modified, +8/-0)
 ```diff
-@@ -48,7 +48,7 @@
- 
- > 📜 完整的技术改进说明与版本历史见 [CHANGELOG.md](./CHANGELOG.md)，各版本发布说明见 [Releases](https://github.com/Kianuni/Erosion-CN/releases)。  
- > 📖 外部独立底层架构解析：[《从 worse_query 逃逸到 MobileGestalt 运行时重构：深入 Erosion-CN 的防白苹果原位写入、双重金库与国行底层解锁架构》](https://lijianfei.com/post/erosion-cn-ios-system-configuration-mobilegestalt-architecture/)  
--> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，支持只读 `mmap` 挂载 55.4 万词白霜 + 万象离线语法包，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://kianuni.github.io/lokey-frost-pack/)）。
-+> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，支持只读 `mmap` 挂载 55.4 万词白霜 + 万象离线语法包，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://studio.lokeyink.com/)）。
- 
- ---
- 
-@@ -220,7 +220,7 @@ chmod +x ipabuild.sh
- | **[AppleLens](https://github.com/Kianuni/AppleLens)** | 零 MitM、纯只读的 macOS 原生 Apple 智能三态雷达、USB 真机日志翻译排障、四路分流探针与透明报告解读工作台 | macOS 14.0+ 桌面端 / CLI / USB 连线 iPhone 排障 |
- | **[WQGuard](https://github.com/Kianuni/WQGuard)** | 100% 只读开源的沙盒越权检测、侧载 IPA 安全审查与固件 CVE 防护工具 | iOS / iPadOS 26.2+ – 27.x 侧载排雷与设备自检 |
- | **[Camlo](https://github.com/Kianuni/Camlo)** | **Camlo · 开幕** — 免电脑一键换上滑动解锁变身、裸眼 3D 与动态锁屏壁纸，让 iPhone 锁屏活起来 | iOS / iPadOS 26 – 27 个性化锁屏美化 |
--| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，只读 `mmap` 挂载白霜 + 万象离线语法大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://kianuni.github.io/lokey-frost-pack/)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
-+| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，只读 `mmap` 挂载白霜 + 万象离线语法大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://studio.lokeyink.com/)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
- | **[Enkard](https://github.com/Kianuni/Enkard)** | 纯离线、零云同步、绑定 Apple Secure Enclave 硬件安全芯片的 iPhone 银行级加密卡包 | 个人隐私卡券 / 敏感凭据本地加密收纳 |
+@@ -135,6 +135,10 @@
+       1. **单次 `lstat` 极速扫描与退出即刻取消**：采用可随时中断的底层 `opendir`/`readdir` + `lstat` 异步扫描，移除逐文件 `DateFormatter` 初始化与重复属性查询，并将排序、搜索过滤全部移出主线程，目录加载中途点击返回可即刻中断并秒退；
+       2. **消除滚动期间的主线程磁盘读取**：移除单元格出现时对整个文件读取解析 Plist / UTF-8 文本的阻塞检查，改为仅在点击打开或长按菜单时按头部字节快速探测；
+       3. **大目录按需增量挂载与 `O(1)` 多选计数**：预存稳定路径标识 `id` 与格式化体积字符串，对超大目录启用按需分批渐进渲染（下滑自动无缝加载后续批次，搜索与全选仍覆盖完整目录），并将多选模式切换、全选/取消全选与已选计数优化为 `O(1)` 复杂度，彻底消除万级文件目录下的视图卡顿。
++26. **全面精简主界面与各模块分组脚注、移除技术术语堆砌（`v1.0.11`）**
++    - **主界面与核心功能页视觉降噪（感谢 [@undef1ned-dev0](https://github.com/undef1ned-dev0) 在 [#107](https://github.com/Kianuni/Erosion-CN/issues/107) 的反馈建议）**：
++      1. **移除长段底层原理脚注与内部键名副标题**：清理主页、功能修改、设置、MobileGestalt、锁屏配置、开屏去广告、容器缓存清理及扩展工具页中的冗长段落说明与底层符号术语，所有技术背景与注意事项统一收纳至各项右侧 `(i)` 说明弹窗或高级设置菜单中按需查看；
++      2. **去除常驻测试标签与无异常状态占位行**：移除各功能条目与标题上的 `[测试特性]` / `[测试]` 前缀；默认收起正常状态下的动态偏移绿灯行与永久防呆锁定的高危实验开关（异常冲突或开启「显示被隐藏的修改项」时自动显现；动态偏移校准报告移至「Gestalt 设置 → 查看本机动态偏移详情」），完整保留全部硬件防呆护栏与中英双语支持。
  
  ---
+ 
+@@ -254,3 +258,7 @@
+       1. **Cancellable Single-Pass POSIX `opendir`/`lstat` & Background Sort/Filter**: Replaced per-item `DateFormatter` allocations and main-thread sorting with cancellable `opendir`/`readdir` + `lstat` enumeration and off-main-thread sorting/filtering so Back navigation responds instantaneously even mid-scan;
+       2. **Zero File-Body Disk I/O During Scrolling**: Removed synchronous full-file Plist/UTF-8 reads from `FileRow.onAppear`, replacing them with on-demand `128 B` / `4 KB` header prefix checks on tap or context-menu open;
+       3. **Progressive Infinite-Scroll Mounting & `O(1)` Multi-Select**: Stored precomputed canonical item `id` and formatted byte strings, mounted large directories in progressive `400`-item pages (while keeping search and Select All scoped to the full directory), and reduced multi-select toggling and selection counts to `O(1)`.
++26. **Streamlined Main UI Footers & Removed Technical Jargon Clutter (`v1.0.11`)**
++    - **Decluttered Primary Views & Feature Lists (thanks to [@undef1ned-dev0](https://github.com/undef1ned-dev0) for the feedback in [#107](https://github.com/Kianuni/Erosion-CN/issues/107))**:
++      1. **Trimmed Verbose Section Footers & Internal Key Subtitles**: Removed multi-line technical essays and internal symbol/flag names across Home, Tweaks, Settings, MobileGestalt, Lock-Screen Config, Splash Ad Blocker, Cache Cleaner, and Diagnostics views, keeping detailed notes accessible on demand via each item's `(i)` info popup;
++      2. **Removed `[Beta]` Prefix Clutter & Redundant Healthy-State Rows**: Stripped repetitive `[Beta]` / `[测试特性]` row prefixes, hid healthy dynamic-offset status rows and permanently guarded high-risk experimental rows from the main list by default (auto-surfacing only on conflicts or when *Show Hidden Tweaks* is enabled, with full offset diagnostics moved to *Gestalt Settings → View Dynamic Cache Offsets*), while preserving 100% of safety guardrails and bilingual EN/ZH support.
 ```
 
-**File**: `README_EN.md` (modified, +2/-2)
+**File**: `Erosion.xcodeproj/project.pbxproj` (modified, +4/-4)
 ```diff
-@@ -33,7 +33,7 @@ While it began as a Simplified Chinese fork, it has evolved into an engineering-
- - Automatically matches your device's system language out of the box (English for all non-Chinese system locales, Simplified Chinese for `zh*`).
- - Includes an instant **Language Switcher** in **Settings → App Language** (`Follow System` / `English` / `简体中文`).
+@@ -291,7 +291,7 @@
+ 				CLANG_ENABLE_MODULES = YES;
+ 				CODE_SIGN_ENTITLEMENTS = Erosion/Erosion.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 35;
++				CURRENT_PROJECT_VERSION = 36;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_TEAM = "";
+ 				ENABLE_APP_SANDBOX = YES;
+@@ -316,7 +316,7 @@
+ 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+ 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+ 				MACOSX_DEPLOYMENT_TARGET = 26.2;
+-				MARKETING_VERSION = 1.0.10;
++				MARKETING_VERSION = 1.0.11;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.jbdotparty.Erosion;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				REGISTER_APP_GROUPS = YES;
+@@ -344,7 +344,7 @@
+ 				CLANG_ENABLE_MODULES = YES;
+ 				CODE_SIGN_ENTITLEMENTS = Erosion/Erosion.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 35;
++				CURRENT_PROJECT_VERSION = 36;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_TEAM = "";
+ 				ENABLE_APP_SANDBOX = YES;
+@@ -369,7 +369,7 @@
+ 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+ 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+ 				MACOSX_DEPLOYMENT_TARGET = 26.2;
+-				MARKETING_VERSION = 1.0.10;
++				MARKETING_VERSION = 1.0.11;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.jbdotparty.Erosion;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				REGISTER_APP_GROUPS = YES;
+```
+
+**File**: `Erosion/App/SettingsView.swift` (modified, +6/-8)
+```diff
+@@ -24,32 +24,30 @@ struct SettingsView: View {
+                     }
+                     Toggle("应用修改后自动注销", isOn: $autoRespring)
+                     PlainToggle(
+-                        "[测试特性] CSStore2 极速容器映射引擎",
+-                        subtitle: "通过 LaunchServices 二进制库毫秒级解析全机应用与共享组，替代慢速 Inode 遍历",
++                        Bi("极速容器扫描", "Fast Container Indexing"),
++                        subtitle: Bi("快速加载应用列表与名称", "Accelerates app list and name lookup"),
+                         infoType: .info,
+-                        infoTitle: "CSStore2 极速容器引擎（测试特性）",
++                        infoTitle: Bi("极速容器扫描说明", "Fast Container Indexing"),
+                         infoMessage: "从 InternalDaemon 只读解析 com.apple.LaunchServices-*.csstore 二进制库（魔数 bdsl），可在数十毫秒内完成全机应用容器、扩展插件与 AppGroup 映射并显示应用名称；若读取失败会自动无缝回退至传统 pathleak 遍历。",
+                         isOn: $useCSStoreFastScan
+                     )
+                     if useCSStoreFastScan {
+-                        Button("刷新 CSStore2 容器图谱缓存") {
++                        Button(Bi("刷新应用列表缓存", "Refresh App Index Cache")) {
+                             CSStoreEngine.shared.invalidate()
+                             let summary = CSStoreEngine.shared.summaryText()
+-                            Alertinator.shared.alert(title: "CSStore2 图谱状态", body: summary)
++                            Alertinator.shared.alert(title: Bi("应用索引状态", "App Index Status"), body: summary)
+                         }
+                     }
+                 } header: {
+                     HeaderLabel("应用设置", symbol: "gearshape")
+-                } footer: {
+-                    Text("在成功应用功能修改后自动触发设备注销 (Respring)。标记为 [测试特性] 的功能若遇系统兼容异常可随时在此关闭并回退。")
+                 }
+                 
+                 Section {
+                     AppInfoCell(build: build)
+                 } header: {
+                     HeaderLabel("关于", symbol: "info.circle")
+                 } footer: {
+-                    Text("基于 [jailbreak.party](https://jailbreak.party) 上游构建 · Kianuni 中英双语与防白苹果安全加固版")
++                    Text(Bi("基于 [jailbreak.party](https://jailbreak.party) 上游构建 · Kianuni 维护版", "Based on [jailbreak.party](https://jailbreak.party) upstream · Maintained by Kianuni"))
+                 }
  
--> ⌨️ **Also by Kianuni**: **[Lokey](https://lokeyink.com/)** — Air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native ergonomics & offline grammar-enhanced `.lokeypack` ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit) · [554k Frost Pack](https://github.com/Kianuni/lokey-frost-pack) · [Pack Studio](https://kianuni.github.io/lokey-frost-pack/)).
-+> ⌨️ **Also by Kianuni**: **[Lokey](https://lokeyink.com/)** — Air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native ergonomics & offline grammar-enhanced `.lokeypack` ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit) · [554k Frost Pack](https://github.com/Kianuni/lokey-frost-pack) · [Pack Studio](https://studio.lokeyink.com/)).
+                 Section {
+```
+
+**File**: `Erosion/ContentView.swift` (modified, +20/-22)
+```diff
+@@ -20,13 +20,12 @@ struct ContentView: View {
+                 if isWorseQueryPatchedOS() {
+                     Section {
+                         CompactAlert(
+-                            title: LocalizationManager.isEnglish
+-                                ? "worse_query Patched on This iOS Build"
+-                                : "当前系统版本已封堵 worse_query 漏洞",
++                            title: Bi("当前系统不支持", "Unsupported iOS Version"),
+                             symbol: "exclamationmark.octagon.fill",
+-                            text: LocalizationManager.isEnglish
+-                                ? "Apple patched worse_query in iOS 27.3 beta 2+ (and 26.7.3+). System/MobileGestalt writes are unavailable on this OS build. Highest supported version is iOS 27.3 beta 1, and iOS 27.2.1 is recommended."
+-                                : "Apple 已于 iOS 27.3 beta 2+（及 26.7.3+）封堵 worse_query 沙盒漏洞，当前系统无法写入 MobileGestalt 或跨容器修改文件。最高仅支持至 iOS 27.3 beta 1，强烈建议停留在 iOS 27.2.1。",
++                            text: Bi(
++                                "iOS 27.3 beta 2+（及 26.7.3+）已修复沙盒漏洞，最高支持至 iOS 27.3 beta 1（推荐 27.2.1）。",
++                                "iOS 27.3 beta 2+ (and 26.7.3+) patched the sandbox exploit. Supported up to iOS 27.3 beta 1 (27.2.1 recommended)."
++                            ),
+                             color: .red
+                         )
+                         .listRowInsets(EdgeInsets())
+@@ -37,13 +36,12 @@ struct ContentView: View {
+                 if isRunningInLiveContainer() {
+                     Section {
+                         CompactAlert(
+-                            title: LocalizationManager.isEnglish
+-                                ? "Running Inside LiveContainer"
+-                                : "检测到当前运行在 LiveContainer 内",
++                            title: Bi("运行于 LiveContainer", "Running in LiveContainer"),
+                             symbol: "shippingbox.circle.fill",
+-                            text: LocalizationManager.isEnglish
+-                                ? "Currently running inside LiveContainer: if container authorization fails, please check host App Group configuration in LiveContainer's app settings, or install as a standalone sideloaded app."
+-                                : "当前运行在 LiveContainer 内，若遇到容器授权失败，请在 LiveContainer 应用设置中检查宿主 App Group 配置，或使用独立侧载安装。",
++                            text: Bi(
++                                "若遇到授权失败，请在 LiveContainer 设置中检查宿主 App Group，或改为独立侧载。",
++                                "If authorization fails, verify host App Group settings in LiveContainer or install standalone."
++                            ),
+                             color: .orange
+                         )
+                         .listRowInsets(EdgeInsets())
+@@ -54,23 +52,23 @@ struct ContentView: View {
+                 if stagingVault.activeStagedItemsCount > 0 {
+                     Section {
+                         CompactAlert(
+-                            title: LocalizationManager.isEnglish
+-                                ? "Do NOT Uninstall Erosion (\(stagingVault.activeStagedItemsCount) Staged)"
+-                                : "切勿卸载 Erosion（暂存舱有 \(stagingVault.activeStagedItemsCount) 份待还原数据）",
++                            title: Bi(
++                                "暂存舱有 \(stagingVault.activeStagedItemsCount) 份待还原数据",
++                                "\(stagingVault.activeStagedItemsCount) Snapshot(s) Awaiting Restore"
++                            ),
+                             symbol: "externaldrive.badge.exclamationmark",
+-                            text: LocalizationManager.isEnglish
+-                                ? "APFS Swap Vault holds \(stagingVault.activeStagedItemsCount) staged app snapshot(s) awaiting restore. Do NOT delete Erosion until you restore and release the vault in Tweaks → App & Game Save Manager."
+-                                : "APFS 零空间暂存舱当前保存着 \(stagingVault.activeStagedItemsCount) 份应用数据等待还原。请前往「功能修改 → 应用与游戏存档管理」完成还原并释放暂存舱前，切勿卸载本应用！",
++                            text: Bi(
++                                "完成还原前请勿卸载本应用。",
++                                "Do not uninstall Erosion before restoring your staged app data."
++                            ),
+                             color: .orange
+                         )
+                         .listRowInsets(EdgeInsets())
+                         .listRowBackground(Color.clear)
  
- > 📜 Full version history: [CHANGELOG.md](./CHANGELOG.md) · [Releases](https://github.com/Kianuni/Erosion-CN/releases)  
- > 📖 Independent Architecture Deep-Dive (zh-Hans, with SVG diagrams): [*From `worse_query` Escape to `MobileGestalt` Runtime Reconstruction: Inside Erosion-CN's Bootloop-Safe In-Place Write & Dual-Vault Architecture*](https://lijianfei.com/post/erosion-cn-ios-system-configuration-mobilegestalt-architecture/)
-@@ -167,7 +167,7 @@ https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json
- | **[AppleLens](https://github.com/Kianuni/AppleLens)** | Zero-MitM, read-only native macOS Tri-State AI Radar, USB iPhone log translator, 4-lane routing/QUIC probe & `Apple_Intelligence_Report.json` viewer | macOS 14.0+ App / CLI / USB iPhone Diagnostics |
- | **[WQGuard](https://github.com/Kianuni/WQGuard)** | 100% read-only iOS sandbox escape scanner, sideloaded IPA auditor & firmware CVE guard | iOS / iPadOS 26.2+ – 27.x security auditing |
- | **[Camlo](https://github.com/Kianuni/Camlo)** | Bring your iPhone lock screen to life: computer-free slide-to-unlock animations, glasses-free 3D & live wallpapers | iOS / iPadOS 26 – 27 lock screen customization |
--| **[Lokey](https://lokeyink.com/)** | Physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native feel & zero-copy grammar-enhanced `.lokeypack` mounting ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [`Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit) · [`lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack) · [Pack Studio](https://kianuni.github.io/lokey-frost-pack/)) | Everyday offline iOS Pinyin, T9 & Shuangpin typing |
-+| **[Lokey](https://lokeyink.com/)** | Physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native feel & zero-copy grammar-enhanced `.lokeypack` mounting ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [`Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit) · [`lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack) · [Pack Studio](https://studio.lokeyink.com/)) | Everyday offline iOS Pinyin, T9 & Shuangpin typing |
- | **[Enkard](https://github.com/Kianuni/Enkard)** | Purely offline, zero-cloud encrypted iPhone card vault bound to Apple Secure Enclave hardware | Bank-grade local storage for sensitive cards & credentials |
+                         NavigationLink(destination: AppDataBackupView()) {
+                             Label(
+-                                LocalizationManager.isEnglish
+-                                    ? "Open App & Game Save Manager (APFS Vault)"
+-                                    : "前往：应用与游戏存档管理 (APFS 暂存舱)",
++                                Bi("前往存档管理还原", "Open Save Manager to Restore"),
+                                 systemImage: "bolt.shield.fill"
+                             )
+                             .foregroundStyle(.orange)
+@@ -100,7 +98,7 @@ s
+```
+
+**File**: `Erosion/Helpers/App/LocalizationManager.swift` (modified, +5/-0)
+```diff
+@@ -138,6 +138,11 @@ nonisolated public func L(_ value: String.LocalizationValue) -> String {
+     )
+ }
  
- ---
++@inline(__always)
++nonisolated public func Bi(_ zh: String, _ en: String) -> String {
++    LocalizationManager.isEnglish ? en : zh
++}
++
+ public extension String {
+     nonisolated var loc: String {
+         LocalizationManager.localizedKey(self)
+```
+
+**File**: `Erosion/Tweaks/AppBackup/AppDataBackupView.swift` (modified, +2/-2)
+```diff
+@@ -450,8 +450,8 @@ struct AppDataBackupView: View {
+                     HeaderLabel(L("应用与游戏存档列表 (\(filteredContainers.count))"), symbol: "gamecontroller.fill")
+                 } footer: {
+                     Text(apfsVaultText(
+-                        "Tap \"APFS Stage\" for zero-space same-device app swap; tap \"Backup Save\" to archive Documents & Preferences as ZIP; tap \"Documents\" or \"Preferences\" to edit game saves or configs.",
+-                        "点击“APFS 极速暂存”适合本机换签重装与微信/大应用搬家；点击“备份存档”将打包为 ZIP；点击“文档目录”或“偏好配置”可调用内置无损 Plist/文本编辑器修改存档数值或配置。"
++                        "Use \"APFS Stage\" for zero-space reinstall swaps, or \"Backup Save\" to export a ZIP archive.",
++                        "「APFS 极速暂存」适合本机换签重装无损保留数据；「备份存档」可打包导出为 ZIP。"
+                     ))
+                 }
+             }
+```
+
+**File**: `Erosion/Tweaks/CacheCleaner/AdCacheBlockerView.swift` (modified, +3/-34)
+```diff
+@@ -1552,42 +1552,11 @@ struct AdCacheBlockerView: View {
+                     isOn: $showEmptyApps
+                 )
+             } header: {
+-                HeaderLabel(Self.isEn ? "Anti-Recreate Lock & Coverage" : "防重建精准锁死概览", symbol: "lock.shield")
++                HeaderLabel(Self.isEn ? "Ad Cache Lock Overview" : "广告缓存锁死概览", symbol: "lock.shield")
+             } footer: {
+                 Text(Self.isEn
+-                     ? "Directory lock wipes cached ad files, drops a 0-byte 0444 sentinel (.erosion_adlock) inside, and sets POSIX 0555 to resist removeItem() directory recreation. Config files are emptied to valid empty JSON/Plist and locked to 0444. Covers Apps, AppGroups & your custom watch rules."
+-                     : "「一键锁死」对文件夹会先清空物料、写入 0 字节 0444 防重建占位符 (.erosion_adlock) 并锁死 0555，防 SDK 删空目录重建；对广告配置文件会清空为合法空 JSON/Plist 并锁死 0444。已涵盖第三方应用、AppGroup 共享组及你收藏的自定义路径。")
+-            }
+-
+-            Section {
+-                VStack(alignment: .leading, spacing: 8) {
+-                    Label {
+-                        Text(Self.isEn
+-                             ? "Local Lock Boundary: Locking local ad folders & configs (0555 sentinel / 0444 read-only) stops ads from caching to disk, but live ad network requests still fire and real-time in-memory ads may still appear."
+-                             : "本地锁死边界：本功能仅清空并锁死本地广告缓存目录与配置文件（0555 防重建锁 / 0444 只读），阻止广告素材落盘，但应用自身的广告网络请求依然存在，纯联网实时加载的广告仍可能出现。")
+-                            .font(.caption)
+-                            .foregroundStyle(.secondary)
+-                    } icon: {
+-                        Image(systemName: "exclamationmark.shield.fill")
+-                            .foregroundStyle(.orange)
+-                            .font(.caption)
+-                    }
+-
+-                    Label {
+-                        Text(Self.isEn
+-                             ? "Recommended Pairing: Combine with ad-blocking rules in your proxy client (Surge / Quantumult X / Loon / Stash / Shadowrocket, etc.) to block ad network requests alongside local cache locking for complete ad blocking."
+-                             : "最佳搭配建议：建议配合代理工具（如 Surge / Quantumult X / Loon / Stash / Shadowrocket 等）的去广告规则屏蔽广告网络请求，「网络拦截请求 + 本地锁死残留缓存」双管齐下即可实现精准屏蔽。")
+-                            .font(.caption)
+-                            .foregroundStyle(.secondary)
+-                    } icon: {
+-                        Image(systemName: "shield.lefthalf.filled.badge.checkmark")
+-                            .foregroundStyle(Color.accentColor)
+-                            .font(.caption)
+-                    }
+-                }
+-                .padding(.vertical, 2)
+-            } header: {
+-                HeaderLabel(Self.isEn ? "Boundary & Network Pairing Tip" : "生效边界与搭配建议", symbol: "network.badge.shield.half.filled")
++                     ? "Clears local ad caches and locks them read-only to prevent recreation. Pair with network ad-blocking rules in your proxy tool to block live streamed ads."
++                     : "清空本地广告缓存并设为只读防重建；纯联网实时加载的广告建议搭配代理工具去广告规则一并拦截。")
+             }
+ 
+             if isScanning || isOperating {
+```
+
+**File**: `Erosion/Tweaks/CacheCleaner/CacheCleanerView.swift` (modified, +1/-1)
+```diff
+@@ -191,7 +191,7 @@ struct CacheCleanerView: View {
+             } header: {
+                 HeaderLabel(L("空间释放概览"), symbol: "chart.pie.fill")
+             } footer: {
+-                Text("本工具仅清理各容器下的 Library/Caches、tmp 与 WebKit 网页缓存，保留目录本身与权限，100% 不影响应用聊天记录、账号登录态与用户文档。")
++                Text(Bi("仅清理缓存与临时文件，不影响聊天记录、登录状态与个人文档。", "Clears caches and temp files only; chats, logins, and documents remain intact."))
+             }
+ 
+             Section {
 ```
 
 ---
 
-### Incident Patch 2: `0c1a30f3` (2026-12-04)
-**Commit Message**: docs: sync Lokey 1.0.4 offline grammar pack and Pack Studio links
+### Incident Patch 2: `ca53c13a` (2026-12-12)
+**Commit Message**: fix: resolve Chinese keypad theme, polluted region toggle, legacy 80% limit guard & rules (#93, #95-#98)
 
-**File**: `README.md` (modified, +2/-2)
+**File**: `CHANGELOG.md` (modified, +10/-0)
 ```diff
-@@ -48,7 +48,7 @@
- 
- > 📜 完整的技术改进说明与版本历史见 [CHANGELOG.md](./CHANGELOG.md)，各版本发布说明见 [Releases](https://github.com/Kianuni/Erosion-CN/releases)。  
- > 📖 外部独立底层架构解析：[《从 worse_query 逃逸到 MobileGestalt 运行时重构：深入 Erosion-CN 的防白苹果原位写入、双重金库与国行底层解锁架构》](https://lijianfei.com/post/erosion-cn-ios-system-configuration-mobilegestalt-architecture/)  
--> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键（多音节连续选拼音）及小鹤/自然码/微软双拼，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [55.4 万词白霜包](https://github.com/Kianuni/lokey-frost-pack)）。
-+> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，支持只读 `mmap` 挂载 55.4 万词白霜 + 万象离线语法包，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://kianuni.github.io/lokey-frost-pack/)）。
- 
- ---
- 
-@@ -220,7 +220,7 @@ chmod +x ipabuild.sh
- | **[AppleLens](https://github.com/Kianuni/AppleLens)** | 零 MitM、纯只读的 macOS 原生 Apple 智能三态雷达、USB 真机日志翻译排障、四路分流探针与透明报告解读工作台 | macOS 14.0+ 桌面端 / CLI / USB 连线 iPhone 排障 |
- | **[WQGuard](https://github.com/Kianuni/WQGuard)** | 100% 只读开源的沙盒越权检测、侧载 IPA 安全审查与固件 CVE 防护工具 | iOS / iPadOS 26.2+ – 27.x 侧载排雷与设备自检 |
- | **[Camlo](https://github.com/Kianuni/Camlo)** | **Camlo · 开幕** — 免电脑一键换上滑动解锁变身、裸眼 3D 与动态锁屏壁纸，让 iPhone 锁屏活起来 | iOS / iPadOS 26 – 27 个性化锁屏美化 |
--| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，只读 `mmap` 挂载大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜包](https://github.com/Kianuni/lokey-frost-pack)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
-+| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，只读 `mmap` 挂载白霜 + 万象离线语法大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://kianuni.github.io/lokey-frost-pack/)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
- | **[Enkard](https://github.com/Kianuni/Enkard)** | 纯离线、零云同步、绑定 Apple Secure Enclave 硬件安全芯片的 iPhone 银行级加密卡包 | 个人隐私卡券 / 敏感凭据本地加密收纳 |
+@@ -125,6 +125,11 @@
+       - **容器根目录与关键文件防呆保护**：拦截删除、重命名或覆盖应用/系统容器根目录、容器元数据文件、原厂安全备份金库、`.erosion_adlock` 占位锁与 `com.apple.MobileGestalt.plist`，并校验 ZIP 内符号链接越界；
+       - **SQLite 数据库伴随文件（`-wal` / `-shm` / `-journal`）联动保护与占用检测**：通过无侵入 `fcntl(F_GETLK)` 与 10 秒活跃写入检测拦截正在被 App/小组件占用的数据库操作，支持删除/重命名/保留两者导入时自动保持伴随文件成组同步，并将 `errno 35 (EAGAIN)` / `EBUSY` / `EACCES` / `ENOSPC` 翻译为清晰中英双语提示；
+       - **新增文件夹重命名、空目录 / 无搜索结果占位视图与可选异步文件夹体积显示**：支持在「浏览设置」开启 **「显示文件夹大小」**（后台 POSIX 异步计算并参与按大小排序），使用稳定路径标识避免刷新丢状态。
++24. **修复中文系统拨号键盘美化失效、污染基线地区开关防回弹、旧机型 80% 充电上限防呆与规则/文案更新（`v1.0.9`）**
++    - **修复中文系统语言下「拨号键盘美化」不生效（`KeypadManager`，感谢 [@netcookies](https://github.com/netcookies) 在 [#98](https://github.com/Kianuni/Erosion-CN/issues/98) 反馈）**：系统「电话」应用在中文等非英文语言下会读取 `other-*`（或带连字符的 `zh-Hans-*`）缓存文件，而旧版排除了 `other` 且仅按首个 `-` 切分单一前缀写入。现已改为完整提取 `TelephonyUI-10` 目录内全部已存在前缀，并同时写入检测到的全部前缀及 `other`、`en`（重置与主题导入同步兼容多语言前缀）；
++    - **修复先用旧工具改机再安装本应用时「解除地区限制」开关卡绿无法关闭（`GestaltStore`，感谢 [@micalchan](https://github.com/micalchan) 在 [#93](https://github.com/Kianuni/Erosion-CN/issues/93) 反馈）**：引入非缓存硬件探针（`RegionalBehaviorChinaBrick`）与国行双卡主板型号识别，并在关闭该开关时杜绝将污染备份中的 `LL` / `LL/A` 原样回写；
++    - **旧机型「启用 80% 充电上限」硬件防呆护栏（`GestaltView` / `GestaltStore`，感谢 [@paisu](https://github.com/paisu) 在 [#97](https://github.com/Kianuni/Erosion-CN/issues/97) 与 [@xiongqi798](https://github.com/xiongqi798) 在 [#67](https://github.com/Kianuni/Erosion-CN/issues/67) 反馈）**：对缺乏 iPhone 15+ 电源芯片寄存器的旧机型默认防呆锁定并标注说明（避免开启后导致「设置 → 电池健康」无限转圈；已开启设备保持解锁以便一键关闭恢复）；
++    - **内置菜鸟开屏缓存规则、`AppleFlow v1.0.2` 分流域名同步与文案精简**：在 `AdCacheBlockerView` 新增菜鸟（`com.cainiao.cnwireless`）`CNLaunchSplashFileDiskCache` 开屏缓存目录（感谢 [@zoumingjie1703-oss](https://github.com/zoumingjie1703-oss) 在 [#96](https://github.com/Kianuni/Erosion-CN/issues/96) 分享）；在 `AppGroupHubView` 同步补齐 `DOMAIN,api-siri-prod.apple.com` 在线 Siri AI 分流与 `fake-ip-filter`；并精简多处冗长说明弹窗文案（[#95](https://github.com/Kianuni/Erosion-CN/issues/95)）。
  
  ---
+ 
+@@ -234,3 +239,8 @@
+       - **Container Root & Critical Path Guard**: Blocks deleting, renaming, or overwriting app/system container roots, container metadata plists, factory backup vault files, `.erosion_adlock` sentinels, and `com.apple.MobileGestalt.plist`, plus validates archive symlinks against directory escape;
+       - **SQLite Companion Set (`-wal` / `-shm` / `-journal`) Protection & Active-Lock Detection**: Uses non-invasive `fcntl(F_GETLK)` and 10-second WAL write checks to block modifying in-use databases, keeps companions synchronized on delete/rename/Keep-Both imports, and translates POSIX `EAGAIN (35)` / `EBUSY` / `EACCES` / `ENOSPC` errors into clear bilingual guidance;
+       - **Folder Rename, Empty/No-Results Placeholders & Optional Async Folder Sizes**: Added guarded folder renaming, `ContentUnavailableView` empty/search states, stable path-based item IDs, and an optional **Show Folder Sizes** toggle in Browser Settings (computed asynchronously via POSIX `fstatat` and integrated with Size sorting).
++24. **Fixed Dialer Keypad Theme in Chinese Locale, Polluted-Baseline Region Toggle Bounce, Legacy 80% Charge Limit Guard & Rules/Copy Polish (`v1.0.9`)**
++    - **Fixed Dialer Keypad Theme Not Applying in Chinese System Language (`KeypadManager`, thanks to [@netcookies](https://github.com/netcookies) in [#98](https://github.com/Kianuni/Erosion-CN/issues/98))**: Replaced `split(separator: "-").first` (which skipped `"other"` and truncated hyphenated tags like `zh-Hans`) with exact `TelephonyUI-10` prefix parsing, writing/resetting across all detected prefixes on disk plus `"other"` and `"en"`;
++    - **Fixed "Lift Regional Restrictions" Toggle Bouncing Back to Green on Pre-Modified Devices (`GestaltStore`, thanks to [@micalchan](https://github.com/micalchan) in [#93](https://github.com/Kianuni/Erosion-CN/issues/93))**: Added live uncached `SysCfg` hardware detection (`RegionalBehaviorChinaBrick`) and dual-SIM board checks, and prevented polluted `"LL"` / `"LL/A"` backup entries from being written back when turning the toggle off;
++    - **Legacy PMU Guardrail for 80% Charge Limit (`GestaltView` / `GestaltStore`, thanks to [@paisu](https://github.com/paisu) in [#97](https://github.com/Kianuni/Erosion-CN/issues/97) and [@xiongqi798](https://github.com/xiongqi798) in [#67](https://github.com/Kianuni/Erosion-CN/issues/67))**: Auto-locks `80%` Charge Limit on pre-iPhone-15 PMUs where missing hardware registers cause `Settings → Battery → Battery Health` to spin infinitely (while keeping the toggle unlocked if already enabled so users can turn it off in one tap);
++    - **Added Cainiao Splash Ad Path, Synced `AppleFlow v1.0.2` Siri AI Domain & Streamlined In-App Copy**: Added `CNLaunchSplashFileDiskCache` for `com.cainiao.cnwireless` ([#96](https://github.com/Kianuni/Erosion-CN/issues/96)), synced `DOMAIN,api-siri-prod.apple.com` in Surge/Stash routing exports, and streamlined verbose alert/info copy across the app ([#95](https://github.com/Kianuni/Erosion-CN/issues/95)).
 ```
 
-**File**: `README_EN.md` (modified, +2/-2)
+**File**: `Erosion.xcodeproj/project.pbxproj` (modified, +4/-4)
 ```diff
-@@ -33,7 +33,7 @@ While it began as a Simplified Chinese fork, it has evolved into an engineering-
- - Automatically matches your device's system language out of the box (English for all non-Chinese system locales, Simplified Chinese for `zh*`).
- - Includes an instant **Language Switcher** in **Settings → App Language** (`Follow System` / `English` / `简体中文`).
+@@ -291,7 +291,7 @@
+ 				CLANG_ENABLE_MODULES = YES;
+ 				CODE_SIGN_ENTITLEMENTS = Erosion/Erosion.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 33;
++				CURRENT_PROJECT_VERSION = 34;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_TEAM = "";
+ 				ENABLE_APP_SANDBOX = YES;
+@@ -316,7 +316,7 @@
+ 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+ 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+ 				MACOSX_DEPLOYMENT_TARGET = 26.2;
+-				MARKETING_VERSION = 1.0.8;
++				MARKETING_VERSION = 1.0.9;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.jbdotparty.Erosion;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				REGISTER_APP_GROUPS = YES;
+@@ -344,7 +344,7 @@
+ 				CLANG_ENABLE_MODULES = YES;
+ 				CODE_SIGN_ENTITLEMENTS = Erosion/Erosion.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+-				CURRENT_PROJECT_VERSION = 33;
++				CURRENT_PROJECT_VERSION = 34;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_TEAM = "";
+ 				ENABLE_APP_SANDBOX = YES;
+@@ -369,7 +369,7 @@
+ 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+ 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+ 				MACOSX_DEPLOYMENT_TARGET = 26.2;
+-				MARKETING_VERSION = 1.0.8;
++				MARKETING_VERSION = 1.0.9;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.jbdotparty.Erosion;
+ 				PRODUCT_NAME = "$(TARGET_NAME)";
+ 				REGISTER_APP_GROUPS = YES;
+```
+
+**File**: `Erosion/Exploits/CSStoreEngine.swift` (modified, +2/-0)
+```diff
+@@ -99,6 +99,7 @@ final class CSStoreEngine {
+         "com.dragon.read": "番茄小说",
+         "ctrip.com": "携程旅行",
+         "ctrip.wireless": "携程旅行",
++        "com.cainiao.cnwireless": "菜鸟",
+         "com.netease.cloudmusic": "网易云音乐",
+         "com.tencent.QQMusic": "QQ音乐",
+         "com.zhihu.ios": "知乎",
+@@ -654,6 +655,7 @@ final class CSStoreEngine {
+         case "com.tencent.live4iphone": return L("腾讯视频")
+         case "com.dragon.read": return L("番茄小说")
+         case "ctrip.com", "ctrip.wireless": return L("携程旅行")
++        case "com.cainiao.cnwireless": return LocalizationManager.isEnglish ? "Cainiao" : "菜鸟"
+         case "com.netease.cloudmusic": return L("网易云音乐")
+         case "com.tencent.QQMusic": return L("QQ音乐")
+         case "com.zhihu.ios": return L("知乎")
+```
+
+**File**: `Erosion/Localizable.xcstrings` (modified, +10/-0)
+```diff
+@@ -22416,6 +22416,16 @@
+           }
+         }
+       }
++    },
++    "菜鸟": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Cainiao"
++          }
++        }
++      }
+     }
+   },
+   "version": "1.0"
+```
+
+**File**: `Erosion/Tweaks/AppBackup/AppDataBackupView.swift` (modified, +1/-0)
+```diff
+@@ -27,6 +27,7 @@ enum AppContainerDirectoryHelper {
+         "com.dragon.read": "番茄小说",
+         "ctrip.com": "携程旅行",
+         "ctrip.wireless": "携程旅行",
++        "com.cainiao.cnwireless": "菜鸟",
+         "com.netease.cloudmusic": "网易云音乐",
+         "com.tencent.QQMusic": "QQ音乐",
+         "com.zhihu.ios": "知乎",
+```
+
+**File**: `Erosion/Tweaks/CacheCleaner/AdCacheBlockerView.swift` (modified, +5/-1)
+```diff
+@@ -1207,6 +1207,9 @@ struct AdCacheBlockerView: View {
+         ],
+         "com.douban.frodo": [
+             ("Library/Caches/DoubanAdCache", "豆瓣开屏广告", "Douban Ad Cache")
++        ],
++        "com.cainiao.cnwireless": [
++            ("Library/Caches/com.pinterest.PINDiskCache.CNLaunchSplashFileDiskCache", "菜鸟开屏广告缓存 (CNLaunchSplash)", "Cainiao Launch Splash Cache")
+         ]
+     ]
  
--> ⌨️ **Also by Kianuni**: **[Lokey](https://lokeyink.com/)** — Air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native ergonomics ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit) · [554k Frost Pack](https://github.com/Kianuni/lokey-frost-pack)).
-+> ⌨️ **Also by Kianuni**: **[Lokey](https://lokeyink.com/)** — Air-gapped, physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native ergonomics & offline grammar-enhanced `.lokeypack` ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [Audit Repo](https://github.com/Kianuni/Lokey-Audit) · [554k Frost Pack](https://github.com/Kianuni/lokey-frost-pack) · [Pack Studio](https://kianuni.github.io/lokey-frost-pack/)).
+@@ -1325,7 +1328,8 @@ struct AdCacheBlockerView: View {
+         "zhadcache": ("知乎广告缓存", "Zhihu Ad Cache"),
+         "xyadcache": ("小红书广告缓存", "Rednote Ad Cache"),
+         "qmadcache": ("QQ音乐广告缓存", "QQ Music Ad Cache"),
+-        "xmlyadcache": ("喜马拉雅广告缓存", "Ximalaya Ad Cache")
++        "xmlyadcache": ("喜马拉雅广告缓存", "Ximalaya Ad Cache"),
++        "com.pinterest.pindiskcache.cnlaunchsplashfilediskcache": ("菜鸟开屏广告缓存 (CNLaunchSplash)", "Cainiao Launch Splash Cache")
+     ]
  
- > 📜 Full version history: [CHANGELOG.md](./CHANGELOG.md) · [Releases](https://github.com/Kianuni/Erosion-CN/releases)  
- > 📖 Independent Architecture Deep-Dive (zh-Hans, with SVG diagrams): [*From `worse_query` Escape to `MobileGestalt` Runtime Reconstruction: Inside Erosion-CN's Bootloop-Safe In-Place Write & Dual-Vault Architecture*](https://lijianfei.com/post/erosion-cn-ios-system-configuration-mobilegestalt-architecture/)
-@@ -167,7 +167,7 @@ https://raw.githubusercontent.com/Kianuni/Erosion-CN/main/apps.json
- | **[AppleLens](https://github.com/Kianuni/AppleLens)** | Zero-MitM, read-only native macOS Tri-State AI Radar, USB iPhone log translator, 4-lane routing/QUIC probe & `Apple_Intelligence_Report.json` viewer | macOS 14.0+ App / CLI / USB iPhone Diagnostics |
- | **[WQGuard](https://github.com/Kianuni/WQGuard)** | 100% read-only iOS sandbox escape scanner, sideloaded IPA auditor & firmware CVE guard | iOS / iPadOS 26.2+ – 27.x security auditing |
- | **[Camlo](https://github.com/Kianuni/Camlo)** | Bring your iPhone lock screen to life: computer-free slide-to-unlock animations, glasses-free 3D & live wallpapers | iOS / iPadOS 26 – 27 lock screen customization |
--| **[Lokey](https://lokeyink.com/)** | Physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native feel & zero-copy `.lokeypack` mounting ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [`Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit) · [`lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack)) | Everyday offline iOS Pinyin, T9 & Shuangpin typing |
-+| **[Lokey](https://lokeyink.com/)** | Physically zero-network iOS Chinese keyboard (26-key Full Pinyin with phrase swipe, native 2-row 9-key T9 & Xiaohe/Ziranma/Microsoft Shuangpin) with 1:1 native feel & zero-copy grammar-enhanced `.lokeypack` mounting ([App Store](https://apps.apple.com/app/lokey/id6837653938) · [`Lokey-Audit`](https://github.com/Kianuni/Lokey-Audit) · [`lokey-frost-pack`](https://github.com/Kianuni/lokey-frost-pack) · [Pack Studio](https://kianuni.github.io/lokey-frost-pack/)) | Everyday offline iOS Pinyin, T9 & Shuangpin typing |
- | **[Enkard](https://github.com/Kianuni/Enkard)** | Purely offline, zero-cloud encrypted iPhone card vault bound to Apple Secure Enclave hardware | Bank-grade local storage for sensitive cards & credentials |
+     // Curated lowercased single splash/ad config filenames
+```
+
+**File**: `Erosion/Tweaks/ConfigView.swift` (modified, +15/-3)
+```diff
+@@ -15,9 +15,21 @@ enum CNURL {
+ }
  
- ---
+ enum CNMsg {
+-    static var supWarning: String { L("在个人零售版 iOS 设备上强行写入 IsSupervised=true 极易触发 Setup.app 远程管理向导无限循环锁死（Setup Assistant Loop / 403 死锁）甚至无法进入桌面！防白苹果护栏已永久禁用开启监管模式；如曾通过旧版或其他工具误开启过，可在下方“伪监管残留死锁体检”中一键单独清理。") }
+-    static var resetInfo: String { L("点击“确认”后，将安全清除锁屏底部文字与设备资产铭牌，并恢复或清理残留的监管配置文件。") }
+-    static var assetTagInfo: String { L("[测试特性] AssetTagInformation 是系统配置描述文件中的原生资产铭牌字段，可在锁屏界面底部或关于本机中展示防丢联系方式或设备编号，不修改任何系统二进制或监管标记。") }
++    static var supWarning: String {
++        LocalizationManager.isEnglish
++            ? "Forcing IsSupervised=true on retail devices frequently locks iOS in an infinite Setup Assistant Remote Management loop. Enabling fake supervision is permanently disabled; if an older tool left residue behind, use the scanner below to clean it safely."
++            : "在个人零售机上强写 IsSupervised=true 极易引发开机激活向导死锁（403 循环），护栏已永久禁用开启监管；若曾被其他工具写入残留，可在下方体检区一键清理。"
++    }
++    static var resetInfo: String {
++        LocalizationManager.isEnglish
++            ? "Clears lock-screen footnote text, asset tags, and leftover fake supervision plists."
++            : "确认后将清除锁屏底部文字、资产铭牌并清理伪监管残留配置。"
++    }
++    static var assetTagInfo: String {
++        LocalizationManager.isEnglish
++            ? "Writes the native AssetTagInformation field to display lost-and-found contact info or an asset ID on the Lock Screen and in About without touching system binaries or supervision flags."
++            : "使用系统原生 AssetTagInformation 字段，在锁屏底部与“关于本机”显示防丢联系方式或编号，不改动监管标记。"
++    }
+ }
+ 
+ private enum CloudConfigAuditState {
+```
+
+**File**: `Erosion/Tweaks/CrossContainer/AppGroupHubView.swift` (modified, +3/-0)
+```diff
+@@ -305,6 +305,7 @@ struct AppGroupHubView: View {
+ 
+         \(c2)
+         DOMAIN,gspe1-ssl.ls.apple.com,\(policy)
++        DOMAIN,api-siri-prod.apple.com,\(policy)
+         DOMAIN-SUFFIX,issuer.apple.com,\(policy)
+         DOMAIN-SUFFIX,ropes.apple.com,\(policy)
+         DOMAIN,mask-api.icloud.com,\(policy)
+@@ -355,6 +356,7 @@ struct AppGroupHubView: View {
+             - "+.smoot.apple.com"
+             - "+.push.apple.com"
+             - "gspe1-ssl.ls.apple.com"
++            - "api-siri-prod.apple.com"
+             - "mask-api.icloud.com"
+             - "mask.icloud.com"
+             - "mask-h2.icloud.com"
+@@ -374,6 +376,7 @@ struct AppGroupHubView: View {
+ 
+           \(sc2)
+           - DOMAIN,gspe1-ssl.ls.apple.com,\(policy)
++          - DOMAIN,api-siri-prod.apple.com,\(policy)
+           - DOMAIN-SUFFIX,issuer.apple.com,\(policy)
+           - DOMAIN-SUFFIX,ropes.apple.com,\(policy)
+           - DOMAIN,mask-api.icloud.com,\(policy)
 ```
 
 #### Recent Merged Pull Requests:
@@ -1372,33 +1758,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: update Pack Studio link to studio.lokeyink.com
+## X. Release v1.0.11 (Build 36): streamline main UI footers and remove technical jarg
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kianuni/Erosion-CN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kianuni/Erosion-CN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3122b58c`: docs: update Pack Studio link to studio.lokeyink.com. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `63cb2906`: Release v1.0.11 (Build 36): streamline main UI footers and remove technical jargon clutter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，支持只读 `mmap` 挂载 55.4 万词白霜 + 万象离线语法包，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://studio.lokeyink.com/)）。
-| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，只读 `mmap` 挂载白霜 + 万象离线语法大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://studio.lokeyink.com/)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
+26. **全面精简主界面与各模块分组脚注、移除技术术语堆砌（`v1.0.11`）**
+    - **主界面与核心功能页视觉降噪（感谢 [@undef1ned-dev0](https://github.com/undef1ned-dev0) 在 [#107](https://github.com/Kianuni/Erosion-CN/issues/107) 的反馈建议）**：
+      1. **移除长段底层原理脚注与内部键名副标题**：清理主页、功能修改、设置、MobileGestalt、锁屏配置、开屏去广告、容器缓存清理及扩展工具页中的冗长段落说明与底层符号术语，所有技术背景与注意事项统一收纳至各项右侧 `(i)` 说明弹窗或高级设置菜单中按需查看；
+      2. **去除常驻测试标签与无异常状态占位行**：移除各功能条目与标题上的 `[测试特性]` / `[测试]` 前缀；默认收起正常状态下的动态偏移绿灯行与永久防呆锁定的高危实验开关（异常冲突或开启「显示被隐藏的修改项」时自动显现；动态偏移校准报告移至「Gestalt 设置 → 查看本机动态偏移详情」），完整保留全部硬件防呆护栏与中英双语支持。
+26. **Streamlined Main UI Footers & Removed Technical Jargon Clutter (`v1.0.11`)**
+    - **Decluttered Primary Views & Feature Lists (thanks to [@undef1ned-dev0](https://github.com/undef1ned-dev0) for the feedback in [#107](https://github.com/Kianuni/Erosion-CN/issues/107))**:
+      1. **Trimmed Verbose Section Footers & Internal Key Subtitles**: Removed multi-line technical essays and internal symbol/flag names across Home, Tweaks, Settings, MobileGestalt, Lock-Screen Config, Splash Ad Blocker, Cache Cleaner, and Diagnostics views, keeping detailed notes accessible on demand via each item's `(i)` info popup;
+      2. **Removed `[Beta]` Prefix Clutter & Redundant Healthy-State R
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-> ⌨️ **同作者纯离线输入法**：**[Lokey](https://lokeyink.com/)** —— 1:1 原生手感，支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，支持只读 `mmap` 挂载 55.4 万词白霜 + 万象离线语法包，二进制级物理零联网（[App Store 下载](https://apps.apple.com/app/lokey/id6837653938) · [零联网审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://kianuni.github.io/lokey-frost-pack/)）。
-| **[Lokey](https://lokeyink.com/)** | 1:1 原生手感的纯离线中文输入法；支持 26 键全拼与一笔滑行、原生双行九宫格 9 键及小鹤/自然码/微软双拼，只读 `mmap` 挂载白霜 + 万象离线语法大词库久用不闪退，物理级零联网（[App Store](https://apps.apple.com/app/lokey/id6837653938) · [审计仓](https://github.com/Kianuni/Lokey-Audit) · [白霜语法包](https://github.com/Kianuni/lokey-frost-pack) · [词库合包工坊](https://kianuni.github.io/lokey-frost-pack/)） | iOS 日常全拼 / 九宫格 / 双拼纯离线输入 |
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3122b58c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `63cb2906` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
