@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T22:28:44.755Z",
+  "last_updated": "2026-12-16T22:41:02.236Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "dbc08559f498e021d6cb5a180660446d7f57fd05a6a0e136f0794a2605076bfc",
-      "verified_at": "2026-12-16T21:01:16.525Z",
+      "content_hash": "808427f1859f5350214a9e799551bc4f0318420972689c96e9775c8b68d16e7a",
+      "verified_at": "2026-12-16T22:41:02.235Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T21:01:16.525Z"
+      "last_updated": "2026-12-16T22:41:02.235Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -17810,15 +17810,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
-      "content_hash": "34d03fe4c0e8a928d479a750c03025dee5c79716a61d569a5d5003e72cb4b09c",
-      "verified_at": "2026-12-14T11:05:55.131Z",
+      "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
+      "content_hash": "88d3b88b90fb959f276abdb3412a484955e603f2b1abf61368c2f30d1b3e1404",
+      "verified_at": "2026-12-16T22:40:45.326Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T11:05:55.131Z"
+      "last_updated": "2026-12-16T22:40:45.326Z"
     },
     "agentlas-ai/Agentlas-OS": {
       "repository": "agentlas-ai/Agentlas-OS",

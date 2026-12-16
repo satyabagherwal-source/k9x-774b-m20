@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T22:28:44.752Z",
-  "total_cycles_completed": 18396,
-  "total_learnings_persisted": 18396,
-  "total_rules_promoted": 15680,
+  "last_updated": "2026-12-16T22:41:02.232Z",
+  "total_cycles_completed": 18398,
+  "total_learnings_persisted": 18398,
+  "total_rules_promoted": 15681,
   "history": [
-    {
-      "timestamp": "2026-12-16T06:26:02.602Z",
-      "repository": "reflection/Beam-1.0-501B-A23B",
-      "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T06:26:04.289Z",
-      "repository": "lapce/lapce",
-      "learningId": "learn-github-lapce-lapce",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T06:26:09.559Z",
       "repository": "abue-ammar/tinycast",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-16T22:28:44.752Z",
       "repository": "milvus-io/milvus",
       "learningId": "learn-github-milvus-io-milvus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T22:40:45.314Z",
+      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T22:41:02.232Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

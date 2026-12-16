@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T22:28:54.784Z",
+  "last_updated": "2026-12-16T22:41:10.316Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156835,11 +156835,11 @@
       "staged_date": "2026-12-16"
     },
     {
-      "id": "CD-YZ1K",
+      "id": "CD-SJVW",
       "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-YZ1K-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-SJVW-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
@@ -157923,6 +157923,35 @@
       "source_repo": "milvus-io-milvus",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A02AD8-drop-stale-counts-on-column-replacement.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-SIGO",
+      "directive_title": "Draft NUC 220 Ruby Enumerable Method Aliases",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SIGO-draft-nuc-220-ruby-enumerable-method-aliases.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-986D59",
+      "directive_title": "Draft NUC 220 Ruby Enumerable Method Aliases",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-986D59-draft-nuc-220-ruby-enumerable-method-ali.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-REV-43B237",
+      "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-43B237-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-16"
     }
   ]

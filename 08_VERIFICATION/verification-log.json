@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-G71X",
-    "timestamp": "2026-12-14T22:56:12.981Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "021421408b46bc302b7cf382de2d41f8cc4dbf17bd428f27b12af1f39f8d77ee",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-WYKD",
-    "timestamp": "2026-12-14T23:09:15.133Z",
-    "repository": "fallow-rs/fallow",
-    "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "b33a8be24657a5c068228a5c6f95201b2fc0d415caabe379e46b11db87f2cfd0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-X04K",
     "timestamp": "2026-12-14T23:09:17.156Z",
     "repository": "crawlseo/crawlseo",
@@ -7490,6 +7460,36 @@
     "repository": "milvus-io/milvus",
     "learningId": "learn-github-milvus-io-milvus",
     "contentHash": "6ca53f1d3f4b24591b4cd91cf0914e5b9d7770487c0a77a4dbbe6f23d160fb70",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-S0KZ",
+    "timestamp": "2026-12-16T22:40:45.299Z",
+    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized",
+    "contentHash": "88d3b88b90fb959f276abdb3412a484955e603f2b1abf61368c2f30d1b3e1404",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-SDMY",
+    "timestamp": "2026-12-16T22:41:02.218Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "808427f1859f5350214a9e799551bc4f0318420972689c96e9775c8b68d16e7a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

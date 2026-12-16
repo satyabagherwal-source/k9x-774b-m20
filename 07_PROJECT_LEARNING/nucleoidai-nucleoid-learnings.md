@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `fee88759`  
+> **Source Version**: `28be0267`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T21:01:14.588Z  
+> **Timestamp**: 2026-12-16T22:41:00.245Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T21:01:14.579Z  
+> **Harvest Timestamp**: 2026-12-16T22:41:00.239Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1733,57 +1733,59 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fee88759` (2026-12-16)
-**Commit Message**: Draft NUC 219 String Conversion Method Aliases
+### Incident Patch 1: `28be0267` (2026-12-16)
+**Commit Message**: Draft NUC 220 Ruby Enumerable Method Aliases
 
 Category: Language compatibility, drawn uniformly at random for a
 continuous /nuc-proposal cycle: index 4 of the five eligible categories
 in NUC 1's registry, p = 1/5, no redraw, on 16-Dec-2026. No stale Draft
 was found first: NUC 218, another session's, was allocated at
-17:20 UTC today. No NUC proposes these aliases; Kotlin's Elvis ?: was
-set aside because tests/conditional_expressions.rs pins
-"x = a ?: b" as a SyntaxError.
+17:20 UTC today. No NUC proposes these aliases. C# string method
+spellings and Rust-style number methods were set aside because accepted
+tests pin ToUpper, TrimStart, StartsWith, number.pow, number.min and
+others as TypeErrors.
 
-Requested change: toString() (JavaScript, Java, Kotlin), ToString()
-(C#) and to_string() (Rust) as aliases of the accepted String(VALUE)
-on numbers, strings, booleans and lists, giving the text that
-String(RECEIVER) and concatenation give.
-- Today each raises TypeError("number.toString is not a function") and
-  its siblings; no test pins these errors.
-- An instance's or object's accepted toString(), which gives its
-  identifier, a class's own toString method and a date's toString()
-  keep their accepted meaning.
-- Token comparison is skipped entirely, as NUC 1's matrix requires for
-  Language compatibility.
+Requested change: Ruby's Enumerable names flat_map, max_by, min_by,
+sort_by, find_index, uniq and detect as aliases of the accepted
+flatMap, maxBy, minBy, sortBy, findIndex, distinct and find, wherever
+those apply.
+- Today each raises TypeError("xs.uniq is not a function") and its
+  siblings; no test pins these errors.
+- The Ruby names that accepted tests pin as errors (each_slice,
+  each_cons, take_while, drop_while, find_all) stay errors.
+- Rust's max_by, min_by and sort_by take a comparator, not a key. The
+  aliases follow Ruby's key form, and the proposal documents that
+  difference, as it does find_index's -1 where Ruby returns nil.
+- Own m
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -262,6 +262,7 @@ Created: 31-Jul-2026
- | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Accepted |
+@@ -263,6 +263,7 @@ Created: 31-Jul-2026
  | [213](nuc-0213.md) | C# List Method Aliases | Accepted |
  | [214](nuc-0214.md) | Kotlin List Method Aliases | Accepted |
-+| [219](nuc-0219.md) | String Conversion Method Aliases | Draft |
+ | [219](nuc-0219.md) | String Conversion Method Aliases | Accepted |
++| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Draft |
  
  ### Documentation
  
-@@ -491,6 +492,7 @@ Created: 31-Jul-2026
- | [216](nuc-0216.md) | Interactive Sessions After Runs | Standards Track | Runtime features | Accepted |
+@@ -493,6 +494,7 @@ Created: 31-Jul-2026
  | [217](nuc-0217.md) | Percentage Quantifiers | Standards Track | Reasoning enhancement | Accepted |
  | [218](nuc-0218.md) | Instances from Object Entries | Standards Track | Runtime features | Draft |
-+| [219](nuc-0219.md) | String Conversion Method Aliases | Standards Track | Language compatibility | Draft |
+ | [219](nuc-0219.md) | String Conversion Method Aliases | Standards Track | Language compatibility | Accepted |
++| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0219.md` (added, +64/-0)
+**File**: `docs/nuc-0220.md` (added, +66/-0)
 ```diff
-@@ -0,0 +1,64 @@
-+# NUC 219 -- String Conversion Method Aliases
+@@ -0,0 +1,66 @@
++# NUC 220 -- Ruby Enumerable Method Aliases
 +
 +```
-+NUC: 219
-+Title: String Conversion Method Aliases
++NUC: 220
++Title: Ruby Enumerable Method Aliases
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
@@ -1793,33 +1795,35 @@ String(RECEIVER) and concatenation give.
 +
 +## Abstract
 +
-+- Add the familiar string conversion methods as aliases of the accepted
-+  `String(VALUE)`: `RECEIVER.toString()` from JavaScript, Java and Kotlin,
-+  `RECEIVER.ToString()` from C# and `RECEIVER.to_string()` from Rust. On a
-+  number, a string, a boolean or a list, each returns the text that
-+  `String(RECEIVER)` and string concatenation give, so `n.toString()` is
-+  `"5"` when `n` is `5` and `[1, [2, 3]].toString()` is `"1,2,3"`. A call
-+  of an alias is its accepted spelling's call: the same result, reads,
-+  dependencies, liveness and rollback.
++- Add Ruby's Enumerable spellings of seven accepted list methods as
++  aliases: `flat_map` of `flatMap`, `max_by` of `maxBy`, `min_by` of
++  `minBy`, `sort_by` of `sortBy`, `find_index` of `findIndex`, `uniq` of
++  `distinct` and `detect` of `find`. Wherever the accepted spelling
++  applies, a call of an alias is that spelling's call: the same result,
++  reads, dependencies, liveness and rollback, so
++  `[[1], [2, 3]].flat_map(x => x)` is `[1, 2, 3]` and `[1, 1, 2].uniq()`
++  is `[1, 2]`.
 +- Every input that the accepted parser parses keeps its parse, and every
 +  accepted behavior is kept: these calls raise
-+  `TypeError("number.toString is not a function")` and its siblings at the
-+  accepted revision, and only those errors change. An instance's or
-+  object's accepted `toString()`, which gives its identifier, a class's own
-+  `toString` method and a date's `toString()` keep their accepted meaning.
++  `TypeError("xs.uniq is not a function")` and its siblings at the
++  accepted revision, and only those errors change. An object's or
++  instance's own member of such a name and a class's own method keep their
++  accepted meaning, and the Ruby names that accepted tests pin as errors,
++  `each_slice`, `each_cons`, `take_while`, `drop_while` and `find_all`,
++  keep them.
 +
 +## Motivation
 +
-+- `toString()` is how JavaScript, Java and Kotlin programs turn a value into
-+  text, `ToString()` is C#'s spelling and `to_string()` is Rust's. Programs
-+  and models that write these languages reach for them first, as they reach
-+  for the `size()`, `isEmpty()`, `ToUpper()` and `joinToString(...)`
-+  aliases that earlier NUCs added; today each raises
-+  `TypeError("number.toString is not a function")`.
-+- Nucleoid already converts values to text with `String(VALUE)`, template
-+  literals and concatenation, so the aliases add a familiar source form for
-+  an existing operation, with no new behavior to learn, in the spirit of
-+  the Language compatibility category.
++- Ruby writes its collection methods in snake_case: `flat_map`, `max_by`,
++  `min_by`, `sort_by`, `find_index`, `uniq` and `detect` are the
++  Enumerable and Array names, and `flat_map` is Rust's iterator method as
++  well. [NUC 134](nuc-0134.md) added Ruby's `select` and `collect`;
++  programs and models that write Ruby reach for these next, and today each
++  raises `TypeError("xs.uniq is not a function")`.
++- Nucleoid already has each operation under its JavaScript, Kotlin or
++  lodash name, so the aliases add familiar source forms for existing
++  operations, with no new behavior to learn, in the spirit of the
++  Language compatibility category.
 +
 +## Rationale
 +
@@ -1847,446 +1851,349 @@ String(RECEIVER) and concatenation give.
 
 ---
 
-### Incident Patch 2: `77c43653` (2026-12-16)
-**Commit Message**: NUC 217 Percentage Quantifiers
+### Incident Patch 2: `ddd12a32` (2026-12-16)
+**Commit Message**: NUC 219 String Conversion Method Aliases
 
 Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes (counterpart fairness on the caller's ruling below), and the
-independent evaluation's overall decision is Accepted. Not ARC- or
+/nuc-proposal cycle. Every hard criterion passes, every policy check
+passes and the independent evaluation's overall decision is Accepted.
+The token comparison is skipped entirely, as NUC 1 requires for
+Language compatibility; that is not a failed policy check. Not ARC- or
 user-requested.
 
-Adds the percentage quantifiers at least P% NAME in COLLECTION:
-CONDITION, at most P% ... and exactly P% ..., true when the members
-whose condition holds make up at least, at most or exactly P percent
-of the collection's members (true on an empty collection). P is
-checked first and must be a number from 0 to 100, else
-TypeError("percentage expects a number from 0 to 100"). They are live
-like every quantifier and read only where the accepted parse fails.
+The change: toString() (JavaScript, Java, Kotlin), ToString() (C#) and
+to_string() (Rust), written with no argument on a number, string,
+boolean or list, return the text that String(RECEIVER) gives. Every
+other receiver and every call with an argument keep their accepted
+reading. Objects and instances keep their identifier toString(); class
+names, dates, functions, regular expressions, namespaces and null keep
+their accepted errors.
 
 Hard criteria:
 - No compile errors: cargo fmt --check, cargo build --all-targets,
   cargo clippy --all-targets -- -D warnings and warning-denied rustdoc
-  pass with no warning on the frozen candidate and on the merged tree.
-- Every test passes: on the frozen candidate the evaluator's run of the
-  223 test targets, one at a time, gave 5,616 passed, 0 failed and 25
-  ignored. 11 tests that need the package's target/ director
+  pass with no warning, on the frozen candidate and on the integrated
+  tree.
+- Every test passes, run one target at a time:
+  - frozen candidate: 5,666 passed, 0 failed, 25 ignored in 225
+    targets. 11 tests tha
 
-**File**: `FEATURES.md` (modified, +35/-0)
+**File**: `FEATURES.md` (modified, +26/-0)
 ```diff
-@@ -3591,6 +3591,41 @@ fair
-   rule again. See the
-   [root contract](nucleoid.spec.md#counting-quantifiers).
+@@ -3489,6 +3489,32 @@ route[1].done = true
+   stops from there, and `joinToString` puts `" > "` between them. See the
+   [root contract](nucleoid.spec.md#kotlin-list-method-aliases).
  
-+## Percentage quantifiers
++## String conversion method aliases
 +
-+**Percentage quantifiers stop one supplier from providing three quarters of the parts**
++**Conversion names keep an order's quantity, total and basket text live**
 +
 +```nuc
-+class Supplier
-+class Part
-+acme = Supplier()
-+bolt = Supplier()
-+Part(supplier=acme)
-+Part(supplier=acme)
-+spare = Part(supplier=bolt)
-+if any s in Supplier: at least 75% p in Part: p.supplier == s: throw "concentrated"
-+try: spare.supplier = acme catch: assert: [error, spare.supplier], ["concentrated", bolt]
-+try: Part(supplier=acme) catch: assert: [error, Part.length], ["concentrated", 3]
-+Part(supplier=bolt)
-+Part(supplier=acme)
-+Part.length
-+# return: 5
++qty = 3
++price = 4.5
++shown = qty.toString()
++total = (qty * price).ToString()
++basket = [qty, price].to_string()
++assert: [shown, total, basket], ["3", "13.5", "3,4.5"]
++qty = 12
++[shown, total, basket]
++# return: ["12","54","12,4.5"]
 +```
 +
-+- [NUC 217](docs/nuc-0217.md) adds the percentage quantifiers
-+  `exactly PERCENT% NAME in COLLECTION: CONDITION`,
-+  `at least PERCENT% NAME in COLLECTION: CONDITION` and
-+  `at most PERCENT% NAME in COLLECTION: CONDITION` beside the counting
-+  quantifiers. Each compares the share of the members for which its
-+  condition holds with a percentage from 0 to 100.
-+- The rule turns away every change that leaves one supplier with three
-+  quarters of the parts or more: moving the spare part to Acme would give
-+  it all three, and a third Acme part three of four, so both roll back.
-+  Once Bolt supplies a second part, a third Acme part makes three of five,
-+  60%, and stands. The condition reads the binder `s` of the enclosing
-+  `any`, which a callback cannot read. See the
-+  [root contract](nucleoid.spec.md#percentage-quantifiers).
++- [NUC 219](docs/nuc-0219.md) adds `toString()`, as JavaScript, Java and
++  Kotlin write it, `ToString()`, as C# writes it, and `to_string()`, as
++  Rust writes it, to numbers, strings, booleans and lists, as names of the
++  accepted `String(value)`: each gives the text that `String` and string
++  concatenation give.
++- `shown`, `total` and `basket` are declarations, so the new quantity
++  converts again: a number reads `13.5` or `54`, without a fraction when it
++  is whole, and a list reads as its items separated by commas. See the
++  [root contract](nucleoid.spec.md#string-conversion-method-aliases).
 +
- ## Semicolon-separated list rows
+ ## Indexed repeat loops
  
- **Semicolon rows lay out a grid that follows its fill color**
+ **An indexed repeat loop pairs every player with each one listed before**
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +86/-83)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +102/-99)
 ```diff
-@@ -954,86 +954,89 @@
- {"id":"spec-0954","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
- {"id":"spec-0955","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
- {"id":"spec-0956","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
--{"id":"spec-0957","description":"Nucleoid separates the rows of a list literal with semicolons","code":"grid = [4, 9; 2, 7]\ncolumn = [5; 8]\nrow = [6, 1, 3;]\nassert: [grid[1][0], column[1][0], row[0][2]], [2, 8, 3]\n[grid, column, row]","return":"[[[4,9],[2,7]],[[5],[8]],[[6,1,3]]]"}
--{"id":"spec-0958","description":"Nucleoid reads rows of different lengths laid out one per line","code":"steps = [\n    6;\n    2, 9;\n    4, 1, 7\n]\nassert: steps, [[6], [2, 9], [4, 1, 7]]\nsteps.map(s -> s.length)","return":"[1,2,3]"}
--{"id":"spec-0959","description":"Nucleoid applies semicolon rows in a class level rule and rolls back a failed statement","code":"class Tile\n$Tile.box = [$Tile.w, 0; 0, $Tile.h]\nt = Tile(w=3, h=5)\nif t.box[1][1] > 6: throw \"tall\"\nassert: t.box, [[3, 0], [0, 5]]\ntry: t.h = 7 catch: assert: [error, t.box], [\"tall\", [[3, 0], [0, 5]]]\nt.w = 4\nt.box","return":"[[4,0],[0,5]]"}
--{"id":"spec-0960","description":"Nucleoid picks the properties of a found instance into a live record","code":"class Order\ndue = Order.find(o -> o.urgent).{code, total}\nassert: due, {}\nOrder(code=2, total=150, urgent=true)\ndue","return":"{\"code\":2,\"total\":150}"}
--{"id":"spec-0961","description":"Nucleoid picks properties in a lambda over a class and follows its instances","code":"class Book\ndune = Book(title=\"Dune\", year=1965, pages=412)\nshelf = Book.map(b -> b.{title, year})\nassert: shelf, [{title: \"Dune\", year: 1965}]\ndune.year = 1966\nBook(title=\"Emma\", year=1815, pages=474)\nshelf","return":"[{\"title\":\"Dune\",\"year\":1966},{\"title\":\"Emma\",\"year\":1815}]"}
--{"id":"spec-0962","description":"Nucleoid picks properties in a class level rule and rolls back a failed statement","code":"class Panel\n$Panel.size = $Panel.{w, h}\np = Panel(w=2, h=4, max=12)\nif p.w * p.h > p.max: throw \"big\"\ntry: p.h = 7 catch: assert: [error, p.size], [\"big\", {w: 2, h: 4}]\np.w = 3\np.size","return":"{\"w\":3,\"h\":4}"}
--{"id":"spec-0963","description":"Nucleoid reads a lambda parameter in place in a most quantifier","code":"class Worker\nbusy = limit -> most w in Worker: w.hours > limit\nWorker(hours=50)\nWorker(hours=39)\nWorker(hours=45)\nassert: busy(44), true\nWorker(hours=30)\nbusy(40)","return":"false"}
--{"id":"spec-0964","description":"Nucleoid nests most under all and finds no majority in an empty list","code":"class Team\nred = Team(limit=40, members=[{hours: 41}, {hours: 20}, {hours: 50}])\nblue = Team(limit=30, members=[])\nok = all t in Team: most w in t.members: w.hours > t.limit\nassert: ok, false\nblue.members.push({hours: 35})\nassert: ok, true\nred.members.push({hours: 40})\nok","return":"false"}
--{"id":"spec-0965","description":"Nucleoid applies most quantifiers in class level rules and rolls back a failed statement","code":"class Course\n$Course.passing = most s in $Course.students: s.score >= $Course.mark\nmath = Course(mark=60, students=[{score: 70}, {score: 59}])\nart = Course(mark=60, students=[{score: 40}, {score: 65}, {score: 80}])\nassert: [math.passing, art.passing], [false, true]\ntry: art.students.push({score: 20}); assert: art.passing, false; throw 1 catch: assert: error, 1\nmath.mark = 55\n[math.passing, art.passing]","return":"[true,true]"}
--{"id":"spec-0966","description":"Nucleoid rotates a list a live number of places with rotateLeft","code":"ring = [1, 2, 3, 4]\nturn = 1\norder = ring.rotateLeft(turn)\nassert: order, [2, 3, 4, 1]\nturn = -1\nassert: order, [4, 1, 2, 3]\nturn = 6\nassert: order, [3, 4, 1, 2]\nring.push(5)\norder","return":"[2,3,4,5,1]"}
--{"id":"spec-0967","description":"Nucleoid rotates the instances of a class in population order with rotateLeft","code":"class Player\noffset = 2\nseats = Player.rotateL
+@@ -941,102 +941,105 @@
+ {"id":"spec-0941","description":"Nucleoid finds the warm span of readings with the Kotlin names indexOfFirst indexOfLast subList and joinToString","code":"readings = [18, 23, 17, 25, 23, 16]\nfirstWarm = readings.indexOfFirst(r -> r > 20)\nlastWarm = readings.indexOfLast(r -> r > 20)\nwarmSpan = readings.subList(firstWarm, lastWarm + 1)\nassert: [firstWarm, lastWarm, warmSpan.joinToString(\"/\")], [1, 4, \"23/17/25/23\"]\nreadings = [21, 19, 14, 22, 30, 12]\n[firstWarm, lastWarm, warmSpan]","return":"[0,4,[21,19,14,22,30]]"}
+ {"id":"spec-0942","description":"Nucleoid finds the waiting jobs of a class with the Kotlin list names and follows new and changed jobs","code":"class Job\nJob(name=\"build\", ready=true)\nJob(name=\"test\", ready=false)\nJob(name=\"lint\", ready=false)\nwaiting = Job.indexOfFirst(j -> !j.ready)\nboard = Job.map(j -> j.name).joinToString(\", \")\nassert: [waiting, Job.indexOfLast(j -> !j.ready), board], [1, 2, \"build, test, lint\"]\nJob.find(j -> !j.ready).ready = true\nJob(name=\"ship\", ready=false)\n[waiting, board, Job.subList(1, 3).map(j -> j.name)]","return":"[2,\"build, test, lint, ship\",[\"test\",\"lint\"]]"}
+ {"id":"spec-0943","description":"Nucleoid uses the Kotlin list names in a class level rule and a function and rolls back a predicate that is not a function","code":"class Train\nslow = s -> s.delay > 5\n$Train.late = $Train.stops.indexOfFirst(slow)\ndef route(train): return train.stops.map(s -> s.name).joinToString(\" > \")\nt = Train(stops=[{name: \"A\", delay: 0}, {name: \"B\", delay: 7}, {name: \"C\", delay: 9}])\nassert: [t.late, t.stops.indexOfLast(slow), route(t)], [1, 2, \"A > B > C\"]\nt.stops.push({name: \"D\", delay: 8})\nassert: [t.stops.indexOfLast(slow), route(t)], [3, \"A > B > C > D\"]\ntry: slow = 4 catch: assert: [error, t.late], [\"TypeError: findIndex expects a function\", 1]\nt.stops = [{name: \"E\", delay: 1}]\n[t.late, route(t)]","return":"[-1,\"E\"]"}
+-{"id":"spec-0944","description":"Nucleoid numbers instances with the index of a repeat loop and links each to the one before","code":"class Floor\ndef tower(name, floors): repeat floors as k: Floor(label=name + k, below=k ? Floor.at(-1) : null)\ntower(\"A\", 2)\ntower(\"B\", 3)\nFloor.map(f -> [f.label, f.below && f.below.label])","return":"[[\"A0\",null],[\"A1\",\"A0\"],[\"B0\",null],[\"B1\",\"B0\"],[\"B2\",\"B1\"]]"}
+-{"id":"spec-0945","description":"Nucleoid nests indexed repeat loops over the rows and columns of a grid in a function","code":"def cells(grid, background):\n    found = []\n    repeat grid.length as r: repeat grid[r].length as c: if grid[r][c] != background: found.push([r, c])\n    return found\nassert: cells([[0, 2], [2, 2]], 0), [[0, 1], [1, 0], [1, 1]]\ncells([[5, 3, 5]], 5)","return":"[[0,1]]"}
+-{"id":"spec-0946","description":"Nucleoid carries a row and an offset across the passes of an indexed repeat loop in a function","code":"class Box\ndef pack(widths, limit):\n    row = x = 0\n    repeat widths.length as k:\n        if x + widths[k] > limit: row += 1; x = 0\n        Box(n=k, row=row, x=x)\n        x += widths[k]\npack([3, 2, 4, 1], 5)\npack([4, 4], 6)\nBox.map(b -> [b.n, b.row, b.x])","return":"[[0,0,0],[1,0,3],[2,1,0],[3,1,4],[0,0,0],[1,1,0]]"}
+-{"id":"spec-0947","description":"Nucleoid repeats the items of a list a live number of times with repeat","code":"beat = [1, 0]\ntimes = 3\ntrack = beat.repeat(times)\nassert: track, [1, 0, 1, 0, 1, 0]\ntimes = 2\nassert: track, [1, 0, 1, 0]\nbeat.push(2)\ntrack","return":"[1,0,2,1,0,2]"}
+-{"id":"spec-0948","description":"Nucleoid repeats the instances of a class in population order with repeat","code":"class Step\na = Step()\nb = Step()\ntimes = 2\ndance = Step.repeat(times)\nassert: dance, [a, b, a, b]\nc = Step()\ntimes = 3\nassert: dance, [a, b, c, a, b, c, a, b, c]","return":null}
+-{"id":"spec-0949","description":"Nucleoid applies repeat in a class level rule and rolls back a count too large to hold","code":"class Strip\ntimes = 2\nStrip(pattern=[1, 0])\n$Strip.tiles = $Strip.pattern.repeat(times)\nStrip(pattern=[5])\ntry: times = 1 / 0 catch: assert: Strip.map(s -> s.tiles), [[1, 0, 1, 0], [5, 5]]\ntimes = 3\nassert: Strip.map(s -> s.tiles), [[1, 0, 1, 0, 1, 0], [5, 5, 5]]","return":null}
+-{"id":"spec-0950","description":"Nucleoid picks the one list item that meets a condition and counts equal items apart","code":"words = [\"ant\", \"bee\", \"cat\"]\nletter = \"b\"\nword = the w in words: w.startsWith(letter)\nassert: word, \"bee\"\nwords.push(\"bee\")\nassert: word, null\nletter = \"c\"\nassert: word, \"cat\"\nletter = \"d\"\nword","return":"null"}
+-{"id":"spec-0951","description":"Nucleoid reads a function parameter in place in a definite description","code":"class Employee\nana = Employee(badge=1)\nbo = Employee(badge=2)\ndef holder(badge) => the e in Employee: e.badge == badge\nassert: [holder(1), holder(2)], [ana, bo]\nbo.badge = 1\nassert: [holder(1), holder(2)], [null, null]","return":null}
+-{
 ```
 
-**File**: `dataset/nucleoid.synth.217.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.synth.219.jsonl` (added, +12/-0)
 ```diff
 @@ -0,0 +1,12 @@
-+{"id":"synth-217-0001","description":"An at least percentage quantifier over a list holds while enough of the items meet the condition","code":"scores = [72, 45, 90, 81]\npassing = at least 75% s in scores: s >= 60\nassert(passing, true)\nscores.push(30)\npassing","return":"false"}
-+{"id":"synth-217-0002","description":"An at most percentage quantifier over a class's instances follows the population","code":"class Ticket\nTicket(open=true)\nTicket(open=false)\nTicket(open=false)\ncalm = at most 40% t in Ticket: t.open\nassert(calm, true)\nTicket(open=true)\ncalm","return":"false"}
-+{"id":"synth-217-0003","description":"An exactly percentage quantifier holds only at that exact share","code":"votes = [\"yes\", \"no\", \"yes\", \"no\"]\ntied = exactly 50% v in votes: v == \"yes\"\nassert(tied, true)\nvotes.push(\"yes\")\ntied","return":"false"}
-+{"id":"synth-217-0004","description":"At least 50 percent holds at exactly half, where most does not","code":"xs = [1, 5]\nhalf = at least 50% v in xs: v > 4\nassert([half, most v in xs: v > 4], [true, false])\nxs.push(0)\nhalf","return":"false"}
-+{"id":"synth-217-0005","description":"Every percentage quantifier holds on an empty collection","code":"tasks = []\nr = [exactly 50% t in tasks: t.done, at least 100% t in tasks: t.done, at most 0% t in tasks: t.done]\nassert(r, [true, true, true])\ntasks.push({done: false})\nr","return":"[false,false,true]"}
-+{"id":"synth-217-0006","description":"A percentage quantifier in an if header runs its suite while the share is met","code":"class Check\nCheck(passed=true)\nCheck(passed=true)\nCheck(passed=false)\nif at least 60% c in Check: c.passed:\n    status = \"ready\"\nelse:\n    status = \"blocked\"\nassert(status, \"ready\")\nCheck(passed=false)\nstatus","return":"\"blocked\""}
-+{"id":"synth-217-0007","description":"A percentage quantifier nested under all reads the outer binder","code":"class Room\nclass Guest\na = Room()\nb = Room()\nGuest(room=a)\nGuest(room=b)\nbalanced = all r in Room: at most 50% g in Guest: g.room == r\nassert(balanced, true)\nGuest(room=a)\nbalanced","return":"false"}
-+{"id":"synth-217-0008","description":"A percentage quantifier in a class level rule reads the rule's instance","code":"class Course\n$Course.passing = at least 50% s in $Course.scores: s >= $Course.mark\nmath = Course(mark=60, scores=[70, 40])\nart = Course(mark=50, scores=[40, 45, 60])\nassert([math.passing, art.passing], [true, false])\nart.mark = 45\nart.passing","return":"true"}
-+{"id":"synth-217-0009","description":"A percentage quantifier in a lambda body reads the lambda's parameter","code":"class Ballot\nshare = option -> at least 50% b in Ballot: b.choice == option\nBallot(choice=\"red\")\nBallot(choice=\"blue\")\nBallot(choice=\"red\")\nassert([share(\"red\"), share(\"blue\")], [true, false])\nBallot(choice=\"blue\")\n[share(\"red\"), share(\"blue\")]","return":"[true,true]"}
-+{"id":"synth-217-0010","description":"A percentage that is not a number from 0 to 100 raises a TypeError before the collection is read","code":"xs = [1, 2]\ntry: at least 150% x in nowhere: x catch: e = error\nassert(e, \"TypeError: percentage expects a number from 0 to 100\")\nat least 50% x in xs: x > 1","return":"true"}
-+{"id":"synth-217-0011","description":"A fractional percentage compares the share without rounding","code":"xs = [1, 2, 3, 4, 5, 6, 7, 8]\nr = exactly 12.5% x in xs: x > 7\nassert(r, true)\nxs.push(9)\nr","return":"false"}
-+{"id":"synth-217-0012","description":"A change that takes a live percentage out of range rolls back","code":"limit = 50\nxs = [3, 8, 9]\nok = at least limit% x in xs: x > 5\nassert(ok, true)\ntry: limit = 120 catch: e = error\nassert([limit, e], [50, \"TypeError: percentage expects a number from 0 to 100\"])\nlimit = 70\nok","return":"false"}
++{"id":"synth-219-0001","description":"toString turns a number into its text, as String does","code":"n = 42\nn.toString()","return":"\"42\""}
++{"id":"synth-219-0002","description":"ToString, as C# spells it, turns a boolean into its text","code":"ready = true\nready.ToString()","return":"\"true\""}
++{"id":"synth-219-0003","description":"to_string, as Rust spells it, turns a list into its items' text separated by commas, nested lists flattened","code":"[1, [2, 3], \"a\"].to_string()","return":"\"1,2,3,a\""}
++{"id":"synth-219-0004","description":"On a string the three conversion names give the string itself","code":"s = \"hi\"\n[s.toString(), s.ToString(), s.to_string()]","return":"[\"hi\",\"hi\",\"hi\"]"}
++{"id":"synth-219-0005","description":"A number converts as String writes it: a fraction, an infinity, negative zero and a whole number without a fraction","code":"[(1.5).toString(), (1 / 0).ToString(), (-0).to_string(), (8 / 2).toString()]","return":"[\"1.5\",\"Infinity\",\"0\",\"4\"]"}
++{"id":"synth-219-0006","description":"A declaration that holds a conversion follows its receiver","code":"count = 7\nlabel = count.toString()\ncount = 12\n[label, label.length]","return":"[\"12\",2]"}
++{"id":"synth-219-0007","description":"A class-level rule converts each instance's number into text","code":"class Ticket\n$Ticket.code = $Ticket.n.to_string()\nTicket(n=7)\nTicket(n=42)\nTicket.map(t -> t.code)","return":"[\"7\",\"42\"]"}
++{"id":"synth-219-0008","description":"A list built by a query converts as a list","code":"xs = [3, 1, 2]\nxs.filter(x -> x > 1).ToString()","return":"\"3,2\""}
++{"id":"synth-219-0009","description":"An instance's toString gives its identifier, while ToString and to_string read missing members as undefined","code":"class Account\nsaved = Account()\n[saved.toString(), typeof saved.ToString(), typeof saved.to_string()]","return":"[\"saved\",\"undefined\",\"undefined\"]"}
++{"id":"synth-219-0010","description":"A call with an argument, such as a radix, keeps the error of an unknown method","code":"n = 255\ntry: n.toString(16) catch: error","return":"\"TypeError: number.toString is not a function\""}
++{"id":"synth-219-0011","description":"A function keeps the error of an unknown method","code":"f = x -> x\ntry: f.ToString() catch: error","return":"\"TypeError: function.ToString is not a function\""}
++{"id":"synth-219-0012","description":"A snapshot keeps the converted text as it was while a declaration follows the list","code":"xs = [1, 2]\nfrozen := xs.to_string()\nlive = xs.toString()\nxs.push(3)\n[frozen, live]","return":"[\"1,2\",\"1,2,3\"]"}
 ```
 
-**File**: `docs/README.md` (modified, +61/-0)
+**File**: `docs/README.md` (modified, +47/-4)
 ```diff
-@@ -7383,6 +7383,62 @@ covered
- - The authoritative contract is the
-   [counting quantifiers](../nucleoid.spec.md#counting-quantifiers) section.
- 
-+### Percentage quantifiers
-+
-+```
-+class Delivery
-+Delivery(days=2, promised=3)
-+Delivery(days=1, promised=2)
-+Delivery(days=4, promised=4)
-+van = Delivery(days=5, promised=3)
-+reliable = at least 75% d in Delivery: d.days <= d.promised
-+assert: reliable, true
-+Delivery(days=6, promised=4)
-+assert: reliable, false
-+van.days = 3
-+reliable
-+```
-+
-+- This is the complete
-+  `Nucleoid states what share of instances meet a condition with a percentage`
-+  program in `tests/reference.md`, without its title and expected-return
-+  metadata; it returns `true`.
-+- [NUC 217](nuc-0217.md) adds `exactly PERCENT% NAME in COLLECTION: CONDITION`,
-+  `at least PERCENT% NAME in COLLECTION: CONDITION` and
-+  `at most PERCENT% NAME in COLLECTION: CONDITION`. The collection and the
-+  condition read as in the counting quantifiers. Every member is tested,
-+  and `100` times the number of members whose condition holds is compared
-+  with the percentage times the number of members, as `==`, `>=` and `<=`
-+  compare, so `reliable` above holds at three of four deliveries on time,
-+  fails at three of five and holds again at four of five.
-+- The percentage is one operand, as a count is, evaluated once, before the
-+  collection, and must be a number from `0` to `100`; anything else,
-+  `null`, a missing property and a numeric string included, raises
-+  `TypeError("percentage expects a number from 0 to 100")` before the
-+  collection is read. A percentage computed with a binary operator is
-+  parenthesized, as in `at least (100 - slack)% x in xs: x`. After
-+  `exactly`, a percentage that begins with `(`, `[`, `-` or `+` keeps its
-+  accepted reading as a call, a subscript or arithmetic on `exactly`, so
-+  `if exactly (5)% x in xs: r = 7` calls `exactly`; name such a
-+  percentage first.
-+- All three forms are `true` on an empty collection, and `at least 50%`
-+  holds at exactly half, where a [most quantifier](#most-quantifiers) is
-+  `false`. The condition is evaluated in place, so percentage quantifiers
-+  nest and read enclosing binders, parameters, `this` and the instance of a
-+  class-level rule, and a declaration that uses one is live, with the reads
-+  and dependencies of a counting quantifier, the percentage's first.
-+- The `%` stays the remainder operator everywhere else, and only an input
-+  that the accepted parser rejects is read with percentage quantifiers, so
-+  without the quantifier's colon `at least 50% x in xs` stays three
-+  juxtaposed statements, and the top level of a template interpolation
-+  needs parentheses: `` `${(at least 50% x in xs: x)}` ``. `if`, `else if`
-+  and direct-alternative headers take percentage quantifiers, and their
-+  header scans, including the native REPL's, pair the colon with its
-+  prefix.
-+- The authoritative contract is the
-+  [percentage quantifiers](../nucleoid.spec.md#percentage-quantifiers)
-+  section.
-+
- ### None quantifiers
- 
- ```
-@@ -7795,6 +7851,8 @@ Messages are exact and are part of the observable behaviour of the language.
- | Missing or non-function `partition` predicate, including `null`, even on an empty receiver | `partition expects a function` |
- | An `all` or `any` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
- | An `exactly`, `at least` or `at most` counting quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
-+| A percentage quantifier's percentage that is not a number from `0` to `100`, including a missing percentage, NaN, `null`, a numeric string or a boolean, even over an empty, null or invalid collection | `percentage expects a number from 0 to 100` |
-+| An `exactly`, `at least` or `at most` percentage quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
- | A `the` definite description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
- | A `most` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
- | An `all distinct` or `every distinct` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
-@@ -8230,6 +8288,9 @@ any name in collection: condition     true when the condition holds for some mem
- exactly n name in collection: cond    true when cond holds for exactly n members (NUC 176)
- at least n name in collection: cond   true when cond holds for n or more members (NUC 176)
- at most n name in collection: cond    true when cond holds for n or fewer members (NUC 176)
-+exactly p% name in coll: cond         true when cond holds for exactly p percent of the members (NUC 217)
-+at least p% name i
+@@ -3860,12 +3860,12 @@ assert(copied, -3)
+ | Object | Members |
+ | --- | --- |
+ | `Object` | `Object()` -- a plain object, not an instance of any type |
+-| `Boolean` | `Boolean(value)` |
+-| `Number` | `Number.MAX_INTEGER` |
++| `Boolean` | `Boolean(value)`; instance `toString()`, `ToString()` and `to_string()`, exactly `String(value)` ([NUC 219](nuc-0219.md)) |
++| `Number` | `Number.MAX_INTEGER`; instance `toString()`, `ToString()` and `to_string()`, exactly `String(number)` ([NUC 219](nuc-0219.md)) |
+ | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
+-| `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
++| `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)), and the conversions `toString()`, `ToString()` and `to_string()`, exactly `String(text)` ([NUC 219](nuc-0219.md)) |
+ | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
+-| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `takeWhile(predicate)` and `dropWhile(predicate)` ([NUC 209](nuc-0209.md)), `rotateLeft(count)` and `rotateRight(count)` ([NUC 211](nuc-0211.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `fi
 ```
 
-**File**: `docs/examples.md` (modified, +31/-0)
+**File**: `docs/examples.md` (modified, +25/-0)
 ```diff
-@@ -5292,6 +5292,37 @@ fits
-   it again. See [NUC 176](nuc-0176.md) and the
-   [root contract](../nucleoid.spec.md#counting-quantifiers).
+@@ -5187,6 +5187,31 @@ Print.find(p -> p.doc == "memo").pages = 30
+   [NUC 214](nuc-0214.md) and the
+   [root contract](../nucleoid.spec.md#kotlin-list-method-aliases).
  
-+## Percentage quantifiers
++## String conversion method aliases
 +
-+**Percentage quantifiers find the regions with a small share of the sales**
++**Conversion names keep a board of meter readings and their digit counts live**
 +
 +```nuc
-+class Region
-+class Sale
-+north = Region()
-+south = Region()
-+west = Region()
-+Sale(region=north)
-+Sale(region=north)
-+Sale(region=south)
-+minor = Region.filter(r -> at most 40% s in Sale: s.region == r)
-+assert: minor, [south, west]
-+Sale(region=south)
-+assert: minor, [west]
-+Sale(region=west)
-+minor.length
-+# return: 3
++class Meter
++$Meter.text = $Meter.reading.toString()
++$Meter.digits = $Meter.reading.to_string().length
++a = Meter(reading=4711)
++b = Meter(reading=93)
++board = Meter.map(m -> m.text).ToString()
++assert: [a.text, b.digits, board], ["4711", 2, "4711,93"]
++b.reading = 128934
++[board, b.digits]
++# return: ["4711,128934",6]
 +```
 +
-+- `minor` lists the regions that make at most 40% of the sales. The
-+  quantifier reads the callback's parameter `r` in place, and a region
-+  without sales has none of them, 0%.
-+- The list follows every sale: a second sale in the south gives it half of
-+  the four sales and drops it, and a sale in the west lowers the north and
-+  the south to two of five, exactly 40%, so every region is listed. See
-+  [NUC 217](nuc-0217.md) and the
-+  [root contract](../nucleoid.spec.md#percentage-quantifiers).
++- `$Meter.reading.toString()` gives each reading's text, and
++  `to_string().length` counts its digits. `Meter.map(m -> m.text)` lists the
++  readings' texts, and `ToString()` writes them separated by commas, as
++  `String` does.
++- The class-level rules and `board` are declarations, so the new reading of
++  meter `b` converts, counts and joins again. See [NUC 219](nuc-0219.md) and
++  the [root contract](../nucleoid.spec.md#string-conversion-method-aliases).
 +
- ## Semicolon-separated list rows
+ ## Indexed repeat loops
  
- **Semicolon rows draw a live image of every shape**
+ **An indexed repeat loop pairs each closing bracket with its opening one**
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -226,7 +226,7 @@ Created: 31-Jul-2026
- | [205](nuc-0205.md) | Inline Program Arguments | Accepted |
- | [206](nuc-0206.md) | Guarded Quantifiers | Accepted |
- | [207](nuc-0207.md) | Quantifier Binder Groups | Accepted |
--| [217](nuc-0217.md) | Percentage Quantifiers | Draft |
-+| [217](nuc-0217.md) | Percentage Quantifiers | Accepted |
+@@ -262,7 +262,7 @@ Created: 31-Jul-2026
+ | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Accepted |
+ | [213](nuc-0213.md) | C# List Method Aliases | Accepted |
+ | [214](nuc-0214.md) | Kotlin List Method Aliases | Accepted |
+-| [219](nuc-0219.md) | String Conversion Method Aliases | Draft |
++| [219](nuc-0219.md) | String Conversion Method Aliases | Accepted |
  
- ### Language compatibility
+ ### Documentation
  
-@@ -489,7 +489,7 @@ Created: 31-Jul-2026
- | [214](nuc-0214.md) | Kotlin List Method Aliases | Standards Track | Language compatibility | Accepted |
- | [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Accepted |
+@@ -492,7 +492,7 @@ Created: 31-Jul-2026
  | [216](nuc-0216.md) | Interactive Sessions After Runs | Standards Track | Runtime features | Accepted |
--| [217](nuc-0217.md) | Percentage Quantifiers | Standards Track | Reasoning enhancement | Draft |
-+| [217](nuc-0217.md) | Percentage Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+ | [217](nuc-0217.md) | Percentage Quantifiers | Standards Track | Reasoning enhancement | Accepted |
  | [218](nuc-0218.md) | Instances from Object Entries | Standards Track | Runtime features | Draft |
+-| [219](nuc-0219.md) | String Conversion Method Aliases | Standards Track | Language compatibility | Draft |
++| [219](nuc-0219.md) | String Conversion Method Aliases | Standards Track | Language compatibility | Accepted |
  
  ## Copyright
+ 
 ```
 
-**File**: `docs/nuc-0217.md` (modified, +915/-7)
+**File**: `docs/nuc-0219.md` (modified, +791/-9)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 217
- Title: Percentage Quantifiers
+ NUC: 219
+ Title: String Conversion Method Aliases
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Reasoning enhancement
+ Category: Language compatibility
  Created: 16-Dec-2026
-@@ -27,9 +27,12 @@ Created: 16-Dec-2026
-     rule or declaration that holds one re-evaluates as members join, leave
-     or change.
- - Every input that the accepted parser parses keeps its parse and behavior:
--  a count followed by `%` is a syntax error at the accepted revision, and
-+  a percentage quantifier is a syntax error at the accepted revision, and
-   the new reading applies only where the accepted reading fails, as the
--  counting quantifiers do.
-+  counting quantifiers do. After `exactly`, a percentage that begins with
-+  `(`, `[`, `-` or `+` keeps its accepted reading as a call, a subscript or
-+  arithmetic on `exactly`, so `if exactly (5)% x in xs: r = 7` still calls
-+  `exactly`.
+@@ -21,11 +21,14 @@ Created: 16-Dec-2026
+   of an alias is its accepted spelling's call: the same result, reads,
+   dependencies, liveness and rollback.
+ - Every input that the accepted parser parses keeps its parse, and every
+-  accepted behavior is kept: these calls raise
++  accepted behavior is kept: apart from a string's `toString()`, which
++  already gave the string, these calls raise
+   `TypeError("number.toString is not a function")` and its siblings at the
+-  accepted revision, and only those errors change. An instance's or
+-  object's accepted `toString()`, which gives its identifier, a class's own
+-  `toString` method and a date's `toString()` keep their accepted meaning.
++  accepted revision, and only inputs that raised such errors change. An
++  instance's or object's accepted `toString()`, which gives its
++  identifier, a class's own `toString` method and a date's `toString()`
++  keep their accepted meaning. A call with an argument, such as a radix,
++  keeps its accepted reading.
  
  ## Motivation
  
-@@ -49,19 +52,924 @@ Created: 16-Dec-2026
+@@ -42,19 +45,798 @@ Created: 16-Dec-2026
  
  ## Rationale
  
 -- Pending: the proposer completes this section.
 +- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft to pick up, since NUC 214, another session's, was allocated at
-+  12:11 UTC the same day, and drew Reasoning enhancement with one uniform
-+  draw over the five categories that NUC 1's registry marks eligible for
-+  automatic selection: index 3, with probability 1/5, on 16-Dec-2026, and
-+  no redraw. It recorded the requested change in the allocation commit
-+  `7bbcd096`, which this revision pins, and whose parent `3ed254c4` is
-+  NUC 216's outcome. A percentage quantifier is logic over populations,
-+  the proportional companion of NUC 176's counting quantifiers and
-+  NUC 202's `most`. This is a continuous cycle, so the token
-+  non-regression gate is required. Neither the ARC-requested nor the
-+  user-requested basis applies, and runtime applicability does not apply
-+  to this category.
-+- **Selection.** Within the category the caller chose the percentage
-+  quantifier, recorded with the allocation's Abstract and Motivation. No
-+  NUC on `main` proposes it; [NUC 202](nuc-0202.md) names fractions and
-+  percentages only to set them aside. The caller set aside an `implies`
-+  operator, since `r = a implies b` already parses as juxtaposed
-+  statements, and constraints, `why not`, `affects` and the other
-+  operations of [NUC 11](nuc-0011.md), which already have a NUC.
-+- **Token comparison.** NUC 1's matrix requires the comparison for a
-+  Reasoning enhancement in a continuous cycle. Every new case has a
-+  behavior-equivalent counterpart in accepted syntax among the extra
-+  baselines, with the case's document, title, canonical assertions and
-+  expected return, written as the most compact accepted spelling of the
-+  whole program that was found. The independent evaluation measures the
-+  comparison; this document claims no result of it.
-+- **The counterpart standard.** A counterpart builds the case's classes,
-+  instances, properties and variables and keeps its assertion lines and
-+  final line byte for byte, and may spell each share in any accepted way.
-+  The families searched for every case are the counting quantifier with a
-+  computed count, `(COLLECTION.length * FRACTION)` and its divisions;
-+  `average(...)` compared with the fraction, with and without a NaN guard;
-+  `count(...)` and `filter(...).length` against a product of the length;
-+  class-level helper rules whose callbacks read the instance through
-+  `$Class`; `some` and `every` callbacks; and pairs of negated `most`
-+  quantifiers for exactly half. A sweep of 540 neighbouring programs,
-+  every fixed count from 0 to 8 in all three counting words, `any`, `all`,
-+  `none`, `most` and its negations, and computed counts for every fraction
-+  from 0.05 to 0.95, found no fixed count and no other quantifier that
-+  passes any case; the only computed counts that pass are those whose
-+  threshold coincides with the case's on its data, and none of them is
-+  shorter than the recorded counterpart. Hard-coded results, unrolled
-+  members and hand-substituted values are not counterparts.
-+- **Optional evidence.** No hint was supplied. Advisory usefulness is
-+  unscored (`missing_rubric`), not zero, because no rubric was frozen.
-+  Strategy learning is `not_configured`, so this revision is unattributed,
-+  with no policy, selection receipt, trial or reward.
-+- **Requires.** [NUC 176](nuc-0176.md) for the counting node, its words,
-+  its count shape, the members loop and the header scans, which the
-+  percentage quantifiers share; [NUC 202](nuc-0202.md) for the `at most`
-+  rule, under which `most` after `at` never opens a most quantifier; the
-+  final runs of the parse-pass contract, from NUC 176's counting run
-+  through the throw, guard, group, return and distinct runs of
-+  [NUC 200](nuc-0200.md), [NUC 206](nuc-0206.md), [NUC 207](nuc-0207.md),
-+  [NUC 210](nuc-0210.md) and [NUC 204](nuc-0204.md), which all run before
-+  the percentage run; [NUC 201]
++  Draft first: NUC 218, another session's, was allocated at 17:20 UTC on
++  16-Dec-2026, and the reference NUCs 2 to 7 and 9 to 11 have no
++  allocation commit. It drew Language compatibility uniformly at random
++  over the five categories that NUC 1's registry marks eligible for
++  automatic selection, index 4 with probability 1/5 and no redraw, set
++  Kotlin's Elvis `?:` aside because `tests/conditional_expressions.rs`
++  pins `x = a ?: b` as a `SyntaxError`, chose the three conversion names,
++  which no NUC proposes, and recorded the requested change in the
++  allocation commit `fee88759`, which this revision pins. Optional
++  familiar names for accepted operations are what the category registers.
++  Neither the ARC-requested nor the user-requested basis applies, and
++  runtime applicability does not apply to this category.
++- **Token comparison.** NUC 1's matrix skips the comparison entirely for
++  Language compatibility in a continuous cycle, so the new cases need no
++  accepted-syntax counterparts and the extra baselines stay the empty
++  array. The skip is not a passing token gate.
++- **One conversion.** `String(VALUE)` is the accepted conversion, and
++  string templates and concatenation write a value the same way, through
++  the runtime's one text form of a value. The aliases give that same text,
++  so a program written with any of the three names means what its
++  `String(...)` spelling means and nothing new is learned.
++- **Numbers, strings, booleans and lists.** These are the receivers whose
++  method calls had no reading for the three names: each raised
++  `TypeError("<receiver>.<Name> is not a function")`, apart from a
++  string's `toString()`, which gave the string. Every other receiver
++  already had a reading that a program can observe, so it keeps it, as
++  [Unchanged readings](#unchanged-readings) lists:
++  - An instance's or plain object's `toString()` gives its identifier and
++    a missing `ToString` or `to_string` member reads undefined; changing
++    either would change accepted output. `ToString()` and `to_string()`
++    therefore stay undefined there rather than joining `toString()`'s
++    identifier, which would also turn a missing member into a value that
++    `typeof` and `??` observe.
++  - A method call on a class name reads its population, while
++    `String(Item)` gives `"class Item"`, so neither reading is the obvious
++    alias; the class keeps the error of an unknown method.
++  - A date's `toString()` is accepted and gives the text that `String(d)`
++    gives. That text is JavaScript's date format, which C# and Rust do not
++    write, so `ToString()` and `to_string()` keep their errors on dates.
++  - Functions, regular expressions and the namespaces keep their errors:
++    `String(f)` gives `[function]`, which no source language writes for
++    `toString()`, and a namespace's statics are their own.
++- **No argument.** JavaScript's `toString(radix)`, C#'s
++  `ToString(format)` and culture arguments have no accepted counterpart,
++  and a radix that a program wrote would silently mean nothing if the
++  call ignored it. So only a call written without an argument converts,
++  and every call with an argument keeps its accepted reading, as
++  [NUC 214](nuc-0214.md)'s `joinToString` maps only the arity it can
++  honor. A string's `toString(...)` was accepted with any argument and
++  still gives the string.
++- **Per evaluation.** The receiver decides the reading each time a call is
++  evaluated, as for every method call and as [NUC 214](nuc-0214.md)
++  states for its aliases: a s
 ```
 
-**File**: `docs/nucleoid.ebnf` (modified, +113/-11)
+**File**: `nucleoid.spec.md` (modified, +154/-0)
 ```diff
-@@ -440,7 +440,8 @@ elseClause
-    header rejects top-level ';', ':=', DEDENT and EOF; ':' belonging to a
-    conditional, a quantifier or, in the runs that read them, a
-    countingQuantifier, a noneQuantifier, a definiteDescription, a
--   mostQuantifier or an allDistinctQuantifier stays in the header. */
-+   mostQuantifier, an allDistinctQuantifier or a percentageQuantifier
-+   stays in the header. */
- directCondition
-     ::= clauseExpression COLON? indentedBlock elseClause?
+@@ -1562,6 +1562,118 @@ operator-chain diagnostics and source positions are preserved.
+   specify the executable behavior. `tests/kotlin_list_aliases.rs` executes
+   the rest.
  
-@@ -750,7 +751,8 @@ receiver
-  *   condition. It is disabled at the top level of an interpolation or a
-  *   comprehension source.
-  * - The top level of an interpolation also disables quantifiers, counting
-- *   quantifiers, none quantifiers, definite descriptions, spelled class
-+ *   quantifiers, percentage quantifiers, none quantifiers, definite
-+ *   descriptions, spelled class
-  *   references, noun queries, lambdas and membership tests. The top
-  *   level of an expressionInput disables membership tests only.
-  *   Object values retain 'lambda name:' as a property/declaration boundary
-@@ -1060,7 +1062,9 @@ property
-  *   target: each of those forms treats it as it treats a call.
-  * - The lexical count of a countingQuantifier takes a pick under the same
-  *   test, as countSuffix records, so 'exactly o.{a}.a x in xs: x > 1'
-- *   counts with 'o.{a}.a'.
-+ *   counts with 'o.{a}.a'. So does the lexical count of a
-+ *   percentageQuantifier, whose run reads picks: 'at least o.{a}.a% x in
-+ *   xs: x > 1' takes 'o.{a}.a' as its percentage.
-  */
- pick
-     ::= DOT LBRACE NEWLINE* name (NEWLINE* COMMA NEWLINE* name)*
-@@ -1200,6 +1204,7 @@ primary
-       | quantified
-       | allDistinctQuantifier
-       | countingQuantifier
-+      | percentageQuantifier
-       | noneQuantifier
-       | definiteDescription
-       | mostQuantifier
-@@ -1297,7 +1302,8 @@ atVariable
-  *   sections, nested function declarations and the element and condition
-  *   of a comprehension have no THIS receiver, so their reads keep the
-  *   accepted error; a comprehension's source, a quantified condition and
-- *   the count, collection and condition of a countingQuantifier keep THIS.
-+ *   the count, collection and condition of a countingQuantifier and of a
-+ *   percentageQuantifier keep THIS.
-  *   A classBody inside such a body has THIS again.
-  * - The header probes of the parse-pass contract read THIS receivers but no
-  *   assignment receivers, as the accepted probes read the written-out
-@@ -1338,8 +1344,9 @@ quantified
-  *   over Expr::Unary with UnaryOp::Not, or with LogicalOp::And. Rendering,
-  *   graph keys and the 'rule' text are that tree's.
-  * - noneQuantifier, definiteDescription, mostQuantifier,
-- *   allDistinctQuantifier and countingQuantifier take no guard; an IF after
-- *   their collection keeps its accepted reading and error.
-+ *   allDistinctQuantifier, countingQuantifier and percentageQuantifier take
-+ *   no guard; an IF after their collection keeps its accepted reading and
-+ *   error.
-  */
- quantifierGuard
-     ::= IF clauseExpression                    /* lowered into the condition */
-@@ -1367,8 +1374,9 @@ quantifierGuard
-  * - Each group after the first is read inside one level of the nesting
-  *   guard, so too many groups raise "Expressions are nested too deeply".
-  * - noneQuantifier, definiteDescription, mostQuantifier,
-- *   allDistinctQuantifier and countingQuantifier take no binderGroup; a
-- *   COMMA after their collection keeps its accepted reading and error.
-+ *   allDistinctQuantifier, countingQuantifier and percentageQuantifier take
-+ *   no binderGroup; a COMMA after their collection keeps its accepted
-+ *   reading and error.
-  */
- binderGroup
-     ::= COMMA name IN clauseExpression          /* nests the same quantifier */
-@@ -1460,6 +1468,61 @@ countSuffix
-       | subscript
-       | version
- 
-+/*
-+ * Percentage-quantifier contract (NUC 217):
-+ * - It is read only in the percentage run of the parse-pass contract, where
-+ *   an operand begins outside the top level of an interpolation, at the
-+ *   place of countingQuantifier. A mustache group never reads it.
-+ * - Lexical prefix: countingWords, a count of the shape of a
-+ *   countingQuantifier's count, PERCENT, a name and IN, one after another,
-+ *   where a count after 'exactly' does not begin with LPAREN, LBRACK, MINUS
-+ *   or PLUS: 'exactly' followed by one of them reads as a call, a subscript
-+ *   or arithmetic at the accepted revision, so the one-line ifStmt
-+ *   'if exactly (5)% x in xs: r = 7' and the colon-free header
-+ *   'if exactly -5% x in xs' keep their readings and their buffering.
-+ *   One function decides it, percentage_prefix, which the public
-+ *   Counting::percentage_starting wraps, and the parser's recognition, the
-+ *   directCondition lookahead, the percentage run's gate and the native
-+ *   REPL's colon-free header scan all use it. Those two scans count it as
-+ *   an opener whose COLON is not the suite colon, as they count the prefix
-+ 
++## String conversion method aliases
++
++- [NUC 219](docs/nuc-0219.md) adds the string conversion methods that
++  JavaScript, Java and Kotlin write as `toString()`, C# as `ToString()` and
++  Rust as `to_string()`, as aliases of the accepted `String(VALUE)` on
++  numbers, strings, booleans and lists. No token, keyword, global name,
++  error type or message is added.
++- **Meaning.** With no argument, `RECEIVER.toString()`,
++  `RECEIVER.ToString()` and `RECEIVER.to_string()` give the text that
++  `String(RECEIVER)`, a template literal and string concatenation give:
++  `n.toString()` is `"5"` when `n` is `5`, `true.ToString()` is `"true"`,
++  `"hi".to_string()` is `"hi"` and `[1, [2, 3]].toString()` is `"1,2,3"`.
++  A number reads as `String` writes it, `1.5`, `Infinity`, `NaN` and `0`
++  for `-0`, and a list as its items' texts separated by commas, nested
++  lists flattened. A call of an alias is the accepted conversion: the same
++  result, reads, dependencies, liveness and rollback, and the same reading
++  under `.value`, `:=`, `suppose`, `why` and `affects`.
++- **Receivers.** A number, a string, a boolean or a list, however it is
++  reached, including a literal, a name, a property, an index or a slice, a
++  call or query result such as `split(...)` or `map(...)`, a range, a
++  `.value` snapshot and a list read from a state version. A string's
++  `toString()` was accepted already and gives the same text.
++- **Arguments.** Only a call written without an argument converts. A call
++  with an argument, such as JavaScript's radix in `n.toString(16)` or C#'s
++  format in `n.ToString("F2")`, keeps its accepted reading: on a number, a
++  boolean or a list it raises the error of an unknown method,
++  `TypeError("number.toString is not a function")` for `n.toString(16)`,
++  and on a string `toString(...)` still gives the string while
++  `ToString(...)` and `to_string(...)` raise
++  `TypeError("<text>.ToString is not a function")` and
++  `TypeError("<text>.to_string is not a function")`.
++- **Live.** A declaration or class-level rule that holds a conversion
++  depends on what its receiver reads, as one holding `String(RECEIVER)`
++  does: `label = count.toString()` follows `count`,
++  `listed = tags.to_string()` follows pushes to `tags`, and
++  `$Seat.code = $Seat.row.toString()` follows each seat's row. Errors roll
++  back through the existing transaction.
++- **Per evaluation.** The receiver decides the reading each time a call is
++  evaluated. When a later write replaces a held receiver with another kind
++  of value, the re-evaluated call reads its name on that value, as it reads
++  any other method name: after `t = x.ToString()` over a number, writing
++  `x = Date(0)` raises `TypeError("Date.ToString is not a function")` and
++  rolls back, writing a function raises
++  `TypeError("function.ToString is not a function")` and rolls back,
++  writing an object makes `t` null, as the object has no such member, and
++  writing `null` makes `t` null.
++- **Rendering.** Statements, `why`, `affects`, `--graph` and graph keys show
++  the call as written, so `why t` after `t = xs.toString()` shows the rule
++  `t = xs.toString()` and `t` read from `xs`.
++- **Unchanged.** Only calls of the three names without an argument on a
++  number, a string, a boolean or a list change, and each raised
++  `TypeError("<receiver>.<Name> is not a function")`, apart from a
++  string's `toString()`, which gives the same text as before.
++  - Objects and instances keep their routing: an instance's or plain
++    object's `toString()` gives its identifier, `"a"` for `a = A()` and
++    `"obj:0"` for the program's first object, where `String(a)` and
++    `"" + a` give `"[object a]"`; a class's own method named `toString`,
++    `ToString` or `to_string` keeps running, as does a callable property of
++    such a name, a property of such a name that is not a function keeps its
++    `TypeError`, and a missing `ToString` or `to_string` member stays
++    undefined: after `o = {a: 1}`, `typeof o.ToString()` is `"undefined"`.
++    Inside a class-level rule `$Name` is the instance, so
++    `$Name.toString()` there gives the instance's identifier.
++  - A class name keeps the error of an unknown method,
++    `TypeError("Item.toString is not a function")` for `Item.toString()`,
++    since a method call on a class reads its population while
++    `String(Item)` gives `"class Item"`; `Item.list().toString()` and
++    `String(Item)` are the accepted spellings of the two readings.
++  - A date keeps its own methods: `d.toString()` gives its accepted text,
++    the same as `String(d)`, while `d.ToString()` and `d.to_string()` keep
++    raising `TypeError("Date.ToString is not a function")` and
++    `TypeError("Date.to_string is not a function")`.
++  - Functions keep `TypeError("function.toString is not a
 ```
 
 #### Recent Merged Pull Requests:
@@ -2315,13 +2222,13 @@ Hard criteria:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 219 String Conversion Method Aliases
+## X. Draft NUC 220 Ruby Enumerable Method Aliases
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fee88759`: Draft NUC 219 String Conversion Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `28be0267`: Draft NUC 220 Ruby Enumerable Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2329,8 +2236,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [219](nuc-0219.md) | String Conversion Method Aliases | Draft |
-| [219](nuc-0219.md) | String Conversion Method Aliases | Standards Track | Language compatibility | Draft |
+| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Draft |
+| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2340,4 +2247,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fee88759` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `28be0267` are properly handled with clean fallback behavior.

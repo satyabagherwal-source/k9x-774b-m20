@@ -19552,3 +19552,5 @@
 | `CYCLE-20261216-C8QP` | `2026-12-16T22:28:29.377Z` | `divagr1925/Qwen3.5-4B-Qwenputer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-divagr1925-qwen3.5-4b-qwenputer-learnings.md` | Yes (`5f588fb9...`) |
 | `CYCLE-20261216-CG2S` | `2026-12-16T22:28:38.884Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14488` | Yes (`8ba5be45...`) |
 | `CYCLE-20261216-CKLH` | `2026-12-16T22:28:44.741Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14489` | Yes (`6ca53f1d...`) |
+| `CYCLE-20261216-S0KZ` | `2026-12-16T22:40:45.299Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md` | Yes (`88d3b88b...`) |
+| `CYCLE-20261216-SDMY` | `2026-12-16T22:41:02.218Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14490` | Yes (`808427f1...`) |

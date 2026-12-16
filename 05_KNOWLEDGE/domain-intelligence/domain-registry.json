@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T22:28:55.068Z",
+  "last_updated": "2026-12-16T22:41:10.690Z",
   "total_records": 4241,
   "domains": {
     "A": {
@@ -18004,8 +18004,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "88a533398d120237d019caf7565e551f94ba99eca4880e09aa475a0a9ea634a2",
-      "created_at": "2026-12-16T21:01:17.359Z"
+      "content_hash": "23bd3d651a946aed75fc43e9398cdc292fbd7f12921e343777f7248853756f5d",
+      "created_at": "2026-12-16T22:41:03.052Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18064,8 +18064,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "7356b8dc822dfd3c9b239de26258f284984dd68e6160874a87afed06f0644756",
-      "created_at": "2026-12-16T14:46:00.822Z"
+      "content_hash": "b18a8df34a2b02408682d131fdb92f238423e13638e683933babd803cab89190",
+      "created_at": "2026-12-16T22:41:08.923Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -20640,10 +20640,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-research-knowledge-intelligence-aben.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "5da1706b48df776a243161978f10a2a65a07a4a00daf9abc1f075b3a5e061564",
-      "created_at": "2026-12-14T11:05:55.506Z"
+      "content_hash": "626bd99b5fa83b8da0fe11057d6cb1666baca23214ab1a97c2bd0c21381a3c22",
+      "created_at": "2026-12-16T22:40:45.697Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -27000,8 +27000,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-turbo-quantized-learnings-research-knowledge-intelli.md",
       "repository": "hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings",
-      "content_hash": "27ad3af4a1892460481e3774cf2764c4e294570e073bb2245eee3a03476f74fe",
-      "created_at": "2026-12-08T19:03:36.271Z"
+      "content_hash": "08fbc1f9c3e83e228c0a95d827d45a56aacead0a15c5f3077f72ca56483ab4d9",
+      "created_at": "2026-12-16T22:41:06.950Z"
     },
     "domain_intelligence-content-information-intelligence-sozercan-kaset-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sozercan-kaset-learnings-core-invariants",
@@ -33337,8 +33337,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "1e974137e6e84902ee2bb634d173cb53f6f01c0b0995c84dcaf99eb0716c4efd",
-      "created_at": "2026-12-16T22:18:10.680Z"
+      "content_hash": "65b634434437f013b30cbaf82bded991a7f6fbf1e429405382c094d7981cbc5c",
+      "created_at": "2026-12-16T22:41:10.690Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",

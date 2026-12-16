@@ -19585,3 +19585,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-divagr1925-qwen3-5-4b-qwenputer` | `https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer` | `hf-divagr1` | Multi-dimensional audit evidence | 2026-12-16T22:28:29.382Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `d0af2a7d` | Multi-dimensional audit evidence | 2026-12-16T22:28:38.889Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `e361b9e9` | Multi-dimensional audit evidence | 2026-12-16T22:28:44.746Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-16T22:40:45.307Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `28be0267` | Multi-dimensional audit evidence | 2026-12-16T22:41:02.225Z |

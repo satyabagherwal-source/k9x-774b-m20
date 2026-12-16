@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "fee88759",
+    "sourceVersion": "28be0267",
     "license": "Apache-2.0",
-    "contentHash": "dbc08559f498e021d6cb5a180660446d7f57fd05a6a0e136f0794a2605076bfc",
-    "lastHarvestedAt": "2026-12-16T21:01:16.515Z",
+    "contentHash": "808427f1859f5350214a9e799551bc4f0318420972689c96e9775c8b68d16e7a",
+    "lastHarvestedAt": "2026-12-16T22:41:02.225Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -11835,8 +11835,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-turbo-quantized",
     "license": "Open-Source",
-    "contentHash": "4c2bdd5e42b56ccec7685427140a8db9ac07d71e57ad158db3ca25256fbf4af5",
-    "lastHarvestedAt": "2026-12-08T19:03:13.767Z",
+    "contentHash": "88d3b88b90fb959f276abdb3412a484955e603f2b1abf61368c2f30d1b3e1404",
+    "lastHarvestedAt": "2026-12-16T22:40:45.307Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized"
   },
   "agentlas-ai-agentlas-os": {
