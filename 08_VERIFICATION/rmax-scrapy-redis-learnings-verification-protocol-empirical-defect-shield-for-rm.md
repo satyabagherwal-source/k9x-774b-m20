@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T23:43:43.599Z",
+  "timestamp": "2026-12-16T01:54:23.320Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rmax-scrapy-redis-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rmax-scrapy-redis-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T23:43:43.599Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T01:54:23.320Z`  
 > **Learning ID**: `LEARN-EVO-rmax-scrapy-redis-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rmax-scrapy-redis-learnings.md`  
 > **Source**: github ([https://github.com/rmax/scrapy-redis](https://github.com/rmax/scrapy-redis))  
-> **Source Version**: `c1d00a83`  
+> **Source Version**: `395d6d0b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T23:42:59.304Z  
+> **Timestamp**: 2026-12-16T01:54:08.093Z  
 > **Learning ID**: `learn-github-rmax-scrapy-redis`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rmax-scrapy-redis-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rmax/scrapy-redis](https://github.com/rmax/scrapy-redis))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T23:42:59.299Z  
+> **Harvest Timestamp**: 2026-12-16T01:54:08.088Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Redis-based components for Scrapy.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, Dockerfile
-- **Stars / Engagement**: 5652 stars
+- **Stars / Engagement**: 5651 stars
 
 ---
 
@@ -64,6 +64,8 @@ PROVENANCE_END -->
 
 ### Core Architecture Module: `src/scrapy_redis/queue.py`
 ```
+import pickle
+
 try:
     from scrapy.utils.request import request_from_dict
 except ImportError:
@@ -109,12 +111,24 @@ class Base:
         self.serializer = serializer
 
     def _encode_request(self, request):
-        """Encode a request object"""
+        """Encode a request object.
+
+        Raises ``ValueError`` if the request can't be serialized or couldn't
+        be restored from Redis later, so nothing broken ends up in the queue.
+        """
         try:
             obj = request.to_dict(spider=self.spider)
         except AttributeError:
             obj = request_to_dict(request, self.spider)
-        return self.serializer.dumps(obj)
+        try:
+            # Make sure a worker will be able to rebuild the request.
+            request_from_dict(obj, spider=self.spider)
+        except Exception as e:
+            raise ValueError(f"Request can't be deserialized: {e}") from e
+        try:
+            return self.serializer.dumps(obj)
+        except (pickle.PicklingError, AttributeError, TypeError, ValueError) as e:
+            raise ValueError(f"Request can't be serialized: {e}") from e
 
     def _decode_request(self, encoded_request):
         """Decode an request previously encoded"""
@@ -482,266 +496,493 @@ class MySpider(RedisSpider):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c1d00a83` (2026-12-07)
-**Commit Message**: ci: tag-driven PyPI publish with trusted publishing (#339)
+### Incident Patch 1: `43489cd8` (2026-12-12)
+**Commit Message**: Fix pool registry deadlock when GC runs during pool creation (#341)
 
-ci: publish to PyPI from v* tags via trusted publishing
+connection: use RLock for the pool registry to avoid GC deadlock
 
-Tag push runs the existing checks and tests, builds sdist and wheel,
-smoke installs both, uploads to PyPI over OIDC and creates the GitHub
-Release with notes pulled from the matching HISTORY.rst section.
-
-Refs #320
-
-Co-authored-by: R Max Espinoza <[REDACTED_EMAIL]>
-
-**File**: `.github/scripts/history_notes.py` (added, +51/-0)
+**File**: `HISTORY.rst` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,51 @@
-+"""Print the HISTORY.rst section for a given version.
-+
-+Used by the publish workflow to build the GitHub Release notes, so the
-+human-written changelog stays the single source of truth.
-+
-+Usage: python .github/scripts/history_notes.py 0.10.0 [HISTORY.rst]
-+"""
-+
-+import re
-+import sys
-+
-+UNDERLINE = re.compile(r"^-{3,}\s*$")
-+
-+
-+def find_sections(lines):
-+    """Yield (title, start, end) for every ``Title\n-----`` section."""
-+    heads = [
-+        i
-+        for i in range(len(lines) - 1)
-+        if lines[i].strip() and UNDERLINE.match(lines[i + 1])
-+    ]
-+    for n, i in enumerate(heads):
-+        end = heads[n + 1] if n + 1 < len(heads) else len(lines)
-+        yield lines[i].strip(), i + 2, end
-+
-+
-+def section_for(version, text):
-+    lines = text.splitlines()
-+    for title, start, end in find_sections(lines):
-+        if title == version or title.startswith(version + " "):
-+            return "\n".join(lines[start:end]).strip()
-+    return None
-+
-+
-+def main(argv):
-+    if len(argv) not in (2, 3):
-+        print(__doc__.strip(), file=sys.stderr)
-+        return 2
-+    version = argv[1].removeprefix("v")
-+    path = argv[2] if len(argv) == 3 else "HISTORY.rst"
-+    with open(path, encoding="utf-8") as fp:
-+        notes = section_for(version, fp.read())
-+    if not notes:
-+        print(f"No non-empty section for {version} in {path}", file=sys.stderr)
-+        return 1
-+    print(notes)
-+    return 0
-+
-+
-+if __name__ == "__main__":
-+    sys.exit(main(sys.argv))
-```
-
-**File**: `.github/workflows/checks.yml` (modified, +1/-0)
-```diff
-@@ -5,6 +5,7 @@ on:
-     branches: [master]
-   pull_request:
-     branches: [master]
-+  workflow_call:
+@@ -12,6 +12,7 @@ Unreleased
+ * Added opt-in ``REDIS_PROTOCOL`` (default ``None``) for redis-py >= 5.
+ * Documented RESP3 connection-setup and retry considerations.
+ * Normalized ``protocol=None`` for shared-pool identity.
++* Fixed a deadlock in the shared pool registry when the garbage collector frees an old ``Settings`` object while a pool is being created (#337).
  
- concurrency:
-   group: ${{github.workflow}}-${{ github.ref }}
+ 0.9.1 (2024-07-06)
+ ------------------
 ```
 
-**File**: `.github/workflows/publish.yml` (added, +155/-0)
+**File**: `src/scrapy_redis/connection.py` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,155 @@
-+# Publishes a release to PyPI when a v* tag is pushed.
-+#
-+# Flow: checks + tests -> build sdist/wheel -> smoke install -> PyPI (trusted
-+# publishing, no token) -> GitHub Release with notes from HISTORY.rst.
-+#
-+# One-time setup (repo owner): create a "pypi" environment in the repo settings
-+# and add this workflow as a trusted publisher for scrapy-redis on PyPI
-+# (owner rmax, repo scrapy-redis, workflow publish.yml, environment pypi).
-+name: publish
-+on:
-+  push:
-+    tags: ["v*"]
-+
-+permissions: {}
-+
-+jobs:
-+  checks:
-+    permissions:
-+      contents: read
-+    uses: ./.github/workflows/checks.yml
-+
-+  tests:
-+    permissions:
-+      contents: read
-+    uses: ./.github/workflows/tests.yml
-+
-+  build:
-+    runs-on: ubuntu-latest
-+    permissions:
-+      contents: read
-+    outputs:
-+      version: ${{ steps.version.outputs.version }}
-+    steps:
-+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-+      with:
-+        fetch-depth: 0
-+        persist-credentials: false
-+
-+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
-+      with:
-+        python-version: "3.12"
-+
-+    - name: Check tag matches VERSION
-+      id: version
-+      run: |
-+        version="${GITHUB_REF_NAME#v}"
-+        if [ "$version" != "$(cat VERSION)" ]; then
-+          echo "::error::Tag $GITHUB_REF_NAME doesn't match VERSION file ($(cat VERSION))"
-+          exit 1
-+        fi
-+        echo "version=$version" >> "$GITHUB_OUTPUT"
-+
-+    - name: Check tagged commit is on master
-+      run: |
-+        if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/master; then
-+          echo "::error::$GITHUB_REF_NAME points to a commit that isn't on master"
-+          exit 1
-+        fi
-+
-+    - name: Extract release notes from HISTORY.rst
-+      run: python .github/scripts/history_notes.py "$GITHUB_REF_NAME" > release-notes.md
-+
-+    - name: Build sdist and wheel
-+      run: |
-+        python -m pip install --upgrade build twine
-+        python -m build
-+        python -m twine check --strict dist/*
-+        ls -l dist
-+
-+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
-+      with:
-+        name: dist
-+        path: dist/
-+        if-no-files-found: error
-+
-+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
-+      with:
-+        name: release-notes
-+        path: release-notes.md
-+        if-no-files-found: error
-+
-+  smoke:
-+    needs: build
-+    runs-on: ubuntu-latest
-+    permissions: {}
-+    steps:
-+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
-+      with:
-+        python-version: "3.12"
-+
-+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
-+      with:
-+        name: dist
-+        path: dist/
-+
-+    - name: Install wheel and sdist in fresh venvs
-+      env:
-+        VERSION: ${{ needs.build.outputs.version }}
-+      run: |
-+        for dist in dist/*.whl dist/*.tar.gz; do
-+          echo "::group::$dist"
-+          rm -rf /tmp/venv
-+          python -m venv /tmp/venv
-+          /tmp/venv/bin/pip install "$dist"
-+          # Run from /tmp so the import can't pick up a source checkout.
-+          (cd /tmp && /tmp/venv/bin/python -c '
-+        import os
-+        import scrapy_redis
-+        from scrapy_redis import connection, dupefilter, pipelines, queue, scheduler, spiders, stats  # noqa: F401
-+        assert scrapy_redis.__version__ == os.environ["VERSION"], scrapy_redis.__version__
-+        print("ok", scrapy_redis.__file__, scrapy_redis.__version__)
-+        ')
-+          echo "::endgroup::"
-+        done
-+
-+  pypi:
-+    needs: [checks, tests, build, smoke]
-+    runs-on: ubuntu-latest
-+    environment:
-+      name: pypi
-+      url: https://pypi.org/project/scrapy-redis/${{ needs.build.outputs.version }}/
-+    permissions:
-+      id-token: write
-+    steps:
-+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
-+      with:
-+        name: dist
-+        path: dist/
-+
-+    - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
-+
-+  github-release:
-+    needs: [build, pypi]
-+    runs-on: ubuntu-latest
-+    permissions:
-+      contents: write
-+    steps:
-+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
-+      with:
-+        path: artifacts/
-+
-+    - name: Create GitHub Release
-+      env:
-+        GH_TOKEN: ${{ github.token }}
-+        VERSION: ${{ needs.build.outputs.version }}
-+      run: |
-+        flags=()
-+        # 0.7.1-rc1 style versions go out as pre-releases.
-+        case "$VERSION" in *[a-z]*) flags+=(--prerelease) ;; esac
-+        gh release create "$GITHUB_REF_NAME" artifacts/dist/* \
-+          --repo "$GITHUB_REPOSITORY" \
-+          --verify-tag \
-+          --title "$GITHUB_REF_NAME" \
-+          --notes-file artifacts/release-notes/release-notes.md \
-+          "${flags[@]}"
-```
-
-**File**: `.github/workflows/tests.yml` (modified, +1/-0)
-```diff
-@@ -5,6 +5,7 @@ on:
-     branches: [master]
-   pull_request:
-     branches: [master]
-+  workflow_call:
+@@ -20,7 +20,9 @@
+ SETTINGS_PARAMS_MAP["REDIS_DECODE_RESPONSES"] = "decode_responses"
  
- jobs:
-   tests:
+ _POOLS_REGISTRY: dict = {}
+-_POOLS_LOCK = threading.Lock()
++# Reentrant on purpose: the weakref cleanup below can run inside a locked
++# section when the cyclic GC frees an old Settings object mid-allocation (#337).
++_POOLS_LOCK = threading.RLock()
+ 
+ 
+ def _canonicalize(value):
+```
+
+**File**: `tests/test_connection.py` (modified, +45/-0)
+```diff
+@@ -2,6 +2,7 @@
+ import os
+ from unittest import mock
+ import tempfile
++import threading
+ import weakref
+ 
+ import pytest
+@@ -139,6 +140,50 @@ def test_pool_registry_is_removed_when_settings_are_collected():
+         assert settings_id not in connection._POOLS_REGISTRY
+ 
+ 
++def test_gc_cleanup_during_pool_creation_does_not_deadlock(monkeypatch):
++    # The cyclic GC can free an old Settings object while a new pool is being
++    # built under the registry lock. Its weakref cleanup then takes the same
++    # lock from the same thread, which used to hang forever.
++    # Keep automatic collections out of the way so the old Settings object is
++    # only freed by the explicit collect inside the locked section.
++    gc_was_enabled = gc.isenabled()
++    gc.disable()
++    try:
++        old_settings = Settings()
++        old_settings.cycle = old_settings
++        old_id = id(old_settings)
++        connection.get_connection_pool_from_settings(old_settings)
++        del old_settings
++
++        real_pool = redis.ConnectionPool
++
++        def pool_with_gc(*args, **kwargs):
++            gc.collect()
++            return real_pool(*args, **kwargs)
++
++        monkeypatch.setattr(connection.redis, "ConnectionPool", pool_with_gc)
++
++        settings = Settings()
++        result = {}
++
++        def build():
++            result["pool"] = connection.get_connection_pool_from_settings(settings)
++
++        worker = threading.Thread(target=build, daemon=True)
++        worker.start()
++        worker.join(timeout=10)
++    finally:
++        if gc_was_enabled:
++            gc.enable()
++
++    assert not worker.is_alive(), "pool creation deadlocked on _POOLS_LOCK"
++    assert isinstance(result["pool"], real_pool)
++    assert connection.get_connection_pool_from_settings(settings) is result["pool"]
++    with connection._POOLS_LOCK:
++        assert old_id not in connection._POOLS_REGISTRY
++        assert id(settings) in connection._POOLS_REGISTRY
++
++
+ def test_pool_key_is_type_aware_and_nested():
+     key = connection._make_pool_key
+ 
+```
+
+---
+
+### Incident Patch 2: `395d6d0b` (2026-12-13)
+**Commit Message**: Keep unserializable requests in a local queue instead of crashing (#340)
+
+**File**: `HISTORY.rst` (modified, +1/-0)
+```diff
+@@ -13,6 +13,7 @@ Unreleased
+ * Documented RESP3 connection-setup and retry considerations.
+ * Normalized ``protocol=None`` for shared-pool identity.
+ * Fixed a deadlock in the shared pool registry when the garbage collector frees an old ``Settings`` object while a pool is being created (#337).
++* Kept unserializable requests in a local memory queue instead of crashing the scheduler (#328).
+ 
+ 0.9.1 (2024-07-06)
+ ------------------
+```
+
+**File**: `README.rst` (modified, +12/-0)
+```diff
+@@ -194,6 +194,18 @@ The connection-related behavior by redis-py version is summarized below:
+    * - 8.x
+      - RESP3 is the default.
+ 
++Unserializable requests
++~~~~~~~~~~~~~~~~~~~~~~~
++
++Requests that can't be stored in Redis, e.g. because their callback or errback
++is not a spider method or their ``meta`` can't be pickled, are kept in a local
++in-memory queue instead, the same way Scrapy's own scheduler handles them. The
++first one is logged as a warning and the ``scheduler/unserializable`` stat
++counts all of them.
++
++These requests are only processed by the worker that created them and are not
++persisted, so ``SCHEDULER_PERSIST`` doesn't apply to them.
++
+ Alternative Choice
+ ---------------------------
+ 
+```
+
+**File**: `src/scrapy_redis/queue.py` (modified, +16/-2)
+```diff
+@@ -1,3 +1,5 @@
++import pickle
++
+ try:
+     from scrapy.utils.request import request_from_dict
+ except ImportError:
+@@ -43,12 +45,24 @@ def __init__(self, server, spider, key, serializer=None):
+         self.serializer = serializer
+ 
+     def _encode_request(self, request):
+-        """Encode a request object"""
++        """Encode a request object.
++
++        Raises ``ValueError`` if the request can't be serialized or couldn't
++        be restored from Redis later, so nothing broken ends up in the queue.
++        """
+         try:
+             obj = request.to_dict(spider=self.spider)
+         except AttributeError:
+             obj = request_to_dict(request, self.spider)
+-        return self.serializer.dumps(obj)
++        try:
++            # Make sure a worker will be able to rebuild the request.
++            request_from_dict(obj, spider=self.spider)
++        except Exception as e:
++            raise ValueError(f"Request can't be deserialized: {e}") from e
++        try:
++            return self.serializer.dumps(obj)
++        except (pickle.PicklingError, AttributeError, TypeError, ValueError) as e:
++            raise ValueError(f"Request can't be serialized: {e}") from e
+ 
+     def _decode_request(self, encoded_request):
+         """Decode an request previously encoded"""
+```
+
+**File**: `src/scrapy_redis/scheduler.py` (modified, +39/-2)
+```diff
+@@ -1,9 +1,13 @@
+ import importlib
++import logging
++from collections import deque
+ 
+ from scrapy.utils.misc import load_object
+ 
+ from . import connection, defaults
+ 
++logger = logging.getLogger(__name__)
++
+ 
+ # TODO: add SCRAPY_JOB support.
+ class Scheduler:
+@@ -28,6 +32,10 @@ class Scheduler:
+     SCHEDULER_SERIALIZER : str
+         Scheduler serializer.
+ 
++    Requests that can't be serialized (e.g. their callback is not a spider
++    method) are kept in a local in-memory queue instead of Redis. They are
++    only processed by the worker that created them and are never persisted.
++
+     """
+ 
+     def __init__(
+@@ -81,9 +89,11 @@ def __init__(
+         self.idle_before_close = idle_before_close
+         self.serializer = serializer
+         self.stats = None
++        self.local_queue = deque()
++        self._logunser = True
+ 
+     def __len__(self):
+-        return len(self.queue)
++        return len(self.local_queue) + len(self.queue)
+ 
+     @classmethod
+     def from_settings(cls, settings):
+@@ -161,17 +171,44 @@ def close(self, reason):
+     def flush(self):
+         self.df.clear()
+         self.queue.clear()
++        self.local_queue.clear()
+ 
+     def enqueue_request(self, request):
+         if not request.dont_filter and self.df.request_seen(request):
+             self.df.log(request, self.spider)
+             return False
++        try:
++            self.queue.push(request)
++        except ValueError as e:
++            self._push_local(request, e)
++            return True
+         if self.stats:
+             self.stats.inc_value("scheduler/enqueued/redis")
+-        self.queue.push(request)
+         return True
+ 
++    def _push_local(self, request, reason):
++        if self._logunser:
++            logger.warning(
++                "Unable to serialize request: %(request)s - reason: %(reason)s"
++                " - keeping it in the local memory queue, no more"
++                " unserializable requests will be logged (stats being"
++                " collected)",
++                {"request": request, "reason": reason},
++                exc_info=True,
++                extra={"spider": self.spider},
++            )
++            self._logunser = False
++        self.local_queue.append(request)
++        if self.stats:
++            self.stats.inc_value("scheduler/unserializable")
++            self.stats.inc_value("scheduler/enqueued/memory")
++
+     def next_request(self):
++        if self.local_queue:
++            request = self.local_queue.popleft()
++            if self.stats:
++                self.stats.inc_value("scheduler/dequeued/memory")
++            return request
+         block_pop_timeout = self.idle_before_close
+         request = self.queue.pop(block_pop_timeout)
+         if request and self.stats:
+```
+
+**File**: `tests/test_queue.py` (modified, +46/-1)
+```diff
+@@ -1,9 +1,10 @@
+ from unittest import mock
+ 
++import pytest
+ from scrapy import Spider
+ from scrapy.http import Request
+ 
+-from scrapy_redis.queue import Base
++from scrapy_redis.queue import Base, FifoQueue
+ 
+ 
+ class TestBaseQueue:
+@@ -36,3 +37,47 @@ def test_custom_serializer(self):
+         self.test_encode_decode_requests(q)
+         assert serializer.dumps.call_count == 1
+         assert serializer.loads.call_count == 1
++
++
++def module_level_callback(response):
++    pass
++
++
++class TestUnserializableRequests:
++
++    def setup_method(self):
++        self.server = mock.Mock()
++        self.spider = Spider(name="foo")
++        self.q = FifoQueue(self.server, self.spider, "key")
++
++    def test_callback_not_spider_method(self):
++        req = Request("http://example.com", callback=module_level_callback)
++        with pytest.raises(ValueError):
++            self.q.push(req)
++        self.server.lpush.assert_not_called()
++
++    def test_unpicklable_meta(self):
++        req = Request("http://example.com", meta={"fn": lambda x: x})
++        with pytest.raises(ValueError):
++            self.q.push(req)
++        self.server.lpush.assert_not_called()
++
++    def test_serializer_type_error_is_normalized(self):
++        serializer = mock.Mock()
++        serializer.dumps = mock.Mock(side_effect=TypeError("nope"))
++        q = FifoQueue(self.server, self.spider, "key", serializer=serializer)
++        with pytest.raises(ValueError):
++            q.push(Request("http://example.com"))
++        self.server.lpush.assert_not_called()
++
++    def test_undeserializable_request_class(self):
++        class LocalRequest(Request):
++            pass
++
++        with pytest.raises(ValueError):
++            self.q.push(LocalRequest("http://example.com"))
++        self.server.lpush.assert_not_called()
++
++    def test_normal_request_is_pushed(self):
++        self.q.push(Request("http://example.com"))
++        assert self.server.lpush.call_count == 1
+```
+
+**File**: `tests/test_scrapy_redis.py` (modified, +44/-0)
+```diff
+@@ -19,6 +19,10 @@
+ install_reactor("twisted.internet.asyncioreactor.AsyncioSelectorReactor")
+ 
+ 
++def module_level_cb(response):
++    pass
++
++
+ def get_spider(*args, **kwargs):
+     crawler = get_crawler(
+         spidercls=kwargs.pop("spidercls", None),
+@@ -224,6 +228,46 @@ def test_scheduler_persistent(self):
+ 
+         self.assertEqual(len(self.scheduler), 0)
+ 
++    def test_scheduler_unserializable_requests(self):
++        self.scheduler.open(self.spider)
++        stats = self.spider.crawler.stats
++
++        normal = Request("http://example.com/page1")
++        unser1 = Request("http://example.com/page2", callback=module_level_cb)
++        unser2 = Request("http://example.com/page3", meta={"fn": lambda x: x})
++
++        with self.assertLogs("scrapy_redis.scheduler", level="WARNING") as logs:
++            self.assertTrue(self.scheduler.enqueue_request(normal))
++            self.assertTrue(self.scheduler.enqueue_request(unser1))
++            self.assertTrue(self.scheduler.enqueue_request(unser2))
++
++        # only one warning per scheduler
++        self.assertEqual(len(logs.records), 1)
++        self.assertIn("page2", logs.output[0])
++
++        self.assertEqual(len(self.scheduler.queue), 1)
++        self.assertEqual(len(self.scheduler.local_queue), 2)
++        self.assertEqual(len(self.scheduler), 3)
++        self.assertTrue(self.scheduler.has_pending_requests())
++
++        self.assertEqual(stats.get_value("scheduler/enqueued/redis"), 1)
++        self.assertEqual(stats.get_value("scheduler/unserializable"), 2)
++        self.assertEqual(stats.get_value("scheduler/enqueued/memory"), 2)
++
++        # local requests come first and keep their callback
++        out = self.scheduler.next_request()
++        self.assertIs(out, unser1)
++        self.assertIs(out.callback, module_level_cb)
++        self.assertIs(self.scheduler.next_request(), unser2)
++        self.assertEqual(self.scheduler.next_request().url, normal.url)
++        self.assertIsNone(self.scheduler.next_request())
++
++        self.assertEqual(stats.get_value("scheduler/dequeued/memory"), 2)
++        self.assertEqual(stats.get_value("scheduler/dequeued/redis"), 1)
++        self.assertFalse(self.scheduler.has_pending_requests())
++
++        self.scheduler.close("finish")
++
+ 
+ class ConnectionTest(TestCase):
+ 
+```
+
+---
+
+### Incident Patch 3: `fd255a21` (2026-12-12)
+**Commit Message**: docs: add repository guidance for coding agents (#346)
+
+Co-authored-by: rmax-10[bot] <331413132+rmax-10[bot]@users.noreply.github.com>
+
+**File**: `AGENTS.md` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++# Working on scrapy-redis
++
++scrapy-redis provides Redis-backed components for distributed Scrapy crawlers.
++The default branch is `master`. See [CONTRIBUTING.rst](CONTRIBUTING.rst) for
++the contributor workflow.
++
++## Development and compatibility
++
++- Keep changes focused. Prefer the smallest fix that addresses the cause.
++  Avoid unrelated refactoring, dependency upgrades, and new dependencies
++  without a clear justification.
++- Follow existing code and documentation conventions. Preserve public APIs,
++  settings defaults, and support for older dependency versions.
++- Check [pyproject.toml](pyproject.toml) for package requirements and
++  [tox.ini](tox.ini) for tested Python, Scrapy, and redis-py combinations.
++  Call out intentional breaking changes explicitly.
++- Preserve Redis key formats, serialized data, and persisted queues. Consider
++  workers running different versions during a rolling upgrade.
++
++## Distributed behavior
++
++- Check whether concurrent workers can lose or duplicate requests. Review
++  operation atomicity, queue ordering, priorities, and recovery after worker
++  crashes or Redis connection failures.
++- Check connection pool ownership and cleanup. Avoid blocking the Twisted
++  reactor. Document changes to how work is shared or persisted.
++
++## Testing
++
++- Reproduce bugs when feasible. For fixes, add a regression test and verify
++  that it fails before the fix and passes afterward.
++- Install test tools from [requirements-tests.txt](requirements-tests.txt).
++  Use an isolated Redis instance for integration tests. Set `REDIS_HOST` and
++  `REDIS_PORT` to point to it. Never flush a shared Redis database.
++- Start with focused tests, then run relevant broader checks. For changes
++  sensitive to dependency versions, select representative environments from
++  `tox -l`.
++- Prefer deterministic synchronization over sleeps. Bound concurrency tests
++  and ensure a failure cannot leave later tests blocked. Consider a subprocess
++  with a timeout for deadlock tests.
++- Distinguish existing failures from regressions by comparing with the base
++  revision in the same environment.
++
++| Check | Command |
++| --- | --- |
++| Test suite with coverage | `tox -e pytest` |
++| Lint | `tox -e flake8` |
++| Security | `tox -e security` |
++| Documentation | `tox -e docs` |
++
++## Issue triage and pull request reviews
++
++- Check for duplicates, overlapping PRs, and fixes already on the target
++  branch. Evaluate contributions on technical merit regardless of authorship.
++- Prioritize data loss, corruption, and deadlocks, followed by crashes and
++  correctness bugs, compatibility, resource use and performance, features,
++  then routine maintenance.
++- Review against the latest target branch. Verify the reported problem
++  independently when practical. Inspect implementation, tests, and docs for
++  unintended changes and simpler solutions.
++- Inspect individual CI checks. Report pending, skipped, and approval-required
++  workflows separately from passing checks.
++- Give actionable findings with file and line references. Separate blockers
++  from optional improvements and explain the recommended disposition.
++
++## Documentation and Git workflow
++
++- Add user-facing changes to the Unreleased section of [HISTORY.rst](HISTORY.rst).
++  Document new settings, defaults, and compatibility requirements. Include
++  examples where useful.
++- Preserve unrelated local changes. Use fast-forward-only updates when
++  synchronizing `master`. Avoid rewriting shared history.
++- Approve, merge, or close PRs only with explicit authorization. Verify the
++  reviewed commit is still current before merging. Prefer squash merges for
++  focused contributions. Sync local `master` after merging when appropriate.
++
++## Completion report
++
++Summarize what changed and why, checks performed and their results,
++compatibility implications, and remaining risks or unverified assumptions.
++Link relevant PRs and issues. Only report a check as passing when you ran it
++or verified its result.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #346** (2026-12-12): docs: add repository guidance for coding agents (@rmax)
 - **PR #344** (2026-11-28): Fix pre-commit and Sphinx CI failures (@rmax)
+- **PR #342** (2026-12-08): setup: stop building universal py2.py3 wheels (@cvas22)
+- **PR #341** (2026-12-12): Fix pool registry deadlock when GC runs during pool creation (@cvas22)
+- **PR #340** (2026-12-13): Keep unserializable requests in a local queue instead of crashing (@cvas22)
 - **PR #339** (2026-12-07): ci: tag-driven PyPI publish with trusted publishing (@cvas22)
-- **PR #336** (2026-10-28): AUTHOR: add name to contributor list (@LuckyPigeon)
-- **PR #335** (2026-10-29): [dev] connection: Redis password support (@LuckyPigeon)
-- **PR #334** (2026-10-28): spider: assert_called_with only check last call, so fill_requests_que… (@LuckyPigeon)
-- **PR #333** (2026-11-21): setup: deprecate setup.py and use pyproject.toml instead (@LuckyPigeon)
 
 ---
 
@@ -761,62 +1002,21 @@ Co-authored-by: R Max Espinoza <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: tag-driven PyPI publish with trusted publishing
+## X. pool registry deadlock when GC runs during pool creation
 
 **RULE**:
-When implementing operations in `.github/scripts/history_notes.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rmax/scrapy-redis. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `HISTORY.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rmax/scrapy-redis. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c1d00a83`: ci: tag-driven PyPI publish with trusted publishing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `43489cd8`: pool registry deadlock when GC runs during pool creation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/history_notes.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `HISTORY.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-"""Print the HISTORY.rst section for a given version.
-
-Used by the publish workflow to build the GitHub Release notes, so the
-human-written changelog stays the single source of truth.
-
-Usage: python .github/scripts/history_notes.py 0.10.0 [HISTORY.rst]
-"""
-
-import re
-import sys
-
-UNDERLINE = re.compile(r"^-{3,}\s*$")
-
-
-def find_sections(lines):
-    """Yield (title, start, end) for every ``Title\n-----`` section."""
-    heads = [
-        i
-        for i in range(len(lines) - 1)
-        if lines[i].strip() and UNDERLINE.match(lines[i + 1])
-    ]
-    for n, i in enumerate(heads):
-        end = heads[n + 1] if n + 1 < len(heads) else len(lines)
-        yield lines[i].strip(), i + 2, end
-
-
-def section_for(version, text):
-    lines = text.splitlines()
-    for title, start, end in find_sections(lines):
-        if title == version or title.startswith(version + " "):
-            return "\n".join(lines[start:end]).strip()
-    return None
-
-
-def main(argv):
-    if len(argv) not in (2, 3):
-        print(__doc__.strip(), file=sys.stderr)
-        return 2
-    version = argv[1].removeprefix("v")
-    path = argv[2] if len(argv) == 3 else "HISTORY.rst"
-    with open(path, encoding="utf-8") as fp:
-   
+* Fixed a deadlock in the shared pool registry when the garbage collector frees an old ``Settings`` object while a pool is being created (#337).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -826,7 +1026,7 @@ def main(argv):
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c1d00a83` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `43489cd8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

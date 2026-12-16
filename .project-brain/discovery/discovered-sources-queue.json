@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T01:41:32.493Z",
+  "updated_at": "2026-12-16T01:54:23.078Z",
   "stats": {
-    "total_discovered": 19024,
+    "total_discovered": 19027,
     "approved_pending_harvest": 18099,
     "harvested_count": 0,
-    "rejected_count": 925,
+    "rejected_count": 928,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18048,
+      "COMMUNITY_AND_EXPERT": 18051,
       "OFFICIAL_DOCUMENTATION": 555,
       "STANDARDS_AND_SPECIFICATIONS": 237,
       "ENGINEERING_BLOGS": 11,
@@ -412083,6 +412083,51 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/electron-electron-learnings.md",
         "fileName": "electron-electron-learnings.md"
+      }
+    },
+    "SRC-7281D59F8CB3": {
+      "id": "SRC-7281D59F8CB3",
+      "url": "http://example.com/page1",
+      "title": "http://example.com/page1",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T01:54:22.750Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rmax-scrapy-redis-learnings.md",
+        "fileName": "rmax-scrapy-redis-learnings.md"
+      }
+    },
+    "SRC-BBB973DE6C05": {
+      "id": "SRC-BBB973DE6C05",
+      "url": "http://example.com/page2",
+      "title": "http://example.com/page2",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T01:54:22.922Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rmax-scrapy-redis-learnings.md",
+        "fileName": "rmax-scrapy-redis-learnings.md"
+      }
+    },
+    "SRC-5B185F77FB8D": {
+      "id": "SRC-5B185F77FB8D",
+      "url": "http://example.com/page3",
+      "title": "http://example.com/page3",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T01:54:23.078Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rmax-scrapy-redis-learnings.md",
+        "fileName": "rmax-scrapy-redis-learnings.md"
       }
     }
   }

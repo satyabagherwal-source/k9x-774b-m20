@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T01:41:33.094Z",
+  "last_updated": "2026-12-16T01:54:25.951Z",
   "directives": [
     {
       "id": "CD-001",
@@ -153939,6 +153939,66 @@
       "source_repo": "electron-electron",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-73B4F8-cap-window-sizes-below-the-gpu-render-ta.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-94OR",
+      "directive_title": "the growth-factor discussion in FBVector.md",
+      "source_repo": "facebook-folly-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-94OR-the-growth-factor-discussion-in-fbvector-md.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-96KP",
+      "directive_title": "pool registry deadlock when GC runs during pool creation",
+      "source_repo": "rmax-scrapy-redis-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-96KP-pool-registry-deadlock-when-gc-runs-during-pool-creation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-98GV",
+      "directive_title": "Update github.com/avast/apkparser digest to fba1145",
+      "source_repo": "trufflesecurity-trufflehog-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-98GV-update-github-com-avast-apkparser-digest-to-fba1145.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-C0C9D1",
+      "directive_title": "the growth-factor discussion in FBVector.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "facebook-folly",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C0C9D1-the-growth-factor-discussion-in-fbvector.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-REV-BCFA82",
+      "directive_title": "pool registry deadlock when GC runs during pool creation",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rmax-scrapy-redis",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BCFA82-pool-registry-deadlock-when-gc-runs-duri.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-REV-25EB41",
+      "directive_title": "Update github.com/avast/apkparser digest to fba1145",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "trufflesecurity-trufflehog",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-25EB41-update-github-com-avast-apkparser-digest.md",
       "staged_date": "2026-12-16"
     }
   ]

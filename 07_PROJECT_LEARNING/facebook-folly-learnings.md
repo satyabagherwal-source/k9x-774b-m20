@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source**: github ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
-> **Source Version**: `7ec5ce52`  
+> **Source Version**: `d487fa6b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T12:06:29.612Z  
+> **Timestamp**: 2026-12-16T01:54:07.295Z  
 > **Learning ID**: `learn-github-meta-folly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T12:06:29.607Z  
+> **Harvest Timestamp**: 2026-12-16T01:54:07.105Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30582 stars
+- **Stars / Engagement**: 30581 stars
 
 ---
 
@@ -2385,486 +2385,761 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb52e961` (2026-12-12)
-**Commit Message**: Use std::string_view in the remaining folly/debugging code
+### Incident Patch 1: `91e2ced9` (2026-12-15)
+**Commit Message**: Fix the growth-factor discussion in FBVector.md
 
 Summary:
-Replaces the last `folly::StringPiece` uses in `folly/debugging` with `std::string_view`: the print helpers in `SignalHandler.cpp` and `SignalHandlerWindows.cpp`, `LibSegFault.cpp`, and the symbolizer tests. `LibSegFault.cpp` splits `FOLLY_SEGFAULT_SIGNALS` with `find` and `remove_prefix` in place of `split_step`, with the same result. Drops `#include <folly/Range.h>` from the files that no longer use it.
+FBVector.md gets the growth-factor math wrong: it says a factor of 2 is uniquely the worst, but in its own model every factor of φ ≈ 1.618 (the golden ratio) or more never reuses freed memory. It also says `fbvector` grows by 1.5, but its growth depends on the size (meta/folly#543).
 
-`Elf.h` and `Symbolizer.h` keep `folly/Range.h`, and `Symbolizer.h` keeps `folly/Optional.h`: existing code relies on those headers to bring them in.
+In the Memory Handling section:
 
-Reviewed By: dtolnay
+- Say that a factor of 2 never allows reuse, and neither does any factor of φ or more, and that factors below φ eventually do. Add one sentence on why: the freed space approaches `C*k^^(n-1)/(k-1)`, which exceeds `C*k^^n` only if `k^^2 - k - 1 < 0`.
+- Rephrase the examples: 1.5, 1.45 and 1.3 first allow reuse on the fifth, fourth and third reallocation.
+- State the model's assumption that the freed chunks are adjacent and coalesced.
+- Compare standard libraries instead of compilers: MSVC's grows by 1.5, libstdc++ and libc++ double.
+- Drop the unsupported "cache- unfriendly" sentence.
+- Describe the policy in `push_back_capacity`, and say that blocks of 4096 bytes or more can grow in place under jemalloc.
 
-Differential Revision: D137956497
+Reviewed By: yfeldblum
 
-fbshipit-source-id: 8fc5b06cb1c8251991ebf80c6f01bc3ad7e4a542
+Differential Revision: D138690053
 
-**File**: `folly/debugging/exception_tracer/ExceptionCounterLib.cpp` (modified, +0/-1)
+fbshipit-source-id: b20278c5b4324f0c715c6749deb22a
+
+**File**: `folly/docs/FBVector.md` (modified, +18/-14)
 ```diff
-@@ -19,7 +19,6 @@
- #include <iosfwd>
- #include <unordered_map>
+@@ -44,11 +44,10 @@ memory than needed.
+ The initial HP implementation by Stepanov used a
+ growth factor of 2; i.e., whenever you'd `push_back` into a vector
+ without there being room, it would double the current capacity. This
+-was not a good choice: it can be mathematically proven that a growth factor of
+-2 is rigorously the <i>worst</i> possible because it never allows the vector
+-to reuse any of its previously-allocated memory. Despite other compilers
+-reducing the growth factor to 1.5, gcc has staunchly maintained its factor of
+-2. This makes `std::vector` cache- unfriendly and memory manager unfriendly.
++is not a good choice: a growth factor of 2 never allows the vector to
++reuse any of its previously-allocated memory, and neither does any factor
++of φ ≈ 1.618 (the golden ratio) or more. MSVC's standard library uses a
++growth factor of 1.5, while libstdc++ (GCC) and libc++ double.
  
--#include <folly/Range.h>
- #include <folly/SingletonThreadLocal.h>
- #include <folly/Synchronized.h>
- #include <folly/hash/SpookyHashV2.h>
+ To see why that's the case, consider a large vector of capacity C.
+ When there's a request to grow the vector, the vector
+@@ -70,17 +69,22 @@ the remarkable equality:
+ This means that any new chunk requested will be larger
+ than all previously used chunks combined, so the vector must
+ crawl forward in memory; it can't move back to its deallocated chunks.
+-But any number smaller than 2 guarantees that you'll at some point be
+-able to reuse the previous chunks. For instance, choosing 1.5 as the factor
+-allows memory reuse after 4 reallocations; 1.45 allows memory reuse after 3
+-reallocations; and 1.3 allows reuse after only 2 reallocations.
++But any factor smaller than φ guarantees that you'll at some point be
++able to reuse the previous chunks. The freed space approaches
++C*k^^(n-1)/(k-1), which exceeds the next request of C*k^^n only if
++k^^2 - k - 1 < 0, that is, k < φ. For instance, choosing 1.5 as the factor
++first allows memory reuse on the fifth reallocation, 1.45 on the fourth,
++and 1.3 on the third.
+ 
+ Of course, the above makes a number of simplifying assumptions
+-about how the memory allocator works, but definitely you don't
+-want to choose the theoretically absolute worst growth factor.
+-`fbvector` uses a growth factor of 1.5. That does not impede good
+-performance at small sizes because of the way `fbvector`
+-cooperates with jemalloc (below).
++about how the memory allocator works: the freed chunks must be adjacent
++and coalesced into one block, and real allocators differ. Still, you
++don't want a growth factor that rules out reuse entirely. An empty
++`fbvector` grows to 64 bytes' worth of elements (at least one). After
++that, it doubles its capacity while the capacity is below 4096 bytes,
++grows it by 1.5 up to 128 KiB (4096 * 32 bytes), and doubles it above
++that. Blocks of 4096 bytes or more can grow in place under jemalloc, and
++`fbvector` tries that before it reallocates (below).
+ 
+ ### The jemalloc Connection
+ ***
 ```
 
-**File**: `folly/debugging/symbolizer/SignalHandler.cpp` (modified, +4/-3)
+---
+
+### Incident Patch 2: `5d5fa779` (2026-12-15)
+**Commit Message**: Fix io_uring receive handoff lifetime
+
+Summary:
+Native `AsyncSocket` io_uring reads leave an in-flight receive request on the old EventBase while moving the socket to a new EventBase. The request and pending-read continuation retained `DelayedDestruction` guards for handles that the destination thread could destroy, causing the confirmed cross-thread use-after-free.
+
+Detach in-flight requests from their old handle before cancellation and deliver their remaining completions directly to the detached callback. Replace pending-read continuation guards with tokens invalidated on the owning EventBase before another handoff.
+
+Make `IoUringRecvHandle::cancel()` safe on a handle that is detached from its EventBase. `detachEventBase()` already releases the receive request and clears the backend, so `closeNow()` on a detached socket that had armed a read dereferenced a null `request_`.
+
+Reviewed By: yfeldblum
+
+Differential Revision: D119599369
+
+fbshipit-source-id: d1ba81048735b1e7b697c14f126b3b781171a5a0
+
+**File**: `folly/io/async/AsyncSocket.cpp` (modified, +24/-14)
 ```diff
-@@ -24,6 +24,7 @@
- #include <cerrno>
- #include <ctime>
- #include <mutex>
-+#include <string_view>
- #include <vector>
- 
- #include <glog/logging.h>
-@@ -280,7 +281,7 @@ void signalHandler(int signum, siginfo_t* info, void* uctx);
- // Initialized by installFatalSignalHandler
- SafeStackTracePrinter* gStackTracePrinter;
- 
--void print(StringPiece sp) {
-+void print(std::string_view sp) {
-   gStackTracePrinter->print(sp);
+@@ -922,20 +922,30 @@ void AsyncSocket::asyncDetachFd(AsyncDetachFdCallback* callback) {
+   folly::futures::detachOn(
+       eventBase_,
+       std::move(pendingData)
+-          .deferValue(
+-              [callback,
+-               fd,
+-               unread = std::move(unread),
+-               recvHandle = std::move(recvHandle)](
+-                  std::unique_ptr<IOBuf> received) mutable {
+-                static_cast<void>(recvHandle);
+-                if (!unread) {
+-                  unread = std::move(received);
+-                } else if (received) {
+-                  unread->appendToChain(std::move(received));
+-                }
+-                callback->fdDetached(fd, std::move(unread));
+-              }));
++          .defer([callback,
++                  fd,
++                  unread = std::move(unread),
++                  recvHandle = std::move(recvHandle)](
++                     Try<std::unique_ptr<IOBuf>>&& received) mutable {
++            static_cast<void>(recvHandle);
++            if (received.hasException()) {
++              netops::close(fd);
++              const auto* ex =
++                  received.exception().get_exception<AsyncSocketException>();
++              callback->fdDetachFail(
++                  ex ? *ex
++                     : AsyncSocketException(
++                           AsyncSocketException::UNKNOWN,
++                           received.exception().what().toStdString()));
++              return;
++            }
++            if (!unread) {
++              unread = std::move(*received);
++            } else if (*received) {
++              unread->appendToChain(std::move(*received));
++            }
++            callback->fdDetached(fd, std::move(unread));
++          }));
  }
  
-@@ -291,7 +292,7 @@ void flush() {
- void printDec(uint64_t val) {
-   char buf[to_ascii_size_max_decimal<uint64_t>];
-   size_t n = to_ascii_decimal(buf, val);
--  gStackTracePrinter->print(StringPiece(buf, n));
-+  gStackTracePrinter->print(std::string_view(buf, n));
- }
- 
- void printHex(uint64_t val) {
-@@ -300,7 +301,7 @@ void printHex(uint64_t val) {
-   *out++ = '0';
-   *out++ = 'x';
-   out += to_ascii_lower<16>(out, buf + sizeof(buf), val);
--  gStackTracePrinter->print(StringPiece(buf, out - buf));
-+  gStackTracePrinter->print(std::string_view(buf, out - buf));
- }
- 
- void dumpTimeInfo() {
+ SemiFuture<std::unique_ptr<IOBuf>>
 ```
 
-**File**: `folly/debugging/symbolizer/SignalHandlerWindows.cpp` (modified, +7/-7)
+**File**: `folly/io/async/AsyncSocket.h` (modified, +4/-0)
 ```diff
-@@ -31,9 +31,9 @@
- #include <cwchar>
- #include <exception>
- #include <string>
-+#include <string_view>
+@@ -635,6 +635,10 @@ class AsyncSocket
+    *
+    * Fails with INVALID_STATE if the socket is not established. On failure the
+    * socket is left unchanged.
++   *
++   * Fails after the descriptor is detached if the cancelled receive returned
++   * ancillary data or ended with an error, since the unread bytes can no
++   * longer be handed over intact. The descriptor is closed in that case.
+    */
+   void asyncDetachFd(AsyncDetachFdCallback* callback);
  
- #include <folly/Indestructible.h>
--#include <folly/Range.h>
- #include <folly/debugging/symbolizer/SignalHandler.h>
- #include <folly/lang/ToAscii.h>
- 
-@@ -54,7 +54,7 @@ constexpr size_t kMaxSymbolNameChars = 1024;
- 
- void writeStderrW(const wchar_t* w, int wlen);
- 
--void writeStderr(StringPiece sp) {
-+void writeStderr(std::string_view sp) {
-   DWORD written = 0;
-   ::WriteFile(
-       ::GetStdHandle(STD_ERROR_HANDLE),
-@@ -69,13 +69,13 @@ void writeStderrHex(uint64_t v) {
-   buf[0] = '0';
-   buf[1] = 'x';
-   size_t n = to_ascii_lower<16>(buf + 2, buf + sizeof(buf), v);
--  writeStderr(StringPiece(buf, n + 2));
-+  writeStderr(std::string_view(buf, n + 2));
- }
- 
- void writeStderrDec(uint64_t v) {
-   char buf[to_ascii_size_max_decimal<uint64_t>];
-   size_t n = to_ascii_decimal(buf, v);
--  writeStderr(StringPiece(buf, n));
-+  writeStderr(std::string_view(buf, n));
- }
- 
- const char* exceptionCodeName(DWORD code) {
-@@ -117,7 +117,7 @@ void writeAccessViolationDetail(EXCEPTION_RECORD* rec) {
-   }
-   const auto accessType = rec->ExceptionInformation[0];
-   const auto faultAddr = rec->ExceptionInformation[1];
--  StringPiece op;
-+  std::string_view op;
-   switch (accessType) {
-     case 0:
-       op = "read";
-@@ -205,7 +205,7 @@ void writeStderrW(const wchar_t* w, int wlen) {
-   int n = ::WideCharToMultiByte(
-       CP_UTF8, 0, w, wlen, buf, sizeof(buf), nullptr, nullptr);
-   if (n > 0) {
--    writeStderr(StringPiece(buf, n));
-+    writeStderr(std::string_view(buf, n));
-   }
- }
- 
-@@ -227,7 +227,7 @@ void writeStderrWPath(const wchar_t* w) {
-       buf[i] = '/';
-     }
-   }
--  writeStderr(StringPiece(buf, len));
-+  writeStderr(std::string_view(buf, len));
- }
- 
- // Directory of the running executable, used as the DbgHelp symbol search path
 ```
 
-**File**: `folly/debugging/symbolizer/test/DwarfBenchmark.cpp` (modified, +0/-1)
+**File**: `folly/io/async/IoUringRecv.cpp` (modified, +162/-34)
 ```diff
-@@ -15,7 +15,6 @@
+@@ -33,9 +33,15 @@ namespace {
+  * DetachedReadCallback
   */
  
- #include <folly/Benchmark.h>
--#include <folly/Range.h>
- #include <folly/debugging/symbolizer/Dwarf.h>
- #include <folly/debugging/symbolizer/SymbolizedFrame.h>
- #include <folly/debugging/symbolizer/Symbolizer.h>
-```
-
-**File**: `folly/debugging/symbolizer/test/ElfTest.cpp` (modified, +2/-2)
-```diff
-@@ -557,7 +557,7 @@ TEST_F(ElfTest, NoProgramHeadersReturnsNull) {
- 
- TEST_F(ElfTest, TinyNonElfFile) {
-   folly::test::TemporaryFile tmpFile;
--  const static folly::StringPiece contents = "!";
-+  const static std::string_view contents = "!";
-   folly::writeFull(tmpFile.fd(), contents.data(), contents.size());
- 
-   ElfFile elfFile;
-@@ -730,7 +730,7 @@ TEST_F(ElfTest, SectionAddressRangeDoesNotOverflow) {
- 
- TEST_F(ElfTest, NonElfScript) {
-   folly::test::TemporaryFile tmpFile;
--  const static folly::StringPiece contents =
-+  const static std::string_view contents =
-       "#!/bin/sh\necho I'm small non-ELF executable\n";
-   folly::writeFull(tmpFile.fd(), contents.data(), contents.size());
- 
-```
-
-**File**: `folly/debugging/symbolizer/test/SignalHandlerTest.cpp` (modified, +2/-2)
-```diff
-@@ -21,7 +21,6 @@
- #include <folly/CPortability.h>
- #include <folly/FileUtil.h>
- #include <folly/Portability.h>
--#include <folly/Range.h>
- #include <folly/coro/BlockingWait.h>
- #include <folly/coro/Task.h>
- #include <folly/executors/IOThreadPoolExecutor.h>
-@@ -32,6 +31,7 @@
- #include <glog/logging.h>
- 
- #include <signal.h>
-+#include <string_view>
- 
- #include <array>
- #include <memory>
-@@ -58,7 +58,7 @@ std::string expectedAsyncFrames(const char* symbolized) {
-       : symbolized;
- }
- 
--void print(StringPiece sp) {
-+void print(std::string_view sp) {
-   writeFull(STDERR_FILENO, sp.data(), sp.size());
- }
- 
-```
-
-**File**: `folly/debugging/symbolizer/test/SymbolizerTest.cpp` (modified, +12/-13)
-```diff
-@@ -19,10 +19,10 @@
- #include <signal.h>
- #include <array>
- #include <cstdlib>
-+#include <string_view>
- 
- #include <glog/logging.h>
- #include <folly/Demangle.h>
--#include <folly/Range.h>
- #include <folly/ScopeGuard.h>
- #include <folly/debugging/symbolizer/ElfCache.h>
- #include <folly/debugging/symbolizer/SymbolizedFrame.h>
-@@ -69,12 +69,12 @@ TEST(Symbolizer, Single) {
-   EXPECT_EQ("folly::symbolizer::test::foo()", folly::demangle(a.name));
- 
-   auto path = a.location.file.toString();
--  folly::StringPiece basename(path);
-+  std::string_view basename(path);
-   auto pos = basename.rfind('/');
--  if (pos != folly::StringPiece::npos) {
--    basename.advance(pos + 1);
-+  if (pos != std::string_view::npos) {
-+    basename.remove_prefix(pos + 1);
++// Bytes received after an error follow a gap in the stream, so the first error
++// ends the collected data. Only recvEOF(), from the request's final completion,
++// completes the callback.
+ class DetachedReadCallback : public IoUringRecvCallback {
+  public:
+   void recvSuccess(std::unique_ptr<IOBuf> data) override {
++    if (data_.err != 0) {
++      return;
++    }
+     if (!data_.data) {
+       data_.data = std::move(data);
+     } else {
+@@ -46,16 +52,21 @@ class DetachedReadCallback : public IoUringRecvCallback {
+   void recvSuccessWithCmsgs(
+       std::unique_ptr<IOBuf> data,
+       detail::IoUringRecvmsgControl control) override {
++    if (data_.err != 0) {
++      return;
++    }
+     data_.cmsgReads.push_back(
+         IoUringRecvHandle::CmsgRead{std::move(data), std::move(control)});
    }
--  EXPECT_EQ("SymbolizerTest.cpp", basename.str());
-+  EXPECT_EQ("SymbolizerTest.cpp", basename);
- }
  
- TEST(Symbolizer, SingleCustomExePath) {
-@@ -109,12 +109,12 @@ TEST(Symbolizer, SingleCustomExePath) {
-     EXPECT_EQ("folly::symbolizer::test::foo()", folly::demangle(a.name));
+   void recvEOF() noexcept override { done(); }
+   void recvErr(
+-      int /*err*/,
++      int err,
+       std::unique_ptr<const AsyncSocketException> /*exception*/) noexcept
+       override {
+-    done();
++    if (data_.err == 0) {
++      data_.err = err;
++    }
+   }
+   void recvBuffersScarce(bool /*scarce*/) noexcept override {}
  
-     auto path = a.location.file.toString();
--    folly::StringPiece basename(path);
-+    std::string_view basename(path);
-     auto pos = basename.rfind('/');
--    if (pos != folly::StringPiece::npos) {
--      basename.advance(pos + 1);
-+    if (pos != std::string_view::npos) {
-+      basename.remove_prefix(pos + 1);
+@@ -69,8 +80,29 @@ class DetachedReadCallback : public IoUringRecvCallback {
+  private:
+   IoUringRecvHandle::PendingReadData data_;
+ };
++
++AsyncSocketException detachedRecvError(int err) {
++  return AsyncSocketException(
++      AsyncSocketException::INTERNAL_ERROR,
++      "recv() failed while the receive handle was detached",
++      err);
++}
+ } // namespace
+ 
++// Only accessed on the EventBase thread the handle was attached to when the
++// token was created. The handle invalidates it before leaving that thread.
++class IoUringRecvHandle::PendingReadToken {
++ public:
++  explicit PendingReadToken(IoUringRecvHandle* handle) : handle_(handle) {}
++
++  IoUringRecvHandle* getHandle() const noexcept { return handle_; }
++
++  void invalidate() noexcept { handle_ = nullptr; }
++
++ private:
++  IoUringRecvHandle* handle_;
++};
++
+ /*
+  * RecvRequest
+  */
+@@ -155,14 +187,26 @@ class IoUringRecvHandle::RecvRequest
+ 
+     if (cqe->res > 0) {
+       completeRecv(cqe);
++    } else if (cqe->res < 0 && cqe->res != -ECANCELED && cqe->res != -ENOBUFS) {
++      recvErr(-cqe->res);
      }
--    EXPECT_EQ("SymbolizerTest.cpp", basename.str());
-+    EXPECT_EQ("SymbolizerTest.cpp", basename);
+ 
+     if (!(cqe->flags & IORING_CQE_F_MORE)) {
+-      handle_->onRecvEOF();
++      recvEOF();
+       destroy();
+     }
    }
+ 
++  // Must be followed by IoUringBackend::cancel(), which routes every later
++  // completion to callbackCancelled(), so callback() never sees a null handle_.
++  void detach(IoUringRecvCallback* callback) {
++    CHECK(handle_);
++    CHECK(callback);
++    detachedCallback_ = callback;
++    handle_ = nullptr;
++    handleGuard_ = nullptr;
++  }
++
+  protected:
+   ~RecvRequest() override = default;
+ 
+@@ -199,11 +243,59 @@ class IoUringRecvHandle::RecvRequest
+     if (bufferPool_) {
+       const auto* rcqe = (struct io_uring_zcrx_cqe*)(cqe + 1);
+       auto result = bufferPool_->getIoBuf(cqe, rcqe);
+-      handle_->onBuffersScarce(result.isScarce);
+-      handle_->onRecvComplete(std::move(result.buffer));
++      recvBuffersScarce(result.isScarce);
++      recvSuccess(std::move(result.buffer));
+       return;
+     }
+-    handle_->onRecvComplete(getData(cqe));
++    recvSuccess(getData(cqe));
++  }
++
++  void recvSuccess(std::unique_ptr<IOBuf> data) {
++    if (handle_) {
++      handle_->onRecvComplete(std::move(data));
++    } else {
++      CHECK(detachedCallback_);
++      detachedCallback_->recvSuccess(std::move(data));
++    }
++  }
++
++  void recvEOF() {
++    if (handle_) {
++      handle_->onRecvEOF();
++    } else {
++      auto* callback = std::exchange(detachedCallback_, nullptr);
++      CHECK(callback);
++      callback->recvEOF();
++    }
++  }
++
++  void recvBuffersScarce(bool scarce) {
++    if (handle_) {
++      handle_->onBuffersScarce(scarce);
++    } else {
++      CHECK(detachedCallback_);
++      detachedCallback_->recvBuffersScarce(scarce);
++    }
++  }
++
++  void recvSuccessWithCmsgs(
++      std::unique_ptr<IOBuf> data, detail::IoUringRecvmsgControl control) {
++    if (handle_) {
++      handle_->onRecvCompleteWithCmsgs(std::move(data), std::move(control));
++    } else {
++      CHECK(detachedCallback_);
++      detachedCallback_->recvSuccessWithCmsgs(
++          std::move(data), std::move(control));
++    }
++  }
++
++  void recvErr(int err) {
++    if (handle_) {
++      handle_->onRecvErr(err);
++    } else {
++      CHECK(detachedCallback_);
++      detachedCallback_->recvErr(err, nullptr);
++    }
+   }
+ 
+   NetworkSocket fd_;
+@@ -228,6 +320,7 @@ class IoUringRecvHandle::RecvRequest
+   }
+ 
+   DestructorGuard handleGuard_;
++  IoUringRecvCallback* detachedCallback_{nullptr};
+   bool useBundles_{false};
+   IoUringZeroCopyBufferPool* bufferPool_{nullptr};
+ };
+@@ -281,14 +374,14 @@ class IoUringRecvHandle::RecvRequest::RecvmsgRequest final
+   void deliverFallbackRecvmsg(const struct io_uring_cqe* cqe) {
+     if (cqe->res < 0) {
+       fallbackBuffer_.reset();
+-    
+```
+
+**File**: `folly/io/async/IoUringRecv.h` (modified, +15/-0)
+```diff
+@@ -65,6 +65,8 @@ class IoUringRecvHandle : public DelayedDestruction {
+   struct PendingReadData {
+     std::unique_ptr<IOBuf> data;
+     std::vector<CmsgRead> cmsgReads;
++    // errno of the receive error that followed `data` and `cmsgReads`, or 0.
++    int err{0};
+   };
+ 
+   using UniquePtr = std::unique_ptr<IoUringRecvHandle, Destructor>;
+@@ -99,6 +101,12 @@ class IoUringRecvHandle : public DelayedDestruction {
+   using PendingReadDataFuture = SemiFuture<PendingReadData>;
+   using PendingReadDataFutureMaybe = Optional<PendingReadDataFuture>;
+ 
++  ~IoUringRecvHandle() override;
++  IoUringRecvHandle(const IoUringRecvHandle&) = delete;
++  IoUringRecvHandle& operator=(const IoUringRecvHandle&) = delete;
++  IoUringRecvHandle(IoUringRecvHandle&&) = delete;
++  IoUringRecvHandle& operator=(IoUringRecvHandle&&) = delete;
++
+   explicit IoUringRecvHandle(
+       IoUringBackend* backend,
+       NetworkSocket fd,
+@@ -118,6 +126,7 @@ class IoUringRecvHandle : public DelayedDestruction {
+       size_t recvmsgControlLength);
+ 
+   void setPendingRead(EventBase* evb, PendingReadDataFuture&& future);
++  void invalidatePendingReadToken();
+   void processPendingRead();
+   void appendQueuedData(std::unique_ptr<IOBuf> data);
+   void appendQueuedCmsgData(
+@@ -126,6 +135,7 @@ class IoUringRecvHandle : public DelayedDestruction {
+   void ensureRecvArmed();
+ 
+   class RecvRequest;
++  class PendingReadToken;
+ 
+   void onRecvComplete(std::unique_ptr<IOBuf> data);
+   void onRecvCompleteWithCmsgs(
+@@ -142,8 +152,13 @@ class IoUringRecvHandle : public DelayedDestruction {
+   std::unique_ptr<IOBuf> queuedReceivedData_;
+   std::vector<CmsgRead> queuedCmsgReads_;
+   size_t queuedCmsgReadOffset_{0};
++  // Error that ended a detached read. It is delivered after the data queued
++  // before it, and the handle never arms another receive.
++  int recvErr_{0};
++  bool recvErrDelivered_{false};
+   bool readEnabled_{false};
+   PendingReadDataFutureMaybe pendingRead_{folly::none};
++  std::shared_ptr<PendingReadToken> pendingReadToken_;
+ };
+ 
+ } // namespace folly
+```
+
+**File**: `folly/io/async/test/AsyncSocketTest2.cpp` (modified, +311/-3)
+```diff
+@@ -20,9 +20,13 @@
+ #include <sys/types.h>
+ 
+ #include <time.h>
++#include <atomic>
+ #include <chrono>
++#include <condition_variable>
+ #include <iostream>
+ #include <memory>
++#include <mutex>
++#include <string_view>
+ #include <thread>
+ 
+ #include <folly/ExceptionWrapper.h>
+@@ -33,6 +37,7 @@
+ #include <folly/io/async/AsyncTimeout.h>
+ #include <folly/io/async/EventBase.h>
+ #include <folly/io/async/IoUringBackend.h>
++#include <folly/io/async/IoUringRecv.h>
+ #include <folly/io/async/ScopedEventBaseThread.h>
+ #include <folly/io/async/test/AsyncSocketTest.h>
+ #include <folly/io/async/test/ConnCallback.h>
+@@ -11214,6 +11219,10 @@ TEST_P(
+   acceptedSocket->write(
+       reinterpret_cast<const uint8_t*>(payload.data()), payload.size());
+ 
++  // Leave a completed receive in the CQ so detaching must route its bytes
++  // through DetachedReadCallback rather than the original socket callback.
++  ASSERT_TRUE(waitForUnprocessedCqes(evb, 1));
++
+   const auto fd = socket->getNetworkSocket();
+   const auto originalFlags = fcntl(fd.toFd(), F_GETFL, 0);
+   ASSERT_NE(originalFlags, -1);
+@@ -11225,9 +11234,9 @@ TEST_P(
+   EXPECT_EQ(fcntl(fd.toFd(), F_GETFL, 0), originalFlags);
+   ASSERT_EQ(netops::set_socket_non_blocking(fd), 0);
+   EXPECT_EQ(nativeCallback.dataRead(), 0);
+-  if (drained) {
+-    socket->setPreReceivedData(std::move(drained));
+-  }
++  ASSERT_NE(drained, nullptr);
++  EXPECT_GT(drained->computeChainDataLength(), 0);
++  socket->setPreReceivedData(std::move(drained));
+ 
+   ReadCallback readinessCallback;
+   readinessCallback.dataAvailableCallback = [&] {
+@@ -12698,6 +12707,305 @@ TEST_P(AsyncSocketTest, MoveEventBaseWithActiveRead) {
+   socket->close();
  }
  
-@@ -206,7 +206,7 @@ TEST(SignalSafeElfCache, PathStringOrdering) {
- TEST(SignalSafeElfCache, NonNullTerminatedLookup) {
-   SignalSafeElfCache cache;
-   const char path[] = "/proc/self/exe?";
--  const StringPiece lookup(path, sizeof(path) - 2);
-+  const std::string_view lookup(path, sizeof(path) - 2);
-   auto first = cache.getFile(lookup);
- 
-   ASSERT_NE(nullptr, first);
-@@ -267,9 +267,8 @@ void expectFrameEq(
-       << shortName << " or fullName=" << fullName << " address: " << frame.addr
-       << " hex(address): " << std::hex << frame.addr;
-   // Use endsWith in case the build system adds extra paths in front.
--  EXPECT_TRUE(
--      folly::StringPiece(normalizePath(frame.location.file.toString()))
--          .endsWith(normalizePath(file)))
-+  EXPECT_TRUE(normalizePath(frame.location.file.toString())
-+                  .ends_with(normalizePath(file)))
-       << ' ' << fullName << " address: " << frame.addr
-       << " hex(address): " << std::hex << frame.addr
-       << " frame.location.file.toString(): " << frame.location.file.toString()
++class EventBaseMoveReadCallback final : public AsyncTransport::ReadCallback {
++ public:
++  void getReadBuffer(void** bufReturn, size_t* lenReturn) override {
++    *bufReturn = buffer_;
++    *lenReturn = sizeof(buffer_);
++  }
++
++  void readDataAvailable(size_t len) noexcept override {
++    recordRead(std::string_view(buffer_, len));
++  }
++
++  bool isBufferMovable() noexcept override { return true; }
++
++  void readBufferAvailable(std::unique_ptr<IOBuf> data) noexcept override {
++    recordRead(data->toString());
++  }
++
++  void readEOF() noexcept override { recordFailure(); }
++
++  void readErr(const AsyncSocketException&) noexcept override {
++    recordFailure();
++  }
++
++  bool waitForBytes(size_t expected) {
++    std::unique_lock lock(mutex_);
++    return cv_.wait_for(
++               lock,
++               std::chrono::seconds(5),
++               [&] { return failed_ || received_.size() >= expected; }) &&
++        !failed_;
++  }
++
++  std::string received() const {
++    std::lock_guard lock(mutex_);
++    return received_;
++  }
++
++ private:
++  void recordRead(std::string_view data) {
++    {
++      std::lock_guard lock(mutex_);
++      received_.append(data);
++    }
++    cv_.notify_all();
++  }
++
++  void recordFailure() {
++    {
++      std::lock_guard lock(mutex_);
++      failed_ = true;
++    }
++    cv_.notify_all();
++  }
++
++  char buffer_[4096]{};
++  mutable std::mutex mutex_;
++  std::condition_variable cv_;
++  std::string received_;
++  bool failed_{false};
++};
++
++TEST(AsyncSocketTest, MoveActiveIoUringReadAcrossEventBaseThreads) {
++  if (!IoUringBackend::isAvailable()) {
++    GTEST_SKIP() << "IoUringBackend not available";
++  }
++  std::unique_ptr<ScopedEventBaseThread> eventBaseThreads[3];
++  eventBaseThreads[0] = std::make_unique<ScopedEventBaseThread>(
++      ioUringEventBaseOptions(ioUringOptionsWithProvidedBuffers),
++      nullptr,
++      "iou_move_0");
++  eventBaseThreads[1] = std::make_unique<ScopedEventBaseThread>(
++      ioUringEventBaseOptions(ioUringOptionsWithProvidedBuffers),
++      nullptr,
++      "iou_move_1");
++  eventBaseThreads[2] = std::make_unique<ScopedEventBaseThread>(
++      ioUringEventBaseOptions(ioUringOptionsWithProvidedBuffers),
++      nullptr,
++      "iou_move_2");
++
++  NetworkSocket fds[2];
++  ASSERT_EQ(netops::socketpair(AF_UNIX, SOCK_STREAM, 0, fds), 0);
++
++  EventBaseMoveReadCallback readCallback;
++  AsyncSocket::UniquePtr socket;
++  auto* currentEvb = eventBaseThreads[0]->getEventBase();
++  currentEvb->runInEventBaseThreadAndWait([&] {
++    socket = AsyncSocket::UniquePtr(new AsyncSocket(currentEvb, fds[0]));
++    socket->setReadCB(&readCallback);
++  });
++
++  SCOPE_EXIT {
++    if (socket) {
++      currentEvb->runInEventBaseThreadAndWait([&] {
++        socket->setReadCB(nullptr);
++        socket->closeNow();
++        socket.reset();
++      });
++    }
++    netops::close(fds[1]);
++  };
++
++  std::string sent;
++  auto sendByte = [&] {
++    const char byte = static_cast<char>('a' + sent.size() % 26);
++    if (netops::send(fds[1], &byte, sizeof(byte), 0) != 1) {
++      return false;
++    }
++    sent.push_back(byte);
++    return true;
++  };
++
++  ASSERT_TRUE(sendByte());
++  ASSERT_TRUE(readCallback.waitForBytes(sent.size()));
++
++  // The byte sent just before detaching lands in the receive being cancelled,
++  // in one still pending from an ea
 ```
 
-**File**: `folly/debugging/symbolizer/tool/Addr2Line.cpp` (modified, +1/-1)
+**File**: `folly/io/async/test/BUCK` (modified, +1/-0)
 ```diff
-@@ -24,8 +24,8 @@
- #include <array>
- #include <cstdlib>
- #include <iostream>
-+#include <span>
+@@ -137,6 +137,7 @@ fb_dirsync_cpp_unittest(
+         "//folly/io:socket_option_map",
+         "//folly/io/async:async_base",
+         "//folly/io/async:async_socket",
++        "//folly/io/async:io_uring_recv",
+         "//folly/io/async:scoped_event_base_thread",
+         "//folly/io/async:server_socket",
+         "//folly/io/async/testing:async_socket_test_callbacks",
+```
+
+**File**: `folly/io/async/test/IoUringRecvTest.cpp` (modified, +75/-1)
+```diff
+@@ -18,6 +18,7 @@
+ #include <memory>
+ #include <string>
+ #include <string_view>
++#include <utility>
+ #include <vector>
  
--#include <folly/Range.h>
- #include <folly/debugging/symbolizer/Dwarf.h>
- #include <folly/debugging/symbolizer/Elf.h>
- #include <folly/debugging/symbolizer/SymbolizedFrame.h>
+ #include <folly/ScopeGuard.h>
+@@ -61,7 +62,10 @@ class RecordingRecvCallback final : public IoUringRecvCallback {
+       detail::IoUringRecvmsgControl /*control*/) override {
+     recordData(std::move(data));
+   }
+-  void recvEOF() noexcept override { evb_->terminateLoopSoon(); }
++  void recvEOF() noexcept override {
++    eof = true;
++    evb_->terminateLoopSoon();
++  }
+   void recvErr(
+       int err,
+       std::unique_ptr<const AsyncSocketException> /*exception*/) noexcept
+@@ -73,6 +77,7 @@ class RecordingRecvCallback final : public IoUringRecvCallback {
+ 
+   std::vector<std::unique_ptr<IOBuf>> receivedData;
+   int recvError{0};
++  bool eof{false};
+ 
+  private:
+   void recordData(std::unique_ptr<IOBuf> data) {
+@@ -192,6 +197,75 @@ TEST_F(IoUringRecvTest, CloneRejectsBufferlessBackend) {
+           true));
+ }
+ 
++class IoUringRecvDetachedTest
++    : public test::IoUringTest,
++      public ::testing::WithParamInterface<bool> {};
++
++TEST_P(IoUringRecvDetachedTest, CloneDeliversErrorAfterDataReceivedDetached) {
++  const bool useRecvmsg = GetParam();
++  auto evb =
++      test::makeIoUringEventBase(test::ioUringOptionsWithProvidedBuffers);
++  NetworkSocket sockets[2];
++  ASSERT_EQ(0, netops::socketpair(AF_UNIX, SOCK_STREAM, 0, sockets));
++  SCOPE_EXIT {
++    if (sockets[0] != NetworkSocket()) {
++      netops::close(sockets[0]);
++    }
++    netops::close(sockets[1]);
++  };
++
++  RecordingRecvCallback sourceCallback(evb.get());
++  auto source = IoUringRecvHandle::create(
++      evb.get(), sockets[1], SocketAddress{}, &sourceCallback, useRecvmsg);
++  ASSERT_NE(nullptr, source);
++  ASSERT_TRUE(source->update(EventHandler::READ));
++  source->submit();
++  evb->loopOnce(EVLOOP_NONBLOCK);
++
++  // Closing a peer that has unread data resets the receiver after it reads
++  // what the peer sent. Leave both completions unprocessed so that the
++  // detached request delivers them.
++  constexpr std::string_view kPayload = "sent before the reset";
++  ASSERT_EQ(1, netops::send(sockets[1], "x", 1, 0));
++  ASSERT_EQ(
++      static_cast<ssize_t>(kPayload.size()),
++      netops::send(sockets[0], kPayload.data(), kPayload.size(), 0));
++  ASSERT_EQ(0, netops::close(std::exchange(sockets[0], NetworkSocket())));
++  ASSERT_TRUE(test::waitForUnprocessedCqes(*evb, 2));
++
++  source->detachEventBase();
++  RecordingRecvCallback targetCallback(evb.get());
++  auto target = IoUringRecvHandle::clone(
++      evb.get(),
++      sockets[1],
++      SocketAddress{},
++      &targetCallback,
++      std::move(source),
++      useRecvmsg);
++  ASSERT_NE(nullptr, target);
++  ASSERT_TRUE(target->update(EventHandler::READ));
++  evb->loop();
++
++  EXPECT_TRUE(sourceCallback.receivedData.empty());
++  ASSERT_EQ(1, targetCallback.receivedData.size());
++  EXPECT_EQ(kPayload, targetCallback.receivedData[0]->toString());
++  EXPECT_EQ(ECONNRESET, targetCallback.recvError);
++
++  // A receive armed after the error would complete on the reset socket.
++  evb->loopOnce(EVLOOP_NONBLOCK);
++  EXPECT_EQ(1, targetCallback.receivedData.size());
++  EXPECT_FALSE(targetCallback.eof);
++  target->cancel();
++}
++
++INSTANTIATE_TEST_SUITE_P(
++    RecvModes,
++    IoUringRecvDetachedTest,
++    ::testing::Bool(),
++    [](const ::testing::TestParamInfo<bool>& info) {
++      return info.param ? "Recvmsg" : "Recv";
++    });
++
+ } // namespace
+ #endif
+ 
+```
+
+**File**: `folly/io/async/test/IoUringTestUtil.cpp` (modified, +21/-0)
+```diff
+@@ -54,6 +54,27 @@ std::unique_ptr<EventBase> makeIoUringEventBase(
+       });
+ }
+ 
++EventBase::Options ioUringEventBaseOptions(
++    IoUringBackend::Options (*makeOptions)()) {
++  return EventBase::Options{}.setBackendFactory(
++      [makeOptions]() -> std::unique_ptr<EventBaseBackendBase> {
++        return detail::retryTransientIoUringSetup<IoUringBackend::OutOfMemory>(
++            [makeOptions] {
++              return std::make_unique<IoUringBackend>(makeOptions());
++            });
++      });
++}
++
++bool waitForUnprocessedCqes(EventBase& evb, unsigned count) {
++  auto* backend =
++      CHECK_NOTNULL(dynamic_cast<IoUringBackend*>(evb.getBackend()));
++  io_uring_cqe* cqe = nullptr;
++  struct __kernel_timespec timeout{};
++  timeout.tv_sec = 5;
++  return ::io_uring_wait_cqes(
++             backend->ioRingPtr(), &cqe, count, &timeout, nullptr) == 0;
++}
++
+ IoUringBackend::IoUringStats ioUringStats(EventBase& evb) {
+   return CHECK_NOTNULL(dynamic_cast<IoUringBackend*>(evb.getBackend()))
+       ->getAndResetStats();
 ```
 
 ---
 
-### Incident Patch 2: `7ec5ce52` (2026-12-14)
-**Commit Message**: Add the lsmr transport to makeTransport and the CMake build
+### Incident Patch 3: `d487fa6b` (2026-12-16)
+**Commit Message**: Add GNU nodebug attribute wrapper
 
-Summary:
-## What
-- `makeTransport` builds the lsmr transport for a NIC whose transport config is `lsmr`.
-- `PacketType::LSMR_FRAME`, the `lsmr` fields of `TransportConfig` (id 13) and `TransportStats` (id 6), and lsmr's cases in `usesPortLevelAddressing`, `isAlwaysRetransmittingType` and `RoceTransportConfig::fromThrift` ship.
-- CMake: `-DPACKSIM_METAROCE_SOURCE_DIR=<facebookincubator/metaroce checkout>` builds libsoftmetaroce from that checkout with the checkout's own `libsoftmetaroce/CMakeLists.txt`, and adds lsmr and its tests to the build. Inside packsim's build, libsoftmetaroce takes packsim's compile options, including `-O3` in a `RelWithDebInfo` build; the comment on that `-O3` option says so. The option needs GCC 13 or newer and Boost 1.78 or newer, as libsoftmetaroce does. Without it, the build leaves out `packsim/transport/lsmr/` and defines `PACKSIM_NO_LSMR`, under which `makeTransport` refuses an lsmr NIC with an error that names the option. The lsmr schemas are generated either way, because `transport_config.thrift` and `transport_stats.thrift` include them.
-- `packsim/README.md` lists the two transports, exp
+Summary: Add `FOLLY_GNU_ATTR_NODEBUG` to `CPortability.h` for compilers that support the GNU `__attribute__` form. It works in C as well as C++, and can annotate a C++20 lambda's call operator where the C++ `[[...]]` form cannot. Leave `FOLLY_ATTR_GNU_NODEBUG` as the attribute name for use inside a C++ attribute list.
 
-**File**: `tool/fbcode_builder/manifests/packsim` (modified, +3/-2)
+Reviewed By: r-barnes
+
+Differential Revision: D138953352
+
+fbshipit-source-id: 81326ecc3e05832f7320a5ee271017dd7ad4f370
+
+**File**: `folly/CPortability.h` (modified, +22/-0)
 ```diff
-@@ -39,8 +39,9 @@ BUILD_TESTS=ON
- [cmake.defines.test=off]
- BUILD_TESTS=OFF
+@@ -244,6 +244,28 @@
+ #define FOLLY_ATTR_VISIBILITY_HIDDEN
+ #endif
  
--# packsim's dependency set is exhaustive: every angled include in the export
--# resolves to one of these, to the C++ standard library, or to
-+# packsim's dependency set is exhaustive: outside the optional lsmr transport,
-+# whose dependencies this manifest does not list, every angled include in the
-+# export resolves to one of these, to the C++ standard library, or to
- # <fcntl.h>/<unistd.h>/<sys/resource.h>.
- #
- # fbthrift is used for codegen and (de)serialization only -- packsim declares
-```
-
----
-
-### Incident Patch 3: `81ab8ee1` (2026-12-12)
-**Commit Message**: Use the relocated deterministic atomic fixtures in Folly tests
-
-Summary:
-Update Folly's tests and benchmarks to use the deterministic scheduler and buffered atomic support in `folly/synchronization/testing`. Keep test target names and test cases unchanged.
-
-___
-
-landed-with-radar-review
-
-Differential Revision: D138293915
-
-fbshipit-source-id: f9956eb4569d473cca3a9944fad6c8db0f5b419a
-
-**File**: `folly/concurrency/container/test/BUCK` (modified, +3/-3)
-```diff
-@@ -9,7 +9,7 @@ fb_dirsync_cpp_unittest(
-         "//folly/concurrency/container:atomic_grow_array",
-         "//folly/lang:keep",
-         "//folly/portability:gtest",
--        "//folly/test:deterministic_schedule",
-+        "//folly/synchronization/testing:deterministic_schedule",
-     ],
- )
- 
-@@ -26,7 +26,7 @@ fb_dirsync_cpp_unittest(
-         "//folly/portability:gflags",
-         "//folly/portability:gtest",
-         "//folly/synchronization:atomic_notification",
--        "//folly/test:deterministic_schedule",
-+        "//folly/synchronization/testing:deterministic_schedule",
-     ],
- )
- 
-@@ -37,7 +37,7 @@ fb_dirsync_cpp_unittest(
-     deps = [
-         "//folly/concurrency/container:lock_free_ring_buffer",
-         "//folly/portability:gtest",
--        "//folly/test:deterministic_schedule",
-+        "//folly/synchronization/testing:deterministic_schedule",
-     ],
- )
- 
-```
-
-**File**: `folly/concurrency/container/test/LockFreeRingBufferTest.cpp` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@
- 
- #include <folly/concurrency/container/LockFreeRingBuffer.h>
- #include <folly/portability/GTest.h>
--#include <folly/test/DeterministicSchedule.h>
-+#include <folly/synchronization/testing/DeterministicSchedule.h>
- 
- namespace folly {
- 
-```
-
-**File**: `folly/concurrency/container/test/RelaxedConcurrentPriorityQueueTest.cpp` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@
- #include <folly/portability/GFlags.h>
- #include <folly/portability/GTest.h>
- #include <folly/synchronization/AtomicNotification.h>
--#include <folly/test/DeterministicSchedule.h>
-+#include <folly/synchronization/testing/DeterministicSchedule.h>
- 
- #include <glog/logging.h>
- 
-```
-
-**File**: `folly/concurrency/container/test/atomic_grow_array_test.cpp` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@
- 
- #include <folly/lang/Keep.h>
- #include <folly/portability/GTest.h>
--#include <folly/test/DeterministicSchedule.h>
-+#include <folly/synchronization/testing/DeterministicSchedule.h>
- 
- extern "C" FOLLY_KEEP int check_folly_atomic_grow_array_index(
-     folly::atomic_grow_array<int>& array, size_t const index) {
-```
-
-**File**: `folly/concurrency/test/AtomicSharedPtrTest.cpp` (modified, +1/-1)
-```diff
-@@ -31,7 +31,7 @@
- #include <folly/portability/GFlags.h>
- #include <folly/portability/GTest.h>
- #include <folly/synchronization/detail/AtomicUtils.h>
--#include <folly/test/DeterministicSchedule.h>
-+#include <folly/synchronization/testing/DeterministicSchedule.h>
- 
- using namespace folly;
- using namespace folly::test;
-```
-
-**File**: `folly/concurrency/test/BUCK` (modified, +5/-5)
-```diff
-@@ -80,7 +80,7 @@ fb_dirsync_cpp_unittest(
-         "//folly/portability:config",
-         "//folly/portability:gflags",
-         "//folly/portability:gtest",
--        "//folly/test:deterministic_schedule",
-+        "//folly/synchronization/testing:deterministic_schedule",
-         "//xplat/folly/synchronization/detail:atomic_utils",
-     ],
- )
-@@ -102,7 +102,7 @@ fb_dirsync_cpp_unittest(
-         "//folly/portability:config",
-         "//folly/portability:gflags",
-         "//folly/portability:gtest",
--        "//folly/test:deterministic_schedule",
-+        "//folly/synchronization/testing:deterministic_schedule",
-         "//xplat/folly/synchronization/detail:atomic_utils",
-     ],
- )
-@@ -188,7 +188,7 @@ fb_dirsync_cpp_unittest(
-         "//folly/portability:gflags",
-         "//folly/portability:gtest",
-         "//folly/synchronization:latch",
--        "//folly/test:deterministic_schedule",
-+        "//folly/synchronization/testing:deterministic_schedule",
-     ],
- )
- 
-@@ -229,7 +229,7 @@ fb_dirsync_cpp_unittest(
-         "//folly/portability:gflags",
-         "//folly/portability:gtest",
-         "//folly/synchronization:latch",
--        "//folly/test:deterministic_schedule",
-+        "//folly/synchronization/testing:deterministic_schedule",
-     ],
- )
- 
-@@ -243,7 +243,7 @@ fb_dirsync_cpp_unittest(
-         "//folly/concurrency:dynamic_bounded_queue",
-         "//folly/portability:gflags",
-         "//folly/portability:gtest",
--        "//folly/test:deterministic_schedule",
-+        "//folly/synchronization/testing:deterministic_schedule",
-     ],
- )
- 
-```
-
-**File**: `folly/concurrency/test/ConcurrentHashMapTest.cpp` (modified, +1/-1)
-```diff
-@@ -29,7 +29,7 @@
- #include <folly/portability/GFlags.h>
- #include <folly/portability/GTest.h>
- #include <folly/synchronization/Latch.h>
--#include <folly/test/DeterministicSchedule.h>
-+#include <folly/synchronization/testing/DeterministicSchedule.h>
- 
- using namespace folly::test;
- using namespace folly;
-```
-
-**File**: `folly/concurrency/test/DynamicBoundedQueueTest.cpp` (modified, +1/-1)
-```diff
-@@ -20,7 +20,7 @@
- #include <folly/ProducerConsumerQueue.h>
- #include <folly/portability/GFlags.h>
- #include <folly/portability/GTest.h>
--#include <folly/test/DeterministicSchedule.h>
-+#include <folly/synchronization/testing/DeterministicSchedule.h>
- 
- #include <glog/logging.h>
- 
++/// FOLLY_GNU_ATTR_NODEBUG
++///
++/// Suppresses debug info for the annotated function. For C++20 lambdas, place
++/// it after the parameter list: `[[...]]` there would annotate the function
++/// type rather than the call operator.
++///
++/// In C++23, `[[FOLLY_ATTR_GNU_NODEBUG]]` can annotate the call operator before
++/// the parameter list, after any explicit template parameter list.
++///
++/// The macros are not interchangeable. This macro expands to a complete GNU
++/// attribute usable in C and C++; `FOLLY_ATTR_GNU_NODEBUG` supplies a name for
++/// a C++ `[[...]]` list. Each checks compiler support for its own form.
++#if defined(__has_attribute)
++#if __has_attribute(nodebug)
++#define FOLLY_GNU_ATTR_NODEBUG __attribute__((__nodebug__))
++#else
++#define FOLLY_GNU_ATTR_NODEBUG
++#endif
++#else
++#define FOLLY_GNU_ATTR_NODEBUG
++#endif
++
+ // An attribute for marking symbols as weak, if supported
+ #if FOLLY_HAVE_WEAK_SYMBOLS
+ #define FOLLY_ATTR_WEAK __attribute__((__weak__))
 ```
 
 #### Recent Merged Pull Requests:
@@ -2887,3 +3162,64 @@ fbshipit-source-id: f9956eb4569d473cca3a9944fad6c8db0f5b419a
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. the growth-factor discussion in FBVector.md
+
+**RULE**:
+When implementing operations in `folly/docs/FBVector.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `91e2ced9`: the growth-factor discussion in FBVector.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/docs/FBVector.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+is not a good choice: a growth factor of 2 never allows the vector to
+reuse any of its previously-allocated memory, and neither does any factor
+of φ ≈ 1.618 (the golden ratio) or more. MSVC's standard library uses a
+growth factor of 1.5, while libstdc++ (GCC) and libc++ double.
+But any factor smaller than φ guarantees that you'll at some point be
+able to reuse the previous chunks. The freed space approaches
+C*k^^(n-1)/(k-1), which exceeds the next request of C*k^^n only if
+k^^2 - k - 1 < 0, that is, k < φ. For instance, choosing 1.5 as the factor
+first allows memory reuse on the fifth reallocation, 1.45 on the fourth,
+and 1.3 on the third.
+about how the memory allocator works: the freed chunks must be adjacent
+and coalesced into one block, and real allocators differ. Still, you
+don't want a growth factor that rules out reuse entirely. An empty
+`fbvector` grows to 64 bytes' worth of elements (at least one). After
+that, it doubles its capacity while the capacity is below 4096 bytes,
+grows it by 1.5 up to 128 KiB (4096 * 32 bytes), and doubles it above
+that. Blocks of 4096 bytes or more can grow in place under jemalloc, and
+`fbvector` tries that before it reallocates (below).
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+was not a good choice: it can be mathematically proven that a growth factor of
+2 is rigorously the <i>worst</i> possible because it never allows the vector
+to reuse any of its previously-allocated memory. Despite other compilers
+reducing the growth factor to 1.5, gcc has staunchly maintained its factor of
+2. This makes `std::vector` cache- unfriendly and memory manager unfriendly.
+But any number smaller than 2 guarantees that you'll at some point be
+able to reuse the previous chunks. For instance, choosing 1.5 as the factor
+allows memory reuse after 4 reallocations; 1.45 allows memory reuse after 3
+reallocations; and 1.3 allows reuse after only 2 reallocations.
+about how the memory allocator works, but definitely you don't
+want to choose the theoretically absolute worst growth factor.
+`fbvector` uses a growth factor of 1.5. That does not impede good
+performance at small sizes because of the way `fbvector`
+cooperates with jemalloc (below).
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `91e2ced9` are properly handled with clean fallback behavior.

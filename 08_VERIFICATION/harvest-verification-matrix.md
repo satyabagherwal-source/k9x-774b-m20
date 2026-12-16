@@ -19264,3 +19264,6 @@
 | `CYCLE-20261216-RIZI` | `2026-12-16T01:40:39.774Z` | `faker-js/faker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14275` | Yes (`577ef4bd...`) |
 | `CYCLE-20261216-RKCF` | `2026-12-16T01:40:41.535Z` | `electron/electron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14276` | Yes (`c8ec81ec...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T01:41:24.552Z` | `apache-arrow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-B2F81257` [Domain D] | Yes (`958df568...`) |
+| `CYCLE-20261216-8VEO` | `2026-12-16T01:54:09.024Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14277` | Yes (`a5f992ae...`) |
+| `CYCLE-20261216-8W3F` | `2026-12-16T01:54:09.915Z` | `rmax/scrapy-redis` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14278` | Yes (`b0da908e...`) |
+| `CYCLE-20261216-9113` | `2026-12-16T01:54:16.311Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14279` | Yes (`3048733c...`) |

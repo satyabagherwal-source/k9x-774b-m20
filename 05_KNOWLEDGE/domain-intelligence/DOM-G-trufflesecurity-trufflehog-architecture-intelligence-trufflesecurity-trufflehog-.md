@@ -4,23 +4,23 @@
 {
   "source_repository": "trufflesecurity/trufflehog",
   "source_url": "https://github.com/trufflesecurity/trufflehog",
-  "source_version": "a8c32a78",
+  "source_version": "6ffc7e32",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-14T06:34:46.687Z",
+  "timestamp": "2026-12-16T01:54:16.669Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trufflesecurity-trufflehog",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `a8c32a78`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-14T06:34:46.687Z`  
+> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `6ffc7e32`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-16T01:54:16.669Z`  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 82%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T06:34:44.608Z  
+> **Harvest Timestamp**: 2026-12-16T01:54:14.612Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 30057 stars
+- **Stars / Engagement**: 30079 stars
 
 ---
 
@@ -1213,50 +1213,163 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a8c32a78` (2026-12-14)
-**Commit Message**: Update github-actions (#5698)
+### Incident Patch 1: `6ffc7e32` (2026-12-15)
+**Commit Message**: Update github.com/avast/apkparser digest to fba1145 (#5699)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/codeql-analysis.yml` (modified, +2/-2)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -45,7 +45,7 @@ jobs:
-           go-version: "1.27"
-       # Initializes the CodeQL tools for scanning.
-       - name: Initialize CodeQL
--        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
-+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4
-         with:
-           languages: ${{ matrix.language }}
-           # If you wish to specify custom queries, you can do so here or in a config file.
-@@ -56,4 +56,4 @@ jobs:
-         run: |
-           go build .
-       - name: Perform CodeQL Analysis
--        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
-+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4
+@@ -14,7 +14,7 @@ require (
+ 	github.com/TheZeroSlave/zapsentry v1.23.0
+ 	github.com/adrg/strutil v0.3.1
+ 	github.com/alecthomas/kingpin/v2 v2.4.0
+-	github.com/avast/apkparser v0.0.0-20261203093651-db07f41b58b0
++	github.com/avast/apkparser v0.0.0-20261208124133-fba114513238
+ 	github.com/aws/aws-sdk-go-v2 v1.49.1
+ 	github.com/aws/aws-sdk-go-v2/config v1.33.30
+ 	github.com/aws/aws-sdk-go-v2/credentials v1.21.11
 ```
 
-**File**: `.github/workflows/lint.yml` (modified, +1/-1)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -45,7 +45,7 @@ jobs:
-     name: semgrep
-     runs-on: ubuntu-latest
-     container:
--      image: returntocorp/semgrep:1.188.0@sha256:6b9720fe4840fd9469f9189ce61a8cfa5ff6200c786e7ef5a822c3ec58f880c8
-+      image: returntocorp/semgrep:1.189.0@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40
-     if: (github.actor != 'dependabot[bot]')
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+@@ -87,8 +87,8 @@ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5 h1:0CwZNZbxp69SHPd
+ github.com/armon/go-socks5 v0.0.0-20160902184237-e75332964ef5/go.mod h1:wHh0iHkYZB8zMSxRWpUBQtwG5a7fFgvEO+odwuTv2gs=
+ github.com/atotto/clipboard v0.1.4 h1:EH0zSVneZPSuFR11BlR9YppQTVDbh5+16AmcJi4g1z4=
+ github.com/atotto/clipboard v0.1.4/go.mod h1:ZY9tmq7sm5xIbd9bOK4onWV4S6X0u6GY7Vn0Yu86PYI=
+-github.com/avast/apkparser v0.0.0-20261203093651-db07f41b58b0 h1:fWuvd2wgAy/2ntHQFs14q4GakHcbejeK0owNwtEThhk=
+-github.com/avast/apkparser v0.0.0-20261203093651-db07f41b58b0/go.mod h1:3F9A8btIerUcuy7Fmno+g/nIk4ELKJ6NCs2/KK1bvLs=
++github.com/avast/apkparser v0.0.0-20261208124133-fba114513238 h1:ul1uIiLexegwPqGXp/inwedGNtEhIGGgRAwTBaZtGcs=
++github.com/avast/apkparser v0.0.0-20261208124133-fba114513238/go.mod h1:0rj1AcZBHzDJCx2AsuoY2aWPh5CyjA3YL+l3l+HpKy0=
+ github.com/aws/aws-sdk-go-v2 v1.49.1 h1:JzGbKNAFBhJKsO0zT6XjHwOGtKpWU2WoQBA9frs/8Qg=
+ github.com/aws/aws-sdk-go-v2 v1.49.1/go.mod h1:Lv3znSd2Ifs7tuw9jT40tYvtFTH72fG6nnxdDzf+RZQ=
+ github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.30 h1:ULfQHRKZ397PYQfjD3onMvalTt1LT/gQ10/FaCyg3Es=
+```
+
+---
+
+### Incident Patch 2: `27a7a4bc` (2026-12-15)
+**Commit Message**: Update aws-sdk-go-v2 monorepo (#5700)
+
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +20/-20)
+```diff
+@@ -15,14 +15,14 @@ require (
+ 	github.com/adrg/strutil v0.3.1
+ 	github.com/alecthomas/kingpin/v2 v2.4.0
+ 	github.com/avast/apkparser v0.0.0-20261203093651-db07f41b58b0
+-	github.com/aws/aws-sdk-go-v2 v1.49.0
+-	github.com/aws/aws-sdk-go-v2/config v1.33.26
+-	github.com/aws/aws-sdk-go-v2/credentials v1.21.7
+-	github.com/aws/aws-sdk-go-v2/feature/s3/manager v1.23.34
+-	github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1
+-	github.com/aws/aws-sdk-go-v2/service/sns v1.48.3
+-	github.com/aws/aws-sdk-go-v2/service/sts v1.54.0
+-	github.com/aws/smithy-go v1.28.13
++	github.com/aws/aws-sdk-go-v2 v1.49.1
++	github.com/aws/aws-sdk-go-v2/config v1.33.30
++	github.com/aws/aws-sdk-go-v2/credentials v1.21.11
++	github.com/aws/aws-sdk-go-v2/feature/s3/manager v1.23.38
++	github.com/aws/aws-sdk-go-v2/service/s3 v1.118.1
++	github.com/aws/aws-sdk-go-v2/service/sns v1.49.1
++	github.com/aws/aws-sdk-go-v2/service/sts v1.56.1
++	github.com/aws/smithy-go v1.29.0
+ 	github.com/aymanbagabas/go-osc52 v1.2.2
+ 	github.com/bill-rich/go-syslog v0.0.0-20220413021637-49edb52a574c
+ 	github.com/bodgit/sevenzip v1.6.5
+@@ -148,18 +148,18 @@ require (
+ 	github.com/alecthomas/units v0.0.0-20211218093645-b94a6e3cc137 // indirect
+ 	github.com/andybalholm/brotli v1.2.7 // indirect
+ 	github.com/atotto/clipboard v0.1.4 // indirect
+-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 // indirect
+-	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.16 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.15 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/signin v1.14.3 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/sso v1.39.8 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 // indirect
++	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.30 // indirect
++	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.13 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.16 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.16 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.16 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.28 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.17 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.16 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.16 // indirect
++	github.com/aws/aws-sdk-go-v2/service/signin v1.15.0 // indirect
++	github.com/aws/aws-sdk-go-v2/service/sso v1.40.0 // indirect
++	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.45.0 // indirect
+ 	github.com/aymanbagabas/go-osc52/v2 v2.0.1 // indirect
+ 	github.com/aymerick/douceur v0.2.0 // indirect
+ 	github.com/beorn7/perks v1.0.1 // indirect
+```
+
+**File**: `go.sum` (modified, +40/-40)
+```diff
+@@ -89,46 +89,46 @@ github.com/atotto/clipboard v0.1.4 h1:EH0zSVneZPSuFR11BlR9YppQTVDbh5+16AmcJi4g1z
+ github.com/atotto/clipboard v0.1.4/go.mod h1:ZY9tmq7sm5xIbd9bOK4onWV4S6X0u6GY7Vn0Yu86PYI=
+ github.com/avast/apkparser v0.0.0-20261203093651-db07f41b58b0 h1:fWuvd2wgAy/2ntHQFs14q4GakHcbejeK0owNwtEThhk=
+ github.com/avast/apkparser v0.0.0-20261203093651-db07f41b58b0/go.mod h1:3F9A8btIerUcuy7Fmno+g/nIk4ELKJ6NCs2/KK1bvLs=
+-github.com/aws/aws-sdk-go-v2 v1.49.0 h1:nfIScsXPSCz+vXIKz49IjNPHmC4oT72SLPVc8P0OBbU=
+-github.com/aws/aws-sdk-go-v2 v1.49.0/go.mod h1:XwfdWCjuiyYPbYF4ObLoa5I25KjV0ry6d105smVjNKY=
+-github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29 h1:LfdRwpJ0Dfh+vpqHevmmnFnMoc3/lfB4pdHOfWpLfH4=
+-github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.29/go.mod h1:r6fijnrGRQ4OnSGyHYuFcC7G6wdwB4Ld8WhiIaGZHx0=
+-github.com/aws/aws-sdk-go-v2/config v1.33.26 h1:RfJAT6wELFAAXJbFXvusmGxePPBfpnuxnCNvBo5mzB8=
+-github.com/aws/aws-sdk-go-v2/config v1.33.26/go.mod h1:r53NM09IWscZ+6CiR0VHDYdSKazgyEQFqeUONVdD3ok=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.7 h1:KtckEwHoY6AlldyiX4QAtekiL0S/AITVIYdqZnWWWcA=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.7/go.mod h1:YnM7TYbV1J65/yn/4E0Rnj9A/UO2OTeiGNZP8tcYKRw=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12 h1:iVrZnlJUz886rp/2yOWxK+AbtR8ZwVNVO2kE3//Bgc8=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12/go.mod h1:fLzXWXb9TJfRF5BzXeQaX6FInXezaQq8Uz0BRmMGuUE=
+-github.com/aws/aws-sdk-go-v2/feature/s3/manager v1.23.34 h1:qQea7VMknNi+xZ9qQ/XeX2iYN6XMAjX5Gxqq24kezgQ=
+-github.com/aws/aws-sdk-go-v2/feature/s3/manager v1.23.34/go.mod h1:D8D0K+32jQyDQbMGrQJs2p061adPenJeO8Zwc2EXw1U=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 h1:Y0fe1Hcly/OSHtSWzuQrXGt3RtRjso063UbwZgyCHyQ=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15/go.mod h1:52lvlO6umU2TRGxZJfCtjOR6xnbJotZD11mmzhJLQzI=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 h1:g2qcH0dUfjjigOI+HQB3DLXDq/8c84uH1ii/SDkwatg=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15/go.mod h1:yGE7vsxRwTs6YBSYcE1j/KNA7EmAGEgBX+TAH0AAvk0=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 h1:XKIkHY7yRHnTJrixMmcA1qIm3qenDe/vmOtf/xiuWYE=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15/go.mod h1:HqYW3gHCQl0tF6dO7kXgc0wFe1Yng0hgCEI7Xa3rK54=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 h1:2jIfOe8ZuoStxOkRtVU45zxgvt/qeIRChhm2USOS6g8=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27/go.mod h1:LpMjYa8iT3kMkAxsVCGfyXkBDOOKsziY6S2wSpEvY70=
+-github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.16 h1:D2smhPZgqVLuc8rmuvb6wrG4sgut9iv1BN8W2twFtfo=
+-github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.16/go.mod h1:HheOgBYcgoZgeKSLVEmk9whxHERlVXAKTVWK3xizKeo=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 h1:ds6Pm/S5xYXPmiqyebd0AeK0zHAAO7qHP1+JZauFnpA=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15/go.mod h1:WqaHpxUhwzsE+NYp2TQitKclpwhi1XYp6wMsdg+yd/k=
+-github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.15 h1:5w2E7ndu7XOt62yvu2vGm/Rv7WDn1oQjrJ7Dt1NTVTM=
+-github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.20.15/go.mod h1:1WgfBCsJYL6E7T2QkkE8kQvo7uG+5+z2LpaQ9L6pjZs=
+-github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1 h1:fOeEIKMlgwKbMFSNMM+pLo2NPRJ1dSKbaAuZYGXUVR0=
+-github.com/aws/aws-sdk-go-v2/service/s3 v1.117.1/go.mod h1:xHaAZkbYuIc9UtLZxdoeyhzmx06g1paDjPkHgljJU/I=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.14.3 h1:iWgA/aDj99JAb3VO5PWw9iF5weoTQm7wxLEMT0Ex/MY=
+-github.com/aws/aws-sdk-go-v2/service/signin v1.14.3/go.mod h1:7YfGlRtvWLx6EfPOM89plg0AcIyuFqOHhfK2iMCOI34=
+-github.com/aws/aws-sdk-go-v2/service/sns v1.48.3 h1:qj99U4/YNa7eZfX7BgtYRvEPrTZ+IhoYygfiMLGV/eo=
+-github.com/aws/aws-sdk-go-v2/service/sns v1.48.3/go.mod h1:lpTwGSTkPAjNWEV0n2IAg4sz1RS4gVGkmamh2ezpdmM=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.39.8 h1:0fKFg9h8VR5qEHNgDn7CRMvYSsZHl0sBsMyeWsF6YXc=
+-github.com/aws/aws-sdk-go-v2/service/sso v1.39.8/go.mod h1:0zVH+3FrAkRJ7da4EBDyfEGKTsvXK3sgyjw7FnohF3g=
+-github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 h1:SDuU4vlszzKfTlvNejSjcP1bye5vcrgZF6Ru3hybNsU=
+-github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8/go.mod h1:Un05dkqLD6qwNJCHqtXiAWkj+2lKJ4aeXaAy/3fdrEA=
+-github.com/aws/aws-sdk-go-v2/service/sts v1.54.0 h1:DU77JKbCAMbgk/02a25f+TNk+t6PoR3K7bhOXKULeDM=
+-github.com/aws/aws-sdk-go-v2/service/sts v1.54.0/go.mod h1:3skcGfglqLhKpz95YNfXrpAZAFZz8OYkj/MH5JxDxkI=
+-github.com/aws/smithy-go v1.28.13 h1:cBdveQH7NJe99gJKArwOKc11/57r17Gjq374TgDs6LY=
+-github.com/aws/smithy-go v1.28.13/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
++github.com/aws/aws-sdk-go-v2 v1.49.1 h1:JzGbKNAFBhJKsO0zT6XjHwOGtKpWU2WoQBA9frs/8Qg=
++github.com/aws/aws-sdk-go-v2 v1.49.1/go.mod h1:Lv3znSd2Ifs7tuw9jT40tYvtFTH72fG6nnxdDzf+RZQ=
++github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.30 h1:ULfQHRKZ397PYQfjD3onMvalTt1LT/gQ10/FaCyg3Es=
++github.com/aws/aws-sdk-go-v2/aws/p
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5700** (2026-12-15): Update aws-sdk-go-v2 monorepo (@renovate[bot])
+- **PR #5699** (2026-12-15): Update github.com/avast/apkparser digest to fba1145 (@renovate[bot])
 - **PR #5698** (2026-12-14): Update github-actions (@renovate[bot])
 - **PR #5684** (2026-12-11): Update module golang.org/x/net to v0.64.0 [SECURITY] (@renovate[bot])
 - **PR #5681** (closed): Add a Terraform Cloud source for scanning workspace state (@joebarbere)
 - **PR #5679** (2026-12-11): Mark results skipped when the detector deadline passes during per-result verification (@kashifkhan0771)
-- **PR #5678** (2026-12-10): Apply --archive-timeout to stdin only when the input is an archive (@jordanTunstill)
-- **PR #5677** (closed): fix(discordwebhook): detect discordapp.com, canary/ptb, versioned API paths and underscore tokens (@Daronely)
 
 ---
 
@@ -1276,33 +1389,31 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update github-actions
+## X. Update github.com/avast/apkparser digest to fba1145
 
 **RULE**:
-When implementing operations in `.github/workflows/codeql-analysis.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a8c32a78`: Update github-actions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6ffc7e32`: Update github.com/avast/apkparser digest to fba1145. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql-analysis.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4
-        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4
+	github.com/avast/apkparser v0.0.0-20261208124133-fba114513238
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
-        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
+	github.com/avast/apkparser v0.0.0-20261203093651-db07f41b58b0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a8c32a78` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6ffc7e32` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T01:40:41.549Z",
-  "total_cycles_completed": 18136,
-  "total_learnings_persisted": 18136,
-  "total_rules_promoted": 15456,
+  "last_updated": "2026-12-16T01:54:16.324Z",
+  "total_cycles_completed": 18139,
+  "total_learnings_persisted": 18139,
+  "total_rules_promoted": 15459,
   "history": [
-    {
-      "timestamp": "2026-12-15T03:54:08.422Z",
-      "repository": "etcd-io/etcd",
-      "learningId": "learn-github-etcd-io-etcd",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T04:14:31.846Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T04:14:34.413Z",
-      "repository": "apache/shardingsphere",
-      "learningId": "learn-github-apache-shardingsphere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T04:29:18.828Z",
       "repository": "beautifulrem/tdl-next",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-16T01:40:41.549Z",
       "repository": "electron/electron",
       "learningId": "learn-github-electron-electron",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T01:54:09.037Z",
+      "repository": "meta/folly",
+      "learningId": "learn-github-meta-folly",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T01:54:09.930Z",
+      "repository": "rmax/scrapy-redis",
+      "learningId": "learn-github-rmax-scrapy-redis",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T01:54:16.324Z",
+      "repository": "trufflesecurity/trufflehog",
+      "learningId": "learn-github-trufflesecurity-trufflehog",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

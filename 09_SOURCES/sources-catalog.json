@@ -1913,10 +1913,10 @@
     "repository": "rmax/scrapy-redis",
     "platform": "github",
     "sourceUrl": "https://github.com/rmax/scrapy-redis",
-    "sourceVersion": "c1d00a83",
+    "sourceVersion": "395d6d0b",
     "license": "MIT",
-    "contentHash": "54c3e2a6f79148b25ce38171055afdd596d13c8d95968db99d1d72f69887bdbd",
-    "lastHarvestedAt": "2026-12-07T23:43:00.556Z",
+    "contentHash": "b0da908e04453feb146375413641e7ef081b7f33abc7321d5d40f37ef3783003",
+    "lastHarvestedAt": "2026-12-16T01:54:09.922Z",
     "learningId": "learn-github-rmax-scrapy-redis"
   },
   "cypress-io-cypress": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "9a53ef55",
+    "sourceVersion": "6ffc7e32",
     "license": "AGPL-3.0",
-    "contentHash": "4bb8fe1236fb9f67e7f2692fe1e0d25f5a0c84601ccb56106c5bcea2f15a8412",
-    "lastHarvestedAt": "2026-12-14T22:17:24.394Z",
+    "contentHash": "3048733c10de4552fe6d69fc314ecaf95b4d33cb68ff73c15ab5679a95cc97a5",
+    "lastHarvestedAt": "2026-12-16T01:54:16.317Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "7ec5ce52",
+    "sourceVersion": "d487fa6b",
     "license": "Apache-2.0",
-    "contentHash": "3f8bd3a9b6b5b845b545d483ee980e1f7e37203e04203e5c50e7232808229fda",
-    "lastHarvestedAt": "2026-12-14T12:06:30.453Z",
+    "contentHash": "a5f992ae6e3aff2f7a0a66b12de3a2b55be78cfe16b4de3439c91290ca53d6fb",
+    "lastHarvestedAt": "2026-12-16T01:54:09.030Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {

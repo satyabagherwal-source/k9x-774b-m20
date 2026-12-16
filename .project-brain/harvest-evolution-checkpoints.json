@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T01:41:34.254Z",
+  "last_updated": "2026-12-16T01:54:26.784Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T00:39:00.484Z",
@@ -103,7 +103,7 @@
       "staged_for_review": 1
     },
     "trufflesecurity-trufflehog-learnings.md": {
-      "processed_at": "2026-12-14T22:17:34.146Z",
+      "processed_at": "2026-12-16T01:54:24.451Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -138,9 +138,9 @@
       "staged_for_review": 1
     },
     "facebook-folly-learnings.md": {
-      "processed_at": "2026-12-14T12:06:48.008Z",
+      "processed_at": "2026-12-16T01:54:20.338Z",
       "promoted_canonical": 0,
-      "staged_for_review": 0
+      "staged_for_review": 1
     },
     "hf-unsloth-qwen3.8-flash-next-gguf-learnings.md": {
       "processed_at": "2026-12-08T21:36:31.036Z",
@@ -3888,7 +3888,7 @@
       "staged_for_review": 1
     },
     "rmax-scrapy-redis-learnings.md": {
-      "processed_at": "2026-12-07T23:43:42.756Z",
+      "processed_at": "2026-12-16T01:54:21.945Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4928,7 +4928,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11175,
+  "total_dossiers_evaluated": 11178,
   "total_canonical_promoted": 995,
-  "total_staged_for_review": 8340
+  "total_staged_for_review": 8343
 }

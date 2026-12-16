@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-VGY0",
-    "timestamp": "2026-12-13T20:32:27.528Z",
-    "repository": "HelixDB/helix-db",
-    "learningId": "learn-github-helixdb-helix-db",
-    "contentHash": "67c99cbbe67f824c58a8d70c5894b4155e0b05d0d69817e244c44f7bf56e0385",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-9H60",
-    "timestamp": "2026-12-13T20:43:21.000Z",
-    "repository": "MiniMaxAI/MiniMax-H3",
-    "learningId": "learn-huggingface-minimaxai-minimax-h3",
-    "contentHash": "84d55d95470cc15b0f546f5d88752566e6a097b228c8832f305dad42d0fca218",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-PWZI",
-    "timestamp": "2026-12-13T20:56:07.998Z",
-    "repository": "Qwen/Qwen3.8-Flash-Next",
-    "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
-    "contentHash": "9d9e35dea544dcca4cfe6ede2a3d4ad4b31d33614f37b6f4c6e51e377730ebb3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-4XQT",
     "timestamp": "2026-12-13T21:07:48.821Z",
     "repository": "Cloudflare/clef-2",
@@ -7490,6 +7445,51 @@
     "repository": "electron/electron",
     "learningId": "learn-github-electron-electron",
     "contentHash": "c8ec81ec86c9f3b54eeb81b8b056221c823ad9c1dda946400a8d19d5312faffd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-8VEO",
+    "timestamp": "2026-12-16T01:54:09.024Z",
+    "repository": "meta/folly",
+    "learningId": "learn-github-meta-folly",
+    "contentHash": "a5f992ae6e3aff2f7a0a66b12de3a2b55be78cfe16b4de3439c91290ca53d6fb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-8W3F",
+    "timestamp": "2026-12-16T01:54:09.915Z",
+    "repository": "rmax/scrapy-redis",
+    "learningId": "learn-github-rmax-scrapy-redis",
+    "contentHash": "b0da908e04453feb146375413641e7ef081b7f33abc7321d5d40f37ef3783003",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-9113",
+    "timestamp": "2026-12-16T01:54:16.311Z",
+    "repository": "trufflesecurity/trufflehog",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "3048733c10de4552fe6d69fc314ecaf95b4d33cb68ff73c15ab5679a95cc97a5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

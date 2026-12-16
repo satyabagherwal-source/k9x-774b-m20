@@ -19297,3 +19297,6 @@ Every entry in this ledger must capture:
 | `learn-github-faker-js-faker` | `https://github.com/faker-js/faker` | `88556131` | Multi-dimensional audit evidence | 2026-12-16T01:40:39.781Z |
 | `learn-github-electron-electron` | `https://github.com/electron/electron` | `fb5aa93d` | Multi-dimensional audit evidence | 2026-12-16T01:40:41.542Z |
 | `learn-dom-d-b2f81257` | `project://apache-arrow` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md` | 2026-12-16T01:41:24.552Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `d487fa6b` | Multi-dimensional audit evidence | 2026-12-16T01:54:09.030Z |
+| `learn-github-rmax-scrapy-redis` | `https://github.com/rmax/scrapy-redis` | `395d6d0b` | Multi-dimensional audit evidence | 2026-12-16T01:54:09.922Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `6ffc7e32` | Multi-dimensional audit evidence | 2026-12-16T01:54:16.317Z |

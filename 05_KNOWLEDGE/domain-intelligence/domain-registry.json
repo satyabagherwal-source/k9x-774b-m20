@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T01:41:33.517Z",
+  "last_updated": "2026-12-16T01:54:26.251Z",
   "total_records": 4153,
   "domains": {
     "A": {
@@ -14867,8 +14867,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "0df72e815d3a029e093af967bf3f2dfcab097d4cbba7c88b187d868552b2f8f3",
-      "created_at": "2026-12-14T06:34:46.983Z"
+      "content_hash": "f3ea20797f96b91d48c3ec5136b466e7f564464ada76f2b5679fc9ba639a14e6",
+      "created_at": "2026-12-16T01:54:16.977Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -24611,8 +24611,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "8685d94142a4a5c802800150ec1bc7bcc601ca43d451294b7df5561e57e8b90b",
-      "created_at": "2026-12-14T06:34:57.925Z"
+      "content_hash": "1b5f441cc54eadf2738648d480b9d0855581a320d1a217974eeca4b8cabced56",
+      "created_at": "2026-12-16T01:54:26.251Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",
@@ -35787,8 +35787,8 @@
       "title": "Technical Construction Intelligence: meta/folly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-folly-technical-construction-intelligence-meta-folly-core-invariants.md",
       "repository": "meta/folly",
-      "content_hash": "98e18055f5b0229b78ba7368a651b2a8d289c146e2914aa9057346e2b4b44812",
-      "created_at": "2026-12-10T08:56:12.078Z"
+      "content_hash": "6b7f441ec6aec403e328bbf86699d7c7057e3f8eca289523a0d5026a7d0c0775",
+      "created_at": "2026-12-16T01:54:09.803Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-gguf-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-gguf-core-invarian",
@@ -35805,8 +35805,8 @@
       "title": "Technical Construction Intelligence: facebook-folly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-folly-learnings-technical-construction-intelligence-facebook-folly-lear.md",
       "repository": "facebook-folly-learnings",
-      "content_hash": "156f5e0151babb9468d53a56029389668abd6ef40bba5203340eab344ab829af",
-      "created_at": "2026-12-10T08:56:21.146Z"
+      "content_hash": "f5f62dda802341a6f7866ae0b9f5a4735279d4f0c5b6fc697154b73c8104141a",
+      "created_at": "2026-12-16T01:54:21.352Z"
     },
     "DOM-D-6FA503EE": {
       "record_id": "DOM-D-6FA503EE",
@@ -45481,8 +45481,8 @@
       "title": "Architecture Intelligence: rmax/scrapy-redis Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rmax-scrapy-redis-architecture-intelligence-rmax-scrapy-redis-core-invariants.md",
       "repository": "rmax/scrapy-redis",
-      "content_hash": "4c6900215ccdb4b5b5d61c7915d2d6701002e2481a76bb70ab654afbf7f6046a",
-      "created_at": "2026-12-07T23:43:01.105Z"
+      "content_hash": "5432ffc13c29adbf870db9ab2c2e0801c5a29c78165f7734b7496ae045a1623e",
+      "created_at": "2026-12-16T01:54:10.648Z"
     },
     "domain_intelligence-architecture-intelligence-rmax-scrapy-redis-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rmax-scrapy-redis-learnings-core-invariants",
@@ -45490,8 +45490,8 @@
       "title": "Architecture Intelligence: rmax-scrapy-redis-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rmax-scrapy-redis-learnings-architecture-intelligence-rmax-scrapy-redis-learning.md",
       "repository": "rmax-scrapy-redis-learnings",
-      "content_hash": "217e946d6c237e49db9b8e2934442d22b9db799bada1151e0f23c7a889501540",
-      "created_at": "2026-12-07T23:43:44.052Z"
+      "content_hash": "fdc0607112a86aa5aebde5a1b021655e1cc8d25d2dcfb317428d488a419c4241",
+      "created_at": "2026-12-16T01:54:23.819Z"
     },
     "domain_intelligence-research-knowledge-intelligence-memtensor-memt-1-0-pro-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-memtensor-memt-1-0-pro-core-invariants",

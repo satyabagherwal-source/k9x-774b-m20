@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T01:40:41.554Z",
+  "last_updated": "2026-12-16T01:54:16.327Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3006,14 +3006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rmax-scrapy-redis",
-      "content_hash": "54c3e2a6f79148b25ce38171055afdd596d13c8d95968db99d1d72f69887bdbd",
-      "verified_at": "2026-12-07T23:43:00.563Z",
+      "content_hash": "b0da908e04453feb146375413641e7ef081b7f33abc7321d5d40f37ef3783003",
+      "verified_at": "2026-12-16T01:54:09.933Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-07T23:43:00.563Z"
+      "last_updated": "2026-12-16T01:54:09.933Z"
     },
     "cypress-io/cypress": {
       "repository": "cypress-io/cypress",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "4bb8fe1236fb9f67e7f2692fe1e0d25f5a0c84601ccb56106c5bcea2f15a8412",
-      "verified_at": "2026-12-14T22:17:24.411Z",
+      "content_hash": "3048733c10de4552fe6d69fc314ecaf95b4d33cb68ff73c15ab5679a95cc97a5",
+      "verified_at": "2026-12-16T01:54:16.326Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T22:17:24.411Z"
+      "last_updated": "2026-12-16T01:54:16.326Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -17181,14 +17181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-folly",
-      "content_hash": "3f8bd3a9b6b5b845b545d483ee980e1f7e37203e04203e5c50e7232808229fda",
-      "verified_at": "2026-12-14T12:06:30.462Z",
+      "content_hash": "a5f992ae6e3aff2f7a0a66b12de3a2b55be78cfe16b4de3439c91290ca53d6fb",
+      "verified_at": "2026-12-16T01:54:09.040Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T12:06:30.462Z"
+      "last_updated": "2026-12-16T01:54:09.040Z"
     },
     "LiquidAI/LFM3-Omni-2B": {
       "repository": "LiquidAI/LFM3-Omni-2B",

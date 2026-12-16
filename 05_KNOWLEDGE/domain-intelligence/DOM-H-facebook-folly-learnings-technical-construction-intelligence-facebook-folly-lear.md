@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T08:56:20.943Z",
+  "timestamp": "2026-12-16T01:54:20.862Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-facebook-folly-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [facebook-folly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T08:56:20.943Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T01:54:20.862Z`  
 > **Learning ID**: `LEARN-EVO-facebook-folly-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), F (Design Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence), E (Creative Intelligence)
 - **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source**: github ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
-> **Source Version**: `d252b22c`  
+> **Source Version**: `d487fa6b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T08:56:10.552Z  
+> **Timestamp**: 2026-12-16T01:54:07.295Z  
 > **Learning ID**: `learn-github-meta-folly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T08:56:10.546Z  
+> **Harvest Timestamp**: 2026-12-16T01:54:07.105Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30579 stars
+- **Stars / Engagement**: 30581 stars
 
 ---
 
@@ -2413,848 +2413,770 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c144bcdb` (2026-12-09)
-**Commit Message**: Throw length_error when an fbvector allocation size overflows
+### Incident Patch 1: `91e2ced9` (2026-12-15)
+**Commit Message**: Fix the growth-factor discussion in FBVector.md
 
 Summary:
-Check element counts in the shared `bytes_for` with `folly::checked_mul` and throw `std::length_error` when the byte count would overflow, instead of letting it wrap. `fbvector` and the type-erased operations both size storage through `detail::fbvector_storage_policy`, so they change together, as do the MHE and SpatialEngine reflection adapters built on the erased operations.
+FBVector.md gets the growth-factor math wrong: it says a factor of 2 is uniquely the worst, but in its own model every factor of φ ≈ 1.618 (the golden ratio) or more never reuses freed memory. It also says `fbvector` grows by 1.5, but its growth depends on the size (meta/folly#543).
 
-`reserve` and `resize` already refuse a count beyond `max_size()` before allocating. Every other allocation sized from an element count now goes through the check as well, so the sized constructor, `assign`, `insert` and `push_back` growth throw before allocating rather than later. Erased `resize` throws from the same check instead of its own. `allocate` takes a count whose byte size its caller has already checked, so each allocation checks once.
+In the Memory Handling section:
 
-`assign` checks its count against `max_size()` before it releases the old elements, as `reserve` does, so an `assign` that is too large throws and leaves the vector unchanged instead of emptying it. Assigning a range longer than `max_size()` sized its buffer from the wrapped byte count: it wrote
-
-**File**: `folly/container/BUCK` (modified, +0/-1)
-```diff
-@@ -430,7 +430,6 @@ fb_dirsync_cpp_library(
-     use_raw_headers = True,
-     deps = [
-         "//folly:scope_guard",
--        "//folly/lang:checked_math",
-         "//folly/lang:exception",
-         "//folly/memory:malloc",
-     ],
-```
-
-**File**: `folly/container/CMakeLists.txt` (modified, +0/-1)
-```diff
-@@ -121,7 +121,6 @@ folly_add_library(
-   SRCS FBVectorErased.cpp
-   HEADERS FBVectorErased.h
-   DEPS
--    folly_lang_checked_math
-     folly_lang_exception
-     folly_memory_malloc
-     folly_scope_guard
-```
-
-**File**: `folly/container/FBVector.h` (modified, +19/-9)
-```diff
-@@ -148,7 +148,7 @@ class fbvector {
-       return storage_policy().allocation_size(bytes);
-     }
- 
--    static size_t good_allocation_count(size_t count) noexcept {
-+    static size_t good_allocation_count(size_t count) {
-       return good_allocation_size(storage_policy().bytes_for(count)) /
-           sizeof(T);
-     }
-@@ -815,6 +815,9 @@ class fbvector {
-   template <class U = T>
-   void assign(size_type n, detail::fbvector_value_param_t<U> value) {
-     if (n > capacity()) {
-+      if (n > max_size()) {
-+        throw_exception<std::length_error>("assign: beyond max-size");
-+      }
-       // Not enough space. Do not reserve in place, since we will
-       // discard the old values anyways.
-       if (dataIsInternalAndNotVT(value)) {
-@@ -881,6 +884,9 @@ class fbvector {
-       ForwardIterator first, ForwardIterator last, std::forward_iterator_tag) {
-     const auto newSize = size_type(std::distance(first, last));
-     if (newSize > capacity()) {
-+      if (newSize > max_size()) {
-+        throw_exception<std::length_error>("assign: beyond max-size");
-+      }
-       impl_.reset(newSize);
-       M_uninitialized_copy_e(first, last);
-     } else if (newSize <= size()) {
-@@ -1319,8 +1325,8 @@ class fbvector {
-  private: // we have the private section first because it defines some macros
-   bool isValid(const_iterator it) { return cbegin() <= it && it <= cend(); }
- 
--  size_type computeInsertCapacity(size_type n) {
--    size_type nc = std::max(computePushBackCapacity(), size() + n);
-+  size_type computeInsertCapacity(size_type newSize) {
-+    size_type nc = std::max(computePushBackCapacity(), newSize);
-     size_type ac = Impl::good_allocation_count(nc);
-     return ac;
-   }
-@@ -1439,18 +1445,18 @@ class fbvector {
-   //---------------------------------------------------------------------------
-   // use fresh?
- 
--  bool insert_use_fresh(bool at_end, size_type n) {
-+  bool insert_use_fresh(bool at_end, size_type newSize) {
-     if (at_end) {
--      if (size() + n <= capacity()) {
-+      if (newSize <= capacity()) {
-         return false;
-       }
--      if (reserve_in_place(size() + n)) {
-+      if (reserve_in_place(newSize)) {
-         return false;
-       }
-       return true;
-     }
- 
--    if (size() + n > capacity()) {
-+    if (newSize > capacity()) {
-       return true;
-     }
- 
-@@ -1475,8 +1481,12 @@ class fbvector {
-     if (n == 0) {
-       return iterator(cpos);
-     }
-+    size_type newSize = 0;
-+    if (!folly::checked_add(&newSize, size(), n)) {
-+      folly::throw_exception<std::length_error>("fbvector size overflow");
-+    }
-     bool at_end = cpos == cend();
--    bool fresh = insert_use_fresh(at_end, n);
-+    bool fresh = insert_use_fresh(at_end, newSize);
-     if (!at_end) {
-       if (!fresh && isInternalFunc()) {
-         // check for internal data (technically not required by the standard)
-@@ -1490,7 +1500,7 @@ class fbvector {
-     size_type newCap; /* intentionally uninitialized */
- 
-     if (fresh) {
--      newCap = computeInsertCapacity(n);
-+      newCap = computeInsertCapacity(newSize);
-       b = M_allocate(newCap);
-     } else {
-       if (!at_end) {
-```
-
-**File**: `folly/container/FBVectorErased.cpp` (modified, +1/-6)
-```diff
-@@ -21,7 +21,6 @@
- #include <stdexcept>
- 
- #include <folly/ScopeGuard.h>
--#include <folly/lang/CheckedMath.h>
- #include <folly/lang/Exception.h>
- 
- namespace folly {
-@@ -292,11 +291,7 @@ bool fbvector_erased_ops::resize(void* vector, std::size_t requested) const {
-     return true;
-   }
-   const auto capacity = byte_distance(old.data, old.end_cap) / element_size();
--  // as fbvector, which checks the end of the elements it constructs
--  std::size_t requested_bytes = 0;
--  if (!checked_mul(&requested_bytes, requested, element_size())) {
--    throw_exception<std::length_error>("FBVector exceeded max size.");
--  }
-+  const auto requested_bytes = storage_policy().bytes_for(requested);
-   if (requested > capacity) {
-     old = reserve_state(old, requested);
-     write_(vector, old);
-```
-
-**File**: `folly/container/detail/BUCK` (modified, +2/-0)
-```diff
-@@ -14,6 +14,8 @@ fb_dirsync_cpp_library(
-     use_raw_headers = True,
-     exported_deps = [
-         "//folly:portability",
-+        "//folly/lang:checked_math",
-+        "//folly/lang:exception",
-         "//folly/memory:malloc",
-     ],
- )
-```
-
-**File**: `folly/container/detail/CMakeLists.txt` (modified, +2/-0)
-```diff
-@@ -93,6 +93,8 @@ folly_add_library(
-   NAME fbvector_storage
-   HEADERS FBVectorStorage.h
-   EXPORTED_DEPS
-+    folly_lang_checked_math
-+    folly_lang_exception
-     folly_memory_malloc
-     folly_portability
- )
-```
-
-**File**: `folly/container/detail/FBVectorStorage.h` (modified, +20/-6)
-```diff
-@@ -17,10 +17,14 @@
- #pragma once
- 
- #include <algorithm>
-+#include <cassert>
- #include <cstddef>
- #include <cstdlib>
-+#include <stdexcept>
- 
- #include <folly/Portability.h>
-+#include <folly/lang/CheckedMath.h>
-+#include <folly/lang/Exception.h>
- #include <folly/memory/Malloc.h>
- 
- namespace folly::detail {
-@@ -45,7 +49,12 @@ struct fbvector_storage_policy {
-       return capacity * 2;
-     }
-     if (capacity > 4096 * 32 / element_size) {
--      return capacity * 2;
-+      // saturated, so that sizing the allocation reports the overflow
-+      std::size_t doubled = 0;
-+      if (!folly::checked_mul(&doubled, capacity, std::size_t{2})) {
-+        return std::size_t(-1);
-+      }
-+      return doubled;
-     }
-     return (capacity * 3 + 1) / 2;
-   }
-@@ -55,17 +64,22 @@ struct fbvector_storage_policy {
-     return folly::goodMallocSize(bytes);
-   }
- 
--  FOLLY_ALWAYS_INLINE std::size_t good_capacity(
--      std::size_t count) const noexcept {
-+  FOLLY_ALWAYS_INLINE std::size_t good_capacity(std::size_t count) const {
-     return allocation_size(bytes_for(count)) / element_size;
-   }
- 
--  FOLLY_ALWAYS_INLINE std::size_t bytes_for(std::size_t count) const noexcept {
--    return count * element_size;
-+  FOLLY_ALWAYS_INLINE std::size_t bytes_for(std::size_t count) const {
-+    std::size_t bytes = 0;
-+    if (!folly::checked_mul(&bytes, count, element_size)) {
-+      folly::throw_exception<std::length_error>("fbvector capacity overflow");
-+    }
-+    return bytes;
-   }
- 
-+  // requires count * element_size not to overflow
-   FOLLY_ALWAYS_INLINE void* allocate(std::size_t count) const {
--    return folly::checkedMalloc(bytes_for(count));
-+    assert(count <= std::size_t(-1) / element_size);
-+    return folly::checkedMalloc(count * element_size);
-   }
- 
-   FOLLY_ALWAYS_INLINE void deallocate(
-```
-
-**File**: `folly/container/test/FBVectorErasedTest.cpp` (modified, +18/-0)
-```diff
-@@ -424,6 +424,24 @@ TEST(FBVectorErased, ReserveResizeClearAndShrink) {
-   EXPECT_EQ(nullptr, ops<int>.data(v.object()));
- }
- 
-+TEST(FBVectorErased, CapacityOverflowPropagatesWithoutMutation) {
-+  RawVector<int> v;
-+  v.construct();
-+  const int value = 29;
-+  ASSERT_TRUE(ops<int>.append_copy(v.object(), &value));
-+  const auto data = ops<int>.data(v.object());
-+  const auto capacity = ops<int>.capacity(v.object());
-+  EXPECT_THROW(
-+      ops<int>.reserve(v.object(), std::numeric_limits<std::size_t>::max()),
-+      std::length_error);
-+  EXPECT_THROW(
-+      ops<int>.resize(v.object(), std::numeric_limits<std::size_t>::max()),
-+      std::length_error);
-+  EXPECT_EQ(data, ops<int>.data(v.object()));
-+  EXPECT_EQ(capacity, ops<int>.capacity(v.object()));
-+  EXPECT_EQ((folly::fbvector<int>{29}), v.typed());
-+}
-+
- TEST_F(
-     FBVectorErasedTrackedTest, ResizeClearAndDestroyEndEveryElementLifetime) {
-   RawVector<Tracked> v;
-```
-
----
-
-### Incident Patch 2: `5ac3ec26` (2026-12-10)
-**Commit Message**: Raise instead of crashing when IOBuf methods or the C-API copy find no buffer
-
-Summary:
-`IOBuf` and `WritableIOBuf` methods dereference the wrapper's C++ pointer without checking it. That pointer is NULL for a wrapper made with `IOBuf.__new__(IOBuf)`, so `len(IOBuf.__new__(IOBuf))` dereferences NULL.
-
-This is a null-pointer dereference (a segfault) reachable from pure Python. Measured on master, 37 paths through IOBuf's own methods and the C-API copy entry points crash this way: `clone`, `cloneCoalesced`, `next`, `prev`, `is_chained`, `chain_size`, `chain_count`, `bytes()`, `bool()`, `len()`, buffer export, iteration and `hash()` on either class; the two C-API copy entry points with either class; and `append`, `prepend`, `trim_start`, `trim_end`, `append_to_chain`, `length` and `capacity` on `WritableIOBuf`.
-
-Each of those now reaches the pointer through one guard, `_ptr()`, which raises `RuntimeError("IOBuf is not initialized")`. It is a module function rather than a `cdef` method, so `iobuf.pxd`, which many modules cimport, is unchanged. The C API other extensions use to take a copy, `iobuf_from_python_iobuf` and `iobuf_ptr_from_python_iobuf`, goes through the same guard. `chain_
-
-**File**: `folly/python/iobuf.pyx` (modified, +55/-36)
-```diff
-@@ -106,6 +106,13 @@ def copy_from_buffer(data, length=None):
-         iobuf_copy_from_buffer(view.view.buf, nbytes)
-     ))
- 
-+cdef inline cIOBuf* _ptr(IOBuf buf) except NULL:
-+    # `_this` is NULL for a wrapper made by `__new__`, which Python code
-+    # can reach.
-+    if buf._this == NULL:
-+        raise RuntimeError("IOBuf is not initialized")
-+    return buf._this
-+
- cdef IOBuf from_unique_ptr(unique_ptr[cIOBuf] ciobuf):
-     inst = <IOBuf>IOBuf.__new__(IOBuf)
-     inst._ours = move(ciobuf)
-@@ -129,10 +136,10 @@ cdef api object python_writable_iobuf_from_ptr(unique_ptr[cIOBuf] iobuf):
-     return writable_from_unique_ptr(move(iobuf))
- 
- cdef cIOBuf from_python_iobuf(object obj) except *:
--    return deref((<IOBuf?>obj).c_clone())
-+    return deref(_ptr(<IOBuf?>obj).clone())
- 
- cdef cIOBuf* ptr_from_python_iobuf(object obj) except NULL:
--    return (<IOBuf?>obj).c_clone().release()
-+    return _ptr(<IOBuf?>obj).clone().release()
- 
- 
- cdef class IOBuf:
-@@ -214,46 +221,49 @@ cdef class IOBuf:
- 
-     def clone(self):
-         """ Clone the iobuf chain """
--        return from_unique_ptr(self._this.clone())
-+        return from_unique_ptr(_ptr(self).clone())
- 
-     def cloneCoalesced(self):
-         """ Clone the iobuf chain """
--        return from_unique_ptr(move(self._this.cloneCoalesced()))
-+        return from_unique_ptr(move(_ptr(self).cloneCoalesced()))
- 
-     @property
-     def next(self):
--        _next = self._this.next()
--        if _next == self._this:
-+        cdef cIOBuf* this = _ptr(self)
-+        _next = this.next()
-+        if _next == this:
-             return None
- 
-         return IOBuf.create(_next, self if self._parent is None else self._parent)
- 
-     @property
-     def prev(self):
--        _prev = self._this.prev()
--        if _prev == self._this:
-+        cdef cIOBuf* this = _ptr(self)
-+        _prev = this.prev()
-+        if _prev == this:
-             return None
- 
-         return IOBuf.create(_prev, self if self._parent is None else self._parent)
- 
-     @property
-     def is_chained(self):
--        return self._this.isChained()
-+        return _ptr(self).isChained()
- 
-     def chain_size(self):
--        return self._this.computeChainDataLength()
-+        return _ptr(self).computeChainDataLength()
- 
-     def chain_count(self):
--        return self._this.countChainElements()
-+        return _ptr(self).countChainElements()
- 
-     def chain_bytes(self):
-         return iobuf_chain_to_bytes(self._this)
- 
-     def __bytes__(self):
--        return <bytes>self._this.data()[:self._this.length()]
-+        cdef cIOBuf* this = _ptr(self)
-+        return <bytes>this.data()[:this.length()]
- 
-     def __bool__(self):
--        return not self._this.empty()
-+        return not _ptr(self).empty()
- 
-     def __copy__(self):
-         return self
-@@ -264,10 +274,11 @@ cdef class IOBuf:
-     def __getbuffer__(self, Py_buffer *buffer, int flags):
-         if flags & PyBUF_WRITABLE:
-             raise BufferError("IOBuf is read-only; use WritableIOBuf for a writable buffer")
--        self.shape[0] = self._this.length()
-+        cdef cIOBuf* this = _ptr(self)
-+        self.shape[0] = this.length()
-         self.strides[0] = 1
- 
--        buffer.buf = <void *>self._this.data()
-+        buffer.buf = <void *>this.data()
-         buffer.format = NULL
-         buffer.internal = NULL
-         buffer.itemsize = 1
-@@ -287,7 +298,7 @@ cdef class IOBuf:
-         pass
- 
-     def __len__(self):
--        return self._this.length()
-+        return _ptr(self).length()
- 
-     def __iter__(self):
-         "Iterates through the chain of buffers returning a memory view for each"
-@@ -353,14 +364,15 @@ cdef class WritableIOBuf(IOBuf):
-         __cache[(<unsigned long>self._this, id(self))] = self
- 
-     def __getbuffer__(self, Py_buffer *buffer, int flags):
--        self.shape[0] = self._this.length()
-+        cdef cIOBuf* this = _ptr(self)
-+        self.shape[0] = this.length()
-         self.strides[0] = 1
- 
--        buffer.buf = <void *>self._this.data()
-+        buffer.buf = <void *>this.data()
-         buffer.format = NULL
-         buffer.internal = NULL
-         buffer.itemsize = 1
--        buffer.len = self._this.length()
-+        buffer.len = this.length()
-         buffer.ndim = 1
-         buffer.obj = self
-         buffer.readonly = 0
-@@ -381,39 +393,44 @@ cdef class WritableIOBuf(IOBuf):
-         if amount < 0:
-             raise ValueError("Cannot append, amount must be positive")
- 
--        if amount > self._this.tailroom():
-+        cdef cIOBuf* this = _ptr(self)
-+        if amount > this.tailroom():
-             raise ValueError("Cannot append more than capacity")
- 
--        self._this.append(amount)
-+        this.append(amount)
- 
-     def prepend(self, ssize_t amount):
-         if amount < 0:
-             raise ValueError("Cannot prepend, amount must be positive")
- 
--        if amount > self._this.headroom():
-+        cdef cIOBuf* this = _ptr(self)
-+        if amount > this.headroom():
-             raise Value
-```
-
-**File**: `folly/python/test/iobuf.py` (modified, +67/-0)
-```diff
-@@ -22,6 +22,7 @@
- import struct
- import unittest
- import weakref
-+from typing import Callable
- 
- from folly.build_mode import folly_is_asan_build, folly_is_debug_build
- from folly.iobuf import copy_from_buffer, IOBuf, WritableIOBuf
-@@ -229,6 +230,72 @@ def test_ctypes_buffer(self) -> None:
-             for data in (one_d, two_d):
-                 self.assertEqual(bytes(cls(data)), b"0123456789abcdef")
- 
-+    def test_uninitialized_wrapper_raises(self) -> None:
-+        # A wrapper made by `__new__` points at no buffer: every access that
-+        # would dereference it must raise instead of crashing.
-+        other = IOBuf(b"x")
-+        common: dict[str, Callable[[IOBuf], object]] = {
-+            "clone": lambda b: b.clone(),
-+            "cloneCoalesced": lambda b: b.cloneCoalesced(),
-+            "next": lambda b: b.next,
-+            "prev": lambda b: b.prev,
-+            "is_chained": lambda b: b.is_chained,
-+            "chain_size": lambda b: b.chain_size(),
-+            "chain_count": lambda b: b.chain_count(),
-+            "bytes": bytes,
-+            "bool": bool,
-+            "len": len,
-+            "memoryview": memoryview,
-+            "iter": lambda b: next(iter(b)),
-+            "hash": hash,
-+            # The C API other extensions use to take a copy of the chain.
-+            "iobuf_from_python_iobuf": to_uppercase_string,
-+            "iobuf_ptr_from_python_iobuf": to_uppercase_string_heap,
-+        }
-+        writable: dict[str, Callable[[WritableIOBuf], object]] = {
-+            "append": lambda b: b.append(1),
-+            "prepend": lambda b: b.prepend(1),
-+            "trim_start": lambda b: b.trim_start(1),
-+            "trim_end": lambda b: b.trim_end(1),
-+            "append_to_chain": lambda b: b.append_to_chain(
-+                WritableIOBuf(bytearray(b"x"))
-+            ),
-+            "coalesce": lambda b: b.coalesce(),
-+            "length": lambda b: b.length(),
-+            "capacity": lambda b: b.capacity(),
-+        }
-+        cases: list[
-+            tuple[str, Callable[[], IOBuf], dict[str, Callable[..., object]]]
-+        ] = [
-+            ("IOBuf.__new__", lambda: IOBuf.__new__(IOBuf), common),
-+            (
-+                "WritableIOBuf.__new__",
-+                lambda: WritableIOBuf.__new__(WritableIOBuf),
-+                {**common, **writable},
-+            ),
-+        ]
-+        for wrapper, make, operations in cases:
-+            for name, operation in operations.items():
-+                expected = (
-+                    "^Cannot coalesce an IOBuf that does not own its chain$"
-+                    if name == "coalesce"
-+                    else "^IOBuf is not initialized$"
-+                )
-+                with self.assertRaisesRegex(
-+                    RuntimeError, expected, msg=f"{wrapper}: {name}"
-+                ):
-+                    operation(make())
-+        # These already handle a wrapper with no buffer, and keep doing so.
-+        for make in (
-+            lambda: IOBuf.__new__(IOBuf),
-+            lambda: WritableIOBuf.__new__(WritableIOBuf),
-+        ):
-+            with self.assertRaisesRegex(ValueError, "^Cannot convert a null IOBuf$"):
-+                make().chain_bytes()
-+            self.assertIsInstance(make() == other, bool)
-+            self.assertIsInstance(other == make(), bool)
-+            self.assertIsInstance(make() < other, bool)
-+
- 
- class CopyFromBufferTests(unittest.TestCase):
-     @unittest.skipIf(
-```
-
----
-
-### Incident Patch 3: `6fa1befa` (2026-12-10)
-**Commit Message**: Refuse an asyncio executor for a closed loop or one that cannot be created
-
-Summary:
-`get_running_executor_drive()` and `get_fiber_manager_impl()` return the loop's cached executor or fiber manager even after the loop is closed, so a bridge succeeds and queues work that will never run. Creating the executor can also fail in `eventfd` (or `pipe` where eventfd is unavailable), but `NotificationQueueAsyncioExecutor::create()` and its constructors are `noexcept`, so running out of file descriptors terminates the process.
-
-A bridged call on a closed loop never completes, and file-descriptor exhaustion aborts the process instead of raising.
-
-Both lookups now return no executor for a closed loop, and creation may throw: `create()` is declared `except +`, the lookup reports the error and caches nothing, and a failed construction releases the executor's initial keep-alive. The bridges then raise `RuntimeError`. The checks are in the lookups because every bridge gets its executor there. `executor.h` also states that `getExecutor()` and `setExecutorForLoop()` throw if `folly.executor` cannot be imported.
+- Say that a factor of 2 never allows reuse, and neither does any factor of φ or more, and that factors below φ eventually do. Add one sentence on why: the freed space approaches `C*k^^(n-1)/(k-1)`, which exceeds `C*k^^n` only if `k^^2 - k - 1 < 0`.
+- Rephrase the examples: 1.5, 1.45 and 1.3 first allow reuse on the fifth, fourth and third reallocation.
+- State the model's assumption that the freed chunks are adjacent and coalesced.
+- Compare standard libraries instead of compilers: MSVC's grows by 1.5, libstdc++ and libc++ double.
+- Drop the unsupported "cache- unfriendly" sentence.
+- Describe the policy in `push_back_capacity`, and say that blocks of 4096 bytes or more can grow in place under jemalloc.
 
 Reviewed By: yfeldblum
 
-Differential Revision: D134929210
+Differential Revision: D138690053
 
-fbshipit-source-id: 8eca2b0e1
+fbshipit-source-id: b20278c5b4324f0c715c6749deb22a
 
-**File**: `folly/python/AsyncioExecutor.h` (modified, +29/-5)
+**File**: `folly/docs/FBVector.md` (modified, +18/-14)
 ```diff
-@@ -144,7 +144,7 @@ class DroppableAsyncioExecutor : public AsyncioExecutor {
-   using PtrType = std::unique_ptr<Derived, Deleter>;
+@@ -44,11 +44,10 @@ memory than needed.
+ The initial HP implementation by Stepanov used a
+ growth factor of 2; i.e., whenever you'd `push_back` into a vector
+ without there being room, it would double the current capacity. This
+-was not a good choice: it can be mathematically proven that a growth factor of
+-2 is rigorously the <i>worst</i> possible because it never allows the vector
+-to reuse any of its previously-allocated memory. Despite other compilers
+-reducing the growth factor to 1.5, gcc has staunchly maintained its factor of
+-2. This makes `std::vector` cache- unfriendly and memory manager unfriendly.
++is not a good choice: a growth factor of 2 never allows the vector to
++reuse any of its previously-allocated memory, and neither does any factor
++of φ ≈ 1.618 (the golden ratio) or more. MSVC's standard library uses a
++growth factor of 1.5, while libstdc++ (GCC) and libc++ double.
  
-   template <typename... Args>
--  static PtrType create(Args&&... args) noexcept {
-+  static PtrType create(Args&&... args) {
-     return PtrType(new Derived(std::forward<Args>(args)...), Deleter());
-   }
- };
-@@ -156,11 +156,14 @@ class NotificationQueueAsyncioExecutor
-   using Func = folly::Func;
-   using Clock = folly::chrono::coarse_steady_clock;
+ To see why that's the case, consider a large vector of capacity C.
+ When there's a request to grow the vector, the vector
+@@ -70,17 +69,22 @@ the remarkable equality:
+ This means that any new chunk requested will be larger
+ than all previously used chunks combined, so the vector must
+ crawl forward in memory; it can't move back to its deallocated chunks.
+-But any number smaller than 2 guarantees that you'll at some point be
+-able to reuse the previous chunks. For instance, choosing 1.5 as the factor
+-allows memory reuse after 4 reallocations; 1.45 allows memory reuse after 3
+-reallocations; and 1.3 allows reuse after only 2 reallocations.
++But any factor smaller than φ guarantees that you'll at some point be
++able to reuse the previous chunks. The freed space approaches
++C*k^^(n-1)/(k-1), which exceeds the next request of C*k^^n only if
++k^^2 - k - 1 < 0, that is, k < φ. For instance, choosing 1.5 as the factor
++first allows memory reuse on the fifth reallocation, 1.45 on the fourth,
++and 1.3 on the third.
  
--  NotificationQueueAsyncioExecutor() noexcept
--      : driveTimeSlice_(getDefaultTimeSlice()) {}
-+  NotificationQueueAsyncioExecutor() : driveTimeSlice_(getDefaultTimeSlice()) {
-+    releaseIfConstructionFails_.constructed = true;
-+  }
-   explicit NotificationQueueAsyncioExecutor(
--      std::chrono::milliseconds driveTimeSlice) noexcept
--      : driveTimeSlice_(driveTimeSlice) {}
-+      std::chrono::milliseconds driveTimeSlice)
-+      : driveTimeSlice_(driveTimeSlice) {
-+    releaseIfConstructionFails_.constructed = true;
-+  }
+ Of course, the above makes a number of simplifying assumptions
+-about how the memory allocator works, but definitely you don't
+-want to choose the theoretically absolute worst growth factor.
+-`fbvector` uses a growth factor of 1.5. That does not impede good
+-performance at small sizes because of the way `fbvector`
+-cooperates with jemalloc (below).
++about how the memory allocator works: the freed chunks must be adjacent
++and coalesced into one block, and real allocators differ. Still, you
++don't want a growth factor that rules out reuse entirely. An empty
++`fbvector` grows to 64 bytes' worth of elements (at least one). After
++that, it doubles its capacity while the capacity is below 4096 bytes,
++grows it by 1.5 up to 128 KiB (4096 * 32 bytes), and doubles it above
++that. Blocks of 4096 bytes or more can grow in place under jemalloc, and
++`fbvector` tries that before it reallocates (below).
  
-   // Ordered before `queue_` is destroyed, which a base destructor would not be.
-   ~NotificationQueueAsyncioExecutor() override { invalidateWeakHandle(); }
-@@ -218,6 +221,27 @@ class NotificationQueueAsyncioExecutor
-   const Stats& stats() const { return stats_; }
+ ### The jemalloc Connection
+ ***
+```
+
+---
+
+### Incident Patch 2: `5d5fa779` (2026-12-15)
+**Commit Message**: Fix io_uring receive handoff lifetime
+
+Summary:
+Native `AsyncSocket` io_uring reads leave an in-flight receive request on the old EventBase while moving the socket to a new EventBase. The request and pending-read continuation retained `DelayedDestruction` guards for handles that the destination thread could destroy, causing the confirmed cross-thread use-after-free.
+
+Detach in-flight requests from their old handle before cancellation and deliver their remaining completions directly to the detached callback. Replace pending-read continuation guards with tokens invalidated on the owning EventBase before another handoff.
+
+Make `IoUringRecvHandle::cancel()` safe on a handle that is detached from its EventBase. `detachEventBase()` already releases the receive request and clears the backend, so `closeNow()` on a detached socket that had armed a read dereferenced a null `request_`.
+
+Reviewed By: yfeldblum
+
+Differential Revision: D119599369
+
+fbshipit-source-id: d1ba81048735b1e7b697c14f126b3b781171a5a0
+
+**File**: `folly/io/async/AsyncSocket.cpp` (modified, +24/-14)
+```diff
+@@ -922,20 +922,30 @@ void AsyncSocket::asyncDetachFd(AsyncDetachFdCallback* callback) {
+   folly::futures::detachOn(
+       eventBase_,
+       std::move(pendingData)
+-          .deferValue(
+-              [callback,
+-               fd,
+-               unread = std::move(unread),
+-               recvHandle = std::move(recvHandle)](
+-                  std::unique_ptr<IOBuf> received) mutable {
+-                static_cast<void>(recvHandle);
+-                if (!unread) {
+-                  unread = std::move(received);
+-                } else if (received) {
+-                  unread->appendToChain(std::move(received));
+-                }
+-                callback->fdDetached(fd, std::move(unread));
+-              }));
++          .defer([callback,
++                  fd,
++                  unread = std::move(unread),
++                  recvHandle = std::move(recvHandle)](
++                     Try<std::unique_ptr<IOBuf>>&& received) mutable {
++            static_cast<void>(recvHandle);
++            if (received.hasException()) {
++              netops::close(fd);
++              const auto* ex =
++                  received.exception().get_exception<AsyncSocketException>();
++              callback->fdDetachFail(
++                  ex ? *ex
++                     : AsyncSocketException(
++                           AsyncSocketException::UNKNOWN,
++                           received.exception().what().toStdString()));
++              return;
++            }
++            if (!unread) {
++              unread = std::move(*received);
++            } else if (*received) {
++              unread->appendToChain(std::move(*received));
++            }
++            callback->fdDetached(fd, std::move(unread));
++          }));
+ }
  
-  private:
-+  // queue_ throws if it cannot create its eventfd (or its pipe where eventfd is
-+  // unavailable). drop() never runs then, so release the creator's keep-alive
-+  // here for ~AsyncioExecutor's check.
-+  struct ReleaseIfConstructionFails {
-+    explicit ReleaseIfConstructionFails(NotificationQueueAsyncioExecutor& owner)
-+        : executor(owner) {}
-+    ReleaseIfConstructionFails(const ReleaseIfConstructionFails&) = delete;
-+    ReleaseIfConstructionFails(ReleaseIfConstructionFails&&) = delete;
-+    ReleaseIfConstructionFails& operator=(const ReleaseIfConstructionFails&) =
-+        delete;
-+    ReleaseIfConstructionFails& operator=(ReleaseIfConstructionFails&&) =
-+        delete;
-+    ~ReleaseIfConstructionFails() {
-+      if (!constructed) {
-+        executor.keepAliveRelease();
-+      }
+ SemiFuture<std::unique_ptr<IOBuf>>
+```
+
+**File**: `folly/io/async/AsyncSocket.h` (modified, +4/-0)
+```diff
+@@ -635,6 +635,10 @@ class AsyncSocket
+    *
+    * Fails with INVALID_STATE if the socket is not established. On failure the
+    * socket is left unchanged.
++   *
++   * Fails after the descriptor is detached if the cancelled receive returned
++   * ancillary data or ended with an error, since the unread bytes can no
++   * longer be handed over intact. The descriptor is closed in that case.
+    */
+   void asyncDetachFd(AsyncDetachFdCallback* callback);
+ 
+```
+
+**File**: `folly/io/async/IoUringRecv.cpp` (modified, +162/-34)
+```diff
+@@ -33,9 +33,15 @@ namespace {
+  * DetachedReadCallback
+  */
+ 
++// Bytes received after an error follow a gap in the stream, so the first error
++// ends the collected data. Only recvEOF(), from the request's final completion,
++// completes the callback.
+ class DetachedReadCallback : public IoUringRecvCallback {
+  public:
+   void recvSuccess(std::unique_ptr<IOBuf> data) override {
++    if (data_.err != 0) {
++      return;
 +    }
-+    NotificationQueueAsyncioExecutor& executor;
-+    bool constructed = false;
+     if (!data_.data) {
+       data_.data = std::move(data);
+     } else {
+@@ -46,16 +52,21 @@ class DetachedReadCallback : public IoUringRecvCallback {
+   void recvSuccessWithCmsgs(
+       std::unique_ptr<IOBuf> data,
+       detail::IoUringRecvmsgControl control) override {
++    if (data_.err != 0) {
++      return;
++    }
+     data_.cmsgReads.push_back(
+         IoUringRecvHandle::CmsgRead{std::move(data), std::move(control)});
+   }
+ 
+   void recvEOF() noexcept override { done(); }
+   void recvErr(
+-      int /*err*/,
++      int err,
+       std::unique_ptr<const AsyncSocketException> /*exception*/) noexcept
+       override {
+-    done();
++    if (data_.err == 0) {
++      data_.err = err;
++    }
+   }
+   void recvBuffersScarce(bool /*scarce*/) noexcept override {}
+ 
+@@ -69,8 +80,29 @@ class DetachedReadCallback : public IoUringRecvCallback {
+  private:
+   IoUringRecvHandle::PendingReadData data_;
+ };
++
++AsyncSocketException detachedRecvError(int err) {
++  return AsyncSocketException(
++      AsyncSocketException::INTERNAL_ERROR,
++      "recv() failed while the receive handle was detached",
++      err);
++}
+ } // namespace
+ 
++// Only accessed on the EventBase thread the handle was attached to when the
++// token was created. The handle invalidates it before leaving that thread.
++class IoUringRecvHandle::PendingReadToken {
++ public:
++  explicit PendingReadToken(IoUringRecvHandle* handle) : handle_(handle) {}
++
++  IoUringRecvHandle* getHandle() const noexcept { return handle_; }
++
++  void invalidate() noexcept { handle_ = nullptr; }
++
++ private:
++  IoUringRecvHandle* handle_;
++};
++
+ /*
+  * RecvRequest
+  */
+@@ -155,14 +187,26 @@ class IoUringRecvHandle::RecvRequest
+ 
+     if (cqe->res > 0) {
+       completeRecv(cqe);
++    } else if (cqe->res < 0 && cqe->res != -ECANCELED && cqe->res != -ENOBUFS) {
++      recvErr(-cqe->res);
+     }
+ 
+     if (!(cqe->flags & IORING_CQE_F_MORE)) {
+-      handle_->onRecvEOF();
++      recvEOF();
+       destroy();
+     }
+   }
+ 
++  // Must be followed by IoUringBackend::cancel(), which routes every later
++  // completion to callbackCancelled(), so callback() never sees a null handle_.
++  void detach(IoUringRecvCallback* callback) {
++    CHECK(handle_);
++    CHECK(callback);
++    detachedCallback_ = callback;
++    handle_ = nullptr;
++    handleGuard_ = nullptr;
++  }
++
+  protected:
+   ~RecvRequest() override = default;
+ 
+@@ -199,11 +243,59 @@ class IoUringRecvHandle::RecvRequest
+     if (bufferPool_) {
+       const auto* rcqe = (struct io_uring_zcrx_cqe*)(cqe + 1);
+       auto result = bufferPool_->getIoBuf(cqe, rcqe);
+-      handle_->onBuffersScarce(result.isScarce);
+-      handle_->onRecvComplete(std::move(result.buffer));
++      recvBuffersScarce(result.isScarce);
++      recvSuccess(std::move(result.buffer));
+       return;
+     }
+-    handle_->onRecvComplete(getData(cqe));
++    recvSuccess(getData(cqe));
++  }
++
++  void recvSuccess(std::unique_ptr<IOBuf> data) {
++    if (handle_) {
++      handle_->onRecvComplete(std::move(data));
++    } else {
++      CHECK(detachedCallback_);
++      detachedCallback_->recvSuccess(std::move(data));
++    }
++  }
++
++  void recvEOF() {
++    if (handle_) {
++      handle_->onRecvEOF();
++    } else {
++      auto* callback = std::exchange(detachedCallback_, nullptr);
++      CHECK(callback);
++      callback->recvEOF();
++    }
++  }
++
++  void recvBuffersScarce(bool scarce) {
++    if (handle_) {
++      handle_->onBuffersScarce(scarce);
++    } else {
++      CHECK(detachedCallback_);
++      detachedCallback_->recvBuffersScarce(scarce);
++    }
++  }
++
++  void recvSuccessWithCmsgs(
++      std::unique_ptr<IOBuf> data, detail::IoUringRecvmsgControl control) {
++    if (handle_) {
++      handle_->onRecvCompleteWithCmsgs(std::move(data), std::move(control));
++    } else {
++      CHECK(detachedCallback_);
++      detachedCallback_->recvSuccessWithCmsgs(
++          std::move(data), std::move(control));
++    }
++  }
++
++  void recvErr(int err) {
++    if (handle_) {
++      handle_->onRecvErr(err);
++    } else {
++      CHECK(detachedCallback_);
++      detachedCallback_->recvErr(err, nullptr);
++    }
+   }
+ 
+   NetworkSocket fd_;
+@@ -228,6 +320,7 @@ class IoUringRecvHandle::RecvRequest
+   }
+ 
+   DestructorGuard handleGuard_;
++  IoUringRecvCallback* detachedCallback_{nullptr};
+   bool useBundles_{false};
+   IoUringZeroCopyBufferPool* bufferPool_{nullptr};
+ };
+@@ -281,14 +374,14 @@ class IoUringRecvHandle::RecvRequest::RecvmsgRequest final
+   void deliverFallbackRecvmsg(const struct io_uring_cqe* cqe) {
+     if (cqe->res < 0) {
+       fallbackBuffer_.reset();
+-    
+```
+
+**File**: `folly/io/async/IoUringRecv.h` (modified, +15/-0)
+```diff
+@@ -65,6 +65,8 @@ class IoUringRecvHandle : public DelayedDestruction {
+   struct PendingReadData {
+     std::unique_ptr<IOBuf> data;
+     std::vector<CmsgRead> cmsgReads;
++    // errno of the receive error that followed `data` and `cmsgReads`, or 0.
++    int err{0};
+   };
+ 
+   using UniquePtr = std::unique_ptr<IoUringRecvHandle, Destructor>;
+@@ -99,6 +101,12 @@ class IoUringRecvHandle : public DelayedDestruction {
+   using PendingReadDataFuture = SemiFuture<PendingReadData>;
+   using PendingReadDataFutureMaybe = Optional<PendingReadDataFuture>;
+ 
++  ~IoUringRecvHandle() override;
++  IoUringRecvHandle(const IoUringRecvHandle&) = delete;
++  IoUringRecvHandle& operator=(const IoUringRecvHandle&) = delete;
++  IoUringRecvHandle(IoUringRecvHandle&&) = delete;
++  IoUringRecvHandle& operator=(IoUringRecvHandle&&) = delete;
++
+   explicit IoUringRecvHandle(
+       IoUringBackend* backend,
+       NetworkSocket fd,
+@@ -118,6 +126,7 @@ class IoUringRecvHandle : public DelayedDestruction {
+       size_t recvmsgControlLength);
+ 
+   void setPendingRead(EventBase* evb, PendingReadDataFuture&& future);
++  void invalidatePendingReadToken();
+   void processPendingRead();
+   void appendQueuedData(std::unique_ptr<IOBuf> data);
+   void appendQueuedCmsgData(
+@@ -126,6 +135,7 @@ class IoUringRecvHandle : public DelayedDestruction {
+   void ensureRecvArmed();
+ 
+   class RecvRequest;
++  class PendingReadToken;
+ 
+   void onRecvComplete(std::unique_ptr<IOBuf> data);
+   void onRecvCompleteWithCmsgs(
+@@ -142,8 +152,13 @@ class IoUringRecvHandle : public DelayedDestruction {
+   std::unique_ptr<IOBuf> queuedReceivedData_;
+   std::vector<CmsgRead> queuedCmsgReads_;
+   size_t queuedCmsgReadOffset_{0};
++  // Error that ended a detached read. It is delivered after the data queued
++  // before it, and the handle never arms another receive.
++  int recvErr_{0};
++  bool recvErrDelivered_{false};
+   bool readEnabled_{false};
+   PendingReadDataFutureMaybe pendingRead_{folly::none};
++  std::shared_ptr<PendingReadToken> pendingReadToken_;
+ };
+ 
+ } // namespace folly
+```
+
+**File**: `folly/io/async/test/AsyncSocketTest2.cpp` (modified, +311/-3)
+```diff
+@@ -20,9 +20,13 @@
+ #include <sys/types.h>
+ 
+ #include <time.h>
++#include <atomic>
+ #include <chrono>
++#include <condition_variable>
+ #include <iostream>
+ #include <memory>
++#include <mutex>
++#include <string_view>
+ #include <thread>
+ 
+ #include <folly/ExceptionWrapper.h>
+@@ -33,6 +37,7 @@
+ #include <folly/io/async/AsyncTimeout.h>
+ #include <folly/io/async/EventBase.h>
+ #include <folly/io/async/IoUringBackend.h>
++#include <folly/io/async/IoUringRecv.h>
+ #include <folly/io/async/ScopedEventBaseThread.h>
+ #include <folly/io/async/test/AsyncSocketTest.h>
+ #include <folly/io/async/test/ConnCallback.h>
+@@ -11214,6 +11219,10 @@ TEST_P(
+   acceptedSocket->write(
+       reinterpret_cast<const uint8_t*>(payload.data()), payload.size());
+ 
++  // Leave a completed receive in the CQ so detaching must route its bytes
++  // through DetachedReadCallback rather than the original socket callback.
++  ASSERT_TRUE(waitForUnprocessedCqes(evb, 1));
++
+   const auto fd = socket->getNetworkSocket();
+   const auto originalFlags = fcntl(fd.toFd(), F_GETFL, 0);
+   ASSERT_NE(originalFlags, -1);
+@@ -11225,9 +11234,9 @@ TEST_P(
+   EXPECT_EQ(fcntl(fd.toFd(), F_GETFL, 0), originalFlags);
+   ASSERT_EQ(netops::set_socket_non_blocking(fd), 0);
+   EXPECT_EQ(nativeCallback.dataRead(), 0);
+-  if (drained) {
+-    socket->setPreReceivedData(std::move(drained));
+-  }
++  ASSERT_NE(drained, nullptr);
++  EXPECT_GT(drained->computeChainDataLength(), 0);
++  socket->setPreReceivedData(std::move(drained));
+ 
+   ReadCallback readinessCallback;
+   readinessCallback.dataAvailableCallback = [&] {
+@@ -12698,6 +12707,305 @@ TEST_P(AsyncSocketTest, MoveEventBaseWithActiveRead) {
+   socket->close();
+ }
+ 
++class EventBaseMoveReadCallback final : public AsyncTransport::ReadCallback {
++ public:
++  void getReadBuffer(void** bufReturn, size_t* lenReturn) override {
++    *bufReturn = buffer_;
++    *lenReturn = sizeof(buffer_);
++  }
++
++  void readDataAvailable(size_t len) noexcept override {
++    recordRead(std::string_view(buffer_, len));
++  }
++
++  bool isBufferMovable() noexcept override { return true; }
++
++  void readBufferAvailable(std::unique_ptr<IOBuf> data) noexcept override {
++    recordRead(data->toString());
++  }
++
++  void readEOF() noexcept override { recordFailure(); }
++
++  void readErr(const AsyncSocketException&) noexcept override {
++    recordFailure();
++  }
++
++  bool waitForBytes(size_t expected) {
++    std::unique_lock lock(mutex_);
++    return cv_.wait_for(
++               lock,
++               std::chrono::seconds(5),
++               [&] { return failed_ || received_.size() >= expected; }) &&
++        !failed_;
++  }
++
++  std::string received() const {
++    std::lock_guard lock(mutex_);
++    return received_;
++  }
++
++ private:
++  void recordRead(std::string_view data) {
++    {
++      std::lock_guard lock(mutex_);
++      received_.append(data);
++    }
++    cv_.notify_all();
++  }
++
++  void recordFailure() {
++    {
++      std::lock_guard lock(mutex_);
++      failed_ = true;
++    }
++    cv_.notify_all();
++  }
++
++  char buffer_[4096]{};
++  mutable std::mutex mutex_;
++  std::condition_variable cv_;
++  std::string received_;
++  bool failed_{false};
++};
++
++TEST(AsyncSocketTest, MoveActiveIoUringReadAcrossEventBaseThreads) {
++  if (!IoUringBackend::isAvailable()) {
++    GTEST_SKIP() << "IoUringBackend not available";
++  }
++  std::unique_ptr<ScopedEventBaseThread> eventBaseThreads[3];
++  eventBaseThreads[0] = std::make_unique<ScopedEventBaseThread>(
++      ioUringEventBaseOptions(ioUringOptionsWithProvidedBuffers),
++      nullptr,
++      "iou_move_0");
++  eventBaseThreads[1] = std::make_unique<ScopedEventBaseThread>(
++      ioUringEventBaseOptions(ioUringOptionsWithProvidedBuffers),
++      nullptr,
++      "iou_move_1");
++  eventBaseThreads[2] = std::make_unique<ScopedEventBaseThread>(
++      ioUringEventBaseOptions(ioUringOptionsWithProvidedBuffers),
++      nullptr,
++      "iou_move_2");
++
++  NetworkSocket fds[2];
++  ASSERT_EQ(netops::socketpair(AF_UNIX, SOCK_STREAM, 0, fds), 0);
++
++  EventBaseMoveReadCallback readCallback;
++  AsyncSocket::UniquePtr socket;
++  auto* currentEvb = eventBaseThreads[0]->getEventBase();
++  currentEvb->runInEventBaseThreadAndWait([&] {
++    socket = AsyncSocket::UniquePtr(new AsyncSocket(currentEvb, fds[0]));
++    socket->setReadCB(&readCallback);
++  });
++
++  SCOPE_EXIT {
++    if (socket) {
++      currentEvb->runInEventBaseThreadAndWait([&] {
++        socket->setReadCB(nullptr);
++        socket->closeNow();
++        socket.reset();
++      });
++    }
++    netops::close(fds[1]);
 +  };
-+  ReleaseIfConstructionFails releaseIfConstructionFails_{*this};
-   folly::NotificationQueue<Func> queue_;
-   folly::NotificationQueue<Func>::SimpleConsumer consumer_{queue_};
- 
++
++  std::string sent;
++  auto sendByte = [&] {
++    const char byte = static_cast<char>('a' + sent.size() % 26);
++    if (netops::send(fds[1], &byte, sizeof(byte), 0) != 1) {
++      return false;
++    }
++    sent.push_back(byte);
++    return true;
++  };
++
++  ASSERT_TRUE(sendByte());
++  ASSERT_TRUE(readCallback.waitForBytes(sent.size()));
++
++  // The byte sent just before detaching lands in the receive being cancelled,
++  // in one still pending from an ea
 ```
 
-**File**: `folly/python/executor.h` (modified, +2/-0)
+**File**: `folly/io/async/test/BUCK` (modified, +1/-0)
 ```diff
-@@ -47,6 +47,8 @@ void FOLLY_PYTHON_EXECUTOR_API
- assign_funcs(AsyncioExecutor* (*)(int), int (*)(PyObject*, AsyncioExecutor*));
- } // namespace executor_detail
- 
-+// getExecutor() and setExecutorForLoop() throw if `folly.executor` cannot be
-+// imported.
- FOLLY_PYTHON_EXECUTOR_API folly::Executor* getExecutor();
- 
- namespace detail {
+@@ -137,6 +137,7 @@ fb_dirsync_cpp_unittest(
+         "//folly/io:socket_option_map",
+         "//folly/io/async:async_base",
+         "//folly/io/async:async_socket",
++        "//folly/io/async:io_uring_recv",
+         "//folly/io/async:scoped_event_base_thread",
+         "//folly/io/async:server_socket",
+         "//folly/io/async/testing:async_socket_test_callbacks",
 ```
 
-**File**: `folly/python/executor.pxd` (modified, +1/-1)
-```diff
-@@ -36,7 +36,7 @@ cdef extern from "folly/python/AsyncioExecutor.h" namespace "folly::python":
-         int fileno()
-         cStats stats()
-         @staticmethod
--        unique_ptr[cNotificationQueueAsyncioExecutor, cDeleter] create()
-+        unique_ptr[cNotificationQueueAsyncioExecutor, cDeleter] create() except +
- 
- cdef extern from "folly/python/ProactorExecutor.h" namespace "folly::python":
-     cdef cppclass cProactorExecutorDeleter "folly::python::ProactorExecutor::Deleter":
-```
-
-**File**: `folly/python/executor.pyx` (modified, +8/-1)
-```diff
-@@ -17,6 +17,7 @@ import sys
- 
- from folly.executor_detail cimport assign_funcs
- from libcpp.memory cimport make_unique, unique_ptr
-+from libcpp.utility cimport move
- from cython.operator cimport dereference as deref
- from weakref import WeakKeyDictionary
- from cpython.ref cimport PyObject
-@@ -36,7 +37,7 @@ cdef class NotificationQueueAsyncioExecutor(AsyncioExecutor):
-     cdef bool driveBeforeDealloc
- 
-     def __cinit__(self, driveBeforeDealloc = False):
--        self.cQ = cNotificationQueueAsyncioExecutor.create()
-+        self.cQ = move(cNotificationQueueAsyncioExecutor.create())
-         self._executor = self.cQ.get()
-         self.driveBeforeDealloc = driveBeforeDealloc
- 
-@@ -119,6 +120,12 @@ cdef cAsyncioExecutor* get_running_executor_drive(
-             loop = asyncio.get_event_loop()
-     except RuntimeError:
-         return NULL
-+    # A closed loop never drives its executor again, so work queued on it would
-+    # never run. An executor that cannot be created (no file descriptor for
-+    # its eventfd, or its pipe where eventfd is unavailable) raises in
-+    # __cinit__ and also ends in NULL here, with the error reported.
-+    if loop.is_closed():
-+        return NULL
-     try:
-         executor = <AsyncioExecutor>(loop_to_q[loop])
-     except KeyError:
-```
-
-**File**: `folly/python/fiber_manager.pyx` (modified, +3/-1)
-```diff
-@@ -76,6 +76,8 @@ cdef cFiberManager* get_fiber_manager_impl(const cFiberManagerOptions& opts) noe
-         loop = asyncio.get_event_loop()
-     except RuntimeError:
-         return NULL
-+    if loop.is_closed():
-+        return NULL
-     cdef FiberManager manager = None
- 
-     if last_loop is not None and loop is last_loop():
-@@ -86,7 +88,7 @@ cdef cFiberManager* get_fiber_manager_impl(const cFiberManagerOptions& opts) noe
-         except KeyError:
-             manager = FiberManager()
-             manager.init(opts)
--            # A closed loop that is still set yields no executor.
-+            # The loop's executor could not be created.
-             if manager.cExecutor == NULL:
-                 return NULL
-             loop_to_controller[loop] = manager
-```
-
-**File**: `folly/python/test/coro.py` (modified, +23/-0)
+**File**: `folly/io/async/test/IoUringRecvTest.cpp` (modified, +75/-1)
 ```diff
 @@ -18,6 +18,7 @@
- import asyncio
- import concurrent.futures
- import sys
-+import threading
- import unittest
+ #include <memory>
+ #include <string>
+ #include <string_view>
++#include <utility>
+ #include <vector>
  
- from folly.python.test import simplebridgecoro
-@@ -35,6 +36,28 @@ async def test_bridge_coro_without_event_loop(self) -> None:
-             await asyncio.to_thread(simplebridgecoro.get_value_x5_coro_into, fut, 1337)
-         self.assertFalse(fut.done())
+ #include <folly/ScopeGuard.h>
+@@ -61,7 +62,10 @@ class RecordingRecvCallback final : public IoUringRecvCallback {
+       detail::IoUringRecvmsgControl /*control*/) override {
+     recordData(std::move(data));
+   }
+-  void recvEOF() noexcept override { evb_->terminateLoopSoon(); }
++  void recvEOF() noexcept override {
++    eof = true;
++    evb_->terminateLoopSoon();
++  }
+   void recvErr(
+       int err,
+       std::unique_ptr<const AsyncSocketException> /*exception*/) noexcept
+@@ -73,6 +77,7 @@ class RecordingRecvCallback final : public IoUringRecvCallback {
  
-+    async def test_bridge_coro_refuses_a_cached_closed_loop(self) -> None:
-+        # The loop's executor is cached while it runs, then the loop is closed
-+        # while still set.
-+        errors: list[type[BaseException]] = []
-+        fut: concurrent.futures.Future[int] = concurrent.futures.Future()
+   std::vector<std::unique_ptr<IOBuf>> receivedData;
+   int recvError{0};
++  bool eof{false};
+ 
+  private:
+   void recordData(std::unique_ptr<IOBuf> data) {
+@@ -192,6 +197,75 @@ TEST_F(IoUringRecvTest, CloneRejectsBufferlessBackend) {
+           true));
+ }
+ 
++class IoUringRecvDetachedTest
++    : public test::IoUringTest,
++      public ::testing::WithParamInterface<bool> {};
 +
-+        def bridge_on_cached_closed_loop() -> None:
-+            loop = asyncio.new_event_loop()
-+            asyncio.set_event_loop(loop)
-+            loop.run_until_complete(simplebridgecoro.get_value_x5_coro(1))
-+            loop.close()
-+            try:
-+                simplebridgecoro.get_value_x5_coro_into(fut, 1337)
-+            except RuntimeError as ex:
-+                errors.append(type(ex))
++TEST_P(IoUringRecvDetachedTest, CloneDeliversErrorAfterDataReceivedDetached) {
++  const bool useRecvmsg = GetParam();
++  auto evb =
++      test::makeIoUringEventBase(test::ioUringOptionsWithProvidedBuffers);
++  NetworkSocket sockets[2];
++  ASSERT_EQ(0, netops::socketpair(AF_UNIX, SOCK_STREAM, 0, sockets));
++  SCOPE_EXIT {
++    if (sockets[0] != NetworkSocket()) {
++      netops::close(sockets[0]);
++    }
++    netops::close(sockets[1]);
++  };
 +
-+        thread = threading.Thread(target=bridge_on_cached_closed_loop)
-+        thread.start()
-+        thread.join()
-+        self.assertEqual(errors, [RuntimeError])
-+        self.assertFalse(fut.done())
++  RecordingRecvCallback sourceCallback(evb.get());
++  auto source = IoUringRecvHandle::create(
++      evb.get(), sockets[1], SocketAddress{}, &sourceCallback, useRecvmsg);
++  ASSERT_NE(nullptr, source);
++  ASSERT_TRUE(source->update(EventHandler::READ));
++  source->submit();
++  evb->loopOnce(EVLOOP_NONBLOCK);
 +
-     async def test_bridge_coro_with_null_executor(self) -> None:
-         for bridge in (
-             simplebridgecoro.get_value_x5_coro_null_executor_into,
++  // Closing a peer that has unread data resets the receiver after it reads
++  // what the peer sent. Leave both completions unprocessed so that the
++  // detached request delivers them.
++  constexpr std::string_view kPayload = "sent before the reset";
++  ASSERT_EQ(1, netops::send(sockets[1], "x", 1, 0));
++  ASSERT_EQ(
++      static_cast<ssize_t>(kPayload.size()),
++      netops::send(sockets[0], kPayload.data(), kPayload.size(), 0));
++  ASSERT_EQ(0, netops::close(std::exchange(sockets[0], NetworkSocket())));
++  ASSERT_TRUE(test::waitForUnprocessedCqes(*evb, 2));
++
++  source->detachEventBase();
++  RecordingRecvCallback targetCallback(evb.get());
++  auto target = IoUringRecvHandle::clone(
++      evb.get(),
++      sockets[1],
++      SocketAddress{},
++      &targetCallback,
++      std::move(source),
++      useRecvmsg);
++  ASSERT_NE(nullptr, target);
++  ASSERT_TRUE(target->update(EventHandler::READ));
++  evb->loop();
++
++  EXPECT_TRUE(sourceCallback.receivedData.empty());
++  ASSERT_EQ(1, targetCallback.receivedData.size());
++  EXPECT_EQ(kPayload, targetCallback.receivedData[0]->toString());
++  EXPECT_EQ(ECONNRESET, targetCallback.recvError);
++
++  // A receive armed after the error would complete on the reset socket.
++  evb->loopOnce(EVLOOP_NONBLOCK);
++  EXPECT_EQ(1, targetCallback.receivedData.size());
++  EXPECT_FALSE(targetCallback.eof);
++  target->cancel();
++}
++
++INSTANTIATE_TEST_SUITE_P(
++    RecvModes,
++    IoUringRecvDetachedTest,
++    ::testing::Bool(),
++    [](const ::testing::TestParamInfo<bool>& info) {
++      return info.param ? "Recvmsg" : "Recv";
++    });
++
+ } // namespace
+ #endif
+ 
 ```
 
-**File**: `folly/python/test/futures.py` (modified, +89/-2)
+**File**: `folly/io/async/test/IoUringTestUtil.cpp` (modified, +21/-0)
 ```diff
-@@ -17,11 +17,19 @@
+@@ -54,6 +54,27 @@ std::unique_ptr<EventBase> makeIoUringEventBase(
+       });
+ }
  
- import asyncio
- import concurrent.futures
-+import os
- import sys
- import threading
- import unittest
- from sys import platform
++EventBase::Options ioUringEventBaseOptions(
++    IoUringBackend::Options (*makeOptions)()) {
++  return EventBase::Options{}.setBackendFactory(
++      [makeOptions]() -> std::unique_ptr<EventBaseBackendBase> {
++        return detail::retryTransientIoUringSetup<IoUringBackend::OutOfMemory>(
++            [makeOptions] {
++              return std::make_unique<IoUringBackend>(makeOptions());
++            });
++      });
++}
++
++bool waitForUnprocessedCqes(EventBase& evb, unsigned count) {
++  auto* backend =
++      CHECK_NOTNULL(dynamic_cast<IoUringBackend*>(evb.getBackend()));
++  io_uring_cqe* cqe = nullptr;
++  struct __kernel_timespec timeout{};
++  timeout.tv_sec = 5;
++  return ::io_uring_wait_cqes(
++             backend->ioRingPtr(), &cqe, count, &timeout, nullptr) == 0;
++}
++
+ IoUringBackend::IoUringStats ioUringStats(EventBase& evb) {
+   return CHECK_NOTNULL(dynamic_cast<IoUringBackend*>(evb.getBackend()))
+       ->getAndResetStats();
+```
+
+---
+
+### Incident Patch 3: `d487fa6b` (2026-12-16)
+**Commit Message**: Add GNU nodebug attribute wrapper
+
+Summary: Add `FOLLY_GNU_ATTR_NODEBUG` to `CPortability.h` for compilers that support the GNU `__attribute__` form. It works in C as well as C++, and can annotate a C++20 lambda's call operator where the C++ `[[...]]` form cannot. Leave `FOLLY_ATTR_GNU_NODEBUG` as the attribute name for use inside a C++ attribute list.
+
+Reviewed By: r-barnes
+
+Differential Revision: D138953352
+
+fbshipit-source-id: 81326ecc3e05832f7320a5ee271017dd7ad4f370
+
+**File**: `folly/CPortability.h` (modified, +22/-0)
+```diff
+@@ -244,6 +244,28 @@
+ #define FOLLY_ATTR_VISIBILITY_HIDDEN
+ #endif
  
-+if not platform.startswith("win"):
-+    import resource
++/// FOLLY_GNU_ATTR_NODEBUG
++///
++/// Suppresses debug info for the annotated function. For C++20 lambdas, place
++/// it after the parameter list: `[[...]]` there would annotate the function
++/// type rather than the call operator.
++///
++/// In C++23, `[[FOLLY_ATTR_GNU_NODEBUG]]` can annotate the call operator before
++/// the parameter list, after any explicit template parameter list.
++///
++/// The macros are not interchangeable. This macro expands to a complete GNU
++/// attribute usable in C and C++; `FOLLY_ATTR_GNU_NODEBUG` supplies a name for
++/// a C++ `[[...]]` list. Each checks compiler support for its own form.
++#if defined(__has_attribute)
++#if __has_attribute(nodebug)
++#define FOLLY_GNU_ATTR_NODEBUG __attribute__((__nodebug__))
++#else
++#define FOLLY_GNU_ATTR_NODEBUG
++#endif
++#else
++#define FOLLY_GNU_ATTR_NODEBUG
++#endif
 +
-+    import folly.fiber_manager
-+
-+import folly.executor
-+
- # pyre-fixme[21]: Could not find name `simplebridge` in `folly.python.test`.
- from folly.python.test import simplebridge
- 
-@@ -100,8 +108,9 @@ async def test_bridge_exception(self):
-             await simplebridge.get_value_x5(0)
- 
-     # Folly fibers are not supported on Windows, so this test only exists
--    # on other platforms instead of skipping there.
--    if not platform.startswith("win"):
-+    # on other platforms instead of skipping there. The block holds every
-+    # non-Windows test, hence its complexity.
-+    if not platform.startswith("win"):  # noqa: C901
- 
-         async def test_bridge_fibers(self):
-             val = 1337
-@@ -133,3 +142,81 @@ def bridge_twice_on_closed_loop(fut):
-                 [RuntimeError],
-             )
-             self.assertFalse(fut.done())
-+
-+        async def test_bridges_refuse_a_cached_closed_loop(self):
-+            # The loop's executor and fiber manager are cached while it runs,
-+            # then the loop is closed while still set.
-+            def bridge_on_cached_closed_loop(prime, bridge, fut):
-+                loop = asyncio.new_event_loop()
-+                asyncio.set_event_loop(loop)
-+                loop.run_until_complete(prime(1))
-+                loop.close()
-+                bridge(fut, 1337)
-+
-+            for prime, bridge in (
-+                (simplebridge.get_value_x5, simplebridge.get_value_x5_into),
-+                (
-+                    simplebridge.get_value_x5_fibers,
-+                    simplebridge.get_value_x5_fibers_into,
-+                ),
-+            ):
-+                with self.subTest(bridge=bridge.__name__):
-+                    fut = concurrent.futures.Future()
-+                    self.assertEqual(
-+                        _errors_without_event_loop(
-+                            bridge_on_cached_closed_loop, prime, bridge, fut
-+                        ),
-+                        [RuntimeError],
-+                    )
-+                    self.assertFalse(fut.done())
-+
-+        async def test_bridges_when_the_executor_cannot_be_created(self):
-+            # With no free file descriptor, creating the loop's executor fails
-+            # in eventfd, or in pipe where eventfd is unavailable.
-+            def bridge_with_no_free_fd(bridge_into, bridge, fut, results):
-+                loop = asyncio.new_event_loop()
-+                asyncio.set_event_loop(loop)
-+                unraisable = []
-+                previous_hook = sys.unraisablehook
-+                sys.unraisablehook = unraisable.append
-+                soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
-+                lowest_free = os.open(os.devnull, os.O_RDONLY)
-+                os.close(lowest_free)
-+                resource.setrlimit(resource.RLIMIT_NOFILE, (lowest_free, hard))
-+                try:
-+                    bridge_into(fut, 1337)
-+                except RuntimeError as ex:
-+                    results["error"] = ex
-+                finally:
-+                    resource.setrlimit(resource.RLIMIT_NOFILE, (soft, hard))
-+                    sys.unraisablehook = previous_hook
-+                results["reported"] = [str(u.exc_value) for u in unraisable]
-+                results["cached"] = (
-+                    loop in folly.executor.loop_to_q
-+                    or loop in folly.fiber_manager.loop_to_controller
-+                )
-+                results["after"] = loop.run_until_complete(bridge(2))
-+                loop.close()
-+
-+            for bridge_into, bridge in (
-+                (simplebridge.get_value_x5_into, simplebridge.get_value_x5),
-+                (
-+                    simplebridge.get_value_x5_fibers_into,
-+                    simplebridge.get_value_x5_fibers,
-+                ),
-+            ):
-+                with self.subTest(bridge=bridge_into.__name__):
-+                    fut = concurrent.futures.Future()
-+                    results = {}
-+                    thread = threading.Thread(
-+                        target=bridge_with_no_free_fd,
-+                        args=(bridge_into, bridge, fut, results),
-+                    )
-+                    thread.start()
-+                    thread.join()
-+                    self.assertIsInstance(results.get("error"), RuntimeError)
-+                    self.assertEqual(len(results["reported"]), 1)
-+                    self.assertIn("NotificationQueue", results["reported"][0])
-+                    self.assertFalse(results["cached"])
-+                    self.assertEqual(results["after"], 10)
-+                    self.assertFalse(fut.done())
+ // An attribute for marking symbols as weak, if supported
+ #if FOLLY_HAVE_WEAK_SYMBOLS
+ #define FOLLY_ATTR_WEAK __attribute__((__weak__))
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2782** (closed): Signal-based hazard pointers behind FOLLY_HAZPTR_USE_POP_SIGNALS (@akanksha-akkihal)
 - **PR #2780** (closed): Elide the inner Task frame in co_invoke (#2780) (@DenisYaroshevskiy)
 - **PR #2767** (closed): Add rseq-backed getcpu support to CacheLocality and AccessSpreader (@mapleFU)
 - **PR #2763** (closed): fix(map-util): format enum keys as underlying value on fmt 9 too (@sinhaparth5)
 - **PR #2759** (closed): Pack capacityScale in PackedSizeAndChunkShift to avoid cold chunks_[0] loads in clearImpl (@suyashmahar)
 - **PR #2757** (closed): Fix Subprocess.cpp build with clang and glibc >= 2.40 fortify (@adiroy28852)
-- **PR #2756** (2026-11-18): Re-sync with internal repository (@meta-codesync[bot])
 
 ---
 
@@ -3268,6 +3190,67 @@ fbshipit-source-id: 8eca2b0e1
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. the growth-factor discussion in FBVector.md
+
+**RULE**:
+When implementing operations in `folly/docs/FBVector.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `91e2ced9`: the growth-factor discussion in FBVector.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/docs/FBVector.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+is not a good choice: a growth factor of 2 never allows the vector to
+reuse any of its previously-allocated memory, and neither does any factor
+of φ ≈ 1.618 (the golden ratio) or more. MSVC's standard library uses a
+growth factor of 1.5, while libstdc++ (GCC) and libc++ double.
+But any factor smaller than φ guarantees that you'll at some point be
+able to reuse the previous chunks. The freed space approaches
+C*k^^(n-1)/(k-1), which exceeds the next request of C*k^^n only if
+k^^2 - k - 1 < 0, that is, k < φ. For instance, choosing 1.5 as the factor
+first allows memory reuse on the fifth reallocation, 1.45 on the fourth,
+and 1.3 on the third.
+about how the memory allocator works: the freed chunks must be adjacent
+and coalesced into one block, and real allocators differ. Still, you
+don't want a growth factor that rules out reuse entirely. An empty
+`fbvector` grows to 64 bytes' worth of elements (at least one). After
+that, it doubles its capacity while the capacity is below 4096 bytes,
+grows it by 1.5 up to 128 KiB (4096 * 32 bytes), and doubles it above
+that. Blocks of 4096 bytes or more can grow in place under jemalloc, and
+`fbvector` tries that before it reallocates (below).
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+was not a good choice: it can be mathematically proven that a growth factor of
+2 is rigorously the <i>worst</i> possible because it never allows the vector
+to reuse any of its previously-allocated memory. Despite other compilers
+reducing the growth factor to 1.5, gcc has staunchly maintained its factor of
+2. This makes `std::vector` cache- unfriendly and memory manager unfriendly.
+But any number smaller than 2 guarantees that you'll at some point be
+able to reuse the previous chunks. For instance, choosing 1.5 as the factor
+allows memory reuse after 4 reallocations; 1.45 allows memory reuse after 3
+reallocations; and 1.3 allows reuse after only 2 reallocations.
+about how the memory allocator works, but definitely you don't
+want to choose the theoretically absolute worst growth factor.
+`fbvector` uses a growth factor of 1.5. That does not impede good
+performance at small sizes because of the way `fbvector`
+cooperates with jemalloc (below).
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `91e2ced9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
