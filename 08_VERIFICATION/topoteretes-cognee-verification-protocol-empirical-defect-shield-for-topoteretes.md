@@ -4,22 +4,22 @@
 {
   "source_repository": "topoteretes/cognee",
   "source_url": "https://github.com/topoteretes/cognee",
-  "source_version": "7b4d0345",
+  "source_version": "8754cb17",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T17:56:13.528Z",
+  "timestamp": "2026-12-16T23:18:29.991Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-topoteretes-cognee",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `7b4d0345`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T17:56:13.528Z`  
+> **Provenance**: Harvested from [topoteretes/cognee](https://github.com/topoteretes/cognee) (Revision: `8754cb17`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T23:18:29.991Z`  
 > **Learning ID**: `learn-github-topoteretes-cognee`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `topoteretes/cognee` (Commit: `7b4d0345`)
+- **Target Repository**: `topoteretes/cognee` (Commit: `8754cb17`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/topoteretes-cognee-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/topoteretes/cognee](https://github.com/topoteretes/cognee))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T17:56:11.536Z  
+> **Harvest Timestamp**: 2026-12-16T23:18:27.929Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Cognee is the open-source agent memory SDK. Give your AI agents persistent long-term for free
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 34012 stars
+- **Stars / Engagement**: 34044 stars
 
 ---
 
@@ -1536,128 +1536,903 @@ class DescriptorConnector(Connector):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b4d0345` (2026-12-14)
-**Commit Message**: chore(mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13 (#7176)
-
-<!-- .github/pull_request_template.md -->
+### Incident Patch 1: `8754cb17` (2026-12-16)
+**Commit Message**: fix(deps): Cap torch below 2.16 for GLiNER, release v1.6.15 (SDK-2164) (#7225)
 
 ## Description
-<!--
-Please provide a clear, human-generated description of the changes in
-this PR.
-DO NOT use AI-generated descriptions. We want to understand your thought
-process and reasoning.
--->
-MCP release
 
-## Acceptance Criteria
-<!--
-* Key requirements to the new feature or modification;
-* Proof that the changes work and meet the requirements;
--->
+Hotfix: a fresh install with no LLM key fails on its first `cognify()`
+since PyTorch 2.16.0 was published on the PyTorch CPU index (16
+December, between 15:16 and 15:26 UTC). This caps torch below 2.16 for
+the GLiNER runtime and bumps cognee to 1.6.15 so the fix can be
+released. Linear: SDK-2164.
 
-## Type of Change
-<!-- Please check the relevant option -->
-- [ ] Bug fix (non-breaking change that fixes an issue)
-- [ ] New feature (non-breaking change that adds functionality)
-- [ ] Code refactoring
-- [ ] Other (please specify):
+The same two commits as #7224 (to `dev`), on a branch cut from `main`,
+so this PR carries none of the unreleased `dev` commits.
 
-## Screenshots
-<!-- ADD SCREENSHOT OF LOCAL TESTS PASSING-->
+**The failure**
 
-## Pre-submission Checklist
-<!-- Please check all boxes that apply before submitting your PR -->
-- [ ] **I have tested my changes thoroughly before submitting this PR**
-(See `CONTRIBUTING.md`)
-- [ ] **This PR contains minimal changes necessary to address the
-issue/feature**
-- [ ] My code follows the project's coding standards and style
-guidelines
-- [ ] I have added tests that prove my fix is effective or that my
-feature works
-- [ ]
-
-**File**: `cognee-mcp/README.md` (modified, +1/-1)
-```diff
-@@ -806,7 +806,7 @@ In order to use local cognee:
-     #"cognee[postgres-binary,docs,neo4j] @ file:/path/to/your/cognee"
-     ```
-     Replace `/path/to/your/cognee` with the absolute path to your cognee checkout, and
--    comment out the released `"cognee[...]==1.6.12"` line directly below it —
-+    comment out the released `"cognee[...]==1.6.13"` line directly below it —
-     otherwise both requirements apply and uv resolves the published package instead.
- 
- 2. Install dependencies with uv in the mcp folder
+```
+CognifyFailedError: Cognify failed for dataset '['keyless']': ValueError: Could not find
+DebertaV2Model neither in <module 'transformers.models.deberta_v2'> nor in <module 'transformers'>!
 ```
 
-**File**: `cognee-mcp/pyproject.toml` (modified, +2/-2)
+**Cause**
+- torch 2.16.0 removed `torch.jit.script` (2.15 only warned that it is
+deprecated).
+- transformers 4.57.6, the last 4.x release, still decorates functions
+in its DeBERTa-v2 model code with `@torch.jit.script`. On torch 2.16
+that module fails to import, and transformers then hides
+`DebertaV2Model`.
+- The GLiNER model (`fastino/gliner2.5-base-v1`) is built on DeBERTa-v2,
+so it cannot load.
+- The `gliner` extra asked for `torch>=2.1,<3`, so every new
+
+**File**: `pyproject.toml` (modified, +8/-3)
 ```diff
-@@ -1,6 +1,6 @@
+@@ -1,7 +1,7 @@
  [project]
- name = "cognee-mcp"
--version = "0.5.12"
-+version = "0.5.13"
- description = "Cognee MCP server"
- readme = "README.md"
- # Upper bound is real, not defensive: cognee[docs] -> unstructured -> spacy, and
-@@ -11,7 +11,7 @@ requires-python = ">=3.10,<3.14"
+ name = "cognee"
+ 
+-version = "1.6.14"
++version = "1.6.15"
+ description = "Cognee - is a library for enriching LLM context with a semantic layer for better understanding and reasoning."
+ authors = [
+     { name = "Vasilije Markovic" },
+@@ -300,9 +300,14 @@ docling-full = ["docling>=2.116,<3", "transformers>=4.55"]
+ # Recommended for GLiNER users (torch from PyPI: the CUDA build on Linux). Without it, the
+ # first GLiNER cognify installs this same list itself (gliner_demo/install.py reads it from
+ # cognee's metadata), taking torch from the PyTorch CPU index. torch is listed explicitly
+-# for that (gliner2[local] requires the same range). protobuf + sentencepiece are needed
++# for that (gliner2[local] itself allows torch<3). protobuf + sentencepiece are needed
+ # by the DeBERTa tokenizer fallback.
+-gliner = ["gliner2[local]>=2.0.0,<3", "torch>=2.1,<3", "protobuf>=5.29.6", "sentencepiece>=0.2.0"]
++# torch<2.16: torch 2.16 removed torch.jit.script, which transformers 4.x still calls when
++# it imports DeBERTa-v2, the encoder of the GLiNER model, so the model fails to load
++# ("Could not find DebertaV2Model"). Core holds transformers at 4.x through its
++# huggingface-hub and tokenizers ranges; raise this bound together with a move to
++# transformers 5.
++gliner = ["gliner2[local]>=2.0.0,<3", "torch>=2.1,<2.16", "protobuf>=5.29.6", "sentencepiece>=0.2.0"]
+ # Remote GLiNER worker transports (COGNEE_GLINER_TRANSPORT, gliner_demo/remote). HTTP needs
+ # no extra (httpx is a core dependency); neither needs torch or gliner2.
+ gliner-remote-grpc = ["grpcio>=1.60,<2", "protobuf>=5.29.6"]
+```
+
+**File**: `uv.lock` (modified, +2/-2)
+```diff
+@@ -1330,7 +1330,7 @@ wheels = [
+ 
+ [[package]]
+ name = "cognee"
+-version = "1.6.14"
++version = "1.6.15"
+ source = { editable = "." }
  dependencies = [
-     # For local cognee repo usage remove comment below and add absolute path to cognee. Then run `uv sync --reinstall` in the mcp folder on local cognee changes.
-     #"cognee[postgres,docs,neo4j] @ file:/Users/igorilic/Desktop/cognee",
--    "cognee[postgres-binary,docs,neo4j]==1.6.12",
-+    "cognee[postgres-binary,docs,neo4j]==1.6.13",
-     # FastMCP 3 ships tag-based visibility and the tool-search transform this
-     # server relies on; the FastMCP vendored in the `mcp` SDK is an older fork
-     # that has neither. `mcp` is still a direct dependency for its wire types.
+     { name = "aiofiles" },
+@@ -1711,7 +1711,7 @@ requires-dist = [
+     { name = "thrift", marker = "extra == 'evernote'", specifier = ">=0.21,<1" },
+     { name = "tiktoken", specifier = ">=0.8.0,<1.0.0" },
+     { name = "tokenizers", specifier = ">=0.22,<=0.23.0" },
+-    { name = "torch", marker = "extra == 'gliner'", specifier = ">=2.1,<3" },
++    { name = "torch", marker = "extra == 'gliner'", specifier = ">=2.1,<2.16" },
+     { name = "transformers", marker = "extra == 'docling-full'", specifier = ">=4.55" },
+     { name = "transformers", marker = "extra == 'huggingface'", specifier = ">=4.46.3,<6" },
+     { name = "transformers", marker = "extra == 'ollama'", specifier = ">=4.46.3,<6" },
 ```
 
 ---
 
-### Incident Patch 2: `5ee35da4` (2026-12-14)
-**Commit Message**: chore(mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13
+### Incident Patch 2: `7b6fc4c0` (2026-12-14)
+**Commit Message**: fix(web_scraper): Connect default URL fetches only to checked addresses (SDK-2119) (#7187)
 
-**File**: `cognee-mcp/README.md` (modified, +1/-1)
+## Description
+
+Linear: SDK-2119
+
+`DefaultUrlCrawler.fetch_urls` checks a URL's host with
+`validate_outbound_url`, then its HTTPX client looks the host up again
+when it connects. A host can resolve to a public address for the check
+and to an internal one for the connection (DNS rebinding). #7185 closed
+this for the Playwright path; the default fetch, used by URL ingestion
+through `add`/`remember`, MCP and the SDK, still had it.
+
+**What changes:**
+- The default crawler's client uses `PublicHTTPTransport`, which #7185
+added. It resolves and checks the host when it opens each connection,
+and connects to the address it checked. This covers the page fetch and
+the robots.txt fetch.
+- Environment proxies (`HTTP_PROXY`, `HTTPS_PROXY`) are no longer used
+by this client (`trust_env=False`), since a proxy resolves the host
+itself, outside the check. The Playwright path already works this way.
+- **New settings, from #6843 (Nikola Živković, co-author of the second
+commit):**
+- `WEB_SCRAPER_PROXY_URL` (or `proxy_url` on `DefaultCrawlerConfig`)
+sends every fetch through an explicit egress proxy. The proxy 
+
+**File**: `.env.template` (modified, +9/-0)
 ```diff
-@@ -806,7 +806,7 @@ In order to use local cognee:
-     #"cognee[postgres-binary,docs,neo4j] @ file:/path/to/your/cognee"
-     ```
-     Replace `/path/to/your/cognee` with the absolute path to your cognee checkout, and
--    comment out the released `"cognee[...]==1.6.12"` line directly below it —
-+    comment out the released `"cognee[...]==1.6.13"` line directly below it —
-     otherwise both requirements apply and uv resolves the published package instead.
+@@ -794,6 +794,15 @@ LITELLM_LOG="ERROR"
  
- 2. Install dependencies with uv in the mcp folder
+ WEB_SCRAPER_TIMEOUT=15.0
+ WEB_SCRAPER_MAX_DELAY=10.0
++# Egress proxy for URL fetching (default and Playwright). HTTP_PROXY/HTTPS_PROXY
++# are not used. The proxy resolves hosts and connects, so it must block internal
++# destinations itself; cognee still refuses URLs it can see are internal.
++#WEB_SCRAPER_PROXY_URL=http://proxy.example.com:3128
++# PEM file of the certificate authorities to trust for URL fetching, e.g. for a
++# proxy that re-signs TLS. It replaces the default trusted CAs, so include public
++# CAs too if sites are also fetched directly. It also verifies an https:// proxy's
++# own certificate. SSL_CERT_FILE and SSL_CERT_DIR are not used. Verification stays on.
++#WEB_SCRAPER_CA_BUNDLE=/path/to/ca.pem
+ 
+ # -- API-based URL fetching. Tavily is used when TAVILY_API_KEY is set,
+ #    otherwise Keenable when KEENABLE_API_KEY is set, otherwise the default crawler.
 ```
 
-**File**: `cognee-mcp/pyproject.toml` (modified, +2/-2)
+**File**: `cognee/tasks/web_scraper/config.py` (modified, +4/-0)
 ```diff
-@@ -1,6 +1,6 @@
- [project]
- name = "cognee-mcp"
--version = "0.5.12"
-+version = "0.5.13"
- description = "Cognee MCP server"
- readme = "README.md"
- # Upper bound is real, not defensive: cognee[docs] -> unstructured -> spacy, and
-@@ -11,7 +11,7 @@ requires-python = ">=3.10,<3.14"
- dependencies = [
-     # For local cognee repo usage remove comment below and add absolute path to cognee. Then run `uv sync --reinstall` in the mcp folder on local cognee changes.
-     #"cognee[postgres,docs,neo4j] @ file:/Users/igorilic/Desktop/cognee",
--    "cognee[postgres-binary,docs,neo4j]==1.6.12",
-+    "cognee[postgres-binary,docs,neo4j]==1.6.13",
-     # FastMCP 3 ships tag-based visibility and the tool-search transform this
-     # server relies on; the FastMCP vendored in the `mcp` SDK is an older fork
-     # that has neither. `mcp` is still a direct dependency for its wire types.
+@@ -34,3 +34,7 @@ class DefaultCrawlerConfig(BaseModel):
+     playwright_js_wait: float = 0.8
+     robots_cache_ttl: float = 3600.0
+     join_all_matches: bool = False
++    # Egress proxy and CA bundle; when unset, WEB_SCRAPER_PROXY_URL and
++    # WEB_SCRAPER_CA_BUNDLE apply. See DefaultUrlCrawler.
++    proxy_url: str | None = None
++    ca_bundle: str | None = None
+```
+
+**File**: `cognee/tasks/web_scraper/default_url_crawler.py` (modified, +44/-5)
+```diff
+@@ -57,14 +57,18 @@
+ SKIPPED_RESPONSE_HEADERS = frozenset({"content-encoding", "content-length", "transfer-encoding"})
+ 
+ 
+-async def _browser_http_client(timeout: float) -> httpx.AsyncClient:
++async def _browser_http_client(
++    timeout: float, proxy_url: str | None = None, ca_bundle: str | None = None
++) -> httpx.AsyncClient:
+     """HTTP client for the browser's requests; every connection it opens is checked.
+ 
+     It follows redirects as a browser does (a 303, or a 301/302 after a POST,
+     becomes a GET), and each hop connects through the same check.
+     """
+     # Building the SSL context reads the CA store, which blocks.
+-    transport = await asyncio.to_thread(PublicHTTPTransport)
++    transport = await asyncio.to_thread(
++        PublicHTTPTransport, proxy_url=proxy_url, ca_bundle=ca_bundle
++    )
+     return httpx.AsyncClient(
+         transport=transport,
+         timeout=timeout,
+@@ -159,6 +163,8 @@ def __init__(
+         retry_delay_factor: float = 0.5,
+         headers: dict[str, str] | None = None,
+         robots_cache_ttl: float = 3600.0,
++        proxy_url: str | None = None,
++        ca_bundle: str | None = None,
+     ):
+         """Initialize the DefaultUrlCrawler.
+ 
+@@ -171,6 +177,12 @@ def __init__(
+             retry_delay_factor: Multiplier for exponential backoff on retries.
+             headers: HTTP headers for requests (defaults to User-Agent: Cognee-Scraper/1.0).
+             robots_cache_ttl: Time-to-live for robots.txt cache in seconds.
++            proxy_url: Egress proxy for every fetch (defaults to WEB_SCRAPER_PROXY_URL).
++                The proxy resolves and connects, so it must enforce the destination
++                policy; URLs are still checked here first.
++            ca_bundle: PEM file of certificate authorities to trust (defaults to
++                WEB_SCRAPER_CA_BUNDLE), e.g. for a proxy that re-signs TLS. It
++                replaces the default trusted CAs.
+         """
+         self.concurrency = concurrency
+         self._sem = asyncio.Semaphore(concurrency)
+@@ -185,18 +197,42 @@ def __init__(
+             "Accept-Language": "en-US,en;q=0.9",
+         }
+         self.robots_cache_ttl = robots_cache_ttl
++        self.proxy_url = proxy_url or os.getenv("WEB_SCRAPER_PROXY_URL") or None
++        self.ca_bundle = ca_bundle or os.getenv("WEB_SCRAPER_CA_BUNDLE") or None
++        if self.proxy_url:
++            logger.warning(
++                "Web scraper fetches go through the configured proxy, which resolves "
++                "and connects; it must block internal destinations itself."
++            )
+         self._last_request_time_per_domain: dict[str, float] = {}
+         self._robots_cache: dict[str, RobotsTxtCache] = {}
+         self._client: httpx.AsyncClient | None = None
++        # fetch_urls runs its URLs concurrently; one of them creates the client.
++        self._client_lock = asyncio.Lock()
+         self._robots_lock = asyncio.Lock()
+ 
+     async def _ensure_client(self):
+         """Initialize the HTTP client if not already created."""
+-        if self._client is None:
++        async with self._client_lock:
++            if self._client is not None:
++                return
++            # Every connection goes to an address PublicHTTPTransport checked when it
++            # opened it, so a host that resolves differently after fetch_urls' check
++            # (DNS rebinding) cannot reach an internal address. Environment proxies
++            # are not used: a proxy would resolve the host itself, outside the check.
++            # An explicit proxy_url is used instead when configured.
+             # follow_redirects stays disabled so a public URL cannot redirect the
+             # server to an internal address, bypassing the SSRF host validation.
++            # Building the SSL context reads the CA store, which blocks.
++            transport = await asyncio.to_thread(
++                PublicHTTPTransport, proxy_url=self.proxy_url, ca_bundle=self.ca_bundle
++            )
+             self._client = httpx.AsyncClient(
+-                timeout=self.timeout, headers=self.headers, follow_redirects=False
++                transport=transport,
++                timeout=self.timeout,
++                headers=self.headers,
++                follow_redirects=False,
++                trust_env=False,
+             )
+ 
+     async def close(self):
+@@ -416,6 +452,9 @@ async def _fetch_httpx(self, url: str) -> str:
+                     f"Successfully fetched {url} (status={resp.status_code}, size={len(resp.text)} bytes)"
+                 )
+                 return resp.text
++            except SSRFProtectionError:
++                # A blocked target stays blocked; retrying would only repeat the request.
++                raise
+             except Exception as exc:
+                 attempt += 1
+                 if attempt > self.max_retries:
+@@ -509,7 +548,7 @@ async def guard_request(route) -> None:
+             redirected_navigation = None
+             follow_up = None
+ 
+```
+
+**File**: `cognee/tasks/web_scraper/public_http_transport.py` (modified, +40/-8)
+```diff
+@@ -6,9 +6,13 @@
+ socket, and connects to an address it checked. Redirects and retries open their
+ sockets through the same check. The pool stays keyed by the original origin, so
+ TLS connections are never shared between names that resolve to the same address.
++
++An operator can instead send every connection through an explicit egress proxy,
++which then resolves and connects, and must enforce the destination policy itself.
+ """
+ 
+ import asyncio
++import ssl
+ 
+ import httpcore
+ import httpx
+@@ -67,17 +71,45 @@ async def sleep(self, seconds):
+ class PublicHTTPTransport(httpx.AsyncHTTPTransport):
+     """HTTPX transport whose every connection goes through ``PublicNetworkBackend``.
+ 
+-    Environment proxies are not used: a proxy would resolve the host itself,
+-    outside this check.
++    Environment proxies (``HTTP_PROXY``, ``HTTPS_PROXY``) are not used: a proxy
++    resolves the host itself, outside this check.
++
++    Args:
++        proxy_url: Explicit egress proxy. Every connection goes through it, so the
++            proxy resolves and connects and must enforce the destination policy.
++            Each request URL is still checked here first.
++        ca_bundle: PEM file of certificate authorities to trust, e.g. for a proxy
++            that re-signs TLS. It replaces the default trusted CAs. It also
++            verifies an ``https://`` proxy's own certificate. Certificate and
++            hostname verification stay on.
+     """
+ 
+-    def __init__(self):
+-        super().__init__(trust_env=False)
+-        # HTTPX does not expose httpcore's network_backend argument. Keep its SSL
+-        # context, limits and exception mapping, and replace only DNS and TCP.
+-        # test_public_http_transport covers this hook across dependency upgrades.
+-        self._pool._network_backend = PublicNetworkBackend()
++    def __init__(self, *, proxy_url: str | None = None, ca_bundle: str | None = None):
++        ssl_context = ssl.create_default_context(cafile=ca_bundle) if ca_bundle else None
++        proxy = None
++        if proxy_url is not None:
++            # httpcore takes a TLS context for the proxy connection only for an
++            # https:// proxy.
++            proxy_tls = httpx.URL(proxy_url).scheme == "https"
++            proxy = httpx.Proxy(proxy_url, ssl_context=ssl_context if proxy_tls else None)
++        super().__init__(trust_env=False, proxy=proxy, verify=ssl_context or True)
++        self._proxy_url = proxy_url
++        if proxy_url is None:
++            # HTTPX does not expose httpcore's network_backend argument. Keep its SSL
++            # context, limits and exception mapping, and replace only DNS and TCP.
++            # test_public_http_transport covers this hook across dependency upgrades.
++            self._pool._network_backend = PublicNetworkBackend()
+ 
+     async def handle_async_request(self, request):
+         require_http_requests_allowed()  # Also applies to reused connections.
++        if self._proxy_url is not None:
++            # The proxy connects; still refuse a destination this process can see
++            # is internal, including each redirect hop.
++            try:
++                await asyncio.wait_for(
++                    validate_outbound_url(str(request.url)),
++                    request.extensions.get("timeout", {}).get("connect"),
++                )
++            except asyncio.TimeoutError as error:
++                raise httpx.ConnectTimeout("DNS deadline exceeded", request=request) from error
+         return await super().handle_async_request(request)
+```
+
+**File**: `cognee/tasks/web_scraper/utils.py` (modified, +2/-0)
+```diff
+@@ -88,6 +88,8 @@ async def fetch_page_content(
+             retry_delay_factor=default_crawler_config.retry_delay_factor,
+             headers=default_crawler_config.headers,
+             robots_cache_ttl=default_crawler_config.robots_cache_ttl,
++            proxy_url=default_crawler_config.proxy_url,
++            ca_bundle=default_crawler_config.ca_bundle,
+         )
+         try:
+             logger.info(
+```
+
+**File**: `cognee/tests/unit/tasks/web_scraper/test_default_fetch_dns_pinning.py` (added, +224/-0)
+```diff
+@@ -0,0 +1,224 @@
++"""DefaultUrlCrawler's default (non-Playwright) fetch connects only to checked addresses,
++or, when configured, only through the explicit egress proxy.
++
++DNS is faked through the resolver the SSRF check uses, and TCP through httpcore's
++network backend, so the test sees every address a connection is opened to.
++"""
++
++import ipaddress
++import ssl
++
++import httpcore
++import httpx
++import pytest
++
++from cognee.tasks.web_scraper import default_url_crawler as crawler_module
++from cognee.tasks.web_scraper import public_http_transport
++from cognee.tasks.web_scraper import ssrf_protection as ssrf
++from cognee.tasks.web_scraper.default_url_crawler import DefaultUrlCrawler
++from cognee.tasks.web_scraper.public_http_transport import PublicHTTPTransport
++from cognee.tasks.web_scraper.ssrf_protection import SSRFProtectionError
++
++PUBLIC_IP = ipaddress.ip_address("93.184.216.34")
++INTERNAL_IP = ipaddress.ip_address("10.0.0.1")
++URL = "http://public.example/page"
++PAGE = b"<html><body>public page</body></html>"
++PROXY = "http://10.1.2.3:3128"
++
++
++class Stream(httpcore.AsyncNetworkStream):
++    """Answers /robots.txt with 404 and any other path with PAGE."""
++
++    def __init__(self):
++        self.response = b""
++
++    async def write(self, buffer, timeout=None):
++        # Origin-form ("GET /robots.txt") or, through a proxy, absolute-form.
++        if b"/robots.txt " in buffer.split(b"\r\n", 1)[0]:
++            self.response = b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n"
++        else:
++            self.response = (
++                b"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n"
++                + f"Content-Length: {len(PAGE)}\r\n\r\n".encode()
++                + PAGE
++            )
++
++    async def read(self, max_bytes, timeout=None):
++        data, self.response = self.response, b""
++        return data
++
++    async def aclose(self):
++        pass
++
++    def get_extra_info(self, info):
++        return None
++
++
++@pytest.fixture
++def network(monkeypatch):
++    """Fake DNS answers (popped per lookup, the last one repeats) and record connects."""
++    monkeypatch.setenv("ALLOW_HTTP_REQUESTS", "true")
++    answers: list[list] = []
++    connects: list[str] = []
++    lookups: list[str] = []
++
++    async def resolve(host):
++        lookups.append(host)
++        return answers.pop(0) if len(answers) > 1 else answers[0]
++
++    async def connect_tcp(self, host, port, **kwargs):
++        connects.append(host)
++        return Stream()
++
++    monkeypatch.setattr(ssrf, "_resolve_host_ips", resolve)
++    monkeypatch.setattr(httpcore.AnyIOBackend, "connect_tcp", connect_tcp)
++    return answers, connects, lookups
++
++
++def _crawler() -> DefaultUrlCrawler:
++    return DefaultUrlCrawler(crawl_delay=0, max_retries=2, retry_delay_factor=0)
++
++
++@pytest.mark.asyncio
++async def test_fetch_connects_to_the_checked_address(network):
++    answers, connects, _ = network
++    answers.append([PUBLIC_IP])
++    crawler = _crawler()
++    try:
++        results = await crawler.fetch_urls(URL)
++    finally:
++        await crawler.close()
++
++    assert results[URL] == PAGE.decode()
++    # robots.txt and the page may share a connection; it goes to the checked address.
++    assert connects and set(connects) == {str(PUBLIC_IP)}
++
++
++@pytest.mark.asyncio
++async def test_host_rebound_to_internal_address_after_the_check_is_never_connected(network):
++    answers, connects, lookups = network
++    # Public when fetch_urls checks the URL, internal for every lookup after.
++    answers.extend([[PUBLIC_IP], [INTERNAL_IP]])
++    crawler = _crawler()
++    try:
++        results = await crawler.fetch_urls(URL)
++    finally:
++        await crawler.close()
++
++    assert results[URL] == ""
++    assert connects == []
++    # fetch_urls' check, robots.txt (when protego is installed) and one page
++    # attempt: a blocked fetch is not retried.
++    robots_lookups = 0 if crawler_module.Protego is None else 1
++    assert len(lookups) == 2 + robots_lookups
++
++
++@pytest.mark.asyncio
++async def test_environment_proxy_is_not_used(network, monkeypatch):
++    # A proxy resolves the host itself, outside the check.
++    monkeypatch.setenv("HTTP_PROXY", "http://169.254.169.254:80")
++    answers, connects, _ = network
++    answers.append([PUBLIC_IP])
++    crawler = _crawler()
++    try:
++        results = await crawler.fetch_urls(URL)
++    finally:
++        await crawler.close()
++
++    assert results[URL] == PAGE.decode()
++    assert set(connects) == {str(PUBLIC_IP)}
++
++
++@pytest.mark.asyncio
++async def test_configured_proxy_carries_every_fetch(network, monkeypatch):
++    monkeypatch.setenv("WEB_SCRAPER_PROXY_URL", PROXY)
++    answers, connects, _ = network
++    answers.append([PUBLIC_IP])
++    crawler = _crawler()
++    try:
++        results = await crawler.fetch_urls(URL)
++    finally:
++        await crawler.close()
++
++    assert results[URL] == PAGE.decode()
++    assert connects and set(connects) == {"10.1.2.3"}
++
++
++@pytest.mark.asyncio
++async def test_pr
+```
+
+**File**: `cognee/tests/unit/tasks/web_scraper/test_playwright_ssrf_guard.py` (modified, +1/-1)
+```diff
+@@ -233,7 +233,7 @@ def serve(self, request: httpx.Request) -> httpx.Response:
+ def fake_playwright(monkeypatch) -> FakePlaywright:
+     fake = FakePlaywright()
+ 
+-    async def browser_http_client(timeout: float) -> httpx.AsyncClient:
++    async def browser_http_client(timeout: float, proxy_url=None, ca_bundle=None):
+         return httpx.AsyncClient(
+             transport=httpx.MockTransport(fake.serve),
+             follow_redirects=True,
+```
+
+---
+
+### Incident Patch 3: `c75e5ca1` (2026-12-15)
+**Commit Message**: fix: Answer recall on empty knowledge graphs instead of 404 (CLO-1781) (#7055)
+
+## Summary
+`recall()` and `POST /api/v1/recall` over datasets that exist but whose
+knowledge graphs are all empty now answer 200 instead of `NoDataError`
+(404), while `RECALL_WARMUP_SHORTCIRCUIT` is on (the default). Agent
+plugins call recall every turn; the 404 ended the turn and, in
+multi-source recalls, dropped the session hits.
+
+- The search raises `NoSearchableMemoryError` (a `NoDataError`, still
+404) carrying one `DatasetNoDataError` per dataset, each keeping the
+retriever's own error, and `every_graph_is_empty`. Without backend
+access control the shared graph is checked once and each searched
+dataset is named, as with access control on.
+- Recall catches it only when every searched graph is empty: a
+graph-only recall gets the existing `source="system"` marker with status
+`memory_warming_up`, its text the search's per-dataset reason (for
+example "holds 1 data item(s) but its knowledge graph is empty; run
+cognify"); multi-source and `only_context` recalls get no graph items.
+- A routed BROAD guess (a "how many" question) that finds no document
+text in a populated graph retries as HYBRID, decided on 
+
+**File**: `.agents/skills/cognee-recall/SKILL.md` (modified, +16/-7)
+```diff
+@@ -152,20 +152,29 @@ and appends hits with `source="skills"`. Disable with
+ 
+ - **Permissions change what you get back.** With no `datasets`, recall
+   searches only datasets the user can read, so a user without grants gets
+-  one `source="system"` `memory_warming_up` marker from a graph-only recall
++  one `source="system"` marker (`memory_warming_up`, `memory_staged` or `memory_empty`) from a graph-only recall
+   (with `only_context=True` or `RECALL_WARMUP_SHORTCIRCUIT=false` it gets
+-  `[]`; with session sources included only the graph lane is empty, and
+-  session and trace hits still come back). Asking for a dataset **id** the user cannot read raises
++  `[]`; with session sources included the marker follows the session and
++  trace hits, which still come back). Asking for a dataset **id** the user cannot read raises
+   `PermissionDeniedError` (HTTP 403). Dataset **names** resolve only among
+   the user's own datasets, so a name that is not theirs (even one shared
+   with them) raises `DatasetNotFoundError`; use `dataset_ids` for shared
+   datasets. See the `cognee-permissions` skill.
+ - **"Memory warming up".** On an empty graph, a graph-only recall (no
+   session sources, not `only_context`) returns one `source="system"` item
+-  with `status="memory_warming_up"` (or `"build_failed"` plus
+-  `error_message`) instead of results; a multi-source recall just returns
+-  no graph results. Wait for the
+-  remember to finish, or check why it failed.
++  with `status="memory_empty"` when nothing was added (add data and run
++  cognify), `"memory_warming_up"` while a build has indexed nothing yet, or
++  `"build_failed"` plus `error_message`, instead of results; when the search
++  found the graph empty the status is `memory_staged` (data added, never
++  cognified: run cognify) or `memory_empty`, and its `text` names each
++  dataset; while a build runs over that empty graph (a rebuild after
++  `forget(memory_only=True)`) it is `memory_warming_up`. A multi-source recall gets the same item after its other
++  results. An `only_context` recall just returns no graph results;
++  `cognee.datasets.get_memory_status(dataset_ids)` says why (`empty` or
++  `staged`).
++  Wait for the remember to finish, or check why it failed. `search()`
++  raises `NoDataError` (HTTP 404) for the same state, and so does recall
++  with `RECALL_WARMUP_SHORTCIRCUIT=false`.
+ - **Hybrid silently becomes graph completion** when you pass
+   `neighborhood_depth` or `feedback_influence > 0` (including a nonzero
+   `DEFAULT_FEEDBACK_INFLUENCE`), or the chunk collection is missing.
+```
+
+**File**: `.env.template` (modified, +11/-5)
+```diff
+@@ -646,11 +646,17 @@ RAISE_INCREMENTAL_LOADING_ERRORS=True
+ #TEXT_TO_SQL_MAX_AFFECTED_ROWS=50
+ 
+ ########## Recall warm-up short-circuit ########################################
+-# When the target datasets have never been through any pipeline, recall's
+-# graph lane returns a single "memory_warming_up" marker entry (or, in
+-# multi-source recalls, an empty graph contribution) instead of running the
+-# search machinery. Warm verdicts are cached in-process for the TTL; cold
+-# verdicts are re-probed on every recall.
++# When the target datasets have no knowledge graph and no indexed chunks,
++# recall's graph lane returns a single marker entry ("memory_empty" when
++# nothing was added; "memory_warming_up" while a build has indexed nothing yet;
++# "memory_staged" or "memory_empty" when the search found the graph empty and
++# no build runs ("memory_warming_up" while one does);
++# "build_failed" when the last build failed; appended after the other results
++# of a multi-source recall; nothing in only_context recalls) instead of a
++# NoDataError (404). false restores the 404. A warm verdict from a completed graph build is cached in-process for the
++# TTL; cold verdicts and data that is only staged are re-probed on every
++# recall. A value that does not parse fails every recall that searches the
++# graph and stops the API server at start.
+ #RECALL_WARMUP_SHORTCIRCUIT=true
+ #RECALL_WARMUP_THRESHOLD=1
+ #RECALL_WARMUP_CACHE_TTL=60
+```
+
+**File**: `cognee/api/client.py` (modified, +5/-0)
+```diff
+@@ -163,6 +163,11 @@ async def lifespan(app: FastAPI):
+     from cognee.modules.improve import get_improve_config
+ 
+     get_improve_config()
++    # Same for RECALL_WARMUP_*: the recall route answers a ValueError with a 422
++    # for an invalid scope, which would blame the caller for the server's config.
++    from cognee.modules.recall.config import get_recall_config
++
++    get_recall_config()
+ 
+     from cognee.tasks.ingestion.save_data_item_to_storage import local_file_paths_configured
+ 
+```
+
+**File**: `cognee/api/v1/recall/recall.py` (modified, +177/-46)
+```diff
+@@ -14,6 +14,7 @@
+ from cognee.infrastructure.databases.vector.embeddings.config import EmbeddingConfig
+ from cognee.infrastructure.llm.config import LLMConfig
+ from cognee.memory.entries import normalize_scope
++from cognee.modules.cognify.memory_status import MEMORY_EMPTY, MEMORY_STAGED, get_memory_status
+ from cognee.modules.data.exceptions import DatasetNotFoundError
+ from cognee.modules.data.methods import get_authorized_existing_datasets
+ from cognee.modules.engine.models.node_set import NodeSet
+@@ -29,7 +30,13 @@
+     new_span,
+ )
+ from cognee.modules.operations import get_current_operation, record_operation
+-from cognee.modules.recall.methods.graph_warmup import STATE_BUILD_FAILED, STATE_PARTIAL
++from cognee.modules.recall.methods.graph_warmup import (
++    STATE_BUILD_FAILED,
++    STATE_EMPTY,
++    STATE_NEVER_BUILT,
++    STATE_PARTIAL,
++    WarmupProbe,
++)
+ from cognee.modules.recall.types.RecallResponse import (
+     RecallResponse,
+     ResponseAgentTraceEntry,
+@@ -50,6 +57,7 @@
+ from cognee.modules.search.dataset_routing import validate_max_routed_datasets
+ from cognee.modules.search.exceptions import UnsupportedSearchTypeError
+ from cognee.modules.search.methods.node_name_scope import node_name_scope
++from cognee.modules.search.methods.search import NoSearchableMemoryError
+ from cognee.modules.search.models.SearchResultPayload import SearchResultPayload
+ from cognee.modules.search.types import SearchResult, SearchType
+ from cognee.modules.search.types.SearchType import resolve_deprecated_search_type
+@@ -85,6 +93,19 @@ def _code_hits(payloads: list[SearchResultPayload]) -> list[SearchResultPayload]
+     ]
+ 
+ 
++def _broad_found_no_text(error: NoSearchableMemoryError) -> bool:
++    """BROAD found no document text in any searched dataset, and a graph holds data.
++
++    The search reports each dataset's BroadNoTextError inside the error; a
++    populated graph may still answer another search type (code, custom
++    DataPoints). When every graph is empty no search type can answer.
++    """
++    return not error.every_graph_is_empty and all(
++        isinstance(dataset_error.retriever_error, BroadNoTextError)
++        for dataset_error in error.dataset_errors
++    )
++
++
+ def _ambiguous_code_entry(
+     marker: dict,
+     *,
+@@ -174,7 +195,8 @@ def _is_ambiguous_code_entry(entry: RecallResponse) -> bool:
+ def _warmup_marker(probe, recall_config) -> ResponseMarkerEntry:
+     """The ``source="system"`` item recall returns instead of searching a memory with no graph.
+ 
+-    ``build_failed`` names the failure of the last build; otherwise the memory
++    ``build_failed`` names the failure of the last build; ``memory_empty`` says
++    nothing was added (no dataset, or no pipeline ever ran); otherwise the memory
+     is still warming up.
+     """
+     if probe.state == STATE_BUILD_FAILED:
+@@ -187,6 +209,12 @@ def _warmup_marker(probe, recall_config) -> ResponseMarkerEntry:
+             f"datasets ended in an error ({failure_desc}). Fix the cause "
+             "and re-run remember() or cognify()."
+         )
++    elif probe.state == STATE_EMPTY:
++        status = f"memory_{MEMORY_EMPTY}"
++        text = (
++            "No searchable memory: nothing has been added for the requested "
++            "datasets; add data and run cognify before searching."
++        )
+     else:
+         status = "memory_warming_up"
+         text = (
+@@ -204,6 +232,35 @@ def _warmup_marker(probe, recall_config) -> ResponseMarkerEntry:
+     )
+ 
+ 
++def _empty_graph_status(error: NoSearchableMemoryError) -> str:
++    """The ``memory_<state>`` status for searched graphs that are all empty.
++
++    ``memory_staged`` when any searched dataset holds data items that were never
++    built (run cognify), else ``memory_empty`` (nothing was added, or there is no
++    dataset): the states ``GET /api/v1/datasets/status/memory`` reports, so a client
++    that waits on ``memory_warming_up`` never waits on data that nothing is building.
++    """
++    staged = any(dataset_error.data_item_count for dataset_error in error.dataset_errors)
++    return f"memory_{MEMORY_STAGED if staged else MEMORY_EMPTY}"
++
++
++async def _empty_graph_marker(error: NoSearchableMemoryError, recall_config) -> ResponseMarkerEntry:
++    """The marker for searched graphs that are all empty, as the search observed them.
++
++    A build that is running reads ``memory_warming_up`` whatever the data item
++    count says: the readiness check calls a dataset warm once any earlier run
++    completed (a ``forget(memory_only=True)`` leaves those rows), so it cannot see
++    the rebuild. The memory status cannot name the empty graph itself (it reads
++    ``ready`` after that forget with nothing running), so without a running
++    build the count decides: ``memory_staged`` or ``memory_empty``.
++    """
++    dataset_ids = [dataset_error.dataset.id for dataset_error in error.dataset_errors]
++    marker = _warmup_marker(WarmupProbe(STATE_NEVER_BUILT, 0), recall_config)
++    if any(status.is_acti
+```
+
+**File**: `cognee/modules/data/methods/__init__.py` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@
+ from .get_dataset import get_dataset
+ from .get_datasets import get_datasets
+ from .get_datasets_by_name import get_datasets_by_name
+-from .get_dataset_data import get_dataset_data, count_dataset_data
++from .get_dataset_data import get_dataset_data, count_dataset_data, count_datasets_data
+ from .get_data_ids_by_dataset import get_data_ids_by_dataset
+ from .get_dataset_data_by_content_hash import get_dataset_data_by_content_hash
+ from .get_selected_dataset_data import get_selected_dataset_data
+```
+
+**File**: `cognee/modules/data/methods/get_dataset_data.py` (modified, +19/-0)
+```diff
+@@ -75,6 +75,25 @@ async def count_dataset_data(dataset_id: UUID) -> int:
+         return result.scalar_one()
+ 
+ 
++async def count_datasets_data(dataset_ids: list[UUID]) -> dict[UUID, int]:
++    """Count the data rows of several datasets in one query; a dataset without rows maps to 0.
++
++    For callers that need many counts at once, where a ``count_dataset_data``
++    call per dataset would cost a round trip each.
++    """
++    db_engine = get_relational_engine()
++
++    async with db_engine.get_async_session() as session:
++        result = await session.execute(
++            select(Data.dataset_id, func.count())
++            .where(Data.dataset_id.in_(dataset_ids))
++            .group_by(Data.dataset_id)
++        )
++        counts = {dataset_id: count for dataset_id, count in result.all()}
++
++    return {dataset_id: counts.get(dataset_id, 0) for dataset_id in dataset_ids}
++
++
+ def pending_data_condition(dataset_id: UUID, pipeline_name: str):
+     """SQL equivalent of is_data_item_completed, including legacy/dict slots.
+ 
+```
+
+**File**: `cognee/modules/recall/config.py` (modified, +5/-2)
+```diff
+@@ -2,7 +2,9 @@
+ 
+ Currently holds the warm-up short-circuit: when a recall targets datasets
+ whose knowledge graph has never been built, the graph lane returns a cheap
+-"memory warming up" marker instead of spinning up search machinery.
++"memory warming up" marker instead of spinning up search machinery, and when
++the search finds every searched graph empty, recall answers with that state
++instead of NoDataError.
+ """
+ 
+ from functools import lru_cache
+@@ -12,7 +14,8 @@
+ 
+ class RecallConfig(BaseSettings):
+     # Kill switch for the graph-lane warm-up short-circuit. When off,
+-    # recall's graph lane behaves exactly as before.
++    # recall's graph lane behaves exactly as before: an empty graph raises
++    # NoDataError (404).
+     recall_warmup_shortcircuit: bool = True
+ 
+     # Minimum graph datapoint count considered "warm". Default 1: only
+```
+
+**File**: `cognee/modules/recall/methods/graph_warmup.py` (modified, +30/-16)
+```diff
+@@ -19,10 +19,13 @@
+   The probe carries that dataset's memory state and message (see
+   ``cognee.modules.cognify.memory_status``); recall searches at chunk level
+   and says the answers improve once extraction completes.
+-* ``never_built`` — no pipeline has ever touched the datasets (or none has
+-  finished or failed yet, or a build is still indexing).
++* ``empty`` — nothing to build from: the user can read no dataset, or no
++  pipeline ever ran for the target datasets.
++* ``never_built`` — a build is on its way but nothing answers yet (it has not
++  finished or failed, or it is still indexing).
+ 
+-Only ``warm`` is cached (see ``assess_memory_readiness``); every cold state is
++Only a ``warm`` from a completed graph-writing run is cached (see
++``assess_memory_readiness``); every cold state and the staging-only warm are
+ re-probed so the first recall after a fix sees the fresh truth.
+ 
+ Explicitly passed ``dataset_ids`` are intersected with the datasets the user
+@@ -60,6 +63,8 @@
+ # Readiness states, also used as the marker `status` values by recall().
+ STATE_WARM = "warm"
+ STATE_NEVER_BUILT = "never_built"
++# Nothing to build from: no readable dataset, or no pipeline ever ran for them.
++STATE_EMPTY = "empty"
+ STATE_BUILD_FAILED = "build_failed"
+ STATE_PARTIAL = "partial"
+ 
+@@ -74,6 +79,10 @@ class WarmupProbe:
+     # chunks answer (cognee.modules.cognify.memory_status vocabulary).
+     memory_state: str | None = None
+     message: str | None = None
++    # Set for a ``warm`` verdict that rests on the staging-only fail-safe, not
++    # on a completed graph-writing run: it may be stale the moment a build
++    # starts, so it is never cached.
++    staged_only: bool = False
+ 
+     @property
+     def is_warm(self) -> bool:
+@@ -113,7 +122,7 @@ async def get_graph_build_status(user, dataset_ids: list[UUID] | None) -> Warmup
+         permitted = set(permitted_ids)
+         ids = [dataset_id for dataset_id in dataset_ids if dataset_id in permitted]
+     if not ids:
+-        return WarmupProbe(STATE_NEVER_BUILT, 0)
++        return WarmupProbe(STATE_EMPTY, 0)
+ 
+     async with get_relational_engine().get_async_session() as session:
+         # Hot path first: any completed graph-writing run means warm.
+@@ -203,8 +212,8 @@ async def get_graph_build_status(user, dataset_ids: list[UUID] | None) -> Warmup
+     if any_run:
+         # Only staging rows exist: staged-but-not-cognified data, or a custom
+         # pipeline that builds graphs without logging runs. Fail-safe → warm.
+-        return WarmupProbe(STATE_WARM, _WARM_COUNT)
+-    return WarmupProbe(STATE_NEVER_BUILT, 0)
++        return WarmupProbe(STATE_WARM, _WARM_COUNT, staged_only=True)
++    return WarmupProbe(STATE_EMPTY, 0)
+ 
+ 
+ async def get_graph_datapoint_count(user, dataset_ids: list[UUID] | None) -> int:
+@@ -216,19 +225,21 @@ async def get_graph_datapoint_count(user, dataset_ids: list[UUID] | None) -> int
+ async def assess_memory_readiness(user, dataset_ids: list[UUID] | None) -> WarmupProbe:
+     """Return the cached-when-warm readiness verdict for recall's guard.
+ 
+-    Only *warm* verdicts are cached (for RECALL_WARMUP_CACHE_TTL): warm is
+-    effectively monotone — a later forget() merely falls through to a normal
+-    search on an empty graph — while a cached cold verdict would keep
+-    short-circuiting recalls after a fix or a completed build. Cold states
+-    therefore always re-run the probe.
++    Only a *warm* verdict that rests on a completed graph-writing run is cached
++    (for RECALL_WARMUP_CACHE_TTL): that warm is effectively monotone — a later
++    forget() merely falls through to a normal search on an empty graph — while
++    a cached cold verdict would keep short-circuiting recalls after a fix or a
++    completed build. Cold states therefore always re-run the probe, and so does
++    the staging-only fail-safe warm: a build that starts after it would
++    otherwise be answered "run cognify" for the length of the TTL.
+ 
+-    Fails open: any probe or config error reports warm, so a broken probe can
+-    never block a real search.
++    Fails open: any probe error reports warm, so a broken probe can never block
++    a real search. A config error raises, as it does in recall.
+     """
+     from cognee.modules.recall.config import get_recall_config
+ 
++    config = get_recall_config()
+     try:
+-        config = get_recall_config()
+         key = (
+             str(user.id),
+             "__all__"
+@@ -248,7 +259,7 @@ async def assess_memory_readiness(user, dataset_ids: list[UUID] | None) -> Warmu
+         ):
+             probe = WarmupProbe(STATE_NEVER_BUILT, probe.datapoint_count)
+ 
+-        if probe.is_warm:
++        if probe.is_warm and not probe.staged_only:
+             if len(_warmup_cache) >= _CACHE_MAX_ENTRIES:
+                 _evict_expired()
+             _warmup_cache[key] = (probe, time.monotonic() + config.recall_warmup_cache_ttl)
+@@ -261,6 +272,9 @@ async def assess_memory_readiness(user, dataset_ids: list[UUID] | None) -> Warmu
+ 
+ 
+ as
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7188** (2026-12-14): fix(remember): Validate skill upload paths before staging files (COG-7381) (@dexters1)
-- **PR #7187** (2026-12-14): fix(web_scraper): Connect default URL fetches only to checked addresses (SDK-2119) (@dexters1)
-- **PR #7186** (2026-12-15): feat(mcp): Add session tools that match the Claude Code plugin's memory loop (SDK-2137) (@NMZivkovic)
-- **PR #7185** (2026-12-14): fix(web_scraper): Validate every redirect hop of a Playwright render (COG-7379) (@dexters1)
-- **PR #7180** (2026-12-14): fix: Send retriever config over serve() (COG-7535) (@dexters1)
-- **PR #7178** (2026-12-14): fix(datasets): preserve MCP read scope and explain missing names (CLO-1793) (@NMZivkovic)
+- **PR #7225** (2026-12-16): fix(deps): Cap torch below 2.16 for GLiNER, release v1.6.15 (SDK-2164) (@dexters1)
+- **PR #7224** (2026-12-16): fix(deps): Cap torch below 2.16 for GLiNER, release v1.6.15 (SDK-2164) (@dexters1)
+- **PR #7221** (2026-12-16): fix(databases): Do not wait for a close whose event loop has closed (SDK-2163) (@dexters1)
+- **PR #7219** (2026-12-16): fix(code-docs): Refuse an invalid DEFAULT_CHUNK_SIZE (SDK-2132) (@uvizhe)
+- **PR #7216** (2026-12-16): fix: Keep auth tokens and API keys out of logs (SDK-2120) (@uvizhe)
+- **PR #7214** (2026-12-16): docs(hermes): Open the README with what the plugin does and shorten Features (SDK-2157) (@ArmagedonFlamer)
 
 ---
 
@@ -1677,31 +2452,40 @@ feature works
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13
+## X. deps): Cap torch below 2.16 for GLiNER, release v1.6.15 (SDK-2164)
 
 **RULE**:
-When implementing operations in `cognee-mcp/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in topoteretes/cognee. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b4d0345`: mcp): Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8754cb17`: deps): Cap torch below 2.16 for GLiNER, release v1.6.15 (SDK-2164). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `cognee-mcp/README.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    comment out the released `"cognee[...]==1.6.13"` line directly below it —
+version = "1.6.15"
+# for that (gliner2[local] itself allows torch<3). protobuf + sentencepiece are needed
+# torch<2.16: torch 2.16 removed torch.jit.script, which transformers 4.x still calls when
+# it imports DeBERTa-v2, the encoder of the GLiNER model, so the model fails to load
+# ("Could not find DebertaV2Model"). Core holds transformers at 4.x through its
+# huggingface-hub and tokenizers ranges; raise this bound together with a move to
+# transformers 5.
+gliner = ["gliner2[local]>=2.0.0,<3", "torch>=2.1,<2.16", "protobuf>=5.29.6", "sentencepiece>=0.2.0"]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    comment out the released `"cognee[...]==1.6.12"` line directly below it —
+version = "1.6.14"
+# for that (gliner2[local] requires the same range). protobuf + sentencepiece are needed
+gliner = ["gliner2[local]>=2.0.0,<3", "torch>=2.1,<3", "protobuf>=5.29.6", "sentencepiece>=0.2.0"]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b4d0345` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8754cb17` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

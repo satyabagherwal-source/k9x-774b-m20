@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "3348d7c8",
+    "sourceVersion": "d8c524b5",
     "license": "Apache-2.0",
-    "contentHash": "dd9a750b702a0b5941b39b2b35cfa48e6525f0a50e64053be5cc5eea99309d80",
-    "lastHarvestedAt": "2026-12-16T16:54:07.505Z",
+    "contentHash": "6d9295bbd044b888f194a604c1fc4dd49b7fada19435118746dbd1b2665a1aca",
+    "lastHarvestedAt": "2026-12-16T23:18:27.180Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -4403,10 +4403,10 @@
     "repository": "keybase/client",
     "platform": "github",
     "sourceUrl": "https://github.com/keybase/client",
-    "sourceVersion": "2073911a",
+    "sourceVersion": "c0489b55",
     "license": "BSD-3-Clause",
-    "contentHash": "14268869282d1fc1a8054fdc2b6bb3cc38b0bf8890d0a7eedee35d76ae3f1409",
-    "lastHarvestedAt": "2026-12-11T22:12:06.065Z",
+    "contentHash": "5ba36fe904542e09f597182cf0cdd20e9764d7ea32582ed81d2960740fc2bb46",
+    "lastHarvestedAt": "2026-12-16T23:18:22.455Z",
     "learningId": "learn-github-keybase-client"
   },
   "sealerio-sealer": {
@@ -6803,10 +6803,10 @@
     "repository": "topoteretes/cognee",
     "platform": "github",
     "sourceUrl": "https://github.com/topoteretes/cognee",
-    "sourceVersion": "7b4d0345",
+    "sourceVersion": "8754cb17",
     "license": "Apache-2.0",
-    "contentHash": "befe56c3fe33bc06aa7a31b42382133b0a823935f8f3c351b6446564d8116fef",
-    "lastHarvestedAt": "2026-12-15T17:56:13.182Z",
+    "contentHash": "d45757a5910a36fbe60128d867fe831deab3c0cdbcf28348005b21c7db06dc7b",
+    "lastHarvestedAt": "2026-12-16T23:18:29.630Z",
     "learningId": "learn-github-topoteretes-cognee"
   },
   "radix-ui-primitives": {
@@ -11895,8 +11895,8 @@
     "sourceUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
     "sourceVersion": "hf-moonshotai-kimi-k3.1-pro",
     "license": "Open-Source",
-    "contentHash": "c4e76ae86e9aba18aaa4a86c7c59c0d0831b3c48a0d162df35419ef282855da5",
-    "lastHarvestedAt": "2026-12-08T19:51:21.471Z",
+    "contentHash": "98eec948a8a433bcd82d7798e4076334d403468d3f2b9885590f7aad0f5e348b",
+    "lastHarvestedAt": "2026-12-16T23:18:17.844Z",
     "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro"
   },
   "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf": {

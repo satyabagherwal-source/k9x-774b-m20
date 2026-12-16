@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T23:06:45.734Z",
+  "last_updated": "2026-12-16T23:18:36.886Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36931,
+  "total_items": 36937,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111998,10 +111998,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "3348d7c8",
-      "content_hash": "73908754aae455e05cc02efd59048cd05675397d30d19798292c0d12b1909a11",
+      "source_version": "d8c524b5",
+      "content_hash": "0af10f13babfc93e27245d8351be26fdf16a09951ec9cd590ad61737e47e0b1e",
       "domain_letter": "B",
-      "persisted_at": "2026-12-16T16:54:08.305Z"
+      "persisted_at": "2026-12-16T23:18:27.810Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112010,10 +112010,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "3348d7c8",
-      "content_hash": "3c213a0eeda71990ad9cd6436e39c7d845985d07b90d4e32dbaeb486a458d292",
+      "source_version": "d8c524b5",
+      "content_hash": "fe5a7fdee8fbc8e314b20ec25b11758d566fe273e291f311adf00ab4c0cbb45a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T16:54:08.626Z"
+      "persisted_at": "2026-12-16T23:18:28.098Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112035,9 +112035,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "b28694357975798068a5a36c503800db46d82983a5dfac2f21e90bfcb5f835ee",
+      "content_hash": "906f8711e743c7bb9126bb9d0e4cf1e7694e12cae46376dd4dede63a07dab8fe",
       "domain_letter": "B",
-      "persisted_at": "2026-12-16T16:54:20.207Z"
+      "persisted_at": "2026-12-16T23:18:36.593Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112047,9 +112047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce79e5f08b54528d8f14b2c9793ea55f52f9eeb77d05d86bacd27202b56a425e",
+      "content_hash": "ba315a6ccd32b9266db8b0ee33121046cca8e63553f9bb0be9308a24a4b2fd76",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T16:54:20.606Z"
+      "persisted_at": "2026-12-16T23:18:36.886Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -114710,10 +114710,10 @@
       "relative_path": "08_VERIFICATION/topoteretes-cognee-verification-protocol-empirical-defect-shield-for-topoteretes.md",
       "title": "Verification Protocol: Empirical Defect Shield for topoteretes/cognee",
       "repository": "topoteretes/cognee",
-      "source_version": "7b4d0345",
-      "content_hash": "20b0b40bd52ea35a95e0a3968a240e72f2f3029917bb7f7940f9eee6ac87e9e3",
+      "source_version": "8754cb17",
+      "content_hash": "d20eae95f120f77764740c1593e50d0abd00f23f0ab6ddf909fb74a0e7e923f2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T17:56:14.148Z"
+      "persisted_at": "2026-12-16T23:18:30.638Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prithivmlmods-gender-classifier-mini-learning",
@@ -215324,8 +215324,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "3348d7c8",
-      "content_hash": "dd9a750b702a0b5941b39b2b35cfa48e6525f0a50e64053be5cc5eea99309d80",
+      "source_version": "d8c524b5",
+      "content_hash": "6d9295bbd044b888f194a604c1fc4dd49b7fada19435118746dbd1b2665a1aca",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -215366,8 +215366,8 @@
         },
         {
           "number": 9012,
-          "title": "Update docs-builder references for existing images",
-          "status": "PROMOTED_AND_VERIFIED"
+          "title": "update docs-builder",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 9070,
@@ -215720,7 +215720,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T16:54:07.038Z",
+      "verified_at": "2026-12-16T23:18:26.837Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231052,8 +231052,8 @@
       "slug": "keybase-client",
       "platform": "github",
       "source_url": "https://github.com/keybase/client",
-      "source_version": "2073911a",
-      "content_hash": "14268869282d1fc1a8054fdc2b6bb3cc38b0bf8890d0a7eedee35d76ae3f1409",
+      "source_version": "c0489b55",
+      "content_hash": "5ba36fe904542e09f597182cf0cdd20e9764d7ea32582ed81d2960740fc2bb46",
       "dossier_path": "07_PROJECT_LEARNING/keybase-client-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/keybase-client-learnings.md",
       "promoted_rules": [
@@ -231106,6 +231106,11 @@
           "number": 13562,
           "title": "log after shutdown issues",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14495,
+          "title": "block storage engine to respond less aggressively to a missing block",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231113,7 +231118,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T22:12:05.731Z",
+      "verified_at": "2026-12-16T23:18:22.101Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231155,10 +231160,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-architecture-intelligence-keybase-client-core-invariants.md",
       "title": "Architecture Intelligence: keybase/client Core Invariants",
       "repository": "keybase/client",
-      "source_version": "2073911a",
-      "content_hash": "4ae3c551b935950b479480d7962b03928d0899a6545905366e5d5f2c9c6e488a",
+      "source_version": "c0489b55",
+      "content_hash": "04d36051301da7c3a2fc69b6b3bcfe87538720bbe6a0a91b60fe587cc0bbc8a0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T22:12:06.707Z"
+      "persisted_at": "2026-12-16T23:18:23.083Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client",
@@ -231167,10 +231172,10 @@
       "relative_path": "08_VERIFICATION/keybase-client-verification-protocol-empirical-defect-shield-for-keybase-client.md",
       "title": "Verification Protocol: Empirical Defect Shield for keybase/client",
       "repository": "keybase/client",
-      "source_version": "2073911a",
-      "content_hash": "ed09e719ca3718d1658c13176eacbc7e56fcdcaa7677582dd863603c168e68a6",
+      "source_version": "c0489b55",
+      "content_hash": "499a140d55501692f8bd78bd5f49ae7d6cc0fe263627462bdaa6698c661097bc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T22:12:06.964Z"
+      "persisted_at": "2026-12-16T23:18:23.417Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-learnings-core-invari",
@@ -231192,9 +231197,9 @@
       "title": "Architecture Intelligence: keybase-client-learnings Core Invariants",
       "repository": "keybase-client-learnings",
       "source_version": "HEAD",
-      "content_hash": "8cc14fc3b36b3d14c373c90b167e9d9cd6514f73e5349d85fca8b7a3f688d62b",
+      "content_hash": "a914ac9649af779ed1e4b0dbf88ab1064cbea517cd2e76aafceb32eea23aed32",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T22:12:18.578Z"
+      "persisted_at": "2026-12-16T23:18:35.191Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client-learnings",
@@ -231204,9 +231209,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for keybase-client-learnings",
       "repository": "keybase-client-learnings",
       "source_version": "HEAD",
-      "content_hash": "84b5ed8f1540694e427aace5b9e0040959e274e39707569e2ea2238d7777373b",
+      "content_hash": "b608ca3d1da859dae1dbe0837959b7244bcde2297528fa3eee60b797dd4b05a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T22:12:18.840Z"
+      "persisted_at": "2026-12-16T23:18:35.486Z"
     },
     "learn-huggingface-edge0-audio8-tts-realistic-0-6b": {
       "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
@@ -275028,8 +275033,8 @@
       "slug": "topoteretes-cognee",
       "platform": "github",
       "source_url": "https://github.com/topoteretes/cognee",
-      "source_version": "7b4d0345",
-      "content_hash": "befe56c3fe33bc06aa7a31b42382133b0a823935f8f3c351b6446564d8116fef",
+      "source_version": "8754cb17",
+      "content_hash": "d45757a5910a36fbe60128d867fe831deab3c0cdbcf28348005b21c7db06dc7b",
       "dossier_path": "07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/topoteretes-cognee-learnings.md",
       "promoted_rules": [
@@ -275087,6 +275092,11 @@
           "number": 14205,
           "title": "Pin and lock cognee 1.6.13 in cognee-mcp 0.5.13",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14496,
+          "title": "Cap torch below 2.16 for GLiNER, release v1.6.15 (SDK-2164)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -275094,7 +275104,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T17:56:12.825Z",
+      "verified_at": "2026-12-16T23:18:29.264Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294618,7 +294628,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
       "source_version": "hf-moonshotai-kimi-k3.1-pro",
-      "content_hash": "c4e76ae86e9aba18aaa4a86c7c59c0d0831b3c48a0d162df35419ef282855da5",
+      "content_hash": "98eec948a8a433bcd82d7798e4076334d403468d3f2b9885590f7aad0f5e348b",
       "dossier_path": "07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md",
       "promoted_rules": [],
@@ -294627,7 +294637,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T19:51:21.145Z",
+      "verified_at": "2026-12-16T23:18:17.405Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294644,9 +294654,9 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3.1-Pro Core Invariants",
       "repository": "moonshotai/Kimi-K3.1-Pro",
       "source_version": "hf-moonshotai-kimi-k3.1-pro",
-      "content_hash": "baf0c5b59d144c2a8fa11a9976cb5eab00ff54e0038513f609fadccc17cc6f26",
+      "content_hash": "e631e8beb3838425b723093c1f73a2e657264ea90b59575ac2b765b8f05e1692",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T19:51:21.766Z"
+      "persisted_at": "2026-12-16T23:18:18.189Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar",
@@ -294656,9 +294666,9 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3.1-pro-learnings Core Invariants",
       "repository": "hf-moonshotai-kimi-k3.1-pro-learnings",
       "source_version": "HEAD",
-      "content_hash": "27d17c6c57d1f1916e76d2fd2c9be56bac65015d3e66083282d29de0d6012a22",
+      "content_hash": "451be7de48405f9cf5cc0a6e46f9de6f1639c6b640f3dea52205d6b45f0be5b0",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T19:51:35.203Z"
+      "persisted_at": "2026-12-16T23:18:34.026Z"
     },
     "candidate_directive-gateway-fix-deleteobjects-losing-keys-and-errors-from-multi-delete-responses": {
       "item_id": "candidate_directive-gateway-fix-deleteobjects-losing-keys-and-errors-from-multi-delete-responses",
@@ -296715,15 +296725,15 @@
       "learning_id": "rule-9012",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 9012,
-      "title": "Update docs-builder references for existing images",
+      "title": "update docs-builder",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "f0eb96d2",
+      "source_version": "d8c524b5",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-17T16:54:55.723Z"
+      "verified_at": "2026-12-16T23:18:26.837Z"
     },
     "candidate_directive-update-docs-builder-references-for-existing-images": {
       "item_id": "candidate_directive-update-docs-builder-references-for-existing-images",
@@ -316986,10 +316996,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-technical-construction-intelligence-topoteretes-cognee-core-i.md",
       "title": "Technical Construction Intelligence: topoteretes/cognee Core Invariants",
       "repository": "topoteretes/cognee",
-      "source_version": "e05a87be",
-      "content_hash": "56f31317f49d2f8b53a0177d52f4f16710c0cdacff2037b200d0b0d0496de144",
+      "source_version": "8754cb17",
+      "content_hash": "f98f78b1f2c22adf520d02005d6c76089ff8d9f17e4d6b5a4ad0fd53de702b47",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T11:20:58.073Z"
+      "persisted_at": "2026-12-16T23:18:30.294Z"
     },
     "agent_contract-agent-contract-topoteretes-cognee-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-topoteretes-cognee-autonomous-specialist-persona",
@@ -517331,6 +517341,82 @@
       "content_hash": "3dae82b90855438b5e8c7a7fc61fb2c40b9bd50524327d57e6062114996c2a06",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T23:06:42.878Z"
+    },
+    "rule-14495": {
+      "learning_id": "rule-14495",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14495,
+      "title": "block storage engine to respond less aggressively to a missing block",
+      "source_url": "https://github.com/keybase/client",
+      "source_version": "c0489b55",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T23:18:22.101Z"
+    },
+    "candidate_directive-block-storage-engine-to-respond-less-aggressively-to-a-missing-block": {
+      "item_id": "candidate_directive-block-storage-engine-to-respond-less-aggressively-to-a-missing-block",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4NTE-block-storage-engine-to-respond-less-aggressively-to-a-missing-block.md",
+      "title": "block storage engine to respond less aggressively to a missing block",
+      "repository": "keybase-client-learnings",
+      "source_version": "HEAD",
+      "content_hash": "01a543a01526c6210ea886fb2d882112724dbbee24d73bd79989d0592f505113",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T23:18:34.899Z"
+    },
+    "candidate_directive-update-docs-builder": {
+      "item_id": "candidate_directive-update-docs-builder",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4I4F-update-docs-builder.md",
+      "title": "update docs-builder",
+      "repository": "cilium/cilium",
+      "source_version": "d8c524b5",
+      "content_hash": "1f7ef79618f44ea2e7366930f905f95dd16304de172c3ababbde4e38bc7d490d",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-16T23:18:27.520Z"
+    },
+    "rule-14496": {
+      "learning_id": "rule-14496",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14496,
+      "title": "Cap torch below 2.16 for GLiNER, release v1.6.15 (SDK-2164)",
+      "source_url": "https://github.com/topoteretes/cognee",
+      "source_version": "8754cb17",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T23:18:29.264Z"
+    },
+    "candidate_directive-cap-torch-below-2-16-for-gliner-release-v1-6-15-sdk-2164": {
+      "item_id": "candidate_directive-cap-torch-below-2-16-for-gliner-release-v1-6-15-sdk-2164",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4K13-cap-torch-below-2-16-for-gliner-release-v1-6-15-sdk-2164.md",
+      "title": "Cap torch below 2.16 for GLiNER, release v1.6.15 (SDK-2164)",
+      "repository": "topoteretes/cognee",
+      "source_version": "8754cb17",
+      "content_hash": "6e2a488b8ff8326763617f013006a4f8057d6607640eebda61d1df2e08725a49",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T23:18:29.992Z"
+    },
+    "candidate_directive-ci-update-docs-builder": {
+      "item_id": "candidate_directive-ci-update-docs-builder",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4OUZ-ci-update-docs-builder.md",
+      "title": "ci: update docs-builder",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ac63f693a0d48b645c55a0c092e44d16044b9b1cad6658397f3e3cd16873f3e9",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-16T23:18:36.251Z"
     }
   },
   "ai-builder-brain": {

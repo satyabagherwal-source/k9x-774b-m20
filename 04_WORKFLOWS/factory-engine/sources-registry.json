@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T23:06:41.148Z",
-    "lastVerified": "2026-12-16T23:06:41.148Z",
+    "lastChecked": "2026-12-16T23:18:33.415Z",
+    "lastVerified": "2026-12-16T23:18:33.415Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-16T22:28:40.897Z",
+    "lastChecked": "2026-12-16T23:18:26.314Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-16T22:28:40.897Z"
+    "lastVerified": "2026-12-16T23:18:26.314Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -767,14 +767,14 @@
     "officialUrl": "https://github.com/topoteretes/cognee",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-15T17:56:11.536Z",
-    "lastVerified": "2026-12-15T17:56:11.536Z",
+    "lastChecked": "2026-12-16T23:18:27.929Z",
+    "lastVerified": "2026-12-16T23:18:27.929Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-topoteretes-cognee",
-    "contentHash": "befe56c3fe33bc06aa7a31b42382133b0a823935f8f3c351b6446564d8116fef",
+    "contentHash": "d45757a5910a36fbe60128d867fe831deab3c0cdbcf28348005b21c7db06dc7b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 19,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1914,14 +1914,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T16:54:05.651Z",
-    "lastVerified": "2026-12-16T16:54:05.651Z",
+    "lastChecked": "2026-12-16T23:18:25.993Z",
+    "lastVerified": "2026-12-16T23:18:25.993Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "dd9a750b702a0b5941b39b2b35cfa48e6525f0a50e64053be5cc5eea99309d80",
+    "contentHash": "6d9295bbd044b888f194a604c1fc4dd49b7fada19435118746dbd1b2665a1aca",
     "promotedRulesCount": 1,
-    "recentFixesCount": 11,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3170,9 +3170,9 @@
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-12-15T20:36:11.164Z",
+    "lastChecked": "2026-12-16T23:18:18.999Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-12-15T20:36:11.164Z"
+    "lastVerified": "2026-12-16T23:18:18.999Z"
   },
   "vearch-vearch": {
     "name": "vearch",
@@ -3533,11 +3533,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "keybase-client": {
-    "name": "client",
+    "name": "keybase/client",
     "officialUrl": "https://github.com/keybase/client",
-    "lastChecked": "2026-12-13T17:55:10.685Z",
-    "revisionIdentifier": "2073911a",
-    "lastVerified": "2026-12-13T17:55:10.685Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-16T23:18:20.794Z",
+    "lastVerified": "2026-12-16T23:18:20.794Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-keybase-client",
+    "contentHash": "5ba36fe904542e09f597182cf0cdd20e9764d7ea32582ed81d2960740fc2bb46",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "koderover-zadig": {
     "name": "zadig",
@@ -4273,9 +4283,9 @@
   "gitui-org-gitui": {
     "name": "gitui",
     "officialUrl": "https://github.com/gitui-org/gitui",
-    "lastChecked": "2026-12-15T07:09:59.071Z",
+    "lastChecked": "2026-12-16T23:18:11.317Z",
     "revisionIdentifier": "d7214ecc",
-    "lastVerified": "2026-12-15T07:09:59.071Z"
+    "lastVerified": "2026-12-16T23:18:11.317Z"
   },
   "hf-minimaxai-minimax-h3": {
     "name": "MiniMaxAI/MiniMax-H3",
@@ -13390,6 +13400,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-qwen-qwen3-embedding-0-6b",
     "contentHash": "11dbf6847d1194e14c6927069c62e09a24865dfa50d66d46556b22500d790eaf",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-moonshotai-kimi-k3.1-pro": {
+    "name": "moonshotai/Kimi-K3.1-Pro",
+    "officialUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T23:18:16.813Z",
+    "lastVerified": "2026-12-16T23:18:16.813Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro",
+    "contentHash": "98eec948a8a433bcd82d7798e4076334d403468d3f2b9885590f7aad0f5e348b",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

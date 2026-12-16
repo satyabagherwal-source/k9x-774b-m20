@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T23:06:45.452Z",
+  "last_updated": "2026-12-16T23:18:36.593Z",
   "total_records": 4241,
   "domains": {
     "A": {
@@ -9984,8 +9984,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "73908754aae455e05cc02efd59048cd05675397d30d19798292c0d12b1909a11",
-      "created_at": "2026-12-16T16:54:08.305Z"
+      "content_hash": "0af10f13babfc93e27245d8351be26fdf16a09951ec9cd590ad61737e47e0b1e",
+      "created_at": "2026-12-16T23:18:27.810Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -10002,8 +10002,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "b28694357975798068a5a36c503800db46d82983a5dfac2f21e90bfcb5f835ee",
-      "created_at": "2026-12-16T16:54:20.207Z"
+      "content_hash": "906f8711e743c7bb9126bb9d0e4cf1e7694e12cae46376dd4dede63a07dab8fe",
+      "created_at": "2026-12-16T23:18:36.593Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -15612,8 +15612,8 @@
       "title": "Architecture Intelligence: keybase/client Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-architecture-intelligence-keybase-client-core-invariants.md",
       "repository": "keybase/client",
-      "content_hash": "4ae3c551b935950b479480d7962b03928d0899a6545905366e5d5f2c9c6e488a",
-      "created_at": "2026-12-11T22:12:06.707Z"
+      "content_hash": "04d36051301da7c3a2fc69b6b3bcfe87538720bbe6a0a91b60fe587cc0bbc8a0",
+      "created_at": "2026-12-16T23:18:23.083Z"
     },
     "DOM-D-C791DEC9": {
       "record_id": "DOM-D-C791DEC9",
@@ -15672,8 +15672,8 @@
       "title": "Architecture Intelligence: keybase-client-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-learnings-architecture-intelligence-keybase-client-learnings-core.md",
       "repository": "keybase-client-learnings",
-      "content_hash": "8cc14fc3b36b3d14c373c90b167e9d9cd6514f73e5349d85fca8b7a3f688d62b",
-      "created_at": "2026-12-11T22:12:18.578Z"
+      "content_hash": "a914ac9649af779ed1e4b0dbf88ab1064cbea517cd2e76aafceb32eea23aed32",
+      "created_at": "2026-12-16T23:18:35.191Z"
     },
     "domain_intelligence-design-intelligence-edge0-audio8-tts-realistic-air-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
@@ -29960,8 +29960,8 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3.1-Pro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-1-pro-research-knowledge-intelligence-moonshotai-kimi-k3-1.md",
       "repository": "moonshotai/Kimi-K3.1-Pro",
-      "content_hash": "baf0c5b59d144c2a8fa11a9976cb5eab00ff54e0038513f609fadccc17cc6f26",
-      "created_at": "2026-12-08T19:51:21.766Z"
+      "content_hash": "e631e8beb3838425b723093c1f73a2e657264ea90b59575ac2b765b8f05e1692",
+      "created_at": "2026-12-16T23:18:18.189Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar",
@@ -29969,8 +29969,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3.1-pro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-1-pro-learnings-research-knowledge-intelligence-hf-moonsho.md",
       "repository": "hf-moonshotai-kimi-k3.1-pro-learnings",
-      "content_hash": "27d17c6c57d1f1916e76d2fd2c9be56bac65015d3e66083282d29de0d6012a22",
-      "created_at": "2026-12-08T19:51:35.203Z"
+      "content_hash": "451be7de48405f9cf5cc0a6e46f9de6f1639c6b640f3dea52205d6b45f0be5b0",
+      "created_at": "2026-12-16T23:18:34.026Z"
     },
     "domain_intelligence-content-information-intelligence-tursodatabase-limbo-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tursodatabase-limbo-learnings-core-invariants",
@@ -35467,8 +35467,8 @@
       "title": "Technical Construction Intelligence: topoteretes/cognee Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-topoteretes-cognee-technical-construction-intelligence-topoteretes-cognee-core-i.md",
       "repository": "topoteretes/cognee",
-      "content_hash": "56f31317f49d2f8b53a0177d52f4f16710c0cdacff2037b200d0b0d0496de144",
-      "created_at": "2026-12-14T11:20:58.073Z"
+      "content_hash": "f98f78b1f2c22adf520d02005d6c76089ff8d9f17e4d6b5a4ad0fd53de702b47",
+      "created_at": "2026-12-16T23:18:30.294Z"
     },
     "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-xevrion-hatchzip-core-invariants",

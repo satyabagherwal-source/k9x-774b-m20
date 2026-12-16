@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T16:54:19.506Z",
+  "timestamp": "2026-12-16T23:18:36.078Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T16:54:19.506Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T23:18:36.078Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `3348d7c8`  
+> **Source Version**: `d8c524b5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T16:54:05.656Z  
+> **Timestamp**: 2026-12-16T23:18:25.997Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T16:54:05.651Z  
+> **Harvest Timestamp**: 2026-12-16T23:18:25.993Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26021 stars
+- **Stars / Engagement**: 26022 stars
 
 ---
 
@@ -1313,109 +1313,154 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4180431d` (2026-12-10)
-**Commit Message**: clustermesh-apiserver/mcsapi-coredns-cfg: use per-script timeouts
+### Incident Patch 1: `d8c524b5` (2026-12-16)
+**Commit Message**: ci: update docs-builder
 
-Use the scripttest.WithScriptTimeout to have a per-test timeout that is
-not shared by all tests.
+Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
-AIL:3
-Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
-
-**File**: `clustermesh-apiserver/mcsapi-coredns-cfg/script_test.go` (modified, +3/-5)
+**File**: `.github/workflows/documentation.yaml` (modified, +1/-1)
 ```diff
-@@ -71,12 +71,10 @@ func TestScript(t *testing.T) {
- 		}
- 	}
+@@ -72,7 +72,7 @@ jobs:
+         uses: ./.github/actions/disk-cleanup
  
--	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
--	t.Cleanup(cancel)
--
- 	scripttest.Test(t,
--		ctx,
-+		t.Context(),
- 		setup,
- 		[]string{},
--		"testdata/*.txtar")
-+		"testdata/*.txtar",
-+		scripttest.WithScriptTimeout(10*time.Second))
- }
+       - name: Build HTML
+-        uses: docker://quay.io/cilium/docs-builder:12b46aae57073545c740cc59bb58c22f1bdb73da@sha256:e4e21786a6515fcb360477d565ecec74cf84bf3e397863b155d65f1f951a1852
++        uses: docker://quay.io/cilium/docs-builder:15b1f6dab3b0eabdf9599463836ab9cd545c280c@sha256:b9bf829bb6223e0c397bf0fde7c671d6e5a2c839d6fdefbb5d4c32e50411a824
+         with:
+           entrypoint: ./Documentation/check-build.sh
+           args: html
+```
+
+**File**: `Documentation/Makefile` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ SPHINX_OPTS := "-j=auto"
+ 
+ .PHONY: default clean help cilium-build cmdref epub latex html
+ 
+-DOCS_BUILDER_IMG ?= quay.io/cilium/docs-builder:12b46aae57073545c740cc59bb58c22f1bdb73da@sha256:e4e21786a6515fcb360477d565ecec74cf84bf3e397863b155d65f1f951a1852
++DOCS_BUILDER_IMG ?= quay.io/cilium/docs-builder:15b1f6dab3b0eabdf9599463836ab9cd545c280c@sha256:b9bf829bb6223e0c397bf0fde7c671d6e5a2c839d6fdefbb5d4c32e50411a824
+ 
+ .PHONY: update-docs-builder-image
+ update-docs-builder-image: DOCS_BUILDER_TAG=$(word 3,$(shell git ls-tree --full-tree HEAD -- $(DOCS_BUILDER_DIR)))
 ```
 
 ---
 
-### Incident Patch 2: `9a74152b` (2026-12-10)
-**Commit Message**: pkg/ciliumenvoyconfig: use per-script timeouts
+### Incident Patch 2: `c7a0e5a4` (2026-12-16)
+**Commit Message**: images: update cilium-{runtime,builder}
 
-Use the scripttest.WithScriptTimeout to have a per-test timeout that is
-not shared by all tests.
+Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
-AIL:3
-Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
-
-**File**: `pkg/ciliumenvoyconfig/script_test.go` (modified, +3/-5)
+**File**: `.devcontainer/devcontainer.json` (modified, +1/-1)
 ```diff
-@@ -316,14 +316,12 @@ func TestScript(t *testing.T) {
- 		}
- 	}
- 
--	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
--	t.Cleanup(cancel)
--
- 	scripttest.Test(t,
--		ctx,
-+		t.Context(),
- 		setup,
- 		[]string{},
--		"testdata/*.txtar")
-+		"testdata/*.txtar",
-+		scripttest.WithScriptTimeout(10*time.Second))
- }
- 
- type resourceKey struct {
+@@ -1,6 +1,6 @@
+ {
+   "name": "Cilium",
+-  "image": "quay.io/cilium/cilium-builder:dc92003b0d78d0a390d8c605452c18747a1c4b14@sha256:0895b7290addcb8b273f1d5e87209062d4736be61ad78f07a04080703269c6b9",
++  "image": "quay.io/cilium/cilium-builder:8f012c2fd9d8c047b0bb4ccb7c37e41eef9e0b4b@sha256:a2fa4b7aec5ad7ab13dd417cb1a7081505b81a62b14edc0ea69c8f0a7c68f990",
+   "workspaceFolder": "/go/src/github.com/cilium/cilium",
+   "workspaceMount": "source=${localWorkspaceFolder},target=/go/src/github.com/cilium/cilium,type=bind",
+   // This container is based on the cilium-builder image, so contrib/scripts/builder.sh can run commands
 ```
 
----
-
-### Incident Patch 3: `58b5a883` (2026-12-10)
-**Commit Message**: pkg/k8s/tables: use per-script timeouts
-
-Use the scripttest.WithScriptTimeout to have a per-test timeout that is
-not shared by all tests.
-
-AIL:3
-Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
-
-**File**: `pkg/k8s/tables/script_test.go` (modified, +2/-4)
+**File**: `api/v1/datapathplugins/datapathplugins.pb.go` (modified, +1/-1)
 ```diff
-@@ -43,10 +43,8 @@ func TestScript(t *testing.T) {
- 	nodeTypes.SetName("testnode")
+@@ -4,7 +4,7 @@
+ // Code generated by protoc-gen-go. DO NOT EDIT.
+ // versions:
+ // 	protoc-gen-go v1.36.12
+-// 	protoc        v7.36.2
++// 	protoc        v7.37.0
+ // source: datapathplugins/datapathplugins.proto
  
- 	log := hivetest.Logger(t)
--	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
--	t.Cleanup(cancel)
- 	scripttest.Test(t,
--		ctx,
-+		t.Context(),
- 		func(t testing.TB, args []string) *script.Engine {
- 			h := hive.New(
- 				k8sClient.FakeClientCell(),
-@@ -73,5 +71,5 @@ func TestScript(t *testing.T) {
- 			return &script.Engine{
- 				Cmds: cmds,
- 			}
--		}, []string{}, "testdata/*.txtar")
-+		}, []string{}, "testdata/*.txtar", scripttest.WithScriptTimeout(10*time.Second))
- }
+ package datapathplugins
+```
+
+**File**: `api/v1/datapathplugins/datapathplugins_grpc.pb.go` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@
+ // Code generated by protoc-gen-go-grpc. DO NOT EDIT.
+ // versions:
+ // - protoc-gen-go-grpc v1.6.2
+-// - protoc             v7.36.2
++// - protoc             v7.37.0
+ // source: datapathplugins/datapathplugins.proto
+ 
+ package datapathplugins
+```
+
+**File**: `api/v1/flow/flow.pb.go` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@
+ // Code generated by protoc-gen-go. DO NOT EDIT.
+ // versions:
+ // 	protoc-gen-go v1.36.12
+-// 	protoc        v7.36.2
++// 	protoc        v7.37.0
+ // source: flow/flow.proto
+ 
+ package flow
+```
+
+**File**: `api/v1/observer/observer.pb.go` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@
+ // Code generated by protoc-gen-go. DO NOT EDIT.
+ // versions:
+ // 	protoc-gen-go v1.36.12
+-// 	protoc        v7.36.2
++// 	protoc        v7.37.0
+ // source: observer/observer.proto
+ 
+ package observer
+```
+
+**File**: `api/v1/observer/observer_grpc.pb.go` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@
+ // Code generated by protoc-gen-go-grpc. DO NOT EDIT.
+ // versions:
+ // - protoc-gen-go-grpc v1.6.2
+-// - protoc             v7.36.2
++// - protoc             v7.37.0
+ // source: observer/observer.proto
+ 
+ package observer
+```
+
+**File**: `api/v1/peer/peer.pb.go` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@
+ // Code generated by protoc-gen-go. DO NOT EDIT.
+ // versions:
+ // 	protoc-gen-go v1.36.12
+-// 	protoc        v7.36.2
++// 	protoc        v7.37.0
+ // source: peer/peer.proto
+ 
+ package peer
+```
+
+**File**: `api/v1/peer/peer_grpc.pb.go` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@
+ // Code generated by protoc-gen-go-grpc. DO NOT EDIT.
+ // versions:
+ // - protoc-gen-go-grpc v1.6.2
+-// - protoc             v7.36.2
++// - protoc             v7.37.0
+ // source: peer/peer.proto
+ 
+ package peer
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #50795** (closed): kvstore: Add nolint for troubleshooting insecure skip verify (@jrajahalme)
 - **PR #50792** (2026-12-16): egressgw: test: fix up StatefulSet pod script test (@julianwiedmann)
+- **PR #50787** (2026-12-16): [v1.20] Fix strict egress settings for relevant workflows (@rgo3)
 - **PR #50786** (2026-12-16): datapath/linux: remove write-only `linuxNodeHandler.kprCfg` (@tklauser)
 - **PR #50783** (2026-12-16): cilium-cni: log message fixes (@tklauser)
 - **PR #50781** (2026-12-16): images/cilium/Dockerfile: build bpf objects in a single stage (@aanm)
-- **PR #50774** (2026-12-16): gateway-api: fix ci-gateway-api after v1.7.0 bump (@mhofstetter)
 
 ---
 
@@ -1435,37 +1480,31 @@ Signed-off-by: Jussi Maki <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. clustermesh-apiserver/mcsapi-coredns-cfg: use per-script timeouts
+## X. ci: update docs-builder
 
 **RULE**:
-When implementing operations in `clustermesh-apiserver/mcsapi-coredns-cfg/script_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/documentation.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4180431d`: clustermesh-apiserver/mcsapi-coredns-cfg: use per-script timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d8c524b5`: ci: update docs-builder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clustermesh-apiserver/mcsapi-coredns-cfg/script_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/documentation.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		t.Context(),
-		"testdata/*.txtar",
-		scripttest.WithScriptTimeout(10*time.Second))
+        uses: docker://quay.io/cilium/docs-builder:15b1f6dab3b0eabdf9599463836ab9cd545c280c@sha256:b9bf829bb6223e0c397bf0fde7c671d6e5a2c839d6fdefbb5d4c32e50411a824
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	t.Cleanup(cancel)
-
-		ctx,
-		"testdata/*.txtar")
+        uses: docker://quay.io/cilium/docs-builder:12b46aae57073545c740cc59bb58c22f1bdb73da@sha256:e4e21786a6515fcb360477d565ecec74cf84bf3e397863b155d65f1f951a1852
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4180431d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d8c524b5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

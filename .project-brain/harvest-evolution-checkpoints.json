@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T23:06:45.987Z",
+  "last_updated": "2026-12-16T23:18:37.136Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T22:41:09.639Z",
@@ -398,7 +398,7 @@
       "staged_for_review": 1
     },
     "cilium-cilium-learnings.md": {
-      "processed_at": "2026-12-16T16:54:19.027Z",
+      "processed_at": "2026-12-16T23:18:35.805Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1453,7 +1453,7 @@
       "staged_for_review": 1
     },
     "hf-moonshotai-kimi-k3.1-pro-learnings.md": {
-      "processed_at": "2026-12-08T19:51:34.878Z",
+      "processed_at": "2026-12-16T23:18:33.617Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2413,7 +2413,7 @@
       "staged_for_review": 0
     },
     "keybase-client-learnings.md": {
-      "processed_at": "2026-12-11T22:12:17.168Z",
+      "processed_at": "2026-12-16T23:18:34.384Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4958,7 +4958,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11421,
+  "total_dossiers_evaluated": 11424,
   "total_canonical_promoted": 1023,
-  "total_staged_for_review": 8506
+  "total_staged_for_review": 8508
 }

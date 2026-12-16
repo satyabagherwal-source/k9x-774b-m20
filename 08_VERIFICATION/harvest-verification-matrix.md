@@ -19560,3 +19560,7 @@
 | `CYCLE-20261216-P0VW` | `2026-12-16T23:06:25.340Z` | `Qwen/Qwen3-Embedding-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md` | Yes (`11dbf684...`) |
 | `CYCLE-20261216-P40F` | `2026-12-16T23:06:29.391Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14493` | Yes (`d7558f51...`) |
 | `CYCLE-20261216-PA99` | `2026-12-16T23:06:37.485Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14494` | Yes (`263f427b...`) |
+| `CYCLE-20261216-4ANH` | `2026-12-16T23:18:17.837Z` | `moonshotai/Kimi-K3.1-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md` | Yes (`98eec948...`) |
+| `CYCLE-20261216-4E7L` | `2026-12-16T23:18:22.449Z` | `keybase/client` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14495` | Yes (`5ba36fe9...`) |
+| `CYCLE-20261216-4HUU` | `2026-12-16T23:18:27.174Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9012` | Yes (`6d9295bb...`) |
+| `CYCLE-20261216-4JQW` | `2026-12-16T23:18:29.624Z` | `topoteretes/cognee` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14496` | Yes (`d45757a5...`) |

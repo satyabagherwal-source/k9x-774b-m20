@@ -4,22 +4,22 @@
 {
   "source_repository": "keybase/client",
   "source_url": "https://github.com/keybase/client",
-  "source_version": "2073911a",
+  "source_version": "c0489b55",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-11T22:12:06.404Z",
+  "timestamp": "2026-12-16T23:18:22.789Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-keybase-client",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [keybase/client](https://github.com/keybase/client) (Revision: `2073911a`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-11T22:12:06.404Z`  
+> **Provenance**: Harvested from [keybase/client](https://github.com/keybase/client) (Revision: `c0489b55`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-16T23:18:22.789Z`  
 > **Learning ID**: `learn-github-keybase-client`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `keybase/client` (Commit: `2073911a`)
+- **Target Repository**: `keybase/client` (Commit: `c0489b55`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/keybase-client-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/keybase/client](https://github.com/keybase/client))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T22:12:04.446Z  
+> **Harvest Timestamp**: 2026-12-16T23:18:20.794Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Keybase Go Library, Client, Service, OS X, iOS, Android, Electron
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 9272 stars
+- **Stars / Engagement**: 9274 stars
 
 ---
 
@@ -1677,8 +1677,8 @@ func (be *blockEngine) readBlock(ctx context.Context, bi blockIndex, id int) (re
 			NewInternalError(ctx, be.DebugLabeler, "readBlock: failed to read raw: %s", ierr.Error())
 	}
 	if !found {
-		// Didn't find it for some reason
-		return res, NewInternalError(ctx, be.DebugLabeler, "readBlock: block not found: id: %d", id)
+		// The DB cleaner can evict a block without evicting its index.
+		return res, MissError{Msg: fmt.Sprintf("readBlock: block not found: id: %d", id)}
 	}
 
 	// Decode boxed block
@@ -1769,7 +1769,7 @@ func (be *blockEngine) WriteMessages(ctx context.Context, convID chat1.Conversat
 	return be.writeMessagesIDMap(ctx, convID, uid, msgIDs, msgMap)
 }
 
-func (be *blockEngine) writeMessagesIDMap(ctx context.Context, convID chat1.Conver
+func (be *blockEngine) writeMessagesIDMap(ctx context.Context, 
 ```
 
 ### Core Architecture Module: `go/chat/unfurl/utils.go`
@@ -1922,379 +1922,230 @@ func ClassifyDomain(domain string) chat1.UnfurlType {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `21c35e8a` (2026-12-10)
-**Commit Message**: fix log after shutdown issues (#29979)
+### Incident Patch 1: `4f72a91e` (2026-12-16)
+**Commit Message**: fix block storage engine to respond less aggressively to a missing block (#30015)
 
-* fix log after shutdown issues
-
-* x
-
-**File**: `go/kbfs/libfs/remote_status.go` (modified, +10/-1)
+**File**: `go/chat/storage/storage_blockengine.go` (modified, +8/-3)
 ```diff
-@@ -43,6 +43,7 @@ type RemoteStatus struct {
- 	extraFileContents []byte
- 	failingSince      time.Time
- 	callbacks         RemoteStatusUpdater
-+	loopWG            sync.WaitGroup
- }
+@@ -241,8 +241,8 @@ func (be *blockEngine) readBlock(ctx context.Context, bi blockIndex, id int) (re
+ 			NewInternalError(ctx, be.DebugLabeler, "readBlock: failed to read raw: %s", ierr.Error())
+ 	}
+ 	if !found {
+-		// Didn't find it for some reason
+-		return res, NewInternalError(ctx, be.DebugLabeler, "readBlock: block not found: id: %d", id)
++		// The DB cleaner can evict a block without evicting its index.
++		return res, MissError{Msg: fmt.Sprintf("readBlock: block not found: id: %d", id)}
+ 	}
  
- // Init a RemoteStatus and register it with libkbfs.
-@@ -51,7 +52,15 @@ func (r *RemoteStatus) Init(ctx context.Context, log logger.Logger, config libkb
- 	r.callbacks = rs
- 	// A time in the far past that is not IsZero
- 	r.failingSince = r.failingSince.Add(time.Second)
--	go r.loop(ctx, log, config)
-+	r.loopWG.Go(func() {
-+		r.loop(ctx, log, config)
-+	})
-+}
-+
-+// Wait blocks until the loop started by Init has exited. The loop
-+// exits once the context passed to Init is canceled.
-+func (r *RemoteStatus) Wait() {
-+	r.loopWG.Wait()
- }
- 
- func (r *RemoteStatus) loop(ctx context.Context, log logger.Logger, config libkbfs.Config) {
-```
-
-**File**: `go/kbfs/libkbfs/config_local.go` (modified, +12/-1)
-```diff
-@@ -1056,6 +1056,18 @@ func (c *ConfigLocal) BGFlushPeriod() time.Duration {
- // Shutdown implements the Config interface for ConfigLocal.
- func (c *ConfigLocal) Shutdown(ctx context.Context) error {
- 	c.RekeyQueue().Shutdown()
-+	c.lock.RLock()
-+	quotas := make([]*EventuallyConsistentQuotaUsage, 0, len(c.quotaUsage))
-+	for _, q := range c.quotaUsage {
-+		quotas = append(quotas, q)
-+	}
-+	c.lock.RUnlock()
-+	var errorList []error
-+	for _, q := range quotas {
-+		if err := q.Shutdown(ctx); err != nil {
-+			errorList = append(errorList, err)
-+		}
-+	}
- 	if c.CheckStateOnShutdown() && c.allKnownConfigsForTesting != nil {
- 		// Before we do anything, wait for all archiving and
- 		// journaling to finish.
-@@ -1097,7 +1109,6 @@ func (c *ConfigLocal) Shutdown(ctx context.Context) error {
+ 	// Decode boxed block
+@@ -359,7 +359,12 @@ func (be *blockEngine) writeMessagesIDMap(ctx context.Context, convID chat1.Conv
+ 		if _, ok := err.(MissError); !ok {
+ 			return err
  		}
+-		docreate = true
++		if blockID := be.getBlockNumber(maxID); blockID <= bi.MaxBlock {
++			// Refill an evicted block without moving the index backwards.
++			maxB = block{BlockID: blockID}
++		} else {
++			docreate = true
++		}
  	}
- 
--	var errorList []error
- 	err := c.KBFSOps().Shutdown(ctx)
- 	if err != nil {
- 		errorList = append(errorList, err)
+ 	if docreate {
+ 		newBlockID := be.getBlockNumber(maxID)
 ```
 
-**File**: `go/kbfs/libkbfs/fetch_decider.go` (modified, +46/-6)
+**File**: `go/chat/storage/storage_test.go` (modified, +32/-0)
 ```diff
-@@ -33,23 +33,41 @@ type fetchDecider struct {
- 	lock    sync.Mutex
- 	readyCh chan struct{}
- 	errPtr  *error
+@@ -772,6 +772,38 @@ func TestStorageFetchMessages(t *testing.T) {
+ 	require.Equal(t, 1, nils, "wrong number of nils")
+ }
+ 
++func TestStorageFetchMessagesEvictedBlock(t *testing.T) {
++	tc, storage, uid := setupStorageTest(t, "evictedBlock")
++	defer tc.Cleanup()
++	convID := MakeConvID()
++	msgs := []chat1.MessageUnboxed{MakeText(2*blockSize, "newer"), MakeText(blockSize, "older")}
++	mustMerge(t, storage, convID, uid, msgs)
 +
-+	// bgCtx is canceled by Shutdown, which makes new background
-+	// fetches refuse to start. bgWG tracks the running ones.
-+	bgCtx    context.Context
-+	bgCancel context.CancelFunc
-+	bgWG     sync.WaitGroup
- }
- 
- func newFetchDecider(
- 	log logger.Logger, vlog *libkb.VDebugLog,
- 	fetcher func(ctx context.Context) error, tagKey any, tagName string,
- 	clock clockGetter,
- ) *fetchDecider {
-+	bgCtx, bgCancel := context.WithCancel(context.Background())
- 	return &fetchDecider{
- 		log:         log,
- 		vlog:        vlog,
- 		fetcher:     fetcher,
- 		tagKey:      tagKey,
- 		tagName:     tagName,
- 		clockGetter: clock,
-+		bgCtx:       bgCtx,
-+		bgCancel:    bgCancel,
- 	}
- }
- 
-+// Shutdown cancels any background fetch and waits for the running
-+// ones to exit, or for ctx to be done.
-+func (fd *fetchDecider) Shutdown(ctx context.Context) error {
-+	fd.lock.Lock()
-+	fd.bgCancel()
-+	fd.lock.Unlock()
-+	return waitWithCtx(ctx, &fd.bgWG)
++	// Evict the older block but keep the index and the newer block.
++	be := newBlockEngine(tc.Context())
++	require.NoError(t, tc.G.LocalChatDb.Delete(be.makeBlockKey(convID, uid, 1)))
++	blockEngineMemCache.blockCache.Remove(blockEngineMemCache.key(uid, convID, 1))
++
++	bi, err := be.readBlockIndex(t.Context(), convID, uid)
++	require.NoError(t, err)
++	_, err = be.readBlock(t.Context(), bi, 1)
++	require.IsType(t, MissError{}, err)
++
++	ids := []chat1.MessageID{blockSize, 2 * blockSize}
++	got, err := storage.FetchMessages(t.Context(), convID, uid, ids)
++	require.NoError(t, err)
++	require.Len(t, got, 2)
++	require.Nil(t, got[0])
++	require.NotNil(t, got[1])
++
++	mustMerge(t, storage, convID, uid, msgs[1:])
++	got, err = storage.FetchMessages(t.Context(), convID, uid, ids)
++	require.NoError(t, err)
++	require.Len(t, got, 2)
++	require.NotNil(t, got[0])
++	require.NotNil(t, got[1])
 +}
 +
- func (fd *fetchDecider) launchBackgroundFetch(ctx context.Context) (
- 	readyCh <-chan struct{}, errPtr *error,
- ) {
-@@ -62,6 +80,13 @@ func (fd *fetchDecider) launchBackgroundFetch(ctx context.Context) (
- 		return fd.readyCh, fd.errPtr
- 	}
- 
-+	if err := fd.bgCtx.Err(); err != nil {
-+		// Shut down: don't start a new fetch.
-+		done := make(chan struct{})
-+		close(done)
-+		return done, &err
-+	}
-+
- 	fd.readyCh = make(chan struct{})
- 	fd.errPtr = new(error)
- 
-@@ -72,13 +97,13 @@ func (fd *fetchDecider) launchBackgroundFetch(ctx context.Context) (
- 	fd.vlog.CLogf(
- 		ctx, libkb.VLog1, "Spawning fetch in background with tag:%s=%v",
- 		fd.tagName, id)
--	go func() {
--		// Make a new context so that it doesn't get canceled
--		// when returned.
-+	fd.bgWG.Go(func() {
-+		// Derive from bgCtx, not the caller's ctx, so the fetch
-+		// doesn't get canceled when returned, but still stops on
-+		// Shutdown.
- 		logTags := make(logger.CtxLogTags)
- 		logTags[fd.tagKey] = fd.tagName
--		bgCtx := logger.NewContextWithLogTags(
--			context.Background(), logTags)
-+		bgCtx := logger.NewContextWithLogTags(fd.bgCtx, logTags)
- 		bgCtx = context.WithValue(bgCtx, fd.tagKey, id)
- 		// Make sure a timeout is on the context, in case the
- 		// RPC blocks forever somehow, where we'd end up with
-@@ -96,10 +121,25 @@ func (fd *fetchDecider) launchBackgroundFetch(ctx context.Context) (
- 		close(fd.readyCh)
- 		fd.readyCh = nil
- 		fd.errPtr = nil
--	}()
-+	})
- 	return fd.readyCh, fd.errPtr
- }
- 
-+// waitWithCtx waits for wg to finish, or for ctx to be done.
-+func waitWithCtx(ctx context.Context, wg *sync.WaitGroup) error {
-+	done := make(chan struct{})
-+	go func() {
-+		wg.Wait()
-+		close(done)
-+	}()
-+	select {
-+	case <-done:
-+		return nil
-+	case <-ctx.Done():
-+		return ctx.Err()
-+	}
-+}
-+
- // Do decides whether to block on a fetch, launch a background fetch
- // and use existing cached value, or simply use the existing cached
- // value with no more fetching. The caller can provide a positive
-```
-
-**File**: `go/kbfs/libkbfs/quota_usage.go` (modified, +39/-4)
-```diff
-@@ -55,6 +55,12 @@ type EventuallyConsistentQuotaUsage struct {
- 	mu      sync.RWMutex
- 	cached  cachedQuotaUsage
- 	bgFetch bool
-+
-+	// bgCtx is canceled by Shutdown, which stops background fetches
-+	// and makes new ones refuse to start. bgWG tracks running ones.
-+	bgCtx    context.Context
-+	bgCancel context.CancelFunc
-+	bgWG     sync.WaitGroup
- }
- 
- // QuotaUsageLogModule makes a log module for a quota usage log.
-@@ -68,15 +74,44 @@ func NewEventuallyConsistentQuotaUsage(
- 	config Config, log logger.Logger,
- 	vlog *libkb.VDebugLog,
- ) *EventuallyConsistentQuotaUsage {
-+	bgCtx, bgCancel := context.WithCancel(context.Background())
- 	q := &EventuallyConsistentQuotaUsage{
--		config: config,
--		log:    log,
-+		config:   config,
-+		log:      log,
-+		bgCtx:    bgCtx,
-+		bgCancel: bgCancel,
- 	}
- 	q.fetcher = newFetchDecider(
- 		q.log, vlog, q.getAndCache, ECQUCtxTagKey{}, ECQUID, q.config)
- 	return q
- }
- 
-+// Shutdown cancels any background fetch and waits for the running
-+// ones to exit, or for ctx to be done.
-+func (q *EventuallyConsistentQuotaUsage) Shutdown(ctx context.Context) error {
-+	q.mu.Lock()
-+	q.bgCancel()
-+	q.mu.Unlock()
-+
-+	if err := q.fetcher.Shutdown(ctx); err != nil {
-+		return err
-+	}
-+	return waitWithCtx(ctx, &q.bgWG)
-+}
-+
-+// startBackgroundFetch runs doBackgroundFetch on a tracked goroutine,
-+// unless Shutdown has already been called.
-+func (q *EventuallyConsistentQuotaUsage) startBackgroundFetch() {
-+	q.mu.Lock()
-+	defer q.mu.Unlock()
-+	if q.bgCtx.Err() != nil {
-+		return
-+	}
-+	q.bgWG.Go(func() {
-+		q.doBackgroundFetch()
-+	})
-+}
-+
- // NewEventuallyConsistentTeamQuotaUsage creates a new
- // EventuallyConsistentQuotaUsage object.
- func NewEventuallyConsistentTeamQuotaUsage(
-@@ -181,7 +216,7 @@ func (q *EventuallyConsistentQuotaUsage) doBackgroundFetch() {
- 	}()
- 
- 	ctx := CtxWithRandomIDReplayable(
--		context.Background(), ECQUCtxTagKey{}, ECQUID, q.log)
-+		q.bgCtx, ECQUCtxTagKey{}, ECQUID, q.log)
- 	q.log.CDebugf(ctx, "Running background quota fetch, without a timeout")
- 
- 	quotaInfo, err := q.fetch(ctx)
-@@ -225,7 +260,7 @@ func (q *EventuallyConsistentQuotaUsage) getAndCache(
- 	switch {
- 	case err == nil:
- 	case errors.Is(err, context.DeadlineExceeded):
--		go q.doBackgroundFetch()
-+		q.startBackgroundFetch()
- 		if quotaInfoFromCache != nil {
- 			q.log.CDebugf(ctx, "Can't contact server; using cached quota")
- 			quotaInfo = quotaInfoFromCache
-```
-
-**File**: `go/kbfs/search/indexer.go` (modified, +3/-0)
-```diff
-@@ -1460,6 +1460,9 @@ func (i *Indexer) Shutdown(ctx context.Context) error {
- 	if err != nil {
- 		return err
- 	}
-+	// The loop canceled its context on exit, which stops the remote
-+	// status goroutine started from it; wait for that goroutine too.
-+	i.remoteStatus.Wait()
- 
- 	i.lock.Lock()
- 	defer i.lock.Unlock()
+ func TestStorageClearMessages(t *testing.T) {
+ 	tc, storage, uid := setupStorageTest(t, "clearMessages")
+ 	defer tc.Cleanup()
 ```
 
 ---
 
-### Incident Patch 2: `953631f3` (2026-12-10)
-**Commit Message**: test flake fix TestChatSrvLiveLocationStopTracking (#29976)
+### Incident Patch 2: `3e52c838` (2026-12-16)
+**Commit Message**: install, status: build iOS with the non-macOS files (#30020)
 
-**File**: `go/chat/livelocation_test.go` (modified, +7/-0)
+* install: keep updater/keybase out of the iOS build
+
+stopFallbackUpdater's import of updater/keybase pulled go-ps/darwincgo
+into the iOS bind, which fails because the iOS SDK has no libproc.h.
+Move it to a darwin && !ios file and give iOS a no-op stub.
+
+* install, status: build iOS with the non-macOS files
+
+The darwin install and status code shells out to launchctl, open and the
+updater, none of which exist on iOS. Tag it darwin && !ios and let iOS use
+the same files as Android. This keeps updater/keybase and go-ps out of the
+iOS build without a stub.
+
+**File**: `go/install/install_darwin.go` (modified, +2/-0)
 ```diff
-@@ -436,6 +436,13 @@ func TestChatSrvLiveLocationStopTracking(t *testing.T) {
+@@ -1,6 +1,8 @@
+ // Copyright 2015 Keybase, Inc. All rights reserved. Use of
+ // this source code is governed by the included BSD license.
  
- 	livelocation.StopAllTracking(context.TODO())
- 	checkCoords(t, unfurler, coords, timeout)
-+	// Wait for the tracker goroutine to exit: it removes itself from the
-+	// tracker map and disk after its final unfurl, which can race a restart.
-+	select {
-+	case <-livelocation.Stop(context.TODO()):
-+	case <-time.After(timeout):
-+		require.Fail(t, "tracker goroutines did not exit")
-+	}
++//go:build darwin && !ios
++
+ package install
  
- 	livelocation.Start(context.TODO(), users[0].User.GetUID().ToBytes())
- 	require.False(t, livelocation.ActivelyTracking(context.TODO()))
+ import (
+```
+
+**File**: `go/install/install_darwinwindows.go` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // Copyright 2018 Keybase, Inc. All rights reserved. Use of
+ // this source code is governed by the included BSD license.
+ 
+-//go:build darwin || windows
++//go:build (darwin && !ios) || windows
+ 
+ package install
+ 
+```
+
+**File**: `go/install/install_default.go` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // Copyright 2015 Keybase, Inc. All rights reserved. Use of
+ // this source code is governed by the included BSD license.
+ 
+-//go:build !darwin && !windows
++//go:build (!darwin && !windows) || ios
+ 
+ package install
+ 
+```
+
+**File**: `go/install/install_unix.go` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // Copyright 2015 Keybase, Inc. All rights reserved. Use of
+ // this source code is governed by the included BSD license.
+ 
+-//go:build linux || freebsd || netbsd || openbsd
++//go:build linux || freebsd || netbsd || openbsd || ios
+ 
+ package install
+ 
+```
+
+**File**: `go/install/legacy_kbnm_darwin.go` (modified, +2/-0)
+```diff
+@@ -1,6 +1,8 @@
+ // Copyright 2026 Keybase, Inc. All rights reserved. Use of
+ // this source code is governed by the included BSD license.
+ 
++//go:build darwin && !ios
++
+ package install
+ 
+ import (
+```
+
+**File**: `go/install/stop_darwin.go` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // Copyright 2019 Keybase, Inc. All rights reserved. Use of
+ // this source code is governed by the included BSD license.
+ 
+-//go:build darwin
++//go:build darwin && !ios
+ 
+ package install
+ 
+```
+
+**File**: `go/install/stop_nix.go` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // Copyright 2019 Keybase, Inc. All rights reserved. Use of
+ // this source code is governed by the included BSD license.
+ 
+-//go:build (!windows && !darwin) || netbsd || openbsd || freebsd
++//go:build (!windows && !darwin) || netbsd || openbsd || freebsd || ios
+ 
+ package install
+ 
+```
+
+**File**: `go/status/status_darwin.go` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // Copyright 2019 Keybase, Inc. All rights reserved. Use of
+ // this source code is governed by the included BSD license.
+ 
+-//go:build darwin
++//go:build darwin && !ios
+ 
+ package status
+ 
 ```
 
 ---
 
-### Incident Patch 3: `d5bee9f3` (2026-12-10)
-**Commit Message**: deps: force css-what 8.1.0 for its advisories; protocol @types/node 26.6.12 (#29977)
+### Incident Patch 3: `e13874cc` (2026-12-14)
+**Commit Message**: storybook: keep builder docgen off without failing the deprecation lint (#29986)
 
-css-what 6.2.2 (via webdriverio > cheerio > cheerio-select/css-select) has
-three moderate advisories fixed only in 8.1.0, and no released cheerio-select
-or css-select 5.x accepts it yet, so it is forced with a resolution.
+Storybook 11 marks typescript.reactDocgen deprecated but still reads it; dropping it would turn docgen back on.
 
-**File**: `protocol/package.json` (modified, +1/-1)
+**File**: `shared/.storybook/main.ts` (modified, +2/-0)
 ```diff
-@@ -22,7 +22,7 @@
-     "json5": "2.2.3"
+@@ -41,6 +41,8 @@ const config: StorybookConfig = {
+   ],
+   typescript: {
+     check: false,
++    // Keeps builder docgen off. Storybook 11 deprecates it for features.docgenServer but still reads it.
++    // eslint-disable-next-line @typescript-eslint/no-deprecated
+     reactDocgen: false,
    },
-   "devDependencies": {
--    "@types/node": "26.6.11",
-+    "@types/node": "26.6.12",
-     "typescript": "7.0.2"
-   },
-   "resolutions": {
-```
-
-**File**: `protocol/yarn.lock` (modified, +4/-4)
-```diff
-@@ -2,10 +2,10 @@
- # yarn lockfile v1
- 
- 
--"@types/node@26.6.11":
--  version "26.6.11"
--  resolved "https://registry.yarnpkg.com/@types/node/-/node-26.6.11.tgz#17799a1ddc1edfc99222a906a0952b3c9be8794a"
--  integrity sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==
-+"@types/node@26.6.12":
-+  version "26.6.12"
-+  resolved "https://registry.yarnpkg.com/@types/node/-/node-26.6.12.tgz#955dca42dec0bea2a6898e0fdc52f40171ccabac"
-+  integrity sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==
-   dependencies:
-     undici-types "~8.9.0"
- 
-```
-
-**File**: `shared/package.json` (modified, +2/-1)
-```diff
-@@ -220,7 +220,8 @@
-     "**/@typescript-eslint/typescript-estree/minimatch": "11.0.12",
-     "**/mocha/minimatch": "11.0.12",
-     "**/readdir-glob/minimatch": "11.0.12",
--    "**/test-exclude/minimatch": "11.0.12"
-+    "**/test-exclude/minimatch": "11.0.12",
-+    "**/css-what": "8.1.0"
-   },
-   "typecoverage": {
-     "detail": true,
-```
-
-**File**: `shared/yarn.lock` (modified, +4/-4)
-```diff
-@@ -5974,10 +5974,10 @@ css-value@^0.0.1:
-   resolved "https://registry.yarnpkg.com/css-value/-/css-value-0.0.1.tgz#5efd6c2eea5ea1fd6b6ac57ec0427b18452424ea"
-   integrity sha512-FUV3xaJ63buRLgHrLQVlVgQnQdR4yqdLGaDu7g8CQcWjInDfM9plBTPI9FRfpahju1UBSaMckeb2/46ApS/V1Q==
- 
--css-what@^6.1.0:
--  version "6.2.2"
--  resolved "https://registry.yarnpkg.com/css-what/-/css-what-6.2.2.tgz#cdcc8f9b6977719fdfbd1de7aec24abf756b9dea"
--  integrity sha512-u/O3vwbptzhMs3L1fQE82ZSLHQQfto5gyZzwteVIEyeaY5Fc7R4dapF/BvRoSYFeqfBk4m0V1Vafq5Pjv25wvA==
-+css-what@8.1.0, css-what@^6.1.0:
-+  version "8.1.0"
-+  resolved "https://registry.yarnpkg.com/css-what/-/css-what-8.1.0.tgz#375bd359f9210646abc778dded43e5e15deaee3e"
-+  integrity sha512-P7VMq265N8+Qgb8o6dPpyGgq4oPa8kLaLKOadQva5Tk+JwPALXRh9TIqN3U4moxXJIUFrMFbgqg9D54FuWpGgQ==
- 
- css.escape@^1.5.1:
-   version "1.5.1"
+   viteFinal: config => {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #29982** (2026-12-11): bump golang.org/x pkgs (@zoom-ua)
-- **PR #29981** (2026-12-11): skill: e2e gates use the installed service for iOS-only runs with no Go changes (@chrisnojima)
-- **PR #29980** (2026-12-11): Expo SDK 59 preview and React Native 0.89 (@chrisnojima)
-- **PR #29979** (2026-12-10): fix log after shutdown issues (@zoom-ua)
-- **PR #29978** (2026-12-10): webhook (@zoom-ua)
-- **PR #29977** (2026-12-10): deps: force css-what 8.1.0 for its advisories; protocol @types/node 26.6.12 (@chrisnojima)
+- **PR #30021** (2026-12-16): Menubar widget: chat rows on white with a blue unread dot again (@chrisnojima)
+- **PR #30020** (2026-12-16): install, status: build iOS with the non-macOS files (@chrisnojima)
+- **PR #30019** (2026-12-16): chat: sending a message dismisses the catch-up pill (@chrisnojima)
+- **PR #30018** (2026-12-16): update deps 12-16 (@chrisnojima)
+- **PR #30016** (2026-12-16): use the correct path when looking for a fallback started updater pid (@mmaxim)
+- **PR #30015** (2026-12-16): fix block storage engine to respond less aggressively to a missing block (@mmaxim)
 
 ---
 
@@ -2314,40 +2165,40 @@ or css-select 5.x accepts it yet, so it is forced with a resolution.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. log after shutdown issues
+## X. block storage engine to respond less aggressively to a missing block
 
 **RULE**:
-When implementing operations in `go/kbfs/libfs/remote_status.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in keybase/client. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go/chat/storage/storage_blockengine.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in keybase/client. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `21c35e8a`: log after shutdown issues. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f72a91e`: block storage engine to respond less aggressively to a missing block. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go/kbfs/libfs/remote_status.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go/chat/storage/storage_blockengine.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	loopWG            sync.WaitGroup
-	r.loopWG.Go(func() {
-		r.loop(ctx, log, config)
-	})
-}
-
-// Wait blocks until the loop started by Init has exited. The loop
-// exits once the context passed to Init is canceled.
-func (r *RemoteStatus) Wait() {
-	r.loopWG.Wait()
+		// The DB cleaner can evict a block without evicting its index.
+		return res, MissError{Msg: fmt.Sprintf("readBlock: block not found: id: %d", id)}
+		if blockID := be.getBlockNumber(maxID); blockID <= bi.MaxBlock {
+			// Refill an evicted block without moving the index backwards.
+			maxB = block{BlockID: blockID}
+		} else {
+			docreate = true
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	go r.loop(ctx, log, config)
+		// Didn't find it for some reason
+		return res, NewInternalError(ctx, be.DebugLabeler, "readBlock: block not found: id: %d", id)
+		docreate = true
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `21c35e8a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f72a91e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

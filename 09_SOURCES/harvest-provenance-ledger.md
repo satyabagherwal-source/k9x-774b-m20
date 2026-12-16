@@ -19593,3 +19593,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-embedding-0-6b` | `https://huggingface.co/Qwen/Qwen3-Embedding-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-16T23:06:25.346Z |
 | `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `eff8ab02` | Multi-dimensional audit evidence | 2026-12-16T23:06:29.396Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `b42b4b4a` | Multi-dimensional audit evidence | 2026-12-16T23:06:37.491Z |
+| `learn-huggingface-moonshotai-kimi-k3-1-pro` | `https://huggingface.co/moonshotai/Kimi-K3.1-Pro` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-16T23:18:17.844Z |
+| `learn-github-keybase-client` | `https://github.com/keybase/client` | `c0489b55` | Multi-dimensional audit evidence | 2026-12-16T23:18:22.455Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `d8c524b5` | Multi-dimensional audit evidence | 2026-12-16T23:18:27.180Z |
+| `learn-github-topoteretes-cognee` | `https://github.com/topoteretes/cognee` | `8754cb17` | Multi-dimensional audit evidence | 2026-12-16T23:18:29.630Z |
