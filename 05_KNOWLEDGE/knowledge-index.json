@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T21:22:35.595Z",
+  "last_updated": "2026-12-16T21:34:55.065Z",
   "total_verified_learnings": 9336,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36901,
+  "total_items": 36903,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "171208c9c07078efb173b70a036394623d21cc6cde5eadc7467c6a9964b17334",
+      "content_hash": "3136613ef4e77b55eacf2749d40639c6eaa0580b69709eefd485fd188162648c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T19:21:02.126Z"
+      "persisted_at": "2026-12-16T21:34:55.065Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113654,10 +113654,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "repository": "Mintplex-Labs/anything-llm",
-      "source_version": "b20ace64",
-      "content_hash": "357fbd736216b9326d7c7b1c1e5ae7fee68a643889312fad9c7696e541ad5e0f",
+      "source_version": "fe7f7d8f",
+      "content_hash": "4b03465802dc3f757eeb20ca671df7fe841e61ca583db3a8af960a902a1c6776",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T15:38:06.019Z"
+      "persisted_at": "2026-12-16T21:34:47.059Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm",
@@ -113666,10 +113666,10 @@
       "relative_path": "08_VERIFICATION/mintplex-labs-anything-llm-verification-protocol-empirical-defect-shield-for-min.md",
       "title": "Verification Protocol: Empirical Defect Shield for Mintplex-Labs/anything-llm",
       "repository": "Mintplex-Labs/anything-llm",
-      "source_version": "b20ace64",
-      "content_hash": "63131e41a5032a9834ff0f8b9b74a577bced7256f88720580eb20def57f86aef",
+      "source_version": "fe7f7d8f",
+      "content_hash": "5a67c75546d9b35557184074937f775b01ca9d1522ea310b1703917f06395171",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T15:38:06.355Z"
+      "persisted_at": "2026-12-16T21:34:47.486Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-akhilaaa3-jev-omni-learnings-core-invariants",
@@ -113691,9 +113691,9 @@
       "title": "Technical Construction Intelligence: mintplex-labs-anything-llm-learnings Core Invariants",
       "repository": "mintplex-labs-anything-llm-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a51b653ebb382f08303acb8f18a77446fb363a4dee728636ae993edafdaf231",
+      "content_hash": "5fdaf2534fd45cf7573bdbadd927eaa5cb3896146b02375f18af25e69cc5e0f3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T15:38:16.353Z"
+      "persisted_at": "2026-12-16T21:34:52.923Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mintplex-labs-anything-llm-lea",
@@ -113703,9 +113703,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mintplex-labs-anything-llm-learnings",
       "repository": "mintplex-labs-anything-llm-learnings",
       "source_version": "HEAD",
-      "content_hash": "e36bb58f875aa2b92cf6eaff1992effb5286e6c69063668db766cfa773c6e40d",
+      "content_hash": "073c4a5b26d82a7aed41f9d37b05128dac81ffccf92e26bd9f54af0a7e91ae5b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T15:38:16.621Z"
+      "persisted_at": "2026-12-16T21:34:53.240Z"
     },
     "candidate_directive-editor-add-scoped-ios-account-deletion": {
       "item_id": "candidate_directive-editor-add-scoped-ios-account-deletion",
@@ -253904,8 +253904,8 @@
       "slug": "mintplex-labs-anything-llm",
       "platform": "github",
       "source_url": "https://github.com/Mintplex-Labs/anything-llm",
-      "source_version": "b20ace64",
-      "content_hash": "4baf7e0ab436ffb0c0b6c0770f2ff5fab234311eec95d8b667af2bd39345de45",
+      "source_version": "fe7f7d8f",
+      "content_hash": "8bb2410de46826e14f174ff5a4a9076a56643abd3ef746c74155817400fd4e83",
       "dossier_path": "07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md",
       "promoted_rules": [
@@ -253993,6 +253993,11 @@
           "number": 14187,
           "title": "do not save a partial /compact summary when an Ollama stream fails",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14486,
+          "title": "leave developer API session chats out of memory extraction",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254000,7 +254005,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T15:38:05.055Z",
+      "verified_at": "2026-12-16T21:34:45.733Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262055,7 +262060,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview",
       "source_version": "hf-sensenova-sensenova-loop-9b-preview",
-      "content_hash": "fc785a502e6bf05c8440866e67844e0292ae57c36b0aed024a120afa874f75b9",
+      "content_hash": "ab41a718a4d94262cf5295495b07f5d5f1b8cd7cb59cb574117e89c1827a7ed7",
       "dossier_path": "07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md",
       "promoted_rules": [],
@@ -262064,7 +262069,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T17:41:56.321Z",
+      "verified_at": "2026-12-16T21:34:30.994Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262081,9 +262086,9 @@
       "title": "Research & Knowledge Intelligence: sensenova/SenseNova-Loop-9B-Preview Core Invariants",
       "repository": "sensenova/SenseNova-Loop-9B-Preview",
       "source_version": "hf-sensenova-sensenova-loop-9b-preview",
-      "content_hash": "2f73b6e3406bad803a8bee24b2a276fc300645556e2a6f91f7f984a01e9a29d6",
+      "content_hash": "0f02912f2c19a1c2c4d076a757be2d3aab53d1224bfa5f3d96a5ebea67d5c809",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T17:41:56.974Z"
+      "persisted_at": "2026-12-16T21:34:31.852Z"
     },
     "domain_intelligence-architecture-intelligence-vi-websocat-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-vi-websocat-learnings-core-invariants",
@@ -262117,9 +262122,9 @@
       "title": "Research & Knowledge Intelligence: hf-sensenova-sensenova-loop-9b-preview-learnings Core Invariants",
       "repository": "hf-sensenova-sensenova-loop-9b-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f5cef5986cb052bbed689c2d133142b8abb474c2812b22d87fd9941efe0f8dd",
+      "content_hash": "1b59e34cfa07e0eb85c1dd1ef48d32721163bf9b341edcb782276188ca1bf834",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T17:42:13.633Z"
+      "persisted_at": "2026-12-16T21:34:51.107Z"
     },
     "learn-github-mochidiffusion-mochidiffusion": {
       "learning_id": "learn-github-mochidiffusion-mochidiffusion",
@@ -309516,9 +309521,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "14eb0cddf13293da1d455ce809b4ead56c0a71b16873efc2902c7e60097014dc",
+      "content_hash": "269a4a9d57f2e102feb9d97a61f20af281b44534cf4182f10ee797a352a5f460",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T19:21:01.869Z"
+      "persisted_at": "2026-12-16T21:34:54.750Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -515213,13 +515218,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N5VE-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FBYN-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c0f9f8bc0099a3da5f815fdd0ba98e42fa9662e00b7ae234d88d59e99ee9740",
+      "content_hash": "281ad4a6b2366a583c1be2f7ae024a31916e7778b2a45e12a4c355f3b00170bd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T19:21:01.563Z"
+      "persisted_at": "2026-12-16T21:34:54.287Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -516893,6 +516898,32 @@
       "content_hash": "043f99c68893bdfd8f04a797882bac92836c27a95919cea815831fffcab1a18a",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T21:22:33.815Z"
+    },
+    "rule-14486": {
+      "learning_id": "rule-14486",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14486,
+      "title": "leave developer API session chats out of memory extraction",
+      "source_url": "https://github.com/Mintplex-Labs/anything-llm",
+      "source_version": "fe7f7d8f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T21:34:45.733Z"
+    },
+    "candidate_directive-leave-developer-api-session-chats-out-of-memory-extraction": {
+      "item_id": "candidate_directive-leave-developer-api-session-chats-out-of-memory-extraction",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FALP-leave-developer-api-session-chats-out-of-memory-extraction.md",
+      "title": "leave developer API session chats out of memory extraction",
+      "repository": "mintplex-labs-anything-llm-learnings",
+      "source_version": "HEAD",
+      "content_hash": "537ba05f954af1ea3b2fdf5e491548f01911d6973c80f2c6910ef296bcb5861c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T21:34:52.530Z"
     }
   },
   "ai-builder-brain": {

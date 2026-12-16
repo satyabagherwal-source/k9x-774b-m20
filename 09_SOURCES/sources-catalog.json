@@ -6473,10 +6473,10 @@
     "repository": "Mintplex-Labs/anything-llm",
     "platform": "github",
     "sourceUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "sourceVersion": "b20ace64",
+    "sourceVersion": "fe7f7d8f",
     "license": "MIT",
-    "contentHash": "4baf7e0ab436ffb0c0b6c0770f2ff5fab234311eec95d8b667af2bd39345de45",
-    "lastHarvestedAt": "2026-12-15T15:38:05.407Z",
+    "contentHash": "8bb2410de46826e14f174ff5a4a9076a56643abd3ef746c74155817400fd4e83",
+    "lastHarvestedAt": "2026-12-16T21:34:46.218Z",
     "learningId": "learn-github-mintplex-labs-anything-llm"
   },
   "shadcn-ui-taxonomy": {
@@ -11745,8 +11745,8 @@
     "sourceUrl": "https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview",
     "sourceVersion": "hf-sensenova-sensenova-loop-9b-preview",
     "license": "Open-Source",
-    "contentHash": "fc785a502e6bf05c8440866e67844e0292ae57c36b0aed024a120afa874f75b9",
-    "lastHarvestedAt": "2026-12-08T17:41:56.681Z",
+    "contentHash": "ab41a718a4d94262cf5295495b07f5d5f1b8cd7cb59cb574117e89c1827a7ed7",
+    "lastHarvestedAt": "2026-12-16T21:34:31.416Z",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview"
   },
   "hf-pyannote-speaker-diarization-3.1": {

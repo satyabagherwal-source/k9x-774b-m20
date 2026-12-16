@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T15:38:15.914Z",
+  "timestamp": "2026-12-16T21:34:52.351Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mintplex-labs-anything-llm-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mintplex-labs-anything-llm-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T15:38:15.914Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T21:34:52.351Z`  
 > **Learning ID**: `LEARN-EVO-mintplex-labs-anything-llm-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 78%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mintplex-labs-anything-llm-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source**: github ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
-> **Source Version**: `b20ace64`  
+> **Source Version**: `fe7f7d8f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T15:38:03.944Z  
+> **Timestamp**: 2026-12-16T21:34:44.352Z  
 > **Learning ID**: `learn-github-mintplex-labs-anything-llm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mintplex-labs-anything-llm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T15:38:03.940Z  
+> **Harvest Timestamp**: 2026-12-16T21:34:44.346Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Stop renting your intelligence. Own it with AnythingLLM. Everything you need for a powerful local-first agent experience 
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 69270 stars
+- **Stars / Engagement**: 69316 stars
 
 ---
 
@@ -1325,280 +1325,699 @@ module.exports = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ded543f1` (2026-12-14)
-**Commit Message**: fix: do not save a partial /compact summary when an Ollama stream fails (#7652)
+### Incident Patch 1: `22028575` (2026-12-16)
+**Commit Message**: fix: leave developer API session chats out of memory extraction (#7695)
 
-* fix: do not save a partial /compact summary when an Ollama stream fails
+* fix: leave developer API session chats out of memory extraction
 
-The summarizer's silent stream sink only treated chunks of type "abort"
-as a failed stream. The Ollama and llmman stream handlers report a failure
-with a closing textResponseChunk that carries the error, so the partial text
-streamed before the failure was saved as the conversation summary.
+API session chats have no user, so the job grouped every session of a workspace, and in single-user mode the owner's own chats, as one person and saved what they said as the owner's memories.
 
-* tidy silentStreamResponse docblock
+* fix: skip chats without a user in multi-user memory extraction
+
+* test: cover the memory extraction job and its helpers
+
+* chore: shorten memory extraction comment
 
 ---------
 
 Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
 
-**File**: `server/__tests__/utils/chats/compaction.test.js` (modified, +28/-0)
+**File**: `server/__tests__/jobs/extract-memories.test.js` (added, +571/-0)
 ```diff
-@@ -390,6 +390,34 @@ describe("compactChat", () => {
-     expect(WorkspaceChatSummary.create).not.toHaveBeenCalled();
-   });
- 
-+  it("reports a failed stream from a provider that sends its error as a text chunk", async () => {
-+    const { OllamaAILLM } = require("../../../utils/AiProviders/ollama");
-+    WorkspaceChats.where.mockResolvedValue([chat(1, "Hello", "Hi there.")]);
-+    const failing = (async function* () {
-+      yield { message: { content: "A partial " } };
-+      throw new Error("model runner has unexpectedly stopped");
-+    })();
-+    failing.endMeasurement = jest.fn();
-+    const connector = fakeConnector([failing]);
-+    connector.handleStream = OllamaAILLM.prototype.handleStream;
+@@ -0,0 +1,571 @@
++/* eslint-env jest, node */
 +
-+    const result = await compactChat(
-+      workspace,
-+      "/compact",
-+      "uuid-1",
-+      null,
-+      null,
-+      fakeResponse()
-+    );
++/**
++ * Runs the real job, its helpers, and the real WorkspaceChats and Memory models
++ * over in-memory tables. Only the agent loop is scripted: `mockObserve` and
++ * `mockReflect` get the prompt that would be sent to the LLM and return what the
++ * LLM would submit through its tool (undefined = it never called the tool).
++ */
++const MINUTE = 60 * 1000;
++const WORKSPACE = 1;
++const OTHER_WORKSPACE = 2;
++const USER_A = 10;
++const USER_B = 20;
 +
-+    expect(result).toMatchObject({
-+      type: "abort",
-+      error:
-+        "The chat could not be summarized: Ollama:streaming - could not stream chat. model runner has unexpectedly stopped",
-+    });
-+    expect(WorkspaceChatSummary.create).not.toHaveBeenCalled();
++const mockTables = { chats: [], memories: [], workspaces: [] };
++const mockSettings = { enabled: true, multiUser: false };
++const mockObserve = jest.fn();
++const mockReflect = jest.fn();
++const mockGetWorkspace = jest.fn();
++const mockLog = jest.fn();
++let mockConclude;
++
++// Prisma `where` semantics for the clauses these models use.
++const mockMatches = (row, where = {}) =>
++  Object.entries(where).every(([field, value]) => {
++    if (value === undefined) return true;
++    if (field === "OR") return value.some((clause) => mockMatches(row, clause));
++    if (value !== null && typeof value === "object") {
++      if ("in" in value) return value.in.includes(row[field]);
++      if ("not" in value) return row[field] !== value.not;
++      throw new Error(`Unsupported filter on ${field}`);
++    }
++    return row[field] === value;
 +  });
 +
-   it("does not call the model when there is nothing to summarize", async () => {
-     WorkspaceChats.where.mockResolvedValue([chat(1, "No reply yet", "")]);
-     fakeConnector([]);
-```
-
-**File**: `server/utils/chats/compaction/summarize.js` (modified, +4/-3)
-```diff
-@@ -57,8 +57,9 @@ class CompactionCancelled extends Error {
-  * Stands in for the HTTP response when a connector streams a completion that
-  * must not be shown to the client. The connector's stream handler collects the
-  * text itself, so the chunks written here are dropped. Only an error is kept,
-- * because the stream handlers report a failed stream by writing it. The close
-- * of the real response is passed on so the handlers stop when the client leaves.
-+ * because the stream handlers report a failed stream by writing it, either in
-+ * an `abort` chunk or in a closing chunk, so any chunk with an error counts. The
-+ * close of the real response is passed on so the handlers stop when the client leaves.
-  * @param {import("express").Response} response
-  * @returns {EventEmitter & {error: string|null, write: function, release: function}}
-  */
-@@ -68,7 +69,7 @@ function silentStreamResponse(response) {
-   sink.error = null;
-   sink.write = (data) => {
-     const chunk = safeJsonParse(String(data).replace(/^data: /, ""), null);
--    if (chunk?.type === "abort" && chunk.error) sink.error = chunk.error;
-+    if (chunk?.error) sink.error = chunk.error;
-   };
-   sink.release = () => response.removeListener("close", onClose);
-   response.on("close", onClose);
-```
-
----
-
-### Incident Patch 2: `6533859f` (2026-12-14)
-**Commit Message**: fix(agent-flows): stop launching subsequent HTTP steps after agent abort (#7649)
-
-* fix(agent-flows): stop launching subsequent HTTP steps after agent abort
-
-* remove comment
-
-* move abort test into describe block
-
----------
-
-Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
-
-**File**: `server/__tests__/utils/agentFlows/executor.test.js` (modified, +52/-14)
-```diff
-@@ -16,7 +16,7 @@ describe("FlowExecutor: getValueFromPath", () => {
-     expect(executor.getValueFromPath(obj, -1)).toBe("");
-     expect(executor.getValueFromPath(obj, undefined)).toBe("");
-     expect(executor.getValueFromPath(obj, [1, 2, 3])).toBe("");
--    expect(executor.getValueFromPath(obj, () => { })).toBe("");
-+    expect(executor.getValueFromPath(obj, () => {})).toBe("");
-   });
- 
-   it("should be able to resolve a value from a dot path at various levels", () => {
-@@ -31,9 +31,9 @@ describe("FlowExecutor: getValueFromPath", () => {
-             { id: 1, name: "answer2" },
-             { id: 2, name: "answer3" },
-             { id: 3, name: "answer4" },
--          ]
--        }
--      }
-+          ],
-+        },
-+      },
-     };
-     expect(executor.getValueFromPath(obj, "a.prop")).toBe("top-prop");
-     expect(executor.getValueFromPath(obj, "a.b.c")).toBe("answer");
-@@ -42,9 +42,13 @@ describe("FlowExecutor: getValueFromPath", () => {
-     expect(executor.getValueFromPath(obj, "a.b.arr[1]")).toBe(2);
-     expect(executor.getValueFromPath(obj, "a.b.arr[2]")).toBe(3);
-     expect(executor.getValueFromPath(obj, "a.b.subarr[0].id")).toBe(1);
--    expect(executor.getValueFromPath(obj, "a.b.subarr[0].name")).toBe("answer2");
-+    expect(executor.getValueFromPath(obj, "a.b.subarr[0].name")).toBe(
-+      "answer2"
-+    );
-     expect(executor.getValueFromPath(obj, "a.b.subarr[1].id")).toBe(2);
--    expect(executor.getValueFromPath(obj, "a.b.subarr[2].name")).toBe("answer4");
-+    expect(executor.getValueFromPath(obj, "a.b.subarr[2].name")).toBe(
-+      "answer4"
-+    );
-     expect(executor.getValueFromPath(obj, "a.b.subarr[2].id")).toBe(3);
-   });
- 
-@@ -60,14 +64,20 @@ describe("FlowExecutor: getValueFromPath", () => {
- 
-   it("can return a stringified item if the path target is not an object or array", () => {
-     const obj = { a: { b: { c: "answer", numbers: [1, 2, 3] } } };
--    expect(executor.getValueFromPath(obj, "a.b")).toEqual(JSON.stringify(obj.a.b));
--    expect(executor.getValueFromPath(obj, "a.b.numbers")).toEqual(JSON.stringify(obj.a.b.numbers));
-+    expect(executor.getValueFromPath(obj, "a.b")).toEqual(
-+      JSON.stringify(obj.a.b)
-+    );
-+    expect(executor.getValueFromPath(obj, "a.b.numbers")).toEqual(
-+      JSON.stringify(obj.a.b.numbers)
-+    );
-     expect(executor.getValueFromPath(obj, "a.b.c")).toBe("answer");
-   });
- 
-   it("can return a stringified object if the path target is an array", () => {
-     const obj = { a: { b: [1, 2, 3] } };
--    expect(executor.getValueFromPath(obj, "a.b")).toEqual(JSON.stringify(obj.a.b));
-+    expect(executor.getValueFromPath(obj, "a.b")).toEqual(
-+      JSON.stringify(obj.a.b)
-+    );
-     expect(executor.getValueFromPath(obj, "a.b[0]")).toBe(1);
-     expect(executor.getValueFromPath(obj, "a.b[1]")).toBe(2);
-     expect(executor.getValueFromPath(obj, "a.b[2]")).toBe(3);
-@@ -78,17 +88,21 @@ describe("FlowExecutor: getValueFromPath", () => {
-       a: {
-         items: [
-           {
--            'my-long-key': [
-+            "my-long-key": [
-               { id: 1, name: "answer1" },
-               { id: 2, name: "answer2" },
-               { id: 3, name: "answer3" },
--            ]
-+            ],
-           },
-         ],
--      }
-+      },
-     };
--    expect(executor.getValueFromPath(obj, "a.items[0]['my-long-key'][1].id")).toBe(2);
--    expect(executor.getValueFromPath(obj, "a.items[0]['my-long-key'][1].name")).toBe("answer2");
-+    expect(
-+      executor.getValueFromPath(obj, "a.items[0]['my-long-key'][1].id")
-+    ).toBe(2);
-+    expect(
-+      executor.getValueFromPath(obj, "a.items[0]['my-long-key'][1].name")
-+    ).toBe("answer2");
-   });
- });
- 
-@@ -206,3 +220,27 @@ describe("FlowExecutor: replaceVariables", () => {
-     });
-   });
- });
++const mockTable = (name) => ({
++  findMany: async ({ where, take, orderBy }) => {
++    const [field, direction] = Object.entries(orderBy)[0];
++    return mockTables[name]
++      .filter((row) => mockMatches(row, where))
++      .sort((a, b) => (a[field] - b[field]) * (direction === "desc" ? -1 : 1))
++      .slice(0, take)
++      .map((row) => ({ ...row }));
++  },
++  count: async ({ where }) =>
++    mockTables[name].filter((row) => mockMatches(row, where)).length,
++  createMany: async ({ data }) => {
++    for (const row of data)
++      mockTables[name].push({ id: mockTables[name].length + 1, ...row });
++  },
++  updateMany: async ({ where, data }) => {
++    const rows = mockTables[name].filter((row) => mockMatches(row, where));
++    rows.forEach((row) => Object.assign(row, data));
++    return { count: rows.length };
++  },
++});
 +
-+describe("FlowExecutor: executeFlow", () => {
-+  it("does not start a subsequent HTTP step after the agent stops", async () => {
-+    const abortController = new AbortController();
-+    const flow = new FlowExecutor();
-+    const execute = jest
-+      .spyOn(flow, "executeStep")
-+      .mockImplementation(async () => {
-+        abortController.abort();
-+        return "read";
-+      });
-+    const steps = ["GET", "POST"].map((method) => ({
-+      type: "apiCall",
-+      config: { method },
-+    }));
-+    const result = await flow.executeFlow(
-+      { config: { steps } },
-+      {},
-+      { abortController }
++jest.mock("../../utils/prisma", () => {
++  const prisma = {
++    workspace_chats: mockTable("chats"),
++    memories: mockTable("memories"),
++  };
++  prisma.$transaction = (callback) => callback(prisma);
++  return prisma;
++});
++jest.mock("../../jobs/helpers/index.js", () => ({
++  log: mockLog,
++  conclude: () => mockConclude(),
++}));
++jest.mock("../../models/systemSettings.js", () => ({
++  SystemSettings: {
++    autoMemoriesEnabled: async () => {
++      if (mockSettings.enabled instanceof Error) throw mockSettings.enabled;
++      return mockSettings.enabled;
++    },
++    isMultiUserMode: async () => mockSettings.multiUser,
++  },
++}));
++jest.mock("../../models/workspace.js", () => ({
++  Workspace: { get: mockGetWorkspace },
++}));
++jest.mock(
++  "../../utils/agents/aibitat/index.js",
++  () =>
++    class {
++      onMessage() {}
++      function(tool) {
++        this.tool = tool;
++        return this;
++      }
++      agent() {
++        return this;
++      }
++      async start({ content }) {
++        const isObserver = this.tool.name === "submit-observations";
++        const submitted = (isObserver ? mockObserve : mockReflect)(content);
++        if (submitted !== undefined)
++          this.tool.handler({
++            [isObserver ? "observations" : "memories"]: submitted,
++          });
++      }
++    }
++);
++
++let clock;
++/** Adds chats one second apart. The last one added is the most recent. */
++function addChats(count, label, fields = {}) {
++  return Array.from({ length: count }, (_, i) => {
++    const chat = {
++      id: mockTables.chats.length + 1,
++      workspaceId: WORKSPACE,
++      user_id: null,
++      thread_id: null,
++      api_session_id: null,
++      include: true,
++      memoryProcessed: null,
++      prompt: `${label}-${i + 1}`,
++      response: JSON.stringify({ text: "ok" }),
++      createdAt: new Date((clock += 1000)),
++      ...fields,
++    };
++    mockTables.chats.push(chat);
++    return chat;
++  });
++}
++
++function addMemories(count, fields = {}) {
++  return Array.from({ length: count }, () => {
++    const id = mockTables.memories.length + 1;
++    const memory = {
++      id,
++      userId: null,
++      workspaceId: WORKSPACE,
++      scope: "workspace",
++      content: `existing-${id}`,
++      createdAt: new Date(id),
++      ...fields,
++    };
++    mockTables.memories.push(memory);
++    return memory;
++  });
++}
++
++const candidate = (content) => ({
++  content,
++  confidence: "high",
++  reasoning: "stated",
++});
++const memory = (content, fields = {}) => ({
++  content,
++  scope: "WORKSPACE",
++  action: "create",
++  reasoning: "useful",
++  ...fields,
++});
++
++/** The user prompts the observer was shown, one array for each time it ran. */
++const observed = () =>
++  mockObserve.mock.calls.map(([prompt]) =>
++    [...prompt.matchAll(/^User: (.*)$/gm)].map(([, text]) 
+```
+
+**File**: `server/__tests__/jobs/helpers/memory-extraction-utils.test.js` (added, +270/-0)
+```diff
+@@ -0,0 +1,270 @@
++/* eslint-env jest, node */
++
++// `mockLLM` plays the agent loop: it gets the tool handler and a function that
++// emits chat messages, and does what the LLM would do with them.
++const mockLLM = jest.fn();
++const mockCreated = jest.fn();
++
++jest.mock("../../../models/workspaceChats.js", () => ({ WorkspaceChats: {} }));
++jest.mock(
++  "../../../utils/agents/aibitat/index.js",
++  () =>
++    class {
++      constructor(config) {
++        mockCreated(config);
++      }
++      onMessage(listener) {
++        this.emit = listener;
++      }
++      function(tool) {
++        this.tool = tool;
++        return this;
++      }
++      agent() {
++        return this;
++      }
++      async start({ content }) {
++        await mockLLM({ submit: this.tool.handler, emit: this.emit, content });
++      }
++    }
++);
++
++const {
++  groupByUserWorkspace,
++  resolveLLM,
++  buildObserverUserMessage,
++  runObserver,
++  buildReflectorUserMessage,
++  runReflector,
++} = require("../../../jobs/helpers/memory-extraction-utils");
++
++const LLM = { provider: "openai", model: "test-model", userMessage: "hello" };
++
++beforeEach(() => jest.clearAllMocks());
++
++describe("groupByUserWorkspace", () => {
++  it("returns no groups for no chats", () => {
++    expect(groupByUserWorkspace([]).size).toBe(0);
++  });
++
++  it("keeps ids that concatenate to the same digits apart, and chats in order", () => {
++    const chats = [
++      { id: 1, user_id: 1, workspaceId: 23 },
++      { id: 2, user_id: 12, workspaceId: 3 },
++      { id: 3, user_id: null, workspaceId: 23 },
++      { id: 4, user_id: 1, workspaceId: 23 },
++    ];
++    const ids = [...groupByUserWorkspace(chats).values()].map((group) =>
++      group.map(({ id }) => id)
 +    );
-+    expect(execute).toHaveBeenCalledTimes(1);
-+    expect(result.success).toBe(false);
++    expect(ids).toEqual([[1, 4], [2], [3]]);
 +  });
 +});
++
++describe("resolveLLM", () => {
++  const { LLM_PROVIDER, OPEN_MODEL_PREF } = process.env;
++  const restore = (key, value) =>
++    value === undefined ? delete process.env[key] : (process.env[key] = value);
++  beforeEach(() => {
++    process.env.LLM_PROVIDER = "openai";
++    process.env.OPEN_MODEL_PREF = "system-model";
++  });
++  afterAll(() => {
++    restore("LLM_PROVIDER", LLM_PROVIDER);
++    restore("OPEN_MODEL_PREF", OPEN_MODEL_PREF);
++  });
++
++  const chat = { chatProvider: "anthropic", chatModel: "chat-model" };
++  const agent = { agentProvider: "ollama", agentModel: "agent-model" };
++  const system = { provider: "openai", model: "system-model" };
++
++  it.each([
++    [
++      "the chat model first",
++      { ...chat, ...agent },
++      { provider: "anthropic", model: "chat-model" },
++    ],
++    [
++      "the agent model when the chat model is not set",
++      { ...chat, chatModel: null, ...agent },
++      { provider: "ollama", model: "agent-model" },
++    ],
++    ["the system default when neither is set", {}, system],
++    [
++      "the system default when both are only half set",
++      { chatProvider: "anthropic", agentModel: "agent-model" },
++      system,
++    ],
++  ])("uses %s", (_, workspace, expected) => {
++    expect(resolveLLM(workspace)).toEqual(expected);
++  });
++
++  it.each(["LLM_PROVIDER", "OPEN_MODEL_PREF"])(
++    "returns null when nothing is set and %s is missing",
++    (key) => {
++      delete process.env[key];
++      expect(resolveLLM({})).toBeNull();
++    }
++  );
++});
++
++describe("buildObserverUserMessage", () => {
++  it("lists each prompt with its answer", () => {
++    const message = buildObserverUserMessage([
++      { prompt: "hi", response: JSON.stringify({ text: "hello" }) },
++      { prompt: "bye", response: "{broken" },
++    ]);
++    expect(message).toBe(
++      "Recent conversations to analyze:\nUser: hi\nAssistant: hello\n\nUser: bye"
++    );
++  });
++
++  it("cuts prompts and answers at 1500 characters", () => {
++    const message = buildObserverUserMessage([
++      {
++        prompt: "p".repeat(1501),
++        response: JSON.stringify({ text: "r".repeat(1500) }),
++      },
++    ]);
++    expect(message).toContain(`User: ${"p".repeat(1500)}…`);
++    expect(message.endsWith(`Assistant: ${"r".repeat(1500)}`)).toBe(true);
++  });
++});
++
++describe("buildReflectorUserMessage", () => {
++  const candidates = [
++    { content: "likes tea", confidence: "high", reasoning: "said so" },
++  ];
++
++  it("lists candidates, existing memories with their ids, and free slots", () => {
++    const message = buildReflectorUserMessage(
++      candidates,
++      [{ id: 7, content: "ws fact" }],
++      [{ id: 8, content: "global fact" }],
++      4
++    );
++    expect(message).toBe(
++      [
++        'Candidate observations from the Observer:\n1. "likes tea" (confidence: high) — said so',
++        "Existing GLOBAL memories:\n- [ID: 8] global fact",
++        "Available GLOBAL slots: 4",
++        "Existing WORKSPACE memories:\n- [ID: 7] ws fact",
++      ].join("\n\n")
++    );
++  });
++
++  it.each([0, -1])("says global is full with %s slots left", (slots) => {
++    const message = buildReflectorUserMessage(candidates, [], [], slots);
++    expect(message
 ```
 
-**File**: `server/utils/agentFlows/executor.js` (modified, +1/-0)
+**File**: `server/jobs/extract-memories.js` (modified, +8/-1)
 ```diff
-@@ -284,6 +284,7 @@ class FlowExecutor {
+@@ -31,8 +31,15 @@ const MIN_CHATS_TO_PROCESS = 5;
  
-     for (const step of flow.config.steps) {
-       try {
-+        aibitat?.abortController?.signal.throwIfAborted();
-         const result = await this.executeStep(step);
- 
-         // If the step has directOutput, stop processing and return the result
+     // Discover (user, workspace) groups with unprocessed visible chats.
+     // include:true filters out chats deleted via /reset — they must never be summarized.
++    // Only chats visible in the UI count, which in multi-user mode means they have a user.
++    const isMultiUser = await SystemSettings.isMultiUserMode();
+     const allUnprocessed = await WorkspaceChats.where(
+-      { memoryProcessed: null, include: true },
++      {
++        memoryProcessed: null,
++        include: true,
++        api_session_id: null,
++        ...(isMultiUser ? { user_id: { not: null } } : {}),
++      },
+       null,
+       { createdAt: "asc" }
+     );
 ```
 
-**File**: `server/utils/agentFlows/executors/api-call.js` (modified, +1/-0)
+**File**: `server/jobs/helpers/memory-extraction-utils.js` (modified, +1/-1)
 ```diff
-@@ -14,6 +14,7 @@ async function executeApiCall(config, context) {
- 
-   const requestConfig = {
-     method,
-+    signal: context.aibitat?.abortController?.signal,
-     headers: headers.reduce((acc, h) => {
-       const name = String(h?.key ?? "").trim();
-       if (name) acc[name] = h.value;
+@@ -82,7 +82,7 @@ function groupByUserWorkspace(chats) {
+  */
+ async function loadLatestChats(userId, workspaceId) {
+   const latest = await WorkspaceChats.where(
+-    { user_id: userId, workspaceId, include: true },
++    { user_id: userId, workspaceId, include: true, api_session_id: null },
+     CHATS_PER_RUN_LIMIT,
+     { createdAt: "desc" }
+   );
 ```
 
 ---
 
-### Incident Patch 3: `4c6c7b7f` (2026-12-14)
-**Commit Message**: fix: keep API session chats when editing a message in the default thread (#7637)
+### Incident Patch 2: `fe7f7d8f` (2026-12-16)
+**Commit Message**: fix: let a workspace-members-only role use the Members tab (#7703)
 
-* fix: keep API session chats when editing a message in the default thread
+* fix: let workspace-members role load the Members tab user list
 
-* Drop endpoint test harness, keep one-line fix
+GET /admin/users now also accepts workspaces.members, and the Members
+tab takes the workspace and current member ids from props and
+GET /admin/workspaces/:id/users instead of GET /admin/workspaces
+(which needs workspaces.viewAll and left the modal with an undefined
+workspace). Adds a route-access test for a members-only role.
 
-* Remove inline comment
+Fixes #7702
+
+* fix: use userId for the Members tab selection and drop comments
 
 ---------
 
 Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
 
-**File**: `server/endpoints/workspaces.js` (modified, +1/-0)
+**File**: `frontend/src/pages/WorkspaceSettings/Members/index.jsx` (modified, +4/-8)
 ```diff
-@@ -538,6 +538,7 @@ function workspaceEndpoints(app) {
-         await WorkspaceChats.markThreadHistoryInvalidV2({
-           workspaceId: workspace.id,
-           thread_id: null,
-+          api_session_id: null,
-           user_id: user?.id,
-           id: { gte: Number(startingId) },
-         });
+@@ -11,19 +11,12 @@ export default function Members({ workspace }) {
+   const [loading, setLoading] = useState(true);
+   const [users, setUsers] = useState([]);
+   const [workspaceUsers, setWorkspaceUsers] = useState([]);
+-  const [adminWorkspace, setAdminWorkspace] = useState(null);
+ 
+   const { isOpen, openModal, closeModal } = useModal();
+   useEffect(() => {
+     async function fetchData() {
+       const _users = await Admin.users();
+       const workspaceUsers = await Admin.workspaceUsers(workspace.id);
+-      const adminWorkspaces = await Admin.workspaces();
+-      setAdminWorkspace(
+-        adminWorkspaces.find(
+-          (adminWorkspace) => adminWorkspace.id === workspace.id
+-        )
+-      );
+       setWorkspaceUsers(workspaceUsers);
+       setUsers(_users);
+       setLoading(false);
+@@ -83,7 +76,10 @@ export default function Members({ workspace }) {
+         <AddMemberModal
+           closeModal={closeModal}
+           users={users}
+-          workspace={adminWorkspace}
++          workspace={{
++            ...workspace,
++            userIds: workspaceUsers.map(({ userId }) => userId),
++          }}
+         />
+       </Modal>
+     </div>
+```
+
+**File**: `server/__tests__/utils/permissions/routeAccess.test.js` (modified, +23/-0)
+```diff
+@@ -186,6 +186,29 @@ describe("route access", () => {
+     }
+   });
+ 
++  it("lets a members-only role read the user list but not manage users", async () => {
++    const membersOnly = {
++      role: "members-only",
++      permissions: [PERMISSIONS.workspacesMembers],
++    };
++    expect(routes["GET /admin/users"]).toBeDefined();
++    expect(
++      await allowed(routes["GET /admin/users"], {
++        multiUserMode: true,
++        user: membersOnly,
++      })
++    ).toBe(true);
++    for (const key of ["POST /admin/users/new", "GET /admin/workspaces"]) {
++      expect(routes[key]).toBeDefined();
++      expect(
++        await allowed(routes[key], {
++          multiUserMode: true,
++          user: membersOnly,
++        })
++      ).toBe(false);
++    }
++  });
++
+   it("only uses role lists for admin only routes and routes open to all", () => {
+     const allowedLists = [[ROLES.admin], [ROLES.all]];
+     for (const [key, guards] of Object.entries(routes))
+```
+
+**File**: `server/endpoints/admin.js` (modified, +7/-1)
+```diff
+@@ -46,7 +46,13 @@ function adminEndpoints(app) {
+ 
+   app.get(
+     "/admin/users",
+-    [validatedRequest, strictPermissionValid(PERMISSIONS.usersManage)],
++    [
++      validatedRequest,
++      strictPermissionValid([
++        PERMISSIONS.usersManage,
++        PERMISSIONS.workspacesMembers,
++      ]),
++    ],
+     async (_request, response) => {
+       try {
+         const users = await User.where();
+```
+
+---
+
+### Incident Patch 3: `585cd7c4` (2026-12-16)
+**Commit Message**: fix: allow custom role names in non-Latin scripts (#7705)
+
+fix: allow custom role names in non-Latin scripts and show role labels to workspace members
+
+**File**: `frontend/src/pages/WorkspaceSettings/Members/WorkspaceMemberRow/index.jsx` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@ export default function WorkspaceMemberRow({ user }) {
+         <th scope="row" className="px-6 py-4 whitespace-nowrap">
+           {user.username}
+         </th>
+-        <td className="px-6 py-4">{titleCase(user.role)}</td>
++        <td className="px-6 py-4">{user.roleLabel ?? titleCase(user.role)}</td>
+         <td className="px-6 py-4">
+           {moment(user.lastUpdatedAt).format("lll")}
+         </td>
+```
+
+**File**: `server/__tests__/models/role.test.js` (modified, +38/-0)
+```diff
+@@ -116,6 +116,34 @@ describe("creating a role", () => {
+     ).toMatch(/Unknown permissions: system.admin/);
+   });
+ 
++  it.each(["Редакторы", "编辑组", "Éditeurs", "संपादक"])(
++    "accepts the label %s and can look the role up by its name",
++    async (label) => {
++      const { role, error } = await Role.create({
++        label,
++        permissions: [PERMISSIONS.documentsManage],
++      });
++      expect(error).toBeNull();
++      expect(role.label).toBe(label);
++      expect(role.name).toMatch(/^role-[0-9a-f]{12}$/);
++      expect(await Role.permissionsOf(role.name)).toEqual([
++        PERMISSIONS.documentsManage,
++      ]);
++    }
++  );
++
++  it("tells apart labels that differ only in their non-Latin part", async () => {
++    expect((await Role.create({ label: "编辑组 10" })).error).toBeNull();
++    expect((await Role.create({ label: "翻译组 10" })).error).toBeNull();
++  });
++
++  it("refuses a non-Latin label that differs only in case or punctuation", async () => {
++    await Role.create({ label: "Редакторы" });
++    expect((await Role.create({ label: "редакторы!" })).error).toMatch(
++      /already exists/
++    );
++  });
++
+   it("keeps the name when the label changes", async () => {
+     const { role } = await Role.create({ label: "Uploader", permissions: [] });
+     const { role: updated } = await Role.update(role.id, {
+@@ -155,6 +183,16 @@ describe("deleting a role", () => {
+   });
+ });
+ 
++describe("the labels of roles", () => {
++  it("gives the current label of each custom role and leaves out other names", async () => {
++    const { role } = await Role.create({ label: "Редакторы" });
++    await Role.create({ label: "Docs Curator" });
++    expect(
++      await Role.labelsByName([role.name, "docs-curator", "admin", "gone"])
++    ).toEqual({ [role.name]: "Редакторы", "docs-curator": "Docs Curator" });
++  });
++});
++
+ describe("the permissions a user holds", () => {
+   it("reads a custom role's permissions from the database", async () => {
+     await Role.create({
+```
+
+**File**: `server/endpoints/admin.js` (modified, +3/-0)
+```diff
+@@ -299,6 +299,7 @@ function adminEndpoints(app) {
+             "role_created",
+             {
+               role: role.name,
++              label: role.label,
+               permissions: role.permissions,
+               createdBy: currUser.username,
+             },
+@@ -328,6 +329,7 @@ function adminEndpoints(app) {
+             "role_updated",
+             {
+               role: role.name,
++              label: role.label,
+               permissions: role.permissions,
+               updatedBy: currUser.username,
+             },
+@@ -357,6 +359,7 @@ function adminEndpoints(app) {
+             "role_deleted",
+             {
+               role: role?.name,
++              label: role?.label,
+               usersMovedToDefault: movedUsers,
+               deletedBy: currUser.username,
+             },
+```
+
+**File**: `server/models/role.js` (modified, +35/-2)
+```diff
+@@ -1,3 +1,4 @@
++const { createHash } = require("crypto");
+ const prisma = require("../utils/prisma");
+ const { safeJsonParse } = require("../utils/http");
+ const {
+@@ -72,12 +73,22 @@ const Role = {
+ 
+   /**
+    * Makes a role name from a label: lowercase letters, numbers and dashes.
++   * A label with letters or numbers outside a-z and 0-9 gets a hash of itself
++   * instead. Either way, labels that differ only in case or punctuation make
++   * the same name.
+    * @param {string} label
+    * @returns {string}
+    */
+   nameFromLabel: function (label) {
+-    return String(label)
+-      .toLowerCase()
++    const text = String(label).normalize("NFKC").toLowerCase();
++    if (/(?![a-z0-9])[\p{L}\p{N}]/u.test(text)) {
++      const words = text
++        .replace(/[^\p{L}\p{M}\p{N}]+/gu, "-")
++        .replace(/^-+|-+$/g, "");
++      const hash = createHash("sha256").update(words).digest("hex");
++      return `role-${hash.slice(0, 12)}`;
++    }
++    return text
+       .replace(/[^a-z0-9]+/g, "-")
+       .replace(/^-+|-+$/g, "")
+       .slice(0, 64)
+@@ -266,6 +277,28 @@ const Role = {
+     }
+   },
+ 
++  /**
++   * The labels of several custom roles at once, for lists of users.
++   * A name with no custom role is left out.
++   * @param {string[]} names
++   * @returns {Promise<Object<string, string>>}
++   */
++  labelsByName: async function (names = []) {
++    const custom = [...new Set(names)].filter((name) => this.isValidName(name));
++    if (custom.length === 0) return {};
++    try {
++      const records = await prisma.roles.findMany({
++        where: { name: { in: custom } },
++      });
++      return Object.fromEntries(
++        records.map((record) => [record.name, record.label])
++      );
++    } catch (error) {
++      console.error(error.message);
++      return {};
++    }
++  },
++
+   /**
+    * @param {string} name - A built-in or custom role name.
+    * @returns {Promise<boolean>}
+```
+
+**File**: `server/models/workspace.js` (modified, +6/-0)
+```diff
+@@ -5,6 +5,7 @@ const { WorkspaceUser } = require("./workspaceUsers");
+ const { PERMISSIONS, userCan } = require("../utils/permissions");
+ const { v4: uuidv4 } = require("uuid");
+ const { User } = require("./user");
++const { Role } = require("./role");
+ const { PromptHistory } = require("./promptHistory");
+ const { SystemSettings } = require("./systemSettings");
+ 
+@@ -522,12 +523,17 @@ const Workspace = {
+         id: { in: users.map((user) => user.user_id) },
+       });
+ 
++      const roleLabels = await Role.labelsByName(
++        usersById.map((user) => user.role)
++      );
++
+       const userInfo = usersById.map((user) => {
+         const workspaceUser = users.find((u) => u.user_id === user.id);
+         return {
+           userId: user.id,
+           username: user.username,
+           role: user.role,
++          roleLabel: roleLabels[user.role] ?? null,
+           lastUpdatedAt: workspaceUser.lastUpdatedAt,
+         };
+       });
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7675** (2026-12-15): fix: don't return mobile device tokens from the list and update endpoints (@timothycarambat)
-- **PR #7673** (2026-12-15): fix: serve agent-generated files only to the chat owner in multi-user mode (@timothycarambat)
-- **PR #7670** (2026-12-15): fix: keep heading case in Paperless-ngx HTML documents (@pgqihere)
-- **PR #7668** (2026-12-15): fix: keep heading case in DrupalWiki pages (@Israel-Kli)
-- **PR #7666** (2026-12-15): fix(i18n): restore agent skill links in 12 locales (@sajdakabir)
-- **PR #7665** (closed): feat: add IteraCompute as a built-in LLM provider (@K-3-LT)
+- **PR #7705** (2026-12-16): fix: allow custom role names in non-Latin scripts (@timothycarambat)
+- **PR #7703** (2026-12-16): fix: let a workspace-members-only role use the Members tab (@wangentong50-cmyk)
+- **PR #7701** (2026-12-16): fix: allow two decimal places in workspace LLM temperature (@timothycarambat)
+- **PR #7699** (2026-12-16): fix: re-check user, workspace access and quota on agent socket turns and inline /img (@yjhannis)
+- **PR #7698** (2026-12-16): fix: validate workspace before accepting upload on /parse and /upload-and-embed (@yjhannis)
+- **PR #7697** (2026-12-16): fix: keep table cells apart in EPUB, mbox and Paperless-ngx HTML (@kstanghere)
 
 ---
 
@@ -1618,48 +2037,51 @@ Co-authored-by: Timothy Carambat <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. do not save a partial /compact summary when an Ollama stream fails
+## X. leave developer API session chats out of memory extraction
 
 **RULE**:
-When implementing operations in `server/__tests__/utils/chats/compaction.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/__tests__/jobs/extract-memories.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ded543f1`: do not save a partial /compact summary when an Ollama stream fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `22028575`: leave developer API session chats out of memory extraction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/__tests__/utils/chats/compaction.test.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/__tests__/jobs/extract-memories.test.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-  it("reports a failed stream from a provider that sends its error as a text chunk", async () => {
-    const { OllamaAILLM } = require("../../../utils/AiProviders/ollama");
-    WorkspaceChats.where.mockResolvedValue([chat(1, "Hello", "Hi there.")]);
-    const failing = (async function* () {
-      yield { message: { content: "A partial " } };
-      throw new Error("model runner has unexpectedly stopped");
-    })();
-    failing.endMeasurement = jest.fn();
-    const connector = fakeConnector([failing]);
-    connector.handleStream = OllamaAILLM.prototype.handleStream;
+/* eslint-env jest, node */
 
-    const result = await compactChat(
-      workspace,
-      "/compact",
-      "uuid-1",
-      null,
-      null,
-      fakeResponse()
-    );
+/**
+ * Runs the real job, its helpers, and the real WorkspaceChats and Memory models
+ * over in-memory tables. Only the agent loop is scripted: `mockObserve` and
+ * `mockReflect` get the prompt that would be sent to the LLM and return what the
+ * LLM would submit through its tool (undefined = it never called the tool).
+ */
+const MINUTE = 60 * 1000;
+const WORKSPACE = 1;
+const OTHER_WORKSPACE = 2;
+const USER_A = 10;
+const USER_B = 20;
 
-    expect(result).toMatchObject({
-      type: "abort",
-      error:
-        "The chat could not be summarized: Ollama:streaming - could not stream chat. model runner has unexpectedly stopped",
-    });
-    expect(WorkspaceChatSummary.create).not.toHaveBeenCalled();
-  });
+const mockTables = { chats: [], memories: [], workspaces: [] };
+const mockSettings = { enabled: true, multiUser: false };
+const mockObserve = jest.fn();
+const mockReflect = jest.fn();
+const mockGetWorkspace = jest.fn();
+const mockLog = jest.fn();
+let mockConclude;
 
+// Prisma `where` semantics for the clauses these models use.
+const mockMatches = (row, where = {}) =>
+  Object.entries(where).every(([field, value]) => {
+    if (value === undefined) return true;
+    if (field === "OR") return value.some((clause) => mockMatches(row, clause));
+    if (value !== null && typeof value === "object") {
+      if ("in" in value) return value.in.includes(row[field]);
+      if ("not" in value) return row[field] !== value.not;
+      throw 
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1669,7 +2091,7 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ded543f1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `22028575` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

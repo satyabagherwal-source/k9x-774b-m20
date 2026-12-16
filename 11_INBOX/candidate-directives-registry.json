@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T21:22:35.064Z",
+  "last_updated": "2026-12-16T21:34:54.287Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156835,11 +156835,11 @@
       "staged_date": "2026-12-16"
     },
     {
-      "id": "CD-N5VE",
+      "id": "CD-FBYN",
       "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-N5VE-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-FBYN-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
@@ -157783,6 +157783,35 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C0E6B6-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-FALP",
+      "directive_title": "leave developer API session chats out of memory extraction",
+      "source_repo": "mintplex-labs-anything-llm-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-FALP-leave-developer-api-session-chats-out-of-memory-extraction.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-9110D1",
+      "directive_title": "leave developer API session chats out of memory extraction",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "mintplex-labs-anything-llm",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9110D1-leave-developer-api-session-chats-out-of.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-REV-F86952",
+      "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F86952-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-16"
     }
   ]

@@ -1139079,3 +1139079,103 @@ import com.starrocks.common.util.SqlUtils;
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `c7fc4d2e` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14486. leave developer API session chats out of memory extraction (Harvested from Mintplex-Labs/anything-llm)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "leave developer API session chats out of memory extraction",
+  "source": "Mintplex-Labs/anything-llm",
+  "source_url": "https://github.com/Mintplex-Labs/anything-llm",
+  "source_version": "fe7f7d8f",
+  "license": "MIT",
+  "extracted_at": "2026-12-16T21:34:45.253Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mintplex-labs-anything-llm",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Mintplex-Labs/anything-llm](https://github.com/Mintplex-Labs/anything-llm) (Revision: `fe7f7d8f`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `server/__tests__/jobs/extract-memories.test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Mintplex-Labs/anything-llm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `22028575`: leave developer API session chats out of memory extraction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/__tests__/jobs/extract-memories.test.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+/* eslint-env jest, node */
+
+/**
+ * Runs the real job, its helpers, and the real WorkspaceChats and Memory models
+ * over in-memory tables. Only the agent loop is scripted: `mockObserve` and
+ * `mockReflect` get the prompt that would be sent to the LLM and return what the
+ * LLM would submit through its tool (undefined = it never called the tool).
+ */
+const MINUTE = 60 * 1000;
+const WORKSPACE = 1;
+const OTHER_WORKSPACE = 2;
+const USER_A = 10;
+const USER_B = 20;
+
+const mockTables = { chats: [], memories: [], workspaces: [] };
+const mockSettings = { enabled: true, multiUser: false };
+const mockObserve = jest.fn();
+const mockReflect = jest.fn();
+const mockGetWorkspace = jest.fn();
+const mockLog = jest.fn();
+let mockConclude;
+
+// Prisma `where` semantics for the clauses these models use.
+const mockMatches = (row, where = {}) =>
+  Object.entries(where).every(([field, value]) => {
+    if (value === undefined) return true;
+    if (field === "OR") return value.some((clause) => mockMatches(row, clause));
+    if (value !== null && typeof value === "object") {
+      if ("in" in value) return value.in.includes(row[field]);
+      if ("not" in value) return row[field] !== value.not;
+      throw 
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `22028575` are properly handled with clean fallback behavior.

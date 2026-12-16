@@ -19539,3 +19539,5 @@
 | `CYCLE-20261216-LX2A` | `2026-12-16T21:12:01.954Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14484` | Yes (`3df8fb2b...`) |
 | `CYCLE-20261216-YTQA` | `2026-12-16T21:22:04.162Z` | `xiaomi-research/Xiaomi-OCR-0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomi-research-xiaomi-ocr-0-learnings.md` | Yes (`59ca609a...`) |
 | `CYCLE-20261216-ZCFM` | `2026-12-16T21:22:28.402Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14485` | Yes (`af749fc6...`) |
+| `CYCLE-20261216-EUB7` | `2026-12-16T21:34:31.411Z` | `sensenova/SenseNova-Loop-9B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md` | Yes (`ab41a718...`) |
+| `CYCLE-20261216-F5QD` | `2026-12-16T21:34:46.213Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14486` | Yes (`8bb2410d...`) |

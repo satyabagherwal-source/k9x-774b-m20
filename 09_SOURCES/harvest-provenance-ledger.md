@@ -19572,3 +19572,5 @@ Every entry in this ledger must capture:
 | `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `bb086f0b` | Multi-dimensional audit evidence | 2026-12-16T21:12:01.959Z |
 | `learn-huggingface-xiaomi-research-xiaomi-ocr-0` | `https://huggingface.co/xiaomi-research/Xiaomi-OCR-0` | `hf-xiaomi-` | Multi-dimensional audit evidence | 2026-12-16T21:22:04.165Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `39cf8de7` | Multi-dimensional audit evidence | 2026-12-16T21:22:28.406Z |
+| `learn-huggingface-sensenova-sensenova-loop-9b-preview` | `https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview` | `hf-senseno` | Multi-dimensional audit evidence | 2026-12-16T21:34:31.416Z |
+| `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `fe7f7d8f` | Multi-dimensional audit evidence | 2026-12-16T21:34:46.218Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T21:22:35.364Z",
+  "last_updated": "2026-12-16T21:34:54.750Z",
   "total_records": 4237,
   "domains": {
     "A": {
@@ -10901,8 +10901,8 @@
       "title": "Technical Construction Intelligence: Mintplex-Labs/anything-llm Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-technical-construction-intelligence-mintplex-labs-any.md",
       "repository": "Mintplex-Labs/anything-llm",
-      "content_hash": "357fbd736216b9326d7c7b1c1e5ae7fee68a643889312fad9c7696e541ad5e0f",
-      "created_at": "2026-12-15T15:38:06.019Z"
+      "content_hash": "4b03465802dc3f757eeb20ca671df7fe841e61ca583db3a8af960a902a1c6776",
+      "created_at": "2026-12-16T21:34:47.059Z"
     },
     "DOM-D-AFA4F352": {
       "record_id": "DOM-D-AFA4F352",
@@ -10961,8 +10961,8 @@
       "title": "Technical Construction Intelligence: mintplex-labs-anything-llm-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mintplex-labs-anything-llm-learnings-technical-construction-intelligence-mintple.md",
       "repository": "mintplex-labs-anything-llm-learnings",
-      "content_hash": "8a51b653ebb382f08303acb8f18a77446fb363a4dee728636ae993edafdaf231",
-      "created_at": "2026-12-15T15:38:16.353Z"
+      "content_hash": "5fdaf2534fd45cf7573bdbadd927eaa5cb3896146b02375f18af25e69cc5e0f3",
+      "created_at": "2026-12-16T21:34:52.923Z"
     },
     "domain_intelligence-technical-construction-intelligence-zseven-w-openpencil-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zseven-w-openpencil-learnings-core-invariant",
@@ -23242,8 +23242,8 @@
       "title": "Research & Knowledge Intelligence: sensenova/SenseNova-Loop-9B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-preview-research-knowledge-intelligence-sensenova.md",
       "repository": "sensenova/SenseNova-Loop-9B-Preview",
-      "content_hash": "2f73b6e3406bad803a8bee24b2a276fc300645556e2a6f91f7f984a01e9a29d6",
-      "created_at": "2026-12-08T17:41:56.974Z"
+      "content_hash": "0f02912f2c19a1c2c4d076a757be2d3aab53d1224bfa5f3d96a5ebea67d5c809",
+      "created_at": "2026-12-16T21:34:31.852Z"
     },
     "domain_intelligence-architecture-intelligence-vi-websocat-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vi-websocat-learnings-core-invariants",
@@ -23302,8 +23302,8 @@
       "title": "Research & Knowledge Intelligence: hf-sensenova-sensenova-loop-9b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-preview-learnings-research-knowledge-intelligence.md",
       "repository": "hf-sensenova-sensenova-loop-9b-preview-learnings",
-      "content_hash": "7f5cef5986cb052bbed689c2d133142b8abb474c2812b22d87fd9941efe0f8dd",
-      "created_at": "2026-12-08T17:42:13.633Z"
+      "content_hash": "1b59e34cfa07e0eb85c1dd1ef48d32721163bf9b341edcb782276188ca1bf834",
+      "created_at": "2026-12-16T21:34:51.107Z"
     },
     "domain_intelligence-technical-construction-intelligence-mochidiffusion-mochidiffusion-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mochidiffusion-mochidiffusion-core-invariant",
@@ -33333,8 +33333,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "14eb0cddf13293da1d455ce809b4ead56c0a71b16873efc2902c7e60097014dc",
-      "created_at": "2026-12-16T19:21:01.869Z"
+      "content_hash": "269a4a9d57f2e102feb9d97a61f20af281b44534cf4182f10ee797a352a5f460",
+      "created_at": "2026-12-16T21:34:54.750Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
