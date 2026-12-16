@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-NDI5",
-    "timestamp": "2026-12-13T22:46:07.901Z",
-    "repository": "meta-llama/Llama-2-7b-chat-hf",
-    "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
-    "contentHash": "3afe8bdc178c4bfa7ad80301e6551e157ec873d93261187ee60a32be8f0b467e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-NIZX",
     "timestamp": "2026-12-13T22:46:15.021Z",
     "repository": "react/metro",
@@ -7492,6 +7477,21 @@
     "contentHash": "902863973a7e7d06bf62b55a19161f002d610474f792ba74efb8f5972501c56c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-XPRR",
+    "timestamp": "2026-12-16T03:09:27.351Z",
+    "repository": "fastapi/fastapi",
+    "learningId": "learn-github-fastapi-fastapi",
+    "contentHash": "61284135f63352f71b15320e3e9e70f2afd5ada96dabb6df2e45b36543328053",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

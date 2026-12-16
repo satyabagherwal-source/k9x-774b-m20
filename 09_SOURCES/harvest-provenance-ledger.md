@@ -19318,3 +19318,4 @@ Every entry in this ledger must capture:
 | `learn-github-makecindy-cindy` | `https://github.com/makecindy/cindy` | `3cd7b22a` | Multi-dimensional audit evidence | 2026-12-16T02:54:30.837Z |
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `bb580add` | Multi-dimensional audit evidence | 2026-12-16T02:54:33.544Z |
 | `learn-dom-l-91b822d3` | `project://vercel-labs-agent-desktop` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md` | 2026-12-16T02:55:10.769Z |
+| `learn-github-fastapi-fastapi` | `https://github.com/tiangolo/fastapi` | `fa942656` | Multi-dimensional audit evidence | 2026-12-16T03:09:27.357Z |

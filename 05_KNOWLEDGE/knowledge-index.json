@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T02:55:17.447Z",
+  "last_updated": "2026-12-16T03:09:42.385Z",
   "total_verified_learnings": 9329,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36343,
+  "total_items": 36344,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f807e38cb90e66301cf17b96aa5da564e0e7066b834c4f9cf53031b4b0f21d69",
+      "content_hash": "75c43fcaece7775e16b721e36a1d484a9d35d160a3fb0184de8bf080ab4a407a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T00:39:01.741Z"
+      "persisted_at": "2026-12-16T03:09:41.733Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab10ae3b5b295bdef8fe250b2ccf1116b20fd8011ac51192e10d9e0f2a12a37e",
+      "content_hash": "a3c239e1353c8189c4a74204515a046bf180fd956294ca926eb6dd6b9c4b7396",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:39:02.425Z"
+      "persisted_at": "2026-12-16T03:09:42.385Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a41ef3c6c07b963d84b5d555da2bfffac31bc505e01b90e3521a6517c99d4489",
+      "content_hash": "3258c663e2a98c1962c7e7f9bb82e8699ca3a0878c3386c522afc8bbd1810d1f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:25:33.382Z"
+      "persisted_at": "2026-12-16T03:09:39.653Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "94d43ebf9129ae3345a99a78a55236f83b863d2d4ab7410710cc83c3431726e3",
+      "content_hash": "e1aad81e56263679f022c8012ea8a89722e3c1121af2cb32898dff92b193eed5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:25:33.762Z"
+      "persisted_at": "2026-12-16T03:09:40.051Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -291983,8 +291983,8 @@
       "slug": "tiangolo-fastapi",
       "platform": "github",
       "source_url": "https://github.com/tiangolo/fastapi",
-      "source_version": "0124309e",
-      "content_hash": "98888c1daae14e61c0797721c1d2ea828c74f639b85c6c5aba47af036ab9431b",
+      "source_version": "fa942656",
+      "content_hash": "61284135f63352f71b15320e3e9e70f2afd5ada96dabb6df2e45b36543328053",
       "dossier_path": "07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
       "promoted_rules": [
@@ -292009,7 +292009,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T00:55:38.411Z",
+      "verified_at": "2026-12-16T03:09:26.839Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292037,10 +292037,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tiangolo-fastapi-technical-construction-intelligence-fastapi-fastapi-core-invari.md",
       "title": "Technical Construction Intelligence: fastapi/fastapi Core Invariants",
       "repository": "fastapi/fastapi",
-      "source_version": "0124309e",
-      "content_hash": "2f21c9c2546ab4b7c5fff67cc3f2e192868bfb873dfba013c2c65b4d89902d44",
+      "source_version": "fa942656",
+      "content_hash": "4ab80d8e959c9aa4023470d93ba1de28861efa0113ddcdb094b71ecc2c420128",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T00:55:39.574Z"
+      "persisted_at": "2026-12-16T03:09:28.389Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fastapi-fastapi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fastapi-fastapi",
@@ -292049,10 +292049,10 @@
       "relative_path": "08_VERIFICATION/tiangolo-fastapi-verification-protocol-empirical-defect-shield-for-fastapi-fasta.md",
       "title": "Verification Protocol: Empirical Defect Shield for fastapi/fastapi",
       "repository": "fastapi/fastapi",
-      "source_version": "0124309e",
-      "content_hash": "a049095e0a272a8a71ddcbdea17a93679d57a1a7381e3400a585120816dfd780",
+      "source_version": "fa942656",
+      "content_hash": "1ad9b1f6330a142a770ad9c8751d2b4c033cc847d0781317de4651ecb5d30d23",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:55:39.878Z"
+      "persisted_at": "2026-12-16T03:09:28.769Z"
     },
     "rule-8960": {
       "learning_id": "rule-8960",
@@ -292112,9 +292112,9 @@
       "title": "Technical Construction Intelligence: tiangolo-fastapi-learnings Core Invariants",
       "repository": "tiangolo-fastapi-learnings",
       "source_version": "HEAD",
-      "content_hash": "429164d34236cdb60de7275c6e69636b24f6eacbf8766dd96810a6ad5201f1f6",
+      "content_hash": "6173479b1ba0f2c3ee6ce1d71afafcfe9396307bcfff6158dba09bfda19ce878",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T00:55:53.996Z"
+      "persisted_at": "2026-12-16T03:09:37.360Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tiangolo-fastapi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tiangolo-fastapi-learnings",
@@ -292124,9 +292124,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tiangolo-fastapi-learnings",
       "repository": "tiangolo-fastapi-learnings",
       "source_version": "HEAD",
-      "content_hash": "b067a6b44486f4704774a9486d9fcd01273a28cdec6cf5111f2dd352e2f50450",
+      "content_hash": "836e6e99ef17128401bea3e062e4f88fd83544f38627874d3e79a5168ffcc2bc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T00:55:54.317Z"
+      "persisted_at": "2026-12-16T03:09:37.710Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-navigation-react-navigation-learnings-": {
       "item_id": "domain_intelligence-technical-construction-intelligence-react-navigation-react-navigation-learnings-",
@@ -465787,9 +465787,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "38bc142a82733881ac27dfb8c8e4bf3a8eade795cf40ce1a0c6059b2fad81fb9",
+      "content_hash": "f697e5db2bff477ddac6dbc2dac390c35410d8ef7122c325c003927596c666b8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T00:39:02.103Z"
+      "persisted_at": "2026-12-16T03:09:42.084Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -492573,13 +492573,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-K98G-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y0JI-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7aac8c52d97440225c0fe4934737db417486216a9efc40fb2964f3a2aba23538",
+      "content_hash": "812a25016844ac8b87be71000766698ff165b9786986909b1336d76d510fc29b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T00:39:01.344Z"
+      "persisted_at": "2026-12-16T03:09:41.311Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -494110,13 +494110,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2XI7-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XYW5-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f7fa2b7900ee1f3165490f32ca968e65c9da9552f26b66dbb4af48aa655a7e8",
+      "content_hash": "59d74c71e3976a39b5fcaabbe7bdaab7198c440283dfd43497a0aee6affb2026",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:25:32.960Z"
+      "persisted_at": "2026-12-16T03:09:39.173Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -508752,6 +508752,18 @@
       "content_hash": "59a68088fbde36dab7ff09799f8e2c66c4bf3b1eab2c0995c8b1f5ad555701c3",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T02:55:14.472Z"
+    },
+    "candidate_directive-add-an-upgrade-guide-to-the-fastapi-skill": {
+      "item_id": "candidate_directive-add-an-upgrade-guide-to-the-fastapi-skill",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XX5A-add-an-upgrade-guide-to-the-fastapi-skill.md",
+      "title": "📝 Add an upgrade guide to the FastAPI skill",
+      "repository": "tiangolo-fastapi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7a18b19181cdcf08ae4099a740d31879ea28ffaba6a6c327add87ad1efafef04",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T03:09:36.911Z"
     }
   },
   "ai-builder-brain": {

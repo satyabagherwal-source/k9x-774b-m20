@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T02:54:37.322Z",
-    "lastVerified": "2026-12-16T02:54:37.322Z",
+    "lastChecked": "2026-12-16T03:09:33.725Z",
+    "lastVerified": "2026-12-16T03:09:33.725Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-16T02:18:00.283Z",
+    "lastChecked": "2026-12-16T03:09:33.715Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-16T02:18:00.283Z"
+    "lastVerified": "2026-12-16T03:09:33.715Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -295,12 +295,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "microsoft-agent-governance-toolkit": {
-    "name": "microsoft/agent-governance-toolkit",
+    "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-15T21:09:13.350Z",
-    "lastVerified": "2026-12-15T21:09:13.350Z",
+    "lastChecked": "2026-12-16T03:09:28.932Z",
+    "lastVerified": "2026-12-16T03:09:28.932Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -309,7 +309,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "9a34cb44"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -3574,9 +3575,9 @@
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
     "officialUrl": "https://github.com/supervc-stack/VectorChord",
-    "lastChecked": "2026-12-14T22:29:39.618Z",
+    "lastChecked": "2026-12-16T03:09:31.430Z",
     "revisionIdentifier": "0768657e",
-    "lastVerified": "2026-12-14T22:29:39.618Z"
+    "lastVerified": "2026-12-16T03:09:31.430Z"
   },
   "mufeedvh-code2prompt": {
     "name": "code2prompt",
@@ -4840,9 +4841,9 @@
   "infracost-infracost": {
     "name": "infracost",
     "officialUrl": "https://github.com/infracost/infracost",
-    "lastChecked": "2026-12-15T00:48:35.489Z",
+    "lastChecked": "2026-12-16T03:09:26.257Z",
     "revisionIdentifier": "05ef0994",
-    "lastVerified": "2026-12-15T00:48:35.489Z"
+    "lastVerified": "2026-12-16T03:09:26.257Z"
   },
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
@@ -8228,9 +8229,9 @@
   "matthart1983-netwatch": {
     "name": "netwatch",
     "officialUrl": "https://github.com/matthart1983/netwatch",
-    "lastChecked": "2026-12-14T14:27:12.406Z",
+    "lastChecked": "2026-12-16T03:09:18.714Z",
     "revisionIdentifier": "98319b96",
-    "lastVerified": "2026-12-14T14:27:12.406Z"
+    "lastVerified": "2026-12-16T03:09:18.714Z"
   },
   "hf-pyannote-speaker-diarization-community-1": {
     "name": "pyannote/speaker-diarization-community-1",
@@ -11429,5 +11430,29 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tiangolo-fastapi": {
+    "name": "fastapi/fastapi",
+    "officialUrl": "https://github.com/tiangolo/fastapi",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-16T03:09:26.066Z",
+    "lastVerified": "2026-12-16T03:09:26.066Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-fastapi-fastapi",
+    "contentHash": "61284135f63352f71b15320e3e9e70f2afd5ada96dabb6df2e45b36543328053",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "margelo-react-native-blur": {
+    "name": "react-native-blur",
+    "officialUrl": "https://github.com/margelo/react-native-blur",
+    "lastChecked": "2026-12-16T03:09:23.727Z",
+    "revisionIdentifier": "7edfaa0f",
+    "lastVerified": "2026-12-16T03:09:23.727Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T02:54:33.554Z",
+  "last_updated": "2026-12-16T03:09:27.487Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3111,14 +3111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fastapi-fastapi",
-      "content_hash": "98888c1daae14e61c0797721c1d2ea828c74f639b85c6c5aba47af036ab9431b",
-      "verified_at": "2026-12-08T00:55:38.800Z",
+      "content_hash": "61284135f63352f71b15320e3e9e70f2afd5ada96dabb6df2e45b36543328053",
+      "verified_at": "2026-12-16T03:09:27.486Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T00:55:38.800Z"
+      "last_updated": "2026-12-16T03:09:27.486Z"
     },
     "pallets/flask": {
       "repository": "pallets/flask",

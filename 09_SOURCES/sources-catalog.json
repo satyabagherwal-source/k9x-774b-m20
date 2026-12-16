@@ -1983,10 +1983,10 @@
     "repository": "fastapi/fastapi",
     "platform": "github",
     "sourceUrl": "https://github.com/tiangolo/fastapi",
-    "sourceVersion": "0124309e",
+    "sourceVersion": "fa942656",
     "license": "MIT",
-    "contentHash": "98888c1daae14e61c0797721c1d2ea828c74f639b85c6c5aba47af036ab9431b",
-    "lastHarvestedAt": "2026-12-08T00:55:38.788Z",
+    "contentHash": "61284135f63352f71b15320e3e9e70f2afd5ada96dabb6df2e45b36543328053",
+    "lastHarvestedAt": "2026-12-16T03:09:27.357Z",
     "learningId": "learn-github-fastapi-fastapi"
   },
   "pallets-flask": {
