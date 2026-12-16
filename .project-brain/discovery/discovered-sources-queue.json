@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T00:50:55.691Z",
+  "updated_at": "2026-12-16T01:03:06.467Z",
   "stats": {
-    "total_discovered": 18975,
-    "approved_pending_harvest": 18053,
+    "total_discovered": 18978,
+    "approved_pending_harvest": 18055,
     "harvested_count": 0,
-    "rejected_count": 922,
+    "rejected_count": 923,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18000,
+      "COMMUNITY_AND_EXPERT": 18002,
       "OFFICIAL_DOCUMENTATION": 555,
-      "STANDARDS_AND_SPECIFICATIONS": 236,
+      "STANDARDS_AND_SPECIFICATIONS": 237,
       "ENGINEERING_BLOGS": 11,
       "SECURITY_ADVISORIES": 153,
       "LEGAL_AND_REGULATORY": 3,
@@ -411026,6 +411026,65 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jestjs-jest-learnings.md",
         "fileName": "jestjs-jest-learnings.md"
+      }
+    },
+    "SRC-1D3325D259A4": {
+      "id": "SRC-1D3325D259A4",
+      "url": "http://localhost:${server.port",
+      "title": "http://localhost:${server.port",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-16T01:03:06.058Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
+        "fileName": "oven-sh-bun-learnings.md"
+      }
+    },
+    "SRC-821747DAD984": {
+      "id": "SRC-821747DAD984",
+      "url": "https://github.com/user-attachments/assets/7bed2258-47d7-4af5-8587-788fb0b2bbda",
+      "title": "https://github.com/user-attachments/assets/7bed2258-47d7-4af5-8587-788fb0b2bbda",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T01:03:06.204Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
+        "fileName": "oven-sh-bun-learnings.md"
+      }
+    },
+    "SRC-0651FF2A9B43": {
+      "id": "SRC-0651FF2A9B43",
+      "url": "https://www.rfc-editor.org/rfc/rfc9369",
+      "title": "IETF RFC 9369",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T01:03:06.467Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
+        "fileName": "oven-sh-bun-learnings.md"
       }
     }
   }

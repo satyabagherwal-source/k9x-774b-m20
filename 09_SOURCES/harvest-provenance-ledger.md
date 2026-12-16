@@ -19281,3 +19281,4 @@ Every entry in this ledger must capture:
 | `learn-github-wcandillon-react-native-skia` | `https://github.com/wcandillon/react-native-skia` | `f0f9029c` | Multi-dimensional audit evidence | 2026-12-16T00:50:39.944Z |
 | `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `6fdd650f` | Multi-dimensional audit evidence | 2026-12-16T00:50:42.708Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `9f47d857` | Multi-dimensional audit evidence | 2026-12-16T00:50:50.591Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `07641907` | Multi-dimensional audit evidence | 2026-12-16T01:02:57.950Z |

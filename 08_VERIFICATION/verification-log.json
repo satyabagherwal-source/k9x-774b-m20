@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-SU0S",
-    "timestamp": "2026-12-13T19:06:25.660Z",
-    "repository": "amazon/chronos-2",
-    "learningId": "learn-huggingface-amazon-chronos-2",
-    "contentHash": "68b6161b887f9f47de431a6957d15b3b6b8164947a04e9ac95567cb5cac7b6c4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-81DV",
     "timestamp": "2026-12-13T19:18:15.043Z",
     "repository": "Comfy-Org/MiniMax-H3",
@@ -7490,6 +7475,21 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "83097395a628c58654f532c0ec9ec42c211ed3b08b2a5fb28f8746f54a9b4aba",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-F1QW",
+    "timestamp": "2026-12-16T01:02:57.944Z",
+    "repository": "oven-sh/bun",
+    "learningId": "learn-github-oven-sh-bun",
+    "contentHash": "61a9fb5b47c7754afb0624374c4a3acc52a28304ba9de84f4d1e6a9c046a5881",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

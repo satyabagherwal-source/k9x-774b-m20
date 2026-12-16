@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "56aa7999",
+    "sourceVersion": "07641907",
     "license": "NOASSERTION",
-    "contentHash": "a81b4dfbf2c589dfe572143462e7c3c364927029b639a87bc288d7b47173a657",
-    "lastHarvestedAt": "2026-12-14T11:05:53.510Z",
+    "contentHash": "61a9fb5b47c7754afb0624374c4a3acc52a28304ba9de84f4d1e6a9c046a5881",
+    "lastHarvestedAt": "2026-12-16T01:02:57.950Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {

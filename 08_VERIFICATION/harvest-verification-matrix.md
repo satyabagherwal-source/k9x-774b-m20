@@ -19248,3 +19248,4 @@
 | `CYCLE-20261216-Z8AQ` | `2026-12-16T00:50:39.938Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13880` | Yes (`b3d22b6d...`) |
 | `CYCLE-20261216-ZAFI` | `2026-12-16T00:50:42.702Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13026` | Yes (`6f69978b...`) |
 | `CYCLE-20261216-ZGII` | `2026-12-16T00:50:50.586Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14264` | Yes (`83097395...`) |
+| `CYCLE-20261216-F1QW` | `2026-12-16T01:02:57.944Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14265` | Yes (`61a9fb5b...`) |

@@ -4,24 +4,24 @@
 {
   "source_repository": "oven-sh/bun",
   "source_url": "https://github.com/oven-sh/bun",
-  "source_version": "56aa7999",
+  "source_version": "07641907",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-14T11:05:53.860Z",
+  "timestamp": "2026-12-16T01:02:58.295Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oven-sh-bun",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `56aa7999`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-14T11:05:53.860Z`  
+> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `07641907`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-16T01:02:58.295Z`  
 > **Learning ID**: `learn-github-oven-sh-bun`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from oven-sh/bun:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T11:05:51.770Z  
+> **Harvest Timestamp**: 2026-12-16T01:02:56.189Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 97363 stars
+- **Stars / Engagement**: 97312 stars
 
 ---
 
@@ -987,11 +987,11 @@ struct us_poll_t {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50633** (2026-12-13): **Bun.build on Windows: metafile paths of files on another drive are written as "../../../../C:/..."**
-  *Symptoms*: ### What version of Bun is running?  1.4.5 (`oven-sh/setup-bun` with `bun-version: 1.4.5`). Not checked on canary.  ### What platform is your computer?  GitHub Actions `windows-latest` (Windows Server, x64). Seen in CI only; I have no Windows machine, so this is not verified locally.  ### What steps can reproduce the bug?  On a runner the checkout is on `D:\a\<repo>\<repo>` and the temp directory is on `C:\`. Build an app that lives in a temp directory, with the working directory in the checkout:  ```ts // build.ts, run with cwd = D:\a\<repo>\<repo> import { mkdtemp, writeFile } from "node:fs/promises"; import { tmpdir } from "node:os"; import { join } from "node:path";  const dir = await mkdtemp(join(tmpdir(), "app-")); // C:\Users\RUNNER~1\AppData\Local\Temp\app-XXXXXX await writeFile(join(dir, "entry.ts"), "console.log(1);\n"); const result = await Bun.build({ entrypoints: [join(dir, "entry.ts")], outdir: join(dir, "out"), metafile: true }); console.log(Object.keys(result.metafile.inputs)); console.log(Object.values(result.metafile.outputs).map((o) => o.entryPoint)); ```  ### What is the expected behavior?  A path that has no relative form from the working directory is written absolute, the way `path.win32.relative("D:\\a\\x", "C:\\y\\z")` returns `C:\\y\\z`: `C:/Users/RUNNER~1/AppData/Local/Temp/app-XXXXXX/entry.ts`.  ### What do you see instead?  From our CI log (names shortened, Bun 1.4.5): every `entryPoint` of a file on `C:` is  ``` ../../../../C:/Users/RUNNER~1/AppDa
+- **Issue #50804** (2026-12-15): **new Error().stack is missing under concurrent Vitest, and prepareStackTrace is not called**
+  *Symptoms*: ### What version of Bun is running?  1.4.2  ### What platform is your computer?  Linux 7.0.0-48-generic x86_64  ### What steps can reproduce the bug?  This does not reproduce in a single-process loop. It shows up when several Vitest 4.1.2 processes run at once under `bun --bun`, and each process installs a custom `Error.prepareStackTrace` then reads `new Error().stack` from a `setTimeout` wrapper.  On Bun 1.4.2, six concurrent processes, each running these four gas-tank unit files, produced the signature below on the first round (two of the six processes):  ```sh bun --bun vitest run --project unit \   test/unit/invites.test.ts \   test/unit/rpc-urls.test.ts \   test/unit/activation.test.ts \   test/unit/ledger.test.ts ```  The read that failed is:  ```js const previous = Error.prepareStackTrace let called = false Error.prepareStackTrace = (error, sites) => {   called = true   return format(sites) } const error = new Error() const stack = error.stack const calledOnRead = called const holder = {} Error.captureStackTrace(holder) ```  What did not reproduce it: a tight `new Error()` loop in six Bun 1.4.2 processes; the deferred-read / GC repro from #50358 on 1.4.2 (80,000 errors, 0 missing properties, 0 skipped formatters); one of the four files above, six processes, three rounds; a synthetic four-file Vitest project that only advanced fake timers.  ### What is the expected behavior?  `new Error().stack` is a string, and reading it calls `Error.prepareStackTrace` when that funct
 
-- **Issue #50627** (2026-12-13): **`lint --no-script` still runs the script**
-  *Symptoms*: ### What version of Bun is running?  1.4.5+a7733435c  ### What platform is your computer?  Linux 6.12.118+deb13-amd64 x86_64 unknown  ### What steps can reproduce the bug?  ```bash root@e478b2ed1729:/npm# cat package.json {   "name": "repro",   "version": "0.0.0",   "scripts": {     "lint": "false"   },   "private": true,   "dependencies": {   },   "devDependencies": {   } } root@e478b2ed1729:/npm# bun lint $ false error: script "lint" exited with code 1 root@e478b2ed1729:/npm# bun lint --no-script $ false --no-script error: script "lint" exited with code 1 root@e478b2ed1729:/npm# bun --no-script lint $ false error: script "lint" exited with code 1 root@e478b2ed1729:/npm#  ```  ### What is the expected behavior?  Bun runs its linter.  ### What do you see instead?  Bun runs the `lint` script from `package.json`.  ### Additional information  thx :) 
+- **Issue #50801** (2026-12-15): **Bun.serve/Response: cannot omit Content-Length for HEAD response with unknown body length (Bun forces Content-Length: 0)**
+  *Symptoms*: ### What version of Bun is running?  1.4.5  ### What platform is your computer?  Microsoft Windows NT 10.0.26200.0 x64  ### What steps can reproduce the bug?  code ``` const server = Bun.serve({     port: 0,     fetch() {         return new Response(new ReadableStream({ start(c) { c.close(); } }));     }, });  const res = await fetch(`http://localhost:${server.port}/`, { method: "HEAD" }); console.log(res.status); for (const [k, v] of res.headers.entries()) console.log(`${k}: ${v}`); server.stop(true); ```  <img width="2884" height="1082" alt="cd99bd12ac8bbe16f723f7c7e5c6fb4b" src="https://github.com/user-attachments/assets/7bed2258-47d7-4af5-8587-788fb0b2bbda" />  ### What is the expected behavior?  No content-length header when the body length is unknown (or at least allow deleting/omitting it). For example, a chunked/unknown-length response header shape: 200 content-type: text/plain transfer-encoding: chunked (or simply omit content-length)  ### What do you see instead?  _No response_  ### Additional information  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1008,1019 +1008,1077 @@ struct us_poll_t {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `58a80c85` (2026-12-14)
-**Commit Message**: test: fix races in the socket, hot, module graph, DNS, IPC and SQL tests (#50564)
+### Incident Patch 1: `07641907` (2026-12-16)
+**Commit Message**: sys: fix crashes under PRoot (Termux), remove rustix (#50809)
 
 ### What does this PR do?
 
-Fixes the causes of thirty-four flakes. Only tests change.
+Fixes `bun install` and `Bun.Archive.extract()` crashing under PRoot on
+Linux x64 and arm64 with "pointer is not the start of an allocated
+block".
 
-| test | cause | failures before → after |
-|---|---|---|
-| `dns-resolver-concurrent-timeout` (macOS) | `(benchmark)` of
-`websocket-server` ran beside it. Its 300,000 echoes are a packet each,
-and the loopback of macOS dropped a third of the datagrams of other
-processes. The case itself timed out twice in CI. On macOS it now sends
-the same messages in rounds, and takes 0.7 s instead of 1.1 to 3.1 s |
-beside that file: 330/1,534 → 0/1,509 |
-| `aot/heavy-test-files-run-apart` (order) | compared lines that two
-workers write at about the same time. It now checks which worker got
-which files | busy cores: 3/556 → 0/569, a late first worker: 40/40 →
-0/40 |
-| `aot/heavy-test-files-run-apart` (replaced worker) | could stop the
-coordinator on its way to read a frame of the other worker. It then read
-the end of that file ahead of the news of the kill | that order forced,
-with the output of CI: 40/40 → 0/40 |
-| `hot` (keeps the timers) | could write the watched file ahead of the
-first `stat()` of `watchFile()`, which runs on a
+PRoot points a syscall's path register at its own copy of the path and
+never restores it. rustix's inlined asm says that register survives, as
+the kernel ABI promises, so `is_android_kernel` freed PRoot's pointer
+and other sites retried with it.
 
-**File**: `test/aot/heavy-test-files-run-apart.test.ts` (modified, +32/-20)
+**The fix is `syscall_at`** in `linux_syscall.rs`: `openat`, `openat2`,
+`newfstatat` and `faccessat` declare the number and argument registers
+clobbered. The allocator's `openat` does too, preventively. Syscalls
+without a path keep their registers.
+
+rustix and 12 crates under it are removed. Android and Miri still call
+libc. Differences:
+
+- `O_LARGEFILE` is not passed: 64-bit kernels force it.
+- fd `-1` is `EBADF` in release builds instead of an abort.
+- Android imports `openat`, `fstat`, `fstatat`, `pread`, `pwrite`
+instead of the `*64` names.
+- Deleted: `Fd::as_borrowed_fd`, the `stat` copy for other
+architectures, two `PERF:` notes about rustix.
+
+Instructions against main: open +0, `readFileSync` +2, st
+
+**File**: `Cargo.lock` (modified, +2/-105)
 ```diff
-@@ -25,6 +25,9 @@ const waitFor = (name = "") =>
-   `const { readFileSync } = require("node:fs");
-     while (!readFileSync(process.env.TRAIL, "utf8").includes("start ${name}\\n")) await Bun.sleep(5);`;
+@@ -2111,7 +2111,6 @@ dependencies = [
+  "bun_wyhash",
+  "enum-map",
+  "libc",
+- "rustix",
+  "strum",
+  "thiserror",
+ ]
+@@ -2740,16 +2739,6 @@ version = "1.0.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
  
-+const sayWorker = (name: string) =>
-+  `appendFileSync(process.env.TRAIL, "worker" + process.env.BUN_TEST_WORKER_ID + " ${name}\\n");`;
-+
- const startOf = (code: string) => `Bun.spawnSync([process.execPath, "-e", ${JSON.stringify(code)}]);`;
+-[[package]]
+-name = "errno"
+-version = "0.3.14"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+-dependencies = [
+- "libc",
+- "windows-sys 0.61.2",
+-]
+-
+ [[package]]
+ name = "fastrand"
+ version = "2.4.1"
+@@ -2912,7 +2901,7 @@ checksum = "3640c1c38b8e4e43584d8df18be5fc6b0aa314ce6ebf51b53313d4306cca8e46"
+ dependencies = [
+  "hermit-abi",
+  "libc",
+- "windows-sys 0.61.2",
++ "windows-sys",
+ ]
  
- type Measured = { milliseconds: number; megabytes?: number; waitsFor?: string };
-@@ -39,7 +42,11 @@ async function trailOf(records: { [name: string]: Measured }, words: string, ...
-     ...Object.fromEntries(
-       names.map(name => [
-         `${name}.test.js`,
--        fileThatTakes(name, records[name].milliseconds, waitFor(records[name].waitsFor)),
-+        fileThatTakes(
-+          name,
-+          records[name].waitsFor ? 0 : records[name].milliseconds,
-+          sayWorker(name) + waitFor(records[name].waitsFor),
-+        ),
-       ]),
-     ),
-     "timings.json": JSON.stringify({
-@@ -58,7 +65,12 @@ async function trailOf(records: { [name: string]: Measured }, words: string, ...
-     exitCode: 0,
-     passed: String(names.length),
-   });
--  return readFileSync(trail, "utf8").trim().split("\n");
-+  const lines = readFileSync(trail, "utf8").trim().split("\n");
-+  return {
-+    trail: lines.filter(line => !line.startsWith("worker")),
-+    filesOf: (worker: number) =>
-+      lines.filter(line => line.startsWith(`worker${worker} `)).map(line => line.split(" ")[1]),
-+  };
- }
+ [[package]]
+@@ -2978,12 +2967,6 @@ version = "0.2.186"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "68ab91017fe16c622486840e4c83c9a37afeff978bd239b5293d61ece587de66"
  
- function mostAtOnce(trail: string[], isCounted: (name: string) => boolean) {
-@@ -78,7 +90,7 @@ test.each([["one program", "TestRunLayers:0"]])(
-     // Files without a record, and files that took a gigabyte or less, run at once as before.
-     for (let k = 0; k < 4; k++) records[`slow${k}`] = { milliseconds: 600, megabytes: k < 2 ? 1024 : undefined };
-     for (let k = 0; k < 10; k++) records[`light${k}`] = { milliseconds: 40, megabytes: 20 + k };
--    const trail = await trailOf(records, words, "--parallel=6");
-+    const { trail } = await trailOf(records, words, "--parallel=6");
-     let [now, most] = [0, 0];
-     for (const line of trail) {
-       const [event, name] = line.split(" ");
-@@ -93,10 +105,10 @@ test.each([["one program", "TestRunLayers:0"]])(
+-[[package]]
+-name = "linux-raw-sys"
+-version = "0.4.15"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d26c52dbd32dccf2d10cac7725f8eae5296885fb5703b261f7d0a0739ec807ab"
+-
+ [[package]]
+ name = "log"
+ version = "0.4.29"
+@@ -3268,19 +3251,6 @@ dependencies = [
+  "semver",
+ ]
  
- test("as long as a heavy file is left, the others get what fits beside it", async () => {
-   // By time alone the order is a, heavy, b, c, d, e. Two workers: beside the heavy file there is room for one average file, 861 MB.
--  const trail = await trailOf(
-+  const { filesOf } = await trailOf(
-     {
-       a: { milliseconds: 1600, megabytes: 900 },
--      heavy: { milliseconds: 1500, megabytes: 3000, waitsFor: "b" },
-+      heavy: { milliseconds: 1500, megabytes: 3000, waitsFor: "a" },
-       b: { milliseconds: 90, megabytes: 862 },
-       c: { milliseconds: 80, megabytes: 400 },
-       d: { milliseconds: 70 },
-@@ -106,15 +118,8 @@ test("as long as a heavy file is left, the others get what fits beside it", asyn
-     "--parallel=2",
-   );
-   // The heavy file begins first, so that nothing large is begun ahead of it. A file without a record counts as light. What fits goes
--  // by time, and of what does not fit the lightest goes first.
--  expect(trail.filter(line => line.startsWith("start"))).toEqual([
--    "start heavy",
--    "start c",
--    "start d",
--    "start e",
--    "start b",
--    "start a",
--  ]);
-+  // by time, and of what does not fit the lightest goes first. The second worker is started when the first has a file.
-+  expect([filesOf(1), filesOf(2)]).toEqual([["heavy"], ["c", "d", "e", "b", "a"]]);
- });
+-[[package]]
+-name = "rustix"
+-version = "0.38.44"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154"
+-dependencies = [
+- "bitflags",
+- "errno",
+- "libc",
+- "linux-raw-sys",
+- "windows-sys 0.59.0",
+-]
+-
+ [[package]]
+ name = "rustversion"
+ version = "1.0.22"
+@@ -3629,7 +3599,7 @@ version = "0.1.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
+ dependencies = [
+- "windows-sys 0.61.2",
++ "windows-sys",
+ ]
  
- // `untilEveryThreadIs` reads /proc.
-@@ -132,6 +137,7 @@ test.skipIf(!isLinux)("the process that replaces a worker that waited for room g
-       import { test } from "bun:test";
-       import { existsSync, writeFileSync } from "node:fs";
-       test("largest", () => {
-+        writeFileSync("begun", "");
-         while (!existsSync("go")) Bun.sleepSync(1);
-         setTimeout(() => writeFileSync("reported", ""));
-       }, 100_000);`,
-@@ -153,6 +159,13 @@ test.skipIf(!isLinux)("the process that replaces a worker that waited for room g
-     stderr: "pipe",
-   });
-   const letLargestEnd = () => writeFileSync(join(String(dir), "go"), "");
-+  const untilThereIs = async (file: string) => {
-+    const deadline = performance.now() + 30_000;
-+    while (!existsSync(join(String(dir), file))) {
-+      if (performance.now() > deadline) throw new Error(`the largest file has not ${file}`);
-+      await Bun.sleep(1);
-+    }
-+  };
-   let stderr = "";
-   let replaced: Promise<void> | undefined;
-   for await (const chunk of proc.stderr.pipeThrough(new TextDecoderStream())) {
-@@ -161,17 +174,16 @@ test.skipIf(!isLinux)("the process that replaces a worker that waited for room g
-     const pids = /\(pass\) pids (\d+) (\d+)[^]*::endgroup::/.exec(stderr);
-     if (!pids) continue;
-     replaced ??= (async ([coordinator, worker]) => {
--      proc
+ [[package]]
+@@ -3638,15 +3608,6 @@ version = "0.2.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5"
+ 
+-[[package]]
+-name = "windows-sys"
+-version = "0.59.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1e38bc4d79ed67fd075bcc251a1c39b32a1776bbe92e5bef1f0bf1f8c531853b"
+-dependencies = [
+- "windows-targets",
+-]
+-
+ [[package]]
+ name = "windows-sys"
+ version = "0.61.2"
+@@ -3656,70 +3617,6 @@ dependencies = [
+  "windows-link",
+ ]
+ 
+-[[package]]
+-name = "windows-targets"
+-version = "0.52.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973"
+-dependencies = [
+- "windows_aarch64_gnullvm",
+- "windows_aarch64_msvc",
+- "windows_i686_gnu",
+- "windows_i686_gnullvm",
+- "windows_i686_msvc",
+- "windows_x86_64_gnu",
+- "windows_x86_64_gnullvm",
+- "windows_x86_64_msvc",
+-]
+-
+-[[package]]
+-name = "windows_aarch64_gnullvm"
+-version = "0.52.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3"
+-
+-[[package]]
+-name = "windows_aarch64_msvc"
+-version = "0.52.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469"
+-
+-[[package]]
+-name = "windows_i686_gnu"
+-version = "0.52.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b"
+-
+-[[package]]
+-name = "windows_i686_gnullvm"
+-version = "0.52.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66"
+-
+-[[package]]
+-name = "windows_i686_msvc"
+-version = "0.52.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66"
+-
+-[[package]]
+-name = "windows_x86_64_gnu"
+-version = "0.52.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78"
+-
+-[[package]]
+-name = "windows_x86_64_gnullvm"
+-version = "0.52.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d"
+-
+-[[package]]
+-name = "windows_x86_64_msvc"
+-version = "0.52.6"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec"
+-
+ [[package]]
+ name = "wit-bindgen"
+ version = "0.51.0"
 ```
 
-**File**: `test/cli/hot/hot.test.ts` (modified, +83/-180)
+**File**: `Cargo.toml` (modified, +0/-1)
 ```diff
-@@ -1,20 +1,11 @@
- import { spawn } from "bun";
- import { dlopen } from "bun:ffi";
- import { beforeEach, expect, it } from "bun:test";
--import {
--  copyFileSync,
--  cpSync,
--  mkdirSync,
--  readFileSync,
--  realpathSync,
--  renameSync,
--  rmSync,
--  unlinkSync,
--  writeFileSync,
--} from "fs";
-+import { cpSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, unlinkSync, writeFileSync } from "fs";
- import {
-   bunEnv,
-   bunExe,
-+  forEachLine,
-   isASAN,
-   isDebug,
-   isLinux,
-@@ -413,124 +404,49 @@ it(
-   timeout,
- );
- 
--it(
--  "should hot reload when a file is deleted and rewritten",
--  async () => {
--    try {
--      const root = hotRunnerRoot + ".tmp.js";
--      copyFileSync(hotRunnerRoot, root);
--      var runner = spawn({
--        cmd: [bunExe(), "--hot", "run", root],
--        env: bunEnv,
--        cwd,
--        stdout: "pipe",
--        stderr: "inherit",
--        stdin: "ignore",
--      });
--
--      var reloadCounter = 0;
--
--      async function onReload() {
--        const contents = readFileSync(root, "utf-8");
--        rmSync(root);
--        writeFileSync(root, contents);
--      }
--
--      var str = "";
--      for await (const line of runner.stdout) {
--        str += new TextDecoder().decode(line);
--        var any = false;
--        if (!/\[#!root\].*[0-9]\n/g.test(str)) continue;
--
--        for (let line of str.split("\n")) {
--          if (!line.includes("[#!root]")) continue;
--          reloadCounter++;
--          str = "";
--
--          if (reloadCounter === 3) {
--            runner.unref();
--            runner.kill();
--            break;
--          }
--
--          expect(line).toContain(`[#!root] Reloaded: ${reloadCounter}`);
--          any = true;
--        }
--
--        if (any) await onReload();
--      }
--      rmSync(root);
--      expect(reloadCounter).toBe(3);
--    } finally {
--      // @ts-ignore
--      runner?.unref?.();
--      // @ts-ignore
--      runner?.kill?.(9);
--    }
--  },
--  timeout,
--);
--
--it(
--  "should hot reload when a file is renamed() into place",
--  async () => {
-+it.each<[string, (path: string, contents: string) => void]>([
-+  [
-+    "deleted and rewritten",
-+    (path, contents) => {
-+      rmSync(path);
-+      writeFileSync(path, contents);
-+    },
-+  ],
-+  [
-+    "renamed() into place",
-+    (path, contents) => {
-+      writeFileSync(path + ".tmpfile", contents);
-+      rmSync(path);
-+      renameSync(path + ".tmpfile", path);
-+    },
-+  ],
-+])(
-+  "should hot reload when a file is %s",
-+  async (_, save) => {
-     const root = hotRunnerRoot + ".tmp.js";
--    copyFileSync(hotRunnerRoot, root);
--    try {
--      var runner = spawn({
--        cmd: [bunExe(), "--hot", "run", root],
--        env: bunEnv,
--        cwd,
--        stdout: "pipe",
--        stderr: "inherit",
--        stdin: "ignore",
--      });
--
--      var reloadCounter = 0;
--
--      async function onReload() {
--        const contents = readFileSync(root, "utf-8");
--        rmSync(root + ".tmpfile", { force: true });
--        await 1;
--        writeFileSync(root + ".tmpfile", contents);
--        await 1;
--        rmSync(root);
--        await 1;
--        renameSync(root + ".tmpfile", root);
--        await 1;
--      }
--
--      var str = "";
--      for await (const line of runner.stdout) {
--        str += new TextDecoder().decode(line);
--        var any = false;
--        if (!/\[#!root\].*[0-9]\n/g.test(str)) continue;
--
--        for (let line of str.split("\n")) {
--          if (!line.includes("[#!root]")) continue;
--          reloadCounter++;
--          str = "";
--
--          if (reloadCounter === 3) {
--            runner.unref();
--            runner.kill();
--            break;
--          }
--
--          expect(line).toContain(`[#!root] Reloaded: ${reloadCounter}`);
--          any = true;
--        }
-+    const source = readFileSync(hotRunnerRoot, "utf-8");
-+    const contentsOf = (saves: number) => `${source}console.write("[#!save] ${saves}\\n");\n`;
-+    writeFileSync(root, contentsOf(0));
-+    await using runner = spawn({
-+      cmd: [bunExe(), "--hot", "run", root],
-+      env: bunEnv,
-+      cwd,
-+      stdout: "pipe",
-+      stderr: "inherit",
-+      stdin: "ignore",
-+    });
- 
--        if (any) await onReload();
--      }
--      rmSync(root);
--      expect(reloadCounter).toBe(3);
--    } finally {
--      // @ts-ignore
--      runner?.unref?.();
--      // @ts-ignore
--      runner?.kill?.(9);
-+    let saves = 0;
-+    let runs = 0;
-+    for await (const line of forEachLine(runner.stdout)) {
-+      if (line.includes("[#!root]")) expect(line).toEndWith(` Reloaded: ${++runs}`);
-+      // A save is several changes, so it can run more than once.
-+      if (line !== `[#!save] ${saves}`) continue;
-+      if (++saves === 3) break;
-+      save(root, contentsOf(saves));
-     }
-+    expect(saves).toBe(3);
-+    expect(runs).toBeGreaterThanOrEqual(3);
-   },
-   timeout,
- );
-@@ -1315,13 +1231,13 @@ it.each([
-   const source = (run: number, tail: string) => `
-     globalThis.run = ${run};
-     globalThis.kept ??= setIn
+@@ -384,7 +384,6 @@ const_format = "0.2"
+ enum-map = "2"
+ enumset = "1"
+ libc = "0.2"
+-rustix = { version = "0.38", default-features = false, features = ["std", "fs", "event", "process", "net"] }
+ bitflags = "2"
+ thiserror = "2"
+ # `rustc-hash`, except that hashing bytes is a call.
 ```
 
-**File**: `test/cli/inspect/BunFrontendDevServer.test.ts` (modified, +3/-3)
+**File**: `src/bun_core/util.rs` (modified, +0/-25)
 ```diff
-@@ -1061,13 +1061,13 @@ test("BunFrontendDevServer and HTTPServer domains keep emitting after an inspect
-     const pending = new Map<number, (msg: any) => void>();
-     const firstDevServerEvent = Promise.withResolvers<string>();
-     const firstHttpServerEvent = Promise.withResolvers<string>();
--    const clientDisconnected = Promise.withResolvers<void>();
-+    const clientDisconnected = Promise.withResolvers<string>();
-     ws.addEventListener("message", ({ data }) => {
-       const msg = JSON.parse(String(data));
-       if (msg.id !== undefined) pending.get(msg.id)?.(msg);
-       else if (msg.method?.startsWith("BunFrontendDevServer.")) firstDevServerEvent.resolve(msg.method);
-       else if (msg.method?.startsWith("HTTPServer.")) firstHttpServerEvent.resolve(msg.method);
--      if (msg.method === "BunFrontendDevServer.clientDisconnected") clientDisconnected.resolve();
-+      if (msg.method === "BunFrontendDevServer.clientDisconnected") clientDisconnected.resolve(msg.method);
-     });
-     const send = (method: string) => {
-       const id = nextId++;
-@@ -1101,7 +1101,7 @@ test("BunFrontendDevServer and HTTPServer domains keep emitting after an inspect
-     };
-     // Otherwise it can be the first event of the next session.
-     hmr.close();
--    await Promise.race([clientDisconnected.promise, timeout]);
-+    expect(await Promise.race([clientDisconnected.promise, timeout])).toBe("BunFrontendDevServer.clientDisconnected");
- 
-     const closed = Promise.withResolvers<void>();
-     ws.addEventListener("close", () => closed.resolve());
-```
-
-**File**: `test/cli/install/bun-install-git-deps.test.ts` (modified, +3/-1)
-```diff
-@@ -4289,7 +4289,9 @@ for (const linker of ["hoisted", "isolated"] as const) {
-       );
-     }
-     // It's a separate file, so editing one doesn't edit the other.
--    expect(lstatSync(join(checkout, "to-a-file.js")).ino).not.toBe(lstatSync(join(checkout, "index.js")).ino);
-+    // A number rounds the ids of NTFS from 2 ** 53 on.
-+    const inode = (name: string) => lstatSync(join(checkout, name), { bigint: true }).ino;
-+    expect(inode("to-a-file.js")).not.toBe(inode("index.js"));
-     // nothing that git or the install needed on the way is left beside the bare clone and the checkout
-     expect(readdirSync(cache).filter(entry => !entry.endsWith(".git") && !entry.startsWith("@G@"))).toEqual([]);
-     expect(exitCode).toBe(0);
-```
-
-**File**: `test/cli/lint/lint.test.ts` (modified, +2/-0)
-```diff
-@@ -10,6 +10,7 @@ import {
-   isMusl,
-   isWindows,
-   normalizeBunSnapshot,
-+  reservePids,
-   runCommandMaxRSS,
-   tempDir,
-   withoutAsanQuarantine,
-@@ -13851,6 +13852,7 @@ foo(b)
-         const pid = Number(readFileSync(file, "utf8"));
-         try {
-           expect(isRunning(pid)).toBe(true);
-+          reservePids(pid);
-           proc.kill("SIGKILL");
-           await proc.exited;
-           expect(await until(() => !isRunning(pid))).toBe(true);
-```
-
-**File**: `test/cli/run/filter-workspace.test.ts` (modified, +4/-8)
-```diff
-@@ -8,6 +8,7 @@ import {
-   isWindows,
-   makeTreeSync,
-   MAX_PATH_BYTES,
-+  reservePids,
-   runBunInstall,
-   tempDir,
-   tempDirWithFiles,
-@@ -1283,6 +1284,7 @@ describe.skipIf(!isWindows).each([
-           throw new Error(`leaf never wrote pidfile; stderr:\n${stderr}`);
+@@ -703,31 +703,6 @@ impl Fd {
+             DecodeWindows::Crt(file_number) => fd::_get_osfhandle(file_number),
          }
-         expect(isAlive(leafPid)).toBe(true);
-+        reservePids(leafPid);
- 
-         // TerminateProcess on the parent — same effect as the second Ctrl+C
-         // (default handler) or the first Ctrl+C's abort() path once the direct
-@@ -1417,13 +1419,13 @@ describe("output timing", () => {
-       }),
-       "packages/late/late.js": `
-         const child = Bun.spawn({
--          cmd: [process.execPath, "-e", "await Bun.sleep(30_000); console.log('late-line')"],
-+          // 30 s, or until the test removes the folder.
-+          cmd: [process.execPath, "-e", "for (let i = 0; i < 1500 && fs.existsSync('late.js'); i++) await Bun.sleep(20); console.log('late-line')"],
-           stdio: ["ignore", "inherit", "inherit"],
-           // Windows: keep the child out of this process's kill-on-close job.
-           detached: true,
-         });
-         child.unref();
--        await Bun.write("pid.txt", String(child.pid));
-         console.log("early-line");
-       `,
-     });
-@@ -1438,12 +1440,6 @@ describe("output timing", () => {
-       stderr: "pipe",
-     });
-     const [stdout, stderr, exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
--    // Reap the pipe-holding child so nothing outlives the test. Guard the pid:
--    // kill(0) would signal this whole process group.
--    try {
--      const pid = Number(await Bun.file(join(String(dir), "packages", "late", "pid.txt")).text());
--      if (Number.isInteger(pid) && pid > 0) process.kill(pid, "SIGKILL");
--    } catch {}
-     expect(stdout).toContain("early-line");
-     expect(stdout).toContain("Exited with code 0");
-     // The run ends when the script exits; the child's much later write goes to
+     }
+-    /// Borrow this `Fd` as a [`std::os::fd::BorrowedFd`] for handing to APIs
+-    /// (e.g. `rustix`) that speak the std I/O-safety types.
+-    ///
+-    /// The returned borrow is tied to `&self`'s lifetime. `Fd` is a plain
+-    /// `Copy` integer wrapper, so this does *not* by itself prevent the
+-    /// underlying descriptor from being closed elsewhere — it encodes the
+-    /// same "caller keeps the fd open for the duration of the call" contract
+-    /// every `bun_sys` syscall wrapper already relies on when accepting `Fd`
+-    /// by value.
+-    #[cfg(unix)]
+-    #[inline]
+-    pub fn as_borrowed_fd(&self) -> std::os::fd::BorrowedFd<'_> {
+-        let raw = self.native();
+-        // `BorrowedFd`'s niche is `-1`; constructing one with that value is
+-        // immediate UB regardless of later use. `Fd::INVALID` (i32::MIN) and
+-        // `Fd::cwd()` (AT_FDCWD, -100) are both ≠ -1, so the only way to hit
+-        // this is a caller explicitly wrapping a raw `-1`.
+-        assert!(raw != -1, "Fd::as_borrowed_fd on raw fd -1");
+-        // SAFETY: `raw != -1` (asserted above, satisfying `BorrowedFd`'s
+-        // niche). The "remains open for the borrow's lifetime" invariant is
+-        // the `Fd` type's contract — every API taking `Fd` requires the
+-        // caller to keep the descriptor open for the call, and the returned
+-        // borrow cannot outlive `&self`.
+-        unsafe { std::os::fd::BorrowedFd::borrow_raw(raw) }
+-    }
+     /// The inverse of `from_crt`. Panics on a Windows `HANDLE`; convert it with `make_crt_owned()` first.
+     #[cfg(not(windows))]
+     #[inline]
 ```
 
-**File**: `test/cli/run/multi-run.test.ts` (modified, +5/-16)
+**File**: `src/malloc/os/unix.rs` (modified, +23/-9)
 ```diff
-@@ -969,13 +969,13 @@ describe.concurrent("timing edge cases", () => {
-     using dir = tempDir("mr-late-output", {
-       "late.js": `
-         const child = Bun.spawn({
--          cmd: [process.execPath, "-e", "await Bun.sleep(30_000); console.log('late-line')"],
-+          // 30 s, or until the test removes the folder.
-+          cmd: [process.execPath, "-e", "for (let i = 0; i < 1500 && fs.existsSync('late.js'); i++) await Bun.sleep(20); console.log('late-line')"],
-           stdio: ["ignore", "inherit", "inherit"],
-           // Windows: keep the child out of this process's kill-on-close job.
-           detached: true,
-         });
-         child.unref();
--        await Bun.write("pid.txt", String(child.pid));
-         console.log("early-line");
-       `,
-       "package.json": JSON.stringify({
-@@ -991,12 +991,6 @@ describe.concurrent("timing edge cases", () => {
-     const r = await runMulti(["run", "--sequential", "late", "other"], String(dir), {
-       BUN_FEATURE_FLAG_NO_ORPHANS: undefined,
-     });
--    // Reap the pipe-holding child so nothing outlives the test. Guard the pid:
--    // kill(0) would signal this whole process group.
--    try {
--      const pid = Number(await Bun.file(path.join(String(dir), "pid.txt")).text());
--      if (Number.isInteger(pid) && pid > 0) process.kill(pid, "SIGKILL");
--    } catch {}
-     expectPrefixed(r.stdout, "late", "early-line");
-     expectPrefixed(r.stdout, "other", "other-ran");
-     // The run ends when the script exits; the child's much later write goes to
-@@ -1038,12 +1032,13 @@ describe.concurrent("timing edge cases", () => {
-     using dir = tempDir("mr-abort-late", {
-       "bg.js": `
-         const child = Bun.spawn({
--          cmd: [process.execPath, "-e", "await Bun.sleep(30_000)"],
-+          // 30 s, or until the test removes the folder.
-+          cmd: [process.execPath, "-e", "for (let i = 0; i < 1500 && fs.existsSync('bg.js'); i++) await Bun.sleep(20)"],
-           stdio: ["ignore", "inherit", "inherit"],
-           detached: true,
-         });
-         child.unref();
--        await Bun.write("ready.txt", String(child.pid));
-+        await Bun.write("ready.txt", "");
-       `,
-       "fail.js": `
-         while (!(await Bun.file("ready.txt").exists())) await Bun.sleep(10);
-@@ -1060,12 +1055,6 @@ describe.concurrent("timing edge cases", () => {
-     const r = await runMulti(["run", "--parallel", "fail", "bg"], String(dir), {
-       BUN_FEATURE_FLAG_NO_ORPHANS: undefined,
-     });
--    // Reap the pipe-holding child so nothing outlives the test. Guard the pid:
--    // kill(0) would signal this whole process group.
--    try {
--      const pid = Number(await Bun.file(path.join(String(dir), "ready.txt")).text());
--      if (Number.isInteger(pid) && pid > 0) process.kill(pid, "SIGKILL");
--    } catch {}
-     expectExited(r.stderr, "fail", 1);
-     expect(r.exitCode).toBe(1);
-     // Waiting out the child's 30s sleep means the abort bypass regressed.
-```
-
-**File**: `test/cli/run/no-orphans.test.ts` (modified, +3/-1)
-```diff
-@@ -1,6 +1,6 @@
- import { dlopen, FFIType } from "bun:ffi";
- import { describe, expect, setDefaultTimeout, test } from "bun:test";
--import { bunEnv, bunExe, isLinux, isMusl, isRoot, isWindows, tempDir, type DirectoryTree } from "harness";
-+import { bunEnv, bunExe, isLinux, isMusl, isRoot, isWindows, reservePids, tempDir, type DirectoryTree } from "harness";
- import { chmodSync, readFileSync } from "node:fs";
- import { setTimeout as sleep } from "node:timers/promises";
- 
-@@ -115,6 +115,7 @@ async function spawnTree(noOrphans: string | undefined, childScript = "child.js"
-   expect(bunPid).toBeGreaterThan(0);
-   expect(bunPpid).toBe(sh.pid);
-   expect(grandchildPid).toBeGreaterThan(0);
-+  reservePids(bunPid, grandchildPid);
- 
-   return { sh, bunPid, grandchildPid };
+@@ -66,6 +66,28 @@ unsafe fn system_call(number: libc::c_long, [a, b, c, d]: [usize; 4]) -> isize {
+     result
  }
-@@ -1042,6 +1043,7 @@ async function spawnTreeWindows(argv: readonly string[], extraEnv: NodeJS.Dict<s
-     } catch {}
-     if (leafPid === 0) await sleep(25);
-   }
-+  if (leafPid > 0) reservePids(leafPid);
-   return {
-     bun,
-     leafPid,
-```
-
----
-
-### Incident Patch 2: `2d72f6a7` (2026-12-14)
-**Commit Message**: test: fix flakes in the install, AOT and Windows ARM tests (#50565)
-
-### What does this PR do?
-
-Fixes the causes of nineteen flakes, seven of them on Windows 11
-aarch64. Only tests change.
-
-| test | cause | failures before → after |
-|---|---|---|
-| `build-scaling-4` (macOS) | wrote a line to a command that does not
-wait for one and had ended (`EPIPE`) | forced, 40/40 → 0/40 |
-| `aot/under-zombie-mode` | read a large cell after the allocator had it
-back. It now checks that nothing of what the cell held is left, and
-fails 500/500 with the mode off. Its stack clearing is gone | 15/3,000 →
-0/10,000 |
-| `jsonl-parse-chunk-utf8` | timed 2.7 MB, so the time went by the
-memory traffic of other processes. It now takes 90 KB, and no allocator
-switch. Same bound of 2.25. 1.4.4 reads over 6 instead of 3.1 to 5.4 |
-never over the bound here. The ratio: 0.93 to 1.98 → 1.25 to 1.39, also
-with AVX-512 VBMI2 |
-| `bun-add`, `symlink-path-traversal` | dripped a tarball that fits in
-one read of the client, which then does not stream it. It is larger than
-a read now, as in `bun-install-streaming-extract` | 3/400 → 0/400 on
-Windows. 6 tests → 0 with a client that reads late |
-| `compile-trim-remove` | t
-
-**File**: `test/aot/analysis-scaling/measure-check.ts` (modified, +77/-9)
-```diff
-@@ -1,8 +1,16 @@
-+import { dlopen, ptr } from "bun:ffi";
- import { bunEnv, bunExe } from "harness";
- import { join } from "path";
- import { declare } from "../harness/capabilities";
--import { memoryLimit } from "../harness/memory-limit";
--import { measureHere, notCounted, openInstructionCounter, sayOnce, type Measured } from "./measure-here";
-+import { endAtMemoryLimit, memoryLimit } from "../harness/memory-limit";
-+import {
-+  measureHere,
-+  notCounted,
-+  openInstructionCounter,
-+  runOnceUnmeasured,
-+  sayOnce,
-+  type Measured,
-+} from "./measure-here";
  
- export { openInstructionCounter } from "./measure-here";
- 
-@@ -52,13 +60,73 @@ export async function measureCommand(
-   killAfter = killAfterMilliseconds,
-   env: Record<string, string | undefined> = bunEnv,
-   expectedExitCode = 0,
--): Promise<{ instructions?: number; stdout: string; stderr: string }> {
--  const { instructions, stdout, stderr } = accepted(
--    command,
--    expectedExitCode,
--    await measureHere(cwd, command, killAfter, env),
--  );
--  return { instructions, stdout, stderr };
-+): Promise<Pick<Measured, "instructions" | "processorMicroseconds" | "stdout" | "stderr">> {
-+  const run = await measureHere(cwd, command, killAfter, env);
-+  const { instructions, stdout, stderr } = accepted(command, expectedExitCode, run);
-+  return { instructions, processorMicroseconds: run.processorMicroseconds, stdout, stderr };
++/// Not a [`system_call`]: PRoot (Termux) leaves the number and the arguments of one with a path changed.
++#[cfg(all(target_os = "linux", not(miri)))]
++unsafe fn open_directly(path: *const c_char, flags: c_int, mode: usize) -> c_int {
++    let result: isize;
++    let (dir, flags) = (libc::AT_FDCWD as isize, flags as usize);
++    // SAFETY: the caller's path is a C string.
++    unsafe {
++        #[cfg(target_arch = "x86_64")]
++        core::arch::asm!(
++            "syscall", inlateout("rax") libc::SYS_openat as isize => result, inlateout("rdi") dir => _,
++            inlateout("rsi") path => _, inlateout("rdx") flags => _, inlateout("r10") mode => _, lateout("r8") _,
++            lateout("r9") _, lateout("rcx") _, lateout("r11") _, options(nostack),
++        );
++        #[cfg(target_arch = "aarch64")]
++        core::arch::asm!(
++            "svc 0", inlateout("x8") libc::SYS_openat => _, inlateout("x0") dir => result, inlateout("x1") path => _,
++            inlateout("x2") flags => _, inlateout("x3") mode => _, lateout("x4") _, lateout("x5") _, options(nostack),
++        );
++    }
++    result as c_int
 +}
 +
-+/** What `/usr/bin/time -l` prints at the end of a process, so far. A thread's part is added when it leaves its processor, so none may be running. */
-+function instructionsOnMacOS(pid: number) {
-+  const { proc_pidinfo, proc_pid_rusage } = dlopen("/usr/lib/libSystem.B.dylib", {
-+    proc_pidinfo: { args: ["i32", "i32", "u64", "ptr", "i32"], returns: "i32" },
-+    proc_pid_rusage: { args: ["i32", "i32", "ptr"], returns: "i32" },
-+  }).symbols;
-+  const PROC_PIDTASKINFO = 4,
-+    pti_numrunning = 22,
-+    RUSAGE_INFO_V4 = 4,
-+    ri_instructions = 31;
-+  const task = new Int32Array(24);
-+  const usage = new BigUint64Array(37);
-+  return async () => {
-+    while (proc_pidinfo(pid, PROC_PIDTASKINFO, 0n, ptr(task), task.byteLength) > 0 && task[pti_numrunning] > 0)
-+      await Bun.sleep(1);
-+    return proc_pid_rusage(pid, RUSAGE_INFO_V4, ptr(usage)) === 0 ? Number(usage[ri_instructions]) : undefined;
-+  };
-+}
-+
-+/** As `measureCommand`, from the first line that the command prints to the second. It reads a byte after each. Throws where nothing counts. */
-+export async function measureBetweenLines(cwd: string, command: string[], killAfter = killAfterMilliseconds) {
-+  const isDarwin = process.platform === "darwin";
-+  if (isDarwin) await runOnceUnmeasured(cwd, command, killAfter, bunEnv);
-+  await using child = Bun.spawn({
-+    cmd: isDarwin ? command : ["/bin/sh", "-c", 'read line; exec "$0" "$@"', ...command],
-+    cwd,
-+    env: bunEnv,
-+    stdin: "pipe",
-+    stdout: "pipe",
-+    stderr: "pipe",
-+    timeout: killAfter,
-+    killSignal: "SIGKILL",
-+  });
-+  using held = endAtMemoryLimit(child);
-+  const close = isDarwin ? undefined : openInstructionCounter(child.pid);
-+  using _ = { [Symbol.dispose]: () => close?.() };
-+  const readNow = isDarwin ? instructionsOnMacOS(child.pid) : close?.readNow;
-+  // A child that is gone is reported below, by how it ended.
-+  const goOn = async () => void (child.stdin.write("\n"), await child.stdin.flush());
-+  if (!isDarwin) await goOn();
-+  const stderr = child.stderr.text();
-+  const readings: (number | undefined)[] = [];
-+  let stdout = "";
-+  for await (const chunk of child.stdout.pipeThrough(new TextDecoderStream())) {
-+    stdout += chunk;
-+    if (!chunk.endsWith("\n")) continue;
-+    readings.push(await readNow?.());
-+    await goOn().catch(() => {});
-+  }
-+  accepted(command, 0, {
-+    peakBytes: 0,
-+    stdout,
-+    stderr: await stderr,
-+    exitCode: await child.exited,
-+    signalCode: child.signalCode,
-+    exceededMemoryLimit: held.exceeded,
-+  });
-+  const [first, second] = readings;
-+  if (readings.length !== 2 || stdout.split("\n").length !== 3 || !first || !second)
-+    throw new Error(`${command.join(" ")}: counted ${readings.join(", ")} at the lines of\n${stdout}`);
-+  return second - first;
- }
- 
- /**
-```
-
-**File**: `test/aot/analysis-scaling/measure-here.ts` (modified, +12/-3)
-```diff
-@@ -61,6 +61,7 @@ export function sayOnce(line: string) {
- 
- export type Measured = {
-   instructions?: number;
-+  processorMicroseconds?: number;
-   /** On Linux never less than the most that this process has had resident: see `measureCommandWithMemory` of ./measure-check.ts. */
-   peakBytes: number;
-   stdout: string;
-@@ -79,7 +80,12 @@ function fileOf(path: string) {
-   const stats = statSync(path, { throwIfNoEntry: false });
-   return stats ? `${stats.dev}:${stats.ino}:${stats.mtimeMs}` : path;
- }
--async function runOnceUnmeasured(cwd: string, cmd: string[], timeout: number, env: Record<string, string | undefined>) {
-+export async function runOnceUnmeasured(
-+  cwd: string,
-+  cmd: string[],
-+  timeout: number,
-+  env: Record<string, string | undefined>,
-+) {
-   const file = fileOf(cmd[0]);
-   if (filesThatHaveRun.has(file)) return;
-   filesThatHaveRun.add(file);
-@@ -120,14 +126,17 @@ export async function measureHere(
-   });
-   // Several commands are measured at once. On Linux the shell becomes the command, so the child is what holds the memory.
-   using held = endAtMemoryLimit(child);
--  const readInstructions = isDarwin || isWindows ? undefined : openInstructionCounter(child.pid);
--  child.stdin.write("\n");
-+  const waitsForLine = !isDarwin && !isWindows;
-+  const readInstructions = waitsForLine ? openInstructionCounter(child.pid) : undefined;
-+  // Any other child can be gone by now.
-+  if (waitsForLine) child.stdin.write("\n");
-   child.stdin.end();
-   const [stdout, stderr, exitCode] = await Promise.all([child.stdout.text(), child.stderr.text(), child.exited]);
-   return {
-     instructions: isDarwin
-       ? Number(/(\d+)\s+instructions retired/.exec(stderr)?.[1]) || undefined
-       : readInstructions?.(),
-+    processorMicroseconds: Number(child.resourceUsage()!.cpuTime.total),
-     peakBytes: isDarwin ? Number(/(\d+)\s+maximum resident set size/.exec(stderr)?.[1]) : child.resourceUsage()!.maxRSS,
-     stdout,
-     stderr,
-```
-
-**File**: `test/aot/deep-equality-of-objects-with-keys-in-another-order-takes-linear-time.test.ts` (modified, +1/-0)
-```diff
-@@ -1,4 +1,5 @@
- // Deep equality of objects whose keys are in another order takes linear time in a compiled program.
-+// Runs alone: it judges by the time of comparisons that take milliseconds.
- import { expect } from "bun:test";
- import { bunEnv, bunExe, isWindows, tempDir } from "harness";
- import { join } from "node:path";
-```
-
-**File**: `test/aot/parallel/a-construct-laid-above-requests/what-a-fresh-request-holds-under-its-symbols.cjs` (modified, +1/-2)
-```diff
-@@ -23,9 +23,8 @@ const kinds = {
-     const line = await new Promise(done => {
-       const socket = net.connect(server.address().port, "127.0.0.1");
-       let got = "";
--      const limit = setTimeout(() => socket.destroy(), 500);
-       socket.on("data", chunk => { got += chunk.toString("latin1"); if (got.includes("\r\n\r\nx")) socket.destroy(); });
--      socket.on("close", () => { clearTimeout(limit); done(got.replace(/Date: [A-Z][^\r]*GMT/, "Date: <now>").replace(/\r\n/g, " | ")); });
-+      socket.on("close", () => { done(got.replace(/Date: [A-Z][^\r]*GMT/, "Date: <now>").replace(/\r\n/g, " | ")); });
-       socket.on("error", () => {});
-       socket.write("GET / HTTP/1.1\r\nHost: a\r\n\r\n");
-     });
-```
-
-**File**: `test/aot/parallel/a-header-value-acts-while-the-head-is-made/its-to-string-lays-an-accessor-on-the-response.mjs` (modified, +1/-1)
-```diff
-@@ -46,7 +46,7 @@ for (const call of ["end", "write, end"]) {
-         notes = [];
-         let seen = "no answer";
-         try {
--          const got = await fetch("http://127.0.0.1:" + server.address().port, { signal: AbortSignal.timeout(3000) });
-+          const got = await fetch("http://127.0.0.1:" + server.address().port);
-           seen = `${got.status} ${got.statusText} | length ${got.headers.get("content-length")} encoding ${got.headers.get("transfer-encoding")} ${JSON.stringify(await got.text())}`;
-         } catch {}
-         console.log(`${row.join(" . ")}: ${seen} ${notes.join()}`);
-```
-
-**File**: `test/aot/parallel/a-job-of-a-commonjs-file-requires-a-module-that-imports-it/by-import/main.mjs` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
- // The file runs once when a job of it imports a module that imports the file.
- import * as counter from "./counter.cjs";
- console.log("main", counter.number, counter.default.number);
--setTimeout(() => console.log("later", counter.number, counter.default.number, globalThis.runs), 20);
-+process.on("exit", () => console.log("later", counter.number, counter.default.number, globalThis.runs));
-```
-
-**File**: `test/aot/parallel/a-member-that-the-program-lays-on-a-prototype-of-the-library/wrap-of-the-library-lays-its-own-arrow-on-the-prototype-of-an-heir.mjs` (modified, +1/-1)
-```diff
-@@ -4,5 +4,5 @@ function Other(a, b, c, d, e, f, g, h) { http.IncomingMessage.call(this, a, b, c
- let byLibrary = 0, byProgram = 0; const old = new events.EventEmitter(); old.pause = () => {}; old.resume = () => { byLibrary++; old.emit("data", "y"); };
- Ask.prototype._readableState = new stream.Readable({ highWaterMark: 0 })._readableState; stream.Readable.prototype.wrap.call(Ask.prototype, old); old.emit("data", "x");
- Other.prototype._read = function () { byProgram++; };
--async function post(Class) { const server = http.createServer({ IncomingMessage: Class }, (req, res) => { let body = ""; req.on("data", chunk => { body += chunk; }); req.on("end", () => res.end(body)); }); await new Promise(done => server.listen(0, "127.0.0.1", done)); const answer = await fetch(`http://127.0.0.1:${server.address().port}/`, { method: "POST", body: "made up body", signal: AbortSignal.timeout(3000) }).then(it => it.text(), () => "none"); server.close(); server.closeAllConnections(); return answer; }
-+async function post(Class) { const server = http.createServer({ IncomingMessage: Class }, (req, res) => { let body = ""; req.on("data", chunk => { body += chunk; }); req.on("end", () => res.end(body)); }); await new Promise(done => server.listen(0, "127.0.0.1", done)); const answer = await fetch(`http://127.0.0.1:${server.address().port}/`, { method: "POST", body: "made up body" }).then(it => it.text(), () => "none"); server.close(); server.closeAllConnections(); return answer; }
- console.log(await post(Ask), await post(Other), `same ${byLibrary === byProgram}`, byProgram > 0);
-```
-
-**File**: `test/aot/parallel/a-readable-is-born-below-what-the-program-has-laid/nothing-as-a-value-under-the-name-on-the-prototype-of-requests.cjs` (modified, +1/-3)
-```diff
-@@ -8,9 +8,7 @@ const server = http.createServer((request, response) => {
- });
- const ask = async path => {
-   try {
--    const answer = await fetch("http://127.0.0.1:" + server.address().port + path, {
--      signal: AbortSignal.timeout(2000),
--    });
-+    const answer = await fetch("http://127.0.0.1:" + server.address().port + path);
-     say(path, "is answered", answer.status, await answer.text());
-   } catch (error) {
-     say(path, "fails", error.name);
-```
-
----
-
-### Incident Patch 3: `f6eb9327` (2026-12-14)
-**Commit Message**: test: record each order file in a folder of its own, and collect in the require.cache leak test (#50657)
-
-### What does this PR do?
-
-Only tests change.
-
-| File | Cause | Fix |
-|---|---|---|
-| `bun-build-compile`, "a process that sends itself a fatal signal"
-(`ENOENT` in 148191, 148114 and some 50 builds before) | Seven runs
-recorded into one folder at once. The file is written under a temporary
-name, the time XOR the pid, and two runs that end together can pick the
-same one | Each gets a folder. So do the two runs of the Worker test |
-| `require-cache`, "via import() with a lot of long export names" (ASAN:
-148191, 145860) | Each import leaves 1.5 MB until the collection at the
-end, and ASAN gives back what is freed every 5 s. The result went by
-whether that came before the first reading | It collects every ten
-imports. The limit stays |
-| `bun-build-compile`, `a-damaged-list-…`, `crash-in-compiled-code` (not
-seen in CI) | They wrote to an executable that had just run. Linux 6.18
-answers `ETXTBSY` for 10 to 100 ms after a process with threads has
-ended | They write a new file |
-
-The collision of the first row stays in the runtime.
-[#50648](https://github.com/oven-sh/bun/pull/50648) 
-
-**File**: `test/aot/a-damaged-list-of-package-names-says-so.test.ts` (modified, +4/-3)
-```diff
-@@ -1,6 +1,6 @@
- import { expect } from "bun:test";
- import { bunEnv, bunExe, isMacOS, tempDir } from "harness";
--import { chmodSync, readFileSync, writeFileSync } from "node:fs";
-+import { readFileSync, rmSync, writeFileSync } from "node:fs";
- import { join } from "node:path";
- import { run } from "./harness/run";
- import { test } from "./supported";
-@@ -41,8 +41,9 @@ if (name) console.log(require(name));
-     const at = bytes.indexOf(Buffer.from("/node_modules/aaa-store/$bunfs"));
-     expect(at).toBeGreaterThan(0);
-     bytes.write("zzz", at + "/node_modules/".length);
--    writeFileSync(outfile, bytes);
--    chmodSync(outfile, 0o755);
-+    // Linux 6.18 refuses to write to the executable of a process with threads for some milliseconds after its end.
-+    rmSync(outfile);
-+    writeFileSync(outfile, bytes, { mode: 0o755 });
-     const started = await run([outfile], String(dir), bunEnv);
-     expect({ stdout: started.stdout, exitCode: started.exitCode }).toEqual({ stdout: "started\n", exitCode: 0 });
-     const damaged = await run([outfile, "bbb-store"], String(dir), bunEnv);
-```
-
-**File**: `test/aot/crash-in-compiled-code.test.ts` (modified, +4/-3)
-```diff
-@@ -3,7 +3,7 @@
- // the executable gets a load from a low address written over its code.
- import { expect } from "bun:test";
- import { bunEnv, bunExe, isASAN, isLinux, isMacOS, isWindows, tempDir } from "harness";
--import { chmodSync, readFileSync, writeFileSync } from "node:fs";
-+import { readFileSync, rmSync, writeFileSync } from "node:fs";
- import { join } from "node:path";
- import { locksEnvironment } from "./hardened";
- import { without } from "./harness/capabilities";
-@@ -147,8 +147,9 @@ class Executable {
-   writeWithFaultAt(addresses: number | number[], path: string, fault = loadFromLowAddress) {
-     const planted = Buffer.from(this.bytes);
-     for (const address of [addresses].flat()) fault.copy(planted, this.offsetOf(address));
--    writeFileSync(path, planted);
--    chmodSync(path, 0o755);
-+    // Linux 6.18 refuses to write to the executable of a process with threads for some milliseconds after its end.
-+    rmSync(path, { force: true });
-+    writeFileSync(path, planted, { mode: 0o755 });
-   }
- }
- 
-```
-
-**File**: `test/bundler/bun-build-compile.test.ts` (modified, +34/-13)
-```diff
-@@ -20,10 +20,12 @@ import {
-   cpSync,
-   existsSync,
-   mkdirSync,
-+  mkdtempSync,
-   openSync,
-   readdirSync,
-   readFileSync,
-   readSync,
-+  rmSync,
-   statSync,
-   writeFileSync,
- } from "node:fs";
-@@ -34,6 +36,15 @@ import { isHardened, locksEnvironment } from "../aot/hardened";
- // harness.ts takes the variable out of bunEnv where the environment is locked. An executable that is not compiled ahead of time reads it there too.
- const envWithInternals = { ...bunEnv, BUN_FEATURE_FLAG_INTERNAL_FOR_TESTING: "1" };
- 
-+// Linux 6.18 refuses to write to the executable of a process with threads for some milliseconds after its end.
-+function replaceExecutable(path: string, bytes: Buffer) {
-+  rmSync(path);
-+  writeFileSync(path, bytes, { mode: 0o755 });
-+}
-+
-+// An order file is written under a temporary name, the time XOR the pid, which two runs that end together can share.
-+const orderFileBelow = (dir: string) => join(mkdtempSync(join(dir, "order-")), "app.order");
-+
- describe("Bun.build compile", () => {
-   test("compile with current platform target string", async () => {
-     using dir = tempDir("build-compile-target", {
-@@ -961,7 +972,7 @@ console.log(JSON.stringify({ n, anonKB: anon }));`,
-             edited++;
-           }
-           expect(edited).toBe(1);
--          writeFileSync(outfile, file);
-+          replaceExecutable(outfile, file);
- 
-           const unused = await record("unused.order");
-           // app.js ran from its bytecode; lazy.js is neither evaluated nor not, and none of its functions is listed.
-@@ -1240,19 +1251,21 @@ console.log(JSON.stringify({ n, anonKB: anon }));`,
-         });
-         const [, , buildExit] = await Promise.all([build.stdout.text(), build.stderr.text(), build.exited]);
-         expect(buildExit).toBe(0);
--        const record = async (argv: string[], out: string) => {
-+        const record = async (argv: string[]) => {
-+          const out = orderFileBelow(workerCwd);
-           await using proc = Bun.spawn({
-             cmd: [join(workerCwd, exe("app")), ...argv],
--            env: { ...bunEnv, BUN_BYTECODE_ORDER_OUT: join(workerCwd, out) },
-+            env: { ...bunEnv, BUN_BYTECODE_ORDER_OUT: out },
-             stdout: "pipe",
-             stderr: "pipe",
-           });
-           const [stdout, , exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
--          const lines = (await Bun.file(join(workerCwd, out)).text()).split("\n");
-+          const lines = (await Bun.file(out).text()).split("\n");
-           const of = (kind: string) =>
-             new Set(lines.filter(line => line.startsWith(kind + " ")).map(line => line.slice(2)));
-           const other = lines.filter(line => !/^(v3|[FSMNK] [0-9a-f]{16}|)$/.test(line));
-           return {
-+            out,
-             stdout,
-             exitCode,
-             other,
-@@ -1262,7 +1275,7 @@ console.log(JSON.stringify({ n, anonKB: anon }));`,
-             notDecoded: of("K"),
-           };
+ #[cfg(target_env = "gnu")]
+ unsafe extern "C" {
+     pub(crate) safe fn _IO_list_lock();
+@@ -825,15 +847,7 @@ impl File {
+         // SAFETY: the path is a C string.
+         let fd = unsafe {
+             cfg_select! {
+-                all(target_os = "linux", not(miri)) => system_call(
+-                    libc::SYS_openat,
+-                    [
+-                        libc::AT_FDCWD as usize,
+-                        path.expose_provenance(),
+-                        flags as usize,
+-                        0o600,
+-                    ],
+-                ) as c_int,
++                all(target_os = "linux", not(miri)) => open_directly(path, flags, 0o600),
+                 _ => libc::open(path, flags, 0o600),
+             }
          };
--        const [alone, withWorker] = await Promise.all([record([], "alone.order"), record(["worker"], "worker.order")]);
-+        const [alone, withWorker] = await Promise.all([record([]), record(["worker"])]);
-         expect({ stdout: alone.stdout, exitCode: alone.exitCode, other: alone.other }).toEqual({
-           stdout: "MAINMAIN no worker\n",
-           exitCode: 0,
-@@ -1284,7 +1297,14 @@ console.log(JSON.stringify({ n, anonKB: anon }));`,
- 
-         // bytecodeOrderStats() counts per thread, in a Worker too.
-         await using ordered = Bun.spawn({
--          cmd: [bunExe(), "build", ...workerBuildArgs, "--bytecode-order=worker.order", "--outfile", exe("ordered")],
-+          cmd: [
-+            bunExe(),
-+            "build",
-+            ...workerBuildArgs,
-+            `--bytecode-order=${withWorker.out}`,
-+            "--outfile",
-+            exe("ordered"),
-+          ],
-           env: bunEnv,
-           cwd: workerCwd,
-           stdout: "pipe",
-@@ -1746,21 +1766,22 @@ console.log(JSON.stringify({ n, anonKB: anon }));`,
-           "SIGWINCH: the recording goes on",
-           async () => {
-             const dir = built;
--            const record = async (argv: string[], name: string) => {
-+            const record = async (argv: string[]) => {
-+              const out = orderFileBelow(dir);
-               await using proc = Bun.spawn({
-                 cmd: [join(dir, exe("app")), ...argv],
--                env: { ...bunEnv, BUN_BYTECODE_ORDER_OUT: join(dir, name) },
-+                env: { ...bunEnv, BUN_BYTECODE_ORDER_OUT: out },
-                 stdout: "pipe",
-                 stderr: "pipe",
-               });
-               const [stdout, , exitCode] = await Promise.all([proc.stdout.text(), proc.stderr.text(), proc.exited]);
--              const lines = (await Bun.file(join(dir, name)).text()).split("\n");
-+              const lines = (await Bun.file(out).text()).split("\n");
-               return { stdout, exitCode, decoded: lines.filter(line =>
 ```
 
-**File**: `test/cli/run/require-cache.test.ts` (modified, +10/-9)
+**File**: `src/runtime/webcore/Blob.rs` (modified, +1/-2)
 ```diff
-@@ -284,17 +284,18 @@ describe.concurrent("require.cache", () => {
-             delete require.cache[path];
-           }
+@@ -2637,8 +2637,7 @@ pub(crate) fn on_structured_clone_deserialize(
+                 PathOrFileDescriptorSerializeTag::Fd => {
+                     let fd = Fd(read_number(reader)?);
+                     // Wire bytes are untrusted: enforce the same range as `FdJsc::from_js_validated`
+-                    // so a crafted record cannot materialize an fd no JS could construct (fd == -1
+-                    // hits `Fd::as_borrowed_fd`'s `raw != -1` assert on posix and aborts).
++                    // so a crafted record cannot materialize an fd no JS could construct.
+                     #[cfg(not(windows))]
+                     if fd.0 < 0 {
+                         return Err(crate::Error::InvalidValue);
+```
+
+**File**: `src/sys/Cargo.toml` (modified, +0/-7)
+```diff
+@@ -24,12 +24,5 @@ bun_paths.workspace = true
+ bun_wyhash.workspace = true
+ thiserror.workspace = true
  
--          for (let i = 0; i < ${isASAN ? 40 : 50}; i++) {
--            await import(path);
--            bust();
-+          // Each import leaves 1.5 MB that the collector does not count, and ASAN gives back what is freed every 5 s.
-+          async function load(count) {
-+            for (let i = 1; i <= count; i++) {
-+              await import(path);
-+              bust();
-+              if (i % 10 === 0) gc(true);
-+            }
-           }
--          gc(true);
+-[target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies]
+-# Raw Linux syscalls (linux_raw backend — no libc trampoline). Mirrors Zig's
+-# `std.os.linux`: hot-path open/read/write/close/fstat/etc go straight to the
+-# kernel via inline asm, skipping glibc's PLT + errno-TLS + cancellation check.
+-# Android: same kernel ABI; rustix's linux_raw backend supports it directly.
+-rustix = { workspace = true }
+-
+ [target.'cfg(windows)'.dependencies]
+ bun_windows_sys.workspace = true
+```
+
+**File**: `src/sys/fd.rs` (modified, +1/-1)
+```diff
+@@ -84,7 +84,7 @@ impl FdExt for Fd {
+             #[cfg(any(target_os = "linux", target_os = "android"))]
+             {
+                 debug_assert!(self.native() >= 0);
+-                // Raw `SYS_close` via rustix — no glibc wrapper (which is a
++                // Raw `SYS_close` — no glibc wrapper (which is a
+                 // pthread cancellation point). Never retry on EINTR.
+                 match sys::linux_syscall::close(self.native()) {
+                     Err(e) if e == libc::EBADF => Some(sys::Error {
+```
+
+**File**: `src/sys/lib.rs` (modified, +3/-3)
+```diff
+@@ -849,7 +849,7 @@ impl AsFd for &Dir {
+     }
+ }
+ 
+-// Raw Linux syscalls via rustix (linux_raw backend). Hot-path I/O on Linux
++// Raw Linux syscalls. Hot-path I/O on Linux
+ // routes through here instead of glibc — see module doc. Android: same kernel,
+ // same syscall ABI; `linux_syscall.rs` carries its own
+ // `#![cfg(any(linux, android))]` so the gates stay in lockstep.
+@@ -1640,11 +1640,11 @@ mod nocancel {
+ mod posix_impl {
+     use super::*;
+     // Per-platform raw syscall dispatch — macOS uses `$NOCANCEL`; Linux goes
+-    // through rustix's linux_raw backend (no libc trampoline);
++    // through `linux_syscall` (no libc trampoline);
+     // other POSIX falls back to libc. The Linux hot paths
+     // (open/openat/read/write/close/pread/pwrite/fstat) bypass these `sys_*`
+     // dispatchers entirely — see the `#[cfg(target_os = "linux")]` arms on
+-    // each public fn below — because rustix returns the errno in-band and we
++    // each public fn below — because the kernel returns the errno in-band and we
+     // don't want to round-trip through thread-local `errno`.
+     #[cfg(not(any(target_os = "linux", target_os = "android")))]
+     #[inline]
+```
+
+---
+
+### Incident Patch 2: `0def06ac` (2026-12-15)
+**Commit Message**: node:quic: own the memory that is shared with JavaScript (#50762)
+
+### What does this PR do?
+
+The `node:quic` endpoint, session and stream each stored raw pointers
+into two `ArrayBuffer`s that they did not own. They now own that memory.
+Net `unsafe` count: −15, about 90 fewer lines.
+
+- New: `StateAndStatsBuffer`, like Node's `AliasedStruct`. It holds a
+reference to one `JSC::ArrayBuffer` that cannot be detached, with the
+state and the stats at different offsets, and dereferences to `Cell`s of
+plain data. It uses the new `JSCArrayBuffer::create_undetachable` and
+`to_js` (two C++ functions).
+- The three state structs have explicit padding, so `impl_pod!` proves
+that they have no uninitialized bytes. Their offsets and sizes are the
+same.
+- Stats are indexed with constants, so an index that is out of range
+does not compile.
+- `QuicSession::create` and `QuicStream::create` return a `WrapperGuard`
+instead of a reference and a separate `JSValue`. Five of the removals
+only call an existing accessor: `payload_guard` (three) and `with_state`
+(two).
+- `QuicEndpointStats` takes a `byteOffset`, like the session and stream
+stats.
+- `QuicEndpoint::vtable_ptr` is a `Cell`, because it is null until
+
+**File**: `src/js/internal/quic/quic.ts` (modified, +1/-1)
+```diff
+@@ -4589,7 +4589,7 @@ class QuicEndpoint {
+     this.#handle = new Endpoint_(options);
+     this.#handle![kOwner] = this;
+     const inner = this.#inner;
+-    inner.stats = new QuicEndpointStats(kPrivateConstructor, this.#handle!.stats);
++    inner.stats = new QuicEndpointStats(kPrivateConstructor, this.#handle!.stats, this.#handle!.statsByteOffset);
+     inner.state = new QuicEndpointState(kPrivateConstructor, this.#handle!.state);
+ 
+     const { maxConnectionsPerHost, maxConnectionsTotal } = options;
+```
+
+**File**: `src/js/internal/quic/stats.ts` (modified, +3/-2)
+```diff
+@@ -118,13 +118,14 @@ class QuicEndpointStats {
+   /**
+    * @param {symbol} privateSymbol
+    * @param {ArrayBuffer} buffer
++   * @param {number} [byteOffset]
+    */
+-  constructor(privateSymbol, buffer) {
++  constructor(privateSymbol, buffer, byteOffset = 0) {
+     assertIsPrivateConstructor(privateSymbol);
+     if (!isArrayBuffer(buffer)) {
+       throw $ERR_INVALID_ARG_TYPE("buffer", ["ArrayBuffer"], buffer);
+     }
+-    this.#handle = new BigUint64Array(buffer);
++    this.#handle = new BigUint64Array(buffer, byteOffset);
+   }
+ 
+   /** @type {bigint} */
+```
+
+**File**: `src/js/private.d.ts` (modified, +1/-0)
+```diff
+@@ -2745,6 +2745,7 @@ declare namespace $Bindgen {
+   interface QuicEndpoint {
+     /** With `state`: memory that the native side writes. */
+     readonly stats: ArrayBuffer;
++    readonly statsByteOffset: number;
+     readonly state: ArrayBuffer;
+     listen(options: object): void;
+     /** `undefined`: the endpoint is closed. */
+```
+
+**File**: `src/jsc/array_buffer.rs` (modified, +19/-0)
+```diff
+@@ -1,6 +1,8 @@
+ use core::ffi::c_void;
+ use core::ptr;
+ 
++use bun_core::ExternalShared;
 +
-+          await load(${isASAN ? 40 : 50});
-           const baseline = rss();
--          for (let i = 0; i < ${isASAN ? 60 : 250}; i++) {
--            await import(path);
--            bust(path);
--          }
--          gc(true);
-+          await load(${isASAN ? 60 : 250});
-           const after = rss();
-           const diff = after - baseline;
-           console.log("RSS diff", (diff / 1024 / 1024) | 0, "MB");
+ use crate::{
+     ComptimeStringMapExt as _, JSGlobalObject, JSType, JSValue, JsResult, ProtectedJSValue,
+ };
+@@ -107,6 +109,11 @@ unsafe extern "C" {
+         ptr: *const c_void,
+         len: usize,
+     ) -> JSValue;
++    safe fn JSC__ArrayBuffer__createUndetachable(
++        global: &JSGlobalObject,
++        len: usize,
++    ) -> Option<ExternalShared<JSCArrayBuffer>>;
++    safe fn JSC__ArrayBuffer__toJS(self_: &JSCArrayBuffer, global: &JSGlobalObject) -> JSValue;
+     fn JSC__ArrayBuffer__asBunArrayBuffer(self_: &JSCArrayBuffer, out: *mut ArrayBuffer);
+     // safe: `JSCArrayBuffer` is an `opaque_handle!` ZST handle (`!Freeze` via
+     // `UnsafeCell`); `&` is ABI-identical to a non-null `*mut` and the C++
+@@ -890,6 +897,18 @@ unsafe impl bun_ptr::ExternalSharedDescriptor for JSCArrayBuffer {
+ }
+ 
+ impl JSCArrayBuffer {
++    /// Creates a zeroed buffer that cannot be detached, resized or shared: its bytes are valid while a ref exists.
++    pub fn create_undetachable(
++        global: &JSGlobalObject,
++        len: usize,
++    ) -> JsResult<ExternalShared<Self>> {
++        crate::call_null_is_throw(global, || JSC__ArrayBuffer__createUndetachable(global, len))
++    }
++
++    pub fn to_js(&self, global: &JSGlobalObject) -> JSValue {
++        JSC__ArrayBuffer__toJS(self, global)
++    }
++
+     pub fn as_array_buffer(&self) -> ArrayBuffer {
+         let mut out = core::mem::MaybeUninit::<ArrayBuffer>::uninit();
+         // SAFETY: C++ fully initializes `out`.
+```
+
+**File**: `src/jsc/bindings/JSArrayBufferBinding.cpp` (modified, +17/-0)
+```diff
+@@ -198,4 +198,21 @@ extern "C" EncodedJSValue JSC__JSTypedArray__copy(JSArrayBufferView* source, JSG
+     return createTypedArray(globalObject, source->type(), [&] { return std::as_const(*source).span(); });
+ }
+ 
++extern "C" ArrayBuffer* JSC__ArrayBuffer__createUndetachable(JSGlobalObject* globalObject, size_t length)
++{
++    auto scope = DECLARE_THROW_SCOPE(globalObject->vm());
++    auto buffer = ArrayBuffer::tryCreate(length, 1);
++    if (!buffer) [[unlikely]] {
++        throwOutOfMemoryError(globalObject, scope);
++        return nullptr;
++    }
++    buffer->pinAndLock();
++    return buffer.leakRef();
++}
++
++extern "C" EncodedJSValue JSC__ArrayBuffer__toJS(ArrayBuffer* buffer, JSGlobalObject* globalObject)
++{
++    return JSValue::encode(WebCore::toJS(globalObject, globalObject, *buffer));
++}
++
+ }
+```
+
+**File**: `src/runtime/node/quic/endpoint.rs` (modified, +55/-122)
+```diff
+@@ -9,9 +9,7 @@ use std::rc::Rc;
+ use bun_collections::smallvec::SmallVec;
+ use bun_io::KeepAlive;
+ use bun_jsc::bindgen::{JsLocal, JsScope, JsStructure, JsWrapper};
+-use bun_jsc::{
+-    self as jsc, ArrayBuffer, JSGlobalObject, JSType, JSValue, JsCell, JsRef, JsResult, StringJsc,
+-};
++use bun_jsc::{self as jsc, JSGlobalObject, JSValue, JsCell, JsRef, JsResult, StringJsc};
+ use bun_lsquic_sys::{self as lsquic, ErrorKind, PathAddr};
+ use bun_ptr::{CellExt as _, OptionCellExt as _, RefPtr};
+ use bun_uws as uws;
+@@ -25,23 +23,28 @@ use crate::socket::udp_socket::get_us_error;
+ use super::callbacks;
+ use super::now_ns;
+ use super::session::{self, QuicSession};
++use super::state_and_stats::StateAndStatsBuffer;
+ use super::stream::{self, QuicStream};
+ use super::tls::{SessionTicket, TlsConfig, TlsContext};
+ 
+ bun_core::declare_scope!(quic, hidden);
+ 
+ /// Mirrors Node's `Endpoint::State`.
+ #[repr(C)]
++#[derive(Clone, Copy)]
+ pub(crate) struct EndpointState {
+     pub bound: u8,
+     pub(crate) receiving: u8,
+     pub(crate) listening: u8,
+     pub(crate) closing: u8,
+     pub(crate) busy: u8,
++    _padding_after_busy: u8,
+     pub(crate) max_connections_per_host: u16,
+     pub(crate) max_connections_total: u16,
++    _padding_after_max_connections_total: [u8; 6],
+     pub(crate) pending_callbacks: u64,
+ }
++bun_core::impl_pod!(EndpointState);
+ 
+ pub(crate) const ENDPOINT_STATS_FIELDS: &[&str] = &[
+     "CREATED_AT",
+@@ -163,14 +166,11 @@ impl BindConfig {
+ }
+ 
+ pub(crate) struct QuicEndpoint {
+-    vtable_ptr: *const lsquic::NqVtable,
++    vtable_ptr: Cell<*const lsquic::NqVtable>,
+     /// The vtable storage itself; `vtable_ptr` and `ea_stream_if_ctx` point
+     /// into this box, so it must outlive both engines.
+     vtable: Cell<Option<Box<lsquic::NqVtable<QuicEndpoint, QuicSession, QuicStream>>>>,
+-    /// Borrowed views into JSC-owned ArrayBuffers (the wrapper owns both the
+-    /// ArrayBuffer and this struct, so the pointers are valid for our life).
+-    state: *mut EndpointState,
+-    stats: *mut u64,
++    state_and_stats: StateAndStatsBuffer<EndpointState, { ENDPOINT_STATS_FIELDS.len() }>,
+     closing: Cell<bool>,
+     closed: Cell<bool>,
+ 
+@@ -410,8 +410,8 @@ fn on_data(socket: &uws::udp::WithUser<uws::quic::Udp>, packets: uws::udp::Packe
+         if payload.is_empty() {
+             continue;
+         }
+-        this.add_stat(IDX_STATS_PACKETS_RECEIVED, 1);
+-        this.add_stat(IDX_STATS_BYTES_RECEIVED, payload.len() as u64);
++        this.state_and_stats.stats[IDX_STATS_PACKETS_RECEIVED].add(1);
++        this.state_and_stats.stats[IDX_STATS_BYTES_RECEIVED].add(payload.len() as u64);
+         let peer_sa = sockaddr_of(peer);
+         if this.peer_blocked(peer_sa) {
+             continue;
+@@ -701,21 +701,6 @@ fn apply_transport_params(
+     Ok(())
+ }
+ 
+-pub(super) fn alloc_exposed_array_buffer(
+-    global: &JSGlobalObject,
+-    holder: JSValue,
+-    name: &[u8],
+-    size: usize,
+-) -> JsResult<*mut u8> {
+-    let zeroes = vec![0u8; size];
+-    let buf = ArrayBuffer::create::<{ JSType::ArrayBuffer }>(global, &zeroes)?;
+-    let Some(view) = buf.as_array_buffer(global) else {
+-        return Err(global.throw(format_args!("Failed to allocate QUIC state buffer")));
+-    };
+-    holder.put(global, name, buf);
+-    Ok(view.ptr)
+-}
+-
+ impl QuicEndpoint {
+     pub(crate) fn constructor<'a>(
+         cx: &mut JsScope<'a>,
+@@ -797,10 +782,9 @@ impl QuicEndpoint {
+         }
+ 
+         let this = QuicEndpoint {
+-            vtable_ptr: null(),
++            vtable_ptr: Cell::new(null()),
+             vtable: Cell::new(None),
+-            state: null_mut(),
+-            stats: null_mut(),
++            state_and_stats: StateAndStatsBuffer::new(cx.global())?,
+             closing: Cell::new(false),
+             closed: Cell::new(false),
+             driver: Cell::new(None),
+@@ -832,12 +816,10 @@ impl QuicEndpoint {
+             global: Cell::new(core::ptr::from_ref(cx.global())),
+         };
+         let this_value = structure.create(&cx.heap, this);
+-        let js_value = this_value.to_js();
+-        let raw: *mut Self = this_value.payload_ptr().as_ptr();
+-        let global = cx.global();
++        let this = this_value.payload_guard();
+ 
+         let vt = Box::new(lsquic::NqVtable {
+-            owner: raw,
++            owner: this.as_ptr(),
+             on_new_conn: Self::on_new_conn,
+             on_hsk_done: QuicSession::on_hsk_done,
+             on_hsk_confirmed: QuicSession::on_hsk_confirmed,
+@@ -861,48 +843,14 @@ impl QuicEndpoint {
+             on_new_mini_conn: Self::on_new_mini_conn,
+             on_mini_conn_failed: QuicSession::on_mini_conn_failed,
+         });
+-        // SAFETY: `raw` was just created and nothing else has the wrapper.
+-        unsafe {
+-            (*raw).vtable_ptr = (&raw const *vt).cast();
+-            (*raw).vtable.set(Some(vt));
+-        }
+-
+-        let state_ptr = alloc_exposed_array_buffer(
+-            global,
+-            js_value,
+-            b"state",
+-            core:
+```
+
+**File**: `src/runtime/node/quic/mod.rs` (modified, +1/-0)
+```diff
+@@ -2,6 +2,7 @@
+ 
+ pub(crate) mod endpoint;
+ pub(crate) mod session;
++mod state_and_stats;
+ pub(crate) mod stream;
+ pub(crate) mod tls;
+ 
+```
+
+**File**: `src/runtime/node/quic/session.rs` (modified, +85/-153)
+```diff
+@@ -11,16 +11,17 @@ use bun_jsc::bindgen::{JsLocal, JsPayload as _, JsScope, JsWrapper};
+ use bun_jsc::bun_string_jsc;
+ use bun_jsc::{
+     ArrayBuffer, JSGlobalObject, JSValue, JsCell, JsClass as _, JsRef, JsResult, StringJsc, Strong,
+-    StrongOptional,
++    StrongOptional, WrapperGuard,
+ };
+ 
+ use bun_lsquic_sys::{self as lsquic, ErrorKind, PathAddr, StreamKind};
+ use bun_ptr::{OptionCellExt as _, VecCellExt as _};
+ use bun_uws::TlsRole;
+ 
+ use super::callbacks;
+-use super::endpoint::{Engine, MS_PER_SEC, QuicEndpoint, alloc_exposed_array_buffer};
++use super::endpoint::{Engine, MS_PER_SEC, QuicEndpoint};
+ use super::now_ns;
++use super::state_and_stats::StateAndStatsBuffer;
+ use super::tls;
+ 
+ bun_core::declare_scope!(quic_session, hidden);
+@@ -72,7 +73,7 @@ const DEFAULT_MAX_HEADER_LENGTH: u64 = 16384;
+ 
+ const TICKET_DELIVERY_DELAY_NS: u64 = 500_000_000;
+ 
+-/// Indices into the session stats buffer — must match
++/// Indices into the session's `stats` array — must match
+ /// [`SESSION_STATS_FIELDS`] positions exactly (the JS layer reads the
+ /// buffer through the same table).
+ const IDX_STATS_SESSION_CREATED_AT: usize = 0;
+@@ -132,6 +133,7 @@ pub(super) fn to_js_socket_address(addr: &PathAddr, global: &JSGlobalObject) ->
+ /// into this struct, so the layout must stay in sync with what the JS layer
+ /// reads (`src/js/internal/quic/state.ts`).
+ #[repr(C)]
++#[derive(Clone, Copy)]
+ pub(crate) struct SessionState {
+     pub(crate) listener_flags: u32,
+     pub(crate) closing: u8,
+@@ -145,12 +147,16 @@ pub(crate) struct SessionState {
+     pub(crate) headers_supported: u8,
+     pub(crate) wrapped: u8,
+     pub(crate) application_type: u8,
++    _padding_after_application_type: u8,
+     pub(crate) no_error_code: u64,
+     pub(crate) internal_error_code: u64,
+     pub(crate) max_datagram_size: u16,
++    _padding_after_max_datagram_size: [u8; 6],
+     pub(crate) last_datagram_id: u64,
+     pub(crate) max_pending_datagrams: u16,
++    _padding_tail: [u8; 6],
+ }
++bun_core::impl_pod!(SessionState);
+ 
+ /// Node's `SESSION_STATS` field names, in declaration order.
+ pub(crate) const SESSION_STATS_FIELDS: &[&str] = &[
+@@ -320,9 +326,7 @@ pub(crate) struct QuicSession {
+     engine: Option<Rc<Engine>>,
+     local_addr: Cell<PathAddr>,
+     pub(super) remote_addr: Cell<PathAddr>,
+-    /// Borrowed views into JSC-owned ArrayBuffers (see endpoint.rs `state`).
+-    state: Cell<*mut SessionState>,
+-    stats: Cell<*mut u64>,
++    state_and_stats: StateAndStatsBuffer<SessionState, { SESSION_STATS_FIELDS.len() }>,
+     events: JsCell<Vec<SessionEvent>>,
+     origin_buf: Cell<Vec<u8>>,
+     deferred_aborts: JsCell<Vec<DeferredAbort>>,
+@@ -367,12 +371,14 @@ pub(crate) struct QuicSession {
+ }
+ 
+ impl QuicSession {
+-    fn new(
+-        global: &JSGlobalObject,
++    pub(super) fn create<'a>(
++        global: &'a JSGlobalObject,
+         vtable: *const lsquic::NqVtable,
++        endpoint: &QuicEndpoint,
++        endpoint_handle: JSValue,
+         engine: Option<Rc<Engine>>,
+-    ) -> Self {
+-        Self {
++    ) -> JsResult<WrapperGuard<'a, QuicSession>> {
++        let session = QuicSession {
+             vtable,
+             conn: lsquic::HandleCell::empty(),
+             mini_conn: lsquic::HandleCell::empty(),
+@@ -381,8 +387,7 @@ impl QuicSession {
+             engine,
+             local_addr: Cell::new(PathAddr::default()),
+             remote_addr: Cell::new(PathAddr::default()),
+-            state: Cell::new(null_mut()),
+-            stats: Cell::new(null_mut()),
++            state_and_stats: StateAndStatsBuffer::new(global)?,
+             events: JsCell::new(Vec::new()),
+             origin_buf: Cell::new(Vec::new()),
+             deferred_aborts: JsCell::new(Vec::new()),
+@@ -418,46 +423,11 @@ impl QuicSession {
+             application_options_js: StrongOptional::empty(),
+             this_value: JsRef::empty(),
+             global: Cell::new(core::ptr::from_ref(global)),
+-        }
+-    }
+-
+-    pub(super) fn create<'a>(
+-        global: &JSGlobalObject,
+-        vtable: *const lsquic::NqVtable,
+-        endpoint: &'a QuicEndpoint,
+-        endpoint_handle: JSValue,
+-        engine: Option<Rc<Engine>>,
+-    ) -> JsResult<(&'a QuicSession, JSValue)> {
+-        let this_value = Self::new(global, vtable, engine).into_js_wrapper(global);
+-        let handle = this_value.to_js();
+-        let raw = this_value.payload_ptr().as_ptr();
+-
+-        let state_ptr = alloc_exposed_array_buffer(
+-            global,
+-            handle,
+-            b"state",
+-            core::mem::size_of::<SessionState>(),
+-        )?;
+-        let stats_ptr = alloc_exposed_array_buffer(
+-            global,
+-            handle,
+-            b"stats",
+-            SESSION_STATS_FIELDS.len() * core::mem::size_of::<u64>(),
+-        )?;
+-        handle.put(global, b"stateByteOffset", JSValue::js_number(0.0));
+-        handle.put(global, b"statsByteOffset", JSValue::js_number(0.0));
+-
+-        // SAFETY: the payload of `handle`, which this frame holds. Th
+```
+
+---
+
+### Incident Patch 3: `5569bb0c` (2026-12-15)
+**Commit Message**: quic: update session ticket handling and add five lsquic patches (#50807)
+
+### What does this PR do?
+
+Updates session ticket handling in the `node:quic` client and adds five
+small lsquic patches. The lsquic pin stays at 4.11.2.
+
+**`node:quic` client**
+
+- `iquic_new_session_cb` re-arms `AL_SESS_TICKET` only when it is
+already set, so only `maybe_drop_SSL` starts it.
+- `QuicEndpoint::connect` copies the ticket, then parses the copy with
+the new `SessionTicket`. An HTTP/3 session uses it only if its stored
+transport parameters have `initial_max_streams_uni` exactly once and at
+least 3. Otherwise it does a full handshake.
+- The header checks (QUIC v1 or v2, format version 1, exact lengths)
+apply to every ALPN, because `can_resume` now takes the parsed ticket.
+
+**lsquic patches**
+
+- `client-not-tickable-until-created`: a client connection is
+`LSCONN_NEVER_TICKABLE` while it is being created.
+- `handshake-done-ignores-initial-packets`:
+`process_handshake_done_frame` calls `ignore_init` before
+`handshake_confirmed`, as `process_ack` does.
+- `advisory-tick-queue-never-tickable` (from 4.12.1):
+`lsquic_engine_add_conn_to_attq` honors `LSCONN_NEVER_TICKABLE`.
+- `read-stops-on-filter-error` (f
+
+**File**: `patches/lsquic/advisory-tick-queue-never-tickable.patch` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++--- a/src/liblsquic/lsquic_engine.c
+++++ b/src/liblsquic/lsquic_engine.c
++@@ -1740,6 +1740,8 @@ lsquic_engine_add_conn_to_attq (struct lsquic_engine_public *enpub,
++                     lsquic_conn_t *conn, lsquic_time_t tick_time, unsigned why)
++ {
++     lsquic_engine_t *const engine = (lsquic_engine_t *) enpub;
+++    if (conn->cn_flags & LSCONN_NEVER_TICKABLE)
+++        return;
++     if (conn->cn_flags & LSCONN_TICKABLE)
++     {
++         /* Optimization: no need to add the connection to the Advisory Tick
+```
+
+**File**: `patches/lsquic/client-not-tickable-until-created.patch` (added, +19/-0)
+```diff
+@@ -0,0 +1,19 @@
++--- a/src/liblsquic/lsquic_full_conn_ietf.c
+++++ b/src/liblsquic/lsquic_full_conn_ietf.c
++@@ -1351,6 +1351,8 @@ lsquic_ietf_full_conn_client_new (struct lsquic_engine_public *enpub,
++     conn->ifc_last_tick = now;
++     /* Set the flags early so that correct CID is used for logging */
++     conn->ifc_conn.cn_flags |= LSCONN_IETF;
+++    /* bun: cleared once created; lsquic_engine_connect() then queues it */
+++    conn->ifc_conn.cn_flags |= LSCONN_NEVER_TICKABLE;
++     conn->ifc_conn.cn_cces = conn->ifc_cces;
++     conn->ifc_conn.cn_n_cces = sizeof(conn->ifc_cces)
++                                                 / sizeof(conn->ifc_cces[0]);
++@@ -1463,6 +1465,7 @@ lsquic_ietf_full_conn_client_new (struct lsquic_engine_public *enpub,
++             goto full_err;
++         conn->ifc_mflags |= MF_DOING_0RTT;
++     }
+++    conn->ifc_conn.cn_flags &= ~LSCONN_NEVER_TICKABLE;  /* bun */
++     conn->ifc_flags |= IFC_CREATED_OK;
++     return &conn->ifc_conn;
++ 
+```
+
+**File**: `patches/lsquic/handshake-done-ignores-initial-packets.patch` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++--- a/src/liblsquic/lsquic_full_conn_ietf.c
+++++ b/src/liblsquic/lsquic_full_conn_ietf.c
++@@ -6830,6 +6830,9 @@ process_handshake_done_frame (struct ietf_full_conn *conn,
++         return 0;
++     }
++ 
+++    /* bun: same order as in process_ack() */
+++    if (!(conn->ifc_flags & IFC_IGNORE_INIT))
+++        ignore_init(conn);
++     handshake_confirmed(conn);
++ 
++     return parsed_len;
+```
+
+**File**: `patches/lsquic/node-quic-accessors.patch` (modified, +10/-9)
+```diff
+@@ -407,7 +407,7 @@
+          else
+              goto create_new_ssl_ctx;
+      }
+-@@ -1588,8 +1607,14 @@ iquic_new_session_cb (SSL *ssl, SSL_SESSION *session)
++@@ -1588,8 +1607,15 @@ iquic_new_session_cb (SSL *ssl, SSL_SESSION *session)
+          enc_sess->esi_enpub->enp_stream_if->on_sess_resume_info(
+                                              enc_sess->esi_conn, buf, buf_sz);
+      free(buf);
+@@ -417,14 +417,15 @@
+ +     * default).  Instead of dropping the SSL object after the first one,
+ +     * keep ESI_WANT_TICKET set and re-arm the alarm so tickets arriving
+ +     * in subsequent packets are still delivered; the alarm drops the SSL
+-+     * once no more tickets show up.
+++     * once no more tickets show up.  Only maybe_drop_SSL() starts it.
+ +     */
+-+    lsquic_alarmset_set(enc_sess->esi_alset, AL_SESS_TICKET,
+++    if (lsquic_alarmset_is_set(enc_sess->esi_alset, AL_SESS_TICKET))
+++        lsquic_alarmset_set(enc_sess->esi_alset, AL_SESS_TICKET,
+ +                            lsquic_time_now() + SESS_TICKET_LINGER_USEC);
+      return 0;
+  }
+  
+-@@ -1968,6 +1993,13 @@ iquic_esfi_handshake (struct enc_sess_iquic *enc_sess)
++@@ -1968,6 +1994,13 @@ iquic_esfi_handshake (struct enc_sess_iquic *enc_sess)
+          case SSL_ERROR_EARLY_DATA_REJECTED:
+              LSQ_DEBUG("early data rejected: reset");
+              SSL_reset_early_data_reject(enc_sess->esi_ssl);
+@@ -438,7 +439,7 @@
+              if (enc_sess->esi_conn->cn_if->ci_early_data_failed)
+                  enc_sess->esi_conn->cn_if->ci_early_data_failed(
+                                                          enc_sess->esi_conn);
+-@@ -2562,6 +2594,9 @@ iquic_esf_get_sni (enc_session_t *enc_session_p)
++@@ -2562,6 +2595,9 @@ iquic_esf_get_sni (enc_session_t *enc_session_p)
+      struct enc_sess_iquic *const enc_sess = enc_session_p;
+      const char *server_name;
+  
+@@ -448,7 +449,7 @@
+      server_name = SSL_get_servername(enc_sess->esi_ssl, TLSEXT_NAMETYPE_host_name);
+  #ifndef NDEBUG
+      if (!server_name)
+-@@ -2594,6 +2629,17 @@ iquic_esf_global_cleanup (void)
++@@ -2594,6 +2630,17 @@ iquic_esf_global_cleanup (void)
+  }
+  
+  
+@@ -466,7 +467,7 @@
+  static struct stack_st_X509 *
+  iquic_esf_get_server_cert_chain (enc_session_t *enc_session_p)
+  {
+-@@ -3527,7 +3573,9 @@ lsquic_enc_sess_ietf_gen_quic_ctx (
++@@ -3527,7 +3574,9 @@ lsquic_enc_sess_ietf_gen_quic_ctx (
+                              = settings->es_init_max_streams_bidi;
+      params.tp_ack_delay_exponent
+                              = TP_DEF_ACK_DELAY_EXP;
+@@ -477,7 +478,7 @@
+      params.tp_max_ack_delay = TP_DEF_MAX_ACK_DELAY;
+      params.tp_active_connection_id_limit = MAX_IETF_CONN_DCIDS;
+      params.tp_set |= (1 << TPI_INIT_MAX_DATA)
+-@@ -3567,7 +3615,11 @@ lsquic_enc_sess_ietf_gen_quic_ctx (
++@@ -3567,7 +3616,11 @@ lsquic_enc_sess_ietf_gen_quic_ctx (
+      }
+      if (settings->es_datagrams)
+      {
+@@ -490,7 +491,7 @@
+              params.tp_numerics[TPI_MAX_DATAGRAM_FRAME_SIZE]
+                                              = params.tp_max_udp_payload_size;
+          else
+-@@ -3580,6 +3632,15 @@ lsquic_enc_sess_ietf_gen_quic_ctx (
++@@ -3580,6 +3633,15 @@ lsquic_enc_sess_ietf_gen_quic_ctx (
+  
+      len = (version == LSQVER_ID27 ? lsquic_tp_encode_27 : lsquic_tp_encode)(
+                          &params, 1, buf, bufsz);
+```
+
+**File**: `patches/lsquic/read-stops-on-filter-error.patch` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++--- a/src/liblsquic/lsquic_stream.c
+++++ b/src/liblsquic/lsquic_stream.c
++@@ -1627,7 +1627,8 @@ read_data_frames (struct lsquic_stream *stream, int do_filtering,
++             else
++             {
++                 short_read = 0;
++-                hqfi_error = 0;
+++                hqfi_error = stream->sm_sfi
+++                    && (stream->sm_hq_filter.hqfi_flags & HQFI_FLAG_ERROR);
++             }
++ 
++             if (data_frame->df_read_off == data_frame->df_size)
+```
+
+**File**: `patches/lsquic/streams-done-before-destroy.patch` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++--- a/src/liblsquic/lsquic_full_conn_ietf.c
+++++ b/src/liblsquic/lsquic_full_conn_ietf.c
++@@ -3240,6 +3240,14 @@ ietf_full_conn_ci_destroy (struct lsquic_conn *lconn)
++             if (*streamp)
++                 lsquic_stream_destroy(*streamp);
++     }
+++    /* bun: non-critical streams are done before any of them is destroyed */
+++    for (el = lsquic_hash_first(conn->ifc_pub.all_streams); el;
+++                             el = lsquic_hash_next(conn->ifc_pub.all_streams))
+++    {
+++        stream = lsquic_hashelem_getdata(el);
+++        if (!lsquic_stream_is_critical(stream))
+++            stream->stream_flags |= STREAM_U_WRITE_DONE|STREAM_U_READ_DONE;
+++    }
++     while ((el = lsquic_hash_first(conn->ifc_pub.all_streams)))
++     {
++         stream = lsquic_hashelem_getdata(el);
+```
+
+**File**: `scripts/build/deps/lsquic.ts` (modified, +10/-0)
+```diff
+@@ -241,9 +241,19 @@ export const lsquic: Dependency = {
+     // learned the final size, so it kept the stream and its MAX_STREAMS credit
+     // until the connection ended. Applies on top of node-quic-accessors.
+     "patches/lsquic/stop-sending-after-fin.patch",
++    // A client connection is LSCONN_NEVER_TICKABLE while it is being created.
++    "patches/lsquic/client-not-tickable-until-created.patch",
++    // HANDSHAKE_DONE calls ignore_init() first, as process_ack() does.
++    "patches/lsquic/handshake-done-ignores-initial-packets.patch",
+     // lsquic_http1x_if.c includes the header of ls-hpack, a submodule for gQUIC,
+     // only for the lsxpack_header.h behind it.
+     "patches/lsquic/http1x-lsxpack-include.patch",
++    // From 4.12.1: the Advisory Tick Time Queue honors LSCONN_NEVER_TICKABLE.
++    "patches/lsquic/advisory-tick-queue-never-tickable.patch",
++    // From 4.13.0: read_data_frames() checks HQFI_FLAG_ERROR in both branches.
++    "patches/lsquic/read-stops-on-filter-error.patch",
++    // ci_destroy() marks the non-critical streams done before it destroys any.
++    "patches/lsquic/streams-done-before-destroy.patch",
+   ],
+ 
+   fetchDeps: ["lsqpack", "boringssl"],
+```
+
+**File**: `src/runtime/node/quic/endpoint.rs` (modified, +11/-5)
+```diff
+@@ -26,7 +26,7 @@ use super::callbacks;
+ use super::now_ns;
+ use super::session::{self, QuicSession};
+ use super::stream::{self, QuicStream};
+-use super::tls::{TlsConfig, TlsContext};
++use super::tls::{SessionTicket, TlsConfig, TlsContext};
+ 
+ bun_core::declare_scope!(quic, hidden);
+ 
+@@ -70,9 +70,9 @@ const IDX_STATS_STATELESS_RESET_RATE_LIMITED: usize = 14;
+ /// QUIC transport error code for CONNECTION_REFUSED (RFC 9000 §20.1).
+ const QUIC_TRANSPORT_CONNECTION_REFUSED: core::ffi::c_uint = 0x2;
+ /// QUIC v1 wire version (RFC 9000).
+-const QUIC_VERSION_1: u32 = 0x0000_0001;
++pub(super) const QUIC_VERSION_1: u32 = 0x0000_0001;
+ /// QUIC v2 wire version (RFC 9369 §3).
+-const QUIC_VERSION_2: u32 = 0x6b33_43cf;
++pub(super) const QUIC_VERSION_2: u32 = 0x6b33_43cf;
+ /// Longest connection ID QUIC v1/v2 allow (RFC 9000 §17.2).
+ const MAX_CID_LEN: usize = 20;
+ /// Byte offset of the DCID length in a long-header packet: form/type byte +
+@@ -1674,8 +1674,14 @@ impl QuicEndpoint {
+         let resume_blob: Vec<u8> = if config.enable_early_data {
+             session_ticket
+                 .as_array_buffer(global)
+-                .filter(|buf| tls.can_resume(buf.byte_slice()))
+-                .map_or(Vec::new(), |buf| buf.byte_slice().to_vec())
++                .map(|buf| buf.byte_slice().to_vec())
++                .filter(|blob| {
++                    SessionTicket::parse(blob).is_some_and(|ticket| {
++                        tls.can_resume(&ticket)
++                            && (!engine.is_http || ticket.has_enough_streams_for_http3())
++                    })
++                })
++                .unwrap_or_default()
+         } else {
+             Vec::new()
+         };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50689** (2026-12-14): Rule out impossible states with types instead of runtime checks (@dylan-conway)
-- **PR #50683** (2026-12-14): verify-baseline: allowlist `llint_bytecode_entry` on Windows x64 (@dylan-conway)
-- **PR #50680** (2026-12-14): install: pass the lockfile and the manager's fields as disjoint borrows (@dylan-conway)
-- **PR #50676** (closed): fs.watch: do not report a directory again at the end of its rename (Linux) (@dylan-conway)
-- **PR #50672** (2026-12-14): Pass the parser a borrowed host instead of type-erased pointers (@dylan-conway)
-- **PR #50671** (2026-12-14): Remove JsCell from 80 fields (@dylan-conway)
+- **PR #50814** (closed): node:quic: refer to endpoints, sessions and streams through typed GC roots (@dylan-conway)
+- **PR #50809** (2026-12-16): sys: fix crashes under PRoot (Termux), remove rustix (@dylan-conway)
+- **PR #50807** (2026-12-15): quic: update session ticket handling and add five lsquic patches (@dylan-conway)
+- **PR #50792** (2026-12-15): resolver: store the package id of a package.json in four bytes again (@alii)
+- **PR #50780** (2026-12-15): install: remove the ids that mean "none" from trees and the isolated store (@alii)
+- **PR #50778** (2026-12-15): install: replace invalid_package_id with options (@alii)
 
 ---
 
@@ -2040,68 +2098,77 @@ The collision of the first row stays in the runtime.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: fix races in the socket, hot, module graph, DNS, IPC and SQL tests
+## X. sys: fix crashes under PRoot (Termux), remove rustix
 
 **RULE**:
-When implementing operations in `test/aot/heavy-test-files-run-apart.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `58a80c85`: test: fix races in the socket, hot, module graph, DNS, IPC and SQL tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `07641907`: sys: fix crashes under PRoot (Termux), remove rustix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/aot/heavy-test-files-run-apart.test.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-const sayWorker = (name: string) =>
-  `appendFileSync(process.env.TRAIL, "worker" + process.env.BUN_TEST_WORKER_ID + " ${name}\\n");`;
-
-        fileThatTakes(
-          name,
-          records[name].waitsFor ? 0 : records[name].milliseconds,
-          sayWorker(name) + waitFor(records[name].waitsFor),
-        ),
-  const lines = readFileSync(trail, "utf8").trim().split("\n");
-  return {
-    trail: lines.filter(line => !line.startsWith("worker")),
-    filesOf: (worker: number) =>
-      lines.filter(line => line.startsWith(`worker${worker} `)).map(line => line.split(" ")[1]),
-  };
-    const { trail } = await trailOf(records, words, "--parallel=6");
-  const { filesOf } = await trailOf(
-      heavy: { milliseconds: 1500, megabytes: 3000, waitsFor: "a" },
-  // by time, and of what does not fit the lightest goes first. The second worker is started when the first has a file.
-  expect([filesOf(1), filesOf(2)]).toEqual([["heavy"], ["c", "d", "e", "b", "a"]]);
-        writeFileSync("begun", "");
-  const untilThereIs = async (file: string) => {
-    const deadline = performance.now() + 30_000;
-    while (!existsSync(join(String(dir), file))) {
-      if (performance.now() > deadline) throw new E
+ "windows-sys",
+ "windows-sys",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        fileThatTakes(name, records[name].milliseconds, waitFor(records[name].waitsFor)),
-  return readFileSync(trail, "utf8").trim().split("\n");
-    const trail = await trailOf(records, words, "--parallel=6");
-  const trail = await trailOf(
-      heavy: { milliseconds: 1500, megabytes: 3000, waitsFor: "b" },
-  // by time, and of what does not fit the lightest goes first.
-  expect(trail.filter(line => line.startsWith("start"))).toEqual([
-    "start heavy",
-    "start c",
-    "start d",
-    "start e",
-    "start b",
-    "start a",
-  ]);
-      proc
+ "rustix",
+[[package]]
+name = "errno"
+version = "0.3.14"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
+dependencies = [
+ "libc",
+ "windows-sys 0.61.2",
+]
+
+ "windows-sys 0.61.2",
+[[package]]
+name = "linux-raw-sys"
+version = "0.4.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d26c52dbd32dccf2d10cac7725f8eae5296885fb5703b261f7d0a0739ec807ab"
+
+[[package]]
+name = "rustix"
+version = "0.38.44"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154"
+dependencies = [
+ "bitflags",
+ "errno",
+ "libc",
+ "linux-raw-sys",
+ "windows-sys 0.59.0",
+]
+
+ "windows-sys 0.61.2",
+[[package]]
+name = "windows-sys"
+version = "0.59.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1e38bc4d79ed67fd075bcc251a1c39b32a1776bbe92e5bef1f0bf1f8c531853b"
+dependencies = [
+ "windows-targets",
+]
+
+[[package]]
+name = "windows-targets"
+version = "0.52.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `58a80c85` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `07641907` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

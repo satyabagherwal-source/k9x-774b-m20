@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T00:50:59.787Z",
+  "last_updated": "2026-12-16T01:03:11.614Z",
   "total_verified_learnings": 9329,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36269,
+  "total_items": 36272,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -235660,9 +235660,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "83c3fb9f4284db95e662c2aa02f2a65668e0e7f5d6371715090fc58187c479f4",
+      "content_hash": "6bcd3e0d370db16037f99115505c1e91961915cfc30ea0766561f8e07e692ff3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T22:15:36.232Z"
+      "persisted_at": "2026-12-16T01:03:11.332Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235672,9 +235672,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "dfc177ba4753a355c82a86cd54d7e5dfc0b4820e1cba68d71f5fa4c87916a4ce",
+      "content_hash": "6658b2aa7f1cfe6b648b6f94dc02fed08e4ce89c61b516f75d6d5bbbc5111bca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T22:15:36.520Z"
+      "persisted_at": "2026-12-16T01:03:11.614Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -243471,8 +243471,8 @@
       "slug": "oven-sh-bun",
       "platform": "github",
       "source_url": "https://github.com/oven-sh/bun",
-      "source_version": "56aa7999",
-      "content_hash": "a81b4dfbf2c589dfe572143462e7c3c364927029b639a87bc288d7b47173a657",
+      "source_version": "07641907",
+      "content_hash": "61a9fb5b47c7754afb0624374c4a3acc52a28304ba9de84f4d1e6a9c046a5881",
       "dossier_path": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oven-sh-bun-learnings.md",
       "promoted_rules": [
@@ -243580,6 +243580,11 @@
           "number": 13977,
           "title": "fix races in the socket, hot, module graph, DNS, IPC and SQL tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14265,
+          "title": "fix crashes under PRoot (Termux), remove rustix",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243587,7 +243592,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T11:05:53.153Z",
+      "verified_at": "2026-12-16T01:02:57.597Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243603,10 +243608,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oven-sh-bun-technical-construction-intelligence-oven-sh-bun-core-invariants.md",
       "title": "Technical Construction Intelligence: oven-sh/bun Core Invariants",
       "repository": "oven-sh/bun",
-      "source_version": "56aa7999",
-      "content_hash": "f3f6a3fc60a4326bd77952491d79b5193fbf6cf1667ca9bdbbde0fb42459eade",
+      "source_version": "07641907",
+      "content_hash": "005350331c7e9d22dd97ab15f4aa83b26afdc8f263b7b4c07ea6edc23e1e8c58",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T11:05:54.166Z"
+      "persisted_at": "2026-12-16T01:02:58.596Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun",
@@ -243615,10 +243620,10 @@
       "relative_path": "12_DECISIONS/ADR-oven-sh-bun-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "56aa7999",
-      "content_hash": "dd42818c97622b2abfb6ec408b0f3cd4bbd3f394eb259bbcf7c29cea816ed97b",
+      "source_version": "07641907",
+      "content_hash": "a3b329a4e1cc14fecd62f3e9e9e90cb7b479264580261285ec289dfe57456d98",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T11:05:54.456Z"
+      "persisted_at": "2026-12-16T01:02:58.926Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide",
@@ -243683,9 +243688,9 @@
       "title": "Technical Construction Intelligence: oven-sh-bun-learnings Core Invariants",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b2761345868c7842cc35a8fe2660196cbb53fe478384f281cb9024f32689eca",
+      "content_hash": "9cce2862f7ceb4d2f0639c521626a66b6bfae0adf74b26a8b6cad6ba317f3057",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T11:06:03.766Z"
+      "persisted_at": "2026-12-16T01:03:07.202Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-oven-sh-bun-learnings",
@@ -243695,9 +243700,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a4acadeceee11d305cb5afce9264eaeca5b0d0ebd2334eceed2015dd6114e5e",
+      "content_hash": "390d633a4ad9fb18c4129f64d71d6108bd714325e5a9fae1482884a58ce884fc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T11:06:04.036Z"
+      "persisted_at": "2026-12-16T01:03:07.476Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-learnings-core-invar",
@@ -248064,9 +248069,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "0681ef3402d7a5c22cb83367873366be7b8bd6c087ea901d8fc6d18883b84d95",
+      "content_hash": "902be20dddd417d91de9423ca1805541a03d91d06985cd34b31f41113430d4b8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T22:15:34.892Z"
+      "persisted_at": "2026-12-16T01:03:09.965Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -273409,10 +273414,10 @@
       "relative_path": "08_VERIFICATION/oven-sh-bun-verification-protocol-empirical-defect-shield-for-oven-sh-bun.md",
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh/bun",
       "repository": "oven-sh/bun",
-      "source_version": "56aa7999",
-      "content_hash": "ab5328e3ad01254ff8d35f7f62c9dad063d0264eb840a42c6cbddc438801d5cc",
+      "source_version": "07641907",
+      "content_hash": "ac080225f995b2a8be3850ea3565310779fb1b106ac5c6dfe43c2eeb9a422d46",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T11:05:54.760Z"
+      "persisted_at": "2026-12-16T01:02:59.170Z"
     },
     "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners": {
       "item_id": "candidate_directive-jsc-event-loop-keep-alives-and-vm-handle-references-have-owners",
@@ -273434,9 +273439,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oven-sh-bun-learnings",
       "repository": "oven-sh-bun-learnings",
       "source_version": "HEAD",
-      "content_hash": "e96123e20b4c49a88619eab6e5199a47a210401178f0fb6a58f19471c3482856",
+      "content_hash": "b2154894ab82b3ad09537e1f919e2d8a3d20e47b68f640ec30ded6092306162f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T11:06:04.269Z"
+      "persisted_at": "2026-12-16T01:03:07.720Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pika-labs-pika-h3-flex-learnings-core-invaria",
@@ -456445,13 +456450,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FT9Y-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FBU1-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a309d41043f09d59719ecdc26f62441590639f0c428aa04cd94597f407ee29d1",
+      "content_hash": "7bca1b1dfe17945cd8043c2cc61dd502d1c3002fa9ad1fa3c00576fb2d0fc3cb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T22:15:35.926Z"
+      "persisted_at": "2026-12-16T01:03:11.018Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -507665,6 +507670,44 @@
       "content_hash": "89de320c22a6ea91f8238c505c86926465aaa177d90960e803d5e70469cbca86",
       "domain_letter": "K",
       "persisted_at": "2026-12-16T00:50:56.656Z"
+    },
+    "rule-14265": {
+      "learning_id": "rule-14265",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14265,
+      "title": "fix crashes under PRoot (Termux), remove rustix",
+      "source_url": "https://github.com/oven-sh/bun",
+      "source_version": "07641907",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T01:02:57.597Z"
+    },
+    "candidate_directive-fix-crashes-under-proot-termux-remove-rustix": {
+      "item_id": "candidate_directive-fix-crashes-under-proot-termux-remove-rustix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F20N-fix-crashes-under-proot-termux-remove-rustix.md",
+      "title": "fix crashes under PRoot (Termux), remove rustix",
+      "repository": "oven-sh/bun",
+      "source_version": "07641907",
+      "content_hash": "4836e59483fdca671dfea1085a9dccd09677999dbe108b9d17a0b970e8c6776e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T01:02:58.296Z"
+    },
+    "candidate_directive-sys-fix-crashes-under-proot-termux-remove-rustix": {
+      "item_id": "candidate_directive-sys-fix-crashes-under-proot-termux-remove-rustix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F8NU-sys-fix-crashes-under-proot-termux-remove-rustix.md",
+      "title": "sys: fix crashes under PRoot (Termux), remove rustix",
+      "repository": "oven-sh-bun-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4bc81b4f1c45ebacfdf5dc29484ce1d45ee735fff6d1dcfb42fa737ca37fc9e5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T01:03:06.907Z"
     }
   },
   "ai-builder-brain": {
