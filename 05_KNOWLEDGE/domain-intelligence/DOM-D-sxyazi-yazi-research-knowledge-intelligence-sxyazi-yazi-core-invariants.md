@@ -4,17 +4,17 @@
 {
   "source_repository": "sxyazi/yazi",
   "source_url": "https://github.com/sxyazi/yazi",
-  "source_version": "9d3e1b48",
+  "source_version": "763b8a75",
   "license": "MIT",
-  "timestamp": "2026-12-11T12:45:55.379Z",
+  "timestamp": "2026-12-16T05:56:44.702Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sxyazi-yazi",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sxyazi/yazi](https://github.com/sxyazi/yazi) (Revision: `9d3e1b48`).  
-> **License**: MIT | **Timestamp**: `2026-12-11T12:45:55.379Z`  
+> **Provenance**: Harvested from [sxyazi/yazi](https://github.com/sxyazi/yazi) (Revision: `763b8a75`).  
+> **License**: MIT | **Timestamp**: `2026-12-16T05:56:44.702Z`  
 > **Learning ID**: `learn-github-sxyazi-yazi`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sxyazi-yazi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sxyazi/yazi](https://github.com/sxyazi/yazi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T12:45:53.603Z  
+> **Harvest Timestamp**: 2026-12-16T05:56:43.114Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 💥 Blazing fast terminal file manager written in Rust, based on async I/O.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 44066 stars
+- **Stars / Engagement**: 44105 stars
 
 ---
 
@@ -60,43 +60,54 @@ yazi_macro::mod_flat!(preflight);
 ### Core Architecture Module: `yazi-actor/src/core/preflight.rs`
 ```
 use anyhow::Result;
-use mlua::{ErrorContext, ExternalError, IntoLua, Value};
+use mlua::{ErrorContext, ExternalError, IntoLua};
 use yazi_binding::runtime_scope;
 use yazi_core::Ctx;
 use yazi_dds::{Pubsub, Subscription};
 use yazi_parser::spark::{Spark, SparkKind};
 use yazi_plugin::LUA;
+use yazi_shim::vec::VecExt;
 
 use crate::lives::Lives;
 
-pub struct Preflight;
+pub struct Preflight {
+	kind:          SparkKind,
+	subscriptions: Vec<Subscription>,
+}
 
 impl Preflight {
-	pub fn act<'a>(cx: &mut Ctx, opt: (SparkKind, Spark<'a>)) -> Result<Spark<'a>> {
-		let kind = opt.0;
-		let subscriptions = Pubsub::subscriptions(kind.into(), false);
-		if subscriptions.is_empty() {
-			return Ok(opt.1);
-		}
+	pub fn new(kind: SparkKind) -> Option<Self> {
+		Pubsub::subscriptions(kind.into(), false)
+			.non_empty()
+			.map(|subscriptions| Self { kind, subscriptions })
+	}
 
-		Ok(Lives::scope(cx, |cx| {
-			let mut body = opt.1.into_lua(&LUA)?;
+	pub fn run<'a, T>(self, spark: Spark<'a>, cx: &mut Ctx) -> Result<T>
+	where
+		T: TryFrom<Spark<'a>, Error = ()>,
+	{
+		let Self { kind, subscriptions } = self;
+
+		let result = Lives::scope(cx, |cx| {
+			let mut body = spark.into_lua(&LUA)?;
+
 			for Subscription { plugin, callback, .. } in subscriptions {
-				match runtime_scope!(cx, &plugin, callback.call::<Value>(&body)) {
-					Ok(Value::Nil) => Err(
+				body = runtime_scope!(cx, &plugin, callback.call(body)).map_err(|e| {
+					format!("Failed to run `{kind}` event handler in `{plugin}` plugin: {e}").into_lua_err()
+				})?;
+
+				if body.is_nil() {
+					return Err(
 						format!("`{kind}` event cancelled by `{plugin}` plugin on preflight").into_lua_err(),
-					)?,
-					Ok(v) => body = v,
-					Err(e) => Err(
-						format!("Failed to run `{kind}` event handler in `{plugin}` plugin: {e}")
-							.into_lua_err(),
-					)?,
-				};
+					);
+				}
 			}
 
 			Spark::from_lua(&LUA, kind, body)
 				.with_context(|e| format!("Unexpected return type from `{kind}` event handlers: {e}"))
-		})?)
+		})?;
+
+		Ok(result.try_into().unwrap())
 	}
 }
 
@@ -416,11 +427,11 @@ pub struct Confirm {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4558** (2026-12-11): **rclone plugins can not download to my drive**
+  *Symptoms*: ### What system are you running Yazi on?  Windows  ### What terminal are you running Yazi in?  windows terminal preview v1.26.3133.0  ### `ya env` output  ```Shell Yazi     Version: 26.9.1 (9d3e1b4 2026-12-11)     Debug  : false     Triple : x86_64-pc-windows-msvc (windows-x86_64)     Rustc  : 1.102.0-nightly (e25a27c3 2026-12-10)     Backtrace: None  Ya     Version: 26.9.1 (9d3e1b4 2026-12-11)     Debug  : false     Triple : x86_64-pc-windows-msvc (windows-x86_64)     Rustc  : 1.102.0-nightly (e25a27c3 2026-12-10)  Config     Init             : C:\Users\pl816\AppData\Roaming\yazi\config\init.lua (4128 chars)     Yazi             : C:\Users\pl816\AppData\Roaming\yazi\config\yazi.toml (7435 chars)     Keymap           : C:\Users\pl816\AppData\Roaming\yazi\config\keymap.toml (10591 chars)     Theme            : C:\Users\pl816\AppData\Roaming\yazi\config\theme.toml (130 chars)     VFS              : C:\Users\pl816\AppData\Roaming\yazi\config\vfs.toml (系統找不到指定的檔案。 (os error 2))     Package          : C:\Users\pl816\AppData\Roaming\yazi\config\package.toml (2738 chars)     Dark/light flavor: ArcSwapAny("catppuccin-macchiato") / ArcSwapAny("catppuccin-macchiato")  Emulator     TERM                : None     TERM_PROGRAM        : None     TERM_PROGRAM_VERSION: None     Brand.from_env      : Some(Microsoft)     Emulator.probe      : Emulator { brand: Microsoft, version: ArcSwapAny(""), csi_u: Some(0), kgp: false, kgp_shm: false, sixel: true, background: Some([7967, 7967, 7967]), colo
+
 - **Issue #4552** (2026-12-10): **feat: recognize Rex terminal in Emulator.probe for KGP image preview in tmux**
   *Symptoms*: ### What system are you running Yazi on?  Linux X11  ### What terminal are you running Yazi in?  Rex 1.0.0  ### `ya env` output  ```Shell Yazi     Version: 26.9.1 (Homebrew 2026-09-01)     Debug  : false     Triple : x86_64-unknown-linux-gnu (linux-x86_64)     Rustc  : 1.98.0 (88d9e12a 2026-08-18)     Backtrace: None  Emulator     TERM                : Some("xterm-256color")     TERM_PROGRAM        : Some("tmux")     TERM_PROGRAM_VERSION: Some("3.7")     Brand.from_env      : None     Emulator.probe      : Emulator { brand: Unknown, version: ArcSwapAny("rex 1.0.1"), csi_u: None, kgp: true, kgp_shm: false, sixel: false, background: Some([0, 7710, 10023]), color_scheme: Some(false), csi_16t: (19, 40), force_16t: false, osc_5522: false, cursor_blink: false, cursor_shape: None, mux: Some(Mux { sixel: true }), probe: Probe { id: Id(1), completed: false }, started: false }  Adapter     Drivers.matches: Chafa     TERM.dimension : Dimension { cols: 180, rows: 49, width: 3420, height: 1960 }  SSH     shared.in_ssh_connection: true  Multiplexers     tmux version       : 3.7     tmux build flags   : enable-sixel=Supported ```  ### Describe the bug  When running Yazi inside `tmux` over SSH using the **Rex** terminal (`rex 1.0.0`), Yazi successfully probes the terminal via passthrough (`kgp: true`), but identifies the brand as `Unknown` and falls back to `Chafa` for image previews. Outside of `tmux` (in a bare SSH session), image previews render properly via the Kitty graphics protocol. O
-
-- **Issue #4551** (2026-12-10): **Extract on .tar silently corrupts GNU sparse (pax 1.0) members: 7z writes GNUSparseFile.N/<name> instead of the real file**
-  *Symptoms*: ### What system are you running Yazi on?  Linux Wayland  ### What terminal are you running Yazi in?  kitty 0.51.1  ### `ya env` output  ```Shell Yazi     Version: 26.9.1 (67ab249 2026-12-08)     Debug  : false     Triple : x86_64-unknown-linux-gnu (linux-x86_64)     Rustc  : 1.100.1 (20ddd017 2026-11-25)     Backtrace: None  Ya     Version: 26.9.1 (67ab249 2026-12-08)     Debug  : false     Triple : x86_64-unknown-linux-gnu (linux-x86_64)     Rustc  : 1.100.1 (20ddd017 2026-11-25)  Config     Init             : /tmp/yazi-empty/init.lua (No such file or directory (os error 2))     Yazi             : /tmp/yazi-empty/yazi.toml (No such file or directory (os error 2))     Keymap           : /tmp/yazi-empty/keymap.toml (No such file or directory (os error 2))     Theme            : /tmp/yazi-empty/theme.toml (No such file or directory (os error 2))     VFS              : /tmp/yazi-empty/vfs.toml (No such file or directory (os error 2))     Package          : /tmp/yazi-empty/package.toml (No such file or directory (os error 2))     Dark/light flavor: ArcSwapAny("") / ArcSwapAny("")  Emulator     TERM                : Some("xterm-kitty")     TERM_PROGRAM        : None     TERM_PROGRAM_VERSION: None     Brand.from_env      : Some(Kitty)     Emulator.probe      : Emulator { brand: Kitty, version: ArcSwapAny("kitty(0.51.1)"), csi_u: Some(0), kgp: true, kgp_shm: true, sixel: false, background: Some([0, 0, 0]), color_scheme: Some(false), csi_16t: (9, 20), force_16t: false, osc_5522: true
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1261,12 +1272,12 @@ Observed empirical fixes and code patches:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4566** (2026-12-16): feat: new `key-app-press` DDS event to remap or cancel keypresses (@sxyazi)
+- **PR #4565** (closed): ci: bump cachix/cachix-action from 17 to 18 (@dependabot[bot])
+- **PR #4562** (2026-12-13): feat: per-directory sorting (@sxyazi)
 - **PR #4557** (2026-12-11): fix: fall back to legacy file indices when FileIdInfo is unsupported (@sxyazi)
 - **PR #4556** (closed): fix: fall back to file index when FileIdInfo is unsupported on Windows (@Tyarel8)
 - **PR #4555** (closed): fix(sync): preserve hovered key when re-sorting (@joshbarros)
-- **PR #4554** (closed): fix(sorter): normalize canonically equivalent names (@joshbarros)
-- **PR #4553** (2026-12-10): fix: sync tab preferences before previewing a cached directory (@sxyazi)
-- **PR #4549** (2026-12-08): feat: notify in case `create` or `rename` files failed (@sxyazi)
 
 ---
 

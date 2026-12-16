@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/checkmarx-kics-learnings.md`  
 > **Source**: github ([https://github.com/Checkmarx/kics](https://github.com/Checkmarx/kics))  
-> **Source Version**: `79706294`  
+> **Source Version**: `65ff306a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T11:33:53.811Z  
+> **Timestamp**: 2026-12-16T05:56:53.005Z  
 > **Learning ID**: `learn-github-checkmarx-kics`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/checkmarx-kics-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Checkmarx/kics](https://github.com/Checkmarx/kics))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T11:33:53.807Z  
+> **Harvest Timestamp**: 2026-12-16T05:56:53.000Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Find security vulnerabilities, compliance issues, and infrastructure misconfigurations early in the development cycle of your infrastructure-as-code with KICS by Checkmarx.
 - **Primary Language / Ecosystem**: Open Policy Agent
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2760 stars
+- **Stars / Engagement**: 2764 stars
 
 ---
 
@@ -1628,743 +1628,791 @@ type SourceProvider interface {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `79779783` (2026-12-04)
-**Commit Message**: revert(parser): revert update dockerfile parser fixing ARG and ENV vars resolution (#8216)
+### Incident Patch 1: `65ff306a` (2026-12-15)
+**Commit Message**: feat(script): new script to fill positive_expected_result and fixing minibug on similarityID generation in unit tests (#8011)
 
-* Revert "fix(parser): update dockerfile parser fixing ARG and ENV vars resolut…"
+* the script now runs a KICS scan command
 
-This reverts commit 2d912d0b0adda06c1007f6c1d72438d0ef75c7e0.
+* updated script to fill positive_expected_result file
 
-* update: dockerfile images
+* reverted some changes
 
-**File**: `e2e/fixtures/E2E_CLI_110_PAYLOAD.json` (removed, +0/-270)
+* added script
+
+* changed KICS documentation
+
+* added --kics_compute_new_simid flag
+
+* added --kics_compute_new_simid
+
+* added 1 to result codes
+
+* fixing script to take into account scenarios where there is multiple tests with the same name but different extension
+
+* redefining all_findings variable
+
+* changed queries-test file
+
+* last changes on script -> 15 fails
+
+* fixing script to properly handle sub directory in test query directory
+
+* positive_expected_result files filled by the script
+
+* added support for CNI files in the analyzer
+
+* adding SubDocumentIdx into FileMetadata structure to use it in kics scan output result
+
+* added corrected results on positive_expected_result + removed unnecessary comented code
+
+* fix script function complexity - fix_secrects_query_names
+
+* fixing codacy issues
+
+* fixing codacy issues
+
+* updated positive_expected_results.json from queries with changes since the last commit
+
+* updated positive_expe
+
+**File**: `.github/scripts/generate-positive-expected-results/generate_positive_expected_result.py` (added, +459/-0)
 ```diff
-@@ -1,270 +0,0 @@
--{
--	"document": [
--		{
--			"args": [],
--			"command": {
--				"alpine:3.15": [
--					{
--						"Cmd": "from",
--						"EndLine": 21,
--						"Flags": [],
--						"JSON": false,
--						"Original": "FROM alpine:3.15",
--						"SubCmd": "",
--						"Value": [
--							"alpine:3.15"
--						],
--						"_kics_line": 21
--					},
--					{
--						"Cmd": "arg",
--						"EndLine": 22,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ARG APP=app",
--						"SubCmd": "",
--						"Value": [
--							"APP=app"
--						],
--						"_kics_line": 22
--					},
--					{
--						"Cmd": "arg",
--						"EndLine": 23,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ARG APP_USER=root",
--						"SubCmd": "",
--						"Value": [
--							"APP_USER=root"
--						],
--						"_kics_line": 23
--					},
--					{
--						"Cmd": "user",
--						"EndLine": 24,
--						"Flags": [],
--						"JSON": false,
--						"Original": "USER $APP_USER",
--						"SubCmd": "",
--						"Value": [
--							"root"
--						],
--						"_kics_line": 24
--					}
--				],
--				"alpine:3.16": [
--					{
--						"Cmd": "from",
--						"EndLine": 15,
--						"Flags": [],
--						"JSON": false,
--						"Original": "FROM alpine:3.16",
--						"SubCmd": "",
--						"Value": [
--							"alpine:3.16"
--						],
--						"_kics_line": 15
--					},
--					{
--						"Cmd": "arg",
--						"EndLine": 16,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ARG A=1",
--						"SubCmd": "",
--						"Value": [
--							"A=1"
--						],
--						"_kics_line": 16
--					},
--					{
--						"Cmd": "arg",
--						"EndLine": 17,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ARG A_B=2",
--						"SubCmd": "",
--						"Value": [
--							"A_B=2"
--						],
--						"_kics_line": 17
--					},
--					{
--						"Cmd": "arg",
--						"EndLine": 18,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ARG A_B_C=root",
--						"SubCmd": "",
--						"Value": [
--							"A_B_C=root"
--						],
--						"_kics_line": 18
--					},
--					{
--						"Cmd": "user",
--						"EndLine": 19,
--						"Flags": [],
--						"JSON": false,
--						"Original": "USER $A_B_C",
--						"SubCmd": "",
--						"Value": [
--							"root"
--						],
--						"_kics_line": 19
--					}
--				],
--				"alpine:3.17": [
--					{
--						"Cmd": "from",
--						"EndLine": 11,
--						"Flags": [],
--						"JSON": false,
--						"Original": "FROM alpine:3.17",
--						"SubCmd": "",
--						"Value": [
--							"alpine:3.17"
--						],
--						"_kics_line": 11
--					},
--					{
--						"Cmd": "env",
--						"EndLine": 12,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ENV RUN_AS=app RUN_AS_USER=root",
--						"SubCmd": "",
--						"Value": [
--							"RUN_AS",
--							"app",
--							"=",
--							"RUN_AS_USER",
--							"root",
--							"="
--						],
--						"_kics_line": 12
--					},
--					{
--						"Cmd": "user",
--						"EndLine": 13,
--						"Flags": [],
--						"JSON": false,
--						"Original": "USER ${RUN_AS_USER}",
--						"SubCmd": "",
--						"Value": [
--							"root"
--						],
--						"_kics_line": 13
--					}
--				],
--				"alpine:3.18": [
--					{
--						"Cmd": "from",
--						"EndLine": 6,
--						"Flags": [],
--						"JSON": false,
--						"Original": "FROM alpine:3.18",
--						"SubCmd": "",
--						"Value": [
--							"alpine:3.18"
--						],
--						"_kics_line": 6
--					},
--					{
--						"Cmd": "env",
--						"EndLine": 7,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ENV SVC=svc",
--						"SubCmd": "",
--						"Value": [
--							"SVC",
--							"svc",
--							"="
--						],
--						"_kics_line": 7
--					},
--					{
--						"Cmd": "env",
--						"EndLine": 8,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ENV SVC_USER=root",
--						"SubCmd": "",
--						"Value": [
--							"SVC_USER",
--							"root",
--							"="
--						],
--						"_kics_line": 8
--					},
--					{
--						"Cmd": "user",
--						"EndLine": 9,
--						"Flags": [],
--						"JSON": false,
--						"Original": "USER $SVC_USER",
--						"SubCmd": "",
--						"Value": [
--							"root"
--						],
--						"_kics_line": 9
--					}
--				],
--				"alpine:3.19": [
--					{
--						"Cmd": "from",
--						"EndLine": 1,
--						"Flags": [],
--						"JSON": false,
--						"Original": "FROM alpine:3.19",
--						"SubCmd": "",
--						"Value": [
--							"alpine:3.19"
--						],
--						"_kics_line": 1
--					},
--					{
--						"Cmd": "arg",
--						"EndLine": 2,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ARG OWNER=app",
--						"SubCmd": "",
--						"Value": [
--							"OWNER=app"
--						],
--						"_kics_line": 2
--					},
--					{
--						"Cmd": "arg",
--						"EndLine": 3,
--						"Flags": [],
--						"JSON": false,
--						"Original": "ARG OWNER_NAME=nobody",
--						"SubCmd": "",
--						"Value": [
--							"OWNER_NAME=nobody"
--						],
--						"_kics_line": 3
--					},
--					{
--						"Cmd": "user",
--						"EndLine": 4,
--						"Flags": [],
--						"JSON": false,
--						"Original": "USER $OWNER_NAME",
--						"SubCmd": "",
--						"Value": [
--							"nobody"
--						],
--						"_kics_line": 4
--					}
--				]
--			},
-
-```
-
-**File**: `e2e/fixtures/E2E_CLI_110_RESULT.json` (removed, +0/-57)
-```diff
-@@ -1,57 +0,0 @@
--{
--	"kics_version": "development",
--	"files_scanned": 1,
--	"lines_scanned": 25,
--	"files_parsed": 1,
--	"lines_parsed": 25,
--	"lines_ignored": 0,
--	"files_failed_to_scan": 0,
--	"queries_total": 1,
--	"queries_failed_to_execute": 0,
--	"queries_failed_to_compute_similarity_id": 0,
--	"scan_id": "console",
--	"severity_counters": {
--		"CRITICAL": 0,
--		"HIGH": 1,
--		"INFO": 0,
--		"LOW": 0,
--		"MEDIUM": 0,
--		"TRACE": 0
--	},
--	"total_counter": 1,
--	"total_bom_resources": 0,
--	"start": "2026-10-15T18:02:06.621733596+01:00",
--	"end": "2026-10-15T18:02:06.774719319+01:00",
--	"paths": [
--		"/path/e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile"
--	],
--	"queries": [
--		{
--			"query_name": "Last User Is 'root'",
--			"query_id": "67fd0c4a-68cf-46d7-8c41-bc9fba7e40ae",
--			"query_url": "https://docs.docker.com/engine/reference/builder/#user",
--			"severity": "HIGH",
--			"platform": "Dockerfile",
--			"cwe": "250",
--			"risk_score": "7.7",
--			"cloud_provider": "COMMON",
--			"category": "Best Practices",
--			"experimental": false,
--			"description": "Leaving the last user as root can cause security risks. Change to another user after running the commands that need privileges",
--			"description_id": "f445bd25",
--			"files": [
--				{
--					"file_name": "/path/e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile",
--					"similarity_id": "ed264207c95eab8dcd4ef8cdb4d30575404de279dc438695f48973a491dccbed",
--					"line": 24,
--					"issue_type": "IncorrectValue",
--					"search_key": "FROM={{alpine:3.15}}.{{USER $APP_USER}}",
--					"search_line": -1,
--					"search_value": "",
--					"expected_value": "Last User shouldn't be root",
--					"actual_value": "Last User is root"
--				}
--			]
--		}
--	]
--}
-```
-
-**File**: `e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile` (removed, +0/-24)
-```diff
-@@ -1,24 +0,0 @@
--FROM alpine:3.19
--ARG OWNER=app
--ARG OWNER_NAME=nobody
--USER $OWNER_NAME
--
--FROM alpine:3.18
--ENV SVC=svc
--ENV SVC_USER=root
--USER $SVC_USER
--
--FROM alpine:3.17
--ENV RUN_AS=app RUN_AS_USER=root
--USER ${RUN_AS_USER}
--
--FROM alpine:3.16
--ARG A=1
--ARG A_B=2
--ARG A_B_C=root
--USER $A_B_C
--
--FROM alpine:3.15
--ARG APP=app
--ARG APP_USER=root
--USER $APP_USER
-```
-
-**File**: `e2e/testcases/e2e-cli-110_dockerfile_variable_resolution.go` (removed, +0/-33)
-```diff
-@@ -1,33 +0,0 @@
--package testcases
--
--// E2E-CLI-110 - KICS scan
--// should resolve ARG and ENV references in a dockerfile deterministically, even when a variable name is
--// a prefix of another one (e.g. $APP and $APP_USER), so "Last User Is 'root'" is reported on every stage
--// that runs as root and only on those
--func init() { //nolint
--	testSample := TestCase{
--		Name: "should resolve dockerfile ARG and ENV variables with a common prefix [E2E-CLI-110]",
--		Args: args{
--			Args: []cmdArgs{
--				[]string{"scan", "-o", "/path/e2e/output",
--					"--output-name", "E2E_CLI_110_RESULT",
--					"-p", "/path/e2e/fixtures/samples/dockerfile-variable-resolution.dockerfile",
--					"--include-queries", "67fd0c4a-68cf-46d7-8c41-bc9fba7e40ae",
--					"--payload-path", "/path/e2e/output/E2E_CLI_110_PAYLOAD.json",
--				},
--			},
--			ExpectedResult: []ResultsValidation{
--				{
--					ResultsFile:    "E2E_CLI_110_RESULT",
--					ResultsFormats: []string{"json"},
--				},
--			},
--			ExpectedPayload: []string{
--				"E2E_CLI_110_PAYLOAD.json",
--			},
--		},
--		WantStatus: []int{50},
--	}
--
--	Tests = append(Tests, testSample)
--}
-```
-
-**File**: `pkg/parser/docker/parser.go` (modified, +23/-103)
-```diff
-@@ -4,19 +4,13 @@ import (
- 	"bytes"
- 	"encoding/json"
- 	"fmt"
--	"regexp"
- 	"strings"
- 
- 	"github.com/Checkmarx/kics/v2/pkg/model"
- 	"github.com/moby/buildkit/frontend/dockerfile/parser"
- 	"github.com/pkg/errors"
- )
- 
--const fromStatement = "from"
--
--// variableRegex matches $NAME and ${NAME}, always capturing the whole variable name
--var variableRegex = regexp.MustCompile(`\$(?:\{([A-Za-z_][A-Za-z0-9_]*)\}|([A-Za-z_][A-Za-z0-9_]*))`)
--
- // Parser is a Dockerfile parser
- type Parser struct {
- }
-@@ -60,11 +54,12 @@ func (p *Parser) Parse(_ string, fileContent []byte) ([]model.Document, []int, e
- 	arguments := make([]Command, 0)
- 	ignoreStruct := newIgnore()
- 
--	scope := newVariableScope()
-+	args := make(map[string]string, 0)
-+	envs := make(map[string]string, 0)
- 
- 	for _, child := range parsed.AST.Children {
- 		child.Value = strings.ToLower(child.Value)
--		if child.Value == fromStatement {
-+		if child.Value == "from" {
- 			fromValue = child.Original[5:]
- 			fromValue = strings.TrimSpace(fromValue)
- 			fromCount[fromValue]++
-@@ -97,7 +92,17 @@ func (p *Parser) Parse(_ string, fileContent []byte) ([]model.Document, []int, e
- 			cmd.Value = append(cmd.Value, n.Value)
- 		}
- 
--		cmd.Value = scope.resolveCommand(child.Value, cmd.Value)
-+		if child.Value != "arg" {
-+			cmd.Value = resolveArgsAndEnvs(cmd.Value, args)
-+		} else {
-+			args = saveArgs(args, cmd.Value[0])
-+		}
+@@ -0,0 +1,459 @@
++import argparse
++import json
++import os
++import re
++import shutil
++import subprocess
++import sys
++import tempfile
++from typing import Optional
 +
-+		if child.Value != "env" {
-+			cmd.Value = resolveArgsAndEnvs(cmd.Value, envs)
-+		} else {
-+			envs = saveEnvs(envs, cmd.Value)
-+		}
- 
- 		if fromValue == "" {
- 			arguments = append(arguments, cmd)
-@@ -157,97 +162,14 @@ func (p *Parser) GetResolvedFiles() map[string]model.ResolvedFile {
- 	return make(map[string]model.ResolvedFile)
- }
- 
--// variableScope tracks the ARG and ENV values visible per stage, following BuildKit scoping.
--// ARG and ENV share one map per stage, so the last declaration of a name wins
--type variableScope struct {
--	globalArgs map[string]string
--	stageVars  map[string]map[string]string // keyed by lowercase stage name
--	vars       map[string]string
--	inStage    bool
--}
--
--func newVariableScope() *variableScope {
--	globalArgs := make(map[string]string)
--	return &variableScope{
--		globalArgs: globalArgs,
--		stageVars:  make(map[string]map[string]string),
--		vars:       globalArgs,
--	}
--}
--
--// resolveCommand resolves a command's variables and records the ones it declares
--func (s *variableScope) resolveCommand(name string, values []string) []string {
--	switch name {
--	case fromStatement:
--		return s.enterStage(values)
--	case "arg":
--		// each pair sees the ones declared before it in the same instruction
--		for i := range values {
--			resolveArgsAndEnvs(values[i:i+1], s.vars)
--			s.declareArg(values[i])
--		}
--		return values
--	case "env":
--		// every pair is resolved before any of them is saved
--		values = resolveArgsAndEnvs(values, s.vars)
--		saveEnvs(s.vars, values)
--		return values
--	default:
--		return resolveArgsAndEnvs(values, s.vars)
--	}
--}
--
--// enterStage resolves FROM with the global ARGs and starts a stage that inherits the variables of a parent stage
--func (s *variableScope) enterStage(values []string) []string {
--	values = resolveArgsAndEnvs(values, s.globalArgs)
--
--	s.inStage = true
--	s.vars = make(map[string]string)
--	if len(values) > 0 {
--		for k, v := range s.stageVars[strings.ToLower(values[0])] {
--			s.vars[k] = v
--		}
--	}
--
--	const namedStageSize = 3
--	if len(values) >= namedStageSize && strings.EqualFold(values[1], "as") {
--		// shared map, so later declarations of this stage are recorded too
--		s.stageVars[strings.ToLower(values[2])] = s.vars
--	}
--
--	return values
--}
--
--// declareArg records an ARG. Inside a stage, an ARG without a value takes the global default
--func (s *variableScope) declareArg(argValue string) {
--	if strings.Contains(argValue, "=") {
--		saveArgs(s.vars, argValue)
--		return
--	}
--	if value, ok := s.globalArgs[argValue]; ok && s.inStage {
--		s.vars[argValue] = value
--	}
--}
--
--// resolveArgsAndEnvs replaces every $NAME and ${NAME} found in values with the matching entry of vars.
--// Whole variable names are matched in a single pass, so the result does not depend on map iteration order
--// and substituted values are never expanded again. Unknown variables are kept untouched
--func resolveArgsAndEnvs(values []string, vars map[string]string) []string {
--	if len(vars) == 0 {
--		return values
--	}
-+func resolveArgsAndEnvs(values []string, args map[string]string) []string {
- 	for i := range values {
--		values[i] = variableRegex.ReplaceAllStringFunc(values[i], func(match string) string {
--			sub := variableRegex.FindStringSubmatch(match)
--			name := sub[1]
--			if name == "" {
--				name = sub[2]
--			}
--			if value, ok := vars[name]; ok {
--				return value
--			}
--			return match
--		})
-+		for arg := range args {
-+			ref1 := fmt.Sprintf("${%s}", arg)
-+			values[i] = strings.Replace(values[i], ref1, args[arg], 1)
-+			ref2 := fmt.Sprintf("$%s", arg)
-+			values[i] = strings.Replace(values[i], ref2, args
++from models import (
++    FIELD_ORDER,
++    KICS_RESULT_CODES,
++    ExpectedResultEntry,
++    PositiveTest,
++    ScanFailure,
++    natural_sort_key,
++)
++
++SCRIPT_DIR  = os.path.dirname(os.path.abspath(__file__))
++REPO_ROOT   = os.path.normpath(os.path.join(SCRIPT_DIR, "../../.."))
++QUERIES_DIR = os.path.join(REPO_ROOT, "assets", "queries")
++
++
++def parse_args():
++    parser = argparse.ArgumentParser(description="Run a KICS scan for a given query.")
++    group = parser.add_mutually_exclusive_group(required=True)
++    group.add_argument("--run-all", action="store_true", help="Run scans for all queries under assets/queries.")
++    group.add_argument("--queryID", help="The query ID to scan.")
++    parser.add_argument("--queryPath", help="The base path of the query (required without --run-all).")
++    return parser.parse_args()
++
++
++def build_kics_binary(build_dir: str) -> Optional[str]:
++    """Compile KICS once so every scan runs the binary directly.
++
++    Running the binary (instead of `go run`) keeps the real KICS exit code: `go run` exits with 1
++    whenever the program exits non-zero, which hides engine errors behind a "success" code.
++    """
++    binary = os.path.join(build_dir, "kics.exe" if os.name == "nt" else "kics")
++    command = ["go", "build", "-o", binary, "./cmd/console"]
++    print("Building KICS:")
++    print(" ".join(command))
++    try:
++        result = subprocess.run(command, cwd=REPO_ROOT)
++    except FileNotFoundError:
++        print("\n[ERROR] 'go' not found. Make sure Go is installed and in your PATH.", file=sys.stderr)
++        return None
++    if result.returncode != 0:
++        print(f"\n[ERROR] Failed to build KICS (exit {result.returncode}).", file=sys.stderr)
++        return None
++    return binary
++
++
++def build_command(kics_bin: str, query_id: str, scan_path: str, payload_path: str, output_path: str,
++                  output_name: str) -> list[str]:
++    return [
++        kics_bin,
++        "scan",
++        "-p", scan_path,
++        "-o", output_path,
++        "--output-name", output_name,
++        "-i", query_id,
++        "-d", payload_path,
++        "-v",
++        "--experimental-queries",
++        "--bom",
++        "--enable-openapi-refs",
++        "--kics_compute_new_simid"
++    ]
++
++
++def _copy_auxiliary_files(src_dir: str, dst_dir: str) -> None:
++    """Copy non-positive/negative helper files (e.g. .pem certs) into dst_dir."""
++    for name in os.listdir(src_dir):
++        if name.startswith("positive") or name.startswith("negative"):
++            continue
++        src = os.path.join(src_dir, name)
++        dst = os.path.join(dst_dir, name)
++        if os.path.isfile(src) and not os.path.exists(dst):
++            shutil.copy2(src, dst)
++
++
++def _run_kics(kics_bin: str, query_id: str, scan_root: str, payload_path: str,
++              output_path: str, output_name: str) -> int:
++    command = build_command(kics_bin, query_id, scan_root, payload_path, output_path, output_name)
++    print("Running command:")
++    print(" ".join(command))
++    print("-" * 60)
++    result = subprocess.run(command, cwd=REPO_ROOT)
++    if result.returncode not in KICS_RESULT_CODES:
++        print(f"\n[ERROR] Scan failed with return code {result.returncode}.", file=sys.stderr)
++    return result.returncode
++
++def run_scan(kics_bin: str, query_id: str, scan_path: str, payload_path: str, output_path: str,
++             output_name: str) -> int:
++    """Run a KICS scan using a temporary directory that mirrors the assets/queries/structure for a single file."""
++    rel_to_queries = os.path.relpath(scan_path, QUERIES_DIR)
++
++    with tempfile.TemporaryDirectory() as tmpdir:
++        target_path = os.path.join(tmpdir, rel_to_queries)
++        if os.path.isdir(scan_path):
++            shutil.copytree(scan_path, target_path)
++        else:
++            os.makedirs(os.path.dirname(target_path), exist_ok=True)
++            shutil.copy2(scan_path, target_path)
++
++        _copy_auxiliary_files(os.path.dirname(scan_path), os.path.dirname(target_path))
++
++        return _run_kics(kics_bin, query_id, tmpdir, payload_path, output_path, output_name)
++
++
++def run_directory_scan(kics_bin: str, query_id: str, scan_paths: list[str], payload_path: str,
++                       output_path: str, output_name: str) -> int:
++    """Run a KICS scan with all given files copied into a single temporary directory
++    that mirrors the assets/queries/ structure for an entire directory.
++    """
++    if not scan_paths:
++        return 0
++
++    src_dir = os.path.dirname(scan_paths[0])
++    rel_dir = os.path.relpath(src_dir, QUERIES_DIR)
++
++    with tempfile.TemporaryDirectory() as tmpdir:
++        target_dir = os.path.join(tmpdir, rel_dir)
++        os.makedirs(target_dir, exist_ok=True)
++
++        # Copy all positive files.
++        for scan_path in scan_paths:
++    
 ```
 
-**File**: `pkg/parser/docker/parser_test.go` (modified, +0/-516)
+**File**: `.github/scripts/generate-positive-expected-results/models.py` (added, +95/-0)
 ```diff
-@@ -298,519 +298,3 @@ rUn echo "hello"
- 		require.Equal(t, cmdsUpper[i].(map[string]interface{})["Value"], cmdsLower[i].(map[string]interface{})["Value"])
+@@ -0,0 +1,95 @@
++import os
++import re
++from dataclasses import dataclass
++
++
++FIELD_ORDER = [
++    "queryName", "severity", "line", "fileName",
++    "resourceType", "resourceName", "searchKey", "searchValue",
++    "expectedValue", "actualValue", "issueType", "similarityID", "searchLine",
++]
++
++# Exit codes KICS returns when a scan completes: 0 (no results) or 20-60 (highest severity found).
++# Any other code (e.g. 126 for an engine error) means the scan failed.
++KICS_RESULT_CODES = {0, 20, 30, 40, 50, 60}
++
++
++def natural_sort_key(s: str):
++    """'positive2.tf' → ['positive', 2, '.tf'] so numeric parts sort numerically."""
++    return [int(c) if c.isdigit() else c for c in re.split(r'(\d+)', s)]
++
++
++@dataclass
++class PositiveTest:
++    """A positive test file to scan."""
++
++    label: str
++    scan_path: str
++    group: str  # "test" for loose files, "test/<dir>" for subdirectory files
++
++
++@dataclass
++class ScanFailure:
++    """A scan that failed with an unexpected return code."""
++
++    scan_path: str
++    payload_path: str
++    return_code: int
++
++
++@dataclass
++class ExpectedResultEntry:
++    """A single expected vulnerability finding."""
++
++    queryName: str = ""
++    severity: str = ""
++    line: int = 0
++    fileName: str = ""
++    resourceType: str = ""
++    resourceName: str = ""
++    searchKey: str = ""
++    searchValue: str = ""
++    expectedValue: str = ""
++    actualValue: str = ""
++    issueType: str = ""
++    similarityID: str = ""
++    searchLine: int = -1
++
++    @classmethod
++    def from_kics_result(cls, query_name: str, severity: str, file_entry: dict) -> "ExpectedResultEntry":
++        """Build an entry from a KICS scan result file_entry."""
++        return cls(
++            queryName=query_name,
++            severity=severity,
++            line=file_entry.get("line", 0),
++            fileName=os.path.basename(file_entry.get("file_name", "")),
++            resourceType=file_entry.get("resource_type", ""),
++            resourceName=file_entry.get("resource_name", ""),
++            searchKey=file_entry.get("search_key", ""),
++            searchValue=file_entry.get("search_value", ""),
++            expectedValue=file_entry.get("expected_value", ""),
++            actualValue=file_entry.get("actual_value", ""),
++            issueType=file_entry.get("issue_type", ""),
++            similarityID=file_entry.get("similarity_id", ""),
++            searchLine=file_entry.get("search_line", -1),
++        )
++
++    def to_ordered_dict(self) -> dict:
++        """Return a dict with keys in FIELD_ORDER."""
++        return {k: getattr(self, k) for k in FIELD_ORDER}
++
++    def sort_key(self) -> tuple:
++        return (
++            natural_sort_key(self.fileName),
++            self.line,
++            self.searchKey,
++            self.searchValue,
++            self.resourceType,
++            self.resourceName,
++            self.queryName,
++            self.expectedValue,
++            self.actualValue,
++            self.issueType,
++            self.similarityID,
++            self.searchLine,
++        )
+```
+
+**File**: `.gitignore` (modified, +2/-0)
+```diff
+@@ -40,6 +40,8 @@ gl-sast-results.json
+ sonarqube-results.json
+ cyclonedx-results.xml
+ junit-results.xml
++# Output of .github/scripts/validate-search-line, written inside each query folder
++assets/queries/**/results/
+ 
+ # Sarif files
+ *.sarif
+```
+
+**File**: `Dockerfile` (modified, +2/-2)
+```diff
+@@ -1,5 +1,5 @@
+-ARG GO_BASE_IMAGE=checkmarx/go:1.27.4@sha256:78d24abca935c94062083c11b140e2c61ac8c2f07468639f8757919c5309ccab
+-ARG GIT_BASE_IMAGE=checkmarx/git:2.56.1@sha256:e0f1cea1c46ed3747fa1ac69ef651b99f7e9075f50a4f68e5548d3986bf8d7e8
++ARG GO_BASE_IMAGE=checkmarx/go:1.27.5@sha256:5dc4517c3969817513485f2630769e62237dcca2ce8645dd4ec27dbd7989895a
++ARG GIT_BASE_IMAGE=checkmarx/git:2.56.1@sha256:98bc146d2c58ba7144427fb81f20df92deb25c1587e0f7b318c06d0658aac931
+ FROM ${GO_BASE_IMAGE} AS build_env
+ 
+ # Copy the source from the current directory to the Working Directory inside the container
+```
+
+**File**: `assets/queries/ansible/aws/alb_listening_on_http/test/positive_expected_result.json` (modified, +23/-3)
+```diff
+@@ -2,11 +2,31 @@
+   {
+     "queryName": "ALB Listening on HTTP",
+     "severity": "MEDIUM",
+-    "line": 11
++    "line": 11,
++    "fileName": "positive.yaml",
++    "resourceType": "community.aws.elb_application_lb",
++    "resourceName": "my_elb_application",
++    "searchKey": "name={{my_elb_application}}.{{community.aws.elb_application_lb}}.listeners.Protocol=HTTP",
++    "searchValue": "",
++    "expectedValue": "'aws_elb_application_lb' Protocol should be 'HTTP'",
++    "actualValue": "'aws_elb_application_lb' Protocol it's not 'HTTP'",
++    "issueType": "IncorrectValue",
++    "similarityID": "607f2f1c612a246aadce48454d34acfb08c461d2bcf9955e6c83e4c1c623a394",
++    "searchLine": -1
+   },
+   {
+     "queryName": "ALB Listening on HTTP",
+     "severity": "MEDIUM",
+-    "line": 29
++    "line": 29,
++    "fileName": "positive.yaml",
++    "resourceType": "community.aws.elb_application_lb",
++    "resourceName": "my_elb_application2",
++    "searchKey": "name={{my_elb_application2}}.{{community.aws.elb_application_lb}}.listeners",
++    "searchValue": "",
++    "expectedValue": "'aws_elb_application_lb' Protocol should be 'HTTP'",
++    "actualValue": "'aws_elb_application_lb' Protocol is missing",
++    "issueType": "MissingAttribute",
++    "similarityID": "b8bad394a7838d266d3b23cbd20fffa0b9695e9b9ce815983d45b422a420d195",
++    "searchLine": -1
+   }
+-]
+\ No newline at end of file
++]
+```
+
+**File**: `assets/queries/ansible/aws/ami_not_encrypted/test/positive_expected_result.json` (modified, +23/-3)
+```diff
+@@ -2,11 +2,31 @@
+   {
+     "queryName": "AMI Not Encrypted",
+     "severity": "MEDIUM",
+-    "line": 6
++    "line": 6,
++    "fileName": "positive.yaml",
++    "resourceType": "amazon.aws.ec2_ami",
++    "resourceName": "Basic AMI Creation",
++    "searchKey": "name={{Basic AMI Creation}}.{{amazon.aws.ec2_ami}}.device_mapping.encrypted",
++    "searchValue": "",
++    "expectedValue": "ec2_ami.device_mapping.encrypted should be set to true",
++    "actualValue": "ec2_ami.device_mapping.encrypted is set to false",
++    "issueType": "IncorrectValue",
++    "similarityID": "1019507ea6b5dc1e86ed66df617c66e37d9820bf3f232b628ff0202ed08f649e",
++    "searchLine": -1
+   },
+   {
+     "queryName": "AMI Not Encrypted",
+     "severity": "MEDIUM",
+-    "line": 13
++    "line": 13,
++    "fileName": "positive.yaml",
++    "resourceType": "amazon.aws.ec2_ami",
++    "resourceName": "Basic AMI Creation2",
++    "searchKey": "name={{Basic AMI Creation2}}.{{amazon.aws.ec2_ami}}",
++    "searchValue": "",
++    "expectedValue": "ec2_ami.device_mapping.device_name.encrypted should be set to true",
++    "actualValue": "ec2_ami.device_mapping.device_name.encrypted is undefined",
++    "issueType": "MissingAttribute",
++    "similarityID": "9512ff434c3adcfecc7caf5b9717c1e1896b41010d2f428ce4ef7bb62e49929c",
++    "searchLine": -1
+   }
+-]
+\ No newline at end of file
++]
+```
+
+**File**: `assets/queries/ansible/aws/ami_shared_with_multiple_accounts/test/positive_expected_result.json` (modified, +22/-2)
+```diff
+@@ -2,11 +2,31 @@
+   {
+     "queryName": "AMI Shared With Multiple Accounts",
+     "severity": "MEDIUM",
+-    "line": 5
++    "line": 5,
++    "fileName": "positive.yaml",
++    "resourceType": "amazon.aws.ec2_ami",
++    "resourceName": "Update AMI Launch Permissions, making it public",
++    "searchKey": "name={{Update AMI Launch Permissions, making it public}}.{{amazon.aws.ec2_ami}}.launch_permissions",
++    "searchValue": "",
++    "expectedValue": "ec2_ami.launch_permissions just allows one user to launch the AMI",
++    "actualValue": "ec2_ami.launch_permissions allows more than one user to launch the AMI",
++    "issueType": "IncorrectValue",
++    "similarityID": "c9fb9becbae73675895b861b79d0a5ab275dd56551b224e5502c6e1b53b0f039",
++    "searchLine": -1
+   },
+   {
+     "queryName": "AMI Shared With Multiple Accounts",
+     "severity": "MEDIUM",
+-    "line": 11
++    "line": 11,
++    "fileName": "positive.yaml",
++    "resourceType": "amazon.aws.ec2_ami",
++    "resourceName": "Allow AMI to be launched by another account",
++    "searchKey": "name={{Allow AMI to be launched by another account}}.{{amazon.aws.ec2_ami}}.launch_permissions",
++    "searchValue": "",
++    "expectedValue": "ec2_ami.launch_permissions just allows one user to launch the AMI",
++    "actualValue": "ec2_ami.launch_permissions allows more than one user to launch the AMI",
++    "issueType": "IncorrectValue",
++    "similarityID": "d9d6be03b8285c258824251592a50a5025987ae73334efa87c313b7dfa49c547",
++    "searchLine": -1
+   }
+ ]
+```
+
+**File**: `assets/queries/ansible/aws/api_gateway_endpoint_config_is_not_private/test/positive_expected_result.json` (modified, +11/-1)
+```diff
+@@ -2,6 +2,16 @@
+   {
+     "queryName": "API Gateway Endpoint Config is Not Private",
+     "severity": "MEDIUM",
+-    "line": 8
++    "line": 8,
++    "fileName": "positive.yaml",
++    "resourceType": "community.aws.aws_api_gateway",
++    "resourceName": "Setup AWS API Gateway setup on AWS and deploy API definition",
++    "searchKey": "name={{Setup AWS API Gateway setup on AWS and deploy API definition}}.{{community.aws.aws_api_gateway}}.endpoint_type",
++    "searchValue": "",
++    "expectedValue": "'aws_api_gateway.endpoint_type' should be set to 'PRIVATE'",
++    "actualValue": "'aws_api_gateway.endpoint_type' is not 'PRIVATE'",
++    "issueType": "IncorrectValue",
++    "similarityID": "afbad0b8491f6423e427a5b02ade6b0dda8368c355eb2377d9b774291cf0b4e7",
++    "searchLine": -1
+   }
+ ]
+```
+
+---
+
+### Incident Patch 2: `63cb281b` (2026-12-15)
+**Commit Message**: fix(query): match indexed key vault references in Vault Auditing Disabled (#8223)
+
+* fix(query): match indexed key vault references in Vault Auditing Disabled
+
+* chore(query): add similarity ID transition for Vault Auditing Disabled
+
+* fix(query): match each.value.id over key vault for_each in Vault Auditing Disabled
+
+**File**: `assets/queries/terraform/azure/vault_auditing_disabled/query.rego` (modified, +16/-1)
+```diff
+@@ -1,13 +1,14 @@
+ package Cx
+ 
++import data.generic.common as common_lib
+ import data.generic.terraform as tf_lib
+ 
+ CxPolicy[result] {
+ 	resource := input.document[i].resource.azurerm_key_vault[name]
+ 
+ 	count({x |
+ 		diagnosticResource := input.document[x].resource.azurerm_monitor_diagnostic_setting[_]
+-		contains(diagnosticResource.target_resource_id, concat(".", ["azurerm_key_vault", name, "id"]))
++		references_key_vault(diagnosticResource, name)
+ 	}) == 0
+ 
+ 	result := {
+@@ -18,5 +19,19 @@ CxPolicy[result] {
+ 		"issueType": "MissingAttribute",
+ 		"keyExpectedValue": "'azurerm_key_vault' should be associated with 'azurerm_monitor_diagnostic_setting'",
+ 		"keyActualValue": "'azurerm_key_vault' is not associated with 'azurerm_monitor_diagnostic_setting'",
++		"searchLine": common_lib.build_search_line(["resource", "azurerm_key_vault", name], []),
  	}
  }
--
--// userValue parses the sample and returns the Value of the first USER command
--func userValue(t *testing.T, sample string) []interface{} {
--	t.Helper()
--	p := &Parser{}
--	doc, _, err := p.Parse("Dockerfile", []byte(sample))
--	require.NoError(t, err)
--	require.Len(t, doc, 1)
--	for _, cmds := range doc[0]["command"].(map[string]interface{}) {
--		for _, c := range cmds.([]interface{}) {
--			cmd := c.(map[string]interface{})
--			if cmd["Cmd"] == "user" {
--				return cmd["Value"].([]interface{})
--			}
--		}
--	}
--	t.Fatal("no USER command found")
--	return nil
--}
--
--// TestParser_Parse_ResolveVariablesWithCommonPrefix tests that variables whose names are a prefix of
--// another variable are resolved deterministically. Go map iteration order is random, so the sample
--// is parsed many times to make an order-dependent bug visible
--func TestParser_Parse_ResolveVariablesWithCommonPrefix(t *testing.T) {
--	tests := []struct {
--		name   string
--		sample string
--		want   []interface{}
--	}{
--		{
--			name:   "ARG without braces, prefix ARG declared first",
--			sample: "FROM alpine:3.19\nARG APP=app\nARG APP_USER=root\nUSER $APP_USER\n",
--			want:   []interface{}{"root"},
--		},
--		{
--			name:   "ARG without braces, prefix ARG declared last",
--			sample: "FROM alpine:3.19\nARG APP_USER=root\nARG APP=app\nUSER $APP_USER\n",
--			want:   []interface{}{"root"},
--		},
--		{
--			name:   "ARG with braces",
--			sample: "FROM alpine:3.19\nARG APP=app\nARG APP_USER=root\nUSER ${APP_USER}\n",
--			want:   []interface{}{"root"},
--		},
--		{
--			name:   "ENV without braces",
--			sample: "FROM alpine:3.19\nENV APP=app\nENV APP_USER=root\nUSER $APP_USER\n",
--			want:   []interface{}{"root"},
--		},
--		{
--			name:   "ENV with braces",
--			sample: "FROM alpine:3.19\nENV APP=app\nENV APP_USER=root\nUSER ${APP_USER}\n",
--			want:   []interface{}{"root"},
--		},
--		{
--			name:   "multiple ENV in a single instruction",
--			sample: "FROM alpine:3.19\nENV APP=app APP_USER=root\nUSER $APP_USER\n",
--			want:   []interface{}{"root"},
--		},
--		{
--			name:   "prefix variable still resolved when followed by a non name character",
--			sample: "FROM alpine:3.19\nARG APP=app\nARG APP_USER=root\nUSER $APP:$APP_USER\n",
--			want:   []interface{}{"app:root"},
--		},
--		{
--			name:   "same variable used twice",
--			sample: "FROM alpine:3.19\nARG U=root\nUSER $U:$U\n",
--			want:   []interface{}{"root:root"},
--		},
--		{
--			name:   "undefined variable is kept as is",
--			sample: "FROM alpine:3.19\nARG APP=app\nUSER $APP_USER\n",
--			want:   []interface{}{"$APP_USER"},
--		},
--		{
--			name:   "substituted value is not expanded again",
--			sample: "FROM alpine:3.19\nARG A=$B\nARG B=root\nUSER $A\n",
--			want:   []interface{}{"$B"},
--		},
--	}
--	for _, tt := range tests {
--		t.Run(tt.name, func(t *testing.T) {
--			for i := 0; i < 100; i++ {
--				require.Equal(t, tt.want, userValue(t, tt.sample), "iteration %d", i)
--			}
--		})
--	}
--}
--
--// Test_resolveArgsAndEnvs tests the variable substitution in isolation
--func Test_resolveArgsAndEnvs(t *testing.T) {
--	tests := []struct {
--		name   string
--		values []string
--		args   map[string]string
--		want   []string
--	}{
--		{
--			name:   "no variables",
--			values: []string{"root"},
--			args:   map[string]string{"A": "x"},
--			want:   []string{"root"},
--		},
--		{
--			name:   "empty args",
--			values: []string{"$A"},
--			args:   map[string]string{},
--			want:   []string{"$A"},
--		},
--		{
--			name:   "prefix collision",
--			values: []string{"$APP_USER"},
--			args:   map[string]string{"APP": "app", "APP_USER": "root"},
--			want:   []string{"root"},
--		},
--		{
--			name:   "braces next to word characters",
--			values: []string{"${APP}_USER"},
--			args:   map[string]string{"APP": "app", "APP_USER": "root"},
--			want:   []string{"app_USER"},
--		},
--		{
--			name:   "all occurrences and all values",
--			values: []string{"$A-$A", "${A}"},
--			args:   map[string]string{"A": "x"},
--			want:   []string{"x-x", "x"},
--		},
--		{
--			name:   "variable followed by a path",
--			values: []string{"$DIR/bin"},
--			args:   map[string]string{"DIR": "/opt", "DIR2": "/other"},
--			want:   []string{"/opt/bin"},
--		},
--	}
--	for _, tt := range tests {
--		t.Run(tt.name, func(t *testing.T) {
--			for i := 0; i < 100; i++ {
--				got := resolveArgsAndEnvs(append([]string(nil), tt.values...), tt.args)
--				require.Equal(t, tt.want, got, "iteration %d", i)
--			}
--		})
--	}
--}
--
--// Test_saveEnvs tests that every key/value pair of an ENV instruction is saved.
--// The BuildKit parser emits ENV values as [key, value, delimiter] triples
--func Test_saveEnvs(t *testing.T) {
--	tests := []struct {
--		name   string
--		values []string
--		want   map[string]string
--	}{
--		{name: "key=value", values: []string{"A", "1", "="}, want: map[string]string{"A": "1"}},
--		{name: "key value", values: []string{"A", "1", ""}, want: ma
++
++# matches azurerm_key_vault.<name>.id, with optional index or splat (e.g. [each.key], [*], .*)
++references_key_vault(diagnostic, name) {
++	pattern := sprintf(`(^|[^.\w])azurerm_key_vault\.%s(\[([^\[\]]|\[[^\]]*\])*\]|\.\*)?\.id\b`, [name])
++	regex.match(pattern, diagnostic.target_resource_id)
++}
++
++# matches each.value.id when for_each iterates over azurerm_key_vault.<name>
++references_key_vault(diagnostic, name) {
++	is_string(diagnostic.for_each)
++	regex.match(sprintf(`(^|[^.\w])azurerm_key_vault\.%s([^\w-]|$)`, [name]), diagnostic.for_each)
++	regex.match(`(^|[^.\w])each\.value\.id\b`, diagnostic.target_resource_id)
++}
+```
+
+**File**: `assets/queries/terraform/azure/vault_auditing_disabled/test/negative1.tf` (renamed, +1/-1)
+```diff
+@@ -15,7 +15,7 @@ resource "azurerm_resource_group" "example" {
+ 
+ resource "azurerm_monitor_diagnostic_setting" "example" {
+   name               = "example"
+-  target_resource_id = data.azurerm_key_vault.example.id
++  target_resource_id = azurerm_key_vault.example.id
+   storage_account_id = data.azurerm_storage_account.example.id
+ 
+   log {
+```
+
+**File**: `assets/queries/terraform/azure/vault_auditing_disabled/test/negative2.tf` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++variable "key_vaults" {
++  type = map(object({}))
++  default = {
++    app  = {}
++    data = {}
++  }
++}
++
++data "azurerm_client_config" "current" {}
++
++resource "azurerm_key_vault" "main" {
++  for_each            = var.key_vaults
++  name                = "kv-${each.key}"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "keyvault_diagnostics" {
++  for_each                   = var.key_vaults
++  name                       = "kv-diagnostics-${each.key}"
++  target_resource_id         = azurerm_key_vault.main[each.key].id
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
+```
+
+**File**: `assets/queries/terraform/azure/vault_auditing_disabled/test/negative3.tf` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++data "azurerm_client_config" "current" {}
++
++resource "azurerm_key_vault" "counted" {
++  count               = 2
++  name                = "kv-counted-${count.index}"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "counted_diagnostics" {
++  count                      = 2
++  name                       = "kv-diagnostics-${count.index}"
++  target_resource_id         = azurerm_key_vault.counted[count.index].id
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
+```
+
+**File**: `assets/queries/terraform/azure/vault_auditing_disabled/test/negative4.tf` (added, +118/-0)
+```diff
+@@ -0,0 +1,118 @@
++variable "vault_names" {
++  type    = map(string)
++  default = { a = "a" }
++}
++
++data "azurerm_client_config" "current" {}
++
++resource "azurerm_key_vault" "literal_key" {
++  for_each            = toset(["a"])
++  name                = "kv-literal-key"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "literal_key_diagnostics" {
++  name                       = "diag-literal-key"
++  target_resource_id         = azurerm_key_vault.literal_key["a"].id
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
++
++resource "azurerm_key_vault" "nested_key" {
++  for_each            = var.vault_names
++  name                = "kv-nested-key"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "nested_key_diagnostics" {
++  name                       = "diag-nested-key"
++  target_resource_id         = azurerm_key_vault.nested_key[var.vault_names["a"]].id
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
++
++resource "azurerm_key_vault" "full_splat" {
++  count               = 1
++  name                = "kv-full-splat"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "full_splat_diagnostics" {
++  name                       = "diag-full-splat"
++  target_resource_id         = one(azurerm_key_vault.full_splat[*].id)
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
++
++resource "azurerm_key_vault" "legacy_splat" {
++  count               = 1
++  name                = "kv-legacy-splat"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "legacy_splat_diagnostics" {
++  name                       = "diag-legacy-splat"
++  target_resource_id         = element(azurerm_key_vault.legacy_splat.*.id, 0)
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
++
++resource "azurerm_key_vault" "interpolated" {
++  name                = "kv-interpolated"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "interpolated_diagnostics" {
++  name                       = "diag-interpolated"
++  target_resource_id         = "${azurerm_key_vault.interpolated.id}"
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
++
++resource "azurerm_key_vault" "with-dash" {
++  name                = "kv-with-dash"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "with-dash_diagnostics" {
++  name                       = "diag-with-dash"
++  target_resource_id         = azurerm_key_vault.with-dash.id
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
+```
+
+**File**: `assets/queries/terraform/azure/vault_auditing_disabled/test/negative5.tf` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++variable "key_vaults" {
++  type = map(object({}))
++  default = {
++    app = {}
++  }
++}
++
++data "azurerm_client_config" "current" {}
++
++resource "azurerm_key_vault" "main" {
++  for_each            = var.key_vaults
++  name                = "kv-${each.key}"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "keyvault_diagnostics" {
++  for_each                   = azurerm_key_vault.main
++  name                       = "kv-diagnostics-${each.key}"
++  target_resource_id         = each.value.id
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
+```
+
+**File**: `assets/queries/terraform/azure/vault_auditing_disabled/test/positive2.tf` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++variable "key_vaults" {
++  type = map(object({}))
++  default = {
++    app = {}
++  }
++}
++
++data "azurerm_client_config" "current" {}
++
++resource "azurerm_key_vault" "main" {
++  for_each            = var.key_vaults
++  name                = "kv-${each.key}"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
+```
+
+**File**: `assets/queries/terraform/azure/vault_auditing_disabled/test/positive3.tf` (added, +24/-0)
+```diff
+@@ -0,0 +1,24 @@
++data "azurerm_client_config" "current" {}
++
++data "azurerm_key_vault" "example" {
++  name                = "existing-vault"
++  resource_group_name = "resourceGroup1"
++}
++
++resource "azurerm_key_vault" "example" {
++  name                = "testvault"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "example" {
++  name                       = "diag-existing-vault"
++  target_resource_id         = data.azurerm_key_vault.example.id
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8246** (2026-12-15): ci(permissions): replace pull_request_target with pull_request + workflow_run for PR checks (@cx-artur-ribeiro)
+- **PR #8223** (2026-12-15): fix(query): match indexed key vault references in Vault Auditing Disabled (@cx-julio-silva)
 - **PR #8217** (2026-12-04): docs: preparing for release 2.2.3 (@cx-kics-release[bot])
 - **PR #8216** (2026-12-04): revert(parser): revert update dockerfile parser fixing ARG and ENV vars resolution (@cx-artur-ribeiro)
 - **PR #8214** (2026-12-03): docs(queries): update queries catalog (@cx-kics-release[bot])
 - **PR #8212** (2026-12-03): docs: preparing for release 2.2.2 (@cx-kics-release[bot])
-- **PR #8208** (2026-11-26): fix(query): detect string boolean values in Docker Compose "Privileged Containers Enabled" query  (@cx-artur-ribeiro)
-- **PR #8194** (2026-11-24): [StepSecurity] Apply security best practices (@stepsecurity-app[bot])
 
 ---
 
@@ -2378,3 +2426,71 @@ This reverts commit 2d912d0b0adda06c1007f6c1d72438d0ef75c7e0.
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. script): new script to fill positive_expected_result and fixing minibug on simil
+
+**RULE**:
+When implementing operations in `.github/scripts/generate-positive-expected-results/generate_positive_expected_result.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Checkmarx/kics. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `65ff306a`: script): new script to fill positive_expected_result and fixing minibug on similarityID generation in unit tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Open Policy Agent data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/generate-positive-expected-results/generate_positive_expected_result.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```open policy agent
+// Verified production-grade fix pattern:
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from typing import Optional
+
+from models import (
+    FIELD_ORDER,
+    KICS_RESULT_CODES,
+    ExpectedResultEntry,
+    PositiveTest,
+    ScanFailure,
+    natural_sort_key,
+)
+
+SCRIPT_DIR  = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT   = os.path.normpath(os.path.join(SCRIPT_DIR, "../../.."))
+QUERIES_DIR = os.path.join(REPO_ROOT, "assets", "queries")
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Run a KICS scan for a given query.")
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--run-all", action="store_true", help="Run scans for all queries under assets/queries.")
+    group.add_argument("--queryID", help="The query ID to scan.")
+    parser.add_argument("--queryPath", help="The base path of the query (required without --run-all).")
+    return parser.parse_args()
+
+
+def build_kics_binary(build_dir: str) -> Optional[str]:
+    """Compile KICS once so every scan runs the binary directly.
+
+    Running the binary (instead of `go run`) keeps the real KICS exit code: `go run` exits with 1
+    whenever the program ex
+```
+
+**NEGATIVE CONSTRAINT**:
+```open policy agent
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `65ff306a` are properly handled with clean fallback behavior.

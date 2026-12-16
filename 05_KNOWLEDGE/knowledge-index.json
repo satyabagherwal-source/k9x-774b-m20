@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T05:44:54.864Z",
+  "last_updated": "2026-12-16T05:57:02.281Z",
   "total_verified_learnings": 9330,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36430,
+  "total_items": 36435,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -276366,8 +276366,8 @@
       "slug": "yazinsai-openoats",
       "platform": "github",
       "source_url": "https://github.com/yazinsai/OpenOats",
-      "source_version": "b98897d3",
-      "content_hash": "c1b52599610efd0c57c7415ea662c18606079f3cce32743f72976115abfe1d1c",
+      "source_version": "769130e2",
+      "content_hash": "02a4bc407b072798e1318004e6d62e9541905c9a814890fcb272b1c497105923",
       "dossier_path": "07_PROJECT_LEARNING/yazinsai-openoats-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yazinsai-openoats-learnings.md",
       "promoted_rules": [
@@ -276415,6 +276415,11 @@
           "number": 13074,
           "title": "Meeting list shows at most one hover highlight: the list tracks the hovered row,",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14324,
+          "title": "Release build stamps the release's version; Homebrew cask to 2.5.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276422,7 +276427,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T07:11:17.058Z",
+      "verified_at": "2026-12-16T05:56:49.445Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276476,10 +276481,10 @@
       "relative_path": "08_VERIFICATION/yazinsai-openoats-verification-protocol-empirical-defect-shield-for-yazinsai-ope.md",
       "title": "Verification Protocol: Empirical Defect Shield for yazinsai/OpenOats",
       "repository": "yazinsai/OpenOats",
-      "source_version": "b98897d3",
-      "content_hash": "839ca129b468cbbdefc0106269829095d83c23a9c63c03ccde3a9f307324f2ea",
+      "source_version": "769130e2",
+      "content_hash": "f7da2fbed5d1239eb98d0e970447fb0ffcde0b976307899bca723dfbab5e014b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T07:11:18.221Z"
+      "persisted_at": "2026-12-16T05:56:50.831Z"
     },
     "rule-8765": {
       "learning_id": "rule-8765",
@@ -276539,9 +276544,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yazinsai-openoats-learnings",
       "repository": "yazinsai-openoats-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c29e4105834de002b04cc3d5395ec625477e82e956f18a16a1c7807d661aecd",
+      "content_hash": "c2ffe0dafd9f5c81f1e3c7ee83c47ca234e101873929e1b2a655d7f7d29b9dc6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T07:11:31.226Z"
+      "persisted_at": "2026-12-16T05:57:02.281Z"
     },
     "rule-8766": {
       "learning_id": "rule-8766",
@@ -293875,7 +293880,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mistralai/Timestral-209M",
       "source_version": "hf-mistralai-timestral-209m",
-      "content_hash": "ad9ae4024fa00f6678f944e0f218a9a7d421bff61568379175eb71e45307a6b2",
+      "content_hash": "5b13dde141727787150f5e08022812369d2ef46a9ee20c19bdc01ad103ab55d8",
       "dossier_path": "07_PROJECT_LEARNING/hf-mistralai-timestral-209m-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mistralai-timestral-209m-learnings.md",
       "promoted_rules": [],
@@ -293884,7 +293889,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T03:23:15.887Z",
+      "verified_at": "2026-12-16T05:56:41.954Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293901,9 +293906,9 @@
       "title": "Research & Knowledge Intelligence: mistralai/Timestral-209M Core Invariants",
       "repository": "mistralai/Timestral-209M",
       "source_version": "hf-mistralai-timestral-209m",
-      "content_hash": "d5b248d1d9609f0050a78037b36649425acf2401937a9ad94fcbe83ca6d11e10",
+      "content_hash": "782107995e648fd655b2faf7aa3e195943366176a3780d628984db07712f0760",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T03:23:16.720Z"
+      "persisted_at": "2026-12-16T05:56:42.676Z"
     },
     "rule-8982": {
       "learning_id": "rule-8982",
@@ -293977,9 +293982,9 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-timestral-209m-learnings Core Invariants",
       "repository": "hf-mistralai-timestral-209m-learnings",
       "source_version": "HEAD",
-      "content_hash": "4448dd6c7503b6f465f4a71f0397ff54b31bbd15c138549871df8245f03a4b53",
+      "content_hash": "796cd6a1390a068eb40774ce301b4072afc44455ba89abc30969ff6b92dba46e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T03:23:36.219Z"
+      "persisted_at": "2026-12-16T05:57:00.457Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-invertase-react-native-firebase-lea": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-invertase-react-native-firebase-lea",
@@ -333569,10 +333574,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yazinsai-openoats-technical-construction-intelligence-yazinsai-openoats-core-inv.md",
       "title": "Technical Construction Intelligence: yazinsai/OpenOats Core Invariants",
       "repository": "yazinsai/OpenOats",
-      "source_version": "286e6a23",
-      "content_hash": "5459746fe9595e27480932c4f70906c2d98b97c058a0f935204d8da4e716dc9d",
+      "source_version": "769130e2",
+      "content_hash": "7110878e4f92b25e8480e7a3cc0e48c8a24cbf1268d0de544e0c959ebe39f793",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T05:47:26.318Z"
+      "persisted_at": "2026-12-16T05:56:50.461Z"
     },
     "rule-9758": {
       "learning_id": "rule-9758",
@@ -333792,9 +333797,9 @@
       "title": "Technical Construction Intelligence: yazinsai-openoats-learnings Core Invariants",
       "repository": "yazinsai-openoats-learnings",
       "source_version": "HEAD",
-      "content_hash": "71127a0506fb33395d6963182b2823ef522e22d8bb193a7c5cf3fce130275f15",
+      "content_hash": "0ce6538165e7026ceeeea2e3887c7f73049596050a8fd0f4b6077340af0e536c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-06T05:47:35.885Z"
+      "persisted_at": "2026-12-16T05:57:02.002Z"
     },
     "rule-9761": {
       "learning_id": "rule-9761",
@@ -342967,8 +342972,8 @@
       "slug": "sxyazi-yazi",
       "platform": "github",
       "source_url": "https://github.com/sxyazi/yazi",
-      "source_version": "289b5a17",
-      "content_hash": "4b4d8776304099893668a5d8357fd98152474a5c1b258f8e50e1367b2c15902d",
+      "source_version": "763b8a75",
+      "content_hash": "e72a0d4e5a79138187e3ea211b6ebd9e484800f741de8264939754dca906c751",
       "dossier_path": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "promoted_rules": [
@@ -343028,7 +343033,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T18:15:55.359Z",
+      "verified_at": "2026-12-16T05:56:43.985Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -343043,25 +343048,25 @@
       "rule_number": 9977,
       "title": "block `paste --force`, `link --force`, and `hardlink --force` onto the same file",
       "source_url": "https://github.com/sxyazi/yazi",
-      "source_version": "9d3e1b48",
+      "source_version": "763b8a75",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-11T12:45:54.580Z"
+      "verified_at": "2026-12-16T05:56:43.985Z"
     },
     "candidate_directive-block-paste-force-link-force-and-hardlink-force-onto-the-same-file": {
       "item_id": "candidate_directive-block-paste-force-link-force-and-hardlink-force-onto-the-same-file",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GWOL-block-paste-force-link-force-and-hardlink-force-onto-the-same-file.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-X5UT-block-paste-force-link-force-and-hardlink-force-onto-the-same-file.md",
       "title": "block `paste --force`, `link --force`, and `hardlink --force` onto the same file",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "d078480eeb50d711134ec9b4ba761f4a14cc3b4bcae42b73f151ac2f5289727e",
+      "content_hash": "959098059fe8afb63408d2f0fc64418b4c99c8e6f7b04d3cebe9d52bd821f0b7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T12:49:53.782Z"
+      "persisted_at": "2026-12-16T05:56:59.238Z"
     },
     "domain_intelligence-architecture-intelligence-sxyazi-yazi-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-sxyazi-yazi-core-invariants",
@@ -343082,10 +343087,10 @@
       "relative_path": "08_VERIFICATION/sxyazi-yazi-verification-protocol-empirical-defect-shield-for-sxyazi-yazi.md",
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi/yazi",
       "repository": "sxyazi/yazi",
-      "source_version": "289b5a17",
-      "content_hash": "2984445b60d8744a13d8ecaf0289ded1bcd2c13003ee2a0bf8e054147b69c63e",
+      "source_version": "763b8a75",
+      "content_hash": "5f5c29bd0fbfb89146504c57b10392322ac5542d51ad710f447a8d1a88160d3f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:15:56.818Z"
+      "persisted_at": "2026-12-16T05:56:45.309Z"
     },
     "candidate_directive-add-issue-discovery-source-section-to-bug-report-template": {
       "item_id": "candidate_directive-add-issue-discovery-source-section-to-bug-report-template",
@@ -343133,9 +343138,9 @@
       "title": "Research & Knowledge Intelligence: sxyazi-yazi-learnings Core Invariants",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf8774b2cf38a0c455d6d9ecee082d58d0f099349d8cd83faa937088d35dc335",
+      "content_hash": "4d31ef22b743ffcfd819850301570ab636462b39111fd144efd293945ca7a1ae",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T12:49:54.077Z"
+      "persisted_at": "2026-12-16T05:56:59.535Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sxyazi-yazi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sxyazi-yazi-learnings",
@@ -343145,9 +343150,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi-yazi-learnings",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "48690f34aa051bc34741a5f3deb36102eca59c7fd3f31409e384271a95322c85",
+      "content_hash": "c4c9657ef2ca3b1cfd44f1ec2b6679de732fb889096872553468fd003dc0b01e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:16:13.990Z"
+      "persisted_at": "2026-12-16T05:56:59.813Z"
     },
     "rule-9979": {
       "learning_id": "rule-9979",
@@ -362512,8 +362517,8 @@
       "slug": "checkmarx-kics",
       "platform": "github",
       "source_url": "https://github.com/Checkmarx/kics",
-      "source_version": "79706294",
-      "content_hash": "8243f4a6c9502bc43b11afc4965164bd6ee03eff317bc197f98a692d67122f4e",
+      "source_version": "65ff306a",
+      "content_hash": "cf23e29147b06400108c0d98d540174c5004fd05c3c80bd1862fba006b323fb6",
       "dossier_path": "07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
       "promoted_rules": [
@@ -362541,6 +362546,11 @@
           "number": 12038,
           "title": "docs(queries): update queries catalog",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14325,
+          "title": "new script to fill positive_expected_result and fixing minibug on simil",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -362548,7 +362558,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-05T11:33:54.187Z",
+      "verified_at": "2026-12-16T05:56:54.329Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -362602,10 +362612,10 @@
       "relative_path": "08_VERIFICATION/checkmarx-kics-verification-protocol-empirical-defect-shield-for-checkmarx-kics.md",
       "title": "Verification Protocol: Empirical Defect Shield for Checkmarx/kics",
       "repository": "Checkmarx/kics",
-      "source_version": "021a21ff",
-      "content_hash": "42484a458b062acde2c20d263b988b39ecccaeb1a47ebdb37e6a621bf872d211",
+      "source_version": "65ff306a",
+      "content_hash": "f3a17918f07065d000a615efd5e0bd9f5ab31d632dbade7f17936c8d2d76cce5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:36:04.364Z"
+      "persisted_at": "2026-12-16T05:56:55.677Z"
     },
     "candidate_directive-update-readme-md": {
       "item_id": "candidate_directive-update-readme-md",
@@ -478479,10 +478489,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sxyazi-yazi-research-knowledge-intelligence-sxyazi-yazi-core-invariants.md",
       "title": "Research & Knowledge Intelligence: sxyazi/yazi Core Invariants",
       "repository": "sxyazi/yazi",
-      "source_version": "9d3e1b48",
-      "content_hash": "fd11ac434a2514a9d87f13a600e69ed227889a7f3731902f73c9432a780d47da",
+      "source_version": "763b8a75",
+      "content_hash": "f36d571d6da40264c71d820c4342b285a2cb39a1d574e7121083a9f0a0c2b9e9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T12:45:55.707Z"
+      "persisted_at": "2026-12-16T05:56:45.019Z"
     },
     "rule-13488": {
       "learning_id": "rule-13488",
@@ -510008,6 +510018,70 @@
       "content_hash": "ad1301494177a1aa4024866b3567fcae7ebabd0db8d12efa6c1eea1872bb8ef3",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T05:44:53.984Z"
+    },
+    "rule-14324": {
+      "learning_id": "rule-14324",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14324,
+      "title": "Release build stamps the release's version; Homebrew cask to 2.5.0",
+      "source_url": "https://github.com/yazinsai/OpenOats",
+      "source_version": "769130e2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T05:56:49.445Z"
+    },
+    "candidate_directive-release-build-stamps-the-release-s-version-homebrew-cask-to-2-5-0": {
+      "item_id": "candidate_directive-release-build-stamps-the-release-s-version-homebrew-cask-to-2-5-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X7RB-release-build-stamps-the-release-s-version-homebrew-cask-to-2-5-0.md",
+      "title": "Release build stamps the release's version; Homebrew cask to 2.5.0",
+      "repository": "yazinsai-openoats-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c1078b05239b2ffb3f46c3903cc11dab7c7fd5588f04af493df53989642c8b55",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T05:57:01.703Z"
+    },
+    "rule-14325": {
+      "learning_id": "rule-14325",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14325,
+      "title": "new script to fill positive_expected_result and fixing minibug on simil",
+      "source_url": "https://github.com/Checkmarx/kics",
+      "source_version": "65ff306a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T05:56:54.329Z"
+    },
+    "candidate_directive-new-script-to-fill-positive_expected_result-and-fixing-minibug-on-simil": {
+      "item_id": "candidate_directive-new-script-to-fill-positive_expected_result-and-fixing-minibug-on-simil",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X2LX-new-script-to-fill-positive_expected_result-and-fixing-minibug-on-simil.md",
+      "title": "new script to fill positive_expected_result and fixing minibug on simil",
+      "repository": "Checkmarx/kics",
+      "source_version": "65ff306a",
+      "content_hash": "e74acfcc649fca74833d6dafd29c6708dd9afffd08012cf02b939db1d100e2f3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T05:56:55.031Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-checkmarx-kics-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-checkmarx-kics-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-checkmarx-kics-quality-verification-intelligence-checkmarx-kics-core-invariants.md",
+      "title": "Quality & Verification Intelligence: Checkmarx/kics Core Invariants",
+      "repository": "Checkmarx/kics",
+      "source_version": "65ff306a",
+      "content_hash": "0684aac24b978b67f71d5c97035d2e44db80d66189bcc2af9f2342a1ca1917d3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T05:56:55.334Z"
     }
   },
   "ai-builder-brain": {

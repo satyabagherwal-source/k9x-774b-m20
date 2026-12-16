@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T07:11:30.516Z",
+  "timestamp": "2026-12-16T05:57:01.522Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yazinsai-openoats-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yazinsai-openoats-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T07:11:30.516Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T05:57:01.522Z`  
 > **Learning ID**: `LEARN-EVO-yazinsai-openoats-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yazinsai-openoats-learnings.md`  
 > **Source**: github ([https://github.com/yazinsai/OpenOats](https://github.com/yazinsai/OpenOats))  
-> **Source Version**: `b98897d3`  
+> **Source Version**: `769130e2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T07:11:15.826Z  
+> **Timestamp**: 2026-12-16T05:56:48.112Z  
 > **Learning ID**: `learn-github-yazinsai-openoats`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yazinsai-openoats-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yazinsai/OpenOats](https://github.com/yazinsai/OpenOats))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T07:11:15.819Z  
+> **Harvest Timestamp**: 2026-12-16T05:56:48.107Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A beautiful, minimal meeting recorder for Mac. Press Start, and after Stop you get Notes and a transcript in one markdown file. On-device, free and open source.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2698 stars
+- **Stars / Engagement**: 2710 stars
 
 ---
 
@@ -308,7 +308,7 @@ extension TranscriptionBackend {
 
 /// A language model that only ever sees text: system + user prompt in, text out.
 public protocol NotesBackend: Sendable {
-    /// Short name recorded in `meeting.json`, e.g. `openai-compatible:gpt-4.1-mini`.
+    /// Short name recorded in `meeting.json`, e.g. `openai-compatible:gpt-6-luna`.
     var name: String { get }
     /// Approximate context size in tokens, used to decide when to summarise in pieces.
     var contextTokens: Int { get }
@@ -915,11 +915,11 @@ public struct GeminiTranscription: TranscriptionBackend {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #792** (2026-12-07): **Cohere Transcribe 2 as a transcription Preset**
-  *Symptoms*: Adds **Cohere** to the transcription Presets (`cohere-transcribe-2.0` on `https://api.cohere.com/v2`), using the existing OpenAI-style backend.  Cohere's endpoint differs from OpenAI's in four ways, all handled when the model starts with `cohere-`: - No m4a: chunks upload as FLAC, 10 min each (~1 MB/min, under the 25 MB cap). - `language` is required: sends `auto` when none is set. - `timestamp_granularities[]` must be `word`. - `segments` comes back empty: segments are built from the word timings, split at sentence ends and pauses of 1 s or more.  Other OpenAI-style servers send the same request as before.  Tested: unit tests for the request and the word grouping, plus one live run of the backend against Cohere's API (FLAC upload, auto language, sentences with timings).
+- **Issue #801** (2026-12-13): **Notes presets: OpenAI and Requesty move to gpt-6-luna before the 14 Jan 2027 shutdown**
+  *Symptoms*: Fixes #793.  OpenAI's deprecations page lists `gpt-4.1-mini` and `gpt-4o-mini` for shutdown on 14 Jan 2027, with `gpt-6-luna` as the replacement. The OpenAI notes preset used `gpt-4.1-mini` and the Requesty preset used `openai/gpt-4o-mini`, so both now use gpt-6-luna. People who picked a preset and left the model field empty get the new model automatically. A model someone typed in themselves is left alone.  Checked: `gpt-6-luna` is listed by the OpenAI models API (`shutdown_date: null`) and by Requesty's model list (`openai/gpt-6-luna`). A streaming Chat Completions request with the same body shape OpenOats sends (messages, `stream`, model) answered through OpenRouter. Our OpenAI keys have no credits, so I couldn't call OpenAI directly.
 
-- **Issue #791** (2026-12-07): **Meeting list shows at most one hover highlight**
-  *Symptoms*: Selecting a meeting could leave the previous row grey. That grey was a stuck hover, not a second selection: each row kept its own hover flag, and macOS skips the mouse-exit event when the list moves under a cursor that isn't moving (for example, the scroll that follows a selection). #787 fixed the selection highlight only.  - The list now keeps a single hovered row id, so only one row can show the hover highlight. Hovering any row clears the stale one. - `build_swift_app.sh` deletes the installed app before copying the new one. Copying over a release build left its extra resource files in the bundle, which broke the signature, and the app wouldn't launch (launchd error 162).  Tested on the installed build: clicked through several rows and each time only the clicked row was highlighted.
+- **Issue #800** (2026-12-13): **Anonymous usage stats: Meetings count and length, users, language and region**
+  *Symptoms*: Sends two anonymous events to a new OpenOats PostHog project (us.posthog.com, project 814323):  - `app_launched` - `meeting_recorded` with `minutes` and the Meeting's `language`, sent at Stop (recorded Meetings only, not imports or re-processing)  Every event carries a random install ID (`usageID` in UserDefaults, for counting users), the app version, the macOS version, the Mac's region setting (`Locale.current.region`) and its first preferred language. No audio, text, titles, names or accounts are sent. GeoIP is turned off for each event and the project discards IP addresses, so the country comes from the Mac's region setting, not the network.  On by default. "Share anonymous usage stats" in Settings › Advanced turns it off. The README's privacy section now describes this. It's skipped in `swift run` and UI tests.  Tested on the installed release build: launched it and made a 70 s recording through `openoats://start` / `stop`. PostHog received `app_launched` and `meeting_recorded` (minutes 1, language en) with no `$ip`. Ingestion took about 5 minutes.  risk:high: this changes the privacy promise and the default data flow, so it needs the maintainer's approval before merge.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -936,70 +936,45 @@ public struct GeminiTranscription: TranscriptionBackend {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8a35d1bf` (2026-12-07)
-**Commit Message**: Meeting list shows at most one hover highlight: the list tracks the hovered row, since a row's own hover flag stayed on when the list moved under a still cursor. Build script replaces the installed app instead of copying over it, which left stale files that broke its signature (#791)
+### Incident Patch 1: `bdc32719` (2026-12-13)
+**Commit Message**: Release build stamps the release's version; Homebrew cask to 2.5.0 (#798)
 
-**File**: `OpenOats/Sources/OpenOats/MeetingsWindow.swift` (modified, +5/-3)
+* Release build stamps the release's version instead of guessing from git tags, which picked a test tag on the same commit
+
+* Homebrew cask: 2.5.0
+
+**File**: `.github/workflows/release-dmg.yml` (modified, +1/-0)
 ```diff
-@@ -11,6 +11,8 @@ struct MeetingsWindow: View {
-     @State private var problem: String?
-     @State private var dropping = false
-     @FocusState private var listFocused: Bool
-+    // One hovered row for the whole list: a row's own hover flag stays on when the list moves under a still cursor.
-+    @State private var hovered: String?
- 
-     private var notesFolder: URL { model.settings.load().notesFolder }
-     private var selected: MeetingEntry? { entries.first { $0.id == model.selection } }
-@@ -92,8 +94,9 @@ struct MeetingsWindow: View {
-     }
- 
-     private func row(_ entry: MeetingEntry, recent: Bool) -> some View {
--        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused)
-+        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused, hover: hovered == entry.id)
-             .id(entry.id)
-+            .onHover { inside in if inside { hovered = entry.id } else if hovered == entry.id { hovered = nil } }
-             .onTapGesture { select(entry) }
-             .contextMenu { actions(entry) }
-             .accessibilityAction { select(entry) }
-@@ -197,7 +200,7 @@ struct MeetingRow: View {
-     let recent: Bool
-     let selected: Bool
-     let focused: Bool
--    @State private var hover = false
-+    let hover: Bool
- 
-     var body: some View {
-         VStack(alignment: .leading, spacing: 3) {
-@@ -226,7 +229,6 @@ struct MeetingRow: View {
-             }
-         }
-         .contentShape(Rectangle())
--        .onHover { hover = $0 }
-         .animation(Theme.fade, value: hover)
-         .animation(Theme.gentle, value: entry.state)
-         .accessibilityElement(children: .contain)
+@@ -101,6 +101,7 @@ jobs:
+         env:
+           CODESIGN_IDENTITY: ${{ env.CODESIGN_IDENTITY }}
+           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
++          APP_VERSION: ${{ env.RELEASE_VERSION }} # not git describe, which can pick another tag on the same commit
+         run: |
+           chmod +x scripts/build_swift_app.sh
+           ./scripts/build_swift_app.sh
 ```
 
-**File**: `scripts/build_swift_app.sh` (modified, +2/-0)
+**File**: `Casks/openoats.rb` (modified, +2/-2)
 ```diff
-@@ -197,6 +197,8 @@ fi
- if [[ "$SKIP_INSTALL" == "1" ]]; then
-   echo "Skipping installation to /Applications"
- else
-+  # Replace, not merge: files left from an older bundle break its code signature.
-+  rm -rf "/Applications/$APP_NAME.app"
-   cp -R "$APP_DIR" /Applications/
-   echo "Installed to /Applications/$APP_NAME.app"
- fi
+@@ -1,6 +1,6 @@
+ cask "openoats" do
+-  version "2.1.0"
+-  sha256 "d8c1e7377f5ca479567b6301d69fe32430b4da848b5f0faad90d718efd090c39"
++  version "2.5.0"
++  sha256 "d4a7aae628223263c5671aba3522d4fab36dce511ef4230a78292307eaff0b31"
+ 
+   url "https://github.com/yazinsai/OpenOats/releases/download/v#{version}/OpenOats.dmg"
+   name "OpenOats"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #792** (2026-12-07): Cohere Transcribe 2 as a transcription Preset (@yazinsai)
-- **PR #791** (2026-12-07): Meeting list shows at most one hover highlight (@yazinsai)
-- **PR #790** (2026-12-06): Default the Anthropic notes backend to claude-sonnet-4-6 (@emreyoleridev)
-- **PR #788** (2026-12-05): Recorder appends audio as it arrives so other apps can read a call live (@yazinsai)
-- **PR #787** (2026-12-02): Keep the Meeting list highlight on the selected row when a notification opens the window (@yazinsai)
-- **PR #786** (2026-11-24): Rebuild a mic the headset rebound; don't blame mics for route changes; pad tracks at Stop (@yazinsai)
+- **PR #801** (2026-12-13): Notes presets: OpenAI and Requesty move to gpt-6-luna before the 14 Jan 2027 shutdown (@yazinsai)
+- **PR #800** (2026-12-13): Anonymous usage stats: Meetings count and length, users, language and region (@yazinsai)
+- **PR #799** (2026-12-13): Homebrew cask always installs the latest release (@yazinsai)
+- **PR #798** (2026-12-13): Release build stamps the release's version; Homebrew cask to 2.5.0 (@yazinsai)
+- **PR #797** (2026-12-13): Add sponsor section and FUNDING.yml (@yazinsai)
+- **PR #796** (closed): Update Homebrew cask for 2.4.0 (@HNKNTA)
 
 ---
 
@@ -1019,37 +994,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Meeting list shows at most one hover highlight: the list tracks the hovered row,
+## X. Release build stamps the release's version; Homebrew cask to 2.5.0
 
 **RULE**:
-When implementing operations in `OpenOats/Sources/OpenOats/MeetingsWindow.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yazinsai/OpenOats. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release-dmg.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yazinsai/OpenOats. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8a35d1bf`: Meeting list shows at most one hover highlight: the list tracks the hovered row, since a row's own hover flag stayed on when the list moved under a still cursor. Build script replaces the installed app instead of copying over it, which left stale files that broke its signature. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bdc32719`: Release build stamps the release's version; Homebrew cask to 2.5.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `OpenOats/Sources/OpenOats/MeetingsWindow.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release-dmg.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    // One hovered row for the whole list: a row's own hover flag stays on when the list moves under a still cursor.
-    @State private var hovered: String?
-        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused, hover: hovered == entry.id)
-            .onHover { inside in if inside { hovered = entry.id } else if hovered == entry.id { hovered = nil } }
-    let hover: Bool
+          APP_VERSION: ${{ env.RELEASE_VERSION }} # not git describe, which can pick another tag on the same commit
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        MeetingRow(entry: entry, recent: recent, selected: entry.id == model.selection, focused: listFocused)
-    @State private var hover = false
-        .onHover { hover = $0 }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8a35d1bf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bdc32719` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

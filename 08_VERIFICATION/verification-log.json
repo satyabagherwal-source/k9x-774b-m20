@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-LFLT",
-    "timestamp": "2026-12-14T02:00:34.625Z",
-    "repository": "open-ani/animeko",
-    "learningId": "learn-github-open-ani-animeko",
-    "contentHash": "d9e380074d0605e13814a9dc9f57f365a8da94d4f46d33194d500f90807a1cda",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-LM4B",
-    "timestamp": "2026-12-14T02:00:43.067Z",
-    "repository": "GreptimeTeam/greptimedb",
-    "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "f17b734cba2a2c94cfaa4e7ce6cea94202b2da6c83e00eb75904f515deddc1bd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-LN48",
-    "timestamp": "2026-12-14T02:00:44.360Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "197509ba8c3fe5abaa8366f55d4755efa382b449dcb24f0b43f8d2fe1c1263c4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-2JYC",
-    "timestamp": "2026-12-14T02:13:53.412Z",
-    "repository": "Qwen/Qwen3-VL-8B-Instruct",
-    "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-    "contentHash": "09af74201ddfd3e7e73de86a298261edd78d97ef214ff86df8b4d349c1e3b638",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-2WP5",
     "timestamp": "2026-12-14T02:14:09.929Z",
     "repository": "ydb-platform/ydb",
@@ -7492,6 +7432,66 @@
     "contentHash": "8e75a19bfff6bed7b3c3adcca3f4ba594d39f01f895d7f0310e948a4f6d96305",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-WSSL",
+    "timestamp": "2026-12-16T05:56:42.309Z",
+    "repository": "mistralai/Timestral-209M",
+    "learningId": "learn-huggingface-mistralai-timestral-209m",
+    "contentHash": "5b13dde141727787150f5e08022812369d2ef46a9ee20c19bdc01ad103ab55d8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-WUD8",
+    "timestamp": "2026-12-16T05:56:44.348Z",
+    "repository": "sxyazi/yazi",
+    "learningId": "learn-github-sxyazi-yazi",
+    "contentHash": "e72a0d4e5a79138187e3ea211b6ebd9e484800f741de8264939754dca906c751",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-WYKQ",
+    "timestamp": "2026-12-16T05:56:49.802Z",
+    "repository": "yazinsai/OpenOats",
+    "learningId": "learn-github-yazinsai-openoats",
+    "contentHash": "02a4bc407b072798e1318004e6d62e9541905c9a814890fcb272b1c497105923",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-X2CB",
+    "timestamp": "2026-12-16T05:56:54.683Z",
+    "repository": "Checkmarx/kics",
+    "learningId": "learn-github-checkmarx-kics",
+    "contentHash": "cf23e29147b06400108c0d98d540174c5004fd05c3c80bd1862fba006b323fb6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

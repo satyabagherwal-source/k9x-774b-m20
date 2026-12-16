@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T05:44:54.542Z",
-  "total_records": 4168,
+  "last_updated": "2026-12-16T05:57:02.002Z",
+  "total_records": 4169,
   "domains": {
     "A": {
       "total": 45,
@@ -3815,7 +3815,7 @@
       ]
     },
     "K": {
-      "total": 337,
+      "total": 338,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4153,7 +4153,8 @@
         "domain_intelligence-quality-verification-intelligence-aquasecurity-trivy-core-invariants",
         "domain_intelligence-quality-verification-intelligence-aquasecurity-trivy-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-tuist-tuist-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-tuist-tuist-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-tuist-tuist-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-checkmarx-kics-core-invariants"
       ]
     },
     "L": {
@@ -29860,8 +29861,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Timestral-209M Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-timestral-209m-research-knowledge-intelligence-mistralai-timestral-.md",
       "repository": "mistralai/Timestral-209M",
-      "content_hash": "d5b248d1d9609f0050a78037b36649425acf2401937a9ad94fcbe83ca6d11e10",
-      "created_at": "2026-12-08T03:23:16.720Z"
+      "content_hash": "782107995e648fd655b2faf7aa3e195943366176a3780d628984db07712f0760",
+      "created_at": "2026-12-16T05:56:42.676Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-timestral-209m-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-timestral-209m-learnings-core-invar",
@@ -29869,8 +29870,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-timestral-209m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-timestral-209m-learnings-research-knowledge-intelligence-hf-mistral.md",
       "repository": "hf-mistralai-timestral-209m-learnings",
-      "content_hash": "4448dd6c7503b6f465f4a71f0397ff54b31bbd15c138549871df8245f03a4b53",
-      "created_at": "2026-12-08T03:23:36.219Z"
+      "content_hash": "796cd6a1390a068eb40774ce301b4072afc44455ba89abc30969ff6b92dba46e",
+      "created_at": "2026-12-16T05:57:00.457Z"
     },
     "domain_intelligence-content-information-intelligence-tursodatabase-turso-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tursodatabase-turso-core-invariants",
@@ -39456,8 +39457,8 @@
       "title": "Technical Construction Intelligence: yazinsai/OpenOats Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yazinsai-openoats-technical-construction-intelligence-yazinsai-openoats-core-inv.md",
       "repository": "yazinsai/OpenOats",
-      "content_hash": "5459746fe9595e27480932c4f70906c2d98b97c058a0f935204d8da4e716dc9d",
-      "created_at": "2026-12-06T05:47:26.318Z"
+      "content_hash": "7110878e4f92b25e8480e7a3cc0e48c8a24cbf1268d0de544e0c959ebe39f793",
+      "created_at": "2026-12-16T05:56:50.461Z"
     },
     "domain_intelligence-technical-construction-intelligence-comfy-org-moss-image-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-comfy-org-moss-image-core-invariants",
@@ -39526,8 +39527,8 @@
       "title": "Technical Construction Intelligence: yazinsai-openoats-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yazinsai-openoats-learnings-technical-construction-intelligence-yazinsai-openoat.md",
       "repository": "yazinsai-openoats-learnings",
-      "content_hash": "71127a0506fb33395d6963182b2823ef522e22d8bb193a7c5cf3fce130275f15",
-      "created_at": "2026-12-06T05:47:35.885Z"
+      "content_hash": "0ce6538165e7026ceeeea2e3887c7f73049596050a8fd0f4b6077340af0e536c",
+      "created_at": "2026-12-16T05:57:02.002Z"
     },
     "domain_intelligence-architecture-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-etcd-io-etcd-core-invariants",
@@ -41660,8 +41661,8 @@
       "title": "Research & Knowledge Intelligence: sxyazi-yazi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sxyazi-yazi-learnings-research-knowledge-intelligence-sxyazi-yazi-learnings-core.md",
       "repository": "sxyazi-yazi-learnings",
-      "content_hash": "cf8774b2cf38a0c455d6d9ecee082d58d0f099349d8cd83faa937088d35dc335",
-      "created_at": "2026-12-11T12:49:54.077Z"
+      "content_hash": "4d31ef22b743ffcfd819850301570ab636462b39111fd144efd293945ca7a1ae",
+      "created_at": "2026-12-16T05:56:59.535Z"
     },
     "domain_intelligence-architecture-intelligence-yashabcyber7-nexadroid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yashabcyber7-nexadroid-core-invariants",
@@ -67540,8 +67541,8 @@
       "title": "Research & Knowledge Intelligence: sxyazi/yazi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-sxyazi-yazi-research-knowledge-intelligence-sxyazi-yazi-core-invariants.md",
       "repository": "sxyazi/yazi",
-      "content_hash": "fd11ac434a2514a9d87f13a600e69ed227889a7f3731902f73c9432a780d47da",
-      "created_at": "2026-12-11T12:45:55.707Z"
+      "content_hash": "f36d571d6da40264c71d820c4342b285a2cb39a1d574e7121083a9f0a0c2b9e9",
+      "created_at": "2026-12-16T05:56:45.019Z"
     },
     "domain_intelligence-technical-construction-intelligence-edge0-audio8-asr-infinite-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-edge0-audio8-asr-infinite-core-invariants",
@@ -74329,6 +74330,15 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T05:18:00.915Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-checkmarx-kics-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-checkmarx-kics-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: Checkmarx/kics Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-checkmarx-kics-quality-verification-intelligence-checkmarx-kics-core-invariants.md",
+      "repository": "Checkmarx/kics",
+      "content_hash": "0684aac24b978b67f71d5c97035d2e44db80d66189bcc2af9f2342a1ca1917d3",
+      "created_at": "2026-12-16T05:56:55.334Z"
     }
   }
 }

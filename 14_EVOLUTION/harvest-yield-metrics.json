@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T05:44:44.233Z",
-  "total_cycles_completed": 18190,
-  "total_learnings_persisted": 18190,
-  "total_rules_promoted": 15504,
+  "last_updated": "2026-12-16T05:56:54.696Z",
+  "total_cycles_completed": 18194,
+  "total_learnings_persisted": 18194,
+  "total_rules_promoted": 15507,
   "history": [
-    {
-      "timestamp": "2026-12-15T10:36:04.375Z",
-      "repository": "ClickHouse/ClickHouse",
-      "learningId": "learn-github-clickhouse-clickhouse",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T10:59:19.073Z",
-      "repository": "ArchiveBox/ArchiveBox",
-      "learningId": "learn-github-archivebox-archivebox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T10:59:21.117Z",
-      "repository": "duongductrong/Snapzy",
-      "learningId": "learn-github-duongductrong-snapzy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T11:22:57.219Z",
-      "repository": "gardener/gardener",
-      "learningId": "learn-github-gardener-gardener",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T11:23:02.773Z",
       "repository": "tursodatabase/turso",
@@ -1403,6 +1375,34 @@
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T05:56:42.322Z",
+      "repository": "mistralai/Timestral-209M",
+      "learningId": "learn-huggingface-mistralai-timestral-209m",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T05:56:44.359Z",
+      "repository": "sxyazi/yazi",
+      "learningId": "learn-github-sxyazi-yazi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T05:56:49.815Z",
+      "repository": "yazinsai/OpenOats",
+      "learningId": "learn-github-yazinsai-openoats",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T05:56:54.696Z",
+      "repository": "Checkmarx/kics",
+      "learningId": "learn-github-checkmarx-kics",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

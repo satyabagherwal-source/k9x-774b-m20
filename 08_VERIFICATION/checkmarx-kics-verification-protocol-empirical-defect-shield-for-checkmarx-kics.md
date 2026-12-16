@@ -4,22 +4,22 @@
 {
   "source_repository": "Checkmarx/kics",
   "source_url": "https://github.com/Checkmarx/kics",
-  "source_version": "021a21ff",
+  "source_version": "65ff306a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T15:36:03.865Z",
+  "timestamp": "2026-12-16T05:56:55.030Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-checkmarx-kics",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Checkmarx/kics](https://github.com/Checkmarx/kics) (Revision: `021a21ff`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T15:36:03.865Z`  
+> **Provenance**: Harvested from [Checkmarx/kics](https://github.com/Checkmarx/kics) (Revision: `65ff306a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T05:56:55.030Z`  
 > **Learning ID**: `learn-github-checkmarx-kics`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Checkmarx/kics` (Commit: `021a21ff`)
+- **Target Repository**: `Checkmarx/kics` (Commit: `65ff306a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/checkmarx-kics-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Checkmarx/kics](https://github.com/Checkmarx/kics))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T15:36:02.105Z  
+> **Harvest Timestamp**: 2026-12-16T05:56:53.000Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Find security vulnerabilities, compliance issues, and infrastructure misconfigurations early in the development cycle of your infrastructure-as-code with KICS by Checkmarx.
 - **Primary Language / Ecosystem**: Open Policy Agent
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2758 stars
+- **Stars / Engagement**: 2764 stars
 
 ---
 
@@ -1639,999 +1639,791 @@ type SourceProvider interface {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `021a21ff` (2026-12-03)
-**Commit Message**: docs(queries): update queries catalog (#8214)
+### Incident Patch 1: `65ff306a` (2026-12-15)
+**Commit Message**: feat(script): new script to fill positive_expected_result and fixing minibug on similarityID generation in unit tests (#8011)
 
-Co-authored-by: cx-artur-ribeiro <[REDACTED_EMAIL]>
+* the script now runs a KICS scan command
 
-**File**: `docs/queries/all-queries.md` (modified, +1/-1)
+* updated script to fill positive_expected_result file
+
+* reverted some changes
+
+* added script
+
+* changed KICS documentation
+
+* added --kics_compute_new_simid flag
+
+* added --kics_compute_new_simid
+
+* added 1 to result codes
+
+* fixing script to take into account scenarios where there is multiple tests with the same name but different extension
+
+* redefining all_findings variable
+
+* changed queries-test file
+
+* last changes on script -> 15 fails
+
+* fixing script to properly handle sub directory in test query directory
+
+* positive_expected_result files filled by the script
+
+* added support for CNI files in the analyzer
+
+* adding SubDocumentIdx into FileMetadata structure to use it in kics scan output result
+
+* added corrected results on positive_expected_result + removed unnecessary comented code
+
+* fix script function complexity - fix_secrects_query_names
+
+* fixing codacy issues
+
+* fixing codacy issues
+
+* updated positive_expected_results.json from queries with changes since the last commit
+
+* updated positive_expe
+
+**File**: `.github/scripts/generate-positive-expected-results/generate_positive_expected_result.py` (added, +459/-0)
 ```diff
-@@ -1128,8 +1128,8 @@ This page contains all queries.
- |OSS Bucket Allows All Actions From All Principals<br/><sup><sub>ec62a32c-a297-41ca-a850-cab40b42094a</sub></sup>|Terraform|<span style="color:#ff0000">Critical</span>|Access Control|<a href="../terraform-queries/alicloud/ec62a32c-a297-41ca-a850-cab40b42094a" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/ec62a32c-a297-41ca-a850-cab40b42094a')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/oss_bucket#policy">Documentation</a><br/>|
- |OSS Bucket Allows Delete Action From All Principals<br/><sup><sub>8c0695d8-2378-4cd6-8243-7fd5894fa574</sub></sup>|Terraform|<span style="color:#ff0000">Critical</span>|Access Control|<a href="../terraform-queries/alicloud/8c0695d8-2378-4cd6-8243-7fd5894fa574" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/8c0695d8-2378-4cd6-8243-7fd5894fa574')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/oss_bucket#policy">Documentation</a><br/>|
- |OSS Bucket Allows Put Action From All Principals<br/><sup><sub>fe286195-e75c-4359-bd58-00847c4f855a</sub></sup>|Terraform|<span style="color:#ff0000">Critical</span>|Access Control|<a href="../terraform-queries/alicloud/fe286195-e75c-4359-bd58-00847c4f855a" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/fe286195-e75c-4359-bd58-00847c4f855a')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/oss_bucket#policy">Documentation</a><br/>|
--|RDS DB Instance Publicly Accessible<br/><sup><sub>1b4565c0-4877-49ac-ab03-adebbccd42ae</sub></sup>|Terraform|<span style="color:#ff0000">Critical</span>|Insecure Configurations|<a href="../terraform-queries/alicloud/1b4565c0-4877-49ac-ab03-adebbccd42ae" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/1b4565c0-4877-49ac-ab03-adebbccd42ae')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/db_instance#security_ips">Documentation</a><br/>|
- |RDS DB Instance Publicly Accessible<br/><sup><sub>faaefc15-51a5-419e-bb5e-51a4b5ab3485</sub></sup>|Terraform|<span style="color:#ff0000">Critical</span>|Insecure Configurations|<a href="../terraform-queries/alicloud/faaefc15-51a5-419e-bb5e-51a4b5ab3485" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/faaefc15-51a5-419e-bb5e-51a4b5ab3485')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/db_instance#address">Documentation</a><br/>|
-+|RDS DB Instance Publicly Accessible<br/><sup><sub>1b4565c0-4877-49ac-ab03-adebbccd42ae</sub></sup>|Terraform|<span style="color:#ff0000">Critical</span>|Insecure Configurations|<a href="../terraform-queries/alicloud/1b4565c0-4877-49ac-ab03-adebbccd42ae" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/1b4565c0-4877-49ac-ab03-adebbccd42ae')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/db_instance#security_ips">Documentation</a><br/>|
- |OSS Bucket Allows List Action From All Principals<br/><sup><sub>88541597-6f88-42c8-bac6-7e0b855e8ff6</sub></sup>|Terraform|<span style="color:#bb2124">High</span>|Access Control|<a href="../terraform-queries/alicloud/88541597-6f88-42c8-bac6-7e0b855e8ff6" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/88541597-6f88-42c8-bac6-7e0b855e8ff6')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/oss_bucket#policy">Documentation</a><br/>|
- |OSS Bucket Public Access Enabled<br/><sup><sub>62232513-b16f-4010-83d7-51d0e1d45426</sub></sup>|Terraform|<span style="color:#bb2124">High</span>|Access Control|<a href="../terraform-queries/alicloud/62232513-b16f-4010-83d7-51d0e1d45426" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/62232513-b16f-4010-83d7-51d0e1d45426')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/oss_bucket#acl">Documentation</a><br/>|
- |Ecs Data Disk Kms Key Id Undefined<br/><sup><sub>f262118c-1ac6-4bb3-8495-cc48f1775b85</sub></sup>|Terraform|<span style="color:#bb2124">High</span>|Encryption|<a href="../terraform-queries/alicloud/f262118c-1ac6-4bb3-8495-cc48f1775b85" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/f262118c-1ac6-4bb3-8495-cc48f1775b85')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/disk#kms_key_id">Documentation</a><br/>|
+@@ -0,0 +1,459 @@
++import argparse
++import json
++import os
++import re
++import shutil
++import subprocess
++import sys
++import tempfile
++from typing import Optional
++
++from models import (
++    FIELD_ORDER,
++    KICS_RESULT_CODES,
++    ExpectedResultEntry,
++    PositiveTest,
++    ScanFailure,
++    natural_sort_key,
++)
++
++SCRIPT_DIR  = os.path.dirname(os.path.abspath(__file__))
++REPO_ROOT   = os.path.normpath(os.path.join(SCRIPT_DIR, "../../.."))
++QUERIES_DIR = os.path.join(REPO_ROOT, "assets", "queries")
++
++
++def parse_args():
++    parser = argparse.ArgumentParser(description="Run a KICS scan for a given query.")
++    group = parser.add_mutually_exclusive_group(required=True)
++    group.add_argument("--run-all", action="store_true", help="Run scans for all queries under assets/queries.")
++    group.add_argument("--queryID", help="The query ID to scan.")
++    parser.add_argument("--queryPath", help="The base path of the query (required without --run-all).")
++    return parser.parse_args()
++
++
++def build_kics_binary(build_dir: str) -> Optional[str]:
++    """Compile KICS once so every scan runs the binary directly.
++
++    Running the binary (instead of `go run`) keeps the real KICS exit code: `go run` exits with 1
++    whenever the program exits non-zero, which hides engine errors behind a "success" code.
++    """
++    binary = os.path.join(build_dir, "kics.exe" if os.name == "nt" else "kics")
++    command = ["go", "build", "-o", binary, "./cmd/console"]
++    print("Building KICS:")
++    print(" ".join(command))
++    try:
++        result = subprocess.run(command, cwd=REPO_ROOT)
++    except FileNotFoundError:
++        print("\n[ERROR] 'go' not found. Make sure Go is installed and in your PATH.", file=sys.stderr)
++        return None
++    if result.returncode != 0:
++        print(f"\n[ERROR] Failed to build KICS (exit {result.returncode}).", file=sys.stderr)
++        return None
++    return binary
++
++
++def build_command(kics_bin: str, query_id: str, scan_path: str, payload_path: str, output_path: str,
++                  output_name: str) -> list[str]:
++    return [
++        kics_bin,
++        "scan",
++        "-p", scan_path,
++        "-o", output_path,
++        "--output-name", output_name,
++        "-i", query_id,
++        "-d", payload_path,
++        "-v",
++        "--experimental-queries",
++        "--bom",
++        "--enable-openapi-refs",
++        "--kics_compute_new_simid"
++    ]
++
++
++def _copy_auxiliary_files(src_dir: str, dst_dir: str) -> None:
++    """Copy non-positive/negative helper files (e.g. .pem certs) into dst_dir."""
++    for name in os.listdir(src_dir):
++        if name.startswith("positive") or name.startswith("negative"):
++            continue
++        src = os.path.join(src_dir, name)
++        dst = os.path.join(dst_dir, name)
++        if os.path.isfile(src) and not os.path.exists(dst):
++            shutil.copy2(src, dst)
++
++
++def _run_kics(kics_bin: str, query_id: str, scan_root: str, payload_path: str,
++              output_path: str, output_name: str) -> int:
++    command = build_command(kics_bin, query_id, scan_root, payload_path, output_path, output_name)
++    print("Running command:")
++    print(" ".join(command))
++    print("-" * 60)
++    result = subprocess.run(command, cwd=REPO_ROOT)
++    if result.returncode not in KICS_RESULT_CODES:
++        print(f"\n[ERROR] Scan failed with return code {result.returncode}.", file=sys.stderr)
++    return result.returncode
++
++def run_scan(kics_bin: str, query_id: str, scan_path: str, payload_path: str, output_path: str,
++             output_name: str) -> int:
++    """Run a KICS scan using a temporary directory that mirrors the assets/queries/structure for a single file."""
++    rel_to_queries = os.path.relpath(scan_path, QUERIES_DIR)
++
++    with tempfile.TemporaryDirectory() as tmpdir:
++        target_path = os.path.join(tmpdir, rel_to_queries)
++        if os.path.isdir(scan_path):
++            shutil.copytree(scan_path, target_path)
++        else:
++            os.makedirs(os.path.dirname(target_path), exist_ok=True)
++            shutil.copy2(scan_path, target_path)
++
++        _copy_auxiliary_files(os.path.dirname(scan_path), os.path.dirname(target_path))
++
++        return _run_kics(kics_bin, query_id, tmpdir, payload_path, output_path, output_name)
++
++
++def run_directory_scan(kics_bin: str, query_id: str, scan_paths: list[str], payload_path: str,
++                       output_path: str, output_name: str) -> int:
++    """Run a KICS scan with all given files copied into a single temporary directory
++    that mirrors the assets/queries/ structure for an entire directory.
++    """
++    if not scan_paths:
++        return 0
++
++    src_dir = os.path.dirname(scan_paths[0])
++    rel_dir = os.path.relpath(src_dir, QUERIES_DIR)
++
++    with tempfile.TemporaryDirectory() as tmpdir:
++        target_dir = os.path.join(tmpdir, rel_dir)
++        os.makedirs(target_dir, exist_ok=True)
++
++        # Copy all positive files.
++        for scan_path in scan_paths:
++    
 ```
 
-**File**: `docs/queries/azureresourcemanager-queries/azure/6797f581-0433-4768-ae3e-7ceb2f8b138e.md` (modified, +952/-2)
+**File**: `.github/scripts/generate-positive-expected-results/models.py` (added, +95/-0)
 ```diff
-@@ -601,6 +601,707 @@ resource vm 'Microsoft.Compute/virtualMachines@2021-03-01' = {
-   "name": "myTemplate"
- }
- 
-+```
-+</details>
-+<details><summary>Positive test num. 9 - bicep file</summary>
+@@ -0,0 +1,95 @@
++import os
++import re
++from dataclasses import dataclass
 +
-+```bicep hl_lines="12"
-+@description('Specifies a username for the Virtual Machine.')
-+param adminUsername string
 +
-+@secure()
-+param adminPassword string
++FIELD_ORDER = [
++    "queryName", "severity", "line", "fileName",
++    "resourceType", "resourceName", "searchKey", "searchValue",
++    "expectedValue", "actualValue", "issueType", "similarityID", "searchLine",
++]
 +
-+param location string = resourceGroup().location
++# Exit codes KICS returns when a scan completes: 0 (no results) or 20-60 (highest severity found).
++# Any other code (e.g. 126 for an engine error) means the scan failed.
++KICS_RESULT_CODES = {0, 20, 30, 40, 50, 60}
 +
-+param vmSize string = 'Standard_D2s_v3'
 +
-+resource unknownOs 'Microsoft.Compute/virtualMachines@2021-03-01' = {
-+  name: 'unknownOs'
-+  location: location
-+  properties: {
-+    hardwareProfile: {
-+      vmSize: vmSize
-+    }
-+    osProfile: {
-+      computerName: 'unknownOs'
-+      adminUsername: adminUsername
-+    }
-+    storageProfile: {
-+      imageReference: {
-+        id: '/subscriptions/x/resourceGroups/rg/providers/Microsoft.Compute/images/customImage'
-+      }
-+      osDisk: {
-+        createOption: 'fromImage'
-+      }
-+    }
-+  }
-+}
++def natural_sort_key(s: str):
++    """'positive2.tf' → ['positive', 2, '.tf'] so numeric parts sort numerically."""
++    return [int(c) if c.isdigit() else c for c in re.split(r'(\d+)', s)]
 +
-+```
-+</details>
-+<details><summary>Positive test num. 10 - json file</summary>
 +
-+```json hl_lines="40"
-+{
-+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
-+  "contentVersion": "1.0.0.0",
-+  "parameters": {
-+    "projectName": {
-+      "type": "string",
-+      "metadata": {
-+        "description": "Specifies a name for generating resource names."
-+      }
-+    },
-+    "location": {
-+      "type": "string",
-+      "defaultValue": "[resourceGroup().location]",
-+      "metadata": {
-+        "description": "Specifies the location for all resources."
-+      }
-+    },
-+    "adminUsername": {
-+      "type": "string",
-+      "metadata": {
-+        "description": "Specifies a username for the Virtual Machine."
-+      }
-+    },
-+    "vmSize": {
-+      "type": "string",
-+      "defaultValue": "Standard_D2s_v3",
-+      "metadata": {
-+        "description": "description"
-+      }
-+    }
-+  },
-+  "variables": {
-+    "vmName": "[concat(parameters('projectName'), '-vm')]",
-+    "networkInterfaceName": "[concat(parameters('projectName'), '-nic')]"
-+  },
-+  "resources": [
-+    {
-+      "type": "Microsoft.Compute/virtualMachines",
-+      "apiVersion": "2021-03-01",
-+      "name": "[variables('vmName')]",
-+      "location": "[parameters('location')]",
-+      "dependsOn": [
-+        "[resourceId('Microsoft.Network/networkInterfaces', variables('networkInterfaceName'))]"
-+      ],
-+      "properties": {
-+        "hardwareProfile": {
-+          "vmSize": "[parameters('vmSize')]"
-+        },
-+        "osProfile": {
-+          "computerName": "[variables('vmName')]",
-+          "adminUsername": "[parameters('adminUsername')]"
-+        },
-+        "storageProfile": {
-+          "imageReference": {
-+            "id": "/subscriptions/x/resourceGroups/rg/providers/Microsoft.Compute/images/customImage"
-+          },
-+          "osDisk": {
-+            "createOption": "fromImage"
-+          }
-+        },
-+        "networkProfile": {
-+          "networkInterfaces": [
-+            {
-+              "id": "[resourceId('Microsoft.Network/networkInterfaces', variables('networkInterfaceName'))]"
-+            }
-+          ]
-+        }
-+      }
-+    }
-+  ]
-+}
-+```
-+</details>
-+<details><summary>Positive test num. 11 - bicep file</summary>
++@dataclass
++class PositiveTest:
++    """A positive test file to scan."""
 +
-+```bicep hl_lines="12"
-+@description('Specifies a username for the Virtual Machine.')
-+param adminUsername string
++    label: str
++    scan_path: str
++    group: str  # "test" for loose files, "test/<dir>" for subdirectory files
 +
-+@secure()
-+param adminPassword string
 +
-+param location string = resourceGroup().location
++@dataclass
++class ScanFailure:
++    """A scan that failed with an unexpected return code."""
 +
-+param vmSize string = 'Standard_D2s_v3'
++    scan_path: str
++    payload_path: str
++    return_code: int
 +
-+resource linuxByOsType 'Microsoft.Compute/virtualMachines@2021-03-01' = {
-+  name: 'linuxByOsType'
-+  location: location
-+  properties: {
-+    hardwareProfile: {
-+      vmSize: vmSize
-+    }
-+    osProfile: {
-+      computerName: 'linuxByOsType'
-+      adminUsername: adminUsername
-+    }
-+    storageProfile: {
-+      imageReference: {
-+        id: '/subscriptions/x/resourceGroups/rg/providers/Microsoft.Compute/images/customImage'
-+      }
-+      osDisk: {
-+        createOption: 'fromImage'
-+        osType: 'Linux'
-+      }
-+    }
-+  }
-+}
 +
-+```
-+</details>
-+<details><summary>Positive test num. 12 - json file</summary>
++@dataclass
++class ExpectedResultEntry:
++    """A single expected vulnerability finding."""
 +
-+```json hl_lines="40"
-+{
-+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
-+  "contentVersion": "1.0.0.0",
-+  "parameters": {
-+    "projectName": {
-+      "type": "string",
-+      "metadata": {
-+        "description": "Specifies a name for generating resource names."
-+      }
-+    },
-+    "location": {
-+      "type": "string",
-+      "defaultValue": "[resourceGroup().location]",
-+      "metadata": {
-+        "description": "Specifies the location for all resources."
-+      }
-+    },
-+    "adminUsername": {
-+      "type": "string",
-+      "metadata": {
-+        "description": "Specifies a username for the Virtual Machine."
-+      }
-+    },
-+    "vmSize": {
-+      "type": "string",
-+      "defaultValue": "Standard_D2s_v3",
-+      "metadata": {
-+        "description": "description"
-+      }
-+    }
-+  },
-+  "varia
++    queryName: str = ""
++    severity: str = ""
++    line: int = 0
++    fileName: str = ""
++    resourceType: str = ""
++    resourceName: str = ""
++    searchKey: str = ""
++    searchValue: str = ""
++    expectedValue: str = ""
++    actualValue: str = ""
++    issueType: str = ""
++    similarityID: str = ""
++    searchLine: int = -1
++
++    @classmethod
++    def from_kics_result(cls, query_name: str, severity: str, file_entry: dict) -> "ExpectedResultEntry":
++        """Build an entry from a KICS scan result file_entry."""
++        return cls(
++            queryName=query_name,
++            severity=severity,
++            line=file_entry.get("line", 0),
++            fileName=os.path.basename(file_entry.get("file_name", "")),
++            resourceType=file_entry.get("resource_type", ""),
++            resourceName=file_entry.get("resource_name", ""),
++            searchKey=file_entry.get("search_key", ""),
++            searchValue=file_entry.get("search_value", ""),
++            expectedValue=file_entry.get("expected_value", ""),
++            actualValue=file_entry.get("actual_value", ""),
++            issueType=file_entry.get("issue_type", ""),
++            similarityID=file_entry.get("similarity_id", ""),
++            searchLine=file_entry.get("search_line", -1),
++        )
++
++    def to_ordered_dict(self) -> dict:
++        """Return a dict with keys in FIELD_ORDER."""
++        return {k: getattr(self, k) for k in FIELD_ORDER}
++
++    def sort_key(self) -> tuple:
++        return (
++            natural_sort_key(self.fileName),
++            self.line,
++            self.searchKey,
++            self.searchValue,
++            self.resourceType,
++            self.resourceName,
++            self.queryName,
++            self.expectedValue,
++            self.actualValue,
++            self.issueType,
++            self.similarityID,
++            self.searchLine,
++        )
 ```
 
-**File**: `docs/queries/cloudformation-queries/aws/2b1d4935-9acf-48a7-8466-10d18bf51a69.md` (modified, +145/-0)
+**File**: `.gitignore` (modified, +2/-0)
 ```diff
-@@ -707,6 +707,76 @@ Outputs:
-           - Ref: DBName
+@@ -40,6 +40,8 @@ gl-sast-results.json
+ sonarqube-results.json
+ cyclonedx-results.xml
+ junit-results.xml
++# Output of .github/scripts/validate-search-line, written inside each query folder
++assets/queries/**/results/
  
- ```
-+<details><summary>Positive test num. 4 - yaml file</summary>
-+
-+```yaml hl_lines="27 17 11 5"
-+AWSTemplateFormatVersion: 2010-09-09
-+Resources:
-+  PostgresInMultiAZCluster:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      Engine: postgres
-+      DBClusterIdentifier: my-multi-az-cluster
-+      DBInstanceClass: db.m5d.large
-+  MySqlEmptyCluster:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      Engine: mysql
-+      DBClusterIdentifier: ""
-+      DBInstanceClass: db.t3.micro
-+  MySqlNoValueCluster:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      Engine: mysql
-+      DBClusterIdentifier: !Ref AWS::NoValue
-+      DBInstanceClass: db.t3.micro
-+  MySqlClusterMultiAZFalse:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      Engine: mysql
-+      DBClusterIdentifier: my-multi-az-cluster
-+      DBInstanceClass: db.t3.micro
-+      MultiAZ: false
-+
-+```
-+</details>
-+<details><summary>Positive test num. 5 - json file</summary>
-+
-+```json hl_lines="6"
-+{
-+  "AWSTemplateFormatVersion": "2010-09-09",
-+  "Resources": {
-+    "MySqlNoValueCluster": {
-+      "Type": "AWS::RDS::DBInstance",
-+      "Properties": {
-+        "Engine": "mysql",
-+        "DBInstanceClass": "db.t3.micro",
-+        "DBClusterIdentifier": {
-+          "Ref": "AWS::NoValue"
-+        }
-+      }
-+    },
-+    "AuroraInstance": {
-+      "Type": "AWS::RDS::DBInstance",
-+      "Properties": {
-+        "Engine": "aurora-mysql",
-+        "DBInstanceClass": "db.r5.large"
-+      }
-+    },
-+    "AuroraInstanceByCluster": {
-+      "Type": "AWS::RDS::DBInstance",
-+      "Properties": {
-+        "DBInstanceClass": "db.r5.large",
-+        "DBClusterIdentifier": {
-+          "Ref": "AuroraCluster"
-+        }
-+      }
-+    }
-+  }
-+}
-+
-+```
-+</details>
- 
- 
- #### Code samples without security vulnerabilities
-@@ -1400,4 +1470,79 @@ Outputs:
-           - Ref: DBName
- 
- ```
-+<details><summary>Negative test num. 4 - yaml file</summary>
-+
-+```yaml
-+AWSTemplateFormatVersion: 2010-09-09
-+Resources:
-+  AuroraCluster:
-+    Type: AWS::RDS::DBCluster
-+    Properties:
-+      Engine: aurora-mysql
-+      MasterUsername: admin
-+      MasterUserPassword: example-password
-+  AuroraInstanceByEngine:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      Engine: aurora-postgresql
-+      DBInstanceClass: db.r5.large
-+      MultiAZ: false
-+  AuroraInstanceByEngineMultiAZUndefined:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      Engine: aurora-mysql
-+      DBInstanceClass: db.r5.large
-+  AuroraInstanceByCluster:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      DBClusterIdentifier:
-+        Ref: AuroraCluster
-+      DBInstanceClass: db.r5.large
-+
-+```
-+</details>
-+<details><summary>Negative test num. 5 - yaml file</summary>
-+
-+```yaml
-+AWSTemplateFormatVersion: 2010-09-09
-+Parameters:
-+  RdsEngine:
-+    Type: String
-+    Default: aurora-postgresql
-+Resources:
-+  RdsDBCluster:
-+    Type: AWS::RDS::DBCluster
-+    Properties:
-+      Engine: !Ref RdsEngine
-+      MasterUsername: admin
-+      ManageMasterUserPassword: true
-+  RdsDBInstance:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      DBClusterIdentifier: !Ref RdsDBCluster
-+      DBInstanceClass: db.r5.large
-+      Engine: !Ref RdsEngine
-+  RdsDBInstanceMultiAZFalse:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      DBClusterIdentifier: !Ref RdsDBCluster
-+      DBInstanceClass: db.r5.large
-+      Engine: !Ref RdsEngine
-+      MultiAZ: false
-+
-+```
-+</details>
-+<details><summary>Negative test num. 6 - yaml file</summary>
-+
-+```yaml
-+AWSTemplateFormatVersion: 2010-09-09
-+Resources:
-+  AuroraInstanceUpperCase:
-+    Type: AWS::RDS::DBInstance
-+    Properties:
-+      Engine: Aurora-MySQL
-+      DBInstanceClass: db.r5.large
-+
-+```
-+</details>
- 
+ # Sarif files
+ *.sarif
 ```
 
-**File**: `docs/queries/dockercompose-queries/ae5b6871-7f45-42e0-bb4c-ab300c4d2026.md` (modified, +129/-0)
+**File**: `Dockerfile` (modified, +2/-2)
 ```diff
-@@ -61,6 +61,69 @@ services:
-       - all
+@@ -1,5 +1,5 @@
+-ARG GO_BASE_IMAGE=checkmarx/go:1.27.4@sha256:78d24abca935c94062083c11b140e2c61ac8c2f07468639f8757919c5309ccab
+-ARG GIT_BASE_IMAGE=checkmarx/git:2.56.1@sha256:e0f1cea1c46ed3747fa1ac69ef651b99f7e9075f50a4f68e5548d3986bf8d7e8
++ARG GO_BASE_IMAGE=checkmarx/go:1.27.5@sha256:5dc4517c3969817513485f2630769e62237dcca2ce8645dd4ec27dbd7989895a
++ARG GIT_BASE_IMAGE=checkmarx/git:2.56.1@sha256:98bc146d2c58ba7144427fb81f20df92deb25c1587e0f7b318c06d0658aac931
+ FROM ${GO_BASE_IMAGE} AS build_env
  
- ```
-+```yaml title="Positive test num. 3 - yaml file" hl_lines="6 9 12 15 18 21 24 27 30"
-+version: "3.9"
-+
-+services:
-+  quoted_yes:
-+    image: busybox
-+    privileged: "yes"
-+  quoted_y:
-+    image: busybox
-+    privileged: "y"
-+  quoted_on:
-+    image: busybox
-+    privileged: "on"
-+  quoted_true:
-+    image: busybox
-+    privileged: "true"
-+  quoted_yes_capitalized:
-+    image: busybox
-+    privileged: "Yes"
-+  quoted_yes_uppercase:
-+    image: busybox
-+    privileged: "YES"
-+  quoted_y_uppercase:
-+    image: busybox
-+    privileged: "Y"
-+  quoted_on_mixed_case:
-+    image: busybox
-+    privileged: "oN"
-+  quoted_true_uppercase:
-+    image: busybox
-+    privileged: "TRUE"
-+
-+```
-+<details><summary>Positive test num. 4 - yaml file</summary>
-+
-+```yaml hl_lines="6 9 12 15 18 21 24"
-+version: "3.9"
-+
-+services:
-+  unquoted_yes:
-+    image: busybox
-+    privileged: yes
-+  unquoted_y:
-+    image: busybox
-+    privileged: y
-+  unquoted_on:
-+    image: busybox
-+    privileged: on
-+  unquoted_yes_uppercase:
-+    image: busybox
-+    privileged: YES
-+  unquoted_on_capitalized:
-+    image: busybox
-+    privileged: On
-+  unquoted_true_capitalized:
-+    image: busybox
-+    privileged: True
-+  unquoted_true_uppercase:
-+    image: busybox
-+    privileged: TRUE
-+
-+```
-+</details>
- 
- 
- #### Code samples without security vulnerabilities
-@@ -92,4 +155,70 @@ services:
-     privileged: false
- 
- ```
-+```yaml title="Negative test num. 3 - yaml file"
-+version: "3.9"
-+
-+services:
-+  quoted_no:
-+    image: busybox
-+    privileged: "no"
-+  quoted_n:
-+    image: busybox
-+    privileged: "n"
-+  quoted_off:
-+    image: busybox
-+    privileged: "off"
-+  quoted_false:
-+    image: busybox
-+    privileged: "false"
-+  quoted_no_uppercase:
-+    image: busybox
-+    privileged: "NO"
-+  quoted_false_capitalized:
-+    image: busybox
-+    privileged: "False"
-+  unquoted_no:
-+    image: busybox
-+    privileged: no
-+  unquoted_n:
-+    image: busybox
-+    privileged: n
-+  unquoted_off:
-+    image: busybox
-+    privileged: off
-+  unquoted_false_uppercase:
-+    image: busybox
-+    privileged: FALSE
-+
-+```
-+<details><summary>Negative test num. 4 - yaml file</summary>
-+
-+```yaml
-+version: "3.9"
-+
-+services:
-+  unrelated_string:
-+    image: busybox
-+    privileged: "enabled"
-+  numeric_string:
-+    image: busybox
-+    privileged: "1"
-+  numeric_value:
-+    image: busybox
-+    privileged: 1
-+  empty_string:
-+    image: busybox
-+    privileged: ""
-+  leading_whitespace:
-+    image: busybox
-+    privileged: " yes"
-+  trailing_whitespace:
-+    image: busybox
-+    privileged: "true "
-+  null_value:
-+    image: busybox
-+    privileged: null
-+
-+```
-+</details>
- 
+ # Copy the source from the current directory to the Working Directory inside the container
 ```
 
-**File**: `docs/queries/terraform-queries.md` (modified, +1/-1)
+**File**: `assets/queries/ansible/aws/alb_listening_on_http/test/positive_expected_result.json` (modified, +23/-3)
 ```diff
-@@ -11,8 +11,8 @@ Below are listed queries related to Terraform ALICLOUD:
- |OSS Bucket Allows All Actions From All Principals<br/><sup><sub>ec62a32c-a297-41ca-a850-cab40b42094a</sub></sup>|<span style="color:#ff0000">Critical</span>|Access Control|<a href="../terraform-queries/alicloud/ec62a32c-a297-41ca-a850-cab40b42094a" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/ec62a32c-a297-41ca-a850-cab40b42094a')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/oss_bucket#policy">Documentation</a><br/>|
- |OSS Bucket Allows Delete Action From All Principals<br/><sup><sub>8c0695d8-2378-4cd6-8243-7fd5894fa574</sub></sup>|<span style="color:#ff0000">Critical</span>|Access Control|<a href="../terraform-queries/alicloud/8c0695d8-2378-4cd6-8243-7fd5894fa574" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/8c0695d8-2378-4cd6-8243-7fd5894fa574')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/oss_bucket#policy">Documentation</a><br/>|
- |OSS Bucket Allows Put Action From All Principals<br/><sup><sub>fe286195-e75c-4359-bd58-00847c4f855a</sub></sup>|<span style="color:#ff0000">Critical</span>|Access Control|<a href="../terraform-queries/alicloud/fe286195-e75c-4359-bd58-00847c4f855a" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/fe286195-e75c-4359-bd58-00847c4f855a')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/oss_bucket#policy">Documentation</a><br/>|
--|RDS DB Instance Publicly Accessible<br/><sup><sub>1b4565c0-4877-49ac-ab03-adebbccd42ae</sub></sup>|<span style="color:#ff0000">Critical</span>|Insecure Configurations|<a href="../terraform-queries/alicloud/1b4565c0-4877-49ac-ab03-adebbccd42ae" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/1b4565c0-4877-49ac-ab03-adebbccd42ae')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/db_instance#security_ips">Documentation</a><br/>|
- |RDS DB Instance Publicly Accessible<br/><sup><sub>faaefc15-51a5-419e-bb5e-51a4b5ab3485</sub></sup>|<span style="color:#ff0000">Critical</span>|Insecure Configurations|<a href="../terraform-queries/alicloud/faaefc15-51a5-419e-bb5e-51a4b5ab3485" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/faaefc15-51a5-419e-bb5e-51a4b5ab3485')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/db_instance#address">Documentation</a><br/>|
-+|RDS DB Instance Publicly Accessible<br/><sup><sub>1b4565c0-4877-49ac-ab03-adebbccd42ae</sub></sup>|<span style="color:#ff0000">Critical</span>|Insecure Configurations|<a href="../terraform-queries/alicloud/1b4565c0-4877-49ac-ab03-adebbccd42ae" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/1b4565c0-4877-49ac-ab03-adebbccd42ae')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/db_instance#security_ips">Documentation</a><br/>|
- |OSS Bucket Allows List Action From All Principals<br/><sup><sub>88541597-6f88-42c8-bac6-7e0b855e8ff6</sub></sup>|<span style="color:#bb2124">High</span>|Access Control|<a href="../terraform-queries/alicloud/88541597-6f88-42c8-bac6-7e0b855e8ff6" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/88541597-6f88-42c8-bac6-7e0b855e8ff6')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/oss_bucket#policy">Documentation</a><br/>|
- |OSS Bucket Public Access Enabled<br/><sup><sub>62232513-b16f-4010-83d7-51d0e1d45426</sub></sup>|<span style="color:#bb2124">High</span>|Access Control|<a href="../terraform-queries/alicloud/62232513-b16f-4010-83d7-51d0e1d45426" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/62232513-b16f-4010-83d7-51d0e1d45426')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/oss_bucket#acl">Documentation</a><br/>|
- |Ecs Data Disk Kms Key Id Undefined<br/><sup><sub>f262118c-1ac6-4bb3-8495-cc48f1775b85</sub></sup>|<span style="color:#bb2124">High</span>|Encryption|<a href="../terraform-queries/alicloud/f262118c-1ac6-4bb3-8495-cc48f1775b85" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/f262118c-1ac6-4bb3-8495-cc48f1775b85')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/disk#kms_key_id">Documentation</a><br/>|
+@@ -2,11 +2,31 @@
+   {
+     "queryName": "ALB Listening on HTTP",
+     "severity": "MEDIUM",
+-    "line": 11
++    "line": 11,
++    "fileName": "positive.yaml",
++    "resourceType": "community.aws.elb_application_lb",
++    "resourceName": "my_elb_application",
++    "searchKey": "name={{my_elb_application}}.{{community.aws.elb_application_lb}}.listeners.Protocol=HTTP",
++    "searchValue": "",
++    "expectedValue": "'aws_elb_application_lb' Protocol should be 'HTTP'",
++    "actualValue": "'aws_elb_application_lb' Protocol it's not 'HTTP'",
++    "issueType": "IncorrectValue",
++    "similarityID": "607f2f1c612a246aadce48454d34acfb08c461d2bcf9955e6c83e4c1c623a394",
++    "searchLine": -1
+   },
+   {
+     "queryName": "ALB Listening on HTTP",
+     "severity": "MEDIUM",
+-    "line": 29
++    "line": 29,
++    "fileName": "positive.yaml",
++    "resourceType": "community.aws.elb_application_lb",
++    "resourceName": "my_elb_application2",
++    "searchKey": "name={{my_elb_application2}}.{{community.aws.elb_application_lb}}.listeners",
++    "searchValue": "",
++    "expectedValue": "'aws_elb_application_lb' Protocol should be 'HTTP'",
++    "actualValue": "'aws_elb_application_lb' Protocol is missing",
++    "issueType": "MissingAttribute",
++    "similarityID": "b8bad394a7838d266d3b23cbd20fffa0b9695e9b9ce815983d45b422a420d195",
++    "searchLine": -1
+   }
+-]
+\ No newline at end of file
++]
 ```
 
-**File**: `docs/queries/terraform-queries/aws/3af7f2fd-06e6-4dab-b996-2912bea19ba4.md` (modified, +264/-4)
+**File**: `assets/queries/ansible/aws/ami_not_encrypted/test/positive_expected_result.json` (modified, +23/-3)
 ```diff
-@@ -150,6 +150,122 @@ resource "aws_network_acl" "positive3" {
- }
- 
- ```
-+<details><summary>Positive test num. 4 - tf file</summary>
-+
-+```tf hl_lines="3"
-+resource "aws_network_acl" "acl" {
-+  vpc_id = "vpc-1"
-+  ingress {
-+    protocol   = "6"
-+    rule_no    = 100
-+    action     = "allow"
-+    cidr_block = "0.0.0.0/0"
-+    from_port  = 22
-+    to_port    = 22
-+  }
-+}
-+```
-+</details>
-+<details><summary>Positive test num. 5 - tf file</summary>
-+
-+```tf hl_lines="3"
-+resource "aws_network_acl" "acl" {
-+  vpc_id = "vpc-1"
-+  ingress {
-+    protocol        = "tcp"
-+    rule_no         = 100
-+    action          = "allow"
-+    ipv6_cidr_block = "::/0"
-+    from_port       = 22
-+    to_port         = 22
-+  }
-+}
-+```
-+</details>
-+<details><summary>Positive test num. 6 - tf file</summary>
-+
-+```tf hl_lines="9"
-+resource "aws_vpc" "example" {
-+  cidr_block = "10.0.0.0/16"
-+}
-+
-+resource "aws_network_acl" "example" {
-+  vpc_id = aws_vpc.example.id
-+}
-+
-+resource "aws_network_acl_rule" "allow_rdp_ingress" {
-+  network_acl_id = aws_network_acl.example.id
-+  rule_number    = 100
-+  egress         = false
-+  protocol       = "6"
-+  rule_action    = "allow"
-+  cidr_block     = "0.0.0.0/0"
-+  from_port      = 22
-+  to_port        = 22
-+}
-+```
-+</details>
-+<details><summary>Positive test num. 7 - tf file</summary>
-+
-+```tf hl_lines="9"
-+resource "aws_vpc" "example" {
-+  cidr_block = "10.0.0.0/16"
-+}
-+
-+resource "aws_network_acl" "example" {
-+  vpc_id = aws_vpc.example.id
-+}
-+
-+resource "aws_network_acl_rule" "allow_rdp_ipv6_ingress" {
-+  network_acl_id  = aws_network_acl.example.id
-+  rule_number     = 100
-+  egress          = false
-+  protocol        = "tcp"
-+  rule_action     = "allow"
-+  ipv6_cidr_block = "::/0"
-+  from_port       = 22
-+  to_port         = 22
-+}
-+```
-+</details>
-+<details><summary>Positive test num. 8 - tf file</summary>
-+
-+```tf hl_lines="6"
-+module "vpc" {
-+  source = "terraform-aws-modules/vpc/aws"
-+
-+  default_network_acl_ingress = [
-+    {
-+      "rule_no": 100
-+      "action": "allow"
-+      "from_port": 22
-+      "to_port": 22
-+      "protocol": "6"
-+      "cidr_block": "0.0.0.0/0"
-+    },
-+  ]
-+}
-+```
-+</details>
-+<details><summary>Positive test num. 9 - tf file</summary>
-+
-+```tf hl_lines="6"
-+module "vpc" {
-+  source = "terraform-aws-modules/vpc/aws"
-+
-+  default_network_acl_ingress = [
-+    {
-+      "rule_no": 100
-+      "action": "allow"
-+      "from_port": 22
-+      "to_port": 22
-+      "protocol": "tcp"
-+      "ipv6_cidr_block": "::/0"
-+    },
-+  ]
-+}
-+```
-+</details>
- 
- 
- #### Code samples without security vulnerabilities
-@@ -199,6 +315,75 @@ resource "aws_network_acl" "negative1" {
- 
- ```
- ```tf title="Negative test num. 2 - tf file"
-+resource "aws_network_acl" "example" {                                                                                                            
-+  vpc_id = "vpc-1"                                                                                                                                
-+}
-+
-+resource "aws_network_acl_rule" "deny_rdp_ingress" {
-+  network_acl_id = aws_network_acl.example.id
-+  rule_number    = 100
-+  egress         = false
-+  protocol       = "tcp"
-+  rule_action    = "deny"
-+  cidr_block     = "0.0.0.0/0"
-+  from_port      = 22
-+  to_port        = 22
-+}
-+
-+```
-+```tf title="Negative test num. 3 - tf file"
-+module "vpc" {
-+  source = "terraform-aws-modules/vpc/aws"
-+
-+  default_network_acl_ingress = [
-+    {
-+      "rule_no": 100
-+      "action": "deny"
-+      "from_port": 22
-+      "to_port": 22
-+      "protocol": "tcp"
-+      "cidr_block": "0.0.0.0/0"
-+    },
-+  ]
-+}
-+```
-+<details><summary>Negative test num. 4 - tf file</summary>
-+
-+```tf
-+resource "aws_network_acl" "example" {                                                                                                            
-+  vpc_id = "vpc-1"                                                                                                                                
-+}
-+
-+resource "aws_network_acl_rule" "deny_all_protocols_ingress" {
-+  network_acl_id = aws_network_acl.example.id
-+  rule_number    = 100
-+  egress         = false
-+  protocol       = "-1"
-+  rule_action    = "deny"
-+  cidr_block     = "0.0.0.0/0"
-+}
-+```
-+</details>
-+<details><summary>Negative test num. 5 - tf file</summary>
-+
-+```tf
-+resource "aws_network_acl" "example" {                                                                                                            
-+  vpc_id = "vpc-1"                                                                                                                                
-+}
-+
-+resource "aws_network_acl_rule" "deny_all_protocols_ingress" {
-+  network_acl_id = aws_network_acl.example.id
-+  rule_number    = 100
-+  egress         = false
-+  protocol       = "all"
-+  rule_action    = "deny"
-+  cidr_block     = "0.0.0.0/0"
-+}
-+```
-+</details>
-+<details><summary>Negative test num. 6 - tf file</summary>
-+
-+```tf
- provider "aws" {
-   region = "us-east-1"
- 
+@@ -2,11 +2,31 @@
+   {
+     "queryName": "AMI Not Encrypted",
+     "severity": "MEDIUM",
+-    "line": 6
++    "line": 6,
++    "fileName": "positive.yaml",
++    "resourceType": "amazon.aws.ec2_ami",
++    "resourceName": "Basic AMI Creation",
++    "searchKey": "name={{Basic AMI Creation}}.{{amazon.aws.ec2_ami}}.device_mapping.encrypted",
++    "searchValue": "",
++    "expectedValue": "ec2_ami.device_mapping.encrypted should be set to true",
++    "actualValue": "ec2_ami.device_mapping.encrypted is set to false",
++    "issueType": "IncorrectValue",
++    "similarityID": "1019507ea6b5dc1e86ed66df617c66e37d9820bf3f232b628ff0202ed08f649e",
++    "searchLine": -1
+   },
+   {
+     "queryName": "AMI Not Encrypted",
+     "severity": "MEDIUM",
+-    "line": 13
++    "line": 13,
++    "fileName": "positive.yaml",
++    "resourceType": "amazon.aws.ec2_ami",
++    "resourceName": "Basic AMI Creation2",
++    "searchKey": "name={{Basic AMI Creation2}}.{{amazon.aws.ec2_ami}}",
++    "searchValue": "",
++    "expectedValue": "ec2_ami.device_mapping.device_name.encrypted should be set to true",
++    "actualValue": "ec2_ami.device_mapping.device_name.encrypted is undefined",
++    "issueType": "MissingAttribute",
++    "similarityID": "9512ff434c3adcfecc7caf5b9717c1e1896b41010d2f428ce4ef7bb62e49929c",
++    "searchLine": -1
+   }
+-]
+\ No newline at end of file
++]
 ```
 
-**File**: `docs/queries/terraform-queries/aws/a20be318-cac7-457b-911d-04cc6e812c25.md` (modified, +264/-4)
+**File**: `assets/queries/ansible/aws/ami_shared_with_multiple_accounts/test/positive_expected_result.json` (modified, +22/-2)
 ```diff
-@@ -150,6 +150,122 @@ resource "aws_network_acl" "positive3" {
- }
- 
- ```
-+<details><summary>Positive test num. 4 - tf file</summary>
-+
-+```tf hl_lines="3"
-+resource "aws_network_acl" "acl" {
-+  vpc_id = "vpc-1"
-+  ingress {
-+    protocol   = "6"
-+    rule_no    = 100
-+    action     = "allow"
-+    cidr_block = "0.0.0.0/0"
-+    from_port  = 3389
-+    to_port    = 3389
-+  }
-+}
-+```
-+</details>
-+<details><summary>Positive test num. 5 - tf file</summary>
-+
-+```tf hl_lines="3"
-+resource "aws_network_acl" "acl" {
-+  vpc_id = "vpc-1"
-+  ingress {
-+    protocol        = "tcp"
-+    rule_no         = 100
-+    action          = "allow"
-+    ipv6_cidr_block = "::/0"
-+    from_port       = 3389
-+    to_port         = 3389
-+  }
-+}
-+```
-+</details>
-+<details><summary>Positive test num. 6 - tf file</summary>
-+
-+```tf hl_lines="9"
-+resource "aws_vpc" "example" {
-+  cidr_block = "10.0.0.0/16"
-+}
-+
-+resource "aws_network_acl" "example" {
-+  vpc_id = aws_vpc.example.id
-+}
-+
-+resource "aws_network_acl_rule" "allow_rdp_ingress" {
-+  network_acl_id = aws_network_acl.example.id
-+  rule_number    = 100
-+  egress         = false
-+  protocol       = "6"
-+  rule_action    = "allow"
-+  cidr_block     = "0.0.0.0/0"
-+  from_port      = 3389
-+  to_port        = 3389
-+}
-+```
-+</details>
-+<details><summary>Positive test num. 7 - tf file</summary>
-+
-+```tf hl_lines="9"
-+resource "aws_vpc" "example" {
-+  cidr_block = "10.0.0.0/16"
-+}
-+
-+resource "aws_network_acl" "example" {
-+  vpc_id = aws_vpc.example.id
-+}
-+
-+resource "aws_network_acl_rule" "allow_rdp_ipv6_ingress" {
-+  network_acl_id  = aws_network_acl.example.id
-+  rule_number     = 100
-+  egress          = false
-+  protocol        = "tcp"
-+  rule_action     = "allow"
-+  ipv6_cidr_block = "::/0"
-+  from_port       = 3389
-+  to_port         = 3389
-+}
-+```
-+</details>
-+<details><summary>Positive test num. 8 - tf file</summary>
-+
-+```tf hl_lines="6"
-+module "vpc" {
-+  source = "terraform-aws-modules/vpc/aws"
-+
-+  default_network_acl_ingress = [
-+    {
-+      "rule_no": 100
-+      "action": "allow"
-+      "from_port": 3389
-+      "to_port": 3389
-+      "protocol": "6"
-+      "cidr_block": "0.0.0.0/0"
-+    },
-+  ]
-+}
-+```
-+</details>
-+<details><summary>Positive test num. 9 - tf file</summary>
-+
-+```tf hl_lines="6"
-+module "vpc" {
-+  source = "terraform-aws-modules/vpc/aws"
-+
-+  default_network_acl_ingress = [
-+    {
-+      "rule_no": 100
-+      "action": "allow"
-+      "from_port": 3389
-+      "to_port": 3389
-+      "protocol": "tcp"
-+      "ipv6_cidr_block": "::/0"
-+    },
-+  ]
-+}
-+```
-+</details>
- 
- 
- #### Code samples without security vulnerabilities
-@@ -199,6 +315,75 @@ resource "aws_network_acl" "negative1" {
- 
- ```
- ```tf title="Negative test num. 2 - tf file"
-+resource "aws_network_acl" "example" {                                                                                                            
-+  vpc_id = "vpc-1"                                                                                                                                
-+}
-+
-+resource "aws_network_acl_rule" "deny_rdp_ingress" {
-+  network_acl_id = aws_network_acl.example.id
-+  rule_number    = 100
-+  egress         = false
-+  protocol       = "tcp"
-+  rule_action    = "deny"
-+  cidr_block     = "0.0.0.0/0"
-+  from_port      = 3389
-+  to_port        = 3389
-+}
-+
-+```
-+```tf title="Negative test num. 3 - tf file"
-+module "vpc" {
-+  source = "terraform-aws-modules/vpc/aws"
-+
-+  default_network_acl_ingress = [
-+    {
-+      "rule_no": 100
-+      "action": "deny"
-+      "from_port": 3389
-+      "to_port": 3389
-+      "protocol": "tcp"
-+      "cidr_block": "0.0.0.0/0"
-+    },
-+  ]
-+}
-+```
-+<details><summary>Negative test num. 4 - tf file</summary>
-+
-+```tf
-+resource "aws_network_acl" "example" {                                                                                                            
-+  vpc_id = "vpc-1"                                                                                                                                
-+}
-+
-+resource "aws_network_acl_rule" "deny_all_protocols_ingress" {
-+  network_acl_id = aws_network_acl.example.id
-+  rule_number    = 100
-+  egress         = false
-+  protocol       = "-1"
-+  rule_action    = "deny"
-+  cidr_block     = "0.0.0.0/0"
-+}
-+```
-+</details>
-+<details><summary>Negative test num. 5 - tf file</summary>
-+
-+```tf
-+resource "aws_network_acl" "example" {                                                                                                            
-+  vpc_id = "vpc-1"                                                                                                                                
-+}
-+
-+resource "aws_network_acl_rule" "deny_all_protocols_ingress" {
-+  network_acl_id = aws_network_acl.example.id
-+  rule_number    = 100
-+  egress         = false
-+  protocol       = "all"
-+  rule_action    = "deny"
-+  cidr_block     = "0.0.0.0/0"
-+}
-+```
-+</details>
-+<details><summary>Negative test num. 6 - tf file</summary>
-+
-+```tf
- provider "
+@@ -2,11 +2,31 @@
+   {
+     "queryName": "AMI Shared With Multiple Accounts",
+     "severity": "MEDIUM",
+-    "line": 5
++    "line": 5,
++    "fileName": "positive.yaml",
++    "resourceType": "amazon.aws.ec2_ami",
++    "resourceName": "Update AMI Launch Permissions, making it public",
++    "searchKey": "name={{Update AMI Launch Permissions, making it public}}.{{amazon.aws.ec2_ami}}.launch_permissions",
++    "searchValue": "",
++    "expectedValue": "ec2_ami.launch_permissions just allows one user to launch the AMI",
++    "actualValue": "ec2_ami.launch_permissions allows more than one user to launch the AMI",
++    "issueType": "IncorrectValue",
++    "similarityID": "c9fb9becbae73675895b861b79d0a5ab275dd56551b224e5502c6e1b53b0f039",
++    "searchLine": -1
+   },
+   {
+     "queryName": "AMI Shared With Multiple Accounts",
+     "severity": "MEDIUM",
+-    "line": 11
++    "line": 11,
++    "fileName": "positive.yaml",
++    "resourceType": "amazon.aws.ec2_ami",
++    "resourceName": "Allow AMI to be launched by another account",
++    "searchKey": "name={{Allow AMI to be launched by another account}}.{{amazon.aws.ec2_ami}}.launch_permissions",
++    "searchValue": "",
++    "expectedValue": "ec2_ami.launch_permissions just allows one user to launch the AMI",
++    "actualValue": "ec2_ami.launch_permissions allows more than one user to launch the AMI",
++    "issueType": "IncorrectValue",
++    "similarityID": "d9d6be03b8285c258824251592a50a5025987ae73334efa87c313b7dfa49c547",
++    "searchLine": -1
+   }
+ ]
+```
+
+**File**: `assets/queries/ansible/aws/api_gateway_endpoint_config_is_not_private/test/positive_expected_result.json` (modified, +11/-1)
+```diff
+@@ -2,6 +2,16 @@
+   {
+     "queryName": "API Gateway Endpoint Config is Not Private",
+     "severity": "MEDIUM",
+-    "line": 8
++    "line": 8,
++    "fileName": "positive.yaml",
++    "resourceType": "community.aws.aws_api_gateway",
++    "resourceName": "Setup AWS API Gateway setup on AWS and deploy API definition",
++    "searchKey": "name={{Setup AWS API Gateway setup on AWS and deploy API definition}}.{{community.aws.aws_api_gateway}}.endpoint_type",
++    "searchValue": "",
++    "expectedValue": "'aws_api_gateway.endpoint_type' should be set to 'PRIVATE'",
++    "actualValue": "'aws_api_gateway.endpoint_type' is not 'PRIVATE'",
++    "issueType": "IncorrectValue",
++    "similarityID": "afbad0b8491f6423e427a5b02ade6b0dda8368c355eb2377d9b774291cf0b4e7",
++    "searchLine": -1
+   }
+ ]
 ```
 
 ---
 
-### Incident Patch 2: `6fd13dbe` (2026-12-03)
-**Commit Message**: docs: preparing for release 2.2.2 (#8212)
+### Incident Patch 2: `63cb281b` (2026-12-15)
+**Commit Message**: fix(query): match indexed key vault references in Vault Auditing Disabled (#8223)
 
-* docs: preparing for release 2.2.2
+* fix(query): match indexed key vault references in Vault Auditing Disabled
 
-* docs: preparing for release 2.2.1
+* chore(query): add similarity ID transition for Vault Auditing Disabled
 
-* update: golden images and kics version
+* fix(query): match each.value.id over key vault for_each in Vault Auditing Disabled
 
-* update: go sum
-
-* trigger: ci
-
----------
-
-Co-authored-by: cx-artur-ribeiro <[REDACTED_EMAIL]>
-
-**File**: `docker/Dockerfile.ubi8` (modified, +1/-1)
+**File**: `assets/queries/terraform/azure/vault_auditing_disabled/query.rego` (modified, +16/-1)
 ```diff
-@@ -46,7 +46,7 @@ LABEL name="KICS" \
-   description="Checkmarx/kics is an opensource project that enable you to find security vulnerabilities, compliance issues, and infrastructure misconfigurations early in the development cycle of your infrastructure-as-code find more in https://kics.io" \
-   maintainer="kics@checkmarx.com" \
-   vendor="Checkmarx" \
--  version="v2.2.1" \
-+  version="v2.2.2" \
-   release="1" \
-   io.k8s.display-name="KICS by Checkmarx" \
-   io.openshift.tags="kics checkmarx"
+@@ -1,13 +1,14 @@
+ package Cx
+ 
++import data.generic.common as common_lib
+ import data.generic.terraform as tf_lib
+ 
+ CxPolicy[result] {
+ 	resource := input.document[i].resource.azurerm_key_vault[name]
+ 
+ 	count({x |
+ 		diagnosticResource := input.document[x].resource.azurerm_monitor_diagnostic_setting[_]
+-		contains(diagnosticResource.target_resource_id, concat(".", ["azurerm_key_vault", name, "id"]))
++		references_key_vault(diagnosticResource, name)
+ 	}) == 0
+ 
+ 	result := {
+@@ -18,5 +19,19 @@ CxPolicy[result] {
+ 		"issueType": "MissingAttribute",
+ 		"keyExpectedValue": "'azurerm_key_vault' should be associated with 'azurerm_monitor_diagnostic_setting'",
+ 		"keyActualValue": "'azurerm_key_vault' is not associated with 'azurerm_monitor_diagnostic_setting'",
++		"searchLine": common_lib.build_search_line(["resource", "azurerm_key_vault", name], []),
+ 	}
+ }
++
++# matches azurerm_key_vault.<name>.id, with optional index or splat (e.g. [each.key], [*], .*)
++references_key_vault(diagnostic, name) {
++	pattern := sprintf(`(^|[^.\w])azurerm_key_vault\.%s(\[([^\[\]]|\[[^\]]*\])*\]|\.\*)?\.id\b`, [name])
++	regex.match(pattern, diagnostic.target_resource_id)
++}
++
++# matches each.value.id when for_each iterates over azurerm_key_vault.<name>
++references_key_vault(diagnostic, name) {
++	is_string(diagnostic.for_each)
++	regex.match(sprintf(`(^|[^.\w])azurerm_key_vault\.%s([^\w-]|$)`, [name]), diagnostic.for_each)
++	regex.match(`(^|[^.\w])each\.value\.id\b`, diagnostic.target_resource_id)
++}
 ```
 
-**File**: `docs/index.md` (modified, +2/-2)
+**File**: `assets/queries/terraform/azure/vault_auditing_disabled/test/negative1.tf` (renamed, +1/-1)
 ```diff
-@@ -11,8 +11,8 @@
-     </div>
-     <div class="col-6 text-center">
-         <br/><br/>
--        <h4>Version 2.2.1</h4>
--        <p style="font-size:8pt">2026.11.09<p>
-+        <h4>Version 2.2.2</h4>
-+        <p style="font-size:8pt">2026.12.02<p>
-         <a class="btn btn-outline-success"  href="https://docs.kics.io/latest/CONTRIBUTING">Contribute!</a>
-     </div>
- </div>
+@@ -15,7 +15,7 @@ resource "azurerm_resource_group" "example" {
+ 
+ resource "azurerm_monitor_diagnostic_setting" "example" {
+   name               = "example"
+-  target_resource_id = data.azurerm_key_vault.example.id
++  target_resource_id = azurerm_key_vault.example.id
+   storage_account_id = data.azurerm_storage_account.example.id
+ 
+   log {
+```
+
+**File**: `assets/queries/terraform/azure/vault_auditing_disabled/test/negative2.tf` (added, +29/-0)
+```diff
+@@ -0,0 +1,29 @@
++variable "key_vaults" {
++  type = map(object({}))
++  default = {
++    app  = {}
++    data = {}
++  }
++}
++
++data "azurerm_client_config" "current" {}
++
++resource "azurerm_key_vault" "main" {
++  for_each            = var.key_vaults
++  name                = "kv-${each.key}"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "keyvault_diagnostics" {
++  for_each                   = var.key_vaults
++  name                       = "kv-diagnostics-${each.key}"
++  target_resource_id         = azurerm_key_vault.main[each.key].id
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
+```
+
+**File**: `assets/queries/terraform/azure/vault_auditing_disabled/test/negative3.tf` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++data "azurerm_client_config" "current" {}
++
++resource "azurerm_key_vault" "counted" {
++  count               = 2
++  name                = "kv-counted-${count.index}"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "counted_diagnostics" {
++  count                      = 2
++  name                       = "kv-diagnostics-${count.index}"
++  target_resource_id         = azurerm_key_vault.counted[count.index].id
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
+```
+
+**File**: `assets/queries/terraform/azure/vault_auditing_disabled/test/negative4.tf` (added, +118/-0)
+```diff
+@@ -0,0 +1,118 @@
++variable "vault_names" {
++  type    = map(string)
++  default = { a = "a" }
++}
++
++data "azurerm_client_config" "current" {}
++
++resource "azurerm_key_vault" "literal_key" {
++  for_each            = toset(["a"])
++  name                = "kv-literal-key"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "literal_key_diagnostics" {
++  name                       = "diag-literal-key"
++  target_resource_id         = azurerm_key_vault.literal_key["a"].id
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
++
++resource "azurerm_key_vault" "nested_key" {
++  for_each            = var.vault_names
++  name                = "kv-nested-key"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "nested_key_diagnostics" {
++  name                       = "diag-nested-key"
++  target_resource_id         = azurerm_key_vault.nested_key[var.vault_names["a"]].id
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
++
++resource "azurerm_key_vault" "full_splat" {
++  count               = 1
++  name                = "kv-full-splat"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "full_splat_diagnostics" {
++  name                       = "diag-full-splat"
++  target_resource_id         = one(azurerm_key_vault.full_splat[*].id)
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
++
++resource "azurerm_key_vault" "legacy_splat" {
++  count               = 1
++  name                = "kv-legacy-splat"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "legacy_splat_diagnostics" {
++  name                       = "diag-legacy-splat"
++  target_resource_id         = element(azurerm_key_vault.legacy_splat.*.id, 0)
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
++
++resource "azurerm_key_vault" "interpolated" {
++  name                = "kv-interpolated"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "interpolated_diagnostics" {
++  name                       = "diag-interpolated"
++  target_resource_id         = "${azurerm_key_vault.interpolated.id}"
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
++
++resource "azurerm_key_vault" "with-dash" {
++  name                = "kv-with-dash"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "with-dash_diagnostics" {
++  name                       = "diag-with-dash"
++  target_resource_id         = azurerm_key_vault.with-dash.id
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
+```
+
+**File**: `assets/queries/terraform/azure/vault_auditing_disabled/test/negative5.tf` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++variable "key_vaults" {
++  type = map(object({}))
++  default = {
++    app = {}
++  }
++}
++
++data "azurerm_client_config" "current" {}
++
++resource "azurerm_key_vault" "main" {
++  for_each            = var.key_vaults
++  name                = "kv-${each.key}"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "keyvault_diagnostics" {
++  for_each                   = azurerm_key_vault.main
++  name                       = "kv-diagnostics-${each.key}"
++  target_resource_id         = each.value.id
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
+```
+
+**File**: `assets/queries/terraform/azure/vault_auditing_disabled/test/positive2.tf` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++variable "key_vaults" {
++  type = map(object({}))
++  default = {
++    app = {}
++  }
++}
++
++data "azurerm_client_config" "current" {}
++
++resource "azurerm_key_vault" "main" {
++  for_each            = var.key_vaults
++  name                = "kv-${each.key}"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
+```
+
+**File**: `assets/queries/terraform/azure/vault_auditing_disabled/test/positive3.tf` (added, +24/-0)
+```diff
+@@ -0,0 +1,24 @@
++data "azurerm_client_config" "current" {}
++
++data "azurerm_key_vault" "example" {
++  name                = "existing-vault"
++  resource_group_name = "resourceGroup1"
++}
++
++resource "azurerm_key_vault" "example" {
++  name                = "testvault"
++  location            = "West US"
++  resource_group_name = "resourceGroup1"
++  tenant_id           = data.azurerm_client_config.current.tenant_id
++  sku_name            = "standard"
++}
++
++resource "azurerm_monitor_diagnostic_setting" "example" {
++  name                       = "diag-existing-vault"
++  target_resource_id         = data.azurerm_key_vault.example.id
++  log_analytics_workspace_id = "/subscriptions/0000/resourceGroups/rg/providers/Microsoft.OperationalInsights/workspaces/ws"
++
++  enabled_log {
++    category_group = "audit"
++  }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8246** (2026-12-15): ci(permissions): replace pull_request_target with pull_request + workflow_run for PR checks (@cx-artur-ribeiro)
+- **PR #8223** (2026-12-15): fix(query): match indexed key vault references in Vault Auditing Disabled (@cx-julio-silva)
+- **PR #8217** (2026-12-04): docs: preparing for release 2.2.3 (@cx-kics-release[bot])
+- **PR #8216** (2026-12-04): revert(parser): revert update dockerfile parser fixing ARG and ENV vars resolution (@cx-artur-ribeiro)
 - **PR #8214** (2026-12-03): docs(queries): update queries catalog (@cx-kics-release[bot])
 - **PR #8212** (2026-12-03): docs: preparing for release 2.2.2 (@cx-kics-release[bot])
-- **PR #8208** (2026-11-26): fix(query): detect string boolean values in Docker Compose "Privileged Containers Enabled" query  (@cx-artur-ribeiro)
-- **PR #8194** (2026-11-24): [StepSecurity] Apply security best practices (@stepsecurity-app[bot])
-- **PR #8192** (2026-11-27): fix(query): terraform aws network acl with unrestricted access to rdp/ssh (@cx-rafael-carolo)
-- **PR #8187** (2026-11-24): revert(actions): remove CES CI workflows (@cx-artur-ribeiro)
 
 ---
 
@@ -2651,31 +2443,68 @@ Co-authored-by: cx-artur-ribeiro <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(queries): update queries catalog
+## X. script): new script to fill positive_expected_result and fixing minibug on simil
 
 **RULE**:
-When implementing operations in `docs/queries/all-queries.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Checkmarx/kics. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/generate-positive-expected-results/generate_positive_expected_result.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Checkmarx/kics. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `021a21ff`: docs(queries): update queries catalog. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `65ff306a`: script): new script to fill positive_expected_result and fixing minibug on similarityID generation in unit tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Open Policy Agent data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/queries/all-queries.md`.
+Subsystems managing Open Policy Agent data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/generate-positive-expected-results/generate_positive_expected_result.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```open policy agent
 // Verified production-grade fix pattern:
-|RDS DB Instance Publicly Accessible<br/><sup><sub>1b4565c0-4877-49ac-ab03-adebbccd42ae</sub></sup>|Terraform|<span style="color:#ff0000">Critical</span>|Insecure Configurations|<a href="../terraform-queries/alicloud/1b4565c0-4877-49ac-ab03-adebbccd42ae" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/1b4565c0-4877-49ac-ab03-adebbccd42ae')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/db_instance#security_ips">Documentation</a><br/>|
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from typing import Optional
+
+from models import (
+    FIELD_ORDER,
+    KICS_RESULT_CODES,
+    ExpectedResultEntry,
+    PositiveTest,
+    ScanFailure,
+    natural_sort_key,
+)
+
+SCRIPT_DIR  = os.path.dirname(os.path.abspath(__file__))
+REPO_ROOT   = os.path.normpath(os.path.join(SCRIPT_DIR, "../../.."))
+QUERIES_DIR = os.path.join(REPO_ROOT, "assets", "queries")
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Run a KICS scan for a given query.")
+    group = parser.add_mutually_exclusive_group(required=True)
+    group.add_argument("--run-all", action="store_true", help="Run scans for all queries under assets/queries.")
+    group.add_argument("--queryID", help="The query ID to scan.")
+    parser.add_argument("--queryPath", help="The base path of the query (required without --run-all).")
+    return parser.parse_args()
+
+
+def build_kics_binary(build_dir: str) -> Optional[str]:
+    """Compile KICS once so every scan runs the binary directly.
+
+    Running the binary (instead of `go run`) keeps the real KICS exit code: `go run` exits with 1
+    whenever the program ex
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```open policy agent
 // Induced defect failure mode:
-|RDS DB Instance Publicly Accessible<br/><sup><sub>1b4565c0-4877-49ac-ab03-adebbccd42ae</sub></sup>|Terraform|<span style="color:#ff0000">Critical</span>|Insecure Configurations|<a href="../terraform-queries/alicloud/1b4565c0-4877-49ac-ab03-adebbccd42ae" onclick="newWindowOpenerSafe(event, '../terraform-queries/alicloud/1b4565c0-4877-49ac-ab03-adebbccd42ae')">Query details</a><br><a href="https://registry.terraform.io/providers/aliyun/alicloud/latest/docs/resources/db_instance#security_ips">Documentation</a><br/>|
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `021a21ff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `65ff306a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

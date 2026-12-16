@@ -19355,3 +19355,7 @@ Every entry in this ledger must capture:
 | `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `2219b26b` | Multi-dimensional audit evidence | 2026-12-16T05:44:34.540Z |
 | `learn-github-metrolistgroup-metrolist` | `https://github.com/MetrolistGroup/Metrolist` | `1f125f4d` | Multi-dimensional audit evidence | 2026-12-16T05:44:39.765Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `a640682a` | Multi-dimensional audit evidence | 2026-12-16T05:44:44.130Z |
+| `learn-huggingface-mistralai-timestral-209m` | `https://huggingface.co/mistralai/Timestral-209M` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-16T05:56:42.315Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `763b8a75` | Multi-dimensional audit evidence | 2026-12-16T05:56:44.354Z |
+| `learn-github-yazinsai-openoats` | `https://github.com/yazinsai/OpenOats` | `769130e2` | Multi-dimensional audit evidence | 2026-12-16T05:56:49.808Z |
+| `learn-github-checkmarx-kics` | `https://github.com/Checkmarx/kics` | `65ff306a` | Multi-dimensional audit evidence | 2026-12-16T05:56:54.689Z |

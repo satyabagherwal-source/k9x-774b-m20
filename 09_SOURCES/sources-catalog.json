@@ -5503,10 +5503,10 @@
     "repository": "Checkmarx/kics",
     "platform": "github",
     "sourceUrl": "https://github.com/Checkmarx/kics",
-    "sourceVersion": "79706294",
+    "sourceVersion": "65ff306a",
     "license": "Apache-2.0",
-    "contentHash": "8243f4a6c9502bc43b11afc4965164bd6ee03eff317bc197f98a692d67122f4e",
-    "lastHarvestedAt": "2026-12-05T11:33:54.530Z",
+    "contentHash": "cf23e29147b06400108c0d98d540174c5004fd05c3c80bd1862fba006b323fb6",
+    "lastHarvestedAt": "2026-12-16T05:56:54.689Z",
     "learningId": "learn-github-checkmarx-kics"
   },
   "olric-data-olric": {
@@ -7863,10 +7863,10 @@
     "repository": "sxyazi/yazi",
     "platform": "github",
     "sourceUrl": "https://github.com/sxyazi/yazi",
-    "sourceVersion": "289b5a17",
+    "sourceVersion": "763b8a75",
     "license": "MIT",
-    "contentHash": "4b4d8776304099893668a5d8357fd98152474a5c1b258f8e50e1367b2c15902d",
-    "lastHarvestedAt": "2026-12-14T18:15:55.759Z",
+    "contentHash": "e72a0d4e5a79138187e3ea211b6ebd9e484800f741de8264939754dca906c751",
+    "lastHarvestedAt": "2026-12-16T05:56:44.354Z",
     "learningId": "learn-github-sxyazi-yazi"
   },
   "ronitsingh10-finetune": {
@@ -8455,8 +8455,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/Timestral-209M",
     "sourceVersion": "hf-mistralai-timestral-209m",
     "license": "Open-Source",
-    "contentHash": "ad9ae4024fa00f6678f944e0f218a9a7d421bff61568379175eb71e45307a6b2",
-    "lastHarvestedAt": "2026-12-08T03:23:16.313Z",
+    "contentHash": "5b13dde141727787150f5e08022812369d2ef46a9ee20c19bdc01ad103ab55d8",
+    "lastHarvestedAt": "2026-12-16T05:56:42.315Z",
     "learningId": "learn-huggingface-mistralai-timestral-209m"
   },
   "software-mansion-react-native-screens": {
@@ -12723,10 +12723,10 @@
     "repository": "yazinsai/OpenOats",
     "platform": "github",
     "sourceUrl": "https://github.com/yazinsai/OpenOats",
-    "sourceVersion": "b98897d3",
+    "sourceVersion": "769130e2",
     "license": "MIT",
-    "contentHash": "c1b52599610efd0c57c7415ea662c18606079f3cce32743f72976115abfe1d1c",
-    "lastHarvestedAt": "2026-12-09T07:11:17.390Z",
+    "contentHash": "02a4bc407b072798e1318004e6d62e9541905c9a814890fcb272b1c497105923",
+    "lastHarvestedAt": "2026-12-16T05:56:49.808Z",
     "learningId": "learn-github-yazinsai-openoats"
   },
   "mdiri-ai-soduwork": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T05:44:44.241Z",
+  "last_updated": "2026-12-16T05:56:54.699Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8376,14 +8376,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-checkmarx-kics",
-      "content_hash": "8243f4a6c9502bc43b11afc4965164bd6ee03eff317bc197f98a692d67122f4e",
-      "verified_at": "2026-12-05T11:33:54.539Z",
+      "content_hash": "cf23e29147b06400108c0d98d540174c5004fd05c3c80bd1862fba006b323fb6",
+      "verified_at": "2026-12-16T05:56:54.698Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-05T11:33:54.539Z"
+      "last_updated": "2026-12-16T05:56:54.698Z"
     },
     "olric-data/olric": {
       "repository": "olric-data/olric",
@@ -11826,14 +11826,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sxyazi-yazi",
-      "content_hash": "4b4d8776304099893668a5d8357fd98152474a5c1b258f8e50e1367b2c15902d",
-      "verified_at": "2026-12-14T18:15:55.767Z",
+      "content_hash": "e72a0d4e5a79138187e3ea211b6ebd9e484800f741de8264939754dca906c751",
+      "verified_at": "2026-12-16T05:56:44.362Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T18:15:55.767Z"
+      "last_updated": "2026-12-16T05:56:44.362Z"
     },
     "ronitsingh10/FineTune": {
       "repository": "ronitsingh10/FineTune",
@@ -12726,14 +12726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mistralai-timestral-209m",
-      "content_hash": "ad9ae4024fa00f6678f944e0f218a9a7d421bff61568379175eb71e45307a6b2",
-      "verified_at": "2026-12-08T03:23:16.324Z",
+      "content_hash": "5b13dde141727787150f5e08022812369d2ef46a9ee20c19bdc01ad103ab55d8",
+      "verified_at": "2026-12-16T05:56:42.325Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T03:23:16.324Z"
+      "last_updated": "2026-12-16T05:56:42.325Z"
     },
     "software-mansion/react-native-screens": {
       "repository": "software-mansion/react-native-screens",
@@ -19176,14 +19176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yazinsai-openoats",
-      "content_hash": "c1b52599610efd0c57c7415ea662c18606079f3cce32743f72976115abfe1d1c",
-      "verified_at": "2026-12-09T07:11:17.400Z",
+      "content_hash": "02a4bc407b072798e1318004e6d62e9541905c9a814890fcb272b1c497105923",
+      "verified_at": "2026-12-16T05:56:49.817Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T07:11:17.400Z"
+      "last_updated": "2026-12-16T05:56:49.817Z"
     },
     "mdiri-ai/SoduWork": {
       "repository": "mdiri-ai/SoduWork",
