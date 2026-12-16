@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md`  
 > **Source**: github ([https://github.com/MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist))  
-> **Source Version**: `85c3967f`  
+> **Source Version**: `1f125f4d`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T07:00:32.657Z  
+> **Timestamp**: 2026-12-16T05:44:37.938Z  
 > **Learning ID**: `learn-github-metrolistgroup-metrolist`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MetrolistGroup/Metrolist](https://github.com/MetrolistGroup/Metrolist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T07:00:32.652Z  
+> **Harvest Timestamp**: 2026-12-16T05:44:37.932Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Material Design YouTube Music client for Android, iOS and desktop
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 15972 stars
+- **Stars / Engagement**: 16269 stars
 
 ---
 
@@ -413,6 +413,7 @@ import com.metrolist.shared.playback.MusicQueueSnapshot
 import com.metrolist.shared.playback.PlaybackSeekSource
 import com.metrolist.shared.playback.QUEUE_SOURCE_AUTO_MIX
 import com.metrolist.shared.playback.QUEUE_SOURCE_RECOMMENDED
+import com.metrolist.shared.playback.fromPlaylist
 import com.metrolist.shared.playback.isAutoMixQueueSource
 import com.metrolist.shared.playback.isRecommendationGeneratedQueueSource
 import com.metrolist.shared.playback.isRecommendedQueueSource
@@ -478,6 +479,7 @@ internal class AndroidQueueCoordinator(
         private set
     private var radioQueueContinuation: String? = null
     private var radioQueueContinuationClassic: Boolean = Settings.shared.classicRecommendations
+    private var pendingRadioExtension: Pair<RadioQueuePage, Boolean>? = null
     private var radioQueueExplicitFeed = false
     private var radioQueuePlaylistId: String? = null
     private var radioQueueParams: String? = null
@@ -507,6 +509,7 @@ internal class AndroidQueueCoordinator(
             _playlistPage.value = value
         }
     private var playlistPageJob: Job? = null
+    private var continuationPlaylistId: String? = null
     private var playlistSkipJob: Job? = null
     private var playlistSkipEntryKey: Long? = null
     private var lastAutoLoadedSongId: String? = null
@@ -623,10 +626,7 @@ internal class AndroidQueueCoordinator(
 
     fun buildPersistPlayerState(): PersistPlayerState? {
         if (!Settings.shared.persistentQueue) return null
-        val queue = player.queueSnapshots.value
-        if (queue.displayedItems.isEmpty()) return null
-        val currentIndex = queue.currentIndex.coerceIn(queue.displayedItems.indices)
-        val persistedQu
+        val queue = player.que
 ```
 
 ### Core Architecture Module: `androidApp/src/main/kotlin/com/metrolist/android/playback/AndroidQueueTransitions.kt`
@@ -638,11 +638,15 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.media3.common.Player
 import com.metrolist.android.deviceconnect.AndroidDeviceConnect
 import com.metrolist.android.listentogether.AndroidListenTogetherManager
+import com.metrolist.innertubex.extraction.AudioQuality
+import com.metrolist.innertubex.extraction.strategy.PlaybackClientCatalog
 import com.metrolist.shared.api.musicvideo.MusicVideoResolver
 import com.metrolist.shared.model.SongItem
 import com.metrolist.shared.model.canSwitchToAudioTrack
 import com.metrolist.shared.model.isPodcast
 import com.metrolist.shared.model.isVideoSong
+import com.metrolist.shared.playback.PLAYBACK_FORWARD_PRE_CACHE_COUNT
+import com.metrolist.shared.playback.PLAYBACK_PRE_CACHE_DELAY_MS
 import com.metrolist.shared.playback.PlaybackCrossfadeController
 import com.metrolist.shared.playback.PlaybackCrossfadeSkip
 import com.metrolist.shared.playback.SleepTimerController
@@ -681,7 +685,7 @@ internal class AndroidQueueTransitions(
     private val audioCacheManager: AudioCacheManager,
     private val musicVideoResolver: MusicVideoResolver,
     private val queue: AndroidQueueCoordinator,
-    private val fetchPlaybackResource: suspend (SongItem, Boolean) -> PlaybackResource?,
+    private val fetchPlaybackResource: suspend (SongItem, Boolean, Boolean) -> PlaybackResource?,
     private val onPreloadFailure: suspend (PlaybackResource, SongItem, Boolean, Throwable) -> Unit,
     private val onAdvance: suspend () -> Unit,
     private val episodeResumePosition: suspend (SongItem, Long) -> Long,
@@ -690,6 +694,21 @@ internal class AndroidQueueTransitions(
         private const val TAG = "MusicService"
         private const val NEXT_RENDER_WAIT_TIMEOUT_MS = 5_000L
     }
+
+    private data class ForwardPreCacheKey(
+        val sessionId: Long,
+        val instanceId: Long,
+        val upcomingIds: List<String>,
+        val cacheSize: Int,
+        val clientMode: String,
+        val audioQuality: String,
+    )
+
+    private data class ForwardPreCacheSettings(
+        val cacheSize: Int,
+        val clientMode: String,
+        val audioQuality: String,
+    )
 
     private var nextTrackPreloadJob: Job? = null
     private var nextTrackPreloadToken: AndroidPlaybackPlayer.PlaybackPreloadToken? = null
@@ -702,6 +721,7 @@ internal class AndroidQueueTransitions(
     private var nextTrackPreloadSong: SongItem? = null
     private var nextTrackPreloadSourceSong: SongItem? = null
     private var nextTrackPreloadExpectedInstanceId = 0L
+    private var nextTrackPreloadAudioQuality: String? = null
     private var nextTrackPreloadAttempt: NextTrackPreloadAttempt? = null
     private val nextTrackPreloadInvalidation = MutableStateFlow(0L)
     private var crossfadeJob: Job? = null
@@ -789,7 +809,8 @@ internal class AndroidQueueTransitions(
                         crossfadeDurationMs = crossfadeDurationMs,
                         isPlaying = isPlaying,
                         crossfadeEnabled = Settings.shared.crossfadeEnabled,
-                        isCrossfading = isCrossfading,
+                        // A new fade waits for the previous outgoing tail so it is not cut off.
+                        isCrossfading = isCrossfading || player.fadingOutSongId.value != null,
                         repeatMode = queue.repeatMode.value,
                         isGapless = isGapless,
                         stopAfterCurrentSong = sleepTimer.isStopAfterCurrentSong,
@@ -816,24 +837,7 @@ internal class AndroidQueueTransitions(
         }
 
         scope.launch {
-            combine(player.isPlaying, player.currentSong) { playing, song -> playing to song }
-                .distinctUntilChanged()
-                .collect { (playing, _) -> if (playing) scheduleQueuePreCache(queue.queueSessionId) }
-        }
-
-        scope.launch {
-            snapshotFlow { Triple(Settings.shared.videoViewerVisible, Settings.shared.crossfadeEnabled, Settings.shared.crossfadeGapless) }
-                .distinctUntilChanged()
-                .collect { cancelNextTrackPreload() }
-        }
-
-        scope.launch {
-            snapshotFlow { Settings.shared.maxSongCacheSize }
-                .distinctUntilChanged()
-                .collect { cacheSize ->
-                    // Captures that fit the new limit stay, so the song that plays still fills and reaches the cache.
-                    withContext(Dispatchers.IO) {
-                        if (cacheSize ==
+            var previousFad
 ```
 
 ### Core Architecture Module: `androidApp/src/main/kotlin/com/metrolist/android/playback/AutomotiveQueuePolicy.kt`
@@ -1249,11 +1253,14 @@ internal fun queuePlaybackResolveBudget(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5958** (2026-12-08): **[Desktop / Linux] Playback fails with SABR protocol failure on v14.1.0**
-  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Device  Linux  ### Version  14.1.0  ### Issue  ### Description Audio playback fails on Linux Desktop (`v14.1.0` AppImage) and gets stuck on `Reconnecting...` (`0:00`). Mobile works fine on the same network/account.  ### Environment - **OS:** Arch Linux (`x86_64`, kernel `7.3.6-arch1-1`) - **App Version:** `v14.1.0` (`metrolist-desktop-linux-x64-14.1.0.AppImage`)  ### Error Details - **Error:** `Unable to prepare audio — SABR protocol failure: the UMP stream did not make audio progress or returned an unrecoverable protocol error.` - **Client / Profile:** `TVHTML5_SIMPLY` / `TVHTML5_SIMPLY_SABR__po` - **Transport:** `SABR` - **Failure Stage / Category:** `audio_prepare` / `SABR_PROTOCOL` (`SabrProtocolException`) - **Stream attempts:** `ANDROID_KIDS` (skipped) -> `IOS_PRODUCER` (skipped) -> `WEB_CREATOR` (skipped: login required) -> `WEB_KIDS` (skipped) -> `TVHTML5_SIMPLY` (playable response, then SABR failure)  ### Logs  ```shell Unable to prepare audio  SABR protocol failure: the UMP stream did not make audio progress or returned an unrecoverable protocol error.  videoId=0v5eHPfy5Lk songDurationSeconds=225 songExplicit=false songSource=youtube musicVideoType=MUSIC_VIDEO_TYPE_O
+- **Issue #6271** (2026-12-15): **Constant download failures**
+  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Device  Android  ### Version  Metrolist: 14.1.0 Android: 17 (CP2A.260605.016) Device: SM-S918W Account: Logged in Integrations: Discord [not set up], Last.fm [not set up] Crashes: 0 Devtools: Disabled, no override  ### Issue  I have tried to download at least 3 or 4 songs over the last week and it always fails. " YouTube did not provide the complete audio... " is something I see way too often. XO Tour Lif3, Stolen from each other, and high hopes are some of the songs that did not work.  ### Logs  ```shell  ```
 
-- **Issue #5933** (2026-12-09): **[Desktop Linux] Suggested songs after playlists no relialably shown**
-  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Device  Linux  ### Version  14.1.0  ### Issue  Running the Linux Aarch64 appimage.  The suggested songs show up unrelialably. Here is a video and app.log I'm also using the app on Android and never have this issue.  https://github.com/user-attachments/assets/576cb3d6-fa7f-4421-9c48-a1a345e8e78b  ### Logs  ```shell [2026-12-07 20:02:39.460] [INFO] [Main] Metrolist starting up [2026-12-07 20:02:39.460] [INFO] [Main] OS: Linux [2026-12-07 20:02:39.461] [INFO] [Main] Java Version: feature=25 interim=0 update=5 patch=1 [2026-12-07 20:02:39.461] [INFO] [Main] App Version: 14.1.0 [2026-12-07 20:02:39.745] [WARN] [STDERR] SLF4J(I): Connected with provider of type [org.slf4j.simple.SimpleServiceProvider] [2026-12-07 20:02:40.075] [INFO] [STDOUT] [SKIKO] info: Renderer info: [2026-12-07 20:02:40.075] [INFO] [STDOUT]  GraphicsApi: OPENGL [2026-12-07 20:02:40.075] [INFO] [STDOUT] OS: linux arm64 [2026-12-07 20:02:40.075] [INFO] [STDOUT] Vendor: Mesa [2026-12-07 20:02:40.075] [INFO] [STDOUT] Model: Apple M1 (G13G B1) [2026-12-07 20:02:40.075] [INFO] [STDOUT] Total VRAM: 15432 MB [2026-12-07 20:02:40.299] [INFO] [Main] Skiko render API: requested=AUTO actual=OPENGL [2026-12-07 20:02:40.444]
+- **Issue #6265** (2026-12-15): **There isn't anymore a way to upload a locale file on the app**
+  *Symptoms*: ### Checklist  - [x] I can reproduce this on the [latest release](https://github.com/MetrolistGroup/Metrolist/releases). - [x] I searched open and closed issues and found no duplicate. - [x] This issue contains only one bug. - [x] The title describes the bug. - [x] This issue is written in English.  ### Device  Android  ### Version  14  ### Issue  title  <!-- Failed to upload "Screenshot_2026-12-15-10-18-09-139_com.metrolist.music.jpg" -->  ### Logs  ```shell  ```
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit -->  <details> <summary>⚠️ Possible Duplicate Issue(s)</summary> <dl> <dd> <br>  - https://github.com/MetrolistGroup/Metrolist/issues/4606 </dd> </dl> </details> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  MetrolistGroup/Metrolist#5471 - feat(import): open shared playlist files and text in the importer [open] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic 
+  > In the uploaded playlist there is, in the bottom right 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1270,321 +1277,428 @@ internal fun queuePlaybackResolveBudget(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7c37896e` (2026-12-09)
-**Commit Message**: fix(desktop): load playlist suggestions on open
+### Incident Patch 1: `ebd358fa` (2026-12-15)
+**Commit Message**: fix(desktop): fall back to the PO token sidecar when the WebView minter fails (#6268)
 
-Fetch remote suggestions when an editable desktop playlist opens, merge them with inline suggestions and exclude existing songs. Refetch on blocklist changes while preserving cancellation and request-failure fallback.
+* fix(desktop): fall back to the PO token sidecar when the WebView minter fails
 
-Repository and desktop Linux CI passed at 5a04f02. Android and iOS were skipped. Runtime playlist behavior was not tested.
+After three page-bound minter failures in a row, stop advertising webpage
+attestation and serve tokens from the bundled sidecar until the network
+changes. Return to the WebView when the sidecar cannot start. Log the
+minter failure message for IllegalStateException and PoTokenException.
 
-Co-authored-by: aph11 <[REDACTED_EMAIL]>
-Co-authored-by: coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com>
 
-**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/state/content/PlaylistAlbumState.kt` (modified, +18/-0)
-```diff
-@@ -788,6 +788,24 @@ object PlaylistAlbumState {
-         }
-     }
- 
-+    suspend fun getPlaylistSuggestions(): YouTubeRepository.PlaylistSuggestions? {
-+        val id = selectedPlaylistId ?: return null
-+        return withContext(Dispatchers.IO) {
-+            val remoteId =
-+                database.dao().findPlaylistEntity(id)?.browseId
-+                    ?: id.takeUnless { it.startsWith("LP") }
-+                    ?: return@withContext null
-+            try {
-+                GlobalYouTubeRepository.instance.getPlaylistSuggestions(remoteId)
-+            } catch (error: CancellationException) {
-+                throw error
-+            } catch (error: Exception) {
-+                YtLogger.e("PlaylistSuggestions", "Playlist suggestions failed type=${error::class.simpleName}")
-+                null
-+            }
-+        }
-+    }
-+
-     fun addSong(
-         song: SongItem,
-         allowDuplicate: Boolean,
-```
+* fix(desktop): tie the sidecar fallback to the network where minting failed
 
-**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/ui/screens/PlaylistScreen.kt` (modified, +19/-1)
-```diff
-@@ -64,6 +64,7 @@ import com.metrolist.desktop.utils.readPlaylistCover
- import com.metrolist.innertubex.InnerTubeHttpException
- import com.metrolist.shared.api.PlaylistNotFoundException
- import com.metrolist.shared.api.PlaylistSongAlreadyPresentException
-+import com.metrolist.shared.api.YouTubeRepository
- import com.metrolist.shared.api.playlistSongs
- import com.metrolist.shared.api.playlistSuggestions
- import com.metrolist.shared.db.isHistoryPlaylistId
-@@ -105,6 +106,7 @@ import com.metrolist.shared.model.playlistOccurrenceIdentity
- import com.metrolist.shared.model.playlistOccurrenceKey
- import com.metrolist.shared.model.sortedForPlaylist
- import com.metrolist.shared.playlist.PlaylistPartiallyUpdatedException
-+import com.metrolist.shared.settings.BlockedContent
- import com.metrolist.shared.settings.HiddenLibraryItems
- import com.metrolist.shared.settings.SavedPlaylistSongSorting
- import com.metrolist.shared.settings.Settings
-@@ -161,7 +163,7 @@ fun PlaylistScreen(
-         }
-     val currentSongs = PlaylistAlbumState.playlistData.playlistSongs()
-     val songs = remember(currentSongs) { currentSongs }
--    val suggestions = PlaylistAlbumState.playlistData.playlistSuggestions()
-+    val inlineSuggestions = PlaylistAlbumState.playlistData.playlistSuggestions()
-     val sorting =
-         Settings.shared.playlistSongSorting(
-             "playlist:${playlistInfo?.id.orEmpty()}",
-@@ -171,6 +173,22 @@ fun PlaylistScreen(
-     val sortMode = sorting.sort
-     val sortDirection = sorting.direction
-     val isEditable = playlistInfo.isUserCreatedPlaylist() && !PlaylistAlbumState.playlistHasMore
-+    var remoteSuggestions by remember(playlistInfo?.id) { mutableStateOf<YouTubeRepository.PlaylistSuggestions?>(null) }
-+    val loadRemoteSuggestions = !Settings.shared.hidePlaylistRecommendations && isEditable
-+    val blockedVersion by BlockedContent.version.collectAsState()
-+    // The repository drops blocked songs while fetching, so unblocking needs a new fetch to bring them back.
-+    LaunchedEffect(playlistInfo?.id, loadRemoteSuggestions, blockedVersion) {
-+        if (loadRemoteSuggestions) {
-+            PlaylistAlbumState.getPlaylistSuggestions()?.let { remoteSuggestions = it }
-+        }
-+    }
-+    val suggestions =
-+        remember(remoteSuggestions, inlineSuggestions, songs, blockedVersion) {
-+            val songIds = songs.mapTo(hashSetOf()) { it.id }
-+            BlockedContent.filterSongs(
-+                (remoteSuggestions?.songs.orEmpty() + inlineSuggestions).filterNot { it.id in songIds }.distinctBy { it.id },
-+            )
-+        }
-     val reorderMode = sortMode.isReordering(Settings.shared.playlistEditLock, isEditable)
-     var searchQuery by remember(playlistInfo?.id) { mutableStateOf("") }
-     val selection = rememberSelectionState(playlistInfo?.id)
-```
+Count a page-bound failure only when the network did not change during the
+mint, re-enable the WebView on the next network change, and give no sidecar
+token to a request that started while webpage attestation was advertised.
 
----
 
-### Incident Patch 2: `ba830437` (2026-12-08)
-**Commit Message**: fix(desktop): keep the dynamic macOS Dock icon after progress resets
+* docs(desktop): describe the network-bound sidecar fallback
 
-* fix(desktop): keep the dynamic macOS Dock icon after progress resets
 
-Nucleus taskbar progress sets the NSDockTile content view to nil when it
-applies NO_PROGRESS, and the JDK draws Taskbar.setIconImage into that view.
-The NO_PROGRESS update sent right after startup therefore replaced the
-dynamic icon with the bundle icon until the seed color changed. Keep the
-last Dock icon and set it again after each NO_PROGRESS update on macOS.
+* fix(desktop): respect SABR client requirements during token fallback
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* fix(desktop): reset WebView failure tracking on reconnect
 
-* fix(desktop): serialize macOS Dock icon updates
-
-Store and apply the Dock icon under one lock so a restore from the progress
-thread cannot apply an older icon after a newer theme update, and convert
-the painter inside the failure guard so a rendering error is logged instead
-of escaping the effect.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* fix(desktop): return compatible cached SABR tokens before waiting for a mint
 
 ---------
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: nyxiereal <[REDACTED_EMAIL]>
 
-**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/Main.kt` (modified, +2/-12)
+**File**: `docs/desktop.md` (modified, +2/-0)
 ```diff
-@@ -74,7 +74,6 @@ import androidx.compose.ui.graphics.drawscope.translate
- import androidx.compose.ui.graphics.luminance
- import androidx.compose.ui.graphics.painter.Painter
- import androidx.compose.ui.graphics.toArgb
--import androidx.compose.ui.graphics.toAwtImage
- import androidx.compose.ui.input.pointer.pointerInput
- import androidx.compose.ui.platform.LocalClipboard
- import androidx.compose.ui.platform.LocalDensity
-@@ -142,6 +141,7 @@ import com.metrolist.desktop.utils.DesktopNativeCrashRecovery
- import com.metrolist.desktop.utils.DesktopSingleInstance
- import com.metrolist.desktop.utils.DesktopStartup
- import com.metrolist.desktop.utils.DesktopUrlHandler
-+import com.metrolist.desktop.utils.MacDockIcon
- import com.metrolist.desktop.utils.MatugenColors
- import com.metrolist.desktop.utils.NativeMemoryTrimmer
- import com.metrolist.desktop.utils.STOP_OMARCHY_URL
-@@ -280,7 +280,6 @@ import sun.misc.SignalHandler
- import java.awt.Desktop
- import java.awt.Frame
- import java.awt.GraphicsEnvironment
--import java.awt.Taskbar
- import java.awt.Toolkit
- import java.awt.desktop.AppReopenedListener
- import java.awt.event.HierarchyEvent
-@@ -1457,16 +1456,7 @@ private fun runDesktopApp(args: Array<String>) {
-             val density = LocalDensity.current
-             val layoutDirection = LocalLayoutDirection.current
-             LaunchedEffect(macDockIcon, density, layoutDirection) {
--                runCatching {
--                    if (Taskbar.isTaskbarSupported()) {
--                        val taskbar = Taskbar.getTaskbar()
--                        if (taskbar.isSupported(Taskbar.Feature.ICON_IMAGE)) {
--                            taskbar.setIconImage(macDockIcon.toAwtImage(density, layoutDirection))
--                        }
--                    }
--                }.onFailure {
--                    AppLogger.warning("Main", "Failed to update macOS Dock icon", it)
--                }
-+                MacDockIcon.set(macDockIcon, density, layoutDirection)
-             }
-         }
+@@ -114,6 +114,8 @@ Linux launchers default `WEBKIT_DISABLE_DMABUF_RENDERER` and `WEBKIT_DISABLE_COM
  
+ The hidden PO-token WebView is created on first use and reused until shutdown. Idle release navigates it to `about:blank`; the next request loads a fresh attestation document. This bounds native views and contexts because Wry 0.54.2 can retain them after disposal. One idle WebKit process can remain resident. Login and Last.fm views keep their own lifecycles.
+ 
++After three page-bound minter failures in a row on one network, the provider stops advertising webpage attestation and serves tokens from the bundled sidecar until the next network change, so clients that accept sidecar tokens keep playing. SABR requests use only providers their client accepts, even if the provider changes while a request waits. When the sidecar cannot start, the WebView minter is used again.
++
+ On Windows, native WebView creation failures disable embedded browsers until restart. A login or browser view then shows an error dialog that points to the WebView2 Runtime; the raw error goes to the log. Failures in the hidden PO-token and Last.fm WebViews only log. Pending PO-token requests fail without waiting for the browser timeout, and playback can continue without a PO token. WebView2 error `0x80070002` means the runtime could not be found. Install or repair the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). The PO-token browser profile uses `%LOCALAPPDATA%/Metrolist/WebView2`, outside the portable ZIP or installation directory. Backup restore imports settings before startup; it does not create a WebView or validate login. Windows YouTube login runs in `metro-wv2-helper`, not the hidden PO-token WebView. When the helper cannot create a WebView2 environment, it exits with code 3 and the login dialog says WebView2 is missing or blocked and offers Token login. Runtime repair is not possible when a group policy blocks WebView2. The bundled bgutil PO-token sidecar writes its output to the playback log as debug entries with secrets redacted.
+ 
+ ## Discord login
 ```
 
-**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/utils/MacDockIcon.kt` (added, +56/-0)
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/youtube/playback/PlaybackNetworkState.kt` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,56 @@
-+/*
-+ * Metrolist Project (C) 2026
-+ * Licensed under GPL-3.0 | See git history for contributors
-+ */
-+
-+package com.metrolist.desktop.utils
-+
-+import androidx.compose.ui.graphics.painter.Painter
-+import androidx.compose.ui.graphics.toAwtImage
-+import androidx.compose.ui.unit.Density
-+import androidx.compose.ui.unit.LayoutDirection
-+import java.awt.Image
-+import java.awt.Taskbar
-+
-+internal object MacDockIcon {
-+    // set() runs on the UI thread and restore() on the progress thread. The JDK queues each icon to AppKit without
-+    // waiting, so holding the lock across the read and the call keeps an older icon from being applied last.
-+    private val lock = Any()
-+    private var image: Image? = null
-+
-+    fun set(
-+        painter: Painter,
-+        density: Density,
-+        layoutDirection: LayoutDirection,
-+    ) {
-+        synchronized(lock) {
-+            runCatching {
-+                val newImage = painter.toAwtImage(density, layoutDirection)
-+                image = newImage
-+                apply(newImage)
-+            }.onFailure(::logFailure)
-+        }
-+    }
-+
-+    // The JDK draws Taskbar.setIconImage() as the NSDockTile content view, and Nucleus taskbar progress sets that
-+    // view to nil when it clears the progress state, which brings back the bundle icon.
-+    fun restore() {
-+        synchronized(lock) {
-+            val current = image ?: return
-+            runCatching { apply(current) }.onFailure(::logFailure)
-+        }
-+    }
-+
-+    private fun apply(image: Image) {
-+        if (Taskbar.isTaskbarSupported()) {
-+            val taskbar = Taskbar.getTaskbar()
-+            if (taskbar.isSupported(Taskbar.Feature.ICON_IMAGE)) {
-+                taskbar.setIconImage(image)
-+            }
-+        }
-+    }
-+
-+    private fun logFailure(error: Throwable) {
-+        AppLogger.warning("Main", "Failed to update macOS Dock icon", error)
-+    }
+@@ -3,6 +3,7 @@ package com.metrolist.shared.youtube.playback
+ import kotlinx.coroutines.flow.MutableStateFlow
+ import kotlinx.coroutines.flow.StateFlow
+ import kotlinx.coroutines.flow.asStateFlow
++import kotlinx.coroutines.flow.update
+ 
+ data class PlaybackNetworkState(
+     val scope: String,
+@@ -23,6 +24,7 @@ object PlaybackNetworkStateStore {
+         get() = _state.value
+ 
+     fun publish(state: PlaybackNetworkState) {
+-        _state.value = state
++        // Each transition gets a distinct instance, even when a publisher restores an earlier snapshot.
++        _state.update { current -> if (current == state) current else state.copy() }
+     }
+ }
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/youtube/playback/SabrStreamingToken.kt` (modified, +17/-2)
+```diff
+@@ -1,6 +1,7 @@
+ package com.metrolist.shared.youtube.playback
+ 
+ import com.metrolist.innertubex.InnerTube
++import com.metrolist.innertubex.extraction.PoTokenResult
+ import com.metrolist.innertubex.extraction.TokenProvider
+ import com.metrolist.innertubex.extraction.strategy.PlaybackClientCatalog
+ import com.metrolist.innertubex.extraction.strategy.PoTokenProviderKind
+@@ -9,6 +10,16 @@ import kotlinx.coroutines.sync.Mutex
+ import kotlinx.coroutines.sync.withLock
+ import kotlin.io.encoding.Base64
+ 
++// Providers that switch routes must check the client requirements before reading either cache.
++internal interface RouteAwareTokenProvider : TokenProvider {
++    suspend fun getPoToken(
++        videoId: String,
++        visitorData: String,
++        cookie: String?,
++        acceptedKinds: Set<PoTokenProviderKind>?,
++    ): PoTokenResult?
 +}
++
+ internal fun sabrStreamingTokenSupplier(
+     bootstrap: SabrBootstrap,
+     profileId: String,
+@@ -41,8 +52,12 @@ internal fun sabrStreamingTokenSupplier(
+             if (!isCurrent()) return@supplier null
+             val cookie = session.cookie.takeIf { manifest.request.cookies }
+             val result =
+-                provider.peekCachedPoToken(bootstrap.videoId, visitor, cookie)
+-                    ?: provider.getPoToken(bootstrap.videoId, visitor, cookie)
++                if (provider is RouteAwareTokenProvider) {
++                    provider.getPoToken(bootstrap.videoId, visitor, cookie, kinds)
++                } else {
++                    provider.peekCachedPoToken(bootstrap.videoId, visitor, cookie)
++                        ?: provider.getPoToken(bootstrap.videoId, visitor, cookie)
++                }
+             if (!isCurrent() || result?.visitorData != visitor) return@supplier null
+             val token = result.streamingDataToken
+             if (token.isBlank() || token.length > 21848) return@supplier null
 ```
 
-**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/utils/TaskbarProgressManager.kt` (modified, +5/-1)
+**File**: `shared/src/desktopMain/kotlin/com/metrolist/shared/youtube/playback/DesktopTokenProvider.kt` (modified, +84/-16)
 ```diff
-@@ -131,7 +131,11 @@ internal object TaskbarProgressManager {
-         if (OsUtil.isWindows) {
-             applyOnWindowsExecutor(hwnd, update, stateChanged)
-         } else {
--            withContext(Dispatchers.IO) { applyNative(0L, update, stateChanged) }
-+            withContext(Dispatchers.IO) {
-+                applyNative(0L, update, stateChanged).also {
-+                    if (OsUtil.isMac && update.state == State.NO_PROGRESS) MacDockIcon.restore()
-+                }
-+            }
-         }
+@@ -2,8 +2,8 @@ package com.metrolist.shared.youtube.playback
  
-     private suspend fun applyOnWindowsExecutor(
+ import com.metrolist.innertubex.bodyAsTextLimited
+ import com.metrolist.innertubex.extraction.PoTokenResult
+-import com.metrolist.innertubex.extraction.TokenProvider
+ import com.metrolist.innertubex.extraction.TokenProviderCapabilities
++import com.metrolist.innertubex.extraction.potoken.PoTokenException
+ import com.metrolist.innertubex.extraction.strategy.PoTokenProviderKind
+ import com.metrolist.shared.network.HttpFailureLog
+ import com.metrolist.shared.network.sharedHttpEngine
+@@ -75,7 +75,7 @@ class DesktopTokenProvider internal constructor(
+     private val nowMs: () -> Long = System::currentTimeMillis,
+     private val preferSidecar: Boolean = false,
+     elapsedMs: () -> Long = ::playbackElapsedMs,
+-) : TokenProvider {
++) : RouteAwareTokenProvider {
+     constructor() : this(createTokenHttpClient())
+ 
+     constructor(
+@@ -97,6 +97,8 @@ class DesktopTokenProvider internal constructor(
+         private const val MAX_SIDECAR_LOG_LINE = 500
+         private const val PROCESS_STOP_TIMEOUT_SECONDS = 1L
+         private const val TOKEN_CACHE_TTL_MS = 10L * 60L * 1000L
++        private const val PAGE_BOUND_FAILURES_BEFORE_SIDECAR = 3
++        private const val MAX_FAILURE_MESSAGE_LENGTH = 200
+         private val POT_RESPONSE_JSON = Json { ignoreUnknownKeys = true }
+     }
+ 
+@@ -110,8 +112,20 @@ class DesktopTokenProvider internal constructor(
+ 
+     @Volatile
+     private var pageBoundFallbackActivated = false
++
++    @Volatile
++    private var pageBoundDisabledNetwork: PlaybackNetworkState? = null
++    private val pageBoundDisabled: Boolean
++        get() = pageBoundDisabledNetwork === PlaybackNetworkStateStore.current
++    private var pageBoundFailureNetwork: PlaybackNetworkState? = null
++    private var pageBoundConsecutiveFailures = 0
++    private val fallbackPageBoundRuntime: DesktopPoTokenJavaScriptRuntime?
++        get() = pageBoundRuntime?.takeIf { endpoint.managed && !pageBoundDisabled && it.available }
+     private val selectedPageBoundRuntime: DesktopPoTokenJavaScriptRuntime?
+-        get() = pageBoundRuntime?.takeIf { endpoint.managed && (pageBoundFallbackActivated || (!preferSidecar && it.available)) }
++        get() =
++            pageBoundRuntime?.takeIf {
++                endpoint.managed && !pageBoundDisabled && (pageBoundFallbackActivated || (!preferSidecar && it.available))
++            }
+     private val activePageBoundRuntime: DesktopPoTokenJavaScriptRuntime?
+         get() = selectedPageBoundRuntime?.takeIf { it.available }
+     private val tokenCacheLock = Any()
+@@ -162,15 +176,23 @@ class DesktopTokenProvider internal constructor(
+         videoId: String,
+         visitorData: String,
+         cookie: String?,
++    ): PoTokenResult? = peekCachedPoToken(videoId, visitorData, cookie, acceptsPageBound = true, acceptsSidecar = true)
++
++    private fun peekCachedPoToken(
++        videoId: String,
++        visitorData: String,
++        cookie: String?,
++        acceptsPageBound: Boolean,
++        acceptsSidecar: Boolean,
+     ): PoTokenResult? =
+         synchronized(tokenCacheLock) {
+             val now = nowMs()
+-            if (activePageBoundRuntime != null) {
++            if (acceptsPageBound && activePageBoundRuntime != null) {
+                 if (cacheVisitorData != visitorData || cacheCookie != cookie) return@synchronized null
+                 pageBoundTokens.entries.removeAll { now >= it.value.expiresAtMs }
+                 pageBoundTokens[videoId]?.result
+             } else {
+-                if (sidecarCacheVisitorData != visitorData || sidecarCacheCookie != cookie) return@synchronized null
++                if (!acceptsSidecar || sidecarCacheVisitorData != visitorData || sidecarCacheCookie != cookie) return@synchronized null
+                 sidecarTokens.entries.removeAll { now >= it.value.expiresAtMs }
+                 sidecarTokens[videoId]?.result
+             }
+@@ -180,31 +202,48 @@ class DesktopTokenProvider internal constructor(
+         videoId: String,
+         visitorData: String,
+         cookie: String?,
+-    ): PoTokenResult? =
+-        withContext(Dispatchers.IO) {
++    ): PoTokenResult? = getPoToken(videoId, visitorData, cookie, null)
++
++    override suspend fun getPoToken(
++        videoId: String,
++        visitorData: String,
++        cookie: String?,
++        acceptedKinds: Set<PoTokenProviderKind>?,
++    ): PoTokenResult? {
++        val acceptsPageBound = acceptedKinds == null || PoTokenProviderKind.WEBPAGE_ATTESTATION in acceptedKinds
++        val acceptsSidecar = acceptedKinds == null || endpoint.providerKinds(externalProviderKinds).any { it in acceptedKinds }
++        if (acceptedKinds != null) {
++            peekCachedPoToken(videoId, visitorData, cookie, acceptsPageBound, acceptsSidecar)?.let { return it }
++        }
++        // A caller that saw webpage attestation may have picked a client that rejects sidecar tokens.
++        val requestedPageBound = acceptedKinds == null && activePage
 ```
 
 ---
 
-### Incident Patch 3: `e7eb1f0c` (2026-12-08)
-**Commit Message**: fix(desktop): release macOS shortcut key taps when capture stops
+### Incident Patch 2: `3cf0aa17` (2026-12-15)
+**Commit Message**: fix(artist): prevent compact header actions from overflowing (#6279)
 
-The macOS shortcut key capture released its CGEventTap and run loop
-source without disabling the tap or invalidating its port. The run loop
-still held the source, so each focus change left an enabled tap that no
-thread read. When the app quit, macOS delivered the key events queued on
-those taps to the focused app, which retyped earlier input there.
+* fix(artist): keep the phone header actions on one line
 
-Disable the tap, remove its source from the run loop and invalidate the
-port before releasing them.
+* docs: describe the compact artist header action row
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/input/MacOsPhysicalKeyCapture.kt` (modified, +17/-0)
+**File**: `docs/development.md` (modified, +1/-1)
 ```diff
-@@ -95,6 +95,7 @@ internal class MacOsPhysicalKeyCapture : PlatformPhysicalKeyCapture {
-     ) {
-         var eventTap: Pointer? = null
-         var source: Pointer? = null
-+        var runLoop: Pointer? = null
-         try {
-             val coreGraphics = MacCoreGraphics.INSTANCE
-             val coreFoundation = MacCoreFoundation.INSTANCE
-@@ -111,6 +112,7 @@ internal class MacOsPhysicalKeyCapture : PlatformPhysicalKeyCapture {
-                 ) ?: return
-             eventTap = activeTap
-             val currentRunLoop = coreFoundation.CFRunLoopGetCurrent()
-+            runLoop = currentRunLoop
-             val activeSource = coreFoundation.CFMachPortCreateRunLoopSource(null, activeTap, 0L) ?: return
-             source = activeSource
-             val activated =
-@@ -143,6 +145,13 @@ internal class MacOsPhysicalKeyCapture : PlatformPhysicalKeyCapture {
-                     activeGeneration = 0L
-                 }
-             }
-+            // Releasing alone leaves the tap registered while the run loop retains its source. WindowServer keeps
-+            // queueing key events for the unserviced port and replays them into the focused app when the process exits.
-+            eventTap?.let { MacCoreGraphics.INSTANCE.CGEventTapEnable(it, false) }
-+            if (runLoop != null && source != null) {
-+                MacCoreFoundation.INSTANCE.CFRunLoopRemoveSource(runLoop, source, COMMON_RUN_LOOP_MODES)
-+            }
-+            eventTap?.let(MacCoreFoundation.INSTANCE::CFMachPortInvalidate)
-             source?.let(MacCoreFoundation.INSTANCE::CFRelease)
-             eventTap?.let(MacCoreFoundation.INSTANCE::CFRelease)
-         }
-@@ -251,6 +260,14 @@ private interface MacCoreFoundation : Library {
-         mode: Pointer,
-     )
+@@ -315,7 +315,7 @@ Song editor Save and Reset keep the editor open until persistence succeeds and d
  
-+    fun CFRunLoopRemoveSource(
-+        runLoop: Pointer,
-+        source: Pointer,
-+        mode: Pointer,
-+    )
-+
-+    fun CFMachPortInvalidate(port: Pointer)
-+
-     fun CFRunLoopRunInMode(
-         mode: Pointer,
-         seconds: Double,
+ Artist Top tracks shows up to five songs on narrow layouts. Wide layouts show up to eight songs in two columns beside the latest release. The header arrow opens the full list. The library shelf uses a Material 3 gallery carousel. Videos use a carousel of masked 16:9 cards, shared by Home, browse and search shelves when every item is a video. Classification uses item metadata plus the artist page's section hints. Artist carousels apply each artist outline to the changing carousel mask rather than intersecting it with a fixed outline.
+ 
+-The artist header overlays the artist name, audience counts and playback controls on the artwork. In dark mode, Android and desktop can replace the name with an Apple Music logo once it loads. The connected buttons move actions into an overflow menu when space runs out. Subscribe updates immediately, ignores taps during the request and rolls back with an error on failure. A server-confirmed subscription triggers a one-second confetti burst, skipped when the motion duration scale is zero. Artist browse requests that overlap a subscription change cannot replace its state.
++The artist header overlays the artist name, audience counts and playback controls on the artwork. In dark mode, Android and desktop can replace the name with an Apple Music logo once it loads. On compact layouts the connected buttons stay on one row: Subscribe and Play share the free width and shrink their labels to fit, and Shuffle and Radio are icon-only. Wide layouts show labeled buttons and move actions into an overflow menu when space runs out. Subscribe updates immediately, ignores taps during the request and rolls back with an error on failure. A server-confirmed subscription triggers a one-second confetti burst, skipped when the motion duration scale is zero. Artist browse requests that overlap a subscription change cannot replace its state.
+ 
+ About Artist shares `AboutArtistContent`, `AboutArtistViewModel` and `LastFmArtistCache`. Android and desktop supply `ArtistPhotoActions` for the full-screen viewer; iOS is gallery-only. See [rendering.md](rendering.md) for the gallery.
+ 
+```
+
+**File**: `shared/src/commonMain/kotlin/com/metrolist/shared/ui/screens/ArtistScreen.kt` (modified, +146/-172)
+```diff
+@@ -36,6 +36,7 @@ import androidx.compose.foundation.pager.PagerDefaults
+ import androidx.compose.foundation.pager.rememberPagerState
+ import androidx.compose.foundation.shape.CircleShape
+ import androidx.compose.foundation.shape.RoundedCornerShape
++import androidx.compose.foundation.text.TextAutoSize
+ import androidx.compose.material3.Button
+ import androidx.compose.material3.ButtonDefaults
+ import androidx.compose.material3.ButtonGroup
+@@ -49,8 +50,6 @@ import androidx.compose.material3.Icon
+ import androidx.compose.material3.IconButton
+ import androidx.compose.material3.IconButtonDefaults
+ import androidx.compose.material3.MaterialTheme
+-import androidx.compose.material3.SplitButtonDefaults
+-import androidx.compose.material3.SplitButtonLayout
+ import androidx.compose.material3.Surface
+ import androidx.compose.material3.Text
+ import androidx.compose.material3.TextButton
+@@ -95,6 +94,7 @@ import androidx.compose.ui.graphics.Shape
+ import androidx.compose.ui.graphics.graphicsLayer
+ import androidx.compose.ui.graphics.lerp
+ import androidx.compose.ui.graphics.luminance
++import androidx.compose.ui.graphics.vector.ImageVector
+ import androidx.compose.ui.layout.ContentScale
+ import androidx.compose.ui.layout.boundsInWindow
+ import androidx.compose.ui.layout.onGloballyPositioned
+@@ -975,7 +975,7 @@ private fun ArtistHeader(
+                 Modifier
+                     .widthIn(max = ContentMaxWidth)
+                     .fillMaxWidth()
+-                    .padding(horizontal = if (useCompactControls) 20.dp else 32.dp)
++                    .padding(horizontal = if (useCompactControls) 16.dp else 32.dp)
+                     .padding(top = if (useCompactControls) 56.dp else 72.dp, bottom = heroControlsBottomPadding(useCompactControls))
+                     .graphicsLayer {
+                         val p = scrollCollapseProgress()
+@@ -1098,170 +1098,145 @@ private fun ArtistHeader(
+                     val shuffleLabel = stringResource(Res.string.shuffle)
+                     val radioLabel = stringResource(Res.string.radio)
+                     val playShapes = if (showSubscribe) middleShapes else leadingShapes
++                    val subscribeColors =
++                        ButtonDefaults.filledTonalButtonColors(
++                            containerColor = if (isSubscribed) MaterialTheme.colorScheme.primaryContainer else pillContainer,
++                            contentColor = if (isSubscribed) MaterialTheme.colorScheme.onPrimaryContainer else pillContent,
++                        )
++                    val playColors =
++                        ButtonDefaults.buttonColors(
++                            containerColor = MaterialTheme.colorScheme.primary,
++                            contentColor = MaterialTheme.colorScheme.onPrimary,
++                        )
++                    val pillColors =
++                        ButtonDefaults.filledTonalButtonColors(
++                            containerColor = pillContainer,
++                            contentColor = pillContent,
++                        )
++                    val subscribeIcon = if (isSubscribed) MetrolistIcons.Filled.Check else MetrolistIcons.Filled.Add
+ 
+-                    ButtonGroup(
+-                        overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
+-                        modifier = Modifier.weight(1f, fill = false),
+-                        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+-                        verticalAlignment = Alignment.CenterVertically,
+-                    ) {
+-                        if (showSubscribe) {
+-                            customItem(
+-                                buttonGroupContent = {
+-                                    val interactionSource = remember { MutableInteractionSource() }
+-                                    Box(contentAlignment = Alignment.Center) {
+-                                        FilledTonalButton(
+-                                            onClick = onSubscribeClick,
+-                                            enabled = actionsEnabled,
+-                                            interactionSource = interactionSource,
+-                                            modifier = Modifier.animateWidth(interactionSource).height(pillHeight),
+-                                            contentPadding = pillPadding,
+-                                            shapes = leadingShapes,
+-                                            colors =
+-                                                ButtonDefaults.filledTonalButtonColors(
+-                                                    containerColor =
+-                                                        if (isSubscribed) {
+-                                                            MaterialTheme.colorScheme.primaryContainer
+-                                                        } else {
+-                                                            pillContainer
+-  
+```
+
+---
+
+### Incident Patch 3: `1f125f4d` (2026-12-16)
+**Commit Message**: fix(desktop): tighten top bar spacing and search bar height
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/ui/components/Player.kt` (modified, +1/-1)
+```diff
+@@ -450,7 +450,7 @@ private fun StandardPlayerProgress(colorScheme: ColorScheme) {
+     val canSeek = !isListenTogetherGuest && !isLive
+ 
+     Row(
+-        modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 2.dp),
++        modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 2.dp),
+         verticalAlignment = Alignment.CenterVertically,
+         horizontalArrangement = Arrangement.spacedBy(14.dp),
+     ) {
+```
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/ui/components/TopBar.kt` (modified, +7/-7)
+```diff
+@@ -242,7 +242,7 @@ fun DesktopWindowScope.CustomTitleBar(
+             verticalAlignment = Alignment.CenterVertically,
+         ) {
+             Row(
+-                modifier = Modifier.weight(1f),
++                modifier = Modifier.weight(1f).fillMaxHeight(),
+                 verticalAlignment = Alignment.CenterVertically,
+                 horizontalArrangement = Arrangement.Start,
+             ) {
+@@ -260,7 +260,7 @@ fun DesktopWindowScope.CustomTitleBar(
+             }
+ 
+             Box(
+-                modifier = Modifier.weight(2f),
++                modifier = Modifier.weight(2f).fillMaxHeight(),
+                 contentAlignment = Alignment.Center,
+             ) {
+                 if (hideSearch) {
+@@ -284,7 +284,7 @@ fun DesktopWindowScope.CustomTitleBar(
+             }
+ 
+             Row(
+-                modifier = Modifier.weight(1f),
++                modifier = Modifier.weight(1f).fillMaxHeight(),
+                 verticalAlignment = Alignment.CenterVertically,
+                 horizontalArrangement = Arrangement.End,
+             ) {
+@@ -382,7 +382,7 @@ fun DesktopWindowScope.TopBarWithPlayer(
+             verticalAlignment = Alignment.CenterVertically,
+         ) {
+             Row(
+-                modifier = Modifier.weight(1f),
++                modifier = Modifier.weight(1f).fillMaxHeight(),
+                 horizontalArrangement = Arrangement.spacedBy(4.dp),
+                 verticalAlignment = Alignment.CenterVertically,
+             ) {
+@@ -410,7 +410,7 @@ fun DesktopWindowScope.TopBarWithPlayer(
+ 
+             if (currentTrack != null) {
+                 Row(
+-                    modifier = Modifier.weight(2f),
++                    modifier = Modifier.weight(2f).fillMaxHeight(),
+                     verticalAlignment = Alignment.CenterVertically,
+                     horizontalArrangement = Arrangement.spacedBy(8.dp),
+                 ) {
+@@ -744,7 +744,7 @@ fun DesktopWindowScope.TopBarWithPlayer(
+             }
+ 
+             Row(
+-                modifier = Modifier.weight(1f),
++                modifier = Modifier.weight(1f).fillMaxHeight(),
+                 horizontalArrangement = Arrangement.End,
+                 verticalAlignment = Alignment.CenterVertically,
+             ) {
+@@ -1041,7 +1041,7 @@ fun M3ExpressiveSearchBar(
+                     Modifier
+                         .focusRequester(focusRequester)
+                         .fillMaxWidth()
+-                        .height(40.dp)
++                        .height(36.dp)
+                         .semantics { contentDescription = searchMusicDesc }
+                         .onFocusChanged {
+                             if (Settings.shared.floatingSearch && it.isFocused) {
+```
+
+**File**: `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/ui/layouts/AppLayouts.kt` (modified, +1/-1)
+```diff
+@@ -585,7 +585,7 @@ private fun ColumnScope.MainLayoutContent(
+                     Modifier
+                         .fillMaxSize()
+                         .background(colorScheme.surfaceContainer)
+-                        .padding(MainContentPadding),
++                        .padding(start = MainContentPadding, end = MainContentPadding, bottom = MainContentPadding),
+             ) {
+                 StandardContentSurface(
+                     route = route,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5963** (2026-12-09): fix(desktop): load playlist suggestions on open (@aph11)
-- **PR #5961** (closed): Codex/metrolist personal (@naxoruto)
-- **PR #5960** (closed): Actualizacion Readme (@naxoruto)
-- **PR #5959** (closed): docs(readme): introduce Al Toke (@naxoruto)
-- **PR #5954** (2026-12-08): feat(navigation): match Android Settings predictive back motion (@nyxiereal)
-- **PR #5953** (2026-12-08): perf(ios): reduce battery drain, audio overhead, and UI churn (@nyxiereal)
+- **PR #6286** (2026-12-16): fix(ui): fix artist header overlap, back-gesture album cover and cached album artist order (@nyxiereal)
+- **PR #6285** (2026-12-16): feat(widgets): add all widgets on iOS (@nyxiereal)
+- **PR #6284** (2026-12-15): feat(android): add Neural app icons (@mostafaalagamy)
+- **PR #6282** (2026-12-15): docs(readme): add SignPath and Sentry badges and remove sponsor link underlines (@nyxiereal)
+- **PR #6281** (2026-12-15): fix(icons): rename the app icons to Rainbow Aurora and Rainbow Spectrum (@nyxiereal)
+- **PR #6279** (2026-12-15): fix(artist): prevent compact header actions from overflowing (@nyxiereal)
 
 ---
 
@@ -1604,37 +1718,21 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. desktop): load playlist suggestions on open
+## X. desktop): fall back to the PO token sidecar when the WebView minter fails
 
 **RULE**:
-When implementing operations in `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/state/content/PlaylistAlbumState.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MetrolistGroup/Metrolist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/desktop.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MetrolistGroup/Metrolist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7c37896e`: desktop): load playlist suggestions on open. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ebd358fa`: desktop): fall back to the PO token sidecar when the WebView minter fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktopApp/src/jvmMain/kotlin/com/metrolist/desktop/state/content/PlaylistAlbumState.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/desktop.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-    suspend fun getPlaylistSuggestions(): YouTubeRepository.PlaylistSuggestions? {
-        val id = selectedPlaylistId ?: return null
-        return withContext(Dispatchers.IO) {
-            val remoteId =
-                database.dao().findPlaylistEntity(id)?.browseId
-                    ?: id.takeUnless { it.startsWith("LP") }
-                    ?: return@withContext null
-            try {
-                GlobalYouTubeRepository.instance.getPlaylistSuggestions(remoteId)
-            } catch (error: CancellationException) {
-                throw error
-            } catch (error: Exception) {
-                YtLogger.e("PlaylistSuggestions", "Playlist suggestions failed type=${error::class.simpleName}")
-                null
-            }
-        }
-    }
+After three page-bound minter failures in a row on one network, the provider stops advertising webpage attestation and serves tokens from the bundled sidecar until the next network change, so clients that accept sidecar tokens keep playing. SABR requests use only providers their client accepts, even if the provider changes while a request waits. When the sidecar cannot start, the WebView minter is used again.
 
 ```
 
@@ -1645,4 +1743,4 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7c37896e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ebd358fa` are properly handled with clean fallback behavior.

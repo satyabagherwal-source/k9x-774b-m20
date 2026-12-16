@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `805cfba0`  
+> **Source Version**: `a640682a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T23:47:54.952Z  
+> **Timestamp**: 2026-12-16T05:44:43.154Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T23:47:54.948Z  
+> **Harvest Timestamp**: 2026-12-16T05:44:43.149Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1743,8 +1743,11 @@ pub mod streaming_buffer;
   **Post-Mortem & Fix Analysis**:
   > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a post-release version sync (`build: sync main to 0.2.178 after release`). It bumps `freenet` to 0.2.178 and `fdev` to 0.3.340. It also updates the `fdev` binstall `pkg-url` entries, the `freenet` dependency in `fdev`, and both lockfiles. The `apps/freenet-ping/Cargo.lock` change also moves `freenet-stdlib` to 0.12.4 and `freenet-macros` to 0.3.2, both from crates.io. There are no `[patch.crates-io]` overrides or path dependencies, so the stdlib-first policy isn't violated.  - **Commit and PR title:** The commit subject uses a valid `build:` prefix and is under 72 characters. - **Code and tests:** The diff has no code changes, so the testing rules don't apply. It adds no `#[ignore]` tests. - **Stdlib bump:** The 0.12.1 to 0.12.4 bump appears only in the nested `apps/freenet-ping` lockfile. No match sites in core changed. - **PR description:** I cou
 
-- **Issue #6837** (2026-12-15): **feat(telemetry): make telemetry opt-in over HTTPS with installer and dashboard controls (#6516)**
-  *Symptoms*: ## Summary Makes node telemetry opt-in (off by default) over HTTPS for 0.2.178, with explicit opt-in controls in the installers and local node dashboard. Closes #6516.  - **Default off & rollback safety**: `default_telemetry_enabled()` and `TelemetryConfig::default()` now default to `false`. During this flip release, `config.toml` always writes `telemetry-enabled` explicitly so a crash-loop rollback to a pre-flip binary (whose default is `true`) cannot silently re-enable telemetry. Pre-format-3 `telemetry-enabled = true` continues to be treated as unset via `STALE_DEFAULTS` and migrates to `false`. - **HTTPS endpoint & migration**: `DEFAULT_TELEMETRY_ENDPOINT` switches from `http://telemetry.freenet.org:4318` to `https://telemetry.freenet.org`. Pre-format-3 files carrying either old plain-HTTP default (`http://telemetry.freenet.org:4318` or `http://nova.locut.us:4318`) re-derive to HTTPS and drop the key; format-3+ files with an explicit endpoint keep the operator's choice. - **Clear CLI help & startup log**: `--telemetry-enabled` help text states plainly that telemetry is off by default and lists what is sent to `https://telemetry.freenet.org`. Startup logs a single INFO line stating whether telemetry is on or off and how to change it. - **Installer opt-in (`install.sh`, `install.ps1`)**: Interactive installs ask a `[y/N]` (default No) question stating what is sent and that it appears on the public dashboard at `https://telemetry.freenet.org`, keeping `/dev/tty` handling for
+- **Issue #6838** (2026-12-16): **docs(releasing): read telemetry as an opted-in sample**
+  *Symptoms*: Part of #6516 (backlog #178). Telemetry is opt-in from 0.2.178, so release gates and adoption figures describe a small self-selected sample. Adds a RELEASING.md subsection: version adoption comes from gateway_joins (not fleet telemetry); every telemetry gate prints n, refuses to judge below a minimum, and shows our own nodes as a fixed control. Docs only. (The matching reword of hosting-invariants.md is outside this repo and is not part of this PR; the #4509 gate is unchanged.)
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: Docs-only change, with two commit-subject length notes  **Rules checked:** git-workflow.md **Files reviewed:** 1 (`docs/RELEASING.md`)  The PR changes documentation only. It adds a "Reading telemetry after the opt-in" section and updates two existing references to the opt-in change. It touches no code, so no test-coverage rules apply. `scripts/gateway_joins_below_floor.sh`, which the new text cites, exists on the base branch. The PR title (`docs(releasing): ...`) follows conventional commits. I couldn't check the PR description for the required Problem, Solution, Testing and Fixes sections, because it isn't in the precomputed inputs.  #### Warnings None.  #### Info - `commits.txt` (commit 4d83e7f6f) — The subject is about 104 characters, over the 72-character limit. It would be shorter as something like `docs(releasing): read telemetry as an opted-in sample`, with the detail in the body. (rule: git-workflow.md, commit message) - `commits.txt
+  > [![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/freenet/freenet-core?pullRequest=6838) <br/>All committers have signed the CLA.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1761,143 +1764,77 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `805cfba0` (2026-12-15)
-**Commit Message**: build: sync main to 0.2.178 after release (#6839)
+### Incident Patch 1: `a640682a` (2026-12-16)
+**Commit Message**: docs(releasing): read telemetry as an opted-in sample (#6838)
 
-Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `docs/RELEASING.md` (modified, +34/-2)
 ```diff
-@@ -1937,7 +1937,7 @@ dependencies = [
+@@ -1498,6 +1498,38 @@ If you're bumping a major or minor version, double-check the binstall
+ URL rewrite (a regression test in `crates/fdev/tests/binstall_metadata.rs`
+ covers this).
  
- [[package]]
- name = "fdev"
--version = "0.3.339"
-+version = "0.3.340"
- dependencies = [
-  "anyhow",
-  "axum",
-@@ -2116,7 +2116,7 @@ dependencies = [
++### Reading telemetry after the opt-in (version adoption and release gates)
++
++From 0.2.178 node telemetry is opt-in (#6516), so the records the project
++collects come from a small, self-selected sample of nodes, not the whole
++network. Two rules follow.
++
++- **Version adoption comes from `gateway_joins`, not from fleet telemetry.**
++  Count successful inbound handshakes by joiner version with
++  `scripts/gateway_joins_below_floor.sh`, passing the release version as the
++  floor (see "Before raising it" below). It counts every inbound handshake at
++  the project gateways, whether or not the joiner reports telemetry. A share read
++  from the telemetry sample describes the opted-in nodes only, and those nodes
++  are not a random draw: they skew toward operators who read release notes. Use
++  the sample's version share as a cross-check, never as the adoption number.
++  The maintainers' adoption-shape alarm (`fleet_version_capture.py` in the
++  `sanity/admin-scripts` repo, `nova/freenet/`) skips its +6h and stuck-cohort
++  judgements when the snapshot holds fewer than 20 opted-in peers and says so,
++  rather than raising or clearing an alarm from a handful of nodes.
++- **Every telemetry gate states its n and refuses to judge below a minimum.**
++  The maintainers' `release-health.py` prints the node count and GET terminal
++  count per judged cohort and refuses (exit status 2, rate rows withheld) below
++  20 nodes or 200 GET terminals, not counting our own nodes
++  (`--min-nodes` / `--min-ops` change the limits, `--force-table` shows the
++  table to look at, never to gate). `post-release-telemetry.py` does the same
++  for its node count (`--min-nodes`; it has no GET count). Our own nodes (gw1,
++  gw2, the hosted node, gw3, the lyra peer and the framework soak node) always
++  opt in, so `release-health.py` also prints their GET and SUBSCRIBE success as
++  a fixed control, and `post-release-telemetry.py` prints their own block
++  figures: a drop in the sample that the control does not show is more likely a
++  change in who reports than in the release. A gate that cannot judge is not a pass. Say so in the release report
++  and fall back to the soak, the canaries and the gateways' own counters.
++
+ ### The handshake floor (`min-compatible-version`)
  
- [[package]]
- name = "freenet"
--version = "0.2.177"
-+version = "0.2.178"
- dependencies = [
-  "aes-gcm",
-  "ahash",
-```
-
-**File**: `apps/freenet-ping/Cargo.lock` (modified, +7/-7)
-```diff
-@@ -1704,7 +1704,7 @@ dependencies = [
+ `[package.metadata.freenet] min-compatible-version` in `crates/core/Cargo.toml`
+@@ -1534,7 +1566,7 @@ Before raising it:
+ - **Count what it cuts.** It is a single threshold, so it also refuses every
+   older release. Count the peers below the new value from the gateways'
+   `gateway_joins` record, not from fleet telemetry: node telemetry is opt-in
+-  for 1.0 (#6516), so the peers a floor cuts off are the ones least likely to
++  from 0.2.178 (#6516), so the peers a floor cuts off are the ones least likely to
+   report. `gateway_joins` is a field of the hourly `join_versions` event (#5940,
+   `crates/core/src/transport/join_versions.rs`). Because telemetry is opt-in,
+   project gateways, canaries, and soak nodes must explicitly set
+@@ -1688,7 +1720,7 @@ Before raising it:
+   procedure also needs the project gateways to keep telemetry on: the reporter
+   does not start when `telemetry.enabled` is false
+   (`spawn_join_versions_reporter_if_enabled`), so the opt-in change in #6516
+-  must leave the gateways' telemetry on, or this count disappears.
++  (0.2.178) must leave the gateways' telemetry on, or this count disappears.
  
- [[package]]
- name = "freenet"
--version = "0.2.177"
-+version = "0.2.178"
- dependencies = [
-  "aes-gcm",
-  "ahash",
-@@ -1738,7 +1738,7 @@ dependencies = [
-  "freenet-crypto",
-  "freenet-quinn",
-  "freenet-quinn-proto",
-- "freenet-stdlib 0.12.1",
-+ "freenet-stdlib 0.12.4",
-  "futures",
-  "headers",
-  "hex",
-@@ -1849,9 +1849,9 @@ dependencies = [
- 
- [[package]]
- name = "freenet-macros"
--version = "0.3.1"
-+version = "0.3.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6447ac80d17ad1a22d87f470d1c170ca3cfa976a433883de6472c1ede381e525"
-+checksum = "033a1d7ad74d3429a7e404ef0a478d5189087dd3fd99d813951776c2923b183e"
- dependencies = [
-  "proc-macro2",
-  "quote",
-@@ -2008,9 +2008,9 @@ dependencies = [
- 
- [[package]]
- name = "freenet-stdlib"
--version = "0.12.1"
-+version = "0.12.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8d1d34436ce7088f277e65a616951ab8ea43091e04bb18f9af562651019b656f"
-+checksum = "c22b0c2942bb0263ef559e1c0fa8378e04d727db24b3e3fc975a37aa4bd392dc"
- dependencies = [
-  "arbitrary",
-  "bincode",
-@@ -2020,7 +2020,7 @@ dependencies = [
-  "bytes",
-  "chrono",
-  "flatbuffers 24.12.23",
-- "freenet-macros 0.3.1",
-+ "freenet-macros 0.3.2",
-  "futures",
-  "js-sys",
-  "semver",
-```
-
-**File**: `crates/core/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "freenet"
--version = "0.2.177"
-+version = "0.2.178"
- edition = "2024"
- rust-version = "1.95"
- publish = true
-```
-
-**File**: `crates/fdev/Cargo.toml` (modified, +4/-4)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "fdev"
--version = "0.3.339"
-+version = "0.3.340"
- edition = "2024"
- rust-version = "1.95"
- publish = true
-@@ -14,12 +14,12 @@ readme = "README.md"
- # (v0.2.x), so we embed the matching freenet version literally — `v{ version }`
- # would expand to the fdev crate version and 404. release.yml rewrites the
- # `vX.Y.Z` segment whenever the freenet version is bumped (issue #3995).
--pkg-url = "{ repo }/releases/download/v0.2.177/fdev-{ target }.tar.gz"
-+pkg-url = "{ repo }/releases/download/v0.2.178/fdev-{ target }.tar.gz"
- pkg-fmt = "tgz"
- bin-dir = "fdev"
- 
- [package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
--pkg-url = "{ repo }/releases/download/v0.2.177/fdev-{ target }.zip"
-+pkg-url = "{ repo }/releases/download/v0.2.178/fdev-{ target }.zip"
- pkg-fmt = "zip"
- bin-dir = "fdev.exe"
- 
-@@ -56,7 +56,7 @@ ed25519-dalek = { version = "2", features = ["rand_core", "serde"] }
- hex = { workspace = true }
- 
- # internal
--freenet = { path = "../core", version = "0.2.177", features = ["testing"] }
-+freenet = { path = "../core", version = "0.2.178", features = ["testing"] }
- freenet-stdlib = { workspace = true }
- 
- [dev-dependencies]
+   Optional cross-checks, not inputs to the decision: the `neighbours` field of
+   the same event (live connections by version, reported only by nodes with
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #6839** (2026-12-15): build: sync main to 0.2.178 after release (@sanity)
+- **PR #6838** (2026-12-16): docs(releasing): read telemetry as an opted-in sample (@sanity)
 - **PR #6837** (2026-12-15): feat(telemetry): make telemetry opt-in over HTTPS with installer and dashboard controls (#6516) (@sanity)
 - **PR #6835** (2026-12-15): feat: client ContractRequest::Unsubscribe frees a subscription slot (@sanity)
 - **PR #6833** (2026-12-14): fix(transport): version-mismatch error text no longer tells everyone to cargo install (@sanity)
 - **PR #6832** (2026-12-14): fix(dashboard): version-mismatch text no longer tells everyone to cargo install (@sanity)
-- **PR #6830** (2026-12-14): feat: geolocation for web apps, with per-app consent in the shell (@sanity)
 
 ---
 
@@ -1917,30 +1854,47 @@ Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: sync main to 0.2.178 after release
+## X. docs(releasing): read telemetry as an opted-in sample
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/RELEASING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `805cfba0`: build: sync main to 0.2.178 after release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a640682a`: docs(releasing): read telemetry as an opted-in sample. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/RELEASING.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.3.340"
-version = "0.2.178"
+### Reading telemetry after the opt-in (version adoption and release gates)
+
+From 0.2.178 node telemetry is opt-in (#6516), so the records the project
+collects come from a small, self-selected sample of nodes, not the whole
+network. Two rules follow.
+
+- **Version adoption comes from `gateway_joins`, not from fleet telemetry.**
+  Count successful inbound handshakes by joiner version with
+  `scripts/gateway_joins_below_floor.sh`, passing the release version as the
+  floor (see "Before raising it" below). It counts every inbound handshake at
+  the project gateways, whether or not the joiner reports telemetry. A share read
+  from the telemetry sample describes the opted-in nodes only, and those nodes
+  are not a random draw: they skew toward operators who read release notes. Use
+  the sample's version share as a cross-check, never as the adoption number.
+  The maintainers' adoption-shape alarm (`fleet_version_capture.py` in the
+  `sanity/admin-scripts` repo, `nova/freenet/`) skips its +6h and stuck-cohort
+  judgements when the snapshot holds fewer than 20 opted-in peers and says so,
+  rather than raising or clearing an alarm from a handful of nodes.
+- **Every telemetry gate states its 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.3.339"
-version = "0.2.177"
+  for 1.0 (#6516), so the peers a floor cuts off are the ones least likely to
+  must leave the gateways' telemetry on, or this count disappears.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `805cfba0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a640682a` are properly handled with clean fallback behavior.

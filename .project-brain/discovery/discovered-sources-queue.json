@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T05:31:44.537Z",
+  "updated_at": "2026-12-16T05:44:53.496Z",
   "stats": {
-    "total_discovered": 19122,
-    "approved_pending_harvest": 18183,
+    "total_discovered": 19130,
+    "approved_pending_harvest": 18191,
     "harvested_count": 0,
     "rejected_count": 939,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18141,
+      "COMMUNITY_AND_EXPERT": 18149,
       "OFFICIAL_DOCUMENTATION": 559,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -414141,6 +414141,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dnscontrol-dnscontrol-learnings.md",
         "fileName": "dnscontrol-dnscontrol-learnings.md"
+      }
+    },
+    "SRC-C7C1567BB27B": {
+      "id": "SRC-C7C1567BB27B",
+      "url": "https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/instal",
+      "title": "https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/instal",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T05:44:49.552Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
+        "fileName": "rtk-ai-rtk-learnings.md"
+      }
+    },
+    "SRC-9B3B3C3D155C": {
+      "id": "SRC-9B3B3C3D155C",
+      "url": "https://www.rtk-ai.app/docs/proxy/overview",
+      "title": "https://www.rtk-ai.app/docs/proxy/overview",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T05:44:49.765Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
+        "fileName": "rtk-ai-rtk-learnings.md"
+      }
+    },
+    "SRC-F8F74DD3A1EC": {
+      "id": "SRC-F8F74DD3A1EC",
+      "url": "https://www.rtk-ai.app/docs/proxy/compression",
+      "title": "https://www.rtk-ai.app/docs/proxy/compression",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T05:44:49.954Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
+        "fileName": "rtk-ai-rtk-learnings.md"
+      }
+    },
+    "SRC-4BB434B9618D": {
+      "id": "SRC-4BB434B9618D",
+      "url": "https://www.rtk-ai.app/docs/proxy/configuration",
+      "title": "https://www.rtk-ai.app/docs/proxy/configuration",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T05:44:50.161Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
+        "fileName": "rtk-ai-rtk-learnings.md"
+      }
+    },
+    "SRC-256F690F58D2": {
+      "id": "SRC-256F690F58D2",
+      "url": "https://www.rtk-ai.app/docs/getting-started/supported-agents",
+      "title": "https://www.rtk-ai.app/docs/getting-started/supported-agents",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T05:44:50.327Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
+        "fileName": "rtk-ai-rtk-learnings.md"
+      }
+    },
+    "SRC-4C2A594F861D": {
+      "id": "SRC-4C2A594F861D",
+      "url": "https://github.com/rtk-ai/rtk/blob/master/docs/TELEMETRY.md",
+      "title": "https://github.com/rtk-ai/rtk/blob/master/docs/TELEMETRY.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T05:44:50.513Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
+        "fileName": "rtk-ai-rtk-learnings.md"
+      }
+    },
+    "SRC-DD6C83F0EEFC": {
+      "id": "SRC-DD6C83F0EEFC",
+      "url": "https://github.com/MetrolistGroup/Metrolist/issues/4606",
+      "title": "https://github.com/MetrolistGroup/Metrolist/issues/4606",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T05:44:53.295Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
+        "fileName": "metrolistgroup-metrolist-learnings.md"
+      }
+    },
+    "SRC-0789B42E9B51": {
+      "id": "SRC-0789B42E9B51",
+      "url": "https://developer.microsoft.com/en-us/microsoft-edge/webview2",
+      "title": "https://developer.microsoft.com/en-us/microsoft-edge/webview2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T05:44:53.496Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
+        "fileName": "metrolistgroup-metrolist-learnings.md"
       }
     }
   }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T05:31:45.099Z",
+  "last_updated": "2026-12-16T05:44:53.984Z",
   "directives": [
     {
       "id": "CD-001",
@@ -154911,6 +154911,70 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5D736E-p-powerdns-fix-broken-powerdns-setup-in-.md",
       "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-H7KM",
+      "directive_title": "Feedback & Evolution Intelligence: rtk-ai/rtk Core Invariants",
+      "source_repo": "rtk-ai/rtk",
+      "source_commit": "2219b26b",
+      "staged_file": "11_INBOX/candidate-directives/CD-H7KM-feedback-evolution-intelligence-rtk-ai-rtk-core-invariants.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "reason": "Human approval authorization required before canonical promotion",
+      "date_staged": "2026-12-16",
+      "domain_letter": "M"
+    },
+    {
+      "id": "CD-HBLJ",
+      "directive_title": "fall back to the PO token sidecar when the WebView minter fails",
+      "source_repo": "MetrolistGroup/Metrolist",
+      "source_commit": "1f125f4d",
+      "staged_file": "11_INBOX/candidate-directives/CD-HBLJ-fall-back-to-the-po-token-sidecar-when-the-webview-minter-fails.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-HF1U",
+      "directive_title": "docs(releasing): read telemetry as an opted-in sample",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "a640682a",
+      "staged_file": "11_INBOX/candidate-directives/CD-HF1U-docs-releasing-read-telemetry-as-an-opted-in-sample.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "M"
+    },
+    {
+      "id": "CD-HJZ9",
+      "directive_title": "Feedback & Evolution Intelligence: rtk-ai-rtk-learnings Core Invariants",
+      "source_repo": "rtk-ai-rtk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HJZ9-feedback-evolution-intelligence-rtk-ai-rtk-learnings-core-invariants.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "reason": "Human approval authorization required before canonical promotion",
+      "date_staged": "2026-12-16",
+      "domain_letter": "M"
+    },
+    {
+      "id": "CD-REV-25515C",
+      "directive_title": "Forensic Learning Record (Deep Inspection): nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-25515C-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-HM8V",
+      "directive_title": "desktop): fall back to the PO token sidecar when the WebView minter fails",
+      "source_repo": "metrolistgroup-metrolist-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HM8V-desktop-fall-back-to-the-po-token-sidecar-when-the-webview-minter-fails.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
     }
   ]
 }

@@ -4,17 +4,17 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "50ebd687",
+  "source_version": "a640682a",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-13T02:52:17.542Z",
+  "timestamp": "2026-12-16T05:44:44.659Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `50ebd687`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-13T02:52:17.542Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `a640682a`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-16T05:44:44.659Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T02:52:15.543Z  
+> **Harvest Timestamp**: 2026-12-16T05:44:43.149Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3142 stars
+- **Stars / Engagement**: 3144 stars
 
 ---
 
@@ -1750,11 +1750,16 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6829** (2026-12-13): **fix: warn loudly when install.sh cannot verify the release signature**
-  *Symptoms*: ## Problem  When `scripts/install.sh` could not verify the release signature, it installed with one short warning. That covers hosts without OpenSSL 3, and hosts whose `ssh-keygen` cannot check the `.sshsig` added in #6826. The warning did not make clear that the downloads were checked only against an unauthenticated checksum list. It also did not say how to get a verifier.  The script also refused to install when `SHA256SUMS.txt.sig` could not be downloaded, even on hosts with no verifier to use it.  ## Approach  - **No verifier available:** the install continues, as before. The warning now says plainly that the release signature was NOT verified, explains why that matters, and names what to install on each platform (macOS, EL8, Amazon Linux 2, Debian, Ubuntu). - **Missing or undownloadable `.sig`:** this is now a warning on every host. With OpenSSL 3 and no `.sig`, the script checks the `.sshsig` through `ssh-keygen` if it can. - **When the install stops:** only when a signature is present and does not verify. That means a `.sig` of the wrong length, empty, or rejected by OpenSSL, or a `.sshsig` rejected by `ssh-keygen`. - **What is unchanged:** the node binary and the updater.  ## Testing  `scripts/test-install-sh.sh` covers: - the warning text and the per-platform hints; - a missing `.sig`, with and without OpenSSL; - the `.sshsig` fallback when the `.sig` is missing, with a good and a bad signature; - an empty `.sig` and an empty `.sshsig` being fatal; - `main()` run wit
+- **Issue #6839** (2026-12-15): **build: sync main to 0.2.178 after release**
+  *Symptoms*: Syncs main's version files to the published release **v0.2.178** (freenet 0.2.178, fdev 0.3.340).  release.yml ships the soaked commit plus a version bump on `release/v0.2.178`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This is a post-release version sync (`build: sync main to 0.2.178 after release`). It bumps `freenet` to 0.2.178 and `fdev` to 0.3.340. It also updates the `fdev` binstall `pkg-url` entries, the `freenet` dependency in `fdev`, and both lockfiles. The `apps/freenet-ping/Cargo.lock` change also moves `freenet-stdlib` to 0.12.4 and `freenet-macros` to 0.3.2, both from crates.io. There are no `[patch.crates-io]` overrides or path dependencies, so the stdlib-first policy isn't violated.  - **Commit and PR title:** The commit subject uses a valid `build:` prefix and is under 72 characters. - **Code and tests:** The diff has no code changes, so the testing rules don't apply. It adds no `#[ignore]` tests. - **Stdlib bump:** The 0.12.1 to 0.12.4 bump appears only in the nested `apps/freenet-ping` lockfile. No match sites in core changed. - **PR description:** I cou
 
-- **Issue #6828** (2026-12-13): **fix(test): stop a lib test installing the global DEBUG logger**
-  *Symptoms*: ## Problem  `cargo test -p freenet --lib` on main wrote about **12 GB** of output (101 million lines) during the 0.2.177 pre-release lib-test run (#6823).  `large_get_body_outlasting_relay_deadline_succeeds_through_relays_6606` (added in #6721) called `crate::config::set_logger(None, None, None)`. That installs a process-global fmt subscriber at the test default of DEBUG, writing straight to stdout, which libtest's output capture does not intercept. Every test that ran after it in the same process then logged DEBUG output. CI runs `cargo nextest`, one process per test, so CI never showed it; plain `cargo test`, which AGENTS.md tells contributors to run, did.  ## Approach  - Remove the call. The test asserts nothing about logs, so removing it does not weaken the test. - Add `config::tests::global_logger_is_installed_only_by_binary_entry_points`, a source scan of `crates/core/src`. It flags every way into a global install, not just the call that caused this:   - `set_logger(` and `set_cli_logger(` anywhere outside `src/bin/`, including `config.rs`'s own tests;   - `init_tracer(` and `init_cli_stderr_tracer(` outside `config.rs`;   - `set_global_default(` outside `tracing/tracer.rs`.    Comments and string and char literals are stripped first, so the module's existing source-scrape tests that name these functions in strings do not count. A test that needs logs uses `test_utils::TestLogger`, which is scoped to the test. The scan asserts it walked more than 100 files, so a broken 
+- **Issue #6838** (2026-12-16): **docs(releasing): read telemetry as an opted-in sample**
+  *Symptoms*: Part of #6516 (backlog #178). Telemetry is opt-in from 0.2.178, so release gates and adoption figures describe a small self-selected sample. Adds a RELEASING.md subsection: version adoption comes from gateway_joins (not fleet telemetry); every telemetry gate prints n, refuses to judge below a minimum, and shows our own nodes as a fixed control. Docs only. (The matching reword of hosting-invariants.md is outside this repo and is not part of this PR; the #4509 gate is unchanged.)
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: Docs-only change, with two commit-subject length notes  **Rules checked:** git-workflow.md **Files reviewed:** 1 (`docs/RELEASING.md`)  The PR changes documentation only. It adds a "Reading telemetry after the opt-in" section and updates two existing references to the opt-in change. It touches no code, so no test-coverage rules apply. `scripts/gateway_joins_below_floor.sh`, which the new text cites, exists on the base branch. The PR title (`docs(releasing): ...`) follows conventional commits. I couldn't check the PR description for the required Problem, Solution, Testing and Fixes sections, because it isn't in the precomputed inputs.  #### Warnings None.  #### Info - `commits.txt` (commit 4d83e7f6f) — The subject is about 104 characters, over the 72-character limit. It would be shorter as something like `docs(releasing): read telemetry as an opted-in sample`, with the detail in the body. (rule: git-workflow.md, commit message) - `commits.txt
+  > [![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/freenet/freenet-core?pullRequest=6838) <br/>All committers have signed the CLA.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1771,786 +1776,77 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `50ebd687` (2026-12-13)
-**Commit Message**: fix: warn loudly when install.sh cannot verify the release signature (#6829)
+### Incident Patch 1: `a640682a` (2026-12-16)
+**Commit Message**: docs(releasing): read telemetry as an opted-in sample (#6838)
 
-**File**: `scripts/install.sh` (modified, +39/-13)
+**File**: `docs/RELEASING.md` (modified, +34/-2)
 ```diff
-@@ -407,9 +407,9 @@ write_release_pubkey_der() {
+@@ -1498,6 +1498,38 @@ If you're bumping a major or minor version, double-check the binstall
+ URL rewrite (a regression test in `crates/fdev/tests/binstall_metadata.rs`
+ covers this).
  
- # Return 0 if `ssh-keygen` exists and supports `-Y verify` (OpenSSH >= 8.1).
- # OpenSSH 8.0 answers `-Y verify` with "Unsupported operation", and older
--# versions reject `-Y` as an unknown option. If this guesses wrong, the
--# verification below fails with an error (it does not skip), so a wrong guess
--# refuses the install rather than weakening it.
-+# versions reject `-Y` as an unknown option. If this guesses wrong (reports
-+# support that is not there), a working .sshsig fails verification, and that is
-+# fatal by design: it cannot be told apart from a bad signature.
- ssh_keygen_supports_verify() {
-     has_cmd ssh-keygen || return 1
-     probe=$(ssh-keygen -Y verify 2>&1 </dev/null || true)
-@@ -464,8 +464,7 @@ verify_manifest_signature_sshsig() {
-     sshsig_file=$2
- 
-     if [ -z "$sshsig_file" ] || [ ! -e "$sshsig_file" ]; then
--        warn "OpenSSL >= 3.0 not found, and SHA256SUMS.txt.sshsig is not published for this release; skipping signature verification of SHA256SUMS.txt."
--        warn "Install OpenSSL 3 (e.g. 'brew install openssl@3' on macOS) to verify release signatures."
-+        warn_unverified "OpenSSL >= 3.0 was not found, and SHA256SUMS.txt.sshsig is not published for this release, so ssh-keygen cannot verify it either."
-         return 0
-     fi
- 
-@@ -485,15 +484,32 @@ verify_manifest_signature_sshsig() {
-     fi
- }
- 
-+# Where to get a verifier, by platform. Debian 10 and Ubuntu 18.04 ship
-+# neither OpenSSL 3 nor OpenSSH 8.1; they need a newer OS or a newer container.
-+VERIFIER_INSTALL_HINT="Install a verifier: OpenSSL 3 (macOS: 'brew install openssl@3'; RHEL/Rocky/Alma 8: 'dnf install openssl3' from EPEL, which provides the 'openssl3' binary; Amazon Linux 2 has no openssl3 package, so use OpenSSH >= 8.1 or Amazon Linux 2023; Debian 12+ and Ubuntu 22.04+: the 'openssl' package) or OpenSSH >= 8.1 for 'ssh-keygen -Y verify' (Debian 11+ and Ubuntu 20.04+: the 'openssh-client' package), then re-run. Debian 10 and Ubuntu 18.04 have neither; use a newer OS."
++### Reading telemetry after the opt-in (version adoption and release gates)
 +
-+# The install continues, but the release signature was NOT checked. Say so
-+# plainly, and say how to get a verifier. $1 = why nothing could verify.
-+warn_unverified() {
-+    warn "!!! The release signature was NOT verified !!!"
-+    warn "$1"
-+    warn "The downloaded files are checked only against a checksum list that is itself"
-+    warn "unauthenticated, so anyone able to alter the download can make this install"
-+    warn "run their code. Continuing without verification."
-+    warn "$VERIFIER_INSTALL_HINT"
-+}
++From 0.2.178 node telemetry is opt-in (#6516), so the records the project
++collects come from a small, self-selected sample of nodes, not the whole
++network. Two rules follow.
 +
- # Verify the release signature over SHA256SUMS.txt.
--#   1. OpenSSL >= 3.0 present: verify the raw Ed25519 SHA256SUMS.txt.sig. A
--#      missing, malformed or wrong signature is fatal.
-+#   1. OpenSSL >= 3.0 present and a SHA256SUMS.txt.sig present: verify the raw
-+#      Ed25519 signature. A malformed, empty or wrong one is fatal. A missing
-+#      one continues with step 2 (then 3), as if OpenSSL were absent.
- #   2. Otherwise, `ssh-keygen -Y verify` available (OpenSSH >= 8.1, e.g. stock
- #      macOS, or Linux distributions still on OpenSSL 1.1.1): verify
- #      SHA256SUMS.txt.sshsig, the same key's OpenSSH signature. A signature
- #      that is published but does not verify is fatal.
- #   3. Otherwise (no verifier, or a release that does not publish a .sshsig):
--#      warn and continue with SHA256 checksum verification.
-+#      warn loudly (warn_unverified) and continue with SHA256 checksum
-+#      verification. This never refuses an install for lack of a verifier.
- #   $1 = SHA256SUMS.txt, $2 = SHA256SUMS.txt.sig, $3 = SHA256SUMS.txt.sshsig
- #   ($3 may be empty or a missing file when the release does not publish one).
- verify_manifest_signature() {
-@@ -506,7 +522,10 @@ verify_manifest_signature() {
-     fi
- 
-     ossl=$(find_openssl_v3 || true)
--    if [ -n "$ossl" ]; then
-+    # A raw .sig that is there is checked, and a bad one is fatal. One that is
-+    # missing (the release does not publish it, or it could not be downloaded)
-+    # is not a bad signature: fall through to the other verifier.
-+    if [ -n "$ossl" ] && [ -f "$sig_file" ]; then
-         verify_manifest_signature_openssl "$ossl" "$manifest_file" "$sig_file"
-         return 0
-     fi
-@@ -516,8 +535,11 @@ verify_manifest_signature() {
-         return 0
-     fi
- 
--    warn "Neither OpenSSL >= 3.0 nor ssh-keygen with '-Y verify' (OpenSSH >= 8.1) was found; skipping signature verification of SHA256SUMS.txt."
--    warn "Install OpenSSL 3 (e.g. 'brew install openssl@3' on macOS) to verify release signatures."
-+    if [ -n "$ossl" ]; then
-+        warn_unverified "SHA256SUMS.txt.sig is not available, and ssh-keygen with '-Y verify' (OpenSSH >= 8.1) was not found."
-+    else
-+        warn_unverified "Neither OpenSSL >= 3.0 nor ssh-keygen with '-Y verify' (OpenSSH >= 8.1) was found."
-+    fi
-     return 0
- }
- 
-@@ -1399,8 +1421,12 @@ main() {
- 
-     info "Downloading release signature..."
-     sig_url="htt
-```
-
-**File**: `scripts/test-install-sh.sh` (modified, +88/-9)
-```diff
-@@ -651,8 +651,18 @@ if [ -n "$OSSL" ] \
-     check_eq "verify_manifest_signature: 65-byte signature fails closed" "1" \
-         "$(run_lib_status "RELEASE_PUBKEY_HEX='$KEY1_HEX'; verify_manifest_signature '$MANIFEST' '$SIG_LONG'")"
- 
--    check_eq "verify_manifest_signature: missing signature fails closed" "1" \
--        "$(run_lib_status "RELEASE_PUBKEY_HEX='$KEY1_HEX'; verify_manifest_signature '$MANIFEST' '$TEST_TMP/no-such.sig'")"
-+    # A MISSING raw signature is not a bad one: with OpenSSL 3 and no
-+    # ssh-keygen verifier it warns that nothing was verified and continues.
-+    missing_sig_out=$(run_lib_output "RELEASE_PUBKEY_HEX='$KEY1_HEX'; ssh_keygen_supports_verify() { return 1; }; verify_manifest_signature '$MANIFEST' '$TEST_TMP/no-such.sig'; echo RC=\$?")
-+    case "$missing_sig_out" in
-+        *"was NOT verified"*"SHA256SUMS.txt.sig is not available"*"RC=0"*)
-+            pass "verify_manifest_signature: OpenSSL 3 but no .sig and no ssh verifier warns loudly and continues" ;;
-+        *) fail "verify_manifest_signature: OpenSSL 3 but no .sig and no ssh verifier warns loudly and continues" "output was: $missing_sig_out" ;;
-+    esac
-+    # A signature that is there but empty is still a bad one.
-+    : > "$TEST_TMP/empty.sig"
-+    check_eq "verify_manifest_signature: an empty .sig is fatal" "1" \
-+        "$(run_lib_status "RELEASE_PUBKEY_HEX='$KEY1_HEX'; verify_manifest_signature '$MANIFEST' '$TEST_TMP/empty.sig'")"
- 
-     check_eq "verify_manifest_signature: missing manifest fails closed" "1" \
-         "$(run_lib_status "RELEASE_PUBKEY_HEX='$KEY1_HEX'; verify_manifest_signature '$TEST_TMP/no-such.txt' '$SIG_GOOD'")"
-@@ -737,12 +747,12 @@ print(base64.b64encode(s(b"ssh-ed25519") + s(k)).decode())'
-         check_eq "verify_manifest_signature: control: the same key in the release namespace verifies" "0" \
-             "$(run_lib_status "find_openssl_v3() { return 1; }; RELEASE_PUBKEY_SSH_ED25519='$NSKEY_SSH'; verify_manifest_signature '$MANIFEST' '$SIG_GOOD' '$TEST_TMP/ns-right.sshsig'")"
- 
--        # Not fail-closed yet: a release that publishes no .sshsig (or a call
--        # without one) warns and continues, as before; the installer then
--        # relies on the SHA256 checks alone.
-+        # Warn-only: a release that publishes no .sshsig (or a call without
-+        # one) warns loudly and continues; the installer then relies on the
-+        # SHA256 checks alone. It never refuses for lack of a verifier.
-         missing_out=$(run_lib_output "$NO_OSSL; verify_manifest_signature '$MANIFEST' '$SIG_GOOD' '$TEST_TMP/no-such.sshsig'; echo RC=\$?")
-         case "$missing_out" in
--            *"SHA256SUMS.txt.sshsig is not published"*"RC=0"*)
-+            *"was NOT verified"*"SHA256SUMS.txt.sshsig is not published"*"RC=0"*)
-                 pass "verify_manifest_signature: no OpenSSL 3, missing .sshsig warns and continues"
-                 ;;
-             *)
-@@ -752,6 +762,17 @@ print(base64.b64encode(s(b"ssh-ed25519") + s(k)).decode())'
-         check_eq "verify_manifest_signature: no OpenSSL 3, no .sshsig argument warns and continues" "0" \
-             "$(run_lib_status "$NO_OSSL; verify_manifest_signature '$MANIFEST' '$SIG_GOOD'")"
- 
-+        # OpenSSL 3 present but the raw .sig missing: the .sshsig is tried
-+        # through ssh-keygen. A good one verifies; a bad one stays fatal.
-+        HAS_OSSL="RELEASE_PUBKEY_HEX='$KEY1_HEX'; RELEASE_PUBKEY_SSH_ED25519='$KEY1_SSH'"
-+        sshsig_fallback_out=$(run_lib_output "$HAS_OSSL; verify_manifest_signature '$MANIFEST' '$TEST_TMP/no-such.sig' '$SSHSIG_GOOD'; echo RC=\$?")
-+        case "$sshsig_fallback_out" in
-+            *"Verified SHA256SUMS.txt.sshsig"*"RC=0"*) pass "verify_manifest_signature: OpenSSL 3, no .sig, good .sshsig verifies through ssh-keygen" ;;
-+            *) fail "verify_manifest_signature: OpenSSL 3, no .sig, good .sshsig verifies through ssh-keygen" "output was: $sshsig_fallback_out" ;;
-+        esac
-+        check_eq "verify_manifest_signature: OpenSSL 3, no .sig, bad .sshsig is fatal" "1" \
-+            "$(run_lib_status "$HAS_OSSL; verify_manifest_signature '$MANIFEST' '$TEST_TMP/no-such.sig' '$TEST_TMP/ns-other.sshsig'")"
++- **Version adoption comes from `gateway_joins`, not from fleet telemetry.**
++  Count successful inbound handshakes by joiner version with
++  `scripts/gateway_joins_below_floor.sh`, passing the release version as the
++  floor (see "Before raising it" below). It counts every inbound handshake at
++  the project gateways, whether or not the joiner reports telemetry. A share read
++  from the telemetry sample describes the opted-in nodes only, and those nodes
++  are not a random draw: they skew toward operators who read release notes. Use
++  the sample's version share as a cross-check, never as the adoption number.
++  The maintainers' adoption-shape alarm (`fleet_version_capture.py` in the
++  `sanity/admin-scripts` repo, `nova/freenet/`) skips its +6h and stuck-cohort
++  judgements when the snapshot holds fewer than 20 opted-in peers and says so,
++  rather than raising or clearing an alarm from a handful of nodes.
++- **Every telemetry gate states its n and refuses to judge below a minimum.**
++  The maintainers' `release-health.py` prints the node count and GET terminal
++  count per judged cohort and refuses (exit status 2, rate rows withheld) below
++  20 nodes or 200 GET terminals, not counting our own nodes
++  (`--min-nodes` / `--min-ops` change the limits, `--force-table` shows the
++  table to look at, never to gate). `post-release-telemetry.py` does the same
++  for its node count (`--min-nodes`; it has no GET count). Our own nodes (gw1,
++  gw2, the hosted node, gw3, the lyra peer and the framework soak node) always
++  opt in, so `release-health.py` also prints their GET and SUBSCRIBE success as
++  a fixed control, and `post-release-telemetry.py` prints their own block
++  figures: a drop in the sample that the control does not show is more likely a
++  change in who reports than in the release. A gate that cannot judge is not a pass. Say so in the release report
++  and fall back to the soak, the canaries and the gateways' own counters.
 +
-         # OpenSSL 3 present: its verdict is final. A bad raw .sig must NOT fall
-         # back to a good .sshsig.
-         check_eq "verify_manifest_signature: OpenSSL 3 rejects bad .sig even with a good .sshsig" "1" \
-@@ -797,11 +818,11 @@ OLDSSH
-     NO_VERIFIER="PATH='$TEST_TMP/minpath'; find_openssl_v3() { return 1; }"
-     none_out=$(run_lib_output "$NO_VERIFIER; verify_manifest_signature '$MANIFEST' '$SIG_GOOD' '$TEST_TMP/no-such.sshsig'; echo RC=\$?")
-     case "$none_out" in
--        *"Neither OpenSSL >= 3.0 nor ssh-keygen"*"RC=0"*)
--            pass "verify_manifest_signature: no verifier available warns clearly and continues"
-+        *"was NOT verified"*"Neither OpenSSL >= 3.0 nor ssh-keygen"*"brew install openssl@3"*"openssl3"*"EPEL"*"Amazon Linux 2023"*"OpenSSH >= 8.1"*"Debian 10"*"
-```
-
----
-
-### Incident Patch 2: `825ee447` (2026-12-13)
-**Commit Message**: fix(test): stop a lib test installing the global DEBUG logger (#6828)
-
-**File**: `crates/core/src/config.rs` (modified, +190/-0)
-```diff
-@@ -9330,6 +9330,196 @@ pub(crate) fn event_log_test_args(dir: &std::path::Path, mode: OperationMode) ->
- mod tests {
-     use httptest::{Expectation, Server, matchers::*, responders::*};
+ ### The handshake floor (`min-compatible-version`)
  
-+    /// #6823: a global tracing subscriber writes to stdout or stderr directly,
-+    /// which libtest's output capture does not intercept. Installed from a lib
-+    /// test, it turns on DEBUG output for every test that runs after it in the
-+    /// same process: one `set_logger(None, None, None)` in a #6721 simulation
-+    /// test made `cargo test -p freenet --lib` write about 12 GB. CI's nextest
-+    /// runs each test in its own process, so it never sees this. A test that
-+    /// needs log output uses `test_utils::TestLogger`, which is scoped to the
-+    /// test.
-+    ///
-+    /// Every way into a global install is checked: the two public entry points
-+    /// (callable only from `src/bin/`), the tracer functions behind them
-+    /// (callable only from those entry points in this file), and the
-+    /// `set_global_default` calls inside the tracer. Definitions, comments and
-+    /// string literals (this module's source-scrape tests name the functions)
-+    /// do not count.
-+    #[test]
-+    fn global_logger_is_installed_only_by_binary_entry_points() {
-+        use std::path::{Path, PathBuf};
-+
-+        fn walk(dir: &Path, out: &mut Vec<PathBuf>) {
-+            for entry in std::fs::read_dir(dir).expect("read src dir") {
-+                let path = entry.expect("dir entry").path();
-+                if path.is_dir() {
-+                    walk(&path, out);
-+                } else if path.extension().is_some_and(|e| e == "rs") {
-+                    out.push(path);
-+                }
-+            }
-+        }
-+
-+        /// The source with comments removed and string and char literal
-+        /// contents blanked, keeping line breaks so line numbers still match.
-+        fn code_only(src: &str) -> String {
-+            let c: Vec<char> = src.chars().collect();
-+            let mut out = String::with_capacity(src.len());
-+            let mut i = 0;
-+            while i < c.len() {
-+                let ch = c[i];
-+                let next = c.get(i + 1).copied();
-+                if ch == '/' && next == Some('/') {
-+                    while i < c.len() && c[i] != '\n' {
-+                        i += 1;
-+                    }
-+                } else if ch == '/' && next == Some('*') {
-+                    // Rust block comments nest.
-+                    i += 2;
-+                    let mut depth = 1;
-+                    while i < c.len() && depth > 0 {
-+                        if c[i] == '/' && c.get(i + 1) == Some(&'*') {
-+                            depth += 1;
-+                            i += 2;
-+                        } else if c[i] == '*' && c.get(i + 1) == Some(&'/') {
-+                            depth -= 1;
-+                            i += 2;
-+                        } else {
-+                            if c[i] == '\n' {
-+                                out.push('\n');
-+                            }
-+                            i += 1;
-+                        }
-+                    }
-+                } else if ch == 'r' && matches!(next, Some('"') | Some('#')) {
-+                    let mut j = i + 1;
-+                    let mut hashes = 0;
-+                    while c.get(j) == Some(&'#') {
-+                        hashes += 1;
-+                        j += 1;
-+                    }
-+                    if c.get(j) != Some(&'"') {
-+                        out.push(ch);
-+                        i += 1;
-+                        continue;
-+                    }
-+                    i = j + 1;
-+                    out.push('"');
-+                    while i < c.len() {
-+                        if c[i] == '"' && (1..=hashes).all(|k| c.get(i + k) == Some(&'#')) {
-+                            i += 1 + hashes;
-+                            break;
-+                        }
-+                        if c[i] == '\n' {
-+                            out.push('\n');
-+                        }
-+                        i += 1;
-+                    }
-+                    out.push('"');
-+                } else if ch == '"' {
-+                    i += 1;
-+                    out.push('"');
-+                    while i < c.len() && c[i] != '"' {
-+                        if c[i] == '\\' {
-+                            // Skip the escaped character, but keep a line
-+                            // break (a `\` line continuation) so line
-+                            // numbers stay right.
-+                            i += 1;
-+                        }
-+                        if c.get(i) == Some(&'\n') {
-+                            out.push('\n');
-+                        }
-+                        i += 1;
-+                    }
-+                    i += 1;
-+                    out.push('"');
-+                } else if ch == '\'' && next == Some('\\') {
-+                    // An escaped char literal such as '\'' or '\n': sk
-```
-
-**File**: `crates/core/src/node/testing_impl.rs` (modified, +0/-1)
-```diff
-@@ -11313,7 +11313,6 @@ mod tests {
-         const STATE_BYTES: usize = 3 << 20;
-         const CAP_BYTES_PER_SEC: usize = 48 * 1024;
-         let network = "large-get-relay-pipe-6606";
--        crate::config::set_logger(None, None, None);
-         let rt = tokio::runtime::Builder::new_current_thread()
-             .enable_all()
-             .build()
-```
-
----
-
-### Incident Patch 3: `c5f6a27a` (2026-12-12)
-**Commit Message**: fix: verify release signatures with ssh-keygen when OpenSSL 3 is unavailable (#6826)
-
-**File**: `.github/workflows/ci.yml` (modified, +1/-1)
-```diff
-@@ -482,7 +482,7 @@ jobs:
-       # clean when they landed but were not actually in this list, so nothing
-       # held them to it. `-x` because the two test scripts `source` the canary.
-       - name: Lint install/uninstall scripts (shellcheck)
--        run: shellcheck -x scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/check-no-testing-feature.sh scripts/check-no-testing-feature_test.sh scripts/rustsec-watch_test.sh scripts/install.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/wan-bench-classify.sh scripts/wan-bench-classify_test.sh scripts/cache_warm_parity_test.sh scripts/simulation_schedule_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release_preflight_test.sh scripts/apply_version_bump.sh scripts/release_lib.sh scripts/resolve_release_ship.sh scripts/resolve_release_ship_test.sh scripts/wait_for_release_ci.sh scripts/wait_for_release_ci_test.sh scripts/release_sync.sh scripts/release_sync_test.sh scripts/verify_release_checkout.sh scripts/release_mergequeue_test.sh scripts/release_publish_steps_test.sh scripts/check_crate_size.sh scripts/check_crate_size_test.sh scripts/gateway_joins_below_floor.sh scripts/gateway_joins_below_floor_test.sh scripts/gateway-auto-update.sh scripts/release-agent/gateway-auto-update_test.sh scripts/release-agent/verify-version-decision.sh scripts/release-agent/verify-version-decision_test.sh docker/freenet-gateway/freenet-gateway-startup.sh docker/freenet-gateway/generate-keypair.sh docker/freenet-gateway/generate-keypair_test.sh docker/freenet-gateway/gateway-docker_test.sh
-+        run: shellcheck -x scripts/check-x86-64-baseline.sh scripts/check-x86-64-baseline_test.sh scripts/check-no-testing-feature.sh scripts/check-no-testing-feature_test.sh scripts/rustsec-watch_test.sh scripts/install.sh scripts/release-sshsig-sign.sh scripts/uninstall.sh scripts/test-install-sh.sh scripts/test-uninstall-sh.sh scripts/macos-url-scheme-e2e.sh scripts/auto-update-canary.sh scripts/auto-update-canary_test.sh scripts/auto-update-canary_lifecycle_test.sh scripts/release_wait_for_binaries_test.sh scripts/release_canary_wiring_test.sh scripts/rule_lint_shell_assertion_counter_test.sh scripts/release.sh scripts/pr-backlog-sweep.sh scripts/pr-backlog-sweep_test.sh scripts/release-rollback.sh scripts/release_rollback_test.sh scripts/resolve_release_mode.sh scripts/release_dry_run_test.sh nix/freenet-node.sh scripts/nix-node-wrapper_test.sh scripts/wan-bench-classify.sh scripts/wan-bench-classify_test.sh scripts/cache_warm_parity_test.sh scripts/simulation_schedule_test.sh scripts/check_quic_data_ramp_t0.sh scripts/check_quic_data_ramp_t0_test.sh scripts/check_release_preflight.sh scripts/check_release_preflight_test.sh scripts/apply_version_bump.sh scripts/release_lib.sh scripts/resolve_release_ship.sh scripts/resolve_release_ship_test.sh scripts/wait_for_release_ci.sh scripts/wait_for_release_ci_test.sh scripts/release_sync.sh scripts/release_sync_test.sh scripts/verify_release_checkout.sh scripts/release_mergequeue_test.sh scripts/release_publish_steps_test.sh scripts/check_crate_size.sh scripts/check_crate_size_test.sh scripts/gateway_joins_below_floor.sh scripts/gateway_joins_below_floor_test.sh scripts/gateway-auto-update.sh scripts/release-agent/gateway-auto-update_test.sh scripts/release-agent/verify-version-decision.sh scripts/release-agent/verify-version-decision_test.sh docker/freenet-gateway/freenet-gateway-startup.sh docker/freenet-gateway/generate-keypair.sh docker/freenet-gateway/generate-keypair_test.sh docker/freenet-gateway/gateway-docker_test.sh
-       # The PR-backlog sweep reports stalled PRs (see
-       # .github/workflows/pr-backlog-sweep.yml). Its self-test drives the ABORT
-       # paths -- failed query, empty listing the REST probe contradicts,
-```
-
-**File**: `.github/workflows/cross-compile.yml` (modified, +58/-2)
-```diff
-@@ -918,6 +918,32 @@ jobs:
-             exit 1
-           fi
+ `[package.metadata.freenet] min-compatible-version` in `crates/core/Cargo.toml`
+@@ -1534,7 +1566,7 @@ Before raising it:
+ - **Count what it cuts.** It is a single threshold, so it also refuses every
+   older release. Count the peers below the new value from the gateways'
+   `gateway_joins` record, not from fleet telemetry: node telemetry is opt-in
+-  for 1.0 (#6516), so the peers a floor cuts off are the ones least likely to
++  from 0.2.178 (#6516), so the peers a floor cuts off are the ones least likely to
+   report. `gateway_joins` is a field of the hourly `join_versions` event (#5940,
+   `crates/core/src/transport/join_versions.rs`). Because telemetry is opt-in,
+   project gateways, canaries, and soak nodes must explicitly set
+@@ -1688,7 +1720,7 @@ Before raising it:
+   procedure also needs the project gateways to keep telemetry on: the reporter
+   does not start when `telemetry.enabled` is false
+   (`spawn_join_versions_reporter_if_enabled`), so the opt-in change in #6516
+-  must leave the gateways' telemetry on, or this count disappears.
++  (0.2.178) must leave the gateways' telemetry on, or this count disappears.
  
-+      # The same Ed25519 release key as the `.sig` above, as an OpenSSH SSHSIG
-+      # signature (namespace "freenet-release"). scripts/install.sh verifies it
-+      # with `ssh-keygen -Y verify` where OpenSSL >= 3.0 is unavailable (stock
-+      # macOS, Linux distributions still on OpenSSL 1.1.1). The `.sig` and its step
-+      # are unchanged.
-+      # ssh-keygen cannot load the PKCS#8 PEM secret, so the script converts it
-+      # to an OpenSSH key in a 0700 temp dir, signs, deletes it, and verifies the
-+      # result against the release public key pinned in install.sh.
-+      # What the key signs here is the SSHSIG structure ("SSHSIG" magic,
-+      # namespace, and the SHA-512 of SHA256SUMS.txt), never attacker-chosen text.
-+      - name: Sign SHA256SUMS.txt (OpenSSH signature for install.sh)
-+        env:
-+          FREENET_RELEASE_SIGNING_KEY: ${{ secrets.FREENET_RELEASE_SIGNING_KEY }}
-+        run: |
-+          set -euo pipefail
-+          if [ -z "${FREENET_RELEASE_SIGNING_KEY:-}" ]; then
-+            echo "::error::FREENET_RELEASE_SIGNING_KEY is not set."
-+            exit 1
-+          fi
-+          PUBKEY_HEX="$(sed -n 's/^RELEASE_PUBKEY_HEX="\([0-9a-f]\{64\}\)"$/\1/p' _src/scripts/install.sh)"
-+          KEY_FILE="$(mktemp)"
-+          chmod 600 "$KEY_FILE"
-+          trap 'shred -u "$KEY_FILE" 2>/dev/null || rm -f "$KEY_FILE"' EXIT
-+          printf '%s\n' "$FREENET_RELEASE_SIGNING_KEY" > "$KEY_FILE"
-+          bash _src/scripts/release-sshsig-sign.sh "$KEY_FILE" SHA256SUMS.txt SHA256SUMS.txt.sshsig "$PUBKEY_HEX"
-+
-       # #6564. The hybrid signature set the updater requires: Ed25519 (the same
-       # release key as above, over the framed message) and ML-DSA-87 (from
-       # FREENET_RELEASE_PQ_SIGNING_SEED). The PEM never
-@@ -979,6 +1005,7 @@ jobs:
-             *.dmg
-             SHA256SUMS.txt
-             SHA256SUMS.txt.sig
-+            SHA256SUMS.txt.sshsig
-           if-no-files-found: ignore
-           retention-days: 14
-           # A "Re-run failed jobs" attempt fails here again; replace the
-@@ -1021,6 +1048,12 @@ jobs:
-             exit 1
-           fi
-           ASSETS="$ASSETS SHA256SUMS.txt.sigset"
-+          # install.sh needs it where OpenSSL >= 3.0 is unavailable.
-+          if [ ! -s SHA256SUMS.txt.sshsig ]; then
-+            echo "::error::SHA256SUMS.txt.sshsig is missing or empty; refusing to upload."
-+            exit 1
-+          fi
-+          ASSETS="$ASSETS SHA256SUMS.txt.sshsig"
- 
-           # Upload all available archives and checksums to the release
-           gh release upload "$TAG_NAME" $ASSETS \
-@@ -1050,6 +1083,13 @@ jobs:
-           # here. The 0.2.172 cut failed at this step with exit 126.
-           chmod +x "$BIN_DIR/freenet"
-           "$BIN_DIR/freenet" verify-release "$DRAFT_DIR" --expect release
-+          # The OpenSSH signature install.sh uses where OpenSSL 3 is missing,
-+          # checked through install.sh's own verifier on the ssh-keygen path,
-+          # as served by the draft.
-+          [ -s "$DRAFT_DIR/SHA256SUMS.txt.sshsig" ] \
-+            || { echo "::error::the draft serves no SHA256SUMS.txt.sshsig"; exit 1; }
-+          FREENET_INSTALL_SH_LIB=1 sh -c '. _src/scripts/install.sh; find_openssl_v3() { return 1; }; verify_manifest_signature "$1" /dev/null "$2"' \
-+            _ "$DRAFT_DIR/SHA256SUMS.txt" "$DRAFT_DIR/SHA256SUMS.txt.sshsig"
- 
-       # #6564. The fleet updates FROM the previous release, so ITS verifier
-       # decides whether nodes can install this one. This is the gate against a
-@@ -1483,13 +1523,13 @@ jobs:
-           set -euo pipefail
-           TAG_NAME="${GITHUB_REF#refs/tags/}"
-           NAMES="$(gh release view "$TAG_NAME" --repo ${{ github.repository }} --json assets --jq '.assets[].name')"
--          for want in SHA256SUMS.txt SHA256SUMS.txt.sigset SHA256SUMS.txt.sig; do
-+          for want in SHA256SUMS.txt SHA256SUMS.txt.sigset SHA256SUMS.txt.sig SHA256SUMS.txt.sshsig; do
-             if [[ $'\n'"$NAMES"$'\n' != *$'\n'"$want"$'\n'* ]]; then
-               echo "::error::published release $TAG_NAME does not list $want; nodes since #6564 cannot install it."
-               exit 1
-             fi
-           done
--          echo "OK: $TAG_NAME lists SHA256SUMS.txt, .sigset and .sig."
-+          echo "OK: $TAG_NAME lists SHA256SUMS.txt, .sigset, .sig and .sshsig."
- 
-       # Exit 75 (EX_TEMPFAIL, EXIT_UNVERIFIED_ENVIRONMENTAL in the canary) means
-       # the run was environmental -- the previous release's binary could not
-@@ -1727,6 +1767,22 @@ jobs:
-           "$SIGN" show --keyset "$KEYS/release-keyset.bin" > "$OUT/release-keyset.txt"
-           echo "✅ Hybrid signing secrets match the committed release key set."
- 
-+      - name: OpenSSH signature round-trip with the release signing key
-+        env:
-+          FREENET_RELEASE_SIGNING_KEY: ${{ secrets.FREENET_RELEASE_SIGNING_KEY }}
-+        run: |
-+          set -euo pipefail
-+          PUBKEY_HEX="$(sed 
-```
-
-**File**: `AGENTS.md` (modified, +6/-2)
-```diff
-@@ -286,7 +286,7 @@ cascade to fire automatically.
- 
- ## Release artifact signing (`FREENET_RELEASE_SIGNING_KEY`, `FREENET_RELEASE_PQ_SIGNING_SEED`)
- 
--`cross-compile.yml` publishes two signatures over the release `SHA256SUMS.txt`:
-+`cross-compile.yml` publishes three signatures over the release `SHA256SUMS.txt`:
- 
- - `SHA256SUMS.txt.sigset` (#6564): a signature set that must verify under ONE
-   key set baked into the binary for BOTH Ed25519 and ML-DSA-87
-@@ -299,6 +299,10 @@ cascade to fire automatically.
-   (`recovery-keyset.bin`) comes from a separate offline seed Ian holds and is
-   used only if the release key material is lost (`docs/RELEASING.md`,
-   "Recovery signing" and "Rotation after a loss").
-+- `SHA256SUMS.txt.sshsig`: the same Ed25519 key's OpenSSH SSHSIG signature
-+  (namespace `freenet-release`, `scripts/release-sshsig-sign.sh`), which
-+  `scripts/install.sh` verifies with `ssh-keygen -Y verify` when OpenSSL >= 3.0
-+  is unavailable.
- - `SHA256SUMS.txt.sig`: the raw Ed25519 signature, for nodes older than #6564,
-   `scripts/install.sh`, `scripts/install.ps1`, `scripts/gateway-auto-update.sh`,
-   the Docker builds, and `.github/workflows/install-e2e.yml`. Keep it published
-@@ -324,7 +328,7 @@ key: the baked-in `FREENET_RELEASE_PUBKEY`, the Ed25519 entry of
- `release-keyset.bin` (re-derive it, then re-sign `release-keys/fixture/release`
- through the `verify-signing-key` job), `docker/freenet-node/release-signing-key.der` (also read by `.github/workflows/install-e2e.yml`),
- `docker/freenet-gateway/release-signing-key.der`, `RELEASE_PUBKEY_HEX` in
--`scripts/gateway-auto-update.sh`, `RELEASE_PUBKEY_HEX` in `scripts/install.sh`,
-+`scripts/gateway-auto-update.sh`, `RELEASE_PUBKEY_HEX` and `RELEASE_PUBKEY_SSH_ED25519` in `scripts/install.sh`,
- `$releasePubkeyHex` in `scripts/install.ps1`, and `EXPECTED_PUBKEY_HEX` in
- `.github/workflows/cross-compile.yml` (plus syncing the mirrored copies of
- `install.sh` and `install.ps1` in `freenet/web` under `hugo-site/static/`).
-```
-
-**File**: `docs/RELEASING.md` (modified, +16/-7)
-```diff
-@@ -106,7 +106,7 @@ published.
- | `MATRIX_ACCESS_TOKEN` | release-announce.yml | Matrix job warns + skips. |
- | `RELEASE_AGENT_HMAC_NOVA` | gateway-update.yml, release-announce.yml | nova update + River announce fail (HTTP 401). |
- | `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` | cross-compile.yml `build-x86_64-windows` (Authenticode signing) | **Does NOT degrade gracefully — this one fails the release.** See "Windows code signing" below. |
--| `FREENET_RELEASE_SIGNING_KEY` | cross-compile.yml (`Sign SHA256SUMS.txt`) | **Fails the release** in `attach-to-release`, while it is still a draft. Clients (`REQUIRE_RELEASE_SIGNATURE = true`), Docker image builds, and gateway rollouts require a verified manifest signature and refuse an unsigned or mis-signed release. `scripts/install.sh` requires a 64-byte `SHA256SUMS.txt.sig` and verifies it with OpenSSL >= 3.0 (warning when OpenSSL >= 3.0 is unavailable, such as stock macOS LibreSSL); `scripts/install.ps1` requires a 64-byte `SHA256SUMS.txt.sig`, verifies it when OpenSSL >= 3.0 is on `PATH`, and verifies Windows Authenticode signatures. PEM-encoded ed25519 private key. Its public half has eight in-repo copies that must all change on rotation: `update.rs` `FREENET_RELEASE_PUBKEY` (the node's updater), the Ed25519 entry of `crates/core/src/bin/commands/update/release-keys/release-keyset.bin` (re-derive it and re-sign `release-keys/fixture/release` through the `verify-signing-key` job; see "Hybrid release signing" below), `docker/freenet-node/release-signing-key.der` (image builds and `.github/workflows/install-e2e.yml`) and `docker/freenet-gateway/release-signing-key.der` (image builds), `RELEASE_PUBKEY_HEX` in `scripts/gateway-auto-update.sh` (gateway rollouts), `RELEASE_PUBKEY_HEX` in `scripts/install.sh` (Unix installer), `$releasePubkeyHex` in `scripts/install.ps1` (Windows installer), and `EXPECTED_PUBKEY_HEX` in `.github/workflows/cross-compile.yml` (dry-run verification); also sync the mirrored copies of `install.sh` and `install.ps1` in `freenet/web` (`hugo-site/static/`). Tests fail if the in-repo copies drift. |
-+| `FREENET_RELEASE_SIGNING_KEY` | cross-compile.yml (`Sign SHA256SUMS.txt`) | **Fails the release** in `attach-to-release`, while it is still a draft. Clients (`REQUIRE_RELEASE_SIGNATURE = true`), Docker image builds, and gateway rollouts require a verified manifest signature and refuse an unsigned or mis-signed release. `scripts/install.sh` verifies the 64-byte `SHA256SUMS.txt.sig` with OpenSSL >= 3.0; where OpenSSL >= 3.0 is unavailable (stock macOS LibreSSL, OpenSSL 1.1.1 distributions) it verifies `SHA256SUMS.txt.sshsig`, the same key's OpenSSH signature made by `scripts/release-sshsig-sign.sh`, with `ssh-keygen -Y verify` (OpenSSH >= 8.1); with neither verifier it warns and continues with the SHA256 checks; `scripts/install.ps1` requires a 64-byte `SHA256SUMS.txt.sig`, verifies it when OpenSSL >= 3.0 is on `PATH`, and verifies Windows Authenticode signatures. PEM-encoded ed25519 private key. Its public half has eight in-repo copies that must all change on rotation: `update.rs` `FREENET_RELEASE_PUBKEY` (the node's updater), the Ed25519 entry of `crates/core/src/bin/commands/update/release-keys/release-keyset.bin` (re-derive it and re-sign `release-keys/fixture/release` through the `verify-signing-key` job; see "Hybrid release signing" below), `docker/freenet-node/release-signing-key.der` (image builds and `.github/workflows/install-e2e.yml`) and `docker/freenet-gateway/release-signing-key.der` (image builds), `RELEASE_PUBKEY_HEX` in `scripts/gateway-auto-update.sh` (gateway rollouts), `RELEASE_PUBKEY_HEX` and its OpenSSH form `RELEASE_PUBKEY_SSH_ED25519` in `scripts/install.sh` (Unix installer), `$releasePubkeyHex` in `scripts/install.ps1` (Windows installer), and `EXPECTED_PUBKEY_HEX` in `.github/workflows/cross-compile.yml` (dry-run verification); also sync the mirrored copies of `install.sh` and `install.ps1` in `freenet/web` (`hugo-site/static/`). Tests fail if the in-repo copies drift. |
- 
- To validate `FREENET_RELEASE_SIGNING_KEY` without cutting a release, run the
- `Build and Cross-Compile` workflow via `workflow_dispatch`: its
-@@ -221,8 +221,10 @@ check cannot fetch its verifier and every later release fails at "Verify the
- draft's signature set with the previous release's binary". Fix it by
- re-uploading that tarball (the exact bytes its `SHA256SUMS.txt` names), or by
- turning the release back into a draft, which removes it from the check.
--All of that runs before the crates.io publish. Gate B asserts the published
--release lists `SHA256SUMS.txt`, `.sigset` and `.sig`.
-+All of that runs before the crates.io publish, including a check of the
-+served `SHA256SUMS.txt.sshsig` with `ssh-keygen -Y verify` through install.sh's
-+own verifier. The Gate B step "Published release lists the hybrid signature set" asserts the
-+published release lists `SHA256SUMS.txt`, `.sigset`, `.sig` and `.sshsig`.
- 
- A release without `.sigset` 
-```
-
-**File**: `scripts/install.sh` (modified, +110/-20)
-```diff
-@@ -41,6 +41,17 @@ set -eu
- # Assigned unconditionally, never from the environment.
- RELEASE_PUBKEY_HEX="eb2986604e34a3f985279a7e70852f3764d3347fe82074d92b1e4bc6336f8664"
- 
-+# The same Ed25519 public key in OpenSSH form (the base64 of the
-+# "ssh-ed25519" wire blob), used to check SHA256SUMS.txt.sshsig with
-+# `ssh-keygen -Y verify` when OpenSSL >= 3.0 is unavailable. It MUST encode the
-+# same 32 bytes as RELEASE_PUBKEY_HEX; scripts/test-install-sh.sh decodes it
-+# and fails if they drift. The namespace and principal must match
-+# scripts/release-sshsig-sign.sh. Assigned unconditionally, never from the
-+# environment.
-+RELEASE_PUBKEY_SSH_ED25519="AAAAC3NzaC1lZDI1NTE5AAAAIOsphmBONKP5hSeafnCFLzdk0zR/6CB02SseS8Yzb4Zk"
-+RELEASE_SSHSIG_NAMESPACE="freenet-release"
-+RELEASE_SSHSIG_PRINCIPAL="freenet-release"
-+
- # Colors for output (if terminal supports it)
- if [ -t 1 ]; then
-     RED='\033[0;31m'
-@@ -337,6 +348,12 @@ find_openssl_v3() {
-         printf '%s\n' "openssl"
-         return 0
-     fi
-+    # RHEL/Rocky/Alma 8 provide OpenSSL 3 as the `openssl3` package (EPEL),
-+    # whose binary is `openssl3`, beside a 1.1.1 `openssl`.
-+    if has_cmd openssl3 && is_openssl_v3 openssl3; then
-+        printf '%s\n' "openssl3"
-+        return 0
-+    fi
-     for candidate in \
-         /opt/homebrew/opt/openssl@3/bin/openssl \
-         /usr/local/opt/openssl@3/bin/openssl
-@@ -388,22 +405,31 @@ write_release_pubkey_der() {
-     fi
- }
- 
--# Verify detached ed25519 signature over SHA256SUMS.txt.
--# Fails closed if the manifest is missing/empty, if the signature is missing
--# or not exactly 64 bytes, or if OpenSSL >= 3.0 rejects the signature.
--# Only when OpenSSL >= 3.0 is unavailable (e.g. stock macOS with LibreSSL)
--# does this warn clearly and continue with SHA256 checksum verification.
--verify_manifest_signature() {
--    manifest_file=$1
--    sig_file=$2
-+# Return 0 if `ssh-keygen` exists and supports `-Y verify` (OpenSSH >= 8.1).
-+# OpenSSH 8.0 answers `-Y verify` with "Unsupported operation", and older
-+# versions reject `-Y` as an unknown option. If this guesses wrong, the
-+# verification below fails with an error (it does not skip), so a wrong guess
-+# refuses the install rather than weakening it.
-+ssh_keygen_supports_verify() {
-+    has_cmd ssh-keygen || return 1
-+    probe=$(ssh-keygen -Y verify 2>&1 </dev/null || true)
-+    case "$probe" in
-+        *[Uu]nsupported*|*"illegal option"*|*"unknown option"*|*"invalid option"*)
-+            return 1
-+            ;;
-+    esac
-+    return 0
-+}
-+
-+# Verify the raw 64-byte Ed25519 signature SHA256SUMS.txt.sig with OpenSSL >= 3.0.
-+verify_manifest_signature_openssl() {
-+    ossl=$1
-+    manifest_file=$2
-+    sig_file=$3
- 
--    if [ ! -s "$manifest_file" ]; then
--        error "SHA256SUMS.txt is missing or empty; refusing to install."
--    fi
-     if [ ! -f "$sig_file" ]; then
-         error "SHA256SUMS.txt.sig is missing; refusing to install an unverified release."
-     fi
--
-     sig_size=$(wc -c < "$sig_file" | tr -d '[:space:]')
-     case "$sig_size" in
-         ''|*[!0-9]*)
-@@ -414,13 +440,6 @@ verify_manifest_signature() {
-         error "SHA256SUMS.txt.sig has invalid length (${sig_size} bytes, expected 64); refusing to install."
-     fi
- 
--    ossl=$(find_openssl_v3 || true)
--    if [ -z "$ossl" ]; then
--        warn "OpenSSL >= 3.0 not found; skipping ed25519 signature verification of SHA256SUMS.txt."
--        warn "Install OpenSSL 3 (e.g. 'brew install openssl@3' on macOS) to verify release signatures."
--        return 0
--    fi
--
-     key_dir=$(mktemp -d)
-     pubkey_der="$key_dir/release-pubkey.der"
-     if ! write_release_pubkey_der "$pubkey_der" "$RELEASE_PUBKEY_HEX"; then
-@@ -438,6 +457,70 @@ verify_manifest_signature() {
-     fi
- }
- 
-+# Verify the OpenSSH signature SHA256SUMS.txt.sshsig with `ssh-keygen -Y verify`
-+# against the pinned release key, namespace and principal.
-+verify_manifest_signature_sshsig() {
-+    manifest_file=$1
-+    sshsig_file=$2
-+
-+    if [ -z "$sshsig_file" ] || [ ! -e "$sshsig_file" ]; then
-+        warn "OpenSSL >= 3.0 not found, and SHA256SUMS.txt.sshsig is not published for this release; skipping signature verification of SHA256SUMS.txt."
-+        warn "Install OpenSSL 3 (e.g. 'brew install openssl@3' on macOS) to verify release signatures."
-+        return 0
-+    fi
-+
-+    key_dir=$(mktemp -d)
-+    allowed="$key_dir/allowed_signers"
-+    printf '%s namespaces="%s" ssh-ed25519 %s\n' \
-+        "$RELEASE_SSHSIG_PRINCIPAL" "$RELEASE_SSHSIG_NAMESPACE" "$RELEASE_PUBKEY_SSH_ED25519" > "$allowed"
-+
-+    if ssh-keygen -Y verify -f "$allowed" -I "$RELEASE_SSHSIG_PRINCIPAL" \
-+        -n "$RELEASE_SSHSIG_NAMESPACE" -s "$sshsig_file" < "$manifest_file" >/dev/null 2>&1; then
-+        rm -rf "$key_dir"
-+        info "Verified SHA256SUMS.txt.sshsig with ssh-keygen (OpenSSL >= 3.0 not found)."
-+        info "Release manifest signature verified."
-+    else
-+        rm -rf "$key_dir"
-+        error "Release signature verification failed for SHA256SU
-```
-
-**File**: `scripts/release-sigset-gate_test.sh` (modified, +1/-1)
-```diff
-@@ -155,7 +155,7 @@ for bin in ./target/x86_64-unknown-linux-musl/release/freenet ./target/aarch64-u
- done
- has "$W" '^[[:space:]]*runs-on: macos-15-intel$' "x86_64 macOS verifies on a native Intel runner"
- has "$W" '^[[:space:]]*needs: \[.*verify-x86_64-macos.*\]$' "attach-to-release needs verify-x86_64-macos"
--has "$W" '^[[:space:]]*for want in SHA256SUMS\.txt SHA256SUMS\.txt\.sigset SHA256SUMS\.txt\.sig; do$' "Gate B requires all three manifest assets"
-+has "$W" '^[[:space:]]*for want in SHA256SUMS\.txt SHA256SUMS\.txt\.sigset SHA256SUMS\.txt\.sig SHA256SUMS\.txt\.sshsig; do$' "Gate B requires all four manifest assets"
- has "$W" '^[[:space:]]*name: unsigned-release-assets$' "a failed signing step keeps the unsigned assets for manual recovery"
- keep="$(awk '/- name: Keep the unsigned release assets for manual recovery signing$/{f=1} f && /^[[:space:]]*overwrite: true$/{print "yes"; exit} f && /^      - name:/ && !/Keep the unsigned/{exit}' "$W")"
- [ "$keep" = yes ] && ok "the unsigned-assets artifact is overwritten on a re-run attempt" || bad "the unsigned-assets artifact lacks overwrite: true"
-```
-
-**File**: `scripts/release-sshsig-sign.sh` (added, +122/-0)
-```diff
-@@ -0,0 +1,122 @@
-+#!/usr/bin/env bash
-+# Produce SHA256SUMS.txt.sshsig: an OpenSSH SSHSIG signature (namespace
-+# "freenet-release") over the release manifest, made with the SAME Ed25519
-+# release key that produces the raw SHA256SUMS.txt.sig.
-+#
-+# Why: scripts/install.sh verifies the raw .sig with `openssl pkeyutl -rawin`,
-+# which needs OpenSSL >= 3.0. Stock macOS (LibreSSL) and Linux distributions
-+# still on OpenSSL 1.1.1 lack that, but ship an OpenSSH whose
-+# `ssh-keygen -Y verify` can check this signature instead.
-+#
-+# The release secret FREENET_RELEASE_SIGNING_KEY is a PKCS#8 PEM Ed25519 key,
-+# which ssh-keygen cannot load. This script converts it to an unencrypted
-+# OpenSSH private key in a 0700 temp directory, signs, removes the temp key,
-+# and verifies the result against the EXPECTED public key, so a signature made
-+# with the wrong key never leaves this step.
-+#
-+# Usage: scripts/release-sshsig-sign.sh <pkcs8-pem-key> <manifest> <out> <expected-pubkey-hex>
-+# Needs: openssl (>= 1.1.1, for Ed25519 PEM parsing), ssh-keygen (>= 8.1),
-+# python3, od, base64.
-+set -euo pipefail
-+# Never trace this script: it handles the release signing key, and `set -x`
-+# would echo the key material and the seed into the CI log. Do not remove.
-+set +x
-+
-+NAMESPACE="freenet-release"
-+PRINCIPAL="freenet-release"
-+
-+if [ "$#" -ne 4 ]; then
-+  echo "usage: $0 <pkcs8-pem-key> <manifest> <out> <expected-pubkey-hex>" >&2
-+  exit 2
-+fi
-+key_pem=$1
-+manifest=$2
-+out=$3
-+expected_hex=$4
-+
-+case "$expected_hex" in
-+  *[!0123456789abcdef]*) echo "::error::expected public key is not lowercase hex" >&2; exit 1 ;;
-+esac
-+if [ "${#expected_hex}" -ne 64 ]; then
-+  echo "::error::expected public key must be 64 hex chars" >&2
-+  exit 1
-+fi
-+if [ ! -s "$manifest" ]; then
-+  echo "::error::$manifest is missing or empty; refusing to sign." >&2
-+  exit 1
-+fi
-+
-+work="$(mktemp -d)"
-+chmod 700 "$work"
-+cleanup() {
-+  if [ -f "$work/id" ]; then shred -u "$work/id" 2>/dev/null || rm -f "$work/id"; fi
-+  rm -rf "$work"
-+}
-+trap cleanup EXIT
-+
-+# PKCS#8 Ed25519 private key DER: a fixed 16-byte prefix, then the 32-byte seed.
-+priv_hex="$(openssl pkey -in "$key_pem" -outform DER | od -An -v -tx1 | tr -d ' \n')"
-+case "$priv_hex" in
-+  302e020100300506032b657004220420*) ;;
-+  *) echo "::error::signing key is not a PKCS#8 Ed25519 private key" >&2; exit 1 ;;
-+esac
-+if [ "${#priv_hex}" -ne 96 ]; then
-+  echo "::error::unexpected PKCS#8 Ed25519 key length" >&2
-+  exit 1
-+fi
-+pub_hex="$(openssl pkey -in "$key_pem" -pubout -outform DER | tail -c 32 | od -An -v -tx1 | tr -d ' \n')"
-+if [ "$pub_hex" != "$expected_hex" ]; then
-+  echo "::error::signing key does not match the expected release public key" >&2
-+  exit 1
-+fi
-+
-+# Build the openssh-key-v1 container. Key material goes through stdin, never
-+# argv, so it is not visible in the process list.
-+umask 077
-+printf '%s %s\n' "${priv_hex:32}" "$pub_hex" | python3 -I -c '
-+import base64, os, struct, sys
-+seed_hex, pub_hex = sys.stdin.read().split()
-+seed, pub = bytes.fromhex(seed_hex), bytes.fromhex(pub_hex)
-+def s(b): return struct.pack(">I", len(b)) + b
-+pubblob = s(b"ssh-ed25519") + s(pub)
-+check = os.urandom(4)
-+priv = check + check + s(b"ssh-ed25519") + s(pub) + s(seed + pub) + s(b"freenet-release")
-+i = 1
-+while len(priv) % 8:
-+    priv += bytes([i]); i += 1
-+blob = b"openssh-key-v1\0" + s(b"none") + s(b"none") + s(b"") + struct.pack(">I", 1) + s(pubblob) + s(priv)
-+b64 = base64.b64encode(blob).decode()
-+lines = [b64[j:j + 70] for j in range(0, len(b64), 70)]
-+fd = os.open(sys.argv[1], os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-+with os.fdopen(fd, "w") as f:
-+    f.write("-----BEGIN OPENSSH PRIVATE KEY-----\n" + "\n".join(lines) + "\n-----END OPENSSH PRIVATE KEY-----\n")
-+' "$work/id"
-+
-+# The public form of the EXPECTED key, independent of the converted file.
-+expected_ssh_pub="$(printf '%s' "$expected_hex" | python3 -I -c '
-+import base64, struct, sys
-+k = bytes.fromhex(sys.stdin.read().strip())
-+def s(b): return struct.pack(">I", len(b)) + b
-+print("ssh-ed25519 " + base64.b64encode(s(b"ssh-ed25519") + s(k)).decode())
-+')"
-+derived_ssh_pub="$(ssh-keygen -y -f "$work/id" | awk '{print $1" "$2}')"
-+if [ "$derived_ssh_pub" != "$expected_ssh_pub" ]; then
-+  echo "::error::converted OpenSSH key does not match the expected release public key" >&2
-+  exit 1
-+fi
-+
-+# Sign stdin to stdout. Never pass the manifest as a file argument:
-+# `ssh-keygen -Y sign FILE` writes FILE.sig, which would overwrite the raw
-+# SHA256SUMS.txt.sig.
-+ssh-keygen -q -Y sign -f "$work/id" -n "$NAMESPACE" < "$manifest" > "$work/out.sshsig"
-+cleanup_key() { shred -u "$work/id" 2>/dev/null || rm -f "$work/id"; }
-+cleanup_key
-+
-+printf '%s namespaces="%s" %s\n' "$PRINCIPAL" "$NAMESPACE" "$expected_ssh_pub" > "$work/allowed_signers"
-+if ! ssh-keygen -Y verify -f "$work/allowed_signers" -I "$PRINCIPAL" -n "$NAMESPACE" \
-+    -s "$work/out.sshsig" < "$manifest" >/dev/null; then
-+  echo "::error::the SSHSIG signature does not ve
-```
-
-**File**: `scripts/release_publish_steps_test.sh` (modified, +25/-1)
-```diff
-@@ -71,6 +71,15 @@ case "$1 $2" in
-             *" --latest ") exit "${LATEST_RC:-0}" ;;
-         esac ;;
-     "api *"|api*) printf '%s\n' "${API_OUT:-notes}" ;;
-+    "release download")
-+        # DOWNLOAD_FILES: space-separated names written into --dir, each with
-+        # a line of content, standing in for the draft's assets.
-+        dir=""
-+        while [ $# -gt 0 ]; do
-+            [ "$1" = --dir ] && { dir="$2"; break; }
-+            shift
-+        done
-+        for f in ${DOWNLOAD_FILES:-}; do printf 'stand-in %s\n' "$f" > "$dir/$f"; done ;;
- esac
- exit 0
- EOF
-@@ -509,11 +518,26 @@ if load_step "$CROSS_YML" attach-to-release "Verify the draft's signature set wi
-         "$VERIFY/ran" > "$VERIFY/pack/freenet"
-     chmod 0644 "$VERIFY/pack/freenet"
-     tar -czf "$VERIFY/work/freenet-x86_64-unknown-linux-musl.tar.gz" -C "$VERIFY/pack" freenet
--    rc=$(run_step "$VERIFY" GITHUB_REF=refs/tags/v0.2.99 GITHUB_ENV="$VERIFY/github_env")
-+    # The step verifies the served .sshsig through install.sh's own verifier,
-+    # sourced from the checkout. A stand-in records the arguments it was given.
-+    mkdir -p "$VERIFY/work/_src/scripts"
-+    printf 'verify_manifest_signature() { printf "%%s\\n" "$*" > "%s"; }\n' \
-+        "$VERIFY/sshsig_args" > "$VERIFY/work/_src/scripts/install.sh"
-+    rc=$(run_step "$VERIFY" GITHUB_REF=refs/tags/v0.2.99 GITHUB_ENV="$VERIFY/github_env" \
-+        DOWNLOAD_FILES="SHA256SUMS.txt SHA256SUMS.txt.sigset SHA256SUMS.txt.sig SHA256SUMS.txt.sshsig")
-     check "Verify draft: runs the extracted 0644 binary (exit status)" "$rc" 0
-+    check "Verify draft: the served .sshsig is checked through install.sh's verifier" \
-+        "$(sed -E 's#[^ ]*/(SHA256SUMS[^ ]*)#DIR/\1#g' "$VERIFY/sshsig_args" 2>/dev/null)" \
-+        "DIR/SHA256SUMS.txt /dev/null DIR/SHA256SUMS.txt.sshsig"
-     check "Verify draft: the binary was invoked as verify-release --expect release" \
-         "$(sed -E 's#verify-release [^ ]+ #verify-release DIR #' "$VERIFY/ran" 2>/dev/null)" \
-         "verify-release DIR --expect release"
-+    rm -f "$VERIFY/sshsig_args"
-+    rc=$(run_step "$VERIFY" GITHUB_REF=refs/tags/v0.2.99 GITHUB_ENV="$VERIFY/github_env" \
-+        DOWNLOAD_FILES="SHA256SUMS.txt SHA256SUMS.txt.sigset SHA256SUMS.txt.sig")
-+    check "Verify draft: a draft serving no .sshsig fails the step" "$rc" 1
-+    check "Verify draft: names the missing .sshsig" \
-+        "$(grep -c 'the draft serves no SHA256SUMS.txt.sshsig' "$VERIFY/out")" "1"
- fi
- 
- # Every place cross-compile.yml extracts freenet from a release archive must, as
+   Optional cross-checks, not inputs to the decision: the `neighbours` field of
+   the same event (live connections by version, reported only by nodes with
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6829** (2026-12-13): fix: warn loudly when install.sh cannot verify the release signature (@sanity)
-- **PR #6828** (2026-12-13): fix(test): stop a lib test installing the global DEBUG logger (@sanity)
-- **PR #6826** (2026-12-13): fix: verify release signatures with ssh-keygen when OpenSSL 3 is unavailable (@sanity)
-- **PR #6824** (2026-12-12): build: sync main to 0.2.177 after release (@sanity)
-- **PR #6822** (2026-12-12): fix: bound the rate of contract and delegate log output (@sanity)
-- **PR #6821** (2026-12-12): fix: scope a delegate's pushed output and unregister to the apps it serves (@sanity)
+- **PR #6839** (2026-12-15): build: sync main to 0.2.178 after release (@sanity)
+- **PR #6838** (2026-12-16): docs(releasing): read telemetry as an opted-in sample (@sanity)
+- **PR #6837** (2026-12-15): feat(telemetry): make telemetry opt-in over HTTPS with installer and dashboard controls (#6516) (@sanity)
+- **PR #6835** (2026-12-15): feat: client ContractRequest::Unsubscribe frees a subscription slot (@sanity)
+- **PR #6833** (2026-12-14): fix(transport): version-mismatch error text no longer tells everyone to cargo install (@sanity)
+- **PR #6832** (2026-12-14): fix(dashboard): version-mismatch text no longer tells everyone to cargo install (@sanity)
 
 ---
 
@@ -2570,52 +1866,50 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. warn loudly when install.sh cannot verify the release signature
+## X. docs(releasing): read telemetry as an opted-in sample
 
 **RULE**:
-When implementing operations in `scripts/install.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/RELEASING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `50ebd687`: warn loudly when install.sh cannot verify the release signature. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a640682a`: docs(releasing): read telemetry as an opted-in sample. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/install.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/RELEASING.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# versions reject `-Y` as an unknown option. If this guesses wrong (reports
-# support that is not there), a working .sshsig fails verification, and that is
-# fatal by design: it cannot be told apart from a bad signature.
-        warn_unverified "OpenSSL >= 3.0 was not found, and SHA256SUMS.txt.sshsig is not published for this release, so ssh-keygen cannot verify it either."
-# Where to get a verifier, by platform. Debian 10 and Ubuntu 18.04 ship
-# neither OpenSSL 3 nor OpenSSH 8.1; they need a newer OS or a newer container.
-VERIFIER_INSTALL_HINT="Install a verifier: OpenSSL 3 (macOS: 'brew install openssl@3'; RHEL/Rocky/Alma 8: 'dnf install openssl3' from EPEL, which provides the 'openssl3' binary; Amazon Linux 2 has no openssl3 package, so use OpenSSH >= 8.1 or Amazon Linux 2023; Debian 12+ and Ubuntu 22.04+: the 'openssl' package) or OpenSSH >= 8.1 for 'ssh-keygen -Y verify' (Debian 11+ and Ubuntu 20.04+: the 'openssh-client' package), then re-run. Debian 10 and Ubuntu 18.04 have neither; use a newer OS."
+### Reading telemetry after the opt-in (version adoption and release gates)
 
-# The install continues, but the release signature was NOT checked. Say so
-# plainly, and say how to get a verifier. $1 = why nothing could verify.
-warn_unverified() {
-    warn 
+From 0.2.178 node telemetry is opt-in (#6516), so the records the project
+collects come from a small, self-selected sample of nodes, not the whole
+network. Two rules follow.
+
+- **Version adoption comes from `gateway_joins`, not from fleet telemetry.**
+  Count successful inbound handshakes by joiner version with
+  `scripts/gateway_joins_below_floor.sh`, passing the release version as the
+  floor (see "Before raising it" below). It counts every inbound handshake at
+  the project gateways, whether or not the joiner reports telemetry. A share read
+  from the telemetry sample describes the opted-in nodes only, and those nodes
+  are not a random draw: they skew toward operators who read release notes. Use
+  the sample's version share as a cross-check, never as the adoption number.
+  The maintainers' adoption-shape alarm (`fleet_version_capture.py` in the
+  `sanity/admin-scripts` repo, `nova/freenet/`) skips its +6h and stuck-cohort
+  judgements when the snapshot holds fewer than 20 opted-in peers and says so,
+  rather than raising or clearing an alarm from a handful of nodes.
+- **Every telemetry gate states its 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# versions reject `-Y` as an unknown option. If this guesses wrong, the
-# verification below fails with an error (it does not skip), so a wrong guess
-# refuses the install rather than weakening it.
-        warn "OpenSSL >= 3.0 not found, and SHA256SUMS.txt.sshsig is not published for this release; skipping signature verification of SHA256SUMS.txt."
-        warn "Install OpenSSL 3 (e.g. 'brew install openssl@3' on macOS) to verify release signatures."
-#   1. OpenSSL >= 3.0 present: verify the raw Ed25519 SHA256SUMS.txt.sig. A
-#      missing, malformed or wrong signature is fatal.
-#      warn and continue with SHA256 checksum verification.
-    if [ -n "$ossl" ]; then
-    warn "Neither OpenSSL >= 3.0 nor ssh-keygen with '-Y verify' (OpenSSH >= 8.1) was found; skipping signature verification of SHA256SUMS.txt."
-    warn "Install OpenSSL 3 (e.g. 'brew install openssl@3' on macOS) to verify release signatures."
+  for 1.0 (#6516), so the peers a floor cuts off are the ones least likely to
+  must leave the gateways' telemetry on, or this count disappears.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `50ebd687` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a640682a` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

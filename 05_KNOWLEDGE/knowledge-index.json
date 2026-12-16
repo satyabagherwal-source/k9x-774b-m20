@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T05:31:45.887Z",
+  "last_updated": "2026-12-16T05:44:54.864Z",
   "total_verified_learnings": 9330,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36421,
+  "total_items": 36430,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114662,10 +114662,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "805cfba0",
-      "content_hash": "a5fb0552d5825cbf042a1c056b74d8f19ff1abfec4794515d710a057ba441c29",
+      "source_version": "a640682a",
+      "content_hash": "fa030dbf8c573cfa484eb608542c06741510436299f6d045784527dd95dafcc7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T23:47:56.987Z"
+      "persisted_at": "2026-12-16T05:44:45.066Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114674,10 +114674,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "805cfba0",
-      "content_hash": "09dadc420e41205bb4ca6b06f302e98e2e61853874a325243ae4a543a2b38dd6",
+      "source_version": "a640682a",
+      "content_hash": "17834633b9fd6aade977611cda51471d4350e82970d12bc3a93cc5ba21eba0a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:47:57.366Z"
+      "persisted_at": "2026-12-16T05:44:46.132Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -224403,8 +224403,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "805cfba0",
-      "content_hash": "364cf3fd8d49e39cb1df836063a9df4496d62f8bd0877a34789614a36163120b",
+      "source_version": "a640682a",
+      "content_hash": "8e75a19bfff6bed7b3c3adcca3f4ba594d39f01f895d7f0310e948a4f6d96305",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -224929,7 +224929,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T23:47:56.030Z",
+      "verified_at": "2026-12-16T05:44:43.682Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267728,8 +267728,8 @@
       "slug": "metrolistgroup-metrolist",
       "platform": "github",
       "source_url": "https://github.com/MetrolistGroup/Metrolist",
-      "source_version": "85c3967f",
-      "content_hash": "0b799ab473b39247ed721128f85e4f8e37e0d361fa3c4b623222cac82a421eb3",
+      "source_version": "1f125f4d",
+      "content_hash": "94c719e9e0a340ccbaa01f495968f0e8a982bf30286509b3b4ed38c20d72638d",
       "dossier_path": "07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metrolistgroup-metrolist-learnings.md",
       "promoted_rules": [
@@ -267772,6 +267772,11 @@
           "number": 13073,
           "title": "load playlist suggestions on open",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14323,
+          "title": "fall back to the PO token sidecar when the WebView minter fails",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267779,7 +267784,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T07:00:33.872Z",
+      "verified_at": "2026-12-16T05:44:39.343Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267821,10 +267826,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-architecture-intelligence-metrolistgroup-metrolist-core.md",
       "title": "Architecture Intelligence: MetrolistGroup/Metrolist Core Invariants",
       "repository": "MetrolistGroup/Metrolist",
-      "source_version": "85c3967f",
-      "content_hash": "382cecd956ea39187602dd5f1a0d57456915f9cfee120c18a755acf5c25e1d37",
+      "source_version": "1f125f4d",
+      "content_hash": "e6c675127a20ccbeaf6131f63afcf1441cf3435b9d9911b510cbb0a984e4d521",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T07:00:34.797Z"
+      "persisted_at": "2026-12-16T05:44:40.553Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist",
@@ -267833,10 +267838,10 @@
       "relative_path": "08_VERIFICATION/metrolistgroup-metrolist-verification-protocol-empirical-defect-shield-for-metro.md",
       "title": "Verification Protocol: Empirical Defect Shield for MetrolistGroup/Metrolist",
       "repository": "MetrolistGroup/Metrolist",
-      "source_version": "85c3967f",
-      "content_hash": "8497bfb65560b6c0063798295f64b063318eeede60f4419a5bfbce04748d0d70",
+      "source_version": "1f125f4d",
+      "content_hash": "e74f365a5abc327a853813b06cf676f5cd0a947754ce01f6f928a1965685d0bf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T07:00:35.058Z"
+      "persisted_at": "2026-12-16T05:44:40.957Z"
     },
     "learn-github-ehpanda-team-ehpanda": {
       "learning_id": "learn-github-ehpanda-team-ehpanda",
@@ -268174,9 +268179,9 @@
       "title": "Architecture Intelligence: metrolistgroup-metrolist-learnings Core Invariants",
       "repository": "metrolistgroup-metrolist-learnings",
       "source_version": "HEAD",
-      "content_hash": "dcebf41172547a66a533c1b9f4060dadf4b8b321a8530125fe6d42c8ff989477",
+      "content_hash": "9cfe0aad31e4537a0c8bf28113f680cbf32113c1862cce46229fbf50338056d3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T07:00:42.760Z"
+      "persisted_at": "2026-12-16T05:44:54.542Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metrolistgroup-metrolist-learn",
@@ -268186,9 +268191,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metrolistgroup-metrolist-learnings",
       "repository": "metrolistgroup-metrolist-learnings",
       "source_version": "HEAD",
-      "content_hash": "30712713617c4ac637078b3806246a767b8cb5a5217ca7646f1bb236fedf5c60",
+      "content_hash": "ac77bbd2d82bd78aa33e95e01d486e4b47cf0ad59380cecde5ca187174ee9441",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T07:00:43.032Z"
+      "persisted_at": "2026-12-16T05:44:54.864Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants",
@@ -275861,8 +275866,8 @@
       "slug": "rtk-ai-rtk",
       "platform": "github",
       "source_url": "https://github.com/rtk-ai/rtk",
-      "source_version": "15861050",
-      "content_hash": "e54aa31fae8a120d610483bcc860bb6181c9962a9b9cd0c2a0ba69327d77d89b",
+      "source_version": "2219b26b",
+      "content_hash": "80be20c12fcfba2032df013a9f76a7cda07e797a3060db65bdc29889bdca451f",
       "dossier_path": "07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
       "promoted_rules": [
@@ -275970,6 +275975,11 @@
           "number": 14023,
           "title": "keep the user's report file, coverage table and readable stacks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14322,
+          "title": "guided setup with agent and pipeline menus",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -275977,7 +275987,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T18:03:20.573Z",
+      "verified_at": "2026-12-16T05:44:34.028Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276031,10 +276041,10 @@
       "relative_path": "08_VERIFICATION/rtk-ai-rtk-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk.md",
       "title": "Verification Protocol: Empirical Defect Shield for rtk-ai/rtk",
       "repository": "rtk-ai/rtk",
-      "source_version": "15861050",
-      "content_hash": "5b5fc1a4065bc22ea46d67bfb745ca62a50700dacf87ab5b71f89f7bcf051a14",
+      "source_version": "2219b26b",
+      "content_hash": "1d80a1ad8949c660f321c5efe37c722e3dbea32807ea6d2da8a463da9b5cce8a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:03:22.358Z"
+      "persisted_at": "2026-12-16T05:44:35.766Z"
     },
     "rule-8761": {
       "learning_id": "rule-8761",
@@ -276082,9 +276092,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rtk-ai-rtk-learnings",
       "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5f479b887450518e711b0466e48f811b958b9fc61dee1d7fa96f1e8099d688a",
+      "content_hash": "ac2e29c67a767969289e35b6623309efa1ccf45425ae5847dabf06b20f310f36",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:03:31.385Z"
+      "persisted_at": "2026-12-16T05:44:51.785Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",
@@ -293776,7 +293786,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4",
-      "content_hash": "947e1e498eedf212d04f7661117b3cbeb0fbbf352c37018aba03f3923d7314ac",
+      "content_hash": "4b8fde04eee20fa7700397a26f8405ba46a63d59905aa984d6546c4eff8ea6a4",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings.md",
       "promoted_rules": [],
@@ -293785,7 +293795,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T03:11:25.509Z",
+      "verified_at": "2026-12-16T05:44:32.269Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293802,9 +293812,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4 Core Invariants",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4",
-      "content_hash": "e4389162f9152a89ec91df740d730101a73ff52e6e67b07cab196ca43dbf6cb1",
+      "content_hash": "43c32541b68d03be930d3f2a5bdd16fa0127cd59959595ddcf241cd1a82fa4e6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T03:11:26.359Z"
+      "persisted_at": "2026-12-16T05:44:33.141Z"
     },
     "rule-8980": {
       "learning_id": "rule-8980",
@@ -293852,9 +293862,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings",
       "source_version": "HEAD",
-      "content_hash": "389ef27c137aebd13ff8d68d588909fed79917e178cc16a2b7df3fa61b4bb61e",
+      "content_hash": "d237ac77fd4287ac060a995f0c471de45f37301a00489b61656ac4d3cf3accbb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T03:11:47.620Z"
+      "persisted_at": "2026-12-16T05:44:52.579Z"
     },
     "learn-huggingface-mistralai-timestral-209m": {
       "learning_id": "learn-huggingface-mistralai-timestral-209m",
@@ -294790,10 +294800,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/freenet-freenet-core-agent-contract-freenet-freenet-core-autonomous-specialist-p.md",
       "title": "Agent Contract: freenet/freenet-core Autonomous Specialist Persona",
       "repository": "freenet/freenet-core",
-      "source_version": "50ebd687",
-      "content_hash": "5046d6f263c261eef2c767a93647d2c825a97b9f8edb16aa3dea6341cd336809",
+      "source_version": "a640682a",
+      "content_hash": "6a21079c4daee7cd5afe315fef76639cb8d1a090f0d1729e27926ccb9db36714",
       "domain_letter": "H",
-      "persisted_at": "2026-12-13T02:52:18.112Z"
+      "persisted_at": "2026-12-16T05:44:45.766Z"
     },
     "candidate_directive-show-read-only-wiki-conflict-metadata-in-the-editor": {
       "item_id": "candidate_directive-show-read-only-wiki-conflict-metadata-in-the-editor",
@@ -349753,10 +349763,10 @@
       "relative_path": "12_DECISIONS/ADR-freenet-freenet-core-adr-subsystem-boundary-modular-decoupling-in-freenet-freene.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "a089bd23",
-      "content_hash": "c607b1d6c8f745ca5ce415042436a9a185f7b63ec230cc5dddce9a4cf5440068",
+      "source_version": "a640682a",
+      "content_hash": "4eb75ee27655320c6761ab50a1eb085a2e201e1462177d6a5ff05cbb025dbd7d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-09T10:42:50.269Z"
+      "persisted_at": "2026-12-16T05:44:45.478Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-2-air-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-inclusionai-ling-3-2-air-learnings-core-invar",
@@ -509886,6 +509896,118 @@
       "content_hash": "505e193ad4cf3a33349dc157379f98f4d887a8f951554f47855f02ec0977d9db",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T05:31:45.099Z"
+    },
+    "rule-14322": {
+      "learning_id": "rule-14322",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14322,
+      "title": "guided setup with agent and pipeline menus",
+      "source_url": "https://github.com/rtk-ai/rtk",
+      "source_version": "2219b26b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T05:44:34.028Z"
+    },
+    "candidate_directive-guided-setup-with-agent-and-pipeline-menus": {
+      "item_id": "candidate_directive-guided-setup-with-agent-and-pipeline-menus",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H7KM-guided-setup-with-agent-and-pipeline-menus.md",
+      "title": "guided setup with agent and pipeline menus",
+      "repository": "rtk-ai/rtk",
+      "source_version": "2219b26b",
+      "content_hash": "e660ba1cc2429c87e47ccab1a47956e9ad5abbe717d9d07f6a5a822a23032fe7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T05:44:34.968Z"
+    },
+    "candidate_directive-feedback-evolution-intelligence-rtk-ai-rtk-core-invariants": {
+      "item_id": "candidate_directive-feedback-evolution-intelligence-rtk-ai-rtk-core-invariants",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H7KM-feedback-evolution-intelligence-rtk-ai-rtk-core-invariants.md",
+      "title": "Feedback & Evolution Intelligence: rtk-ai/rtk Core Invariants",
+      "repository": "rtk-ai/rtk",
+      "source_version": "2219b26b",
+      "content_hash": "81d6a77e85c3e2b69efe3af452ccac0384c4631cd8cf7476aedc024df0e8b0eb",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-16T05:44:35.359Z"
+    },
+    "rule-14323": {
+      "learning_id": "rule-14323",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14323,
+      "title": "fall back to the PO token sidecar when the WebView minter fails",
+      "source_url": "https://github.com/MetrolistGroup/Metrolist",
+      "source_version": "1f125f4d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T05:44:39.343Z"
+    },
+    "candidate_directive-fall-back-to-the-po-token-sidecar-when-the-webview-minter-fails": {
+      "item_id": "candidate_directive-fall-back-to-the-po-token-sidecar-when-the-webview-minter-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HBLJ-fall-back-to-the-po-token-sidecar-when-the-webview-minter-fails.md",
+      "title": "fall back to the PO token sidecar when the WebView minter fails",
+      "repository": "MetrolistGroup/Metrolist",
+      "source_version": "1f125f4d",
+      "content_hash": "89199495ba323a2851bcb73e105c5953eda0aebfe2bf2e75e39fd5fcf91a0e70",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T05:44:40.184Z"
+    },
+    "candidate_directive-docs-releasing-read-telemetry-as-an-opted-in-sample": {
+      "item_id": "candidate_directive-docs-releasing-read-telemetry-as-an-opted-in-sample",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HF1U-docs-releasing-read-telemetry-as-an-opted-in-sample.md",
+      "title": "docs(releasing): read telemetry as an opted-in sample",
+      "repository": "freenet/freenet-core",
+      "source_version": "a640682a",
+      "content_hash": "dcb373d023c29139715998d9349888de62ced5e1d61b2bfc4bf83527cb6827c7",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-16T05:44:44.660Z"
+    },
+    "candidate_directive-init-guided-setup-with-agent-and-pipeline-menus": {
+      "item_id": "candidate_directive-init-guided-setup-with-agent-and-pipeline-menus",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HJZ9-init-guided-setup-with-agent-and-pipeline-menus.md",
+      "title": "init): guided setup with agent and pipeline menus",
+      "repository": "rtk-ai-rtk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "18ab5969d2be2e86d2eddbf4f334df4d27f13af3923e62f6e54ff3222fa9cb5e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T05:44:51.046Z"
+    },
+    "candidate_directive-feedback-evolution-intelligence-rtk-ai-rtk-learnings-core-invariants": {
+      "item_id": "candidate_directive-feedback-evolution-intelligence-rtk-ai-rtk-learnings-core-invariants",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HJZ9-feedback-evolution-intelligence-rtk-ai-rtk-learnings-core-invariants.md",
+      "title": "Feedback & Evolution Intelligence: rtk-ai-rtk-learnings Core Invariants",
+      "repository": "rtk-ai-rtk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bae7b41075088ee77db0e437fa1395c5778bc5ef74c12f488700d2a834dd7f9c",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-16T05:44:51.442Z"
+    },
+    "candidate_directive-desktop-fall-back-to-the-po-token-sidecar-when-the-webview-minter-fails": {
+      "item_id": "candidate_directive-desktop-fall-back-to-the-po-token-sidecar-when-the-webview-minter-fails",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HM8V-desktop-fall-back-to-the-po-token-sidecar-when-the-webview-minter-fails.md",
+      "title": "desktop): fall back to the PO token sidecar when the WebView minter fails",
+      "repository": "metrolistgroup-metrolist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ad1301494177a1aa4024866b3567fcae7ebabd0db8d12efa6c1eea1872bb8ef3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T05:44:53.984Z"
     }
   },
   "ai-builder-brain": {

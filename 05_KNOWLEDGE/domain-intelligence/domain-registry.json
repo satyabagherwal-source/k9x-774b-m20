@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T05:31:45.513Z",
+  "last_updated": "2026-12-16T05:44:54.542Z",
   "total_records": 4168,
   "domains": {
     "A": {
@@ -11534,8 +11534,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "a5fb0552d5825cbf042a1c056b74d8f19ff1abfec4794515d710a057ba441c29",
-      "created_at": "2026-12-15T23:47:56.987Z"
+      "content_hash": "fa030dbf8c573cfa484eb608542c06741510436299f6d045784527dd95dafcc7",
+      "created_at": "2026-12-16T05:44:45.066Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -24913,8 +24913,8 @@
       "title": "Architecture Intelligence: MetrolistGroup/Metrolist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-architecture-intelligence-metrolistgroup-metrolist-core.md",
       "repository": "MetrolistGroup/Metrolist",
-      "content_hash": "382cecd956ea39187602dd5f1a0d57456915f9cfee120c18a755acf5c25e1d37",
-      "created_at": "2026-12-09T07:00:34.797Z"
+      "content_hash": "e6c675127a20ccbeaf6131f63afcf1441cf3435b9d9911b510cbb0a984e4d521",
+      "created_at": "2026-12-16T05:44:40.553Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-core-invariants",
@@ -24940,8 +24940,8 @@
       "title": "Architecture Intelligence: metrolistgroup-metrolist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-metrolistgroup-metrolist-learnings-architecture-intelligence-metrolistgroup-metr.md",
       "repository": "metrolistgroup-metrolist-learnings",
-      "content_hash": "dcebf41172547a66a533c1b9f4060dadf4b8b321a8530125fe6d42c8ff989477",
-      "created_at": "2026-12-09T07:00:42.760Z"
+      "content_hash": "9cfe0aad31e4537a0c8bf28113f680cbf32113c1862cce46229fbf50338056d3",
+      "created_at": "2026-12-16T05:44:54.542Z"
     },
     "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ehpanda-team-ehpanda-learnings-core-invariants",
@@ -29800,8 +29800,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4-research-knowledge-intell.md",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
-      "content_hash": "e4389162f9152a89ec91df740d730101a73ff52e6e67b07cab196ca43dbf6cb1",
-      "created_at": "2026-12-08T03:11:26.359Z"
+      "content_hash": "43c32541b68d03be930d3f2a5bdd16fa0127cd59959595ddcf241cd1a82fa4e6",
+      "created_at": "2026-12-16T05:44:33.141Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b",
@@ -29809,8 +29809,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4-learnings-research-knowle.md",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings",
-      "content_hash": "389ef27c137aebd13ff8d68d588909fed79917e178cc16a2b7df3fa61b4bb61e",
-      "created_at": "2026-12-08T03:11:47.620Z"
+      "content_hash": "d237ac77fd4287ac060a995f0c471de45f37301a00489b61656ac4d3cf3accbb",
+      "created_at": "2026-12-16T05:44:52.579Z"
     },
     "DOM-H-1449F81D": {
       "record_id": "DOM-H-1449F81D",

@@ -19318,3 +19318,7 @@
 | `CYCLE-20261216-09HW` | `2026-12-16T05:31:24.308Z` | `Comfy-Org/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-z_image_turbo-learnings.md` | Yes (`e74695e3...`) |
 | `CYCLE-20261216-0G37` | `2026-12-16T05:31:32.851Z` | `chocoford/ExcalidrawZ` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14320` | Yes (`564af25a...`) |
 | `CYCLE-20261216-0IQB` | `2026-12-16T05:31:36.275Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14321` | Yes (`bf9975b5...`) |
+| `CYCLE-20261216-H5TD` | `2026-12-16T05:44:32.689Z` | `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-super-vl-120b-a12b-nvfp4-learnings.md` | Yes (`4b8fde04...`) |
+| `CYCLE-20261216-H78L` | `2026-12-16T05:44:34.533Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14322` | Yes (`80be20c1...`) |
+| `CYCLE-20261216-HB9R` | `2026-12-16T05:44:39.759Z` | `MetrolistGroup/Metrolist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14323` | Yes (`94c719e9...`) |
+| `CYCLE-20261216-HEN0` | `2026-12-16T05:44:44.124Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md` | Yes (`8e75a19b...`) |

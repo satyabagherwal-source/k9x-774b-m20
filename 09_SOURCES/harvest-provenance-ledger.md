@@ -19351,3 +19351,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-z_image_turbo` | `https://huggingface.co/Comfy-Org/z_image_turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-16T05:31:24.314Z |
 | `learn-github-chocoford-excalidrawz` | `https://github.com/chocoford/ExcalidrawZ` | `c03460b1` | Multi-dimensional audit evidence | 2026-12-16T05:31:32.857Z |
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `45083798` | Multi-dimensional audit evidence | 2026-12-16T05:31:36.280Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-16T05:44:32.695Z |
+| `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `2219b26b` | Multi-dimensional audit evidence | 2026-12-16T05:44:34.540Z |
+| `learn-github-metrolistgroup-metrolist` | `https://github.com/MetrolistGroup/Metrolist` | `1f125f4d` | Multi-dimensional audit evidence | 2026-12-16T05:44:39.765Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `a640682a` | Multi-dimensional audit evidence | 2026-12-16T05:44:44.130Z |
