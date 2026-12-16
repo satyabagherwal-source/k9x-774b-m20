@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T01:27:00.530Z",
+  "last_updated": "2026-12-16T01:41:33.906Z",
   "total_verified_learnings": 9329,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36292,
+  "total_items": 36296,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112334,10 +112334,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-electron-electron-architecture-intelligence-electron-electron-core-invariants.md",
       "title": "Architecture Intelligence: electron/electron Core Invariants",
       "repository": "electron/electron",
-      "source_version": "6e002f82",
-      "content_hash": "1994076cfee2943e968bdbd2e13de1a2d60e37ab722a5982e37a217bfddfb797",
+      "source_version": "fb5aa93d",
+      "content_hash": "5e73a74a484160125357c4d8340052e0d12f0d910a15a83bcf289c84e3faf514",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T03:08:09.284Z"
+      "persisted_at": "2026-12-16T01:40:42.475Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-electron-electron": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-electron-electron",
@@ -112346,10 +112346,10 @@
       "relative_path": "08_VERIFICATION/electron-electron-verification-protocol-empirical-defect-shield-for-electron-ele.md",
       "title": "Verification Protocol: Empirical Defect Shield for electron/electron",
       "repository": "electron/electron",
-      "source_version": "6e002f82",
-      "content_hash": "6fbdc1315d8998cdb0df1f0598a3184df3a10b454f810cb234cc25f54d633a49",
+      "source_version": "fb5aa93d",
+      "content_hash": "37d540a4f5762cadbf0582b6fe530ff543deb4fccadff5c62fdba19bb60919ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:08:09.645Z"
+      "persisted_at": "2026-12-16T01:40:42.937Z"
     },
     "candidate_directive-runtimes-finish-internal-call-request-on-validation-error": {
       "item_id": "candidate_directive-runtimes-finish-internal-call-request-on-validation-error",
@@ -112491,9 +112491,9 @@
       "title": "Architecture Intelligence: electron-electron-learnings Core Invariants",
       "repository": "electron-electron-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ef3c850e0c5bdf941ca6237013a539ec85e4e73e3f729adf021a944549e04f7",
+      "content_hash": "4b536a0bbaeca21f8137abadcc9621c06945056decd2e93aa8b391b6ac989923",
       "domain_letter": "G",
-      "persisted_at": "2026-12-09T03:08:27.289Z"
+      "persisted_at": "2026-12-16T01:41:33.517Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-electron-electron-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-electron-electron-learnings",
@@ -112503,9 +112503,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for electron-electron-learnings",
       "repository": "electron-electron-learnings",
       "source_version": "HEAD",
-      "content_hash": "1bec0dcd278756fbb85055552a3ebb7dacd16de3c13120f5a01ffd68cf9b8af0",
+      "content_hash": "d65837ea4fa2e3b6554affae4a5900e3b9fb841f8af8fc1f8043840a801dedef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T03:08:27.648Z"
+      "persisted_at": "2026-12-16T01:41:33.906Z"
     },
     "domain_intelligence-technical-construction-intelligence-encoredev-encore-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-encoredev-encore-learnings-core-invariants",
@@ -244969,8 +244969,8 @@
       "slug": "apache-arrow",
       "platform": "github",
       "source_url": "https://github.com/apache/arrow",
-      "source_version": "59a12d02",
-      "content_hash": "11eb4d80846c974da1761b13564cbb125a2cd8f4b74caf3977d05df049d6b23d",
+      "source_version": "01d328b7",
+      "content_hash": "2c89a0556ce93bc1ea0fbc14a35d6605f90d3c5296aac366f11a4e0658afaf5b",
       "dossier_path": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-arrow-learnings.md",
       "promoted_rules": [
@@ -245090,7 +245090,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T11:48:17.062Z",
+      "verified_at": "2026-12-16T01:40:35.044Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245132,10 +245132,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "repository": "apache/arrow",
-      "source_version": "59a12d02",
-      "content_hash": "7d195c64dd2b67b180e8b8b060bbb9b5c51b001e82f16fd24990f81057657917",
+      "source_version": "01d328b7",
+      "content_hash": "9a2bde62f24b2f8f5bd2696acb071a8717dcddd432bcc50ac2fd564c477dda6d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T11:48:18.037Z"
+      "persisted_at": "2026-12-16T01:40:35.987Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow",
@@ -245372,9 +245372,9 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "repository": "apache-arrow-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ea00b486843c9f2f9f6b4454eb396345726ee1dc58e592e8675b06013891538",
+      "content_hash": "ba79b01525a9fc13c463afa22771fd64a4b94178e3c1cead3f811585c964d07d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T11:48:34.554Z"
+      "persisted_at": "2026-12-16T01:41:27.586Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-arrow-learnings",
@@ -290655,8 +290655,8 @@
       "slug": "faker-js-faker",
       "platform": "github",
       "source_url": "https://github.com/faker-js/faker",
-      "source_version": "a2f74196",
-      "content_hash": "e033076d0b415109a3bafa6f4ae596bb8c571cef177f6354831eab745d358a7e",
+      "source_version": "88556131",
+      "content_hash": "577ef4bde2b965b1dc4bd66d69a48de4d2d18f54d2f671b9bc591bb64a606ae0",
       "dossier_path": "07_PROJECT_LEARNING/faker-js-faker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/faker-js-faker-learnings.md",
       "promoted_rules": [
@@ -290684,6 +290684,11 @@
           "number": 12829,
           "title": "infra(ci): fix semantic-pull-request-action",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14275,
+          "title": "correct Urdu month and weekday names",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -290691,7 +290696,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-07T23:33:32.575Z",
+      "verified_at": "2026-12-16T01:40:39.203Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290707,10 +290712,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-faker-js-faker-architecture-intelligence-faker-js-faker-core-invariants.md",
       "title": "Architecture Intelligence: faker-js/faker Core Invariants",
       "repository": "faker-js/faker",
-      "source_version": "a2f74196",
-      "content_hash": "9b62cdb2a23859b8154e0455343a885dad94390ec1750a7b68a64a9cfb0ea477",
+      "source_version": "88556131",
+      "content_hash": "f2bae9609244c37222b9ebcd7385ad962676cc373cc6e1fafb860a3ecd104108",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T23:33:33.419Z"
+      "persisted_at": "2026-12-16T01:40:40.711Z"
     },
     "rule-8940": {
       "learning_id": "rule-8940",
@@ -290861,9 +290866,9 @@
       "title": "Architecture Intelligence: faker-js-faker-learnings Core Invariants",
       "repository": "faker-js-faker-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb74418409cd01bd89c3a3bf8bdbe891b03fce57be782a92f35a040668d8aa23",
+      "content_hash": "2c0a7e43eb95fed92700944c8fb3ef6bb90b83ff3e25912fb9b9d52fdd3d5b0d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T23:33:51.558Z"
+      "persisted_at": "2026-12-16T01:41:30.557Z"
     },
     "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-learnings-core-invaria",
@@ -331629,10 +331634,10 @@
       "relative_path": "08_VERIFICATION/faker-js-faker-verification-protocol-empirical-defect-shield-for-faker-js-faker.md",
       "title": "Verification Protocol: Empirical Defect Shield for faker-js/faker",
       "repository": "faker-js/faker",
-      "source_version": "a2f74196",
-      "content_hash": "eaec649a0d6aef4e47ae854839ba49702975cd6ebbe9a5df83baa08e877f5482",
+      "source_version": "88556131",
+      "content_hash": "a650a60b4948fade147fd166e3b7d880833b5f0b2d852a25ec52395eab8576e1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T23:33:33.667Z"
+      "persisted_at": "2026-12-16T01:40:41.090Z"
     },
     "rule-9711": {
       "learning_id": "rule-9711",
@@ -331718,9 +331723,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for faker-js-faker-learnings",
       "repository": "faker-js-faker-learnings",
       "source_version": "HEAD",
-      "content_hash": "a441f4537d19ca87bd482708339c14a85d00c6713b068564e1c1b859726407ba",
+      "content_hash": "cce7c033b868e7ea65604d9cbad5847827d50ad2d79bd9c8d299577889cbb125",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T23:33:51.817Z"
+      "persisted_at": "2026-12-16T01:41:30.945Z"
     },
     "candidate_directive-steps-privacy-lock-s-close-out-turn-ran-the-build-live-py-48-of-48-the-previ": {
       "item_id": "candidate_directive-steps-privacy-lock-s-close-out-turn-ran-the-build-live-py-48-of-48-the-previ",
@@ -508009,6 +508014,56 @@
       "content_hash": "bc953a1454cb757f74d9789b34b9399a715c743da0c99659de6192dde27edb23",
       "domain_letter": "I",
       "persisted_at": "2026-12-16T01:26:59.819Z"
+    },
+    "rule-14275": {
+      "learning_id": "rule-14275",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14275,
+      "title": "correct Urdu month and weekday names",
+      "source_url": "https://github.com/faker-js/faker",
+      "source_version": "88556131",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T01:40:39.203Z"
+    },
+    "candidate_directive-correct-urdu-month-and-weekday-names": {
+      "item_id": "candidate_directive-correct-urdu-month-and-weekday-names",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RJDU-correct-urdu-month-and-weekday-names.md",
+      "title": "correct Urdu month and weekday names",
+      "repository": "faker-js/faker",
+      "source_version": "88556131",
+      "content_hash": "0aeb077f36cf48a8d054974615084ddc0f28793108895857ef8ef2cc705e9fa7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T01:40:40.292Z"
+    },
+    "candidate_directive-cap-window-sizes-below-the-gpu-render-target-limit": {
+      "item_id": "candidate_directive-cap-window-sizes-below-the-gpu-render-target-limit",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SO4M-cap-window-sizes-below-the-gpu-render-target-limit.md",
+      "title": "cap window sizes below the GPU render target limit",
+      "repository": "electron-electron-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3c8bb2e114cff12a7d2213dcfc2aeae1ecea368339a6f9aab9d9e6d09678765f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T01:41:33.094Z"
+    },
+    "candidate_directive-locale-correct-urdu-month-and-weekday-names": {
+      "item_id": "candidate_directive-locale-correct-urdu-month-and-weekday-names",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SLUF-locale-correct-urdu-month-and-weekday-names.md",
+      "title": "locale): correct Urdu month and weekday names",
+      "repository": "faker-js-faker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "47fe420a0e80ad69c52981e260cb6563eacad8291e8b85426d763a7f090dc3c1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T01:41:30.136Z"
     }
   },
   "ai-builder-brain": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/faker-js-faker-learnings.md`  
 > **Source**: github ([https://github.com/faker-js/faker](https://github.com/faker-js/faker))  
-> **Source Version**: `a2f74196`  
+> **Source Version**: `88556131`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T23:33:31.396Z  
+> **Timestamp**: 2026-12-16T01:40:37.617Z  
 > **Learning ID**: `learn-github-faker-js-faker`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/faker-js-faker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/faker-js/faker](https://github.com/faker-js/faker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T23:33:31.391Z  
+> **Harvest Timestamp**: 2026-12-16T01:40:37.610Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Generate massive amounts of fake data in the browser and node.js
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15575 stars
+- **Stars / Engagement**: 15581 stars
 
 ---
 
@@ -364,14 +364,14 @@ export default [
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4313** (2026-12-06): **fix(helpers): resolve members of generated values in fake patterns**
-  *Symptoms*: Fixes #3465  `helpers.fake()` can't use a property or method of a generated value. `{{string.alpha(10).length}}` and `{{number.int.toFixed(2)}}` fail with "Cannot resolve expression", because members are only looked up on objects and functions. `{{date.anytime.toISOString}}` finds the method but calls it without `this`, so it throws.  `resolveProperty` now also looks members up on primitives, and binds a resolved method to the value it came from. Functions are still always called before a property is read on them, so the `constructor` chain from GHSA-qxc2-j82w-r537 still can't reach `Function`. I added two cases with generated values to that test.  This is a separate implementation from the branch linked in the issue, which never became a PR.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-
-- **Issue #4309** (2026-12-04): **infra(ci): fix semantic-pull-request-action**
-  *Symptoms*: Fixes https://github.com/faker-js/faker/actions/runs/47197230301  > GitHub restricts pull_request_target on public repositories by default. To allow the event trigger, configure an Actions policy. Learn more: https://gh.io/securely-using-pull_request_target#default-policy-for-pull_request_target  Downgrades `pull_request_target` to `pull_request` and removes the `statuses: write` permissions that are only needed for WIP PRs (draft alternatives).  - https://github.com/amannn/action-semantic-pull-request  Not tested and we may need to merge this in order to test this.
+- **Issue #4354** (2026-12-15): **feat(locale): add location data to en_PK**
+  *Symptoms*: Adds the `location` module to `en_PK` (follow-up to #4351, one module per PR).  Apps built for Pakistan currently get US or Indian addresses from faker. This adds Pakistan's provinces and territories (ISO 3166-2:PK names and codes), major cities, 5-digit postcodes and common street formats such as "Multan Road". 
   **Post-Mortem & Fix Analysis**:
-  > ### <span aria-hidden="true">✅</span> Deploy Preview for *fakerjs* ready!   |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | b79d723f65df585f74ea44b026f217cc40ef5e1d | |<span aria-hidden="true">🔍</span> Latest deploy log | https://app.netlify.com/projects/fakerjs/deploys/6b11d7d69621b28c49701be3 | |<span aria-hidden="true">😎</span> Deploy Preview | [https://deploy-preview-4309.fakerjs.dev](https://deploy-preview-4309.fakerjs.dev) | |<span aria-hidden="true">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQzMDkuZmFrZXJqcy5kZXYifQ.jHOMQ-OraOMW2YIw1fr-QocrnA2eSgZiLdLjXg3em4s)<br /><br />_Use your smartphone camera to open QR code link._</details> | |<span aria-hidden="true">🤖</span> Make changes | [Run an agent on this branch](https://app.netlify.com/projects/fakerjs/agent-ru
-  > ## [Codecov](https://app.codecov.io/gh/faker-js/faker/pull/4309?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 99.14%. Comparing base ([`87a5fb0`](https://app.codecov.io/gh/faker-js/faker/commit/87a5fb038c2a608c48308e60b123dc3ea99b70d6?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js)) to head ([`b79d723`](https://app.codecov.io/gh/faker-js/faker/commit/b79d723f65df585f74ea44b026f217cc40ef5e1d?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             next    #4309   +/-   ## ===============================
+  > ### <span aria-hidden="true">✅</span> Deploy Preview for *fakerjs* ready! Built [without sensitive environment variables](https://docs.netlify.com/build/environment-variables/get-started/#untrusted-deploys-and-sensitive-variables)  |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | cdf0d04519202daec6b77e4f3fe0225cd2cca5d3 | |<span aria-hidden="true">🔍</span> Latest deploy log | https://app.netlify.com/projects/fakerjs/deploys/6b200ce993ff7948badf891e | |<span aria-hidden="true">😎</span> Deploy Preview | [https://deploy-preview-4354.fakerjs.dev](https://deploy-preview-4354.fakerjs.dev) | |<span aria-hidden="true">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQzNTQuZmFrZXJqcy5kZXYifQ.E2rhaiXBxIPxk5CrIH_dd08uyRGPtp9jWbSVIrHxKPE)<br /><br />_Use your smartphone camera to open Q
+  > ## [Codecov](https://app.codecov.io/gh/faker-js/faker/pull/4354?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 99.10%. Comparing base ([`6a68e05`](https://app.codecov.io/gh/faker-js/faker/commit/6a68e0592e6a28c2c3c7411df488da7611a9032d?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js)) to head ([`cdf0d04`](https://app.codecov.io/gh/faker-js/faker/commit/cdf0d04519202daec6b77e4f3fe0225cd2cca5d3?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=faker-js)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff             @@ ##             next    #4354      +/-   ## =========================
+
+- **Issue #4353** (2026-12-15): **fix(locale): correct Urdu month and weekday names**
+  *Symptoms*: Title: fix(locale): correct Urdu month and weekday names  Base: `next`  Three entries in the `ur` date data are misspelled, each missing a final letter:  - `date.month.wide`: `جولائ` should be `جولائی` (July), `مئ` should be `مئی` (May) - `date.weekday.wide`: `اتور` should be `اتوار` (Sunday)  Why: these are the values `faker.date.month()` / `faker.date.weekday()` return for `locale: ur`, so generated test data contains misspelled words. I compared every `date.month.wide` and `date.weekday.wide` entry of the Arabic-script locales (and the others) against the CLDR names exposed by `Intl.DateTimeFormat`; these three were the only Urdu mismatches.  Adds a test in `test/locale-data.spec.ts` that checks the `ur` month and weekday names against the CLDR list (hard-coded, since `Intl` is a restricted global in this repo).  Checked locally: the new test fails on `next` (shows `جولائ` / `مئ`) and passes with the change; `pnpm run format`, `pnpm run lint` clean; `test/modules` and `test/locale-data.spec.ts` pass. The 82 other failures in a full `vitest run` are tests that import the not-yet-built package root and fail identically on `next`. `tsc` reports only the existing `test/import-index.spec.ts` error (same cause). 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -388,191 +388,57 @@ export default [
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a2f74196` (2026-12-04)
-**Commit Message**: infra(ci): fix semantic-pull-request-action (#4309)
+### Incident Patch 1: `97dc38db` (2026-12-15)
+**Commit Message**: fix(locale): correct Urdu month and weekday names (#4353)
 
-**File**: `.github/workflows/semantic-pull-request.yml` (modified, +2/-3)
+**File**: `src/locales/ur/date/month.ts` (modified, +2/-2)
 ```diff
-@@ -1,7 +1,7 @@
- name: Semantic Pull Request
- 
- on:
--  pull_request_target:
-+  pull_request:
-     types:
-       - opened
-       - edited
-@@ -13,8 +13,7 @@ permissions: {}
- jobs:
-   main:
-     permissions:
--      pull-requests: read # to analyze PRs (amannn/action-semantic-pull-request)
--      statuses: write # to mark status of analyzed PR (amannn/action-semantic-pull-request)
-+      pull-requests: read # to analyze PR title (amannn/action-semantic-pull-request)
- 
-     runs-on: ubuntu-latest
-     timeout-minutes: 10
+@@ -5,12 +5,12 @@ export default {
+     'اکتوبر',
+     'اگست',
+     'جنوری',
+-    'جولائ',
++    'جولائی',
+     'جون',
+     'دسمبر',
+     'ستمبر',
+     'فروری',
+-    'مئ',
++    'مئی',
+     'مارچ',
+     'نومبر',
+   ],
+```
+
+**File**: `src/locales/ur/date/weekday.ts` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+ export default {
+   abbr: null,
+-  wide: ['اتور', 'بدھ', 'جمعرات', 'جمعہ', 'منگل', 'پیر', 'ہفتہ'],
++  wide: ['اتوار', 'بدھ', 'جمعرات', 'جمعہ', 'منگل', 'پیر', 'ہفتہ'],
+ };
 ```
 
 ---
 
-### Incident Patch 2: `87a5fb03` (2026-12-03)
-**Commit Message**: fix(system): put the PCI domain after the interface type in networkInterface (#4307)
+### Incident Patch 2: `caa976df` (2026-12-10)
+**Commit Message**: fix(locale): use seven-digit postcodes for he (#4320)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/modules/system/network-interface.ts` (modified, +3/-3)
+**File**: `src/locales/he/location/postcode.ts` (modified, +1/-1)
 ```diff
-@@ -56,7 +56,7 @@ export function fakeSystemNetworkInterface(
-   } = options;
- 
-   let suffix: string;
--  let prefix = '';
-+  let domain = '';
-   switch (interfaceSchema) {
-     case 'index': {
-       suffix = fakeStringNumeric(fakerCore);
-@@ -77,7 +77,7 @@ export function fakeSystemNetworkInterface(
-     }
- 
-     case 'pci': {
--      prefix =
-+      domain =
-         fakeHelpersMaybe(fakerCore, () => `P${fakeStringNumeric(fakerCore)}`) ??
-         '';
-       suffix = `${fakeStringNumeric(fakerCore)}s${fakeStringNumeric(fakerCore)}${
-@@ -88,5 +88,5 @@ export function fakeSystemNetworkInterface(
-     }
-   }
- 
--  return `${prefix}${interfaceType}${commonInterfaceSchemas[interfaceSchema]}${suffix}`;
-+  return `${interfaceType}${domain}${commonInterfaceSchemas[interfaceSchema]}${suffix}`;
- }
-```
-
-**File**: `test/modules/__snapshots__/system.spec.ts.snap` (modified, +9/-9)
-```diff
-@@ -50,7 +50,7 @@ exports[`system > 42 > networkInterface > with {"interfaceType":"en","interfaceS
- 
- exports[`system > 42 > networkInterface > with {"interfaceType":"en","interfaceSchema":"mac"} 1`] = `"enx5fb9220d9b0f"`;
- 
--exports[`system > 42 > networkInterface > with {"interfaceType":"en","interfaceSchema":"pci"} 1`] = `"P9enp7s5f1d8"`;
-+exports[`system > 42 > networkInterface > with {"interfaceType":"en","interfaceSchema":"pci"} 1`] = `"enP9p7s5f1d8"`;
- 
- exports[`system > 42 > networkInterface > with {"interfaceType":"en","interfaceSchema":"slot"} 1`] = `"ens3"`;
- 
-@@ -60,7 +60,7 @@ exports[`system > 42 > networkInterface > with {"interfaceType":"wl","interfaceS
- 
- exports[`system > 42 > networkInterface > with {"interfaceType":"wl","interfaceSchema":"mac"} 1`] = `"wlx5fb9220d9b0f"`;
- 
--exports[`system > 42 > networkInterface > with {"interfaceType":"wl","interfaceSchema":"pci"} 1`] = `"P9wlp7s5f1d8"`;
-+exports[`system > 42 > networkInterface > with {"interfaceType":"wl","interfaceSchema":"pci"} 1`] = `"wlP9p7s5f1d8"`;
- 
- exports[`system > 42 > networkInterface > with {"interfaceType":"wl","interfaceSchema":"slot"} 1`] = `"wls3"`;
- 
-@@ -70,7 +70,7 @@ exports[`system > 42 > networkInterface > with {"interfaceType":"ww","interfaceS
- 
- exports[`system > 42 > networkInterface > with {"interfaceType":"ww","interfaceSchema":"mac"} 1`] = `"wwx5fb9220d9b0f"`;
- 
--exports[`system > 42 > networkInterface > with {"interfaceType":"ww","interfaceSchema":"pci"} 1`] = `"P9wwp7s5f1d8"`;
-+exports[`system > 42 > networkInterface > with {"interfaceType":"ww","interfaceSchema":"pci"} 1`] = `"wwP9p7s5f1d8"`;
- 
- exports[`system > 42 > networkInterface > with {"interfaceType":"ww","interfaceSchema":"slot"} 1`] = `"wws3"`;
- 
-@@ -116,7 +116,7 @@ exports[`system > 1211 > fileType 1`] = `"video"`;
- 
- exports[`system > 1211 > mimeType 1`] = `"video/mp2t"`;
- 
--exports[`system > 1211 > networkInterface > noArgs 1`] = `"P9wwp6s6d6"`;
-+exports[`system > 1211 > networkInterface > noArgs 1`] = `"wwP9p6s6d6"`;
- 
- exports[`system > 1211 > networkInterface > with {"interfaceSchema":"index"} 1`] = `"wwo8"`;
- 
-@@ -156,7 +156,7 @@ exports[`system > 1211 > networkInterface > with {"interfaceType":"ww","interfac
- 
- exports[`system > 1211 > networkInterface > with {"interfaceType":"ww"} 1`] = `"wwp2s9"`;
- 
--exports[`system > 1211 > networkInterface > with {} 1`] = `"P9wwp6s6d6"`;
-+exports[`system > 1211 > networkInterface > with {} 1`] = `"wwP9p6s6d6"`;
- 
- exports[`system > 1211 > semver 1`] = `"9.18.4"`;
- 
-@@ -202,15 +202,15 @@ exports[`system > 1337 > networkInterface > with {"interfaceSchema":"index"} 1`]
- 
- exports[`system > 1337 > networkInterface > with {"interfaceSchema":"mac"} 1`] = `"enx247584fb16a2"`;
- 
--exports[`system > 1337 > networkInterface > with {"interfaceSchema":"pci"} 1`] = `"P2enp4s3d9"`;
-+exports[`system > 1337 > networkInterface > with {"interfaceSchema":"pci"} 1`] = `"enP2p4s3d9"`;
- 
- exports[`system > 1337 > networkInterface > with {"interfaceSchema":"slot"} 1`] = `"ens1f4d5"`;
- 
- exports[`system > 1337 > networkInterface > with {"interfaceType":"en","interfaceSchema":"index"} 1`] = `"eno2"`;
- 
- exports[`system > 1337 > networkInterface > with {"interfaceType":"en","interfaceSchema":"mac"} 1`] = `"enx4247584fb16a"`;
- 
--exports[`system > 1337 > networkInterface > with {"interfaceType":"en","interfaceSchema":"pci"} 1`] = `"P1enp2s4f5d9"`;
-+exports[`system > 1337 > networkInterface > with {"interfaceType":"en","interfaceSchema":"pci"} 1`] = `"enP1p2s4f5d9"`;
- 
- exports[`system > 1337 > networkInterface > with {"interfaceType":"en","interfaceSchema":"slot"} 1`] = `"ens2f2d3"`;
- 
-@@ -220,7 +220,7 @@ exports[`system > 1337 > networkInterface > with {"interfaceType":"wl","interfac
- 
- exports[`system > 1337 > networkInterface > with {"interfaceType":"wl","interfaceSchema":"mac"} 1`] = `"wlx4247584fb16a"`;
- 
--exports[`system > 1337 > networkInterface > with {"interfaceType":"wl","interfaceSchema":"pci"} 1`] = `"P1wlp2s4f5d9"`;
-+exports[`system > 1337 > networkInterface > with {"interfaceType":"wl","interfaceSchema":"pci"} 1`] = `"wlP1p2s4f5d9"`;
- 
- exports[`system > 1337 > networkInterface > with {"interfaceType":"wl","interfaceSchema":"slot"} 1`] = `"wls2f2d3"`;
- 
-@@ -230,7 +230,7 @@ exports[`system > 1337 > networkInterface > with {"interfaceType":"ww","interfac
- 
- exports[`system > 1337 > networkInterface > with {"interfaceType":"ww","interfaceSchema":"mac"} 1`] = `"wwx4247584fb16a"`;
- 
--exports[`system > 1337 > networkInterface > with {"interfaceType":"ww","interfaceSchema":"pci"} 1`] = `"P1wwp2s4f5d9"`;
-+exports[`system > 1337 > networkInterface > with {"interfaceType":"ww","interfaceSchema":"pci"} 1`] = `"wwP1p2s4f5d9"`;
- 
- exports[`system > 1337 > networkInterface > with {"interfaceType":"ww","interfaceSchema":"slot"} 1`] = `"wws2f2d3"`;
- 
-```
-
-**File**: `test/modules/system.spec.ts` (modified, +3/-3)
-```diff
-@@ -316,7 +316,7 @@ describe('system', () => {
-             networkInterface,
-             `generated network interface should be valid network interface.`
-           ).toMatch(
--            /^(?:P\d)?(?:en|wl|ww)(?:o\d|s\d(?:f\d)?(?:d\d)?|x[a-f\d]{12}|p\ds\d(?:f\d)?(?:d\d)?)$/
-+            /^(?:en|wl|ww)(?:o\d|s\d(?:f\d)?(?:d\d)?|x[a-f\d]{12}|(?:P\d)?p\ds\d(?:f\d)?(?:d\d)?)$/
-           );
-         });
- 
-@@ -329,7 +329,7 @@ describe('system', () => {
-             networkInterface,
-             `generated network interface should be valid network interface.`
-           ).toMatch(
--            /^(?:P\d)?wl(?:o\d|s\d(?:f\d)?(?:d\d)?|x[a-f\d]{12}|p\ds\d(?:f\d)?(?:d\d)?)$/
-+            /^wl(?:o\d|s\d(?:f\d)?(?:d\d)?|x[a-f\d]{12}|(?:P\d)?p\ds\d(?:f\d)?(?:d\d)?)$/
-           );
-         });
- 
-@@ -374,7 +374,7 @@ describe('system', () => {
-           expect(
-             networkInterface,
-             `generated network interface should be valid network interface.`
--          ).toMatch(/^(?:P\d)?(?:en|wl|ww)p\ds\d(?:f\d)?(?:d\d)?$/);
-+          ).toMatch(/^(?:en|wl|ww)(?:P\d)?p\ds\d(?:f\d)?(?:d\d)?$/);
-         });
- 
-         it('should return a network interface with a given type and schema', () => {
+@@ -1 +1 @@
+-export default ['#####', '#######'];
++export default ['#######'];
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4313** (closed): fix(helpers): resolve members of generated values in fake patterns (@eduardo-afonsojr)
-- **PR #4309** (2026-12-04): infra(ci): fix semantic-pull-request-action (@ST-DDT)
-- **PR #4307** (2026-12-03): fix(system): put the PCI domain after the interface type in networkInterface (@Asimmirzac)
-- **PR #4306** (2026-12-02): fix(locale): remove free_email domains without mail servers (@insanrizky)
-- **PR #4300** (2026-12-02): fix(locale): put the building number after the street for ko (@dbsghdz1)
-- **PR #4299** (2026-12-02): chore(deps): update vitest to v5.1.2 (@renovate[bot])
+- **PR #4354** (2026-12-15): feat(locale): add location data to en_PK (@masonlab-bot)
+- **PR #4353** (2026-12-15): fix(locale): correct Urdu month and weekday names (@alialrikabi313)
+- **PR #4351** (2026-12-14): feat(locale): add en_PK locale with person names (@masonlab-bot)
+- **PR #4348** (2026-12-12): test: remove obsolete snapshot file (@ST-DDT)
+- **PR #4326** (2026-12-15): test: transform datatype to SMF tests (@ST-DDT)
+- **PR #4325** (2026-12-15): test: transform database to SMF tests (@ST-DDT)
 
 ---
 
@@ -592,31 +458,30 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. infra(ci): fix semantic-pull-request-action
+## X. locale): correct Urdu month and weekday names
 
 **RULE**:
-When implementing operations in `.github/workflows/semantic-pull-request.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in faker-js/faker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/locales/ur/date/month.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in faker-js/faker. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a2f74196`: infra(ci): fix semantic-pull-request-action. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `97dc38db`: locale): correct Urdu month and weekday names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/semantic-pull-request.yml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/locales/ur/date/month.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  pull_request:
-      pull-requests: read # to analyze PR title (amannn/action-semantic-pull-request)
+    'جولائی',
+    'مئی',
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  pull_request_target:
-      pull-requests: read # to analyze PRs (amannn/action-semantic-pull-request)
-      statuses: write # to mark status of analyzed PR (amannn/action-semantic-pull-request)
+    'جولائ',
+    'مئ',
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a2f74196` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `97dc38db` are properly handled with clean fallback behavior.

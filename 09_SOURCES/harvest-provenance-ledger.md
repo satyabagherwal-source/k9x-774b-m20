@@ -19293,3 +19293,7 @@ Every entry in this ledger must capture:
 | `learn-github-tauri-apps-tauri` | `https://github.com/tauri-apps/tauri` | `11a00203` | Multi-dimensional audit evidence | 2026-12-16T01:26:39.847Z |
 | `learn-github-nitrictech-nitric` | `https://github.com/nitrictech/nitric` | `f70d26d0` | Multi-dimensional audit evidence | 2026-12-16T01:26:43.237Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `03167e2b` | Multi-dimensional audit evidence | 2026-12-16T01:26:45.382Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `01d328b7` | Multi-dimensional audit evidence | 2026-12-16T01:40:35.488Z |
+| `learn-github-faker-js-faker` | `https://github.com/faker-js/faker` | `88556131` | Multi-dimensional audit evidence | 2026-12-16T01:40:39.781Z |
+| `learn-github-electron-electron` | `https://github.com/electron/electron` | `fb5aa93d` | Multi-dimensional audit evidence | 2026-12-16T01:40:41.542Z |
+| `learn-dom-d-b2f81257` | `project://apache-arrow` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md` | 2026-12-16T01:41:24.552Z |

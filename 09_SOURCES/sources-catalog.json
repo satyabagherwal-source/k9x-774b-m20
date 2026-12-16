@@ -7593,10 +7593,10 @@
     "repository": "apache/arrow",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/arrow",
-    "sourceVersion": "59a12d02",
+    "sourceVersion": "01d328b7",
     "license": "Apache-2.0",
-    "contentHash": "11eb4d80846c974da1761b13564cbb125a2cd8f4b74caf3977d05df049d6b23d",
-    "lastHarvestedAt": "2026-12-14T11:48:17.410Z",
+    "contentHash": "2c89a0556ce93bc1ea0fbc14a35d6605f90d3c5296aac366f11a4e0658afaf5b",
+    "lastHarvestedAt": "2026-12-16T01:40:35.488Z",
     "learningId": "learn-github-apache-arrow"
   },
   "crosspaste-crosspaste-desktop": {
@@ -8443,10 +8443,10 @@
     "repository": "electron/electron",
     "platform": "github",
     "sourceUrl": "https://github.com/electron/electron",
-    "sourceVersion": "6e002f82",
+    "sourceVersion": "fb5aa93d",
     "license": "MIT",
-    "contentHash": "ebda28e4dba841d989aab4ee0604359440d6c31aaf113d1e76c547aae7a2cab7",
-    "lastHarvestedAt": "2026-12-09T03:08:08.425Z",
+    "contentHash": "c8ec81ec86c9f3b54eeb81b8b056221c823ad9c1dda946400a8d19d5312faffd",
+    "lastHarvestedAt": "2026-12-16T01:40:41.542Z",
     "learningId": "learn-github-electron-electron"
   },
   "hf-mistralai-timestral-209m": {
@@ -10283,10 +10283,10 @@
     "repository": "faker-js/faker",
     "platform": "github",
     "sourceUrl": "https://github.com/faker-js/faker",
-    "sourceVersion": "a2f74196",
+    "sourceVersion": "88556131",
     "license": "NOASSERTION",
-    "contentHash": "e033076d0b415109a3bafa6f4ae596bb8c571cef177f6354831eab745d358a7e",
-    "lastHarvestedAt": "2026-12-07T23:33:32.879Z",
+    "contentHash": "577ef4bde2b965b1dc4bd66d69a48de4d2d18f54d2f671b9bc591bb64a606ae0",
+    "lastHarvestedAt": "2026-12-16T01:40:39.781Z",
     "learningId": "learn-github-faker-js-faker"
   },
   "storybookjs-storybook": {

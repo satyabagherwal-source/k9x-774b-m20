@@ -4,22 +4,22 @@
 {
   "source_repository": "electron/electron",
   "source_url": "https://github.com/electron/electron",
-  "source_version": "6e002f82",
+  "source_version": "fb5aa93d",
   "license": "MIT",
-  "timestamp": "2026-12-09T03:08:08.873Z",
+  "timestamp": "2026-12-16T01:40:42.039Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-electron-electron",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [electron/electron](https://github.com/electron/electron) (Revision: `6e002f82`).  
-> **License**: MIT | **Timestamp**: `2026-12-09T03:08:08.873Z`  
+> **Provenance**: Harvested from [electron/electron](https://github.com/electron/electron) (Revision: `fb5aa93d`).  
+> **License**: MIT | **Timestamp**: `2026-12-16T01:40:42.039Z`  
 > **Learning ID**: `learn-github-electron-electron`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `electron/electron` (Commit: `6e002f82`)
+- **Target Repository**: `electron/electron` (Commit: `fb5aa93d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/electron-electron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/electron/electron](https://github.com/electron/electron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T03:08:06.449Z  
+> **Harvest Timestamp**: 2026-12-16T01:40:39.390Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: :electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 124379 stars
+- **Stars / Engagement**: 124358 stars
 
 ---
 
@@ -338,13 +338,13 @@ export default sharedTexture;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56254** (2026-12-08): **fix: crash when calling a removed subframe's process.activateUvLoop or getCPUUsage**
-  *Symptoms*: #### Description of Change  Fixes #56072.  Since #52964, every subframe with `nodeIntegrationInSubFrames` gets its own `ElectronBindings`, freed together with the frame. `BindTo()` bound `process.activateUvLoop` and `process.getCPUUsage` to that object with `base::Unretained`, but the JS functions can outlive the frame: another frame can hold one and call it after the subframe is removed, which runs on freed memory and crashes the renderer (`Detected dangling raw_ptr in unretained`).  - **`activateUvLoop`** is bound through a `WeakPtr`, so it does nothing once its `ElectronBindings` is freed. It also returns early when the calling context's `node::Environment` is gone or can no longer call into JS. That covers a reloaded first main frame, which borrows the process-lifetime `ElectronBindings`: a `window.open()` child holding the opener's `activateUvLoop` would otherwise queue a null environment and crash in `OnCallNextTick`. - **`getCPUUsage`** now measures with one process-wide `base::ProcessMetrics` behind a lock, as the docs already describe ("Every caller in the process shares that interval"). It always returns a `CPUUsage` object and no longer depends on per-object metrics, so `ElectronBindings`, the sandboxed renderer client and the service-worker preload realm drop their `metrics_` members.  Specs in `spec/node.spec.ts` keep a removed iframe's `process.activateUvLoop` / `process.getCPUUsage` and call it, and have a `window.open()` child call a reloaded opener's `process
+- **Issue #56351** (2026-12-15): **node:sqlite is built without SQLITE_DEFAULT_MEMSTATUS=0, so reads on worker threads serialize on one mutex**
+  *Symptoms*: ### Preflight Checklist  - [x] I have read the Contributing Guidelines for this project. - [x] I agree to follow the Code of Conduct that this project adheres to. - [x] I have searched the issue tracker for a bug report that matches the one I want to file, without success.  ### Electron Version  45.4.1  ### What operating system(s) are you using?  macOS  ### Operating System Version  macOS 27.2 (arm64)  ### What arch are you using?  arm64  ### Last Known Working Electron version  None known: every Electron with `node:sqlite` built through GN is likely affected.  ### Expected Behavior  `node:sqlite` reads on several worker threads scale with the thread count, as they do in Node.js.  ### Actual Behavior  In Electron, reads on 6 worker threads run no faster than on 1, and each read costs 3 to 6 times the CPU it costs on one thread. Most thread stacks wait in `__psynch_mutexwait`.  Cause: Electron's SQLite is built without `SQLITE_DEFAULT_MEMSTATUS=0`. Node's `deps/sqlite/sqlite.gyp` defines it, but `deps/sqlite/unofficial.gni`, the GN build Electron uses, does not. With memory statistics on, SQLite takes one process-wide mutex on every `malloc` and `free`, so all threads in the process serialize on it. `PRAGMA compile_options` shows the difference:  ```js // ELECTRON_RUN_AS_NODE=1 electron -e "..." vs node -e "..." const { DatabaseSync } = require('node:sqlite'); console.log(new DatabaseSync(':memory:').prepare('pragma compile_options').all()   .map(r => r.compile_options).filte
 
-- **Issue #56250** (2026-12-08): **chore: bump chromium to 161.0.8207.0 (main)**
-  *Symptoms*: Updating Chromium to 161.0.8207.0.  See [all changes in 161.0.8206.0..161.0.8207.0](https://chromium.googlesource.com/chromium/src/+log/161.0.8206.0..161.0.8207.0?n=10000&pretty=fuller)  <!-- Original-Version: 161.0.8206.0 -->  Notes: Updated Chromium to 161.0.8207.0.
+- **Issue #56349** (2026-12-15): **Running Electron application with Windows On-Screen-Keyboard open, causes Electron Renderer process RAM usage to spike up**
+  *Symptoms*: ### Preflight Checklist  - [x] I have read the [Contributing Guidelines](https://github.com/electron/electron/blob/main/CONTRIBUTING.md) for this project. - [x] I agree to follow the [Code of Conduct](https://github.com/electron/electron/blob/main/CODE_OF_CONDUCT.md) that this project adheres to. - [x] I have searched the [issue tracker](https://www.github.com/electron/electron/issues) for a bug report that matches the one I want to file, without success.  ### Electron Version  40.2.1  ### What operating system(s) are you using?  Windows  ### Operating System Version  Windows 11 26H2  ### What arch are you using?  x64  ### Last Known Working Electron version  _No response_  ### Does the issue also appear in Chromium / Google Chrome?  I don't know how to test  ### Expected Behavior  Memory should be a flatline while running  ### Actual Behavior  When the application runs with the Windows On Screen keyboard, the renderer ram usage keeps climbing up with sudden jumps and does not go down. The same behaviour is not observed when the same application is run without windows on screen keyboard  ### Testcase Gist URL  _No response_  ### Additional Information  _No response_
   **Post-Mortem & Fix Analysis**:
-  > **Release Notes Persisted**  > Updated Chromium to 161.0.8207.0.
+  > <!-- end-of-life -->  Hello @Tarun-Karthik-A. Thanks for reporting this and helping to make Electron better!  The version of Electron reported in this issue has reached end-of-life and is [no longer supported](https://www.electronjs.org/docs/latest/tutorial/electron-timelines#timeline). If you're still experiencing this issue on a [supported version](https://releases.electronjs.org/) of Electron, please update this issue to reflect that version of Electron.  Now adding the https://github.com/electron/electron/labels/blocked%2Fneed-info%20%E2%9D%8C label for this reason. This issue will be closed in 10 days if the above is not addressed. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -361,665 +361,668 @@ export default sharedTexture;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6e002f82` (2026-12-08)
-**Commit Message**: fix: crash when calling a removed subframe's process.activateUvLoop or getCPUUsage (#56254)
+### Incident Patch 1: `4990999f` (2026-12-14)
+**Commit Message**: fix: cap window sizes below the GPU render target limit (#56245)
 
-* fix: crash when calling a removed subframe's process.activateUvLoop or getCPUUsage
+* fix: cap window sizes below the GPU render target limit
 
-Each subframe with nodeIntegrationInSubFrames gets its own ElectronBindings,
-which is freed with the frame. Its process.activateUvLoop and
-process.getCPUUsage were bound with base::Unretained, so another frame holding
-one of those functions could call it after the subframe was removed and run
-on freed memory.
+Chromium's compositor hits a fatal check when a window's root surface is
+larger than the GPU's maximum render target size (usually 16384 px).
+Clamp sizes passed to setSize, setContentSize, setBounds,
+setContentBounds, setMaximumSize and the width/height, maxWidth/maxHeight
+and innerWidth/innerHeight constructor options to a limit derived from
+the highest display scale factor, emitting a WindowSizeClamped warning
+instead of throwing. Also lower the enableLargerThanScreen maximum from
+INT_MAX / 10 to the same limit.
 
-Bind both through a WeakPtr instead: a stale activateUvLoop does nothing and a
-stale getCPUUsage returns undefined.
-
-Fixes #56072.
+Refs https://github.com/electron/electron/issues/47949
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix: share one process-wide ProcessMetrics and guard a torn-down environment
+* fix: clamp DevTools and window.resizeTo window sizes
 
-- process.getCPUUsage now measures with a single process-wide, locked
-  base::ProcessMetrics, so it always returns a CPUUsage object (never
-  undefined), matches the documented shared interval, and no longer binds to
-  per-object metrics in ElectronBindings, the sandboxed renderer client or the
-  service-worker preload realm.
-- process.activateUvLoop returns early when the calling context's
-  node::Environment is gone or can no longer call i
+Apply the same window-size cap to the CDP Browser.setWindowBounds
+handler and to window.resizeTo, and make the specs wait for the
+WindowSizeClamped warning specifically instead of the first warning.
 
-**File**: `shell/common/api/electron_bindings.cc` (modified, +43/-27)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* test: check content size in setContentSize() clamp spec
+
+setContentSize() clamps the content area, and the window frame on Linux
+makes g
+
+**File**: `docs/api/base-window.md` (modified, +12/-0)
 ```diff
-@@ -5,11 +5,16 @@
- #include "shell/common/api/electron_bindings.h"
+@@ -1361,6 +1361,8 @@ added:
  
- #include <algorithm>
-+#include <memory>
-+#include <optional>
- #include <utility>
+ Resizes and moves the window to the supplied bounds. Any properties that are not supplied will default to their current values.
  
- #include "base/files/file.h"
-+#include "base/no_destructor.h"
- #include "base/process/process.h"
- #include "base/process/process_handle.h"
-+#include "base/process/process_metrics.h"
-+#include "base/synchronization/lock.h"
- #include "base/system/sys_info.h"
- #include "electron/mas.h"
- #include "services/resource_coordinator/public/cpp/memory_instrumentation/global_memory_dump.h"
-@@ -34,15 +39,13 @@ namespace electron {
- ElectronBindings::ElectronBindings(uv_loop_t* loop) {
-   uv_async_init(loop, call_next_tick_async_.get(), OnCallNextTick);
-   call_next_tick_async_.get()->data = this;
--  metrics_ = base::ProcessMetrics::CreateCurrentProcessMetrics();
- }
- 
- ElectronBindings::~ElectronBindings() = default;
- 
- // static
- void ElectronBindings::BindProcess(v8::Isolate* isolate,
--                                   gin_helper::Dictionary* process,
--                                   base::ProcessMetrics* metrics) {
-+                                   gin_helper::Dictionary* process) {
-   // These bindings are shared between sandboxed & unsandboxed renderers
-   process->SetMethod("crash", &Crash);
-   process->SetMethod("hang", &Hang);
-@@ -55,9 +58,7 @@ void ElectronBindings::BindProcess(v8::Isolate* isolate,
-   process->SetMethod("getSystemMemoryInfo", &GetSystemMemoryInfo);
-   process->SetMethod("getSystemVersion",
-                      &base::SysInfo::OperatingSystemVersion);
--  process->SetMethod("getCPUUsage",
--                     base::BindRepeating(&ElectronBindings::GetCPUUsage,
--                                         base::Unretained(metrics)));
-+  process->SetMethod("getCPUUsage", &GetCPUUsage);
- 
- #if IS_MAS_BUILD()
-   process->SetReadOnly("mas", true);
-@@ -72,15 +73,15 @@ void ElectronBindings::BindProcess(v8::Isolate* isolate,
- void ElectronBindings::BindTo(v8::Isolate* isolate,
-                               v8::Local<v8::Object> process) {
-   gin_helper::Dictionary dict(isolate, process);
--  BindProcess(isolate, &dict, metrics_.get());
-+  BindProcess(isolate, &dict);
- 
-   dict.SetMethod<&TakeHeapSnapshot>("takeHeapSnapshot");
- #if BUILDFLAG(IS_POSIX)
-   dict.SetMethod<&base::IncreaseFdLimitTo>("setFdLimit");
- #endif
-   dict.SetMethod("activateUvLoop",
-                  base::BindRepeating(&ElectronBindings::ActivateUVLoop,
--                                     base::Unretained(this)));
-+                                     weak_factory_.GetWeakPtr()));
- }
- 
- void ElectronBindings::EnvironmentDestroyed(node::Environment* env) {
-@@ -89,6 +90,10 @@ void ElectronBindings::EnvironmentDestroyed(node::Environment* env) {
- 
- void ElectronBindings::ActivateUVLoop(v8::Isolate* isolate) {
-   node::Environment* env = node::Environment::GetCurrent(isolate);
-+  // A function held past its frame's teardown runs in a context whose
-+  // environment is already freed, or about to be.
-+  if (!env || !env->can_call_into_js())
-+    return;
-   if (std::ranges::contains(pending_next_ticks_, env))
-     return;
- 
-@@ -272,29 +277,40 @@ void ElectronBindings::DidReceiveMemoryDump(
- }
- 
- // static
--v8::Local<v8::Value> ElectronBindings::GetCPUUsage(
--    base::ProcessMetrics* metrics,
--    v8::Isolate* isolate) {
--  auto dict = gin_helper::Dictionary::CreateEmpty(isolate);
--  int processor_count = base::SysInfo::NumberOfProcessors();
--
-+v8::Local<v8::Value> ElectronBindings::GetCPUUsage(v8::Isolate* isolate) {
-+  // One measurement interval for the whole process, shared by every caller on
-+  // every thread, and never freed underneath a function that outlives a frame.
-+  struct LockedMetrics {
-+    base::Lock lock;
-+    std::unique_ptr<base::ProcessMetrics> metrics =
-+        base::ProcessMetrics::CreateCurrentProcessMetrics();
-+  };
-+  static base::NoDestructor<LockedMetrics> state;
++The window's outer width and height, frame included, are clamped to the maximum supported window size and a `WindowSizeClamped` warning is emitted, because larger windows crash Chromium's GPU compositor. The limit is 16384 physical pixels divided by the highest scale factor the window can render at, minus 128 for shadows (16256 at 1x, 8064 at 2x).
 +
-+  std::optional<double> cumulative_cpu_usage;
-   // Default usage percentage to 0 for compatibility
--  double usagePercent = 0;
--  if (auto usage = metrics->GetCumulativeCPUUsage(); usage.has_value()) {
--    dict.Set("cumulativeCPUUsage", usage->InSecondsF());
--    usagePercent = metrics->GetPlatformIndependentCPUUsage(*usage);
--  }
--
--  dict.Set("percentCPUUsage", usagePercent / processor_count);
--
--  // NB: This will throw NOTIMPLEMENTED() on Windows
--  // For backwards compatibility, we'll return 0
-+  double usage_percent = 0;
-+  int idle_wakeups = 0;
-+  {
-+    base::AutoLock auto_lock(state->lock);
-+    if (auto usage = state->metrics->GetCumulativeCPUUsage();
-+        usage.has_value()) {
-+      cumulative_cpu_usage = usage->InSecondsF();
-+      usage_percent = state->metrics->GetPlatformIndependentCPUUsage(*usage);
-+    }
-+    // NB: This will throw NOTIMPLEMENTED() on Windows
-+    // For backwards compatibility, we'll return 0
- #if !BUILDFLAG(IS_WIN)
--  dict.Set("idleWakeupsPerSecond", metrics->GetIdleWakeupsPerSecond());
--#else
--  dict.Set("idleWakeupsPerSecond", 0);
-+    idle_wakeups
-```
-
-**File**: `shell/common/api/electron_bindings.h` (modified, +8/-6)
-```diff
-@@ -9,7 +9,7 @@
- #include <memory>
+ ```js
+ const { BaseWindow } = require('electron')
  
- #include "base/memory/raw_ptr.h"
--#include "base/process/process_metrics.h"
-+#include "base/memory/weak_ptr.h"
- #include "services/resource_coordinator/public/mojom/memory_instrumentation/memory_instrumentation.mojom-forward.h"
- #include "shell/common/node_bindings.h"
- #include "shell/common/uv_includes.h"
-@@ -51,8 +51,7 @@ class ElectronBindings {
-   void EnvironmentDestroyed(node::Environment* env);
+@@ -1427,6 +1429,8 @@ added:
+ Resizes and moves the window's client area (e.g. the web page) to
+ the supplied bounds.
  
-   static void BindProcess(v8::Isolate* isolate,
--                          gin_helper::Dictionary* process,
--                          base::ProcessMetrics* metrics);
-+                          gin_helper::Dictionary* process);
- 
-   static void Crash();
- 
-@@ -69,8 +68,7 @@ class ElectronBindings {
-   static v8::Local<v8::Value> GetSystemMemoryInfo(v8::Isolate* isolate);
-   static v8::Local<v8::Promise> GetProcessMemoryInfo(v8::Isolate* isolate);
-   static v8::Local<v8::Value> GetBlinkMemoryInfo(v8::Isolate* isolate);
--  static v8::Local<v8::Value> GetCPUUsage(base::ProcessMetrics* metrics,
--                                          v8::Isolate* isolate);
-+  static v8::Local<v8::Value> GetCPUUsage(v8::Isolate* isolate);
-   static bool TakeHeapSnapshot(v8::Isolate* isolate,
-                                const base::FilePath& file_path);
- 
-@@ -80,7 +78,11 @@ class ElectronBindings {
- 
-   UvHandle<uv_async_t> call_next_tick_async_;
-   std::list<raw_ptr<node::Environment>> pending_next_ticks_;
--  std::unique_ptr<base::ProcessMetrics> metrics_;
++The window's outer width and height, frame included, are clamped to the maximum supported window size and a `WindowSizeClamped` warning is emitted, because larger windows crash Chromium's GPU compositor. The limit is 16384 physical pixels divided by the highest scale factor the window can render at, minus 128 for shadows (16256 at 1x, 8064 at 2x).
 +
-+  // A subframe's ElectronBindings is freed with the frame, but the
-+  // activateUvLoop function BindTo() installs can outlive it, so it holds a
-+  // weak reference.
-+  base::WeakPtrFactory<ElectronBindings> weak_factory_{this};
- };
+ #### `win.getContentBounds()`
  
- }  // namespace electron
+ <!--
+@@ -1491,6 +1495,8 @@ added:
+ 
+ Resizes the window to `width` and `height`. If `width` or `height` are below any set minimum size constraints the window will snap to its minimum size.
+ 
++The window's outer width and height, frame included, are clamped to the maximum supported window size and a `WindowSizeClamped` warning is emitted, because larger windows crash Chromium's GPU compositor. The limit is 16384 physical pixels divided by the highest scale factor the window can render at, minus 128 for shadows (16256 at 1x, 8064 at 2x).
++
+ #### `win.getSize()`
+ 
+ <!--
+@@ -1517,6 +1523,8 @@ added:
+ 
+ Resizes the window's client area (e.g. the web page) to `width` and `height`.
+ 
++The window's outer width and height, frame included, are clamped to the maximum supported window size and a `WindowSizeClamped` warning is emitted, because larger windows crash Chromium's GPU compositor. The limit is 16384 physical pixels divided by the highest scale factor the window can render at, minus 128 for shadows (16256 at 1x, 8064 at 2x).
++
+ #### `win.getContentSize()`
+ 
+ <!--
+@@ -1542,6 +1550,8 @@ added:
+ 
+ Sets the minimum size of window to `width` and `height`.
+ 
++Width and height larger than the maximum supported window size are clamped to it, as with [`win.setSize`](#winsetsizewidth-height-animate).
++
+ #### `win.getMinimumSize()`
+ 
+ <!--
+@@ -1567,6 +1577,8 @@ added:
+ 
+ Sets the maximum size of window to `width` and `height`.
+ 
++The window's outer width and height, frame included, are clamped to the maximum supported window size and a `WindowSizeClamped` warning is emitted, because larger windows crash Chromium's GPU compositor. The limit is 16384 physical pixels divided by the highest scale factor the window can render at, minus 128 for shadows (16256 at 1x, 8064 at 2x).
++
+ #### `win.getMaximumSize()`
+ 
+ <!--
 ```
 
-**File**: `shell/renderer/electron_sandboxed_renderer_client.cc` (modified, +2/-3)
+**File**: `docs/api/browser-window.md` (modified, +12/-0)
 ```diff
-@@ -7,7 +7,7 @@
- #include <iterator>
+@@ -1304,6 +1304,8 @@ added:
  
- #include "base/command_line.h"
--#include "base/process/process_metrics.h"
-+#include "base/process/process_handle.h"
- #include "components/cdm/renderer/key_system_support_update.h"
- #include "content/public/renderer/render_frame.h"
- #include "shell/common/api/electron_bindings.h"
-@@ -39,7 +39,6 @@ constinit thread_local ServiceWorkerData* service_worker_data = nullptr;
- ElectronSandboxedRendererClient::ElectronSandboxedRendererClient() {
-   // Explicitly register electron's builtin bindings.
-   NodeBindings::RegisterBuiltinBindings();
--  metrics_ = base::ProcessMetrics::CreateCurrentProcessMetrics();
+ Resizes and moves the window to the supplied bounds. Any properties that are not supplied will default to their current values.
+ 
++The window's outer width and height, frame included, are clamped to the maximum supported window size and a `WindowSizeClamped` warning is emitted, because larger windows crash Chromium's GPU compositor. The limit is 16384 physical pixels divided by the highest scale factor the window can render at, minus 128 for shadows (16256 at 1x, 8064 at 2x).
++
+ On Wayland (Linux), has the same limitations as `setSize` and `setPosition`.
+ 
+ ```js
+@@ -1372,6 +1374,8 @@ added:
+ Resizes and moves the window's client area (e.g. the web page) to
+ the supplied bounds.
+ 
++The window's outer width and height, frame included, are clamped to the maximum supported window size and a `WindowSizeClamped` warning is emitted, because larger windows crash Chromium's GPU compositor. The limit is 16384 physical pixels divided by the highest scale factor the window can render at, minus 128 for shadows (16256 at 1x, 8064 at 2x).
++
+ On Wayland (Linux), has the same limitations as `setContentSize` and `setPosition`.
+ 
+ #### `win.getContentBounds()`
+@@ -1431,6 +1435,8 @@ Returns `boolean` - whether the window is enabled.
+ 
+ Resizes the window to `width` and `height`. If `width` or `height` are below any set minimum size constraints the window will snap to its minimum size.
+ 
++The window's outer width and height, frame included, are clamped to the maximum supported window size and a `WindowSizeClamped` warning is emitted, because larger windows crash Chromium's GPU compositor. The limit is 16384 physical pixels divided by the highest scale factor the window can render at, minus 128 for shadows (16256 at 1x, 8064 at 2x).
++
+ On Wayland (Linux), may not work as some window managers restrict programmatic window resizing.
+ 
+ #### `win.getSize()`
+@@ -1452,6 +1458,8 @@ added:
+ 
+ Resizes the window's client area (e.g. the web page) to `width` and `height`.
+ 
++The window's outer width and height, frame included, are clamped to the maximum supported window size and a `WindowSizeClamped` warning is emitted, because larger windows crash Chromium's GPU compositor. The limit is 16384 physical pixels divided by the highest scale factor the window can render at, minus 128 for shadows (16256 at 1x, 8064 at 2x).
++
+ On Wayland (Linux), may not work as some window managers restrict programmatic window resizing.
+ 
+ #### `win.getContentSize()`
+@@ -1472,6 +1480,8 @@ Returns `Integer[]` - Contains the window's client area's width and height.
+ 
+ Sets the minimum size of window to `width` and `height`.
+ 
++Width and height larger than the maximum supported window size are clamped to it, as with [`win.setSize`](#winsetsizewidth-height-animate).
++
+ #### `win.getMinimumSize()`
+ 
+ Returns `Integer[]` - Contains the window's minimum width and height.
+@@ -1483,6 +1493,8 @@ Returns `Integer[]` - Contains the window's minimum width and height.
+ 
+ Sets the maximum size of window to `width` and `height`.
+ 
++The window's outer width and height, frame included, are clamped to the maximum supported window size and a `WindowSizeClamped` warning is emitted, because larger windows crash Chromium's GPU compositor. The limit is 16384 physical pixels divided by the highest scale factor the window can render at, minus 128 for shadows (16256 at 1x, 8064 at 2x).
++
+ #### `win.getMaximumSize()`
+ 
+ Returns `Integer[]` - Contains the window's maximum width and height.
+```
+
+**File**: `docs/api/structures/base-window-options.md` (modified, +10/-7)
+```diff
+@@ -1,7 +1,7 @@
+ # BaseWindowConstructorOptions Object
+ 
+-* `width` Integer (optional) - Window's width in pixels. Default is `800`.
+-* `height` Integer (optional) - Window's height in pixels. Default is `600`.
++* `width` Integer (optional) - Window's width in pixels. Default is `800`. Clamped to the maximum supported window size described in [`win.setSize`](../browser-window.md#winsetsizewidth-height-animate).
++* `height` Integer (optional) - Window's height in pixels. Default is `600`. Clamped to the maximum supported window size described in [`win.setSize`](../browser-window.md#winsetsizewidth-height-animate).
+ * `x` Integer (optional) - (**required** if y is used) Window's left offset from screen.
+   Default is to center the window.
+ * `y` Integer (optional) - (**required** if x is used) Window's top offset from screen.
+@@ -10,10 +10,10 @@
+   page's size, which means the actual window's size will include window
+   frame's size and be slightly larger. Default is `false`.
+ * `center` boolean (optional) - Show window in the center of the screen. Default is `false`.
+-* `minWidth` Integer (optional) - Window's minimum width. Default is `0`.
+-* `minHeight` Integer (optional) - Window's minimum height. Default is `0`.
+-* `maxWidth` Integer (optional) - Window's maximum width. Default is no limit.
+-* `maxHeight` Integer (optional) - Window's maximum height. Default is no limit.
++* `minWidth` Integer (optional) - Window's minimum width. Default is `0`. Clamped to the maximum supported window size described in [`win.setSize`](../browser-window.md#winsetsizewidth-height-animate).
++* `minHeight` Integer (optional) - Window's minimum height. Default is `0`. Clamped to the maximum supported window size described in [`win.setSize`](../browser-window.md#winsetsizewidth-height-animate).
++* `maxWidth` Integer (optional) - Window's maximum width. Default is no limit. Clamped to the maximum supported window size described in [`win.setSize`](../browser-window.md#winsetsizewidth-height-animate).
++* `maxHeight` Integer (optional) - Window's maximum height. Default is no limit. Clamped to the maximum supported window size described in [`win.setSize`](../browser-window.md#winsetsizewidth-height-animate).
+ * `resizable` boolean (optional) - Whether window is resizable. Default is `true`.
+ * `movable` boolean (optional) _macOS_ _Windows_ - Whether window is
+   movable. This is not implemented on Linux. Default is `true`.
+@@ -68,7 +68,10 @@
+   unless the `Alt` key is pressed. Default is `false`.
+ * `enableLargerThanScreen` boolean (optional) _macOS_ - Enable the window to
+   be resized larger than screen. Only relevant for macOS, as other OSes
+-  allow larger-than-screen windows by default. Default is `false`.
++  allow larger-than-screen windows by default. On every OS, and even with this
++  option, the window cannot be sized or resized by the user past the maximum supported window size described in
++  [`win.setSize`](../browser-window.md#winsetsizewidth-height-animate).
++  Default is `false`.
+ * `backgroundColor` string (optional) - The window's background color in Hex, RGB, RGBA, HSL, HSLA or named CSS color format. Alpha in #AARRGGBB format is supported if `transparent` is set to `true`. Default is `#FFF` (white). See [win.setBackgroundColor](../browser-window.md#winsetbackgroundcolorbackgroundcolor) for more information.
+ * `hasShadow` boolean (optional) - Whether window should have a shadow. Default is `true`.
+ * `opacity` number (optional) _macOS_ _Windows_ - Set the initial opacity of
+```
+
+**File**: `docs/breaking-changes.md` (modified, +22/-0)
+```diff
+@@ -102,6 +102,28 @@ win.webContents.on('frame-created', (event, { frame }) => {
+ })
+ ```
+ 
++### Behavior Changed: window sizes are capped below the GPU limit
++
++A window's outer size, frame included, is now clamped to the maximum
++supported window size: 16384 physical pixels divided by the highest scale
++factor the window can render at, minus 128 for shadows (16256 at 1x, 8064 at
++2x). Offscreen windows use their `deviceScaleFactor`. Larger windows crash
++Chromium's GPU compositor. This applies to every programmatic resize, including
++`win.setSize`, `win.setContentSize`, `win.setBounds`, `win.setContentBounds`,
++`window.resizeTo()` and the DevTools protocol's `Browser.setWindowBounds`, as
++well as `win.setMinimumSize`, `win.setMaximumSize` and the `width`, `height`,
++`minWidth`, `minHeight`, `maxWidth` and `maxHeight` constructor options.
++Resizing a window by dragging its edges is capped at the same size on every
++platform, including macOS with `enableLargerThanScreen: true`. On Linux and
++Windows `win.getMaximumSize()` still returns `0` for an axis with no maximum
++set.
++
++Oversized values are no longer passed through to the OS. They are clamped
++without throwing, and a `WindowSizeClamped` process warning is emitted. Apps that size windows past
++the cap on purpose, for example a hidden window sized for a full-page
++`capturePage()`, now get a smaller window and should capture in tiles instead.
++See [`win.setSize`](api/browser-window.md#winsetsizewidth-height-animate).
++
+ ## Breaking API Changes (46.0)
+ 
+ ### Removed: `--experimental-transform-types` command-line switch
+```
+
+**File**: `shell/browser/api/electron_api_base_window.cc` (modified, +22/-4)
+```diff
+@@ -473,7 +473,12 @@ void BaseWindow::SetContentBounds(const gfx::Rect& bounds,
+                                   gin::Arguments* const args) {
+   bool animate = false;
+   args->GetNext(&animate);
+-  window_->SetContentBounds(bounds, animate);
++  // Clamp the content size so that the window, frame included, fits. This
++  // also keeps adding the frame from overflowing.
++  gfx::Rect clamped = bounds;
++  clamped.set_size(
++      window_->ClampToMaxContentSize("setContentBounds()", bounds.size()));
++  window_->SetContentBounds(clamped, animate);
  }
  
- ElectronSandboxedRendererClient::~ElectronSandboxedRendererClient() = default;
-@@ -50,7 +49,7 @@ void ElectronSandboxedRendererClient::SetUpPreloadEnvironment(
-     content::RenderFrame* render_frame,
-     const mojom::RendererStartupDataPtr& startup_data) {
-   auto process = gin_helper::Dictionary::CreateEmpty(isolate);
--  ElectronBindings::BindProcess(isolate, &process, metrics_.get());
-+  ElectronBindings::BindProcess(isolate, &process);
-   BindProcess(isolate, &process, render_frame);
-   process.SetMethod<&preload_utils::Uptime>("uptime");
-   process.Set("argv", base::CommandLine::ForCurrentProcess()->argv());
+ void BaseWindow::SetSize(int width, int height, gin::Arguments* args) {
+@@ -493,23 +498,36 @@ void BaseWindow::SetContentSize(const int width,
+                                 gin::Arguments* const args) {
+   bool animate = false;
+   args->GetNext(&animate);
+-  window_->SetContentSize(gfx::Size{width, height}, animate);
++  // See SetContentBounds().
++  window_->SetContentSize(window_->ClampToMaxContentSize(
++                              "setContentSize()", gfx::Size{width, height}),
++                          animate);
+ }
+ 
+ std::array<int, 2U> BaseWindow::GetContentSize() const {
+   return ToArray(window_->GetContentSize());
+ }
+ 
+ void BaseWindow::SetMinimumSize(int width, int height) {
+-  window_->SetMinimumSize(gfx::Size(width, height));
++  window_->SetMinimumSize(window_->ClampToMaxWindowSize(
++      "setMinimumSize()", gfx::Size(width, height)));
+ }
+ 
+ std::array<int, 2U> BaseWindow::GetMinimumSize() const {
+   return ToArray(window_->GetMinimumSize());
+ }
+ 
+ void BaseWindow::SetMaximumSize(int width, int height) {
+-  window_->SetMaximumSize(gfx::Size(width, height));
++  const gfx::Size clamped = window_->ClampToMaxWindowSize(
++      "setMaximumSize()", gfx::Size(width, height));
++  // A non-positive dimension means "no maximum". It stays that way, leaving
++  // the OS default, except for windows that may grow past the screen, which
++  // keep their limit instead.
++  const int unbounded = window_->enable_larger_than_screen()
++                            ? window_->GetMaxWindowDimension()
++                            : 0;
++  window_->SetMaximumSize(gfx::Size(width > 0 ? clamped.width() : unbounded,
++                                    height > 0 ? clamped.height() : unbounded));
+ }
+ 
+ std::array<int, 2U> BaseWindow::GetMaximumSize() const {
 ```
 
-**File**: `shell/renderer/electron_sandboxed_renderer_client.h` (modified, +0/-6)
+**File**: `shell/browser/api/electron_api_browser_window.cc` (modified, +6/-0)
 ```diff
-@@ -10,10 +10,6 @@
- #include "shell/renderer/renderer_client_base.h"
- #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+@@ -95,6 +95,12 @@ BrowserWindow::BrowserWindow(gin::Arguments* args,
+   api_web_contents_->AddObserver(this);
+   Observe(api_web_contents_->web_contents());
  
--namespace base {
--class ProcessMetrics;
--}
--
- namespace electron {
++  // Clamp the window to an offscreen window's own scale factor before the
++  // offscreen view attaches and sizes its compositor from the window.
++  if (web_contents->IsOffScreen())
++    window()->SetOffscreenScaleFactor(
++        web_contents->offscreen_device_scale_factor());
++
+   // Associate with BrowserWindow.
+   web_contents->SetOwnerWindow(window());
  
- class ElectronSandboxedRendererClient : public RendererClientBase {
-@@ -67,8 +63,6 @@ class ElectronSandboxedRendererClient : public RendererClientBase {
-   void EmitProcessEvent(content::RenderFrame* render_frame,
-                         const char* event_name);
- 
--  std::unique_ptr<base::ProcessMetrics> metrics_;
--
-   // Getting main script context from web frame would lazily initializes
-   // its script context. Doing so in a web page without scripts would trigger
-   // assertion, so we have to keep a book of injected web frames.
 ```
 
-**File**: `shell/renderer/preload_realm_context.cc` (modified, +2/-4)
+**File**: `shell/browser/api/electron_api_web_contents.h` (modified, +3/-0)
 ```diff
-@@ -6,7 +6,7 @@
+@@ -366,6 +366,9 @@ class WebContents final : public gin::Wrappable<WebContents>,
  
- #include "base/command_line.h"
- #include "base/containers/span.h"
--#include "base/process/process_metrics.h"
-+#include "base/process/process_handle.h"
- #include "mojo/public/cpp/base/big_buffer.h"
- #include "shell/common/api/electron_bindings.h"
+   // Methods for offscreen rendering
+   bool IsOffScreen() const;
++  [[nodiscard]] float offscreen_device_scale_factor() const {
++    return offscreen_device_scale_factor_;
++  }
+   void OnPaint(const gfx::Rect& dirty_rect,
+                const SkBitmap& bitmap,
+                const OffscreenSharedTexture& info);
+```
+
+**File**: `shell/browser/native_window.cc` (modified, +138/-8)
+```diff
+@@ -12,6 +12,8 @@
+ 
+ #include "base/containers/adapters.h"
+ #include "base/memory/ptr_util.h"
++#include "base/strings/strcat.h"
++#include "base/strings/string_number_conversions.h"
+ #include "base/strings/utf_string_conversions.h"
+ #include "base/values.h"
+ #include "components/prefs/pref_service.h"
+@@ -29,6 +31,7 @@
+ #include "shell/common/electron_constants.h"
  #include "shell/common/gin_helper/dictionary.h"
-@@ -63,7 +63,6 @@ class PreloadRealmLifetimeController
-     blink::Supplement<blink::ExecutionContext>::ProvideTo(
-         *preload_realm_global_scope, this);
+ #include "shell/common/gin_helper/persistent_dictionary.h"
++#include "shell/common/node_util.h"
+ #include "shell/common/options_switches.h"
+ #include "ui/base/hit_test.h"
+ #include "ui/compositor/compositor.h"
+@@ -188,11 +191,23 @@ void NativeWindow::InitFromOptions(const gin_helper::Dictionary& options) {
+   extensions::SizeConstraints size_constraints(
+       use_content_size ? GetContentSizeConstraints() : GetSizeConstraints());
  
--    metrics_ = base::ProcessMetrics::CreateCurrentProcessMetrics();
-     RunInitScript();
++  // The size cap applies to the outer window size. With useContentSize the
++  // constraints are content sizes, so cap them at the content size that fits.
++  const auto clamp_to_max_size = [&](std::string_view source, gfx::Size size) {
++    return use_content_size ? ClampToMaxContentSize(source, size)
++                            : ClampToMaxWindowSize(source, size);
++  };
++  const int max_dimension = GetMaxWindowDimension();
++  const gfx::Size max_size_limit =
++      use_content_size ? GetMaxContentSize()
++                       : gfx::Size(max_dimension, max_dimension);
++
+   const int min_width = options.ValueOrDefault(
+       options::kMinWidth, size_constraints.GetMinimumSize().width());
+   const int min_height = options.ValueOrDefault(
+       options::kMinHeight, size_constraints.GetMinimumSize().height());
+-  size_constraints.set_minimum_size(gfx::Size(min_width, min_height));
++  size_constraints.set_minimum_size(clamp_to_max_size(
++      "minWidth/minHeight options", gfx::Size(min_width, min_height)));
+ 
+   gfx::Size max_size = size_constraints.GetMaximumSize();
+   int max_width = max_size.width() > 0 ? max_size.width() : INT_MAX;
+@@ -204,6 +219,19 @@ void NativeWindow::InitFromOptions(const gin_helper::Dictionary& options) {
+   if (have_max_height && max_height <= 0)
+     max_height = INT_MAX;
+ 
++  // Clamp, with a warning, the dimensions the app passed, and cap any axis
++  // left at INT_MAX ("no maximum") so it cannot override the window's limit.
++  const bool clamp_max_width = have_max_width && max_width != INT_MAX;
++  const bool clamp_max_height = have_max_height && max_height != INT_MAX;
++  const gfx::Size clamped_max =
++      clamp_to_max_size("maxWidth/maxHeight options",
++                        gfx::Size(clamp_max_width ? max_width : 0,
++                                  clamp_max_height ? max_height : 0));
++  max_width = clamp_max_width ? clamped_max.width()
++                              : std::min(max_width, max_size_limit.width());
++  max_height = clamp_max_height ? clamped_max.height()
++                                : std::min(max_height, max_size_limit.height());
++
+   // By default the window has a default maximum size that prevents it
+   // from being resized larger than the screen, so we should only set this
+   // if the user has passed in values.
+@@ -387,17 +415,26 @@ extensions::SizeConstraints NativeWindow::GetSizeConstraints() const {
+     return *size_constraints_;
+   if (!content_size_constraints_)
+     return {};
+-  // Convert content size constraints to window size constraints.
++  // Convert content size constraints to window size constraints. Adding the
++  // frame (or a menu bar added later) must not take them past the size cap.
++  const int max_dimension = GetMaxWindowDimension();
++  const gfx::Size max_window_size(max_dimension, max_dimension);
+   extensions::SizeConstraints constraints;
+   if (content_size_constraints_->HasMaximumSize()) {
+-    gfx::Rect max_bounds = ContentBoundsToWindowBounds(
+-        gfx::Rect(content_size_constraints_->GetMaximumSize()));
+-    constraints.set_maximum_size(max_bounds.size());
++    gfx::Size max_size =
++        ContentBoundsToWindowBounds(
++            gfx::Rect(content_size_constraints_->GetMaximumSize()))
++            .size();
++    max_size.SetToMin(max_window_size);
++    constraints.set_maximum_size(max_size);
    }
+   if (content_size_constraints_->HasMinimumSize()) {
+-    gfx::Rect min_bounds = ContentBoundsToWindowBounds(
+-        gfx::Rect(content_size_constraints_->GetMinimumSize()));
+-    constraints.set_minimum_size(min_bounds.size());
++    gfx::Size min_size =
++        ContentBoundsToWindowBounds(
++            gfx::Rect(content_size_constraints_->GetMinimumSize()))
++            .size();
++    min_size.SetToMin(max_window_size);
++    constraints.set_minimum_size(min_size);
+   }
+   return constraints;
+ }
+@@ -455,6 +492,99 @@ void NativeWindow::SetMaximumSize(const gfx::Size& size) {
+   SetSizeConstraints(size_constraints);
+ }
  
-@@ -175,7 +174,7 @@ class PreloadRealmLifetimeController
-     }
- 
-     gin_helper::Dictionary process = gin::Dictionary::CreateEmpty(isolate);
--    ElectronBindings::BindProcess(isolate, &process, metrics_.get());
-+    ElectronBindings::BindProcess(isolate, &process);
-     process.SetMethod<&preload_utils::Uptime>("uptime");
-     process.Set("argv", base::CommandLine::ForCurrentProcess()->argv());
-     process.Set("pid", base::GetCurrentProcId());
-@@ -207,7 +206,6 @@ class PreloadRealmLifetimeController
-   blink::Member<blink::PreloadRealmGlobalScope> preload_realm_global_scope_;
-   blink::Member<blink::ScriptState> preload_realm_script_state_;
- 
--  std::unique_ptr<base::ProcessMetrics> metrics_;
-   raw_ptr<ServiceWorkerData, DanglingUntriaged> service_worker_data_;
- };
- 
-```
-
-**File**: `spec/node.spec.ts` (modified, +70/-0)
-```diff
-@@ -720,6 +720,76 @@ describe('node feature', () => {
-       });
-     }
- 
-+    // A subframe has its own ElectronBindings, freed with the frame, while the
-+    // process methods bound to it can be kept alive by another frame.
-+    for (const method of ['activateUvLoop', 'getCPUUsage']) {
-+      it(`does not crash when calling a removed iframe's process.${method}`, async () => {
-+        const w = new BrowserWindow({
-+          show: false,
-+          webPreferences: {
-+            sandbox: false,
-+            nodeIntegration: true,
-+            contextIsolation: false,
-+            nodeIntegrationInSubFrames: true
-+          }
-+        });
-+        const gone = once(w.webContents, 'render-process-gone') as Promise<
-+          [Electron.Event, Electron.RenderProcessGoneDetails]
-+        >;
-+        await w.loadFile(path.join(fixtures, 'pages', 'blank.html'));
-+        const called = w.webContents.executeJavaScript(`new Promise((resolve, reject) => {
-+          const frame = document.createElement('iframe');
-+          frame.src = 'base-page.html';
-+          frame.onload = () => {
-+            try {
-+              const fn = frame.contentWindow.process.${method};
-+              fn();
-+              frame.remove();
-+              // Let the frame's environment be freed, if that was deferred.
-+              setTimeout(() => {
-+                try {
-+                  const value = fn();
-+                  resolve(${method === 'getCPUUsage'} ? typeof value.percentCPUUsage : 'called');
-+                } catch (error) {
-+                  reject(error);
-+                }
-+              }, 100);
-+            } catch (error) {
-+              reject(error);
-+            }
-+          };
-+          document.body.appendChild(frame);
-+        })`);
-+        const result = await Promise.race([called, gone.then(([, details]) => `render process ${details.reason}`)]);
-+        // getCPUUsage still returns a CPUUsage object.
-+        expect(result).toBe(method === 'getCPUUsage' ? 'number' : 'called');
-+      });
-+    }
-+
-+    // The first main frame borrows the process-lifetime ElectronBindings, so
-+    // its activateUvLoop stays bound after a reload while its node::Environment
-+    // is gone.
-+    it("does not crash when calling a reloaded opener's process.activateUvLoop", async () => {
-+      const { w, errors } = await openWindow();
-+      const child = await openChild(w, 'base-page.html');
-+      const gone = once(w.webContents, 'render-process-gone') as Promise<
-+        [Electron.Event, Electron.RenderProcessGoneDetails]
-+      >;
-+      await child.webContents.executeJavaScript(
-+        'window.openerActivate = window.opener.process.activateUvLoop; undefined'
-+      );
-+      w.webContents.reload();
-+      await once(w.webContents, 'did-finish-load');
-+      const called = (async () => {
-+        await child.webContents.executeJavaScript('window.openerActivate(); undefined');
-+        await exerciseLoop(w.webContents);
-+        return 'called';
-+      })();
-+      const result = await Promise.race([called, gone.then(([, details]) => `render process ${details.reason}`)]);
-+      expect(result).toBe('called');
-+      expect(errors).toEqual([]);
-+    });
-+
-     it('runs preload promise reactions and nextTick callbacks before page scripts', async () => {
-       const w = new BrowserWindow({
-         show: false,
++int NativeWindow::GetMaxWindowDimension() const {
++  // Most GPUs cap render targets at 16384 physical pixels per side.
++  constexpr int kMaxSurfaceDimensionInP
 ```
 
 ---
 
-### Incident Patch 2: `7cb7e3e9` (2026-12-08)
-**Commit Message**: docs: add patch-hygiene guidelines to minimize upstream merge conflicts (#56247)
+### Incident Patch 2: `9c5e9eb0` (2026-12-10)
+**Commit Message**: build: guard Linux strip_binary targets for default toolchain (#56278)
 
-docs: add patch-shear guidelines to CLAUDE.md, patch docs, and upgrade skills
+* build: guard Linux strip_binary targets for default toolchain
 
-Document concrete techniques for crafting patches that minimize upstream
-merge conflicts ("patch shear") across Chromium, Node.js, and V8 rolls:
-avoiding upstream edits when Electron-side hooks work, preferring new
-files over editing upstream files, minimizing hunk count, preferring pure
-insertions over modifying existing lines, anchoring at low-churn
-boundaries, avoiding intra-stack patch coupling, and isolating
-upstreamable fixes.
+On cross-compiled Linux official builds (e.g. target_cpu="arm64" or
+"arm" on an x64 host), //electron/BUILD.gn is also evaluated in
+$v8_snapshot_toolchain (clang_x64_v8_arm64 / clang_x86_v8_arm).
 
-Place the concise rules in root CLAUDE.md so they are always loaded when
-editing upstream trees outside patches/, the full guidance in
-docs/development/patches.md for human and agent reference, and a brief
-cross-reference in both upgrade skills' patch-analysis references.
+In that secondary toolchain, strip_mksnapshot_binary and
+strip_v8_context_snapshot_generator_binary rebase the snapshot binary
+path relative to root_build_dir and then prepend $root_out_dir, doubling
+the toolchain directory (e.g.
+//out/Default/clang_x64_v8_arm64/clang_x64_v8_arm64/mksnapshot). After
+#56180 removed //components/resources:about_credits from
+chromium_licenses's deps, all deps of these secondary-toolchain strip
+targets resolve during `gn gen`, triggering GN's generated-input check
+and causing `gn gen` to exit non-zero (previously masked in CI because
+`e build` does not fail on `gn gen`'s exit code).
+
+Guard the Linux official-build strip_binary block on
+current_toolchain == default_toolchain (matching mksnapshot_checksum_gen
+and electron_xcache), and use $root_build_dir/$_binary_path for
+binary_input in strip_mksnapshot_binary and
+strip_v8_co
+
+**File**: `BUILD.gn` (modified, +10/-5)
+```diff
+@@ -2381,7 +2381,12 @@ group("release_build") {
+   }
+ }
+ 
+-if (is_linux && is_official_build) {
++# Release binary stripping is only packaged in the default toolchain (where
++# $root_out_dir == $root_build_dir); evaluating these targets in a secondary
++# toolchain like $v8_snapshot_toolchain is unnecessary and doubles the
++# toolchain subdir if $root_out_dir is prepended to a root_build_dir-relative
++# path.
++if (is_linux && is_official_build && current_toolchain == default_toolchain) {
+   strip_binary("strip_electron_binary") {
+     binary_input = "$root_out_dir/$electron_project_name"
+     symbol_output = "$root_out_dir/debug/$electron_project_name.debug"
+@@ -2430,8 +2435,8 @@ if (is_linux && is_official_build) {
+                     ":v8_context_snapshot_generator($v8_snapshot_toolchain)",
+                     "root_out_dir") + "/mksnapshot",
+             root_build_dir)
+-    binary_input = "$root_out_dir/$_binary_path"
+-    symbol_output = "$root_out_dir/debug/${_binary_path}.debug"
++    binary_input = "$root_build_dir/$_binary_path"
++    symbol_output = "$root_build_dir/debug/${_binary_path}.debug"
+     compress_debug_sections = true
+     deps = mksnapshot_deps
+   }
+@@ -2442,8 +2447,8 @@ if (is_linux && is_official_build) {
+                     ":v8_context_snapshot_generator($v8_snapshot_toolchain)",
+                     "root_out_dir") + "/v8_context_snapshot_generator",
+             root_build_dir)
+-    binary_input = "$root_out_dir/$_binary_path"
+-    symbol_output = "$root_out_dir/debug/${_binary_path}.debug"
++    binary_input = "$root_build_dir/$_binary_path"
++    symbol_output = "$root_build_dir/debug/${_binary_path}.debug"
+     compress_debug_sections = true
+     deps = mksnapshot_deps
+   }
+```
+
+---
+
+### Incident Patch 3: `23bdf02a` (2026-12-10)
+**Commit Message**: build: check Electron's license metadata in non-official builds (#56210)
+
+script/generate-credits.py checks build/licenses/README.chromium with
+licenses.ParseDir and fails on any error, but only official builds run it:
+generate_chromium_licenses defaults to is_official_build, and every PR and
+push CI build uses testing.gn. A metadata mismatch, such as a License File
+that a DEPS change renamed or removed, would first break a release build.
+
+Add a check-metadata mode to generate-credits.py that runs only that
+ParseDir check, then writes a stamp and a depfile listing the license files
+it found. Non-official builds now run it before copying
+sample_credits.html, so CI catches metadata errors, while the slow
+full-tree scan stays official-only.
+
+Follow-up to #56180.
 
 Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
-**File**: `.claude/skills/electron-chromium-upgrade/references/patch-analysis.md` (modified, +7/-0)
+**File**: `BUILD.gn` (modified, +34/-8)
 ```diff
-@@ -33,6 +33,13 @@ When resolving a patch conflict, do NOT blindly preserve the patch's old code. I
-    purpose is "add a feature flag guard", add only the guard — don't also
-    restore old code inside the guard that upstream separately removed.
+@@ -2080,19 +2080,26 @@ copy("electron_license") {
+   outputs = [ "$root_build_dir/{{source_file_part}}" ]
+ }
  
-+4. **Minimize patch shear while adapting.** When re-anchoring or adapting a
-+   conflicting patch, follow the patch-hygiene rules in
-+   `docs/development/patches.md#minimizing-patch-shear`: prefer fewer hunks,
-+   pure insertions over editing existing upstream lines, new files for
-+   substantial new logic, and upstream context anchors rather than coupling to
-+   adjacent Electron patches.
++_license_check_inputs = [
++  "//build/action_helpers.py",
++  "//build/find_depot_tools.py",
++  "//build/gn_helpers.py",
++  "//electron/build/licenses/README.chromium",
++  "//tools/licenses/licenses.py",
++  "//tools/licenses/spdx_writer.py",
++]
 +
- ### Lesson: Upstream Removals Break Patch References
+ if (generate_chromium_licenses) {
+   action("chromium_licenses") {
+     script = "//electron/script/generate-credits.py"
+     depfile = "$target_gen_dir/$target_name.d"
  
- - **Trigger:** Patch conflict involves an upstream refactor (not just context drift)
-```
-
-**File**: `.claude/skills/electron-node-upgrade/references/patch-analysis.md` (modified, +7/-0)
-```diff
-@@ -34,6 +34,13 @@ When resolving a patch conflict, do NOT blindly preserve the patch's old code. I
-    purpose is "add BoringSSL compatibility", add only the compatibility
-    layer — don't also restore old code that upstream separately removed.
+-    inputs = [
+-      "//components/webui/about/resources/about_credits.tmpl",
+-      "//components/webui/about/resources/about_credits_entry.tmpl",
+-      "//components/webui/about/resources/about_credits_reciprocal.tmpl",
+-      "//electron/build/licenses/README.chromium",
+-      "//tools/licenses/licenses.py",
+-      "//tools/licenses/spdx_writer.py",
+-    ]
++    inputs =
++        _license_check_inputs + [
++          "//components/webui/about/resources/about_credits.tmpl",
++          "//components/webui/about/resources/about_credits_entry.tmpl",
++          "//components/webui/about/resources/about_credits_reciprocal.tmpl",
++        ]
  
-+4. **Minimize patch shear while adapting.** When re-anchoring or adapting a
-+   conflicting patch, follow the patch-hygiene rules in
-+   `docs/development/patches.md#minimizing-patch-shear`: prefer fewer hunks,
-+   pure insertions over editing existing upstream lines, new files for
-+   substantial new logic, and upstream context anchors rather than coupling to
-+   adjacent Electron patches.
-+
- ### Lesson: Upstream Removals Break Patch References
+     outputs = [ "$root_build_dir/LICENSES.chromium.html" ]
  
- - **Trigger:** Patch conflict involves an upstream refactor (not just context drift)
-```
-
-**File**: `CLAUDE.md` (modified, +12/-0)
-```diff
-@@ -130,6 +130,18 @@ patches/{target}/*.patch  →  [e sync --3]  →  target repo commits
- - Never change TODO assignees (`TODO(name)` must retain original name)
- - Each patch file includes commit message explaining its purpose
- 
-+**Minimizing patch shear** (see `docs/development/patches.md#minimizing-patch-shear`):
+@@ -2105,7 +2112,26 @@ if (generate_chromium_licenses) {
+     ]
+   }
+ } else {
++  # These builds skip the full-tree scan, but still check Electron's own
++  # license metadata so that CI catches errors in it before an official build.
++  action("chromium_licenses_metadata_check") {
++    script = "//electron/script/generate-credits.py"
++    depfile = "$target_gen_dir/$target_name.d"
 +
-+Craft patches to lower the odds of upstream merge conflicts across Chromium and Node.js rolls:
++    inputs = _license_check_inputs
 +
-+- Avoid patching upstream when an Electron-side mechanism (subclassing, delegates, GN overrides/deps) works cleanly; be cautious about copying upstream files into `chromium_src/`, since forked copies silently miss upstream fixes instead of failing loudly on roll — prefer a small patch over a forked copy
-+- Prefer **new files** over editing upstream files: put new logic in Electron or a new file and leave a minimal call-site or include hook in the upstream file
-+- Prefer **fewer hunks** over more hunks
-+- Prefer **pure insertions** over modifying existing lines (e.g., append a separate `defines += [...]` block instead of adding a trailing comma to the last item of an upstream list)
-+- Anchor hunks at **low-churn boundaries** (`git log` the target file first) rather than inside frequently edited lists or blocks
-+- Avoid **intra-stack patch coupling**: do not anchor a new patch's context on lines added by another Electron patch (especially temporary or upstreamed ones) when a nearby upstream anchor exists
-+- Keep **upstreamable fixes** in their own small patch rather than bundling them into a permanent Electron-only patch, so they drop cleanly once merged upstream
++    outputs = [ "$target_gen_dir/$target_name.stamp" ]
 +
- **Creating/modifying patches:**
- 
- 1. Make changes in the target repo (e.g., `../` for Chromium)
-```
-
-**File**: `docs/development/patches.md` (modified, +12/-0)
-```diff
-@@ -12,6 +12,18 @@ Every patch in Electron is a maintenance burden. When upstream code changes, pat
- 
- In general, all the upstream projects we work with are friendly folks and are often happy to accept refactorings that allow the code in question to be compatible with both Electron and the upstream project. (See e.g. [this](https://chromium-review.googlesource.com/c/chromium/src/+/1637040) change in Chromium, which allowed us to remove a patch that did the same thing, or [this](https://github.com/nodejs/node/pull/22110) change in Node, which was a no-op for Node but fixed a bug in Electron.) **We should aim to upstream changes whenever we can, and avoid indefinite-lifetime patches**.
- 
-+## Minimizing patch shear
-+
-+When a patch is unavoidable, craft it to lower the odds of merge conflicts ("patch shear") during future Chromium, Node.js, and V8 rolls:
-+
-+- **Avoid upstream edits when an Electron-side hook works—but beware forked copies.** Prefer subclassing, embedder delegates, or GN overrides/dependencies in `electron/` over editing upstream files when they achieve the same result cleanly. Be cautious about copying upstream files into `chromium_src/`: unlike a patch (which inherits upstream bug and security fixes and fails loudly when upstream changes), a forked copy silently drifts out of sync. Reserve `chromium_src/` for Electron-owned implementations or thin shims rather than forked copies of upstream code.
-+- **Prefer new files over editing upstream files.** If a change needs substantial new code, place the implementation in Electron or in a new file added by the patch and leave only a minimal call-site, hook, or `#include` in the upstream file. Upstream refactors then rarely collide with Electron's logic.
-+- **Prefer fewer hunks over more hunks.** Every separate hunk adds another 3-line context window that can drift and conflict. Consolidate related edits into a single clean hunk where readability allows.
-+- **Prefer pure insertions over modifying existing lines.** Modifying an upstream line—even just adding a trailing comma to the last entry of a list—causes a 3-way merge conflict whenever upstream appends to that list or edits that line. Prefer a separate additive statement (for example, a standalone `defines += [...]` block) at a stable boundary so 3-way merge succeeds automatically.
-+- **Anchor hunks away from high-churn sections.** Run `git log` on the upstream file before choosing where to insert. Prefer stable boundaries (such as the end of a block or file) over frequently edited dependency lists, source lists, or switch statements.
-+- **Avoid intra-stack patch coupling.** Do not anchor a new patch's diff context on lines added by _another_ Electron patch—especially a temporary or upstreamed one—when a nearby upstream anchor is available. When an earlier patch in `.patches` is dropped, every downstream patch whose context depends on it will shear.
-+- **Isolate upstreamable fixes.** Keep fixes intended for upstream in their own small, focused patch rather than folding them into an existing permanent Electron-only mega-patch, so the patch can be deleted cleanly once the upstream change rolls in.
-+
- ## Patch system
- 
- If you find yourself in the unfortunate position of having to make a change which can only be made through patching an upstream project, you'll need to know how to manage patches in Electron.
-```
-
----
-
-### Incident Patch 3: `77309b1d` (2026-12-08)
-**Commit Message**: build: add hourly GitHub issue/PR metrics for Datadog (#56241)
-
-**File**: `.github/workflows/github-metrics.yml` (added, +46/-0)
-```diff
-@@ -0,0 +1,46 @@
-+name: GitHub Metrics
-+
-+# Description:
-+# This workflow snapshots open issue and pull request metrics for the public
-+# repos in the electron org every hour and submits them to Datadog. See script/github-metrics.mjs for the metrics it emits.
-+
-+on:
-+  schedule:
-+    # Run a little after the hour so the search index has caught up with the
-+    # previous hour, which the opened/closed/merged counts cover.
-+    - cron: '17 * * * *'
-+  workflow_dispatch:
-+
-+permissions: {}
-+
-+concurrency:
-+  group: github-metrics
-+  cancel-in-progress: false
-+
-+jobs:
-+  github-metrics:
-+    name: Submit GitHub Metrics
-+    if: github.repository == 'electron/electron'
-+    runs-on: ubuntu-slim
-+    timeout-minutes: 15
-+    permissions:
-+      contents: read
-+      issues: read
-+      pull-requests: read
-+    steps:
-+      - name: Setup Node.js
-+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-+        with:
-+          node-version: 22.23.4
-+      - name: Sparse checkout repository
-+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          sparse-checkout: |
-+            script/github-metrics.mjs
-+          sparse-checkout-cone-mode: false
-+          persist-credentials: false
-+      - name: Submit metrics to Datadog
-+        env:
-+          DD_API_KEY: ${{ secrets.DD_API_KEY }}
-+          GITHUB_TOKEN: ${{ github.token }}
-+        run: node script/github-metrics.mjs
-```
-
-**File**: `script/github-metrics.mjs` (added, +391/-0)
-```diff
-@@ -0,0 +1,391 @@
-+// Snapshots issue and pull request metrics for the public, non-archived,
-+// non-fork repositories in the electron GitHub org and submits them to
-+// Datadog. Run hourly by .github/workflows/github-metrics.yml.
-+//
-+// Gauges (timestamped at run time, one series per repo and tag combination
-+// that has at least one item, plus zero-valued series described below):
-+//   electron.github.issues.open            tags: age, author_type
-+//   electron.github.issues.open_by_label   tags: label (an item counts once per allowlisted label)
-+//   electron.github.prs.open               tags: age, author_type, draft
-+//   electron.github.prs.open_by_label      tags: label, draft
-+//   electron.github.prs.awaiting_review    tags: age, author_type
-+//     Open, non-draft PRs with no submitted review from anyone other than the
-+//     PR author or a bot. GitHub's `review:none` search narrows the
-+//     candidates (a PR with an approval or change request already has a human
-+//     review), then each candidate's reviews are checked, since `review:none`
-+//     still matches PRs that only have comment reviews.
-+// So that gauges fall to 0 instead of going stale, every repo also gets a
-+// zero-valued series tagged only with repo for each gauge, and one per label
-+// for issues.open_by_label. A full cross product of every tag would be
-+// thousands of series.
-+//
-+// Counts for the previous full UTC hour, timestamped at the end of that hour
-+// so a re-run overwrites its points instead of adding to them. Datadog drops
-+// points more than an hour old, so a run must submit before the next hour
-+// starts (interval 3600):
-+//   electron.github.issues.opened / electron.github.issues.closed   tags: author_type
-+//   electron.github.prs.opened / electron.github.prs.merged         tags: author_type
-+// Every series is also tagged with repo (owner/name).
-+//
-+// If listing a repo, checking a repo's PR reviews or running a search still
-+// fails after retries, that repo or metric is skipped with a warning;
-+// everything else is still submitted and the script exits non-zero.
-+//
-+// Without DD_API_KEY the series are printed instead of submitted.
-+
-+import { setTimeout } from 'node:timers/promises';
-+import { fileURLToPath } from 'node:url';
-+
-+const ORG = 'electron';
-+const METRIC_PREFIX = 'electron.github';
-+const GITHUB_API = 'https://api.github.com';
-+const DATADOG_SERIES_URL = 'https://api.datadoghq.com/api/v2/series';
-+// Datadog rejects payloads over 500 KB (uncompressed); leave headroom.
-+const MAX_PAYLOAD_BYTES = 400 * 1024;
-+
-+const GAUGE = 3;
-+const COUNT = 1;
-+
-+// Label name → `label:` tag value. Only these labels are reported, which
-+// keeps tag cardinality fixed no matter what labels repos add.
-+const LABEL_TAGS = new Map([
-+  ['bug', 'bug'],
-+  ['bug :beetle:', 'bug'],
-+  ['bug/regression :leftwards_arrow_with_hook:', 'regression'],
-+  ['crash :boom:', 'crash'],
-+  ['enhancement', 'enhancement'],
-+  ['enhancement :sparkles:', 'enhancement'],
-+  ['blocked/need-info ❌', 'need-info'],
-+  ['blocked/need-repro', 'need-repro'],
-+  ['blocked/upstream ❌', 'upstream'],
-+  ['status/confirmed', 'confirmed']
-+]);
-+
-+const DAY_MS = 24 * 60 * 60 * 1000;
-+const HOUR_MS = 60 * 60 * 1000;
-+
-+const MAX_RETRIES = 2;
-+
-+let githubRequestCount = 0;
-+
-+// Seconds to wait before retrying a rate-limited response, or undefined when
-+// the response is not rate limited or the wait is too long for an hourly job.
-+function rateLimitWait(response, body) {
-+  const isRateLimited =
-+    response.status === 429 ||
-+    (response.status === 403 && (response.headers.get('x-ratelimit-remaining') === '0' || /rate limit/i.test(body)));
-+  if (!isRateLimited) return undefined;
-+
-+  let seconds = 60; // GitHub asks for at least a minute when it gives no hint
-+  if (response.headers.has('retry-after')) {
-+    seconds = Number(response.headers.get('retry-after'));
-+  } else if (response.headers.get('x-ratelimit-remaining') === '0') {
-+    seconds = Number(response.headers.get('x-ratelimit-reset')) - Date.now() / 1000 + 1;
++    args = [
++      "check-metadata",
++      "--depfile",
++      rebase_path(depfile, root_build_dir),
++      rebase_path(outputs[0], root_build_dir),
++    ]
 +  }
-+  return seconds <= 120 ? Math.max(seconds, 1) : undefined;
-+}
 +
-+// Retries rate limits, 5xx responses and network errors up to MAX_RETRIES
-+// times; anything else fails immediately.
-+async function githubGet(url, attempt = 0) {
-+  githubRequestCount++;
-+  const headers = {
-+    Accept: 'application/vnd.github+json',
-+    'X-GitHub-Api-Version': '2022-11-28'
-+  };
-+  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+   copy("chromium_licenses") {
++    deps = [ ":chromium_licenses_metadata_check" ]
+     sources = [ "//components/resources/sample_credits.html" ]
+     outputs = [ "$root_build_dir/LICENSES.chromium.html" ]
+   }
+```
+
+**File**: `script/generate-credits.py` (modified, +47/-2)
+```diff
+@@ -4,31 +4,76 @@
+ Runs Chromium's //tools/licenses/licenses.py with ELECTRON_METADATA_DIR added
+ via --extra-third-party-dirs. That directory's README.chromium describes the
+ shipped Electron DEPS checkouts that have no metadata file of their own.
 +
-+  const backoff = 5 * 2 ** attempt;
-+  let response;
-+  let error;
-+  let wait;
-+  try {
-+    response = await fetch(url, { headers });
-+  } catch (err) {
-+    error = err.message;
-+    wait = backoff;
-+  }
-+  if (response && !response.ok) {
-+    const body = await response.text();
-+    error = `${response.status} ${body}`;
-+    wait = rateLimitWait(response, body) ?? (response.status >= 500 ? backoff : undefined);
-+  }
-+  if (error) {
-+    if (wait !== und
++`generate-credits.py check-metadata --depfile <depfile> <stamp>` only checks
++that metadata, so builds that skip the slow credits file still catch errors
++in it.
+ """
+ 
++import argparse
+ import os
+ import sys
+ 
+ SRC_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
++sys.path.insert(0, os.path.join(SRC_ROOT, 'build'))
+ sys.path.insert(0, os.path.join(SRC_ROOT, 'tools', 'licenses'))
+ 
+ # pylint: disable=wrong-import-position,import-error
++import action_helpers
+ import licenses
+ # pylint: enable=wrong-import-position,import-error
+ 
+ # Relative to SRC_ROOT, as --extra-third-party-dirs requires.
+ ELECTRON_METADATA_DIR = os.path.join('electron', 'build', 'licenses')
+ 
+ 
+-def main():
++def check_metadata():
++  """Returns the license files of Electron's entries, relative to SRC_ROOT.
++
++  Exits on any error in the metadata.
++  """
+   # licenses.py silently drops an entry that fails to parse or whose license
+   # file is missing, so check Electron's entries first.
+-  _, errors = licenses.ParseDir(ELECTRON_METADATA_DIR, SRC_ROOT)
++  metadata, errors = licenses.ParseDir(
++    ELECTRON_METADATA_DIR, SRC_ROOT, optional_keys=licenses.OPTIONAL_FIELDS
++  )
++  if not metadata and not errors:
++    errors = ['No metadata entries found']
++  license_files = [
++    path for entry in metadata for path in entry.get('License File', ())
++  ]
++  for path in license_files:
++    if not os.path.isfile(os.path.join(SRC_ROOT, path)):
++      errors.append(f'License file is not a regular file: {path}')
+   if errors:
+     sys.exit(
+       f'ERROR: Invalid license metadata in {ELECTRON_METADATA_DIR}:\n'
+       + '\n'.join(errors)
+     )
++  return license_files
++
++
++def run_check_metadata(argv):
++  parser = argparse.ArgumentParser(prog='generate-credits.py check-metadata')
++  parser.add_argument('--depfile', required=True)
++  parser.add_argument('stamp')
++  args = parser.parse_args(argv)
++  license_files = check_metadata()
++  with action_helpers.atomic_output(args.stamp):
++    pass
++  # Rerun the check when any license file it found changes.
++  action_helpers.write_depfile(
++    args.depfile,
++    os.path.relpath(args.stamp),
++    [os.path.relpath(os.path.join(SRC_ROOT, path)) for path in license_files],
++  )
++
++
++def main():
++  if sys.argv[1:2] == ['check-metadata']:
++    run_check_metadata(sys.argv[2:])
++    return 0
++  check_metadata()
+   sys.argv.append(f'--extra-third-party-dirs={ELECTRON_METADATA_DIR}')
+   return licenses.main()
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56254** (2026-12-08): fix: crash when calling a removed subframe's process.activateUvLoop or getCPUUsage (@jkleinsc)
-- **PR #56250** (2026-12-08): chore: bump chromium to 161.0.8207.0 (main) (@electron-roller[bot])
-- **PR #56248** (2026-12-07): fix: use BoringSSL for V8 code cache source hash (@claude[bot])
-- **PR #56247** (2026-12-08): docs: add patch-hygiene guidelines to minimize upstream merge conflicts (@ckerr)
-- **PR #56241** (2026-12-08): build: add hourly GitHub issue/PR metrics for Datadog (@jkleinsc)
-- **PR #56235** (2026-12-07): build: update build-images to 9541dfd (@electron-roller[bot])
+- **PR #56344** (2026-12-14): build: fetch Windows rust-toolchain via gclient GCS in fix-sync (@jkleinsc)
+- **PR #56343** (2026-12-16): chore: bump chromium to 161.0.8219.0 (main) (@electron-roller[bot])
+- **PR #56340** (closed): Update introduction.mg (@builderrealestatebccgreenherit-dotcom)
+- **PR #56339** (2026-12-14): build: update PGO profiles (@electron-pgo-updater[bot])
+- **PR #56338** (2026-12-14): build: update PGO profiles (@electron-pgo-updater[bot])
+- **PR #56337** (2026-12-14): build: update PGO profiles (@electron-pgo-updater[bot])
 
 ---
 
@@ -1039,85 +1042,37 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. crash when calling a removed subframe's process.activateUvLoop or getCPUUsage
+## X. cap window sizes below the GPU render target limit
 
 **RULE**:
-When implementing operations in `shell/common/api/electron_bindings.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in electron/electron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/api/base-window.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in electron/electron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6e002f82`: crash when calling a removed subframe's process.activateUvLoop or getCPUUsage. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4990999f`: cap window sizes below the GPU render target limit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `shell/common/api/electron_bindings.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/api/base-window.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <memory>
-#include <optional>
-#include "base/no_destructor.h"
-#include "base/process/process_metrics.h"
-#include "base/synchronization/lock.h"
-                                   gin_helper::Dictionary* process) {
-  process->SetMethod("getCPUUsage", &GetCPUUsage);
-  BindProcess(isolate, &dict);
-                                     weak_factory_.GetWeakPtr()));
-  // A function held past its frame's teardown runs in a context whose
-  // environment is already freed, or about to be.
-  if (!env || !env->can_call_into_js())
-    return;
-v8::Local<v8::Value> ElectronBindings::GetCPUUsage(v8::Isolate* isolate) {
-  // One measurement interval for the whole process, shared by every caller on
-  // every thread, and never freed underneath a function that outlives a frame.
-  struct LockedMetrics {
-    base::Lock lock;
-    std::unique_ptr<base::ProcessMetrics> metrics =
-        base::ProcessMetrics::CreateCurrentProcessMetrics();
-  };
-  static base::NoDestructor<LockedMetrics> state;
+The window's outer width and height, frame included, are clamped to the maximum supported window size and a `WindowSizeClamped` warning is emitted, because larger windows crash Chromium's GPU compositor. The limit is 16384 physical pixels divided by the highest scale factor the window can render at, minus 128 for shadows (16256 at 1x, 8064 at 2x).
 
-  std::optional<double> cumulative_cpu_usage;
-  double usage_percent = 0;
-  int idle_wakeups = 0;
-  {
-    base::AutoLock auto_lock(state->lock);
-    if (auto usage = state->metrics->GetCumulativeCPUUsage();
+The window's outer width and height, frame included, are clamped to the maximum supported window size and a `WindowSizeClamped` warning is emitted, because larger windows crash Chromium's GPU compositor. The limit is 16384 physical pixels divided by the highest scale factor the window can render at, minus 128 for shadows (16256 at 1x, 8064 at 2x).
 
+The window's outer width and height, frame included, are clamped to the maximum supported window size and a `WindowSizeClamped` warning is emitted, because larger windows crash Chromium's GPU compositor. The limit is 16384 physical pixels divided by the highest scale factor the window can render at, minus 128 for shadows (16256 at 1x, 8064 at 2x).
+
+The window's outer width and height, frame included, are clamped to the maximum supported window size and a `WindowSizeClamped` warning is emitted,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  metrics_ = base::ProcessMetrics::CreateCurrentProcessMetrics();
-                                   gin_helper::Dictionary* process,
-                                   base::ProcessMetrics* metrics) {
-  process->SetMethod("getCPUUsage",
-                     base::BindRepeating(&ElectronBindings::GetCPUUsage,
-                                         base::Unretained(metrics)));
-  BindProcess(isolate, &dict, metrics_.get());
-                                     base::Unretained(this)));
-v8::Local<v8::Value> ElectronBindings::GetCPUUsage(
-    base::ProcessMetrics* metrics,
-    v8::Isolate* isolate) {
-  auto dict = gin_helper::Dictionary::CreateEmpty(isolate);
-  int processor_count = base::SysInfo::NumberOfProcessors();
-
-  double usagePercent = 0;
-  if (auto usage = metrics->GetCumulativeCPUUsage(); usage.has_value()) {
-    dict.Set("cumulativeCPUUsage", usage->InSecondsF());
-    usagePercent = metrics->GetPlatformIndependentCPUUsage(*usage);
-  }
-
-  dict.Set("percentCPUUsage", usagePercent / processor_count);
-
-  // NB: This will throw NOTIMPLEMENTED() on Windows
-  // For backwards compatibility, we'll return 0
-  dict.Set("idleWakeupsPerSecond", metrics->GetIdleWakeupsPerSecond());
-#el
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6e002f82` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4990999f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

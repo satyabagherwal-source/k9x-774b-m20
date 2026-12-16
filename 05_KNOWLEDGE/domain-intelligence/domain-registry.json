@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T01:27:00.225Z",
-  "total_records": 4152,
+  "last_updated": "2026-12-16T01:41:33.517Z",
+  "total_records": 4153,
   "domains": {
     "A": {
       "total": 44,
@@ -118,7 +118,7 @@
       ]
     },
     "D": {
-      "total": 1385,
+      "total": 1386,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1504,7 +1504,8 @@
         "DOM-D-C5F0289C",
         "domain_intelligence-research-knowledge-intelligence-hf-unsloth-deepseek-v4-1-flash-1214-gguf-learnin",
         "DOM-D-7F68AB7E",
-        "DOM-D-081D6BB4"
+        "DOM-D-081D6BB4",
+        "DOM-D-B2F81257"
       ]
     },
     "E": {
@@ -10021,8 +10022,8 @@
       "title": "Architecture Intelligence: electron/electron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-electron-electron-architecture-intelligence-electron-electron-core-invariants.md",
       "repository": "electron/electron",
-      "content_hash": "1994076cfee2943e968bdbd2e13de1a2d60e37ab722a5982e37a217bfddfb797",
-      "created_at": "2026-12-09T03:08:09.284Z"
+      "content_hash": "5e73a74a484160125357c4d8340052e0d12f0d910a15a83bcf289c84e3faf514",
+      "created_at": "2026-12-16T01:40:42.475Z"
     },
     "domain_intelligence-technical-construction-intelligence-encoredev-encore-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-encoredev-encore-core-invariants",
@@ -10108,8 +10109,8 @@
       "title": "Architecture Intelligence: electron-electron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-electron-electron-learnings-architecture-intelligence-electron-electron-learning.md",
       "repository": "electron-electron-learnings",
-      "content_hash": "6ef3c850e0c5bdf941ca6237013a539ec85e4e73e3f729adf021a944549e04f7",
-      "created_at": "2026-12-09T03:08:27.289Z"
+      "content_hash": "4b536a0bbaeca21f8137abadcc9621c06945056decd2e93aa8b391b6ac989923",
+      "created_at": "2026-12-16T01:41:33.517Z"
     },
     "domain_intelligence-technical-construction-intelligence-encoredev-encore-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-encoredev-encore-learnings-core-invariants",
@@ -19130,8 +19131,8 @@
       "title": "Content & Information Intelligence: apache/arrow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-content-information-intelligence-apache-arrow-core-invariants.md",
       "repository": "apache/arrow",
-      "content_hash": "7d195c64dd2b67b180e8b8b060bbb9b5c51b001e82f16fd24990f81057657917",
-      "created_at": "2026-12-14T11:48:18.037Z"
+      "content_hash": "9a2bde62f24b2f8f5bd2696acb071a8717dcddd432bcc50ac2fd564c477dda6d",
+      "created_at": "2026-12-16T01:40:35.987Z"
     },
     "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-greptimeteam-greptimedb-core-invariants",
@@ -19148,8 +19149,8 @@
       "title": "Content & Information Intelligence: apache-arrow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-arrow-learnings-content-information-intelligence-apache-arrow-learnings-c.md",
       "repository": "apache-arrow-learnings",
-      "content_hash": "2ea00b486843c9f2f9f6b4454eb396345726ee1dc58e592e8675b06013891538",
-      "created_at": "2026-12-14T11:48:34.554Z"
+      "content_hash": "ba79b01525a9fc13c463afa22771fd64a4b94178e3c1cead3f811585c964d07d",
+      "created_at": "2026-12-16T01:41:27.586Z"
     },
     "DOM-D-A21D48E1": {
       "record_id": "DOM-D-A21D48E1",
@@ -28946,8 +28947,8 @@
       "title": "Architecture Intelligence: faker-js/faker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-faker-js-faker-architecture-intelligence-faker-js-faker-core-invariants.md",
       "repository": "faker-js/faker",
-      "content_hash": "9b62cdb2a23859b8154e0455343a885dad94390ec1750a7b68a64a9cfb0ea477",
-      "created_at": "2026-12-07T23:33:33.419Z"
+      "content_hash": "f2bae9609244c37222b9ebcd7385ad962676cc373cc6e1fafb860a3ecd104108",
+      "created_at": "2026-12-16T01:40:40.711Z"
     },
     "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-core-invariants",
@@ -29015,8 +29016,8 @@
       "title": "Architecture Intelligence: faker-js-faker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-faker-js-faker-learnings-architecture-intelligence-faker-js-faker-learnings-core.md",
       "repository": "faker-js-faker-learnings",
-      "content_hash": "cb74418409cd01bd89c3a3bf8bdbe891b03fce57be782a92f35a040668d8aa23",
-      "created_at": "2026-12-07T23:33:51.558Z"
+      "content_hash": "2c0a7e43eb95fed92700944c8fb3ef6bb90b83ff3e25912fb9b9d52fdd3d5b0d",
+      "created_at": "2026-12-16T01:41:30.557Z"
     },
     "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mattermost-mattermost-learnings-core-invaria",
@@ -73998,6 +73999,48 @@
       "repository": "nitrictech/nitric",
       "content_hash": "561a484006e9142c5a5380b8d0090fc9a0a9b04f3a0e402178cd5b68638d4e23",
       "created_at": "2026-12-16T01:26:44.039Z"
+    },
+    "DOM-D-B2F81257": {
+      "record_id": "DOM-D-B2F81257",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): apache/arrow",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  \n> **Source**: github ([https://github.com/apache/arrow](https://github.com/apache/arrow))  \n> **Source Version**: `01d328b7`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n>",
+      "content_hash": "958df5685bf9b7053d402fd843ae255de7151f7f11fd43dca2a9c63582d9041d",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  \n> **Source**: github ([https://github.com/apache/arrow] -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  \n> **Source**: github ([https://github.com/apache/arrow]",
+      "provenance": {
+        "source_uri": "project://apache-arrow/apache-arrow-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T01:40:46.009Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apache-arrow)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of apache-arrow"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T01:41:24.468Z"
     }
   }
 }

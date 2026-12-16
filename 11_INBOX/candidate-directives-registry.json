@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T01:26:59.819Z",
+  "last_updated": "2026-12-16T01:41:33.094Z",
   "directives": [
     {
       "id": "CD-001",
@@ -153898,6 +153898,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-RJDU",
+      "directive_title": "correct Urdu month and weekday names",
+      "source_repo": "faker-js/faker",
+      "source_commit": "88556131",
+      "staged_file": "11_INBOX/candidate-directives/CD-RJDU-correct-urdu-month-and-weekday-names.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SO4M",
+      "directive_title": "cap window sizes below the GPU render target limit",
+      "source_repo": "electron-electron-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SO4M-cap-window-sizes-below-the-gpu-render-target-limit.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SLUF",
+      "directive_title": "locale): correct Urdu month and weekday names",
+      "source_repo": "faker-js-faker-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SLUF-locale-correct-urdu-month-and-weekday-names.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-73B4F8",
+      "directive_title": "cap window sizes below the GPU render target limit",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "electron-electron",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-73B4F8-cap-window-sizes-below-the-gpu-render-ta.md",
+      "staged_date": "2026-12-16"
     }
   ]
 }

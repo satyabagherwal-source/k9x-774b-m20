@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-15T23:48:32.445Z",
+  "updated_at": "2026-12-16T01:41:24.546Z",
   "statistics": {
-    "total_nodes": 1007,
+    "total_nodes": 1008,
     "total_edges": 358,
     "domain_distribution": {
-      "D": 509,
+      "D": 510,
       "M": 1,
       "H": 253,
       "J": 31,
@@ -22440,6 +22440,28 @@
       ],
       "created_at": "2026-12-15T23:48:32.445Z",
       "updated_at": "2026-12-15T23:48:32.445Z"
+    },
+    "DOM-D-B2F81257": {
+      "id": "DOM-D-B2F81257",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): apache/arrow",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  \n> **Source**: github ([https://github.com/apache/arrow] -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  \n> **Source**: github ([https://github.com/apache/arrow]",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://apache-arrow/apache-arrow-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T01:40:46.009Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (apache-arrow)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-16T01:41:24.545Z",
+      "updated_at": "2026-12-16T01:41:24.545Z"
     }
   },
   "edges": [
