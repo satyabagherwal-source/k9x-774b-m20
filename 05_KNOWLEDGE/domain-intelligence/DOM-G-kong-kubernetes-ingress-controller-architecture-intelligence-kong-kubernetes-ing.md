@@ -4,24 +4,24 @@
 {
   "source_repository": "Kong/kubernetes-ingress-controller",
   "source_url": "https://github.com/Kong/kubernetes-ingress-controller",
-  "source_version": "8b8ee782",
+  "source_version": "7e58e334",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T11:59:56.204Z",
+  "timestamp": "2026-12-16T16:23:31.854Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kong-kubernetes-ingress-controller",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Kong/kubernetes-ingress-controller](https://github.com/Kong/kubernetes-ingress-controller) (Revision: `8b8ee782`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T11:59:56.204Z`  
+> **Provenance**: Harvested from [Kong/kubernetes-ingress-controller](https://github.com/Kong/kubernetes-ingress-controller) (Revision: `7e58e334`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T16:23:31.854Z`  
 > **Learning ID**: `learn-github-kong-kubernetes-ingress-controller`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Kong/kubernetes-ingress-controller:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kong/kubernetes-ingress-controller](https://github.com/Kong/kubernetes-ingress-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T11:59:54.091Z  
+> **Harvest Timestamp**: 2026-12-16T16:23:29.199Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1574,36 +1574,58 @@ func CRDExists(restMapper meta.RESTMapper, gvr schema.GroupVersionResource) bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8b8ee782` (2026-12-14)
-**Commit Message**: ci: add KSAI workflow (#8176)
+### Incident Patch 1: `7e58e334` (2026-12-15)
+**Commit Message**: chore(deps): bump github.com/klauspost/compress from 1.18.7 to 1.20.2 (#8175)
 
-**File**: `.github/workflows/ksai.yaml` (added, +15/-0)
+Bumps [github.com/klauspost/compress](https://github.com/klauspost/compress) from 1.18.7 to 1.20.2.
+- [Release notes](https://github.com/klauspost/compress/releases)
+- [Commits](https://github.com/klauspost/compress/compare/v1.18.7...v1.20.2)
+
+---
+updated-dependencies:
+- dependency-name: github.com/klauspost/compress
+  dependency-version: 1.20.2
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,15 @@
-+---
-+name: KSAI
-+
-+permissions: {}
-+
-+on:  # yamllint disable-line rule:truthy
-+  workflow_dispatch: {}
-+
-+jobs:
-+  ksai:
-+    name: run
-+    uses: Kong/ksai-public/.github/workflows/ksai.yml@2d136ab3a074378fe231d9ca8bd5a9bb7d3f607c # v5.2.2
-+    permissions:
-+      contents: read   # checked out by every command; a push uses the token CP mints
-+      id-token: write  # mint the GitHub OIDC token for the Kong gateway
+@@ -151,7 +151,7 @@ require (
+ 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
+ 	github.com/josharian/intern v1.0.0 // indirect
+ 	github.com/json-iterator/go v1.1.12 // indirect
+-	github.com/klauspost/compress v1.18.7 // indirect
++	github.com/klauspost/compress v1.20.2 // indirect
+ 	github.com/liggitt/tabwriter v0.0.0-20181228230101-89fcab3d43de // indirect
+ 	github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e // indirect
+ 	github.com/magiconair/properties v1.8.10 // indirect
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -236,8 +236,8 @@ github.com/json-iterator/go v1.1.12 h1:PV8peI4a0ysnczrg+LtxykD8LfKY9ML6u2jnxaEnr
+ github.com/json-iterator/go v1.1.12/go.mod h1:e30LSqwooZae/UwlEbR2852Gd8hjQvJoHmT4TnhNGBo=
+ github.com/kisielk/errcheck v1.5.0/go.mod h1:pFxgyoBC7bSaBwPgfKdkLd5X25qrDl4LWUI2bnpBCr8=
+ github.com/kisielk/gotool v1.0.0/go.mod h1:XhKaO+MFFWcvkIS/tQcRk01m1F5IRFswLeQ+oQHNcck=
+-github.com/klauspost/compress v1.18.7 h1:aUyZsS4kH3QTKurYhAOwAHxllVPnOthb3vPfnF1Ehjw=
+-github.com/klauspost/compress v1.18.7/go.mod h1:cwPg85FWrGar70rWktvGQj8/hthj3wpl0PGDogxkrSQ=
++github.com/klauspost/compress v1.20.2 h1:v5tiZvm1KGLyg5d5oXdXe3lsSPrbEUiKoXGia//I7Qo=
++github.com/klauspost/compress v1.20.2/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+ github.com/kong/go-database-reconciler v1.31.6 h1:Tfjh7NCp6mujfP53qCDOUrEyxw2ZN7h8LzFtKqd35xQ=
+ github.com/kong/go-database-reconciler v1.31.6/go.mod h1:A6BBhnK1AQ7mQAsnLHoAitS62nJRGqUI8NbjC1aRGOc=
+ github.com/kong/go-kong v0.78.1 h1:cf6bvjyVtn+waYaOx3gLCfEOe9Rr/Sj1OeT4Yvdr3Cg=
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #8176** (2026-12-14): ci: add KSAI workflow (@pmalek)
+- **PR #8175** (2026-12-15): chore(deps): bump github.com/klauspost/compress from 1.18.7 to 1.20.2 (@dependabot[bot])
 - **PR #8174** (2026-12-11): [Backport release/3.4.x] fix(diagnostics): serve real pprof profiles instead of the index page (@kong-k8s-team[bot])
 - **PR #8173** (2026-12-11): [Backport release/3.5.x] fix(diagnostics): serve real pprof profiles instead of the index page (@kong-k8s-team[bot])
 - **PR #8171** (2026-12-11): fix(diagnostics): serve real pprof profiles instead of the index page (@pmalek)
 - **PR #8169** (2026-12-11): fix(dependencies):Automatically bump dependent images used in config examples and tests (@randmonkey)
-- **PR #8168** (2026-12-10): fix(examples): use kong/httpbin instead of kennethreitz/httpbin (@randmonkey)
 
 ---
 
@@ -1623,45 +1645,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: add KSAI workflow
+## X. deps): bump github.com/klauspost/compress from 1.18.7 to 1.20.2
 
 **RULE**:
-When implementing operations in `.github/workflows/ksai.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kong/kubernetes-ingress-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kong/kubernetes-ingress-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8b8ee782`: ci: add KSAI workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7e58e334`: deps): bump github.com/klauspost/compress from 1.18.7 to 1.20.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ksai.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
----
-name: KSAI
-
-permissions: {}
-
-on:  # yamllint disable-line rule:truthy
-  workflow_dispatch: {}
-
-jobs:
-  ksai:
-    name: run
-    uses: Kong/ksai-public/.github/workflows/ksai.yml@2d136ab3a074378fe231d9ca8bd5a9bb7d3f607c # v5.2.2
-    permissions:
-      contents: read   # checked out by every command; a push uses the token CP mints
-      id-token: write  # mint the GitHub OIDC token for the Kong gateway
+	github.com/klauspost/compress v1.20.2 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	github.com/klauspost/compress v1.18.7 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8b8ee782` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7e58e334` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

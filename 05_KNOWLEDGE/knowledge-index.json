@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T16:08:57.112Z",
+  "last_updated": "2026-12-16T16:23:44.433Z",
   "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36773,
+  "total_items": 36779,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -214107,8 +214107,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "cc318c14",
-      "content_hash": "0954450c36f5314e6a13347ae545f43dfc8274c63a794f5a29d440ffd83fb6e1",
+      "source_version": "b0beaf55",
+      "content_hash": "c2a05e48e72b5f11895c86a0aac1f1547fcf420fe15b3e0a65c672c2ee6e3ff8",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -214351,6 +214351,11 @@
           "number": 14208,
           "title": "fix main c_api build",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14443,
+          "title": "scalar program output and LUT addresses in verification traces",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214358,7 +214363,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T18:41:24.056Z",
+      "verified_at": "2026-12-16T16:23:33.749Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214400,10 +214405,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "cc318c14",
-      "content_hash": "3a4a4b7b2031d02e5e985a198831dea029e37e19b9b4dbd06f8315dbaa8c59f6",
+      "source_version": "b0beaf55",
+      "content_hash": "ef217cabffb91105df042f4fd60bb2a41fef555c622be6d61c1a828b800f9c79",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T18:41:25.139Z"
+      "persisted_at": "2026-12-16T16:23:35.114Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -214412,10 +214417,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "cc318c14",
-      "content_hash": "3fd3cae48511d2c5737e3ac751ada0e762e339344561860853e60caf428f5ff0",
+      "source_version": "b0beaf55",
+      "content_hash": "2f9ebf045d5c01bfcc55240c9f0c75920e5f71e308b06916a515102a7709bcfe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T18:41:25.432Z"
+      "persisted_at": "2026-12-16T16:23:35.640Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -248352,7 +248357,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b",
-      "content_hash": "9cc3cc154e421d94e8ff09611b3a30858eaa453bd996ff94230c485cd4211b62",
+      "content_hash": "7889a1a7574f282002d21b36657e0e34395c77cbbd86e7d74062a8ac88c4e8fa",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md",
       "promoted_rules": [],
@@ -248361,7 +248366,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T12:44:43.564Z",
+      "verified_at": "2026-12-16T16:23:20.175Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248378,9 +248383,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B Core Invariants",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
       "source_version": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b",
-      "content_hash": "cf182181fb88ace0658cbf319a99aa789bb3730b9b616eb2554f2d2568708553",
+      "content_hash": "fc84530c732d9f0199cc7a66978caaa2da28a4a5c2b8fa3b63cf64f2cf0ba071",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T12:44:44.206Z"
+      "persisted_at": "2026-12-16T16:23:21.202Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -248390,9 +248395,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f262e8f9ed5fc4078a2c827f281cfefcb620b30bf8fe46f9883b1cc0e16aada",
+      "content_hash": "357e67922f65c0ee2c3d8033ab1c6111e129fe7be41cf86e27cd586c1a7966a5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T12:45:00.633Z"
+      "persisted_at": "2026-12-16T16:23:39.404Z"
     },
     "learn-github-sqldelight-sqldelight": {
       "learning_id": "learn-github-sqldelight-sqldelight",
@@ -292155,9 +292160,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "7481202d1182f738d79a57211276d30add530ce04379d4c6457dbc4c63a349e1",
+      "content_hash": "e5f2b5c98ad3a1ab6ad87c87ec983d68c0ac407ad98f552e221a753e8359bb56",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T18:42:03.738Z"
+      "persisted_at": "2026-12-16T16:23:43.974Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -292167,9 +292172,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c3ff71b562d277cd2ba71468d0e58a7589e67659cfdef4f16ef65cfda0854fd",
+      "content_hash": "437ce210c1bc9ced60bf2791b52f983221a9c4fd397685256bbc182a97ed03d1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T18:42:04.070Z"
+      "persisted_at": "2026-12-16T16:23:44.433Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -326526,8 +326531,8 @@
       "slug": "kong-kubernetes-ingress-controller",
       "platform": "github",
       "source_url": "https://github.com/Kong/kubernetes-ingress-controller",
-      "source_version": "8b8ee782",
-      "content_hash": "35da631a166448d08bd5a5d2b152eecb714e0e3f22679dbdca1ca7f816523bcd",
+      "source_version": "7e58e334",
+      "content_hash": "4040b823bb6fbf103f44307ceb6a085bbf1253c3b917738a78f4fe2496c02d5e",
       "dossier_path": "07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kong-kubernetes-ingress-controller-learnings.md",
       "promoted_rules": [
@@ -326560,6 +326565,11 @@
           "number": 14163,
           "title": "add KSAI workflow",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14442,
+          "title": "bump github.com/klauspost/compress from 1.18.7 to 1.20.2",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -326567,7 +326577,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T11:59:55.495Z",
+      "verified_at": "2026-12-16T16:23:30.827Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -326609,10 +326619,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kong-kubernetes-ingress-controller-architecture-intelligence-kong-kubernetes-ing.md",
       "title": "Architecture Intelligence: Kong/kubernetes-ingress-controller Core Invariants",
       "repository": "Kong/kubernetes-ingress-controller",
-      "source_version": "8b8ee782",
-      "content_hash": "a3435c077c7803bfa6e2cc15fd5eed2d58d1d6368f66ade670cbcf575ecffbdf",
+      "source_version": "7e58e334",
+      "content_hash": "18f3bd19fea2aa96c155e54c6a1803ba60747350540a3608967f0609c15599e0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T11:59:56.496Z"
+      "persisted_at": "2026-12-16T16:23:32.281Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kong-kubernetes-ingress-contro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kong-kubernetes-ingress-contro",
@@ -326622,9 +326632,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kong-kubernetes-ingress-controller-learnings",
       "repository": "kong-kubernetes-ingress-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "d28a6b40f8136f2e03e033f063b2268095fd55065da671a388be73dc682b0c60",
+      "content_hash": "dce2347c0644486a9828e3ed701bdd4c0fefe6034a5ab0da4884eccd0aa6838f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T12:00:09.025Z"
+      "persisted_at": "2026-12-16T16:23:42.336Z"
     },
     "rule-9590": {
       "learning_id": "rule-9590",
@@ -326686,9 +326696,9 @@
       "title": "Architecture Intelligence: kong-kubernetes-ingress-controller-learnings Core Invariants",
       "repository": "kong-kubernetes-ingress-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "411b02f4a912d3c3094542855c248a10b6bb520ec4b3dcf8e11980adf24c3fa2",
+      "content_hash": "a3bffccf800692959b5f0f2444045536dbed35faec0d62ee30c1f994a778a32c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T12:00:08.761Z"
+      "persisted_at": "2026-12-16T16:23:41.785Z"
     },
     "candidate_directive-cli-preserve-agent-tuis-during-remote-approvals": {
       "item_id": "candidate_directive-cli-preserve-agent-tuis-during-remote-approvals",
@@ -515005,6 +515015,82 @@
       "content_hash": "a4dd099699389821a317d04bfebbfe41738fb3d9996d5fc38ad866c99a466197",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T16:08:56.483Z"
+    },
+    "rule-14442": {
+      "learning_id": "rule-14442",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14442,
+      "title": "bump github.com/klauspost/compress from 1.18.7 to 1.20.2",
+      "source_url": "https://github.com/Kong/kubernetes-ingress-controller",
+      "source_version": "7e58e334",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T16:23:30.827Z"
+    },
+    "candidate_directive-bump-github-com-klauspost-compress-from-1-18-7-to-1-20-2": {
+      "item_id": "candidate_directive-bump-github-com-klauspost-compress-from-1-18-7-to-1-20-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AWI6-bump-github-com-klauspost-compress-from-1-18-7-to-1-20-2.md",
+      "title": "bump github.com/klauspost/compress from 1.18.7 to 1.20.2",
+      "repository": "Kong/kubernetes-ingress-controller",
+      "source_version": "7e58e334",
+      "content_hash": "f95587fb292f3d0b7d66a3afac60cb97b7ec2526f1d05d99b6b3c8f9a10a6f1f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T16:23:31.855Z"
+    },
+    "rule-14443": {
+      "learning_id": "rule-14443",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14443,
+      "title": "scalar program output and LUT addresses in verification traces",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "b0beaf55",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T16:23:33.749Z"
+    },
+    "candidate_directive-scalar-program-output-and-lut-addresses-in-verification-traces": {
+      "item_id": "candidate_directive-scalar-program-output-and-lut-addresses-in-verification-traces",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AYOP-scalar-program-output-and-lut-addresses-in-verification-traces.md",
+      "title": "scalar program output and LUT addresses in verification traces",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "b0beaf55",
+      "content_hash": "9879c6174ddd64131a1eab5ca9c31e7d3bfee56e548c7ddb90a3a398f73049c2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T16:23:34.683Z"
+    },
+    "candidate_directive-deps-bump-github-com-klauspost-compress-from-1-18-7-to-1-20-2": {
+      "item_id": "candidate_directive-deps-bump-github-com-klauspost-compress-from-1-18-7-to-1-20-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B3TP-deps-bump-github-com-klauspost-compress-from-1-18-7-to-1-20-2.md",
+      "title": "deps): bump github.com/klauspost/compress from 1.18.7 to 1.20.2",
+      "repository": "kong-kubernetes-ingress-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4504b26132546607d2a1a9a50f01498dd6cb70c2d112c94bb565b90404936c7e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T16:23:41.342Z"
+    },
+    "candidate_directive-gpu-scalar-program-output-and-lut-addresses-in-verification-traces": {
+      "item_id": "candidate_directive-gpu-scalar-program-output-and-lut-addresses-in-verification-traces",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B5H3-gpu-scalar-program-output-and-lut-addresses-in-verification-traces.md",
+      "title": "gpu): scalar program output and LUT addresses in verification traces",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "556852ff6006d29acbf051fef9ca244ffdac43cae52c31a8f2005abc7dfbde2d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T16:23:43.480Z"
     }
   },
   "ai-builder-brain": {

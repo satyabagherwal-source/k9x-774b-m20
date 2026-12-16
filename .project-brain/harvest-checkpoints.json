@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T16:08:48.595Z",
+  "last_updated": "2026-12-16T16:23:34.249Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "0954450c36f5314e6a13347ae545f43dfc8274c63a794f5a29d440ffd83fb6e1",
-      "verified_at": "2026-12-15T18:41:24.480Z",
+      "content_hash": "c2a05e48e72b5f11895c86a0aac1f1547fcf420fe15b3e0a65c672c2ee6e3ff8",
+      "verified_at": "2026-12-16T16:23:34.248Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T18:41:24.480Z"
+      "last_updated": "2026-12-16T16:23:34.248Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -10551,14 +10551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kong-kubernetes-ingress-controller",
-      "content_hash": "35da631a166448d08bd5a5d2b152eecb714e0e3f22679dbdca1ca7f816523bcd",
-      "verified_at": "2026-12-15T11:59:55.883Z",
+      "content_hash": "4040b823bb6fbf103f44307ceb6a085bbf1253c3b917738a78f4fe2496c02d5e",
+      "verified_at": "2026-12-16T16:23:31.395Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T11:59:55.883Z"
+      "last_updated": "2026-12-16T16:23:31.395Z"
     },
     "Comfy-Org/z_image_turbo": {
       "repository": "Comfy-Org/z_image_turbo",
@@ -17166,14 +17166,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
-      "content_hash": "9cc3cc154e421d94e8ff09611b3a30858eaa453bd996ff94230c485cd4211b62",
-      "verified_at": "2026-12-08T12:44:43.906Z",
+      "content_hash": "7889a1a7574f282002d21b36657e0e34395c77cbbd86e7d74062a8ac88c4e8fa",
+      "verified_at": "2026-12-16T16:23:20.793Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T12:44:43.906Z"
+      "last_updated": "2026-12-16T16:23:20.793Z"
     },
     "meta/folly": {
       "repository": "meta/folly",

@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "cc318c14",
+    "sourceVersion": "b0beaf55",
     "license": "NOASSERTION",
-    "contentHash": "0954450c36f5314e6a13347ae545f43dfc8274c63a794f5a29d440ffd83fb6e1",
-    "lastHarvestedAt": "2026-12-15T18:41:24.470Z",
+    "contentHash": "c2a05e48e72b5f11895c86a0aac1f1547fcf420fe15b3e0a65c672c2ee6e3ff8",
+    "lastHarvestedAt": "2026-12-16T16:23:34.236Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -6993,10 +6993,10 @@
     "repository": "Kong/kubernetes-ingress-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/Kong/kubernetes-ingress-controller",
-    "sourceVersion": "8b8ee782",
+    "sourceVersion": "7e58e334",
     "license": "Apache-2.0",
-    "contentHash": "35da631a166448d08bd5a5d2b152eecb714e0e3f22679dbdca1ca7f816523bcd",
-    "lastHarvestedAt": "2026-12-15T11:59:55.874Z",
+    "contentHash": "4040b823bb6fbf103f44307ceb6a085bbf1253c3b917738a78f4fe2496c02d5e",
+    "lastHarvestedAt": "2026-12-16T16:23:31.383Z",
     "learningId": "learn-github-kong-kubernetes-ingress-controller"
   },
   "hf-comfy-org-z_image_turbo": {
@@ -11425,8 +11425,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
     "sourceVersion": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b",
     "license": "Open-Source",
-    "contentHash": "9cc3cc154e421d94e8ff09611b3a30858eaa453bd996ff94230c485cd4211b62",
-    "lastHarvestedAt": "2026-12-08T12:44:43.896Z",
+    "contentHash": "7889a1a7574f282002d21b36657e0e34395c77cbbd86e7d74062a8ac88c4e8fa",
+    "lastHarvestedAt": "2026-12-16T16:23:20.773Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b"
   },
   "hf-liquidai-lfm3-omni-2b": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T16:08:56.816Z",
+  "last_updated": "2026-12-16T16:23:43.974Z",
   "total_records": 4220,
   "domains": {
     "A": {
@@ -12069,8 +12069,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "3a4a4b7b2031d02e5e985a198831dea029e37e19b9b4dbd06f8315dbaa8c59f6",
-      "created_at": "2026-12-15T18:41:25.139Z"
+      "content_hash": "ef217cabffb91105df042f4fd60bb2a41fef555c622be6d61c1a828b800f9c79",
+      "created_at": "2026-12-16T16:23:35.114Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -19879,8 +19879,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-research-knowledge-intelligence.md",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
-      "content_hash": "cf182181fb88ace0658cbf319a99aa789bb3730b9b616eb2554f2d2568708553",
-      "created_at": "2026-12-08T12:44:44.206Z"
+      "content_hash": "fc84530c732d9f0199cc7a66978caaa2da28a4a5c2b8fa3b63cf64f2cf0ba071",
+      "created_at": "2026-12-16T16:23:21.202Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -19888,8 +19888,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-learnings-research-knowledge-in.md",
       "repository": "hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings",
-      "content_hash": "4f262e8f9ed5fc4078a2c827f281cfefcb620b30bf8fe46f9883b1cc0e16aada",
-      "created_at": "2026-12-08T12:45:00.633Z"
+      "content_hash": "357e67922f65c0ee2c3d8033ab1c6111e129fe7be41cf86e27cd586c1a7966a5",
+      "created_at": "2026-12-16T16:23:39.404Z"
     },
     "domain_intelligence-architecture-intelligence-sqldelight-sqldelight-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sqldelight-sqldelight-core-invariants",
@@ -29216,8 +29216,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "7481202d1182f738d79a57211276d30add530ce04379d4c6457dbc4c63a349e1",
-      "created_at": "2026-12-15T18:42:03.738Z"
+      "content_hash": "e5f2b5c98ad3a1ab6ad87c87ec983d68c0ac407ad98f552e221a753e8359bb56",
+      "created_at": "2026-12-16T16:23:43.974Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",
@@ -38097,8 +38097,8 @@
       "title": "Architecture Intelligence: Kong/kubernetes-ingress-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kong-kubernetes-ingress-controller-architecture-intelligence-kong-kubernetes-ing.md",
       "repository": "Kong/kubernetes-ingress-controller",
-      "content_hash": "a3435c077c7803bfa6e2cc15fd5eed2d58d1d6368f66ade670cbcf575ecffbdf",
-      "created_at": "2026-12-15T11:59:56.496Z"
+      "content_hash": "18f3bd19fea2aa96c155e54c6a1803ba60747350540a3608967f0609c15599e0",
+      "created_at": "2026-12-16T16:23:32.281Z"
     },
     "domain_intelligence-architecture-intelligence-kong-kubernetes-ingress-controller-learnings-core-inva": {
       "record_id": "domain_intelligence-architecture-intelligence-kong-kubernetes-ingress-controller-learnings-core-inva",
@@ -38106,8 +38106,8 @@
       "title": "Architecture Intelligence: kong-kubernetes-ingress-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kong-kubernetes-ingress-controller-learnings-architecture-intelligence-kong-kube.md",
       "repository": "kong-kubernetes-ingress-controller-learnings",
-      "content_hash": "411b02f4a912d3c3094542855c248a10b6bb520ec4b3dcf8e11980adf24c3fa2",
-      "created_at": "2026-12-15T12:00:08.761Z"
+      "content_hash": "a3bffccf800692959b5f0f2444045536dbed35faec0d62ee30c1f994a778a32c",
+      "created_at": "2026-12-16T16:23:41.785Z"
     },
     "domain_intelligence-architecture-intelligence-archivebox-archivebox-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-archivebox-archivebox-core-invariants",

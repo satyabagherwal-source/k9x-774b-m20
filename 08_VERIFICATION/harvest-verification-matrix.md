@@ -19459,3 +19459,6 @@
 | `CYCLE-20261216-RO48` | `2026-12-16T16:08:34.520Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7098` | Yes (`74b8b22f...`) |
 | `CYCLE-20261216-RSC2` | `2026-12-16T16:08:39.986Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14441` | Yes (`1dbebd74...`) |
 | `CYCLE-20261216-RYW5` | `2026-12-16T16:08:48.485Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`ec76fc32...`) |
+| `CYCLE-20261216-ANY6` | `2026-12-16T16:23:20.766Z` | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md` | Yes (`7889a1a7...`) |
+| `CYCLE-20261216-AW4W` | `2026-12-16T16:23:31.376Z` | `Kong/kubernetes-ingress-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14442` | Yes (`4040b823...`) |
+| `CYCLE-20261216-AYC6` | `2026-12-16T16:23:34.230Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14443` | Yes (`c2a05e48...`) |

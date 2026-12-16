@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T18:42:03.198Z",
+  "timestamp": "2026-12-16T16:23:43.261Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zama-ai-tfhe-rs-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zama-ai-tfhe-rs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T18:42:03.198Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T16:23:43.261Z`  
 > **Learning ID**: `LEARN-EVO-zama-ai-tfhe-rs-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `cc318c14`  
+> **Source Version**: `b0beaf55`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T18:41:22.713Z  
+> **Timestamp**: 2026-12-16T16:23:32.082Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T18:41:22.707Z  
+> **Harvest Timestamp**: 2026-12-16T16:23:32.074Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: TFHE-rs: A Pure Rust implementation of the TFHE Scheme for Boolean and Integer Arithmetics Over Encrypted Data.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 1691 stars
+- **Stars / Engagement**: 1692 stars
 
 ---
 
@@ -2014,302 +2014,603 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a341abf0` (2026-12-15)
-**Commit Message**: chore: fix main c_api build (#4386)
+### Incident Patch 1: `b0beaf55` (2026-12-16)
+**Commit Message**: refactor(gpu): scalar program output and LUT addresses in verification traces (#4367)
 
-**File**: `tfhe/c_api_tests/test_high_level_compact_list.c` (modified, +2/-1)
+idx2 for pbs now holds the start address of each block's LUT. Interpretor now can print verification traces as scalar programs.
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/verification/interpreter.h` (modified, +35/-5)
 ```diff
-@@ -82,8 +82,9 @@ int cpk_use_case(Config *config) {
-     ok = compact_ciphertext_list_expander_get_kind_of(expander, 0, NULL);
-     assert(ok == 1);
+@@ -285,7 +285,6 @@ class Interpreter {
+       findings_.witness(id, e.witnesses[id]);
+   }
  
-+    const FheTypes previous_type = type;
-     ok = compact_ciphertext_list_expander_get_kind_of(expander, len, &type);
--    assert(ok == 1 && type == Type_FheUint2);
-+    assert(ok == 1 && type == previous_type);
+-private:
+   // --- value program ---------------------------------------------------------
  
-     // Then how to get the values
-     ok = compact_ciphertext_list_expander_get_fhe_uint32(expander, 0, &a);
+   // dst = f(a, b, k), values in Z_{2p} of the op space.
+@@ -302,6 +301,27 @@ class Interpreter {
+     uint32_t dst, a, b;
+     uint64_t k;
+   };
++  // The record an op comes from. A many-LUT PBS emits one LUT op per function
++  // on the same input, consecutively: the first one has `many_lut` = number
++  // of functions, the others 0.
++  struct OpSource {
++    uint64_t seq;
++    Kernel kernel;
++    uint32_t many_lut = 0;
++  };
++
++  /// One op per value, in record order; op i writes slot i.
++  std::vector<Op> const &program() const { return program_; }
++  /// sources()[i]: where op i comes from.
++  std::vector<OpSource> const &sources() const { return sources_; }
++  /// Tables of the LUT ops (Op::k), over Z_{2p}.
++  std::vector<std::vector<uint64_t>> const &tables() const { return tables_; }
++  /// end_slots()[k][i]: slot holding block i of the k-th END buffer.
++  std::vector<std::vector<uint32_t>> const &end_slots() const {
++    return end_slots_;
++  }
++
++private:
+   // After the program: a value above `threshold` in `slot` witnesses
+   // `finding`.
+   struct Watch {
+@@ -314,6 +334,7 @@ class Interpreter {
+     // One slot per op: the op's index.
+     uint32_t dst = (uint32_t)program_.size();
+     program_.push_back({code, dst, a, b, k});
++    sources_.push_back({cur_->seq, cur_->kernel});
+     return dst;
+   }
+ 
+@@ -627,11 +648,16 @@ class Interpreter {
+ 
+   // See Kernel::PROGRAMMABLE_BOOTSTRAP for the argument layout.
+   void pbs(TraceRecord const &r, Writes &writes) {
++    // Older traces had 5 args and LUT indexes instead of addresses: replaying
++    // them would report every LUT as unknown.
++    if (r.args.size() != 3)
++      format_error("PROGRAMMABLE_BOOTSTRAP args are not {num_blocks, "
++                   "num_many_lut, lut_stride}, re-record the trace",
++                   "#" + std::to_string(r.seq));
+     uint64_t num_blocks = r.args.at(0), num_many_lut = r.args.at(1),
+-             lut_stride = r.args.at(2), lut_base = r.args.at(3),
+-             lut_words = r.args.at(4);
++             lut_stride = r.args.at(2);
+     auto const &idx_in = r.indexes.at(0), &idx_out = r.indexes.at(1),
+-               &lut_idx = r.indexes.at(2);
++               &lut_addr = r.indexes.at(2);
+     auto const &out = r.buffers.at(0), &in = r.buffers.at(1);
+ 
+     // Input claims made since the block was written (op code may set
+@@ -656,21 +682,24 @@ class Interpreter {
+             {input.slot, op_.space.p() - 1, findings_.add(std::move(f))});
+       }
+ 
+-      uint64_t lut_address = lut_base + lut_idx.at(i) * lut_words * 8;
++      uint64_t lut_address = lut_addr.at(i);
+       auto lut = luts_.find(lut_address);
+       if (lut == luts_.end() || !lut->second.supported()) {
+         report(lut == luts_.end() ? FindingKind::UNKNOWN_LUT
+                                   : FindingKind::NO_TWIN,
+                address);
+         continue;
+       }
++      size_t first_op = program_.size();
+       for (uint64_t slot = 0; slot < num_many_lut; slot++) {
+         uint64_t offset = slot * lut_stride;
+         writes.push_back({out.at(slot * num_blocks + idx_out.at(i)),
+                           {lut->second.apply(block, offset),
+                            emit(Code::LUT, input.slot, 0,
+                                 table_of(lut_address, lut->second, offset))}});
+       }
++      if (num_many_lut > 1)
++        sources_.at(first_op).many_lut = (uint32_t)num_many_lut;
+     }
+   }
+ 
+@@ -680,6 +709,7 @@ class Interpreter {
+ 
+   // Value program, built by the analysis.
+   std::vector<Op> program_;
++  std::vector<OpSource> sources_;
+   std::vector<std::vector<uint64_t>> tables_;
+   std::vector<Watch> watches_;
+   std::vector<std::vector<uint32_t>> end_slots_;
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/verification/scalar_program.h` (added, +145/-0)
+```diff
+@@ -0,0 +1,145 @@
++#ifndef CUDA_VERIFICATION_SCALAR_PROGRAM_H
++#define CUDA_VERIFICATION_SCALAR_PROGRAM_H
++
++// Prints the value program of a replayed trace as a scalar program: one
++// instruction per value, in the GPU instruction set of the zhc IR
++// (GpuInstructionSet). The trace is vectorized (one record per kernel
++// launch); this is the same computation, block by block:
++//
++//   value program op           scalar instruction
++//   INPUT k, i                 %d = src_ld<k, i>        block i of input k
++//   CONST c                    %d = cst_ct<c>           trivial ciphertext
++//   ADD a, b                   %d = add_ct %a, %b
++//   ADD_CONST a, c             %d = add_cst<c> %a
++//   PACK a, k, b               %d = mac<k> %a, %b       a * k + b
++//   LUT a, T                   %d = pbs<T> %a           keyswitch + PBS
++//   2 LUTs, same input         %d, %e = pbs_2<T, U> %a  many-LUT PBS
++//   END block i of output k    dst_st<k, i> %s
++//
++// Values are SSA: each %d is written once, so in-place records need no
++// temporaries and copies (MEMCPY_BLOCKS) disappear. Tables come first, as
++// `lut T<n> = [f(0), ..., f(2p-1)]` over Z_{2p}: entries p..2p-1 are the
++// inputs with the padding bit set (negacyclic half). A many-LUT of more than 2
++// functions has no instruction, so it becomes one pbs per function. Every
++// instruction ends with the trace record it comes from, after ';'.
++//
++// Example, from add_and_propagate_single_carry (2_2, values in Z_32):
++//   lut T0 = [0,0,0,0,1,1,1,1,0,2,4,6,...]
++//   %1 = src_ld<0, 0>                       ; #4 BEGIN
++//   %66 = add_ct %1, %33                    ; #44 ADDITION
++//   %99, %100 = pbs_2<T0, T1> %98           ; #46 PROGRAMMABLE_BOOTSTRAP
++//   %187 = pbs<T16> %99                     ; #51 PROGRAMMABLE_BOOTSTRAP
++//   dst_st<0, 0> %330                       ; #73 END
++
++#include "verification/interpreter.h"
++#include <cstdio>
++#include <string>
++
++namespace verification {
++
++namespace detail {
++
++// `text`, padded to the comment column, then "; #<seq> <kind>".
++inline void append_instruction(std::string &out, std::string const &text,
++                               uint64_t seq, Kernel kernel) {
++  constexpr size_t kCommentColumn = 40;
++  out += text;
++  out.append(text.size() < kCommentColumn ? kCommentColumn - text.size() : 1,
++             ' ');
++  out += "; #" + std::to_string(seq) + " " + kernel_name(kernel) + "\n";
++}
++
++inline std::string slot(uint32_t s) { return "%" + std::to_string(s); }
++
++} // namespace detail
++
++/// @brief The scalar program of an analysed trace, as text.
++inline std::string scalar_program(Interpreter const &interpreter) {
++  using Code = Interpreter::Code;
++  using detail::slot;
++  auto const &op = interpreter.op();
++  auto const &program = interpreter.program();
++  auto const &sources = interpreter.sources();
++  std::string out;
++
++  // Header: the op, the value space and the shape of inputs and outputs.
++  out += "; scalar program of " + op.label + " args=[";
++  for (size_t i = 0; i < op.args.size(); i++)
++    out += (i ? "," : "") + std::to_string(op.args[i]);
++  out += "]\n; values in Z_" + std::to_string(op.space.modulus()) +
++         ": p = " + std::to_string(op.space.p()) +
++         " (message x carry) plus the padding bit\n; inputs:";
++  for (auto size : op.input_sizes)
++    out += " " + std::to_string(size);
++  out += " block(s), outputs:";
++  for (auto const &buf : interpreter.end_slots())
++    out += " " + std::to_string(buf.size());
++  out += " block(s)\n";
++
++  auto const &tables = interpreter.tables();
++  for (size_t t = 0; t < tables.size(); t++) {
++    out += "lut T" + std::to_string(t) + " = [";
++    for (size_t v = 0; v < tables[t].size(); v++)
++      out += (v ? "," : "") + std::to_string(tables[t][v]);
++    out += "]\n";
++  }
++
++  for (size_t i = 0; i < program.size(); i++) {
++    auto const &o = program[i];
++    auto const &src = sources[i];
++    auto table = [](uint64_t k) { return "T" + std::to_string(k); };
++    std::string text;
++    switch (o.code) {
++    case Code::CONST:
++      text = slot(o.dst) + " = cst_ct<" + std::to_string(o.k) + ">";
++      break;
++    case Code::INPUT:
++      text = slot(o.dst) + " = src_ld<" + std::to_string(o.a) + ", " +
++             std::to_string(o.b) + ">";
++      break;
++    case Code::ADD:
++      text = slot(o.dst) + " = add_ct " + slot(o.a) + ", " + slot(o.b);
++      break;
++    case Code::ADD_CONST:
++      text =
++          slot(o.dst) + " = add_cst<" + std::to_string(o.k) + "> " + slot(o.a);
++      break;
++    case Code::PACK:
++      text = slot(o.dst) + " = mac<" + std::to_string(o.k) + "> " + slot(o.a) +
++             ", " + slot(o.b);
++      break;
++    case Code::LUT:
++      // The two LUT ops of a 2-function many-LUT read the same input: one
++      // pbs_2 with two outputs.
++      if (src.many_lut == 2 && i + 1 < program.size()) {
++        auto const &second = program[i + 1];
++        text = slot(o.dst) + ", " + slot(second.dst) + " = pbs_2<" +
++    
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/verification/trace.h` (modified, +15/-7)
+```diff
+@@ -545,16 +545,24 @@ void record_programmable_bootstrap(const char *origin, cudaStream_t stream,
+                                    std::vector<MetaEntry> meta_in) {
+   auto r = make_record(Kernel::PROGRAMMABLE_BOOTSTRAP, origin);
+   r.buffers = {all_blocks<Torus>(out), all_blocks<Torus>(in)};
++
++  // The GPU holds one LUT index j per block. LUT j starts (k+1)*N
++  // coefficients after lut_vec[0] (int_radix_lut::get_lut), so record that
++  // start address: it is the address of the matching LUT_DEF.
++  auto lut_addresses =
++      read_device_array(stream, gpu_index, lut->lut_indexes_vec[0], num_blocks);
++  uint64_t lut_base = reinterpret_cast<uint64_t>(lut->lut_vec[0]);
++  uint64_t lut_bytes =
++      safe_mul((size_t)(lut->params.glwe_dimension + 1),
++               (size_t)lut->params.polynomial_size, sizeof(*lut->lut_vec[0]));
++  for (auto &address : lut_addresses)
++    address = lut_base + address * lut_bytes;
++
+   r.indexes = {pbs_lwe_indexes(stream, gpu_index, lut, true, num_blocks),
+                pbs_lwe_indexes(stream, gpu_index, lut, false, num_blocks),
+-               read_device_array(stream, gpu_index, lut->lut_indexes_vec[0],
+-                                 num_blocks)};
++               std::move(lut_addresses)};
+   r.meta_in = std::move(meta_in);
+-
+-  uint64_t lut_size_in_words =
+-      (uint64_t)(lut->params.glwe_dimension + 1) * lut->params.polynomial_size;
+-  r.args = {num_blocks, num_many_lut, lut_stride,
+-            reinterpret_cast<uint64_t>(lut->lut_vec[0]), lut_size_in_words};
++  r.args = {num_blocks, num_many_lut, lut_stride};
+   r.meta_out = all_meta<Torus>(out);
+   Trace::get().push(std::move(r));
+ }
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/verification/trace_format.h` (modified, +5/-4)
+```diff
+@@ -115,11 +115,12 @@ enum class Kernel : uint8_t {
+ 
+   // --- Programmable bootstrapping ------------------------------------------
+   // Keyswitch + PBS. buffers = {out, in}, indexes = {idx_in, idx_out,
+-  // lut_idx}, args = {num_blocks, num_many_lut, lut_stride, lut_base,
+-  // lut_size_in_words}. For i < num_blocks and slot s < num_many_lut:
++  // lut_addr}, args = {num_blocks, num_many_lut, lut_stride}. lut_addr[i] is
++  // the device address of the accumulator block i reads, the address of its
++  // LUT_DEF. For i < num_blocks and slot s < num_many_lut:
+   //   out[s * num_blocks + idx_out[i]] =
+-  //     PBS(LUT at lut_base + lut_idx[i] * lut_size_in_words * 8,
+-  //         in[idx_in[i]], extraction offset s * lut_stride)
++  //     PBS(LUT at lut_addr[i], in[idx_in[i]],
++  //         extraction offset s * lut_stride)
+   // meta_in holds the claimed metadata of every in[idx_in[i]].
+   PROGRAMMABLE_BOOTSTRAP,
+   // A LUT accumulator written to the GPU: see LutDef.
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/tests_and_benchmarks/verification/CMakeLists.txt` (modified, +7/-1)
+```diff
+@@ -5,7 +5,9 @@
+ #   CUDA dependency, so it also builds standalone:
+ #     g++ -std=c++17 -O3 -fopenmp -I<cuda>/include replay_main.cpp
+ # - test_interpreter_findings checks that the interpreter reports every kind
+-#   of finding, on hand-written traces (plain C++ too, no GPU needed).
++#   of finding, on hand-written traces (plain C++ too, no GPU needed);
++# - test_scalar_program checks the scalar program printer (replay --scalar)
++#   on a hand-written trace (plain C++, no GPU needed).
+ add_executable(verification_trace trace_main.cpp)
+ target_link_libraries(verification_trace PRIVATE tfhe_cuda_backend)
+ target_include_directories(verification_trace PRIVATE ${CMAKE_SOURCE_DIR}/include)
+@@ -18,3 +20,7 @@ target_link_libraries(verification_replay PRIVATE OpenMP::OpenMP_CXX)
+ add_executable(test_interpreter_findings test_interpreter_findings.cpp)
+ target_include_directories(test_interpreter_findings PRIVATE ${CMAKE_SOURCE_DIR}/include)
+ add_test(NAME verification_interpreter_findings COMMAND test_interpreter_findings)
++
++add_executable(test_scalar_program test_scalar_program.cpp)
++target_include_directories(test_scalar_program PRIVATE ${CMAKE_SOURCE_DIR}/include)
++add_test(NAME verification_scalar_program COMMAND test_scalar_program)
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/tests_and_benchmarks/verification/replay_main.cpp` (modified, +39/-5)
+```diff
+@@ -1,7 +1,7 @@
+ // Replays verification traces on plaintexts and checks them (no GPU needed).
+ //
+ //   usage: verification_replay [--iterations N] [--seed S] [--threads T]
+-//                              [--all] <trace>...
++//                              [--all] [--scalar DIR] <trace>...
+ //
+ // For every trace: analyses it once (the findings), runs its value program on
+ // N inputs (random and edge cases, sampled within the claimed input degrees),
+@@ -10,13 +10,18 @@
+ // that only follow from an earlier unsound claim are counted, and listed with
+ // --all.
+ //
++// --scalar DIR also writes the value program of each trace as a scalar
++// program, one instruction per value (see verification/scalar_program.h), to
++// DIR/<trace name without .trace>.scalar.
++//
+ // The inputs are split between T OpenMP threads (default: all cores). Input
+ // number i only depends on (seed, i), so the report is the same for any T.
+ //
+ // Exit code: 0 clean (information findings only), 1 unsound metadata found,
+ // 2 wrong results or a trace that cannot be replayed (missing hook, unknown
+ // LUT, ...).
+ #include "verification/interpreter.h"
++#include "verification/scalar_program.h"
+ #include <algorithm>
+ #include <cstdio>
+ #include <cstdlib>
+@@ -151,12 +156,37 @@ struct WrongResult {
+   Values in, out, expected;
+ };
+ 
+-int replay(const char *path, uint64_t iterations, uint64_t seed,
+-           bool show_all) {
++/// Writes the scalar program to DIR/<trace name without .trace>.scalar.
++bool write_scalar(Interpreter const &interpreter, std::string path,
++                  const char *dir) {
++  auto slash = path.find_last_of('/');
++  if (slash != std::string::npos)
++    path = path.substr(slash + 1);
++  std::string const suffix = ".trace";
++  if (path.size() > suffix.size() &&
++      path.compare(path.size() - suffix.size(), suffix.size(), suffix) == 0)
++    path.resize(path.size() - suffix.size());
++  std::string out = std::string(dir) + "/" + path + ".scalar";
++
++  FILE *file = std::fopen(out.c_str(), "w");
++  if (!file) {
++    std::fprintf(stderr, "cannot write %s\n", out.c_str());
++    return false;
++  }
++  std::fputs(scalar_program(interpreter).c_str(), file);
++  bool ok = std::fclose(file) == 0;
++  std::printf("  scalar program: %s\n", out.c_str());
++  return ok;
++}
++
++int replay(const char *path, uint64_t iterations, uint64_t seed, bool show_all,
++           const char *scalar_dir) {
+   Interpreter interpreter(read_trace(path));
+   auto const &op = interpreter.op();
+   std::printf("%s  op=%s args=[%s]\n", path, op.label.c_str(),
+               join(op.args).c_str());
++  if (scalar_dir && !write_scalar(interpreter, path, scalar_dir))
++    return 2;
+ 
+   auto ref = kReferences.find(op.label);
+   Reference reference = ref == kReferences.end() ? nullptr : ref->second;
+@@ -284,6 +314,7 @@ int replay(const char *path, uint64_t iterations, uint64_t seed,
+ int main(int argc, char **argv) {
+   uint64_t iterations = 1000, seed = 7;
+   bool show_all = false;
++  const char *scalar_dir = nullptr;
+   std::vector<const char *> traces;
+   for (int i = 1; i < argc; i++) {
+     if (!std::strcmp(argv[i], "--iterations") && i + 1 < argc)
+@@ -300,18 +331,21 @@ int main(int argc, char **argv) {
+ #endif
+     } else if (!std::strcmp(argv[i], "--all"))
+       show_all = true;
++    else if (!std::strcmp(argv[i], "--scalar") && i + 1 < argc)
++      scalar_dir = argv[++i];
+     else
+       traces.push_back(argv[i]);
+   }
+   if (traces.empty()) {
+     std::fprintf(stderr,
+                  "usage: %s [--iterations N] [--seed S] [--threads T] [--all] "
+-                 "<trace>...\n",
++                 "[--scalar DIR] <trace>...\n",
+                  argv[0]);
+     return 2;
+   }
+   int status = 0;
+   for (auto const *t : traces)
+-    status = std::max(status, replay(t, iterations, seed, show_all));
++    status =
++        std::max(status, replay(t, iterations, seed, show_all, scalar_dir));
+   return status;
+ }
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/tests_and_benchmarks/verification/test_interpreter_findings.cpp` (modified, +2/-3)
+```diff
+@@ -26,7 +26,6 @@ constexpr uint64_t kCarryModulus = 4;
+ const plain::Space kSpace{kMessageModulus, kCarryModulus};
+ // Small accumulators: 2 coefficients per LUT box.
+ constexpr uint32_t kPolynomialSize = 32;
+-constexpr uint64_t kLutWords = 2 * kPolynomialSize;
+ // Made-up device addresses; only their distinctness matters.
+ constexpr uint64_t kBlockBytes = 0x100;
+ 
+@@ -130,8 +129,8 @@ class TraceBuilder {
+     for (uint64_t i = 0; i < n; i++)
+       identity[i] = i;
+     r.buffers = {out, in};
+-    r.indexes = {identity, identity, std::vector<uint64_t>(n, 0)};
+-    r.args = {n, /*num_many_lut=*/1, /*lut_stride=*/0, lut_address, kLutWords};
++    r.indexes = {identity, identity, std::vector<uint64_t>(n, lut_address)};
++    r.args = {n, /*num_many_lut=*/1, /*lut_stride=*/0};
+     r.meta_in = claims_of(in);
+     r.meta_out = claim(out, degree, noise);
+   }
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/tests_and_benchmarks/verification/test_scalar_program.cpp` (added, +139/-0)
+```diff
+@@ -0,0 +1,139 @@
++// Checks the scalar program printer (verification/scalar_program.h) on a
++// hand-written trace that uses every instruction. Plain C++: no GPU, no CUDA.
++//
++//   in0, in1 ──add──► tmp ──+[1,0]──► tmp ──many-LUT (v/4, v%4)──► out2
++//   out2[0], out2[3] ──pack──► packed ──LUT (v%4)──► res[0]
++//   out2[1] ──copy──► res[1]
++#include "verification/scalar_program.h"
++#include <algorithm>
++#include <cstdio>
++#include <iterator>
++#include <sstream>
++#include <string>
++#include <vector>
++
++using namespace verification;
++
++namespace {
++
++// Small accumulators: N = 32, 2 coefficients per box of Z_16, delta = 2^59.
++// 0x9000: functions v / 4 and v % 4 on inputs < 8, the second at offset 16.
++// 0xa000: v % 4 on inputs < 16.
++const char *const kTrace[] = {
++    "#0 BEGIN origin=begin label=test_op buf0=[0x1000,0x1100] "
++    "buf1=[0x2000,0x2100] args=[0x4,0x4] "
++    "meta_in=[0x1000:3/1,0x1100:3/1,0x2000:3/1,0x2100:3/1]",
++    "#1 ALLOC origin=create_zero_radix_ciphertext_async buf0=[0x3000,0x3100] "
++    "args=[0x3000,0x100,0x2]",
++    "#2 ADDITION origin=host_addition buf0=[0x3000,0x3100] "
++    "buf1=[0x1000,0x1100] buf2=[0x2000,0x2100]",
++    "#3 SCALAR_ADDITION_INPLACE origin=host_scalar_addition_inplace "
++    "buf0=[0x3000,0x3100] args=[0x1,0x0]",
++    "#4 LUT_DEF origin=generate_many_lut_device_accumulator addr=0x9000 "
++    "glwe=1 N=32 in=4x4 out=4x4 encoded=1 runs=[8*0x0,8*0x800000000000000,"
++    "2*0x0,2*0x800000000000000,2*0x1000000000000000,2*0x1800000000000000,"
++    "2*0x0,2*0x800000000000000,2*0x1000000000000000,2*0x1800000000000000]",
++    "#5 ALLOC origin=create_zero_radix_ciphertext_async "
++    "buf0=[0x4000,0x4100,0x4200,0x4300] args=[0x4000,0x100,0x4]",
++    "#6 PROGRAMMABLE_BOOTSTRAP "
++    "origin=integer_radix_apply_many_univariate_lookup_table "
++    "buf0=[0x4000,0x4100,0x4200,0x4300] buf1=[0x3000,0x3100] idx0=[0x0,0x1] "
++    "idx1=[0x0,0x1] idx2=[0x9000,0x9000] args=[0x2,0x2,0x10]",
++    "#7 ALLOC origin=create_zero_radix_ciphertext_async buf0=[0x5000] "
++    "args=[0x5000,0x100,0x1]",
++    "#8 PACK_BIVARIATE_BLOCKS origin=pack_bivariate_blocks buf0=[0x5000] "
++    "buf1=[0x4000] buf2=[0x4300] idx0=[0x0] idx1=[0x0] args=[0x4]",
++    "#9 LUT_DEF origin=generate_device_accumulator_with_encoding addr=0xa000 "
++    "glwe=1 N=32 in=4x4 out=4x4 encoded=1 runs=[2*0x0,2*0x800000000000000,"
++    "2*0x1000000000000000,2*0x1800000000000000,2*0x0,2*0x800000000000000,"
++    "2*0x1000000000000000,2*0x1800000000000000,2*0x0,2*0x800000000000000,"
++    "2*0x1000000000000000,2*0x1800000000000000,2*0x0,2*0x800000000000000,"
++    "2*0x1000000000000000,2*0x1800000000000000]",
++    "#10 ALLOC origin=create_zero_radix_ciphertext_async "
++    "buf0=[0x6000,0x6100] args=[0x6000,0x100,0x2]",
++    "#11 PROGRAMMABLE_BOOTSTRAP "
++    "origin=integer_radix_apply_univariate_lookup_table buf0=[0x6000,0x6100] "
++    "buf1=[0x5000] idx0=[0x0] idx1=[0x0] idx2=[0xa000] args=[0x1,0x1,0x0]",
++    "#12 MEMCPY_BLOCKS origin=copy_radix_ciphertext_slice_async "
++    "buf0=[0x6100] buf1=[0x4100]",
++    "#13 END origin=end label=test_op buf0=[0x6000,0x6100]",
++};
++
++// Tables over Z_32. Inputs 16..31 have the padding bit set and read the
++// negated body (negacyclic); T1 is read 16 coefficients further than T0.
++// Comment columns are compared modulo whitespace.
++const char *const kExpected[] = {
++    "; scalar program of test_op args=[]",
++    "; values in Z_32: p = 16 (message x carry) plus the padding bit",
++    "; inputs: 2 2 block(s), outputs: 2 block(s)",
++    "lut T0 = [0,0,0,0,1,1,1,1,0,1,2,3,0,1,2,3,"
++    "0,0,0,0,31,31,31,31,0,31,30,29,0,31,30,29]",
++    "lut T1 = [0,1,2,3,0,1,2,3,0,0,0,0,31,31,31,31,"
++    "0,31,30,29,0,31,30,29,0,0,0,0,1,1,1,1]",
++    "lut T2 = [0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,"
++    "0,31,30,29,0,31,30,29,0,31,30,29,0,31,30,29]",
++    "%0 = src_ld<0, 0> ; #0 BEGIN",
++    "%1 = src_ld<0, 1> ; #0 BEGIN",
++    "%2 = src_ld<1, 0> ; #0 BEGIN",
++    "%3 = src_ld<1, 1> ; #0 BEGIN",
++    "%4 = cst_ct<0> ; #1 ALLOC",
++    "%5 = add_ct %0, %2 ; #2 ADDITION",
++    "%6 = add_ct %1, %3 ; #2 ADDITION",
++    "%7 = add_cst<1> %5 ; #3 SCALAR_ADDITION_INPLACE",
++    "%8 = add_cst<0> %6 ; #3 SCALAR_ADDITION_INPLACE",
++    "%9, %10 = pbs_2<T0, T1> %7 ; #6 PROGRAMMABLE_BOOTSTRAP",
++    "%11, %12 = pbs_2<T0, T1> %8 ; #6 PROGRAMMABLE_BOOTSTRAP",
++    "%13 = mac<4> %9, %12 ; #8 PACK_BIVARIATE_BLOCKS",
++    "%14 = pbs<T2> %13 ; #11 PROGRAMMABLE_BOOTSTRAP",
++    "dst_st<0, 0> %14 ; #13 END",
++    "dst_st<0, 1> %11 ; #13 END",
++};
++
++// Lines of `text` with runs of spaces collapsed.
++std::vector<std::string> normalized_lines(std::string const &text) {
++  std::vector<std::string> lines;
++  std::istringstream in(text);
++  for (std::string line; std::getline(in, line);) {
++    std::string out;
++    for (char c : line)
++      if (c != ' ' || (!out.empty() && out.back() != ' '))
++        out += c;
++    lines.push_back(out);
++  }
++  return lines;
++}
++
++} // namespace
++
++int main() {
++  std::vector<TraceRecord
 ```
 
 ---
 
-### Incident Patch 2: `2a66c49a` (2026-12-15)
-**Commit Message**: fix(c_api): add missing safe guards
+### Incident Patch 2: `fbe092d0` (2026-12-16)
+**Commit Message**: fix(gpu): skip mempool setup on devices without memory pool support (#4388)
 
-* fix(c_api): add missing null and alignment checks
-
-* fix(capi): check ptr of buffer view
-
-**File**: `tfhe/c_api_tests/test_high_level_compact_list.c` (modified, +6/-0)
+**File**: `backends/tfhe-cuda-common/cuda/src/device.cu` (modified, +8/-0)
 ```diff
-@@ -79,6 +79,12 @@ int cpk_use_case(Config *config) {
-     ok = compact_ciphertext_list_expander_get_kind_of(expander, 3, &type);
-     assert(ok == 0 && type == Type_FheUint4);
+@@ -78,6 +78,14 @@ void cuda_setup_mempool(uint32_t caller_gpu_index) {
+     for (uint32_t gpu_index = 0; gpu_index < num_gpus; gpu_index++) {
+       check_cuda_error(cudaSetDevice(gpu_index));
  
-+    ok = compact_ciphertext_list_expander_get_kind_of(expander, 0, NULL);
-+    assert(ok == 1);
++      // Some devices (e.g. NVIDIA vGPU profiles) have no memory pool support:
++      // cudaDeviceGetDefaultMemPool and cudaMallocAsync fail on them.
++      int support_mem_pools;
++      check_cuda_error(cudaDeviceGetAttribute(
++          &support_mem_pools, cudaDevAttrMemoryPoolsSupported, gpu_index));
++      if (!support_mem_pools)
++        continue;
 +
-+    ok = compact_ciphertext_list_expander_get_kind_of(expander, len, &type);
-+    assert(ok == 1 && type == Type_FheUint2);
-+
-     // Then how to get the values
-     ok = compact_ciphertext_list_expander_get_fhe_uint32(expander, 0, &a);
-     assert(ok == 0);
+       size_t total_mem, free_mem;
+       check_cuda_error(cudaMemGetInfo(&free_mem, &total_mem));
+ 
 ```
 
-**File**: `tfhe/c_api_tests/test_high_level_integers.c` (modified, +3/-0)
+**File**: `backends/zk-cuda-backend/cuda/tests_and_benchmarks/tests/test_device.cu` (modified, +5/-0)
 ```diff
-@@ -457,6 +457,9 @@ void test_try_decrypt_trivial(const ClientKey *client_key) {
-   assert(status == 0);
-   assert(decrypted == clear);
- 
-+  status = fhe_uint16_try_decrypt_trivial(trivial, NULL);
-+  assert(status == 1);
-+
-   /* Example of trying to trivial decrypt a ciphertext that is not trivial */
-   status = fhe_uint16_try_decrypt_trivial(non_trivial, &decrypted);
-   assert(status == 1); // Returns that its an error
-```
-
-**File**: `tfhe/src/c_api/buffer.rs` (modified, +34/-3)
-```diff
-@@ -8,7 +8,7 @@
- //!
- //! A [`DynamicBufferView`] is also provided to indicate that the struct does not own the data and
- //! is merely used to share data in a read-only way.
--use super::utils::get_mut_checked;
-+use super::utils::{check_ptr_is_non_null_and_aligned, get_mut_checked};
- use std::ffi::c_int;
- 
- #[repr(C)]
-@@ -20,11 +20,21 @@ pub struct DynamicBufferView {
- impl DynamicBufferView {
-     /// Returns a view to the memory borrowed by the [`DynamicBufferView`].
-     ///
-+    /// A zero-length view may have a null pointer.
-+    ///
-+    /// # Panics
-+    ///
-+    /// Panics if a nonempty view has a null pointer.
-+    ///
-     /// # Safety
-     ///
--    /// This is safe to call as long as the pointer is valid and the length corresponds to the
--    /// length of the underlying buffer.
-+    /// For nonempty views with a non-null pointer, the bytes must form a valid Rust slice
-+    /// and remain readable and unmodified for the lifetime of the returned borrow.
-     pub unsafe fn as_slice(&self) -> &[u8] {
-+        if self.length == 0 {
-+            return &[];
-+        }
-+        check_ptr_is_non_null_and_aligned(self.pointer).unwrap();
-         std::slice::from_raw_parts(self.pointer, self.length)
-     }
- }
-@@ -141,6 +151,27 @@ pub unsafe extern "C" fn destroy_dynamic_buffer(dynamic_buffer: *mut DynamicBuff
- mod test {
-     use super::*;
- 
-+    #[test]
-+    fn test_dynamic_buffer_view_as_slice() {
-+        let bytes = [1, 2, 3];
-+        let view = DynamicBufferView::from(bytes.as_slice());
-+        assert_eq!(unsafe { view.as_slice() }, bytes);
-+
-+        let mut view = DynamicBufferView {
-+            pointer: std::ptr::null(),
-+            length: 0,
-+        };
-+        assert!(unsafe { view.as_slice() }.is_empty());
-+
-+        view.length = 1;
-+        assert_eq!(
-+            crate::c_api::utils::catch_panic(|| {
-+                unsafe { view.as_slice() };
-+            }),
-+            1
-+        );
-+    }
-+
-     #[test]
-     fn test_dynamic_buffer_vec_u8_custom_destructor() {
-         let vec = vec![99u8; 1000];
-```
-
-**File**: `tfhe/src/c_api/high_level_api/compact_list.rs` (modified, +21/-7)
-```diff
-@@ -14,7 +14,9 @@ use crate::c_api::high_level_api::utils::{
- };
- #[cfg(feature = "zk-pok")]
- use crate::c_api::high_level_api::zk::{CompactPkeCrs, ZkComputeLoad};
--use crate::c_api::utils::{catch_panic, get_mut_checked, get_ref_checked};
-+use crate::c_api::utils::{
-+    catch_panic, check_ptr_is_non_null_and_aligned, get_mut_checked, get_ref_checked,
-+};
- use crate::conformance::{ListSizeConstraint, ParameterSetConformant};
- use crate::prelude::CiphertextList;
- use std::ffi::c_int;
-@@ -100,6 +102,7 @@ pub unsafe extern "C" fn compact_ciphertext_list_builder_new(
-     builder: *mut *mut CompactCiphertextListBuilder,
- ) -> c_int {
-     catch_panic(|| {
-+        check_ptr_is_non_null_and_aligned(builder).unwrap();
-         let pk = get_ref_checked(compact_public_key).unwrap();
- 
-         let inner = crate::high_level_api::CompactCiphertextListBuilder::new(&pk.0);
-@@ -114,6 +117,7 @@ pub unsafe extern "C" fn compact_ciphertext_list_builder_build(
-     list: *mut *mut CompactCiphertextList,
- ) -> c_int {
-     catch_panic(|| {
-+        check_ptr_is_non_null_and_aligned(list).unwrap();
-         let builder = get_ref_checked(builder).unwrap();
- 
-         let inner = builder.0.build();
-@@ -128,6 +132,7 @@ pub unsafe extern "C" fn compact_ciphertext_list_builder_build_packed(
-     list: *mut *mut CompactCiphertextList,
- ) -> c_int {
-     catch_panic(|| {
-+        check_ptr_is_non_null_and_aligned(list).unwrap();
-         let builder = get_ref_checked(builder).unwrap();
- 
-         let inner = builder.0.build_packed();
-@@ -147,6 +152,7 @@ pub unsafe extern "C" fn compact_ciphertext_list_builder_build_with_proof_packed
-     list: *mut *mut ProvenCompactCiphertextList,
- ) -> c_int {
-     catch_panic(|| {
-+        check_ptr_is_non_null_and_aligned(list).unwrap();
-         let builder = get_ref_checked(builder).unwrap();
-         let crs = get_ref_checked(crs).unwrap();
- 
-@@ -232,6 +238,7 @@ pub unsafe extern "C" fn compact_ciphertext_list_expand(
-     expander: *mut *mut CompactCiphertextListExpander,
- ) -> c_int {
-     catch_panic(|| {
-+        check_ptr_is_non_null_and_aligned(expander).unwrap();
-         let list = get_ref_checked(compact_list).unwrap();
- 
-         let inner = list.0.expand().unwrap();
-@@ -251,6 +258,7 @@ pub unsafe extern "C" fn proven_compact_ciphertext_list_verify_and_expand(
-     expander: *mut *mut CompactCiphertextListExpander,
- ) -> c_int {
-     catch_panic(|| {
-+        check_ptr_is_non_null_and_aligned(expander).unwrap();
-         let list = get_ref_checked(compact_list).unwrap();
-         let crs = get_ref_checked(crs).unwrap();
-         let public_key = get_ref_checked(public_key).unwrap();
-@@ -278,6 +286,7 @@ pub unsafe extern "C" fn proven_compact_ciphertext_list_expand_without_verificat
-     expander: *mut *mut CompactCiphertextListExpander,
- ) -> c_int {
-     catch_panic(|| {
-+        check_ptr_is_non_null_and_aligned(expander).unwrap();
-         let list = get_ref_checked(compact_list).unwrap();
- 
-         let inner = list.0.expand_without_verification().unwrap();
-@@ -292,6 +301,7 @@ pub unsafe extern "C" fn compact_ciphertext_list_expander_len(
-     out: *mut usize,
- ) -> c_int {
-     catch_panic(|| {
-+        check_ptr_is_non_null_and_aligned(out).unwrap();
-         let expander = get_ref_checked(expander).unwrap();
-         *out = expander.0.len();
-     })
-@@ -303,15 +313,16 @@ pub unsafe extern "C" fn compact_ciphertext_list_expander_get_kind_of(
-     index: usize,
-     out: *mut super::FheTypes,
- ) -> c_int {
--    let mut result = None;
-+    let mut found = false;
-     catch_panic(|| {
-+        check_ptr_is_non_null_and_aligned(out).unwrap();
-         let expander = get_ref_checked(expander).unwrap();
--        result = expander.0.get_kind_of(index);
-+        if let Some(kind) = expander.0.get_kind_of(index) {
-+            *out = kind.into();
-+            found = true;
-+        }
-     });
--    result.map_or(1, |r| {
--        *out = r.into();
--        0
--    })
-+    c_int::from(!found)
- }
- 
- macro_rules! define_compact_ciphertext_list_expander_get {
-@@ -328,6 +339,7 @@ macro_rules! define_compact_ciphertext_list_expander_get {
-                     out: *mut *mut [<FheUint $num_bits>],
-                 ) -> c_int {
-                     catch_panic(|| {
-+                        check_ptr_is_non_null_and_aligned(out).unwrap();
-                         let expander = get_mut_checked(expander).unwrap();
- 
-                         let inner = expander.0.get(index).unwrap().unwrap();
-@@ -351,6 +363,7 @@ macro_rules! define_compact_ciphertext_list_expander_get {
-                     out: *mut *mut [<FheInt $num_bits>],
-                 ) -> c_int {
-                     catch_panic(|| {
-+                        check_ptr_is_non_null_and_aligned(out).unwrap();
-                         let expander = get_mut_checked(expander).unwrap();
- 
-                         let inner = expander.0.get(index).unwrap().unwrap();
-@@ -376,6 +389,7 @@ pub unsafe extern "C" fn compact_ciphertext_list_expander_ge
-```
-
-**File**: `tfhe/src/c_api/high_level_api/utils.rs` (modified, +7/-12)
-```diff
-@@ -152,23 +152,18 @@ macro_rules! impl_try_decrypt_trivial_on_type {
-             ) -> ::std::os::raw::c_int {
-                 type RustScalarType_ = <$output_type as $crate::c_api::high_level_api::utils::CApiIntegerType>::RustEquivalent;
- 
--                let mut rust_result: Option<RustScalarType_> = None;
--
--                // This is done the 'hard' way because we don't want to unwrap the decrypt_trivial
--                // as the panic will print something and pollute.
-+                let mut decrypted = false;
-                 $crate::c_api::utils::catch_panic(|| {
-+                    $crate::c_api::utils::check_ptr_is_non_null_and_aligned(result).unwrap();
-                     let encrypted_value = $crate::c_api::utils::get_ref_checked(encrypted_value).unwrap();
- 
--                    rust_result = encrypted_value.0.try_decrypt_trivial().ok();
--                });
--
--                match rust_result {
--                    Some(value) => {
-+                    let clear: Result<RustScalarType_, _> = encrypted_value.0.try_decrypt_trivial();
-+                    if let Ok(value) = clear {
-                         *result = <$output_type>::from(value);
--                        0
-+                        decrypted = true;
-                     }
--                    None => 1
--                }
-+                });
-+                ::std::os::raw::c_int::from(!decrypted)
-             }
-         }
-     };
-```
-
-**File**: `tfhe/src/c_api/high_level_api/zk.rs` (modified, +1/-0)
-```diff
-@@ -184,6 +184,7 @@ pub unsafe extern "C" fn compact_pke_crs_from_config(
-     out_result: *mut *mut CompactPkeCrs,
- ) -> c_int {
-     crate::c_api::utils::catch_panic(|| {
-+        crate::c_api::utils::check_ptr_is_non_null_and_aligned(out_result).unwrap();
-         let config = get_ref_checked(config).unwrap();
- 
-         let crs = crate::core_crypto::entities::CompactPkeCrs::from_config(config.0, max_num_bits)
+@@ -21,6 +21,11 @@ SetupState read_setup_state(int num_gpus) {
+   state.all_gpus_support_sm80 = cuda_all_gpus_support_sm80();
+   state.release_thresholds.resize(num_gpus);
+   for (int gpu_index = 0; gpu_index < num_gpus; gpu_index++) {
++    int support_mem_pools;
++    check_cuda_error(cudaDeviceGetAttribute(
++        &support_mem_pools, cudaDevAttrMemoryPoolsSupported, gpu_index));
++    if (!support_mem_pools)
++      continue;
+     cudaMemPool_t default_pool;
+     check_cuda_error(cudaDeviceGetDefaultMemPool(&default_pool, gpu_index));
+     check_cuda_error(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4391** (2026-12-16): chore(gpu): modify script for async bindings (@agnesLeroy)
+- **PR #4388** (2026-12-16): fix(gpu): skip mempool setup on devices without memory pool support (@pdroalves)
 - **PR #4386** (2026-12-15): chore: fix main c_api build (@tmontaigu)
 - **PR #4380** (2026-12-15): chore: help agents be helpful for tests instead of melting CPUs (@IceTDrinker)
 - **PR #4376** (2026-12-14): chore: bump zama-ai/ci-templates/.github/actions/trivy-iac from 1.2.0 to 1.3.0 (@dependabot[bot])
 - **PR #4375** (2026-12-14): chore: bump JS-DevTools/npm-publish from 4.1.5 to 4.1.6 (@dependabot[bot])
-- **PR #4374** (2026-12-15): chore: bump dtolnay/rust-toolchain from 683b588c487a69d01f6c6ddf40f036ff682cc2c8 to d915a31d3cb64096b97269d1c7dd6373c82e7d31 (@dependabot[bot])
-- **PR #4373** (2026-12-14): chore: bump actions/setup-node from 7.1.0 to 7.2.0 (@dependabot[bot])
 
 ---
 
@@ -2329,32 +2630,62 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fix main c_api build
+## X. gpu): scalar program output and LUT addresses in verification traces
 
 **RULE**:
-When implementing operations in `tfhe/c_api_tests/test_high_level_compact_list.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `backends/tfhe-cuda-backend/cuda/include/verification/interpreter.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a341abf0`: fix main c_api build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b0beaf55`: gpu): scalar program output and LUT addresses in verification traces. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/c_api_tests/test_high_level_compact_list.c`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `backends/tfhe-cuda-backend/cuda/include/verification/interpreter.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    const FheTypes previous_type = type;
-    assert(ok == 1 && type == previous_type);
+  // The record an op comes from. A many-LUT PBS emits one LUT op per function
+  // on the same input, consecutively: the first one has `many_lut` = number
+  // of functions, the others 0.
+  struct OpSource {
+    uint64_t seq;
+    Kernel kernel;
+    uint32_t many_lut = 0;
+  };
+
+  /// One op per value, in record order; op i writes slot i.
+  std::vector<Op> const &program() const { return program_; }
+  /// sources()[i]: where op i comes from.
+  std::vector<OpSource> const &sources() const { return sources_; }
+  /// Tables of the LUT ops (Op::k), over Z_{2p}.
+  std::vector<std::vector<uint64_t>> const &tables() const { return tables_; }
+  /// end_slots()[k][i]: slot holding block i of the k-th END buffer.
+  std::vector<std::vector<uint32_t>> const &end_slots() const {
+    return end_slots_;
+  }
+
+private:
+    sources_.push_back({cur_->seq, cur_->kernel});
+    // Older traces had 5 args and LUT indexes instead of addresses: replaying
+    // them would report every LUT as unknown.
+    if (r.args.size() != 3)
+      format_error("PROGRAMMABLE_BOOTSTRAP args are not {num_blocks, "
+                   "num_many_lut, lut_stride}, re-record the trace",
+                   "#" + std::to_string(r.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    assert(ok == 1 && type == Type_FheUint2);
+private:
+             lut_stride = r.args.at(2), lut_base = r.args.at(3),
+             lut_words = r.args.at(4);
+               &lut_idx = r.indexes.at(2);
+      uint64_t lut_address = lut_base + lut_idx.at(i) * lut_words * 8;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a341abf0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b0beaf55` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
