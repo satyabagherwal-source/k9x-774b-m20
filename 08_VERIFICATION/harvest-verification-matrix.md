@@ -19440,3 +19440,6 @@
 | `CYCLE-20261216-XB6C` | `2026-12-16T14:20:59.220Z` | `baidu/Unlimited-OCR-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-2-learnings.md` | Yes (`f479232f...`) |
 | `CYCLE-20261216-XHPI` | `2026-12-16T14:21:07.686Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14428` | Yes (`6d1b4058...`) |
 | `CYCLE-20261216-XJCG` | `2026-12-16T14:21:09.808Z` | `kubernetes-sigs/aws-load-balancer-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14429` | Yes (`c2d06ebe...`) |
+| `CYCLE-20261216-SWQS` | `2026-12-16T14:45:33.508Z` | `ccore/Qwen3.5-4B-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-3d-coder-learnings.md` | Yes (`4ad34603...`) |
+| `CYCLE-20261216-T4C3` | `2026-12-16T14:45:43.347Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14430` | Yes (`017ca60c...`) |
+| `CYCLE-20261216-TAVI` | `2026-12-16T14:45:51.822Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14431` | Yes (`96264643...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T14:21:20.081Z",
+  "last_updated": "2026-12-16T14:46:00.822Z",
   "total_records": 4220,
   "domains": {
     "A": {
@@ -12051,8 +12051,8 @@
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "repository": "NervJS/taro",
-      "content_hash": "1c3a41615016c1b6c9b64228c227e5de8a2ec6d707c81f2984b35d51cf9cb4ba",
-      "created_at": "2026-12-13T09:11:05.896Z"
+      "content_hash": "e09f073273ed52577c4578ca0267e054b09c5613de18f4f70850ca5db25127a5",
+      "created_at": "2026-12-16T14:45:44.165Z"
     },
     "domain_intelligence-architecture-intelligence-rook-rook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rook-rook-core-invariants",
@@ -12138,8 +12138,8 @@
       "title": "Technical Construction Intelligence: nervjs-taro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-learnings-technical-construction-intelligence-nervjs-taro-learnings-.md",
       "repository": "nervjs-taro-learnings",
-      "content_hash": "d719ca5c2717b2abe337ee104f496c8accee2385cdcf3c5ec0fa8bd4953229fb",
-      "created_at": "2026-12-11T15:03:32.406Z"
+      "content_hash": "966cd3d42263afbfe87bae1551a4a35f8c8377a7a237e61f6ef32e1da5a1a8ed",
+      "created_at": "2026-12-16T14:45:58.414Z"
     },
     "domain_intelligence-architecture-intelligence-krishhgg-insomnia-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-krishhgg-insomnia-core-invariants",
@@ -17983,8 +17983,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "826eb1ea3729386ee927364e280e907a09649eb7956d87b9dee4a80a75cba4c7",
-      "created_at": "2026-12-16T00:50:51.223Z"
+      "content_hash": "72712c8b3feb327904e0bf6f9469bee89550443fec644f30eafcb22568ae1447",
+      "created_at": "2026-12-16T14:45:52.646Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18043,8 +18043,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "ee71c26a0d143a3fa04083303cb005f080984b1e1f3c63f71e10a83997415162",
-      "created_at": "2026-12-14T21:08:49.196Z"
+      "content_hash": "7356b8dc822dfd3c9b239de26258f284984dd68e6160874a87afed06f0644756",
+      "created_at": "2026-12-16T14:46:00.822Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -30807,8 +30807,8 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-3D-Coder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-3d-coder-research-knowledge-intelligence-ccore-qwen3-5-4b-3d.md",
       "repository": "ccore/Qwen3.5-4B-3D-Coder",
-      "content_hash": "8839ffec18ce43091626d26bef900fc3e535368eaf4f1f95dd97510ffdc13eca",
-      "created_at": "2026-12-08T10:47:30.612Z"
+      "content_hash": "55816e165f72018dfe42dc42d0d730c3d4f0489a1f90a1797c796d36d88964fc",
+      "created_at": "2026-12-16T14:45:33.936Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-3d-coder-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-3d-coder-learnings-core-inva",
@@ -30816,8 +30816,8 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-3d-coder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-3d-coder-learnings-research-knowledge-intelligence-hf-ccore-.md",
       "repository": "hf-ccore-qwen3.5-4b-3d-coder-learnings",
-      "content_hash": "910a544eb6b5552b5d2ffe65b87a8bc87350d6628d73aa9d0df393d1ed3e695d",
-      "created_at": "2026-12-08T10:47:41.857Z"
+      "content_hash": "dbdeeccaacf08b377fea9d5aef292c8380fad3497d9cf73e43a9d2d44089f369",
+      "created_at": "2026-12-16T14:45:56.544Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-1-7b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-1-7b-core-invariants",

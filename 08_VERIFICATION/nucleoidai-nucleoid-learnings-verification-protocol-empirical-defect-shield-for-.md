@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T00:37:08.163Z",
+  "timestamp": "2026-12-16T14:46:00.147Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T00:37:08.163Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T14:46:00.147Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `c72f9e76`  
+> **Source Version**: `eec1764a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T00:36:49.253Z  
+> **Timestamp**: 2026-12-16T14:45:49.949Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T00:36:49.246Z  
+> **Harvest Timestamp**: 2026-12-16T14:45:49.944Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -324,6 +324,7 @@ fn source(statement: &Stmt) -> String {
 ### Core Architecture Module: `src/lang/ast/parser/statement.rs`
 ```
 use super::is_assignment::Items;
+use super::return_values::ends_return;
 use super::{ArgumentContext, MAX_NESTING, Parser, Program, STATEMENTS_TOO_DEEP, SupposePremise};
 use crate::error::Result;
 use crate::lang::ast::lexer::{Keyword, Token};
@@ -614,13 +615,10 @@ impl Parser {
     fn return_statement(&mut self) -> Result<Stmt> {
         self.advance();
 
-        if matches!(
-            self.peek(),
-            Token::Newline | Token::Semicolon | Token::Dedent | Token::RightBrace | Token::Eof
-        ) {
+        if ends_return(self.peek()) {
             Ok(Stmt::Return(None))
         } else {
-            Ok(Stmt::Return(Some(self.expression()?)))
+            Ok(Stmt::Return(Some(self.return_value()?)))
         }
     }
 
@@ -631,7 +629,8 @@ impl Parser {
         Ok(Stmt::ValueAssign { target, value })
     }
 
-    fn suppose_statement(&mut sel
+    fn suppose_statement(&mut self, expression: &Expr) -> Result<Option<Stmt>> {
+        if !heads_suppose(
 ```
 
 ### Core Architecture Module: `src/state.rs`
@@ -1759,100 +1758,95 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c72f9e76` (2026-12-14)
-**Commit Message**: Draft NUC 208 List and Population Running Sums
+### Incident Patch 1: `eec1764a` (2026-12-16)
+**Commit Message**: Draft NUC 216 Interactive Sessions After Runs
 
-Category: Utility enhancement, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 2 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, on 14-Dec-2026. No stale Draft was found
-first: the only allocated Draft, NUC 204, was allocated 12.2 hours
-earlier. The token comparison is required for this category in a
-continuous cycle. No NUC proposes running totals; NUC 129 set them aside
-only because its own selection saved more.
+Category: Runtime features, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 16-Dec-2026. No stale Draft was found
+first: NUC 214, another session's, was allocated at 12:11 UTC today. No
+NUC proposes an interactive session after a run; NUC 203 and NUC 205
+both set it aside as another proposal. No accepted test pins -i or
+--interactive.
 
-Requested change: the read-only list query cumsum beside NUC 68's sum.
-- RECEIVER.cumsum() returns the running totals of the receiver's items and
-  RECEIVER.cumsum(selector) those of selector(item); an empty receiver
-  gives [].
-- Each total is sum of the items up to that position, with sum's numeric
-  conversion, left-to-right float addition and undefined handling.
-- Lists however reached and class instance lists in population order, with
-  the shared list-query dependency and rollback rules.
-- No syntax, keyword or error type; property reads, bindings and instance
-  methods named cumsum keep their accepted results.
+Runtime applicability: new_feature. No accepted option opens the
+interactive session after running a program: the accepted binary
+rejects -i and --interactive with a usage error and exit status 2, and
+a file run exits after printing its result. The change adds no syntax,
+so the token comparison is skipped, as NUC 1's matrix requires for a
+brand-new Runtime features proposal in a continuous cycle.
+
+Requested change: the command-line option -i, also --interactive.
+- nucleoid -i FILE runs its sources (files, --stdin, -e texts) exactly
+  as without -i, printing the same output, then opens the interactive
+  session (the line REPL, or the workspace on a terminal unless --plain)
+  on the same runtime, so the prog
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -183,6 +183,7 @@ Created: 31-Jul-2026
- | [190](nuc-0190.md) | List Transposition | Accepted |
- | [192](nuc-0192.md) | List and Population Windows | Accepted |
- | [197](nuc-0197.md) | List and Population Repetition | Accepted |
-+| [208](nuc-0208.md) | List and Population Running Sums | Draft |
+@@ -136,6 +136,7 @@ Created: 31-Jul-2026
+ | [194](nuc-0194.md) | Command-Line Syntax Check | Accepted |
+ | [203](nuc-0203.md) | Multi-File Runs | Accepted |
+ | [215](nuc-0215.md) | Standard Input Programs | Accepted |
++| [216](nuc-0216.md) | Interactive Sessions After Runs | Draft |
  
- ### Reasoning enhancement
+ ### Utility enhancement
  
-@@ -469,6 +470,7 @@ Created: 31-Jul-2026
- | [205](nuc-0205.md) | Inline Program Arguments | Standards Track | Runtime features | Accepted |
- | [206](nuc-0206.md) | Guarded Quantifiers | Standards Track | Reasoning enhancement | Accepted |
- | [207](nuc-0207.md) | Quantifier Binder Groups | Standards Track | Reasoning enhancement | Accepted |
-+| [208](nuc-0208.md) | List and Population Running Sums | Standards Track | Utility enhancement | Draft |
+@@ -485,6 +486,7 @@ Created: 31-Jul-2026
+ | [213](nuc-0213.md) | C# List Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [214](nuc-0214.md) | Kotlin List Method Aliases | Standards Track | Language compatibility | Draft |
+ | [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Accepted |
++| [216](nuc-0216.md) | Interactive Sessions After Runs | Standards Track | Runtime features | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0208.md` (added, +72/-0)
+**File**: `docs/nuc-0216.md` (added, +65/-0)
 ```diff
-@@ -0,0 +1,72 @@
-+# NUC 208 -- List and Population Running Sums
+@@ -0,0 +1,65 @@
++# NUC 216 -- Interactive Sessions After Runs
 +
 +```
-+NUC: 208
-+Title: List and Population Running Sums
++NUC: 216
++Title: Interactive Sessions After Runs
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Utility enhancement
-+Created: 14-Dec-2026
++Category: Runtime features
++Created: 16-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add the read-only list query `cumsum` beside [NUC 68](nuc-0068.md)'s
-+  `sum`: `RECEIVER.cumsum()` returns the list of running totals of the
-+  receiver's items, and `RECEIVER.cumsum(selector)` the running totals of
-+  `selector(item)`. `[3, 1, 4].cumsum()` is `[3, 4, 8]`, and an empty
-+  receiver gives `[]`.
-+  - Each total is what `sum` returns for the items up to and including
-+    that position, with `sum`'s numeric conversion, left-to-right 64-bit
-+    floating-point addition and undefined handling, so the last total of a
-+    nonempty receiver is the receiver's `sum`.
-+  - The receiver is a list, however it is reached, or a class's instance
-+    list in population order, as for the other list and population
-+    queries, and a declaration that uses it updates when the list, the
-+    population or what the selector reads changes.
-+- No syntax, keyword or error type is added. Property reads such as
-+  `xs.cumsum`, bindings, object properties and instance methods named
-+  `cumsum` keep their accepted results.
++- Add the command-line option `-i`, also spelled `--interactive`:
++  `nucleoid -i FILE` runs its sources exactly as `nucleoid FILE` does,
++  printing the same output, and then opens the interactive session on the
++  same runtime instead of exiting. That is the line REPL, or the full-screen
++  workspace on a terminal unless `--plain` is given. The program's
++  declarations, classes, instances and rules are there to query and extend,
++  as `python -i script.py` leaves a script's names in its REPL.
++  - Every source counts: files ([NUC 203](nuc-0203.md)), inline programs
++    ([NUC 205](nuc-0205.md)) and standard input
++    ([NUC 215](nuc-0215.md)). The proposal fixes what follows a run that
++    fails, how `-i` combines with `--check` and `--stdin`, and the exit
++    status.
++- No syntax, keyword, built-in or error type of the language changes.
++  Without `-i` the command line behaves as before. With no source, `-i`
++  opens the session exactly as the bare command does.
 +
 +## Motivation
 +
-+- Running totals are among the most common derived series: a balance after
-+  each transaction, the stock level after each movement, the distance
-+  covered after each leg, the cumulative share used to find where a
-+  threshold is first crossed. Rules over them ask whether a balance ever
-+  goes negative or when a quota is reached.
-+- Today a model spells them with `reduce`, carrying the list built so far
-+  and reading its last item, as in
-+  `xs.reduce((acc, x) -> acc.concat([(acc.length ? acc[acc.length - 1] : 0) + x]), [])`,
-+  or with a comprehension that sums each prefix, which repeats the sum for
-+  every position. Both bury a one-word idea under bookkeeping, and the
-+  population form needs the selector threaded through by hand.
-+- `cumsum` is the name NumPy, pandas, R, Julia and MATLAB give it, and
-+  Kotlin's `runningReduce`, Rust's `scan` and Python's
-+  `itertools.accumulate` compute it; [NUC 129](nuc-0129.md) set running
-+  totals aside only because its own selection saved more. It completes the
-+  `sum` family the way [NUC 114](nuc-0114.md)'s `product` did.
++- A model kept in a file is explored interactively: load it, then ask
++  questions, add instances and watch rules react. Today the session starts
++  empty, and a file run prints one result and exits, so exploring a model
++  means pasting its text into the REPL statement by statement.
++- Entering interactive mode after running a program is the convention of
++  interpreters, such as `python -i`, `irb -r FILE`, `ghci FILE` and
++  `node -i -e`. [NUC 203](nuc-0203.md) and [NUC 205](nuc-0205.md) both
++  set it aside as another proposal.
++- `-i` and `--interactive` are usage errors at the accepted revision, so
++  giving them a meaning changes no accepted output.
 +
 +## Rationale
 +
@@ -1880,403 +1874,505 @@ Requested change: the read-only list query cumsum beside NUC 68's sum.
 
 ---
 
-### Incident Patch 2: `21734444` (2026-12-14)
-**Commit Message**: NUC 207 Quantifier Binder Groups
+### Incident Patch 2: `77c2cfe9` (2026-12-16)
+**Commit Message**: NUC 215 Standard Input Programs
 
-Accepted under the automatic acceptance rule in a continuous cycle: every
-hard criterion passes, every policy check passes, and the independent
-evaluation's overall decision is Accepted. The candidate pins the
-allocation fb94a9e0.
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested.
 
-One all, every or any quantifier may now bind several names, each over its
-own collection: Q a in s, b in t: c builds the tree of
-Q a in s: Q b in t: c, every building all's tree, and a later collection
-may read an earlier name. NUC 206's guard may follow the last group and
-lowers on the innermost quantifier. Groups are read only in a final parse
-run at a comma followed by a name and in, where the accepted parser raised
-"Expected ':' but found ','", so every accepted parse keeps its reading;
-none, the, most, the counting quantifiers and the two-name binder keep
-their errors. The Rust improvement pass moved NUC 206's GUARDED_WORDS into
-the shared QUANTIFIER_WORDS and mentions_quantifiers.
+The binary gains the visible flag --stdin: nucleoid --stdin reads
+standard input to its end as one program and runs it exactly as a file
+holding the same bytes, with the same output, --json/--graph, exit
+status, diagnostics, --max-steps and --now; --check --stdin checks its
+syntax. Sources run as files, then standard input, then -e texts, and
+standard input is named --stdin in multi-source diagnostics. Without the
+flag nothing changes: a pipe without a file still opens the line REPL
+and - still names a file. The library and grammar are unchanged.
 
-Hard criteria, rechecked on the integrated tree:
-- No compile errors: cargo fmt --check, cargo build --all-targets,
-  cargo clippy --all-targets -- -D warnings and git diff --check pass.
-- Every test passes: the full cargo test --no-fai
+Category: Runtime features (uniform draw). Runtime applicability:
+new_feature, verified independently: the accepted binary rejects
+--stdin with exit status 2 and no library API reads standard input.
 
-**File**: `README.md` (modified, +32/-0)
+Hard criteria (frozen candidate, diff sha256 92b2a3b8..., unchanged
+before and after evaluation; integrated unchanged, main had not moved):
+- No compile errors: cargo fmt --chec
+
+**File**: `README.md` (modified, +11/-0)
 ```diff
-@@ -3872,6 +3872,38 @@ back.locked = true
-   the change back and `back` stays unlocked. Once it is closed, locking it
-   stands. See the [root contract](nucleoid.spec.md#guarded-quantifiers).
+@@ -143,6 +143,17 @@ model kept in a file. With several sources, inline texts are named `-e 1`,
+ `-e 2` and so on in errors, an inline text alone opens no REPL, and
+ `--check -e CODE` checks it without running; see [NUC 205](docs/nuc-0205.md).
  
-+## Quantifier binder groups
++`generate | nucleoid --stdin` runs the program piped to it, as `python -` and
++`node -` do: standard input is read to its end and run exactly as
++`nucleoid FILE` runs a file holding the same text, with one result and the
++same `--json` and `--graph` output, errors and exit status, and
++`--check --stdin` checks it without running it. Standard input runs after any
++files and before any `-e` texts, so
++`generate | nucleoid model.nuc --stdin -e 'r.area'` runs a generated program
++against a model kept in a file; with several sources its errors are named
++`--stdin`. Without the flag a pipe still feeds the line REPL and `-` is still
++a file name; see [NUC 215](docs/nuc-0215.md).
 +
-+**Binder groups stop a moving sensor in an armed zone**
-+
-+```nuc
-+class Sensor
-+class Zone
-+Zone(low=0, high=10, armed=true)
-+Zone(low=20, high=30, armed=false)
-+gate = Sensor(at=12, moving=false)
-+Sensor(at=25, moving=true)
-+if any s in Sensor, z in Zone: s.moving and z.armed and z.low <= s.at and s.at <= z.high: throw "intruder"
-+gate.moving = true
-+try: gate.at = 5 catch: assert: [error, gate.at], ["intruder", 12]
-+gate.moving = false
-+gate.at = 5
-+gate.at
-+# return: 5
-+```
-+
-+- [NUC 207](docs/nuc-0207.md) lets one `all`, `every` or `any` bind several
-+  names, each over its own collection:
-+  `any NAME in COLLECTION, NAME in COLLECTION: CONDITION` holds when some
-+  pair of members meets the condition, exactly as the nested
-+  `any NAME in COLLECTION: any NAME in COLLECTION: CONDITION` does.
-+- The standing `if` raises the alarm whenever a moving sensor stands inside
-+  an armed zone. The second sensor moves inside a zone that is not armed,
-+  and the gate stands still outside both, so nothing fires. Once the gate
-+  moves, placing it at `5`, inside the armed zone, rolls the change back and
-+  the gate stays at `12`. Standing still, it may stand there. See the
-+  [root contract](nucleoid.spec.md#quantifier-binder-groups).
-+
- ## Throw expressions
+ ### C-style comments
  
- **Throw expressions reject a parcel packing that has no fee**
+ Hash (`#`) line comments, `//` line comments and non-nesting `/* ... */`
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +56/-53)
+**File**: `docs/README.md` (modified, +26/-2)
 ```diff
-@@ -957,56 +957,59 @@
- {"id":"spec-0957","description":"Nucleoid restricts all and any quantifiers to the members a guard admits","code":"class Worker\nann = Worker(active=true, hours=38, sick=false)\nbo = Worker(active=false, hours=52, sick=true)\ncapped = all w in Worker if w.active: w.hours <= 40\nalert = any w in Worker if w.active: w.sick or w.hours > 50\nassert: [capped, alert], [true, false]\nann.hours = 45\nassert: [capped, alert], [false, false]\nbo.active = true\nassert: [capped, alert], [false, true]\nann.active = false\nbo.active = false\n[capped, alert]","return":"[true,false]"}
- {"id":"spec-0958","description":"Nucleoid skips the condition of a member that a quantifier guard rejects","code":"class Task\nTask(done=true, review={ok: true})\ndraft = Task(done=false, review=null)\napproved = all t in Task if t.done: t.review.ok\nassert: approved, true\ndraft.review = {ok: false}\nassert: approved, true\ndraft.done = true\napproved","return":"false"}
- {"id":"spec-0959","description":"Nucleoid applies guarded quantifiers in class level rules and rolls back a failed statement","code":"class Crew\n$Crew.tired = any m in $Crew.members if m.lead: m.hours > 12 or m.rest < 8\nred = Crew(members=[{lead: true, hours: 10, rest: 9}, {lead: false, hours: 14, rest: 6}])\nblue = Crew(members=[{lead: false, hours: 13, rest: 5}])\nassert: [red.tired, blue.tired], [false, false]\ntry: red.members.push({lead: true, hours: 8, rest: 7}); assert: red.tired, true; throw 1 catch: assert: error, 1\nblue.members.push({lead: true, hours: 13, rest: 9})\n[red.tired, blue.tired]","return":"[false,true]"}
--{"id":"spec-0960","description":"Nucleoid throws from the right of a nullish coalescing and keeps a lookup live","code":"item = \"apple\"\nstock = {apple: 3, pear: 0}[item] ?? throw \"no \" + item\ntry: item = \"kiwi\" catch: assert: [error, item, stock], [\"no kiwi\", \"apple\", 3]\nitem = \"pear\"\nstock","return":"0"}
--{"id":"spec-0961","description":"Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement","code":"class Room\n$Room.area = $Room.width * $Room.depth || throw \"no area for \" + $Room.name\nhall = Room(name=\"hall\", width=4, depth=3)\ntry: Room(name=\"attic\", width=5, depth=0) catch: assert: [error, Room.length], [\"no area for attic\", 1]\ntry: hall.depth = 0 catch: [error, hall.depth, hall.area]","return":"[\"no area for hall\",3,12]"}
--{"id":"spec-0962","description":"Nucleoid throws from a conditional in a lambda body that reads its parameter","code":"xs = [3, 1]\ndoubled = xs.map(x -> x > 0 ? x * 2 : throw \"bad \" + x)\ntry: xs.push(-1) catch: [error, xs, doubled]","return":"[\"bad -1\",[3,1],[6,2]]"}
--{"id":"spec-0963","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-0964","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-0965","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
--{"id":"spec-0966","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
--{"id":"spec-0967","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"{base.value} then {base}\"\nheld = \"${base.
-```
-
-**File**: `dataset/nucleoid.synth.207.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-207-0001","description":"A binder group quantifier checks every pair from two lists","code":"low = [1, 2]\nhigh = [5, 9]\nbelow = all a in low, b in high: a < b\nassert(below, true)\nlow.push(6)\nbelow","return":"false"}
-+{"id":"synth-207-0002","description":"An any quantifier with binder groups finds a pair that sums to a target","code":"xs = [1, 4]\nys = [3, 6]\nhit = any x in xs, y in ys: x + y == 10\nassert(hit, true)\nys.pop()\nhit","return":"false"}
-+{"id":"synth-207-0003","description":"Every with binder groups reads like all over pairs","code":"doors = [{w: 80}, {w: 90}]\nboxes = [{w: 60}, {w: 75}]\nfits = every d in doors, b in boxes: b.w < d.w\nassert(fits, true)\nboxes.push({w: 85})\nfits","return":"false"}
-+{"id":"synth-207-0004","description":"A later binder group ranges over a collection that reads the earlier binder","code":"class Shelf\nShelf(cap=10, books=[{size: 4}, {size: 6}])\nsmall = Shelf(cap=5, books=[{size: 3}])\nok = all s in Shelf, b in s.books: b.size <= s.cap\nassert(ok, true)\nsmall.books.push({size: 7})\nok","return":"false"}
-+{"id":"synth-207-0005","description":"Three binder groups quantify over triples","code":"xs = [1, 2]\nys = [3, 4]\nzs = [5, 6]\nchain = all x in xs, y in ys, z in zs: x < y and y < z\nassert(chain, true)\nzs.push(2)\nchain","return":"false"}
-+{"id":"synth-207-0006","description":"A guard after the last binder group restricts the whole pair","code":"class Task\nclass Worker\nTask(skill=\"weld\", hours=6)\nTask(skill=\"paint\", hours=2)\nann = Worker(skill=\"weld\", hours=8)\nok = all t in Task, w in Worker if t.skill == w.skill: t.hours <= w.hours\nassert(ok, true)\nann.hours = 5\nok","return":"false"}
-+{"id":"synth-207-0007","description":"An any quantifier with binder groups and a guard finds a matching pair","code":"class Seat\nclass Guest\nSeat(row=1, free=false)\nspare = Seat(row=2, free=false)\nGuest(row=2)\nplaced = any s in Seat, g in Guest if s.free: s.row == g.row\nassert(placed, false)\nspare.free = true\nplaced","return":"true"}
-+{"id":"synth-207-0008","description":"A class level rule uses binder groups over two classes","code":"class Pump\nclass Valve\nclass Line\nPump(rate=4)\nValve(limit=9)\nmain = Line(gain=2)\n$Line.safe = all p in Pump, v in Valve: p.rate * $Line.gain <= v.limit\nassert(main.safe, true)\nmain.gain = 3\nmain.safe","return":"false"}
-+{"id":"synth-207-0009","description":"Binder groups nest a quantifier in the condition of another","code":"teams = [[1, 2], [3]]\nlimits = [5, 6]\nok = all l in limits, t in teams: any m in t: m < l\nassert(ok, true)\nteams.push([7])\nok","return":"false"}
-+{"id":"synth-207-0010","description":"A quantifier with binder groups stands in a lambda body and reads its parameter","code":"xs = [2, 3]\nys = [4, 5]\nwithin = d -> all x in xs, y in ys: y - x <= d\nassert(within(3), true)\nwithin(2)","return":"false"}
-+{"id":"synth-207-0011","description":"A later binder group that reuses a name shadows the earlier binder","code":"xs = [1, 5]\nys = [7, 3]\nr = all x in xs, x in ys: x > 2\nassert(r, true)\nys.push(1)\nr","return":"false"}
-+{"id":"synth-207-0012","description":"A standing if with binder groups rolls back a change that breaks a pair rule","code":"class Bed\nclass Patient\nBed(ward=1, oxygen=true)\nbo = Patient(ward=2, needs=true)\nif any b in Bed, p in Patient: p.needs and p.ward == b.ward and not b.oxygen: throw \"no oxygen\"\ntry: Bed(ward=2, oxygen=false) catch: assert(error, \"no oxygen\")\nBed.length","return":"1"}
-```
-
-**File**: `docs/README.md` (modified, +37/-0)
-```diff
-@@ -7280,6 +7280,41 @@ done
- - The authoritative contract is the
-   [guarded quantifiers](../nucleoid.spec.md#guarded-quantifiers) section.
+@@ -8511,8 +8511,8 @@ This document is licensed under the Apache License, Version 2.0. See
+ - Errors raised while a program runs, run-time `SyntaxError`s such as
+   `Cannot assign to [a,b]` included, are out of its reach. `--json`,
+   `--graph`, `--plain`, `--max-steps` and `--now` are accepted and have no
+-  effect, `--check` without a file is a usage error with exit status 2, and
+-  runs without `--check` are unchanged. The
++  effect, `--check` without a file, `-e` or `--stdin` is a usage error with
++  exit status 2, and runs without `--check` are unchanged. The
+   [normative contract](../nucleoid.spec.md#command-line-syntax-check)
+   describes the errors it reports.
  
-+### Quantifier binder groups
+@@ -8558,3 +8558,27 @@ This document is licensed under the Apache License, Version 2.0. See
+   option. The
+   [normative contract](../nucleoid.spec.md#inline-program-arguments) gives
+   the order, names and exit statuses.
 +
-+```
-+slots = [{start: 9, end: 11}, {start: 13, end: 15}]
-+breaks = [{start: 11, end: 12}]
-+open = every s in slots, b in breaks: s.end <= b.start or b.end <= s.start
-+assert: open, true
-+breaks.push({start: 14, end: 16})
-+open
-+```
++## Standard input programs
 +
-+- This is the complete
-+  `Nucleoid quantifies over several binder groups at once`
-+  program in `tests/reference.md`, without its title and expected-return
-+  metadata; it returns `false`.
-+- [NUC 207](nuc-0207.md) lets one `all`, `every` or `any` bind several
-+  names, each over its own collection, separated by commas. `open` above
-+  states that no slot overlaps a break: every pair of a slot and a break
-+  keeps them apart, until a break from `14` to `16` overlaps the second
-+  slot.
-+- A quantifier with groups is exactly the same quantifier nested once per
-+  group, left to right: `all x in xs, y in ys: P` is
-+  `all x in xs: all y in ys: P`, whose rendering graph keys and `why` show,
-+  with its evaluation order, short-circuiting and dependencies. A later
-+  group's collection may read an earlier binder, as in
-+  `all t in Team, w in t.members: w.hours <= t.limit`, and a guard after
-+  the last group restricts the whole tuple.
-+- Only `all`, `every` and `any` take groups; the two-name binder
-+  `all a, b in xs` is not added, `none`, `the`, `most` and the counting
-+  quantifiers keep their accepted errors after a comma, and mustache
-+  groups never read binder groups.
-+- The authoritative contract is the
-+  [quantifier binder groups](../nucleoid.spec.md#quantifier-binder-groups)
-+  section.
-+
- ### Hypotheticals
- 
- - `suppose PREMISE:` followed by a suite runs the premise statement and the
-@@ -7860,6 +7895,8 @@ the name in collection: condition     the one member that meets the condition, e
- most name in collection: condition    true when the condition holds for more than half of the members (NUC 202)
- all name in coll if guard: condition  the condition holds for every member that passes the guard (NUC 206)
- any name in coll if guard: condition  some member passes the guard and meets the condition (NUC 206)
-+all x in xs, y in ys: condition       the condition holds for every pair of members (NUC 207)
-+any x in xs, y in ys: condition       some pair of members meets the condition (NUC 207)
- (all name in collection: condition)   parenthesize to combine with what follows (NUC 62)
- suppose premise: suite                run premise and suite, then roll both back (NUC 65)
- suppose: suite                        a hypothetical without a premise (NUC 65)
-```
-
-**File**: `docs/examples.md` (modified, +30/-0)
-```diff
-@@ -5318,6 +5318,36 @@ ready
-   until an unfit starter joins it. See [NUC 206](nuc-0206.md) and the
-   [root contract](../nucleoid.spec.md#guarded-quantifiers).
- 
-+## Quantifier binder groups
-+
-+**Binder groups find the teams whose members can work every shift**
-+
-+```nuc
-+class Shift
-+class Team
-+Shift(start=8, end=12)
-+late = Shift(start=14, end=18)
-+red = Team(members=[{start: 8, end: 18}, {start: 6, end: 20}])
-+blue = Team(members=[{start: 8, end: 16}])
-+ready = Team.filter(t -> all m in t.members, s in Shift: m.start <= s.start and s.end <= m.end)
-+assert: ready, [red]
-+late.end = 16
-+assert: ready, [red, blue]
-+blue.members.push({start: 9, end: 20})
-+ready.length
-+# return: 1
-+```
-+
-+- `ready` keeps every team each of whose members can work every shift: one
-+  `all` binds a member of the team and a shift, and the member's hours
-+  must cover the shift's. The first group's collection reads the
-+  callback's parameter `t` in place.
-+- Red's members both cover both shifts; blue's only member leaves at `16`,
-+  before the late shift ends at `18`. Ending the late shift at `16` makes
-+  blue ready too, until a member who starts at `9`, after the early shift
-+  starts, joins it. See [NUC 207](nuc-0207.md) and the
-+  [root contract](../nucleoid.spec.md#quantifier-binder-groups).
-+
- ## Throw expressions
- 
- **Throw expressions keep empty shifts out of the hours total**
++- [NUC 215](nuc-0215.md) lets a script or an agent pipe a program in, as
++  `python -` and `node -` read one: `generate | nucleoid --stdin` reads
++  standard input to its end and runs it exactly as `nucleoid FILE` runs a
++  file that holds the same text, with the same result, `--json` and
++  `--graph` output, errors and exit status, under `--max-steps` and `--now`.
++- Standard input is decoded as a file is, as UTF-8 and otherwise unchanged,
++  and empty input is an empty program. Input that cannot be read or is not
++  UTF-8 fails as an unreadable file does, with
++  `nucleoid: cannot read --stdin: <reason>` and exit status 1.
++- Standard input is one more source of a
++  [multi-file run](#multi-file-runs): it runs after every file and before
++  every [inline text](#inline-program-arguments), wherever `--stdin`
++  stands, so `generate | nucleoid model.nuc --stdin -e 'r.area'` loads a
++  model, runs the generated program and asks its question. With several
++  sources, its errors and failed assertions are named `--stdin`.
++- `nucleoid --check --stdin` checks the text without running it. With
++  `--stdin` no REPL or workspace opens; on a terminal, the program is what
++  is typed until the end of input. Without it nothing changes: a pipe still
++  feeds the line REPL, and `-` still names a file. The
++  [normative contract](../nucleoid.spec.md#standard-input-programs) gives
++  the order, names and exit statuses.
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -218,7 +218,7 @@ Created: 31-Jul-2026
- | [204](nuc-0204.md) | All-Distinct Quantifiers | Draft |
- | [205](nuc-0205.md) | Inline Program Arguments | Accepted |
- | [206](nuc-0206.md) | Guarded Quantifiers | Accepted |
--| [207](nuc-0207.md) | Quantifier Binder Groups | Draft |
-+| [207](nuc-0207.md) | Quantifier Binder Groups | Accepted |
+@@ -135,7 +135,7 @@ Created: 31-Jul-2026
+ | [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
+ | [194](nuc-0194.md) | Command-Line Syntax Check | Accepted |
+ | [203](nuc-0203.md) | Multi-File Runs | Accepted |
+-| [215](nuc-0215.md) | Standard Input Programs | Draft |
++| [215](nuc-0215.md) | Standard Input Programs | Accepted |
  
- ### Language compatibility
+ ### Utility enhancement
  
-@@ -468,7 +468,7 @@ Created: 31-Jul-2026
- | [204](nuc-0204.md) | All-Distinct Quantifiers | Standards Track | Reasoning enhancement | Draft |
- | [205](nuc-0205.md) | Inline Program Arguments | Standards Track | Runtime features | Accepted |
- | [206](nuc-0206.md) | Guarded Quantifiers | Standards Track | Reasoning enhancement | Accepted |
--| [207](nuc-0207.md) | Quantifier Binder Groups | Standards Track | Reasoning enhancement | Draft |
-+| [207](nuc-0207.md) | Quantifier Binder Groups | Standards Track | Reasoning enhancement | Accepted |
+@@ -484,7 +484,7 @@ Created: 31-Jul-2026
+ | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [213](nuc-0213.md) | C# List Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [214](nuc-0214.md) | Kotlin List Method Aliases | Standards Track | Language compatibility | Draft |
+-| [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Draft |
++| [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Accepted |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0207.md` (modified, +624/-5)
+**File**: `docs/nuc-0215.md` (modified, +527/-8)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 207
- Title: Quantifier Binder Groups
+ NUC: 215
+ Title: Standard Input Programs
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Reasoning enhancement
- Created: 14-Dec-2026
-@@ -65,19 +65,638 @@ Created: 14-Dec-2026
+ Category: Runtime features
+ Created: 16-Dec-2026
+@@ -20,12 +20,25 @@ Created: 16-Dec-2026
+   syntax without running it, as `--check FILE` does.
+   - Beside files ([NUC 203](nuc-0203.md)) and inline programs
+     ([NUC 205](nuc-0205.md)), standard input is one more source of the same
+-    run, in a position the proposal fixes, and a diagnostic names standard
+-    input where a file's would name the file.
++    run. It runs after every file and before every inline text, wherever
++    `--stdin` stands, so `generate | nucleoid model.nuc --stdin -e 'r.area'`
++    loads the model, runs the generated program and then asks its question.
++  - Standard input is decoded exactly as a file is, and with no other
++    source it prints exactly what a run of such a file prints. With several
++    sources, a diagnostic names standard input `--stdin` where a file's
++    would name the file, as in
++    `--stdin: ReferenceError: total is not defined (line 1, column 1)`, and
++    input that cannot be read or is not UTF-8 prints
++    `nucleoid: cannot read --stdin: <reason>`.
+ - No syntax, keyword, built-in or error type of the language changes.
+   Without `--stdin` the command line behaves as before: a pipe without a
+   file still opens the line-oriented REPL, and `-` still names a file
+-  called `-`.
++  called `-`. `--help` gains one line, for `--stdin` with
++  `Read a program from standard input`, after `--check`, and every other
++  line keeps its text and place.
++- No accepted option, API or program runs standard input as one program,
++  so the runtime applicability is `new_feature` and the token comparison
++  is skipped entirely, not passed.
+ 
+ ## Motivation
+ 
+@@ -45,19 +58,525 @@ Created: 16-Dec-2026
  
  ## Rationale
  
 -- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft to pick up, NUC 204's claim being 10.7 hours old, and drew
-+  Reasoning enhancement with one uniform draw over the five categories that
-+  NUC 1's registry marks eligible for automatic selection, index 3 with
-+  probability 1/5, with no redraw. It recorded the requested change in the
-+  allocation commit `fb94a9e0`, which this revision pins and whose parent
-+  `10f352ac` is NUC 206's outcome. Binding several variables under one
-+  quantifier is nested quantification over tuples, a reasoning form, so it
-+  belongs with [NUC 62](nuc-0062.md), [NUC 176](nuc-0176.md),
-+  [NUC 189](nuc-0189.md), [NUC 202](nuc-0202.md) and
-+  [NUC 206](nuc-0206.md). This is a continuous cycle, so the token
-+  non-regression gate is required. Neither the ARC-requested nor the
-+  user-requested basis applies, and runtime applicability does not apply
-+  to this category.
-+- **Lowering, not a new node.** A quantifier with groups builds the tree of
-+  its nested spelling: one `Expr::Quantified` per group, each with the same
-+  quantifier, the first group outermost, and the condition, with any guard
-+  lowered as [NUC 206](nuc-0206.md) lowers it, on the innermost one. The
-+  nested trees already evaluate a later collection once for each tuple of
-+  earlier members, with their binders bound, short-circuit at the deciding
-+  tuple and record exactly the reads they make, so the requested meaning,
-+  its dependencies, its null settling and its errors are exactly theirs.
-+  This needs no field in the public `Expr::Quantified`, no change to
-+  evaluation, dependency analysis, rendering or the REPL, and keeps one
-+  meaning for each program the nested spelling already writes.
-+- **The group run.** Following [NUC 189](nuc-0189.md) through
-+  [NUC 206](nuc-0206.md), groups are read only in a final parse run after
-+  every accepted run, the guard run included, has failed. A comma after a
-+  quantifier's collection was always an error at the accepted revision,
-+  but the accepted parse sequence has fallbacks: a mustache group that
-+  fails to parse is text, and a quantifier at the top level of a template
-+  interpolation is not recognized, so `` `${all x in xs, y in ys: x}` ``
-+  reads the variable `all`. Reading groups in the accepted runs could turn
-+  such inputs into quantifiers; the group run keeps them, and every input
-+  that any earlier run parses keeps that parse.
-+- **Scope: `all`, `every` and `any`.** For these, nesting the same
-+  quantifier once per group states the claim about tuples: every tuple
-+  meets the condition, or some tuple does. The other binder forms keep
-+  their accepted errors after a comma:
-+  - `none x in xs: none y in ys: P` holds when every `x` has no partner,
-+    which is not "no pair meets `P`", so a grouped `none` would mean either
-+    something its nested spelling does not or something no other group
-+    does;
-+  - `the`, `most` and the counting quantifiers count members of one
-+    collection; over tuples they would count pairs, a meaning that needs a
-+    proposal of its own;
-+  - the two-name binder `all a, b in C: P` stays out, as
-+    [NUC 176](nuc-0176.md) set it aside: a two-name `for` header binds an
-+    object's key and value, so a pairwise reading would contradict it.
-+- **Guards.** A guard after the last group restricts the whole tuple,
-+  because it lowers on the innermost quantifier, where every binder is
-+  bound. A guard after an earlier group would restrict only a prefix of
-+  the tuple, which the nested spelling already writes as a guard on that
-+  level; it keeps the accepted error at the comma after it.
-+- **Token comparison.** NUC 1's matrix requires the comparison for a
-+  Reasoning enhancement in a continuous cycle. Every new case has a
-+  behavior-equivalent counterpart in accepted syntax among the extra
-+  baselines, with the case's document, title, canonical assertions and
-+  expected return, written as the most compact accepted spelling of the
-+  whole program that was found. The independent evaluation measures the
-+  comparison; this document claims no result of it.
-+- **The counterpart standard.** A counterpart builds the case's classes,
-+  instances, properties and variables with their values and keeps its
-+  assertions, and may spell each claim in any accepted way. The families
-+  searched for every case are nested quantifiers with every quantifier
-+  word, `none` and `not any` with the negated claim, `not all` for `any`,
-+  [NUC 206](nuc-0206.md)'s guard on either level, hoisting a part that
-+  reads only an outer binder out of the inner quantifier, `this` for a
-+  bare `$Class`, 
++- **A flag.** Standard input is one stream, so naming it takes no value:
++  `--stdin` is a flag like `--check` and `--json`. It is `eslint --stdin`'s
++  spelling, reads as what it does, and is a usage error at the accepted
++  revision, so no accepted command line changes meaning.
++- **Read to the end, then run.** The text is read until the end of input
++  and then compiled and run as a file's text is, through
++  `CompiledProgram::new` and `Runtime::run_compiled`. Running statements as
++  they arrive is what the line REPL already does; a whole-text run is what
++  a file run does, and what a pipeline needs: compile-first, one result
++  and one exit status.
++- **Decoded as a file is.** The binary reads a file with
++  `std::fs::read_to_string`, which checks that the bytes are UTF-8 and
++  changes nothing else, and reads standard input with
++  `std::io::read_to_string`, which makes the same check with the same
++  error. A byte order mark therefore stays in the text, where the lexer
++  reports it as it does at the start of a file, and CRLF line breaks reach
++  the lexer as a file's do. Stripping a BOM or translating line breaks for
++  standard input alone would make `--stdin` and a file holding the same
++  bytes disagree.
++- **After the files, before the inline texts.** Files hold the models that
++  stay, an inline text holds the question asked of them
++  ([NUC 205](nuc-0205.md)), and standard input holds what another program
++  generates: a scenario, facts or a whole model. Running it between them
++  keeps both accepted rules, files first and inline texts last, and serves
++  the common pipelines: `generate | nucleoid model.nuc --stdin` runs
++  generated facts against a stored model, and
++  `generate | nucleoid --stdin -e 'question'` asks a question of a
++  generated model.
++  - Ordering by argument position, as `cat a - b` does, was set aside for
++    the reason NUC 205 gives: no accepted option's meaning depends on where
++    it stands.
++  - Running standard input first would load a generated program before the
++    model it is written against; running it last would let it replace the
++    printed answer of an inline question.
++- **Named `--stdin`.** With several sources, a diagnostic needs the source
++  it belongs to. A file is named by its path as given, and an inline text
++  by the option that introduced it and its position, `-e N`. Standard
++  input has no path and one position, so it is named by the option that
++  introduced it, `--stdin`: short, the text the user typed, and a file's
++  name only when that file is given after `--`, as `-- --stdin`.
++  - `<stdin>` and `standard input` were set aside because each is a file
++    path a user can type as it is, and `-` already names the file `-`.
++  - The read error uses the same name,
++    `nucleoid: cannot read --stdin: <reason>`, so every diagnostic names
++    standard input one way.
++  - A lone source stays unprefixed, so `nucleoid --stdin` prints exactly
++    what `nucleoid FILE` prints.
++- **Loaded in turn.** Every source is read and compiled, in order, bef
 ```
 
-**File**: `docs/nucleoid.ebnf` (modified, +58/-5)
+**File**: `nucleoid.spec.md` (modified, +75/-2)
 ```diff
-@@ -1276,7 +1276,7 @@ arrowBody
- 
- /* EVERY builds the ALL node and renders as 'all' (NUC 98). */
- quantified
--    ::= (ALL | EVERY | ANY) name IN clauseExpression quantifierGuard? COLON expression
-+    ::= (ALL | EVERY | ANY) name IN clauseExpression binderGroup* quantifierGuard? COLON expression
- 
- /*
-  * Guarded-quantifier contract (NUC 206):
-@@ -1302,6 +1302,35 @@ quantified
- quantifierGuard
-     ::= IF clauseExpression                    /* lowered into the condition */
- 
-+/*
-+ * Quantifier-binder-group contract (NUC 207):
-+ * - It is read only in the group run of the parse-pass contract. A mustache
-+ *   group never reads it, and the top level of an interpolation recognizes
-+ *   no quantified at all.
-+ * - A binderGroup is read only when the token after a collection is COMMA
-+ *   and the two after it are a name and IN, where the accepted parser
-+ *   raised "Expected ':' but found ','". Any other COMMA there keeps that
-+ *   error, so 'all x in xs, y: x' and 'all x in xs, y in ys,: x' report it
-+ *   at that COMMA, and the two-name binder 'all a, b in xs: e' keeps
-+ *   "Unexpected ','". Each group's collection is the accepted
-+ *   clauseExpression, so a COMMA inside its own brackets or call is its own.
-+ * - A quantifierGuard follows only the last group; an IF after an earlier
-+ *   group is read as that group's guard, and the COMMA after it keeps
-+ *   "Expected ':' but found ','".
-+ * - It adds no token, keyword or node. 'Q a IN s, b IN t: c' builds the tree
-+ *   of 'Q a IN s COLON Q b IN t COLON c', one Expr::Quantified per group
-+ *   with the same Quantifier, EVERY building ALL, the first group
-+ *   outermost; a quantifierGuard lowers on the innermost one, as in NUC 206.
-+ *   Rendering, graph keys and the 'rule' text are that nested tree's.
-+ * - Each group after the first is read inside one level of the nesting
-+ *   guard, so too many groups raise "Expressions are nested too deeply".
-+ * - noneQuantifier, definiteDescription, mostQuantifier and
-+ *   countingQuantifier take no binderGroup; a COMMA after their collection
-+ *   keeps its accepted reading and error.
-+ */
-+binderGroup
-+    ::= COMMA name IN clauseExpression          /* nests the same quantifier */
+@@ -37261,8 +37261,9 @@ assert(solo.map(s -> s.node), ["alone"])
+   accepted and have no effect. Clap still validates their values and its
+   other usage rules, and fails with its usage error and exit status 2
+   before the file is read.
+-- `--check` needs a file or, under [NUC 205](docs/nuc-0205.md), an inline
+-  text given with `-e`. Without either, clap fails with
++- `--check` needs a source: a file, an inline text given with `-e` under
++  [NUC 205](docs/nuc-0205.md), or standard input given with `--stdin` under
++  [NUC 215](docs/nuc-0215.md). Without one, clap fails with
+   `error: the following required arguments were not provided:`, naming
+   `<FILE>`, and exit status 2, so no REPL or workspace opens.
+ - `--help` lists `--check` with `Check the file's syntax without running it`.
+@@ -37327,6 +37328,8 @@ assert(solo.map(s -> s.node), ["alone"])
+   texts, in command-line order, wherever the options stand: so
+   `nucleoid -e 'r.area' model.nuc scenario.nuc` runs `model.nuc`, then
+   `scenario.nuc`, then `r.area`. A file named `-e` still runs after `--`.
++  [Standard input](#standard-input-programs), given with `--stdin`, runs
++  between the files and the inline texts.
+ - Every source then follows the rules of a
+   [multi-file run](#multi-file-runs): every file is read and every source
+   compiled, in order, before any runs, and the first that cannot be read
+@@ -37365,3 +37368,73 @@ assert(solo.map(s -> s.node), ["alone"])
+   at the accepted revision, both were the usage error
+   `error: unexpected argument '-e' found` with exit status 2. No syntax,
+   keyword, lexer token, built-in, library API or dependency is added.
 +
- /*
-  * Counting-quantifier contract (NUC 176):
-  * - It is read only in the counting run of the parse-pass contract, where
-@@ -2296,6 +2325,18 @@ REGEX_ESCAPE
-  * 'ok = all x in xs if: x' reports the guard run's "Unexpected ':'", which
-  * lies further than the accepted error at the IF. Every input that an earlier run parses keeps its parse,
-  * and so does every expressionInput.
-+ * Only when that entire sequence fails, the guard run included, and the
-+ * tokens hold ALL, EVERY or ANY followed by a name and IN, or a template
-+ * whose text holds 'all', 'every' or 'any', and they hold COMMA, or a
-+ * template whose text holds ',', the whole sequence runs once more from a
-+ * fresh parser, with the original tokens and physical-line metadata,
-+ * reading everything the guard run reads and the binderGroup of NUC 207:
-+ * the group run. Every restart, rewind, probe, tentative statement, range
-+ * run, ISOLATED run and interpolation of that run reads all fourteen. Its
-+ * first success is the result. When it fails too, its error replaces the
-+ * error above only when it lies further into the source, by line and
-+ * column. Every input that an earlier run parses keeps its parse, and so
-+ * does every expressionInput.
-  *
-  * Mustache-interpolation contract (NUC 187), for a quotedString and a
-  * stringTemplate: read the raw text from the left, taking each ESCAPE as a
-@@ -2317,15 +2358,16 @@ REGEX_ESCAPE
-  * as an implicitTarget does. A group never reads an implicitTarget itself.
-  * A group's own sequence ends with the pattern run and never takes the
-  * none run, the indexed run, the starred run, the described run, the
-- * rowed run, the picked run, the most run, the throw run or the guard
-- * run, even in a
-+ * rowed run, the picked run, the most run, the throw run, the guard run
-+ * or the group run, even in a
-  * program that those runs read, so a group such as '{{(none x in xs: x)}}'
-  * is text (NUC 189), and so are
-  * '{{ ((n) -> { repeat n as k: pass; return k })(3) }}' (NUC 195),
-  * '{{ {**o}.a }}' (NUC 196), '{{(the x in xs: x)}}' (NUC 198),
-  * '{{[1; 2]}}' (NUC 199), '{{ o.{a} }}' (NUC 201),
-- * '{{(most x in xs: x)}}' (NUC 202), '{{x ?? throw "a"}}' (NUC 200) and
-- * '{{(all x in xs if x > 1: x)}}' (NUC 206),
-+ * '{{(most x in xs: x)}}' (NUC 202), '{{x ?? throw "a"}}' (NUC 200),
-+ * '{{(all x in xs if x > 1: x)}}' (NUC 206) and
-+ * '{{(all x in xs, y in ys: x < y)}}' (NUC 207),
-  * while '{{ {...o}.a }}' interpolates.
-  *
-  * Limits:
-@@ -2388,6 +2430,9 @@ REGEX_ESCAPE
-  * all n in s if g: c       -> all n in s: not (g) or (c), in the guard run
-  *                             (NUC 206); also every n in s if g: c.
-  * any n in s if g: c       -> any n in s: (g) and (c), in the guard run.
-+ * all a in s, b in t: c    -> al
++## Standard input programs
++
++- [NUC 215](docs/nuc-0215.md) lets the command line read a program from
++  standard input. `nucleoid --stdin` reads standard input to its end as one
++  program text and runs it exactly as `nucleoid FILE` runs a file that holds
++  the same bytes, so `generate | nucleoid --stdin --json` prints the result
++  of the program that `generate` writes, as JSON.
++- `--stdin` is a flag and takes no value. Standard input is read as bytes
++  until its end and decoded as a file is: the bytes must be UTF-8 and
++  nothing else changes, so a byte order mark reaches the lexer, which
++  reports it as it reports one at the start of a file, and CRLF line breaks
++  read as in a file. Empty input is an empty program, which prints `null`,
++  as an empty file does.
++- With standard input as its only source, the invocation prints exactly
++  what a run of a file that holds the same bytes prints, on standard output
++  and standard error, with the same exit status: the result, with `--json`
++  as JSON, then the graph with `--graph`, then the failed assertions, or
++  the compile or run error that ends the run. `--max-steps N` bounds the
++  run and `--now TIME` fixes its clock. Its errors and failed assertions
++  carry no name.
++- Standard input that cannot be read, or whose bytes are not UTF-8, prints
++  `nucleoid: cannot read --stdin: <reason>`, as in
++  `nucleoid: cannot read --stdin: stream did not contain valid UTF-8`, and
++  exits with status 1, as a file that cannot be read does; nothing runs.
++- Standard input is one more source of a [multi-file run](#multi-file-runs).
++  The sources of an invocation are its files, in command-line order, then
++  standard input, then its [inline texts](#inline-program-arguments), in
++  command-line order, wherever `--stdin` stands. So
++  `generate | nucleoid model.nuc --stdin -e 'r.area'` runs `model.nuc`, then
++  the program that `generate` writes, then `r.area`.
++- Every source is read and compiled, in order, before any runs, standard
++  input when its turn comes: the first source that cannot be read or does
++  not compile ends the invocation with exit status 1, and standard input is
++  not read when a file before it fails. Each source then runs as its own
++  run with `Runtime::run_compiled`, with its own transaction, step count
++  under `--max-steps`, deferred suites and positions counted from its own
++  first line, so a top-level `return` ends only its own source. The first
++  run that fails ends the invocation with exit status 1; on success the
++  last source's result is printed, then the graph with `--graph`, then the
++  failed assertions of every source in source order.
++- With several sources, standard input is named `--stdin` in its errors and
++  failed assertions, as a file is named by its path and an inline text by
++  `-e N`: `--stdin: ReferenceError: total is not defined (line 1, column 1)`
++  and `--stdin: assertion failed: expected 5, got 2`.
++- An invocation with `--stdin` and no file runs its sources and exits. It
++  opens neither the line REPL nor the full-screen workspace, and `--plain`
++  has no effect. When standard input is a terminal, the program is the
++  text typed until the terminal signals the end of input.
++- `nucleoid --check --stdin`, alone or with files and inline texts, reads
++  and compiles every source as a run does 
+```
+
+**File**: `src/main.rs` (modified, +9/-2)
+```diff
+@@ -105,6 +105,9 @@ struct Cli {
+     #[arg(long, help = "Check the file's syntax without running it")]
+     check: bool,
+ 
++    #[arg(long, help = "Read a program from standard input")]
++    stdin: bool,
++
+     #[arg(
+         short = 'e',
+         long = "eval",
+@@ -118,7 +121,7 @@ struct Cli {
+ impl Cli {
+     fn parse_checked() -> Self {
+         let cli = Self::parse();
+-        if cli.check && cli.file.is_none() && cli.eval.is_empty() {
++        if cli.check && cli.origins().next().is_none() {
+             let command = Self::command().mut_arg("check", |arg| arg.requires("file"));
+             if let Err(error) = command.try_get_matches() {
+                 error.exit();
+@@ -133,12 +136,13 @@ impl Cli {
+             .iter()
+             .chain(&self.files)
+             .map(|path| Origin::File(path));
++        let stdin = self.stdin.then_some(Origin::Stdin);
+         let inline = self
+             .eval
+             .iter()
+             .zip(1..)
+             .map(|(text, position)| Origin::Inline { position, text });
+-        files.chain(inline)
++        files.chain(stdin).chain(inline)
+     }
+ }
+ 
+@@ -207,13 +211,15 @@ impl Naming {
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ enum Origin<'input> {
+     File(&'input Path),
++    Stdin,
+     Inline { position: usize, text: &'input str },
+ }
+ 
+ impl<'input> Origin<'input> {
+     fn read(self) -> io::Result<Cow<'input, str>> {
+         match self {
+             Self::File(path) => std::fs::read_to_string(path).map(Cow::Owned),
++            Self::Stdin => io::read_to_string(io::stdin()).map(Cow::Owned),
+             Self::Inline { text, .. } => Ok(Cow::Borrowed(text)),
+         }
+     }
+@@ -223,6 +229,7 @@ impl Display for Origin<'_> {
+     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+         match self {
+             Self::File(path) => path.display().fmt(formatter),
++            Self::Stdin => formatter.write_str("--stdin"),
+             Self::Inline { position, .. } => write!(formatter, "-e {position}"),
+         }
+     }
+```
+
+**File**: `tests/standard_input_programs.rs` (added, +497/-0)
+```diff
+@@ -0,0 +1,497 @@
++use std::io::{ErrorKind, Write};
++use std::path::PathBuf;
++use std::process::{Command, Output, Stdio};
++
++const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
++const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
++const NONE: &[&str] = &[];
++const BANNER: &str = "🌿 Nucleoid - Logic Language for World Models\n🌎 Inspired by Nature\nType .help for available commands.\n";
++const GRAPH: &str =
++    "2\n\nlogic graph (2 nodes)\n  x [variable]\n    updates  y\n  y [variable]\n    reads    x\n";
++
++struct Workspace {
++    root: PathBuf,
++}
++
++impl Workspace {
++    fn new(label: &str) -> Self {
++        let root = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!(
++            "nucleoid-standard-input-programs-{label}-{}",
++            std::process::id()
++        ));
++        std::fs::create_dir_all(&root).unwrap();
++        Self { root }
++    }
++
++    fn file(&self, name: &str, source: impl AsRef<[u8]>) -> &Self {
++        std::fs::write(self.root.join(name), source).unwrap();
++        self
++    }
++
++    fn run(&self, arguments: &[&str], input: impl AsRef<[u8]>) -> Output {
++        let mut child = Command::new(env!("CARGO_BIN_EXE_nucleoid"))
++            .current_dir(&self.root)
++            .args(arguments)
++            .stdin(Stdio::piped())
++            .stdout(Stdio::piped())
++            .stderr(Stdio::piped())
++            .spawn()
++            .unwrap();
++        let mut stdin = child.stdin.take().unwrap();
++        if let Err(error) = stdin.write_all(input.as_ref()) {
++            assert_eq!(error.kind(), ErrorKind::BrokenPipe, "{error}");
++        }
++        drop(stdin);
++        child.wait_with_output().unwrap()
++    }
++
++    #[track_caller]
++    fn run_like_a_file(&self, options: &[&str], source: impl AsRef<[u8]>) -> Output {
++        self.file("program.nuc", &source);
++        let from_file = self.run(&[options, &["program.nuc"]].concat(), "");
++        let from_stdin = self.run(&[options, &["--stdin"]].concat(), &source);
++        assert_eq!(
++            from_stdin.status.code(),
++            from_file.status.code(),
++            "{options:?} {from_stdin:?} {from_file:?}"
++        );
++        assert_eq!(from_stdin.stdout, from_file.stdout, "{options:?}");
++        assert_eq!(from_stdin.stderr, from_file.stderr, "{options:?}");
++        from_stdin
++    }
++}
++
++impl Drop for Workspace {
++    fn drop(&mut self) {
++        std::fs::remove_dir_all(&self.root).unwrap();
++    }
++}
++
++fn text(bytes: &[u8]) -> &str {
++    std::str::from_utf8(bytes).unwrap()
++}
++
++#[track_caller]
++fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
++    assert_eq!(output.status.code(), Some(code), "{output:?}");
++    assert_eq!(text(&output.stdout), stdout, "{output:?}");
++    assert_eq!(text(&output.stderr), stderr, "{output:?}");
++}
++
++#[test]
++fn standard_input_runs_as_a_file_holding_the_same_bytes() {
++    let workspace = Workspace::new("file");
++    for (source, code, stdout, stderr) in [
++        ("x = 2\nx * 21\n", 0, "42\n", ""),
++        (
++            "missing",
++            1,
++            "",
++            "ReferenceError: missing is not defined (line 1, column 1)\n",
++        ),
++        (
++            "x = 1\nassert(x, 2)\nx",
++            1,
++            "1\n",
++            "assertion failed: expected 2, got 1\n",
++        ),
++        (
++            "y = 1\nx = [1,, 2]",
++            1,
++            "",
++            "SyntaxError: Unexpected ',' (line 2, column 10)\n",
++        ),
++        ("a = 1\nreturn a\na = 5", 0, "1\n", ""),
++        ("items = [1, 2]\nitems.push(3)\nitems", 0, "1,2,3\n", ""),
++        ("name = \"héllo 🌿\"\nname", 0, "héllo 🌿\n", ""),
++        ("text = \"a\u{0}b\"\ntext.length", 0, "3\n", ""),
++    ] {
++        assert_output(
++            &workspace.run_like_a_file(&[], source),
++            code,
++            stdout,
++            stderr,
++        );
++    }
++    let filler = "# filler line\n".repeat(20_000);
++    assert_output(
++        &workspace.run_like_a_file(&[], format!("{filler}x = 2\nx * 21")),
++        0,
++        "42\n",
++        "",
++    );
++}
++
++#[test]
++fn standard_input_honours_every_run_option() {
++    let workspace = Workspace::new("options");
++    let room = format!("{MODEL}\nr = Room(width=2, depth=3)\nr");
++    let steps = "x = 1\ny = x + 1\nz = y + 1\nz";
++    for (options, source, code, stdout, stderr) in [
++        (NONE, room.as_str(), 0, "[object r]\n", ""),
++        (
++            &["--json"][..],
++            room.as_str(),
++            0,
++            "{\"area\":6.0,\"depth\":3.0,\"id\":\"r\",\"width\":2.0}\n",
++            "",
++        ),
++        (&["--json"][..], "x = 2\nx * 21", 0, "42.0\n", ""),
++        (&["--graph"][..], "x = 1\ny = x + 1\ny", 0, GRAPH, ""),
++        (&["--max-steps", "4"][..], steps, 0, "3\n", ""),
++        (
++            &["--max-steps", "3"][..],
++            steps,
++            1,
++            "",
++            "TypeError: Step limit exceeded (line 4, column 1)\n",
 ```
 
 #### Recent Merged Pull Requests:
@@ -2305,13 +2401,13 @@ Hard criteria, rechecked on the integrated tree:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 208 List and Population Running Sums
+## X. Draft NUC 216 Interactive Sessions After Runs
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c72f9e76`: Draft NUC 208 List and Population Running Sums. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eec1764a`: Draft NUC 216 Interactive Sessions After Runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2319,8 +2415,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [208](nuc-0208.md) | List and Population Running Sums | Draft |
-| [208](nuc-0208.md) | List and Population Running Sums | Standards Track | Utility enhancement | Draft |
+| [216](nuc-0216.md) | Interactive Sessions After Runs | Draft |
+| [216](nuc-0216.md) | Interactive Sessions After Runs | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2330,7 +2426,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c72f9e76` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eec1764a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

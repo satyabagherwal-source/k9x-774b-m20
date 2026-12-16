@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T14:21:09.828Z",
+  "last_updated": "2026-12-16T14:45:51.838Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "a9b724fc686d95075bff8f7b808e326e9e1846ab7940c609d03408f53f3b9dde",
-      "verified_at": "2026-12-16T13:19:44.794Z",
+      "content_hash": "96264643d3324c95654f6280da7fd894e914e8980ddc8dafbe8c49df27cf0bf1",
+      "verified_at": "2026-12-16T14:45:51.837Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T13:19:44.794Z"
+      "last_updated": "2026-12-16T14:45:51.837Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3726,14 +3726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nervjs-taro",
-      "content_hash": "ad4dc079d4497d64337a8b3907a08b29158c6a33592f10b0155eee0c6d005f83",
-      "verified_at": "2026-12-13T09:11:04.750Z",
+      "content_hash": "017ca60cd94cb4ad5c028ba0b789448e6e0df8f50cf9b9e2615c707c6573459f",
+      "verified_at": "2026-12-16T14:45:43.363Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T09:11:04.750Z"
+      "last_updated": "2026-12-16T14:45:43.363Z"
     },
     "kubeedge/kubeedge": {
       "repository": "kubeedge/kubeedge",
@@ -16971,14 +16971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
-      "content_hash": "9ee6c274c055dc7dff39c9c58fc510e0cf9da73998b205c0854af711c1cae05b",
-      "verified_at": "2026-12-08T10:47:30.277Z",
+      "content_hash": "4ad34603bc2bc0f901f30218b620e3ca52e8c17a172793ba4f96f5d8c4a9d65e",
+      "verified_at": "2026-12-16T14:45:33.532Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T10:47:30.277Z"
+      "last_updated": "2026-12-16T14:45:33.532Z"
     },
     "AgileRL/AgileRL": {
       "repository": "AgileRL/AgileRL",

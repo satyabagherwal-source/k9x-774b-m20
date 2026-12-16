@@ -19473,3 +19473,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baidu-unlimited-ocr-2` | `https://huggingface.co/baidu/Unlimited-OCR-2` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-16T14:20:59.226Z |
 | `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `a97e664e` | Multi-dimensional audit evidence | 2026-12-16T14:21:07.694Z |
 | `learn-github-kubernetes-sigs-aws-load-balancer-controller` | `https://github.com/kubernetes-sigs/aws-load-balancer-controller` | `6915c742` | Multi-dimensional audit evidence | 2026-12-16T14:21:09.815Z |
+| `learn-huggingface-ccore-qwen3-5-4b-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-12-16T14:45:33.514Z |
+| `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `bbf6918d` | Multi-dimensional audit evidence | 2026-12-16T14:45:43.352Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `eec1764a` | Multi-dimensional audit evidence | 2026-12-16T14:45:51.827Z |

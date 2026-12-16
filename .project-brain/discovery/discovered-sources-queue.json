@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T14:21:19.038Z",
+  "updated_at": "2026-12-16T14:45:57.521Z",
   "stats": {
-    "total_discovered": 19308,
-    "approved_pending_harvest": 18363,
+    "total_discovered": 19311,
+    "approved_pending_harvest": 18366,
     "harvested_count": 0,
     "rejected_count": 945,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18325,
+      "COMMUNITY_AND_EXPERT": 18328,
       "OFFICIAL_DOCUMENTATION": 560,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -418191,6 +418191,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
         "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
+      }
+    },
+    "SRC-2C22FE7462DC": {
+      "id": "SRC-2C22FE7462DC",
+      "url": "https://github.com/linlion963/taro-repro-textcontent",
+      "title": "https://github.com/linlion963/taro-repro-textcontent",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T14:45:57.165Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md",
+        "fileName": "nervjs-taro-learnings.md"
+      }
+    },
+    "SRC-51069D4D5D70": {
+      "id": "SRC-51069D4D5D70",
+      "url": "https://github.com/NervJS/taro/blob/ec4ab4ea4d51a28238e1c6784f8105fe77fbd3fe/packages/taro-h5/src/api/base/index.ts",
+      "title": "https://github.com/NervJS/taro/blob/ec4ab4ea4d51a28238e1c6784f8105fe77fbd3fe/packages/taro-h5/src/api/base/index.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T14:45:57.343Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md",
+        "fileName": "nervjs-taro-learnings.md"
+      }
+    },
+    "SRC-972BC91AC269": {
+      "id": "SRC-972BC91AC269",
+      "url": "https://github.com/NervJS/taro/blob/ec4ab4ea4d51a28238e1c6784f8105fe77fbd3fe/packages/taro/types/api/base/index.d.ts",
+      "title": "https://github.com/NervJS/taro/blob/ec4ab4ea4d51a28238e1c6784f8105fe77fbd3fe/packages/taro/types/api/base/index.d.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T14:45:57.521Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md",
+        "fileName": "nervjs-taro-learnings.md"
       }
     }
   }

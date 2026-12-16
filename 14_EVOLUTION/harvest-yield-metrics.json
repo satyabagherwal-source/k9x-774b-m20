@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T14:21:09.823Z",
-  "total_cycles_completed": 18293,
-  "total_learnings_persisted": 18293,
-  "total_rules_promoted": 15617,
+  "last_updated": "2026-12-16T14:45:51.834Z",
+  "total_cycles_completed": 18296,
+  "total_learnings_persisted": 18296,
+  "total_rules_promoted": 15619,
   "history": [
-    {
-      "timestamp": "2026-12-15T22:15:27.354Z",
-      "repository": "databendlabs/databend",
-      "learningId": "learn-github-databendlabs-databend",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T22:29:05.119Z",
-      "repository": "TanStack/router",
-      "learningId": "learn-github-tanstack-router",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T22:29:15.079Z",
-      "repository": "paradedb/paradedb",
-      "learningId": "learn-github-paradedb-paradedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T22:29:17.555Z",
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-16T14:21:09.823Z",
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
       "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T14:45:33.521Z",
+      "repository": "ccore/Qwen3.5-4B-3D-Coder",
+      "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T14:45:43.360Z",
+      "repository": "NervJS/taro",
+      "learningId": "learn-github-nervjs-taro",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T14:45:51.834Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "192c2006",
+    "sourceVersion": "eec1764a",
     "license": "Apache-2.0",
-    "contentHash": "a9b724fc686d95075bff8f7b808e326e9e1846ab7940c609d03408f53f3b9dde",
-    "lastHarvestedAt": "2026-12-16T13:19:44.782Z",
+    "contentHash": "96264643d3324c95654f6280da7fd894e914e8980ddc8dafbe8c49df27cf0bf1",
+    "lastHarvestedAt": "2026-12-16T14:45:51.827Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2393,10 +2393,10 @@
     "repository": "NervJS/taro",
     "platform": "github",
     "sourceUrl": "https://github.com/NervJS/taro",
-    "sourceVersion": "398ade4c",
+    "sourceVersion": "bbf6918d",
     "license": "NOASSERTION",
-    "contentHash": "ad4dc079d4497d64337a8b3907a08b29158c6a33592f10b0155eee0c6d005f83",
-    "lastHarvestedAt": "2026-12-13T09:11:04.741Z",
+    "contentHash": "017ca60cd94cb4ad5c028ba0b789448e6e0df8f50cf9b9e2615c707c6573459f",
+    "lastHarvestedAt": "2026-12-16T14:45:43.352Z",
     "learningId": "learn-github-nervjs-taro"
   },
   "kubeedge-kubeedge": {
@@ -11295,8 +11295,8 @@
     "sourceUrl": "https://huggingface.co/ccore/Qwen3.5-4B-3D-Coder",
     "sourceVersion": "hf-ccore-qwen3.5-4b-3d-coder",
     "license": "Open-Source",
-    "contentHash": "9ee6c274c055dc7dff39c9c58fc510e0cf9da73998b205c0854af711c1cae05b",
-    "lastHarvestedAt": "2026-12-08T10:47:30.267Z",
+    "contentHash": "4ad34603bc2bc0f901f30218b620e3ca52e8c17a172793ba4f96f5d8c4a9d65e",
+    "lastHarvestedAt": "2026-12-16T14:45:33.514Z",
     "learningId": "learn-huggingface-ccore-qwen3-5-4b-3d-coder"
   },
   "agilerl-agilerl": {

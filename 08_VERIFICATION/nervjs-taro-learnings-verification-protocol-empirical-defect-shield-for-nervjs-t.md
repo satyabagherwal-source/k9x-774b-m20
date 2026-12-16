@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T15:03:31.933Z",
+  "timestamp": "2026-12-16T14:45:57.840Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nervjs-taro-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nervjs-taro-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T15:03:31.933Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T14:45:57.840Z`  
 > **Learning ID**: `LEARN-EVO-nervjs-taro-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nervjs-taro-learnings.md`  
 > **Source**: github ([https://github.com/NervJS/taro](https://github.com/NervJS/taro))  
-> **Source Version**: `d542d46a`  
+> **Source Version**: `bbf6918d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T15:03:14.275Z  
+> **Timestamp**: 2026-12-16T14:45:41.470Z  
 > **Learning ID**: `learn-github-nervjs-taro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nervjs-taro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NervJS/taro](https://github.com/NervJS/taro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T15:03:14.269Z  
+> **Harvest Timestamp**: 2026-12-16T14:45:41.464Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 开放式跨端跨框架解决方案，支持使用 React/Vue 等框架来开发微信/京东/百度/支付宝/字节跳动/ QQ 小程序/H5/React Native 等应用。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 37779 stars
+- **Stars / Engagement**: 37785 stars
 
 ---
 
@@ -1220,11 +1220,11 @@ pub fn init_git(project_name: &str, project_path: &str) -> anyhow::Result<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #19723** (2026-12-04): **[H5] addPhoneCalendar 按文档传入秒级时间戳，导出的 2027 年日程落在 1970 年**
-  *Symptoms*: ### 请先确认  - [x] 我已搜索并确定这个提交不是重复的  ### Taro 版本  v4  ### 相关领域  H5 API  ### 使用框架  React  ### 相关平台  - [ ] 所有平台 - [x] Web 端（H5） - [ ] 移动端（React-Native） - [ ] 鸿蒙（Harmony） - [ ] 鸿蒙容器（Harmony Hybrid） - [ ] ASCF 元服务 - [ ] 快应用（QuickApp） - [ ] 所有小程序 - [ ] 微信小程序 - [ ] 企业微信小程序 - [ ] 京东小程序 - [ ] 百度小程序 - [ ] 支付宝小程序 - [ ] 支付宝 IOT 小程序 - [ ] 头条小程序 - [ ] QQ 小程序 - [ ] 钉钉小程序 - [ ] 飞书小程序 - [ ] 快手小程序  ### 小程序基础库版本  _No response_  ### 问题描述  在 H5 调用 `addPhoneCalendar` 导出单次日程时，传入 2027-01-15 09:00 UTC 的 Unix 秒级时间戳。接口返回 `addPhoneCalendar:ok`，下载的日历文件却把日程写到了 1970 年。[startTime 参数文档](https://docs.taro.zone/docs/apis/device/calendar/addPhoneCalendar)  ```js import { addPhoneCalendar } from '@tarojs/taro-h5';  await addPhoneCalendar({   title: 'seconds',   startTime: 1800003600,   alarm: false }); ```  ### macos日历中的复现  两张截图显示同一目标时刻的两次导出，日历按本地时间（UTC+8）显示。  按文档传秒，事件 `seconds` 显示为 **1970 年 1 月 22 日 04:00**，与导出文件里的 `19700121T200000Z` 一致。  <img width="1994" height="1196" alt="calendar-seconds" src="https://github.com/user-attachments/assets/61be04ae-a39a-4fbb-a18e-2a3defe91cf4" />  传入毫秒作对照，事件 `milliseconds` 显示为预期的 **2027 年 1 月 15 日 17:00**，对应 `20270115T090000Z`。  <img width="2222" height="1196" alt="calendar-milliseconds" src="https://github.com/user-attachments/assets/c350878c-553e-46c6-aa98-8958684060a6" />  ### 复现链接  https://github.com/yiwenmu1/taro-h5-calendar-timestamp-repro  ### 复现步骤  1. 下载或克隆复现仓库，在根目录运行 `npm install` 和 `npm run build`，用 Chrome 打开 `index.html`。 2. 保持默认日期 `2027-01-15T09:00:00Z`，点击「按文档传秒」。页面显示
+- **Issue #19756** (2026-12-14): **[支付宝小程序] TaroElement.textContent setter 无限递归，启动即 RangeError: Maximum call stack size exceeded**
+  *Symptoms*: ### 请先确认  - [x] 我已搜索并确定这个提交不是重复的  ### Taro 版本  v4  ### 相关领域  运行时  ### 使用框架  Vue3  ### 相关平台  - [ ] 所有平台 - [ ] Web 端（H5） - [ ] 移动端（React-Native） - [ ] 鸿蒙（Harmony） - [ ] 鸿蒙容器（Harmony Hybrid） - [ ] ASCF 元服务 - [ ] 快应用（QuickApp） - [ ] 所有小程序 - [ ] 微信小程序 - [ ] 企业微信小程序 - [ ] 京东小程序 - [ ] 百度小程序 - [x] 支付宝小程序 - [ ] 支付宝 IOT 小程序 - [ ] 头条小程序 - [ ] QQ 小程序 - [ ] 钉钉小程序 - [ ] 飞书小程序 - [ ] 快手小程序  ### 小程序基础库版本  见开发者工具「详情」（复现时未记录，如需补充可提供）  ### 问题描述  支付宝小程序端启动即爆 `RangeError: Maximum call stack size exceeded`，**`onLaunch` 尚未执行**。  堆栈为同一个 setter 无限自调用：  ``` RangeError: Maximum call stack size exceeded     at lt.set (taro.js:70661)     at lt.set (taro.js:70661)     at lt.set (taro.js:70661)     ...（重复数十帧） ```  同一份代码编译到 **H5 和微信小程序均正常**，只有支付宝端复现。  ### 根因  `@tarojs/runtime` 的 `dist/dom/element.js:72`：  ```js class TaroElement extends TaroNode {   set textContent(text) {     super.textContent = text;   // ← 这里解析回了自身的 setter   } } ```  父类 `TaroNode`（`dist/dom/node.js:104`）有正确实现（清空 childNodes 后 createTextNode 再 appendChild）。  但堆栈里**只有 `TaroElement.set`，没有 `TaroNode.set`**——说明 `super.textContent` 在支付宝端运行时里没有解析到父类原型，而是打回了自己的 setter，形成无限自递归。  ### 修复  ```js set textContent(text) {   Object.getOwnPropertyDescriptor(TaroNode.prototype, 'textContent').set.call(this, text); } ```  改后支付宝端启动正常。我目前用 `pnpm patch` 打在本地，覆盖 `dist/dom/element.js`、`dist/index.cjs.js`、`dist/runtime.esm.js` 三处。  ### 影响版本  `4.3.3`（latest 稳定版）和 `4.3.4-beta.3` 均为原样，未修复。  ### 复现链接  https://github.com/linlion963/taro-repro-textcontent  ### 复现步骤  1.
 
-- **Issue #19703** (2026-12-03): **fix(h5): preserve zero in media query descriptors**
-  *Symptoms*: ### 问题与场景  maxWidth: 0 等条件被真值判断过滤，导致 matchMedia 收到空查询。  ### 方案  保留显式的数值 0，覆盖六个尺寸条件和新旧监听模式。 
+- **Issue #19749** (2026-12-11): **H5 arrayBufferToBase64 returns an empty string for a non-empty ArrayBuffer**
+  *Symptoms*: ### 请先确认  - [x] 我已搜索并确定这个提交不是重复的  ### Taro 版本  v4  ### 相关领域  H5 API  ### 使用框架  React  ### 相关平台  - [ ] 所有平台 - [x] Web 端（H5） - [ ] 移动端（React-Native） - [ ] 鸿蒙（Harmony） - [ ] 鸿蒙容器（Harmony Hybrid） - [ ] ASCF 元服务 - [ ] 快应用（QuickApp） - [ ] 所有小程序 - [ ] 微信小程序 - [ ] 企业微信小程序 - [ ] 京东小程序 - [ ] 百度小程序 - [ ] 支付宝小程序 - [ ] 支付宝 IOT 小程序 - [ ] 头条小程序 - [ ] QQ 小程序 - [ ] 钉钉小程序 - [ ] 飞书小程序 - [ ] 快手小程序  ### 小程序基础库版本  Not applicable. This report concerns H5.  ### 问题描述  On H5, passing an ArrayBuffer containing the bytes [65,66,67] (ABC) to arrayBufferToBase64 returns an empty string instead of QUJD. The input is not empty, and the conversion makes no network request.  The declared parameter type is ArrayBuffer, which is also the return type of base64ToArrayBuffer. Re-encoding a decoded buffer therefore loses its contents as well.  The same result occurs with the released @tarojs/taro-h5 4.3.3 package and the unchanged main source. The reproduction uses React 19.3.1 and Edge 158.0.4370.45.  Original source: https://github.com/NervJS/taro/blob/ec4ab4ea4d51a28238e1c6784f8105fe77fbd3fe/packages/taro-h5/src/api/base/index.ts#L13-L18 API types: https://github.com/NervJS/taro/blob/ec4ab4ea4d51a28238e1c6784f8105fe77fbd3fe/packages/taro/types/api/base/index.d.ts#L44-L74  The minimal example calls the H5 API directly from a React page; a full Taro application build was not started. The online example supplies Taro's build feature flags for CDN initialization without changing the encoder. A local bundle of the or
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1241,391 +1241,664 @@ pub fn init_git(project_name: &str, project_path: &str) -> anyhow::Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d542d46a` (2026-12-11)
-**Commit Message**: feat(rspack-runner): add @tarojs/rspack-runner for H5 and mini-program builds (#19694)
+### Incident Patch 1: `55fb6a8f` (2026-12-15)
+**Commit Message**: fix(mini): support Alipay hot reload and stabilize WeChat rebuilds (#19757)
 
-* feat(rspack-runner): add @tarojs/rspack-runner for H5 and mini-program builds
+* fix(service): skip rewriting unchanged assets during WeChat hot reload
 
-* fix(rspack-runner): disable default parallel babel-loader and parse compiler via AST
+* test(service): use real Webpack for mini asset reuse test
 
-**File**: `.eslintrc.js` (modified, +14/-0)
+* fix(mini): support Alipay hot reload and stabilize WeChat rebuilds
+
+* fix(react): preserve Alipay hot page subscriptions and refresh share handlers
+
+* fix(react): detach stale Alipay page refs and recover after render errors
+
+* fix(react): restore Alipay page load data and refresh config on hot updates
+
+* fix(react): preserve Alipay page context and lifecycle on hot updates
+
+* test(runtime): cover page contexts and config updates across native lifecycles
+
+* fix(react): release subscriptions when Alipay hot lifecycle replay fails
+
+* fix(react): isolate unload callbacks during Alipay hot replacement
+
+* fix(react): clean up failed Alipay hot updates and preserve the page root
+
+**File**: `packages/taro-framework-react/src/runtime/connect.ts` (modified, +43/-4)
 ```diff
-@@ -92,6 +92,20 @@ module.exports = {
-     'standard/no-callback-literal': 0,
-     'taro/max-ternary-depth': [2, 3],
-   },
-+  overrides: [
-+    {
-+      // runner-utils 是 webpack5 / rspack runner 的共享层，bundler 差异只能通过 IBundlerAdapter 注入
-+      files: ['packages/taro-runner-utils/src/**/*.ts'],
-+      rules: {
-+        'no-restricted-imports': [2, {
-+          patterns: [{
-+            group: ['webpack', 'webpack/*', '@rspack/*'],
-+            message: 'runner-utils 不能依赖具体 bundler，请通过 src/bundler/adapter.ts 的 IBundlerAdapter 注入',
-+          }],
-+        }],
-+      },
-+    },
-+  ],
-   env: {
-     'jest/globals': true,
-     browser: true,
-```
-
-**File**: `.github/workflows/nodejs.yml` (modified, +7/-1)
-```diff
-@@ -115,8 +115,14 @@ jobs:
-       #TODO: 需要优化测试流程，目前 macos 无法正常执行测试，暂时跳过，等待后续优化
-         shell: bash
-         run: |
-+          EXTRA_TEST_FILTERS=""
-+          if [ "${{ matrix.node-version }}" = "18.x" ]; then
-+            EXTRA_TEST_FILTERS="--filter=!@tarojs/rspack-runner"
-+          fi
-           if [ "${{ matrix.host }}" = "macos-latest" ]; then
--            pnpm -r --aggregate-output --filter=./packages/* --filter=./tests --filter=!@tarojs/components test:ci
-+            pnpm --if-present -r --aggregate-output --filter=./packages/* --filter=./tests --filter=!@tarojs/components $EXTRA_TEST_FILTERS test:ci
-+          elif [ -n "$EXTRA_TEST_FILTERS" ]; then
-+            pnpm --if-present -r --aggregate-output --filter=./packages/* --filter=./tests $EXTRA_TEST_FILTERS test:ci
-           else
-             pnpm test
-           fi
-```
-
-**File**: `packages/project-graph/src/__tests__/collect-project-facts.spec.ts` (modified, +93/-0)
-```diff
-@@ -184,4 +184,97 @@ describe('collectProjectFacts', () => {
-       expect.objectContaining({ kind: 'npm', matchesPackageManager: false }),
-     ])
-   })
-+
-+  it.each([
-+    { compiler: 'webpack5' as const, expectedRunner: '@tarojs/webpack5-runner' },
-+    { compiler: 'rspack' as const, expectedRunner: '@tarojs/rspack-runner' },
-+  ])('matches $expectedRunner when both webpack5 and rspack runners are installed and compiler is $compiler', async ({ compiler, expectedRunner }) => {
-+    fs.mkdirSync(path.join(root, 'node_modules', '@tarojs', 'webpack5-runner'), { recursive: true })
-+    fs.writeFileSync(
-+      path.join(root, 'node_modules', '@tarojs', 'webpack5-runner', 'package.json'),
-+      JSON.stringify({ name: '@tarojs/webpack5-runner', version: '4.2.2' })
-+    )
-+    fs.mkdirSync(path.join(root, 'node_modules', '@tarojs', 'rspack-runner'), { recursive: true })
-+    fs.writeFileSync(
-+      path.join(root, 'node_modules', '@tarojs', 'rspack-runner', 'package.json'),
-+      JSON.stringify({ name: '@tarojs/rspack-runner', version: '4.2.2' })
-+    )
-+    fs.writeFileSync(path.join(root, 'config', 'index.ts'), `export default { sourceRoot: 'src', compiler: '${compiler}' }\n`)
-+
-+    const snapshot = await collectProjectFacts({ root })
-+
-+    expect(snapshot.project.compiler).toBe(compiler)
-+    expect(snapshot.toolchain.runner?.name).toBe(expectedRunner)
-+    expect(snapshot.toolchain.compiler?.name).toBe(expectedRunner)
-+  })
-+
-+  it('detects compiler from object config when a nested object precedes type', async () => {
-+    fs.mkdirSync(path.join(root, 'node_modules', '@tarojs', 'webpack5-runner'), { recursive: true })
-+    fs.writeFileSync(
-+      path.join(root, 'node_modules', '@tarojs', 'webpack5-runner', 'package.json'),
-+      JSON.stringify({ name: '@tarojs/webpack5-runner', version: '4.2.2' })
-+    )
-+    fs.mkdirSync(path.join(root, 'node_modules', '@tarojs', 'rspack-runner'), { recursive: true })
-+    fs.writeFileSync(
-+      path.join(root, 'node_modules', '@tarojs', 'rspack-runner', 'package.json'),
-+      JSON.stringify({ name: '@tarojs/rspack-runner', version: '4.2.2' })
-+    )
-+    fs.writeFileSync(
-+      path.join(root, 'config', 'index.ts'),
-+      "export default { sourceRoot: 'src', compiler: { prebundle: { enable: false }, type: 'rspack' } }\n"
-+    )
-+
-+    const snapshot = await collectProjectFacts({ root })
-+
-+    expect(snapshot.project.compiler).toBe('rspack')
-+    expect(snapshot.toolchain.runner?.name).toBe('@tarojs/rspack-runner')
-+    expect(snapshot.toolchain.compiler?.name).toBe('@tarojs/rspack-runner')
-+  })
-+
-+  it('prioritizes configured compiler.runner override over compiler.type in toolchain facts', async () => {
-+    fs.mkdirSync(path.join(root, 'node_modules', '@tarojs', 'webpack5-runner'), { recursive: true })
-+    fs.writeFileSync(
-+      path.join(root, 'node_modules', '@tarojs', 'webpack5-runner', 'package.json'),
-+      JSON.stringify({ name: '@tarojs/webpack5-runner', version: '4.2.2' })
-+    )
-+    fs.mkdirSync(path.join(root, 'node_modules', '@tarojs', 'rspack-runner'), { recursive: true })
-+    fs.writeFileSync(
-+      path.join(root, 'node_modules', '@tarojs', 'rspack-runner', 'package.json'),
-+      JSON.stringify({ name: '@tarojs/rspack-runner', version: '4.2.2' })
-+    )
-+    fs.writeFileSync(
-+      path.join(root, 'config', 'index.ts'),
-+      "export default { sourceRoot: 'src', compiler: { type: 'webpack5', runner: '@tarojs/rspack-runner' } }\n"
-+    )
-+
-+    const snapshot = await collectProjectFacts({ root })
-+
-+    expect(snapshot.project.compiler).toBe('webpack5')
-+    expect(snapshot.toolchain.runner?.name).toBe('@tarojs/rspack-runner')
-+    expect(snapshot.toolchain.compiler?.name).toBe('@tarojs/rspack-runner')
-+  })
-+
-+  it('ignores commented compiler examples in config files', async () => {
-+    fs.rmSync(path.join(root, 'config', 'index.ts'), { force: true })
-+    fs.mkdirSync(path.join(root, 'node_modules', '@tarojs', 'webpack5-runner'), { recursive: true })
-+    fs.writeFileSync(
-+      path.join(root, 'node_modules', '@tarojs', 'webpack5-runner', 'package.json'),
-+      JSON.stringify({ name: '@tarojs/webpack5-runner', version: '4.2.2' })
-+    )
-+    fs.writeFileSync(
-+      path.join(root, 'config', 'index.js'),
-+      [
-+        "// compiler: { type: 'vite' }",
-+        "/* compiler: 'rspack' */",
-+        "module.exports = { compiler: 'webpack5' }",
-+        '',
-+      ].join('\n')
-+    )
-+
-+    const snapshot = await collectProjectFacts({ root })
-+
-+    expect(snapshot.project.compiler).toBe('webpack5')
-+    expect(snapshot.toolchain.runner?.name).toBe('@tarojs/webpack5-runner')
-+    expect(snapshot.toolchain.compiler?.name).toBe('@tarojs/webpack5-runner')
-+  })
- })
-```
-
-**File**: `packages/project-graph/src/collect-project-facts.ts` (modified, +91/-11)
-```diff
-@@ -6,6 +6,8 @@ import os from 'node:os'
- import path from 'node:path'
- import { promisify } from 'node:util'
+@@ -1,4 +1,4 @@
+-import { CONTAINER, Current, document, getPageInstance, incrementId, injectPageInstance, PAGE_INIT, perf } from '@tarojs/runtime'
++import { CONTAINER, Current, document, getPageInstance, incrementId, injectPageInstance, PAGE_INIT, perf, removePageInstance } from '@tarojs/runtime'
+ import { EMPTY_OBJ, ensure, hooks } from '@tarojs/shared'
  
-+import ts from 'typescript'
+ import { getReactComponentDOMRoots } from './component-dom-roots'
+@@ -120,10 +120,22 @@ export function connectReactPage (
+   R: typeof React,
+   id: string
+ ) {
+-  return (Page: ReactPageComponent): React.ComponentClass<PageProps> => {
++  return (Page: ReactPageComponent & {
++    // 支付宝热更新页面提供的订阅入口。
++    __taroHotSubscribe?: (notify: () => void) => () => void
++  }): React.ComponentClass<PageProps> => {
+     // eslint-disable-next-line dot-notation
+     const isReactComponent = isClassComponent(R, Page)
+-    const inject = (node?: Instance) => node && injectPageInstance(node, id)
++    let instance: Instance | null = null
++    // 热替换不会触发原生 onUnload，须在新页面注册生命周期前解绑旧实例。
++    const inject = (node: Instance | null) => {
++      if (node) {
++        injectPageInstance(node, id)
++      } else if (Page.__taroHotSubscribe && instance && getPageInstance(id) === instance) {
++        removePageInstance(id)
++      }
++      instance = node
++    }
+     const refs = isReactComponent ? { ref: inject } : {
+       forwardedRef: inject,
+       // 兼容 react-redux 7.20.1+
+@@ -134,11 +146,13 @@ export function connectReactPage (
+       reactMeta.PageContext = R.createContext('')
+     }
+ 
+-    return class PageWrapper extends R.Component<PageProps, { hasError: boolean }> {
++    class PageWrapper extends R.Component<PageProps, { hasError: boolean }> {
+       state = {
+         hasError: false
+       }
+ 
++      private unsubscribeHotUpdate?: () => void
 +
- import {
-   type ICollectProjectFactsOptions,
-   type IDependencyFacts,
-@@ -94,15 +96,20 @@ export async function collectProjectFacts(options: ICollectProjectFactsOptions):
-     .filter((value): value is string => value !== undefined)
-     .join('\n')
-   const taroConfigFiles = configFiles.filter(relativePath => /^config\/index\.(?:[cm]?js|ts)$/.test(relativePath))
--  const taroConfigText = (await Promise.all(taroConfigFiles.map(relativePath => readText(path.join(root, relativePath)))))
--    .filter((value): value is string => value !== undefined)
--    .join('\n')
-+  const taroConfigEntries = (await Promise.all(
-+    taroConfigFiles.map(async relativePath => {
-+      const content = await readText(path.join(root, relativePath))
-+      return content === undefined ? undefined : { relativePath, content }
-+    })
-+  )).filter((entry): entry is { relativePath: string, content: string } => entry !== undefined)
-+  const taroConfigText = taroConfigEntries.map(entry => entry.content).join('\n')
-   const { createProjectGraph } = await import('./graph')
-   const projectGraph = createProjectGraph({
-     root,
-     ...(options.captureContext?.kernel ? { kernel: options.captureContext.kernel } : {}),
-   }).getProjectGraph()
--  const project = collectProjectMetadata(requestedRoot, packageJson, configFiles, configText, taroConfigText, projectGraph.framework)
-+  const compilerConfig = detectCompilerConfig(taroConfigEntries)
-+  const project = collectProjectMetadata(requestedRoot, packageJson, configFiles, configText, taroConfigText, projectGraph.framework, compilerConfig.compiler)
-   const workspaceState = await collectWorkspaceState(
-     root,
-     packageJson,
-@@ -127,7 +134,7 @@ export async function collectProjectFacts(options: ICollectProjectFactsOptions):
-   const repository = await collectRepositoryFacts(root)
-   const invocation = options.captureContext?.invocation
-   const environment = options.captureContext?.environment ?? collectEnvironmentFacts(workspaceState.roots)
--  const toolchain = await collectToolchainFacts(root, dependencies)
-+  const toolchain = await collectToolchainFacts(root, dependencies, project.compiler, compilerConfig.runner)
-   const platformTargets = uniqueStrings([
-     ...detectPlatforms(packageJson, project.plugins),
-     ...(options.captureContext?.target ? [options.captureContext.target.platform] : []),
-@@ -185,23 +192,78 @@ function collectProjectMetadata(
-   configFiles: string[],
-   configText: string,
-   taroConfigText: string,
--  framework: IProjectFacts['framework']
-+  framework: IProjectFacts['framework'],
-+  compiler: IProjectFacts['compiler']
- ): IProjectFacts {
-   return {
-     root,
-     ...(packageJson.name ? { name: packageJson.name } : {}),
-     ...(packageJson.version ? { version: packageJson.version } : {}),
-     ...(packageJson.private === undefined ? {} : { private: packageJson.private }),
-     framework,
--    compiler: /compiler\s*:\s*['"]vite['"]/.test(configText) ? 'vite'
--      : /compiler\s*:\s*['"]webpack5?['"]/.test(configText) ? 'webpack5' : 'unknown',
-+    compiler,
-     ...readConfigPath(configText, 'sourceRoot'),
-     ...readConfigPath(configText, 'outputRoot'),
-     configFiles,
-     plugins: extractPluginNames(taroConfigText),
+       static getDerivedStateFromError (error: Error) {
+         Current.app?.onError?.(error.message + error.stack)
+         return { hasError: true }
+@@ -151,6 +165,17 @@ export function connectReactPage (
+           console.warn(error)
+           console.error(info.componentStack)
+         }
++        // 错误边界已卸载热更新组件，由仍挂载的外层页面等待下一次更新。
++        this.unsubscribeHotUpdate?.()
++        this.unsubscribeHotUpdate = Page.__taroHotSubscribe?.(() => {
++          this.unsubscribeHotUpdate?.()
++          this.unsubscribeHotUpdate = undefined
++          this.setState({ hasError: false })
++        })
++      }
++
++      componentWillUnmount () {
++        this.unsubscribeHotUpdate?.()
+       }
+ 
+       render () {
+@@ -161,6 +186,9 @@ export function connectReactPage (
+             ...refs
+           }))
+ 
++        if (Page.__taroHotSubscribe) {
++          return children
++        }
+         if (process.env.TARO_PLATFORM === 'web') {
+           return h(
+             'div',
+@@ -176,6 +204,17 @@ export function connectReactPage (
+         }
+       }
+     }
++
++    if (!Page.__taroHotSubscribe) {
++      return PageWrapper
++    }
++    // 错误边界会重建整个子树，热更新时将绑定原生页面的根节点保留在边界外。
++    return class HotPageRoot extends R.Component<PageProps> {
++      // 只让页面内容随错误恢复重新挂载。
++      render () {
++        return h('root', { id }, h(PageWrapper, this.props))
++      }
++    }
    }
  }
  
-+interface IDetectedCompilerConfig {
-+  compiler: IProjectFacts['compiler']
-+  runner?: string
-+}
-+
-+function parseCompilerType(value: string): Exclude<IProjectFacts['compiler'], 'unknown'> | undefined {
-+  if (value === 'vite' || value === 'rspack') return value
-+  if (value === 'webpack' || value === 'webpack5') return 'webpack5'
-+  return undefined
-+}
-+
-+function unwrapExpr(node: ts.Expression): ts.Expression {
-+  let cur = node
-+  while (ts.isParenthesizedExpression(cur) || ts.isAsExpression(cur) || ts.isSatisfiesExpression(cur)) cur = cur.expression
-+  return cur
-+}
-+
-+function readPropName(name: ts.PropertyName): string | undefined {
-+  return ts.isIdentifier(name) || ts.isStringLiteralLike(name) ? name.text : undefined
-+}
-+
-+function detectCompilerConfig(configEntries: Array<{ relativePath: string, content: string }>): IDetectedCompilerConfig {
-+  for (const { relativePath, content } of configEntries) {
-+    const sf = ts.createSourceFile(relativePath, content, ts.ScriptTarget.Latest, false, relativePath.endsWith('.ts') ? ts.ScriptKind.TS : ts.ScriptKind.JS)
-+    let found: IDetectedCompilerConfig | undefined
-+    const visit = (node: ts.Node) => {
-+      if (found) return
-+      if (ts.isPropertyAssignment(node) && readPropName(node.name) === 'compiler') {
-+        const init = unwrapExpr(node.initializer)
-+        if (ts.isStringLiteralLike(init)) {
-+          const parsed = parseCompilerType(init.text)
-+          if (parsed) { found = { compiler: parsed }; return }
-+        } else if (ts.isObjectLiteralExpression(init)) {
-+          let compiler: IProjectFacts['compiler'] 
 ```
 
-**File**: `packages/project-graph/src/compatibility.ts` (modified, +1/-1)
+**File**: `packages/taro-framework-react/src/runtime/hooks.ts` (modified, +6/-2)
 ```diff
-@@ -21,7 +21,7 @@ export interface IProjectProfileProjection {
-   root: string
-   gitBranch?: string
-   framework: 'react' | 'vue' | 'unknown'
--  compiler: 'webpack5' | 'vite' | 'unknown'
-+  compiler: 'webpack5' | 'vite' | 'rspack' | 'unknown'
-   taroVersion?: string
-   platforms: TProfilePlatform[]
-   plugins: string[]
-```
-
-**File**: `packages/project-graph/src/facts.ts` (modified, +1/-1)
-```diff
-@@ -60,7 +60,7 @@ export interface IProjectFacts {
-   version?: string
-   private?: boolean
-   framework: TFrameworkKind
--  compiler: 'vite' | 'webpack5' | 'unknown'
-+  compiler: 'vite' | 'webpack5' | 'rspack' | 'unknown'
-   sourceRoot?: string
-   outputRoot?: string
-   configFiles: string[]
-```
-
-**File**: `packages/taro-cli/src/doctor/index.ts` (modified, +24/-1)
-```diff
-@@ -6,13 +6,36 @@ import {
-   validateRecommend
- } from '@tarojs/plugin-doctor'
+@@ -1,7 +1,7 @@
+ import { Current, getPageInstance, injectPageInstance } from '@tarojs/runtime'
+ import { isArray, isFunction } from '@tarojs/shared'
  
-+export function normalizeProjectConfigForValidation (projectConfig: Record<string, any>) {
-+  if (projectConfig?.compiler === 'rspack') {
-+    return {
-+      ...projectConfig,
-+      compiler: 'webpack5',
+-import { reactMeta } from './react-meta'
++import { getRouterContext, reactMeta } from './react-meta'
+ import { HOOKS_APP_ID } from './utils'
+ 
+ import type { AppInstance, Instance, PageLifeCycle, PageProps } from '@tarojs/runtime'
+@@ -87,8 +87,12 @@ export const useTitleClick = createTaroHook('onTitleClick')
+ /** Router */
+ export const useReady = createTaroHook('onReady')
+ export const useRouter = (dynamic = false) => {
++  if (dynamic) {
++    return Current.router
++  }
+   const React = reactMeta.R
+-  return dynamic ? Current.router : React.useMemo(() => Current.router, [])
++  const router = React.useContext(getRouterContext())
++  return React.useMemo(() => router ?? Current.router, [])
+ }
+ export const useTabItemTap = createTaroHook('onTabItemTap')
+ 
+```
+
+**File**: `packages/taro-framework-react/src/runtime/hot-page.ts` (added, +156/-0)
+```diff
+@@ -0,0 +1,156 @@
++import { createPageConfig, Current, getPageInstance, ON_LOAD, ON_SHOW, safeExecute } from '@tarojs/runtime'
++import { hooks } from '@tarojs/shared'
++
++import { getRouterContext, reactMeta } from './react-meta'
++import { ensureIsArray, isClassComponent } from './utils'
++
++import type { PageConfig, PageContext, PageInstance, PageProps } from '@tarojs/runtime'
++import type React from 'react'
++
++type Page = React.ComponentType<PageProps> & Pick<PageInstance, 'onShareAppMessage' | 'onShareTimeline'> & {
++  enableShareAppMessage?: boolean
++  enableShareTimeline?: boolean
++}
++
++type HotPages = Map<string, {
++  options: PageInstance
++  update: (component: Page, config: PageConfig) => void
++}>
++
++type HotPageProps = PageProps & { forwardedRef?: React.Ref<React.Component<PageProps>> }
++
++// 只在同步分发生命周期时切换页面，避免后台页覆盖前台页的全局上下文。
++function runWithPage (context: PageContext, run: () => void) {
++  const { page, router } = Current
++  try {
++    Current.page = context.page
++    Current.router = context.router
++    run()
++  } finally {
++    Current.page = page
++    Current.router = router
++  }
++}
++
++// 热替换时逐个清理旧订阅，避免一个卸载回调抛错中断后续清理或卸载新组件。
++function unloadHotPage (tid: string) {
++  const instance = getPageInstance(tid)
++  if (!instance) {
++    return
++  }
++  const handlers = hooks.call('getLifecycle', instance, 'onUnload')
++  if (!handlers) {
++    return
++  }
++  for (const handler of ensureIsArray(handlers)) {
++    try {
++      handler.call(instance)
++    } catch (error) {
++      console.error(error)
 +    }
 +  }
-+  if (
-+    projectConfig?.compiler &&
-+    typeof projectConfig.compiler === 'object' &&
-+    projectConfig.compiler.type === 'rspack'
-+  ) {
-+    return {
-+      ...projectConfig,
-+      compiler: {
-+        ...projectConfig.compiler,
-+        type: 'webpack5',
-+      },
-+    }
-+  }
-+  return projectConfig
 +}
 +
- export default {
-   validators: [
-     () => {
-       return validateEnv.call(this)
-     },
-     (args) => {
--      return validateConfig.call(this, args.projectConfig, args.helper)
-+      return validateConfig.call(this, normalizeProjectConfigForValidation(args.projectConfig), args.helper)
-     },
-     (args) => {
-       return validatePackage.call(this, args.appPath, args.nodeModulesPath)
++// 每次注册都使用独立的配置，避免 mixins 累积，并按当前页面声明更新分享入口。
++function getPageOptions (options: PageInstance, component: Page, config: PageConfig) {
++  const result = { ...options }
++  for (const name of ['ShareAppMessage', 'ShareTimeline'] as const) {
++    const hook = `on${name}` as const
++    const flag = `enable${name}` as const
++    if (!component[hook] && !component.prototype?.[hook] && !component[flag] && !config[flag]) {
++      delete result[hook]
++    }
++  }
++  return result
++}
++
++// 支付宝保留原生页面和生命周期闭包。重新注册时，只替换已挂载的 React 页面组件。
++export function createHotPageConfig (component: Page, path: string, data: Record<string, unknown>, config: PageConfig, runtime: Record<symbol, HotPages>) {
++  // 共享模块重新执行后，已挂载页面的订阅仍由同一个 Webpack 运行时持有。
++  const key = Symbol.for('taro.react.alipay.hotPages')
++  const hotPages: HotPages = runtime[key] ||= new Map()
++  const page = hotPages.get(path)
++  if (page) {
++    page.update(component, config)
++    return getPageOptions(page.options, component, config)
++  }
++
++  const listeners = new Set<() => void>()
++  const subscribe = (notify: () => void) => {
++    listeners.add(notify)
++    return () => listeners.delete(notify)
++  }
++  const contexts = new Map<string, PageContext>()
++  let version = 0
++  const getSnapshot = () => version
++
++  // 随页面组件一起替换，确保父组件先执行清理，再解绑子组件的 Hook 和类实例。
++  function PageContent ({ PageComponent, ...props }: HotPageProps & { PageComponent: Page }) {
++    const { R } = reactMeta
++    const { tid } = props
++    const context = tid ? contexts.get(tid) : undefined
++    const loaded = R.useRef(false)
++    const removing = R.useRef(false)
++
++    // React 18 StrictMode 会重放 layout effect，只有真实卸载才清理 insertion effect。
++    R.useInsertionEffect(() => {
++      removing.current = false
++      return () => { removing.current = true }
++    }, [])
++
++    // 在重放前注册清理，覆盖生命周期抛错和后续渲染失败。原生退出时上下文已移除。
++    R.useLayoutEffect(() => () => {
++      if (!tid || !removing.current) {
++        return
++      }
++      const previous = contexts.get(tid)
++      if (previous) {
++        runWithPage(previous, () => unloadHotPage(tid))
++      }
++    }, [])
++
++    // 首次挂载由原生 onLoad 分发，热替换时子组件已经注册好新的生命周期。
++    R.useLayoutEffect(() => {
++      if (!tid || !context || loaded.current) {
++        return
++      }
++      loaded.current = true
++      const visible = Current.page === context.page && context.showOptions !== undefined
++      runWithPage(context, () => {
++        safeExecute(tid, ON_LOAD, context.page.$taroParams)
++        if (visible) {
++          safeExecute(tid, ON_SHOW, context.showOptions)
++        }
++      })
++    }, [])
++
++    const refs = isClassComponent(R, PageComponent) ? { ref: props.forwardedRef } : {}
++    return R.createElement(getRouterContext().Provider, { value: context?.router ?? Current.router },
++      R.createElement(PageComponent, { ...props, ...refs }))
++  }
++
++  function HotPage (props: HotPageProps) {
++    const { R } = reactMeta
++    const key = R.useSyncExternalStore(subscribe, getSnapshot)
++    return R.createElement(PageContent, { ...props, key, PageComponent: component })
++  }
++
++  HotPage.__taroHotSubscribe = subscribe
++  // 预留两个原生回调，允许热更新后再开启分享。
++  HotPage.enableShareAppMessage = true
++  HotPage.enableShareTimeline = true
++  const options = createPageConfig(HotPage, path, data, () => config, contexts)
++  hotPages.set(path, {
++    options,
++    update (next, nextConfig) {
++      config = nextConfig
++      if (component !== next) {
++        component = next
++      
 ```
 
-**File**: `packages/taro-cli/src/presets/commands/build.ts` (modified, +2/-1)
+**File**: `packages/taro-framework-react/src/runtime/index.ts` (modified, +1/-0)
 ```diff
-@@ -3,6 +3,7 @@ import {
-   validateConfig
- } from '@tarojs/plugin-doctor'
+@@ -77,3 +77,4 @@ if (process.env.FRAMEWORK === 'preact' && process.env.TARO_PLATFORM === 'mini')
+ export * from './connect'
+ export * from './connect-native'
+ export * from './hooks'
++export { createHotPageConfig } from './hot-page'
+```
+
+**File**: `packages/taro-framework-react/src/runtime/react-meta.ts` (modified, +8/-0)
+```diff
+@@ -1,13 +1,21 @@
+ import { EMPTY_OBJ } from '@tarojs/shared'
  
-+import { normalizeProjectConfigForValidation } from '../../doctor'
- import { extractCompileEntry } from '../../util/appConfig'
- import * as hooks from '../constant'
++import type { Current } from '@tarojs/runtime'
+ import type React from 'react'
  
-@@ -323,6 +324,6 @@ export default (ctx: IPluginContext) => {
+ interface ReactMeta {
+   PageContext: React.Context<string>
++  RouterContext?: React.Context<typeof Current.router>
+   R: typeof React
  }
  
- async function checkConfig ({ projectConfig, helper }) {
--  const result = await validateConfig(projectConfig, helper)
-+  const result = await validateConfig(normalizeProjectConfigForValidation(projectConfig), helper)
-   return result
+ export const reactMeta: ReactMeta = {
+   PageContext: EMPTY_OBJ,
+   R: EMPTY_OBJ,
+ }
++
++// React 由应用注入，页面和 useRouter 共享同一个上下文。
++export function getRouterContext () {
++  reactMeta.RouterContext ||= reactMeta.R.createContext<typeof Current.router>(null)
++  return reactMeta.RouterContext
++}
+```
+
+**File**: `packages/taro-loader/src/page.ts` (modified, +11/-4)
+```diff
+@@ -38,7 +38,13 @@ if (typeof PRERENDER !== 'undefined') {
+   ${globalObject}._prerender = inst
+ }`
+ 
+-  const hmr = !options.hot ? '' : `if (process.env.NODE_ENV !== 'production') {
++  // 支付宝会再次执行页面入口，但不会重新触发已挂载页面的 onLoad。
++  const hotReactPage = options.hot && process.env.TARO_ENV === 'alipay' && options.framework === 'react'
++  const pageImport = hotReactPage
++    ? `import { createHotPageConfig as createPageConfig } from '${options.loaderMeta.creatorLocation}'`
++    : "import { createPageConfig } from '@tarojs/runtime'"
++
++  const hmr = !options.hot || hotReactPage ? '' : `if (process.env.NODE_ENV !== 'production') {
+   const cache = __webpack_require__.c || {}
+   Object.keys(cache).forEach(item => {
+     if (item.indexOf('${pageName}') !== -1) delete cache[item]
+@@ -49,12 +55,13 @@ if (typeof PRERENDER !== 'undefined') {
+     options.loaderMeta.modifyConfig(config, source)
+   }
+ 
+-  let instantiatePage = `var inst = Page(createPageConfig(component, '${pageName}', {root:{cn:[]}}, config || {}))`
++  const pageConfig = `createPageConfig(component, '${pageName}', {root:{cn:[]}}, config || {}${hotReactPage ? ', __webpack_require__' : ''})`
++  let instantiatePage = `var inst = Page(${pageConfig})`
+ 
+   // 上面保留的instantiatePage是为了避免影响存在modifyInstantiate的平台
+   if (process.env.TARO_PLATFORM === PLATFORM_TYPE.MINI) {
+     instantiatePage = `
+-var taroOption = createPageConfig(component, '${pageName}', {root:{cn:[]}}, config || {})
++var taroOption = ${pageConfig}
+ if (component && component.behaviors) {
+   taroOption.${behaviorsName} = (taroOption.${behaviorsName} || []).concat(component.behaviors)
+ }
+@@ -105,7 +112,7 @@ var inst = Page(taroOption)
+     instantiatePage = modifyInstantiate(instantiatePage, 'page')
+   }
+ 
+-  return `import { createPageConfig } from '@tarojs/runtime'
++  return `${pageImport}
+ import component from ${stringify(componentPath)}
+ var config = ${configString};
+ ${config.enableShareTimeline ? 'component.enableShareTimeline = true' : ''}
+```
+
+**File**: `packages/taro-runtime/src/dsl/common.ts` (modified, +27/-6)
+```diff
+@@ -20,7 +20,7 @@ import { addLeadingSlash } from '../utils/router'
+ 
+ import type { TaroRootElement } from '../dom/root'
+ import type { MpInstance, PageConfig, TFunc } from '../interface'
+-import type { Instance, PageInstance, PageProps } from './instance'
++import type { Instance, PageContext, PageInstance, PageProps } from './instance'
+ 
+ const instances = new Map<string, Instance>()
+ const pageId = incrementId()
+@@ -90,7 +90,15 @@ export function getOnHideEventKey (path: string) {
+   return path + '.' + ON_HIDE
+ }
+ 
+-export function createPageConfig (component: any, pageName?: string, data?: Record<string, unknown>, pageConfig?: PageConfig) {
++export function createPageConfig (
++  component: any,
++  pageName?: string,
++  data?: Record<string, unknown>,
++  pageConfig?: PageConfig | (() => PageConfig),
++  pageContexts?: Map<string, PageContext>
++) {
++  // 热更新可保留原生回调，在新页面加载时再读取当前配置。
++  const getPageConfig = () => isFunction(pageConfig) ? pageConfig() : pageConfig
+   // 小程序 Page 构造器是一个傲娇小公主，不能把复杂的对象挂载到参数上
+   const id = pageName ?? `taro_page_${pageId()}`
+   const [
+@@ -119,6 +127,7 @@ export function createPageConfig (component: any, pageName?: string, data?: Reco
+     if (!isUndefined(page.exitState)) {
+       Current.router.exitState = page.exitState
+     }
++    return Current.router
+   }
+   let loadResolver: (...args: unknown[]) => void
+   let hasLoaded: Promise<void>
+@@ -129,7 +138,7 @@ export function createPageConfig (component: any, pageName?: string, data?: Reco
+       perf.start(PAGE_INIT)
+ 
+       Current.page = this as any
+-      this.config = pageConfig || {}
++      this.config = getPageConfig() || {}
+ 
+       // this.$taroPath 是页面唯一标识
+       const uniqueOptions = Object.assign({}, options, { $taroTimestamp: Date.now() })
+@@ -142,7 +151,7 @@ export function createPageConfig (component: any, pageName?: string, data?: Reco
+         this.$taroParams = uniqueOptions
+       }
+ 
+-      setCurrentRouter(this)
++      const router = setCurrentRouter(this)
+ 
+       // 鸿蒙ASCF小程序特殊处理，完成 _taroInstance 初始化绑定
+       getCurrentInstance()
+@@ -161,6 +170,8 @@ export function createPageConfig (component: any, pageName?: string, data?: Reco
+           }
+ 
+           ensure(pageElement !== null, '没有找到页面实例。')
++          // 首次挂载完成后才允许热替换重放生命周期。同一路由的不同实例各自保存上下文。
++          pageContexts?.set($taroPath, { page: this, router })
+           safeExecute($taroPath, ON_LOAD, this.$taroParams)
+           loadResolver()
+           if (process.env.TARO_PLATFORM !== 'web') {
+@@ -188,6 +199,7 @@ export function createPageConfig (component: any, pageName?: string, data?: Reco
+       if (process.env.TARO_PLATFORM !== 'web') {
+         taroWindowProvider.trigger(CONTEXT_ACTIONS.DESTROY, $taroPath)
+       }
++      pageContexts?.delete($taroPath)
+       // 触发onUnload生命周期
+       safeExecute($taroPath, ONUNLOAD)
+       unmounting = true
+@@ -218,12 +230,17 @@ export function createPageConfig (component: any, pageName?: string, data?: Reco
+       hasLoaded.then(() => {
+         // 设置 Current 的 page 和 router
+         Current.page = this as any
+-        setCurrentRouter(this)
++        const router = setCurrentRouter(this)
+         // 恢复上下文信息
+         if (process.env.TARO_PLATFORM !== 'web') {
+           taroWindowProvider.trigger(CONTEXT_ACTIONS.RECOVER, this.$taroPath)
+         }
+         // 触发生命周期
++        const context = pageContexts?.get(this.$taroPath)
++        if (context) {
++          context.router = router
++          context.showOptions = options
++        }
+         safeExecute(this.$taroPath, ON_SHOW, options)
+         // 通过事件触发子组件的生命周期
+         raf(() => eventCenter.trigger(getOnShowEventKey(id)))
+@@ -240,6 +257,10 @@ export function createPageConfig (component: any, pageName?: string, data?: Reco
+         Current.router = null
+       }
+       // 触发生命周期
++      const context = pageContexts?.get(this.$taroPath)
++      if (context) {
++        context.showOptions = undefined
++      }
+       safeExecute(this.$taroPath, ON_HIDE)
+       // 通过事件触发子组件的生命周期
+       eventCenter.trigger(getOnHideEventKey(id))
+@@ -292,7 +313,7 @@ export function createPageConfig (component: any, pageName?: string, data?: Reco
+     if (component[lifecycle] ||
+       component.prototype?.[lifecycle] ||
+       component[lifecycle.replace(/^on/, 'enable')] ||
+-      pageConfig?.[lifecycle.replace(/^on/, 'enable')]
++      getPageConfig()?.[lifecycle.replace(/^on/, 'enable')]
+     ) {
+       config[lifecycle] = function (...args) {
+         const target = args[0]?.target
+```
+
+**File**: `packages/taro-runtime/src/dsl/instance.ts` (modified, +9/-1)
+```diff
+@@ -1,7 +1,8 @@
+ import type { Component as Vue3Component } from '@vue/runtime-core'
+ import type { Component, ComponentClass } from 'react'
++import type { Router } from '../current'
+ import type { TaroElement } from '../dom/element'
+-import type { KeyFrame, MpEvent, ScrollTimelineOption, TFunc } from '../interface'
++import type { KeyFrame, MpEvent, MpInstance, ScrollTimelineOption, TFunc } from '../interface'
+ 
+ export interface Instance<T = Record<string, any>> extends Component<T>, Show, PageInstance {
+   tid?: string
+@@ -11,6 +12,13 @@ export interface Instance<T = Record<string, any>> extends Component<T>, Show, P
+   $options: Instance
+ }
+ 
++// 原生页面加载后保留的上下文。仅在 onShow 已分发且页面未隐藏时保留显示参数。
++export interface PageContext {
++  page: MpInstance
++  router: Router
++  showOptions?: Record<string, unknown>
++}
++
+ export interface PageProps {
+   tid?: string
  }
 ```
 
 ---
 
-### Incident Patch 2: `d13cd724` (2026-12-10)
-**Commit Message**: docs: fix README language switcher links pointing to removed next branch (#19689)
+### Incident Patch 2: `fd7b3569` (2026-12-14)
+**Commit Message**: fix(runtime): call TaroNode's textContent setter directly (#19756) (#19760)
 
-**File**: `README.md` (modified, +1/-1)
+Fixes #19756
+
+Root cause: TaroElement's textContent setter delegated with
+super.textContent = text. On Alipay's runtime the transpiled super
+lookup resolves back to TaroElement's own setter, so assigning
+textContent recurses until "RangeError: Maximum call stack size
+exceeded" at launch (before onLaunch runs). Engines that resolve
+super correctly are unaffected, which is why H5 and Weapp work.
+
+Fix: invoke TaroNode.prototype's accessor explicitly
+(Reflect.getOwnPropertyDescriptor(TaroNode.prototype,
+'textContent').set.call(this, text)) so the behaviour no longer
+depends on the runtime's super resolution on transpiled classes.
+The TaroNode setter already handles clearing childNodes, creating
+the text node and the MutationObserver/update plumbing unchanged.
+
+Test: new regression case in packages/taro-runtime/tests/dom.spec.ts
+asserts assignment replaces children exactly once (no recursion, no
+RangeError) and clearing empties childNodes — the observable
+contract of TaroNode's setter either way.
+
+Run: cd packages/taro-runtime && npx vitest run tests/
+Tests  365 passed | 1 skipped (366)
+npx tsc --noEmit -p pack
+
+**File**: `packages/taro-runtime/src/dom/element.ts` (modified, +6/-1)
 ```diff
-@@ -38,7 +38,7 @@
-     <img src="https://img.shields.io/github/release-date/NervJS/taro" alt="GitHub Release Date">
-   </a>
-   <p>
--    <a href="https://github.com/NervJS/taro/blob/next/README.md">简体中文</a> | <a href="https://github.com/NervJS/taro/blob/next/README_EN.md">English</a>
-+    <a href="./README.md">简体中文</a> | <a href="./README_EN.md">English</a>
-   </p>
- </div>
+@@ -108,7 +108,12 @@ export class TaroElement extends TaroNode {
+   }
  
+   public set textContent (text: string) {
+-    super.textContent = text
++    // super.textContent resolves back to this setter in some mini-program
++    // runtimes (Alipay: #19756), recursing until a RangeError kills the
++    // app at launch. Invoke TaroNode's accessor directly so the behaviour
++    // does not depend on how the runtime resolves super on transpiled
++    // classes.
++    Reflect.getOwnPropertyDescriptor(TaroNode.prototype, 'textContent')?.set?.call(this, text)
+   }
+ 
+   public hasAttribute (qualifiedName: string): boolean {
 ```
 
-**File**: `README_EN.md` (modified, +1/-1)
+**File**: `packages/taro-runtime/tests/dom.spec.ts` (modified, +15/-0)
 ```diff
-@@ -38,7 +38,7 @@
-     <img src="https://img.shields.io/github/release-date/NervJS/taro" alt="GitHub Release Date">
-   </a>
-   <p>
--    <a href="https://github.com/NervJS/taro/blob/next/README.md">简体中文</a> | <a href="https://github.com/NervJS/taro/blob/next/README_EN.md">English</a>
-+    <a href="./README.md">简体中文</a> | <a href="./README_EN.md">English</a>
-   </p>
- </div>
+@@ -171,6 +171,21 @@ describe('DOM', () => {
+   })
  
+   describe('element', () => {
++    test('textContent 赋值不无限递归，行为与 TaroNode 一致', () => {
++      const node = document.createElement('div')
++      const child = document.createElement('span')
++      node.appendChild(child)
++      // TaroElement 的 setter 委托给父类：无论运行环境如何解析 super，
++      // 都不应递归回自身（#19756：super.textContent 在部分小程序运行时
++      // 解析回了 TaroElement 自己的 setter，启动即 RangeError）
++      expect(() => { node.textContent = 'hello' }).not.toThrow()
++      expect(node.childNodes.length).toBe(1)
++      expect(node.firstChild?.textContent).toBe('hello')
++      // 置空走 TaroNode 的清空分支
++      node.textContent = ''
++      expect(node.childNodes.length).toBe(0)
++    })
++
+     test('tagName 是大写', () => {
+       const node = document.createElement('div')
+       expect(node.tagName).toBe('DIV')
+```
+
+---
+
+### Incident Patch 3: `bbf6918d` (2026-12-16)
+**Commit Message**: fix(runtime): avoid infinite recursion in TaroElement textContent setter (#19770)
+
+Co-authored-by: Single-Dancer <[REDACTED_EMAIL]>
+
+**File**: `packages/taro-runtime/tests/text-content-setter.spec.ts` (added, +44/-0)
+```diff
+@@ -0,0 +1,44 @@
++import * as babel from '@babel/core'
++import { readFileSync } from 'fs'
++import { resolve } from 'path'
++import * as ts from 'typescript'
++import { describe, expect, test } from 'vitest'
++
++import { document } from '../src/index'
++
++const elementPath = resolve(__dirname, '../src/dom/element.ts')
++
++// 复现 babel loose 模式（ES5 目标）对 element.ts 的编译：
++// 若 setter 内是 `super.textContent = text`，loose 模式会被编译成 `this.textContent = text`，
++// 从而在 setter 内无限递归（issue #16512）。
++function compileWithBabelLoose (filePath: string): string {
++  const source = readFileSync(filePath, 'utf-8')
++  const js = ts.transpileModule(source, {
++    compilerOptions: { target: ts.ScriptTarget.ES2015, module: ts.ModuleKind.ESNext }
++  }).outputText
++  const result = babel.transformSync(js, {
++    babelrc: false,
++    configFile: false,
++    presets: [['@babel/preset-env', { targets: 'ie 11', loose: true, modules: false }]]
++  })
++  return result!.code!
++}
++
++describe('TaroElement textContent setter', () => {
++  test('babel loose compile does not turn the setter into a self-assignment', () => {
++    const compiled = compileWithBabelLoose(elementPath)
++    const selfAssign = /\bthis\.textContent\s*=(?!=)/.exec(compiled)
++    expect(selfAssign, 'loose-mode compile of textContent setter recurses').toBeNull()
++  })
++
++  test('setting textContent replaces children with a text node and clears them', () => {
++    const el = document.createElement('view')
++    el.textContent = 'hello'
++    expect(el.textContent).toBe('hello')
++    expect(el.childNodes.length).toBe(1)
++
++    el.textContent = ''
++    expect(el.textContent).toBe('')
++    expect(el.childNodes.length).toBe(0)
++  })
++})
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #19761** (2026-12-11): feat(components): H5 MovableView 支持松手后按阈值吸附到边界 (@Adamlyu-hub)
-- **PR #19748** (2026-12-08): feat(webpack5-runner): support shared runtime and file-based async subpackage routing (@sammyfeng0530)
-- **PR #19747** (2026-12-04): fix(h5): treat calendar timestamps as seconds (@sanketpatel32)
-- **PR #19708** (2026-11-29): fix(h5): report actual Audio playback position (@Jarvis636431)
-- **PR #19704** (2026-12-03): fix(h5): preserve zero in media query descriptors (@Jarvis636431)
-- **PR #19702** (2026-12-03): fix(h5): match video context IDs literally (@Jarvis636431)
+- **PR #19770** (2026-12-16): fix(runtime): avoid infinite recursion in TaroElement textContent setter (@jay23606)
+- **PR #19769** (2026-12-15): fix(h5): return getVideoInfo size in kB and bitrate in kbps (@yiwenmu1)
+- **PR #19767** (2026-12-14): feat(weapp): 原生 API 支持 Taro 节点作用域，修复 H5 Input 空引用问题 (@Muyouz)
+- **PR #19766** (2026-12-14): feat(weapp): 原生 API 支持 Taro 节点作用域，优化 H5 Picker、WaterFlow 和 Input (@Muyouz)
+- **PR #19765** (2026-12-15): fix(cli): set miniprogramRoot to empty string in dist project.config.json (@jay23606)
+- **PR #19762** (2026-12-15): fix(mini): 钩子新增的 node_modules 组件引用也指向实际产物路径 (@b84330808)
 
 ---
 
@@ -1645,44 +1918,63 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rspack-runner): add @tarojs/rspack-runner for H5 and mini-program builds
+## X. mini): support Alipay hot reload and stabilize WeChat rebuilds
 
 **RULE**:
-When implementing operations in `.eslintrc.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/taro-framework-react/src/runtime/connect.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d542d46a`: rspack-runner): add @tarojs/rspack-runner for H5 and mini-program builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `55fb6a8f`: mini): support Alipay hot reload and stabilize WeChat rebuilds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.eslintrc.js`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/taro-framework-react/src/runtime/connect.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  overrides: [
-    {
-      // runner-utils 是 webpack5 / rspack runner 的共享层，bundler 差异只能通过 IBundlerAdapter 注入
-      files: ['packages/taro-runner-utils/src/**/*.ts'],
-      rules: {
-        'no-restricted-imports': [2, {
-          patterns: [{
-            group: ['webpack', 'webpack/*', '@rspack/*'],
-            message: 'runner-utils 不能依赖具体 bundler，请通过 src/bundler/adapter.ts 的 IBundlerAdapter 注入',
-          }],
-        }],
-      },
-    },
-  ],
+import { CONTAINER, Current, document, getPageInstance, incrementId, injectPageInstance, PAGE_INIT, perf, removePageInstance } from '@tarojs/runtime'
+  return (Page: ReactPageComponent & {
+    // 支付宝热更新页面提供的订阅入口。
+    __taroHotSubscribe?: (notify: () => void) => () => void
+  }): React.ComponentClass<PageProps> => {
+    let instance: Instance | null = null
+    // 热替换不会触发原生 onUnload，须在新页面注册生命周期前解绑旧实例。
+    const inject = (node: Instance | null) => {
+      if (node) {
+        injectPageInstance(node, id)
+      } else if (Page.__taroHotSubscribe && instance && getPageInstance(id) === instance) {
+        removePageInstance(id)
+      }
+      instance = node
+    }
+    class PageWrapper extends R.Component<PageProps, { hasError: boolean }> {
+      private unsubscribeHotUpdate?: () => void
+
+        // 错误边界已卸载热更新组件，由仍挂载的外层页面等待下一次更新。
+        this.unsubscribeHotUpdate?.()
+        this.unsubscribeHotUpdate = Page.__taroHotSubscribe?.(() => {
+          this.unsubscribeHotUpdate?.()
+          this.unsubscribeHotUpdate = undefined
+          this.setState({ hasError: false })
+        })
+      }
+
+      componentWillUnmount () {
+        this.unsubscribeHotUpdate?.()
+        if (Page.__taroHotSubscribe)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import { CONTAINER, Current, document, getPageInstance, incrementId, injectPageInstance, PAGE_INIT, perf } from '@tarojs/runtime'
+  return (Page: ReactPageComponent): React.ComponentClass<PageProps> => {
+    const inject = (node?: Instance) => node && injectPageInstance(node, id)
+    return class PageWrapper extends R.Component<PageProps, { hasError: boolean }> {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d542d46a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `55fb6a8f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

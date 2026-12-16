@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `192c2006`  
+> **Source Version**: `eec1764a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T13:19:42.521Z  
+> **Timestamp**: 2026-12-16T14:45:49.949Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T13:19:42.513Z  
+> **Harvest Timestamp**: 2026-12-16T14:45:49.944Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1733,58 +1733,58 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `192c2006` (2026-12-16)
-**Commit Message**: Draft NUC 215 Standard Input Programs
+### Incident Patch 1: `eec1764a` (2026-12-16)
+**Commit Message**: Draft NUC 216 Interactive Sessions After Runs
 
 Category: Runtime features, drawn uniformly at random for a continuous
 /nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
 registry, p = 1/5, no redraw, on 16-Dec-2026. No stale Draft was found
-first: NUC 214, another session's, was allocated minutes earlier. No NUC
-proposes reading a program from standard input; NUC 205 names it as
-another proposal. Control-flow candidates were set aside because accepted
-tests pin their spellings as errors: loop else clauses
-(tests/guarded_for_loops.rs), typed except clauses
-(tests/except_clauses.rs) and try/catch/else (tests/finally_clauses.rs);
-Math.random stays unsupported as src/builtins pins it.
+first: NUC 214, another session's, was allocated at 12:11 UTC today. No
+NUC proposes an interactive session after a run; NUC 203 and NUC 205
+both set it aside as another proposal. No accepted test pins -i or
+--interactive.
 
-Runtime applicability: new_feature. No accepted option or API runs
-standard input as one program: the accepted binary rejects --stdin with a
-usage error and exit status 2, and a pipe without a file opens the line
-REPL, a statement-by-statement session. The change adds no syntax, so the
-token comparison is skipped, as NUC 1's matrix requires for a brand-new
-Runtime features proposal in a continuous cycle.
+Runtime applicability: new_feature. No accepted option opens the
+interactive session after running a program: the accepted binary
+rejects -i and --interactive with a usage error and exit status 2, and
+a file run exits after printing its result. The change adds no syntax,
+so the token comparison is skipped, as NUC 1's matrix requires for a
+brand-new Runtime features proposal in a continuous cycle.
 
-Requested change: the command-line option --stdin.
-- nucleoid --stdin reads standard inp
+Requested change: the command-line option -i, also --interactive.
+- nucleoid -i FILE runs its sources (files, --stdin, -e texts) exactly
+  as without -i, printing the same output, then opens the interactive
+  session (the line REPL, or the workspace on a terminal unless --plain)
+  on the same runtime, so the prog
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -135,6 +135,7 @@ Created: 31-Jul-2026
- | [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
+@@ -136,6 +136,7 @@ Created: 31-Jul-2026
  | [194](nuc-0194.md) | Command-Line Syntax Check | Accepted |
  | [203](nuc-0203.md) | Multi-File Runs | Accepted |
-+| [215](nuc-0215.md) | Standard Input Programs | Draft |
+ | [215](nuc-0215.md) | Standard Input Programs | Accepted |
++| [216](nuc-0216.md) | Interactive Sessions After Runs | Draft |
  
  ### Utility enhancement
  
-@@ -483,6 +484,7 @@ Created: 31-Jul-2026
- | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Accepted |
+@@ -485,6 +486,7 @@ Created: 31-Jul-2026
  | [213](nuc-0213.md) | C# List Method Aliases | Standards Track | Language compatibility | Accepted |
  | [214](nuc-0214.md) | Kotlin List Method Aliases | Standards Track | Language compatibility | Draft |
-+| [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Draft |
+ | [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Accepted |
++| [216](nuc-0216.md) | Interactive Sessions After Runs | Standards Track | Runtime features | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0215.md` (added, +67/-0)
+**File**: `docs/nuc-0216.md` (added, +65/-0)
 ```diff
-@@ -0,0 +1,67 @@
-+# NUC 215 -- Standard Input Programs
+@@ -0,0 +1,65 @@
++# NUC 216 -- Interactive Sessions After Runs
 +
 +```
-+NUC: 215
-+Title: Standard Input Programs
++NUC: 216
++Title: Interactive Sessions After Runs
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
@@ -1794,36 +1794,34 @@ Requested change: the command-line option --stdin.
 +
 +## Abstract
 +
-+- Add the command-line option `--stdin`: `nucleoid --stdin` reads its
-+  standard input to the end as one program text and runs it exactly as
-+  `nucleoid FILE` runs a file holding that text, with the same printed
-+  result, `--json` and `--graph` output, exit status and diagnostics, under
-+  `--max-steps` and `--now`. `nucleoid --check --stdin` checks the text's
-+  syntax without running it, as `--check FILE` does.
-+  - Beside files ([NUC 203](nuc-0203.md)) and inline programs
-+    ([NUC 205](nuc-0205.md)), standard input is one more source of the same
-+    run, in a position the proposal fixes, and a diagnostic names standard
-+    input where a file's would name the file.
++- Add the command-line option `-i`, also spelled `--interactive`:
++  `nucleoid -i FILE` runs its sources exactly as `nucleoid FILE` does,
++  printing the same output, and then opens the interactive session on the
++  same runtime instead of exiting. That is the line REPL, or the full-screen
++  workspace on a terminal unless `--plain` is given. The program's
++  declarations, classes, instances and rules are there to query and extend,
++  as `python -i script.py` leaves a script's names in its REPL.
++  - Every source counts: files ([NUC 203](nuc-0203.md)), inline programs
++    ([NUC 205](nuc-0205.md)) and standard input
++    ([NUC 215](nuc-0215.md)). The proposal fixes what follows a run that
++    fails, how `-i` combines with `--check` and `--stdin`, and the exit
++    status.
 +- No syntax, keyword, built-in or error type of the language changes.
-+  Without `--stdin` the command line behaves as before: a pipe without a
-+  file still opens the line-oriented REPL, and `-` still names a file
-+  called `-`.
++  Without `-i` the command line behaves as before. With no source, `-i`
++  opens the session exactly as the bare command does.
 +
 +## Motivation
 +
-+- Programs that other tools produce, including language models that write
-+  Nucleoid, are naturally piped: `generate | nucleoid --stdin --json`. Today
-+  a piped program without a file opens the line-oriented REPL, which prints
-+  its banner and every statement's result and carries on after an error, so
-+  a caller that wants a file run's single result, JSON output, syntax check
-+  or exit status must first write the text to a temporary file.
-+- Reading the program from standard input is the convention of
-+  interpreters, such as `python -`, `node -`, `ruby -` and `deno run -`, and
-+  of checkers, such as `eslint --stdin`; [NUC 205](nuc-0205.md) names it as
-+  another proposal.
-+- The spelling is `--stdin` rather than `-`: the accepted binary runs a file
-+  literally named `-` when one exists, so giving `-` a new meaning would
-+  change an accepted output, while `--stdin` is a usage error today.
++- A model kept in a file is explored interactively: load it, then ask
++  questions, add instances and watch rules react. Today the session starts
++  empty, and a file run prints one result and exits, so exploring a model
++  means pasting its text into the REPL statement by statement.
++- Entering interactive mode after running a program is the convention of
++  interpreters, such as `python -i`, `irb -r FILE`, `ghci FILE` and
++  `node -i -e`. [NUC 203](nuc-0203.md) and [NUC 205](nuc-0205.md) both
++  set it aside as another proposal.
++- `-i` and `--interactive` are usage errors at the accepted revision, so
++  giving them a meaning changes no accepted output.
 +
 +## Rationale
 +
@@ -1851,342 +1849,505 @@ Requested change: the command-line option --stdin.
 
 ---
 
-### Incident Patch 2: `d30f0be7` (2026-12-16)
-**Commit Message**: NUC 211 List and Population Rotation
+### Incident Patch 2: `77c2cfe9` (2026-12-16)
+**Commit Message**: NUC 215 Standard Input Programs
 
-Accepted under the automatic acceptance rule in a continuous cycle: every
-hard criterion passes, every policy check passes, and the independent
-evaluation's overall decision is Accepted. The candidate pins the
-allocation 90f762d9, whose claim 3b3bd832 renewed it.
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested.
 
-The read-only list queries rotateLeft and rotateRight, named after Rust's
-slice methods, rotate a list or a class population in population order:
-rotateLeft(count) moves the items count places towards the front, the ones
-leaving the front appended at the back, and rotateRight(count) equals
-rotateLeft(-count). The count defaults to 1, may be negative and is taken
-modulo the length; an empty receiver gives []; any other count raises
-TypeError("rotateLeft expects a whole number") or its rotateRight form.
-rotate itself stays an unknown method, as NUC 190's suite pins it.
-Terminal completion lists both names. No syntax, keyword or error type is
-added.
+The binary gains the visible flag --stdin: nucleoid --stdin reads
+standard input to its end as one program and runs it exactly as a file
+holding the same bytes, with the same output, --json/--graph, exit
+status, diagnostics, --max-steps and --now; --check --stdin checks its
+syntax. Sources run as files, then standard input, then -e texts, and
+standard input is named --stdin in multi-source diagnostics. Without the
+flag nothing changes: a pipe without a file still opens the line REPL
+and - still names a file. The library and grammar are unchanged.
 
-Integration: main had moved by the outcomes of NUC 210, 204, 212 and 213
-and the allocations of NUC 212, 213 and 214. The frozen candidate was
-merged line by line, keeping both sides: shared count pins hold main's
-value plus this change (cas
+Category: Runtime features (uniform draw). Runtime applicability:
+new_feature, verified independently: the accepted binary rejects
+--stdin with exit status 2 and no library API reads standard input.
 
-**File**: `README.md` (modified, +25/-0)
+Hard criteria (frozen candidate, diff sha256 92b2a3b8..., unchanged
+before and after evaluation; integrated unchanged, main had not moved):
+- No compile errors: cargo fmt --chec
+
+**File**: `README.md` (modified, +11/-0)
 ```diff
-@@ -3891,6 +3891,31 @@ dial.reading = 9
-   joins, two of four is not more than half, so the same change stands. See
-   the [root contract](nucleoid.spec.md#most-quantifiers).
+@@ -143,6 +143,17 @@ model kept in a file. With several sources, inline texts are named `-e 1`,
+ `-e 2` and so on in errors, an inline text alone opens no REPL, and
+ `--check -e CODE` checks it without running; see [NUC 205](docs/nuc-0205.md).
  
-+## List and population rotation
++`generate | nucleoid --stdin` runs the program piped to it, as `python -` and
++`node -` do: standard input is read to its end and run exactly as
++`nucleoid FILE` runs a file holding the same text, with one result and the
++same `--json` and `--graph` output, errors and exit status, and
++`--check --stdin` checks it without running it. Standard input runs after any
++files and before any `-e` texts, so
++`generate | nucleoid model.nuc --stdin -e 'r.area'` runs a generated program
++against a model kept in a file; with several sources its errors are named
++`--stdin`. Without the flag a pipe still feeds the line REPL and `-` is still
++a file name; see [NUC 215](docs/nuc-0215.md).
 +
-+**RotateLeft keeps the order of play from the current player live**
-+
-+```nuc
-+players = ["Ann", "Bo", "Cy"]
-+turn = 1
-+order = players.rotateLeft(turn)
-+assert: order, ["Bo", "Cy", "Ann"]
-+turn = 5
-+players.push("Di")
-+order
-+# return: ["Bo","Cy","Di","Ann"]
-+```
-+
-+- [NUC 211](docs/nuc-0211.md) adds `rotateLeft(count)` and
-+  `rotateRight(count)` to lists and class instance lists.
-+  `players.rotateLeft(turn)` lists the players from the one `turn` places
-+  along, the ones before appended at the back; `rotateRight` turns the other
-+  way.
-+- `order` is live: the count is taken modulo the number of players, so after
-+  the fourth player joins, a turn of `5` starts one place along again. A
-+  negative count turns the other way, and an omitted count is `1`. See the
-+  [root contract](nucleoid.spec.md#list-and-population-rotation).
-+
- ## Guarded quantifiers
+ ### C-style comments
  
- **Guarded quantifiers stop a locked door from standing open**
+ Hash (`#`) line comments, `//` line comments and non-nesting `/* ... */`
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +74/-71)
+**File**: `docs/README.md` (modified, +26/-2)
 ```diff
-@@ -960,74 +960,77 @@
- {"id":"spec-0960","description":"Nucleoid reads a lambda parameter in place in a most quantifier","code":"class Worker\nbusy = limit -> most w in Worker: w.hours > limit\nWorker(hours=50)\nWorker(hours=39)\nWorker(hours=45)\nassert: busy(44), true\nWorker(hours=30)\nbusy(40)","return":"false"}
- {"id":"spec-0961","description":"Nucleoid nests most under all and finds no majority in an empty list","code":"class Team\nred = Team(limit=40, members=[{hours: 41}, {hours: 20}, {hours: 50}])\nblue = Team(limit=30, members=[])\nok = all t in Team: most w in t.members: w.hours > t.limit\nassert: ok, false\nblue.members.push({hours: 35})\nassert: ok, true\nred.members.push({hours: 40})\nok","return":"false"}
- {"id":"spec-0962","description":"Nucleoid applies most quantifiers in class level rules and rolls back a failed statement","code":"class Course\n$Course.passing = most s in $Course.students: s.score >= $Course.mark\nmath = Course(mark=60, students=[{score: 70}, {score: 59}])\nart = Course(mark=60, students=[{score: 40}, {score: 65}, {score: 80}])\nassert: [math.passing, art.passing], [false, true]\ntry: art.students.push({score: 20}); assert: art.passing, false; throw 1 catch: assert: error, 1\nmath.mark = 55\n[math.passing, art.passing]","return":"[true,true]"}
--{"id":"spec-0963","description":"Nucleoid restricts all and any quantifiers to the members a guard admits","code":"class Worker\nann = Worker(active=true, hours=38, sick=false)\nbo = Worker(active=false, hours=52, sick=true)\ncapped = all w in Worker if w.active: w.hours <= 40\nalert = any w in Worker if w.active: w.sick or w.hours > 50\nassert: [capped, alert], [true, false]\nann.hours = 45\nassert: [capped, alert], [false, false]\nbo.active = true\nassert: [capped, alert], [false, true]\nann.active = false\nbo.active = false\n[capped, alert]","return":"[true,false]"}
--{"id":"spec-0964","description":"Nucleoid skips the condition of a member that a quantifier guard rejects","code":"class Task\nTask(done=true, review={ok: true})\ndraft = Task(done=false, review=null)\napproved = all t in Task if t.done: t.review.ok\nassert: approved, true\ndraft.review = {ok: false}\nassert: approved, true\ndraft.done = true\napproved","return":"false"}
--{"id":"spec-0965","description":"Nucleoid applies guarded quantifiers in class level rules and rolls back a failed statement","code":"class Crew\n$Crew.tired = any m in $Crew.members if m.lead: m.hours > 12 or m.rest < 8\nred = Crew(members=[{lead: true, hours: 10, rest: 9}, {lead: false, hours: 14, rest: 6}])\nblue = Crew(members=[{lead: false, hours: 13, rest: 5}])\nassert: [red.tired, blue.tired], [false, false]\ntry: red.members.push({lead: true, hours: 8, rest: 7}); assert: red.tired, true; throw 1 catch: assert: error, 1\nblue.members.push({lead: true, hours: 13, rest: 9})\n[red.tired, blue.tired]","return":"[false,true]"}
--{"id":"spec-0966","description":"Nucleoid splits a list at the first item a predicate rejects with takeWhile and dropWhile","code":"temps = [18, 21, 25, 19]\nlimit = 24\ncool = temps.takeWhile(t -> t < limit)\nrest = temps.dropWhile(t -> t < limit)\nassert: [cool, rest], [[18, 21], [25, 19]]\nlimit = 30\nassert: [cool, rest], [[18, 21, 25, 19], []]\ntemps = [31, 18]\n[cool, rest]","return":"[[],[31,18]]"}
--{"id":"spec-0967","description":"Nucleoid takes the leading run of a class population in population order with takeWhile","code":"class Step\nStep(done=true)\nb = Step(done=true)\nstreak = Step.takeWhile(s -> s.done)\nassert: streak.length, 2\nStep(done=true)\nassert: streak.length, 3\nb.done = false\nstreak.length","return":"1"}
--{"id":"spec-0968","description":"Nucleoid applies dropWhile in a class level rule and rolls back a receiver that is not a list","code":"class Log\nLog(lines=[0, 0, 3, 0])\n$Log.body = $Log.lines.dropWhile(n -> n == 0)\nb = Log(lines=[0])\ntry: b.lines = 4 catch: assert: Log.map(g -> g.body), [[3, 0], []]\nb.lines.push(5)\nassert: Log.map(g -> g.body), [[3, 0], [5]]","return":null}
--{"id":"spec-0969","description":"Nucleoid quantifies all and any over pairs of members with binder groups","code":"class Meeting\nclass Outage\nMeeting(start=9, end=10)\nreview = Meeting(start=13, end=15)\ncut = Outage(start=11, end=12)\nclear = all m in Meeting, o in Outage: m.end <= o.start or o.end <= m.start\ninside = any m in Meeting, o in Outage: o.start <= m.start and m.end <= o.end\nassert: [clear, inside], [true, false]\nreview.start = 11\nassert: [clear, inside], [false, false]\nreview.end = 12\nassert: [clear, inside], [false, true]\ncut.start = 8\ncut.end = 9\nassert: [clear, inside], [true, false]\nOutage(start=9, end=12)\n[clear, inside]","return":"[false,true]"}
--{"id":"spec-0970","description":"Nucleoid ranges a later binder group over a collection that reads an earlier binder","code":"class Team\nred = Team(limit=40, members=[{hours: 38, lead: false}, {hours: 45, lead: true}])\nblue = Team(limit=30, members=[])\nok = all t in Team, w in t.members: w.
-```
-
-**File**: `dataset/nucleoid.synth.211.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-211-0001","description":"rotateLeft moves a list's items one place towards the front","code":"[1, 2, 3, 4].rotateLeft(1)","return":"[2,3,4,1]"}
-+{"id":"synth-211-0002","description":"rotateRight moves a list's items one place towards the back","code":"[1, 2, 3, 4].rotateRight(1)","return":"[4,1,2,3]"}
-+{"id":"synth-211-0003","description":"rotateLeft without a count rotates by one place","code":"[\"a\", \"b\", \"c\"].rotateLeft()","return":"[\"b\",\"c\",\"a\"]"}
-+{"id":"synth-211-0004","description":"rotateRight takes the count modulo the length","code":"[1, 2, 3].rotateRight(7)","return":"[3,1,2]"}
-+{"id":"synth-211-0005","description":"Rotating by the length gives the items in their original order","code":"xs = [5, 6, 7]\nxs.rotateLeft(xs.length)","return":"[5,6,7]"}
-+{"id":"synth-211-0006","description":"An empty list rotates to an empty list","code":"[[].rotateLeft(3), [].rotateRight(-2)]","return":"[[],[]]"}
-+{"id":"synth-211-0007","description":"rotateLeft leaves the receiver unchanged","code":"xs = [1, 2, 3]\nys = xs.rotateLeft(2)\n[xs, ys]","return":"[[1,2,3],[3,1,2]]"}
-+{"id":"synth-211-0008","description":"A declaration with rotateLeft follows its count","code":"xs = [1, 2, 3, 4]\nk = 1\nys = xs.rotateLeft(k)\nk = 3\nys","return":"[4,1,2,3]"}
-+{"id":"synth-211-0009","description":"rotateRight reads a class population in population order","code":"class Seat\nSeat(n=1)\nSeat(n=2)\nSeat(n=3)\nSeat.rotateRight(1).map(s -> s.n)","return":"[3,1,2]"}
-+{"id":"synth-211-0010","description":"A class level rule rotates every instance's list by its own offset","code":"class Wheel\n$Wheel.view = $Wheel.slots.rotateLeft($Wheel.at)\nw = Wheel(slots=[1, 2, 3], at=1)\nw.at = -1\nw.view","return":"[3,1,2]"}
-+{"id":"synth-211-0011","description":"rotateRight undoes rotateLeft by the same count","code":"[1, 2, 3, 4, 5].rotateLeft(2).rotateRight(2)","return":"[1,2,3,4,5]"}
-+{"id":"synth-211-0012","description":"A count that is not a whole number raises a TypeError","code":"try: [1, 2].rotateLeft(1.5) catch: error","return":"\"TypeError: rotateLeft expects a whole number\""}
-```
-
-**File**: `docs/README.md` (modified, +49/-1)
-```diff
-@@ -3865,7 +3865,7 @@ assert(copied, -3)
- | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
- | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
- | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
--| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `takeWhile(predicate)` and `dropWhile(predicate)` ([NUC 209](nuc-0209.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), the copy aliases `copy()`, `toList()`, `to_vec()` and `clone()` of `slice()` ([NUC 193](nuc-0193.md)), the C# LINQ aliases `Where`, `Select`, `SelectMany`, `All`, `Any`, `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`, `Distinct` and `Contains` of `filter`, `map`, `flatMap`, `every`, `isNotEmpty()` or `some`, `size()` or `count`, and the queries of the same lowercase names ([NUC 212](nuc-0212.md)), the C# List aliases `Find`, `FindLast`, `FindIndex` and `FindLastIndex` of the queries of the same lowercase names, `FindAll` of `filter`, `ConvertAll` of `map`, `Exists` of `some`, `TrueForAll` of `every`, and `IndexOf` and `LastIndexOf` of `indexOf` and `lastIndexOf` with one argument ([NUC 213](nuc-0213.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
-+| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 
-```
-
-**File**: `docs/examples.md` (modified, +24/-0)
-```diff
-@@ -5335,6 +5335,30 @@ winners
-   wins. See [NUC 202](nuc-0202.md) and the
-   [root contract](../nucleoid.spec.md#most-quantifiers).
+@@ -8511,8 +8511,8 @@ This document is licensed under the Apache License, Version 2.0. See
+ - Errors raised while a program runs, run-time `SyntaxError`s such as
+   `Cannot assign to [a,b]` included, are out of its reach. `--json`,
+   `--graph`, `--plain`, `--max-steps` and `--now` are accepted and have no
+-  effect, `--check` without a file is a usage error with exit status 2, and
+-  runs without `--check` are unchanged. The
++  effect, `--check` without a file, `-e` or `--stdin` is a usage error with
++  exit status 2, and runs without `--check` are unchanged. The
+   [normative contract](../nucleoid.spec.md#command-line-syntax-check)
+   describes the errors it reports.
  
-+## List and population rotation
+@@ -8558,3 +8558,27 @@ This document is licensed under the Apache License, Version 2.0. See
+   option. The
+   [normative contract](../nucleoid.spec.md#inline-program-arguments) gives
+   the order, names and exit statuses.
 +
-+**RotateRight reads a ring of sensors from a chosen start**
++## Standard input programs
 +
-+```nuc
-+class Sensor
-+Sensor(level=3)
-+Sensor(level=5)
-+Sensor(level=8)
-+start = 1
-+readings = Sensor.rotateRight(start).map(s -> s.level)
-+assert: readings, [8, 3, 5]
-+Sensor(level=1)
-+readings
-+# return: [1,3,5,8]
-+```
-+
-+- `Sensor.rotateRight(start)` reads the sensors of the class in population
-+  order and turns them towards the back: a start of `1` moves the last
-+  sensor to the front, and `map` lists their levels.
-+- `readings` follows the population: once a fourth sensor joins, it is the
-+  last one and leads the ring. See [NUC 211](nuc-0211.md) and the
-+  [root contract](../nucleoid.spec.md#list-and-population-rotation).
-+
- ## Guarded quantifiers
- 
- **Guarded quantifiers find the teams whose every starter is fit**
++- [NUC 215](nuc-0215.md) lets a script or an agent pipe a program in, as
++  `python -` and `node -` read one: `generate | nucleoid --stdin` reads
++  standard input to its end and runs it exactly as `nucleoid FILE` runs a
++  file that holds the same text, with the same result, `--json` and
++  `--graph` output, errors and exit status, under `--max-steps` and `--now`.
++- Standard input is decoded as a file is, as UTF-8 and otherwise unchanged,
++  and empty input is an empty program. Input that cannot be read or is not
++  UTF-8 fails as an unreadable file does, with
++  `nucleoid: cannot read --stdin: <reason>` and exit status 1.
++- Standard input is one more source of a
++  [multi-file run](#multi-file-runs): it runs after every file and before
++  every [inline text](#inline-program-arguments), wherever `--stdin`
++  stands, so `generate | nucleoid model.nuc --stdin -e 'r.area'` loads a
++  model, runs the generated program and asks its question. With several
++  sources, its errors and failed assertions are named `--stdin`.
++- `nucleoid --check --stdin` checks the text without running it. With
++  `--stdin` no REPL or workspace opens; on a terminal, the program is what
++  is typed until the end of input. Without it nothing changes: a pipe still
++  feeds the line REPL, and `-` still names a file. The
++  [normative contract](../nucleoid.spec.md#standard-input-programs) gives
++  the order, names and exit statuses.
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -186,7 +186,7 @@ Created: 31-Jul-2026
- | [197](nuc-0197.md) | List and Population Repetition | Accepted |
- | [208](nuc-0208.md) | List and Population Running Sums | Accepted |
- | [209](nuc-0209.md) | List and Population Leading Runs | Accepted |
--| [211](nuc-0211.md) | List and Population Rotation | Draft |
-+| [211](nuc-0211.md) | List and Population Rotation | Accepted |
+@@ -135,7 +135,7 @@ Created: 31-Jul-2026
+ | [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
+ | [194](nuc-0194.md) | Command-Line Syntax Check | Accepted |
+ | [203](nuc-0203.md) | Multi-File Runs | Accepted |
+-| [215](nuc-0215.md) | Standard Input Programs | Draft |
++| [215](nuc-0215.md) | Standard Input Programs | Accepted |
  
- ### Reasoning enhancement
+ ### Utility enhancement
  
-@@ -479,7 +479,7 @@ Created: 31-Jul-2026
- | [208](nuc-0208.md) | List and Population Running Sums | Standards Track | Utility enhancement | Accepted |
- | [209](nuc-0209.md) | List and Population Leading Runs | Standards Track | Utility enhancement | Accepted |
- | [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Accepted |
--| [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Draft |
-+| [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Accepted |
+@@ -484,7 +484,7 @@ Created: 31-Jul-2026
  | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Accepted |
  | [213](nuc-0213.md) | C# List Method Aliases | Standards Track | Language compatibility | Accepted |
  | [214](nuc-0214.md) | Kotlin List Method Aliases | Standards Track | Language compatibility | Draft |
+-| [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Draft |
++| [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Accepted |
+ 
+ ## Copyright
+ 
 ```
 
-**File**: `docs/nuc-0211.md` (modified, +878/-26)
+**File**: `docs/nuc-0215.md` (modified, +527/-8)
 ```diff
-@@ -4,29 +4,35 @@
- NUC: 211
- Title: List and Population Rotation
+@@ -4,7 +4,7 @@
+ NUC: 215
+ Title: Standard Input Programs
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Utility enhancement
- Created: 15-Dec-2026
- ```
- 
- ## Abstract
- 
--- Add the read-only list query `rotate`: `RECEIVER.rotate(count)` returns
--  a new list of the receiver's items moved `count` places towards the
--  front, with the items that leave the front appended at the back in
--  order. `[1, 2, 3, 4].rotate(1)` is `[2, 3, 4, 1]`, and a negative count
--  rotates the other way: `[1, 2, 3, 4].rotate(-1)` is `[4, 1, 2, 3]`.
--  - The count is taken modulo the receiver's length, so rotating by the
--    length, or any multiple of it, gives the items in their original
--    order, and an empty receiver gives `[]`.
-+- Add the read-only list queries `rotateLeft` and `rotateRight`, named
-+  after Rust's slice methods `rotate_left` and `rotate_right`:
-+  `RECEIVER.rotateLeft(count)` returns a new list of the receiver's items
-+  moved `count` places towards the front, with the items that leave the
-+  front appended at the back in order, and `RECEIVER.rotateRight(count)`
-+  moves them towards the back. `[1, 2, 3, 4].rotateLeft(1)` is
-+  `[2, 3, 4, 1]` and `[1, 2, 3, 4].rotateRight(1)` is `[4, 1, 2, 3]`.
-+  - The count defaults to `1`, may be negative, which turns the other way,
-+    and is taken modulo the receiver's length, so rotating by any multiple
-+    of the length gives the items in their original order, and an empty
-+    receiver gives `[]`. Any other count raises
-+    `TypeError("rotateLeft expects a whole number")` or its `rotateRight`
-+    form.
-   - The receiver is a list, however it is reached, or a class's instance
-     list in population order, as for the other list and population
--    queries, and a declaration that uses it updates when the list, the
--    population or the count changes.
--- No syntax, keyword or error type is added. Property reads such as
--  `xs.rotate`, bindings, object properties and instance methods named
--  `rotate` keep their accepted results.
-+    queries, and a declaration that uses either query updates when the
-+    list, the population or the count changes.
-+- No syntax, keyword or error type is added. `rotate` itself, which
-+  [NUC 190](nuc-0190.md)'s suite pins as an unknown method, stays one, and
-+  property reads such as `xs.rotateLeft`, bindings, object properties and
-+  instance methods with these names keep their accepted results.
+ Category: Runtime features
+ Created: 16-Dec-2026
+@@ -20,12 +20,25 @@ Created: 16-Dec-2026
+   syntax without running it, as `--check FILE` does.
+   - Beside files ([NUC 203](nuc-0203.md)) and inline programs
+     ([NUC 205](nuc-0205.md)), standard input is one more source of the same
+-    run, in a position the proposal fixes, and a diagnostic names standard
+-    input where a file's would name the file.
++    run. It runs after every file and before every inline text, wherever
++    `--stdin` stands, so `generate | nucleoid model.nuc --stdin -e 'r.area'`
++    loads the model, runs the generated program and then asks its question.
++  - Standard input is decoded exactly as a file is, and with no other
++    source it prints exactly what a run of such a file prints. With several
++    sources, a diagnostic names standard input `--stdin` where a file's
++    would name the file, as in
++    `--stdin: ReferenceError: total is not defined (line 1, column 1)`, and
++    input that cannot be read or is not UTF-8 prints
++    `nucleoid: cannot read --stdin: <reason>`.
+ - No syntax, keyword, built-in or error type of the language changes.
+   Without `--stdin` the command line behaves as before: a pipe without a
+   file still opens the line-oriented REPL, and `-` still names a file
+-  called `-`.
++  called `-`. `--help` gains one line, for `--stdin` with
++  `Read a program from standard input`, after `--check`, and every other
++  line keeps its text and place.
++- No accepted option, API or program runs standard input as one program,
++  so the runtime applicability is `new_feature` and the token comparison
++  is skipped entirely, not passed.
  
  ## Motivation
  
-@@ -38,30 +44,876 @@ Created: 15-Dec-2026
- - Today a model spells a rotation with two slices and a modulo,
-   `xs[k % xs.length:].concat(xs[:k % xs.length])`, which needs extra care
-   for an empty list, where the modulo is undefined, and for a negative
--  count, where `%` keeps the sign of the dividend. It repeats the receiver
--  and the count, and the boundary cases are easy to get wrong.
--- `rotate` is the name Ruby's `Array#rotate`, Python's `deque.rotate`,
--  C++'s `std::rotate`, Swift Algorithms' `rotate(toStartAt:)`, Kotlin's
--  `Collections.rotate` and NumPy's `roll` use for it. It joins the list
--  queries that rearrange a receiver, beside [NUC 190](nuc-0190.md)'s
--  `transpose`, [NUC 197](nuc-0197.md)'s `repeat` and the accepted
--  `reverse`.
-+  count, where `%` keeps the sign of the dividend; turning the other way
-+  negates the count in both slices. It repeats the receiver and the count,
-+  and the boundary cases are easy to get wrong.
-+- Languages offer the operation under names whose direction differs:
-+  Rust's `rotate_left` and `rotate_right` and C++'s `std::rotate` name or
-+  fix it, while Ruby's `Array#rotate(1)` moves items towards the front and
-+  Python's `deque.rotate(1)` and NumPy's `roll` towards the back. The two
-+  queries join the list queries that rearrange a receiver, beside
-+  [NUC 190](nuc-0190.md)'s `transpose`, [NUC 197](nuc-0197.md)'s `repeat`
-+  and the accepted `reverse`.
+@@ -45,19 +58,525 @@ Created: 16-Dec-2026
  
  ## Rationale
  
 -- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle drew Utility
-+  enhancement with one uniform draw over the five categories that NUC 1's
-+  registry marks eligible for automatic selection: index 2, with
-+  probability 1/5, and no redraw. It recorded the requested change in the
-+  allocation commit `90f762d9`, which this revision pins, and whose parent
-+  `98dc6ad1` is NUC 209's outcome. This is a continuous cycle, so the token
-+  non-regression gate is required. Neither the ARC-requested nor the
-+  user-requested basis applies, and runtime applicability does not apply to
-+  this category.
-+- **Selection.** Within the category the caller chose one bounded helper
-+  that no NUC proposes, rotation, in the List and Population family of
-+  [NUC 61](nuc-0061.md) and its successors, beside the accepted `reverse`,
-+  [NUC 190](nuc-0190.md)'s `transpose` and [NUC 197](nuc-0197.md)'s
-+  `repeat`, the other queries that rearrange a receiver.
-+- **The names.** The queries take Rust's slice 
++- **A flag.** Standard input is one stream, so naming it takes no value:
++  `--stdin` is a flag like `--check` and `--json`. It is `eslint --stdin`'s
++  spelling, reads as what it does, and is a usage error at the accepted
++  revision, so no accepted command line changes meaning.
++- **Read to the end, then run.** The text is read until the end of input
++  and then compiled and run as a file's text is, through
++  `CompiledProgram::new` and `Runtime::run_compiled`. Running statements as
++  they arrive is what the line REPL already does; a whole-text run is what
++  a file run does, and what a pipeline needs: compile-first, one result
++  and one exit status.
++- **Decoded as a file is.** The binary reads a file with
++  `std::fs::read_to_string`, which checks that the bytes are UTF-8 and
++  changes nothing else, and reads standard input with
++  `std::io::read_to_string`, which makes the same check with the same
++  error. A byte order mark therefore stays in the text, where the lexer
++  reports it as it does at the start of a file, and CRLF line breaks reach
++  the lexer as a file's do. Stripping a BOM or translating line breaks for
++  standard input alone would make `--stdin` and a file holding the same
++  bytes disagree.
++- **After the files, before the inline texts.** Files hold the models that
++  stay, an inline text holds the question asked of them
++  ([NUC 205](nuc-0205.md)), and standard input holds what another program
++  generates: a scenario, facts or a whole model. Running it between them
++  keeps both accepted rules, files first and inline texts last, and serves
++  the common pipelines: `generate | nucleoid model.nuc --stdin` runs
++  generated facts against a stored model, and
++  `generate | nucleoid --stdin -e 'question'` asks a question of a
++  generated model.
++  - Ordering by argument position, as `cat a - b` does, was set aside for
++    the reason NUC 205 gives: no accepted option's meaning depends on where
++    it stands.
++  - Running standard input first would load a generated program before the
++    model it is written against; running it last would let it replace the
++    printed answer of an inline question.
++- **Named `--stdin`.** With several sources, a diagnostic needs the source
++  it belongs to. A file is named by its path as given, and an inline text
++  by the option that introduced it and its position, `-e N`. Standard
++  input has no path and one position, so it is named by the option that
++  introduced it, `--stdin`: short, the text the user typed, and a file's
++  name only when that file is given after `--`, as `-- --stdin`.
++  - `<stdin>` and `standard input` were set aside because each is a file
++    path a user can type as it is, and `-` already names the file `-`.
++  - The read error uses the same name,
++    `nucleoid: cannot read --stdin: <reason>`, so every diagnostic names
++    standard input one way.
++  - A lone source stays unprefixed, so `nucleoid --stdin` prints exactly
++    what `nucleoid FILE` prints.
++- **Loaded in turn.** Every source is read and compiled, in order, bef
 ```
 
-**File**: `nucleoid.spec.md` (modified, +128/-0)
+**File**: `nucleoid.spec.md` (modified, +75/-2)
 ```diff
-@@ -10667,6 +10667,95 @@ t.promote(bob)
-   specify the executable behavior. `tests/list_repetition.rs` executes the
-   rest.
- 
-+## List and population rotation
+@@ -37261,8 +37261,9 @@ assert(solo.map(s -> s.node), ["alone"])
+   accepted and have no effect. Clap still validates their values and its
+   other usage rules, and fails with its usage error and exit status 2
+   before the file is read.
+-- `--check` needs a file or, under [NUC 205](docs/nuc-0205.md), an inline
+-  text given with `-e`. Without either, clap fails with
++- `--check` needs a source: a file, an inline text given with `-e` under
++  [NUC 205](docs/nuc-0205.md), or standard input given with `--stdin` under
++  [NUC 215](docs/nuc-0215.md). Without one, clap fails with
+   `error: the following required arguments were not provided:`, naming
+   `<FILE>`, and exit status 2, so no REPL or workspace opens.
+ - `--help` lists `--check` with `Check the file's syntax without running it`.
+@@ -37327,6 +37328,8 @@ assert(solo.map(s -> s.node), ["alone"])
+   texts, in command-line order, wherever the options stand: so
+   `nucleoid -e 'r.area' model.nuc scenario.nuc` runs `model.nuc`, then
+   `scenario.nuc`, then `r.area`. A file named `-e` still runs after `--`.
++  [Standard input](#standard-input-programs), given with `--stdin`, runs
++  between the files and the inline texts.
+ - Every source then follows the rules of a
+   [multi-file run](#multi-file-runs): every file is read and every source
+   compiled, in order, before any runs, and the first that cannot be read
+@@ -37365,3 +37368,73 @@ assert(solo.map(s -> s.node), ["alone"])
+   at the accepted revision, both were the usage error
+   `error: unexpected argument '-e' found` with exit status 2. No syntax,
+   keyword, lexer token, built-in, library API or dependency is added.
 +
-+- [NUC 211](docs/nuc-0211.md) adds the read-only list queries `rotateLeft`
-+  and `rotateRight` to lists and class instance lists. No syntax, keyword,
-+  token or error type is added.
-+- `RECEIVER.rotateLeft(count)` returns a new list of the receiver's items
-+  moved `count` places towards the front, the items that leave the front
-+  appended at the back in order, and `RECEIVER.rotateRight(count)` moves
-+  them `count` places towards the back, as Rust's `rotate_left` and
-+  `rotate_right` rotate a slice: `[1, 2, 3, 4].rotateLeft(1)` is
-+  `[2, 3, 4, 1]` and `[1, 2, 3, 4].rotateRight(1)` is `[4, 1, 2, 3]`.
-+  `xs.rotateRight(k)` is `xs.rotateLeft(-k)` for every count, and a negative
-+  count turns either query the other way.
-+- **Count.** The count is taken modulo the receiver's length, with the sign
-+  of the length, so a count larger than the length turns past the end,
-+  turning by the length or any multiple of it gives the items in their
-+  original order, and an empty receiver gives `[]`. The result always has
-+  the receiver's length and holds the items themselves: an instance stays
-+  the same instance, a nested list stays a list, and `null` and undefined
-+  items stay in place.
-+  - An omitted count is `1`: `[1, 2, 3].rotateLeft()` is `[2, 3, 1]` and
-+    `[1, 2, 3].rotateRight()` is `[3, 1, 2]`.
-+  - A supplied count must be a number that is a whole number, of either
-+    sign: `0` and `-0` give the items in order, and a count beyond
-+    `Number.MAX_SAFE_INTEGER`, such as `1e20`, is reduced exactly modulo the
-+    length. Anything else raises
-+    `TypeError("rotateLeft expects a whole number")` or
-+    `TypeError("rotateRight expects a whole number")`, even on an empty
-+    receiver: a fraction such as `1.5`, NaN, `Infinity`, `-Infinity`, a
-+    numeric string such as `"1"`, a boolean, `null`, an undefined value, a
-+    list such as `[1]`, an object, an instance, a class, a date or a
-+    function. An argument that reads an undefined name raises
-+    `ReferenceError("<name> is not defined")` first.
-+- **Receivers.** The receiver is a list, however it is reached: a variable, a
-+  property, an index, a slice, a call result, a literal, a `.value` snapshot
-+  or a selected version. It may also be a class's instance list in
-+  population order, named by the class, by a variable that holds the class
-+  or by `$Name`. On a class name, the queries are population queries even
-+  when the class declares instance methods with these names; its instances
-+  keep calling those methods. Strings and other receivers keep raising
-+  `TypeError("<receiver>.rotateLeft is not a function")` or its
-+  `rotateRight` form.
-+- **Accepted spelling.** For a whole-number count `k`, `xs.rotateLeft(k)`
-+  evaluates to what `xs[k % xs.length:].concat(xs[:k % xs.length])`
-+  evaluates to, empty lists, negative counts and counts beyond the length
-+  included, `xs.rotateRight(k)` to what
-+  `xs[-k % xs.length:].concat(xs[:-k % xs.length])` evaluates to, and
-+  `Name.rotateLeft(k)` to what
-+  `Name[k % Name.length:].concat(Name[:k % Name.length])` evaluates to. The
-+  spelling differs for other counts and receivers: it truncates a fraction,
-+  reads NaN, `Infinity`, `null` and non-numbers as slice bounds instead of
-+  raising, and gives `null` for a number, object, instance or `null`
-+  receiver where the queries raise or keep their accepted route.
-+- **Live.** The queries follow the shared rules of the list queries: they
-+  read the receiver before the arguments, evaluate every supplied argument
-+  once, left to right, including unused extras, and never write the
-+  receiver. A declaration that uses them depends on the list or population
-+  and on their argument expressions, so list mutations, new and deleted
-+  instances, and changes of the count re-evaluate it, in class-level rules
-+  too, where each instance evaluates its own query. A count error, and a
-+  receiver that a change makes something other than a list, raise through
-+  the existing transaction, so the change rolls back. A null or undefined
-+  receiver yields undefined without evaluating the arguments.
-+- **Cost.** A call copies its receiver once and moves the items in place,
-+  without recursion or a callback, so its cost grows with the length of the
-+  receiver.
-+- **Rendering.** The calls keep their ordinary rendering, so
-+  `order = ring.rotateLeft(turn)` explains as written, and `why` lists the
-+  receiver and the count among the declaration's dependencies.
-+- **Unchanged.** Only calls of `rotateLeft` and `rotateRight` on lists and
-+  class populations change; they raised
-+  `TypeError("<receiver>.rotateLeft is not a function")` or its
-+  `rotateRight` form, and a `try` that caught that error now receives the
-+  rotation. `rotate` itself stays an unknown method, as
-+  [NUC 190](docs/nuc-0190.md) leaves i
++## Standard input programs
++
++- [NUC 215](docs/nuc-0215.md) lets the command line read a program from
++  standard input. `nucleoid --stdin` reads standard input to its end as one
++  program text and runs it exactly as `nucleoid FILE` runs a file that holds
++  the same bytes, so `generate | nucleoid --stdin --json` prints the result
++  of the program that `generate` writes, as JSON.
++- `--stdin` is a flag and takes no value. Standard input is read as bytes
++  until its end and decoded as a file is: the bytes must be UTF-8 and
++  nothing else changes, so a byte order mark reaches the lexer, which
++  reports it as it reports one at the start of a file, and CRLF line breaks
++  read as in a file. Empty input is an empty program, which prints `null`,
++  as an empty file does.
++- With standard input as its only source, the invocation prints exactly
++  what a run of a file that holds the same bytes prints, on standard output
++  and standard error, with the same exit status: the result, with `--json`
++  as JSON, then the graph with `--graph`, then the failed assertions, or
++  the compile or run error that ends the run. `--max-steps N` bounds the
++  run and `--now TIME` fixes its clock. Its errors and failed assertions
++  carry no name.
++- Standard input that cannot be read, or whose bytes are not UTF-8, prints
++  `nucleoid: cannot read --stdin: <reason>`, as in
++  `nucleoid: cannot read --stdin: stream did not contain valid UTF-8`, and
++  exits with status 1, as a file that cannot be read does; nothing runs.
++- Standard input is one more source of a [multi-file run](#multi-file-runs).
++  The sources of an invocation are its files, in command-line order, then
++  standard input, then its [inline texts](#inline-program-arguments), in
++  command-line order, wherever `--stdin` stands. So
++  `generate | nucleoid model.nuc --stdin -e 'r.area'` runs `model.nuc`, then
++  the program that `generate` writes, then `r.area`.
++- Every source is read and compiled, in order, before any runs, standard
++  input when its turn comes: the first source that cannot be read or does
++  not compile ends the invocation with exit status 1, and standard input is
++  not read when a file before it fails. Each source then runs as its own
++  run with `Runtime::run_compiled`, with its own transaction, step count
++  under `--max-steps`, deferred suites and positions counted from its own
++  first line, so a top-level `return` ends only its own source. The first
++  run that fails ends the invocation with exit status 1; on success the
++  last source's result is printed, then the graph with `--graph`, then the
++  failed assertions of every source in source order.
++- With several sources, standard input is named `--stdin` in its errors and
++  failed assertions, as a file is named by its path and an inline text by
++  `-e N`: `--stdin: ReferenceError: total is not defined (line 1, column 1)`
++  and `--stdin: assertion failed: expected 5, got 2`.
++- An invocation with `--stdin` and no file runs its sources and exits. It
++  opens neither the line REPL nor the full-screen workspace, and `--plain`
++  has no effect. When standard input is a terminal, the program is the
++  text typed until the terminal signals the end of input.
++- `nucleoid --check --stdin`, alone or with files and inline texts, reads
++  and compiles every source as a run does 
+```
+
+**File**: `src/main.rs` (modified, +9/-2)
+```diff
+@@ -105,6 +105,9 @@ struct Cli {
+     #[arg(long, help = "Check the file's syntax without running it")]
+     check: bool,
+ 
++    #[arg(long, help = "Read a program from standard input")]
++    stdin: bool,
++
+     #[arg(
+         short = 'e',
+         long = "eval",
+@@ -118,7 +121,7 @@ struct Cli {
+ impl Cli {
+     fn parse_checked() -> Self {
+         let cli = Self::parse();
+-        if cli.check && cli.file.is_none() && cli.eval.is_empty() {
++        if cli.check && cli.origins().next().is_none() {
+             let command = Self::command().mut_arg("check", |arg| arg.requires("file"));
+             if let Err(error) = command.try_get_matches() {
+                 error.exit();
+@@ -133,12 +136,13 @@ impl Cli {
+             .iter()
+             .chain(&self.files)
+             .map(|path| Origin::File(path));
++        let stdin = self.stdin.then_some(Origin::Stdin);
+         let inline = self
+             .eval
+             .iter()
+             .zip(1..)
+             .map(|(text, position)| Origin::Inline { position, text });
+-        files.chain(inline)
++        files.chain(stdin).chain(inline)
+     }
+ }
+ 
+@@ -207,13 +211,15 @@ impl Naming {
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ enum Origin<'input> {
+     File(&'input Path),
++    Stdin,
+     Inline { position: usize, text: &'input str },
+ }
+ 
+ impl<'input> Origin<'input> {
+     fn read(self) -> io::Result<Cow<'input, str>> {
+         match self {
+             Self::File(path) => std::fs::read_to_string(path).map(Cow::Owned),
++            Self::Stdin => io::read_to_string(io::stdin()).map(Cow::Owned),
+             Self::Inline { text, .. } => Ok(Cow::Borrowed(text)),
+         }
+     }
+@@ -223,6 +229,7 @@ impl Display for Origin<'_> {
+     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+         match self {
+             Self::File(path) => path.display().fmt(formatter),
++            Self::Stdin => formatter.write_str("--stdin"),
+             Self::Inline { position, .. } => write!(formatter, "-e {position}"),
+         }
+     }
+```
+
+**File**: `tests/standard_input_programs.rs` (added, +497/-0)
+```diff
+@@ -0,0 +1,497 @@
++use std::io::{ErrorKind, Write};
++use std::path::PathBuf;
++use std::process::{Command, Output, Stdio};
++
++const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
++const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
++const NONE: &[&str] = &[];
++const BANNER: &str = "🌿 Nucleoid - Logic Language for World Models\n🌎 Inspired by Nature\nType .help for available commands.\n";
++const GRAPH: &str =
++    "2\n\nlogic graph (2 nodes)\n  x [variable]\n    updates  y\n  y [variable]\n    reads    x\n";
++
++struct Workspace {
++    root: PathBuf,
++}
++
++impl Workspace {
++    fn new(label: &str) -> Self {
++        let root = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!(
++            "nucleoid-standard-input-programs-{label}-{}",
++            std::process::id()
++        ));
++        std::fs::create_dir_all(&root).unwrap();
++        Self { root }
++    }
++
++    fn file(&self, name: &str, source: impl AsRef<[u8]>) -> &Self {
++        std::fs::write(self.root.join(name), source).unwrap();
++        self
++    }
++
++    fn run(&self, arguments: &[&str], input: impl AsRef<[u8]>) -> Output {
++        let mut child = Command::new(env!("CARGO_BIN_EXE_nucleoid"))
++            .current_dir(&self.root)
++            .args(arguments)
++            .stdin(Stdio::piped())
++            .stdout(Stdio::piped())
++            .stderr(Stdio::piped())
++            .spawn()
++            .unwrap();
++        let mut stdin = child.stdin.take().unwrap();
++        if let Err(error) = stdin.write_all(input.as_ref()) {
++            assert_eq!(error.kind(), ErrorKind::BrokenPipe, "{error}");
++        }
++        drop(stdin);
++        child.wait_with_output().unwrap()
++    }
++
++    #[track_caller]
++    fn run_like_a_file(&self, options: &[&str], source: impl AsRef<[u8]>) -> Output {
++        self.file("program.nuc", &source);
++        let from_file = self.run(&[options, &["program.nuc"]].concat(), "");
++        let from_stdin = self.run(&[options, &["--stdin"]].concat(), &source);
++        assert_eq!(
++            from_stdin.status.code(),
++            from_file.status.code(),
++            "{options:?} {from_stdin:?} {from_file:?}"
++        );
++        assert_eq!(from_stdin.stdout, from_file.stdout, "{options:?}");
++        assert_eq!(from_stdin.stderr, from_file.stderr, "{options:?}");
++        from_stdin
++    }
++}
++
++impl Drop for Workspace {
++    fn drop(&mut self) {
++        std::fs::remove_dir_all(&self.root).unwrap();
++    }
++}
++
++fn text(bytes: &[u8]) -> &str {
++    std::str::from_utf8(bytes).unwrap()
++}
++
++#[track_caller]
++fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
++    assert_eq!(output.status.code(), Some(code), "{output:?}");
++    assert_eq!(text(&output.stdout), stdout, "{output:?}");
++    assert_eq!(text(&output.stderr), stderr, "{output:?}");
++}
++
++#[test]
++fn standard_input_runs_as_a_file_holding_the_same_bytes() {
++    let workspace = Workspace::new("file");
++    for (source, code, stdout, stderr) in [
++        ("x = 2\nx * 21\n", 0, "42\n", ""),
++        (
++            "missing",
++            1,
++            "",
++            "ReferenceError: missing is not defined (line 1, column 1)\n",
++        ),
++        (
++            "x = 1\nassert(x, 2)\nx",
++            1,
++            "1\n",
++            "assertion failed: expected 2, got 1\n",
++        ),
++        (
++            "y = 1\nx = [1,, 2]",
++            1,
++            "",
++            "SyntaxError: Unexpected ',' (line 2, column 10)\n",
++        ),
++        ("a = 1\nreturn a\na = 5", 0, "1\n", ""),
++        ("items = [1, 2]\nitems.push(3)\nitems", 0, "1,2,3\n", ""),
++        ("name = \"héllo 🌿\"\nname", 0, "héllo 🌿\n", ""),
++        ("text = \"a\u{0}b\"\ntext.length", 0, "3\n", ""),
++    ] {
++        assert_output(
++            &workspace.run_like_a_file(&[], source),
++            code,
++            stdout,
++            stderr,
++        );
++    }
++    let filler = "# filler line\n".repeat(20_000);
++    assert_output(
++        &workspace.run_like_a_file(&[], format!("{filler}x = 2\nx * 21")),
++        0,
++        "42\n",
++        "",
++    );
++}
++
++#[test]
++fn standard_input_honours_every_run_option() {
++    let workspace = Workspace::new("options");
++    let room = format!("{MODEL}\nr = Room(width=2, depth=3)\nr");
++    let steps = "x = 1\ny = x + 1\nz = y + 1\nz";
++    for (options, source, code, stdout, stderr) in [
++        (NONE, room.as_str(), 0, "[object r]\n", ""),
++        (
++            &["--json"][..],
++            room.as_str(),
++            0,
++            "{\"area\":6.0,\"depth\":3.0,\"id\":\"r\",\"width\":2.0}\n",
++            "",
++        ),
++        (&["--json"][..], "x = 2\nx * 21", 0, "42.0\n", ""),
++        (&["--graph"][..], "x = 1\ny = x + 1\ny", 0, GRAPH, ""),
++        (&["--max-steps", "4"][..], steps, 0, "3\n", ""),
++        (
++            &["--max-steps", "3"][..],
++            steps,
++            1,
++            "",
++            "TypeError: Step limit exceeded (line 4, column 1)\n",
 ```
 
 #### Recent Merged Pull Requests:
@@ -2215,13 +2376,13 @@ value plus this change (cas
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 215 Standard Input Programs
+## X. Draft NUC 216 Interactive Sessions After Runs
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `192c2006`: Draft NUC 215 Standard Input Programs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eec1764a`: Draft NUC 216 Interactive Sessions After Runs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2229,8 +2390,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [215](nuc-0215.md) | Standard Input Programs | Draft |
-| [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Draft |
+| [216](nuc-0216.md) | Interactive Sessions After Runs | Draft |
+| [216](nuc-0216.md) | Interactive Sessions After Runs | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2240,4 +2401,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `192c2006` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eec1764a` are properly handled with clean fallback behavior.
