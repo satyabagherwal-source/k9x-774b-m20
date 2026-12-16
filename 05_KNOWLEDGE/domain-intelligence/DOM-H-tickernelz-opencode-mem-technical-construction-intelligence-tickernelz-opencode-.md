@@ -4,24 +4,24 @@
 {
   "source_repository": "tickernelz/opencode-mem",
   "source_url": "https://github.com/tickernelz/opencode-mem",
-  "source_version": "9d2f49d1",
+  "source_version": "f97c5f3a",
   "license": "MIT",
-  "timestamp": "2026-12-15T12:00:01.469Z",
+  "timestamp": "2026-12-16T19:09:41.473Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tickernelz-opencode-mem",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem) (Revision: `9d2f49d1`).  
-> **License**: MIT | **Timestamp**: `2026-12-15T12:00:01.469Z`  
+> **Provenance**: Harvested from [tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem) (Revision: `f97c5f3a`).  
+> **License**: MIT | **Timestamp**: `2026-12-16T19:09:41.473Z`  
 > **Learning ID**: `learn-github-tickernelz-opencode-mem`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 88%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tickernelz/opencode-mem:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T11:59:59.525Z  
+> **Harvest Timestamp**: 2026-12-16T19:09:40.213Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: OpenCode plugin that gives coding agents persistent memory using local vector database
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1944 stars
+- **Stars / Engagement**: 1945 stars
 
 ---
 
@@ -1131,291 +1131,1148 @@ console.log("wrote", out, `${resvg.width}x${resvg.height}`);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d2f49d1` (2026-12-14)
-**Commit Message**: Merge pull request #572 from tickernelz/dependabot/bun/minor-and-patch-bce3ab5da5
+### Incident Patch 1: `84240815` (2026-12-16)
+**Commit Message**: Merge pull request #573 from tickernelz/fix/571-session-directory
 
-**File**: `bun.lock` (modified, +22/-20)
+fix(plugin): scope internal AI sessions to the triggering project
+
+**File**: `AGENTS.md` (modified, +3/-1)
 ```diff
-@@ -293,17 +293,17 @@
+@@ -53,7 +53,9 @@ Example: `fix(ai): harden provider discovery`
+ ## Pull requests
  
-     "@npmcli/run-script": ["@npmcli/run-script@10.0.4", "", { "dependencies": { "@npmcli/node-gyp": "^5.0.0", "@npmcli/package-json": "^7.0.0", "@npmcli/promise-spawn": "^9.0.0", "node-gyp": "^12.1.0", "proc-log": "^6.0.0" } }, "sha512-mGUWr1uMnf0le2TwfOZY4SFxZGXGfm4Jtay/nwAa2FLNAKXUoUwaGwBMNH36UHPtinWfTSJ3nqFQr0091CxVGg=="],
- 
--    "@opencode/ai": ["@opencode/ai@2.4.4", "", { "dependencies": { "@aws-sdk/credential-providers": "3.1057.0", "@opencode/schema": "2.4.4", "@smithy/eventstream-codec": "4.2.14", "@smithy/util-utf8": "4.2.2", "aws4fetch": "1.0.20", "effect": "4.1.0", "google-auth-library": "10.9.1" } }, "sha512-K0hiNz3ecjEE8uhz4+JMAnBGwU62VF21pEUZjk2ITgyfH7fgILHZaF00kxLM93qo40v+IkQvc9sNK3UrrWvVEg=="],
-+    "@opencode/ai": ["@opencode/ai@2.5.1", "", { "dependencies": { "@aws-sdk/credential-providers": "3.1057.0", "@opencode/schema": "2.5.1", "@smithy/eventstream-codec": "4.2.14", "@smithy/util-utf8": "4.2.2", "aws4fetch": "1.0.20", "effect": "4.1.0", "google-auth-library": "10.9.1" } }, "sha512-5hW8LtAnx87s/8jG1I80umeXeeuFWeOHdd1GsxEJVdyTEXrxVS7VlgF0QG4T+jtg3doh4DL+b/1nY0deQ/m1oA=="],
- 
--    "@opencode/client": ["@opencode/client@2.4.4", "", { "dependencies": { "@opencode/protocol": "2.4.4", "@opencode/schema": "2.4.4" }, "peerDependencies": { "effect": "4.1.0", "solid-js": ">=1.9.0" }, "optionalPeers": ["effect", "solid-js"] }, "sha512-e52ZchFrPBfdCWhAK8IvdxTxksRTrQJbvnH/JYMBxGQXHeWF39W71/BARPsIUJBhh0hANrMzUoHfFY4MLAqlgA=="],
-+    "@opencode/client": ["@opencode/client@2.5.1", "", { "dependencies": { "@opencode/protocol": "2.5.1", "@opencode/schema": "2.5.1" }, "peerDependencies": { "effect": "4.1.0", "solid-js": ">=1.9.0" }, "optionalPeers": ["effect", "solid-js"] }, "sha512-BjRH9kN2Tazqr0Vr/dJE4NWzkxJTWodoBaBwLdfUC7AOn3NyMocRaQggEFrDyWHdXBpwg/1Uywt0d6JSVFKZ1w=="],
- 
--    "@opencode/plugin": ["@opencode/plugin@2.4.4", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@opencode/ai": "2.4.4", "@opencode/client": "2.4.4", "@opencode/protocol": "2.4.4", "@opencode/schema": "2.4.4", "@opencode/util": "2.4.4", "effect": "4.1.0" }, "peerDependencies": { "@opencode/theme": "2.4.4", "@opentui/core": ">=0.8.0", "@opentui/solid": ">=0.8.0", "electron": "*", "solid-js": ">=1.9.0", "vite": ">=6", "vite-plugin-solid": ">=2.11" }, "optionalPeers": ["@opencode/theme", "@opentui/core", "@opentui/solid", "electron", "solid-js", "vite", "vite-plugin-solid"] }, "sha512-zhQ2jP1STIadmD6Ziu8diQfvrZRHIRIHif4N3H9F1s5HYwGRuhGKzW+KF9venc/o9NZ6drCBlOTaJVA7GR63Tw=="],
-+    "@opencode/plugin": ["@opencode/plugin@2.5.1", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@opencode/ai": "2.5.1", "@opencode/client": "2.5.1", "@opencode/protocol": "2.5.1", "@opencode/schema": "2.5.1", "@opencode/util": "2.5.1", "effect": "4.1.0" }, "peerDependencies": { "@opencode/theme": "2.5.1", "@opentui/core": ">=0.8.0", "@opentui/solid": ">=0.8.0", "electron": "*", "solid-js": ">=1.9.0", "vite": ">=6", "vite-plugin-solid": ">=2.11" }, "optionalPeers": ["@opencode/theme", "@opentui/core", "@opentui/solid", "electron", "solid-js", "vite", "vite-plugin-solid"] }, "sha512-51K7/SGyMPfeEaWfzP6qRGGIkOvP7CxVq6JbonDukEwDNB+23Z0hfGtqmG3XDhzP7MGAhXF9vJp4x7MSrPd6Xw=="],
- 
--    "@opencode/protocol": ["@opencode/protocol@2.4.4", "", { "dependencies": { "@opencode/schema": "2.4.4", "effect": "4.1.0" } }, "sha512-ZGICmCCL3Ad8tBWOLa5flpd/u09Qvo96JUee8NDt1UR4XzHRD+jCZus37wWNDkZgISpF3QZvbKChNQgSxKjLxQ=="],
-+    "@opencode/protocol": ["@opencode/protocol@2.5.1", "", { "dependencies": { "@opencode/schema": "2.5.1", "effect": "4.1.0" } }, "sha512-r6DUVq/WBs4JgldGWiOBpjs1/cMrKzfXtUjkevtsDvYzG9XURJahYu7f4rDd1Tl4j+YE6x/H9EgQG35ZM2EcXw=="],
- 
--    "@opencode/schema": ["@opencode/schema@2.4.4", "", { "dependencies": { "@standard-schema/spec": "1.1.0", "effect": "4.1.0" } }, "sha512-2+Y6jR58lu4hHA9kXZqRrBlJmnTUPGqagQ1T5PBfIHreDAUrkuKv/aPQ3Lgx9Bpdp2YZJUO4N50KbFZL9Zo+bQ=="],
-+    "@opencode/schema": ["@opencode/schema@2.5.1", "", { "dependencies": { "@standard-schema/spec": "1.1.0", "effect": "4.1.0" } }, "sha512-kiyhL+hGlK6gH1Tq7hSgGo+CYibDKUPVEHAr6tsQOAuzWppLC5BNVlxbr2RsXO8lXD2EykgGrcWtAOCcz5HSfA=="],
- 
--    "@opencode/util": ["@opencode/util@2.4.4", "", { "dependencies": { "@effect/platform-node": "4.1.0", "@effect/platform-node-shared": "4.1.0", "@npmcli/arborist": "9.4.0", "@npmcli/config": "10.8.1", "cross-spawn": "7.0.6", "effect": "4.1.0", "glob": "13.0.5", "mime-types": "3.0.2", "minimatch": "10.2.5", "npm-package-arg": "13.0.2", "open": "11.0.4", "pacote": "21.5.1" } }, "sha512-WOfRMS45MegIDe82K3qLYroJDupe1v4OIX0Ji0lv44K1QUj1Xa2UuuvhxIbRvEffOrvYeUs2nl4mLdUXTKKfIQ=="],
-+    "@opencode/util": ["@opencode/util@2.5.1", "", { "dependencies": { "@effect/platform-node": "4.1.0", "@effect/platform-node-shared": "4.1.0", "@npmcli/arborist": "9.4.0", "@npmcli/config": "10.8.1", "cross-spawn": "7.1.2", "effect": "4.1.0", "glob": "13.0.5", "mime-types": "3.0.2", "minimatch": "10.2.5", "npm-package-arg": "13.0.2", "open": "11.0.4", "pacote":
+ - Base: `main` · **PR title** = landing commit on `main` (Conventional Commit subject; repo squash-merges)
+-- Open as **draft** by default (`gh pr create --draft`); mark ready when checks + review look good
++- **Ready for review is the default.** Once implementation, self-review, and required local checks are complete, open the PR with `gh pr create` (no `--draft`). Do not wait for maintainer review or pending remote CI to request review.
++- Use `--draft` only for unfinished work or when the user explicitly requests it. When finishing work on an existing draft, run `gh pr ready <number>` unless the user asked to keep it in draft.
++- **Before reporting a PR task complete**, run `gh pr view <number> --json url,isDraft` and verify `isDraft` is `false`. If the PR remains a draft, report why and what is needed to make it ready. Report pending or failed CI separately.
+ - Body **must** follow [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) (Summary, Test plan, Checklist) — fill every section; no Conventional Commit syntax in the body
+ - Before opening / marking ready: `bun run check` + relevant `bun test` (full `bun test` when the change is broad)
+ - Update README/docs when behavior or process changes
 ```
 
-**File**: `web/bun.lock` (modified, +30/-30)
+**File**: `README.md` (modified, +2/-0)
 ```diff
-@@ -7,17 +7,17 @@
-       "dependencies": {
-         "dompurify": "^3.5.1",
-         "jsonrepair": "^3.15.0",
--        "marked": "^18.4.0",
-+        "marked": "^18.4.1",
-         "zod": "^4.6.7",
-       },
-       "devDependencies": {
--        "@fontsource-variable/jetbrains-mono": "^5.3.0",
--        "@lucide/svelte": "^1.87.0",
-+        "@fontsource-variable/jetbrains-mono": "^5.3.1",
-+        "@lucide/svelte": "^1.90.0",
-         "@resvg/resvg-js": "^2.6.2",
-         "@sveltejs/vite-plugin-svelte": "^7.3.3",
-         "@tailwindcss/vite": "^4.3.5",
--        "@types/node": "^26.6.11",
--        "bits-ui": "^2.22.0",
-+        "@types/node": "^26.6.12",
-+        "bits-ui": "^2.24.0",
-         "clsx": "^2.1.1",
-         "prettier-plugin-svelte": "^4.2.0",
-         "svelte": "^5.60.2",
-@@ -27,7 +27,7 @@
-         "tailwindcss": "^4.3.5",
-         "tw-animate-css": "^1.4.0",
-         "typescript": "6.0.3",
--        "vite": "^8.4.1",
-+        "vite": "^8.4.2",
-       },
-     },
-   },
-@@ -38,7 +38,7 @@
+@@ -646,6 +646,8 @@ The plugin issues structured-output requests to opencode's session API instead o
  
-     "@floating-ui/utils": ["@floating-ui/utils@0.2.12", "", {}, "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww=="],
+ Optionally pin a model reasoning variant with `"opencodeVariant": "xhigh"` (e.g. for grok-4.7). It is applied to the plugin's internal LLM calls (auto-capture summaries, profile learning, profile cleanup), including when `opencodeModel` is `"inherit"`, so background work can use a different reasoning level than the interactive session.
  
--    "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@5.3.0", "", {}, "sha512-F32xpS2NsGYoQi2ADSkKTgpJj7ozajsGgDJ8woTnqjmIB+dxDIqImjl4pXZVEExu8UFZ2ndhmX18EBS/hdz3Lw=="],
-+    "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@5.3.1", "", {}, "sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg=="],
++Internal OpenCode sessions for auto-capture and profile learning use the triggering project directory, not the server working directory. The user profile itself remains shared across projects.
++
+ Slow reasoning models (or very large profile prompts) can exceed the default 90 s structured-output budget. Set `"opencodeTimeoutMs"` (milliseconds) to extend it for internal structured-output calls (auto-capture summaries, profile learning) — e.g. `"opencodeTimeoutMs": 180000` for 3 minutes. Values are clamped to 10000..600000; the default stays 90000. Numeric strings are coerced.
  
-     "@internationalized/date": ["@internationalized/date@3.12.4", "", { "dependencies": { "@swc/helpers": "^0.5.0" } }, "sha512-M1dEn4c1U1HsSlaVR8upZtSqvXrTkHDfv18H01uCSJyjVLDxnBR38v/fMxecmlwXKR4i9HeZcmgQAPE6A+aGJQ=="],
- 
-@@ -52,9 +52,9 @@
- 
-     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
- 
--    "@lucide/svelte": ["@lucide/svelte@1.87.0", "", { "peerDependencies": { "svelte": "^5" } }, "sha512-kGHC6/Q94uvpSD+rull5WG5zRc3lufOH0vMtRV1+y2wMX52rAfhFB6Rz8J1PNvMpHTXFQIWvS8nHH3D2HLXxnw=="],
-+    "@lucide/svelte": ["@lucide/svelte@1.90.0", "", { "peerDependencies": { "svelte": "^5" } }, "sha512-4qiHgjcqWSkh5EM3B9X1HvR5VJ/ni1f7T0GzMDoHY7hYA6nTwi+rMmT9QfZQCsqgbpriXPpcOYdT/4yWe+AXbA=="],
- 
--    "@oxc-project/types": ["@oxc-project/types@0.160.0", "", {}, "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA=="],
-+    "@oxc-project/types": ["@oxc-project/types@0.161.0", "", {}, "sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg=="],
- 
-     "@resvg/resvg-js": ["@resvg/resvg-js@2.6.2", "", { "optionalDependencies": { "@resvg/resvg-js-android-arm-eabi": "2.6.2", "@resvg/resvg-js-android-arm64": "2.6.2", "@resvg/resvg-js-darwin-arm64": "2.6.2", "@resvg/resvg-js-darwin-x64": "2.6.2", "@resvg/resvg-js-linux-arm-gnueabihf": "2.6.2", "@resvg/resvg-js-linux-arm64-gnu": "2.6.2", "@resvg/resvg-js-linux-arm64-musl": "2.6.2", "@resvg/resvg-js-linux-x64-gnu": "2.6.2", "@resvg/resvg-js-linux-x64-musl": "2.6.2", "@resvg/resvg-js-win32-arm64-msvc": "2.6.2", "@resvg/resvg-js-win32-ia32-msvc": "2.6.2", "@resvg/resvg-js-win32-x64-msvc": "2.6.2" } }, "sha512-xBaJish5OeGmniDj9cW5PRa/PtmuVU3ziqrbr5xJj901ZDN4TosrVaNZpEiLZAxdfnhAe7uQ7QFWfjPe9d9K2Q=="],
- 
-@@ -82,37 +82,37 @@
- 
-     "@resvg/resvg-js-win32-x64-msvc": ["@resvg/resvg-js-win32-x64-msvc@2.6.2", "", { "os": "win32", "cpu": "x64" }, "sha512-ZXtYhtUr5SSaBrUDq7DiyjOFJqBVL/dOBN7N/qmi/pO0IgiWW/f/ue3nbvu9joWE5aAKDoIzy/CxsY0suwGosQ=="],
- 
--    "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.3.4", "", { "os": "android", "cpu": "arm" }, "sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg=="],
-+    "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.4.0", "", { "os": "android", "cpu": "arm" }, "sha512-XvouOmCwiV6erLhn4u3gtzT3RE/tXmtG+0HS4r7t1sbUmSLzK4ZUsi8/dexfb/jGEgmjdh+9vWjsOz6pjpHw0Q=="],
- 
--    "@rolldown/binding-android-arm64": ["@rolldown/binding-android-arm64@1.3.4", "", { "os": "android", "cpu": "arm64" }, "sha512-5lifIO+b/prcM9sx/bkPN4w6UEToEfQ3gjhx0+0neuL+dkYskI792CfAq03T51jc8JFcaYXs2hi3l8RjiH/VWQ=="],
-+    "@rolldown/binding-android-arm64": ["@rolldown/binding-android-arm64@1.4.0", "", { "os": "android", "cpu": "arm64" }, "sha512-Yp+iVZ3jPyljcLjH+0uJvcWZ4Gn92+hSoWyEJ76YL7LlPT1D5jxIdhi7tFdAJcszVVHn0bE3XnjWtoeMrQnGjA=="],
- 
--    "@rolldown/binding-darwin-arm64": ["@rolldown/binding-darwin-arm64@1.3.4", "", { "os": "darwin", "cpu": "arm64" }, "sha512-RCgxTI4AJQxhVF//BI3ImQOsXTHrF4Eg+f99jBy8WoETA2kSEGFxpnrVmW0leQq/2aBR4R5AC6csmy3rc66e3Q=="],
-+    "@rolldown/binding-darwin-arm64": ["@rolldown/binding-darwin-arm64@1.4.0", "", { "os": "darwin
+ Profile cleanup timeouts are separate: external/manual-API cleanup defaults to 60 s via `"userProfileCleanupTimeoutMs"` (same 10000..600000 clamp; e.g. `"userProfileCleanupTimeoutMs": 180000`). OpenCode-session cleanup keeps a fixed 300 s budget. The Node HTTP idle timeout is derived as `max(userProfileCleanupTimeoutMs, 300000) + 30000`, and the Web UI `/ai-cleanup` fetch allows up to 630 s so neither layer undercuts a raised external deadline.
 ```
 
-**File**: `web/package.json` (modified, +6/-6)
+**File**: `src/capture/auto-capture.ts` (modified, +26/-4)
 ```diff
-@@ -13,17 +13,17 @@
-   "dependencies": {
-     "dompurify": "^3.5.1",
-     "jsonrepair": "^3.15.0",
--    "marked": "^18.4.0",
-+    "marked": "^18.4.1",
-     "zod": "^4.6.7"
-   },
-   "devDependencies": {
--    "@fontsource-variable/jetbrains-mono": "^5.3.0",
--    "@lucide/svelte": "^1.87.0",
-+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
-+    "@lucide/svelte": "^1.90.0",
-     "@resvg/resvg-js": "^2.6.2",
-     "@sveltejs/vite-plugin-svelte": "^7.3.3",
-     "@tailwindcss/vite": "^4.3.5",
--    "@types/node": "^26.6.11",
--    "bits-ui": "^2.22.0",
-+    "@types/node": "^26.6.12",
-+    "bits-ui": "^2.24.0",
-     "clsx": "^2.1.1",
-     "prettier-plugin-svelte": "^4.2.0",
-     "svelte": "^5.60.2",
-@@ -33,6 +33,6 @@
-     "tailwindcss": "^4.3.5",
-     "tw-animate-css": "^1.4.0",
-     "typescript": "6.0.3",
--    "vite": "^8.4.1"
-+    "vite": "^8.4.2"
-   }
+@@ -255,7 +255,14 @@ async function capturePrompt(
+         phase = "summary";
+         let summaryResult: { summary: string; type: string; tags: string[] } | null;
+         try {
+-          summaryResult = await generateSummary(ctx, context, sessionID, prompt.content, prompt);
++          summaryResult = await generateSummary(
++            ctx,
++            context,
++            sessionID,
++            directory,
++            prompt.content,
++            prompt
++          );
+         } catch (error) {
+           const message = error instanceof Error ? error.message : String(error);
+           throw new Error(`Summary generation failed: ${message}`, { cause: error });
+@@ -295,6 +302,7 @@ async function capturePrompt(
+ 
+         const result = await persistAutoCaptureMemory(
+           ctx,
++          directory,
+           sessionID,
+           prompt,
+           summaryWithTags,
+@@ -777,6 +785,7 @@ function showFallbackToast(
  }
+ 
+ async function tryOpencodeSummary(
++  directory: string,
+   context: string,
+   userPrompt: string,
+   prompt?: { id?: string; providerId: string | null; modelId: string | null }
+@@ -827,6 +836,7 @@ async function tryOpencodeSummary(
+ 
+   const result = await generateStructuredOutput({
+     client: v2Client,
++    directory,
+     providerID,
+     modelID,
+     ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
+@@ -912,6 +922,7 @@ async function tryExternalSummary(
+ 
+ async function persistAutoCaptureMemory(
+   ctx: MemPluginInput,
++  directory: string,
+   sessionID: string,
+   prompt: UserPrompt,
+   summaryWithTags: string,
+@@ -963,7 +974,14 @@ async function persistAutoCaptureMemory(
+ 
+   let decision: UpdateOnCaptureDecision;
+   try {
+-    decision = await decideUpdateOnCapture(ctx, sessionID, prompt, summaryWithTags, candidates);
++    decision = await decideUpdateOnCapture(
++      ctx,
++      directory,
++      sessionID,
++      prompt,
++      summaryWithTags,
++      candidates
++    );
+   } catch (error) {
+     log("update-on-capture: decision failed, falling back to add", serializeError(error));
+     decision = { action: "add" };
+@@ -990,6 +1008,7 @@ async function persistAutoCaptureMemory(
+ 
+ async function decideUpdateOnCapture(
+   ctx: MemPluginInput,
++  directory: string,
+   sessionID: string,
+   prompt: UserPrompt,
+   summary: string,
+@@ -1005,7 +1024,7 @@ async function decideUpdateOnCapture(
+     if (!isChannelConfigured(channel)) continue;
+     try {
+       return channel === "opencode"
+-        ? await tryOpencodeUpdateDecision(summary, candidates, prompt)
++        ? await tryOpencodeUpdateDecision(directory, summary, candidates, prompt)
+         : await tryExternalUpdateDecision(summary, candidates, sessionID, prompt);
+     } catch (error) {
+       lastError = error;
+@@ -1019,6 +1038,7 @@ async function decideUpdateOnCapture(
+ }
+ 
+ async function tryOpencodeUpdateDecision(
++  directory: string,
+   summary: string,
+   candidates: UpdateOnCaptureCandidate[],
+   prompt?: { id?: string; providerId: string | null; modelId: string | null }
+@@ -1056,6 +1076,7 @@ async function tryOpencodeUpdateDecision(
+ 
+   return generateStructuredOutput({
+     client: v2Client,
++    directory,
+     providerID,
+     modelID,
+     ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
+@@ -1126,6 +1147,7 @@ async function generateSummary(
+   ctx: MemPluginInput,
+   context: string,
+   sessionID: string,
++  directory: string,
+   userPrompt: string,
+   prompt?: { id?: string; providerId: string | null; modelId: string | null }
+ ): Promise<CaptureSummary | null> {
+@@ -1156,7 +1178,7 @@ async function generateSummary(
+     try {
+       const result =
+         channel === "opencode"
+-          ? await tryOpencodeSummary(context, userPrompt, prompt)
++          ? await tryOpencodeSummary(directory, context, userPrompt, prompt)
+           : await tryExternalSummary(context, sessionID, userPrompt, prompt);
+       return validateCaptureSummary(result);
+     } catch (error) {
+```
+
+**File**: `src/host/mem-host-client.ts` (modified, +8/-2)
+```diff
+@@ -277,13 +277,19 @@ export function createMemHostClient(ctx: Context, toastRpc?: ToastEmitter) {
+           ),
+         };
+       },
+-      create: async () => {
++      create: async (input?: { directory?: string }) => {
+         // Prefer a real transient session so providers that abort on the
+         // sessionless Generate API (notably Google/Gemini) can use
+         // session.generate. Fall back to a synthetic id for the same
+         // create/prompt/delete contract when session.create is unavailable.
+         try {
+-          const session = await ctx.session.create({ title: "opencode-mem-capture" });
++          const session = await ctx.session.create({
++            title: "opencode-mem-capture",
++            location: {
++              directory: (input?.directory ||
++                ctx.location.directory) as typeof ctx.location.directory,
++            },
++          });
+           const id = session.id;
+           generatedSessions.add(id);
+           return { data: { id } };
+```
+
+**File**: `src/index.ts` (modified, +2/-1)
+```diff
+@@ -1182,7 +1182,8 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+                       preferences: [newPreference],
+                     },
+                     undefined,
+-                    existingProfile.id
++                    existingProfile.id,
++                    directory
+                   );
+                   await userProfileManager.updateProfile(
+                     existingProfile.id,
+```
+
+**File**: `src/profile/user-memory-learning.ts` (modified, +23/-11)
+```diff
+@@ -27,7 +27,7 @@ export function shouldRunAutomaticProfileCleanup(
+   );
+ }
+ 
+-async function runAutomaticProfileCleanup(userId: string): Promise<void> {
++async function runAutomaticProfileCleanup(userId: string, directory: string): Promise<void> {
+   try {
+     const profile = await userProfileManager.getActiveProfile(userId);
+     if (!profile) return;
+@@ -37,7 +37,7 @@ async function runAutomaticProfileCleanup(userId: string): Promise<void> {
+     if (itemCount < 2) return;
+ 
+     const { aiCleanupProfile } = await import("./user-profile/ai-cleanup.js");
+-    const result = await aiCleanupProfile(profileData);
++    const result = await aiCleanupProfile(profileData, directory);
+     if (result.diff.merged.length === 0 && result.diff.removed.length === 0) return;
+ 
+     const updated = await userProfileManager.updateProfile(
+@@ -188,14 +188,14 @@ Rules:
+     const context = buildUserAnalysisContext(prompts, existingProfile, validationPrompt);
+     const langName = await resolveProfileLanguageName(prompts);
+ 
+-    const analysisResult = await analyzeUserProfile(context, existingProfile, langName);
++    const analysisResult = await analyzeUserProfile(context, existingProfile, langName, directory);
+ 
+     log("user-profile-learning: analyze done", { hasResult: !!analysisResult });
+ 
+     if (!analysisResult) {
+       await userPromptManager.markMultipleAsUserLearningCaptured(prompts.map((p) => p.id));
+       if (prompts.length >= 10 && existingProfile) {
+-        buildLearningPaths(prompts, existingProfile.id).catch(() => {});
++        buildLearningPaths(prompts, existingProfile.id, directory).catch(() => {});
+       }
+       return;
+     }
+@@ -220,7 +220,8 @@ Rules:
+             decayedRetry,
+             llmResult,
+             undefined,
+-            existingProfile.id
++            existingProfile.id,
++            directory
+           );
+           log("user-profile-learning: retry merge", {
+             retry: retries,
+@@ -238,6 +239,7 @@ Rules:
+           updatedProfileData,
+           llmResult,
+           existingProfile.id,
++          directory,
+           validationPrefKeys
+         );
+         if (validationSummary) {
+@@ -285,7 +287,7 @@ Rules:
+     }
+ 
+     if (shouldRunAutomaticProfileCleanup(cleanupPreviousPromptCount, prompts.length)) {
+-      await runAutomaticProfileCleanup(userId);
++      await runAutomaticProfileCleanup(userId, directory);
+     }
+ 
+     if (CONFIG.showUserProfileToasts) {
+@@ -588,6 +590,7 @@ async function applyValidations(
+   profileData: UserProfileData,
+   llmResult: UserProfileData,
+   profileId: string,
++  directory: string,
+   prefKeys?: string[]
+ ): Promise<string | null> {
+   const validations = (llmResult as any).validations as
+@@ -650,7 +653,7 @@ async function applyValidations(
+         // caller serializes updatedProfileData — otherwise the evolved description is
+         // included or lost nondeterministically. Failures stay non-fatal.
+         try {
+-          await userProfileManager.evolveAndUpdate(item, itemType, profileId);
++          await userProfileManager.evolveAndUpdate(item, itemType, profileId, directory);
+         } catch {
+           // description evolution is best-effort
+         }
+@@ -732,7 +735,8 @@ ${closing}`;
+ async function analyzeUserProfile(
+   context: string,
+   existingProfile: UserProfile | null,
+-  langName: string
++  langName: string,
++  directory: string
+ ): Promise<AnalysisResult | null> {
+   // Outer safety net for the structured-output call. Derived from the same
+   // configured timeout the inner (informative) structured-output timeout uses,
+@@ -772,6 +776,7 @@ async function analyzeUserProfile(
+       const result = await Promise.race([
+         generateStructuredOutput({
+           client: v2Client,
++          directory,
+           providerID: CONFIG.opencodeProvider,
+           modelID: CONFIG.opencodeModel,
+           ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
+@@ -808,7 +813,8 @@ async function analyzeUserProfile(
+           existingData,
+           rawData as unknown as Partial<UserProfileData>,
+           undefined,
+-          existingProfile.id
++          existingProfile.id,
++          directory
+         );
+         return { raw: rawData, merged };
+       }
+@@ -855,7 +861,8 @@ async function analyzeUserProfile(
+       existingData,
+       rawData,
+       undefined,
+-      existingProfile.id
++      existingProfile.id,
++      directory
+     );
+     return { raw: rawData, merged };
+   }
+@@ -865,7 +872,11 @@ async function analyzeUserProfile(
+ 
+ type LearningPathsResult = { paths: { topic: string; chain: string[]; description: string }[] };
+ 
+-async function buildLearningPaths(prompts: UserPrompt[], profileId: string): Promise<void> {
++async function buildLearningPaths(
++  prompts: UserPrompt[],
++  profileId: string,
++  directory: string
++): Promise<void> {
+   const promptTexts = prompts.map((p, i) => `${i + 1}. ${p.content}`).join("\n");
+   const systemPrompt =
+     "You are a learning path an
+```
+
+**File**: `src/profile/user-profile/ai-cleanup.ts` (modified, +16/-9)
+```diff
+@@ -17,7 +17,10 @@ export interface CleanupDiff {
+   removed: Array<{ id: string; reason: string }>;
+ }
+ 
+-export async function aiCleanupProfile(profileData: UserProfileData): Promise<AICleanupResult> {
++export async function aiCleanupProfile(
++  profileData: UserProfileData,
++  directory?: string
++): Promise<AICleanupResult> {
+   const t0 = Date.now();
+   const indexed = addIdsToProfile(profileData);
+   const prompt = buildAICleanupPrompt(indexed);
+@@ -31,7 +34,7 @@ export async function aiCleanupProfile(profileData: UserProfileData): Promise<AI
+   });
+ 
+   const aiStart = Date.now();
+-  const result = await callAICleanup(prompt);
++  const result = await callAICleanup(prompt, directory);
+   log("AI cleanup: AI response received", { callMs: Date.now() - aiStart });
+ 
+   const cleanedById = buildItemIndex(result.profile);
+@@ -66,7 +69,8 @@ export async function aiCleanupProfile(profileData: UserProfileData): Promise<AI
+ }
+ 
+ export async function aiCleanupProfileFromIndexed(
+-  indexed: IndexedProfile
++  indexed: IndexedProfile,
++  directory?: string
+ ): Promise<AICleanupResult> {
+   const t0 = Date.now();
+   const prompt = buildAICleanupPrompt(indexed);
+@@ -80,7 +84,7 @@ export async function aiCleanupProfileFromIndexed(
+   });
+ 
+   const aiStart = Date.now();
+-  const result = await callAICleanup(prompt);
++  const result = await callAICleanup(prompt, directory);
+   log("AI cleanup: AI response received (filtered)", { callMs: Date.now() - aiStart });
+ 
+   const cleanedById = buildItemIndex(result.profile);
+@@ -213,7 +217,8 @@ function formatForAI(item: IndexedProfileItem): Record<string, unknown> {
+ }
+ 
+ async function callAICleanup(
+-  prompt: string
++  prompt: string,
++  directory?: string
+ ): Promise<{ profile: IndexedProfile; mapping: AIMapping }> {
+   // Use opencode internal session when opencodeProvider is configured (same pattern as auto-capture).
+   // When the client is available, surface OpenCode errors instead of masking them as
+@@ -222,7 +227,7 @@ async function callAICleanup(
+     const { getV2Client } = await loadOpencodeProvider();
+     const v2Client = getV2Client();
+     if (v2Client) {
+-      return callViaOpencodeWithClient(v2Client, prompt);
++      return callViaOpencodeWithClient(v2Client, prompt, directory);
+     }
+     log("AI cleanup: opencode client unavailable, falling back to external API");
+   }
+@@ -329,7 +334,8 @@ function raceWithTimeout<T>(promise: Promise<T>, ms: number, message: string): P
+ 
+ async function callViaOpencodeWithClient(
+   v2Client: any,
+-  prompt: string
++  prompt: string,
++  directory?: string
+ ): Promise<{ profile: IndexedProfile; mapping: AIMapping }> {
+   const t0 = Date.now();
+   const systemPrompt =
+@@ -348,7 +354,7 @@ async function callViaOpencodeWithClient(
+   const created = (await raceWithTimeout(
+     v2Client.session.create({
+       title: "opencode-mem profile cleanup",
+-      directory: process.cwd(),
++      directory,
+     }),
+     30000,
+     "session.create timeout"
+@@ -370,6 +376,7 @@ async function callViaOpencodeWithClient(
+     const promptResult = await raceWithTimeout(
+       v2Client.session.prompt({
+         sessionID,
++        directory,
+         model,
+         // V1 prompt body: variant is a sibling of `model`, not inside it.
+         ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
+@@ -400,7 +407,7 @@ async function callViaOpencodeWithClient(
+     };
+   } finally {
+     try {
+-      await v2Client.session.delete({ sessionID });
++      await v2Client.session.delete({ sessionID, directory });
+     } catch {
+       // ignore cleanup failures for ephemeral sessions
+     }
+```
+
+**File**: `src/profile/user-profile/user-profile-manager.ts` (modified, +55/-26)
+```diff
+@@ -664,7 +664,8 @@ export class UserProfileManager {
+     existing: UserProfileData,
+     updates: Partial<UserProfileData>,
+     embedService?: EmbeddingService,
+-    profileId?: string
++    profileId?: string,
++    directory?: string
+   ): Promise<UserProfileData> {
+     // Cross-process safety: cooperative learners hold the learning lock and
+     // start every round from the freshest complete on-disk snapshot. Fails
+@@ -685,7 +686,8 @@ export class UserProfileManager {
+         this.ensureArray(updates.preferences),
+         "preference",
+         embedService,
+-        profileId
++        profileId,
++        directory
+       );
+     }
+ 
+@@ -695,7 +697,8 @@ export class UserProfileManager {
+         this.ensureArray(updates.patterns),
+         "pattern",
+         embedService,
+-        profileId
++        profileId,
++        directory
+       );
+     }
+ 
+@@ -705,22 +708,23 @@ export class UserProfileManager {
+         this.ensureArray(updates.workflows),
+         "workflow",
+         embedService,
+-        profileId
++        profileId,
++        directory
+       );
+     }
+ 
+     if (profileId) {
+       if (merged.preferences.length >= 2) {
+-        await this.detectConflicts(merged.preferences, "preference", profileId);
+-        await this.deduplicateItems(merged.preferences, "preference", profileId);
++        await this.detectConflicts(merged.preferences, "preference", profileId, directory);
++        await this.deduplicateItems(merged.preferences, "preference", profileId, directory);
+       }
+       if (merged.patterns.length >= 2) {
+-        await this.detectConflicts(merged.patterns, "pattern", profileId);
+-        await this.deduplicateItems(merged.patterns, "pattern", profileId);
++        await this.detectConflicts(merged.patterns, "pattern", profileId, directory);
++        await this.deduplicateItems(merged.patterns, "pattern", profileId, directory);
+       }
+       if (merged.workflows.length >= 2) {
+-        await this.detectConflicts(merged.workflows, "workflow", profileId);
+-        await this.deduplicateItems(merged.workflows, "workflow", profileId);
++        await this.detectConflicts(merged.workflows, "workflow", profileId, directory);
++        await this.deduplicateItems(merged.workflows, "workflow", profileId, directory);
+       }
+     }
+ 
+@@ -732,7 +736,8 @@ export class UserProfileManager {
+     incoming: T[],
+     itemType: "preference" | "pattern" | "workflow",
+     embedService?: EmbeddingService,
+-    profileId?: string
++    profileId?: string,
++    directory?: string
+   ): Promise<T[]> {
+     const embed = embedService ?? EmbeddingService.getInstance();
+     const useEmbedding = embed.isWarmedUp;
+@@ -903,7 +908,7 @@ export class UserProfileManager {
+             this.isMilestone((threeWayResult as any).frequency || 1) &&
+             (threeWayResult as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
+           ) {
+-            await this.evolveAndUpdate(threeWayResult as any, itemType, profileId);
++            await this.evolveAndUpdate(threeWayResult as any, itemType, profileId, directory);
+           }
+           continue;
+         }
+@@ -1048,7 +1053,7 @@ export class UserProfileManager {
+             this.isMilestone(newFreq) &&
+             (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
+           ) {
+-            await this.evolveAndUpdate(combined as any, itemType, profileId);
++            await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
+           }
+ 
+           continue;
+@@ -1146,7 +1151,7 @@ export class UserProfileManager {
+               this.isMilestone(newFreq) &&
+               (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
+             ) {
+-              await this.evolveAndUpdate(combined as any, itemType, profileId);
++              await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
+             }
+ 
+             continue;
+@@ -1200,7 +1205,7 @@ export class UserProfileManager {
+               this.isMilestone(newFreq) &&
+               (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
+             ) {
+-              await this.evolveAndUpdate(combined as any, itemType, profileId);
++              await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
+             }
+ 
+             continue;
+@@ -1478,7 +1483,12 @@ export class UserProfileManager {
+     this.syncConfidence(item);
+   }
+ 
+-  private async detectConflicts(items: any[], itemType: string, _profileId: string): Promise<void> {
++  private async detectConflicts(
++    items: any[],
++    itemType: string,
++    _profileId: string,
++    directory?: string
++  ): Promise<void> {
+     const candidates: { a: any; b: any; cos: number }[] = [];
+     const limit = items.length;
+     for (let i = 0; i < limit; i++) {
+@@ -1502,7 +1512,7 @@ export class UserProfileManager {
+       if (checked >= maxChecks) break;
+       if (removeIndices.includes(items.indexOf(a)) |
 ```
 
 ---
 
-### Incident Patch 2: `2818a974` (2026-12-14)
-**Commit Message**: chore(deps): bump the minor-and-patch group across 2 directories with 10 updates
+### Incident Patch 2: `0d28fcd4` (2026-12-16)
+**Commit Message**: docs(agents): require review-ready PRs for completed work
 
-Bumps the minor-and-patch group with 4 updates in the / directory: [@opencode/plugin](https://github.com/anomalyco/opencode/tree/HEAD/packages/plugin), [eslint-config-prettier](https://github.com/prettier/eslint-config-prettier), [lint-staged](https://github.com/lint-staged/lint-staged) and [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/typescript-eslint).
-Bumps the minor-and-patch group with 6 updates in the /web directory:
-
-| Package | From | To |
-| --- | --- | --- |
-| [marked](https://github.com/markedjs/marked) | `18.4.0` | `18.4.1` |
-| [@fontsource-variable/jetbrains-mono](https://github.com/fontsource/font-files/tree/HEAD/fonts/variable/jetbrains-mono) | `5.3.0` | `5.3.1` |
-| [@lucide/svelte](https://github.com/lucide-icons/lucide/tree/HEAD/packages/svelte) | `1.87.0` | `1.90.0` |
-| [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node) | `26.6.11` | `26.6.12` |
-| [bits-ui](https://github.com/huntabyte/bits-ui) | `2.22.0` | `2.24.0` |
-| [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite) | `8.4.1` | `8.4.2`
-
-**File**: `bun.lock` (modified, +22/-20)
+**File**: `AGENTS.md` (modified, +3/-1)
 ```diff
-@@ -293,17 +293,17 @@
+@@ -53,7 +53,9 @@ Example: `fix(ai): harden provider discovery`
+ ## Pull requests
  
-     "@npmcli/run-script": ["@npmcli/run-script@10.0.4", "", { "dependencies": { "@npmcli/node-gyp": "^5.0.0", "@npmcli/package-json": "^7.0.0", "@npmcli/promise-spawn": "^9.0.0", "node-gyp": "^12.1.0", "proc-log": "^6.0.0" } }, "sha512-mGUWr1uMnf0le2TwfOZY4SFxZGXGfm4Jtay/nwAa2FLNAKXUoUwaGwBMNH36UHPtinWfTSJ3nqFQr0091CxVGg=="],
- 
--    "@opencode/ai": ["@opencode/ai@2.4.4", "", { "dependencies": { "@aws-sdk/credential-providers": "3.1057.0", "@opencode/schema": "2.4.4", "@smithy/eventstream-codec": "4.2.14", "@smithy/util-utf8": "4.2.2", "aws4fetch": "1.0.20", "effect": "4.1.0", "google-auth-library": "10.9.1" } }, "sha512-K0hiNz3ecjEE8uhz4+JMAnBGwU62VF21pEUZjk2ITgyfH7fgILHZaF00kxLM93qo40v+IkQvc9sNK3UrrWvVEg=="],
-+    "@opencode/ai": ["@opencode/ai@2.5.1", "", { "dependencies": { "@aws-sdk/credential-providers": "3.1057.0", "@opencode/schema": "2.5.1", "@smithy/eventstream-codec": "4.2.14", "@smithy/util-utf8": "4.2.2", "aws4fetch": "1.0.20", "effect": "4.1.0", "google-auth-library": "10.9.1" } }, "sha512-5hW8LtAnx87s/8jG1I80umeXeeuFWeOHdd1GsxEJVdyTEXrxVS7VlgF0QG4T+jtg3doh4DL+b/1nY0deQ/m1oA=="],
- 
--    "@opencode/client": ["@opencode/client@2.4.4", "", { "dependencies": { "@opencode/protocol": "2.4.4", "@opencode/schema": "2.4.4" }, "peerDependencies": { "effect": "4.1.0", "solid-js": ">=1.9.0" }, "optionalPeers": ["effect", "solid-js"] }, "sha512-e52ZchFrPBfdCWhAK8IvdxTxksRTrQJbvnH/JYMBxGQXHeWF39W71/BARPsIUJBhh0hANrMzUoHfFY4MLAqlgA=="],
-+    "@opencode/client": ["@opencode/client@2.5.1", "", { "dependencies": { "@opencode/protocol": "2.5.1", "@opencode/schema": "2.5.1" }, "peerDependencies": { "effect": "4.1.0", "solid-js": ">=1.9.0" }, "optionalPeers": ["effect", "solid-js"] }, "sha512-BjRH9kN2Tazqr0Vr/dJE4NWzkxJTWodoBaBwLdfUC7AOn3NyMocRaQggEFrDyWHdXBpwg/1Uywt0d6JSVFKZ1w=="],
- 
--    "@opencode/plugin": ["@opencode/plugin@2.4.4", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@opencode/ai": "2.4.4", "@opencode/client": "2.4.4", "@opencode/protocol": "2.4.4", "@opencode/schema": "2.4.4", "@opencode/util": "2.4.4", "effect": "4.1.0" }, "peerDependencies": { "@opencode/theme": "2.4.4", "@opentui/core": ">=0.8.0", "@opentui/solid": ">=0.8.0", "electron": "*", "solid-js": ">=1.9.0", "vite": ">=6", "vite-plugin-solid": ">=2.11" }, "optionalPeers": ["@opencode/theme", "@opentui/core", "@opentui/solid", "electron", "solid-js", "vite", "vite-plugin-solid"] }, "sha512-zhQ2jP1STIadmD6Ziu8diQfvrZRHIRIHif4N3H9F1s5HYwGRuhGKzW+KF9venc/o9NZ6drCBlOTaJVA7GR63Tw=="],
-+    "@opencode/plugin": ["@opencode/plugin@2.5.1", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@opencode/ai": "2.5.1", "@opencode/client": "2.5.1", "@opencode/protocol": "2.5.1", "@opencode/schema": "2.5.1", "@opencode/util": "2.5.1", "effect": "4.1.0" }, "peerDependencies": { "@opencode/theme": "2.5.1", "@opentui/core": ">=0.8.0", "@opentui/solid": ">=0.8.0", "electron": "*", "solid-js": ">=1.9.0", "vite": ">=6", "vite-plugin-solid": ">=2.11" }, "optionalPeers": ["@opencode/theme", "@opentui/core", "@opentui/solid", "electron", "solid-js", "vite", "vite-plugin-solid"] }, "sha512-51K7/SGyMPfeEaWfzP6qRGGIkOvP7CxVq6JbonDukEwDNB+23Z0hfGtqmG3XDhzP7MGAhXF9vJp4x7MSrPd6Xw=="],
- 
--    "@opencode/protocol": ["@opencode/protocol@2.4.4", "", { "dependencies": { "@opencode/schema": "2.4.4", "effect": "4.1.0" } }, "sha512-ZGICmCCL3Ad8tBWOLa5flpd/u09Qvo96JUee8NDt1UR4XzHRD+jCZus37wWNDkZgISpF3QZvbKChNQgSxKjLxQ=="],
-+    "@opencode/protocol": ["@opencode/protocol@2.5.1", "", { "dependencies": { "@opencode/schema": "2.5.1", "effect": "4.1.0" } }, "sha512-r6DUVq/WBs4JgldGWiOBpjs1/cMrKzfXtUjkevtsDvYzG9XURJahYu7f4rDd1Tl4j+YE6x/H9EgQG35ZM2EcXw=="],
- 
--    "@opencode/schema": ["@opencode/schema@2.4.4", "", { "dependencies": { "@standard-schema/spec": "1.1.0", "effect": "4.1.0" } }, "sha512-2+Y6jR58lu4hHA9kXZqRrBlJmnTUPGqagQ1T5PBfIHreDAUrkuKv/aPQ3Lgx9Bpdp2YZJUO4N50KbFZL9Zo+bQ=="],
-+    "@opencode/schema": ["@opencode/schema@2.5.1", "", { "dependencies": { "@standard-schema/spec": "1.1.0", "effect": "4.1.0" } }, "sha512-kiyhL+hGlK6gH1Tq7hSgGo+CYibDKUPVEHAr6tsQOAuzWppLC5BNVlxbr2RsXO8lXD2EykgGrcWtAOCcz5HSfA=="],
- 
--    "@opencode/util": ["@opencode/util@2.4.4", "", { "dependencies": { "@effect/platform-node": "4.1.0", "@effect/platform-node-shared": "4.1.0", "@npmcli/arborist": "9.4.0", "@npmcli/config": "10.8.1", "cross-spawn": "7.0.6", "effect": "4.1.0", "glob": "13.0.5", "mime-types": "3.0.2", "minimatch": "10.2.5", "npm-package-arg": "13.0.2", "open": "11.0.4", "pacote": "21.5.1" } }, "sha512-WOfRMS45MegIDe82K3qLYroJDupe1v4OIX0Ji0lv44K1QUj1Xa2UuuvhxIbRvEffOrvYeUs2nl4mLdUXTKKfIQ=="],
-+    "@opencode/util": ["@opencode/util@2.5.1", "", { "dependencies": { "@effect/platform-node": "4.1.0", "@effect/platform-node-shared": "4.1.0", "@npmcli/arborist": "9.4.0", "@npmcli/config": "10.8.1", "cross-spawn": "7.1.2", "effect": "4.1.0", "glob": "13.0.5", "mime-types": "3.0.2", "minimatch": "10.2.5", "npm-package-arg": "13.0.2", "open": "11.0.4", "pacote":
+ - Base: `main` · **PR title** = landing commit on `main` (Conventional Commit subject; repo squash-merges)
+-- Open as **draft** by default (`gh pr create --draft`); mark ready when checks + review look good
++- **Ready for review is the default.** Once implementation, self-review, and required local checks are complete, open the PR with `gh pr create` (no `--draft`). Do not wait for maintainer review or pending remote CI to request review.
++- Use `--draft` only for unfinished work or when the user explicitly requests it. When finishing work on an existing draft, run `gh pr ready <number>` unless the user asked to keep it in draft.
++- **Before reporting a PR task complete**, run `gh pr view <number> --json url,isDraft` and verify `isDraft` is `false`. If the PR remains a draft, report why and what is needed to make it ready. Report pending or failed CI separately.
+ - Body **must** follow [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) (Summary, Test plan, Checklist) — fill every section; no Conventional Commit syntax in the body
+ - Before opening / marking ready: `bun run check` + relevant `bun test` (full `bun test` when the change is broad)
+ - Update README/docs when behavior or process changes
 ```
 
-**File**: `web/bun.lock` (modified, +30/-30)
+---
+
+### Incident Patch 3: `799c39c3` (2026-12-16)
+**Commit Message**: fix(plugin): scope internal AI sessions to the triggering project
+
+**File**: `README.md` (modified, +2/-0)
 ```diff
-@@ -7,17 +7,17 @@
-       "dependencies": {
-         "dompurify": "^3.5.1",
-         "jsonrepair": "^3.15.0",
--        "marked": "^18.4.0",
-+        "marked": "^18.4.1",
-         "zod": "^4.6.7",
-       },
-       "devDependencies": {
--        "@fontsource-variable/jetbrains-mono": "^5.3.0",
--        "@lucide/svelte": "^1.87.0",
-+        "@fontsource-variable/jetbrains-mono": "^5.3.1",
-+        "@lucide/svelte": "^1.90.0",
-         "@resvg/resvg-js": "^2.6.2",
-         "@sveltejs/vite-plugin-svelte": "^7.3.3",
-         "@tailwindcss/vite": "^4.3.5",
--        "@types/node": "^26.6.11",
--        "bits-ui": "^2.22.0",
-+        "@types/node": "^26.6.12",
-+        "bits-ui": "^2.24.0",
-         "clsx": "^2.1.1",
-         "prettier-plugin-svelte": "^4.2.0",
-         "svelte": "^5.60.2",
-@@ -27,7 +27,7 @@
-         "tailwindcss": "^4.3.5",
-         "tw-animate-css": "^1.4.0",
-         "typescript": "6.0.3",
--        "vite": "^8.4.1",
-+        "vite": "^8.4.2",
-       },
-     },
-   },
-@@ -38,7 +38,7 @@
+@@ -646,6 +646,8 @@ The plugin issues structured-output requests to opencode's session API instead o
  
-     "@floating-ui/utils": ["@floating-ui/utils@0.2.12", "", {}, "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww=="],
+ Optionally pin a model reasoning variant with `"opencodeVariant": "xhigh"` (e.g. for grok-4.7). It is applied to the plugin's internal LLM calls (auto-capture summaries, profile learning, profile cleanup), including when `opencodeModel` is `"inherit"`, so background work can use a different reasoning level than the interactive session.
  
--    "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@5.3.0", "", {}, "sha512-F32xpS2NsGYoQi2ADSkKTgpJj7ozajsGgDJ8woTnqjmIB+dxDIqImjl4pXZVEExu8UFZ2ndhmX18EBS/hdz3Lw=="],
-+    "@fontsource-variable/jetbrains-mono": ["@fontsource-variable/jetbrains-mono@5.3.1", "", {}, "sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg=="],
++Internal OpenCode sessions for auto-capture and profile learning use the triggering project directory, not the server working directory. The user profile itself remains shared across projects.
++
+ Slow reasoning models (or very large profile prompts) can exceed the default 90 s structured-output budget. Set `"opencodeTimeoutMs"` (milliseconds) to extend it for internal structured-output calls (auto-capture summaries, profile learning) — e.g. `"opencodeTimeoutMs": 180000` for 3 minutes. Values are clamped to 10000..600000; the default stays 90000. Numeric strings are coerced.
  
-     "@internationalized/date": ["@internationalized/date@3.12.4", "", { "dependencies": { "@swc/helpers": "^0.5.0" } }, "sha512-M1dEn4c1U1HsSlaVR8upZtSqvXrTkHDfv18H01uCSJyjVLDxnBR38v/fMxecmlwXKR4i9HeZcmgQAPE6A+aGJQ=="],
- 
-@@ -52,9 +52,9 @@
- 
-     "@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
- 
--    "@lucide/svelte": ["@lucide/svelte@1.87.0", "", { "peerDependencies": { "svelte": "^5" } }, "sha512-kGHC6/Q94uvpSD+rull5WG5zRc3lufOH0vMtRV1+y2wMX52rAfhFB6Rz8J1PNvMpHTXFQIWvS8nHH3D2HLXxnw=="],
-+    "@lucide/svelte": ["@lucide/svelte@1.90.0", "", { "peerDependencies": { "svelte": "^5" } }, "sha512-4qiHgjcqWSkh5EM3B9X1HvR5VJ/ni1f7T0GzMDoHY7hYA6nTwi+rMmT9QfZQCsqgbpriXPpcOYdT/4yWe+AXbA=="],
- 
--    "@oxc-project/types": ["@oxc-project/types@0.160.0", "", {}, "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA=="],
-+    "@oxc-project/types": ["@oxc-project/types@0.161.0", "", {}, "sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg=="],
- 
-     "@resvg/resvg-js": ["@resvg/resvg-js@2.6.2", "", { "optionalDependencies": { "@resvg/resvg-js-android-arm-eabi": "2.6.2", "@resvg/resvg-js-android-arm64": "2.6.2", "@resvg/resvg-js-darwin-arm64": "2.6.2", "@resvg/resvg-js-darwin-x64": "2.6.2", "@resvg/resvg-js-linux-arm-gnueabihf": "2.6.2", "@resvg/resvg-js-linux-arm64-gnu": "2.6.2", "@resvg/resvg-js-linux-arm64-musl": "2.6.2", "@resvg/resvg-js-linux-x64-gnu": "2.6.2", "@resvg/resvg-js-linux-x64-musl": "2.6.2", "@resvg/resvg-js-win32-arm64-msvc": "2.6.2", "@resvg/resvg-js-win32-ia32-msvc": "2.6.2", "@resvg/resvg-js-win32-x64-msvc": "2.6.2" } }, "sha512-xBaJish5OeGmniDj9cW5PRa/PtmuVU3ziqrbr5xJj901ZDN4TosrVaNZpEiLZAxdfnhAe7uQ7QFWfjPe9d9K2Q=="],
- 
-@@ -82,37 +82,37 @@
- 
-     "@resvg/resvg-js-win32-x64-msvc": ["@resvg/resvg-js-win32-x64-msvc@2.6.2", "", { "os": "win32", "cpu": "x64" }, "sha512-ZXtYhtUr5SSaBrUDq7DiyjOFJqBVL/dOBN7N/qmi/pO0IgiWW/f/ue3nbvu9joWE5aAKDoIzy/CxsY0suwGosQ=="],
- 
--    "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.3.4", "", { "os": "android", "cpu": "arm" }, "sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg=="],
-+    "@rolldown/binding-android-arm-eabi": ["@rolldown/binding-android-arm-eabi@1.4.0", "", { "os": "android", "cpu": "arm" }, "sha512-XvouOmCwiV6erLhn4u3gtzT3RE/tXmtG+0HS4r7t1sbUmSLzK4ZUsi8/dexfb/jGEgmjdh+9vWjsOz6pjpHw0Q=="],
- 
--    "@rolldown/binding-android-arm64": ["@rolldown/binding-android-arm64@1.3.4", "", { "os": "android", "cpu": "arm64" }, "sha512-5lifIO+b/prcM9sx/bkPN4w6UEToEfQ3gjhx0+0neuL+dkYskI792CfAq03T51jc8JFcaYXs2hi3l8RjiH/VWQ=="],
-+    "@rolldown/binding-android-arm64": ["@rolldown/binding-android-arm64@1.4.0", "", { "os": "android", "cpu": "arm64" }, "sha512-Yp+iVZ3jPyljcLjH+0uJvcWZ4Gn92+hSoWyEJ76YL7LlPT1D5jxIdhi7tFdAJcszVVHn0bE3XnjWtoeMrQnGjA=="],
- 
--    "@rolldown/binding-darwin-arm64": ["@rolldown/binding-darwin-arm64@1.3.4", "", { "os": "darwin", "cpu": "arm64" }, "sha512-RCgxTI4AJQxhVF//BI3ImQOsXTHrF4Eg+f99jBy8WoETA2kSEGFxpnrVmW0leQq/2aBR4R5AC6csmy3rc66e3Q=="],
-+    "@rolldown/binding-darwin-arm64": ["@rolldown/binding-darwin-arm64@1.4.0", "", { "os": "darwin
+ Profile cleanup timeouts are separate: external/manual-API cleanup defaults to 60 s via `"userProfileCleanupTimeoutMs"` (same 10000..600000 clamp; e.g. `"userProfileCleanupTimeoutMs": 180000`). OpenCode-session cleanup keeps a fixed 300 s budget. The Node HTTP idle timeout is derived as `max(userProfileCleanupTimeoutMs, 300000) + 30000`, and the Web UI `/ai-cleanup` fetch allows up to 630 s so neither layer undercuts a raised external deadline.
 ```
 
-**File**: `web/package.json` (modified, +6/-6)
+**File**: `src/capture/auto-capture.ts` (modified, +26/-4)
 ```diff
-@@ -13,17 +13,17 @@
-   "dependencies": {
-     "dompurify": "^3.5.1",
-     "jsonrepair": "^3.15.0",
--    "marked": "^18.4.0",
-+    "marked": "^18.4.1",
-     "zod": "^4.6.7"
-   },
-   "devDependencies": {
--    "@fontsource-variable/jetbrains-mono": "^5.3.0",
--    "@lucide/svelte": "^1.87.0",
-+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
-+    "@lucide/svelte": "^1.90.0",
-     "@resvg/resvg-js": "^2.6.2",
-     "@sveltejs/vite-plugin-svelte": "^7.3.3",
-     "@tailwindcss/vite": "^4.3.5",
--    "@types/node": "^26.6.11",
--    "bits-ui": "^2.22.0",
-+    "@types/node": "^26.6.12",
-+    "bits-ui": "^2.24.0",
-     "clsx": "^2.1.1",
-     "prettier-plugin-svelte": "^4.2.0",
-     "svelte": "^5.60.2",
-@@ -33,6 +33,6 @@
-     "tailwindcss": "^4.3.5",
-     "tw-animate-css": "^1.4.0",
-     "typescript": "6.0.3",
--    "vite": "^8.4.1"
-+    "vite": "^8.4.2"
-   }
+@@ -255,7 +255,14 @@ async function capturePrompt(
+         phase = "summary";
+         let summaryResult: { summary: string; type: string; tags: string[] } | null;
+         try {
+-          summaryResult = await generateSummary(ctx, context, sessionID, prompt.content, prompt);
++          summaryResult = await generateSummary(
++            ctx,
++            context,
++            sessionID,
++            directory,
++            prompt.content,
++            prompt
++          );
+         } catch (error) {
+           const message = error instanceof Error ? error.message : String(error);
+           throw new Error(`Summary generation failed: ${message}`, { cause: error });
+@@ -295,6 +302,7 @@ async function capturePrompt(
+ 
+         const result = await persistAutoCaptureMemory(
+           ctx,
++          directory,
+           sessionID,
+           prompt,
+           summaryWithTags,
+@@ -777,6 +785,7 @@ function showFallbackToast(
  }
+ 
+ async function tryOpencodeSummary(
++  directory: string,
+   context: string,
+   userPrompt: string,
+   prompt?: { id?: string; providerId: string | null; modelId: string | null }
+@@ -827,6 +836,7 @@ async function tryOpencodeSummary(
+ 
+   const result = await generateStructuredOutput({
+     client: v2Client,
++    directory,
+     providerID,
+     modelID,
+     ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
+@@ -912,6 +922,7 @@ async function tryExternalSummary(
+ 
+ async function persistAutoCaptureMemory(
+   ctx: MemPluginInput,
++  directory: string,
+   sessionID: string,
+   prompt: UserPrompt,
+   summaryWithTags: string,
+@@ -963,7 +974,14 @@ async function persistAutoCaptureMemory(
+ 
+   let decision: UpdateOnCaptureDecision;
+   try {
+-    decision = await decideUpdateOnCapture(ctx, sessionID, prompt, summaryWithTags, candidates);
++    decision = await decideUpdateOnCapture(
++      ctx,
++      directory,
++      sessionID,
++      prompt,
++      summaryWithTags,
++      candidates
++    );
+   } catch (error) {
+     log("update-on-capture: decision failed, falling back to add", serializeError(error));
+     decision = { action: "add" };
+@@ -990,6 +1008,7 @@ async function persistAutoCaptureMemory(
+ 
+ async function decideUpdateOnCapture(
+   ctx: MemPluginInput,
++  directory: string,
+   sessionID: string,
+   prompt: UserPrompt,
+   summary: string,
+@@ -1005,7 +1024,7 @@ async function decideUpdateOnCapture(
+     if (!isChannelConfigured(channel)) continue;
+     try {
+       return channel === "opencode"
+-        ? await tryOpencodeUpdateDecision(summary, candidates, prompt)
++        ? await tryOpencodeUpdateDecision(directory, summary, candidates, prompt)
+         : await tryExternalUpdateDecision(summary, candidates, sessionID, prompt);
+     } catch (error) {
+       lastError = error;
+@@ -1019,6 +1038,7 @@ async function decideUpdateOnCapture(
+ }
+ 
+ async function tryOpencodeUpdateDecision(
++  directory: string,
+   summary: string,
+   candidates: UpdateOnCaptureCandidate[],
+   prompt?: { id?: string; providerId: string | null; modelId: string | null }
+@@ -1056,6 +1076,7 @@ async function tryOpencodeUpdateDecision(
+ 
+   return generateStructuredOutput({
+     client: v2Client,
++    directory,
+     providerID,
+     modelID,
+     ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
+@@ -1126,6 +1147,7 @@ async function generateSummary(
+   ctx: MemPluginInput,
+   context: string,
+   sessionID: string,
++  directory: string,
+   userPrompt: string,
+   prompt?: { id?: string; providerId: string | null; modelId: string | null }
+ ): Promise<CaptureSummary | null> {
+@@ -1156,7 +1178,7 @@ async function generateSummary(
+     try {
+       const result =
+         channel === "opencode"
+-          ? await tryOpencodeSummary(context, userPrompt, prompt)
++          ? await tryOpencodeSummary(directory, context, userPrompt, prompt)
+           : await tryExternalSummary(context, sessionID, userPrompt, prompt);
+       return validateCaptureSummary(result);
+     } catch (error) {
+```
+
+**File**: `src/host/mem-host-client.ts` (modified, +8/-2)
+```diff
+@@ -277,13 +277,19 @@ export function createMemHostClient(ctx: Context, toastRpc?: ToastEmitter) {
+           ),
+         };
+       },
+-      create: async () => {
++      create: async (input?: { directory?: string }) => {
+         // Prefer a real transient session so providers that abort on the
+         // sessionless Generate API (notably Google/Gemini) can use
+         // session.generate. Fall back to a synthetic id for the same
+         // create/prompt/delete contract when session.create is unavailable.
+         try {
+-          const session = await ctx.session.create({ title: "opencode-mem-capture" });
++          const session = await ctx.session.create({
++            title: "opencode-mem-capture",
++            location: {
++              directory: (input?.directory ||
++                ctx.location.directory) as typeof ctx.location.directory,
++            },
++          });
+           const id = session.id;
+           generatedSessions.add(id);
+           return { data: { id } };
+```
+
+**File**: `src/index.ts` (modified, +2/-1)
+```diff
+@@ -1182,7 +1182,8 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+                       preferences: [newPreference],
+                     },
+                     undefined,
+-                    existingProfile.id
++                    existingProfile.id,
++                    directory
+                   );
+                   await userProfileManager.updateProfile(
+                     existingProfile.id,
+```
+
+**File**: `src/profile/user-memory-learning.ts` (modified, +23/-11)
+```diff
+@@ -27,7 +27,7 @@ export function shouldRunAutomaticProfileCleanup(
+   );
+ }
+ 
+-async function runAutomaticProfileCleanup(userId: string): Promise<void> {
++async function runAutomaticProfileCleanup(userId: string, directory: string): Promise<void> {
+   try {
+     const profile = await userProfileManager.getActiveProfile(userId);
+     if (!profile) return;
+@@ -37,7 +37,7 @@ async function runAutomaticProfileCleanup(userId: string): Promise<void> {
+     if (itemCount < 2) return;
+ 
+     const { aiCleanupProfile } = await import("./user-profile/ai-cleanup.js");
+-    const result = await aiCleanupProfile(profileData);
++    const result = await aiCleanupProfile(profileData, directory);
+     if (result.diff.merged.length === 0 && result.diff.removed.length === 0) return;
+ 
+     const updated = await userProfileManager.updateProfile(
+@@ -188,14 +188,14 @@ Rules:
+     const context = buildUserAnalysisContext(prompts, existingProfile, validationPrompt);
+     const langName = await resolveProfileLanguageName(prompts);
+ 
+-    const analysisResult = await analyzeUserProfile(context, existingProfile, langName);
++    const analysisResult = await analyzeUserProfile(context, existingProfile, langName, directory);
+ 
+     log("user-profile-learning: analyze done", { hasResult: !!analysisResult });
+ 
+     if (!analysisResult) {
+       await userPromptManager.markMultipleAsUserLearningCaptured(prompts.map((p) => p.id));
+       if (prompts.length >= 10 && existingProfile) {
+-        buildLearningPaths(prompts, existingProfile.id).catch(() => {});
++        buildLearningPaths(prompts, existingProfile.id, directory).catch(() => {});
+       }
+       return;
+     }
+@@ -220,7 +220,8 @@ Rules:
+             decayedRetry,
+             llmResult,
+             undefined,
+-            existingProfile.id
++            existingProfile.id,
++            directory
+           );
+           log("user-profile-learning: retry merge", {
+             retry: retries,
+@@ -238,6 +239,7 @@ Rules:
+           updatedProfileData,
+           llmResult,
+           existingProfile.id,
++          directory,
+           validationPrefKeys
+         );
+         if (validationSummary) {
+@@ -285,7 +287,7 @@ Rules:
+     }
+ 
+     if (shouldRunAutomaticProfileCleanup(cleanupPreviousPromptCount, prompts.length)) {
+-      await runAutomaticProfileCleanup(userId);
++      await runAutomaticProfileCleanup(userId, directory);
+     }
+ 
+     if (CONFIG.showUserProfileToasts) {
+@@ -588,6 +590,7 @@ async function applyValidations(
+   profileData: UserProfileData,
+   llmResult: UserProfileData,
+   profileId: string,
++  directory: string,
+   prefKeys?: string[]
+ ): Promise<string | null> {
+   const validations = (llmResult as any).validations as
+@@ -650,7 +653,7 @@ async function applyValidations(
+         // caller serializes updatedProfileData — otherwise the evolved description is
+         // included or lost nondeterministically. Failures stay non-fatal.
+         try {
+-          await userProfileManager.evolveAndUpdate(item, itemType, profileId);
++          await userProfileManager.evolveAndUpdate(item, itemType, profileId, directory);
+         } catch {
+           // description evolution is best-effort
+         }
+@@ -732,7 +735,8 @@ ${closing}`;
+ async function analyzeUserProfile(
+   context: string,
+   existingProfile: UserProfile | null,
+-  langName: string
++  langName: string,
++  directory: string
+ ): Promise<AnalysisResult | null> {
+   // Outer safety net for the structured-output call. Derived from the same
+   // configured timeout the inner (informative) structured-output timeout uses,
+@@ -772,6 +776,7 @@ async function analyzeUserProfile(
+       const result = await Promise.race([
+         generateStructuredOutput({
+           client: v2Client,
++          directory,
+           providerID: CONFIG.opencodeProvider,
+           modelID: CONFIG.opencodeModel,
+           ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
+@@ -808,7 +813,8 @@ async function analyzeUserProfile(
+           existingData,
+           rawData as unknown as Partial<UserProfileData>,
+           undefined,
+-          existingProfile.id
++          existingProfile.id,
++          directory
+         );
+         return { raw: rawData, merged };
+       }
+@@ -855,7 +861,8 @@ async function analyzeUserProfile(
+       existingData,
+       rawData,
+       undefined,
+-      existingProfile.id
++      existingProfile.id,
++      directory
+     );
+     return { raw: rawData, merged };
+   }
+@@ -865,7 +872,11 @@ async function analyzeUserProfile(
+ 
+ type LearningPathsResult = { paths: { topic: string; chain: string[]; description: string }[] };
+ 
+-async function buildLearningPaths(prompts: UserPrompt[], profileId: string): Promise<void> {
++async function buildLearningPaths(
++  prompts: UserPrompt[],
++  profileId: string,
++  directory: string
++): Promise<void> {
+   const promptTexts = prompts.map((p, i) => `${i + 1}. ${p.content}`).join("\n");
+   const systemPrompt =
+     "You are a learning path an
+```
+
+**File**: `src/profile/user-profile/ai-cleanup.ts` (modified, +16/-9)
+```diff
+@@ -17,7 +17,10 @@ export interface CleanupDiff {
+   removed: Array<{ id: string; reason: string }>;
+ }
+ 
+-export async function aiCleanupProfile(profileData: UserProfileData): Promise<AICleanupResult> {
++export async function aiCleanupProfile(
++  profileData: UserProfileData,
++  directory?: string
++): Promise<AICleanupResult> {
+   const t0 = Date.now();
+   const indexed = addIdsToProfile(profileData);
+   const prompt = buildAICleanupPrompt(indexed);
+@@ -31,7 +34,7 @@ export async function aiCleanupProfile(profileData: UserProfileData): Promise<AI
+   });
+ 
+   const aiStart = Date.now();
+-  const result = await callAICleanup(prompt);
++  const result = await callAICleanup(prompt, directory);
+   log("AI cleanup: AI response received", { callMs: Date.now() - aiStart });
+ 
+   const cleanedById = buildItemIndex(result.profile);
+@@ -66,7 +69,8 @@ export async function aiCleanupProfile(profileData: UserProfileData): Promise<AI
+ }
+ 
+ export async function aiCleanupProfileFromIndexed(
+-  indexed: IndexedProfile
++  indexed: IndexedProfile,
++  directory?: string
+ ): Promise<AICleanupResult> {
+   const t0 = Date.now();
+   const prompt = buildAICleanupPrompt(indexed);
+@@ -80,7 +84,7 @@ export async function aiCleanupProfileFromIndexed(
+   });
+ 
+   const aiStart = Date.now();
+-  const result = await callAICleanup(prompt);
++  const result = await callAICleanup(prompt, directory);
+   log("AI cleanup: AI response received (filtered)", { callMs: Date.now() - aiStart });
+ 
+   const cleanedById = buildItemIndex(result.profile);
+@@ -213,7 +217,8 @@ function formatForAI(item: IndexedProfileItem): Record<string, unknown> {
+ }
+ 
+ async function callAICleanup(
+-  prompt: string
++  prompt: string,
++  directory?: string
+ ): Promise<{ profile: IndexedProfile; mapping: AIMapping }> {
+   // Use opencode internal session when opencodeProvider is configured (same pattern as auto-capture).
+   // When the client is available, surface OpenCode errors instead of masking them as
+@@ -222,7 +227,7 @@ async function callAICleanup(
+     const { getV2Client } = await loadOpencodeProvider();
+     const v2Client = getV2Client();
+     if (v2Client) {
+-      return callViaOpencodeWithClient(v2Client, prompt);
++      return callViaOpencodeWithClient(v2Client, prompt, directory);
+     }
+     log("AI cleanup: opencode client unavailable, falling back to external API");
+   }
+@@ -329,7 +334,8 @@ function raceWithTimeout<T>(promise: Promise<T>, ms: number, message: string): P
+ 
+ async function callViaOpencodeWithClient(
+   v2Client: any,
+-  prompt: string
++  prompt: string,
++  directory?: string
+ ): Promise<{ profile: IndexedProfile; mapping: AIMapping }> {
+   const t0 = Date.now();
+   const systemPrompt =
+@@ -348,7 +354,7 @@ async function callViaOpencodeWithClient(
+   const created = (await raceWithTimeout(
+     v2Client.session.create({
+       title: "opencode-mem profile cleanup",
+-      directory: process.cwd(),
++      directory,
+     }),
+     30000,
+     "session.create timeout"
+@@ -370,6 +376,7 @@ async function callViaOpencodeWithClient(
+     const promptResult = await raceWithTimeout(
+       v2Client.session.prompt({
+         sessionID,
++        directory,
+         model,
+         // V1 prompt body: variant is a sibling of `model`, not inside it.
+         ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
+@@ -400,7 +407,7 @@ async function callViaOpencodeWithClient(
+     };
+   } finally {
+     try {
+-      await v2Client.session.delete({ sessionID });
++      await v2Client.session.delete({ sessionID, directory });
+     } catch {
+       // ignore cleanup failures for ephemeral sessions
+     }
+```
+
+**File**: `src/profile/user-profile/user-profile-manager.ts` (modified, +55/-26)
+```diff
+@@ -664,7 +664,8 @@ export class UserProfileManager {
+     existing: UserProfileData,
+     updates: Partial<UserProfileData>,
+     embedService?: EmbeddingService,
+-    profileId?: string
++    profileId?: string,
++    directory?: string
+   ): Promise<UserProfileData> {
+     // Cross-process safety: cooperative learners hold the learning lock and
+     // start every round from the freshest complete on-disk snapshot. Fails
+@@ -685,7 +686,8 @@ export class UserProfileManager {
+         this.ensureArray(updates.preferences),
+         "preference",
+         embedService,
+-        profileId
++        profileId,
++        directory
+       );
+     }
+ 
+@@ -695,7 +697,8 @@ export class UserProfileManager {
+         this.ensureArray(updates.patterns),
+         "pattern",
+         embedService,
+-        profileId
++        profileId,
++        directory
+       );
+     }
+ 
+@@ -705,22 +708,23 @@ export class UserProfileManager {
+         this.ensureArray(updates.workflows),
+         "workflow",
+         embedService,
+-        profileId
++        profileId,
++        directory
+       );
+     }
+ 
+     if (profileId) {
+       if (merged.preferences.length >= 2) {
+-        await this.detectConflicts(merged.preferences, "preference", profileId);
+-        await this.deduplicateItems(merged.preferences, "preference", profileId);
++        await this.detectConflicts(merged.preferences, "preference", profileId, directory);
++        await this.deduplicateItems(merged.preferences, "preference", profileId, directory);
+       }
+       if (merged.patterns.length >= 2) {
+-        await this.detectConflicts(merged.patterns, "pattern", profileId);
+-        await this.deduplicateItems(merged.patterns, "pattern", profileId);
++        await this.detectConflicts(merged.patterns, "pattern", profileId, directory);
++        await this.deduplicateItems(merged.patterns, "pattern", profileId, directory);
+       }
+       if (merged.workflows.length >= 2) {
+-        await this.detectConflicts(merged.workflows, "workflow", profileId);
+-        await this.deduplicateItems(merged.workflows, "workflow", profileId);
++        await this.detectConflicts(merged.workflows, "workflow", profileId, directory);
++        await this.deduplicateItems(merged.workflows, "workflow", profileId, directory);
+       }
+     }
+ 
+@@ -732,7 +736,8 @@ export class UserProfileManager {
+     incoming: T[],
+     itemType: "preference" | "pattern" | "workflow",
+     embedService?: EmbeddingService,
+-    profileId?: string
++    profileId?: string,
++    directory?: string
+   ): Promise<T[]> {
+     const embed = embedService ?? EmbeddingService.getInstance();
+     const useEmbedding = embed.isWarmedUp;
+@@ -903,7 +908,7 @@ export class UserProfileManager {
+             this.isMilestone((threeWayResult as any).frequency || 1) &&
+             (threeWayResult as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
+           ) {
+-            await this.evolveAndUpdate(threeWayResult as any, itemType, profileId);
++            await this.evolveAndUpdate(threeWayResult as any, itemType, profileId, directory);
+           }
+           continue;
+         }
+@@ -1048,7 +1053,7 @@ export class UserProfileManager {
+             this.isMilestone(newFreq) &&
+             (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
+           ) {
+-            await this.evolveAndUpdate(combined as any, itemType, profileId);
++            await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
+           }
+ 
+           continue;
+@@ -1146,7 +1151,7 @@ export class UserProfileManager {
+               this.isMilestone(newFreq) &&
+               (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
+             ) {
+-              await this.evolveAndUpdate(combined as any, itemType, profileId);
++              await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
+             }
+ 
+             continue;
+@@ -1200,7 +1205,7 @@ export class UserProfileManager {
+               this.isMilestone(newFreq) &&
+               (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
+             ) {
+-              await this.evolveAndUpdate(combined as any, itemType, profileId);
++              await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
+             }
+ 
+             continue;
+@@ -1478,7 +1483,12 @@ export class UserProfileManager {
+     this.syncConfidence(item);
+   }
+ 
+-  private async detectConflicts(items: any[], itemType: string, _profileId: string): Promise<void> {
++  private async detectConflicts(
++    items: any[],
++    itemType: string,
++    _profileId: string,
++    directory?: string
++  ): Promise<void> {
+     const candidates: { a: any; b: any; cos: number }[] = [];
+     const limit = items.length;
+     for (let i = 0; i < limit; i++) {
+@@ -1502,7 +1512,7 @@ export class UserProfileManager {
+       if (checked >= maxChecks) break;
+       if (removeIndices.includes(items.indexOf(a)) |
+```
+
+**File**: `src/server/api-handlers.ts` (modified, +4/-3)
+```diff
+@@ -1366,7 +1366,8 @@ const pendingCleanups = new Map<
+ export async function handleAICleanup(
+   userId?: string,
+   includeIds?: string[],
+-  profileVersion?: number
++  profileVersion?: number,
++  directory?: string
+ ): Promise<ApiResponse<any>> {
+   try {
+     const { userProfileManager } = await import("../profile/user-profile/user-profile-manager.js");
+@@ -1398,9 +1399,9 @@ export async function handleAICleanup(
+     const scopedIds = includeIds && includeIds.length > 0 ? includeIds : undefined;
+     if (scopedIds) {
+       indexed = filterProfileForCleanup(profileData, scopedIds);
+-      result = await aiCleanupProfileFromIndexed(indexed);
++      result = await aiCleanupProfileFromIndexed(indexed, directory);
+     } else {
+-      result = await aiCleanupProfile(profileData);
++      result = await aiCleanupProfile(profileData, directory);
+     }
+ 
+     pendingCleanups.set(targetUserId, {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #574** (2026-12-16): chore(release): 3.1.1 (@EyJunge1)
+- **PR #573** (2026-12-16): fix(plugin): scope internal AI sessions to the triggering project (@EyJunge1)
 - **PR #572** (2026-12-14): chore(deps): bump the minor-and-patch group across 2 directories with 10 updates (@dependabot[bot])
+- **PR #570** (2026-12-16): fix(plugin): support OpenCode 2.5 per-location hosts (@rookie136)
+- **PR #569** (2026-12-16): fix(tags): treat a directory named with leading dots as inside the project when vetting git (@sarankumar1325)
 - **PR #568** (2026-12-11): chore(release): 3.1.0 (@EyJunge1)
-- **PR #567** (2026-12-11): fix(test): resolve provider test type errors (@EyJunge1)
-- **PR #566** (2026-12-11): refactor: retire OpenAI vendor presets and sort the skill library (@EyJunge1)
-- **PR #565** (closed): feat(ai): add Atlara memory provider preset (@sachinkrgarg)
-- **PR #564** (closed): feat(ai): add Nodecode memory provider preset (@ThomShark)
 
 ---
 
@@ -1435,35 +2292,33 @@ Bumps the minor-and-patch group with 6 updates in the /web directory:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in bun.lock
+## X. Empirical Invariant Guard in AGENTS.md
 
 **RULE**:
-When implementing operations in `bun.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d2f49d1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `84240815`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `bun.lock`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "@opencode/ai": ["@opencode/ai@2.5.1", "", { "dependencies": { "@aws-sdk/credential-providers": "3.1057.0", "@opencode/schema": "2.5.1", "@smithy/eventstream-codec": "4.2.14", "@smithy/util-utf8": "4.2.2", "aws4fetch": "1.0.20", "effect": "4.1.0", "google-auth-library": "10.9.1" } }, "sha512-5hW8LtAnx87s/8jG1I80umeXeeuFWeOHdd1GsxEJVdyTEXrxVS7VlgF0QG4T+jtg3doh4DL+b/1nY0deQ/m1oA=="],
-    "@opencode/client": ["@opencode/client@2.5.1", "", { "dependencies": { "@opencode/protocol": "2.5.1", "@opencode/schema": "2.5.1" }, "peerDependencies": { "effect": "4.1.0", "solid-js": ">=1.9.0" }, "optionalPeers": ["effect", "solid-js"] }, "sha512-BjRH9kN2Tazqr0Vr/dJE4NWzkxJTWodoBaBwLdfUC7AOn3NyMocRaQggEFrDyWHdXBpwg/1Uywt0d6JSVFKZ1w=="],
-    "@opencode/plugin": ["@opencode/plugin@2.5.1", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@opencode/ai": "2.5.1", "@opencode/client": "2.5.1", "@opencode/protocol": "2.5.1", "@opencode/schema": "2.5.1", "@opencode/util": "2.5.1", "effect": "4.1.0" }, "peerDependencies": { "@opencode/theme": "2.5.1", "@opentui/core": ">=0.8.0", "@opentui/solid": ">=0.8.0", "electron": "*", "solid-js": ">=1.9.0", "vite": ">=6", "vite-plugin-solid": ">=2.11" }, "op
+- **Ready for review is the default.** Once implementation, self-review, and required local checks are complete, open the PR with `gh pr create` (no `--draft`). Do not wait for maintainer review or pending remote CI to request review.
+- Use `--draft` only for unfinished work or when the user explicitly requests it. When finishing work on an existing draft, run `gh pr ready <number>` unless the user asked to keep it in draft.
+- **Before reporting a PR task complete**, run `gh pr view <number> --json url,isDraft` and verify `isDraft` is `false`. If the PR remains a draft, report why and what is needed to make it ready. Report pending or failed CI separately.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "@opencode/ai": ["@opencode/ai@2.4.4", "", { "dependencies": { "@aws-sdk/credential-providers": "3.1057.0", "@opencode/schema": "2.4.4", "@smithy/eventstream-codec": "4.2.14", "@smithy/util-utf8": "4.2.2", "aws4fetch": "1.0.20", "effect": "4.1.0", "google-auth-library": "10.9.1" } }, "sha512-K0hiNz3ecjEE8uhz4+JMAnBGwU62VF21pEUZjk2ITgyfH7fgILHZaF00kxLM93qo40v+IkQvc9sNK3UrrWvVEg=="],
-    "@opencode/client": ["@opencode/client@2.4.4", "", { "dependencies": { "@opencode/protocol": "2.4.4", "@opencode/schema": "2.4.4" }, "peerDependencies": { "effect": "4.1.0", "solid-js": ">=1.9.0" }, "optionalPeers": ["effect", "solid-js"] }, "sha512-e52ZchFrPBfdCWhAK8IvdxTxksRTrQJbvnH/JYMBxGQXHeWF39W71/BARPsIUJBhh0hANrMzUoHfFY4MLAqlgA=="],
-    "@opencode/plugin": ["@opencode/plugin@2.4.4", "", { "dependencies": { "@ai-sdk/provider": "3.0.19", "@opencode/ai": "2.4.4", "@opencode/client": "2.4.4", "@opencode/protocol": "2.4.4", "@opencode/schema": "2.4.4", "@opencode/util": "2.4.4", "effect": "4.1.0" }, "peerDependencies": { "@opencode/theme": "2.4.4", "@opentui/core": ">=0.8.0", "@opentui/solid": ">=0.8.0", "electron": "*", "solid-js": ">=1.9.0", "vite": ">=6", "vite-plugin-solid": ">=2.11" }, "op
+- Open as **draft** by default (`gh pr create --draft`); mark ready when checks + review look good
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d2f49d1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `84240815` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

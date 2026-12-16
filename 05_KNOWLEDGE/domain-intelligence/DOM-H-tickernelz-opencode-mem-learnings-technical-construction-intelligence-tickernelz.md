@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-05T22:32:30.904Z",
+  "timestamp": "2026-12-16T19:09:48.156Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tickernelz-opencode-mem-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tickernelz-opencode-mem-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-05T22:32:30.904Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T19:09:48.156Z`  
 > **Learning ID**: `LEARN-EVO-tickernelz-opencode-mem-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 88%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tickernelz-opencode-mem-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md`  
 > **Source**: github ([https://github.com/tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem))  
-> **Source Version**: `c608fff7`  
+> **Source Version**: `f97c5f3a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-05T22:32:23.180Z  
+> **Timestamp**: 2026-12-16T19:09:40.217Z  
 > **Learning ID**: `learn-github-tickernelz-opencode-mem`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tickernelz/opencode-mem](https://github.com/tickernelz/opencode-mem))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-05T22:32:23.175Z  
+> **Harvest Timestamp**: 2026-12-16T19:09:40.213Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: OpenCode plugin that gives coding agents persistent memory using local vector database
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 1921 stars
+- **Stars / Engagement**: 1945 stars
 
 ---
 
@@ -518,6 +518,7 @@ import {
   tursoConnectionManager,
   resolveDatabaseEncryption,
   buildConnectOptions,
+  isTursoMultiProcessLockError,
 } from "./connection-manager.js";
 import { TursoDb } from "./turso-db.js";
 import { tursoShardManager } from "./shard-manager.js";
@@ -555,6 +556,65 @@ function collectCandidateDbs(): string[] {
   ];
 }
 
+/**
+ * Refuse to delete/replace `.db` + `-wal`/`-shm`/`-tshm` while another handle
+ * still owns the path (host hot-reload overlapping an older package copy).
+ */
+async function assertCanReplaceSqliteDatabase(dbPath: string): Promise<void> {
+  if (!existsSync(dbPath)) return;
+  // Both sidecars can appear during a legitimate rewrite (libSQL probe + Turso
+  // open). Only a lock error means a live foreign owner — refuse the delete.
+  if (existsSync(`${dbPath}-shm`) && existsSync(`${dbPath}-tshm`)) {
+    log("Both -shm and -tshm present before engine rewrite swap", {
+      path: dbPath,
+      hint: "Normal during libSQL→Turso rewrite; refuse only if the open is locked.",
+    });
+  }
+  const encryption = resolveDatabaseEncryption();
+  try {
+    const db = await connect(dbPath, buildConnectOptions(encryption));
+    try {
+      await db.all("SELECT 1");
+    } finally {
+      await db.close();
+    }
+  } catch (error) {
+    if (isTursoMultiProcessLockError(error)) {
+      throw new Error(
+        `Refusing to replace ${dbPath} while another process still holds it (${String(error)}). ` +
+          `Close other OpenCode sessions or wait for the previous plugin generation to dispose.`,
+        { cause: error }
+      );
+    }
+    // Other open failures (DiskANN / encryption) are handled by the rewrite path.
+  }
+}
+
+async function swapRewrittenDatabase(
+  dbPath: string,
+  stagedPath: string,
+  backupPath: string,
+  heartbeat: () => void
+): Promise<void> {
+  heartbeat();
+  try {
+    await assertCanReplaceSqliteDatabase(dbPath);
+  } catch (error) {
+    try {
+      removeSqliteDatabase(stagedPath);
+    } catch {
+      // best-effort: leave the staged file if unlink fails
+    }
+    throw error;
+  }
+  await withSqliteFileLockRetry(() => {
+    copySqliteDatabase(dbPath, backupPath);
+    removeSqliteDatabase(dbPath);
+    renameSqliteDatabase(stagedPath, dbPath);
+  });
+  heartbeat();
+}
+
 async function needsEngineRewrite(dbPath: string): Promise<boolean> {
   try {
     const encryption = resolveDatabaseEncryption();
@@ -566,6 +626,14 @@ async function needsEngineRewrite(dbPath: string): Promise<boolean> {
       await db.close();
     }
   } catch (error) {
+    // Another owner still mapped: never schedule a rewrite that would delete -shm/-wal under them.
+    if (isTursoMultiProcessLockError(error)) {
+      log("Skipping Turso engine rewrite while the database is locked by another owner", {
+        path: dbPath,
+        error: String(error),
+      });
+      return false;
+    }
     const message = error instanceof Error ? error.message : String(error);
     if (
       LIBSQL_VECTOR_INDEX_RE.test(message) ||
@@ -716,13 +784,7 @@ async function rewriteMemoryShard(dbPath: string, heartbeat: () => void): Promis
 
   // Match encryption-migrator: Windows cannot rename over an existing file (EPERM).
   // Pre-swap aborts preserve the original and may leave a staged temp file.
-  heartbeat();
-  await withSqliteFileLockRetry(() => {
-    copySqliteDatabase(dbPath, backupPath);
-    removeSqliteDatabase(dbPath);
-    renameSqliteDatabase(stagedPath, dbPath);
-  });
-  heartbeat();
+  await swapRewrittenDatabase(dbPath, stagedPath, backupPath, heartbeat);
 
   log("Migrated libSQL DiskANN shard to @tursodatabase/database", {
     dbPath,
@@ -738,67 +800,7 @@ async function rewriteGenericDb(
   const stagedPath = `${dbPath}.tursodb-migrate-${Date.now()}.tmp`;
   const backupPath = `${dbPath}.pre-tursodb-${Date.now()}.bak`;
 
-  await tursoConnectionManager.closeConnection(dbPath);
-  const encryption = resolveDatabaseEncryption();
-  const stagedNative = await connect(stagedPath, buildConnectOptions(encryption));
-  const staged = new TursoDb(stagedNative);
-  try {
-    // Recreate schema by copying CREATE SQL from source via libsql.
-    const source = openLibsql(dbPath);
-    try {
-      for (const table of tables) {
-        heartbeat();
-        const schema = await source.execute({
-          sql: `SELECT sql FROM sqlite_master WHERE type = 'table' AND name = ?`,
-          args: [table],
-        });
-        const createSql = schema.rows[0]?.sql ? String(schema.rows[0].sql) : null;
-        if (!createSql) continue;
-        await staged.run(createSql.replace(/F32_BLOB/gi, "BLOB"));
-        await copyTableViaLibsql(dbPath, staged, table, heartbeat);
-      }
-      const indexes = await source.execute(
-        `SELECT sql FROM sqlite_master WHERE type = 'index' AND sql IS NOT NULL AND name NOT LIKE 'sqlite_%'`
-      );
-      for (const row of indexes.rows) {
-        const sql = String(row.sql);
-        if (LIBSQL_VECTOR_INDEX_RE.test(sql)) continue;
-        try {
-          await staged.run(sql);
-        } catch {
-          // index may already exist from CREATE TABLE
-        }
-        heartbeat();
-      }
-    } finally {
-      source.close();
-    }
-  } finally {
-    await staged.close();
-    await collectReleasedSqliteHandles();
-  }
-
-  // Match encryption-migrator: Windows cannot rename over an existing file (EPERM).
-  // Pre-swap aborts preserve the original and may leave a staged temp file.
-  heartbeat();
-  await withSqliteFileLockRetry(() => {
-    copySqliteDatabase(dbPath, backupPath);
-    removeSqliteDatabase(dbPath);
-    renameSqliteDatabase(stagedPath, dbPath);
-  });
-  heartbeat();
-  log("Migrated auxiliary DB to @tursodatabase/database", { dbPath, backupPath });
-}
-
-/**
- * Convert any local shards that still use libSQL DiskANN indexes into plain
- * @tursodatabase/database files (F32_BLOB + exact cosine search).
- */
-export async function runTursoEngineMigration(): Promise<void> {
-  if (existsSync(markerPath())) return;
-
-  const candidates = collectCandidateDbs();
-  i
+  await tursoConnectionManager.closeConnection(d
 ```
 
 ### Core Architecture Module: `src/storage/turso/lifecycle.ts`
@@ -810,18 +812,19 @@ import { userPromptManager } from "../../profile/user-prompt/user-prompt-manager
 import { userProfileManager } from "../../profile/user-profile/user-profile-manager.js";
 import { aiSessionManager } from "../../ai/session/ai-session-manager.js";
 import { skillsManager } from "../../skills/skills-manager.js";
-import { releasePluginTursoLease } from "./plugin-refs.js";
-
-export {
-  retainPluginTurso,
-  pluginTursoRefCount,
-  resetPluginTursoRefsForTests,
+import {
+  releasePluginTursoLease,
+  releasePluginGenerationIfHeld,
+  resetPluginTursoRefsForTests as resetLeaseRefsForTests,
 } from "./plugin-refs.js";
+import { resetPluginGenerationForTests } from "./plugin-generation.js";
+
+export { claimPluginTurso, retainPluginTurso, pluginTursoRefCount } from "./plugin-refs.js";
 
 /**
- * Drop one plugin-instance lease. Closes the process-wide pool only when the
- * last live instance is gone (or when no retain was recorded — tests / force
- * close via `memoryClient.close()`).
+ * Drop one plugin-instance lease. Closes this module's Turso pool only when the
+ * last live instance of this package copy is gone (or when no retain was
+ * recorded — tests / force close via `memoryClient.close()`).
  *
  * @returns `true` when connections were closed and manager caches invalidated
  */
@@ -829,7 +832,13 @@ export async function releasePluginTurso(): Promise<boolean> {
   if (!releasePluginTursoLease()) {
     return false;
   }
-  await closeTursoAndInvalidateCaches();
+  try {
+    await closeTursoAndInvalidateCaches();
+  } finally {
+    // Free the process-wide handoff even when closeAll fails, so a successor
+    // package copy is not stuck behind a broken generation.
+    releasePluginGenerationIfHeld();
+  }
   return true;
 }
 
@@ -841,6 +850,12 @@ export async function closeTursoAndInvalidateCaches(): Promise<void> {
   userProfileManager.reset();
   aiSessionManager.reset();
   skillsManager.reset();
+}
+
+/** Reset lease + process-wide generation gate (tests). */
+export function resetPluginTursoRefsForTests(): void {
+  resetLeaseRefsForTests();
+  resetPluginGenerationForTests();
 }
 
 ```
@@ -1130,255 +1145,1148 @@ console.log("wrote", out, `${resvg.width}x${resvg.height}`);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3a6795a1` (2026-12-05)
-**Commit Message**: feat(ai): add Requesty memory provider preset (#550)
+### Incident Patch 1: `84240815` (2026-12-16)
+**Commit Message**: Merge pull request #573 from tickernelz/fix/571-session-directory
 
-* feat(ai): add Requesty memory provider preset
+fix(plugin): scope internal AI sessions to the triggering project
 
-* test(ai): cover Requesty preset config resolution
-
-* docs: document the Requesty memory provider preset
-
-* chore(ai): tidy Requesty preset docs comments
-
-Drop duplicate provider-type and forceToolChoice comment lines and the repeated worldrouter id in the config template.
-
----------
-
-Co-authored-by: Thibault Jaigu <[REDACTED_EMAIL]>
-
-**File**: `.github/i18n/README.ar.md` (modified, +7/-1)
+**File**: `AGENTS.md` (modified, +3/-1)
 ```diff
-@@ -663,6 +663,12 @@ memory({ mode: "import", inputPath: "./memories.json" });
-   "memoryApiKey": "env://WORLDROUTER_API_KEY",
-   ```
-   عند اختيار هذا المزود، تُرسل مطالبات الالتقاط التلقائي / الملف، واستجابات النموذج، وسياق المحادثة ذي الصلة إلى `https://inference-api.worldrouter.ai`.
-+- `requesty`: إعداد مسبق لـ OpenAI-compatible Chat Completions لـ [Requesty](https://www.requesty.ai)، بوابة توجّه الطلبات إلى المزودين الأصليين (OpenAI وAnthropic وGoogle وغيرهم) بمعرّفات `vendor/model`. `memoryApiUrl` و`memoryModel` اختياريان: الافتراضي `https://router.requesty.ai/v1` و`openai/gpt-4o-mini`. إذا حُذف `memoryApiKey`، يُستخدم `REQUESTY_API_KEY` من البيئة. لمنطقة الاتحاد الأوروبي عيّن `memoryApiUrl` إلى `https://router.eu.requesty.ai/v1`. مثال:
-+  ```jsonc
-+  "memoryProvider": "requesty",
-+  "memoryApiKey": "env://REQUESTY_API_KEY",
-+  ```
-+  عند اختيار هذا المزود، تُرسل مطالبات الالتقاط التلقائي / الملف، واستجابات النموذج، وسياق المحادثة ذي الصلة إلى `https://router.requesty.ai`.
+@@ -53,7 +53,9 @@ Example: `fix(ai): harden provider discovery`
+ ## Pull requests
  
- استكشاف الأخطاء:
- 
-@@ -705,7 +711,7 @@ memory({ mode: "import", inputPath: "./memories.json" });
- - إذا أبلغ الالتقاط التلقائي أن مزودًا غير متصل، أكّد اسم المزود بـ `opencode providers list` وأعد ذلك المزود في opencode أولًا.
- - إذا أعاد وكيل أو مزود مخصص نصًا عاديًا بدل مخرجات منظمة/أدوات، اختر نموذجًا/مزودًا آخر أو استخدم أحد أوضاع المزود اليدوية أعلاه.
- - للنماذج التي ترفض `temperature`، أضف `"memoryTemperature": false` عند استخدام إعداد API اليدوي.
--- للنماذج التي ترفض استدعاءات الأدوات المفروضة (`tool_choice: "required"`، مثل بعض أوضاع التفكير)، أضف `"forceToolChoice": false` عند استخدام `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter`.
-+- للنماذج التي ترفض استدعاءات الأدوات المفروضة (`tool_choice: "required"`، مثل بعض أوضاع التفكير)، أضف `"forceToolChoice": false` عند استخدام `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty`.
- - لـ `opencodeProvider` / `opencodeModel` (مثل DeepSeek V4 thinking)، ما زال OpenCode يرسل `tool_choice` مفروضًا للمخرجات المنظمة. يعطّل opencode-mem التفكير على الوكيل الداخلي `opencode-mem-structured` (ويعيده في `chat.params` بعد دمج المتغير) حتى يكتمل الالتقاط التلقائي وتعلّم الملف. وكيل الدردشة التفاعلي لديك دون تغيير. إذا فشل الالتقاط ما زال بخطأ تفكير/`tool_choice`، اختر نموذجًا غير تفكير لـ `opencodeModel` أو أعد رجوعًا يدويًا كاملًا (`memoryModel` + `memoryApiUrl`).
- - **`opencode-claude-auth` / Claude Code:** يستخدم الالتقاط التلقائي OpenCode مع مزودك `anthropic` المصادق. غالبًا ما يتكرر `format: json_schema` المفروض مع Claude-auth، لذا يستخدم opencode-mem مسار **نص-JSON** يحافظ على المصادقة لـ `opencodeProvider: "anthropic"` (بدون أدوات `StructuredOutput` مفروضة؛ تُحلَّل الرد بـ Zod). ما زال مراقب الخطوات يجهض الجلسات الداخلية الجامحة بعد خطوتين. إذا فشل الالتقاط ما زال، أعد رجوع Anthropic بمفتاح API يدوي كامل (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — لا يمكن إعادة استخدام Claude Pro/Max OAuth خارج OpenCode.
- - **المنصات غير المدعومة:** Intel Mac (`darwin/x64`) غير مدعوم — `@tursodatabase/database` وإصدارات `onnxruntime-node` الثابتة (المثبّت `1.31.1`) لا توفّر ربطًا أصليًا لـ x64. استخدم Apple Silicon أو Linux أو Windows، أو نقطة نهاية تضمين بعيدة عبر `embeddingApiUrl` + `embeddingApiKey`. MLX غير مدعوم.
+ - Base: `main` · **PR title** = landing commit on `main` (Conventional Commit subject; repo squash-merges)
+-- Open as **draft** by default (`gh pr create --draft`); mark ready when checks + review look good
++- **Ready for review is the default.** Once implementation, self-review, and required local checks are complete, open the PR with `gh pr create` (no `--draft`). Do not wait for maintainer review or pending remote CI to request review.
++- Use `--draft` only for unfinished work or when the user explicitly requests it. When finishing work on an existing draft, run `gh pr ready <number>` unless the user asked to keep it in draft.
++- **Before reporting a PR task complete**, run `gh pr view <number> --json url,isDraft` and verify `isDraft` is `false`. If the PR remains a draft, report why and what is needed to make it ready. Report pending or failed CI separately.
+ - Body **must** follow [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) (Summary, Test plan, Checklist) — fill every section; no Conventional Commit syntax in the body
+ - Before opening / marking ready: `bun run check` + relevant `bun test` (full `bun test` when the change is broad)
+ - Update README/docs when behavior or process changes
 ```
 
-**File**: `.github/i18n/README.de.md` (modified, +7/-1)
+**File**: `README.md` (modified, +2/-0)
 ```diff
-@@ -682,6 +682,12 @@ Manuelle `memoryProvider`-Modi:
-   "memoryApiKey": "env://WORLDROUTER_API_KEY",
-   ```
-   Wenn dieser Provider gewählt ist, werden Auto-Capture- / Profil-Prompts, Modellantworten und relevanter Gesprächskontext an `https://inference-api.worldrouter.ai` übertragen.
-+- `requesty`: OpenAI-kompatibles Chat-Completions-Preset für [Requesty](https://www.requesty.ai), ein Gateway, das an First-Party-Provider (OpenAI, Anthropic, Google und weitere) mit `vendor/model`-IDs weiterleitet. `memoryApiUrl` und `memoryModel` sind optional: sie defaulten auf `https://router.requesty.ai/v1` und `openai/gpt-4o-mini`. Fehlt `memoryApiKey`, wird `REQUESTY_API_KEY` aus der Umgebung verwendet. Für die EU-Region setze `memoryApiUrl` auf `https://router.eu.requesty.ai/v1`. Beispiel:
-+  ```jsonc
-+  "memoryProvider": "requesty",
-+  "memoryApiKey": "env://REQUESTY_API_KEY",
-+  ```
-+  Wenn dieser Provider gewählt ist, werden Auto-Capture- / Profil-Prompts, Modellantworten und relevanter Gesprächskontext an `https://router.requesty.ai` übertragen.
+@@ -646,6 +646,8 @@ The plugin issues structured-output requests to opencode's session API instead o
  
- Fehlerbehebung:
+ Optionally pin a model reasoning variant with `"opencodeVariant": "xhigh"` (e.g. for grok-4.7). It is applied to the plugin's internal LLM calls (auto-capture summaries, profile learning, profile cleanup), including when `opencodeModel` is `"inherit"`, so background work can use a different reasoning level than the interactive session.
  
-@@ -725,7 +731,7 @@ Fehlerbehebung:
- - Meldet Auto-Capture, dass ein Provider nicht verbunden ist, den Provider-Namen mit `opencode providers list` bestätigen und diesen Provider zuerst in opencode konfigurieren.
- - Gibt ein Proxy oder Custom-Provider Klartext statt strukturierter/Tool-Ausgabe zurück, ein anderes Modell/einen anderen Provider wählen oder einen der manuellen Provider-Modi oben nutzen.
- - Für Modelle, die `temperature` ablehnen, bei manueller API-Konfiguration `"memoryTemperature": false` hinzufügen.
--- Für Modelle, die erzwungene Tool-Calls ablehnen (`tool_choice: "required"`, z. B. manche Thinking-Modi), bei `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` `"forceToolChoice": false` hinzufügen.
-+- Für Modelle, die erzwungene Tool-Calls ablehnen (`tool_choice: "required"`, z. B. manche Thinking-Modi), bei `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty` `"forceToolChoice": false` hinzufügen.
- - Bei `opencodeProvider` / `opencodeModel` (z. B. DeepSeek V4 Thinking) sendet OpenCode weiterhin erzwungenes `tool_choice` für strukturierte Ausgabe. opencode-mem deaktiviert Thinking auf dem internen Agenten `opencode-mem-structured` (und wendet das in `chat.params` nach Variant-Merge erneut an), damit Auto-Capture und Profil-Lernen abschließen können. Dein interaktiver Chat-Agent bleibt unverändert. Scheitert Capture weiterhin mit einem Thinking-/`tool_choice`-Fehler, für `opencodeModel` ein Non-Thinking-Modell wählen oder einen vollständigen manuellen Fallback konfigurieren (`memoryModel` + `memoryApiUrl`).
- - **`opencode-claude-auth` / Claude Code:** Auto-Capture nutzt OpenCode mit deinem authentifizierten `anthropic`-Provider. Erzwungenes `format: json_schema` loopt oft mit Claude-Auth, daher nutzt opencode-mem einen Auth-erhaltenden **Text-JSON**-Pfad für `opencodeProvider: "anthropic"` (keine erzwungenen `StructuredOutput`-Tools; Antwort wird mit Zod geparst). Ein Step-Watchdog bricht runaway interne Sitzungen nach 2 Schritten weiterhin ab. Scheitert Capture weiterhin, einen vollständigen manuellen Anthropic-API-Key-Fallback konfigurieren (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth lässt sich außerhalb von OpenCode nicht wiederverwenden.
- - **Nicht unterstützte Plattformen:** Intel Mac (`darwin/x64`) wird nicht unterstützt — `@tursodatabase/database` und feste `onnxruntime-node`-Releases (gepinnt `1.31.1`) liefern kein natives x64-Binding. Apple Silicon, Linux oder Windows nutzen, oder einen Remote-Embedding-Endpoint über `embeddingApiUrl` + `embeddingApiKey`. MLX wird nicht unterstützt.
-```
-
-**File**: `.github/i18n/README.fr.md` (modified, +7/-1)
-```diff
-@@ -600,6 +600,12 @@ Modes manuels de `memoryProvider` :
-   "memoryApiKey": "env://WORLDROUTER_API_KEY",
-   ```
-   Quand ce fournisseur est choisi, les prompts d'auto-capture / de profil, les réponses du modèle et le contexte de conversation pertinent sont transmis à `https://inference-api.worldrouter.ai`.
-+- `requesty` : préréglage Chat Completions compatible OpenAI pour [Requesty](https://www.requesty.ai), une passerelle qui route vers les fournisseurs d'origine (OpenAI, Anthropic, Google et d'autres) avec des identifiants `vendor/model`. `memoryApiUrl` et `memoryModel` sont optionnels: ils valent par défaut `https://router.requesty.ai/v1` et `openai/gpt-4o-mini`. Si `memoryApiKey` est omis, `REQUESTY_API_KEY` de l'environnement est utilisée. Pour la région UE, définissez `memoryApiUrl` sur `https://router.eu.requesty.ai/v1`. Exemple :
-+  ```jsonc
-+  "memoryProvider": "requesty",
-+  "memoryApiKey": "env://REQUESTY_API_KEY",
-+  ```
-+  Quand ce fournisseur est choisi, les prompts d'auto-capture / de profil, les réponses du modèle et le contexte de conversation pertinent sont transmis à `https://router.requesty.ai`.
- 
- Dépannage :
- 
-@@ -612,7 +618,7 @@ Dépannage :
- - Si l'auto-capture rapporte qu'un fournisseur n'est pas connecté, confirmez le nom du fournisseur avec `opencode providers list` et configurez d'abord ce fournisseur dans opencode.
- - Si un proxy ou un fournisseur personnalisé renvoie du texte brut au lieu d'une sortie structurée/par outil, choisissez un autre modèle/fournisseur ou utilisez l'un des modes de fournisseur manuels ci-dessus.
- - Pour les modèles qui rejettent `temperature`, ajoutez `"memoryTemperature": false` avec la configuration API manuelle.
--- Pour les modèles qui rejettent les appels d'outils forcés (`tool_choice: "required"`, p. ex. certains modes de réflexion), ajoutez `"forceToolChoice": false` avec `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter`.
-+- Pour les modèles qui rejettent les appels d'outils forcés (`tool_choice: "required"`, p. ex. certains modes de réflexion), ajoutez `"forceToolChoice": false` avec `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty`.
- - Pour `opencodeProvider` / `opencodeModel` (p. ex. DeepSeek V4 thinking), OpenCode envoie toujours un `tool_choice` forcé pour la sortie structurée. opencode-mem désactive la réflexion sur l'agent interne `opencode-mem-structured` (et la ré-applique dans `chat.params` après fusion de variante) pour que l'auto-capture et l'apprentissage du profil puissent aboutir. Votre agent de chat interactif est inchangé. Si la capture échoue encore avec une erreur de réflexion/`tool_choice`, choisissez un modèle sans réflexion pour `opencodeModel` ou configurez un repli manuel complet (`memoryModel` + `memoryApiUrl`).
- - **`opencode-claude-auth` / Claude Code :** l'auto-capture utilise OpenCode avec votre fournisseur `anthropic` authentifié. Le `format: json_schema` forcé boucle souvent avec Claude-auth, si bien qu'opencode-mem utilise un chemin **texte-JSON** préservant l'authentification pour `opencodeProvider: "anthropic"` (pas d'outils `StructuredOutput` forcés ; la réponse est analysée avec Zod). Un watchdog d'étape interrompt toujours les sessions internes emballées après 2 étapes. Si la capture échoue encore, configurez un repli manuel complet à clé API Anthropic (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — l'OAuth Claude Pro/Max ne peut pas être réutilisé hors d'OpenCode.
- - **Plateformes non prises en charge :** les Mac Intel (`darwin/x64`) ne sont pas pris en charge — `@tursodatabase/database` et les releases figées d'`onnxruntime-node` (`1.31.1` épinglée) ne livrent pas de binding natif x64. Utilisez Apple Silicon, Linux ou Windows, ou un endpoint d'embedding distant via `embeddingApiUrl` + `embeddingApiKey`. MLX n'est pas pris en charge.
-```
-
-**File**: `.github/i18n/README.nl.md` (modified, +7/-1)
-```diff
-@@ -669,6 +669,12 @@ Handmatige `memoryProvider`-modi:
-   "memoryApiKey": "env://WORLDROUTER_API_KEY",
-   ```
-   Wanneer deze provider is geselecteerd, worden auto-capture- / profielprompts, modelantwoorden en relevante conversatiecontext verzonden naar `https://inference-api.worldrouter.ai`.
-+- `requesty`: OpenAI-compatibel Chat Completions-preset voor [Requesty](https://www.requesty.ai), een gateway die doorstuurt naar first-party providers (OpenAI, Anthropic, Google en anderen) met `vendor/model`-ids. `memoryApiUrl` en `memoryModel` zijn optioneel: ze defaulten naar `https://router.requesty.ai/v1` en `openai/gpt-4o-mini`. Als `memoryApiKey` wordt weggelaten, wordt `REQUESTY_API_KEY` uit de omgeving gebruikt. Zet voor de EU-regio `memoryApiUrl` op `https://router.eu.requesty.ai/v1`. Voorbeeld:
-+  ```jsonc
-+  "memoryProvider": "requesty",
-+  "memoryApiKey": "env://REQUESTY_API_KEY",
-+  ```
-+  Wanneer deze provider is geselecteerd, worden auto-capture- / profielprompts, modelantwoorden en relevante conversatiecontext verzonden naar `https://router.requesty.ai`.
- 
- Probleemoplossing:
- 
-@@ -711,7 +717,7 @@ Probleemoplossing:
- - Als auto-capture meldt dat een provider niet verbonden is, bevestig de providernaam met `opencode providers list` en configureer die provider eerst in opencode.
- - Als een proxy of custom provider platte tekst teruggeeft in plaats van structured/tool-output, kies een ander model/provider of gebruik een van de handmatige providermodi hierboven.
- - Voor modellen die `temperature` weigeren, voeg `"memoryTemperature": false` toe bij handmatige API-configuratie.
--- Voor modellen die geforceerde tool calls weigeren (`tool_choice: "required"`, bijv. sommige thinking-modi), voeg `"forceToolChoice": false` toe bij `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter`.
-+- Voor modellen die geforceerde tool calls weigeren (`tool_choice: "required"`, bijv. sommige thinking-modi), voeg `"forceToolChoice": false` toe bij `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty`.
- - Voor `opencodeProvider` / `opencodeModel` (bijv. DeepSeek V4 thinking) stuurt OpenCode nog steeds geforceerde `tool_choice` voor structured output. opencode-mem schakelt thinking uit op de interne `opencode-mem-structured`-agent (en past dat opnieuw toe in `chat.params` na variant-merge) zodat auto-capture en profiel-leren kunnen voltooien. Je interactieve chatagent blijft ongewijzigd. Als capture nog steeds faalt met een thinking/`tool_choice`-fout, kies een non-thinking model voor `opencodeModel` of configureer een complete handmatige fallback (`memoryModel` + `memoryApiUrl`).
- - **`opencode-claude-auth` / Claude Code:** auto-capture gebruikt OpenCode met je geauthenticeerde `anthropic`-provider. Geforceerde `format: json_schema` loopt vaak vast met Claude-auth, dus opencode-mem gebruikt een auth-behoudend **text-JSON**-pad voor `opencodeProvider: "anthropic"` (geen geforceerde `StructuredOutput`-tools; antwoord wordt met Zod geparsed). Een step-watchdog breekt runaway interne sessies nog steeds af na 2 stappen. Als capture nog steeds faalt, configureer een complete handmatige Anthropic API-key-fallback (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth kan niet buiten OpenCode worden hergebruikt.
- - **Niet-ondersteunde platforms:** Intel Mac (`darwin/x64`) wordt niet ondersteund — `@tursodatabase/database` en vaste `onnxruntime-node`-releases (vastgezet `1.31.1`) leveren geen x64 native binding. Gebruik Apple Silicon, Linux of Windows, of een remote embedding-endpoint via `embeddingApiUrl` + `embeddingApiKey`. MLX wordt niet ondersteund.
-```
-
-**File**: `.github/i18n/README.tr.md` (modified, +7/-1)
-```diff
-@@ -667,6 +667,12 @@ Manuel `memoryProvider` modları:
-   "memoryApiKey": "env://WORLDROUTER_API_KEY",
-   ```
-   Bu sağlayıcı seçildiğinde otomatik yakalama / profil prompt’ları, model yanıtları ve ilgili konuşma bağlamı `https://inference-api.worldrouter.ai` adresine iletilir.
-+- `requesty`: [Requesty](https://www.requesty.ai) için OpenAI uyumlu Chat Completions ön ayarı; `vendor/model` kimlikleriyle birinci taraf sağlayıcılara (OpenAI, Anthropic, Google ve diğerleri) yönlendiren bir geçittir. `memoryApiUrl` ve `memoryModel` isteğe bağlıdır: varsayılanları `https://router.requesty.ai/v1` ve `openai/gpt-4o-mini`’dir. `memoryApiKey` atlanırsa ortamdan `REQUESTY_API_KEY` kullanılır. AB bölgesi için `memoryApiUrl` değerini `https://router.eu.requesty.ai/v1` olarak ayarlayın. Örnek:
-+  ```jsonc
-+  "memoryProvider": "requesty",
-+  "memoryApiKey": "env://REQUESTY_API_KEY",
-+  ```
-+  Bu sağlayıcı seçildiğinde otomatik yakalama / profil prompt’ları, model yanıtları ve ilgili konuşma bağlamı `https://router.requesty.ai` adresine iletilir.
- 
- Sorun giderme:
- 
-@@ -712,7 +718,7 @@ Sorun giderme:
- - Otomatik yakalama bir sağlayıcının bağlı olmadığını bildirirse, sağlayıcı adını `opencode providers list` ile doğrulayın ve önce o sağlayıcıyı opencode’da yapılandırın.
- - Bir proxy veya özel sağlayıcı yapılandırılmış/araç çıktısı yerine düz metin döndürürse, başka bir model/sağlayıcı seçin veya yukarıdaki manuel sağlayıcı modlarından birini kullanın.
- - `temperature` reddeden modeller için manuel API yapılandırması kullanırken `"memoryTemperature": false` ekleyin.
--- Zorlanmış araç çağrılarını (`tool_choice: "required"`, örn. bazı düşünme modları) reddeden modeller için `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` kullanırken `"forceToolChoice": false` ekleyin.
-+- Zorlanmış araç çağrılarını (`tool_choice: "required"`, örn. bazı düşünme modları) reddeden modeller için `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty` kullanırken `"forceToolChoice": false` ekleyin.
- - `opencodeProvider` / `opencodeModel` için (örn. DeepSeek V4 thinking), OpenCode yapılandırılmış çıktı için hâlâ zorlanmış `tool_choice` gönderir. opencode-mem dahili `opencode-mem-structured` ajanında düşünmeyi devre dışı bırakır (ve varyant birleştirmesinden sonra bunu `chat.params` içinde yeniden uygular); böylece otomatik yakalama ve profil öğrenme tamamlanabilir. Etkileşimli sohbet ajanınız değişmez. Yakalama hâlâ bir thinking/`tool_choice` hatasıyla başarısız olursa, `opencodeModel` için düşünmeyen bir model seçin veya eksiksiz bir manuel yedek yapılandırın (`memoryModel` + `memoryApiUrl`).
- - **`opencode-claude-auth` / Claude Code:** otomatik yakalama, kimlik doğrulanmış `anthropic` sağlayıcınızla OpenCode kullanır. Zorlanmış `format: json_schema` Claude-auth ile sık sık döngüye girer; bu nedenle opencode-mem `opencodeProvider: "anthropic"` için kimlik doğrulamayı koruyan bir **metin-JSON** yolu kullanır (zorlanmış `StructuredOutput` araçları yok; yanıt Zod ile ayrıştırılır). Bir adım watchdog’u hâlâ 2 adımdan sonra kaçak dahili oturumları iptal eder. Yakalama hâlâ başarısız olursa, eksiksiz bir manuel Anthropic API anahtarı yedeği yapılandırın (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth OpenCode dışında yeniden kullanılamaz.
- - **Desteklenmeyen platformlar:** Intel Mac (`darwin/x64`) desteklenmez — `@tursodatabase/database` ve sabit `onnxruntime-node` sürümleri (sabitlenmiş `1.31.1`) x64 yerel bağlayıcı yayınlamaz. Apple Silicon, Linux veya Windows kullanın; ya da `embeddingApiUrl` + `embeddingApiKey` ile uzak bir embedding uç noktası. MLX desteklenmez.
-```
-
-**File**: `.github/i18n/README.zh.md` (modified, +7/-1)
-```diff
-@@ -637,6 +637,12 @@ memory({ mode: "import", inputPath: "./memories.json" });
-   "memoryApiKey": "env://WORLDROUTER_API_KEY",
-   ```
-   选择此提供商时，自动捕获 / 画像提示、模型响应与相关对话上下文会传输到 `https://inference-api.worldrouter.ai`。
-+- `requesty`：面向 [Requesty](https://www.requesty.ai) 的 OpenAI 兼容 Chat Completions 预设，是一个使用 `vendor/model` 标识路由到第一方提供商（OpenAI、Anthropic、Google 等）的网关。`memoryApiUrl` 与 `memoryModel` 可选，它们默认为 `https://router.requesty.ai/v1` 与 `openai/gpt-4o-mini`。若省略 `memoryApiKey`，则使用环境中的 `REQUESTY_API_KEY`。如需欧盟区域，请将 `memoryApiUrl` 设为 `https://router.eu.requesty.ai/v1`。示例：
-+  ```jsonc
-+  "memoryProvider": "requesty",
-+  "memoryApiKey": "env://REQUESTY_API_KEY",
-+  ```
-+  选择此提供商时，自动捕获 / 画像提示、模型响应与相关对话上下文会传输到 `https://router.requesty.ai`。
- 
- 故障排除：
- 
-@@ -649,7 +655,7 @@ memory({ mode: "import", inputPath: "./memories.json" });
- - 若自动捕获报告提供商未连接，请用 `opencode providers list` 确认提供商名称，并先在 opencode 中配置该提供商。
- - 若代理或自定义提供商返回纯文本而非结构化/工具输出，请选择另一模型/提供商，或使用上方手动提供商模式之一。
- - 对于拒绝 `temperature` 的模型，在使用手动 API 配置时添加 `"memoryTemperature": false`。
--- 对于拒绝强制工具调用（`tool_choice: "required"`，例如某些思考模式）的模型，在使用 `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` 时添加 `"forceToolChoice": false`。
-+- 对于拒绝强制工具调用（`tool_choice: "required"`，例如某些思考模式）的模型，在使用 `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty` 时添加 `"forceToolChoice": false`。
- - 对于 `opencodeProvider` / `opencodeModel`（例如 DeepSeek V4 thinking），OpenCode 仍会为结构化输出发送强制的 `tool_choice`。opencode-mem 在内部 `opencode-mem-structured` 代理上禁用思考（并在变体合并后在 `chat.params` 中重新应用），以便自动捕获与画像学习可以完成。你的交互式聊天代理不变。若捕获仍因 thinking/`tool_choice` 错误失败，请为 `opencodeModel` 选择非思考模型，或配置完整的手动回退（`memoryModel` + `memoryApiUrl`）。
- - **`opencode-claude-auth` / Claude Code：** 自动捕获使用带有你已认证 `anthropic` 提供商的 OpenCode。强制的 `format: json_schema` 常与 Claude-auth 循环，因此 opencode-mem 对 `opencodeProvider: "anthropic"` 使用保留认证的 **text-JSON** 路径（无强制 `StructuredOutput` 工具；用 Zod 解析回复）。步骤看门狗仍会在 2 步后中止失控的内部会话。若捕获仍失败，请配置完整的手动 Anthropic API 密钥回退（`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`）— Claude Pro/Max OAuth 无法在 OpenCode 外重用。
- - **不支持的平台：** 不支持 Intel Mac（`darwin/x64`） — `@tursodatabase/database` 与固定版本的 `onnxruntime-node` 发行版（固定 `1.31.1`）不提供 x64 原生绑定。请使用 Apple Silicon、Linux 或 Windows，或通过 `embeddingApiUrl` + `embeddingApiKey` 使用远程嵌入端点。不支持 MLX。
-```
-
-**File**: `README.md` (modified, +7/-1)
-```diff
-@@ -762,6 +762,12 @@ Manual `memoryProvider` modes:
-   "memoryApiKey": "env://WORLDROUTER_API_KEY",
-   ```
-   When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://inference-api.worldrouter.ai`.
-+- `requesty`: OpenAI-compatible Chat Completions preset for [Requesty](https://www.requesty.ai), a gateway that routes to first-party providers (OpenAI, Anthropic, Google and others) with `vendor/model` ids. `memoryApiUrl` and `memoryModel` are optional: they default to `https://router.requesty.ai/v1` and `openai/gpt-4o-mini`. If `memoryApiKey` is omitted, `REQUESTY_API_KEY` from the environment is used. For the EU region set `memoryApiUrl` to `https://router.eu.requesty.ai/v1`. Example:
-+  ```jsonc
-+  "memoryProvider": "requesty",
-+  "memoryApiKey": "env://REQUESTY_API_KEY",
-+  ```
-+  When this provider is selected, auto-capture / profile prompts, model responses, and relevant conversation context are transmitted to `https://router.requesty.ai`.
- 
- Troubleshooting:
- 
-@@ -804,7 +810,7 @@ Troubleshooting:
- - If auto-capture reports that a provider is not connected, confirm the provider name with `opencode providers list` and configure that provider in opencode first.
- - If a proxy or custom provider returns plain text instead of structured/tool output, choose another model/provider or use one of the manual provider modes above.
- - For models that reject `temperature`, add `"memoryTemperature": false` when using manual API configuration.
--- For models that reject forced tool calls (`tool_choice: "required"`, e.g. some thinking modes), add `"forceToolChoice": false` when using `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter`.
-+- For models that reject forced tool calls (`tool_choice: "required"`, e.g. some thinking modes), add `"forceToolChoice": false` when using `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty`.
- - For `opencodeProvider` / `opencodeModel` (e.g. DeepSeek V4 thinking), OpenCode still sends forced `tool_choice` for structured output. opencode-mem disables thinking on the internal `opencode-mem-structured` agent (and re-applies that in `chat.params` after variant merge) so auto-capture and profile learning can complete. Your interactive chat agent is unchanged. If capture still fails with a thinking/`tool_choice` error, pick a non-thinking model for `opencodeModel` or configure a complete manual fallback (`memoryModel` + `memoryApiUrl`).
- - **`opencode-claude-auth` / Claude Code:** auto-capture uses OpenCode with your authenticated `anthropic` provider. Forced `format: json_schema` often loops with Claude-auth, so opencode-mem uses an auth-preserving **text-JSON** path for `opencodeProvider: "anthropic"` (no forced `StructuredOutput` tools; reply is parsed with Zod). A step watchdog still aborts runaway internal sessions after 2 steps. If capture still fails, configure a complete manual Anthropic API-key fallback (`memoryProvider: "anthropic"` + `memoryModel` + `memoryApiUrl` + `memoryApiKey`) — Claude Pro/Max OAuth cannot be reused outside OpenCode.
- - **Unsupported platforms:** If the plugin fails to load a native binding, check the [native database requirements](#prerequisites). For containers that use musl, use a glibc-based Linux image. MLX is not supported.
-```
-
-**File**: `opencode-mem.example.jsonc` (modified, +14/-4)
-```diff
-@@ -222,8 +222,7 @@
-   // Faster opencode failover: also lower "opencodeTimeoutMs" (default 90000).
-   // "autoCaptureProviderOrder": "external-first",
- 
--  // Provider type: "api-route" | "atlas-cloud" | "cheaper-inference" | "openai-chat" | "openai-responses" | "anthropic" | "minimax" | "orcarouter" | "runcrate" | "cloudgpu" | "standardcompute" | "martllm" | "aigrow" | "teamorouter" | "onomeo" | "llmtr" | "morse" | "worldrouter"
--  // Provider type: "api-route" | "atlas-cloud" | "cheaper-inference" | "openai-chat" | "openai-responses" | "anthropic" | "minimax" | "orcarouter" | "runcrate" | "cloudgpu" | "standardcompute" | "martllm" | "aigrow" | "llmtr" | "morse" | "worldrouter";
-+  // Provider type: "api-route" | "atlas-cloud" | "cheaper-inference" | "openai-chat" | "openai-responses" | "anthropic" | "minimax" | "orcarouter" | "runcrate" | "cloudgpu" | "standardcompute" | "martllm" | "aigrow" | "teamorouter" | "onomeo" | "llmtr" | "morse" | "worldrouter" | "requesty"
-   // Note: "openai-chat" is a generic OpenAI API-compatible mode.
-   // Any service that follows the OpenAI Chat Completions API can use it via custom "memoryApiUrl".
-   "memoryProvider": "openai-chat",
-@@ -429,6 +428,18 @@
-   //   // conversation context are sent to inference-api.worldrouter.ai.
-   //   // "memoryModel": "deepseek-v4-flash"
- 
-+  // Requesty (OpenAI-compatible Chat Completions preset, with session support):
-+  //   "memoryProvider": "requesty"
-+  //   "memoryApiKey": "env://REQUESTY_API_KEY"
-+  //   // memoryApiUrl and memoryModel are optional; they default to
-+  //   // https://router.requesty.ai/v1 and "openai/gpt-4o-mini".
-+  //   // Create a key at https://app.requesty.ai/api-keys (docs: https://docs.requesty.ai).
-+  //   // Models use vendor/model ids; for the EU region set
-+  //   // "memoryApiUrl": "https://router.eu.requesty.ai/v1".
-+  //   // When selected, auto-capture/profile prompts, responses, and relevant
-+  //   // conversation context are sent to router.requesty.ai.
-+  //   // "memoryModel": "anthropic/claude-haiku-4-5"
++Internal OpenCode sessions for auto-capture and profile learning use the triggering project directory, not the server working directory. The user profile itself remains shared across projects.
 +
-   // Groq (OpenAI-compatible, use openai-chat provider):
-   //   "memoryProvider": "openai-chat"
-   //   "memoryModel": "llama-3.3-70b-versatile"
-@@ -457,8 +468,7 @@
-   // Set to false and add "memoryTemperature": false in config when using such models
-   "memoryTemperature": 0.3,
+ Slow reasoning models (or very large profile prompts) can exceed the default 90 s structured-output budget. Set `"opencodeTimeoutMs"` (milliseconds) to extend it for internal structured-output calls (auto-capture summaries, profile learning) — e.g. `"opencodeTimeoutMs": 180000` for 3 minutes. Values are clamped to 10000..600000; the default stays 90000. Numeric strings are coerced.
  
--  // Force tool calls on openai-chat / orcarouter / atlas-cloud / cheaper-inference / api-route / runcrate / cloudgpu / standardcompute / martllm / aigrow / teamorouter / onomeo / llmtr / morse / worldrouter (tool_choice: "required"). Default true.
--  // Force tool calls on openai-chat / orcarouter / atlas-cloud / cheaper-inference / api-route / runcrate / cloudgpu / standardcompute / martllm / aigrow / llmtr / morse / worldrouter (tool_choice: "required"). Default true.
-+  // Force tool calls on openai-chat / orcarouter / atlas-cloud / cheaper-inference / api-route / runcrate / cloudgpu / standardcompute / martllm / aigrow / teamorouter / onomeo / llmtr / morse / worldrouter / requesty (tool_choice: "required"). Default true.
-   // Some thinking/reasoning models reject forced tool choice — set false to fall back to "auto":
-   // "forceToolChoice": false,
+ Profile cleanup timeouts are separate: external/manual-API cleanup defaults to 60 s via `"userProfileCleanupTimeoutMs"` (same 10000..600000 clamp; e.g. `"userProfileCleanupTimeoutMs": 180000`). OpenCode-session cleanup keeps a fixed 300 s budget. The Node HTTP idle timeout is derived as `max(userProfileCleanupTimeoutMs, 300000) + 30000`, and the Web UI `/ai-cleanup` fetch allows up to 630 s so neither layer undercuts a raised external deadline.
+```
+
+**File**: `src/capture/auto-capture.ts` (modified, +26/-4)
+```diff
+@@ -255,7 +255,14 @@ async function capturePrompt(
+         phase = "summary";
+         let summaryResult: { summary: string; type: string; tags: string[] } | null;
+         try {
+-          summaryResult = await generateSummary(ctx, context, sessionID, prompt.content, prompt);
++          summaryResult = await generateSummary(
++            ctx,
++            context,
++            sessionID,
++            directory,
++            prompt.content,
++            prompt
++          );
+         } catch (error) {
+           const message = error instanceof Error ? error.message : String(error);
+           throw new Error(`Summary generation failed: ${message}`, { cause: error });
+@@ -295,6 +302,7 @@ async function capturePrompt(
  
+         const result = await persistAutoCaptureMemory(
+           ctx,
++          directory,
+           sessionID,
+           prompt,
+           summaryWithTags,
+@@ -777,6 +785,7 @@ function showFallbackToast(
+ }
+ 
+ async function tryOpencodeSummary(
++  directory: string,
+   context: string,
+   userPrompt: string,
+   prompt?: { id?: string; providerId: string | null; modelId: string | null }
+@@ -827,6 +836,7 @@ async function tryOpencodeSummary(
+ 
+   const result = await generateStructuredOutput({
+     client: v2Client,
++    directory,
+     providerID,
+     modelID,
+     ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
+@@ -912,6 +922,7 @@ async function tryExternalSummary(
+ 
+ async function persistAutoCaptureMemory(
+   ctx: MemPluginInput,
++  directory: string,
+   sessionID: string,
+   prompt: UserPrompt,
+   summaryWithTags: string,
+@@ -963,7 +974,14 @@ async function persistAutoCaptureMemory(
+ 
+   let decision: UpdateOnCaptureDecision;
+   try {
+-    decision = await decideUpdateOnCapture(ctx, sessionID, prompt, summaryWithTags, candidates);
++    decision = await decideUpdateOnCapture(
++      ctx,
++      directory,
++      sessionID,
++      prompt,
++      summaryWithTags,
++      candidates
++    );
+   } catch (error) {
+     log("update-on-capture: decision failed, falling back to add", serializeError(error));
+     decision = { action: "add" };
+@@ -990,6 +1008,7 @@ async function persistAutoCaptureMemory(
+ 
+ async function decideUpdateOnCapture(
+   ctx: MemPluginInput,
++  directory: string,
+   sessionID: string,
+   prompt: UserPrompt,
+   summary: string,
+@@ -1005,7 +1024,7 @@ async function decideUpdateOnCapture(
+     if (!isChannelConfigured(channel)) continue;
+     try {
+       return channel === "opencode"
+-        ? await tryOpencodeUpdateDecision(summary, candidates, prompt)
++        ? await tryOpencodeUpdateDecision(directory, summary, candidates, prompt)
+         : await tryExternalUpdateDecision(summary, candidates, sessionID, prompt);
+     } catch (error) {
+       lastError = error;
+@@ -1019,6 +1038,7 @@ async function decideUpdateOnCapture(
+ }
+ 
+ async function tryOpencodeUpdateDecision(
++  directory: string,
+   summary: string,
+   candidates: UpdateOnCaptureCandidate[],
+   prompt?: { id?: string; providerId: string | null; modelId: string | null }
+@@ -1056,6 +1076,7 @@ async function tryOpencodeUpdateDecision(
+ 
+   return generateStructuredOutput({
+     client: v2Client,
++    directory,
+     providerID,
+     modelID,
+     ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
+@@ -1126,6 +1147,7 @@ async function generateSummary(
+   ctx: MemPluginInput,
+   context: string,
+   sessionID: string,
++  directory: string,
+   userPrompt: string,
+   prompt?: { id?: string; providerId: string | null; modelId: string | null }
+ ): Promise<CaptureSummary | null> {
+@@ -1156,7 +1178,7 @@ async function generateSummary(
+     try {
+       const result =
+         channel === "opencode"
+-          ? await tryOpencodeSummary(context, userPrompt, prompt)
++          ? await tryOpencodeSummary(directory, context, userPrompt, prompt)
+           : await tryExternalSummary(context, sessionID, userPrompt, prompt);
+       return validateCaptureSummary(result);
+     } catch (error) {
+```
+
+**File**: `src/host/mem-host-client.ts` (modified, +8/-2)
+```diff
+@@ -277,13 +277,19 @@ export function createMemHostClient(ctx: Context, toastRpc?: ToastEmitter) {
+           ),
+         };
+       },
+-      create: async () => {
++      create: async (input?: { directory?: string }) => {
+         // Prefer a real transient session so providers that abort on the
+         // sessionless Generate API (notably Google/Gemini) can use
+         // session.generate. Fall back to a synthetic id for the same
+         // create/prompt/delete contract when session.create is unavailable.
+         try {
+-          const session = await ctx.session.create({ title: "opencode-mem-capture" });
++          const session = await ctx.session.create({
++            title: "opencode-mem-capture",
++            location: {
++              directory: (input?.directory ||
++                ctx.location.directory) as typeof ctx.location.directory,
++            },
++          });
+           const id = session.id;
+           generatedSessions.add(id);
+           return { data: { id } };
+```
+
+**File**: `src/index.ts` (modified, +2/-1)
+```diff
+@@ -1182,7 +1182,8 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+                       preferences: [newPreference],
+                     },
+                     undefined,
+-                    existingProfile.id
++                    existingProfile.id,
++                    directory
+                   );
+                   await userProfileManager.updateProfile(
+                     existingProfile.id,
+```
+
+**File**: `src/profile/user-memory-learning.ts` (modified, +23/-11)
+```diff
+@@ -27,7 +27,7 @@ export function shouldRunAutomaticProfileCleanup(
+   );
+ }
+ 
+-async function runAutomaticProfileCleanup(userId: string): Promise<void> {
++async function runAutomaticProfileCleanup(userId: string, directory: string): Promise<void> {
+   try {
+     const profile = await userProfileManager.getActiveProfile(userId);
+     if (!profile) return;
+@@ -37,7 +37,7 @@ async function runAutomaticProfileCleanup(userId: string): Promise<void> {
+     if (itemCount < 2) return;
+ 
+     const { aiCleanupProfile } = await import("./user-profile/ai-cleanup.js");
+-    const result = await aiCleanupProfile(profileData);
++    const result = await aiCleanupProfile(profileData, directory);
+     if (result.diff.merged.length === 0 && result.diff.removed.length === 0) return;
+ 
+     const updated = await userProfileManager.updateProfile(
+@@ -188,14 +188,14 @@ Rules:
+     const context = buildUserAnalysisContext(prompts, existingProfile, validationPrompt);
+     const langName = await resolveProfileLanguageName(prompts);
+ 
+-    const analysisResult = await analyzeUserProfile(context, existingProfile, langName);
++    const analysisResult = await analyzeUserProfile(context, existingProfile, langName, directory);
+ 
+     log("user-profile-learning: analyze done", { hasResult: !!analysisResult });
+ 
+     if (!analysisResult) {
+       await userPromptManager.markMultipleAsUserLearningCaptured(prompts.map((p) => p.id));
+       if (prompts.length >= 10 && existingProfile) {
+-        buildLearningPaths(prompts, existingProfile.id).catch(() => {});
++        buildLearningPaths(prompts, existingProfile.id, directory).catch(() => {});
+       }
+       return;
+     }
+@@ -220,7 +220,8 @@ Rules:
+             decayedRetry,
+             llmResult,
+             undefined,
+-            existingProfile.id
++            existingProfile.id,
++            directory
+           );
+           log("user-profile-learning: retry merge", {
+             retry: retries,
+@@ -238,6 +239,7 @@ Rules:
+           updatedProfileData,
+           llmResult,
+           existingProfile.id,
++          directory,
+           validationPrefKeys
+         );
+         if (validationSummary) {
+@@ -285,7 +287,7 @@ Rules:
+     }
+ 
+     if (shouldRunAutomaticProfileCleanup(cleanupPreviousPromptCount, prompts.length)) {
+-      await runAutomaticProfileCleanup(userId);
++      await runAutomaticProfileCleanup(userId, directory);
+     }
+ 
+     if (CONFIG.showUserProfileToasts) {
+@@ -588,6 +590,7 @@ async function applyValidations(
+   profileData: UserProfileData,
+   llmResult: UserProfileData,
+   profileId: string,
++  directory: string,
+   prefKeys?: string[]
+ ): Promise<string | null> {
+   const validations = (llmResult as any).validations as
+@@ -650,7 +653,7 @@ async function applyValidations(
+         // caller serializes updatedProfileData — otherwise the evolved description is
+         // included or lost nondeterministically. Failures stay non-fatal.
+         try {
+-          await userProfileManager.evolveAndUpdate(item, itemType, profileId);
++          await userProfileManager.evolveAndUpdate(item, itemType, profileId, directory);
+         } catch {
+           // description evolution is best-effort
+         }
+@@ -732,7 +735,8 @@ ${closing}`;
+ async function analyzeUserProfile(
+   context: string,
+   existingProfile: UserProfile | null,
+-  langName: string
++  langName: string,
++  directory: string
+ ): Promise<AnalysisResult | null> {
+   // Outer safety net for the structured-output call. Derived from the same
+   // configured timeout the inner (informative) structured-output timeout uses,
+@@ -772,6 +776,7 @@ async function analyzeUserProfile(
+       const result = await Promise.race([
+         generateStructuredOutput({
+           client: v2Client,
++          directory,
+           providerID: CONFIG.opencodeProvider,
+           modelID: CONFIG.opencodeModel,
+           ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
+@@ -808,7 +813,8 @@ async function analyzeUserProfile(
+           existingData,
+           rawData as unknown as Partial<UserProfileData>,
+           undefined,
+-          existingProfile.id
++          existingProfile.id,
++          directory
+         );
+         return { raw: rawData, merged };
+       }
+@@ -855,7 +861,8 @@ async function analyzeUserProfile(
+       existingData,
+       rawData,
+       undefined,
+-      existingProfile.id
++      existingProfile.id,
++      directory
+     );
+     return { raw: rawData, merged };
+   }
+@@ -865,7 +872,11 @@ async function analyzeUserProfile(
+ 
+ type LearningPathsResult = { paths: { topic: string; chain: string[]; description: string }[] };
+ 
+-async function buildLearningPaths(prompts: UserPrompt[], profileId: string): Promise<void> {
++async function buildLearningPaths(
++  prompts: UserPrompt[],
++  profileId: string,
++  directory: string
++): Promise<void> {
+   const promptTexts = prompts.map((p, i) => `${i + 1}. ${p.content}`).join("\n");
+   const systemPrompt =
+     "You are a learning path an
+```
+
+**File**: `src/profile/user-profile/ai-cleanup.ts` (modified, +16/-9)
+```diff
+@@ -17,7 +17,10 @@ export interface CleanupDiff {
+   removed: Array<{ id: string; reason: string }>;
+ }
+ 
+-export async function aiCleanupProfile(profileData: UserProfileData): Promise<AICleanupResult> {
++export async function aiCleanupProfile(
++  profileData: UserProfileData,
++  directory?: string
++): Promise<AICleanupResult> {
+   const t0 = Date.now();
+   const indexed = addIdsToProfile(profileData);
+   const prompt = buildAICleanupPrompt(indexed);
+@@ -31,7 +34,7 @@ export async function aiCleanupProfile(profileData: UserProfileData): Promise<AI
+   });
+ 
+   const aiStart = Date.now();
+-  const result = await callAICleanup(prompt);
++  const result = await callAICleanup(prompt, directory);
+   log("AI cleanup: AI response received", { callMs: Date.now() - aiStart });
+ 
+   const cleanedById = buildItemIndex(result.profile);
+@@ -66,7 +69,8 @@ export async function aiCleanupProfile(profileData: UserProfileData): Promise<AI
+ }
+ 
+ export async function aiCleanupProfileFromIndexed(
+-  indexed: IndexedProfile
++  indexed: IndexedProfile,
++  directory?: string
+ ): Promise<AICleanupResult> {
+   const t0 = Date.now();
+   const prompt = buildAICleanupPrompt(indexed);
+@@ -80,7 +84,7 @@ export async function aiCleanupProfileFromIndexed(
+   });
+ 
+   const aiStart = Date.now();
+-  const result = await callAICleanup(prompt);
++  const result = await callAICleanup(prompt, directory);
+   log("AI cleanup: AI response received (filtered)", { callMs: Date.now() - aiStart });
+ 
+   const cleanedById = buildItemIndex(result.profile);
+@@ -213,7 +217,8 @@ function formatForAI(item: IndexedProfileItem): Record<string, unknown> {
+ }
+ 
+ async function callAICleanup(
+-  prompt: string
++  prompt: string,
++  directory?: string
+ ): Promise<{ profile: IndexedProfile; mapping: AIMapping }> {
+   // Use opencode internal session when opencodeProvider is configured (same pattern as auto-capture).
+   // When the client is available, surface OpenCode errors instead of masking them as
+@@ -222,7 +227,7 @@ async function callAICleanup(
+     const { getV2Client } = await loadOpencodeProvider();
+     const v2Client = getV2Client();
+     if (v2Client) {
+-      return callViaOpencodeWithClient(v2Client, prompt);
++      return callViaOpencodeWithClient(v2Client, prompt, directory);
+     }
+     log("AI cleanup: opencode client unavailable, falling back to external API");
+   }
+@@ -329,7 +334,8 @@ function raceWithTimeout<T>(promise: Promise<T>, ms: number, message: string): P
+ 
+ async function callViaOpencodeWithClient(
+   v2Client: any,
+-  prompt: string
++  prompt: string,
++  directory?: string
+ ): Promise<{ profile: IndexedProfile; mapping: AIMapping }> {
+   const t0 = Date.now();
+   const systemPrompt =
+@@ -348,7 +354,7 @@ async function callViaOpencodeWithClient(
+   const created = (await raceWithTimeout(
+     v2Client.session.create({
+       title: "opencode-mem profile cleanup",
+-      directory: process.cwd(),
++      directory,
+     }),
+     30000,
+     "session.create timeout"
+@@ -370,6 +376,7 @@ async function callViaOpencodeWithClient(
+     const promptResult = await raceWithTimeout(
+       v2Client.session.prompt({
+         sessionID,
++        directory,
+         model,
+         // V1 prompt body: variant is a sibling of `model`, not inside it.
+         ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
+@@ -400,7 +407,7 @@ async function callViaOpencodeWithClient(
+     };
+   } finally {
+     try {
+-      await v2Client.session.delete({ sessionID });
++      await v2Client.session.delete({ sessionID, directory });
+     } catch {
+       // ignore cleanup failures for ephemeral sessions
+     }
+```
+
+**File**: `src/profile/user-profile/user-profile-manager.ts` (modified, +55/-26)
+```diff
+@@ -664,7 +664,8 @@ export class UserProfileManager {
+     existing: UserProfileData,
+     updates: Partial<UserProfileData>,
+     embedService?: EmbeddingService,
+-    profileId?: string
++    profileId?: string,
++    directory?: string
+   ): Promise<UserProfileData> {
+     // Cross-process safety: cooperative learners hold the learning lock and
+     // start every round from the freshest complete on-disk snapshot. Fails
+@@ -685,7 +686,8 @@ export class UserProfileManager {
+         this.ensureArray(updates.preferences),
+         "preference",
+         embedService,
+-        profileId
++        profileId,
++        directory
+       );
+     }
+ 
+@@ -695,7 +697,8 @@ export class UserProfileManager {
+         this.ensureArray(updates.patterns),
+         "pattern",
+         embedService,
+-        profileId
++        profileId,
++        directory
+       );
+     }
+ 
+@@ -705,22 +708,23 @@ export class UserProfileManager {
+         this.ensureArray(updates.workflows),
+         "workflow",
+         embedService,
+-        profileId
++        profileId,
++        directory
+       );
+     }
+ 
+     if (profileId) {
+       if (merged.preferences.length >= 2) {
+-        await this.detectConflicts(merged.preferences, "preference", profileId);
+-        await this.deduplicateItems(merged.preferences, "preference", profileId);
++        await this.detectConflicts(merged.preferences, "preference", profileId, directory);
++        await this.deduplicateItems(merged.preferences, "preference", profileId, directory);
+       }
+       if (merged.patterns.length >= 2) {
+-        await this.detectConflicts(merged.patterns, "pattern", profileId);
+-        await this.deduplicateItems(merged.patterns, "pattern", profileId);
++        await this.detectConflicts(merged.patterns, "pattern", profileId, directory);
++        await this.deduplicateItems(merged.patterns, "pattern", profileId, directory);
+       }
+       if (merged.workflows.length >= 2) {
+-        await this.detectConflicts(merged.workflows, "workflow", profileId);
+-        await this.deduplicateItems(merged.workflows, "workflow", profileId);
++        await this.detectConflicts(merged.workflows, "workflow", profileId, directory);
++        await this.deduplicateItems(merged.workflows, "workflow", profileId, directory);
+       }
+     }
+ 
+@@ -732,7 +736,8 @@ export class UserProfileManager {
+     incoming: T[],
+     itemType: "preference" | "pattern" | "workflow",
+     embedService?: EmbeddingService,
+-    profileId?: string
++    profileId?: string,
++    directory?: string
+   ): Promise<T[]> {
+     const embed = embedService ?? EmbeddingService.getInstance();
+     const useEmbedding = embed.isWarmedUp;
+@@ -903,7 +908,7 @@ export class UserProfileManager {
+             this.isMilestone((threeWayResult as any).frequency || 1) &&
+             (threeWayResult as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
+           ) {
+-            await this.evolveAndUpdate(threeWayResult as any, itemType, profileId);
++            await this.evolveAndUpdate(threeWayResult as any, itemType, profileId, directory);
+           }
+           continue;
+         }
+@@ -1048,7 +1053,7 @@ export class UserProfileManager {
+             this.isMilestone(newFreq) &&
+             (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
+           ) {
+-            await this.evolveAndUpdate(combined as any, itemType, profileId);
++            await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
+           }
+ 
+           continue;
+@@ -1146,7 +1151,7 @@ export class UserProfileManager {
+               this.isMilestone(newFreq) &&
+               (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
+             ) {
+-              await this.evolveAndUpdate(combined as any, itemType, profileId);
++              await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
+             }
+ 
+             continue;
+@@ -1200,7 +1205,7 @@ export class UserProfileManager {
+               this.isMilestone(newFreq) &&
+               (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
+             ) {
+-              await this.evolveAndUpdate(combined as any, itemType, profileId);
++              await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
+             }
+ 
+             continue;
+@@ -1478,7 +1483,12 @@ export class UserProfileManager {
+     this.syncConfidence(item);
+   }
+ 
+-  private async detectConflicts(items: any[], itemType: string, _profileId: string): Promise<void> {
++  private async detectConflicts(
++    items: any[],
++    itemType: string,
++    _profileId: string,
++    directory?: string
++  ): Promise<void> {
+     const candidates: { a: any; b: any; cos: number }[] = [];
+     const limit = items.length;
+     for (let i = 0; i < limit; i++) {
+@@ -1502,7 +1512,7 @@ export class UserProfileManager {
+       if (checked >= maxChecks) break;
+       if (removeIndices.includes(items.indexOf(a)) |
+```
+
+---
+
+### Incident Patch 2: `0d28fcd4` (2026-12-16)
+**Commit Message**: docs(agents): require review-ready PRs for completed work
+
+**File**: `AGENTS.md` (modified, +3/-1)
+```diff
+@@ -53,7 +53,9 @@ Example: `fix(ai): harden provider discovery`
+ ## Pull requests
+ 
+ - Base: `main` · **PR title** = landing commit on `main` (Conventional Commit subject; repo squash-merges)
+-- Open as **draft** by default (`gh pr create --draft`); mark ready when checks + review look good
++- **Ready for review is the default.** Once implementation, self-review, and required local checks are complete, open the PR with `gh pr create` (no `--draft`). Do not wait for maintainer review or pending remote CI to request review.
++- Use `--draft` only for unfinished work or when the user explicitly requests it. When finishing work on an existing draft, run `gh pr ready <number>` unless the user asked to keep it in draft.
++- **Before reporting a PR task complete**, run `gh pr view <number> --json url,isDraft` and verify `isDraft` is `false`. If the PR remains a draft, report why and what is needed to make it ready. Report pending or failed CI separately.
+ - Body **must** follow [`.github/PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md) (Summary, Test plan, Checklist) — fill every section; no Conventional Commit syntax in the body
+ - Before opening / marking ready: `bun run check` + relevant `bun test` (full `bun test` when the change is broad)
+ - Update README/docs when behavior or process changes
+```
+
+---
+
+### Incident Patch 3: `799c39c3` (2026-12-16)
+**Commit Message**: fix(plugin): scope internal AI sessions to the triggering project
+
+**File**: `README.md` (modified, +2/-0)
+```diff
+@@ -646,6 +646,8 @@ The plugin issues structured-output requests to opencode's session API instead o
+ 
+ Optionally pin a model reasoning variant with `"opencodeVariant": "xhigh"` (e.g. for grok-4.7). It is applied to the plugin's internal LLM calls (auto-capture summaries, profile learning, profile cleanup), including when `opencodeModel` is `"inherit"`, so background work can use a different reasoning level than the interactive session.
+ 
++Internal OpenCode sessions for auto-capture and profile learning use the triggering project directory, not the server working directory. The user profile itself remains shared across projects.
++
+ Slow reasoning models (or very large profile prompts) can exceed the default 90 s structured-output budget. Set `"opencodeTimeoutMs"` (milliseconds) to extend it for internal structured-output calls (auto-capture summaries, profile learning) — e.g. `"opencodeTimeoutMs": 180000` for 3 minutes. Values are clamped to 10000..600000; the default stays 90000. Numeric strings are coerced.
+ 
+ Profile cleanup timeouts are separate: external/manual-API cleanup defaults to 60 s via `"userProfileCleanupTimeoutMs"` (same 10000..600000 clamp; e.g. `"userProfileCleanupTimeoutMs": 180000`). OpenCode-session cleanup keeps a fixed 300 s budget. The Node HTTP idle timeout is derived as `max(userProfileCleanupTimeoutMs, 300000) + 30000`, and the Web UI `/ai-cleanup` fetch allows up to 630 s so neither layer undercuts a raised external deadline.
+```
+
+**File**: `src/capture/auto-capture.ts` (modified, +26/-4)
+```diff
+@@ -255,7 +255,14 @@ async function capturePrompt(
+         phase = "summary";
+         let summaryResult: { summary: string; type: string; tags: string[] } | null;
+         try {
+-          summaryResult = await generateSummary(ctx, context, sessionID, prompt.content, prompt);
++          summaryResult = await generateSummary(
++            ctx,
++            context,
++            sessionID,
++            directory,
++            prompt.content,
++            prompt
++          );
+         } catch (error) {
+           const message = error instanceof Error ? error.message : String(error);
+           throw new Error(`Summary generation failed: ${message}`, { cause: error });
+@@ -295,6 +302,7 @@ async function capturePrompt(
+ 
+         const result = await persistAutoCaptureMemory(
+           ctx,
++          directory,
+           sessionID,
+           prompt,
+           summaryWithTags,
+@@ -777,6 +785,7 @@ function showFallbackToast(
+ }
+ 
+ async function tryOpencodeSummary(
++  directory: string,
+   context: string,
+   userPrompt: string,
+   prompt?: { id?: string; providerId: string | null; modelId: string | null }
+@@ -827,6 +836,7 @@ async function tryOpencodeSummary(
+ 
+   const result = await generateStructuredOutput({
+     client: v2Client,
++    directory,
+     providerID,
+     modelID,
+     ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
+@@ -912,6 +922,7 @@ async function tryExternalSummary(
+ 
+ async function persistAutoCaptureMemory(
+   ctx: MemPluginInput,
++  directory: string,
+   sessionID: string,
+   prompt: UserPrompt,
+   summaryWithTags: string,
+@@ -963,7 +974,14 @@ async function persistAutoCaptureMemory(
+ 
+   let decision: UpdateOnCaptureDecision;
+   try {
+-    decision = await decideUpdateOnCapture(ctx, sessionID, prompt, summaryWithTags, candidates);
++    decision = await decideUpdateOnCapture(
++      ctx,
++      directory,
++      sessionID,
++      prompt,
++      summaryWithTags,
++      candidates
++    );
+   } catch (error) {
+     log("update-on-capture: decision failed, falling back to add", serializeError(error));
+     decision = { action: "add" };
+@@ -990,6 +1008,7 @@ async function persistAutoCaptureMemory(
+ 
+ async function decideUpdateOnCapture(
+   ctx: MemPluginInput,
++  directory: string,
+   sessionID: string,
+   prompt: UserPrompt,
+   summary: string,
+@@ -1005,7 +1024,7 @@ async function decideUpdateOnCapture(
+     if (!isChannelConfigured(channel)) continue;
+     try {
+       return channel === "opencode"
+-        ? await tryOpencodeUpdateDecision(summary, candidates, prompt)
++        ? await tryOpencodeUpdateDecision(directory, summary, candidates, prompt)
+         : await tryExternalUpdateDecision(summary, candidates, sessionID, prompt);
+     } catch (error) {
+       lastError = error;
+@@ -1019,6 +1038,7 @@ async function decideUpdateOnCapture(
+ }
+ 
+ async function tryOpencodeUpdateDecision(
++  directory: string,
+   summary: string,
+   candidates: UpdateOnCaptureCandidate[],
+   prompt?: { id?: string; providerId: string | null; modelId: string | null }
+@@ -1056,6 +1076,7 @@ async function tryOpencodeUpdateDecision(
+ 
+   return generateStructuredOutput({
+     client: v2Client,
++    directory,
+     providerID,
+     modelID,
+     ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
+@@ -1126,6 +1147,7 @@ async function generateSummary(
+   ctx: MemPluginInput,
+   context: string,
+   sessionID: string,
++  directory: string,
+   userPrompt: string,
+   prompt?: { id?: string; providerId: string | null; modelId: string | null }
+ ): Promise<CaptureSummary | null> {
+@@ -1156,7 +1178,7 @@ async function generateSummary(
+     try {
+       const result =
+         channel === "opencode"
+-          ? await tryOpencodeSummary(context, userPrompt, prompt)
++          ? await tryOpencodeSummary(directory, context, userPrompt, prompt)
+           : await tryExternalSummary(context, sessionID, userPrompt, prompt);
+       return validateCaptureSummary(result);
+     } catch (error) {
+```
+
+**File**: `src/host/mem-host-client.ts` (modified, +8/-2)
+```diff
+@@ -277,13 +277,19 @@ export function createMemHostClient(ctx: Context, toastRpc?: ToastEmitter) {
+           ),
+         };
+       },
+-      create: async () => {
++      create: async (input?: { directory?: string }) => {
+         // Prefer a real transient session so providers that abort on the
+         // sessionless Generate API (notably Google/Gemini) can use
+         // session.generate. Fall back to a synthetic id for the same
+         // create/prompt/delete contract when session.create is unavailable.
+         try {
+-          const session = await ctx.session.create({ title: "opencode-mem-capture" });
++          const session = await ctx.session.create({
++            title: "opencode-mem-capture",
++            location: {
++              directory: (input?.directory ||
++                ctx.location.directory) as typeof ctx.location.directory,
++            },
++          });
+           const id = session.id;
+           generatedSessions.add(id);
+           return { data: { id } };
+```
+
+**File**: `src/index.ts` (modified, +2/-1)
+```diff
+@@ -1182,7 +1182,8 @@ export async function startMemoryRuntime(ctx: MemoryRuntimeHost): Promise<Memory
+                       preferences: [newPreference],
+                     },
+                     undefined,
+-                    existingProfile.id
++                    existingProfile.id,
++                    directory
+                   );
+                   await userProfileManager.updateProfile(
+                     existingProfile.id,
+```
+
+**File**: `src/profile/user-memory-learning.ts` (modified, +23/-11)
+```diff
+@@ -27,7 +27,7 @@ export function shouldRunAutomaticProfileCleanup(
+   );
+ }
+ 
+-async function runAutomaticProfileCleanup(userId: string): Promise<void> {
++async function runAutomaticProfileCleanup(userId: string, directory: string): Promise<void> {
+   try {
+     const profile = await userProfileManager.getActiveProfile(userId);
+     if (!profile) return;
+@@ -37,7 +37,7 @@ async function runAutomaticProfileCleanup(userId: string): Promise<void> {
+     if (itemCount < 2) return;
+ 
+     const { aiCleanupProfile } = await import("./user-profile/ai-cleanup.js");
+-    const result = await aiCleanupProfile(profileData);
++    const result = await aiCleanupProfile(profileData, directory);
+     if (result.diff.merged.length === 0 && result.diff.removed.length === 0) return;
+ 
+     const updated = await userProfileManager.updateProfile(
+@@ -188,14 +188,14 @@ Rules:
+     const context = buildUserAnalysisContext(prompts, existingProfile, validationPrompt);
+     const langName = await resolveProfileLanguageName(prompts);
+ 
+-    const analysisResult = await analyzeUserProfile(context, existingProfile, langName);
++    const analysisResult = await analyzeUserProfile(context, existingProfile, langName, directory);
+ 
+     log("user-profile-learning: analyze done", { hasResult: !!analysisResult });
+ 
+     if (!analysisResult) {
+       await userPromptManager.markMultipleAsUserLearningCaptured(prompts.map((p) => p.id));
+       if (prompts.length >= 10 && existingProfile) {
+-        buildLearningPaths(prompts, existingProfile.id).catch(() => {});
++        buildLearningPaths(prompts, existingProfile.id, directory).catch(() => {});
+       }
+       return;
+     }
+@@ -220,7 +220,8 @@ Rules:
+             decayedRetry,
+             llmResult,
+             undefined,
+-            existingProfile.id
++            existingProfile.id,
++            directory
+           );
+           log("user-profile-learning: retry merge", {
+             retry: retries,
+@@ -238,6 +239,7 @@ Rules:
+           updatedProfileData,
+           llmResult,
+           existingProfile.id,
++          directory,
+           validationPrefKeys
+         );
+         if (validationSummary) {
+@@ -285,7 +287,7 @@ Rules:
+     }
+ 
+     if (shouldRunAutomaticProfileCleanup(cleanupPreviousPromptCount, prompts.length)) {
+-      await runAutomaticProfileCleanup(userId);
++      await runAutomaticProfileCleanup(userId, directory);
+     }
+ 
+     if (CONFIG.showUserProfileToasts) {
+@@ -588,6 +590,7 @@ async function applyValidations(
+   profileData: UserProfileData,
+   llmResult: UserProfileData,
+   profileId: string,
++  directory: string,
+   prefKeys?: string[]
+ ): Promise<string | null> {
+   const validations = (llmResult as any).validations as
+@@ -650,7 +653,7 @@ async function applyValidations(
+         // caller serializes updatedProfileData — otherwise the evolved description is
+         // included or lost nondeterministically. Failures stay non-fatal.
+         try {
+-          await userProfileManager.evolveAndUpdate(item, itemType, profileId);
++          await userProfileManager.evolveAndUpdate(item, itemType, profileId, directory);
+         } catch {
+           // description evolution is best-effort
+         }
+@@ -732,7 +735,8 @@ ${closing}`;
+ async function analyzeUserProfile(
+   context: string,
+   existingProfile: UserProfile | null,
+-  langName: string
++  langName: string,
++  directory: string
+ ): Promise<AnalysisResult | null> {
+   // Outer safety net for the structured-output call. Derived from the same
+   // configured timeout the inner (informative) structured-output timeout uses,
+@@ -772,6 +776,7 @@ async function analyzeUserProfile(
+       const result = await Promise.race([
+         generateStructuredOutput({
+           client: v2Client,
++          directory,
+           providerID: CONFIG.opencodeProvider,
+           modelID: CONFIG.opencodeModel,
+           ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
+@@ -808,7 +813,8 @@ async function analyzeUserProfile(
+           existingData,
+           rawData as unknown as Partial<UserProfileData>,
+           undefined,
+-          existingProfile.id
++          existingProfile.id,
++          directory
+         );
+         return { raw: rawData, merged };
+       }
+@@ -855,7 +861,8 @@ async function analyzeUserProfile(
+       existingData,
+       rawData,
+       undefined,
+-      existingProfile.id
++      existingProfile.id,
++      directory
+     );
+     return { raw: rawData, merged };
+   }
+@@ -865,7 +872,11 @@ async function analyzeUserProfile(
+ 
+ type LearningPathsResult = { paths: { topic: string; chain: string[]; description: string }[] };
+ 
+-async function buildLearningPaths(prompts: UserPrompt[], profileId: string): Promise<void> {
++async function buildLearningPaths(
++  prompts: UserPrompt[],
++  profileId: string,
++  directory: string
++): Promise<void> {
+   const promptTexts = prompts.map((p, i) => `${i + 1}. ${p.content}`).join("\n");
+   const systemPrompt =
+     "You are a learning path an
+```
+
+**File**: `src/profile/user-profile/ai-cleanup.ts` (modified, +16/-9)
+```diff
+@@ -17,7 +17,10 @@ export interface CleanupDiff {
+   removed: Array<{ id: string; reason: string }>;
+ }
+ 
+-export async function aiCleanupProfile(profileData: UserProfileData): Promise<AICleanupResult> {
++export async function aiCleanupProfile(
++  profileData: UserProfileData,
++  directory?: string
++): Promise<AICleanupResult> {
+   const t0 = Date.now();
+   const indexed = addIdsToProfile(profileData);
+   const prompt = buildAICleanupPrompt(indexed);
+@@ -31,7 +34,7 @@ export async function aiCleanupProfile(profileData: UserProfileData): Promise<AI
+   });
+ 
+   const aiStart = Date.now();
+-  const result = await callAICleanup(prompt);
++  const result = await callAICleanup(prompt, directory);
+   log("AI cleanup: AI response received", { callMs: Date.now() - aiStart });
+ 
+   const cleanedById = buildItemIndex(result.profile);
+@@ -66,7 +69,8 @@ export async function aiCleanupProfile(profileData: UserProfileData): Promise<AI
+ }
+ 
+ export async function aiCleanupProfileFromIndexed(
+-  indexed: IndexedProfile
++  indexed: IndexedProfile,
++  directory?: string
+ ): Promise<AICleanupResult> {
+   const t0 = Date.now();
+   const prompt = buildAICleanupPrompt(indexed);
+@@ -80,7 +84,7 @@ export async function aiCleanupProfileFromIndexed(
+   });
+ 
+   const aiStart = Date.now();
+-  const result = await callAICleanup(prompt);
++  const result = await callAICleanup(prompt, directory);
+   log("AI cleanup: AI response received (filtered)", { callMs: Date.now() - aiStart });
+ 
+   const cleanedById = buildItemIndex(result.profile);
+@@ -213,7 +217,8 @@ function formatForAI(item: IndexedProfileItem): Record<string, unknown> {
+ }
+ 
+ async function callAICleanup(
+-  prompt: string
++  prompt: string,
++  directory?: string
+ ): Promise<{ profile: IndexedProfile; mapping: AIMapping }> {
+   // Use opencode internal session when opencodeProvider is configured (same pattern as auto-capture).
+   // When the client is available, surface OpenCode errors instead of masking them as
+@@ -222,7 +227,7 @@ async function callAICleanup(
+     const { getV2Client } = await loadOpencodeProvider();
+     const v2Client = getV2Client();
+     if (v2Client) {
+-      return callViaOpencodeWithClient(v2Client, prompt);
++      return callViaOpencodeWithClient(v2Client, prompt, directory);
+     }
+     log("AI cleanup: opencode client unavailable, falling back to external API");
+   }
+@@ -329,7 +334,8 @@ function raceWithTimeout<T>(promise: Promise<T>, ms: number, message: string): P
+ 
+ async function callViaOpencodeWithClient(
+   v2Client: any,
+-  prompt: string
++  prompt: string,
++  directory?: string
+ ): Promise<{ profile: IndexedProfile; mapping: AIMapping }> {
+   const t0 = Date.now();
+   const systemPrompt =
+@@ -348,7 +354,7 @@ async function callViaOpencodeWithClient(
+   const created = (await raceWithTimeout(
+     v2Client.session.create({
+       title: "opencode-mem profile cleanup",
+-      directory: process.cwd(),
++      directory,
+     }),
+     30000,
+     "session.create timeout"
+@@ -370,6 +376,7 @@ async function callViaOpencodeWithClient(
+     const promptResult = await raceWithTimeout(
+       v2Client.session.prompt({
+         sessionID,
++        directory,
+         model,
+         // V1 prompt body: variant is a sibling of `model`, not inside it.
+         ...(CONFIG.opencodeVariant ? { variant: CONFIG.opencodeVariant } : {}),
+@@ -400,7 +407,7 @@ async function callViaOpencodeWithClient(
+     };
+   } finally {
+     try {
+-      await v2Client.session.delete({ sessionID });
++      await v2Client.session.delete({ sessionID, directory });
+     } catch {
+       // ignore cleanup failures for ephemeral sessions
+     }
+```
+
+**File**: `src/profile/user-profile/user-profile-manager.ts` (modified, +55/-26)
+```diff
+@@ -664,7 +664,8 @@ export class UserProfileManager {
+     existing: UserProfileData,
+     updates: Partial<UserProfileData>,
+     embedService?: EmbeddingService,
+-    profileId?: string
++    profileId?: string,
++    directory?: string
+   ): Promise<UserProfileData> {
+     // Cross-process safety: cooperative learners hold the learning lock and
+     // start every round from the freshest complete on-disk snapshot. Fails
+@@ -685,7 +686,8 @@ export class UserProfileManager {
+         this.ensureArray(updates.preferences),
+         "preference",
+         embedService,
+-        profileId
++        profileId,
++        directory
+       );
+     }
+ 
+@@ -695,7 +697,8 @@ export class UserProfileManager {
+         this.ensureArray(updates.patterns),
+         "pattern",
+         embedService,
+-        profileId
++        profileId,
++        directory
+       );
+     }
+ 
+@@ -705,22 +708,23 @@ export class UserProfileManager {
+         this.ensureArray(updates.workflows),
+         "workflow",
+         embedService,
+-        profileId
++        profileId,
++        directory
+       );
+     }
+ 
+     if (profileId) {
+       if (merged.preferences.length >= 2) {
+-        await this.detectConflicts(merged.preferences, "preference", profileId);
+-        await this.deduplicateItems(merged.preferences, "preference", profileId);
++        await this.detectConflicts(merged.preferences, "preference", profileId, directory);
++        await this.deduplicateItems(merged.preferences, "preference", profileId, directory);
+       }
+       if (merged.patterns.length >= 2) {
+-        await this.detectConflicts(merged.patterns, "pattern", profileId);
+-        await this.deduplicateItems(merged.patterns, "pattern", profileId);
++        await this.detectConflicts(merged.patterns, "pattern", profileId, directory);
++        await this.deduplicateItems(merged.patterns, "pattern", profileId, directory);
+       }
+       if (merged.workflows.length >= 2) {
+-        await this.detectConflicts(merged.workflows, "workflow", profileId);
+-        await this.deduplicateItems(merged.workflows, "workflow", profileId);
++        await this.detectConflicts(merged.workflows, "workflow", profileId, directory);
++        await this.deduplicateItems(merged.workflows, "workflow", profileId, directory);
+       }
+     }
+ 
+@@ -732,7 +736,8 @@ export class UserProfileManager {
+     incoming: T[],
+     itemType: "preference" | "pattern" | "workflow",
+     embedService?: EmbeddingService,
+-    profileId?: string
++    profileId?: string,
++    directory?: string
+   ): Promise<T[]> {
+     const embed = embedService ?? EmbeddingService.getInstance();
+     const useEmbedding = embed.isWarmedUp;
+@@ -903,7 +908,7 @@ export class UserProfileManager {
+             this.isMilestone((threeWayResult as any).frequency || 1) &&
+             (threeWayResult as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
+           ) {
+-            await this.evolveAndUpdate(threeWayResult as any, itemType, profileId);
++            await this.evolveAndUpdate(threeWayResult as any, itemType, profileId, directory);
+           }
+           continue;
+         }
+@@ -1048,7 +1053,7 @@ export class UserProfileManager {
+             this.isMilestone(newFreq) &&
+             (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
+           ) {
+-            await this.evolveAndUpdate(combined as any, itemType, profileId);
++            await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
+           }
+ 
+           continue;
+@@ -1146,7 +1151,7 @@ export class UserProfileManager {
+               this.isMilestone(newFreq) &&
+               (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
+             ) {
+-              await this.evolveAndUpdate(combined as any, itemType, profileId);
++              await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
+             }
+ 
+             continue;
+@@ -1200,7 +1205,7 @@ export class UserProfileManager {
+               this.isMilestone(newFreq) &&
+               (combined as any).evidence?.length >= this.minEvidenceForEvolve(itemType)
+             ) {
+-              await this.evolveAndUpdate(combined as any, itemType, profileId);
++              await this.evolveAndUpdate(combined as any, itemType, profileId, directory);
+             }
+ 
+             continue;
+@@ -1478,7 +1483,12 @@ export class UserProfileManager {
+     this.syncConfidence(item);
+   }
+ 
+-  private async detectConflicts(items: any[], itemType: string, _profileId: string): Promise<void> {
++  private async detectConflicts(
++    items: any[],
++    itemType: string,
++    _profileId: string,
++    directory?: string
++  ): Promise<void> {
+     const candidates: { a: any; b: any; cos: number }[] = [];
+     const limit = items.length;
+     for (let i = 0; i < limit; i++) {
+@@ -1502,7 +1512,7 @@ export class UserProfileManager {
+       if (checked >= maxChecks) break;
+       if (removeIndices.includes(items.indexOf(a)) |
+```
+
+**File**: `src/server/api-handlers.ts` (modified, +4/-3)
+```diff
+@@ -1366,7 +1366,8 @@ const pendingCleanups = new Map<
+ export async function handleAICleanup(
+   userId?: string,
+   includeIds?: string[],
+-  profileVersion?: number
++  profileVersion?: number,
++  directory?: string
+ ): Promise<ApiResponse<any>> {
+   try {
+     const { userProfileManager } = await import("../profile/user-profile/user-profile-manager.js");
+@@ -1398,9 +1399,9 @@ export async function handleAICleanup(
+     const scopedIds = includeIds && includeIds.length > 0 ? includeIds : undefined;
+     if (scopedIds) {
+       indexed = filterProfileForCleanup(profileData, scopedIds);
+-      result = await aiCleanupProfileFromIndexed(indexed);
++      result = await aiCleanupProfileFromIndexed(indexed, directory);
+     } else {
+-      result = await aiCleanupProfile(profileData);
++      result = await aiCleanupProfile(profileData, directory);
+     }
+ 
+     pendingCleanups.set(targetUserId, {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #551** (2026-12-05): chore(release): 3.0.4 (@EyJunge1)
-- **PR #550** (2026-12-05): feat(ai): add Requesty memory provider preset (@EyJunge1)
-- **PR #549** (2026-12-05): feat(capture): make the auto-capture idle delay configurable (@Midiy)
-- **PR #548** (2026-12-04): chore(release): 3.0.3 (@EyJunge1)
-- **PR #547** (2026-12-04): fix(migration): keep staged db leased during long re-embed (@EyJunge1)
-- **PR #545** (2026-12-04): fix: keep empty-body POSTs alive and detect embedding config mismatches (@EyJunge1)
+- **PR #574** (2026-12-16): chore(release): 3.1.1 (@EyJunge1)
+- **PR #573** (2026-12-16): fix(plugin): scope internal AI sessions to the triggering project (@EyJunge1)
+- **PR #572** (2026-12-14): chore(deps): bump the minor-and-patch group across 2 directories with 10 updates (@dependabot[bot])
+- **PR #570** (2026-12-16): fix(plugin): support OpenCode 2.5 per-location hosts (@rookie136)
+- **PR #569** (2026-12-16): fix(tags): treat a directory named with leading dots as inside the project when vetting git (@sarankumar1325)
+- **PR #568** (2026-12-11): chore(release): 3.1.0 (@EyJunge1)
 
 ---
 
@@ -1398,37 +2306,33 @@ Co-authored-by: Thibault Jaigu <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ai): add Requesty memory provider preset
+## X. Empirical Invariant Guard in AGENTS.md
 
 **RULE**:
-When implementing operations in `.github/i18n/README.ar.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tickernelz/opencode-mem. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3a6795a1`: ai): add Requesty memory provider preset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `84240815`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/i18n/README.ar.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- `requesty`: إعداد مسبق لـ OpenAI-compatible Chat Completions لـ [Requesty](https://www.requesty.ai)، بوابة توجّه الطلبات إلى المزودين الأصليين (OpenAI وAnthropic وGoogle وغيرهم) بمعرّفات `vendor/model`. `memoryApiUrl` و`memoryModel` اختياريان: الافتراضي `https://router.requesty.ai/v1` و`openai/gpt-4o-mini`. إذا حُذف `memoryApiKey`، يُستخدم `REQUESTY_API_KEY` من البيئة. لمنطقة الاتحاد الأوروبي عيّن `memoryApiUrl` إلى `https://router.eu.requesty.ai/v1`. مثال:
-  ```jsonc
-  "memoryProvider": "requesty",
-  "memoryApiKey": "env://REQUESTY_API_KEY",
-  ```
-  عند اختيار هذا المزود، تُرسل مطالبات الالتقاط التلقائي / الملف، واستجابات النموذج، وسياق المحادثة ذي الصلة إلى `https://router.requesty.ai`.
-- للنماذج التي ترفض استدعاءات الأدوات المفروضة (`tool_choice: "required"`، مثل بعض أوضاع التفكير)، أضف `"forceToolChoice": false` عند استخدام `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter` / `requesty`.
+- **Ready for review is the default.** Once implementation, self-review, and required local checks are complete, open the PR with `gh pr create` (no `--draft`). Do not wait for maintainer review or pending remote CI to request review.
+- Use `--draft` only for unfinished work or when the user explicitly requests it. When finishing work on an existing draft, run `gh pr ready <number>` unless the user asked to keep it in draft.
+- **Before reporting a PR task complete**, run `gh pr view <number> --json url,isDraft` and verify `isDraft` is `false`. If the PR remains a draft, report why and what is needed to make it ready. Report pending or failed CI separately.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-- للنماذج التي ترفض استدعاءات الأدوات المفروضة (`tool_choice: "required"`، مثل بعض أوضاع التفكير)، أضف `"forceToolChoice": false` عند استخدام `openai-chat` / `orcarouter` / `atlas-cloud` / `cheaper-inference` / `api-route` / `runcrate` / `cloudgpu` / `standardcompute` / `martllm` / `aigrow` / `teamorouter` / `onomeo` / `llmtr` / `morse` / `worldrouter`.
+- Open as **draft** by default (`gh pr create --draft`); mark ready when checks + review look good
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3a6795a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `84240815` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

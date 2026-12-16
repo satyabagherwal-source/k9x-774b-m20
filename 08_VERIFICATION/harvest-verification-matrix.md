@@ -19506,3 +19506,6 @@
 | `CYCLE-20261216-QR0U` | `2026-12-16T18:55:49.326Z` | `LiquidAI/LFM3-1.7B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-gguf-learnings.md` | Yes (`17c6327b...`) |
 | `CYCLE-20261216-QZLH` | `2026-12-16T18:56:00.437Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14468` | Yes (`9d833a78...`) |
 | `CYCLE-20261216-R0OO` | `2026-12-16T18:56:01.848Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14469` | Yes (`f185d72f...`) |
+| `CYCLE-20261216-894S` | `2026-12-16T19:09:25.948Z` | `speridlabs/idol` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md` | Yes (`9ab58473...`) |
+| `CYCLE-20261216-8HAS` | `2026-12-16T19:09:36.532Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14470` | Yes (`b5eb226c...`) |
+| `CYCLE-20261216-8KV6` | `2026-12-16T19:09:41.154Z` | `tickernelz/opencode-mem` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9092` | Yes (`a0bea487...`) |

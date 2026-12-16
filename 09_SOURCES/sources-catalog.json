@@ -1413,10 +1413,10 @@
     "repository": "tickernelz/opencode-mem",
     "platform": "github",
     "sourceUrl": "https://github.com/tickernelz/opencode-mem",
-    "sourceVersion": "9d2f49d1",
+    "sourceVersion": "f97c5f3a",
     "license": "MIT",
-    "contentHash": "c139a2d1135e3aee93b596c71fa01c6175d62c308e0a5d0e9be09b62a78eb20a",
-    "lastHarvestedAt": "2026-12-15T12:00:01.126Z",
+    "contentHash": "a0bea4877b3bea1087859adfabafc851365bf3f9d0028a78b1cb9313b88ef53c",
+    "lastHarvestedAt": "2026-12-16T19:09:41.159Z",
     "learningId": "learn-github-tickernelz-opencode-mem"
   },
   "hf-autotrust-jev-35b-nvfp4": {
@@ -2113,10 +2113,10 @@
     "repository": "moby/buildkit",
     "platform": "github",
     "sourceUrl": "https://github.com/moby/buildkit",
-    "sourceVersion": "abe3fd4e",
+    "sourceVersion": "6dd4487d",
     "license": "Apache-2.0",
-    "contentHash": "1c16e39dda565b570feef6f0c3c44ff84fbccae085827e76f6bcefbd0811f3b1",
-    "lastHarvestedAt": "2026-12-15T15:38:01.873Z",
+    "contentHash": "b5eb226c7ae463206283b75b9d34264d9741d155699a0c9a945fda8c2b62a03d",
+    "lastHarvestedAt": "2026-12-16T19:09:36.535Z",
     "learningId": "learn-github-moby-buildkit"
   },
   "microsoft-agent-governance-toolkit": {
@@ -11605,8 +11605,8 @@
     "sourceUrl": "https://huggingface.co/speridlabs/idol",
     "sourceVersion": "hf-speridlabs-idol",
     "license": "Open-Source",
-    "contentHash": "323a877b9f3d081a21990dc18d2a203e67076b0137edd55346ee61745963df30",
-    "lastHarvestedAt": "2026-12-08T15:08:28.020Z",
+    "contentHash": "9ab58473632f7b7ac6ce5f42f1f2698fadf4cfe000a6b8b380322daa767849a4",
+    "lastHarvestedAt": "2026-12-16T19:09:25.952Z",
     "learningId": "learn-huggingface-speridlabs-idol"
   },
   "krishhgg-insomnia": {

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-345A",
-    "timestamp": "2026-12-14T18:34:06.142Z",
-    "repository": "jacklandrin/OnlySwitch",
-    "learningId": "learn-github-jacklandrin-onlyswitch",
-    "contentHash": "ddbfe17c231b7dcac10c8b8e0b9744a93da67a5af4adadc4979a3a8bef67d482",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-38TL",
-    "timestamp": "2026-12-14T18:34:12.201Z",
-    "repository": "Ontos-AI/knowhere",
-    "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "8118ae9f736b2c9674361f224df97f776fe24e650b40e0d010487548c2e1bbc2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-NRK3",
-    "timestamp": "2026-12-14T18:50:09.603Z",
-    "repository": "lapce/lapce",
-    "learningId": "learn-github-lapce-lapce",
-    "contentHash": "f27eacc35c1db74e1fc33a3966a2644ffc6fb1926c65302f597f4f69e1d42610",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-O0OX",
     "timestamp": "2026-12-14T18:50:21.441Z",
     "repository": "okteto/okteto",
@@ -7490,6 +7445,51 @@
     "repository": "microsoft/agent-governance-toolkit",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
     "contentHash": "f185d72fe8bdfc65571bcb394d081cf3547d4985b7817c5af0db263e06f5ac8e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-894S",
+    "timestamp": "2026-12-16T19:09:25.948Z",
+    "repository": "speridlabs/idol",
+    "learningId": "learn-huggingface-speridlabs-idol",
+    "contentHash": "9ab58473632f7b7ac6ce5f42f1f2698fadf4cfe000a6b8b380322daa767849a4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-8HAS",
+    "timestamp": "2026-12-16T19:09:36.532Z",
+    "repository": "moby/buildkit",
+    "learningId": "learn-github-moby-buildkit",
+    "contentHash": "b5eb226c7ae463206283b75b9d34264d9741d155699a0c9a945fda8c2b62a03d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-8KV6",
+    "timestamp": "2026-12-16T19:09:41.154Z",
+    "repository": "tickernelz/opencode-mem",
+    "learningId": "learn-github-tickernelz-opencode-mem",
+    "contentHash": "a0bea4877b3bea1087859adfabafc851365bf3f9d0028a78b1cb9313b88ef53c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

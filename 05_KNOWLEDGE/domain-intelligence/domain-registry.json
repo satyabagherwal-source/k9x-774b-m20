@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T18:56:10.997Z",
+  "last_updated": "2026-12-16T19:09:48.639Z",
   "total_records": 4233,
   "domains": {
     "A": {
@@ -15078,8 +15078,8 @@
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "repository": "moby/buildkit",
-      "content_hash": "b9b7038c4c0ccc6edaab42bf59792db4dc4de483c02d3e6fd0cc590069a99d71",
-      "created_at": "2026-12-15T15:38:02.539Z"
+      "content_hash": "29135b5fc62b21824eddbc62c9eb599ee2ad024f63c00900e2ebd9b314bcfae7",
+      "created_at": "2026-12-16T19:09:37.088Z"
     },
     "DOM-D-F2B017DF": {
       "record_id": "DOM-D-F2B017DF",
@@ -15138,8 +15138,8 @@
       "title": "Architecture Intelligence: moby-buildkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-learnings-architecture-intelligence-moby-buildkit-learnings-core-i.md",
       "repository": "moby-buildkit-learnings",
-      "content_hash": "e0bb5bcc98630aadf7f26c68231db1032c3d051c0e0ec654b7edebce18ab928a",
-      "created_at": "2026-12-15T15:38:14.793Z"
+      "content_hash": "1f8b5164702ff06a80165a4f0d4d3afa1c1bfd50eae7c3ab4afad12629abc391",
+      "created_at": "2026-12-16T19:09:47.183Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants",
@@ -29166,8 +29166,8 @@
       "title": "Research & Knowledge Intelligence: speridlabs/idol Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-idol-research-knowledge-intelligence-speridlabs-idol-core-invarian.md",
       "repository": "speridlabs/idol",
-      "content_hash": "fecbdc84d1c6c6e5f951863e3381611a9eb31af53daeba298519f75b17244d6c",
-      "created_at": "2026-12-08T15:08:28.309Z"
+      "content_hash": "81b6f1ca3b21c33c73f0df866173e53f41ff908dfa86af5356d32280b67546c4",
+      "created_at": "2026-12-16T19:09:26.285Z"
     },
     "domain_intelligence-architecture-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-meshery-meshery-core-invariants",
@@ -29193,8 +29193,8 @@
       "title": "Research & Knowledge Intelligence: hf-speridlabs-idol-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-idol-learnings-research-knowledge-intelligence-hf-speridlabs-idol-.md",
       "repository": "hf-speridlabs-idol-learnings",
-      "content_hash": "7fca53a6cc35ce02be4d13aadf32c5cf4814073a4d65ab38aab35638a4dc420c",
-      "created_at": "2026-12-08T15:08:53.147Z"
+      "content_hash": "d02c9f39dc5ddc652a1f8ed120b71a39adbdd839a460fba60f6c4ad2fc7da4ce",
+      "created_at": "2026-12-16T19:09:45.498Z"
     },
     "domain_intelligence-architecture-intelligence-meshery-meshery-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-meshery-meshery-learnings-core-invariants",
@@ -30006,8 +30006,8 @@
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "repository": "tickernelz/opencode-mem",
-      "content_hash": "b78a01ccc8fe73ab1bf7ae1414ac08e508a054442a09d0bcd452e176f684f790",
-      "created_at": "2026-12-15T12:00:01.755Z"
+      "content_hash": "ca929ed031cd1c13700a0290d4433bc4a3cb53914f6587720ca79e137e2d8aaf",
+      "created_at": "2026-12-16T19:09:41.724Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-models-muse-spark-open-816b-a42b-nvfp4-l",
@@ -30024,8 +30024,8 @@
       "title": "Technical Construction Intelligence: tickernelz-opencode-mem-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-learnings-technical-construction-intelligence-tickernelz.md",
       "repository": "tickernelz-opencode-mem-learnings",
-      "content_hash": "326f107136c2de5f0f6dbbd866ea9208c01b57ffaad6215c3dfb2d8ea8bffb81",
-      "created_at": "2026-12-05T22:32:31.330Z"
+      "content_hash": "5219e4e847d9efbaa0eb6a0e1f754a429eff036ed6c5f78b36a52ac499f65152",
+      "created_at": "2026-12-16T19:09:48.639Z"
     },
     "domain_intelligence-research-knowledge-intelligence-reflection-beam-1-0-501b-a23b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-reflection-beam-1-0-501b-a23b-core-invariants",

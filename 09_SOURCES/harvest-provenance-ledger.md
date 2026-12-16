@@ -19539,3 +19539,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-lfm3-1-7b-gguf` | `https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-16T18:55:49.331Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `1e37270b` | Multi-dimensional audit evidence | 2026-12-16T18:56:00.442Z |
 | `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `b455f4ea` | Multi-dimensional audit evidence | 2026-12-16T18:56:01.853Z |
+| `learn-huggingface-speridlabs-idol` | `https://huggingface.co/speridlabs/idol` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-16T19:09:25.952Z |
+| `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `6dd4487d` | Multi-dimensional audit evidence | 2026-12-16T19:09:36.535Z |
+| `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `f97c5f3a` | Multi-dimensional audit evidence | 2026-12-16T19:09:41.159Z |

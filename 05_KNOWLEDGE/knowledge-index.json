@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T18:56:11.552Z",
+  "last_updated": "2026-12-16T19:09:49.105Z",
   "total_verified_learnings": 9335,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36856,
+  "total_items": 36861,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -228739,8 +228739,8 @@
       "slug": "moby-buildkit",
       "platform": "github",
       "source_url": "https://github.com/moby/buildkit",
-      "source_version": "abe3fd4e",
-      "content_hash": "1c16e39dda565b570feef6f0c3c44ff84fbccae085827e76f6bcefbd0811f3b1",
+      "source_version": "6dd4487d",
+      "content_hash": "b5eb226c7ae463206283b75b9d34264d9741d155699a0c9a945fda8c2b62a03d",
       "dossier_path": "07_PROJECT_LEARNING/moby-buildkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/moby-buildkit-learnings.md",
       "promoted_rules": [
@@ -228818,6 +228818,11 @@
           "number": 14186,
           "title": "fix skipped status review issues",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14470,
+          "title": "exit successfully after a clean signal-requested shutdown",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228825,7 +228830,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T15:38:01.504Z",
+      "verified_at": "2026-12-16T19:09:36.250Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228867,10 +228872,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-moby-buildkit-architecture-intelligence-moby-buildkit-core-invariants.md",
       "title": "Architecture Intelligence: moby/buildkit Core Invariants",
       "repository": "moby/buildkit",
-      "source_version": "abe3fd4e",
-      "content_hash": "b9b7038c4c0ccc6edaab42bf59792db4dc4de483c02d3e6fd0cc590069a99d71",
+      "source_version": "6dd4487d",
+      "content_hash": "29135b5fc62b21824eddbc62c9eb599ee2ad024f63c00900e2ebd9b314bcfae7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T15:38:02.539Z"
+      "persisted_at": "2026-12-16T19:09:37.088Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit",
@@ -228879,10 +228884,10 @@
       "relative_path": "08_VERIFICATION/moby-buildkit-verification-protocol-empirical-defect-shield-for-moby-buildkit.md",
       "title": "Verification Protocol: Empirical Defect Shield for moby/buildkit",
       "repository": "moby/buildkit",
-      "source_version": "abe3fd4e",
-      "content_hash": "c6cd27481bae2689e4044174ce1f47c1025c979d907d9fee87ea37430a2a12b4",
+      "source_version": "6dd4487d",
+      "content_hash": "23cf9fbfb4560ece42d802f026bfd88955dc5e2166a388daaec06ca5df8b97b0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T15:38:02.799Z"
+      "persisted_at": "2026-12-16T19:09:37.416Z"
     },
     "learn-github-tailscale-tailscale": {
       "learning_id": "learn-github-tailscale-tailscale",
@@ -229400,9 +229405,9 @@
       "title": "Architecture Intelligence: moby-buildkit-learnings Core Invariants",
       "repository": "moby-buildkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0bb5bcc98630aadf7f26c68231db1032c3d051c0e0ec654b7edebce18ab928a",
+      "content_hash": "1f8b5164702ff06a80165a4f0d4d3afa1c1bfd50eae7c3ab4afad12629abc391",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T15:38:14.793Z"
+      "persisted_at": "2026-12-16T19:09:47.183Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-moby-buildkit-learnings",
@@ -229412,9 +229417,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for moby-buildkit-learnings",
       "repository": "moby-buildkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "3db49a70099ece42f666c555ef406dff10eb8b07f234efa2107cd521ed8564a4",
+      "content_hash": "f488e1ead149581b3711e33494909cfea14408f12862ba07ff2f181da4fe74d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T15:38:15.052Z"
+      "persisted_at": "2026-12-16T19:09:47.473Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-learnings-core-invariants",
@@ -291925,7 +291930,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/speridlabs/idol",
       "source_version": "hf-speridlabs-idol",
-      "content_hash": "323a877b9f3d081a21990dc18d2a203e67076b0137edd55346ee61745963df30",
+      "content_hash": "9ab58473632f7b7ac6ce5f42f1f2698fadf4cfe000a6b8b380322daa767849a4",
       "dossier_path": "07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md",
       "promoted_rules": [],
@@ -291934,7 +291939,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T15:08:27.692Z",
+      "verified_at": "2026-12-16T19:09:25.653Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -291951,9 +291956,9 @@
       "title": "Research & Knowledge Intelligence: speridlabs/idol Core Invariants",
       "repository": "speridlabs/idol",
       "source_version": "hf-speridlabs-idol",
-      "content_hash": "fecbdc84d1c6c6e5f951863e3381611a9eb31af53daeba298519f75b17244d6c",
+      "content_hash": "81b6f1ca3b21c33c73f0df866173e53f41ff908dfa86af5356d32280b67546c4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T15:08:28.309Z"
+      "persisted_at": "2026-12-16T19:09:26.285Z"
     },
     "rule-8952": {
       "learning_id": "rule-8952",
@@ -292065,9 +292070,9 @@
       "title": "Research & Knowledge Intelligence: hf-speridlabs-idol-learnings Core Invariants",
       "repository": "hf-speridlabs-idol-learnings",
       "source_version": "HEAD",
-      "content_hash": "7fca53a6cc35ce02be4d13aadf32c5cf4814073a4d65ab38aab35638a4dc420c",
+      "content_hash": "d02c9f39dc5ddc652a1f8ed120b71a39adbdd839a460fba60f6c4ad2fc7da4ce",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T15:08:53.147Z"
+      "persisted_at": "2026-12-16T19:09:45.498Z"
     },
     "candidate_directive-server-guard-remaining-deletecontext-logger-calls-against-nil": {
       "item_id": "candidate_directive-server-guard-remaining-deletecontext-logger-calls-against-nil",
@@ -294715,8 +294720,8 @@
       "slug": "tickernelz-opencode-mem",
       "platform": "github",
       "source_url": "https://github.com/tickernelz/opencode-mem",
-      "source_version": "9d2f49d1",
-      "content_hash": "c139a2d1135e3aee93b596c71fa01c6175d62c308e0a5d0e9be09b62a78eb20a",
+      "source_version": "f97c5f3a",
+      "content_hash": "a0bea4877b3bea1087859adfabafc851365bf3f9d0028a78b1cb9313b88ef53c",
       "dossier_path": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "promoted_rules": [
@@ -294729,6 +294734,11 @@
           "number": 8987,
           "title": "bump the minor-and-patch group across 2 directories with 10 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 9092,
+          "title": "Empirical Invariant Guard in AGENTS.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 9350,
@@ -294766,7 +294776,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T12:00:00.792Z",
+      "verified_at": "2026-12-16T19:09:40.869Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294808,10 +294818,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "9d2f49d1",
-      "content_hash": "b78a01ccc8fe73ab1bf7ae1414ac08e508a054442a09d0bcd452e176f684f790",
+      "source_version": "f97c5f3a",
+      "content_hash": "ca929ed031cd1c13700a0290d4433bc4a3cb53914f6587720ca79e137e2d8aaf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T12:00:01.755Z"
+      "persisted_at": "2026-12-16T19:09:41.724Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem",
@@ -294820,10 +294830,10 @@
       "relative_path": "08_VERIFICATION/tickernelz-opencode-mem-verification-protocol-empirical-defect-shield-for-ticker.md",
       "title": "Verification Protocol: Empirical Defect Shield for tickernelz/opencode-mem",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "9d2f49d1",
-      "content_hash": "0bed3a58bf5044f0eb922498d39cf2d19dc2812987a118a59baf9af714073471",
+      "source_version": "f97c5f3a",
+      "content_hash": "2dcfe09dffbf1175f01d18f6ae3f85c28977517071d663cbaa86c359ef6fb495",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T12:00:02.076Z"
+      "persisted_at": "2026-12-16T19:09:42.171Z"
     },
     "candidate_directive-add-min-count-privacy-threshold-default-5": {
       "item_id": "candidate_directive-add-min-count-privacy-threshold-default-5",
@@ -294869,9 +294879,9 @@
       "title": "Technical Construction Intelligence: tickernelz-opencode-mem-learnings Core Invariants",
       "repository": "tickernelz-opencode-mem-learnings",
       "source_version": "HEAD",
-      "content_hash": "326f107136c2de5f0f6dbbd866ea9208c01b57ffaad6215c3dfb2d8ea8bffb81",
+      "content_hash": "5219e4e847d9efbaa0eb6a0e1f754a429eff036ed6c5f78b36a52ac499f65152",
       "domain_letter": "H",
-      "persisted_at": "2026-12-05T22:32:31.330Z"
+      "persisted_at": "2026-12-16T19:09:48.639Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem-learni",
@@ -294881,9 +294891,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tickernelz-opencode-mem-learnings",
       "repository": "tickernelz-opencode-mem-learnings",
       "source_version": "HEAD",
-      "content_hash": "00b050bee5c369c907f1ebc488742bfc4b3d92217689f67a3d3d1e8ba642c413",
+      "content_hash": "dffa45c3584b0f913b1d07697e16e72baf50628b356fcd5b6f4838302e949efd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-05T22:32:31.577Z"
+      "persisted_at": "2026-12-16T19:09:49.105Z"
     },
     "candidate_directive-synthesize-add-min-count-privacy-threshold-default-5": {
       "item_id": "candidate_directive-synthesize-add-min-count-privacy-threshold-default-5",
@@ -302001,26 +302011,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 9092,
       "title": "Empirical Invariant Guard in AGENTS.md",
-      "source_url": "https://github.com/meilisearch/meilisearch",
-      "source_version": "2044d3f2",
+      "source_url": "https://github.com/tickernelz/opencode-mem",
+      "source_version": "f97c5f3a",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-15T15:52:49.164Z"
+      "verified_at": "2026-12-16T19:09:40.869Z"
     },
     "candidate_directive-empirical-invariant-guard-in-agents-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-agents-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RW0Z-empirical-invariant-guard-in-agents-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8QEK-empirical-invariant-guard-in-agents-md.md",
       "title": "Empirical Invariant Guard in AGENTS.md",
-      "repository": "meilisearch-meilisearch-learnings",
+      "repository": "tickernelz-opencode-mem-learnings",
       "source_version": "HEAD",
-      "content_hash": "e9ceefaad5a329c37f4319e0cce0316d3fb607ea10f9ec31b7a77f7d1b462096",
+      "content_hash": "6abf4b04fdc3ab162c0782284ddff2dcc4162d0fe17f0357bc1dbd4706dce86b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-15T15:53:04.740Z"
+      "persisted_at": "2026-12-16T19:09:48.332Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv",
@@ -516221,6 +516231,68 @@
       "content_hash": "0710846cbd9e15d08df70f710be70c1dc7559c6eb8a09720226a16c31bc81616",
       "domain_letter": "K",
       "persisted_at": "2026-12-16T18:56:10.620Z"
+    },
+    "rule-14470": {
+      "learning_id": "rule-14470",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14470,
+      "title": "exit successfully after a clean signal-requested shutdown",
+      "source_url": "https://github.com/moby/buildkit",
+      "source_version": "6dd4487d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T19:09:36.250Z"
+    },
+    "candidate_directive-exit-successfully-after-a-clean-signal-requested-shutdown": {
+      "item_id": "candidate_directive-exit-successfully-after-a-clean-signal-requested-shutdown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8HJA-exit-successfully-after-a-clean-signal-requested-shutdown.md",
+      "title": "exit successfully after a clean signal-requested shutdown",
+      "repository": "moby/buildkit",
+      "source_version": "6dd4487d",
+      "content_hash": "b5537ab1e11b90957e3dc9e830d436a6219e61c4be32f15ad9e92171afbdfbe4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T19:09:36.839Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-tickernelz-opencode-mem": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-tickernelz-opencode-mem",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-tickernelz-opencode-mem-adr-subsystem-boundary-modular-decoupling-in-tickernelz-.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in tickernelz/opencode-mem",
+      "repository": "tickernelz/opencode-mem",
+      "source_version": "f97c5f3a",
+      "content_hash": "af805999ac4e7abc4693720c293b3b8d484d3574a2fd0f198bfcc26b3726f87f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T19:09:41.959Z"
+    },
+    "candidate_directive-buildkitd-exit-successfully-after-a-clean-signal-requested-shutdown": {
+      "item_id": "candidate_directive-buildkitd-exit-successfully-after-a-clean-signal-requested-shutdown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8P9J-buildkitd-exit-successfully-after-a-clean-signal-requested-shutdown.md",
+      "title": "buildkitd: exit successfully after a clean signal-requested shutdown",
+      "repository": "moby-buildkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "90983373f5fe7408f16a21f786efda8d5226bd37ee81eb6ec2e728984f4fedb2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T19:09:46.855Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-tickernelz-opencode-mem-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-tickernelz-opencode-mem-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-tickernelz-opencode-mem-learnings-adr-subsystem-boundary-modular-decoupling-in-t.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in tickernelz-opencode-mem-learnings",
+      "repository": "tickernelz-opencode-mem-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cdede59004af87ecb98a3e7852ad90b681d865ff55a195e51b7295bae141ae24",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T19:09:48.880Z"
     }
   },
   "ai-builder-brain": {
