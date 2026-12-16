@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T04:28:50.364Z",
+  "last_updated": "2026-12-16T04:42:20.300Z",
   "total_verified_learnings": 9330,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36395,
+  "total_items": 36398,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112203,9 +112203,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "75c43fcaece7775e16b721e36a1d484a9d35d160a3fb0184de8bf080ab4a407a",
+      "content_hash": "4991eb18258e4cf2a9169066fbac10cd03d709071e90a00bb2ba53e73d6de55d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T03:09:41.733Z"
+      "persisted_at": "2026-12-16T04:42:19.604Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3c239e1353c8189c4a74204515a046bf180fd956294ca926eb6dd6b9c4b7396",
+      "content_hash": "08efa5804dec32381cfcc4204dd1b05ee800148b26931e7dc74511e85654be20",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T03:09:42.385Z"
+      "persisted_at": "2026-12-16T04:42:20.300Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3258c663e2a98c1962c7e7f9bb82e8699ca3a0878c3386c522afc8bbd1810d1f",
+      "content_hash": "d1b3213ddd23f1a2035581d9ae31bb053ae474b0080d32d4ddad3de8a784ed9f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T03:09:39.653Z"
+      "persisted_at": "2026-12-16T04:42:17.587Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1aad81e56263679f022c8012ea8a89722e3c1121af2cb32898dff92b193eed5",
+      "content_hash": "32649f50fd37e8cba8600ef720919fff67e56e532cf70fd6713e5d8a9c04268d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T03:09:40.051Z"
+      "persisted_at": "2026-12-16T04:42:17.957Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -277814,8 +277814,8 @@
       "slug": "wquguru-cicada",
       "platform": "github",
       "source_url": "https://github.com/wquguru/cicada",
-      "source_version": "c69f6bf0",
-      "content_hash": "5df4deb7a703e43fefb7074c3d33894019ab82fa2e16bda8d0d219af60325b5f",
+      "source_version": "31c64423",
+      "content_hash": "16ab2818bd74569316f745f91f3f26b2c649a20d356f9b269e32b3f14fab5be7",
       "dossier_path": "07_PROJECT_LEARNING/wquguru-cicada-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/wquguru-cicada-learnings.md",
       "promoted_rules": [
@@ -277848,6 +277848,11 @@
           "number": 12532,
           "title": "Empirical Invariant Guard in Ling.cs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14312,
+          "title": "update AGENTS.md",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -277855,7 +277860,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T04:41:12.254Z",
+      "verified_at": "2026-12-16T04:42:08.708Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -277897,10 +277902,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wquguru-cicada-architecture-intelligence-wquguru-cicada-core-invariants.md",
       "title": "Architecture Intelligence: wquguru/cicada Core Invariants",
       "repository": "wquguru/cicada",
-      "source_version": "c69f6bf0",
-      "content_hash": "23a31b3e940999430e26fcf35b049dca49540329f40c2783c04e09ec670e967d",
+      "source_version": "31c64423",
+      "content_hash": "d98fe22682fb56b0f0dc361a6e401888d482c22180e47a68bdc4cfc5282f3557",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T04:41:13.459Z"
+      "persisted_at": "2026-12-16T04:42:10.039Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wquguru-cicada": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wquguru-cicada",
@@ -277909,10 +277914,10 @@
       "relative_path": "08_VERIFICATION/wquguru-cicada-verification-protocol-empirical-defect-shield-for-wquguru-cicada.md",
       "title": "Verification Protocol: Empirical Defect Shield for wquguru/cicada",
       "repository": "wquguru/cicada",
-      "source_version": "c69f6bf0",
-      "content_hash": "a37b51da0b2b9fa4f544fdcefd02d6e10bf0cbeedecab58367910fefad34bf95",
+      "source_version": "31c64423",
+      "content_hash": "b5a8817cd84a8a18954616fd042c6d0f41861ae7b5d5c05fda12a872aff3fed2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:41:13.792Z"
+      "persisted_at": "2026-12-16T04:42:10.500Z"
     },
     "rule-8781": {
       "learning_id": "rule-8781",
@@ -278060,9 +278065,9 @@
       "title": "Architecture Intelligence: wquguru-cicada-learnings Core Invariants",
       "repository": "wquguru-cicada-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec7def9564b5dc744a71125f6fb7ce30e715df262c2e146e5f820f005327ba83",
+      "content_hash": "cc7cf619f1e1c161c558aaadbf6d7e52bd1bfdb8e314bbdf9d05b2be5980ae07",
       "domain_letter": "G",
-      "persisted_at": "2026-12-06T04:41:20.595Z"
+      "persisted_at": "2026-12-16T04:42:15.351Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-wquguru-cicada-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-wquguru-cicada-learnings",
@@ -278072,9 +278077,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for wquguru-cicada-learnings",
       "repository": "wquguru-cicada-learnings",
       "source_version": "HEAD",
-      "content_hash": "a65e94d3dc3489995afd19087cd4ab2b99609c3a7cec80cc7f0a4cc12e2abfdb",
+      "content_hash": "633b2f93572de54ee68d92985d5549c697ca252dc0e2cc06ed417971f9058be7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T04:41:20.921Z"
+      "persisted_at": "2026-12-16T04:42:15.722Z"
     },
     "learn-github-fb55-css-select": {
       "learning_id": "learn-github-fb55-css-select",
@@ -465862,9 +465867,9 @@
       "title": "Skill: Operational & Integration Playbook for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f697e5db2bff477ddac6dbc2dac390c35410d8ef7122c325c003927596c666b8",
+      "content_hash": "49bd9a8acf4269cb147f08bfb220ae4acaaa5035b45323b213dfc79c310cd47b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T03:09:42.084Z"
+      "persisted_at": "2026-12-16T04:42:19.978Z"
     },
     "rule-13157": {
       "learning_id": "rule-13157",
@@ -492648,13 +492653,13 @@
       "item_id": "candidate_directive-stream_popover-fix-missing-archive-icon-for-archived-channels",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Y0JI-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-951Q-stream_popover-fix-missing-archive-icon-for-archived-channels.md",
       "title": "stream_popover: Fix missing archive icon for archived channels.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "812a25016844ac8b87be71000766698ff165b9786986909b1336d76d510fc29b",
+      "content_hash": "37f3c50fb60b2f78010ba4e263b9cb440f6dc6277186f747afbc4f9b1134dee3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T03:09:41.311Z"
+      "persisted_at": "2026-12-16T04:42:19.215Z"
     },
     "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes": {
       "item_id": "candidate_directive-sidebar-show-closed-folder-icon-for-collapsed-schema-nodes",
@@ -494185,13 +494190,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XYW5-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-93H1-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "59d74c71e3976a39b5fcaabbe7bdaab7198c440283dfd43497a0aee6affb2026",
+      "content_hash": "77bdf8e8601a5ca53db1ca27e1921d79e71f7cc3d5bbc567f84599455abfa28d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T03:09:39.173Z"
+      "persisted_at": "2026-12-16T04:42:17.174Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -509504,6 +509509,44 @@
       "content_hash": "18976ee75816ee944931db027afe49d3663fdcea7dc846e0b9f22df4ea6ccc91",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T04:28:49.486Z"
+    },
+    "rule-14312": {
+      "learning_id": "rule-14312",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14312,
+      "title": "update AGENTS.md",
+      "source_url": "https://github.com/wquguru/cicada",
+      "source_version": "31c64423",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T04:42:08.708Z"
+    },
+    "candidate_directive-update-agents-md": {
+      "item_id": "candidate_directive-update-agents-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8XND-update-agents-md.md",
+      "title": "update AGENTS.md",
+      "repository": "wquguru/cicada",
+      "source_version": "31c64423",
+      "content_hash": "98013a048af823ff6e0ad91dc94b3571fbb6b367669384cb36756146d9c15c57",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T04:42:09.627Z"
+    },
+    "candidate_directive-docs-update-agents-md": {
+      "item_id": "candidate_directive-docs-update-agents-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-91R8-docs-update-agents-md.md",
+      "title": "docs: update AGENTS.md",
+      "repository": "wquguru-cicada-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8bdcd45c167e17c9f3f356be645c1d6c147574cc9b731a683e9a00d21752782d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T04:42:14.950Z"
     }
   },
   "ai-builder-brain": {

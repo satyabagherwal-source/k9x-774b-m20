@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-QCYQ",
-    "timestamp": "2026-12-14T00:12:26.018Z",
-    "repository": "apache/shardingsphere",
-    "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "796e3a3cc0299299155bb24a368312a93b4a2c75664726ff1fd1eb3bb4a84096",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-60JL",
     "timestamp": "2026-12-14T00:24:36.417Z",
     "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -7490,6 +7475,21 @@
     "repository": "risingwavelabs/risingwave",
     "learningId": "learn-github-risingwavelabs-risingwave",
     "contentHash": "b39f6815003ab84870d7d271013850f2b4f532e07cfdbe5c539ebba1053e731a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-8XA3",
+    "timestamp": "2026-12-16T04:42:09.147Z",
+    "repository": "wquguru/cicada",
+    "learningId": "learn-github-wquguru-cicada",
+    "contentHash": "16ab2818bd74569316f745f91f3f26b2c649a20d356f9b269e32b3f14fab5be7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

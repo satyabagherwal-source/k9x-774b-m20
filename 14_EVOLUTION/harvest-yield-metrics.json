@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T04:28:39.404Z",
-  "total_cycles_completed": 18173,
-  "total_learnings_persisted": 18173,
-  "total_rules_promoted": 15492,
+  "last_updated": "2026-12-16T04:42:09.160Z",
+  "total_cycles_completed": 18174,
+  "total_learnings_persisted": 18174,
+  "total_rules_promoted": 15493,
   "history": [
-    {
-      "timestamp": "2026-12-15T08:19:06.871Z",
-      "repository": "webrtc-rs/webrtc",
-      "learningId": "learn-github-webrtc-rs-webrtc",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T08:20:02.615Z",
       "repository": "vespa-engine/vespa",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-16T04:28:39.404Z",
       "repository": "risingwavelabs/risingwave",
       "learningId": "learn-github-risingwavelabs-risingwave",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T04:42:09.160Z",
+      "repository": "wquguru/cicada",
+      "learningId": "learn-github-wquguru-cicada",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

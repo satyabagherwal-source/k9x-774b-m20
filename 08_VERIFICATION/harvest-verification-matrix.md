@@ -19304,3 +19304,4 @@
 | `CYCLE-20261216-RADA` | `2026-12-16T04:28:26.302Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14309` | Yes (`55754e9d...`) |
 | `CYCLE-20261216-RGBQ` | `2026-12-16T04:28:34.022Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14310` | Yes (`72e3e191...`) |
 | `CYCLE-20261216-RKGW` | `2026-12-16T04:28:39.392Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14311` | Yes (`b39f6815...`) |
+| `CYCLE-20261216-8XA3` | `2026-12-16T04:42:09.147Z` | `wquguru/cicada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14312` | Yes (`16ab2818...`) |
