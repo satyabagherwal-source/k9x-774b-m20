@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T07:58:40.416Z",
-  "total_records": 4175,
+  "last_updated": "2026-12-16T08:17:53.021Z",
+  "total_records": 4183,
   "domains": {
     "A": {
       "total": 45,
@@ -1715,7 +1715,7 @@
       ]
     },
     "G": {
-      "total": 651,
+      "total": 653,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2367,11 +2367,13 @@
         "domain_intelligence-architecture-intelligence-iliyami-macsai-core-invariants",
         "domain_intelligence-architecture-intelligence-iliyami-macsai-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-gee1k-upic-core-invariants",
-        "domain_intelligence-architecture-intelligence-gee1k-upic-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-gee1k-upic-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-internscience-sage-a1-5-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-internscience-sage-a1-5-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 1101,
+      "total": 1107,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3473,7 +3475,13 @@
         "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-core-invariants",
         "domain_intelligence-technical-construction-intelligence-sceneview-sceneview-learnings-core-invariant",
         "domain_intelligence-technical-construction-intelligence-iii-hq-iii-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-iii-hq-iii-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-iii-hq-iii-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-uzairansaruzi-hermex-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-sharkdp-bat-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-sharkdp-bat-learnings-core-invariants",
+        "DOM-H-A5458B95",
+        "DOM-H-76EC3D21",
+        "domain_intelligence-technical-construction-intelligence-uzairansaruzi-hermex-learnings-core-invarian"
       ]
     },
     "I": {
@@ -55751,8 +55759,8 @@
       "title": "Quality & Verification Intelligence: rook/rook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rook-rook-quality-verification-intelligence-rook-rook-core-invariants.md",
       "repository": "rook/rook",
-      "content_hash": "e1af3aef761924702bde4af98927feb68c3f137b661d29d60698fe0d52db938c",
-      "created_at": "2026-12-03T17:34:04.494Z"
+      "content_hash": "ced1432d9df9b437c2429dde5d3ffb3fc528f9bd0187792344286b82bcd6239b",
+      "created_at": "2026-12-16T08:16:18.184Z"
     },
     "domain_intelligence-quality-verification-intelligence-greptimeteam-greptimedb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-greptimeteam-greptimedb-core-invariants",
@@ -74399,6 +74407,128 @@
       "repository": "gee1k-upic-learnings",
       "content_hash": "c1242c8819aec6e2a4f6ebc49ad03256f399d5cdaeaaa3a7df53da56f198b804",
       "created_at": "2026-12-16T07:58:38.255Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-uzairansaruzi-hermex-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-uzairansaruzi-hermex-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: uzairansaruzi/hermex Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-uzairansaruzi-hermex-technical-construction-intelligence-uzairansaruzi-hermex-co.md",
+      "repository": "uzairansaruzi/hermex",
+      "content_hash": "2d0dc4c7c8fca8a5a05cc0ec1911587405650b0375eaad3ba134c7f118826491",
+      "created_at": "2026-12-16T08:16:23.349Z"
+    },
+    "domain_intelligence-architecture-intelligence-internscience-sage-a1-5-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-internscience-sage-a1-5-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: InternScience/Sage-A1.5 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-internscience-sage-a1-5-architecture-intelligence-internscience-sage-a1-5-cor.md",
+      "repository": "InternScience/Sage-A1.5",
+      "content_hash": "10efdd192e07a33c5d0c153b96cd2aff84351fcbb6c5afa51a819b6aad6372e9",
+      "created_at": "2026-12-16T08:16:24.961Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sharkdp-bat-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-sharkdp-bat-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: sharkdp/bat Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sharkdp-bat-technical-construction-intelligence-sharkdp-bat-core-invariants.md",
+      "repository": "sharkdp/bat",
+      "content_hash": "c9e1fe27d2169a3d802e5097b9f4218a9272ca013e728dc46686e64576422771",
+      "created_at": "2026-12-16T08:16:35.886Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sharkdp-bat-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-sharkdp-bat-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: sharkdp-bat-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sharkdp-bat-learnings-technical-construction-intelligence-sharkdp-bat-learnings-.md",
+      "repository": "sharkdp-bat-learnings",
+      "content_hash": "b9363b1369c3e65ef66d66298220bb5dc2bb9f36e854ab095d0010683f1820d1",
+      "created_at": "2026-12-16T08:16:41.017Z"
+    },
+    "DOM-H-A5458B95": {
+      "record_id": "DOM-H-A5458B95",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Out-of-Bounds CUDA Kernel Failure in Fine-Grained MoE Routing (BUG-SAGE-01)",
+      "content": "Sparse MoE engines must decouple dispatch indexing from fixed-width bitmasks whenever expert pools scale beyond 64.",
+      "content_hash": "c1bb77a3a7123064915c1557b3ed0a4e46c3da2fc7e98708fe849975fe3a3f44",
+      "summary": "High-expert count (256 experts) overflows standard 64-bit dispatch masks. When expert index $> 63$ was routed, integer bit-shifts (`1ULL <<  -> Sparse MoE engines must decouple dispatch indexing from fixed-width bitmasks whenever expert pools scale beyond 64.",
+      "provenance": {
+        "source_uri": "project://hf-internscience-sage-a1.5/hf-internscience-sage-a1.5-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T08:16:42.024Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-internscience-sage-a1.5)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` declares:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T08:17:13.342Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-internscience-sage-a1-5-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-internscience-sage-a1-5-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-internscience-sage-a1.5-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-internscience-sage-a1-5-learnings-architecture-intelligence-hf-internscience-.md",
+      "repository": "hf-internscience-sage-a1.5-learnings",
+      "content_hash": "d44ceabaa4ef15a280a5afd38073511f3802818e862768f49e5efc933a0cbe54",
+      "created_at": "2026-12-16T08:17:14.889Z"
+    },
+    "DOM-H-76EC3D21": {
+      "record_id": "DOM-H-76EC3D21",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Memory Exhaustion on Video Playback & Whole-File Export Failures",
+      "content": "Never buffer unbounded binary payloads into memory buffers. Use custom protocol schemes (`hermex-media://`) and delegate to `AVAssetResourceLoaderDelegate` to let AVFoundation manage chunked byte-range requests.",
+      "content_hash": "5fa55d70a794d65619daf3674d061c5031e140ba16d40ace689c4698ec96b0d0",
+      "summary": "Lack of HTTP `Range` request support in the client preview pipeline. The app attempted to read raw `Data` over a monolithic HTTP GET, crashi -> Never buffer unbounded binary payloads into memory buffers. Use custom protocol schemes (`hermex-media://`) and delegate to `AVAssetResource",
+      "provenance": {
+        "source_uri": "project://uzairansaruzi-hermex/uzairansaruzi-hermex-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T08:17:15.754Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (uzairansaruzi-hermex)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `e70feb0a`, PR #1942, Issue #1917, `HermesMobile.xcodeproj/project.pbxproj`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T08:17:51.297Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-uzairansaruzi-hermex-learnings-core-invarian": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-uzairansaruzi-hermex-learnings-core-invarian",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: uzairansaruzi-hermex-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-uzairansaruzi-hermex-learnings-technical-construction-intelligence-uzairansaruzi.md",
+      "repository": "uzairansaruzi-hermex-learnings",
+      "content_hash": "3a2c9303fed2a36306f8ebbeb6ca65dd4b6b9444ede9ee91bd3b106c90bd1169",
+      "created_at": "2026-12-16T08:17:53.021Z"
     }
   }
 }

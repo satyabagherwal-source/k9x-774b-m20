@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T07:58:31.082Z",
-  "total_cycles_completed": 18222,
-  "total_learnings_persisted": 18222,
-  "total_rules_promoted": 15525,
+  "last_updated": "2026-12-16T08:16:34.682Z",
+  "total_cycles_completed": 18226,
+  "total_learnings_persisted": 18226,
+  "total_rules_promoted": 15537,
   "history": [
-    {
-      "timestamp": "2026-12-15T15:07:12.241Z",
-      "repository": "DefGuard/defguard",
-      "learningId": "learn-github-defguard-defguard",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T15:07:15.065Z",
-      "repository": "ShayanAbbas1/dbdelve",
-      "learningId": "learn-github-shayanabbas1-dbdelve",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T15:20:36.319Z",
-      "repository": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
-      "learningId": "learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T15:20:48.956Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T15:20:51.126Z",
       "repository": "gravitl/netmaker",
@@ -1403,6 +1375,34 @@
       "repository": "trufflesecurity/trufflehog",
       "learningId": "learn-github-trufflesecurity-trufflehog",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T08:16:16.965Z",
+      "repository": "rook/rook",
+      "learningId": "learn-github-rook-rook",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T08:16:22.068Z",
+      "repository": "uzairansaruzi/hermex",
+      "learningId": "learn-github-uzairansaruzi-hermex",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T08:16:24.178Z",
+      "repository": "InternScience/Sage-A1.5",
+      "learningId": "learn-huggingface-internscience-sage-a1-5",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T08:16:34.682Z",
+      "repository": "sharkdp/bat",
+      "learningId": "learn-github-sharkdp-bat",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

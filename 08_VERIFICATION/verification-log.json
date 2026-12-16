@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-KBTX",
-    "timestamp": "2026-12-14T05:15:40.389Z",
-    "repository": "ClickHouse/ClickHouse",
-    "learningId": "learn-github-clickhouse-clickhouse",
-    "contentHash": "b5f91b4804f70864606bc6cc12ddb786c5fee9f94f38d158026ed5f3c2a6f8e7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-YT62",
-    "timestamp": "2026-12-14T05:26:56.042Z",
-    "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-    "learningId": "learn-huggingface-autotrust-jev-27b-vl",
-    "contentHash": "bc623b1931a59e2543817c6aa7646316c27088193845ec55ada1800f2af6ad31",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-G6ZQ",
-    "timestamp": "2026-12-14T05:40:27.110Z",
-    "repository": "KaijuEngine/kaiju",
-    "learningId": "learn-github-kaijuengine-kaiju",
-    "contentHash": "6163814456e8b58a756efbb1ff3f12c2cf64933d0370395a86e3e943320e2e85",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-G8GM",
-    "timestamp": "2026-12-14T05:40:29.014Z",
-    "repository": "autotrust/GEV-26B-Decide",
-    "learningId": "learn-huggingface-autotrust-gev-26b-decide",
-    "contentHash": "50da0d8be0aa2fd380c7f415ccd863590514e0499ddb3f8223454b8d758ae781",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-GFCK",
     "timestamp": "2026-12-14T05:40:37.940Z",
     "repository": "fabio-rovai/open-ontologies",
@@ -7492,6 +7432,66 @@
     "contentHash": "aeda5d5d359240b4702c6a1cc280e1dc711747f3ef987d4b313be1b87e8869c4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-WAPL",
+    "timestamp": "2026-12-16T08:16:16.953Z",
+    "repository": "rook/rook",
+    "learningId": "learn-github-rook-rook",
+    "contentHash": "8dac26cfe78b4808cc0715cb105194c11a3ad3b1aa3de2a13d0f1ec29d00b574",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-WENA",
+    "timestamp": "2026-12-16T08:16:22.054Z",
+    "repository": "uzairansaruzi/hermex",
+    "learningId": "learn-github-uzairansaruzi-hermex",
+    "contentHash": "c6c1979e7d8c1662eb8a7d822dc777d402b9da49867106f4d6eae89d1e9e0c86",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-WG9Y",
+    "timestamp": "2026-12-16T08:16:24.166Z",
+    "repository": "InternScience/Sage-A1.5",
+    "learningId": "learn-huggingface-internscience-sage-a1-5",
+    "contentHash": "f2963a466640eca3b86a0938eff97cfc4bbc12e630ec0e90e5787da4494a723d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-WODQ",
+    "timestamp": "2026-12-16T08:16:34.670Z",
+    "repository": "sharkdp/bat",
+    "learningId": "learn-github-sharkdp-bat",
+    "contentHash": "0354612f22cf8172e6b5cf77c12feeffee26aed9f62f7964e54c98fc71f5f824",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

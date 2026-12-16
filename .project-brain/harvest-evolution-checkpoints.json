@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T07:58:41.095Z",
+  "last_updated": "2026-12-16T08:17:53.652Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T06:38:01.603Z",
@@ -323,9 +323,9 @@
       "staged_for_review": 1
     },
     "sharkdp-bat-learnings.md": {
-      "processed_at": "2026-12-14T20:21:20.714Z",
+      "processed_at": "2026-12-16T08:16:39.659Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "tencent-tds-kuiklyui-learnings.md": {
       "processed_at": "2026-12-12T10:45:26.920Z",
@@ -1548,9 +1548,9 @@
       "staged_for_review": 0
     },
     "hf-internscience-sage-a1.5-learnings.md": {
-      "processed_at": "2026-12-08T05:22:49.302Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 0
+      "processed_at": "2026-12-16T08:17:13.460Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 1
     },
     "hf-qwen-qwen3-14b-learnings.md": {
       "processed_at": "2026-12-08T05:33:36.499Z",
@@ -4428,8 +4428,8 @@
       "staged_for_review": 0
     },
     "uzairansaruzi-hermex-learnings.md": {
-      "processed_at": "2026-12-08T06:19:08.256Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-16T08:17:51.361Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "minglink-dsh-infinite-gen-5-learnings.md": {
@@ -4933,7 +4933,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11262,
-  "total_canonical_promoted": 999,
-  "total_staged_for_review": 8408
+  "total_dossiers_evaluated": 11265,
+  "total_canonical_promoted": 1001,
+  "total_staged_for_review": 8410
 }

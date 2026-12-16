@@ -19387,3 +19387,9 @@ Every entry in this ledger must capture:
 | `learn-github-gee1k-upic` | `https://github.com/gee1k/uPic` | `2bf53dd4` | Multi-dimensional audit evidence | 2026-12-16T07:58:26.379Z |
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `60f8f6af` | Multi-dimensional audit evidence | 2026-12-16T07:58:29.258Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `b08108be` | Multi-dimensional audit evidence | 2026-12-16T07:58:31.075Z |
+| `learn-github-rook-rook` | `https://github.com/rook/rook` | `ec3bb6e5` | Multi-dimensional audit evidence | 2026-12-16T08:16:16.959Z |
+| `learn-github-uzairansaruzi-hermex` | `https://github.com/uzairansaruzi/hermex` | `bfe7fe41` | Multi-dimensional audit evidence | 2026-12-16T08:16:22.061Z |
+| `learn-huggingface-internscience-sage-a1-5` | `https://huggingface.co/InternScience/Sage-A1.5` | `hf-interns` | Multi-dimensional audit evidence | 2026-12-16T08:16:24.172Z |
+| `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `b6818f5a` | Multi-dimensional audit evidence | 2026-12-16T08:16:34.676Z |
+| `learn-dom-h-a5458b95` | `project://hf-internscience-sage-a1.5` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-internscience-sage-a1.5-learnings.md` | 2026-12-16T08:17:13.396Z |
+| `learn-dom-h-76ec3d21` | `project://uzairansaruzi-hermex` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/uzairansaruzi-hermex-learnings.md` | 2026-12-16T08:17:51.361Z |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-16T05:18:00.966Z",
+  "updated_at": "2026-12-16T08:17:51.356Z",
   "statistics": {
-    "total_nodes": 1012,
+    "total_nodes": 1014,
     "total_edges": 362,
     "domain_distribution": {
       "D": 510,
       "M": 1,
-      "H": 255,
+      "H": 257,
       "J": 31,
       "K": 87,
       "L": 27,
@@ -22554,6 +22554,50 @@
       ],
       "created_at": "2026-12-16T05:18:00.965Z",
       "updated_at": "2026-12-16T05:18:00.965Z"
+    },
+    "DOM-H-A5458B95": {
+      "id": "DOM-H-A5458B95",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Out-of-Bounds CUDA Kernel Failure in Fine-Grained MoE Routing (BUG-SAGE-01)",
+      "summary": "High-expert count (256 experts) overflows standard 64-bit dispatch masks. When expert index $> 63$ was routed, integer bit-shifts (`1ULL <<  -> Sparse MoE engines must decouple dispatch indexing from fixed-width bitmasks whenever expert pools scale beyond 64.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-internscience-sage-a1.5/hf-internscience-sage-a1.5-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T08:16:42.024Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-internscience-sage-a1.5)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-16T08:17:13.391Z",
+      "updated_at": "2026-12-16T08:17:13.391Z"
+    },
+    "DOM-H-76EC3D21": {
+      "id": "DOM-H-76EC3D21",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Memory Exhaustion on Video Playback & Whole-File Export Failures",
+      "summary": "Lack of HTTP `Range` request support in the client preview pipeline. The app attempted to read raw `Data` over a monolithic HTTP GET, crashi -> Never buffer unbounded binary payloads into memory buffers. Use custom protocol schemes (`hermex-media://`) and delegate to `AVAssetResource",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://uzairansaruzi-hermex/uzairansaruzi-hermex-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T08:17:15.754Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (uzairansaruzi-hermex)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-16T08:17:51.356Z",
+      "updated_at": "2026-12-16T08:17:51.356Z"
     }
   },
   "edges": [

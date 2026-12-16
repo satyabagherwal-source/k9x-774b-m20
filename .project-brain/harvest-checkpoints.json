@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T07:58:31.087Z",
+  "last_updated": "2026-12-16T08:16:34.686Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3861,14 +3861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-bat",
-      "content_hash": "eba59bb0c2f0bb3e4f1636048619cfb78074269dec13f90e78bb323a9aebb23b",
-      "verified_at": "2026-12-14T20:21:00.613Z",
+      "content_hash": "0354612f22cf8172e6b5cf77c12feeffee26aed9f62f7964e54c98fc71f5f824",
+      "verified_at": "2026-12-16T08:16:34.685Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T20:21:00.613Z"
+      "last_updated": "2026-12-16T08:16:34.685Z"
     },
     "karakeep-app/karakeep": {
       "repository": "karakeep-app/karakeep",
@@ -9066,14 +9066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rook-rook",
-      "content_hash": "59a4d829938b037f0d519a6e568f3664bb3b84ff05c889cc05e4934c8e106acf",
-      "verified_at": "2026-12-15T05:38:07.826Z",
+      "content_hash": "8dac26cfe78b4808cc0715cb105194c11a3ad3b1aa3de2a13d0f1ec29d00b574",
+      "verified_at": "2026-12-16T08:16:16.968Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T05:38:07.826Z"
+      "last_updated": "2026-12-16T08:16:16.968Z"
     },
     "genkit-ai/genkit": {
       "repository": "genkit-ai/genkit",
@@ -15786,14 +15786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-internscience-sage-a1-5",
-      "content_hash": "4c89ae13f63e9f26bbdee9f448bb7cbc25d45afdbb4c52df92d5a9d3f0c40dd3",
-      "verified_at": "2026-12-08T05:22:34.168Z",
+      "content_hash": "f2963a466640eca3b86a0938eff97cfc4bbc12e630ec0e90e5787da4494a723d",
+      "verified_at": "2026-12-16T08:16:24.181Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T05:22:34.168Z"
+      "last_updated": "2026-12-16T08:16:24.181Z"
     },
     "RecursiveSI/flint": {
       "repository": "RecursiveSI/flint",
@@ -21516,14 +21516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-uzairansaruzi-hermex",
-      "content_hash": "7e4757ac4bb5d9803e646c8eccd3889f4304b449a431a8a262640794b4e280dc",
-      "verified_at": "2026-12-08T06:18:55.643Z",
+      "content_hash": "c6c1979e7d8c1662eb8a7d822dc777d402b9da49867106f4d6eae89d1e9e0c86",
+      "verified_at": "2026-12-16T08:16:22.071Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T06:18:55.643Z"
+      "last_updated": "2026-12-16T08:16:22.071Z"
     },
     "Minglink/dsh-infinite-gen-5": {
       "repository": "Minglink/dsh-infinite-gen-5",

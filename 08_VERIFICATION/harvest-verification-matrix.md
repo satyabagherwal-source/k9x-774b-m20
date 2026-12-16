@@ -19354,3 +19354,9 @@
 | `CYCLE-20261216-9CN9` | `2026-12-16T07:58:26.373Z` | `gee1k/uPic` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14341` | Yes (`348ae31f...`) |
 | `CYCLE-20261216-9EV8` | `2026-12-16T07:58:29.252Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14342` | Yes (`fc435b61...`) |
 | `CYCLE-20261216-9G9P` | `2026-12-16T07:58:31.069Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14343` | Yes (`aeda5d5d...`) |
+| `CYCLE-20261216-WAPL` | `2026-12-16T08:16:16.953Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14344, Rule 14345, Rule 14346` | Yes (`8dac26cf...`) |
+| `CYCLE-20261216-WENA` | `2026-12-16T08:16:22.054Z` | `uzairansaruzi/hermex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14347, Rule 14348, Rule 14349` | Yes (`c6c1979e...`) |
+| `CYCLE-20261216-WG9Y` | `2026-12-16T08:16:24.166Z` | `InternScience/Sage-A1.5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14350, Rule 14351, Rule 14352` | Yes (`f2963a46...`) |
+| `CYCLE-20261216-WODQ` | `2026-12-16T08:16:34.670Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14353, Rule 14354, Rule 14355` | Yes (`0354612f...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T08:17:13.396Z` | `hf-internscience-sage-a1.5` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-A5458B95` [Domain H] | Yes (`c1bb77a3...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T08:17:51.361Z` | `uzairansaruzi-hermex` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-76EC3D21` [Domain H] | Yes (`5fa55d70...`) |

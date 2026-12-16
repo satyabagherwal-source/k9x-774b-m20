@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T07:58:40.002Z",
+  "last_updated": "2026-12-16T08:17:52.665Z",
   "directives": [
     {
       "id": "CD-001",
@@ -155393,6 +155393,134 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-WAZ3",
+      "directive_title": "Monotonic Key-Set and ResourceVersion Coupled Validation in Kubernetes Status Polling",
+      "source_repo": "rook/rook",
+      "source_commit": "ec3bb6e5",
+      "staged_file": "11_INBOX/candidate-directives/CD-WAZ3-monotonic-key-set-and-resourceversion-coupled-validation-in-kubernetes-status-po.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-WAZ4",
+      "directive_title": "Deterministic Domain Partitioning via Non-Configurable Operator Namespace Anchoring",
+      "source_repo": "rook/rook",
+      "source_commit": "ec3bb6e5",
+      "staged_file": "11_INBOX/candidate-directives/CD-WAZ4-deterministic-domain-partitioning-via-non-configurable-operator-namespace-anchor.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-YC01",
+      "directive_title": "MainActor Decoupling for System-Enumeration IPC APIs",
+      "source_repo": "uzairansaruzi-hermex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YC01-mainactor-decoupling-for-system-enumeration-ipc-apis.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-YC02",
+      "directive_title": "Generation-Pinned Asynchronous Artifact Validation",
+      "source_repo": "uzairansaruzi-hermex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YC02-generation-pinned-asynchronous-artifact-validation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-WSLB",
+      "directive_title": "Graceful Pipe Degradation (EPIPE Elimination)",
+      "source_repo": "sharkdp-bat-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WSLB-graceful-pipe-degradation-epipe-elimination.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-WONE",
+      "directive_title": "Graceful Pipe Degradation (EPIPE Elimination)",
+      "source_repo": "sharkdp/bat",
+      "source_commit": "b6818f5a",
+      "staged_file": "11_INBOX/candidate-directives/CD-WONE-graceful-pipe-degradation-epipe-elimination.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-WSLA",
+      "directive_title": "Longest-Prefix/Suffix Dominance in Associative Path Maps",
+      "source_repo": "sharkdp-bat-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WSLA-longest-prefix-suffix-dominance-in-associative-path-maps.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-88BD35",
+      "directive_title": "Multimodal RoPE Dimension Desynchronization (BUG-SAGE-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-internscience-sage-a1.5",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-88BD35-multimodal-rope-dimension-desynchronizat.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-XINU",
+      "directive_title": "Hybrid Linear-Full Attention Context Ingestion Invariant",
+      "source_repo": "hf-internscience-sage-a1.5-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XINU-hybrid-linear-full-attention-context-ingestion-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-XINV",
+      "directive_title": "Multi-Token Prediction (MTP) Speculative Acceptance Barrier",
+      "source_repo": "hf-internscience-sage-a1.5-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XINV-multi-token-prediction-mtp-speculative-acceptance-barrier.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-43CE7F",
+      "directive_title": "ActivityKit MainActor Stall & Stale Read",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "uzairansaruzi-hermex",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-43CE7F-activitykit-mainactor-stall-stale-read.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-YC02",
+      "directive_title": "ViewBuilder Lazy Initialization Under Finite Stack Budgets",
+      "source_repo": "uzairansaruzi-hermex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YC02-viewbuilder-lazy-initialization-under-finite-stack-budgets.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
     }
   ]
 }

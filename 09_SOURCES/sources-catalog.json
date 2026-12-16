@@ -2483,10 +2483,10 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "4d905b16",
+    "sourceVersion": "b6818f5a",
     "license": "Apache-2.0",
-    "contentHash": "eba59bb0c2f0bb3e4f1636048619cfb78074269dec13f90e78bb323a9aebb23b",
-    "lastHarvestedAt": "2026-12-14T20:21:00.603Z",
+    "contentHash": "0354612f22cf8172e6b5cf77c12feeffee26aed9f62f7964e54c98fc71f5f824",
+    "lastHarvestedAt": "2026-12-16T08:16:34.676Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {
@@ -5963,10 +5963,10 @@
     "repository": "rook/rook",
     "platform": "github",
     "sourceUrl": "https://github.com/rook/rook",
-    "sourceVersion": "ad3d4352",
+    "sourceVersion": "ec3bb6e5",
     "license": "Apache-2.0",
-    "contentHash": "59a4d829938b037f0d519a6e568f3664bb3b84ff05c889cc05e4934c8e106acf",
-    "lastHarvestedAt": "2026-12-15T05:38:07.817Z",
+    "contentHash": "8dac26cfe78b4808cc0715cb105194c11a3ad3b1aa3de2a13d0f1ec29d00b574",
+    "lastHarvestedAt": "2026-12-16T08:16:16.959Z",
     "learningId": "learn-github-rook-rook"
   },
   "genkit-ai-genkit": {
@@ -10505,8 +10505,8 @@
     "sourceUrl": "https://huggingface.co/InternScience/Sage-A1.5",
     "sourceVersion": "hf-internscience-sage-a1.5",
     "license": "Open-Source",
-    "contentHash": "4c89ae13f63e9f26bbdee9f448bb7cbc25d45afdbb4c52df92d5a9d3f0c40dd3",
-    "lastHarvestedAt": "2026-12-08T05:22:34.158Z",
+    "contentHash": "f2963a466640eca3b86a0938eff97cfc4bbc12e630ec0e90e5787da4494a723d",
+    "lastHarvestedAt": "2026-12-16T08:16:24.172Z",
     "learningId": "learn-huggingface-internscience-sage-a1-5"
   },
   "hf-recursivesi-flint": {
@@ -14223,10 +14223,10 @@
     "repository": "uzairansaruzi/hermex",
     "platform": "github",
     "sourceUrl": "https://github.com/uzairansaruzi/hermex",
-    "sourceVersion": "bfd694d8",
+    "sourceVersion": "bfe7fe41",
     "license": "MIT",
-    "contentHash": "7e4757ac4bb5d9803e646c8eccd3889f4304b449a431a8a262640794b4e280dc",
-    "lastHarvestedAt": "2026-12-08T06:18:55.632Z",
+    "contentHash": "c6c1979e7d8c1662eb8a7d822dc777d402b9da49867106f4d6eae89d1e9e0c86",
+    "lastHarvestedAt": "2026-12-16T08:16:22.061Z",
     "learningId": "learn-github-uzairansaruzi-hermex"
   },
   "minglink-dsh-infinite-gen-5": {
