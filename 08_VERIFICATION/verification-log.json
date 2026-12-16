@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-CJZW",
-    "timestamp": "2026-12-14T07:57:35.420Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "d976fc342b68cddcafa2d4347dbbf499bdf230c12939420ca730a995beef7437",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-CMK6",
-    "timestamp": "2026-12-14T07:57:38.742Z",
-    "repository": "ShayanAbbas1/dbdelve",
-    "learningId": "learn-github-shayanabbas1-dbdelve",
-    "contentHash": "62ca7565f9a9836445bcbbed6712c731b7060f0f507dfcde0b5d874864e9bac9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-5IQO",
-    "timestamp": "2026-12-14T08:20:06.816Z",
-    "repository": "Qwen/Qwen-Image-2.1-Turbo",
-    "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo",
-    "contentHash": "cae9075d256c4a0df190b01e4148aaf5bcd6036ef9e6ba9deec9512155e8f418",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-694Y",
-    "timestamp": "2026-12-14T08:20:41.026Z",
-    "repository": "StarRocks/starrocks",
-    "learningId": "learn-github-starrocks-starrocks",
-    "contentHash": "4bdbd5f8530dcadce65ab963f922dfee9acc8d18f7cd02e9d22c5fe285b00108",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-YKOX",
-    "timestamp": "2026-12-14T08:42:42.369Z",
-    "repository": "Phocinae/Phocinae-Largha-150M-v1",
-    "learningId": "learn-huggingface-phocinae-phocinae-largha-150m-v1",
-    "contentHash": "97c70339fd535ad076fbc69879b359f48f26f5e60b94bfa96367d46392d1e3d6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-YRVL",
     "timestamp": "2026-12-14T08:42:51.681Z",
     "repository": "Kong/kubernetes-ingress-controller",
@@ -7490,6 +7415,81 @@
     "repository": "apple/foundationdb",
     "learningId": "learn-github-apple-foundationdb",
     "contentHash": "c299a260be44a8105eb55ae3e35d5ba02cce63ee416b207deab45706aeda82b1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-P4BB",
+    "timestamp": "2026-12-16T10:58:39.767Z",
+    "repository": "KRAFTON/Raon-1-mini-preview",
+    "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
+    "contentHash": "969fd443a8d2ba3ec53cd6a99596fab03e32aeb013b7dfb4ff09a75040386734",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-P73I",
+    "timestamp": "2026-12-16T10:58:43.374Z",
+    "repository": "FalkorDB/FalkorDB",
+    "learningId": "learn-github-falkordb-falkordb",
+    "contentHash": "140517dd07ad2e47a58078216a206642fcd16e38b454385a799966666c423a45",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-PCUP",
+    "timestamp": "2026-12-16T10:58:50.833Z",
+    "repository": "k3s-io/k3s",
+    "learningId": "learn-github-k3s-io-k3s",
+    "contentHash": "94cd03afc2b3fbbd130b8680c7fcd051a707bd38829940c1535535e7ee4a2608",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-PEW4",
+    "timestamp": "2026-12-16T10:58:53.476Z",
+    "repository": "nolabs-ai/nono",
+    "learningId": "learn-github-nolabs-ai-nono",
+    "contentHash": "a995b5cfc0786ac2d14ee2b0715aee208c6df75752e36cd6b8d6b9941d4f1e7f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-PHHD",
+    "timestamp": "2026-12-16T10:58:56.833Z",
+    "repository": "arangodb/arangodb",
+    "learningId": "learn-github-arangodb-arangodb",
+    "contentHash": "0396d87f4665ca86043b5964dad3f7a940ac8cd404999bb84842d9794bef5933",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

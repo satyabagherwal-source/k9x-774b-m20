@@ -4,22 +4,22 @@
 {
   "source_repository": "arangodb/arangodb",
   "source_url": "https://github.com/arangodb/arangodb",
-  "source_version": "2a2486fb",
+  "source_version": "1465f8ea",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-15T04:53:38.346Z",
+  "timestamp": "2026-12-16T10:58:57.258Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-arangodb-arangodb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `2a2486fb`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-15T04:53:38.346Z`  
+> **Provenance**: Harvested from [arangodb/arangodb](https://github.com/arangodb/arangodb) (Revision: `1465f8ea`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-16T10:58:57.258Z`  
 > **Learning ID**: `learn-github-arangodb-arangodb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `arangodb/arangodb` (Commit: `2a2486fb`)
+- **Target Repository**: `arangodb/arangodb` (Commit: `1465f8ea`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T04:53:36.308Z  
+> **Harvest Timestamp**: 2026-12-16T10:58:55.553Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🥑 ArangoDB is a native multi-model database with flexible data models for documents, graphs, and key-values. Build high performance applications using a convenient SQL-like query language or JavaScript extensions.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 14314 stars
+- **Stars / Engagement**: 14315 stars
 
 ---
 
@@ -1652,11 +1652,11 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23916** (2026-12-14): **[4.0.0] Update the product image base pins to the 2026-12-14 snapshot**
-  *Symptoms*: The infrastructure pipeline found updates for the Ubuntu part of the product images (arangodb/core and arangodb/client-tools, without ArangoDB) since the pins of `devel`, pinned them in VERSIONS and recorded them in the CHANGELOG. The nightly and release pipelines of `devel` build the images with these pins.  ### Why  - **Security:** fixes 2 CVEs (2 medium). - **Updates:** 2 source packages, below.  | CVE | Priority | CVSS | Source package | Fixed in | Notice | |---|---|---|---|---|---| | [CVE-2026-17591](https://ubuntu.com/security/CVE-2026-17591) | medium | 3.6 | libarchive | 3.8.5-1ubuntu2.4 | [USN-9761-1](https://ubuntu.com/security/notices/USN-9761-1) | | [CVE-2026-102010](https://ubuntu.com/security/CVE-2026-102010) | medium | 7 | gcc-16 | 16-20260322-1ubuntu1.1 | [USN-9787-1](https://ubuntu.com/security/notices/USN-9787-1) |  | Source package | VERSIONS | New | Changes | |---|---|---|---| | [gcc-16](https://launchpad.net/ubuntu/+source/gcc-16/16-20260322-1ubuntu1.1) | 16-20260322-1ubuntu1 | 16-20260322-1ubuntu1.1 | SECURITY UPDATE: use-after-free in pbds binary heap ([CVE-2026-102010](https://ubuntu.com/security/CVE-2026-102010)) | | [libarchive](https://launchpad.net/ubuntu/+source/libarchive/3.8.5-1ubuntu2.4) | 3.8.5-1ubuntu2.3 | 3.8.5-1ubuntu2.4 | SECURITY UPDATE: Use After Free ([CVE-2026-17591](https://ubuntu.com/security/CVE-2026-17591)) |  ### Updated  | | VERSIONS | New | |---|---|---| | Base image `ubuntu:26.04` | `sha256:a8417def3fc37c2d8cf513fe69ef871d415a45
+- **Issue #23925** (2026-12-15): **[COR-1109] [3.12] ModificationExecutor offset skip with ignoreErrors counts only successful writes**
+  *Symptoms*: Fix from the PR https://github.com/arangodb/arangodb/pull/23838 of COR-1116 is addressing this issue. We have added few regression tests on top of it.
 
-- **Issue #23915** (2026-12-14): **Use pipeline.trigger.type instead of the deprecated pipeline.trigger_source**
-  *Symptoms*: ### Scope & Purpose  Replace the deprecated `pipeline.trigger_source` (support ended 2026-08-01) with `pipeline.trigger.type` in the CircleCI config. The values differ (checked on our pipelines): `webhook` → `github_app`, `scheduled_pipeline` → `schedule`, `api` stays.  - [ ] :hankey: Bugfix - [ ] :pizza: New feature - [ ] :fire: Performance improvement - [x] :hammer: Refactoring/simplification  ### Checklist  - [ ] Tests   - [ ] **Regression tests**   - [ ] C++ **Unit tests**   - [ ] **integration tests**   - [ ] **resilience tests** - [ ] :book: CHANGELOG entry made - [ ] :books: documentation written (release notes, API changes, ...) - [x] Backports   - [x] Backport for 3.12: https://github.com/arangodb/arangodb/pull/23914  #### Related Information  - [ ] GitHub issue / Jira ticket: 
+- **Issue #23922** (2026-12-15): **Remove Windows and macOS remnants**
+  *Symptoms*: ### Scope & Purpose  - [x] :hammer: Refactoring/simplification 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1673,1634 +1673,998 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `560f2c18` (2026-12-14)
-**Commit Message**: Merge pull request #23802 from arangodb/feature/security-logging-configchange
+### Incident Patch 1: `1ffad07d` (2026-12-15)
+**Commit Message**: Merge pull request #23908 from arangodb/bug-fix/cor-1275-optimize-fixed-length-match-planning
 
-[BM-329] Configuration change security messages
+[COR-1275] MATCH: planning time doubles with every fixed-length hop because the edge join filter sits after the target vertex loop
 
-**File**: `arangod/Cluster/ResignShardLeadership.cpp` (modified, +9/-0)
+**File**: `CHANGELOG` (modified, +3/-0)
 ```diff
-@@ -125,12 +125,21 @@ bool ResignShardLeadership::first() {
-     // for now but we will not accept any replication operation from any
-     // leader, until we have negotiated a deal with it. Then the actual
-     // name of the leader will be set.
-+    // An empty local leader means we were the leader ourselves, but only if it
-+    // was set explicitly: after a restart it is empty without being touched,
-+    // and Maintenance resigns every follower shard, which is no leader change.
-+    bool const wasLeader = col->followers()->getLeaderTouched() &&
-+                           col->followers()->getLeader().empty();
-     col->followers()->setTheLeader(LeaderNotYetKnownString);  // resign
-     res = trx.abort();                                        // unlock
-     if (res.fail()) {
-       LOG_TOPIC("10c35", ERR, Logger::MAINTENANCE)
-           << "Failed to abort transaction during resign leadership: " << res;
-     }
-+    LOG_SECURITY_IF("7c3e2", INFO, Logger::MAINTENANCE,
-+                    LogSecurity::ConfigurationChanges, wasLeader)
-+        << "resigned leadership of shard '" << database << "/" << collection
-+        << "'";
+@@ -75,6 +75,9 @@
+ * COR-924: Force the JWT secret key to be at minimum 32 bytes.
+   This is a breaking change shorter secrets will be rejected on server start.
  
-     transaction::cluster::abortLeaderTransactionsOnShard(col->id());
- 
++* COR-1275: Improved query planning time for fixed-length MATCH patterns with 
++  multiple hops.
++
+ * Updated @xmldom/xmldom to 0.8.15 to resolve CVE-2026-83605, CVE-2026-83607,
+   CVE-2026-83608, CVE-2026-83610, CVE-2026-83611, CVE-2026-83613,
+   CVE-2026-83614, CVE-2026-83615, CVE-2026-83616 and CVE-2026-83619.
 ```
 
-**File**: `arangod/Cluster/SynchronizeShard.cpp` (modified, +2/-1)
+**File**: `arangod/Aql/Match/FilterBuilder.cpp` (modified, +65/-65)
 ```diff
-@@ -1645,7 +1645,8 @@ void SynchronizeShard::setState(ActionState state) {
-     });
+@@ -34,22 +34,6 @@
+ #include <memory>
  
-     if (COMPLETE == state) {
--      LOG_TOPIC("50827", INFO, Logger::MAINTENANCE)
-+      LOG_SECURITY("50827", INFO, Logger::MAINTENANCE,
-+                   LogSecurity::ConfigurationChanges)
-           << "SynchronizeShard: synchronization completed for "
-           << shardNameForLogging()
-           << ", initial document count on leader: " << _initialDocCountOnLeader
-```
-
-**File**: `arangod/Cluster/TakeoverShardLeadership.cpp` (modified, +16/-0)
-```diff
-@@ -31,6 +31,7 @@
- #include "Cluster/CollectionInfoCurrent.h"
- #include "Cluster/FollowerInfo.h"
- #include "Cluster/MaintenanceFeature.h"
-+#include "Cluster/ServerState.h"
- #include "Futures/Utilities.h"
- #include "Logger/LogMacros.h"
- #include "Logger/Logger.h"
-@@ -222,11 +223,13 @@ static void handleLeadership(uint64_t planIndex, LogicalCollection& collection,
-                          absl::StrCat(shortName, ":", collection.name()));
-     }
- 
-+    bool previousLeaderResigned = false;
-     if (!currentServers.empty()) {
-       std::string& oldLeader = currentServers[0];
-       // Check if the old leader has resigned and stopped all write
-       // (if so, we can assume that all servers are still in sync)
-       if (!oldLeader.empty() && oldLeader[0] == '_') {
-+        previousLeaderResigned = true;
-         // remove the underscore from the list as it is useless anyway
-         oldLeader = oldLeader.substr(1);
- 
-@@ -244,6 +247,19 @@ static void handleLeadership(uint64_t planIndex, LogicalCollection& collection,
-     followers->takeOverLeadership(failoverCandidates, realInsyncFollowers);
-     transaction::cluster::abortFollowerTransactionsOnShard(collection.id());
- 
-+    // After a restart, Maintenance re-establishes leadership of every shard
-+    // this server already led, which is no leader change.
-+    bool const leaderChanged =
-+        currentServers.empty() ||
-+        currentServers[0] != ServerState::instance()->getId();
-+    LOG_SECURITY_IF("0f4a1", INFO, Logger::MAINTENANCE,
-+                    LogSecurity::ConfigurationChanges, leaderChanged)
-+        << "took over leadership of shard '" << databaseName << "/"
-+        << collection.name() << "', previous leader: '"
-+        << (currentServers.empty() ? std::string{} : currentServers[0]) << "' ("
-+        << (previousLeaderResigned ? "resigned" : "did not resign, failover")
-+        << ")";
-+
-     TRI_IF_FAILURE("HandleLeadership::after") {
-       std::string shortName = ServerState::instance()->getShortName();
-       waitForGlobalEvent("HandleLeadership::after",
-```
-
-**File**: `arangod/RestHandler/RestAdminClusterHandler.cpp` (modified, +111/-12)
-```diff
-@@ -24,6 +24,7 @@
- 
- #include <chrono>
- 
-+#include <absl/strings/str_cat.h>
- #include <boost/functional/hash.hpp>
- 
- #include <velocypack/Buffer.h>
-@@ -50,6 +51,7 @@
- #include "Cluster/ServerState.h"
- #include "GeneralServer/GeneralServer.h"
- #include "GeneralServer/GeneralServerFeature.h"
-+#include "Logger/LogContext.h"
- #include "Logger/LogMacros.h"
- #include "Logger/Logger.h"
- #include "Logger/LoggerStream.h"
-@@ -325,6 +327,21 @@ void buildHealthResult(
-   }
- }
- 
-+// Agency writes do not return the values they replace, so these are taken
-+// from the local agency cache, which may lag slightly behind the agency. An
-+// unset value shows up as an empty object.
-+VPackBuilder cachedAgencyValue(
-+    AgencyCache const& cache,
-+    std::shared_ptr<cluster::paths::Path const> const& path) {
-+  VPackBuilder value;
-+  cache.get(value, path);
-+  if (value.isEmpty()) {
-+    // the cache has not been populated yet
-+    value.add(VPackSlice::nullSlice());
-+  }
-+  return value;
-+}
-+
- }  // namespace
- 
- RestAdminClusterHandler::RestAdminClusterHandler(
-@@ -638,6 +655,12 @@ async<void> RestAdminClusterHandler::handlePostRemoveServer(
- 
-   try {
-     co_await tryDeleteServer(std::move(ctx));
-+    // The removal is decided in callbacks without the request's LogContext,
-+    // so log here, where it is restored. Only success answers with 200.
-+    LOG_SECURITY_IF("6c1e4", INFO, Logger::CLUSTER,
-+                    LogSecurity::ConfigurationChanges,
-+                    response()->responseCode() == rest::ResponseCode::OK)
-+        << "server '" << server << "' removed from the cluster";
-   } catch (VPackException const& e) {
-     generateError(Result{TRI_ERROR_HTTP_SERVER_ERROR, e.what()});
-   } catch (std::exception const& e) {
-@@ -886,6 +909,9 @@ async<void> RestAdminClusterHandler::createMoveShard(
-     co_return;
-   }
- 
-+  // only a moved leader can stay on as a follower
-+  bool const remainsFollower = isLeader && ctx->remainsFollower;
-+
-   std::string jobId = std::to_string(_clusterFeature.clusterInfo().uniqid());
-   auto jobToDoPath =
-       arangodb::cluster::paths::root()->arango()->target()->toDo()->job(jobId);
-@@ -905,9 +931,7 @@ async<void> RestAdminClusterHandler::createMoveShard(
-                    builder.add("fromServer", VPackValue(ctx->fromServer));
-                    builder.add("toServer", VPackValue(ctx->toServer));
-                    builder.add("isLeader", VPackValue(isLeader));
--                   builder.add("remainsFollower",
--                               isLeader ? VPackValue(ctx->remainsFollower)
--                                        : VPackValue(false));
-+                   builder.add("remainsFollower", VPackValue(remainsFollower));
-                    builder.add("tryUndo", VPackValue(ctx->tryUndo));
-                    builder.add("creator",
-                                VPackValue(ServerState::instance()->getId()));
-@@ -923,6 +947,13 @@ async<void> RestAdminClusterHandler::createMoveShard(
-       co_await AsyncAgencyComm().sendWriteTransaction(20s, std::move(trx));
- 
-   if (result.ok() && result.statusCode() == fuerte::StatusOK) {
-+    LOG_SECURITY("e81d0", INFO, Logger::CLUSTER,
-+                 LogSecurity::ConfigurationChanges)
-+        << "moveShard job '" << jobId << "' created for shard '"
-+        << ctx->database << "/" << ctx->collection << "/" << ctx->shard
-+        << "' from server '" << ctx->fromServer << "' to server '"
-+        << ctx->toServer << "', isLeader: " << (isLeader ? "true" : "false")
-+        << ", remainsFollower: " << (remainsFollower ? "true" : "false");
-     VPackBuilder builder;
-     {
-       VPackObjectBuilder ob(&builder);
-@@ -1211,6 +1242,9 @@ async<void> RestAdminClusterHandler::handleCancelJob() {
-             }
-           }
- 
-+          LOG_SECURITY("b5e19", INFO, Logger::CLUSTER,
-+                       LogSecurity::ConfigurationChanges)
-+              << "abort requested for " << type << " job '" << jobId << "'";
-           VPackBuffer<uint8_t> payload;
-           {
-             VPackBuilder builder(payload);
-@@ -1311,6 +1345,15 @@ async<void> RestAdminClusterHandler::handleCreateSingleServerJob(
-         co_await AsyncAgencyComm().setValue(20s, jobToDoPath, builder.slice());
- 
-     if (result.ok() && result.statusCode() == 200) {
-+      VPackSlice undoMoves = builder.slice().get("undoMoves");
-+      LOG_SECURITY("4a7d2", INFO, Logger::CLUSTER,
-+                   LogSecurity::ConfigurationChanges)
-+          << job << " job '" << jobId << "' created for server '" << serverId
-+          << "'"
-+          << (undoMoves.isBoolean()
-+                  ? absl::StrCat(", undoMoves: ",
-+                                 undoMoves.isTrue() ? "true" : "false")
-+                  : std::string{});
-       VPackBuilder builder;
-       {
-         VPackObjectBuilder ob(&builder);
-@@ -1604,6 +1647,9 @@ async<void> RestAdminClusterHandler::setMaintenance(bool wantToActivate,
-                                          std::chrono::seconds(timeout));
-   }
- 
-+
-```
-
-**File**: `arangod/RestHandler/RestAdminLogHandler.cpp` (modified, +44/-17)
-```diff
-@@ -95,6 +95,17 @@ void logAuditTopicLevelChanges(AppendersLogLevelConfig const& before,
-   }
- }
- 
-+VPackBuilder currentStructuredLogParams() {
-+  VPackBuilder builder;
-+  {
-+    VPackObjectBuilder guard(&builder);
-+    for (auto const& param : Logger::structuredLogParams()) {
-+      builder.add(param, VPackValue(true));
-+    }
-+  }
-+  return builder;
-+}
-+
- }  // namespace
- 
- RestAdminLogHandler::RestAdminLogHandler(
-@@ -461,9 +472,19 @@ auto RestAdminLogHandler::handleLogLevel() -> async<void> {
-       auto r = co_await network::sendRequestRetry(
-           _connectionPool, "server:" + serverId, requestType,
-           _request->requestPath(), std::move(*body), options);
--      if (r.fail()) {
--        generateError(r.combinedResult());
-+      // fail() only covers the transport, the target may still reject the
-+      // change, e.g. because of an invalid level or missing permissions
-+      if (auto res = r.combinedResult(); res.fail()) {
-+        generateError(res);
-       } else {
-+        // the target server only sees the cluster-internal request, so the
-+        // originating request is only known here. The old levels are only
-+        // known there and are logged by the target server.
-+        LOG_SECURITY_IF("59cae", INFO, Logger::CONFIG,
-+                        LogSecurity::ConfigurationChanges,
-+                        _request->requestType() != rest::RequestType::GET)
-+            << "log levels of server '" << serverId
-+            << "' changed, new log levels: " << r.slice().toJson();
-         generateResult(rest::ResponseCode::OK, r.slice());
-       }
-       co_return;
-@@ -494,6 +515,7 @@ auto RestAdminLogHandler::handleLogLevel() -> async<void> {
-   } else if (type == rest::RequestType::PUT) {
-     // set log level
-     auto const levelsBefore = Logger::getAppendersConfig();
-+    VPackBuilder const oldLogLevels = getLogLevels();
-     bool parseSuccess = false;
-     VPackSlice slice = this->parseVPackBody(parseSuccess);
-     if (!parseSuccess) {
-@@ -543,14 +565,25 @@ auto RestAdminLogHandler::handleLogLevel() -> async<void> {
- 
-     // now report current log levels
-     VPackBuilder builder = getLogLevels();
-+    LOG_SECURITY("205fc", INFO, Logger::CONFIG,
-+                 LogSecurity::ConfigurationChanges)
-+        << "log levels changed, requested: " << slice.toJson()
-+        << ", old log levels: " << oldLogLevels.slice().toJson()
-+        << ", new log levels: " << builder.slice().toJson();
-     generateResult(rest::ResponseCode::OK, builder.slice());
-   } else if (type == rest::RequestType::DELETE_REQ) {
-     auto const levelsBefore = Logger::getAppendersConfig();
-+    VPackBuilder const oldLogLevels = getLogLevels();
-     Logger::resetLevelsToDefault();
-     logAuditTopicLevelChanges(levelsBefore, Logger::getAppendersConfig());
- 
-     // now report resetted log levels
-     VPackBuilder builder = getLogLevels();
-+    LOG_SECURITY("095e0", INFO, Logger::CONFIG,
-+                 LogSecurity::ConfigurationChanges)
-+        << "log levels reset to defaults, old log levels: "
-+        << oldLogLevels.slice().toJson()
-+        << ", new log levels: " << builder.slice().toJson();
-     generateResult(rest::ResponseCode::OK, builder.slice());
-   } else {
-     // invalid method
-@@ -624,14 +657,7 @@ void RestAdminLogHandler::handleLogStructuredParams() {
-   auto const type = _request->requestType();
- 
-   if (type == rest::RequestType::GET) {
--    VPackBuilder builder;
--    builder.openObject();
--    auto const params = Logger::structuredLogParams();
--    for (auto const& param : params) {
--      builder.add(param, VPackValue(true));
--    }
--    builder.close();
+ namespace arangodb::aql::match {
+-namespace {
 -
-+    VPackBuilder builder = currentStructuredLogParams();
-     generateResult(rest::ResponseCode::OK, builder.slice());
-   } else if (type == rest::RequestType::PUT) {
-     // set log level
-@@ -641,6 +667,7 @@ void RestAdminLogHandler::handleLogStructuredParams() {
-       return;  // error message generated in parseVPackBody
-     }
- 
-+    VPackBuilder const oldParams = currentStructuredLogParams();
-     if (slice.isObject()) {
-       std::unordered_map<std::string, bool> paramsAndValues;
-       for (auto it : VPackObjectIterator(slice)) {
-@@ -652,13 +679,13 @@ void RestAdminLogHandler::handleLogStructuredParams() {
-       Logger::setLogStructuredParams(paramsAndValues);
-     }
- 
--    VPackBuilder builder;
--    builder.openObject();
--    auto const params = Logger::structuredLogParams();
--    for (auto const& param : params) {
--      builder.add(param, VPackValue(true));
--    }
--    builder.close();
-+    VPackBuilder builder = currentStructuredLogParams();
-+
-+    LOG_SECURITY("2a576", INFO, Logger::CONFIG,
-+                 LogSecurity::ConfigurationChanges)
-+        << "structured log parameters changed, requested: " << slice.toJson()
-+        << ", old parameters: " << oldParams.slice().toJson()
-+        << ", new parameters: " << builder.slice().toJson();
- 
-     generateResult(rest::ResponseCode::OK, builder.slice());
-   } else {
-```
-
-**File**: `arangod/RestHandler/RestAdminServerHandler.cpp` (modified, +45/-1)
-```diff
-@@ -41,6 +41,35 @@ using namespace arangodb;
- using namespace arangodb::basics;
- using namespace arangodb::rest;
- 
-+namespace {
-+std::string_view modeName(bool readOnly) {
-+  return readOnly ? "readonly" : "default";
-+}
-+
-+void addTLSFingerprints(VPackSlice tlsData, VPackBuilder& out) {
-+  for (auto it : VPackObjectIterator(tlsData)) {
-+    if (auto sha256 = it.value.get("sha256"); sha256.isString()) {
-+      out.add(it.key.stringView(), sha256);
-+    } else {
-+      // the "SNI" sub-object, or an entry without a configured file
-+      VPackObjectBuilder nested(&out, it.key.stringView());
-+      addTLSFingerprints(it.value, out);
-+    }
-+  }
-+}
-+
-+// The certificates in the TLS data are too large for a log line, so the
-+// files they come from are represented by their SHA256 instead.
-+VPackBuilder tlsFingerprints(VPackSlice tlsData) {
-+  VPackBuilder result;
-+  {
-+    VPackObjectBuilder guard(&result);
-+    addTLSFingerprints(tlsData, result);
-+  }
-+  return result;
-+}
-+}  // namespace
-+
- RestAdminServerHandler::RestAdminServerHandler(
-     application_features::ApplicationServer& server, GeneralRequest* request,
-     GeneralResponse* response)
-@@ -93,7 +122,7 @@ void RestAdminServerHandler::writeModeResult(bool readOnly) {
-   VPackBuilder builder;
-   {
-     VPackObjectBuilder b(&builder);
--    builder.add("mode", VPackValue(readOnly ? "readonly" : "default"));
-+    builder.add("mode", VPackValue(modeName(readOnly)));
-   }
-   generateOk(rest::ResponseCode::OK, builder);
- }
-@@ -227,6 +256,9 @@ void RestAdminServerHandler::handleMode() {
-       return;
-     }
- 
-+    // readOnly() also reflects a license-imposed read-only state, which this
-+    // API does not change
-+    bool const wasReadOnly = ServerState::readOnlyByAPI();
-     Result res;
-     if (modeSlice.compareString("readonly") == 0) {
-       res = ServerState::instance()->propagateClusterReadOnly(true);
-@@ -245,6 +277,10 @@ void RestAdminServerHandler::handleMode() {
-           << "Couldn't set requested mode: " << res.errorMessage();
-       return;
-     }
-+    LOG_SECURITY("d2222", INFO, Logger::CONFIG,
-+                 LogSecurity::ConfigurationChanges)
-+        << "server mode changed from '" << modeName(wasReadOnly) << "' to '"
-+        << modeName(ServerState::readOnlyByAPI()) << "'";
-     writeModeResult(ServerState::readOnly());
-   } else {
-     generateError(rest::ResponseCode::METHOD_NOT_ALLOWED,
-@@ -284,6 +320,8 @@ void RestAdminServerHandler::handleTLS() {
-       return;
-     }
- 
-+    VPackBuilder oldTLSData;
-+    sslServerFeature.dumpTLSData(oldTLSData);
-     auto& gs = server().getFeature<GeneralServerFeature>();
-     Result res = gs.reloadTLS();
-     if (res.fail()) {
-@@ -292,6 +330,12 @@ void RestAdminServerHandler::handleTLS() {
-       return;
-     }
-     sslServerFeature.dumpTLSData(builder);
-+    LOG_SECURITY("d984b", INFO, Logger::CONFIG,
-+                 LogSecurity::ConfigurationChanges)
-+        << "TLS keyfile, CA and SNI data reloaded, old SHA256 hashes: "
-+        << tlsFingerprints(oldTLSData.slice()).slice().toJson()
-+        << ", new SHA256 hashes: "
-+        << tlsFingerprints(builder.slice()).slice().toJson();
-     generateOk(rest::ResponseCode::OK, builder.slice());
-   } else {
-     generateError(rest::ResponseCode::FORBIDDEN, TRI_ERROR_FORBIDDEN);
-```
-
-**File**: `arangod/RestHandler/RestQueryCacheHandler.cpp` (modified, +14/-2)
-```diff
-@@ -22,6 +22,9 @@
- 
- #include "RestQueryCacheHandler.h"
- #include "Aql/QueryCache.h"
-+#include "Logger/LogMacros.h"
-+#include "Logger/Logger.h"
-+#include "Utils/ExecContext.h"
- #include "VocBase/vocbase.h"
- 
- using namespace arangodb;
-@@ -145,6 +148,15 @@ void RestQueryCacheHandler::replaceProperties() {
-     return;
-   }
- 
--  arangodb::aql::QueryCache::instance()->properties(body);
--  readProperties();
-+  auto queryCache = arangodb::aql::QueryCache::instance();
-+  VPackBuilder oldProperties;
-+  queryCache->toVelocyPack(oldProperties);
-+  queryCache->properties(body);
-+  VPackBuilder newProperties;
-+  queryCache->toVelocyPack(newProperties);
-+  LOG_SECURITY("d6729", INFO, Logger::CONFIG, LogSecurity::ConfigurationChanges)
-+      << "AQL query results cache properties changed, old properties: "
-+      << oldProperties.slice().toJson()
-+      << ", new properties: " << newProperties.slice().toJson();
-+  generateResult(rest::ResponseCode::OK, newProperties.slice());
- }
-```
-
-**File**: `arangod/RestHandler/RestQueryHandler.cpp` (modified, +36/-9)
-```diff
-@@ -35,13 +35,16 @@
- #include "Cluster/ClusterMethods.h"
- #include "Cluster/ServerState.h"
- #include "GeneralServer/AuthenticationFeature.h"
-+#include "Logger/LogMacros.h"
-+#include "Logger/Logger.h"
- #include "Network/Methods.h"
- #include "Network/NetworkFeature.h"
- #include "Network/Utils.h"
- #include "RestServer/QueryRegistryFeature.h"
- #include "Transaction/Helpers.h"
- #include "Transaction/OperationOrigin.h"
- #include "Transaction/StandaloneContext.h"
-+#include "Utils/ExecContext.h"
- #include "VocBase/Methods/Queries.h"
- #include "VocBase/vocbase.h"
- #include "Ssl/jwt.h"
-@@ -53,6 +56,31 @@ using namespace arangodb::aql;
- using namespace arangodb::basics;
- using namespace arangodb::rest;
- 
-+namespace {
-+// adds the properties to an open object
-+void addQueryTrackingProperties(QueryList const& queryList,
-+                                VPackBuilder& result) {
-+  result.add("enabled", VPackValue(queryList.enabled()));
-+  result.add("trackSlowQueries", VPackValue(queryList.trackSlowQueries()));
-+  result.add("trackBindVars", VPackValue(queryList.trackBindVars()));
-+  result.add("maxSlowQueries", VPackValue(queryList.maxSlowQueries()));
-+  result.add("slowQueryThreshold", VPackValue(queryList.slowQueryThreshold()));
-+  result.add("slowStreamingQueryThreshold",
-+             VPackValue(queryList.slowStreamingQueryThreshold()));
-+  result.add("maxQueryStringLength",
-+             VPackValue(queryList.maxQueryStringLength()));
-+}
-+
-+VPackBuilder queryTrackingProperties(QueryList const& queryList) {
-+  VPackBuilder result;
-+  {
-+    VPackObjectBuilder guard(&result);
-+    addQueryTrackingProperties(queryList, result);
-+  }
-+  return result;
-+}
-+}  // namespace
-+
- RestQueryHandler::RestQueryHandler(
-     application_features::ApplicationServer& server, GeneralRequest* request,
-     GeneralResponse* response)
-@@ -219,15 +247,7 @@ void RestQueryHandler::readQueryProperties() {
-   result.add(VPackValue(VPackValueType::Object));
-   result.add(StaticStrings::Error, VPackValue(false));
-   result.add(StaticStrings::Code, VPackValue((int)rest::ResponseCode::OK));
--  result.add("enabled", VPackValue(queryList->enabled()));
--  result.add("trackSlowQueries", VPackValue(queryList->trackSlowQueries()));
--  result.add("trackBindVars", VPackValue(queryList->trackBindVars()));
--  result.add("maxSlowQueries", VPackValue(queryList->maxSlowQueries()));
--  result.add("slowQueryThreshold", VPackValue(queryList->slowQueryThreshold()));
--  result.add("slowStreamingQueryThreshold",
--             VPackValue(queryList->slowStreamingQueryThreshold()));
--  result.add("maxQueryStringLength",
--             VPackValue(queryList->maxQueryStringLength()));
-+  addQueryTrackingProperties(*queryList, result);
-   result.close();
- 
-   generateResult(rest::ResponseCode::OK, result.slice());
-@@ -352,6 +372,7 @@ void RestQueryHandler::replaceProperties() {
-   }
- 
-   auto queryList = _vocbase.queryList();
-+  VPackBuilder const oldProperties = queryTrackingProperties(*queryList);
-   bool enabled = queryList->enabled();
-   bool trackSlowQueries = queryList->trackSlowQueries();
-   bool trackBindVars = queryList->trackBindVars();
-@@ -404,6 +425,12 @@ void RestQueryHandler::replaceProperties() {
-   queryList->slowStreamingQueryThreshold(slowStreamingQueryThreshold);
-   queryList->maxQueryStringLength(maxQueryStringLength);
- 
-+  LOG_SECURITY("b20a7", INFO, Logger::CONFIG, LogSecurity::ConfigurationChanges)
-+      << "query tracking properties of database '" << _vocbase.name()
-+      << "' changed, old properties: " << oldProperties.slice().toJson()
-+      << ", new properties: "
-+      << queryTrackingProperties(*queryList).slice().toJson();
-+
-   readQueryProperties();
- }
- 
-```
-
----
-
-### Incident Patch 2: `44f3a945` (2026-12-14)
-**Commit Message**: Merge branch 'devel' into feature/security-logging-configchange
-
-**File**: `.circleci/base_config.yml` (modified, +18/-0)
-```diff
-@@ -683,6 +683,20 @@ jobs:
-           command: |
-             python3 utils/checkLogIds.py
- 
-+  # Every ArangoDB copyright line of the sources (enterprise included) must
-+  # end in the year of the last commit (scripts/ci/check_copyright.py; its
-+  # --fix updates a branch at the turn of a year).
-+  check-copyright:
-+    docker:
-+      - image: cimg/python:3.11.1
-+    resource_class: small
-+    steps:
-+      - attach_workspace:
-+          at: .
-+      - run:
-+          name: Check the copyright year
-+          command: python3 scripts/ci/check_copyright.py
-+
-   check-metrics-docs:
-     docker:
-       - image: cimg/python:3.11.1
-@@ -1623,6 +1637,10 @@ workflows:
-           name: check-log-ids
-           requires:
-             - minimal-checkout
-+      - check-copyright:
-+          name: check-copyright
-+          requires:
-+            - minimal-checkout
-       - check-metrics-docs:
-           name: check-metrics-docs
-           requires:
-```
-
-**File**: `.circleci/base_infrastructure.yml` (added, +1604/-0)
-```diff
-@@ -0,0 +1,1604 @@
-+version: 2.1
-+# Infrastructure pipeline — base (continuation) config: rebuild the test
-+# and/or Ubuntu build Docker images, re-pin the product images' Ubuntu base,
-+# scan images with Trivy.
-+#
-+# CircleCI never reads this file directly: infrastructure.yml is the setup
-+# config the pipeline definition points at, and its
-+# generate-infrastructure-config job keeps only the jobs the parameters
-+# select from the "infrastructure" workflow below and names the workflow
-+# after the selection (see generate_infrastructure_config.py).
-+#
-+# Parameters (set when triggering the pipeline):
-+#   rebuild-images = test | build | all   which image set to rebuild (default: all)
-+#                  = none                 rebuild no image
-+#   pin-product-base = true               also re-pin the product images' Ubuntu
-+#                                         base and package snapshot (default: false)
-+#   pr-run = true                         commit to the branch the pipeline runs
-+#                                         on (default)
-+#          = false                        open or update a pull request instead:
-+#                                         for branches that take no direct
-+#                                         pushes (devel, release branches); the
-+#                                         product base pins only
-+#   security-check = true                 Trivy scan (default: false), see below
-+#   security-check-fail-level             findings at or above it fail a scan
-+#                                         (default: HIGH)
-+#
-+# Each rebuild pins the Ubuntu base and package snapshot of the images it
-+# builds anew (VERSIONS BUILD_BASE_* / TEST_BASE_*, see scripts/ci/image-pins.sh),
-+# pin-product-base those of the product images (PRODUCT_BASE_*), which the
-+# nightly and release pipelines build. Updated image tags and pins are
-+# committed back to the triggering branch in a single commit: by the
-+# commit-image-tags job after all manifest jobs are done, or by
-+# pin-product-base when no image is rebuilt.
-+#
-+# Product base: the product-base jobs build the Ubuntu part of both product
-+# images (the "os" stage of the scripts/docker/deploy Dockerfiles, no
-+# ArangoDB) per architecture with the new pins and list their packages and
-+# source packages; the lists of the pins in VERSIONS are recorded with them
-+# (scripts/docker/deploy/packages), or else built too, in parallel. New pins
-+# are committed, with their package lists and a CHANGELOG record, only if
-+# they change something: the base digest or any package version
-+# (scripts/ci/product_base.py compare); a newer snapshot alone changes
-+# nothing. Why to take them (product_base.py explain): the Ubuntu changelog
-+# entries of every updated source package and the CVEs they fix. The
-+# CHANGELOG record names the updated source packages and those CVEs.
-+#
-+# With pr-run=false the product-base-pr job proposes them in a pull request
-+# of their own: it commits them to the new branch
-+# chore/product-base-pins-<branch>-<snapshot>, starts the testing (compile
-+# only) and nightly-packages (pr-run, all images) pipelines on it and opens
-+# the pull request into <branch> from the template
-+# .circleci/templates/product-base-pins-pr.md, milestone "devel" for a devel
-+# ARANGO-VERSION, else its MAJOR.MINOR.PATCH (none if that milestone does
-+# not exist). Every run with changes opens one, from the pins of <branch> to
-+# the newest snapshot, so it holds every update since then; older pull
-+# requests are not looked at. Each is merged or closed on its own.
-+#
-+# security-check: two scan jobs, each only when it has something to scan,
-+# both with the trivy-scan orb the nightly uses.
-+#   security-check-ci-images      the rebuilt images (the build image; the
-+#                                 test image with its suite images and the
-+#                                 RTA image), both architectures, only
-+#                                 secrets count (the images never ship,
-+#                                 their vulnerabilities stay in the reports;
-+#                                 allow-rules in
-+#                                 .circleci/trivy-secret-ci.yaml)
-+#   security-check-product-base   the product images' Ubuntu part with the
-+#                                 new pins, both architectures, all findings
-+#                                 count, waivers in
-+#                                 .circleci/trivy-gate-waivers.json (the
-+#                                 product's, shared with the nightly)
-+# With nothing else selected (rebuild-images none, pin-product-base false)
-+# they scan all current images: the build, test and derived images VERSIONS
-+# pins, and the product images' Ubuntu part at the current pins. Findings at
-+# or above security-check-fail-level (scripts/ci/trivy-gate.sh, the
-+# nightly's gate semantics) red a scan job; the reports are its artifacts.
-+# A red security-check-product-base also stops the commit,
-```
-
-**File**: `.circleci/config.yml` (modified, +17/-4)
-```diff
-@@ -171,7 +171,7 @@ jobs:
-                 "https://circleci.com/api/v2/pipeline/${PIPE_ID}/workflow" | \
-                 jq -r '.items[]
-                        |select(.status == "running" or .status == "on_hold")
--                       |select(.name == "build-test-docker-images" or .name == "build-ubuntu-build-images" or .name == "build-all-docker-images")
-+                       |select(.name | test("^build-(test-docker|ubuntu-build|all-docker)-images(-pr)?$"))
-                        |[.id,.name]|@tsv' | \
-                 while IFS=$'\t' read -r WF_ID WF_NAME; do
-                   echo "Cancelling stale infrastructure workflow ${WF_NAME} (${WF_ID}) of pipeline ${PIPE_ID}"
-@@ -267,14 +267,17 @@ jobs:
-             cd arangodb
-             # CMakePresets.json: the config script unit tests check the nightly
-             # compile presets against it; scripts/docker: the image sources the
--            # image pin tests check.
--            git sparse-checkout set --no-cone tests/*txt tests/*.yml .circleci /CMakePresets.json /VERSIONS /scripts/ci/image-pins.sh /scripts/docker
-+            # image pin tests check; the other scripts/ci files: the
-+            # infrastructure pipeline's scripts and the copyright check, which
-+            # the unit tests run.
-+            git sparse-checkout set --no-cone tests/*txt tests/*.yml .circleci /CMakePresets.json /VERSIONS /scripts/ci/image-pins.sh /scripts/ci/product_base.py /scripts/ci/product-base.sh /scripts/ci/trivy-gate.sh /scripts/ci/github-app-token.sh /scripts/ci/check_copyright.py /scripts/docker
-             git checkout $CIRCLE_SHA1
-             mv tests ..
-             mv .circleci ..
-             mv CMakePresets.json ..
-             mv VERSIONS ..
--            mkdir -p ../scripts/ci && mv scripts/ci/image-pins.sh ../scripts/ci/
-+            mkdir -p ../scripts/ci
-+            mv scripts/ci/image-pins.sh scripts/ci/product_base.py scripts/ci/product-base.sh scripts/ci/trivy-gate.sh scripts/ci/github-app-token.sh scripts/ci/check_copyright.py ../scripts/ci/
-             mv scripts/docker ../scripts/
-       - run:
-           name: Check the Docker images against their VERSIONS digests
-@@ -359,6 +362,16 @@ jobs:
- # our single workflow, that triggers the setup job defined above
- workflows:
-   setup:
-+    # Not for pushes to the product base pull request branches of the
-+    # infrastructure pipeline: it starts their testing itself, a push pipeline
-+    # there would only fail check-build-trigger and show a red setup check.
-+    when:
-+      not:
-+        and:
-+          - equal: [ webhook, << pipeline.trigger_source >> ]
-+          - matches:
-+              pattern: "^chore/product-base-pins-.+$"
-+              value: << pipeline.git.branch >>
-     jobs:
-       # we always create a workflow and let the build fail in check-build-trigger unless it has been triggered manually
-       # or runs on the devel branch (see condition in check-build-trigger)
-```
-
-**File**: `.circleci/generate_infrastructure_config.py` (added, +260/-0)
-```diff
-@@ -0,0 +1,260 @@
-+#!/usr/bin/env python3
-+"""Generate the infrastructure continuation config.
-+
-+Reads base_infrastructure.yml, keeps the workflow jobs the pipeline
-+parameters select (dropping the others together with their entries in
-+requires lists) and names the workflow after the selection, so the CircleCI
-+UI and the GitHub checks show what a run does; pr-run=true runs end in -pr. Invoked by the generate-infrastructure-config job
-+of infrastructure.yml (the setup config) with the pipeline parameters.
-+
-+  rebuild-images test|build|all   the image set to rebuild and commit; none
-+  pin-product-base                re-pin the product images' Ubuntu base
-+  pr-run                          true: commit to the pipeline's branch;
-+                                  false: open a pull request (product base
-+                                  pins only, so rebuild-images none)
-+  security-check                  scan what the run builds or pins, or with
-+                                  nothing else selected all current images
-+"""
-+
-+import argparse
-+import sys
-+from typing import Any, Dict, List, Optional, Set, Tuple, Union
-+
-+import yaml
-+
-+WORKFLOW = "infrastructure"
-+REBUILDS = ("test", "build", "all", "none")
-+TEST_JOBS = ("aarch64-test-docker-image", "x64-test-docker-image", "build-test-docker-image-manifest")
-+BUILD_JOBS = (
-+    "aarch64-build-image",
-+    "x64-build-image",
-+    "build-ubuntu-build-image-manifest",
-+    "mirror-ubuntu-build-image",
-+)
-+PRODUCT_JOBS = ("product-base-amd64", "product-base-arm64")
-+CI_SCAN = "security-check-ci-images"
-+PRODUCT_SCAN = "security-check-product-base"
-+# The jobs that commit: the rebuilt images' tags (with the product base pins
-+# when they change), the product base pins alone, or a pull request of them.
-+COMMIT_IMAGES = "commit-image-tags"
-+COMMIT_PRODUCT = "pin-product-base"
-+PR_PRODUCT = "product-base-pr"
-+COMMITTERS = (COMMIT_IMAGES, COMMIT_PRODUCT, PR_PRODUCT)
-+PUSH_CONTEXT = "coredb-automated-push"
-+
-+JobEntry = Union[str, Dict[str, Any]]
-+
-+
-+def parse_bool(value: str) -> bool:
-+    if value not in ("true", "false"):
-+        raise argparse.ArgumentTypeError(f"expected 'true' or 'false', got {value!r}")
-+    return value == "true"
-+
-+
-+def selection_error(rebuild: str, product: bool, pr_run: bool, security: bool) -> Optional[str]:
-+    if rebuild not in REBUILDS:
-+        return f"rebuild-images must be one of {', '.join(REBUILDS)}, got {rebuild!r}"
-+    if rebuild == "none" and not product and not security:
-+        return (
-+            "nothing selected: rebuild-images is 'none', pin-product-base and "
-+            "security-check are false"
-+        )
-+    if not pr_run and rebuild != "none":
-+        return (
-+            "pr-run=false opens a pull request for the product base pins only; "
-+            "rebuilt images are committed to the branch the pipeline runs on "
-+            "(pr-run=true), so rebuild-images must be 'none'"
-+        )
-+    return None
-+
-+
-+def audit(rebuild: str, product: bool) -> bool:
-+    """Nothing to rebuild or pin: only security-check, of all current images."""
-+    return rebuild == "none" and not product
-+
-+
-+def kept_jobs(rebuild: str, product: bool, pr_run: bool, security: bool) -> Set[str]:
-+    test = rebuild in ("test", "all")
-+    build = rebuild in ("build", "all")
-+    keep: Set[str] = set()
-+    if not audit(rebuild, product):
-+        keep.update(("verify-push-access", "pin-ubuntu-bases"))
-+    if test or build:
-+        keep.update(("cancel-redundant-pipelines", COMMIT_IMAGES))
-+    if test:
-+        keep.update(TEST_JOBS)
-+    if build:
-+        keep.update(BUILD_JOBS)
-+    product_scope = product or (security and audit(rebuild, product))
-+    if product_scope:
-+        keep.update(PRODUCT_JOBS)
-+    if security:
-+        if test or build or audit(rebuild, product):
-+            keep.add(CI_SCAN)
-+        if product_scope:
-+            keep.add(PRODUCT_SCAN)
-+    if rebuild == "none" and product:
-+        keep.add(COMMIT_PRODUCT if pr_run else PR_PRODUCT)
-+    return keep
-+
-+
-+def workflow_name(rebuild: str, product: bool, pr_run: bool) -> str:
-+    """Named after the selection; a pr-run=true run (for a pull request
-+    branch) ends in -pr, as in the nightly and benchmarks pipelines."""
-+    if rebuild == "test":
-+        name = "build-test-docker-images"
-+    elif rebuild == "build":
-+        name = "build-ubuntu-build-images"
-+    elif rebuild == "all":
-+        name = "build-all-docker-images"
-+    elif product:
-+        name = "pin-product-base-image"
-+    else:
-+        name = "security-check-images"
-+    return f"{name}-pr" if pr_run else name
-+
-+
-+def entry_name(entry: JobEntry) -> str:
-+    if isinstance(entry, str):
-+        return entry
-+    [(job_type, job_config)] = entry.items()
-+    if job_config and "name" in job_config:
-+        return str(job_config["name"])
-+    return str(job_type)
-+
-+
-+def entry_config(entry: JobEntry) -> Dict[str, Any]:
-+    if isinstance(entry, str):
-+        return
-```
-
-**File**: `.circleci/infrastructure.yml` (modified, +64/-1003)
-```diff
-@@ -1,25 +1,22 @@
- version: 2.1
--# Infrastructure pipeline: rebuild test and/or Ubuntu build Docker images.
-+# Infrastructure pipeline — setup config: rebuild the CI Docker images,
-+# re-pin the product images' Ubuntu base, scan images with Trivy.
- #
--# Parameters (set when triggering the pipeline):
--#   rebuild-images = test | build | all   which image set to rebuild (default: all)
--#                  = none                 rebuild no image
--#   pin-product-base = true               also re-pin the product images' Ubuntu
--#                                         base and package snapshot (default: false)
-+# Like the testing and nightly pipelines this is a dynamic-config setup
-+# stage: generate-infrastructure-config keeps the jobs the parameters select
-+# from base_infrastructure.yml (see generate_infrastructure_config.py), names
-+# the workflow after the selection and continues the pipeline with it, so
-+# unselected jobs never occupy an executor. Combinations that make no sense
-+# fail here already.
- #
--# Each rebuild pins the Ubuntu base and package snapshot of the images it
--# builds anew (VERSIONS BUILD_BASE_* / TEST_BASE_*, see scripts/ci/image-pins.sh),
--# pin-product-base those of the product images (PRODUCT_BASE_*), which the
--# nightly and release pipelines build. Updated image tags and pins are
--# committed back to the triggering branch in a single commit: by the
--# commit-image-tags job after all manifest jobs are done, or by
--# pin-product-base when no image is rebuilt.
--#
--# Supersedes build_test_image.yml (kept for reference).
-+# The jobs, the flows and the required contexts are documented in
-+# base_infrastructure.yml, which declares the same parameters with the same
-+# defaults: trigger-time values carry over into the continued pipeline.
-+
-+setup: true
- 
- orbs:
--  aws-cli: circleci/aws-cli@4.1.1
--  aws-ecr: circleci/aws-ecr@9.0.1
-+  continuation: circleci/continuation@0.4.0
- 
- parameters:
-   rebuild-images:
-@@ -30,1004 +27,68 @@ parameters:
-   pin-product-base:
-     type: boolean
-     default: false
--    description: "Also re-pin the product images' Ubuntu base digest and package snapshot in VERSIONS (the nightly and release pipelines build these images). The pins go into the commit of the rebuilt images, or alone with rebuild-images 'none'."
--
--commands:
--  checkout-arangodb:
--    parameters:
--      destination:
--        type: string
--    steps:
--      - run:
--          name: Checkout ArangoDB
--          command: |
--            ssh-keyscan github.com >> ~/.ssh/known_hosts
--            mkdir -p << parameters.destination >>
--            cd << parameters.destination >>
--            git init
--            git remote add origin git@github.com:arangodb/arangodb.git
--            git fetch --depth 1 origin << pipeline.git.revision >>
--            git checkout << pipeline.git.revision >>
--
--  checkout-rta:
--    parameters:
--      destination:
--        type: string
--    steps:
--      - run:
--          name: Checkout RTA
--          command: |
--            ssh-keyscan github.com >> ~/.ssh/known_hosts
--            git clone git@github.com:arangodb/release-test-automation.git << parameters.destination >>
--
--  # Commits the currently-staged changes and pushes them back to the branch.
--  # The read-only checkout deploy key (added via add_ssh_keys) is already loaded
--  # into the ssh-agent, so the push must use a separate write-enabled deploy key
--  # from the `coredb-automated-push` context, provided as the base64-encoded
--  # private key in $GIT_WRITE_DEPLOY_KEY. IdentitiesOnly=yes alone is NOT enough:
--  # GitHub can still accept the read-only agent key first and then refuse the
--  # push ("marked as read only"). So the push also detaches the agent entirely
--  # (IdentityAgent=none) and ignores ~/.ssh/config (-F /dev/null), leaving the
--  # explicit -i write key as the only identity offered.
--  # Caller must `git add` the files first; a no-op (nothing staged) exits 0.
--  commit-and-push:
--    parameters:
--      message:
--        type: string
--    steps:
--      - run:
--          name: Commit and push via write deploy key
--          command: |
--            set -eu
--            cd /home/circleci/project
--            # Attribute the commit to whoever triggered the pipeline. CIRCLE_USERNAME
--            # is the triggering user's VCS login; the noreply email links the commit
--            # back to their GitHub account. Falls back to CircleCI for non-user
--            # (API/scheduled) triggers where CIRCLE_USERNAME is unset.
--            AUTHOR="${CIRCLE_USERNAME:-CircleCI}"
--            git config user.name "$AUTHOR"
--            git config user.email "${AUTHOR}@users.noreply.github.com"
--            if git diff --cached --quiet; then
--              echo "No changes to commit"
--              exit 0
--            fi
--            git commit -m "<< parameters.message >>"
--            install -m 700 -d ~/.ssh
--            if ! printf '%s' "$GIT_WRITE_DEPLOY_KEY" | base64 -d > ~/.ssh/id_write_deploy 2>/tmp/b64.er
-```
-
-**File**: `.circleci/templates/product-base-pins-pr.md` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+---
-+title: [{{version}}] Update the product image base pins to the {{snapshot_date}} snapshot
-+labels: 3 Build
-+---
-+The infrastructure pipeline found updates for the Ubuntu part of the product images (arangodb/core and arangodb/client-tools, without ArangoDB) since the pins of `{{branch}}`, pinned them in VERSIONS and recorded them in the CHANGELOG. The nightly and release pipelines of `{{branch}}` build the images with these pins.
-+
-+### Why
-+
-+{{why}}
-+
-+### Updated
-+
-+{{changes}}
-+
-+### Changelogs
-+
-+{{changelogs}}
-+
-+### Diff
-+
-+```diff
-+{{diff}}
-+```
-+
-+### CI
-+
-+{{ci}}
-+
-+Pipeline: {{run_url}}
-```
-
-**File**: `.circleci/tests_unit/test_check_copyright.py` (added, +181/-0)
-```diff
-@@ -0,0 +1,181 @@
-+"""
-+The copyright year check of the lint workflow (scripts/ci/check_copyright.py):
-+every ArangoDB copyright line of the sources must end in the year of the last
-+commit, on every branch.
-+
-+Run from the .circleci directory: python -m pytest tests_unit/test_check_copyright.py
-+"""
-+
-+import os
-+import re
-+import subprocess
-+import sys
-+from pathlib import Path
-+
-+import pytest
-+import yaml
-+
-+CIRCLECI = Path(__file__).parent.parent
-+ROOT = CIRCLECI.parent
-+SCRIPT = ROOT / "scripts" / "ci" / "check_copyright.py"
-+sys.path.insert(0, str(SCRIPT.parent))
-+
-+import check_copyright as cc  # noqa: E402
-+
-+HEADER = (
-+    "////////////////////////////////////////////////////////////////////////////////\n"
-+    "/// DISCLAIMER\n"
-+    "///\n"
-+    "/// Copyright {years} ArangoDB GmbH, Cologne, Germany\n"
-+    "/// Copyright 2004-2014 triAGENS GmbH, Cologne, Germany\n"
-+    "///\n"
-+    "////////////////////////////////////////////////////////////////////////////////\n"
-+)
-+
-+
-+def header(years):
-+    return HEADER.format(years=years)
-+
-+
-+@pytest.mark.parametrize("years, wrong", [("2014-2026", False), ("2026", False), ("2014-2024", True), ("2021", True)])
-+def test_findings(years, wrong):
-+    found = cc.findings(header(years).encode(), 2026)
-+    assert bool(found) == wrong
-+    if wrong:
-+        assert [(number, last) for number, _, last in found] == [(4, int(years[-4:]))]
-+
-+
-+@pytest.mark.parametrize(
-+    "line",
-+    [
-+        "Copyright© 2017-2024 ArangoDB GmbH. All rights reserved.",
-+        "// Copyright 2014-2024, ArangoDB GmbH",
-+        "// / Copyright 2025 ArangoDB Hyderabad, India",
-+        "# Copyright (c) 2014-2024 ArangoDB GmbH",
-+    ],
-+)
-+def test_variants(line):
-+    assert cc.findings(line.encode(), 2026)
-+
-+
-+def test_other_holders_and_lines_past_the_header():
-+    assert not cc.findings(b"// Copyright 2005, Google Inc.\n/// Copyright 2004-2014 triAGENS GmbH\n", 2026)
-+    assert not cc.findings(b"\n" * 30 + b"Copyright 2014-2024 ArangoDB GmbH\n", 2026)
-+
-+
-+@pytest.mark.parametrize(
-+    "before, after",
-+    [
-+        ("Copyright 2014-2024 ArangoDB GmbH, Cologne", "Copyright 2014-2026 ArangoDB GmbH, Cologne"),
-+        ("Copyright 2021 ArangoDB GmbH", "Copyright 2021-2026 ArangoDB GmbH"),
-+        ("Copyright 2026 ArangoDB GmbH", "Copyright 2026 ArangoDB GmbH"),
-+        ("Copyright© 2017-2024 ArangoDB GmbH.", "Copyright© 2017-2026 ArangoDB GmbH."),
-+        ("Copyright 2014 - 2024, ArangoDB GmbH", "Copyright 2014 - 2026, ArangoDB GmbH"),
-+    ],
-+)
-+def test_fix(before, after):
-+    content = f"// {before}\n/// Copyright 2004-2014 triAGENS GmbH\nbody\r\n".encode()
-+    fixed = cc.fix(content, 2026)
-+    assert fixed == f"// {after}\n/// Copyright 2004-2014 triAGENS GmbH\nbody\r\n".encode()
-+    assert not cc.findings(fixed, 2026)
-+
-+
-+def git(repo, *args, date="2026-06-01T12:00:00+00:00"):
-+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.com", GIT_COMMITTER_NAME="t",
-+               GIT_COMMITTER_EMAIL="t@example.com", GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date)
-+    return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True,
-+                          env=env).stdout.strip()
-+
-+
-+def commit(repo, files, date="2026-06-01T12:00:00+00:00"):
-+    for name, text in files.items():
-+        path = repo / name
-+        path.parent.mkdir(parents=True, exist_ok=True)
-+        path.write_text(text, encoding="utf-8")
-+    git(repo, "add", "-A")
-+    git(repo, "commit", "-q", "-m", "change", date=date)
-+
-+
-+def make_repo(path, files, date="2026-06-01T12:00:00+00:00"):
-+    path.mkdir(parents=True)
-+    git(path, "init", "-q")
-+    commit(path, files, date)
-+
-+
-+def check(work, *args):
-+    return subprocess.run([sys.executable, str(SCRIPT), *args], cwd=work, capture_output=True, text=True)
-+
-+
-+def reported(result):
-+    return sorted(set(re.findall(r"^  (\S+):\d+: ", result.stderr, re.M)))
-+
-+
-+FILES = {
-+    "lib/ok.cpp": header("2014-2026"),
-+    "lib/old.cpp": header("2014-2024"),
-+    "lib/single.cpp": header("2021"),
-+    "lib/none.cpp": "// no header\n",
-+    "lib/late.md": "\n" * 30 + "Copyright 2014-2024 ArangoDB GmbH\n",
-+    "3rdParty/x.c": header("2014-2024"),
-+    "js/node/node_modules/y/index.js": header("2014-2024"),
-+}
-+
-+
-+def test_the_whole_tree(tmp_path):
-+    """Every file counts, not only changed ones; third-party code and lines
-+    past the header do not."""
-+    work = tmp_path / "work"
-+    make_repo(work, FILES)
-+    result = check(work)
-+    assert result.returncode == 1, result.stdout + result.stderr
-+    assert reported(result) == ["lib/old.cpp", "lib/single.cpp"]
-+    assert "2 of 3 files do not end their ArangoDB copyright line in 2026" in result.stderr
-+    fixed = check(work, "--fix")
-+    assert fixed.returncode == 0, fixed.stderr
-+    assert "Copyright 2021-2026 ArangoDB GmbH" in (work / "lib" / "single.cpp").read_text(encoding="utf-8")
-+    assert (work / "3rdParty" / "x.c"
-```
-
-**File**: `.circleci/tests_unit/test_generate_infrastructure_config.py` (added, +220/-0)
-```diff
-@@ -0,0 +1,220 @@
-+"""
-+Tests for generate_infrastructure_config.py: the infrastructure pipeline keeps
-+exactly the jobs its parameters select, and every generated graph holds the
-+invariants the commits rely on (one committing job, the product base pins
-+committed only after the product-base jobs and the product base scan).
-+
-+Run from the .circleci directory:
-+    python -m pytest tests_unit/test_generate_infrastructure_config.py
-+"""
-+
-+import argparse
-+import copy
-+import itertools
-+import re
-+from pathlib import Path
-+
-+import pytest
-+import yaml
-+
-+import generate_infrastructure_config as gen
-+
-+CIRCLECI = Path(__file__).parent.parent
-+BASE = yaml.safe_load((CIRCLECI / "base_infrastructure.yml").read_text(encoding="utf-8"))
-+SETUP = yaml.safe_load((CIRCLECI / "infrastructure.yml").read_text(encoding="utf-8"))
-+
-+ALWAYS = {"verify-push-access", "pin-ubuntu-bases"}
-+REBUILD = {"cancel-redundant-pipelines", "commit-image-tags"}
-+TEST = set(gen.TEST_JOBS)
-+BUILD = set(gen.BUILD_JOBS)
-+PRODUCT = set(gen.PRODUCT_JOBS)
-+
-+
-+def args(rebuild, product, pr_run, security):
-+    return argparse.Namespace(
-+        rebuild_images=rebuild, pin_product_base=product, pr_run=pr_run, security_check=security
-+    )
-+
-+
-+def generate(rebuild, product, pr_run=True, security=False):
-+    return gen.generate(copy.deepcopy(BASE), args(rebuild, product, pr_run, security))
-+
-+
-+def jobs(config, name):
-+    return {gen.entry_name(entry): entry for entry in config["workflows"][name]["jobs"]}
-+
-+
-+def requires(entry):
-+    return {gen.dep_name(dep): gen.dep_statuses(dep) for dep in gen.entry_config(entry).get("requires", [])}
-+
-+
-+VALID = [
-+    combo
-+    for combo in itertools.product(gen.REBUILDS, (False, True), (False, True), (False, True))
-+    if gen.selection_error(*combo) is None
-+]
-+
-+
-+@pytest.mark.parametrize(
-+    "combo, expected, name",
-+    [
-+        (("test", False, True, False), ALWAYS | REBUILD | TEST, "build-test-docker-images-pr"),
-+        (("build", False, True, False), ALWAYS | REBUILD | BUILD, "build-ubuntu-build-images-pr"),
-+        (("all", False, True, False), ALWAYS | REBUILD | TEST | BUILD, "build-all-docker-images-pr"),
-+        (("all", True, True, False), ALWAYS | REBUILD | TEST | BUILD | PRODUCT, "build-all-docker-images-pr"),
-+        (
-+            ("all", True, True, True),
-+            ALWAYS | REBUILD | TEST | BUILD | PRODUCT | {gen.CI_SCAN, gen.PRODUCT_SCAN},
-+            "build-all-docker-images-pr",
-+        ),
-+        (("test", False, True, True), ALWAYS | REBUILD | TEST | {gen.CI_SCAN}, "build-test-docker-images-pr"),
-+        (("none", True, True, False), ALWAYS | PRODUCT | {"pin-product-base"}, "pin-product-base-image-pr"),
-+        (("none", True, False, False), ALWAYS | PRODUCT | {"product-base-pr"}, "pin-product-base-image"),
-+        (
-+            ("none", True, False, True),
-+            ALWAYS | PRODUCT | {gen.PRODUCT_SCAN, "product-base-pr"},
-+            "pin-product-base-image",
-+        ),
-+        (("none", False, True, True), PRODUCT | {gen.CI_SCAN, gen.PRODUCT_SCAN}, "security-check-images-pr"),
-+        (("none", False, False, True), PRODUCT | {gen.CI_SCAN, gen.PRODUCT_SCAN}, "security-check-images"),
-+    ],
-+)
-+def test_selection(combo, expected, name):
-+    config, workflow = generate(*combo)
-+    assert workflow == name
-+    assert list(config["workflows"]) == [name]
-+    assert set(jobs(config, name)) == expected
-+
-+
-+@pytest.mark.parametrize(
-+    "combo, message",
-+    [
-+        (("none", False, True, False), "nothing selected"),
-+        (("none", False, False, False), "nothing selected"),
-+        (("test", False, False, False), "rebuild-images must be 'none'"),
-+        (("all", True, False, True), "rebuild-images must be 'none'"),
-+    ],
-+)
-+def test_rejected_selection(combo, message):
-+    with pytest.raises(ValueError, match=message):
-+        generate(*combo)
-+
-+
-+@pytest.mark.parametrize("combo", VALID, ids=lambda c: "-".join(map(str, c)))
-+def test_every_selection_is_consistent(combo):
-+    config, name = generate(*combo)
-+    entries = jobs(config, name)
-+    defined = set(config["jobs"])
-+    for job, entry in entries.items():
-+        job_type = entry if isinstance(entry, str) else next(iter(entry))
-+        assert job_type in defined, f"{job}: no job {job_type}"
-+        for dep in requires(entry):
-+            assert dep in entries, f"{job} requires {dep}, which is not in the workflow"
-+    rebuild, product, pr_run, security = combo
-+    committers = [job for job in gen.COMMITTERS if job in entries]
-+    if rebuild != "none":
-+        assert committers == ["commit-image-tags"]
-+    elif product:
-+        assert committers == (["pin-product-base"] if pr_run else ["product-base-pr"])
-+    else:
-+        assert committers == []
-+    for job in committers:
-+        deps = requires(entries[job])
-+        if product:
-+            assert set(gen.PRODUCT_JOBS) <= set(deps), job
-+        if security and product:
-+            assert deps[gen.PRODUCT_SCAN]
-```
-
----
-
-### Incident Patch 3: `3f43170f` (2026-12-14)
-**Commit Message**: Merge pull request #23909 from arangodb/feature/security-logging-logcontext
-
-Make sure all security log messages have relevant LogContext values
-
-**File**: `arangod/GeneralServer/CommTask.cpp` (modified, +34/-0)
-```diff
-@@ -39,8 +39,10 @@
- #include "GeneralServer/RestHandler.h"
- #include "GeneralServer/RequestTimingData.h"
- #include "GeneralServer/ServerSecurityFeature.h"
-+#include "Logger/LogContext.h"
- #include "Logger/LogMacros.h"
- #include "Logger/LogSecurity.h"
-+#include "Logger/LogStructuredParamsAllowList.h"
- #include "Replication/ReplicationFeature.h"
- #include "Rest/GeneralResponse.h"
- #include "RestServer/ApiRecordingFeature.h"
-@@ -876,6 +878,38 @@ void CommTask::processCorsOptions(std::unique_ptr<GeneralRequest> req,
-   sendResponse(std::move(resp), stealTimingData(req->messageId()));
- }
- 
-+CommTask::Flow CommTask::authenticateAndPrepare(GeneralRequest& req,
-+                                                RequestTimingData& timing,
-+                                                ServerState::Mode mode) {
-+  // a RestHandler sets up its own LogContext only later, so add the URL for
-+  // the log messages written until then. the scope must end before
-+  // executeRequest(): the scheduler carries the LogContext over into the
-+  // RestHandler, which would add the URL again.
-+  auto const logScope = LogContext::Accessor::ScopedValue(
-+      LogContext::makeValue().with<structuredParams::UrlName>(req.fullUrl()));
-+
-+  // scrape the auth headers to determine and authenticate the user
-+  auto authToken = checkAuthHeader(req, mode);
-+
-+  // We want to separate superuser token traffic:
-+  if (req.authenticated() && req.user().empty()) {
-+    timing.superuser = true;
-+  }
-+
-+  // first check whether we allow the request to continue
-+  if (prepareExecution(authToken, req, mode) != Flow::Continue) {
-+    return Flow::Abort;  // prepareExecution sends the error message
-+  }
-+
-+  // gzip-uncompress / zlib-deflate / lz4-uncompress
-+  if (Result res = handleContentEncoding(req); res.fail()) {
-+    sendErrorResponse(contentEncodingErrorCode(res), req.contentTypeResponse(),
-+                      req.messageId(), res.errorNumber(), res.errorMessage());
-+    return Flow::Abort;
-+  }
-+  return Flow::Continue;
-+}
-+
- auth::TokenCache::Entry CommTask::checkAuthHeader(GeneralRequest& req,
-                                                   ServerState::Mode mode) {
-   bool found;
-```
-
-**File**: `arangod/GeneralServer/CommTask.h` (modified, +9/-5)
-```diff
-@@ -113,10 +113,11 @@ class CommTask : public std::enable_shared_from_this<CommTask> {
- 
-   enum class Flow : bool { Continue = true, Abort = false };
- 
--  /// Must be called before calling executeRequest, will add an error
--  /// response if execution is supposed to be aborted
--  Flow prepareExecution(auth::TokenCache::Entry const&, GeneralRequest&,
--                        ServerState::Mode mode);
-+  /// Authenticates the request, checks whether it may be executed and
-+  /// decompresses its body. Must be called before calling executeRequest,
-+  /// will send an error response if execution is supposed to be aborted.
-+  Flow authenticateAndPrepare(GeneralRequest&, RequestTimingData&,
-+                              ServerState::Mode mode);
- 
-   /// Must be called from sendResponse, before response is rendered
-   void finishExecution(GeneralResponse&, std::string const& cors) const;
-@@ -152,6 +153,10 @@ class CommTask : public std::enable_shared_from_this<CommTask> {
-   void processCorsOptions(std::unique_ptr<GeneralRequest> req,
-                           std::string const& origin);
- 
-+ private:
-+  Flow prepareExecution(auth::TokenCache::Entry const&, GeneralRequest&,
-+                        ServerState::Mode mode);
-+
-   /// check authentication headers
-   auth::TokenCache::Entry checkAuthHeader(GeneralRequest& request,
-                                           ServerState::Mode mode);
-@@ -163,7 +168,6 @@ class CommTask : public std::enable_shared_from_this<CommTask> {
-   static rest::ResponseCode contentEncodingErrorCode(
-       Result const& res) noexcept;
- 
-- private:
-   void handleRequestStartup(std::shared_ptr<RestHandler>);
-   void handleRequestSync(std::shared_ptr<RestHandler>);
-   bool handleRequestAsync(std::shared_ptr<RestHandler>,
-```
-
-**File**: `arangod/GeneralServer/H2CommTask.cpp` (modified, +3/-20)
-```diff
-@@ -693,26 +693,9 @@ void H2CommTask<T>::processRequest(Stream& stream,
- 
-   ServerState::Mode mode = ServerState::mode();
- 
--  // scrape the auth headers to determine and authenticate the user
--  auto authToken = this->checkAuthHeader(*req, mode);
--
--  // We want to separate superuser token traffic:
--  if (req->authenticated() && req->user().empty()) {
--    td.superuser = true;
+-int directionFilterBits(EdgeDirection direction) {
+-  switch (direction) {
+-    case EdgeDirection::kInbound:
+-      return 1;
+-    case EdgeDirection::kOutbound:
+-      return 2;
+-    case EdgeDirection::kAny:
+-      return 3;
 -  }
--
--  // first check whether we allow the request to continue
--  CommTask::Flow cont = this->prepareExecution(authToken, *req, mode);
--  if (cont != CommTask::Flow::Continue) {
--    return;  // prepareExecution sends the error message
--  }
--
--  // gzip-uncompress / zlib-deflate / lz4-uncompress
--  if (Result res = this->handleContentEncoding(*req); res.fail()) {
--    this->sendErrorResponse(this->contentEncodingErrorCode(res),
--                            req->contentTypeResponse(), messageId,
--                            res.errorNumber(), res.errorMessage());
--    return;
-+  if (this->authenticateAndPrepare(*req, td, mode) !=
-+      CommTask::Flow::Continue) {
-+    return;  // authenticateAndPrepare sends the error message
-   }
- 
-   // create a handler and execute
-```
-
-**File**: `arangod/GeneralServer/HttpCommTask.cpp` (modified, +3/-21)
-```diff
-@@ -617,27 +617,9 @@ void HttpCommTask<T>::doProcessRequest() {
- 
-   ServerState::Mode mode = ServerState::mode();
- 
--  // scrape the auth headers to determine and authenticate the user
--  auto authToken = this->checkAuthHeader(*_request, mode);
--
--  // We want to separate superuser token traffic:
--  if (_request->authenticated() && _request->user().empty()) {
--    auto& td = this->timingData(1UL);
--    td.superuser = true;
--  }
--
--  // first check whether we allow the request to continue
--  CommTask::Flow cont = this->prepareExecution(authToken, *_request, mode);
--  if (cont != CommTask::Flow::Continue) {
--    return;  // prepareExecution sends the error message
--  }
--
--  // gzip-uncompress / zlib-deflate / lz4-uncompress
--  if (Result res = this->handleContentEncoding(*_request); res.fail()) {
--    this->sendErrorResponse(this->contentEncodingErrorCode(res),
--                            _request->contentTypeResponse(), 1,
--                            res.errorNumber(), res.errorMessage());
--    return;
-+  if (this->authenticateAndPrepare(*_request, this->timingData(1UL), mode) !=
-+      CommTask::Flow::Continue) {
-+    return;  // authenticateAndPrepare sends the error message
-   }
- 
-   {
-```
-
-**File**: `arangod/GeneralServer/RestHandler.cpp` (modified, +5/-3)
-```diff
-@@ -435,6 +435,11 @@ void RestHandler::handleExceptionPtr(std::exception_ptr eptr) noexcept try {
- }
- 
- auto RestHandler::runHandlerStateMachine() -> futures::Future<futures::Unit> {
-+  // set up before the authorization checks, so that their log messages (e.g.
-+  // RBAC cache hits) carry the request context, too
-+  auto const logScopeGuard =
-+      LogContext::Accessor::ScopedValue(makeSharedLogContextValue());
-+
-   auto fail = [&]() {
-     TRI_ASSERT(_state == HandlerState::FAILED);
-     _timingData.requestEnd = RequestTimingData::now();
-@@ -487,9 +492,6 @@ auto RestHandler::runHandlerStateMachine() -> futures::Future<futures::Unit> {
-     _sendResponseCallback(this);
-     co_return;
-   }
--  auto const logScopeGuard =
--      LogContext::Accessor::ScopedValue(makeSharedLogContextValue());
--
-   TRI_ASSERT(_state == HandlerState::PREPARE);
-   prepareEngine();
- 
-```
-
-**File**: `lib/Logger/LogContext.h` (modified, +4/-3)
-```diff
-@@ -34,15 +34,15 @@
- #include <thread>
- #include <type_traits>
- #include <utility>
--#include <vector>
- 
--#include "Basics/debugging.h"
-+#include "Assertions/Assert.h"
- 
- namespace arangodb {
- 
- namespace rest {
-+class CommTask;
- class RestHandler;
+-  THROW_ARANGO_EXCEPTION_MESSAGE(TRI_ERROR_INTERNAL,
+-                                 "invalid direction for match expression");
 -}
-+}  // namespace rest
+-
+-}  // namespace
  
- /// @brief LogContext allows to add thread-local contextual information which
- /// will automatically be included in all log messages.
-@@ -130,6 +130,7 @@ class LogContext {
-     // ScopedValues to be created in some inner function where they might cause
-     // significant performance overhead.
-     friend class arangodb::rest::RestHandler;
-+    friend class arangodb::rest::CommTask;
+ FilterBuilder::FilterBuilder(ExecutionPlan& plan, Ast* ast)
+     : _plan(plan), _ast(ast) {}
+@@ -62,6 +46,18 @@ AstNode* FilterBuilder::createPropertyAccess(Variable const* variable,
+       std::string_view(registered, property.size()));
+ }
  
-     friend struct LogContextTest;
-   };
++std::tuple<CalculationNode*, FilterNode*> FilterBuilder::createCalcFilter(
++    AstNode* root) {
++  Variable const* filterVar = _ast->variables()->createTemporaryVariable();
++  CalculationNode* calc = _plan.createNode<CalculationNode>(
++      &_plan, _plan.nextId(), std::make_unique<Expression>(_ast, root),
++      filterVar);
++  FilterNode* filter =
++      _plan.createNode<FilterNode>(&_plan, _plan.nextId(), filterVar);
++  filter->addDependency(calc);
++  return {calc, filter};
++}
++
+ std::tuple<CalculationNode*, FilterNode*> FilterBuilder::createPropertiesFilter(
+     Variable const* variable, std::vector<PropertyConstraint> const& properties,
+     std::optional<ExpressionRef> const& additionalFilter,
+@@ -90,61 +86,65 @@ std::tuple<CalculationNode*, FilterNode*> FilterBuilder::createPropertiesFilter(
+     root = _ast->createNodeValueBool(true);
+   }
+ 
+-  Variable const* filterVar = _ast->variables()->createTemporaryVariable();
+-  CalculationNode* calc = _plan.createNode<CalculationNode>(
+-      &_plan, _plan.nextId(), std::make_unique<Expression>(_ast, root),
+-      filterVar);
+-  FilterNode* filter =
+-      _plan.createNode<FilterNode>(&_plan, _plan.nextId(), filterVar);
+-  filter->addDependency(calc);
+-  return std::make_tuple(calc, filter);
++  return createCalcFilter(root);
++}
++
++std::tuple<CalculationNode*, FilterNode*> FilterBuilder::createSourceEdgeFilter(
++    Variable const* leftVertex, Variable const* edge, EdgeDirection direction) {
++  auto const leftIdEquals = [&](std::string_view edgeAttribute) {
++    return _ast->createNodeBinaryOperator(
++        NODE_TYPE_OPERATOR_BINARY_EQ, createPropertyAccess(leftVertex, "_id"),
++        createPropertyAccess(edge, edgeAttribute));
++  };
++  AstNode* root = nullptr;
++  switch (direction) {
++    case EdgeDirection::kOutbound:
++      root = leftIdEquals("_from");
++      break;
++    case EdgeDirection::kInbound:
++      root = leftIdEquals("_to");
++      break;
++    case EdgeDirection::kAny:
++      root = _ast->createNodeBinaryOperator(NODE_TYPE_OPERATOR_BINARY_OR,
++                                            leftIdEquals("_from"),
++                                            leftIdEquals("_to"));
++      break;
++  }
++  return createCalcFilter(root);
+ }
+ 
+-std::tuple<CalculationNode*, FilterNode*> FilterBuilder::createVertexEdgeFilter(
++std::tuple<CalculationNode*, FilterNode*> FilterBuilder::createEdgeTargetFilter(
+     Variable const* leftVertex, Variable const* edge,
+     Variable const* rightVertex, EdgeDirection direction) {
+-  AstNode* root = nullptr;
+-  int const bits = directionFilterBits(direction);
++  auto edgeEquals = [&](std::string_view edgeAttribute,
++                        Variable const* vertex) {
++    return _ast->createNodeBinaryOperator(
++        NODE_TYPE_OPERATOR_BINARY_EQ, createPropertyAccess(edge, edgeAttribute),
++        createPropertyAccess(vertex, "_id"));
++  };
++  auto pairedEndpoints = [&](std::string_view sourceAttribute,
++                             std::string_view targetAttribute) {
++    return _ast->createNodeBinaryOperator(
++        NODE_TYPE_OPERATOR_BINARY_AND, edgeEquals(sourceAttribute, leftVertex),
++        edgeEquals(targetAttribute, rightVertex));
++  };
+ 
+-  if (bits & 2) {
+-    auto leftVertexId = createPropertyAccess(leftVertex, "_id");
+-    auto rightVertexId = createPropertyAccess(rightVertex, "_id");
+-    auto edgeFrom = createPropertyAccess(edge, "_from");
+-    auto edgeTo = createPropertyAccess(edge, "_to");
+-    auto first = _ast->createNodeBinaryOperator(NODE_TYPE_OPERATOR_BINARY_EQ,
+-                                                leftVertexId, edgeFrom);
+-    auto second = _ast->createNodeBinaryOperator(NODE_TYPE_OPERATOR_BINARY_EQ,
+-                                                 edgeTo, rightVertexId);
+-    root = _ast->createNodeBinaryOperator(NODE_TYPE_OPERATOR_BINARY_AND, first,
+-                                          second);
+-  }
+-  if (bits & 1) {
+-    auto leftVertexId = createPropertyAccess(leftVertex, "_id");
+-    auto rightVertexId = createPropertyAccess(rightVertex, "_id");
+-    auto edgeFrom = createPropertyAccess(edge, "_from");
+-    auto edgeTo = createPropertyAccess(edge, "_to");
+-    auto first = _ast->createNodeBinaryOperator(NODE_TYPE_OPERATOR_BINARY_EQ,
+-                      
 ```
 
-**File**: `tests/CMakeLists.txt` (modified, +1/-0)
+**File**: `arangod/Aql/Match/FilterBuilder.h` (modified, +9/-1)
 ```diff
-@@ -265,6 +265,7 @@ set(ARANGODB_TESTS_SOURCES
-   Rest/PathMatchTest.cpp
-   RestHandler/RestAnalyzerHandlerTest.cpp
-   RestHandler/RestAuthHandlerTest.cpp
-+  RestHandler/RestHandlerLogContextTest.cpp
-   RestHandler/RestDocumentHandlerTest.cpp
-   RestHandler/RestUsersHandlerTest.cpp
-   RestHandler/RestVocbaseBaseHandlerTest.cpp
+@@ -56,11 +56,19 @@ class FilterBuilder {
+       std::optional<ExpressionRef> const& additionalFilter,
+       std::unordered_map<VariableId, Variable const*> const& subst);
+ 
+-  std::tuple<CalculationNode*, FilterNode*> createVertexEdgeFilter(
++  /// @brief Filter placed before the target vertex enumeration.
++  std::tuple<CalculationNode*, FilterNode*> createSourceEdgeFilter(
++      Variable const* leftVertex, Variable const* edge,
++      EdgeDirection direction);
++
++  /// @brief Filter placed after the target vertex enumeration.
++  std::tuple<CalculationNode*, FilterNode*> createEdgeTargetFilter(
+       Variable const* leftVertex, Variable const* edge,
+       Variable const* rightVertex, EdgeDirection direction);
+ 
+  private:
++  std::tuple<CalculationNode*, FilterNode*> createCalcFilter(AstNode* root);
++
+   ExecutionPlan& _plan;
+   Ast* _ast;
+ };
 ```
 
-**File**: `tests/RestHandler/RestHandlerLogContextTest.cpp` (added, +103/-0)
+**File**: `arangod/Aql/Match/RelationshipPatternBuilder.cpp` (modified, +14/-3)
 ```diff
-@@ -0,0 +1,103 @@
-+////////////////////////////////////////////////////////////////////////////////
-+/// DISCLAIMER
-+///
-+/// Copyright 2014-2026 ArangoDB GmbH, Cologne, Germany
-+///
-+/// Licensed under the Business Source License 1.1 (the "License");
-+/// you may not use this file except in compliance with the License.
-+/// You may obtain a copy of the License at
-+///
-+///     https://github.com/arangodb/arangodb/blob/devel/LICENSE
-+///
-+/// Unless required by applicable law or agreed to in writing, software
-+/// distributed under the License is distributed on an "AS IS" BASIS,
-+/// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+/// See the License for the specific language governing permissions and
-+/// limitations under the License.
-+///
-+/// Copyright holder is ArangoDB GmbH, Cologne, Germany
-+///
-+////////////////////////////////////////////////////////////////////////////////
+@@ -159,7 +159,18 @@ void RelationshipPatternBuilder::emitFixedLengthSingleCollection(
+ 
+   maybeQueueEdgeProjection(_projections, state.projections, edgeBinding, subst);
+ 
++  // Add the source–edge endpoint filter immediately after the edge
++  // variable becomes available, before processing the target vertex. This keeps
++  // the join condition close to the edge and prevents endpoint filters from
++  // being combined into a single AND expression after subsequent vertex loops.
+   Variable const* leftVertexVar = state.prevVar;
++  {
++    auto [srcCalc, srcFilter] =
++        _filters.createSourceEdgeFilter(leftVertexVar, edgeVar, edge.direction);
++    srcCalc->addDependency(state.previous);
++    state.previous = state.en = srcFilter;
++  }
 +
-+#include "gtest/gtest.h"
-+
-+#include "RestHandler/RestBaseHandler.h"
-+#include "IResearch/RestHandlerMock.h"
-+#include "Logger/LogMacros.h"
-+#include "Logger/Logger.h"
-+#include "Mocks/Servers.h"
-+#include "Mocks/TestLogger.h"
-+
-+using namespace arangodb;
-+
+   Variable const* rightVertexVar = nullptr;
+   Variable const* vertexDestinationVariable = nullptr;
+ 
+@@ -176,10 +187,10 @@ void RelationshipPatternBuilder::emitFixedLengthSingleCollection(
+         *target.vertex, targetOutputs.binding, state);
+   }
+ 
+-  auto [firstNode, lastNode] = _filters.createVertexEdgeFilter(
++  auto [tgtCalc, tgtFilter] = _filters.createEdgeTargetFilter(
+       leftVertexVar, edgeVar, rightVertexVar, edge.direction);
+-  firstNode->addDependency(state.previous);
+-  state.previous = state.en = lastNode;
++  tgtCalc->addDependency(state.previous);
++  state.previous = state.en = tgtFilter;
+   state.prevVar = rightVertexVar;
+ 
+   _paths.addPathEdge(state.pathEdges, edgeBinding.destination);
+```
+
+**File**: `tests/Aql/Match/BuilderTest.cpp` (modified, +242/-0)
+```diff
+@@ -27,6 +27,7 @@
+ #include "Aql/ExecutionNode/CalculationNode.h"
+ #include "Aql/ExecutionNode/EnumerateCollectionNode.h"
+ #include "Aql/ExecutionNode/ExecutionNode.h"
++#include "Aql/ExecutionNode/FilterNode.h"
+ #include "Aql/ExecutionNode/TraversalNode.h"
+ #include "Aql/ExecutionPlan.h"
+ #include "Aql/Expression.h"
+@@ -141,6 +142,247 @@ TEST_F(BuilderTest, fixedLengthSingleCollectionUsesEnumerateNotTraversal) {
+   EXPECT_GE(countNodesOfType(*plan, ExecutionNode::FILTER), 1U);
+ }
+ 
 +namespace {
-+// the authorization checks run before execute(); RBAC logs its cache hits
-+// from there, so these log messages must carry the request context too
-+class AuthorizationCheckLoggingHandler : public RestBaseHandler {
-+ public:
-+  using RestBaseHandler::RestBaseHandler;
 +
-+  char const* name() const override {
-+    return "AuthorizationCheckLoggingHandler";
++bool isAncestorOf(ExecutionNode const* ancestor, ExecutionNode const* node) {
++  while (node != nullptr) {
++    if (node == ancestor) {
++      return true;
++    }
++    auto const& deps = node->getDependencies();
++    if (deps.empty()) {
++      return false;
++    }
++    node = deps.front();
 +  }
-+  RequestLane lane() const override { return RequestLane::CLIENT_FAST; }
-+  RestStatus execute() override { return RestStatus::DONE; }
++  return false;
++}
 +
-+ protected:
-+  async<AuthenticationGrant> checkUserAuthentication() const override {
-+    co_return AuthenticationGrant::GRANTED;
++EnumerateCollectionNode* findEnumerateByOutName(ExecutionPlan const& plan,
++                                                std::string_view name) {
++  for (auto* node : enumerateCollections(plan)) {
++    if (node->outVariable() != nullptr && node->outVariable()->name == name) {
++      return node;
++    }
 +  }
-+  async<Result> checkApiVersionAccess() const override {
-+    LOG_SECURITY("0c7e1", DEBUG, Logger::AUTHORIZATION,
-+                 LogSecurity::AccessControl)
-+        << "api version check";
-+    co_return Result{};
-+  }
-+  async<Result> checkDatabaseAccess() const override {
-+    LOG_SECURITY("0c7e2", DEBUG, Logger::AUTHORIZATION,
-+                 LogSecurity::AccessControl)
-+        << "database check";
-+    co_return Result{};
-+  }
-+};
++  return nullptr;
++}
 +
-+class RestHandlerLogContextTest : public ::testing::Test {
-+ protected:
-+  RestHandlerLogContextTest() {
-+    appender->setLogLevel(Logger::AUTHORIZATION, LogLevel::DEBUG);
-+    _testLogger.restart(/*useJson*/ false, appender);
-+    // set after the server is constructed, as starting it resets log levels
-+    Logger::AUTHORIZATION.setLogLevel(LogLevel::DEBUG);
++CalculationNode* filterCalculation(FilterNode const* filter) {
++  auto const& deps = filter->getDependencies();
++  if (deps.size() != 1 ||
++      deps.front()->getType() != ExecutionNode::CALCULATION) {
++    return nullptr;
 +  }
-+  ~RestHandlerLogContextTest() override {
-+    Logger::AUTHORIZATION.setLogLevel(_oldLevel);
-+  }
++  return ExecutionNode::castTo<CalculationNode*>(deps.front());
++}
 +
-+  tests::mocks::MockRestServer server;
-+  LogLevel const _oldLevel = Logger::AUTHORIZATION.level();
-+  tests::ScopedTestLogger _testLogger;
-+  std::shared_ptr<tests::CapturingLogAppender> appender =
-+      std::make_shared<tests::CapturingLogAppender>();
-+};
++bool expressionMentionsAttribute(AstNode const* node, std::string_view attr) {
++  if (node == nullptr) {
++    return false;
++  }
++  if (node->type == NODE_TYPE_ATTRIBUTE_ACCESS &&
++      node->getStringView() == attr) {
++    return true;
++  }
++  for (size_t i = 0; i < node->numMembers(); ++i) {
++    if (expressionMentionsAttribute(node->getMemberUnchecked(i), attr)) {
++      return true;
++    }
++  }
++  return false;
++}
++
++FilterNode* findJoinFilterExcluding(ExecutionPlan const& plan,
++                                    std::string_view attrA,
++                                    std::string_view attrB,
++                                    std::string_view excluded) {
++  arangodb::containers::SmallVector<ExecutionNode*, 8> nodes;
++  plan.findNodesOfType(nodes, ExecutionNode::FILTER, true);
++  for (ExecutionNode* node : nodes) {
++    auto* filter = ExecutionNode::castTo<FilterNode*>(node);
++    auto* calc = filterCalculation(filter);
++    if (calc == nullptr || calc->expression() == nullptr) {
++      continue;
++    }
++    AstNode const* expr = calc->expression()->node();
++    if (expressionMentionsAttribute(expr, attrA) &&
++        expressionMentionsAttribute(expr, attrB) &&
++        !expressionMentionsAttribute(expr, excluded)) {
++      return filter;
++    }
++  }
++  return nullptr;
++}
++
++AstNode const* filterExpr(FilterNode const* filter) {
++  auto* calc = filterCalculation(filter);
++  if (calc == nullptr || calc->expression() == nullptr) {
++    return nullptr;
++  }
++  return calc->expression()->node();
++}
++
++bool allMembersHaveType(AstNode const* node, AstNodeType type) {
++  if (node == nullptr || node->numMembers() == 0) {
++    return false;
++  }
++  for (size_t i = 0; i < node->numMembers(); ++i) {
++    if (node->getMemberUnchecked(i)->type != type) {
++      return false;
++    }
++  }
++  return true;
++}
++
++void expectEndpointPlacement(ExecutionPlan const& plan,
++                             FilterNode const* sourceEdgeFilter,
++                             FilterNode const* edgeTargetFilter) {
++  auto* edgeEnum = findEnumerateByOutName(plan, "e");
++  auto* targetEnum = findEnumerateByOutName(plan, "w");
++  ASSERT_NE(nullptr, edgeEnum);
++  ASSERT_NE(nullptr, targetEnum);
++  ASSERT_NE(nullptr, sourceEdgeFilter);
++  ASSERT_NE(nullptr, edgeTargetFilter);
++  EXPECT_NE(sourceEdgeFilter, edgeTargetFilter);
++  EXPECT_TRUE(isAncestorOf(edgeEnum, sourceEdgeFilter));
++  EXPECT_TRUE(isAncestorOf(sourceEdgeFilter, targetEnum));
++  EXPECT_TRUE(isAncestorOf(targetEnum, edgeTargetFilter));
++}
++
 +}  // namespace
 +
-+TEST_F(RestHandlerLogContextTest,
-+       authorization_checks_log_with_request_context) {
-+  auto request =
-+      std::make_unique<GeneralRequestMock>(server.getSystemDatabase());
-+  request->setFullUrl("/_api/version?probe=1");
-+  request->setUser("alice");
-+  auto handler = std::make_shared<AuthorizationCheckLoggingHandler>(
-+      server.server(), request.release(), new GeneralResponseMock());
++// Apply the source edge filter before enumerating the target vertex,
++// followed by the edge target filter. Verified in the MATCH generated plan
++// without optimizer involvement.
++TEST_F(BuilderTest, fixedLengthEndpointFiltersPlacedEarliest) {
++  auto parsed =
++      parseMatch("MATCH (v :vc) -[ e :ec ]-> (w :vc) RETURN [v, e, w]");
++  auto plan = instantiatePlan(parsed);
++  ASSERT_NE(nullptr, plan);
 +
-+  handler->runHandler([](rest::RestHandler*) {});
-+
-+  EXPECT_EQ(appender->take(),
-+            (std::vector<std::string>{
-+                "{authorization} [arango-security-event-access-control] "
-+                "[url: /_api/version?probe=1] [username: alice] "
-+                "api version check\n",
-+                "{authorization} [arango-security-event-access-control] "
-+                "[url: /_api/version?probe=1] [username: alice] "
-+                "database check\n"}));
++  auto* sourceEdgeFilter =
++      findJoinFilterExcluding(*plan, "_id", "_from", "_to");
++  auto* edgeTargetFilter =
++      findJoinFilterExcluding(*plan, "_to", "_id", "_from");
++  ASSERT_NE(nullptr, sourceEdgeFilter);
++  ASSERT_NE(nullptr, edgeTargetFilter);
++  expectEndpointPlacement(*plan, sourceEdgeFilter, edgeTargetFilter);
++  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_EQ, filterExpr(sourceEdgeFilter)->type);
++  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_EQ, filterExpr(edgeTargetFilter)->type);
 +}
++
++TEST_F(BuilderTest, fixedLengthInboundEndpointFiltersPlacedEarliest) {
++  auto parsed =
++
+```
+
+**File**: `tests/Aql/Match/FilterBuilderTest.cpp` (modified, +73/-10)
+```diff
+@@ -49,6 +49,26 @@ class FilterBuilderTest : public ::testing::Test {
+   FilterBuilder filters{plan, &ast};
+ };
+ 
++AstNode const* exprRoot(CalculationNode const* calc) {
++  return calc->expression()->node();
++}
++
++bool mentionsAttr(AstNode const* node, std::string_view attr) {
++  if (node == nullptr) {
++    return false;
++  }
++  if (node->type == NODE_TYPE_ATTRIBUTE_ACCESS &&
++      node->getStringView() == attr) {
++    return true;
++  }
++  for (size_t i = 0; i < node->numMembers(); ++i) {
++    if (mentionsAttr(node->getMemberUnchecked(i), attr)) {
++      return true;
++    }
++  }
++  return false;
++}
++
+ }  // namespace
+ 
+ TEST_F(FilterBuilderTest, createPropertyAccessBuildsAttributeAccess) {
+@@ -83,30 +103,73 @@ TEST_F(FilterBuilderTest, createPropertiesFilterEqualsProperty) {
+   EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_EQ, calc->expression()->node()->type);
+ }
+ 
+-TEST_F(FilterBuilderTest, createVertexEdgeFilterOutboundIsAnd) {
++TEST_F(FilterBuilderTest, createSourceEdgeFilterOutboundIsEq) {
++  Variable const* left = ast.variables()->createTemporaryVariable();
++  Variable const* edge = ast.variables()->createTemporaryVariable();
++  auto [calc, filter] =
++      filters.createSourceEdgeFilter(left, edge, EdgeDirection::kOutbound);
++  AstNode const* expr = exprRoot(calc);
++  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_EQ, expr->type);
++  EXPECT_TRUE(mentionsAttr(expr, "_from"));
++  EXPECT_FALSE(mentionsAttr(expr, "_to"));
++}
++
++TEST_F(FilterBuilderTest, createSourceEdgeFilterInboundIsEq) {
++  Variable const* left = ast.variables()->createTemporaryVariable();
++  Variable const* edge = ast.variables()->createTemporaryVariable();
++  auto [calc, filter] =
++      filters.createSourceEdgeFilter(left, edge, EdgeDirection::kInbound);
++  AstNode const* expr = exprRoot(calc);
++  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_EQ, expr->type);
++  EXPECT_TRUE(mentionsAttr(expr, "_to"));
++  EXPECT_FALSE(mentionsAttr(expr, "_from"));
++}
++
++TEST_F(FilterBuilderTest, createSourceEdgeFilterAnyIsOr) {
++  Variable const* left = ast.variables()->createTemporaryVariable();
++  Variable const* edge = ast.variables()->createTemporaryVariable();
++  auto [calc, filter] =
++      filters.createSourceEdgeFilter(left, edge, EdgeDirection::kAny);
++  AstNode const* expr = exprRoot(calc);
++  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_OR, expr->type);
++  EXPECT_TRUE(mentionsAttr(expr, "_from"));
++  EXPECT_TRUE(mentionsAttr(expr, "_to"));
++}
++
++TEST_F(FilterBuilderTest, createEdgeTargetFilterOutboundIsEq) {
+   Variable const* left = ast.variables()->createTemporaryVariable();
+   Variable const* edge = ast.variables()->createTemporaryVariable();
+   Variable const* right = ast.variables()->createTemporaryVariable();
+-  auto [calc, filter] = filters.createVertexEdgeFilter(
++  auto [calc, filter] = filters.createEdgeTargetFilter(
+       left, edge, right, EdgeDirection::kOutbound);
+-  ASSERT_NE(nullptr, calc->expression()->node());
+-  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_AND, calc->expression()->node()->type);
++  AstNode const* expr = exprRoot(calc);
++  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_EQ, expr->type);
++  EXPECT_TRUE(mentionsAttr(expr, "_to"));
++  EXPECT_FALSE(mentionsAttr(expr, "_from"));
+ }
+ 
+-TEST_F(FilterBuilderTest, createVertexEdgeFilterInboundIsAnd) {
++TEST_F(FilterBuilderTest, createEdgeTargetFilterInboundIsEq) {
+   Variable const* left = ast.variables()->createTemporaryVariable();
+   Variable const* edge = ast.variables()->createTemporaryVariable();
+   Variable const* right = ast.variables()->createTemporaryVariable();
+-  auto [calc, filter] = filters.createVertexEdgeFilter(left, edge, right,
++  auto [calc, filter] = filters.createEdgeTargetFilter(left, edge, right,
+                                                        EdgeDirection::kInbound);
+-  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_AND, calc->expression()->node()->type);
++  AstNode const* expr = exprRoot(calc);
++  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_EQ, expr->type);
++  EXPECT_TRUE(mentionsAttr(expr, "_from"));
++  EXPECT_FALSE(mentionsAttr(expr, "_to"));
+ }
+ 
+-TEST_F(FilterBuilderTest, createVertexEdgeFilterAnyIsOr) {
++TEST_F(FilterBuilderTest, createEdgeTargetFilterAnyIsOr) {
+   Variable const* left = ast.variables()->createTemporaryVariable();
+   Variable const* edge = ast.variables()->createTemporaryVariable();
+   Variable const* right = ast.variables()->createTemporaryVariable();
+   auto [calc, filter] =
+-      filters.createVertexEdgeFilter(left, edge, right, EdgeDirection::kAny);
+-  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_OR, calc->expression()->node()->type);
++      filters.createEdgeTargetFilter(left, edge, right, EdgeDirection::kAny);
++  AstNode const* expr = exprRoot(calc);
++  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_OR, expr->type);
++  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_AND, expr->getMember(0)->type);
++  EXPECT_EQ(NODE_TYPE_OPERATOR_BINARY_AND, expr->getMember(1)->type);
++  EXPECT_TRUE(mentionsAttr(expr, "_from"));
++  EXPECT_TRUE(mentionsAttr(expr, "_to"));
+ }
+```
+
+**File**: `tests/js/client/aql/aql-match-statement.js` (modified, +219/-1)
+```diff
+@@ -1,5 +1,5 @@
+ /*jshint globalstrict:false, strict:false, maxlen: 500 */
+-/*global assertEqual, assertTrue, assertFalse, print, fail */
++/*global assertEqual, assertTrue, assertFalse, fail */
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+ /// DISCLAIMER
+@@ -1933,6 +1933,224 @@ function aqlMatchStatementTestSuite() {
+                 errors.ERROR_ARANGO_DATA_SOURCE_NOT_FOUND);
+         },
+ 
++        testEndpointFilterOutboundRejectsSourceNotFrom: function () {
++            // v1 is e0._to, so it must not match as an outbound source.
++            const rows = db._query(
++                "MATCH (a:vc {_key: 'v1'}) -[e:ec]-> (b:vc) RETURN [a._id, e._id, b._id]",
++                {},
++                options
++            ).toArray();
++            assertEqual([], rows);
++        },
++
++        testEndpointFilterAnyForwardOrientation: function () {
++            const rows = db._query(
++                "MATCH (a:vc {_key: 'v0'}) -[e:ec]- (b:vc {_key: 'v1'}) " +
++                "RETURN [a._id, e._id, b._id]",
++                {},
++                options
++            ).toArray();
++            assertEqual([["vc/v0", "ec/e0", "vc/v1"]], rows);
++        },
++
++        testEndpointFilterAnyReverseOrientation: function () {
++            const rows = db._query(
++                "MATCH (a:vc {_key: 'v1'}) -[e:ec]- (b:vc {_key: 'v0'}) " +
++                "RETURN [a._id, e._id, b._id]",
++                {},
++                options
++            ).toArray();
++            assertEqual([["vc/v1", "ec/e0", "vc/v0"]], rows);
++        },
++
++        testEndpointFilterAnyRejectsBothVerticesOnFrom: function () {
++            // Independently matching either endpoint would keep this row:
++            // both vertices equal e._from on a non-self-loop.
++            const rows = db._query(
++                "MATCH (a:vc {_key: 'v0'}) -[e:ec]- (b:vc {_key: 'v0'}) " +
++                "RETURN [a._id, e._id, b._id]",
++                {},
++                options
++            ).toArray();
++            assertEqual([], rows);
++        },
++
++        testEndpointFilterAnyRejectsBothVerticesOnTo: function () {
++            const rows = db._query(
++                "MATCH (a:vc {_key: 'v1'}) -[e:ec]- (b:vc {_key: 'v1'}) " +
++                "RETURN [a._id, e._id, b._id]",
++                {},
++                options
++            ).toArray();
++            assertEqual([], rows);
++        },
++
++        testEndpointFilterAnySelfLoopNoDuplicate: function () {
++            const rows = db._query(
++                "MATCH (a:vc {_key: 'v3'}) -[e:ec_loops]- (b:vc {_key: 'v3'}) " +
++                "RETURN [a._id, e._id, b._id]",
++                {},
++                options
++            ).toArray();
++            assertEqual([["vc/v3", "ec_loops/e3", "vc/v3"]], rows);
++        },
++
++        // MATCH itself must place endpoint filters at the earliest
++        // valid points, independent of optimizer rules.
++        testEndpointFiltersPlacedWithoutOptimizer: function () {
++            const noOpt = {
++                matchStatement: "experimental",
++                optimizer: { rules: ["-all"] },
++                verbosePlans: true
++            };
++            const explain = function (query) {
++                return db._createStatement({query, options: noOpt}).explain();
++            };
++            const byId = function (nodes) {
++                const map = {};
++                for (const n of nodes) {
++                    map[n.id] = n;
++                }
++                return map;
++            };
++            const isAncestor = function (nodesById, ancestorId, nodeId) {
++                let cur = nodeId;
++                const seen = {};
++                while (cur !== undefined && cur !== null && !seen[cur]) {
++                    if (cur === ancestorId) {
++                        return true;
++                    }
++                    seen[cur] = true;
++                    const n = nodesById[cur];
++                    if (!n || !n.dependencies || n.dependencies.length === 0) {
++                        return false;
++                    }
++                    cur = n.dependencies[0];
++                }
++                return false;
++            };
++            const findEnum = function (nodes, outName) {
++                return nodes.find(n => n.type === "EnumerateCollectionNode" &&
++                    n.outVariable && n.outVariable.name === outName);
++            };
++            const findCalc = function (nodes, pred) {
++                return nodes.find(n => n.type === "CalculationNode" &&
++                    n.expression && pred(n.expression));
++            };
++            const mentions = function (expr, attr) {
++                if (!expr) {
++                    return false;
++                }
++                if (expr.type === "attribute access" && expr.name === attr) {
++                    return true;
++                }
++                if (Array.isArray(expr.subNodes)) {
++                    return
+```
+
+---
+
+### Incident Patch 2: `47e2782b` (2026-12-15)
+**Commit Message**: Merge pull request #23910 from arangodb/bug-fix/cor-1109-modification-executor-offset-counts-consumed-rows
+
+[COR-1109] ModificationExecutor offset skip with ignoreErrors counts only successful writes
+
+**File**: `CHANGELOG` (modified, +4/-0)
+```diff
+@@ -90,6 +90,10 @@
+ 
+ * Upgrade jemalloc 5.3.0 -> 5.3.1
+ 
++* COR-1109: Fixed an issue where AQL queries using modification operations with 
++  ignoreErrors: true and a LIMIT offset could fail during execution when some 
++  operations were ignored due to errors.
++  
+ * BTS-2505: Fixed an issue where UPDATE, REPLACE, or REMOVE operations on a
+   SmartGraph edge, found through a join condition such as e._from == x._id or
+   e._to == x._id, could fail with error 1202 (document not found) when the
+```
+
+**File**: `tests/js/client/aql/aql-modify-limit-batch-noncluster.js` (modified, +169/-2)
+```diff
+@@ -49,15 +49,37 @@ function modificationLimitBatchSuite() {
+     return c;
+   };
+ 
+-  const runDuplicateKeyInsert = (limitClause) => {
++  const runDuplicateKeyInsert = (limitClause, queryOptions = {}) => {
+     db._drop(cn);
+     const c = db._create(cn);
+     const cursor = db._query(
+       `FOR i IN 0..9
+          INSERT { _key: TO_STRING(i % 5) } INTO ${cn}
+          OPTIONS { ignoreErrors: true }
+          ${limitClause}
+-         RETURN i`
++         RETURN i`,
++      {},
++      queryOptions
++    );
++    return { c, cursor, result: cursor.toArray() };
++  };
++
++  // Collection starts with keys 0..4; REMOVE tries 0..9 so five succeed
++  // and five are ignored (document not found).
++  const runRemoveMissingKeys = (limitClause, queryOptions = {}) => {
++    db._drop(cn);
++    const c = db._create(cn);
++    for (let i = 0; i < 5; ++i) {
++      c.insert({ _key: String(i) });
++    }
++    const cursor = db._query(
++      `FOR i IN 0..9
++         REMOVE TO_STRING(i) IN ${cn}
++         OPTIONS { ignoreErrors: true }
++         ${limitClause}
++         RETURN i`,
++      {},
++      queryOptions
+     );
+     return { c, cursor, result: cursor.toArray() };
+   };
+@@ -226,6 +248,16 @@ function modificationLimitBatchSuite() {
+       assertEqual(2002, cursor.getExtra().stats.fullCount);
+     },
+ 
++    // Test offset counts consumed input rows, not just successful database writes.
++    testInsertIgnoreErrorsLimitOffset: function () {
++      const { c, cursor, result } = runDuplicateKeyInsert("LIMIT 6, 2");
++      assertEqual([6, 7], result);
++      assertEqual(5, c.count());
++      const stats = cursor.getExtra().stats;
++      assertEqual(5, stats.writesExecuted);
++      assertEqual(5, stats.writesIgnored);
++    },
++    
+     // LIMIT without offset — all ten ops still run.
+     testInsertIgnoreErrorsLimitCountOnly: function () {
+       const { c, cursor, result } = runDuplicateKeyInsert("LIMIT 2");
+@@ -242,6 +274,141 @@ function modificationLimitBatchSuite() {
+       assertEqual([4, 5, 6], result);
+       assertEqual(5, c.count());
+     },
++
++    // Offset larger than the number of successful writes.
++    testInsertIgnoreErrorsLimitOffsetPastSuccessfulWrites: function () {
++      const { c, result } = runDuplicateKeyInsert("LIMIT 8, 2");
++      assertEqual([8, 9], result);
++      assertEqual(5, c.count());
++    },
++    // All operations fail with ignoreErrors.
++    testInsertIgnoreErrorsAllFailWithLimit: function () {
++      db._drop(cn);
++      const c = db._create(cn);
++      for (let i = 0; i < 5; ++i) {
++        c.insert({ _key: String(i) });
++      }
++      const cursor = db._query(
++        `FOR i IN 0..9
++           INSERT { _key: TO_STRING(i % 5) } INTO ${cn}
++           OPTIONS { ignoreErrors: true }
++           LIMIT 6, 2
++           RETURN i`
++      );
++      assertEqual([6, 7], cursor.toArray());
++      assertEqual(5, c.count());
++      const stats = cursor.getExtra().stats;
++      assertEqual(0, stats.writesExecuted);
++      assertEqual(10, stats.writesIgnored);
++    },
++
++    // Without ignoreErrors, duplicate keys still error.
++    testInsertDuplicateKeyWithoutIgnoreErrors: function () {
++      db._drop(cn);
++      db._create(cn);
++      try {
++        db._query(
++          `FOR i IN 0..9
++             INSERT { _key: TO_STRING(i % 5) } INTO ${cn}
++             LIMIT 6, 2
++             RETURN i`
++        ).toArray();
++        fail();
++      } catch (err) {
++        assertEqual(errors.ERROR_ARANGO_UNIQUE_CONSTRAINT_VIOLATED.code, err.errorNum);
++      }
++    },
++
++    // Control: without LIMIT, ignoreErrors returns every input index.
++    testInsertIgnoreErrorsNoLimit: function () {
++      const { c, result } = runDuplicateKeyInsert("");
++      assertEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9], result);
++      assertEqual(5, c.count());
++    },
++
++    // Offset entirely within the successful writes.
++    // LIMIT 2 without an offset is covered above; this is LIMIT 2, 3.
++    testInsertIgnoreErrorsLimitOffsetWithinSuccessful: function () {
++      const { c, cursor, result } = runDuplicateKeyInsert("LIMIT 2, 3");
++      assertEqual([2, 3, 4], result);
++      assertEqual(5, c.count());
++      const stats = cursor.getExtra().stats;
++      assertEqual(5, stats.writesExecuted);
++      assertEqual(5, stats.writesIgnored);
++    },
++
++    // offset starts immediately after successful writes.
++    testInsertIgnoreErrorsLimitOffsetAtSuccessfulBoundary: function () {
++      const { c, cursor, result } = runDuplicateKeyInsert("LIMIT 5, 2");
++      assertEqual([5, 6], result);
++      assertEqual(5, c.count());
++      const stats = cursor.getExtra().stats;
++      assertEqual(5, stats.writesExecuted);
++      assertEqual(5, stats.writesIgnored);
++    },
++
++    // offset beyond the total number of input rows.
++    testInsertIgnoreErrorsLimitOffsetBeyondInput: function () {
++      const { c, cursor, result } = runDuplicateKeyInsert("LIMIT 12, 2");
++      assertEqual([], result);
++      assertEqual(5, c.count());
++      const stats =
+```
+
+---
+
+### Incident Patch 3: `897c0c06` (2026-12-15)
+**Commit Message**: Merge branch 'devel' into bug-fix/cor-1275-optimize-fixed-length-match-planning
+
+**File**: `.githooks/README.md` (modified, +2/-4)
+```diff
+@@ -24,10 +24,8 @@ on an outdated version of the files that `git commit -a` will add. The usage of
+ `git commit -a` is thus not supported with this pre-commit check (`git commit -a`
+ should be avoided for other reasons, too...).
+ 
+-To apply correct formatting, it is possible to run a
+-[script](../scripts/clang-format.sh) that we provide:
+-- `./scripts/clang-format.sh` in Bash on Linux and macOS
+-- `.\scripts\clang-format.ps1` in PowerShell on Windows (wrapper for `clang-format.sh`)
++To apply correct formatting, it is possible to run `./scripts/clang-format.sh`
++in Bash on Linux and macOS.
+ 
+ After running this script, the code should be correctly formatted. It is then
+ necessary to stage the formatting changes and commit again.
+```
+
+**File**: `3rdParty/CMakeLists.txt` (modified, +6/-15)
+```diff
+@@ -268,21 +268,12 @@ set(TZ_DATA_FILES ${TZ_DATA_FILES} PARENT_SCOPE)
+ 
+ add_custom_target(tzdata)
+ 
+-if (MSVC)
+-  add_custom_command(
+-    TARGET tzdata POST_BUILD
+-    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/bin/$<CONFIG>/tzdata
+-    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/tests/$<CONFIG>/tzdata
+-    COMMAND ${CMAKE_COMMAND} -E copy ${TZ_DATA_FILES} ${CMAKE_BINARY_DIR}/bin/$<CONFIG>/tzdata
+-    COMMAND ${CMAKE_COMMAND} -E copy ${TZ_DATA_FILES} ${CMAKE_BINARY_DIR}/tests/$<CONFIG>/tzdata)
+-else()
+-  add_custom_command(
+-    TARGET tzdata POST_BUILD
+-    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/bin/tzdata
+-    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/tests/tzdata
+-    COMMAND ${CMAKE_COMMAND} -E copy ${TZ_DATA_FILES} ${CMAKE_BINARY_DIR}/bin/tzdata
+-    COMMAND ${CMAKE_COMMAND} -E copy ${TZ_DATA_FILES} ${CMAKE_BINARY_DIR}/tests/tzdata)
+-endif()
++add_custom_command(
++  TARGET tzdata POST_BUILD
++  COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/bin/tzdata
++  COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_BINARY_DIR}/tests/tzdata
++  COMMAND ${CMAKE_COMMAND} -E copy ${TZ_DATA_FILES} ${CMAKE_BINARY_DIR}/bin/tzdata
++  COMMAND ${CMAKE_COMMAND} -E copy ${TZ_DATA_FILES} ${CMAKE_BINARY_DIR}/tests/tzdata)
+ 
+ ### Suppressing all warnings from external libs
+ add_compile_options(-w)
+```
+
+**File**: `arangod/Aql/AqlCall.cpp` (modified, +4/-4)
+```diff
+@@ -283,20 +283,20 @@ auto AqlCall::requestLessDataThan(AqlCall const& other) const noexcept -> bool {
+   return needsFullCount() == other.needsFullCount();
+ }
+ 
+-auto operator<<(std::ostream& out, AqlCall::LimitPrinter const& printer)
++auto operator<<(std::ostream& out, AqlCall::Limit const& limit)
+     -> std::ostream& {
+   return std::visit(
+       overload{[&out](size_t const& i) -> std::ostream& { return out << i; },
+                [&out](AqlCall::Infinity const&) -> std::ostream& {
+                  return out << "unlimited";
+                }},
+-      printer._limit);
++      limit);
+ }
+ 
+ auto operator<<(std::ostream& out, AqlCall const& call) -> std::ostream& {
+   return out << "{ skip: " << call.getOffset()
+-             << ", softLimit: " << AqlCall::LimitPrinter(call.softLimit)
+-             << ", hardLimit: " << AqlCall::LimitPrinter(call.hardLimit)
++             << ", softLimit: " << call.softLimit
++             << ", hardLimit: " << call.hardLimit
+              << ", fullCount: " << std::boolalpha << call.fullCount
+              << ", skipCount: " << call.getSkipCount() << " }";
+ }
+```
+
+**File**: `arangod/Aql/AqlCall.h` (modified, +1/-29)
+```diff
+@@ -50,34 +50,6 @@ struct AqlCall {
+   class Infinity {};
+   using Limit = std::variant<std::size_t, Infinity>;
+ 
+-  /**
+-   * @brief We need to implement this wrappter class only for a MSVC compiler
+-   * insufficency: For some reason (see bug-report here:
+-   * https://developercommunity.visualstudio.com/content/problem/1031281/improper-c4244-warning-in-variant-code.html)
+-   * the MSVC compiler decides on every operator<< usage if this implementation
+-   * could be used. This causes every operator<<(numberType) to test this
+-   * implementation (and discard it afterwards), however if the Number type is
+-   * too large, this will result in a valid compilation unit, emitting this
+-   * warning (possible dataloss e.g. double -> size_t), which is neither used
+-   * nor compiled, but the error is reported.
+-   * As we disallow any warnings in the build this will stop compilation here.
+-   *
+-   * Remove this as soon as the MSVC compiler is fixed.
+-   *
+-   * So this wrapper class will be wrapped arround every limit to print now.
+-   */
+-
+-  struct LimitPrinter {
+-    explicit LimitPrinter(Limit const& limit) : _limit(limit) {}
+-    ~LimitPrinter() = default;
+-
+-    // Never allow any kind of copying
+-    LimitPrinter(LimitPrinter const& other) = delete;
+-    LimitPrinter(LimitPrinter&& other) = delete;
+-
+-    Limit _limit;
+-  };
+-
+   AqlCall() = default;
+   // Replacements for struct initialization
+   // cppcheck-suppress *
+@@ -287,7 +259,7 @@ constexpr bool operator==(AqlCall const& left, AqlCall const& right) {
+          left.skippedRows == right.skippedRows;
+ }
+ 
+-auto operator<<(std::ostream& out, AqlCall::LimitPrinter const& limit)
++auto operator<<(std::ostream& out, AqlCall::Limit const& limit)
+     -> std::ostream&;
+ 
+ auto operator<<(std::ostream& out, AqlCall const& call) -> std::ostream&;
+```
+
+**File**: `arangod/Aql/AqlExecuteResult.cpp` (modified, +2/-10)
+```diff
+@@ -38,14 +38,6 @@
+ 
+ namespace arangodb::aql {
+ 
+-namespace {
+-// hack for MSVC
+-auto getStringView(velocypack::Slice slice) -> std::string_view {
+-  std::string_view ref = slice.stringView();
+-  return std::string_view(ref.data(), ref.size());
+-}
+-}  // namespace
+-
+ AqlExecuteResult::AqlExecuteResult(ExecutionState state, SkipResult skipped,
+                                    SharedAqlItemBlockPtr&& block)
+     : _state(state), _skipped(std::move(skipped)), _block(std::move(block)) {
+@@ -132,7 +124,7 @@ auto AqlExecuteResult::fromVelocyPack(velocypack::Slice const slice,
+       message += slice.typeName();
+       return Result(TRI_ERROR_TYPE_ERROR, std::move(message));
+     }
+-    auto value = getStringView(slice);
++    auto value = slice.stringView();
+     if (value == StaticStrings::AqlRemoteStateDone) {
+       return ExecutionState::DONE;
+     } else if (value == StaticStrings::AqlRemoteStateHasmore) {
+@@ -163,7 +155,7 @@ auto AqlExecuteResult::fromVelocyPack(velocypack::Slice const slice,
+       return Result(TRI_ERROR_TYPE_ERROR,
+                     "When deserializing AqlExecuteResult: Key is not a string");
+     }
+-    auto const key = getStringView(keySlice);
++    auto const key = keySlice.stringView();
+ 
+     if (auto propIt = expectedPropertiesFound.find(key);
+         ADB_LIKELY(propIt != expectedPropertiesFound.end())) {
+```
+
+**File**: `arangod/Aql/ExecutionNode/GraphNode.cpp` (modified, +0/-3)
+```diff
+@@ -424,9 +424,6 @@ GraphNode::GraphNode(ExecutionPlan* plan, velocypack::Slice base)
+   }
+ 
+   QueryContext& query = plan->getAst()->query();
+-  // MSVC did throw an internal compiler error with auto instead of std::string
+-  // here at the time of this writing (some MSVC 2019 14.25.28610). Could
+-  // reproduce it only in our CI, my local MSVC (same version) ran fine...
+   auto getAqlCollectionFromName =
+       [&](std::string const& name) -> aql::Collection& {
+     // if the collection was already existent in the query, addCollection will
+```
+
+**File**: `arangod/CMakeLists.txt` (modified, +0/-13)
+```diff
+@@ -27,19 +27,6 @@ include_directories(BEFORE SYSTEM ${ICU64_INCLUDE_DIR})
+ ## arangod executable
+ ################################################################################
+ 
+-if (MSVC AND NOT(SKIP_PACKAGING))
+-  generate_product_version(ProductVersionFiles
+-    NAME ${BIN_ARANGOD}
+-    FILE_DESCRIPTION ${ARANGODB_FRIENDLY_STRING}
+-    ICON ${ARANGO_ICON}
+-    COMPANY_NAME ${ARANGODB_PACKAGE_VENDOR}
+-    VERSION_MAJOR ${CPACK_PACKAGE_VERSION_MAJOR}
+-    VERSION_MINOR ${CPACK_PACKAGE_VERSION_MINOR}
+-    VERSION_PATCH ${CPACK_PACKAGE_VERSION_PATCH}
+-    VERSION_REVISION ${BUILD_ID}
+-  )
+-endif ()
+-
+ add_executable(${BIN_ARANGOD}
+   RestServer/arangod.cpp
+   ${ProductVersionFiles}
+```
+
+**File**: `arangod/GeneralServer/AcceptorTcp.cpp` (modified, +0/-6)
+```diff
+@@ -159,12 +159,6 @@ void AcceptorTcp<SocketType::Tcp>::asyncAccept() {
+   _acceptor.async_accept(socket, peer, withLogContext(std::move(handler)));
+ }
+ 
+-template<>
+-void AcceptorTcp<SocketType::Tcp>::performHandshake(
+-    std::shared_ptr<AsioSocket<SocketType::Tcp>> proto) {
+-  TRI_ASSERT(false);  // MSVC requires the implementation to exist
+-}
+-
+ namespace {
+ bool tls_h2_negotiated(SSL* ssl) {
+   const unsigned char* next_proto = nullptr;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23925** (2026-12-15): [COR-1109] [3.12] ModificationExecutor offset skip with ignoreErrors counts only successful writes (@pavanisharma-lanka)
+- **PR #23922** (2026-12-15): Remove Windows and macOS remnants (@mpoeter)
+- **PR #23920** (2026-12-16): [COR-1119] Prevent SORT RAND() LIMIT 1 from overcounting fullCount. (@avanthi-dundigala)
 - **PR #23916** (2026-12-14): [4.0.0] Update the product image base pins to the 2026-12-14 snapshot (@arangodb-coredb-infrastructure[bot])
 - **PR #23915** (2026-12-14): Use pipeline.trigger.type instead of the deprecated pipeline.trigger_source (@KVS85)
 - **PR #23914** (2026-12-14): [3.12] Use pipeline.trigger.type instead of the deprecated pipeline.trigger_source (@KVS85)
-- **PR #23911** (2026-12-14): [3.11.14] Update node modules: cross-spawn (eslint) to 6.0.10 (@KVS85)
-- **PR #23909** (2026-12-14): Make sure all security log messages have relevant LogContext values (@mpoeter)
-- **PR #23905** (2026-12-12): Remove the unused pebble binary from the Docker images (@MarkusReadius)
 
 ---
 
@@ -3320,29 +2684,23 @@ Make sure all security log messages have relevant LogContext values
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ResignShardLeadership.cpp
+## X. Empirical Invariant Guard in CHANGELOG
 
 **RULE**:
-When implementing operations in `arangod/Cluster/ResignShardLeadership.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `560f2c18`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1ffad07d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `arangod/Cluster/ResignShardLeadership.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    // An empty local leader means we were the leader ourselves, but only if it
-    // was set explicitly: after a restart it is empty without being touched,
-    // and Maintenance resigns every follower shard, which is no leader change.
-    bool const wasLeader = col->followers()->getLeaderTouched() &&
-                           col->followers()->getLeader().empty();
-    LOG_SECURITY_IF("7c3e2", INFO, Logger::MAINTENANCE,
-                    LogSecurity::ConfigurationChanges, wasLeader)
-        << "resigned leadership of shard '" << database << "/" << collection
-        << "'";
+* COR-1275: Improved query planning time for fixed-length MATCH patterns with 
+  multiple hops.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3352,7 +2710,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `560f2c18` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1ffad07d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

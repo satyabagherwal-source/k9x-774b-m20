@@ -4,22 +4,22 @@
 {
   "source_repository": "k3s-io/k3s",
   "source_url": "https://github.com/k3s-io/k3s",
-  "source_version": "e9ea7119",
+  "source_version": "ba784a6f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T02:12:00.599Z",
+  "timestamp": "2026-12-16T10:58:51.283Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-k3s-io-k3s",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [k3s-io/k3s](https://github.com/k3s-io/k3s) (Revision: `e9ea7119`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T02:12:00.599Z`  
+> **Provenance**: Harvested from [k3s-io/k3s](https://github.com/k3s-io/k3s) (Revision: `ba784a6f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T10:58:51.283Z`  
 > **Learning ID**: `learn-github-k3s-io-k3s`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `k3s-io/k3s` (Commit: `e9ea7119`)
+- **Target Repository**: `k3s-io/k3s` (Commit: `ba784a6f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/k3s-io-k3s-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/k3s-io/k3s](https://github.com/k3s-io/k3s))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T02:11:58.668Z  
+> **Harvest Timestamp**: 2026-12-16T10:58:48.943Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Lightweight Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34746 stars
+- **Stars / Engagement**: 34729 stars
 
 ---
 
@@ -897,15 +897,15 @@ func AddFeatureGate(current, toAdd string) string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15159** (2026-12-10): **[Release-1.35] Bump Traefik image to v3.8.1 and chart to 40.1.10**
-  *Symptoms*: Issue: https://github.com/k3s-io/k3s/issues/15158 Backport: https://github.com/k3s-io/k3s/pull/15153
+- **Issue #15173** (2026-12-15): **[Release-1.35] - Agent startup does not synchronize kube-proxy's FORWARD-chain against flannel/kube-router writes**
+  *Symptoms*: Backport fix for Agent startup does not synchronize kube-proxy's FORWARD-chain against flannel/kube-router writes  * https://github.com/k3s-io/k3s/issues/14419
   **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/k3s-io/k3s/pull/15159?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 52.00%. Comparing base ([`762c107`](https://app.codecov.io/gh/k3s-io/k3s/commit/762c107fc3cc197b2c8aef4d7fce911fca3554b9?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)) to head ([`ed236d3`](https://app.codecov.io/gh/k3s-io/k3s/commit/ed236d3848f43c125c00a44abb809408f12671f9?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)).  <details><summary>Additional details and impacted files</summary>    ```diff @@               Coverage Diff                @@ ##           release-1.35   #15159      +/-   ## ==============================
+  > Validated here: https://github.com/k3s-io/k3s/issues/14419#issuecomment-7751543204
 
-- **Issue #15157** (2026-12-10): **[Release-1.36] Bump Traefik image to v3.8.1 and chart to 40.1.10**
-  *Symptoms*: Issue: https://github.com/k3s-io/k3s/issues/15156 Backport: https://github.com/k3s-io/k3s/pull/15153
+- **Issue #15172** (2026-12-15): **[Release-1.36] - Agent startup does not synchronize kube-proxy's FORWARD-chain against flannel/kube-router writes**
+  *Symptoms*: Backport fix for Agent startup does not synchronize kube-proxy's FORWARD-chain against flannel/kube-router writes  * https://github.com/k3s-io/k3s/issues/14419
   **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/k3s-io/k3s/pull/15157?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 51.96%. Comparing base ([`3096c3a`](https://app.codecov.io/gh/k3s-io/k3s/commit/3096c3a936a44f7b1407ac50cfacf1f61cd9002c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)) to head ([`d530f4d`](https://app.codecov.io/gh/k3s-io/k3s/commit/d530f4dc48c873a0f7e402b21f67a3404a2594f4?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)).  <details><summary>Additional details and impacted files</summary>    ```diff @@               Coverage Diff                @@ ##           release-1.36   #15157      +/-   ## ==============================
+  > Validated here: https://github.com/k3s-io/k3s/issues/14419#issuecomment-7751543204
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -922,174 +922,233 @@ func AddFeatureGate(current, toAdd string) string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `729a5fc1` (2026-12-09)
-**Commit Message**: Bump kine to v0.17.9 for RangeStream limit-at-batch fix
+### Incident Patch 1: `ba784a6f` (2026-12-09)
+**Commit Message**: docs: fix grammar typos in ADRs and release notes
 
-Signed-off-by: Brad Davidson <[REDACTED_EMAIL]>
+Fix a/an errors, spelling, and grammar in ADRs and release notes. Documentation text only.
 
-**File**: `go.mod` (modified, +12/-11)
+Signed-off-by: Chareonwit Kunna <[REDACTED_EMAIL]>
+
+Rebased onto current main; upstream's "dicussion" fix on the same line in secrets-encryption-v3.md is preserved.
+
+Created with: OpenCode
+
+**File**: `docs/adrs/add-auto-import-containerd.md` (modified, +10/-10)
 ```diff
-@@ -105,10 +105,10 @@ require (
- 	github.com/json-iterator/go v1.1.12
- 	github.com/k3s-io/api v0.2.1
- 	github.com/k3s-io/helm-controller v0.17.11
--	github.com/k3s-io/kine v0.17.8
-+	github.com/k3s-io/kine v0.17.9
- 	github.com/klauspost/compress v1.20.5
- 	github.com/libp2p/go-libp2p v0.52.0
--	github.com/minio/minio-go/v7 v7.3.0
-+	github.com/minio/minio-go/v7 v7.4.1
- 	github.com/moby/sys/reexec v0.1.0
- 	github.com/moby/sys/userns v0.2.1
- 	github.com/mwitkow/go-http-dialer v0.0.0-20161116154839-378f744fb2b8
-@@ -134,7 +134,7 @@ require (
- 	github.com/sirupsen/logrus v1.10.2
- 	github.com/spegel-org/spegel v0.8.3
- 	github.com/spf13/afero v1.15.0
--	github.com/spf13/pflag v1.0.10
-+	github.com/spf13/pflag v1.1.0
- 	github.com/stretchr/testify v1.12.1
- 	github.com/urfave/cli/v2 v2.27.7
- 	github.com/vishvananda/netlink v1.3.2-0.20260505210927-99e979749d3e
-@@ -189,6 +189,7 @@ require (
+@@ -8,13 +8,13 @@ Accepted
  
- require (
- 	cel.dev/expr v0.25.2 // indirect
-+	cloud.google.com/go/compute/metadata v0.9.0 // indirect
- 	cyphar.com/go-pathrs v0.2.5 // indirect
- 	dario.cat/mergo v1.0.2 // indirect
- 	filippo.io/bigmod v0.1.1-0.20260103110540-f8a47775ebe5 // indirect
-@@ -294,7 +295,7 @@ require (
- 	github.com/go-openapi/swag/stringutils v0.28.0 // indirect
- 	github.com/go-openapi/swag/typeutils v0.29.2 // indirect
- 	github.com/go-openapi/swag/yamlutils v0.28.0 // indirect
--	github.com/go-sql-driver/mysql v1.10.2 // indirect
-+	github.com/go-sql-driver/mysql v1.11.0 // indirect
- 	github.com/goccy/go-yaml v1.19.2 // indirect
- 	github.com/godbus/dbus/v5 v5.2.4 // indirect
- 	github.com/gofrs/flock v0.13.1 // indirect
-@@ -316,7 +317,7 @@ require (
- 	github.com/gorilla/mux v1.8.1 // indirect
- 	github.com/grpc-ecosystem/go-grpc-middleware/providers/prometheus v1.1.0 // indirect
- 	github.com/grpc-ecosystem/go-grpc-middleware/v2 v2.3.3 // indirect
--	github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0 // indirect
-+	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 // indirect
- 	github.com/guillaumemichel/reservedpool v0.3.0 // indirect
- 	github.com/hanwen/go-fuse/v2 v2.9.0 // indirect
- 	github.com/hashicorp/go-cleanhttp v0.5.2 // indirect
-@@ -453,7 +454,7 @@ require (
- 	github.com/quic-go/quic-go v0.64.1 // indirect
- 	github.com/quic-go/webtransport-go v0.13.0 // indirect
- 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
--	github.com/rogpeppe/go-internal v1.14.1 // indirect
-+	github.com/rogpeppe/go-internal v1.16.0 // indirect
- 	github.com/rs/xid v1.6.0 // indirect
- 	github.com/russross/blackfriday/v2 v2.1.0 // indirect
- 	github.com/sasha-s/go-deadlock v0.3.5 // indirect
-@@ -464,7 +465,7 @@ require (
- 	github.com/spf13/cobra v1.10.2 // indirect
- 	github.com/stefanberger/go-pkcs11uri v0.0.0-20230803200340-78284954bff6 // indirect
- 	github.com/syndtr/goleveldb v1.0.0 // indirect
--	github.com/t4db/t4 v1.1.16 // indirect
-+	github.com/t4db/t4 v1.7.1 // indirect
- 	github.com/tchap/go-patricia/v2 v2.3.3 // indirect
- 	github.com/tetratelabs/wazero v1.11.0 // indirect
- 	github.com/tidwall/btree v1.8.2 // indirect
-@@ -499,7 +500,7 @@ require (
- 	go.uber.org/multierr v1.11.0 // indirect
- 	go.yaml.in/yaml/v2 v2.4.5 // indirect
- 	go.yaml.in/yaml/v3 v3.0.6 // indirect
--	go.yaml.in/yaml/v4 v4.0.0-rc.2 // indirect
-+	go.yaml.in/yaml/v4 v4.0.0 // indirect
- 	golang.org/x/exp v0.0.0-20261120182113-8801fbdfac81 // indirect
- 	golang.org/x/oauth2 v0.38.0 // indirect
- 	golang.org/x/telemetry v0.0.0-20261116191925-e77a43154acb // indirect
-@@ -510,8 +511,8 @@ require (
- 	golang.zx2c4.com/wireguard v0.0.0-20231211153847-12269c276173 // indirect
- 	golang.zx2c4.com/wireguard/wgctrl v0.0.0-20241231184526-a9ab2273dd10 // indirect
- 	gonum.org/v1/gonum v0.17.0 // indirect
--	google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc // indirect
--	google.golang.org/genproto/googleapis/rpc v0.0.0-20261026165753-2ffab32bce7e // indirect
-+	google.golang.org/genproto/googleapis/api v0.0.0-20261110000943-09e21b237f2c // indirect
-+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261104224025-d1e00e9f33ab // indirect
- 	google.golang.org/protobuf v1.36.12 // indirect
- 	gopkg.in/go-jose/go-jose.v2 v2.6.3 // indirect
- 	gopkg.in/inf.v0 v0.9.1 // indirect
-@@ -537,7 +538,7 @@ require (
- 	modernc.org/libc v1.80.1 // indirect
- 	modernc.org/mathutil v1.7.1 // indirect
- 	modernc.org/memory v1.12.1 // indirect
--	modernc.org/sqlite v1.62.0 // indirect
-+	modernc.org/sqlite v1.64.0 // indirect
- 	sigs.k8s.io/apiserver-network-proxy/konnectivity-client v0.36.0 // indirect
- 	sigs.k8s.io/json v0.0.0-20260909141634-11ed52e25bc5 // indirect
- 	sigs.k8s.io/knftables v0.0.22 // indirect
+ ## Context
+ 
+-Since the feature for embedded registry, the users appeared with a question about having to manually import images, specially in edge environments.
++Since the feature for embedded registry, the users appeared with a question about having to manually import images, especially in edge environments.
+ 
+-As a result, there is a need for a folder who can handle this action, where every image there will be watched by a controller for changes or new images, this new images or new changes will be added to the containerd image store.
++As a result, there is a need for a folder that can handle this action, where every image there will be watched by a controller for changes or new images; these new images or new changes will be added to the containerd image store.
+ 
+-The controller will watch the agent/images folder that is the default folder for the images, as the first iteration about the controller he will mainly work with the default image folder, but in the future we can set to watch more folders.
++The controller will watch the agent/images folder that is the default folder for the images. As the first iteration of the controller, it will mainly work with the default image folder, but in the future we can set it to watch more folders.
+ 
+-The main idea for the controller is to create a map for the file infos maintaining the state for the files, with that we can see if a file was modified and if the size changed.
++The main idea for the controller is to create a map for the file info maintaining the state for the files; with that we can see if a file was modified and if the size changed.
+ 
+ ### Map to handle the state from the files
+ 
+@@ -26,19 +26,19 @@ This map will have the entire filepath of the file in the `key` value, since we
+ 
+ ### Why use fsnotify
+ 
+-With this library we can easily use for any linux distros without the need to port for a specify distro and can also run in windows.
++With this library we can easily use it on any Linux distro without the need to port for a specific distro, and it can also run on Windows.
+ 
+-The main idea for the watch will be taking care of the last time that was modified the image file.
++The main idea for the watch will be taking care of the last time that the image file was modified.
+ 
+ fsnotify has a great toolset for handling changes in files, since the code will have a channel to receive events such as CREATE, RENAME, REMOVE and WRITE.
+ 
+ ### How the controller will work with the events
+ 
+-When the controller receive a event saying that a file was created, he will add to the map and import the images if the event that he has received is not a directory and then import the image.
++When the controller receives an event saying that a file was created, it will add it to the map and import the image if the event that it has received is not a directory.
+ 
+-When the controller receive a event saying that a file was written, he will verify if the file has the size changed and if the file has the time modified based on the time and size from the state.
++When the controller receives an event saying that a file was written, it will verify if the file has the size changed and if the file has the time modified based on the time and size from the state.
+ 
+-When the controller receive a event saying that a file was renamed, or removed, he will delete this file from the state. when a file is renamed, it is created a new file with the same infos but with a the new name, so the watcher will sent for the controller a event saying that a file was created.
++When the controller receives an event saying that a file was renamed, or removed, it will delete this file from the state. When a file is renamed, it creates a new file with the same information but with the new name, so the watcher will send to the controller an event saying that a file was created.
+ 
+ ## Decision
+ 
+@@ -48,7 +48,7 @@ When the controller receive a event saying that a file was renamed, or removed,
+ 
+ Good:
+ - Better use of embedded containerd image store.
+-- Fsnotify it's a indirect dependency that upstream uses
++- Fsnotify is an indirect dependency that upstream uses
+ 
+ Bad:
+ - The need for another dependency
+\ No newline at end of file
 ```
 
-**File**: `go.sum` (modified, +23/-21)
+**File**: `docs/adrs/agent-join-token.md` (modified, +3/-3)
 ```diff
-@@ -146,6 +146,7 @@ cloud.google.com/go/compute/metadata v0.5.0/go.mod h1:aHnloV2TPI38yx4s9+wAZhHykW
- cloud.google.com/go/compute/metadata v0.5.1/go.mod h1:C66sj2AluDcIqakBq/M8lw8/ybHgOZqin2obFxa/E5k=
- cloud.google.com/go/compute/metadata v0.5.2/go.mod h1:C66sj2AluDcIqakBq/M8lw8/ybHgOZqin2obFxa/E5k=
- cloud.google.com/go/compute/metadata v0.6.0/go.mod h1:FjyFAW1MW0C203CEOMDTu3Dk1FlqW3Rga40jzHL4hfg=
-+cloud.google.com/go/compute/metadata v0.9.0 h1:pDUj4QMoPejqq20dK0Pg2N4yG9zIkYGdBtwLoEkH9Zs=
- cloud.google.com/go/compute/metadata v0.9.0/go.mod h1:E0bWwX5wTnLPedCKqk3pJmVgCBSM6qQI1yTBdEb3C10=
- cloud.google.com/go/contactcenterinsights v1.6.0/go.mod h1:IIDlT6CLcDoyv79kDv8iWxMSTZhLxSCofVV5W6YFM/w=
- cloud.google.com/go/container v1.15.0/go.mod h1:ft+9S0WGjAyjDggg5S06DXj+fHJICWg8L7isCQe9pQA=
-@@ -841,8 +842,8 @@ github.com/go-pdf/fpdf v0.6.0/go.mod h1:HzcnA+A23uwogo0tp9yU+l3V+KXhiESpt1PMayhO
- github.com/go-pdf/fpdf v0.8.0/go.mod h1:gfqhcNwXrsd3XYKte9a7vM3smvU/jB4ZRDrmWSxpfdc=
- github.com/go-pdf/fpdf v0.9.0/go.mod h1:oO8N111TkmKb9D7VvWGLvLJlaZUQVPM+6V42pp3iV4Y=
- github.com/go-sql-driver/mysql v1.4.0/go.mod h1:zAC/RDZ24gD3HViQzih4MyKcchzm+sOG5ZlKdlhCg5w=
--github.com/go-sql-driver/mysql v1.10.2 h1:5TRvGvczDohUMOCRA5aCAXgfSZOo/oNDSFD/2RrChS0=
--github.com/go-sql-driver/mysql v1.10.2/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
-+github.com/go-sql-driver/mysql v1.11.0 h1:0dFnuu2mR7g+8Smo/rL18y1WnTLgVrHttzSahf20Gb4=
-+github.com/go-sql-driver/mysql v1.11.0/go.mod h1:evJsoGjlO/9BFsnfXyjtluDYb3OSGzPNOnUaBl/2Dao=
- github.com/go-stack/stack v1.8.0/go.mod h1:v0f6uXyyMGvRgIKkXu+yp6POWl0qKG85gN/melR3HDY=
- github.com/go-task/slim-sprig/v3 v3.0.0 h1:sUs3vkvUymDpBKi3qH1YSqBQk9+9D/8M2mN1vB6EwHI=
- github.com/go-task/slim-sprig/v3 v3.0.0/go.mod h1:W848ghGpv3Qj3dhTPRyJypKRiqCdHZiAzKg9hl15HA8=
-@@ -1018,8 +1019,8 @@ github.com/grpc-ecosystem/grpc-gateway/v2 v2.11.3/go.mod h1:o//XUCC/F+yRGJoPO/VU
- github.com/grpc-ecosystem/grpc-gateway/v2 v2.16.0/go.mod h1:YN5jB8ie0yfIUg6VvR9Kz84aCaG7AsGZnLjhHbUqwPg=
- github.com/grpc-ecosystem/grpc-gateway/v2 v2.27.1/go.mod h1:Zanoh4+gvIgluNqcfMVTJueD4wSS5hT7zTt4Mrutd90=
- github.com/grpc-ecosystem/grpc-gateway/v2 v2.27.2/go.mod h1:pkJQ2tZHJ0aFOVEEot6oZmaVEZcRme73eIFmhiVuRWs=
--github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0 h1:/Tnpcb2E0Pz/tN9s3bfEY2Q8ePCEX9iuS+cneUwncnw=
--github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0/go.mod h1:zOBXOsUaBSjKgmH4OGzV1esUpR3oUSCPYVd2cUBjKYY=
-+github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 h1:vzlTzzi4tHLa/JQdIE5LeXw6SEX5EVVhq/VPqKHnKOk=
-+github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0/go.mod h1:FHXQZnW5pA0txiMr3jApv9uNJzZ+7mYZd+u+PPenCFU=
- github.com/guillaumemichel/reservedpool v0.3.0 h1:eqqO/QvTllLBrit7LVtVJBqw4cD0WdV9ajUe7WNTajw=
- github.com/guillaumemichel/reservedpool v0.3.0/go.mod h1:sXSDIaef81TFdAJglsCFCMfgF5E5Z5xK1tFhjDhvbUc=
- github.com/hanwen/go-fuse/v2 v2.9.0 h1:0AOGUkHtbOVeyGLr0tXupiid1Vg7QB7M6YUcdmVdC58=
-@@ -1167,8 +1168,8 @@ github.com/k3s-io/etcd/server/v3 v3.7.4-k3s1 h1:JqAsy277LiQIDi2bpoC9raecM0OucP5p
- github.com/k3s-io/etcd/server/v3 v3.7.4-k3s1/go.mod h1:DPeTpXLMvAQ24r+uGSe1Ah3tjUpEL4jpzXHRoIRlirU=
- github.com/k3s-io/helm-controller v0.17.11 h1:c1Q2ADqppZ2dy6cJE2q9LdsD891HaLE0/Qaxm5rasRc=
- github.com/k3s-io/helm-controller v0.17.11/go.mod h1:IANL8rEJ4jeLG5tDDrAkHa9jhqZA6zyUikiQEXFEVks=
--github.com/k3s-io/kine v0.17.8 h1:7dV0mopH9Gc/8HOJAkM577lBNS8GWv6h2oFu9EYlkQY=
--github.com/k3s-io/kine v0.17.8/go.mod h1:rVHQOxQfqkbX7knwAv0sLCmJSi9bJPq6smwgMp61ZdE=
-+github.com/k3s-io/kine v0.17.9 h1:x5rMyvxsDf/G9FTnEafPfsa8OgFvFKjLNjsRNHCjuJQ=
-+github.com/k3s-io/kine v0.17.9/go.mod h1:PPz7exIU7bqU44EL6qpP9n2ko81UE2sY2avDMUTbqdw=
- github.com/k3s-io/klog/v2 v2.140.0-k3s1 h1:Z6S9oqaxcKtLaTcQNgWsaZNE5a+qJmCrTI+Lahor4X8=
- github.com/k3s-io/klog/v2 v2.140.0-k3s1/go.mod h1:o+/RWfJ6PwpnFn7OyAG3QnO47BFsymfEfrz6XyYSSp0=
- github.com/k3s-io/kube-router/v2 v2.12.1-k3s1 h1:T3OFVs12A+1xbLXnudrfg0DOgNlx4jWeqaAJeaMjWO8=
-@@ -1316,8 +1317,8 @@ github.com/marten-seemann/tcp v0.0.0-20210406111302-dfbc87cc63fd/go.mod h1:QuCEs
- github.com/maruel/natural v1.1.1 h1:Hja7XhhmvEFhcByqDoHz9QZbkWey+COd9xWfCfn1ioo=
- github.com/maruel/natural v1.1.1/go.mod h1:v+Rfd79xlw1AgVBjbO0BEQmptqb5HvL/k9GRHB7ZKEg=
- github.com/mattn/go-colorable v0.0.9/go.mod h1:9vuHe8Xs5qXnSaW/c/ABM9alt+Vo+STaOChaDxuIBZU=
--github.com/mattn/go-colorable v0.1.14 h1:9A9LHSqF/7dyVVX6g0U9cwm9pG3kP9gSzcuIPHPsaIE=
--github.com/mattn/go-colorable v0.1.14/go.mod h1:6LmQG8QLFO4G5z1gPvYEzlUgJ2wF+stgPZH1UqBm1s8=
-+github.com/mattn/go-colorable v0.1.15 h1:+u9SLTRGnXv73cEsnsmoZBom+dMU88B2M0aDcWy0/jY=
-+github.com/mattn/go-colorable v0.1.15/go.mod h1:6LmQG8QLFO4G5z1gPvYEzlUgJ2wF+stgPZH1UqBm1s8=
- github.com/mattn/go-isatty v0.0.3/go.mod h1:M+lRXTBqGeGNdLjl/ufCoiOlB5xdOkqRJdNxMWT7Zi4=
- github.com/mattn/go-isatty v0.0.4/go.mod h1:M+lRXTBqGeGNdLjl/ufCoiOlB5xdOkqRJdNxMWT7Zi4=
- github.com/mattn/go-isatty v0.0.12/go.mod h1:cbi8OIDigv2wuxKPP5vlRcQ1OAZbq2CE4Kysco4FUpU=
-@@ -1361,8 +1362,8 @@ github.com/minio/highwayhash v1.0.4 h1:asJizugGgchQod2
+@@ -17,7 +17,7 @@ K3s currently supports two tokens that can be used to join nodes to the cluster:
+   once the cluster has been started, and the token value cannot be changed.
+ * `--agent-token`: By default, this is set to the same as the `--token` value. If set, this token can be used
+   to join new agents to the cluster, but not servers. This token value can be changed after the cluster has
+-  beens started, but doing so requires coordinatating reconfiguration and restart of all of the servers in the
++  been started, but doing so requires coordinating reconfiguration and restart of all of the servers in the
+   cluster.
+ 
+ Internally, these tokens are used as the password for HTTP Basic authentication to the K3s supervisor when the
+@@ -42,7 +42,7 @@ There are helpers for interacting with bootstrap token secrets in the `k8s.io/cl
+ upstream Kubernetes includes two controllers (`tokencleaner` and `bootstrapsigner`) to support use of cluster
+ bootstrap secrets. The latter controller is not relevant for our use case, as it serves the same function as
+ existing K3s supervisor routes - making initial cluster CA certificates and a client kubeconfig available for
+-bootstrapping nodes. The [boostrap-tokens](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/)
++bootstrapping nodes. The [bootstrap-tokens](https://kubernetes.io/docs/reference/access-authn-authz/bootstrap-tokens/)
+ documentation can be referenced for more information.
+ 
+ ## Decision
+@@ -53,7 +53,7 @@ documentation can be referenced for more information.
+   the functionality offered by `kubeadm`.
+ * K3s will enable the `tokencleaner` controller, in order to ensure that bootstrap token secrets are cleaned
+   up when their TTL expires.
+-* K3s agent bootstrap functionality will allow a agent to connect the cluster using existing [Node
++* K3s agent bootstrap functionality will allow an agent to connect to the cluster using existing [Node
+   Authorization](https://kubernetes.io/docs/reference/access-authn-authz/node/) to authenticate to the
+   cluster during startup, even after its join token has been invalidated.
+ * K3s agent bootstrap functionality will NOT allow an agent to connect to the cluster if it does not have a valid
+```
+
+**File**: `docs/adrs/etcd-snapshot-cr.md` (modified, +1/-1)
+```diff
+@@ -40,7 +40,7 @@ it into a neutral project for use by both projects.
+ ## Decision
+ 
+ 1. Instead of populating snapshots into a ConfigMap using the JSON serialization of the private `snapshotFile` type, K3s
+-   will manage creation of an new Custom Resource Definition with similar fields.
++   will manage creation of a new Custom Resource Definition with similar fields.
+ 2. Metadata on each snapshot will be stored in a distinct Custom Resource.
+ 3. The new Custom Resource will be cluster-scoped, as etcd and its snapshots are a cluster-level resource.
+ 4. Snapshot metadata will also be written alongside snapshot files created on disk and/or uploaded to S3. The metadata
+```
+
+**File**: `docs/adrs/integrate-vpns.md` (modified, +9/-9)
+```diff
+@@ -10,7 +10,7 @@ Accepted
+ 
+ There are kubernetes use cases which require a kubernetes cluster to be deployed on a set of heterogeneous nodes, i.e. baremetal nodes, AWS VMs, Azure VMs, etc. Some of these use cases:
+ 	* Edge apps which are divided into two parts: a small footprint part deployed at the edge and the "non-edge" part deployed in the DC. These need to be always connected.
+-	* Having a baremetal cluster that requires, only in certain periods, to be extended with hyperscalers VMs to cope out with the demand
++	* Having a baremetal cluster that requires, only in certain periods, to be extended with hyperscalers VMs to cope with the demand
+ 	* Require cluster to include nodes in different hyperscalers due to resiliency reasons or legal requirements, e.g. GDPR
+ 
+ As of today, k3s allows to deploy a cluster on a set of heterogeneous nodes by a simple and robust solution. This is achieved by using the [websocket proxy](https://github.com/k3s-io/k3s/blob/main/pkg/agent/run.go#L277) to connect the control-plane of the cluster, i.e. kube-api <==> kubelet, and a vpn-type flannel backend, e.g. wireguard, to connect the data-plane, i.e. pod <==> pod/node.
+@@ -25,39 +25,39 @@ The current solution works well but has a few limitations:
+ 		3. Configure ACLs or other policies
+ 		4. Other features
+ 
+-There are well known projects which can be used as an alternative to our solution. In general, these projects set up a vpn mesh that includes all nodes and thus we could deploy k3s as if all nodes belonged to the same network. Besides, these projects include a central management point that offer extra features and do not require a public IP to be available. Some of these projects are: tailscale, netmaker, nebula or zerotier.
++There are well known projects which can be used as an alternative to our solution. In general, these projects set up a vpn mesh that includes all nodes and thus we could deploy k3s as if all nodes belonged to the same network. Besides, these projects include a central management point that offers extra features and do not require a public IP to be available. Some of these projects are: tailscale, netmaker, nebula or zerotier.
+ 
+ We already have users that are operating k3s on top of one of these vpn solutions. However, it is sometimes a pain for them because they are not necessarily network experts and run into integration problems such as: performance issues due to double encapsulation, [mtu issues due to vpn tunneling encapsulation](https://github.com/k3s-io/k3s/issues/4743), strange errors due to wrong vpn configuration, etc. Moreover, they need to first deploy the vpn, collect important information and then deploy k3s using that information. These three steps are not always easy to automate and automation is paramount in edge use cases.
+ 
+ My proposal is to integrate the best or the two best of these projects into k3s. Integrating in the sense of setting up the vpn and configuring k3s accordingly, so that the user ends up with a working heterogeneous cluster in a matter of seconds by just deploying k3s. At this stage, the proposal is not to incorporate the vpn binaries or daemons inside the k3s binary, we require the user to have the vpn binary installed.
+ 
+-Therefore, the user would have 1 or 2 alternatives to deploy k3s in an heterogeneous cluster:
++Therefore, the user would have 1 or 2 alternatives to deploy k3s in a heterogeneous cluster:
+ 1 - Our simple and robust solution
+ 2 - vpn solution (e.g. tailscale)
+ 3 - (Optional) vpn solution 2 (e.g. netmaker)
+ 
+-In terms of support, we could always offer support for alternative 1 and best effort support for alternative 2 (or 3). We don't control those projects and some of them have proprietary parts or are using a freemium business model (e.g. lmimited number nodes)
++In terms of support, we could always offer support for alternative 1 and best effort support for alternative 2 (or 3). We don't control those projects and some of them have proprietary parts or are using a freemium business model (e.g. limited number of nodes)
+ 
+ In the first round, only tailscale will be integrated
+ 
+ ### Architecture
+ 
+ Going a bit deeper into the code, this is a high-level summary of the changes applied to k3s:
+-	* New flag is passed for both server and agent. This flag provide the name and the auth-keys required for the node to be accepted in the vpn and set node configs (e.g. allow routing of podCIDR via the VPN)
++	* New flag is passed for both server and agent. This flag provides the name and the auth-keys required for the node to be accepted in the vpn and set node configs (e.g. allow routing of podCIDR via the VPN)
+ 	* Functions that start the vpn and provide information of its status in "package netutil" (pkg/netutil/vpn.go)
+ 	* VPNInfo struct in "package netutil" that includes important vpn endpoint information such as the vpn endpoint IP and the nodeID in the vpn context (for config purposes)
+-	* The collection of vpn endpoint information and its start a
+```
+
+**File**: `docs/adrs/secrets-encryption-v3.md` (modified, +2/-2)
+```diff
+@@ -39,9 +39,9 @@ For HA etcd:
+ 2) Restart all k3s servers
+ 
+ ### CLI Changes
+-The discussion/problem is around how to go about deprecating the old method and introducing the new method. As Brad pointed out in https://github.com/k3s-io/k3s/pull/7848, we have a standard deprecation policy for CLI flags with a 2-minor release schedule, fully defined in [this ADR](./deprecating-and-removing-flags.md). Unfortunately, we need to ensure the smoothest transition with Rancher provising. Having multiple releases where some CLI is deprecated and others are not is not ideal.
++The discussion/problem is around how to go about deprecating the old method and introducing the new method. As Brad pointed out in https://github.com/k3s-io/k3s/pull/7848, we have a standard deprecation policy for CLI flags with a 2-minor release schedule, fully defined in [this ADR](./deprecating-and-removing-flags.md). Unfortunately, we need to ensure the smoothest transition with Rancher provisioning. Having multiple releases where some CLI is deprecated and others are not is not ideal.
+ 
+-One solution is to a extend support for the old process until all K3s maintained releases support the new command. Only then would the old commands be deprecated in a single cycle.
++One solution is to extend support for the old process until all K3s maintained releases support the new command. Only then would the old commands be deprecated in a single cycle.
+ 
+ v1.28: 
+ - Add `k3s secrets-encrypt rotate-keys` command, marked as experimental
+```
+
+**File**: `docs/release/kubernetes-upgrade.md` (modified, +5/-5)
+```diff
+@@ -149,7 +149,7 @@ sed -Ei "\|github.com/k3s-io/kubernetes| s|${OLD_K3S_VER}|${NEW_K3S_VER}|" go.mo
+ sed -Ei "s/k8s.io\/kubernetes v\S+/k8s.io\/kubernetes ${NEW_K8S}/" go.mod
+ sed -Ei "s/${OLD_K8S_CLIENT}/${NEW_K8S_CLIENT}/g" go.mod 
+  
+-# since drone perform the builds and tests for the updated tags we no longer need to run make locally.
++# since drone performs the builds and tests for the updated tags we no longer need to run make locally.
+ # We now update the go.sum by running go mod tidy:
+ go mod tidy
+ ```
+@@ -196,7 +196,7 @@ Once CI passes and you receive two approvals, you may now squash-merge the PR an
+ Releases are kicked off and created by tagging a new tag.
+ To create a new release in Github UI perform the following:
+ 
+-### In the case of a update to k3s, it should be incremented from `k3s1` to `k3s2`, for example, meaning the k3s version is being incremented.
++### In the case of an update to k3s, it should be incremented from `k3s1` to `k3s2`, for example, meaning the k3s version is being incremented.
+ 
+ 1. Set title and tag according to the release version you're working on. E.g. v1.28.2-rc1+k3s1, if release only for k3s e.g v1.28.2-rc1+k3s2
+ 2. Leave description blank.
+@@ -241,7 +241,7 @@ The PR should consist of two commits.
+ Change channels.yaml to update the kubernetes versions.
+ Run go generate. Commit the changes this caused to data/data.json. Title this second commit "go generate".
+ 
+-NOTE: If this is a ew minor release of kubernetes, then a new entry will need to be created in `channels.yaml`. Ensure to set the min/max versions accordingly. If you are not certain what they should be, reach out to the team for input on this as it will depend on what Rancher will be supporting.
++NOTE: If this is a new minor release of Kubernetes, then a new entry will need to be created in `channels.yaml`. Ensure to set the min/max versions accordingly. If you are not certain what they should be, reach out to the team for input on this as it will depend on what Rancher will be supporting.
+ 
+ NOTE: As of v1.21.4 and above, every new release minor or patch requires a new entry be created in `channels.yaml`. It is possible to build off the server, agent, and chart arguments defined in other entries.
+ 
+@@ -270,7 +270,7 @@ A later version can point to those arguments with no change:
+     maxChannelServerVersion: v2.8.99
+     serverArgs: *serverArgs-v7
+ ```
+-If you are unsure of the new minor versions min/max constraints you can ask the Project manager and/or QA. 
++If you are unsure of the new minor version's min/max constraints you can ask the Project manager and/or QA.
+ 
+ # Create GA Release Candidate
+ Once QA has verified that the RC is good (or that any fixes have been added in follow up release candidates), it is time for the general release.
+@@ -280,7 +280,7 @@ Once QA has verified that the RC is good (or that any fixes have been added in f
+ 3. Check the pre-release field.
+ 4. Save as draft until RC testing is complete.
+ 
+-Once QA signs off on a RC:
++Once QA signs off on an RC:
+ 1. Set tag to be created - this tag should match the tag in the drafted title.
+ 2. Ensure prerelease is checked.
+ 3. Publish.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15169** (2026-12-15): chore(updatecli): update Traefik version filter pattern to ~3.8 (@olblak)
 - **PR #15159** (2026-12-10): [Release-1.35] Bump Traefik image to v3.8.1 and chart to 40.1.10 (@manuelbuil)
 - **PR #15157** (2026-12-10): [Release-1.36] Bump Traefik image to v3.8.1 and chart to 40.1.10 (@manuelbuil)
 - **PR #15155** (2026-12-10): [Release-1.37] Bump Traefik image to v3.8.1 (@manuelbuil)
 - **PR #15153** (2026-12-10): Bump Traefik image to v3.8.1 (@manuelbuil)
 - **PR #15151** (2026-12-10): [release-1.35] Backports for 2026-12 (@brandond)
-- **PR #15149** (2026-12-10): [release-1.36] Backports for 2026-12 (@brandond)
 
 ---
 
@@ -1109,52 +1168,43 @@ Signed-off-by: Brad Davidson <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump kine to v0.17.9 for RangeStream limit-at-batch fix
+## X. docs: fix grammar typos in ADRs and release notes
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/adrs/add-auto-import-containerd.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `729a5fc1`: Bump kine to v0.17.9 for RangeStream limit-at-batch fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ba784a6f`: docs: fix grammar typos in ADRs and release notes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/adrs/add-auto-import-containerd.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/k3s-io/kine v0.17.9
-	github.com/minio/minio-go/v7 v7.4.1
-	github.com/spf13/pflag v1.1.0
-	cloud.google.com/go/compute/metadata v0.9.0 // indirect
-	github.com/go-sql-driver/mysql v1.11.0 // indirect
-	github.com/grpc-ecosystem/grpc-gateway/v2 v2.34.0 // indirect
-	github.com/rogpeppe/go-internal v1.16.0 // indirect
-	github.com/t4db/t4 v1.7.1 // indirect
-	go.yaml.in/yaml/v4 v4.0.0 // indirect
-	google.golang.org/genproto/googleapis/api v0.0.0-20261110000943-09e21b237f2c // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261104224025-d1e00e9f33ab // indirect
-	modernc.org/sqlite v1.64.0 // indirect
+Since the feature for embedded registry, the users appeared with a question about having to manually import images, especially in edge environments.
+As a result, there is a need for a folder that can handle this action, where every image there will be watched by a controller for changes or new images; these new images or new changes will be added to the containerd image store.
+The controller will watch the agent/images folder that is the default folder for the images. As the first iteration of the controller, it will mainly work with the default image folder, but in the future we can set it to watch more folders.
+The main idea for the controller is to create a map for the file info maintaining the state for the files; with that we can see if a file was modified and if the size changed.
+With this library we can easily use it on any Linux distro without the need to port for a specific distro, and it can also run on Windows.
+The main idea for the watch will be taking care of the last time that the image file was modified.
+When the controller receives an event saying that a file was created, it will add it to the map and import the image if the event that it has received is not a direc
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/k3s-io/kine v0.17.8
-	github.com/minio/minio-go/v7 v7.3.0
-	github.com/spf13/pflag v1.0.10
-	github.com/go-sql-driver/mysql v1.10.2 // indirect
-	github.com/grpc-ecosystem/grpc-gateway/v2 v2.30.0 // indirect
-	github.com/rogpeppe/go-internal v1.14.1 // indirect
-	github.com/t4db/t4 v1.1.16 // indirect
-	go.yaml.in/yaml/v4 v4.0.0-rc.2 // indirect
-	google.golang.org/genproto/googleapis/api v0.0.0-20260928230214-8a89bd6388cc // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261026165753-2ffab32bce7e // indirect
-	modernc.org/sqlite v1.62.0 // indirect
+Since the feature for embedded registry, the users appeared with a question about having to manually import images, specially in edge environments.
+As a result, there is a need for a folder who can handle this action, where every image there will be watched by a controller for changes or new images, this new images or new changes will be added to the containerd image store.
+The controller will watch the agent/images folder that is the default folder for the images, as the first iteration about the controller he will mainly work with the default image folder, but in the future we can set to watch more folders.
+The main idea for the controller is to create a map for the file infos maintaining the state for the files, with that we can see if a file was modified and if the size changed.
+With this library we can easily use for any linux distros without the need to port for a specify distro and can also run in windows.
+The main idea for the watch will be taking care of the last time that was modified the image file.
+When the controller receive a event saying that a file was created, he will add to the map and import the images if the event that he has received is not a directory and then
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `729a5fc1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ba784a6f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

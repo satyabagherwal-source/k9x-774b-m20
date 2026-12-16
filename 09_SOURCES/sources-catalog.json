@@ -2353,10 +2353,10 @@
     "repository": "nolabs-ai/nono",
     "platform": "github",
     "sourceUrl": "https://github.com/nolabs-ai/nono",
-    "sourceVersion": "4f88b675",
+    "sourceVersion": "c9d37c58",
     "license": "Apache-2.0",
-    "contentHash": "f682b4cc4f0b21197b155ee10afe9bc8dbb5687f1b07697b115dc9f708b72fc7",
-    "lastHarvestedAt": "2026-12-15T00:10:05.685Z",
+    "contentHash": "a995b5cfc0786ac2d14ee2b0715aee208c6df75752e36cd6b8d6b9941d4f1e7f",
+    "lastHarvestedAt": "2026-12-16T10:58:53.482Z",
     "learningId": "learn-github-nolabs-ai-nono"
   },
   "dathere-qsv": {
@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "da8654d2",
+    "sourceVersion": "fa4a565c",
     "license": "NOASSERTION",
-    "contentHash": "e538552d917d15f9ef6f320152131321fe45a68cf8a38bbf1f5b368377b1d1b5",
-    "lastHarvestedAt": "2026-12-14T22:03:17.086Z",
+    "contentHash": "140517dd07ad2e47a58078216a206642fcd16e38b454385a799966666c423a45",
+    "lastHarvestedAt": "2026-12-16T10:58:43.380Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {
@@ -5013,10 +5013,10 @@
     "repository": "arangodb/arangodb",
     "platform": "github",
     "sourceUrl": "https://github.com/arangodb/arangodb",
-    "sourceVersion": "2a2486fb",
+    "sourceVersion": "1465f8ea",
     "license": "NOASSERTION",
-    "contentHash": "81492b5023d4fb0d39fbe90a081ce0ff356174c7bd86e35e85c18a9e66d9a672",
-    "lastHarvestedAt": "2026-12-15T04:53:37.998Z",
+    "contentHash": "0396d87f4665ca86043b5964dad3f7a940ac8cd404999bb84842d9794bef5933",
+    "lastHarvestedAt": "2026-12-16T10:58:56.838Z",
     "learningId": "learn-github-arangodb-arangodb"
   },
   "chakra-ui-ark": {
@@ -6313,10 +6313,10 @@
     "repository": "k3s-io/k3s",
     "platform": "github",
     "sourceUrl": "https://github.com/k3s-io/k3s",
-    "sourceVersion": "e9ea7119",
+    "sourceVersion": "ba784a6f",
     "license": "Apache-2.0",
-    "contentHash": "3761b8d203af1ca452463116aaa1ba36447bb21b4fc81e4a035667fde94206e9",
-    "lastHarvestedAt": "2026-12-11T02:12:00.288Z",
+    "contentHash": "94cd03afc2b3fbbd130b8680c7fcd051a707bd38829940c1535535e7ee4a2608",
+    "lastHarvestedAt": "2026-12-16T10:58:50.839Z",
     "learningId": "learn-github-k3s-io-k3s"
   },
   "open-source-legal-opencontracts": {
@@ -10595,8 +10595,8 @@
     "sourceUrl": "https://huggingface.co/KRAFTON/Raon-1-mini-preview",
     "sourceVersion": "hf-krafton-raon-1-mini-preview",
     "license": "Open-Source",
-    "contentHash": "b7f2b459fcf96b7ec771833edc4d24c05b69fa6e5ac19c11a257a401e46d0992",
-    "lastHarvestedAt": "2026-12-08T06:41:15.384Z",
+    "contentHash": "969fd443a8d2ba3ec53cd6a99596fab03e32aeb013b7dfb4ff09a75040386734",
+    "lastHarvestedAt": "2026-12-16T10:58:39.773Z",
     "learningId": "learn-huggingface-krafton-raon-1-mini-preview"
   },
   "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf": {

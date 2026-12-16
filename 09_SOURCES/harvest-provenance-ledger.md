@@ -19425,3 +19425,9 @@ Every entry in this ledger must capture:
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `f647fd79` | Multi-dimensional audit evidence | 2026-12-16T10:43:26.102Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `9de7bf5c` | Multi-dimensional audit evidence | 2026-12-16T10:43:30.407Z |
 | `learn-dom-h-a096fc65` | `project://react-react-native` | `cfafcca7` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-16T10:44:03.773Z |
+| `learn-huggingface-krafton-raon-1-mini-preview` | `https://huggingface.co/KRAFTON/Raon-1-mini-preview` | `hf-krafton` | Multi-dimensional audit evidence | 2026-12-16T10:58:39.773Z |
+| `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `fa4a565c` | Multi-dimensional audit evidence | 2026-12-16T10:58:43.380Z |
+| `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `ba784a6f` | Multi-dimensional audit evidence | 2026-12-16T10:58:50.839Z |
+| `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `c9d37c58` | Multi-dimensional audit evidence | 2026-12-16T10:58:53.482Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `1465f8ea` | Multi-dimensional audit evidence | 2026-12-16T10:58:56.838Z |
+| `learn-dom-k-a4d4a26b` | `project://falkordb-falkordb` | `fa4a565c` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/falkordb-falkordb-learnings.md` | 2026-12-16T10:59:37.338Z |

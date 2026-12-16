@@ -19392,3 +19392,9 @@
 | `CYCLE-20261216-5JBK` | `2026-12-16T10:43:26.096Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14393` | Yes (`6bd342b4...`) |
 | `CYCLE-20261216-5MN5` | `2026-12-16T10:43:30.401Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14394` | Yes (`c299a260...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T10:44:03.773Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-A096FC65` [Domain H] | Yes (`29487153...`) |
+| `CYCLE-20261216-P4BB` | `2026-12-16T10:58:39.767Z` | `KRAFTON/Raon-1-mini-preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-krafton-raon-1-mini-preview-learnings.md` | Yes (`969fd443...`) |
+| `CYCLE-20261216-P73I` | `2026-12-16T10:58:43.374Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14395` | Yes (`140517dd...`) |
+| `CYCLE-20261216-PCUP` | `2026-12-16T10:58:50.833Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14396` | Yes (`94cd03af...`) |
+| `CYCLE-20261216-PEW4` | `2026-12-16T10:58:53.476Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14397` | Yes (`a995b5cf...`) |
+| `CYCLE-20261216-PHHD` | `2026-12-16T10:58:56.833Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`0396d87f...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T10:59:37.338Z` | `falkordb-falkordb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-A4D4A26B` [Domain K] | Yes (`90ed8e01...`) |

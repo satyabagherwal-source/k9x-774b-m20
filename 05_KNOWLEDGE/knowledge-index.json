@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T10:44:11.323Z",
+  "last_updated": "2026-12-16T10:59:44.888Z",
   "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36652,
+  "total_items": 36660,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113774,10 +113774,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "repository": "nolabs-ai/nono",
-      "source_version": "4f88b675",
-      "content_hash": "8d7babf2e6f45440dbe6cb969b2e344d0c99fd5f5e47bdfc6c129a8937683dd9",
+      "source_version": "c9d37c58",
+      "content_hash": "486c59dc8ff3024a0384bb4cd5347424efa82b37e5d2479de27f152f56d08002",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T00:10:06.364Z"
+      "persisted_at": "2026-12-16T10:58:54.338Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono",
@@ -113786,10 +113786,10 @@
       "relative_path": "12_DECISIONS/ADR-nolabs-ai-nono-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "4f88b675",
-      "content_hash": "3aa3bd55115fb21d9f0d6c6498fc196e6d290de16c2fb5bcdc23e73df668509a",
+      "source_version": "c9d37c58",
+      "content_hash": "12286c24b2b44541bb2ec5d34dc8e28fb19bae60392d6faac9939392255851ed",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T00:10:06.654Z"
+      "persisted_at": "2026-12-16T10:58:54.732Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono",
@@ -113798,10 +113798,10 @@
       "relative_path": "08_VERIFICATION/nolabs-ai-nono-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono.md",
       "title": "Verification Protocol: Empirical Defect Shield for nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "4f88b675",
-      "content_hash": "22567c213ad4ef0042ee12af9895c6f5a27282c42ad763e044e4c2bd288f1b8a",
+      "source_version": "c9d37c58",
+      "content_hash": "1262a77064b6c22bcce108a793f5a518f4a569eddf23d8cdfd1ae992b60cf8b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T00:10:06.902Z"
+      "persisted_at": "2026-12-16T10:58:55.020Z"
     },
     "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner": {
       "item_id": "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner",
@@ -218647,8 +218647,8 @@
       "slug": "k3s-io-k3s",
       "platform": "github",
       "source_url": "https://github.com/k3s-io/k3s",
-      "source_version": "e9ea7119",
-      "content_hash": "3761b8d203af1ca452463116aaa1ba36447bb21b4fc81e4a035667fde94206e9",
+      "source_version": "ba784a6f",
+      "content_hash": "94cd03afc2b3fbbd130b8680c7fcd051a707bd38829940c1535535e7ee4a2608",
       "dossier_path": "07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
       "promoted_rules": [
@@ -218711,6 +218711,11 @@
           "number": 13371,
           "title": "Bump kine to v0.17.9 for RangeStream limit-at-batch fix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14396,
+          "title": "fix grammar typos in ADRs and release notes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218718,7 +218723,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T02:11:59.938Z",
+      "verified_at": "2026-12-16T10:58:50.423Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218760,10 +218765,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-k3s-io-k3s-architecture-intelligence-k3s-io-k3s-core-invariants.md",
       "title": "Architecture Intelligence: k3s-io/k3s Core Invariants",
       "repository": "k3s-io/k3s",
-      "source_version": "e9ea7119",
-      "content_hash": "ef3db7c6d35e6ae71dd52f6db07386a9ec0bcb4cfc630e5131a9512c72fb954d",
+      "source_version": "ba784a6f",
+      "content_hash": "d044e667ab77e936254734ee508eb85b78a922d9e73e41757ebd12db5351c80f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T02:12:00.875Z"
+      "persisted_at": "2026-12-16T10:58:51.638Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s",
@@ -218772,10 +218777,10 @@
       "relative_path": "08_VERIFICATION/k3s-io-k3s-verification-protocol-empirical-defect-shield-for-k3s-io-k3s.md",
       "title": "Verification Protocol: Empirical Defect Shield for k3s-io/k3s",
       "repository": "k3s-io/k3s",
-      "source_version": "e9ea7119",
-      "content_hash": "020e6e677f9bf2e2620d138d3741663a2df3b0f2689115436c070a3e890f7a4c",
+      "source_version": "ba784a6f",
+      "content_hash": "60990078911b67a8a5ea78e4655322bf997822cb497ff72c333ddf21d72b3f65",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T02:12:01.135Z"
+      "persisted_at": "2026-12-16T10:58:52.075Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-bert-bert-base-uncased-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-bert-bert-base-uncased-learnings-core-",
@@ -218845,9 +218850,9 @@
       "title": "Architecture Intelligence: k3s-io-k3s-learnings Core Invariants",
       "repository": "k3s-io-k3s-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f044780ba51b17ea9f0acb2de9c965c39ff74d8770971d0f9255570138382a7",
+      "content_hash": "fcf6720342c23482133bf78f4830342681607e480fe78caff06b107ff2ee4372",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T02:12:13.718Z"
+      "persisted_at": "2026-12-16T10:59:44.519Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-k3s-io-k3s-learnings",
@@ -218857,9 +218862,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for k3s-io-k3s-learnings",
       "repository": "k3s-io-k3s-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e270846a38a4cd395f6edc7a867d8b5c28b7e60a179f1dbb4459e1ed27d3586",
+      "content_hash": "d17407c866da35a943c5bf47bfe958400fd8fd4d9bc94416db479c8eedd94136",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T02:12:13.993Z"
+      "persisted_at": "2026-12-16T10:59:44.888Z"
     },
     "learn-huggingface-baai-bge-m3": {
       "learning_id": "learn-huggingface-baai-bge-m3",
@@ -241487,8 +241492,8 @@
       "slug": "arangodb-arangodb",
       "platform": "github",
       "source_url": "https://github.com/arangodb/arangodb",
-      "source_version": "2a2486fb",
-      "content_hash": "81492b5023d4fb0d39fbe90a081ce0ff356174c7bd86e35e85c18a9e66d9a672",
+      "source_version": "1465f8ea",
+      "content_hash": "0396d87f4665ca86043b5964dad3f7a940ac8cd404999bb84842d9794bef5933",
       "dossier_path": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "promoted_rules": [
@@ -241623,7 +241628,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T04:53:37.648Z",
+      "verified_at": "2026-12-16T10:58:56.397Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241665,10 +241670,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "repository": "arangodb/arangodb",
-      "source_version": "2a2486fb",
-      "content_hash": "f3b5a4196d396d0f8856c9dc2d30ea01ee33f8d0388353ad66fd2c9ca0b3fb43",
+      "source_version": "1465f8ea",
+      "content_hash": "72aafda8697855f8ab75570742b82d5ba6821b28adce6cf3ce4fec2ab1473969",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T04:53:38.641Z"
+      "persisted_at": "2026-12-16T10:58:57.650Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb",
@@ -241677,10 +241682,10 @@
       "relative_path": "08_VERIFICATION/arangodb-arangodb-verification-protocol-empirical-defect-shield-for-arangodb-ara.md",
       "title": "Verification Protocol: Empirical Defect Shield for arangodb/arangodb",
       "repository": "arangodb/arangodb",
-      "source_version": "2a2486fb",
-      "content_hash": "de7dcca76337e6d2c9298a2241d41e03414b701fdbaa721ca8e0050536e15b13",
+      "source_version": "1465f8ea",
+      "content_hash": "5a52edab0b41422a25bb8c84806604553d8eac003e980106e0aa34c193712d19",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T04:53:38.966Z"
+      "persisted_at": "2026-12-16T10:58:58.020Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -251697,15 +251702,15 @@
       "learning_id": "rule-8545",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
-      "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_url": "https://github.com/fabio-rovai/open-ontologies",
-      "source_version": "520c7ec9",
+      "title": "Empirical Invariant Guard in CHANGELOG",
+      "source_url": "https://github.com/arangodb/arangodb",
+      "source_version": "1465f8ea",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-15T07:37:03.819Z"
+      "verified_at": "2026-12-16T10:58:56.397Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -252718,8 +252723,8 @@
       "slug": "nolabs-ai-nono",
       "platform": "github",
       "source_url": "https://github.com/nolabs-ai/nono",
-      "source_version": "4ce8e522",
-      "content_hash": "b1cf0454571d0c7bd2bbc7a7d9939993679cf237a68eaffb95c51ab5818b8adf",
+      "source_version": "c9d37c58",
+      "content_hash": "a995b5cfc0786ac2d14ee2b0715aee208c6df75752e36cd6b8d6b9941d4f1e7f",
       "dossier_path": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "promoted_rules": [
@@ -252847,6 +252852,11 @@
           "number": 13545,
           "title": "test(cli): cover single-use workload enrolment",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14397,
+          "title": "guest and host sides of the split supervisor (NEP-0007)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252854,7 +252864,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T19:29:59.121Z",
+      "verified_at": "2026-12-16T10:58:53.034Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253909,8 +253919,8 @@
       "slug": "falkordb-falkordb",
       "platform": "github",
       "source_url": "https://github.com/FalkorDB/FalkorDB",
-      "source_version": "da8654d2",
-      "content_hash": "e538552d917d15f9ef6f320152131321fe45a68cf8a38bbf1f5b368377b1d1b5",
+      "source_version": "fa4a565c",
+      "content_hash": "140517dd07ad2e47a58078216a206642fcd16e38b454385a799966666c423a45",
       "dossier_path": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "promoted_rules": [
@@ -254008,6 +254018,11 @@
           "number": 14051,
           "title": "GRAPH.RESTORE carries C's stream layout, so GRAPH.COPY replicates acro",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14395,
+          "title": "run only the flow test files a pull request affects (Auryn test impact)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254015,7 +254030,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T22:03:16.538Z",
+      "verified_at": "2026-12-16T10:58:42.955Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254057,10 +254072,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "da8654d2",
-      "content_hash": "83382359b67be820ff143a8247a13355c02e1870cc0a93a1840ff3383c5feba9",
+      "source_version": "fa4a565c",
+      "content_hash": "eb676ae45531be7f856b1bcea8c89c68a0f276eb5fd34513604213a7d5636640",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T22:03:17.908Z"
+      "persisted_at": "2026-12-16T10:58:44.241Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb",
@@ -254069,10 +254084,10 @@
       "relative_path": "08_VERIFICATION/falkordb-falkordb-verification-protocol-empirical-defect-shield-for-falkordb-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for FalkorDB/FalkorDB",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "da8654d2",
-      "content_hash": "6896e3e85ea6ce3cae0e2d472d502f785e5b681a03d2348a627a56689333bf41",
+      "source_version": "fa4a565c",
+      "content_hash": "329a204db198b28af50bfb2d4091c305f4efcedca0051edc66fcd1abd6d49a80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T22:03:18.232Z"
+      "persisted_at": "2026-12-16T10:58:44.668Z"
     },
     "learn-github-tencent-tds-kuiklyui": {
       "learning_id": "learn-github-tencent-tds-kuiklyui",
@@ -254208,9 +254223,9 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "4dac95976a85f67d0d6d65d8e60e5bff71cd54dcf033dfe4b4f726fef45bf597",
+      "content_hash": "6a99bfa20cf33db2961a3e75606caf39451dbdefe9b6ca444e86fe33b567a851",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T22:03:29.266Z"
+      "persisted_at": "2026-12-16T10:59:38.437Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings",
@@ -254220,9 +254235,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for falkordb-falkordb-learnings",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "96c418817a7ff618a7e073b52b3cb2808ca23f5aeea1e6c9c42869211e5c14f8",
+      "content_hash": "83219fffd2d99d6eb2b22b72e9494ff99918857931cab329eaf6c43bd5d1da79",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T22:03:29.597Z"
+      "persisted_at": "2026-12-16T10:59:40.489Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari",
@@ -297094,7 +297109,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/KRAFTON/Raon-1-mini-preview",
       "source_version": "hf-krafton-raon-1-mini-preview",
-      "content_hash": "b7f2b459fcf96b7ec771833edc4d24c05b69fa6e5ac19c11a257a401e46d0992",
+      "content_hash": "969fd443a8d2ba3ec53cd6a99596fab03e32aeb013b7dfb4ff09a75040386734",
       "dossier_path": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-preview-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-preview-learnings.md",
       "promoted_rules": [],
@@ -297103,7 +297118,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T06:41:15.057Z",
+      "verified_at": "2026-12-16T10:58:39.323Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297120,9 +297135,9 @@
       "title": "Research & Knowledge Intelligence: KRAFTON/Raon-1-mini-preview Core Invariants",
       "repository": "KRAFTON/Raon-1-mini-preview",
       "source_version": "hf-krafton-raon-1-mini-preview",
-      "content_hash": "f1e30251ff04612e9bc403f17792c0c823e63f384fb96c67442c6e8d359f7757",
+      "content_hash": "324adca0226fdd75467e2cc0c99d708a1aa3ee00edca1796aefab798f316e5c9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T06:41:15.672Z"
+      "persisted_at": "2026-12-16T10:58:40.212Z"
     },
     "rule-9023": {
       "learning_id": "rule-9023",
@@ -297158,9 +297173,9 @@
       "title": "Research & Knowledge Intelligence: hf-krafton-raon-1-mini-preview-learnings Core Invariants",
       "repository": "hf-krafton-raon-1-mini-preview-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa65170365753bf7ea56a8f9c80b8b29c984494d18ec69f44d708d6d80eceddb",
+      "content_hash": "d89a2dd3ca091e380e1a8ad0429df97e75e9ee8408d9783fe557c6af322f6fde",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T06:41:27.231Z"
+      "persisted_at": "2026-12-16T10:59:41.464Z"
     },
     "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
@@ -306238,13 +306253,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-LA1J-empirical-invariant-guard-in-changelog.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PHT5-empirical-invariant-guard-in-changelog.md",
       "title": "Empirical Invariant Guard in CHANGELOG",
       "repository": "arangodb/arangodb",
-      "source_version": "5ad60d93",
-      "content_hash": "c7668bb5580a3bb9d4a7d183c1c1fb5814af06bcb769049d480b3d29fcee32f3",
+      "source_version": "1465f8ea",
+      "content_hash": "1e6a809b19d5560a96d0091cee32d0001e6039c23ec6813fda3db66b96b4afb9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T00:16:25.887Z"
+      "persisted_at": "2026-12-16T10:58:57.259Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy4-flash-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy4-flash-learnings-core-invariants",
@@ -513229,6 +513244,108 @@
       "content_hash": "498c024486e1d27bf0cd9553c9fe9145569cc89a905156db24743c23647a1432",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T10:44:09.593Z"
+    },
+    "rule-14395": {
+      "learning_id": "rule-14395",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14395,
+      "title": "run only the flow test files a pull request affects (Auryn test impact)",
+      "source_url": "https://github.com/FalkorDB/FalkorDB",
+      "source_version": "fa4a565c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T10:58:42.955Z"
+    },
+    "candidate_directive-run-only-the-flow-test-files-a-pull-request-affects-auryn-test-impact": {
+      "item_id": "candidate_directive-run-only-the-flow-test-files-a-pull-request-affects-auryn-test-impact",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P7GT-run-only-the-flow-test-files-a-pull-request-affects-auryn-test-impact.md",
+      "title": "run only the flow test files a pull request affects (Auryn test impact)",
+      "repository": "FalkorDB/FalkorDB",
+      "source_version": "fa4a565c",
+      "content_hash": "117cf49eabc246cbc7ea7daeeab49a26c72c6f290875c81c80f3f6b091d21118",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T10:58:43.854Z"
+    },
+    "rule-14396": {
+      "learning_id": "rule-14396",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14396,
+      "title": "fix grammar typos in ADRs and release notes",
+      "source_url": "https://github.com/k3s-io/k3s",
+      "source_version": "ba784a6f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T10:58:50.423Z"
+    },
+    "candidate_directive-fix-grammar-typos-in-adrs-and-release-notes": {
+      "item_id": "candidate_directive-fix-grammar-typos-in-adrs-and-release-notes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PD76-fix-grammar-typos-in-adrs-and-release-notes.md",
+      "title": "fix grammar typos in ADRs and release notes",
+      "repository": "k3s-io/k3s",
+      "source_version": "ba784a6f",
+      "content_hash": "bceccf2c44ce0655a12bb5de84e6ba8aa54976f3815b83c894b85914663d2210",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T10:58:51.283Z"
+    },
+    "rule-14397": {
+      "learning_id": "rule-14397",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14397,
+      "title": "guest and host sides of the split supervisor (NEP-0007)",
+      "source_url": "https://github.com/nolabs-ai/nono",
+      "source_version": "c9d37c58",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T10:58:53.034Z"
+    },
+    "candidate_directive-guest-and-host-sides-of-the-split-supervisor-nep-0007": {
+      "item_id": "candidate_directive-guest-and-host-sides-of-the-split-supervisor-nep-0007",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PF8W-guest-and-host-sides-of-the-split-supervisor-nep-0007.md",
+      "title": "guest and host sides of the split supervisor (NEP-0007)",
+      "repository": "nolabs-ai/nono",
+      "source_version": "c9d37c58",
+      "content_hash": "e9487667dbc0bff0ee479a006584ae2868170bb82806a152619f3ff67f31205e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T10:58:53.938Z"
+    },
+    "candidate_directive-ci-run-only-the-flow-test-files-a-pull-request-affects-auryn-test-impact": {
+      "item_id": "candidate_directive-ci-run-only-the-flow-test-files-a-pull-request-affects-auryn-test-impact",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QD7I-ci-run-only-the-flow-test-files-a-pull-request-affects-auryn-test-impact.md",
+      "title": "ci: run only the flow test files a pull request affects (Auryn test impact)",
+      "repository": "falkordb-falkordb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2fdf932388ee2c2e1915cb2b4e9cb3974f4ba72a656dff3360b280be8406c47c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T10:59:37.951Z"
+    },
+    "candidate_directive-docs-fix-grammar-typos-in-adrs-and-release-notes": {
+      "item_id": "candidate_directive-docs-fix-grammar-typos-in-adrs-and-release-notes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QHX0-docs-fix-grammar-typos-in-adrs-and-release-notes.md",
+      "title": "docs: fix grammar typos in ADRs and release notes",
+      "repository": "k3s-io-k3s-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3950afac3bd2b029b4a68f6984bfea1135decae042d10d621a8eec7f3df3ec3f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T10:59:44.053Z"
     }
   },
   "ai-builder-brain": {

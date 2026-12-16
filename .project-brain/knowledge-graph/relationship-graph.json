@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-16T10:44:03.768Z",
+  "updated_at": "2026-12-16T10:59:37.334Z",
   "statistics": {
-    "total_nodes": 1020,
+    "total_nodes": 1021,
     "total_edges": 363,
     "domain_distribution": {
       "D": 510,
       "M": 1,
       "H": 263,
       "J": 31,
-      "K": 87,
+      "K": 88,
       "L": 27,
       "G": 1,
       "F": 63,
@@ -22731,6 +22731,28 @@
       ],
       "created_at": "2026-12-16T10:44:03.767Z",
       "updated_at": "2026-12-16T10:44:03.767Z"
+    },
+    "DOM-K-A4D4A26B": {
+      "id": "DOM-K-A4D4A26B",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "ci: run only the flow test files a pull request affects (Auryn test impact)",
+      "summary": "Prevents defects observed in production commit `fa4a565c`: ci: run only the flow test files a pull request affects (Auryn test impact). Unva -> When implementing operations in `.auryn/tests.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://falkordb-falkordb/falkordb-falkordb-learnings.md",
+        "source_version": "fa4a565c",
+        "observed_at": "2026-12-16T10:58:41.538Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (falkordb-falkordb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-16T10:59:37.333Z",
+      "updated_at": "2026-12-16T10:59:37.333Z"
     }
   },
   "edges": [

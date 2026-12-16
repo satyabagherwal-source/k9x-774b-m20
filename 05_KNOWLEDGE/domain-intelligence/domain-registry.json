@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T10:44:11.008Z",
-  "total_records": 4205,
+  "last_updated": "2026-12-16T10:59:44.519Z",
+  "total_records": 4206,
   "domains": {
     "A": {
       "total": 45,
@@ -3850,7 +3850,7 @@
       ]
     },
     "K": {
-      "total": 339,
+      "total": 340,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4190,7 +4190,8 @@
         "domain_intelligence-quality-verification-intelligence-tuist-tuist-core-invariants",
         "domain_intelligence-quality-verification-intelligence-tuist-tuist-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-checkmarx-kics-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-temporalio-temporal-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-temporalio-temporal-core-invariants",
+        "DOM-K-A4D4A26B"
       ]
     },
     "L": {
@@ -10956,8 +10957,8 @@
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "repository": "nolabs-ai/nono",
-      "content_hash": "8d7babf2e6f45440dbe6cb969b2e344d0c99fd5f5e47bdfc6c129a8937683dd9",
-      "created_at": "2026-12-15T00:10:06.364Z"
+      "content_hash": "486c59dc8ff3024a0384bb4cd5347424efa82b37e5d2479de27f152f56d08002",
+      "created_at": "2026-12-16T10:58:54.338Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants",
@@ -12804,8 +12805,8 @@
       "title": "Architecture Intelligence: k3s-io/k3s Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-k3s-io-k3s-architecture-intelligence-k3s-io-k3s-core-invariants.md",
       "repository": "k3s-io/k3s",
-      "content_hash": "ef3db7c6d35e6ae71dd52f6db07386a9ec0bcb4cfc630e5131a9512c72fb954d",
-      "created_at": "2026-12-11T02:12:00.875Z"
+      "content_hash": "d044e667ab77e936254734ee508eb85b78a922d9e73e41757ebd12db5351c80f",
+      "created_at": "2026-12-16T10:58:51.638Z"
     },
     "DOM-D-81EB8074": {
       "record_id": "DOM-D-81EB8074",
@@ -12915,8 +12916,8 @@
       "title": "Architecture Intelligence: k3s-io-k3s-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-k3s-io-k3s-learnings-architecture-intelligence-k3s-io-k3s-learnings-core-invaria.md",
       "repository": "k3s-io-k3s-learnings",
-      "content_hash": "9f044780ba51b17ea9f0acb2de9c965c39ff74d8770971d0f9255570138382a7",
-      "created_at": "2026-12-11T02:12:13.718Z"
+      "content_hash": "fcf6720342c23482133bf78f4830342681607e480fe78caff06b107ff2ee4372",
+      "created_at": "2026-12-16T10:59:44.519Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-m3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-m3-core-invariants",
@@ -18358,8 +18359,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "f3b5a4196d396d0f8856c9dc2d30ea01ee33f8d0388353ad66fd2c9ca0b3fb43",
-      "created_at": "2026-12-15T04:53:38.641Z"
+      "content_hash": "72aafda8697855f8ab75570742b82d5ba6821b28adce6cf3ce4fec2ab1473969",
+      "created_at": "2026-12-16T10:58:57.650Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -21029,8 +21030,8 @@
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "repository": "FalkorDB/FalkorDB",
-      "content_hash": "83382359b67be820ff143a8247a13355c02e1870cc0a93a1840ff3383c5feba9",
-      "created_at": "2026-12-14T22:03:17.908Z"
+      "content_hash": "eb676ae45531be7f856b1bcea8c89c68a0f276eb5fd34513604213a7d5636640",
+      "created_at": "2026-12-16T10:58:44.241Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants",
@@ -21047,8 +21048,8 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-learnings-technical-construction-intelligence-falkordb-falkord.md",
       "repository": "falkordb-falkordb-learnings",
-      "content_hash": "4dac95976a85f67d0d6d65d8e60e5bff71cd54dcf033dfe4b4f726fef45bf597",
-      "created_at": "2026-12-14T22:03:29.266Z"
+      "content_hash": "6a99bfa20cf33db2961a3e75606caf39451dbdefe9b6ca444e86fe33b567a851",
+      "created_at": "2026-12-16T10:59:38.437Z"
     },
     "DOM-D-04368044": {
       "record_id": "DOM-D-04368044",
@@ -30452,8 +30453,8 @@
       "title": "Research & Knowledge Intelligence: KRAFTON/Raon-1-mini-preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-krafton-raon-1-mini-preview-research-knowledge-intelligence-krafton-raon-1-mi.md",
       "repository": "KRAFTON/Raon-1-mini-preview",
-      "content_hash": "f1e30251ff04612e9bc403f17792c0c823e63f384fb96c67442c6e8d359f7757",
-      "created_at": "2026-12-08T06:41:15.672Z"
+      "content_hash": "324adca0226fdd75467e2cc0c99d708a1aa3ee00edca1796aefab798f316e5c9",
+      "created_at": "2026-12-16T10:58:40.212Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-krafton-raon-1-mini-preview-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-krafton-raon-1-mini-preview-learnings-core-in",
@@ -30461,8 +30462,8 @@
       "title": "Research & Knowledge Intelligence: hf-krafton-raon-1-mini-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-krafton-raon-1-mini-preview-learnings-research-knowledge-intelligence-hf-kraf.md",
       "repository": "hf-krafton-raon-1-mini-preview-learnings",
-      "content_hash": "fa65170365753bf7ea56a8f9c80b8b29c984494d18ec69f44d708d6d80eceddb",
-      "created_at": "2026-12-08T06:41:27.231Z"
+      "content_hash": "d89a2dd3ca091e380e1a8ad0429df97e75e9ee8408d9783fe557c6af322f6fde",
+      "created_at": "2026-12-16T10:59:41.464Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-cod": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-cod",
@@ -74913,6 +74914,48 @@
       "confidence": 0.66,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T10:44:03.713Z"
+    },
+    "DOM-K-A4D4A26B": {
+      "record_id": "DOM-K-A4D4A26B",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "ci: run only the flow test files a pull request affects (Auryn test impact)",
+      "content": "When implementing operations in `.auryn/tests.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "90ed8e012a1126b74975c8d57da09bfc9cb6bd07f91c44d72bf0870252024929",
+      "summary": "Prevents defects observed in production commit `fa4a565c`: ci: run only the flow test files a pull request affects (Auryn test impact). Unva -> When implementing operations in `.auryn/tests.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory",
+      "provenance": {
+        "source_uri": "project://falkordb-falkordb/falkordb-falkordb-learnings.md",
+        "source_version": "fa4a565c",
+        "observed_at": "2026-12-16T10:58:41.538Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (falkordb-falkordb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of falkordb-falkordb"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T10:59:37.211Z"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T10:44:11.585Z",
+  "last_updated": "2026-12-16T10:59:45.214Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T06:38:01.603Z",
@@ -243,7 +243,7 @@
       "staged_for_review": 1
     },
     "k3s-io-k3s-learnings.md": {
-      "processed_at": "2026-12-11T02:12:11.671Z",
+      "processed_at": "2026-12-16T10:59:41.947Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -403,9 +403,9 @@
       "staged_for_review": 1
     },
     "falkordb-falkordb-learnings.md": {
-      "processed_at": "2026-12-14T22:03:28.374Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-16T10:59:37.339Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "nativescript-nativescript-learnings.md": {
       "processed_at": "2026-12-14T07:44:29.459Z",
@@ -1598,7 +1598,7 @@
       "staged_for_review": 1
     },
     "hf-krafton-raon-1-mini-preview-learnings.md": {
-      "processed_at": "2026-12-08T06:41:26.909Z",
+      "processed_at": "2026-12-16T10:59:40.922Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4943,7 +4943,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11286,
-  "total_canonical_promoted": 1007,
-  "total_staged_for_review": 8425
+  "total_dossiers_evaluated": 11289,
+  "total_canonical_promoted": 1008,
+  "total_staged_for_review": 8426
 }
