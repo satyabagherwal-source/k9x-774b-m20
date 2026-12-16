@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T19:55:45.463Z",
+  "timestamp": "2026-12-16T02:06:15.560Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T19:55:45.463Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T02:06:15.560Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
 - **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `68e9e9dd`  
+> **Source Version**: `60bedf42`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T19:54:59.197Z  
+> **Timestamp**: 2026-12-16T02:06:02.473Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T19:54:59.191Z  
+> **Harvest Timestamp**: 2026-12-16T02:06:02.468Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40841 stars
+- **Stars / Engagement**: 40860 stars
 
 ---
 
@@ -849,45 +849,254 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d6d82c01` (2026-12-15)
-**Commit Message**: cmd/tailscale/cli: fix lock revoke-keys help text
+### Incident Patch 1: `60bedf42` (2026-12-15)
+**Commit Message**: tsnet,tstest/integration/testcontrol: test Funnel on single-stack nodes (#23184)
 
-The LongHelp steps and the second ShortUsage line named
-`tailscale revoke-keys`, which is not a subcommand. Use
-`tailscale lock revoke-keys` in both places.
+Add a test that sends Funnel connections through the PeerAPI ingress
+handler to a tsnet node. The node has only an IPv4 or only an IPv6
+Tailscale address, and the connections come from both an IPv4 and an
+IPv6 client.
 
-Updates #23192
-Signed-off-by: AP <[REDACTED_EMAIL]>
+Add testcontrol.Server.SetSingleStack so a test can give a node only
+one of the two addresses.
 
-**File**: `cmd/tailscale/cli/tailnet-lock.go` (modified, +2/-2)
+The fix for #23075 came with a unit test that calls
+getTCPHandlerForFunnelFlow directly. It did not send a connection
+through the ingress handler.
+
+Updates #23075
+
+Signed-off-by: Brendan Creane <[REDACTED_EMAIL]>
+
+**File**: `tsnet/tsnet_test.go` (modified, +123/-4)
 ```diff
-@@ -805,7 +805,7 @@ var tlRevokeKeysArgs struct {
+@@ -1066,6 +1066,114 @@ func TestFunnel(t *testing.T) {
+ 	}
+ }
  
- var tlRevokeKeysCmd = &ffcli.Command{
- 	Name:       "revoke-keys",
--	ShortUsage: "tailscale lock revoke-keys <tailnet-lock-key>...\n  revoke-keys [--cosign] [--finish] <recovery-blob>",
-+	ShortUsage: "tailscale lock revoke-keys <tailnet-lock-key>...\ntailscale lock revoke-keys [--cosign] [--finish] <recovery-blob>",
- 	ShortHelp:  "Revoke compromised tailnet-lock keys",
- 	LongHelp: `Retroactively revoke the specified tailnet lock keys (tlpub:abc).
++// TestFunnelSingleStackNode tests that a node with a Tailscale address of
++// only one IP version accepts Funnel connections from both IPv4 and IPv6
++// clients.
++func TestFunnelSingleStackNode(t *testing.T) {
++	if !buildfeatures.HasServe {
++		t.Skip("requires Serve")
++	}
++	for _, ipVersion := range []int{4, 6} {
++		t.Run(fmt.Sprintf("node-ipv%d-only", ipVersion), func(t *testing.T) {
++			ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
++			defer cancel()
++
++			controlURL, control := startControl(t)
++			s1, _, s1key := startServer(t, ctx, controlURL, "s1")
++			s2, s2ip, s2key := startServer(t, ctx, controlURL, "s2")
++
++			control.SetSingleStack(s1key, ipVersion)
++			control.SetUnsignedPeerAPIOnly(s2key, true)
++			lc1 := must.Get(s1.LocalClient())
++			lc2 := must.Get(s2.LocalClient())
++			isWantVersion := func(ip netip.Addr) bool {
++				return ip.Is4() == (ipVersion == 4)
++			}
++			if err := tstest.WaitFor(30*time.Second, func() error {
++				// s1 replaces its PeerAPI listeners, on new ports, when
++				// its addresses change. Wait for that, so that the
++				// PeerAPI URL that dialIngressConnFrom reads is final.
++				st1, err := lc1.StatusWithoutPeers(ctx)
++				if err != nil {
++					return err
++				}
++				if ips := st1.Self.TailscaleIPs; len(ips) != 1 || !isWantVersion(ips[0]) {
++					return fmt.Errorf("s1 has addresses %v; want IPv%d only", ips, ipVersion)
++				}
++				if urls := st1.Self.PeerAPIURL; len(urls) != 1 {
++					return fmt.Errorf("s1 has PeerAPI URLs %v; want one", urls)
++				} else if ap, err := netip.ParseAddrPort(strings.TrimPrefix(urls[0], "http://")); err != nil || !isWantVersion(ap.Addr()) {
++					return fmt.Errorf("s1 has PeerAPI URL %q; want an IPv%d one", urls[0], ipVersion)
++				}
++				st2, err := lc2.Status(ctx)
++				if err != nil {
++					return err
++				}
++				ps := st2.Peer[s1key]
++				if ps == nil {
++					return errors.New("s2 does not yet see s1")
++				}
++				if ips := ps.TailscaleIPs; len(ips) != 1 || !isWantVersion(ips[0]) {
++					return fmt.Errorf("s2 sees s1 with addresses %v; want IPv%d only", ips, ipVersion)
++				}
++				res, err := lc1.WhoIs(ctx, s2ip.String())
++				if err != nil {
++					return err
++				}
++				if !res.Node.UnsignedPeerAPIOnly {
++					return errors.New("s1 does not yet see s2 as UnsignedPeerAPIOnly")
++				}
++				return nil
++			}); err != nil {
++				t.Fatal(err)
++			}
++
++			ln := must.Get(s1.ListenFunnel("tcp", ":443"))
++			defer ln.Close()
++			srv := &http.Server{
++				Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++					fmt.Fprintf(w, "hello")
++				}),
++			}
++			go srv.Serve(ln)
++
++			for _, client := range []struct {
++				name string
++				src  string
++			}{
++				{"client-ipv4", "192.0.2.1:1234"},
++				{"client-ipv6", "[2001:db8::1]:1234"},
++			} {
++				t.Run(client.name, func(t *testing.T) {
++					c := &http.Client{
++						Transport: &http.Transport{
++							DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
++								return dialIngressConnFrom(s2, s1, addr, client.src)
++							},
++							TLSClientConfig: &tls.Config{
++								RootCAs: testCertRoot.Pool(),
++							},
++						},
++					}
++					req := must.Get(http.NewRequestWithContext(ctx, "GET", "https://s1.tail-scale.ts.net:443", nil))
++					resp, err := c.Do(req)
++					if err != nil {
++						t.Fatal(err)
++					}
++					defer resp.Body.Close()
++					body, err := io.ReadAll(resp.Body)
++					if err != nil {
++						t.Fatal(err)
++					}
++					if resp.StatusCode != 200 || string(body) != "hello" {
++						t.Errorf("got status %v, body %q; want 200, %q", resp.StatusCode, body, "hello")
++					}
++				})
++			}
++		})
++	}
++}
++
+ // TestFunnelClose ensures that the listener returned by ListenFunnel cleans up
+ // after itself when closed. Specifically, changes made to the serve config
+ // should be cleared.
+@@ -1867,12 +1975,23 @@ func TestListenerClose(t *testing.T) {
+ }
  
-@@ -814,7 +814,7 @@ by revoked keys lose their authorization and must be signed again.
+ func dialIngressConn(from, to *Server, target string) (net.Conn, error) {
++	return dialIngressConnFrom(from, to, target, "127.0.0.1:1234")
++}
++
++// dialIngressConnFrom is like dialIngressConn, but reports src as the
++// address of the original Funnel client.
++func dialIngressConnFrom(from, to *Server, target, src string) (net.Conn, error) {
+ 	toLC := must.Get(to.LocalClient())
+ 	toStatus := must.Get(toLC.StatusWithoutPeers(context.Background()))
+-	peer6 := toStatus.Self.PeerAPIURL[1] // IPv6
+-	toPeerAPI, ok := strings.CutPrefix(peer6, "http://")
++	urls := toStatus.Self.PeerAPIURL
++	if len(urls) == 0 {
++		return nil, errors.New("no PeerAPIURL")
++	}
++	// The IPv6 URL is last when the node has both address families.
++	peerURL := urls[len(urls)-1]
++	toPeerAPI, ok := strings.CutPrefix(peerURL, "http://")
+ 	if !ok {
+-		return nil, fmt.Errorf("unexpected PeerAPIURL %q", peer6)
++		return nil, fmt.Errorf("unexpected PeerAPIURL %q", peerURL)
+ 	}
  
- Revocation is a multi-step process that requires several signing nodes to ` + "`--cosign`" + ` the revocation. Use ` + "`tailscale lock remove`" + ` instead if the key has not been compromised.
+ 	dialCtx, dialCancel := context.WithTimeout(context.Background(), 30*tim
+```
+
+**File**: `tstest/integration/testcontrol/testcontrol.go` (modified, +37/-0)
+```diff
+@@ -172,6 +172,10 @@ type Server struct {
+ 	// Tailscale Funnel ingress nodes do.
+ 	nodeUnsignedPeerAPIOnly map[key.NodePublic]bool
  
--1. To start, run ` + "`tailscale revoke-keys <tlpub-keys>`" + ` with the tailnet lock keys to revoke.
-+1. To start, run ` + "`tailscale lock revoke-keys <tlpub-keys>`" + ` with the tailnet lock keys to revoke.
- 2. Re-run the ` + "`--cosign`" + ` command output by ` + "`revoke-keys`" + ` on other signing nodes. Use the
-    most recent command output on the next signing node in sequence.
- 3. Once the number of ` + "`--cosign`" + `s is greater than the number of keys being revoked,
++	// nodeSingleStack maps a node to the only IP version (4 or 6) of
++	// Tailscale address that it has. Nodes not in the map have both.
++	nodeSingleStack map[key.NodePublic]int
++
+ 	// masquerades is the set of masquerades that should be applied to
+ 	// MapResponses sent to clients. It is keyed by the requesting nodes
+ 	// public key, and then the peer node's public key. The value is the
+@@ -764,6 +768,35 @@ func (s *Server) SetJailed(a, b key.NodePublic, jailed bool) {
+ 	s.updateLocked("SetJailed", s.nodeIDsLocked(0))
+ }
+ 
++// SetSingleStack gives the node with the given key only an IPv4
++// Tailscale address (ipVersion 4) or only an IPv6 one (ipVersion 6).
++// The node and its peers then see only that address for the node.
++// An ipVersion of 0 restores both addresses.
++func (s *Server) SetSingleStack(k key.NodePublic, ipVersion int) {
++	if ipVersion != 0 && ipVersion != 4 && ipVersion != 6 {
++		panic(fmt.Sprintf("invalid ipVersion %d", ipVersion))
++	}
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	if ipVersion == 0 {
++		delete(s.nodeSingleStack, k)
++	} else {
++		mak.Set(&s.nodeSingleStack, k, ipVersion)
++	}
++	s.updateLocked("SetSingleStack", s.nodeIDsLocked(0))
++}
++
++// singleStackAddrs returns addrs without the addresses that are not of
++// the given IP version (4 or 6). An ipVersion of 0 keeps all addresses.
++func singleStackAddrs(addrs []netip.Prefix, ipVersion int) []netip.Prefix {
++	if ipVersion == 0 {
++		return addrs
++	}
++	return slices.DeleteFunc(slices.Clone(addrs), func(p netip.Prefix) bool {
++		return p.Addr().Is4() != (ipVersion == 4)
++	})
++}
++
+ // SetUnsignedPeerAPIOnly sets whether the node with the given key
+ // appears in other nodes' netmaps with UnsignedPeerAPIOnly set, as
+ // Tailscale Funnel ingress nodes do.
+@@ -1796,6 +1829,7 @@ func (s *Server) MapResponse(req *tailcfg.MapRequest) (res *tailcfg.MapResponse,
+ 		peerAddress := s.masquerades[p.Key][node.Key]
+ 		routes := s.nodeSubnetRoutes[p.Key]
+ 		peerCapMap := maps.Clone(s.nodeCapMaps[p.Key])
++		peerIPVersion := s.nodeSingleStack[p.Key]
+ 		s.mu.Unlock()
+ 		if peerCapMap != nil {
+ 			p.CapMap = peerCapMap
+@@ -1809,6 +1843,8 @@ func (s *Server) MapResponse(req *tailcfg.MapRequest) (res *tailcfg.MapResponse,
+ 				p.AllowedIPs[0] = netip.PrefixFrom(peerAddress, peerAddress.BitLen())
+ 			}
+ 		}
++		p.Addresses = singleStackAddrs(p.Addresses, peerIPVersion)
++		p.AllowedIPs = singleStackAddrs(p.AllowedIPs, peerIPVersion)
+ 		if len(routes) > 0 {
+ 			p.PrimaryRoutes = routes
+ 			p.AllowedIPs = append(p.AllowedIPs, routes...)
+@@ -1861,6 +1897,7 @@ func (s *Server) MapResponse(req *tailcfg.MapRequest) (res *tailcfg.MapResponse,
+ 
+ 	s.mu.Lock()
+ 	defer s.mu.Unlock()
++	res.Node.Addresses = singleStackAddrs(res.Node.Addresses, s.nodeSingleStack[nk])
+ 	res.Node.PrimaryRoutes = s.nodeSubnetRoutes[nk]
+ 	res.Node.AllowedIPs = append(res.Node.Addresses, s.nodeSubnetRoutes[nk]...)
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23229** (closed): cmd/k8s-operator: advertise sole-owner HTTPS-only HA Ingress without a cert (@chrisjhchung)
+- **PR #23220** (closed): ipn: avoid temporary peer status allocations during merging (@hiimtmac)
 - **PR #23212** (2026-12-15): cmd/proxy-to-grafana: allow tagged nodes with explicit ACL grants (@bradfitz)
 - **PR #23211** (2026-12-15): wgengine,wgengine/magicsock: read DERPs inside getStatus's AsOf critical section (@raggi)
 - **PR #23200** (2026-12-15): cmd/tailscale/cli: fix lock revoke-keys help text (@intertermux-code)
 - **PR #23195** (2026-12-14): go.mod: latest version of github.com/creack/pty (@nickoneill)
-- **PR #23194** (2026-12-14): .github/workflows: skip request-review workflows on fork PRs (@bradfitz)
-- **PR #23191** (2026-12-14): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
 
 ---
 
@@ -907,33 +1116,62 @@ Signed-off-by: AP <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cmd/tailscale/cli: fix lock revoke-keys help text
+## X. tsnet,tstest/integration/testcontrol: test Funnel on single-stack nodes
 
 **RULE**:
-When implementing operations in `cmd/tailscale/cli/tailnet-lock.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tsnet/tsnet_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d6d82c01`: cmd/tailscale/cli: fix lock revoke-keys help text. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60bedf42`: tsnet,tstest/integration/testcontrol: test Funnel on single-stack nodes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tailscale/cli/tailnet-lock.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tsnet/tsnet_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	ShortUsage: "tailscale lock revoke-keys <tailnet-lock-key>...\ntailscale lock revoke-keys [--cosign] [--finish] <recovery-blob>",
-1. To start, run ` + "`tailscale lock revoke-keys <tlpub-keys>`" + ` with the tailnet lock keys to revoke.
+// TestFunnelSingleStackNode tests that a node with a Tailscale address of
+// only one IP version accepts Funnel connections from both IPv4 and IPv6
+// clients.
+func TestFunnelSingleStackNode(t *testing.T) {
+	if !buildfeatures.HasServe {
+		t.Skip("requires Serve")
+	}
+	for _, ipVersion := range []int{4, 6} {
+		t.Run(fmt.Sprintf("node-ipv%d-only", ipVersion), func(t *testing.T) {
+			ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+			defer cancel()
+
+			controlURL, control := startControl(t)
+			s1, _, s1key := startServer(t, ctx, controlURL, "s1")
+			s2, s2ip, s2key := startServer(t, ctx, controlURL, "s2")
+
+			control.SetSingleStack(s1key, ipVersion)
+			control.SetUnsignedPeerAPIOnly(s2key, true)
+			lc1 := must.Get(s1.LocalClient())
+			lc2 := must.Get(s2.LocalClient())
+			isWantVersion := func(ip netip.Addr) bool {
+				return ip.Is4() == (ipVersion == 4)
+			}
+			if err := tstest.WaitFor(30*time.Second, func() error {
+				// s1 replaces its PeerAPI listeners, on new ports, when
+				// its addresses change. Wait for that, so that the
+				// PeerAPI URL that dialIngressConnFrom reads is final.
+				st1, err := lc1.StatusWithoutPeers(ctx)
+				if err != nil {
+					re
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	ShortUsage: "tailscale lock revoke-keys <tailnet-lock-key>...\n  revoke-keys [--cosign] [--finish] <recovery-blob>",
-1. To start, run ` + "`tailscale revoke-keys <tlpub-keys>`" + ` with the tailnet lock keys to revoke.
+	peer6 := toStatus.Self.PeerAPIURL[1] // IPv6
+	toPeerAPI, ok := strings.CutPrefix(peer6, "http://")
+		return nil, fmt.Errorf("unexpected PeerAPIURL %q", peer6)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d6d82c01` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60bedf42` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

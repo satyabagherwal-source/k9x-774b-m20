@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T01:54:26.251Z",
-  "total_records": 4153,
+  "last_updated": "2026-12-16T02:06:16.055Z",
+  "total_records": 4156,
   "domains": {
     "A": {
-      "total": 44,
+      "total": 45,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -50,7 +50,8 @@
         "domain_intelligence-human-need-intelligence-alexellis-k3sup-core-invariants",
         "domain_intelligence-human-need-intelligence-alexellis-k3sup-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-authzed-spicedb-core-invariants",
-        "domain_intelligence-human-need-intelligence-authzed-spicedb-learnings-core-invariants"
+        "domain_intelligence-human-need-intelligence-authzed-spicedb-learnings-core-invariants",
+        "domain_intelligence-human-need-intelligence-neuron-core-neuron-ai-core-invariants"
       ]
     },
     "B": {
@@ -1712,7 +1713,7 @@
       ]
     },
     "G": {
-      "total": 647,
+      "total": 649,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2360,7 +2361,9 @@
         "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-core-invariants",
         "domain_intelligence-architecture-intelligence-walidboulanouar-freefall-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-aio-libs-aiohttp-core-invariants",
-        "domain_intelligence-architecture-intelligence-aio-libs-aiohttp-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-aio-libs-aiohttp-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-iliyami-macsai-core-invariants",
+        "domain_intelligence-architecture-intelligence-iliyami-macsai-learnings-core-invariants"
       ]
     },
     "H": {
@@ -10040,8 +10043,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "e8b5e545779aa3003d0ba4f90c56597c2c1b7c91c3af57901454590aa9dbe4a5",
-      "created_at": "2026-12-15T19:55:01.568Z"
+      "content_hash": "631b2b22d62582731e188707167e10beaa03dfbc19af38dbeca33f437022a733",
+      "created_at": "2026-12-16T02:06:04.880Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -15067,8 +15070,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "58cf4d47fd4528ca8e60e7b81b970d66e66d92adf212a07edee13b7c25ac16a0",
-      "created_at": "2026-12-15T19:55:46.002Z"
+      "content_hash": "444a76fa10712decf280ff61aa66c9a225b8e2c4ca4dbc997ab8b910dc0e6bbf",
+      "created_at": "2026-12-16T02:06:16.055Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -19332,8 +19335,8 @@
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "repository": "google/tcmalloc",
-      "content_hash": "31cfd7cb53909297c67c1c6874c37458aac7876cf3d6935edf0e109937835850",
-      "created_at": "2026-12-14T12:21:02.892Z"
+      "content_hash": "884f01ac171e5ae803da71b60f503255d5ec39df9d7d4da9d154bbe792b347ba",
+      "created_at": "2026-12-16T02:05:55.929Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants",
@@ -19350,8 +19353,8 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-learnings-technical-construction-intelligence-google-tcmalloc-le.md",
       "repository": "google-tcmalloc-learnings",
-      "content_hash": "adef232026eb34781536a59bd8b7985be4feeed7f46df0fb1ad9a2b85deb41f1",
-      "created_at": "2026-12-14T12:23:07.382Z"
+      "content_hash": "23fb776e9de13df011058657aae5718d394199f473dcd8cd3ca14b11282c02aa",
+      "created_at": "2026-12-16T02:06:12.643Z"
     },
     "DOM-D-301C83AD": {
       "record_id": "DOM-D-301C83AD",
@@ -74041,6 +74044,33 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T01:41:24.468Z"
+    },
+    "domain_intelligence-architecture-intelligence-iliyami-macsai-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-iliyami-macsai-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: iliyami/MacSai Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iliyami-macsai-architecture-intelligence-iliyami-macsai-core-invariants.md",
+      "repository": "iliyami/MacSai",
+      "content_hash": "ece9b0b6d936dbdca87fea9ebb4619991670207167410a2928076f6e426c6eec",
+      "created_at": "2026-12-16T02:06:00.183Z"
+    },
+    "domain_intelligence-human-need-intelligence-neuron-core-neuron-ai-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-neuron-core-neuron-ai-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: neuron-core/neuron-ai Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-neuron-core-neuron-ai-human-need-intelligence-neuron-core-neuron-ai-core-invaria.md",
+      "repository": "neuron-core/neuron-ai",
+      "content_hash": "8dfd6faef8c68d04a394103e9e2faea964170bed160506bf9929e458f1f15c43",
+      "created_at": "2026-12-16T02:06:07.875Z"
+    },
+    "domain_intelligence-architecture-intelligence-iliyami-macsai-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-iliyami-macsai-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: iliyami-macsai-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iliyami-macsai-learnings-architecture-intelligence-iliyami-macsai-learnings-core.md",
+      "repository": "iliyami-macsai-learnings",
+      "content_hash": "4686f6675b386dd92d402193ed99cd274e93cb67f30dfcb704b5712553edf219",
+      "created_at": "2026-12-16T02:06:14.300Z"
     }
   }
 }

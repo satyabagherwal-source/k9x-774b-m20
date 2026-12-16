@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T01:54:23.078Z",
+  "updated_at": "2026-12-16T02:06:15.328Z",
   "stats": {
-    "total_discovered": 19027,
-    "approved_pending_harvest": 18099,
+    "total_discovered": 19032,
+    "approved_pending_harvest": 18104,
     "harvested_count": 0,
     "rejected_count": 928,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18051,
+      "COMMUNITY_AND_EXPERT": 18056,
       "OFFICIAL_DOCUMENTATION": 555,
       "STANDARDS_AND_SPECIFICATIONS": 237,
       "ENGINEERING_BLOGS": 11,
@@ -412128,6 +412128,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rmax-scrapy-redis-learnings.md",
         "fileName": "rmax-scrapy-redis-learnings.md"
+      }
+    },
+    "SRC-483691B5D935": {
+      "id": "SRC-483691B5D935",
+      "url": "https://github.com/google/tcmalloc/pull/2022/checks?check_run_id=152946951482",
+      "title": "https://github.com/google/tcmalloc/pull/2022/checks?check_run_id=152946951482",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T02:06:11.712Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
+        "fileName": "google-tcmalloc-learnings.md"
+      }
+    },
+    "SRC-4C462A0527C5": {
+      "id": "SRC-4C462A0527C5",
+      "url": "https://github.com/google/tcmalloc/pull/2021/checks?check_run_id=152689008890",
+      "title": "https://github.com/google/tcmalloc/pull/2021/checks?check_run_id=152689008890",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T02:06:11.871Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
+        "fileName": "google-tcmalloc-learnings.md"
+      }
+    },
+    "SRC-E642A276344E": {
+      "id": "SRC-E642A276344E",
+      "url": "https://github.com/user-attachments/assets/71497c42-9bd2-4078-9b4e-14173aadf9b6",
+      "title": "https://github.com/user-attachments/assets/71497c42-9bd2-4078-9b4e-14173aadf9b6",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T02:06:13.381Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iliyami-macsai-learnings.md",
+        "fileName": "iliyami-macsai-learnings.md"
+      }
+    },
+    "SRC-0E262F991F2D": {
+      "id": "SRC-0E262F991F2D",
+      "url": "https://github.com/user-attachments/assets/008d6601-0035-4ed8-9c8e-b3bc77f76fc0",
+      "title": "https://github.com/user-attachments/assets/008d6601-0035-4ed8-9c8e-b3bc77f76fc0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T02:06:13.546Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iliyami-macsai-learnings.md",
+        "fileName": "iliyami-macsai-learnings.md"
+      }
+    },
+    "SRC-BC02798F18C9": {
+      "id": "SRC-BC02798F18C9",
+      "url": "https://s1.tail-scale.ts.net/",
+      "title": "https://s1.tail-scale.ts.net/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T02:06:15.328Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
+        "fileName": "tailscale-tailscale-learnings.md"
       }
     }
   }

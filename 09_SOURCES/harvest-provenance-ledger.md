@@ -19300,3 +19300,7 @@ Every entry in this ledger must capture:
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `d487fa6b` | Multi-dimensional audit evidence | 2026-12-16T01:54:09.030Z |
 | `learn-github-rmax-scrapy-redis` | `https://github.com/rmax/scrapy-redis` | `395d6d0b` | Multi-dimensional audit evidence | 2026-12-16T01:54:09.922Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `6ffc7e32` | Multi-dimensional audit evidence | 2026-12-16T01:54:16.317Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `cfe66826` | Multi-dimensional audit evidence | 2026-12-16T02:05:55.253Z |
+| `learn-github-iliyami-macsai` | `https://github.com/iliyami/MacSai` | `8f6b2852` | Multi-dimensional audit evidence | 2026-12-16T02:05:59.491Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `60bedf42` | Multi-dimensional audit evidence | 2026-12-16T02:06:04.211Z |
+| `learn-github-neuron-core-neuron-ai` | `https://github.com/neuron-core/neuron-ai` | `3aa96632` | Multi-dimensional audit evidence | 2026-12-16T02:06:07.209Z |

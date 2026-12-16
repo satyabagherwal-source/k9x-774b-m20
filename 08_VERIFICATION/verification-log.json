@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-4XQT",
-    "timestamp": "2026-12-13T21:07:48.821Z",
-    "repository": "Cloudflare/clef-2",
-    "learningId": "learn-huggingface-cloudflare-clef-2",
-    "contentHash": "562c3ede1ccc7d3bdb0a9e2e9c2ab3a82e81b7eac259439dfb417bcaf718f25a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-4ZKT",
-    "timestamp": "2026-12-13T21:07:51.197Z",
-    "repository": "deepseek-ai/DeepSeek-V4-Pro",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
-    "contentHash": "59c0142ce3eaf3c56321c3521a092704e3db0b2a1c43a02d479e444ea0d82375",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-56H8",
-    "timestamp": "2026-12-13T21:08:00.140Z",
-    "repository": "clastix/kamaji",
-    "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "8fde726f837a8c3c5fcd44322a678eeac6aada725bbe528b431a062daff907fa",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-MQRM",
-    "timestamp": "2026-12-13T21:21:39.586Z",
-    "repository": "Tongyi-MAI/Z-Image-Turbo",
-    "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
-    "contentHash": "06e3c9295908ebb5482958c419427eea46ca3bab55e268314dd609ce1a8078d6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-49U8",
     "timestamp": "2026-12-13T21:35:17.456Z",
     "repository": "openai/gpt-oss-120b",
@@ -7490,6 +7430,66 @@
     "repository": "trufflesecurity/trufflehog",
     "learningId": "learn-github-trufflesecurity-trufflehog",
     "contentHash": "3048733c10de4552fe6d69fc314ecaf95b4d33cb68ff73c15ab5679a95cc97a5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-O0BY",
+    "timestamp": "2026-12-16T02:05:55.246Z",
+    "repository": "google/tcmalloc",
+    "learningId": "learn-github-google-tcmalloc",
+    "contentHash": "4dc460fbcb9fb9e8cfacd15bf7035f115495b3aa17f5f74f35f990a7b3998e59",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-O3LP",
+    "timestamp": "2026-12-16T02:05:59.485Z",
+    "repository": "iliyami/MacSai",
+    "learningId": "learn-github-iliyami-macsai",
+    "contentHash": "9b890cf90dac22a2c48756691836c46bb26e84cdac736811731aeec607920827",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-O78S",
+    "timestamp": "2026-12-16T02:06:04.204Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "6ff4ca8e8606384e0043bad1fcd6cebc4c4f1fdd6694675a1838dcc950228479",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-O9K3",
+    "timestamp": "2026-12-16T02:06:07.203Z",
+    "repository": "neuron-core/neuron-ai",
+    "learningId": "learn-github-neuron-core-neuron-ai",
+    "contentHash": "406733a8545d4f74c22ce856d728a09200ff96932143f53a7c1460750d63bafa",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

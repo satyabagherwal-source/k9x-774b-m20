@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/iliyami-macsai-learnings.md`  
 > **Source**: github ([https://github.com/iliyami/MacSai](https://github.com/iliyami/MacSai))  
-> **Source Version**: `afc252e8`  
+> **Source Version**: `8f6b2852`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T12:19:26.694Z  
+> **Timestamp**: 2026-12-16T02:05:57.761Z  
 > **Learning ID**: `learn-github-iliyami-macsai`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iliyami-macsai-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iliyami/MacSai](https://github.com/iliyami/MacSai))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T12:19:26.684Z  
+> **Harvest Timestamp**: 2026-12-16T02:05:57.756Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Mac Sai: the open-source Mac cleaner, optimizer, and malware scanner. A free, Apple-notarized alternative to CleanMyMac, built with Swift 6 and SwiftUI.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2241 stars
+- **Stars / Engagement**: 2280 stars
 
 ---
 
@@ -1694,11 +1694,13 @@ public enum SharedAppState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #278** (2026-12-01): **Auto-update fails in v1.32.0 due to missing appcast.xml (HTTP 404)**
-  *Symptoms*: ## Bug Description  The built-in update checker in Mac Sai v1.32.0 fails to retrieve update information.  ## Environment  - Mac Sai: v1.32.0 - Hardware: Apple Silicon Mac mini - macOS: 27.2.1  ## Root Cause  The `SUFeedURL` configured in `Info.plist` points to:  https://github.com/iliyami/MacSai/releases/latest/download/appcast.xml  Testing this URL using curl returns:  - HTTP 302: Redirect to the v1.32.0 release - HTTP 404: appcast.xml not found  The latest GitHub release currently contains only `MacSai-1.32.0.dmg`. The required `appcast.xml` asset appears to be missing.  ## Expected Behavior  The built-in updater should retrieve a valid Sparkle appcast feed and check for available updates.  ## Suggested Fix  Please verify the release publishing workflow and ensure that `appcast.xml` is generated and uploaded correctly.  Thank you for maintaining this project.
+- **Issue #281** (2026-12-14): **[Bug] Discrepancy in free disk space reported by Mac Sai menu bar widget vs. macOS System Settings**
+  *Symptoms*: <img width="947" height="586" alt="Ảnh màn hình 2026-12-14 lúc 10 29 36" src="https://github.com/user-attachments/assets/71497c42-9bd2-4078-9b4e-14173aadf9b6" />  ### Description The free disk space displayed in the Mac Sai menu bar widget differs significantly from the available storage reported by macOS System Settings.  ### Observed Values (from screenshot) - **Mac Sai Menu Bar Widget:** `20.76 GB` free - **macOS System Settings (`General > Storage`):**   - **Total Capacity:** `245.11 GB`   - **Used:** `130.78 GB`   - **Available / Free:** `114.33 GB` - **Discrepancy:** ~`93.57 GB` difference  ### Expected Behavior Mac Sai should display available storage consistent with macOS System Settings (accounting for purgeable space via `NSURLVolumeAvailableCapacityForImportantUsageKey`, or clarifying whether the widget strictly reports strictly unallocated/non-purgeable blocks via `statfs` / `NSURLVolumeAvailableCapacityKey`).  ### Steps to Reproduce 1. Open **System Settings > General > Storage** on macOS and check the remaining free space on Macintosh HD (`114.33 GB`). 2. Check the free space value shown on the **Mac Sai** menu bar widget (`20.76 GB`). 3. Compare the two values.  ### Environment - **macOS Version:** <!-- Điền phiên bản macOS của bạn, ví dụ: macOS Sequoia 15.x / Sonoma 14.x --> - **Mac Sai Version:** <!-- Điền phiên bản Mac Sai, ví dụ: v1.28.0 --> - **Device:** <!-- Ví dụ: MacBook Air / MacBook Pro (Apple Silicon) -->  ### Screenshots <!-- Kéo thả bức ảnh chụ
 
-- **Issue #248** (2026-10-19): **[Bug] App icon shows an unwanted black square background**
-  *Symptoms*: ## Description  The Mac Sai app icon displays an unwanted black square background around the rounded icon. The issue is visible in multiple macOS locations, including the Dock, and makes the icon look inconsistent with other macOS app icons.  The area outside the rounded icon should be transparent instead of black.  ## Environment  - Mac Sai: v1.25.4 - macOS: 15.8.1 (Build 24H32) - Architecture: Apple silicon (arm64) - Appearance: Dark Mode  ## Steps to reproduce  1. Install and open Mac Sai v1.25.4. 2. View the Mac Sai icon in the Dock or other macOS icon views. 3. Notice the black square background surrounding the rounded icon.  ## Expected behavior  The area outside the rounded app icon should be transparent, with no visible black square background.  ## Screenshots  Screenshots attached.  <img width="116" height="65" alt="Image" src="https://github.com/user-attachments/assets/7320cc33-a882-4500-8054-54da8071e180" /> <img width="412" height="300" alt="Image" src="https://github.com/user-attachments/assets/601fb76f-4adb-47a9-b987-bf1e788c7fb8" />
+- **Issue #280** (2026-12-14): **[Bug] 這是正常的嗎?**
+  *Symptoms*: ## Description A clear description of the bug.  ## Steps to Reproduce 1. Go to '...' 2. Click on '...' 3. See error  ## Expected Behavior What should have happened.  ## Actual Behavior What actually happened.  ## Environment - macOS version: - Mac Sai version: - Mac model: - Full Disk Access granted: Yes / No  ## Console Output ``` Paste any relevant console output here. ```  ## Screenshots If applicable, add screenshots.  <img width="1100" height="1176" alt="image" src="https://github.com/user-attachments/assets/008d6601-0035-4ed8-9c8e-b3bc77f76fc0" />
+  **Post-Mortem & Fix Analysis**:
+  > 謝謝回報！這不是正常現象，是一個錯誤。  原因：只有「智慧掃描」和「系統垃圾」會在工具列放一個按鈕，其他模組都沒有，所以切換到這些模組時視窗的標題列會變矮，側邊欄的項目捲動後就會跑到左上角的視窗按鈕底下。  修正：權限按鈕現在會顯示在每個模組的工具列上，標題列高度保持一致，側邊欄的項目不會再和視窗按鈕重疊。已在 #282 合併，會包含在下一個版本 1.33.2 中。  Thanks for the report! This was a bug: on modules without a toolbar button the title bar shrank and the sidebar list scrolled under the window buttons. Fixed in #282, shipping in 1.33.2. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1715,80 +1717,89 @@ public enum SharedAppState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `afc252e8` (2026-12-01)
-**Commit Message**: Keep the update feed answering between a release and its curated appcast (#278) (#279)
+### Incident Patch 1: `8f6b2852` (2026-12-14)
+**Commit Message**: Fix #280 and #281: stable title bar over the sidebar, free space that matches System Settings (#282)
 
-A new stable release becomes /releases/latest as soon as it is created, but its
-curated appcast only arrives when Publish curated update feed runs. Until then
-latest/download/appcast.xml returned 404 and Check for Updates failed.
+#280: only Smart Scan and System Junk added a toolbar item, so on every
+other module the window dropped its toolbar. The title bar shrank on each
+switch and the sidebar list ran up under the window buttons. The Cleanup
+permissions button now lives in the window toolbar on every module, which
+keeps the bar and the sidebar's top edge the same everywhere.
 
-Release now attaches an untouched copy of the previous latest release's signed
-appcast.xml to the new stable release. The signature still verifies and the feed
-lists the previous version, so clients report no update until the new feed is
-promoted (the publish script already keeps the replaced feed as a backup).
-Prereleases are unchanged. The copy lives in RUNNER_TEMP because .build is cached.
+#281: the menu bar read free space with statfs, which leaves out purgeable
+space (local snapshots, iCloud files macOS can download again, caches), so
+it could show 20 GB where System Settings showed 114 GB. PurgeableSpaceProbe
+reads the important-usage capacity about every 15 seconds, on its own task,
+one read at a time and under a timeout, and the menu bar adds that amount to
+each live statfs reading. If the read is slow or fails, the number falls back
+to plain statfs as before. The low-disk alert uses the same figure.
 
-**File**: `.github/workflows/release.yml` (modified, +39/-1)
+Version 1.33.2.
+
+**File**: `Sources/MacClean/App/ContentView.swift` (modified, +7/-0)
 ```diff
-@@ -173,11 +173,49 @@ jobs:
-         env:
-           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+@@ -78,6 +78,13 @@ struct ContentView: View {
+                 .ignoresSafeArea(edges: .top)
+                 .allowsHitTesting(false)
+             }
++            // On every module, not only Smart Scan and System Junk. Where no
++            // module added an item the window dropped its toolbar, the title
++            // bar shrank on each switch, and the sidebar list ran up under
++            // the window buttons (#280). One fixed item keeps the bar stable.
++            .toolbar {
++                ToolbarItem { CleanupPermissionsButton() }
++            }
+             .toolbarBackground(.hidden, for: .windowToolbar)
+             .environment(\.layoutDirection, contentDirection)
+         }
+```
+
+**File**: `Sources/MacClean/Views/Cleanup/SystemJunkView.swift` (modified, +0/-6)
+```diff
+@@ -3,7 +3,6 @@ import MacCleanKit
  
-+      # A new stable release becomes /releases/latest the moment it is created,
-+      # but its own curated appcast comes later (Publish curated update feed).
-+      # Attach the current latest release's signed appcast so the feed URL keeps
-+      # answering in between instead of returning 404 (#278). Its bytes are
-+      # copied untouched, so the signature still verifies; it lists the previous
-+      # version, so clients see "up to date" until the new feed is promoted.
-+      # RUNNER_TEMP, not .build: .build is cached and would carry a stale feed.
-+      - name: Carry the previous signed appcast forward
-+        id: carried_feed
-+        if: steps.version.outputs.prerelease == 'false' && vars.SPARKLE_FEED_URL != ''
-+        run: |
-+          TAG="${{ steps.version.outputs.tag }}"
-+          DIR="$RUNNER_TEMP/carried-feed"
-+          rm -rf "$DIR" && mkdir -p "$DIR"
-+          LATEST="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" -q .tag_name 2>/dev/null || true)"
-+          if [ -z "$LATEST" ] || [ "$LATEST" = "$TAG" ]; then
-+            echo "No earlier latest release to carry a feed from."
-+            exit 0
-+          fi
-+          # The exact asset name only; recoverable backups are appcast-previous-*.xml.
-+          if ! gh release download "$LATEST" --repo "$GITHUB_REPOSITORY" --pattern appcast.xml --dir "$DIR"; then
-+            echo "::warning::$LATEST has no appcast.xml; the feed URL returns 404 until Publish curated update feed runs."
-+            exit 0
-+          fi
-+          FEED="$DIR/appcast.xml"
-+          if [ -s "$FEED" ] && grep -q "<rss" "$FEED" && grep -q "sparkle-signatures" "$FEED"; then
-+            echo "path=$FEED" >> "$GITHUB_OUTPUT"
-+            echo "Carrying the signed appcast from $LATEST forward."
-+          else
-+            echo "::warning::$LATEST appcast.xml is not a signed feed; not carrying it forward."
-+          fi
-+        env:
-+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-+
-       - name: Create release
-         run: |
-           VERSION="${{ steps.version.outputs.version }}"
-           TAG="${{ steps.version.outputs.tag }}"
-           ASSETS=(".build/MacSai-${VERSION}.dmg")
-+          CARRIED_FEED="${{ steps.carried_feed.outputs.path }}"
-+          if [ "${{ steps.version.outputs.prerelease }}" = "false" ] && [ -n "$CARRIED_FEED" ]; then
-+            ASSETS+=("$CARRIED_FEED")
-+          fi
+ struct SystemJunkView: View {
+     @Environment(AppState.self) private var appState
+-    @Environment(\.moduleIsSelected) private var moduleIsSelected
+     @AppStorage("removeBackgroundColors") private var removeBackgroundColors = false
+     @State private var viewModel = SystemJunkViewModel()
+     @State private var showLargeSelectionConfirm = false
+@@ -32,11 +31,6 @@ struct SystemJunkView: View {
+             }
+         }
+         .frame(maxWidth: .infinity, maxHeight: .infinity)
+-        .toolbar {
+-            if moduleIsSelected {
+-                ToolbarItem { CleanupPermissionsButton() }
+-            }
+-        }
+         .onAppear {
+             if let e = appState.scanResultsStore.entry(for: .systemJunk) {
+                 viewModel.restore(results: e.results, selection: e.selection, scanComplete: e.scanComplete, permissionDeniedPaths: e.permissionDeniedPaths)
+```
+
+**File**: `Sources/MacClean/Views/SmartScan/SmartScanView.swift` (modified, +0/-6)
+```diff
+@@ -3,7 +3,6 @@ import MacCleanKit
  
-           if [ "${{ steps.version.outputs.prerelease }}" = "true" ]; then
-             gh release create "$TAG" \
-@@ -241,7 +279,7 @@ jobs:
-         if: steps.version.outputs.prerelease == 'false' && vars.SPARKLE_FEED_URL != ''
-         run: |
-           echo "Curate the published release notes, then run Publish curated update feed for this stable tag." >> "$GITHUB_STEP_SUMMARY"
--          echo "The new latest release has no appcast until that required step succeeds. Do not rerun Release to edit the feed." >> "$GITHUB_STEP_SUMMARY"
-+          echo "Until that required step succeeds, the new latest release serves the previous release's signed appcast (if one existed), so clients report no update. Do not rerun Release to edit the feed." >> "$GITHUB_STEP_SUMMARY"
- 
-       - name: Update Homebrew cask in tap repo
-         if: steps.version.outputs.prerelease != 'true'
+ struct SmartScanView: View {
+     @Environment(AppState.self) private var appState
+-    @Environment(\.moduleIsSelected) private var moduleIsSelected
+     @AppStorage("removeBackgroundColors") private var removeBackgroundColors = false
+     @State private var scanState: SmartScanState = .idle
+     @State private var completedModules: [CompletedModule] = []
+@@ -73,11 +72,6 @@ struct SmartScanView: View {
+             }
+         }
+         .frame(maxWidth: .infinity, maxHeight: .infinity)
+-        .toolbar {
+-            if moduleIsSelected {
+-                ToolbarItem { CleanupPermissionsButton() }
+-            }
+-        }
+         .sheet(isPresented: $showActivityLog) { LogViewerView() }
+         // Recompute the selected-size total only when the results or selection
+         // actually change, NOT on every body pass. The footer reads
 ```
 
 **File**: `Sources/MacCleanKit/Constants.swift` (modified, +1/-1)
@@ -1797,46 +1808,204 @@ Prereleases are unchanged. The copy lives in RUNNER_TEMP because .build is cache
      // plugin was tried (commit history) but doesn't work under multi-arch
      // `swift build --arch arm64 --arch x86_64` because xcbuild doesn't
      // execute plugins.
--    public static let appVersion = "1.33.0"
-+    public static let appVersion = "1.33.1"
+-    public static let appVersion = "1.33.1"
++    public static let appVersion = "1.33.2"
  }
 ```
 
-**File**: `VERSION` (modified, +1/-1)
+**File**: `Sources/MacCleanKit/SystemStats/DiskStats.swift` (modified, +19/-3)
 ```diff
-@@ -1 +1 @@
--1.33.0
-+1.33.1
+@@ -12,13 +12,29 @@ public struct DiskUsage: Sendable, Equatable {
+ 
+     /// Build from raw `statfs` fields, where capacities are reported as block
+     /// counts that must be scaled by the filesystem block size. The menu-bar
+-    /// collector uses `statfs("/")` for the live disk number specifically
+-    /// because it never consults the purgeable-space / Spotlight machinery that
+-    /// `.volumeAvailableCapacityForImportantUsageKey` does (issue #78 hang).
++    /// collector reads `statfs("/")` every tick because it is a fast in-kernel
++    /// call. It leaves out purgeable space, which ``PurgeableSpaceProbe`` adds
++    /// back from a separate, fenced read (#281).
+     public static func fromStatfs(blocks: UInt64, availableBlocks: UInt64, blockSize: UInt64) -> DiskUsage {
+         DiskUsage(total: blocks &* blockSize, free: availableBlocks &* blockSize)
+     }
+ 
++    /// Space macOS frees on demand (local Time Machine snapshots, iCloud files
++    /// it can download again, caches): the gap between the free space Finder
++    /// and System Settings show (`volumeAvailableCapacityForImportantUsage`)
++    /// and the unallocated blocks `statfs` reports, read at the same moment.
++    public static func purgeableBytes(availableForImportantUsage: UInt64, statfsFree: UInt64) -> UInt64 {
++        availableForImportantUsage > statfsFree ? availableForImportantUsage - statfsFree : 0
++    }
++
++    /// This usage with `purgeable` bytes counted as free, the way System
++    /// Settings counts them. Saturates instead of overflowing; `init` clamps
++    /// the result to the volume size.
++    public func addingPurgeable(_ purgeable: UInt64) -> DiskUsage {
++        let (sum, overflow) = free.addingReportingOverflow(purgeable)
++        return DiskUsage(total: total, free: overflow ? .max : sum)
++    }
++
+     public var used: UInt64 { total >= free ? total - free : 0 }
+ 
+     /// Fraction of the volume that's in use (0…1).
 ```
 
-**File**: `docs/IN_APP_UPDATES.md` (modified, +7/-3)
+**File**: `Sources/MacCleanKit/SystemStats/PurgeableSpaceProbe.swift` (added, +74/-0)
 ```diff
-@@ -62,9 +62,13 @@ into command arguments, or distribute it with an archive.
- 3. Build/publish the stable release through the existing **Release** workflow,
-    then finish editing its GitHub release notes. The app/DMG is already signed,
-    notarized and publicly downloadable at this point. **A new latest stable
--   release has no appcast until the next required step succeeds.** If using
--   `/releases/latest/download/appcast.xml`, clients may temporarily find no feed;
--   they fail closed and can retry. Plan the release/curation/publication window.
-+   release does not offer itself until the next required step succeeds.**
-+   Release attaches an untouched copy of the previous latest release's signed
-+   `appcast.xml`, so `/releases/latest/download/appcast.xml` keeps answering and
-+   clients report no update instead of failing to load the feed (#278). If the
-+   previous release had no appcast, the URL returns 404 until the next step
-+   runs. Run it soon after curation: the job waits for the `sparkle-release`
-+   reviewer, and a waiting run is cancelled after 30 days.
- 4. Run **Publish curated update feed** (`publish-update-feed.yml`) manually from
-    `main`, enter the current published stable `vX.Y.Z` tag, and have the required
-    reviewer approve the `sparkle-release` deployment. This is required for
+@@ -0,0 +1,74 @@
++import Darwin
++import Foundation
++import os
++
++/// Measures the startup disk's purgeable space off the menu bar's hot path.
++///
++/// The live free-space number comes from `statfs`, which is fast but leaves
++/// out space macOS frees on demand, so the menu bar showed far less than
++/// System Settings (#281). The purgeable figure needs
++/// `volumeAvailableCapacityForImportantUsage`, which asks the storage
++/// services and can be slow. So it is read here, apart from the stats
++/// collector: each read runs on its own detached task, at most one at a time,
++/// and callers fence it with a timeout. If a read never returns, later
++/// refreshes keep returning the last good value instead of queueing more
++/// reads, and the menu bar falls back to plain `statfs` until one succeeds.
++public final class PurgeableSpaceProbe: Sendable {
++    private struct State {
++        var lastKnown: UInt64?
++        var inFlight = false
++    }
++
++    private let state = OSAllocatedUnfairLock(initialState: State())
++    private let read: @Sendable () -> UInt64?
++
++    /// - Parameter read: returns the purgeable byte count, or nil if it could
++    ///   not be measured. Defaults to the startup volume.
++    public init(read: @escaping @Sendable () -> UInt64? = PurgeableSpaceProbe.readStartupVolume) {
++        self.read = read
++    }
++
++    /// The most recent successful reading, or nil before the first one.
++    public var lastKnown: UInt64? {
++        state.withLock { $0.lastKnown }
++    }
++
++    /// Take a new reading and return it, or return the last known value at
++    /// once while an earlier reading is still running. A failed read keeps
++    /// the last known value.
++    public func refresh() async -> UInt64? {
++        let started = state.withLock { state -> Bool in
++            guard !state.inFlight else { return false }
++            state.inFlight = true
++            return true
++        }
++        guard started else { return lastKnown }
++
++        let read = self.read
++        let value = await Task.detached(priority: .utility) { read() }.value
++        return state.withLock { state in
++            state.inFlight = false
++            if let value { state.lastKnown = value }
++            return state.lastKnown
++        }
++    }
++
++    /// Purgeable bytes on the startup volume: the important-usage free space
++    /// minus the `statfs` free blocks, both read now.
++    @Sendable
++    public static func readStartupVolume() -> UInt64? {
++        let root = URL(fileURLWithPath: "/")
++        guard let important = try? root.resourceValues(
++            forKeys: [.volumeAvailableCapacityForImportantUsageKey]
++        ).volumeAvailableCapacityForImportantUsage, important > 0 else { return nil }
++
++        var fs = statfs()
++        guard statfs("/", &fs) == 0 else { return nil }
++        let free = DiskUsage.fromStatfs(
++            blocks: UInt64(fs.f_blocks),
++            availableBlocks: UInt64(fs.f_bavail),
++            blockSize: UInt64(fs.f_bsize)
++        ).free
++        return DiskUsage.purgeableBytes(availableForImportantUsage: UInt64(important), statfsFree: free)
++    }
++}
+```
+
+**File**: `Sources/MacCleanMenu/MenuStatsModel.swift` (modified, +14/-1)
+```diff
+@@ -30,6 +30,7 @@ final class MenuStatsModel {
+     private let devicesCollector = ConnectedDevicesCollector()
+     private let tipsEngine = TipsEngine()
+     private let healthMonitor = HealthMonitor()
++    private let purgeableProbe = PurgeableSpaceProbe()
+ 
+     private var pollingTask: Task<Void, Never>?
+     private var tickCount = 0
+@@ -56,7 +57,19 @@ final class MenuStatsModel {
+             // Assign each metric the moment it's ready, each fenced with a
+             // timeout so one wedged syscall can't blank the panel: the loop
+             // keeps going and the last-known value stays on screen.
+-            if let s = await timed("stats", budget: .seconds(2), { await self.statsCollector.collect() }) {
++            // Purgeable space changes slowly and its read can be slow, so take
++            // it about every 15 s, fenced like the rest. Until the first read
++            // lands (or if it never does) the disk number is plain statfs.
++            if tickCount % 5 == 0 {
++                _ = await timed("purgeable", budget: .seconds(3), { await self.purgeableProbe.refresh() })
++            }
++            if var s = await timed("stats", budget: .seconds(2), { await self.statsCollector.collect() }) {
++                // Count purgeable space as free, like Finder and System
++                // Settings (#281). Applying the cached amount to each fresh
++                // statfs reading keeps the number live between probe reads.
++                if let purgeable = purgeableProbe.lastKnown {
++                    s.diskFree = DiskUsage(total: s.diskTotal, free: s.diskFree).addingPurgeable(purgeable).free
++                }
+                 stats = s
+                 await healthMonitor.evaluate(stats: s)
+             }
+```
+
+**File**: `Sources/MacCleanMenu/SystemStats/SystemStatsCollector.swift` (modified, +10/-9)
+```diff
+@@ -13,7 +13,10 @@ public actor SystemStatsCollector {
+         public let memoryPressure: Double
+         public let swapUsed: UInt64
+         public let diskTotal: UInt64
+-        public let diskFree: UInt64
++        /// Free space on the startup disk. The collector fills it from
++        /// `statfs`; MenuStatsModel adds purgeable space so it matches
++        /// System Settings (#281).
++        public internal(set) var diskFree: UInt64
+         public let batteryLevel: Double?
+         public let batteryHealth: Double?
+         public let batteryIsCharging: Bool
+@@ -175,14 +178,12 @@ public actor SystemStatsCollector {
+     }
+ 
+     private func getDiskInfo() -> DiskInfo {
+-        // Use statfs, not URLResourceValues' .volumeAvailableCapacityForImportant-
+-        // UsageKey. That key computes purgeable/reclaimable space and can route
+-        // through the storage + Spotlight metadata machinery, which is a known
+-        // source of indefinite hangs on machines with heavy APFS snapshots or
+-        // Time Machine backups. Because this collector runs serially on a
+-        // background actor and gates the whole menu-bar panel, one such hang
+-        // pins the UI on its loading spinner forever (issue #78). statfs is a
+-        // fast, purely in-kernel call with no such dependency.
++        // statfs, not URLResourceValues' .volumeAvailableCapacityForImportant-
++        // UsageKey: statfs is a fast in-kernel call, and this actor runs every
++        // step serially, so one slow storage-services call here would stall
++        // the CPU, memory and battery numbers with it. statfs leaves out
++        // purgeable space; MenuStatsModel adds it back from
++        // PurgeableSpaceProbe, which reads the slower key on its own (#281).
+         var fs = statfs()
+         guard statfs("/", &fs) == 0 else {
+             return DiskInfo(total: 0, free: 0)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #282** (2026-12-14): Fix #280 and #281: stable title bar over the sidebar, free space that matches System Settings (@iliyami)
 - **PR #279** (2026-12-01): Keep the update feed answering between a release and its curated appcast (#278) (@iliyami)
 - **PR #277** (2026-11-25): Fix #262: show download and upload speed in the menu bar (@Finjineersdev)
 - **PR #276** (2026-11-17): README: 44-second video tour (@iliyami)
 - **PR #275** (2026-11-12): Mac Sai website, in 13 languages, on GitHub Pages (@iliyami)
 - **PR #274** (2026-11-11): Add Farsi (Persian) interface language and README (@iliyami)
-- **PR #273** (2026-11-17): Add Universal Clipboard archive detection to System Junk (@thorufur)
 
 ---
 
@@ -1856,47 +2025,34 @@ Prereleases are unchanged. The copy lives in RUNNER_TEMP because .build is cache
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Keep the update feed answering between a release and its curated appcast
+## X. #280 and #281: stable title bar over the sidebar, free space that matches System
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iliyami/MacSai. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/MacClean/App/ContentView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iliyami/MacSai. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `afc252e8`: Keep the update feed answering between a release and its curated appcast. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8f6b2852`: #280 and #281: stable title bar over the sidebar, free space that matches System Settings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/MacClean/App/ContentView.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-      # A new stable release becomes /releases/latest the moment it is created,
-      # but its own curated appcast comes later (Publish curated update feed).
-      # Attach the current latest release's signed appcast so the feed URL keeps
-      # answering in between instead of returning 404 (#278). Its bytes are
-      # copied untouched, so the signature still verifies; it lists the previous
-      # version, so clients see "up to date" until the new feed is promoted.
-      # RUNNER_TEMP, not .build: .build is cached and would carry a stale feed.
-      - name: Carry the previous signed appcast forward
-        id: carried_feed
-        if: steps.version.outputs.prerelease == 'false' && vars.SPARKLE_FEED_URL != ''
-        run: |
-          TAG="${{ steps.version.outputs.tag }}"
-          DIR="$RUNNER_TEMP/carried-feed"
-          rm -rf "$DIR" && mkdir -p "$DIR"
-          LATEST="$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" -q .tag_name 2>/dev/null || true)"
-          if [ -z "$LATEST" ] || [ "$LATEST" = "$TAG" ]; then
-            echo "No earlier latest release to carry a feed from."
-            exit 0
-          fi
-          # The exact asset name only; recoverable backups ar
+            // On every module, not only Smart Scan and System Junk. Where no
+            // module added an item the window dropped its toolbar, the title
+            // bar shrank on each switch, and the sidebar list ran up under
+            // the window buttons (#280). One fixed item keeps the bar stable.
+            .toolbar {
+                ToolbarItem { CleanupPermissionsButton() }
+            }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-          echo "The new latest release has no appcast until that required step succeeds. Do not rerun Release to edit the feed." >> "$GITHUB_STEP_SUMMARY"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `afc252e8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8f6b2852` are properly handled with clean fallback behavior.

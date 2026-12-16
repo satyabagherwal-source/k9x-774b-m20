@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T01:54:16.327Z",
+  "last_updated": "2026-12-16T02:06:07.219Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2039,14 +2039,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iliyami-macsai",
-      "content_hash": "ef0b5226be9f8f5f16f9f2e71b4851b355d3b54e52a1c6bf48315b2c50cd51b3",
-      "verified_at": "2026-12-03T12:19:28.178Z",
+      "content_hash": "9b890cf90dac22a2c48756691836c46bb26e84cdac736811731aeec607920827",
+      "verified_at": "2026-12-16T02:05:59.501Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T12:19:28.178Z"
+      "last_updated": "2026-12-16T02:05:59.501Z"
     },
     "duty1g/x64dbg-mcp-server": {
       "repository": "duty1g/x64dbg-mcp-server",
@@ -4791,14 +4791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-neuron-core-neuron-ai",
-      "content_hash": "77b460bf6eee44677103951fbd79c75f6847ddb39194e6324b6c80482562032f",
-      "verified_at": "2026-12-14T21:25:44.805Z",
+      "content_hash": "406733a8545d4f74c22ce856d728a09200ff96932143f53a7c1460750d63bafa",
+      "verified_at": "2026-12-16T02:06:07.218Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T21:25:44.805Z"
+      "last_updated": "2026-12-16T02:06:07.218Z"
     },
     "GeekyAnts/NativeBase": {
       "repository": "GeekyAnts/NativeBase",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "9ed0fdca9a5e0113c750558f45c65cbade4d66f9abe526156637ecaa257b2ae8",
-      "verified_at": "2026-12-15T19:55:00.916Z",
+      "content_hash": "6ff4ca8e8606384e0043bad1fcd6cebc4c4f1fdd6694675a1838dcc950228479",
+      "verified_at": "2026-12-16T02:06:04.220Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T19:55:00.916Z"
+      "last_updated": "2026-12-16T02:06:04.220Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -11571,14 +11571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-google-tcmalloc",
-      "content_hash": "c8ccd08f9c7aafff4503fee76ed7af9cd61e2e6270e24d7cabdc3c004ea375f1",
-      "verified_at": "2026-12-14T12:21:02.357Z",
+      "content_hash": "4dc460fbcb9fb9e8cfacd15bf7035f115495b3aa17f5f74f35f990a7b3998e59",
+      "verified_at": "2026-12-16T02:05:55.262Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T12:21:02.357Z"
+      "last_updated": "2026-12-16T02:05:55.262Z"
     },
     "russhwolf/multiplatform-settings": {
       "repository": "russhwolf/multiplatform-settings",

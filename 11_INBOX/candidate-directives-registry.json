@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T01:54:25.951Z",
+  "last_updated": "2026-12-16T02:06:15.734Z",
   "directives": [
     {
       "id": "CD-001",
@@ -153999,6 +153999,77 @@
       "source_repo": "trufflesecurity-trufflehog",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-25EB41-update-github-com-avast-apkparser-digest.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-ODID",
+      "directive_title": "Clamp low_water_mark_ across lock drop in TryPlunder.",
+      "source_repo": "google-tcmalloc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ODID-clamp-low_water_mark_-across-lock-drop-in-tryplunder.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-OESJ",
+      "directive_title": "#280 and #281: stable title bar over the sidebar, free space that matches System",
+      "source_repo": "iliyami-macsai-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OESJ-280-and-281-stable-title-bar-over-the-sidebar-free-space-that-matches-system.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-OG52",
+      "directive_title": "tsnet,tstest/integration/testcontrol: test Funnel on single-stack nodes",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OG52-tsnet-tstest-integration-testcontrol-test-funnel-on-single-stack-nodes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-O9U2",
+      "directive_title": "sql toolkits write protection",
+      "source_repo": "neuron-core/neuron-ai",
+      "source_commit": "3aa96632",
+      "staged_file": "11_INBOX/candidate-directives/CD-O9U2-sql-toolkits-write-protection.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-REV-258F0B",
+      "directive_title": "Clamp low_water_mark_ across lock drop in TryPlunder.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "google-tcmalloc",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-258F0B-clamp-low-water-mark-across-lock-drop-in.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-REV-1BCE2F",
+      "directive_title": "#280 and #281: stable title bar over the sidebar, free space that matches System",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "iliyami-macsai",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1BCE2F--280-and-281-stable-title-bar-over-the-s.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-REV-12A720",
+      "directive_title": "tsnet,tstest/integration/testcontrol: test Funnel on single-stack nodes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tailscale-tailscale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-12A720-tsnet-tstest-integration-testcontrol-tes.md",
       "staged_date": "2026-12-16"
     }
   ]

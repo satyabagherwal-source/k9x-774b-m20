@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source**: github ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
-> **Source Version**: `a9fcf596`  
+> **Source Version**: `3aa96632`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T21:25:42.587Z  
+> **Timestamp**: 2026-12-16T02:06:05.457Z  
 > **Learning ID**: `learn-github-neuron-core-neuron-ai`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T21:25:42.581Z  
+> **Harvest Timestamp**: 2026-12-16T02:06:05.452Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Agentic Framework of the PHP ecosystem to build production-ready AI driven applications. Connect components (LLMs, Tools, vector DBs, memory) to agents that interact with your data and UI.
 - **Primary Language / Ecosystem**: PHP
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2204 stars
+- **Stars / Engagement**: 2205 stars
 
 ---
 
@@ -603,281 +603,503 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a9fcf596` (2026-12-13)
-**Commit Message**: support canceling tool in pending approval
+### Incident Patch 1: `e15047a7` (2026-12-15)
+**Commit Message**: fix sql toolkits write protection
 
-**File**: `tests/Evaluation/Conversation/ConversationTest.php` (modified, +1/-1)
+**File**: `README.md` (modified, +2/-0)
 ```diff
-@@ -697,7 +697,7 @@ public function test_an_invalid_decision_fails_instead_of_re_suspending_forever(
-             $this->fail('An invalid decision must not resume the agent');
-         } catch (EvaluationException $exception) {
-             $this->assertSame(
--                "The approval policy returned an invalid resume payload: A decision must be 'approve', 'reject', or ['reject', reason].",
-+                "The approval policy returned an invalid resume payload: A decision must be 'approve', 'reject', ['reject', reason] or 'cancel'.",
-                 $exception->getMessage()
-             );
-         }
-```
-
----
-
-### Incident Patch 2: `9cd363c9` (2026-12-13)
-**Commit Message**: support canceling tool in pending approval
-
-**File**: `skills/neuron-agent/SKILL.md` (modified, +4/-3)
-```diff
-@@ -668,13 +668,14 @@ expired, which a plain `run()` would supersede instead.
- A **pending approval** does lock the thread: a `chat()` while the run is
- suspended throws `RunInFlightException`, whose `interrupt` property carries the
- pending `ApprovalRequest`. Catch it
--to re-render the pending decision, and settle it with `submitApprovalDecisions($decisions)`
--(decline decisions are the cancel path).
-+to re-render the pending decision, and settle it with `submitApprovalDecisions($decisions)`,
-+or end the turn without another model call with `cancelToolCalls()->run()`, for a
-+Cancel button or a client that drops the task (see **neuron-tool-approval**).
+@@ -243,6 +243,8 @@ class DataAnalystAgent extends Agent
  
- `abandon()` discards an eligible paused, failed, or dead run without starting
- another and returns `false` when none exists. Agent refuses abandonment while
- the run waits for a tool call's approval or deferred result. Settle that call
--first, or use `resetConversation()` to abandon the run and clear chat history.
-+first, end the turn with `cancelToolCalls()`, or use `resetConversation()` to abandon the run and clear chat history.
- Reset bypasses that check,
- but still respects live execution leases and retained-completion guards.
+ The select tool runs each query in a read-only transaction, so the database refuses any write. It can still read everything the connection's user can read. For production, consider giving the toolkit its own connection, with a user that can only `SELECT` the tables the agent needs and a statement timeout.
  
-```
-
-**File**: `skills/neuron-frontend-integration/SKILL.md` (modified, +2/-0)
-```diff
-@@ -208,6 +208,8 @@ Map the eager failures to statuses the client can act on:
- | AG-UI `resume[]` resolved with a result map, for the reloaded frontend wait | `AGUIInputTranslator` | The results of the pending calls |
- | AG-UI `resume[]` cancelled, for the reloaded frontend wait | `AGUIInputTranslator` | An error result for every pending call |
- 
-+An AG-UI `cancelled` resume is a decline: the run goes on and the model answers. A Cancel button that ends the turn without another model call posts to an endpoint that calls `cancelToolCalls()->run()` (see **neuron-tool-approval**).
++To let the agent change data, keep `MySQLWriteTool` in the toolkit. It runs one `INSERT`, `UPDATE` or `DELETE` per call with the privileges of the connection's user, so an `UPDATE` or `DELETE` can reach every row that user can write. Give it a user that can only write the tables the agent needs, and consider asking a human to approve each write: `->with(MySQLWriteTool::class, fn (MySQLWriteTool $tool): ToolInterface => $tool->requireApproval())`.
 +
- ### Reloading an AG-UI conversation
+ Ask the agent something about your database:
  
- A reloaded page rebuilds its client from storage. `AGUIAdapter::hydrate()` returns what the client held when the live stream ended: `messages` for `initialMessages`, `interrupts` for `pendingInterrupts`.
+ ```php
 ```
 
-**File**: `skills/neuron-tool-approval/SKILL.md` (modified, +44/-9)
+**File**: `skills/neuron-tool/SKILL.md` (modified, +2/-0)
 ```diff
-@@ -1,13 +1,13 @@
- ---
- name: neuron-tool-approval
--description: Implement human-in-the-loop tool approval flows with Neuron AI agents — gating risky tools behind approve/deny decisions, rendering approval UIs from chat history, submitting decisions, and building a single endpoint that handles both conversation turns and approval continuations. Use this skill whenever the user mentions tool approval, human in the loop (HITL), approve/deny actions, pending approvals, confirming dangerous tool calls, resuming a suspended agent, or building the UI side of an approval workflow.
-+description: Implement human-in-the-loop tool approval flows with Neuron AI agents — gating risky tools behind approve/deny decisions, rendering approval UIs from chat history, submitting decisions, canceling a turn that waits for them, and building a single endpoint that handles both conversation turns and approval continuations. Use this skill whenever the user mentions tool approval, human in the loop (HITL), approve/deny actions, pending approvals, confirming dangerous tool calls, resuming a suspended agent, a Cancel button on a pending approval, canceling a task that waits for input (A2A CancelTask), cancelToolCalls(), or building the UI side of an approval workflow.
- ---
+@@ -793,6 +793,8 @@ public function __invoke(
  
- # Neuron AI Tool Approval
+ An agent that should only read keeps the schema and select tools: `MySQLToolkit::make($pdo)->only([MySQLSchemaTool::class, MySQLSelectTool::class])`, and the same with the `PGSQL` classes. The select tool runs each query alone in a read-only transaction that it rolls back, so the database refuses any write. It refuses a query that doesn't start with `SELECT`, `WITH`, `SHOW`, `DESCRIBE` or `EXPLAIN` (on PostgreSQL `SELECT`, `WITH`, `EXPLAIN` or `SHOW`) or that has a `;` before its end, and on MySQL one that contains `OUTFILE`, `DUMPFILE` or `LOAD_FILE`. It throws when the connection is already inside a transaction. It can still read everything the connection's user can read, and call functions that don't write, such as sleeps, file reads for privileged users or ending the user's other sessions. A dedicated connection with a user that can only `SELECT` the tables the agent needs, and a statement timeout, closes those gaps: recommend it to the developer as their decision, and never create database users, change grants or edit connection settings without their approval.
  
- This skill helps you gate agent tool execution behind human approval and build the application around it: the server endpoint, the UI, and the decision round trip.
- 
--Use `Agent::submitApprovalDecisions($decisions)` for tool approval and `Agent::submitToolResults($results)` for deferred tool results. Both accept maps keyed by tool call ID and stage a continuation; finish with `run()` for an `AgentState` or `events()` for a stream.
-+Use `Agent::submitApprovalDecisions($decisions)` for tool approval and `Agent::submitToolResults($results)` for deferred tool results. Both accept maps keyed by tool call ID and stage a continuation; finish with `run()` for an `AgentState` or `events()` for a stream. `Agent::cancelToolCalls()` stages the end of a turn waiting on either, without another model call.
- 
- ## The Mental Model
- 
-@@ -176,13 +176,14 @@ A client that renders from the message list (the JSON above, or Vercel `approval
- 
- ## Submitting Decisions
- 
--Decisions travel as a plain map keyed by `callId`. Three value forms are accepted; `submitApprovalDecisions()` rejects other values before execution:
-+Decisions travel as a plain map keyed by `callId`. Four value forms are accepted; `submitApprovalDecisions()` rejects other values before execution:
- 
- | You send | Meaning | What the model eventually sees |
- |---|---|---|
- | `"approve"` | Run the tool | The tool's real output. Approvals are bare — no comment channel. |
- | `"reject"` | Skip the tool | The rejection template with "No specific instruction provided." |
- | `["reject", "your reason"]` | Skip, with feedback | The rejection template with your reason verbatim. |
-+| `"cancel"` | End the turn: no tool of the batch runs, the model is not called | On the next turn, "The call was canceled before it ran." for every call of the batch. See [Canceling a Turn](#canceling-a-turn). |
- 
- The rejection template delivered as the tool result:
- 
-@@ -263,16 +264,50 @@ Treat `message` and `decisions` as mutually exclusive in the request body (400 i
- 
- A pending decision has no clock of its own: a suspended run holds no lease, so
- the approval can arrive minutes or days later unless the request carries an
--`expiresAt`. Cancelling is a decline: deliver `reject` decisions and the model
--gets the rejection template as the tool result. `abandon()` refuses while an
--approval is pending, because the next turn would answer the pre-suspend tool call
--with an interruption error instead of the user's decision; `resetConversation()`
--wipes the history and frees the thread instead.
-+`expiresAt`. To end the turn instead of deciding, see [Canceling a Turn](#canceling-a-turn).
-+`abandon()` refuses while an approval is pending, because the next turn would
-+answer the pre-suspend tool call with an interruption error instead of the user's
-+decision; `resetConversation()` wipes the history and frees the thread instead.
- 
--Approving a deferred tool authorizes its execution; it does not provide its result. When the frontend has executed the approved calls, send their outcomes with `submitToolResults(['call_123' => ['result' => $value]])->run()` (or `events()`). Each result entry contains exactly one `result` value or `error` string, and partial results are retained.
-+Approving a deferred tool authorizes its execution; it does not provide its result. When the frontend has executed the approved calls, send their outcomes with `submitToolResults(['call_123' => ['result' => $value]])->run()` (or `events()`). Each result entry contains exactly one `result` value or `error` string, and partial results are retained. `cancelToolCalls()` ends that wait too.
- 
- For streaming, a new message uses `stream($message)`; an approval continu
-```
-
-**File**: `src/Agent/AGENTS.md` (modified, +5/-3)
-```diff
-@@ -199,6 +199,8 @@ The persisted interruption is authoritative for the current UI request. The pre-
- 
- `submitApprovalDecisions()` and `submitToolResults()` validate against the current persisted request and return a `PendingExecution` holding the bound Agent and run/attempt fences. Chain `->run()` or `->events()` to consume the response. Each submission owns its immutable request; creating another submission cannot overwrite it. They require neither an event name nor an interruption ID. Missing runs, unmatched call IDs and invalid payloads fail before execution. A concurrent continuation invalidates that snapshot. For raw AG-UI, Vercel or custom transport payloads, use inherited `submitInputs($payload, $translator)`; see `Frontend/README.md`.
- 
-+`cancelToolCalls()` ends a turn that waits for approvals or external results without calling the model again, for a chat UI's Cancel button or an agent-to-agent cancel (A2A `CancelTask`); a decline (`reject`, or error results) is the path where the model answers. It answers every call of the pending request with `'cancel'`, a value both native vocabularies accept, and a `'cancel'` wins over the other approval decisions of its delivery. `ToolNode` gives every call of the batch its `canceledResult()`: none has run, since the gate holds them all until every decision is in. `AwaitToolResultsNode` gives it to the calls still waiting and keeps the results already delivered, those sent with the cancel included. Both write the batch's result message and return `StopEvent`, so output nodes do not run, the run completes and the thread is free; the next turn finds the batch answered and only closes it with `interruptedAnswer()`. The returned `PendingExecution` is fenced like a submission: when decisions and a cancel race, the first to run wins, and a run already executing refuses the cancel.
++The write tool runs one `INSERT`, `UPDATE` or `DELETE` per call. It refuses any other statement, a query that starts with a comment, and a `;` before the end. It runs with the privileges of the connection's user: an `UPDATE` or `DELETE` reaches every row that user can write, and only the user's missing privileges keep out DDL, grants and file access. Recommend to the developer a dedicated connection whose user doesn't own the tables and can only write the ones the agent needs, and a human approval before every write: `MySQLToolkit::make($pdo)->with(MySQLWriteTool::class, fn (MySQLWriteTool $tool): ToolInterface => $tool->requireApproval())`. Both are their decision: never create database users or change grants without their approval. An agent that must run other statements needs a subclass that widens `$allowedStatements`, also the developer's decision.
 +
- ## Tool run limits
+ ## CLI Generation
  
- `toolMaxRuns()` bounds logical tool calls across one complete agent run, including approval pauses and external execution waits. A tool's `getMaxRuns()` overrides the agent limit, and `getRunKey()` selects which counter it consumes. Rejected approvals consume no slot; a call settled during recovery remains the same logical call.
-@@ -237,7 +239,7 @@ Each entry has exactly one `result` (a JSON-compatible value) or `error` (a stri
- 
- The dispatched batch remains valid even if its definitions are absent from the resumed agent. Re-supply dynamically offered tools only when they should remain available for **future** model calls. Client schemas and results are untrusted inputs to the model context; applications must authorize the thread and the capabilities they expose.
- 
--The default wait has no deadline. A customized `AwaitToolResultsNode::buildRequest()` can supply a `ToolResultsRequest` deadline (memoize its initial value so partial resumes do not extend it). Workflow's normal expiry continuation settles only the outstanding calls as error results; scheduling that continuation remains the application's responsibility. `abandon()` refuses while the run waits for these results; submit error outcomes or explicitly reset the conversation.
-+The default wait has no deadline. A customized `AwaitToolResultsNode::buildRequest()` can supply a `ToolResultsRequest` deadline (memoize its initial value so partial resumes do not extend it). Workflow's normal expiry continuation settles only the outstanding calls as error results; scheduling that continuation remains the application's responsibility. `abandon()` refuses while the run waits for these results; submit error outcomes so the model answers, end the turn with `cancelToolCalls()`, or explicitly reset the conversation.
- 
- Use `submitToolResults($results)` for native result maps, including results sent by a custom frontend. Raw AG-UI and Vercel envelopes use their protocol translators through `submitInputs()`; do not pass a messages/parts envelope to the native methods. Use the durable suspension request as the dispatch boundary; a live stream chunk alone does not prove suspension has committed.
- 
-@@ -278,10 +280,10 @@ Agent is unbound, so bind before graph export too.
- 
- One live run per thread has these consequences:
- 
--- A new `chat()` while a run is suspended on the thread is refused with `RunInFlightException`, carrying the pending `ApprovalRequest`; settle it first. The thread stays locked until the full decision set is delivered.
-+- A new `chat()` while a run is suspended on the thread is refused with `RunInFlightException`, carrying the pending `ApprovalRequest`; settle it first. The thread stays locked until the full decision set is delivered or `cancelToolCalls()` ends the turn.
- - A *failed* turn does not lock the thread: the next `chat()` supersedes the dead generation, while plain `run()` or `events()` recovers it reusing every memoized step (a long tool loop is not re-billed). A turn that failed partway left its question, a tool call without a result, or tool results without an answer at the history tail; the 
+ Generate tool boilerplate:
 ```
 
-**File**: `src/Agent/Agent.php` (modified, +32/-4)
+**File**: `src/Tools/AGENTS.md` (modified, +6/-0)
 ```diff
-@@ -9,6 +9,7 @@
- use NeuronAI\Agent\Events\AgentStartEvent;
- use NeuronAI\Agent\Interrupt\ApprovalRequest;
- use NeuronAI\Agent\Interrupt\ApprovalTranslator;
-+use NeuronAI\Agent\Interrupt\ToolResultsRequest;
- use NeuronAI\Agent\Interrupt\ToolResultsTranslator;
- use NeuronAI\Agent\Nodes\AwaitToolResultsNode;
- use NeuronAI\Agent\Nodes\ChatNode;
-@@ -31,6 +32,7 @@
- use NeuronAI\Exceptions\WorkflowException;
- use NeuronAI\Agent\Interrupt\Action;
- use NeuronAI\Tools\ProviderToolInterface;
-+use NeuronAI\Tools\ToolCall;
- use NeuronAI\Tools\ToolInterface;
- use NeuronAI\Tools\ToolRegistry;
- use NeuronAI\Tools\Toolkits\ToolkitInterface;
-@@ -43,6 +45,7 @@
- use NeuronAI\Workflow\WorkflowStatus;
- use Throwable;
+@@ -106,3 +106,9 @@ The text rules cover only what a read-only transaction lets through. Each must r
+ Don't add comment stripping, keyword blacklists or function lists: each earlier one was bypassed wherever the check and the database parsed the query differently.
  
-+use function array_fill_keys;
- use function array_filter;
- use function array_map;
- use function array_merge;
-@@ -297,9 +300,9 @@ public function resetConversation(): static
+ What the transaction doesn't stop depends on the connection's user: reading any table it can read, file reads and other privileged functions, sleeps, ending other sessions of the same user, session-level locks. The schema tools' `$tables` allow-list limits what the model sees, not what it can read. A dedicated connection with a least-privilege user and a statement timeout closes those gaps. That is the developer's decision: recommend it, and never create database users, change grants or edit connection settings on their behalf.
++
++## SQL write tools
++
++`MySQLWriteTool` and `PGSQLWriteTool` run one `INSERT`, `UPDATE` or `DELETE` per call, on the connection as given, in no transaction of their own. They refuse with the select tools' rules and under the same constraint (refuse, never interpret SQL): the first word of the raw query must be in `$allowedStatements` and a leading comment is refused; a `;` may only be the last character. On MySQL that last rule is what stops a second statement, because PDO runs stacked statements there.
++
++The rules keep the tool to its description; they are not the boundary. An `UPDATE` or `DELETE` reaches every row the connection's user can write, and a statement can call any function that user may execute (`pg_read_file()`, `LOAD_FILE()`). A dedicated connection whose user doesn't own the tables and holds only the grants the agent needs keeps DDL, grants and file access out; `->with(MySQLWriteTool::class, fn (MySQLWriteTool $tool): ToolInterface => $tool->requireApproval())` puts a human before every write. Both are the developer's decision: recommend them, never apply them. A developer who wants the agent to run other statements widens `$allowedStatements` in a subclass.
+```
+
+**File**: `src/Tools/Toolkits/MySQL/MySQLWriteTool.php` (modified, +38/-1)
+```diff
+@@ -16,20 +16,31 @@
+ use PDOException;
+ use ReflectionException;
  
-     /**
-      * A run suspended on a tool call's approval or result already has the call in
--     * history. It must be settled before abandonment: the next run would otherwise
--     * answer the call with an interruption error instead of the decision or
--     * result the user is waiting to give.
-+     * history. It must be settled, or canceled with cancelToolCalls(), before
-+     * abandonment: the next run would otherwise answer the call with an
-+     * interruption error instead of the decision or result the user is waiting to give.
-      *
-      * @throws AgentException
-      * @throws ChatHistoryException
-@@ -312,7 +315,7 @@ public function abandon(?string $expectedRunId = null, ?int $expectedExecutionAt
-         if ($run?->status === WorkflowStatus::Suspended && end($messages) instanceof ToolCallMessage) {
-             throw new AgentException(
-                 'The run waits for a tool call to be approved or answered: settle it '
--                . 'with submitInputs() before abandoning the run.'
-+                . 'with submitInputs() before abandoning the run, or end the turn with cancelToolCalls().'
-             );
-         }
++use function implode;
++use function in_array;
+ use function json_encode;
++use function preg_match;
+ use function str_starts_with;
++use function strtoupper;
  
-@@ -505,4 +508,29 @@ public function submitToolResults(array $results): PendingExecution
+ use const JSON_INVALID_UTF8_SUBSTITUTE;
+ use const JSON_THROW_ON_ERROR;
+ 
+ /**
++ * The text rules keep the tool to the statements its description names. They are
++ * not the security boundary: an UPDATE or DELETE still reaches every row the
++ * connection's user can write, and any function that user may call. The user's
++ * privileges are what limit the damage.
++ *
+  * @method static static make(PDO $pdo)
+  */
+ class MySQLWriteTool extends Tool
+ {
++    protected array $allowedStatements = ['INSERT', 'UPDATE', 'DELETE'];
++
+     protected string $name = 'mysql_write_query';
+ 
+-    protected ?string $description = 'Use this tool to perform write operations against the MySQL database (e.g. INSERT, UPDATE, DELETE).';
++    protected ?string $description = 'Use this tool to perform write operations against the MySQL database: one INSERT, UPDATE or DELETE statement per call.';
+ 
+     public function __construct(protected PDO $pdo)
      {
-         return $this->submitInputs($results, new ToolResultsTranslator());
+@@ -69,6 +80,11 @@ protected function properties(): array
+      */
+     public function __invoke(string $query, ?array $parameters = []): string|ToolOutput
+     {
++        $refusal = $this->refusal($query);
++        if ($refusal !== null) {
++            return ToolOutput::error($refusal);
++        }
++
+         try {
+             $statement = $this->pdo->prepare($query);
+ 
+@@ -103,4 +119,25 @@ public function __invoke(string $query, ?array $parameters = []): string|ToolOut
+ 
+         return $output;
      }
 +
-+    /**
-+     * End a turn that waits for a tool call's approval or external result, without
-+     * calling the model again: no call of the batch runs any more, the history
-+     * records each unsettled call as canceled, and the thread is free once the
-+     * returned execution has run.
-+     *
-+     * @return PendingExecution<AgentState>
-+     * @throws InputTranslationException
-+     * @throws WorkflowException
-+     */
-+    public function cancelToolCalls(): PendingExecution
++    protected function refusal(string $query): ?string
 +    {
-+        $run = $this->inspect();
-+        $request = $run?->interrupt;
++        if (!in_array($this->getFirstKeyword($query), $this->allowedStatements, true)) {
++            return 'Start the query with one of these keywords, with nothing before it: ' . implode(', ', $this->allowedStatements) . '.';
++        }
 +
-+        $callIds = match (true) {
-+            $request instanceof ApprovalRequest => array_map(static fn (Action $action): string => $action->id, $request->getActions()),
-+            $request instanceof ToolResultsRequest => array_map(static fn (ToolCall $call): string => (string) $call->getCallId(), $request->getToolCalls()),
-+            default => throw new InputTranslationException('The run does not wait for a tool call to be approved or answered: there is nothing to cancel.'),
-+        };
++        if (preg_match('/;(?!\s*\z)/', $query) === 1) {
++            return "Send one statement per call. Pass values that contain ';' as parameters.";
++        }
 +
-+        // Fenced on the run just read, like submitInputs(): a run that moved on refuses it.
-+        return new PendingExecution($this, ExecutionRequest::resume(array_fill_keys($callIds, 'cancel'), $run->runId, $run->executionAttempt));
++        return null;
++    }
++
++    protected function getFirstKeyword(string $query): string
++    {
++        if (preg_match('/^\s*(\w+)/', $query, $matches)) {
++            return strtoupper($matches[1]);
++        }
++        return '';
 +    }
  }
 ```
 
-**File**: `src/Agent/Frontend/README.md` (modified, +4/-0)
+**File**: `src/Tools/Toolkits/PGSQL/PGSQLWriteTool.php` (modified, +40/-2)
 ```diff
-@@ -118,6 +118,10 @@ requests, and takes precedence over mirrored message history. Cancellation omits
- the payload. Arbitrary wait cancellation and approval with edited arguments are
- unsupported; extend the translator to define those application-specific meanings.
+@@ -10,24 +10,36 @@
+ use NeuronAI\Tools\ObjectProperty;
+ use NeuronAI\Tools\PropertyType;
+ use NeuronAI\Tools\Tool;
++use NeuronAI\Tools\ToolOutput;
+ use NeuronAI\Tools\ToolProperty;
+ use PDO;
+ use ReflectionException;
  
-+An AG-UI cancellation is a decline: the run goes on and the model answers. To end
-+the turn without another model call, the application calls `Agent::cancelToolCalls()`
-+from its own endpoint.
-+
- Full histories may include earlier tool cycles; only IDs belonging to the active
- requests or their accepted results are considered. Conflicting duplicate answers
- and changed accepted results fail. Partial tool results use the existing engine
-```
-
-**File**: `src/Agent/Interrupt/ApprovalRequest.php` (modified, +3/-1)
-```diff
-@@ -18,7 +18,9 @@
-  * to render and use its ID to address a resume payload; decisions travel
-  * inbound as a payload keyed by action id:
-  *
-- *   ['<callId>' => 'approve' | 'reject' | ['reject', $reason]]
-+ *   ['<callId>' => 'approve' | 'reject' | ['reject', $reason] | 'cancel']
++use function implode;
++use function in_array;
+ use function json_encode;
++use function preg_match;
+ use function str_starts_with;
++use function strtoupper;
+ 
+ use const JSON_INVALID_UTF8_SUBSTITUTE;
+ use const JSON_THROW_ON_ERROR;
+ 
+ /**
++ * The text rules keep the tool to the statements its description names. They are
++ * not the security boundary: an UPDATE or DELETE still reaches every row the
++ * connection's user can write, and any function that user may call. The user's
++ * privileges are what limit the damage.
 + *
-+ * A 'cancel' ends the turn: no call of the batch runs and the model is not called again.
-  *
-  * The request is persisted while active. Its actions and all custom metadata
-  * must therefore remain portable values; live services and other runtime
+  * @method static static make(PDO $pdo)
+  */
+ class PGSQLWriteTool extends Tool
+ {
++    protected array $allowedStatements = ['INSERT', 'UPDATE', 'DELETE'];
++
+     protected string $name = 'pgsql_write_query';
+ 
+-    protected ?string $description = 'Use this tool to perform write operations against the PostgreSQL database (e.g. INSERT, UPDATE, DELETE).';
++    protected ?string $description = 'Use this tool to perform write operations against the PostgreSQL database: one INSERT, UPDATE or DELETE statement per call.';
+ 
+     public function __construct(protected PDO $pdo)
+     {
+@@ -65,8 +77,13 @@ protected function properties(): array
+     /**
+      * @param array<array{name: string, value: string}>|null $parameters
+      */
+-    public function __invoke(string $query, ?array $parameters = []): string
++    public function __invoke(string $query, ?array $parameters = []): string|ToolOutput
+     {
++        $refusal = $this->refusal($query);
++        if ($refusal !== null) {
++            return ToolOutput::error($refusal);
++        }
++
+         $statement = $this->pdo->prepare($query);
+ 
+         // Bind parameters if provided
+@@ -92,4 +109,25 @@ public function __invoke(string $query, ?array $parameters = []): string
+ 
+         return $output;
+     }
++
++    protected function refusal(string $query): ?string
++    {
++        if (!in_array($this->getFirstKeyword($query), $this->allowedStatements, true)) {
++            return 'Start the query with one of these keywords, with nothing before it: ' . implode(', ', $this->allowedStatements) . '.';
++        }
++
++        if (preg_match('/;(?!\s*\z)/', $query) === 1) {
++            return "Send one statement per call. Pass values that contain ';' as parameters.";
++        }
++
++        return null;
++    }
++
++    protected function getFirstKeyword(string $query): string
++    {
++        if (preg_match('/^\s*(\w+)/', $query, $matches)) {
++            return strtoupper($matches[1]);
++        }
++        return '';
++    }
+ }
 ```
 
-**File**: `src/Agent/Interrupt/ApprovalTranslator.php` (modified, +2/-2)
+**File**: `tests/Tools/Toolkits/MySQL/MySQLWriteToolTest.php` (modified, +89/-2)
 ```diff
-@@ -23,12 +23,12 @@ class ApprovalTranslator extends ToolInputTranslator
-     public function translate(array $payload, InterruptRequest $request): array
+@@ -17,6 +17,10 @@ class MySQLWriteToolTest extends TestCase
+ {
+     use PhpWarningsAsExceptions;
+ 
++    protected const STATEMENT_TYPE = 'Start the query with one of these keywords, with nothing before it: INSERT, UPDATE, DELETE.';
++
++    protected const ONE_STATEMENT = "Send one statement per call. Pass values that contain ';' as parameters.";
++
+     protected PDO $pdo;
+ 
+     protected ?MySQLSandbox $sandbox = null;
+@@ -44,6 +48,81 @@ public function test_insert_reports_affected_rows_and_generated_id(): void
+     }
+ 
+ 
++    /**
++     * @return iterable<string, array{string}>
++     */
++    public static function writeSpellingProvider(): iterable
++    {
++        yield 'lowercase' => ['delete from users where id = 1'];
++        yield 'leading whitespace and newlines' => ["\n\t  UPDATE users SET name = 'x' WHERE id = 1"];
++        yield 'trailing semicolon' => ["INSERT INTO users (name) VALUES ('x');"];
++        yield 'comment after the keyword' => ["INSERT /* agent */ INTO users (name) VALUES ('x')"];
++        yield 'keyword glued to a quoted identifier' => ['DELETE FROM"users"'];
++    }
++
++    #[DataProvider('writeSpellingProvider')]
++    public function test_write_statements_run_in_any_spelling(string $query): void
++    {
++        $result = (new MySQLWriteTool($this->pdo))($query);
++
++        $this->assertIsString($result);
++        $this->assertStringStartsWith('Query executed successfully.', $result);
++    }
++
++    /**
++     * @return iterable<string, array{string}>
++     */
++    public static function otherStatementTypeProvider(): iterable
++    {
++        yield 'drop' => ['DROP TABLE users'];
++        yield 'truncate' => ['TRUNCATE users'];
++        yield 'alter' => ['ALTER TABLE users ADD c int'];
++        yield 'rename' => ['RENAME TABLE users TO old_users'];
++        yield 'create table' => ['CREATE TABLE t (id int)'];
++        yield 'grant' => ['GRANT ALL ON *.* TO current_user'];
++        yield 'create user' => ["CREATE USER 'evil'@'%'"];
++        yield 'load data' => ["LOAD DATA INFILE '/etc/passwd' INTO TABLE users"];
++        yield 'select into outfile' => ["SELECT * FROM users INTO OUTFILE '/tmp/users.csv'"];
++        yield 'replace' => ["REPLACE INTO users (id, name) VALUES (1, 'x')"];
++        yield 'call' => ['CALL cleanup()'];
++        yield 'set global' => ['SET GLOBAL local_infile = 1'];
++        yield 'lock' => ['LOCK TABLES users WRITE'];
++        yield 'common table expression' => ['WITH ids AS (SELECT 1) DELETE FROM users'];
++        yield 'lowercase drop' => ['drop table users'];
++        yield 'drop after whitespace' => ["\n\t DROP TABLE users"];
++        yield 'drop hidden after a block comment' => ['/* INSERT */ DROP TABLE users'];
++        yield 'drop hidden after a line comment' => ["-- INSERT\nDROP TABLE users"];
++        yield 'drop hidden in an executable comment' => ['/*! DROP TABLE users */'];
++        yield 'leading comment before a write' => ["/* agent */ INSERT INTO users (name) VALUES ('x')"];
++        yield 'empty' => [''];
++        yield 'comment only' => ['/* INSERT */'];
++    }
++
++    #[DataProvider('otherStatementTypeProvider')]
++    public function test_other_statement_types_never_reach_the_database(string $query): void
++    {
++        $this->assertError(self::STATEMENT_TYPE, (new MySQLWriteTool($this->untouchedConnection()))($query));
++    }
++
++    /**
++     * @return iterable<string, array{string}>
++     */
++    public static function secondStatementProvider(): iterable
++    {
++        yield 'drop after a write' => ["INSERT INTO users (name) VALUES ('x'); DROP TABLE users"];
++        yield 'drop after a commented semicolon' => ['DELETE FROM users WHERE id = 1 /* ; */; DROP TABLE users'];
++        yield 'drop in an executable comment after a write' => ['DELETE FROM users WHERE id = 1 /*!; DROP TABLE users */'];
++        yield 'chained writes' => ['DELETE FROM users; DELETE FROM orders'];
++        yield 'two trailing semicolons' => ['DELETE FROM users;;'];
++        yield 'semicolon inside a string' => ["INSERT INTO users (name) VALUES ('a;b')"];
++    }
++
++    #[DataProvider('secondStatementProvider')]
++    public function test_a_second_statement_never_reaches_the_database(string $query): void
++    {
++        $this->assertError(self::ONE_STATEMENT, (new MySQLWriteTool($this->untouchedConnection()))($query));
++    }
++
+     public function test_statement_matching_no_rows_reports_zero(): void
      {
-         foreach ($payload as $decision) {
--            if ($decision === 'approve' || $decision === 'reject') {
-+            if ($decision === 'approve' || $decision === 'reject' || $decision === 'cancel') {
-                 continue;
-             }
-             if (!is_array($decision) || !array_is_list($decision) || count($decision) !== 2
-                 || $decision[0] !== 'reject' || !is_string($decision[1])) {
--                throw new InputTranslationException("A decision must be 'approve', 'reject', or ['reject', reason].");
-+                throw new InputTranslationException("A decision must be 'approve', 'reject', ['reject', reason] or 'cancel'.");
-             }
-         }
-         return $this->translateCalls($payload, $request, ApprovalRequest::class);
+         $this->assertSame(
+@@ -77,7 +156,7 @@ public function test_parameter_values_are_bound_as_data_not_sql(): void
+      */
+     public static function databaseErrorProvider(): iterable
+     {
+-        yield 'refused when prepared' => ["INSRT INTO users (name) VALUES ('Grace')", 'SQLSTATE[HY000]: General error: 1 near "INSRT": syntax error'];
++        yield 'refused when prepared' => ["INSERT INTO missing (name) VALUES ('Grace')", 'SQLSTATE[HY000]: General error: 1 no such table: missing'];
+         yield 'refused when executed' => ["INSERT INTO users (name) VALUES ('
+```
+
+**File**: `tests/Tools/Toolkits/PGSQL/PGSQLWriteToolTest.php` (modified, +94/-0)
+```diff
+@@ -6,14 +6,20 @@
+ 
+ use NeuronAI\Tests\Support\PhpWarningsAsExceptions;
+ use NeuronAI\Tests\Tools\Toolkits\PGSQL\Stub\PostgresSandbox;
++use NeuronAI\Tools\ToolOutput;
+ use NeuronAI\Tools\Toolkits\PGSQL\PGSQLWriteTool;
+ use PDO;
++use PHPUnit\Framework\Attributes\DataProvider;
+ use PHPUnit\Framework\TestCase;
+ 
+ class PGSQLWriteToolTest extends TestCase
+ {
+     use PhpWarningsAsExceptions;
+ 
++    protected const STATEMENT_TYPE = 'Start the query with one of these keywords, with nothing before it: INSERT, UPDATE, DELETE.';
++
++    protected const ONE_STATEMENT = "Send one statement per call. Pass values that contain ';' as parameters.";
++
+     protected ?PostgresSandbox $postgres = null;
+ 
+     protected function tearDown(): void
+@@ -35,6 +41,79 @@ public function test_update_reports_affected_rows(): void
+         $this->assertSame(['ADA', 'GRACE', 'Linus'], $this->names($pdo));
+     }
+ 
++    /**
++     * @return iterable<string, array{string}>
++     */
++    public static function writeSpellingProvider(): iterable
++    {
++        yield 'lowercase' => ['delete from users where id = 1'];
++        yield 'leading whitespace and newlines' => ["\n\t  UPDATE users SET name = 'x' WHERE id = 1"];
++        yield 'trailing semicolon' => ["INSERT INTO users (name) VALUES ('x');"];
++        yield 'comment after the keyword' => ["INSERT /* agent */ INTO users (name) VALUES ('x')"];
++        yield 'keyword glued to a quoted identifier' => ['DELETE FROM"users"'];
++    }
++
++    #[DataProvider('writeSpellingProvider')]
++    public function test_write_statements_run_in_any_spelling(string $query): void
++    {
++        $result = (new PGSQLWriteTool($this->sqlite()))($query);
++
++        $this->assertIsString($result);
++        $this->assertStringStartsWith('Query executed successfully.', $result);
++    }
++
++    /**
++     * @return iterable<string, array{string}>
++     */
++    public static function otherStatementTypeProvider(): iterable
++    {
++        yield 'drop' => ['DROP TABLE users'];
++        yield 'truncate' => ['TRUNCATE users'];
++        yield 'alter' => ['ALTER TABLE users ADD c int'];
++        yield 'create table' => ['CREATE TABLE t (id int)'];
++        yield 'grant' => ['GRANT ALL ON users TO public'];
++        yield 'create role' => ['CREATE ROLE evil SUPERUSER'];
++        yield 'create extension' => ['CREATE EXTENSION dblink'];
++        yield 'copy to file' => ["COPY users TO '/tmp/users.csv'"];
++        yield 'copy to program' => ["COPY (SELECT 1) TO PROGRAM 'id'"];
++        yield 'anonymous code block' => ['DO $$ BEGIN DROP TABLE users; END $$'];
++        yield 'call' => ['CALL cleanup()'];
++        yield 'set role' => ['SET ROLE postgres'];
++        yield 'select calling a function' => ['SELECT pg_terminate_backend(1)'];
++        yield 'common table expression' => ['WITH d AS (DELETE FROM users RETURNING *) SELECT * FROM d'];
++        yield 'lowercase drop' => ['drop table users'];
++        yield 'drop after whitespace' => ["\n\t DROP TABLE users"];
++        yield 'drop hidden after a block comment' => ['/* INSERT */ DROP TABLE users'];
++        yield 'drop hidden after a line comment' => ["-- INSERT\nDROP TABLE users"];
++        yield 'leading comment before a write' => ["/* agent */ INSERT INTO users (name) VALUES ('x')"];
++        yield 'empty' => [''];
++        yield 'comment only' => ['/* INSERT */'];
++    }
++
++    #[DataProvider('otherStatementTypeProvider')]
++    public function test_other_statement_types_never_reach_the_database(string $query): void
++    {
++        $this->assertRefusal(self::STATEMENT_TYPE, (new PGSQLWriteTool($this->untouchedConnection()))($query));
++    }
++
++    /**
++     * @return iterable<string, array{string}>
++     */
++    public static function secondStatementProvider(): iterable
++    {
++        yield 'drop after a write' => ["INSERT INTO users (name) VALUES ('x'); DROP TABLE users"];
++        yield 'drop after a commented semicolon' => ['DELETE FROM users WHERE id = 1 /* ; */; DROP TABLE users'];
++        yield 'chained writes' => ['DELETE FROM users; DELETE FROM orders'];
++        yield 'two trailing semicolons' => ['DELETE FROM users;;'];
++        yield 'semicolon inside a dollar-quoted string' => ['INSERT INTO users (name) VALUES ($$a;b$$)'];
++    }
++
++    #[DataProvider('secondStatementProvider')]
++    public function test_a_second_statement_never_reaches_the_database(string $query): void
++    {
++        $this->assertRefusal(self::ONE_STATEMENT, (new PGSQLWriteTool($this->untouchedConnection()))($query));
++    }
++
+     public function test_null_parameters_bind_nothing(): void
+     {
+         $tool = new PGSQLWriteTool($this->sqlite());
+@@ -111,6 +190,21 @@ public function test_tool_schema(): void
+         $this->assertSame(['query'], $tool->getRequiredProperties());
+     }
+ 
++    protected function assertRefusal(string $message, mixed $result): void
++    {
++        $this->assertInstanceOf(ToolOutput::class, $result);
++        $this->assertTrue($result->isError());
++        $thi
+```
+
+**File**: `upgrade/9-sql-toolkits.md` (modified, +78/-20)
+```diff
+@@ -1,4 +1,4 @@
+-# Upgrade: SQL toolkits: read-only select tools, write-tool results, schema-tool hooks
++# Upgrade: SQL toolkits: read-only select tools, write-tool rules and results, schema-tool hooks
+ 
+ ## Summary
+ 
+@@ -7,7 +7,8 @@ This guide applies to applications that use `MySQLToolkit`, `PGSQLToolkit` or th
+ 
+ The select tools no longer inspect SQL with regular expressions. Each query runs alone in a
+ `START TRANSACTION READ ONLY` that is always rolled back, so the database enforces read-only access; only a few text
+-rules remain (Case 3). The write tools report errors and generated keys differently, and the schema tools lost `getConstraints()`.
++rules remain (Case 3). The write tools run only one `INSERT`, `UPDATE` or `DELETE` per call (Case 7) and report errors and
++generated keys differently, and the schema tools lost `getConstraints()`.
+ 
+ Unchanged: tool names, the constructors (`PDO $pdo`, plus `?array $tables = null` on the schema tools, so subclass
+ constructors keep calling `parent::__construct()` with the same arguments), and successful select results (an array
+@@ -29,8 +30,12 @@ The toolkits store no data, so nothing stored with 3.x needs migrating.
+ | A select tool on a SQLite PDO ran the query | `PDOException` on every call (SQLite has no `START TRANSACTION READ ONLY`) |
+ | MySQL select, protected: `$forbiddenStatements`, `validateReadOnly()`, `sanitizeQuery()`, `containsKeyword()` | Removed. New protected members: `refusal(string $query): ?string`, `beginReadOnlyTransaction()`, `fetchRows(string $query, array $parameters): array`, `$fileAccessKeywords` (kept: `$allowedStatements`, `getFirstKeyword()`) |
+ | PostgreSQL select, protected: `$forbiddenPatterns`, `$allowedPatterns`, `validateReadOnlyQuery()`, `removeComments()`, `performAdditionalSecurityChecks()`, `splitStatements()`, `validateSingleStatement()` | Removed. New protected members: `$allowedStatements`, `getFirstKeyword()`, `refusal(string $query): ?string`, `beginReadOnlyTransaction()`, `fetchRows(string $query, array $parameters): array`, const `READ_ONLY_VIOLATION` |
++| `MySQLWriteTool` / `PGSQLWriteTool` ran any statement: `CREATE`, `ALTER`, `DROP`, `TRUNCATE`, `GRANT`, `COPY`, `LOAD DATA`, `REPLACE`, `MERGE`, `CALL`, `SET`, `WITH`, `SELECT` | `ToolOutput::error()` for anything but `INSERT`, `UPDATE` or `DELETE` (protected `$allowedStatements`) |
++| Write tools: a leading comment or several statements per call accepted (MySQL ran every statement of `INSERT …; DROP TABLE …`) | Refused, as in the select tools: nothing but whitespace before the first keyword, a `;` only at the very end |
++| Write tools, protected: no statement rules | New: `$allowedStatements`, `refusal(string $query): ?string`, `getFirstKeyword()` |
+ | `MySQLWriteTool::__invoke(): string`; `PDOException` thrown, or the string `"Error executing query: …"` | `__invoke(): string\|ToolOutput`; both are `ToolOutput::error()` |
+ | `MySQLWriteTool` success: `"… row(s) affected. Last insert ID: N"` (only for queries starting with `INSERT`) | `"… row(s) affected. First generated ID: N."` whenever the statement generated an AUTO_INCREMENT value |
++| `PGSQLWriteTool::__invoke(): string` | `__invoke(): string\|ToolOutput`: a refused query is `ToolOutput::error()`; database errors still throw `PDOException` |
+ | `PGSQLWriteTool` success: `"… row(s) affected. Last insert ID: N"` | No ID: the query needs `RETURNING`, whose rows are appended as `" Returned rows: [JSON]"` (both write tools append it when the statement returns rows) |
+ | `MySQLSchemaTool` / `PGSQLSchemaTool`: protected `getConstraints()`; `formatForLLM()` received `$structure['constraints']` | Removed; `$structure` has only `tables`, `relationships`, `indexes` |
+ 
+@@ -54,15 +59,18 @@ grep -rniE 'sqlite' --include='phpunit.xml*' --include='.env*' --include='*.php'
+ # 7. MySQL identifiers or prompt text containing file-access keywords
+ grep -rniE 'outfile|dumpfile|load_file' --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=.git .
+ # 8. Queries in prompts or fixtures that start with a comment
+-grep -rniE '/\*.*\*/ *(select|with|show|explain|describe)\b' --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=.git .
++grep -rniE '/\*.*\*/ *(select|with|show|explain|describe|insert|update|delete)\b' --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=.git .
++# 9. Statements other than INSERT, UPDATE or DELETE that an agent may send to a write tool
++grep -rniE '\b(create|alter|drop|truncate|rename)\s+(table|index|view|schema)\b|\bgrant\s|\breplace\s+into\b|\bmerge\s+into\b|\bload\s+data\b|\bcall\s+\w+\(' --exclude-dir=vendor --exclude-dir=node_modules --exclude-dir=.git .
+ ```
+ 
+ Follow the hits:
+ 
+ - Search 1: open every `extends` of a select, write or schema tool (Cases 2, 5 and 6), every call site that invokes a
+   tool or reads its result (Cases 1 and 5), and every place a toolkit is built: note which PDO it receives
+   (`DB::connection()->getPdo()`, a container service) for Case 4.
+--
+```
+
+---
+
+### Incident Patch 2: `8d9e4c47` (2026-12-15)
+**Commit Message**: fix comments
+
+**File**: `src/Providers/Anthropic/HandleChat.php` (modified, +0/-6)
+```diff
+@@ -26,12 +26,6 @@ public function chat(Message ...$messages): ProviderResponse
+     {
+         $json = $this->requestBody($messages);
+ 
+-        // Add cache_control to last tool
+-        /*if (!empty($this->tools)) {
+-            $last = count($json['tools']) - 1;
+-            $json['tools'][$last]['cache_control'] = ['type' => 'ephemeral'];
+-        }*/
+-
+         $response = $this->httpClient->request(
+             HttpRequest::post(
+                 uri: $this->requestUri(false),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #722** (2026-12-15): Avoid copying remaining words when splitting long sentences (@evgeniyprosvirynGit)
+- **PR #721** (2026-12-15): Match class name (@Denitz)
+- **PR #720** (2026-12-15): Unused import (@Denitz)
+- **PR #718** (closed): docs: add Floo as a remote MCP server example (@pdonohoe02)
 - **PR #716** (2026-12-01): Bump the npm group with 10 updates (@dependabot[bot])
 - **PR #712** (2026-11-23): Send the Vertex OAuth token request through the provider's HTTP client (@aln-1)
-- **PR #710** (2026-11-17): End Streamable HTTP MCP sessions with DELETE on disconnect (@aln-1)
-- **PR #709** (2026-11-11): Bump the npm group with 9 updates (@dependabot[bot])
-- **PR #708** (2026-11-11): Bump docker/login-action from 4.7.0 to 4.8.0 in the github-actions group (@dependabot[bot])
-- **PR #707** (2026-11-05): Let installed packages add commands to the neuron CLI (@ilvalerione)
 
 ---
 
@@ -897,28 +1119,29 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. support canceling tool in pending approval
+## X. sql toolkits write protection
 
 **RULE**:
-When implementing operations in `tests/Evaluation/Conversation/ConversationTest.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a9fcf596`: support canceling tool in pending approval. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e15047a7`: sql toolkits write protection. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/Evaluation/Conversation/ConversationTest.php`.
+Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```php
 // Verified production-grade fix pattern:
-                "The approval policy returned an invalid resume payload: A decision must be 'approve', 'reject', ['reject', reason] or 'cancel'.",
+To let the agent change data, keep `MySQLWriteTool` in the toolkit. It runs one `INSERT`, `UPDATE` or `DELETE` per call with the privileges of the connection's user, so an `UPDATE` or `DELETE` can reach every row that user can write. Give it a user that can only write the tables the agent needs, and consider asking a human to approve each write: `->with(MySQLWriteTool::class, fn (MySQLWriteTool $tool): ToolInterface => $tool->requireApproval())`.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```php
 // Induced defect failure mode:
-                "The approval policy returned an invalid resume payload: A decision must be 'approve', 'reject', or ['reject', reason].",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a9fcf596` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e15047a7` are properly handled with clean fallback behavior.

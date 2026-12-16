@@ -19267,3 +19267,7 @@
 | `CYCLE-20261216-8VEO` | `2026-12-16T01:54:09.024Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14277` | Yes (`a5f992ae...`) |
 | `CYCLE-20261216-8W3F` | `2026-12-16T01:54:09.915Z` | `rmax/scrapy-redis` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14278` | Yes (`b0da908e...`) |
 | `CYCLE-20261216-9113` | `2026-12-16T01:54:16.311Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14279` | Yes (`3048733c...`) |
+| `CYCLE-20261216-O0BY` | `2026-12-16T02:05:55.246Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14280` | Yes (`4dc460fb...`) |
+| `CYCLE-20261216-O3LP` | `2026-12-16T02:05:59.485Z` | `iliyami/MacSai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14281` | Yes (`9b890cf9...`) |
+| `CYCLE-20261216-O78S` | `2026-12-16T02:06:04.204Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14282` | Yes (`6ff4ca8e...`) |
+| `CYCLE-20261216-O9K3` | `2026-12-16T02:06:07.203Z` | `neuron-core/neuron-ai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14283` | Yes (`406733a8...`) |

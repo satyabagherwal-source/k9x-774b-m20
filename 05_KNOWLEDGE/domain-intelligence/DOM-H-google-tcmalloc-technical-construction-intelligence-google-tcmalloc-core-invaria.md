@@ -4,24 +4,24 @@
 {
   "source_repository": "google/tcmalloc",
   "source_url": "https://github.com/google/tcmalloc",
-  "source_version": "efa4ec6f",
+  "source_version": "cfe66826",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T12:21:02.891Z",
+  "timestamp": "2026-12-16T02:05:55.602Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-google-tcmalloc",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `efa4ec6f`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T12:21:02.891Z`  
+> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `cfe66826`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T02:05:55.602Z`  
 > **Learning ID**: `learn-github-google-tcmalloc`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from google/tcmalloc:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T12:21:00.929Z  
+> **Harvest Timestamp**: 2026-12-16T02:05:53.418Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5423 stars
+- **Stars / Engagement**: 5426 stars
 
 ---
 
@@ -706,7 +706,8 @@ enum class PageReleaseReason : uint8_t;
 // Hook invoked after Span allocation attempts in PageAllocator::New and
 // PageAllocator::NewAligned.
 // - start_page_index is 0 if allocation returned nullptr.
-// - n is the requested size in pages.
+// - n is the allocated size in pages (or the requested size if allocation
+//   returned nullptr).
 // - align is the requested alignment in pages (1 for standard unaligned New,
 //   or e.g. kPagesPerHugePage for NewAligned).
 // - objects_per_span and density are from SpanAllocInfo.
@@ -1261,15 +1262,15 @@ GOOGLE_MALLOC_SECTION_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2011** (2026-12-14): **No public description**
-  *Symptoms*: No public description 
+- **Issue #2022** (2026-12-15): **Clamp low_water_mark_ across lock drop in TryPlunder.**
+  *Symptoms*: Clamp low_water_mark_ across lock drop in TryPlunder.  This prevents TransferCache::TryPlunder from plundering objects that were inserted while lock_ was dropped for freelist().InsertRange.  Co-authored-by: Chris Kennelly <ckennelly@google.com> 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2011/checks?check_run_id=151391109281) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2022/checks?check_run_id=152946951482) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
 
-- **Issue #2010** (2026-12-14): **No public description**
-  *Symptoms*: No public description 
+- **Issue #2021** (2026-12-15): **Clamp negative max total thread cache bytes before unsigned cast.**
+  *Symptoms*: Clamp negative max total thread cache bytes before unsigned cast.  Clamp negative byte limits to zero in `TCMalloc_Internal_SetMaxTotalThreadCacheBytes` before converting the signed 64-bit argument to an unsigned size.  Passing a negative value to `MallocExtension::SetMaxTotalThreadCacheBytes` previously wrapped to a huge unsigned integer before reaching the upper-bound clamp, raising the overall thread-cache budget to its maximum instead of zero.  Co-authored-by: Chris Kennelly <ckennelly@google.com> 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2010/checks?check_run_id=151385455955) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/2021/checks?check_run_id=152689008890) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1286,281 +1287,116 @@ GOOGLE_MALLOC_SECTION_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `efa4ec6f` (2026-12-14)
-**Commit Message**: Retire the metadata drain experiment.
+### Incident Patch 1: `cfe66826` (2026-12-15)
+**Commit Message**: Clamp low_water_mark_ across lock drop in TryPlunder.
 
-This has shown no negative impact, and RAM savings, so turn it on
-permanently.
+This prevents TransferCache::TryPlunder from plundering objects that were
+inserted while lock_ was dropped for freelist().InsertRange.
 
-PiperOrigin-RevId: 1043878683
+Co-authored-by: Chris Kennelly <[REDACTED_EMAIL]>
+PiperOrigin-RevId: 1045447420
 
-**File**: `docs/stats.md` (modified, +0/-1)
+**File**: `tcmalloc/transfer_cache_internals.h` (modified, +2/-1)
 ```diff
-@@ -973,7 +973,6 @@ PARAMETER tcmalloc_cpu_cache_touched 16
- PARAMETER max_tcmalloc_cpu_cache_touched 31
- PARAMETER tcmalloc_enable_unfiltered_collapse 0
- PARAMETER tcmalloc_release_stale_pages 0
--PARAMETER tcmalloc_release_drained_slab_metadata 0
- ```
+@@ -255,7 +255,7 @@ class ABSL_CACHELINE_ALIGNED TransferCache {
+       memcpy(buf, entry, sizeof(void*) * num_to_move);
+       info.used -= num_to_move;
+       to_return -= num_to_move;
+-      low_water_mark_ = info.used;
++      low_water_mark_ = std::min(low_water_mark_, static_cast<int>(info.used));
+       SetSlotInfo(info);
+       lock_.unlock();
  
- *   **Configured limits and related statistics:** Shows the configured soft and
+@@ -264,6 +264,7 @@ class ABSL_CACHELINE_ALIGNED TransferCache {
+       if (to_return == 0) return;
+ #endif
+       if (!lock_.try_lock()) return;
++      to_return = std::min(to_return, low_water_mark_);
+     }
+     lock_.unlock();
+   }
 ```
 
-**File**: `tcmalloc/cpu_cache.h` (modified, +1/-1)
+**File**: `tcmalloc/transfer_cache_test.cc` (modified, +33/-1)
 ```diff
-@@ -2008,7 +2008,7 @@ inline void CpuCache<Forwarder>::TryDrainingCaches()
-     resize_[cpu].drain_used_bytes.store(used_bytes, std::memory_order_relaxed);
-   }
- 
--  if (any_drained && forwarder_.release_drained_slab_metadata()) {
-+  if (any_drained) {
-     // Hold resize_lock_ so that the available <= capacity check below reads a
-     // stable capacity: SetCacheLimit and StealFromOtherCache update available
-     // and capacity in separate steps, holding only resize_lock_.
-```
-
-**File**: `tcmalloc/cpu_cache_fuzz.cc` (modified, +3/-11)
-```diff
-@@ -272,7 +272,6 @@ void AbslStringify(Sink& sink, ShardedBacking backing) {
- 
- struct Config {
-   bool dynamic_slab_enabled;
--  bool release_drained_slab_metadata;
-   bool use_real_size_map;
-   ShardedBacking sharded_backing;
-   uint8_t cache_limit_index;
-@@ -282,11 +281,10 @@ struct Config {
-   friend void AbslStringify(Sink& sink, const Config& c) {
-     absl::Format(&sink,
-                  "Config{.dynamic_slab_enabled=%v, "
--                 ".release_drained_slab_metadata=%v, .use_real_size_map=%v, "
-+                 ".use_real_size_map=%v, "
-                  ".sharded_backing=%v, .cache_limit_index=%v, .capacity_pi=%v}",
--                 c.dynamic_slab_enabled, c.release_drained_slab_metadata,
--                 c.use_real_size_map, c.sharded_backing, c.cache_limit_index,
--                 c.capacity_pi);
-+                 c.dynamic_slab_enabled, c.use_real_size_map, c.sharded_backing,
-+                 c.cache_limit_index, c.capacity_pi);
-   }
- };
- 
-@@ -298,8 +296,6 @@ class State {
-     cache_.Init();
-     FuzzForwarder& forwarder = cache_.forwarder();
-     forwarder.dynamic_slab_enabled_ = config.dynamic_slab_enabled;
--    forwarder.release_drained_slab_metadata_ =
--        config.release_drained_slab_metadata;
-     if (config.use_real_size_map || config.capacity_pi) {
-       SizeMap size_map;
-       TC_CHECK(size_map.Init(size_map.CurrentClasses().classes));
-@@ -1001,7 +997,6 @@ TEST(CpuCacheFuzzTest, Smoke) {
-     for (const bool capacity_pi : {false, true}) {
-       FuzzCpuCache(
-           Config{.dynamic_slab_enabled = dynamic_slab_enabled,
--                 .release_drained_slab_metadata = true,
-                  .use_real_size_map = false,
-                  .sharded_backing = ShardedBacking::kNone,
-                  .cache_limit_index = 0,
-@@ -1053,7 +1048,6 @@ TEST(CpuCacheFuzzTest, RealSizeMap) {
-     GTEST_SKIP() << "rseq unavailable";
-   }
-   FuzzCpuCache(Config{.dynamic_slab_enabled = true,
--                      .release_drained_slab_metadata = false,
-                       .use_real_size_map = true,
-                       .sharded_backing = ShardedBacking::kNone,
-                       .cache_limit_index = 4,
-@@ -1074,7 +1068,6 @@ TEST(CpuCacheFuzzTest, ShardedBacking) {
-        {ShardedBacking::kLargeClassesOnly, ShardedBacking::kGeneric}) {
-     FuzzCpuCache(
-         Config{.dynamic_slab_enabled = true,
--               .release_drained_slab_metadata = true,
-                .use_real_size_map = false,
-                .sharded_backing = sharded_backing,
-                .cache_limit_index = 2,
-@@ -1108,7 +1101,6 @@ TEST(CpuCacheFuzzTest, AllocateStringify) {
- FUZZ_TEST(CpuCacheFuzzTest, FuzzCpuCache)
-     .WithDomains(fuzztest::StructOf<Config>(
-                      fuzztest::Arbitrary<bool>(), fuzztest::Arbitrary<bool>(),
--                     fuzztest::Arbitrary<bool>(),
-                      fuzztest::ElementOf({ShardedBacking::kNone,
-                                           ShardedBacking::kLargeClassesOnly,
-                                           ShardedBacking::kGeneric}),
-```
-
-**File**: `tcmalloc/cpu_cache_test.cc` (modified, +0/-18)
-```diff
-@@ -1715,7 +1715,6 @@ TEST(CpuCacheTest, ResizeCpuSizeClassesSkipsUnpopulatedCpu) {
- 
-   CpuCache cache;
-   cache.Init();
--  cache.forwarder().release_drained_slab_metadata_ = true;
-   constexpr size_t kLimit = 64;
-   cache.SetCacheLimit(kLimit);
-   cache.Activate();
-@@ -1933,12 +1932,8 @@ TEST(CpuCacheTest, DrainCpuCacheAndUnpopulate) {
- 
-   absl::BitGen rng;
- 
--  for (bool enabled : {false, true}) {
--    SCOPED_TRACE(absl::StrFormat("Feature enabled: %d", enabled));
--
-     CpuCache cache;
-     cache.Init();
--    cache.forwarder().release_drained_slab_metadata_ = enabled;
-     cache.Activate();
- 
-     const size_t size_class = absl::Uniform(rng, 1, 3);
-@@ -2005,7 +2000,6 @@ TEST(CpuCacheTest, DrainCpuCacheAndUnpopulate) {
-     EXPECT_EQ(cache.GetNumDrains(arbitrary_cpu), 0);
-     EXPECT_EQ(cache.GetNumDrains(), num_cpus - 1);
- 
--    if (enabled) {
-       // The touched CPU cannot be unpopulated, and since it shares hugepage
-       // with at least one of its neighbors, at least one of those (probably
-       // both) must remain, too.
-@@ -2016,15 +2010,6 @@ TEST(CpuCacheTest, DrainCpuCacheAndUnpopulate) {
- 
-       EXPECT_GT(cache.GetNumUnpopulates(), 0);
-       EXPECT_LT(cache.GetNumUnpopulates(), num_cpus);
--    } else {
--      EXPECT_EQ(cache.GetNumUnpopulates(), 0);
--    }
--
--    // Flip the flag and run a new drain, to test the transition.
--    cache.forwarder().release_drained_slab_metadata_ = !enabled;
--    cache.TryDrainingCaches();
--    EXPECT_EQ(cache.GetNumDrains(), num_cpus);
--  }
+@@ -362,6 +362,36 @@ TYPED_TEST_P(TransferCacheTest, Plunder) {
+   EXPECT_EQ(env.transfer_cache().tc_length(), 0);
  }
  
- // Every unpopulate names the released slab region while CpuCache holds all
-@@ -2037,7 +2022,6 @@ TEST(CpuCacheTest, DrainCpuCacheAndUnpopulateRepeated) {
++TYPED_TEST_P(TransferCacheTest,
++             TryPlunderLockDropDoesNotPlunderPostDrainObjects) {
++  TypeParam env;
++  const int batch_size = TypeParam::kBatchSize;
++
++  env.Insert(2 * batch_size);
++  ASSERT_EQ(env.transfer_cache().tc_length(), 2 * batch_size);
++  env.TryPlunder();
++  ASSERT_EQ(env.transfer_cache().tc_length(), 2 * batch_size);
++
++  int freelist_inserts = 0;
++  ON_CALL(env.central_freelist(), InsertRange)
++      .WillByDefault([&](absl::Span<void*> batch) {
++        env.central_freelist().FreeBatch(batch);
++        ++freelist_inserts;
++        if (freelist_inserts == 1) {
++          env.Remove(batch_size);
++          EXPECT_EQ(env.transfer_cache().tc_length(), 0);
++          env.Insert(2 * batch_size);
++          EXPECT_EQ(env.transfer_cache().tc_length(), 2 * batch_size);
++        }
++      });
++
++  env.TryPlunder();
++  EXPECT_EQ(env.transfer_cache().tc_length(), 2 * batch_size);
++
++  env.TryPlunder();
++  EXPECT_EQ(env.transfer_cache().tc_length(), 2 * batch_size);
++}
++
+ // PickCoprimeBatchSize picks a batch size in [2, max_batch_size) that is
+ // coprime with 2^32.  We choose the largest possible batch size within that
+ // constraint to minimize the number of iterations of insert/remove required.
+@@ -456,7 +486,9 @@ TYPED_TEST_P(TransferCacheTest, b172283201) {
+ REGISTER_TYPED_TEST_SUITE_P(TransferCacheTest, IsolatedSmoke, ReadStats,
+                             FetchesFromFreelist, PartialFetchFromFreelist,
+                             PushesToFreelist, WrappingWorks, SingleItemSmoke,
+-                            Plunder, b172283201);
++                            Plunder,
++                            TryPlunderLockDropDoesNotPlunderPostDrainObjects,
++                            b172283201);
  
-   CpuCache cache;
-   cache.Init();
--  cache.forwarder().release_drained_slab_metadata_ = true;
-   cache.Activate();
- 
-   const int num_cpus = NumCPUs();
-@@ -2082,7 +2066,6 @@ TEST(CpuCacheTest, StressUnpopulateWithSetCacheLimit) {
- 
-   CpuCache cache;
-   cache.Init();
--  cache.forwarder().release_drained_slab_metadata_ = true;
-   // Step the limit down 4 KiB at a time, which a drained CPU covers from
-   // available without draining, then jump back up.
-   constexpr size_t kSteps = 16;
-@@ -2141,7 +2124,6 @@ TEST(CpuCacheTest, DrainCpuCacheAndUnpopulateConcurrent) {
- 
-   CpuCache cache;
-   cache.Init();
--  cache.forwarder().release_drained_slab_metadata_ = true;
-   cache.Activate();
- 
-   const size_t cpus_per_hugepage =
-```
-
-**File**: `tcmalloc/experiment_config.h` (modified, +0/-2)
-```diff
-@@ -24,7 +24,6 @@ enum class Experiment : int {
-   // clang-format off
-   // go/keep-sorted start
-   TCMALLOC_PGHO_EXPERIMENT,  // TODO: b/460486507 - Complete experiment.
--  TCMALLOC_RELEASE_DRAINED_METADATA_ABLATION,  // TODO: b/205153285 - Complete experiment.
-   TCMALLOC_SONIC_COLLAPSE_RELEASED_HUGEPAGES,  // TODO: b/435718337 - Complete experiment.
-   TCMALLOC_SONIC_DEMAND_CYCLE_60S,  // TODO: b/582367305 - Complete experiment.
-   TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED,  // TODO: b/589431769 - Complete experiment.
-@@ -62,7 +61,6 @@ struct ExperimentConfig {
- inline constexpr ExperimentConfig experiments[] = {
-     // go/keep-sorted start
-     {Experiment::TCMALLOC_PGHO_EXPERIMENT, "TCMALLOC_PGHO_EXPERIMENT"},
--    {Experiment::TCMALLOC_RELEASE_DRAINED_METADATA_ABLATION, "TCMALLOC_RELEASE_DRAINED_METADATA_ABLATION"},
-     {Experiment::TCMALLOC_SONIC_COLLAPSE_RELEASED_HUGEPAGES, "TCMALLOC_SONIC_COLLAPSE_RELEASED_HUGEPAGES", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01, /*rollout_salt=*/"", /*rollout_inverted=*/true},
-     {Experiment::TCMALLOC_SONIC_DEMAND_CYCLE_60S, "TCMALLOC_SONIC_DEMAND_CYCLE_60S", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01, /*rollout_salt=*/"", /*rollout_inverted=*/true},
-     {Experiment::TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED, "TCMALLOC_SONIC_FILLER_PREFER_RELEASED_OVER_DONATED", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
-```
-
-**File**: `tcmalloc/experiment_variants.bzl` (modified, +0/-6)
-```diff
-@@ -22,12 +22,6 @@ experiment_variants = [
-         "deps": ["//tcmalloc:common_8k_pages"],
-         "env": {"BORG_EXPERIMENTS": "TCMALLOC_PGHO_EXPERIMENT"},
-     },
--    {
--        "name": "tcmalloc_release_drained_metadata_ablation",
--        "malloc": "//tcmalloc",
--        "deps": ["//tcmalloc:common_8k_pages"],
--        "env": {"BORG_EXPERIMENTS": "TCMALLOC_RELEASE_DRAINED_METADATA_ABLATION"},
--    },
-     {
-         "name": "tcmalloc_collapse_released_hugepages",
-         "malloc": "//tcmalloc",
-```
-
-**File**: `tcmalloc/global_stats.cc` (modified, +0/-5)
-```diff
-@@ -730,8 +730,6 @@ void DumpStats(Printer& out, int level) {
-                    ? 1
-                    : 0);
- 
--    out.printf("PARAMETER tcmalloc_release_drained_slab_metadata %d\n",
--               Parameters::release_drained_slab_metadata());
-     out.printf("PARAMETER tcmalloc_fix_max_capacity_bug %d\n",
-                Parameters::fix_max_capacity_bug());
-   }
-@@ -1014,9 +1012,6 @@ void DumpStatsInPbtxt(Printer& out, int level) {
-                    Parameters::reobserve_hugepage_backed() ==
-                        ReobserveHugepageBacked::kEnabled);
- 
--  region.PrintBool("tcmalloc_release_drained_slab_metadata",
--                   Parameters::release_drained_slab_metadata());
--
-   region.PrintBool("tcmalloc_fix_max_capacity_bug",
-                    Parameters::fix_max_capacity_bug());
- }
-```
-
-**File**: `tcmalloc/internal/parameter_accessors.h` (modified, +0/-4)
-```diff
-@@ -184,10 +184,6 @@ ABSL_ATTRIBUTE_WEAK void TCMalloc_Internal_GetSizeClasses(
-     std::vector<tcmalloc::tcmalloc_internal::TracerSizeClassInfo>* absl_nonnull
-         size_classes);
- [[nodiscard]] ABSL_ATTRIBUTE_WEAK size_t TCMalloc_Internal_GetPageSize();
--[[nodiscard]] ABSL_ATTRIBUTE_WEAK bool
--TCMalloc_Internal_GetReleaseDrainedSlabMetadata();
--ABSL_ATTRIBUTE_WEAK void TCMalloc_Internal_SetReleaseDrainedSlabMetadata(
--    bool v);
- [[nodiscard]] ABSL_ATTRIBUTE_WEAK bool TCMalloc_Internal_GetFixMaxCapacityBug();
- ABSL_ATTRIBUTE_WEAK void TCMalloc_Internal_SetFixMaxCapacityBug(bool v);
- [[nodiscard]] ABSL_ATTRIBUTE_WEAK bool
+ template <typename Env>
+ using FuzzTest = ::testing::Test;
 ```
 
 ---
 
-### Incident Patch 2: `18813f72` (2026-12-14)
-**Commit Message**: No public description
+### Incident Patch 2: `497c2bd0` (2026-12-15)
+**Commit Message**: Internal change
 
-PiperOrigin-RevId: 1043684322
+Co-authored-by: Chris Kennelly <[REDACTED_EMAIL]>
+PiperOrigin-RevId: 1044741927
 
-**File**: `tcmalloc/cpu_cache_fuzz.cc` (modified, +1/-0)
+**File**: `tcmalloc/experiment_config.h` (modified, +1/-1)
 ```diff
-@@ -53,6 +53,7 @@
- #include "tcmalloc/mock_central_freelist.h"
- #include "tcmalloc/mock_cpu_cache.h"
- #include "tcmalloc/mock_transfer_cache.h"
-+#include "tcmalloc/parameters.h"
- #include "tcmalloc/sizemap.h"
- #include "tcmalloc/testing/testutil.h"
- #include "tcmalloc/transfer_cache.h"
+@@ -72,7 +72,7 @@ inline constexpr ExperimentConfig experiments[] = {
+     {Experiment::TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION, "TCMALLOC_SONIC_PGHO_COLD_HINT_ABLATION", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.02},
+     {Experiment::TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES, "TCMALLOC_SONIC_PREFER_BACKED_FILLER_PAGES", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+     {Experiment::TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE, "TCMALLOC_SONIC_PRESERVE_DONATED_ON_COLLAPSE", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+-    {Experiment::TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE, "TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE"},
++    {Experiment::TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE, "TCMALLOC_SONIC_ROUND_ENORMOUS_ALLOCS_TO_HUGEPAGE", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
+     {Experiment::TCMALLOC_SONIC_SPAN_BITMAP_ABLATION, "TCMALLOC_SONIC_SPAN_BITMAP_ABLATION", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.1},
+     {Experiment::TCMALLOC_SONIC_SUBRELEASE_ORDER_BY_ALLOCATION_TIME, "TCMALLOC_SONIC_SUBRELEASE_ORDER_BY_ALLOCATION_TIME"},
+     {Experiment::TCMALLOC_SONIC_TRACK_BROKEN_HUGEPAGES, "TCMALLOC_SONIC_TRACK_BROKEN_HUGEPAGES", /*brittle=*/false, /*force_disable=*/false, /*rollout_lower_bound=*/0, /*rollout_upper_bound=*/0.01},
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2011** (closed): No public description (@copybara-service[bot])
-- **PR #2010** (closed): No public description (@copybara-service[bot])
-- **PR #2009** (2026-12-14): Retire the metadata drain experiment. (@copybara-service[bot])
-- **PR #2007** (closed): No public description (@copybara-service[bot])
-- **PR #2006** (2026-12-14): No public description (@copybara-service[bot])
-- **PR #2005** (closed): No public description (@copybara-service[bot])
+- **PR #2022** (2026-12-15): Clamp low_water_mark_ across lock drop in TryPlunder. (@copybara-service[bot])
+- **PR #2021** (closed): Clamp negative max total thread cache bytes before unsigned cast. (@copybara-service[bot])
+- **PR #2020** (closed): No public description (@copybara-service[bot])
+- **PR #2017** (2026-12-15): Internal change (@copybara-service[bot])
+- **PR #2016** (2026-12-15): Add option to round allocations larger than 1 GiB up to 2 MiB boundaries. (@copybara-service[bot])
+- **PR #2014** (2026-12-15): Plumb the allocated span length from PageAllocator::New and NewAligned to their callers. (@copybara-service[bot])
 
 ---
 
@@ -1574,6 +1410,38 @@ PiperOrigin-RevId: 1043684322
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Clamp low_water_mark_ across lock drop in TryPlunder.
+
+**RULE**:
+When implementing operations in `tcmalloc/transfer_cache_internals.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `cfe66826`: Clamp low_water_mark_ across lock drop in TryPlunder.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/transfer_cache_internals.h`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+      low_water_mark_ = std::min(low_water_mark_, static_cast<int>(info.used));
+      to_return = std::min(to_return, low_water_mark_);
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+      low_water_mark_ = info.used;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `cfe66826` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

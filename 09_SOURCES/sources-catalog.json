@@ -1303,10 +1303,10 @@
     "repository": "iliyami/MacSai",
     "platform": "github",
     "sourceUrl": "https://github.com/iliyami/MacSai",
-    "sourceVersion": "afc252e8",
+    "sourceVersion": "8f6b2852",
     "license": "BSD-3-Clause",
-    "contentHash": "ef0b5226be9f8f5f16f9f2e71b4851b355d3b54e52a1c6bf48315b2c50cd51b3",
-    "lastHarvestedAt": "2026-12-03T12:19:28.170Z",
+    "contentHash": "9b890cf90dac22a2c48756691836c46bb26e84cdac736811731aeec607920827",
+    "lastHarvestedAt": "2026-12-16T02:05:59.491Z",
     "learningId": "learn-github-iliyami-macsai"
   },
   "duty1g-x64dbg-mcp-server": {
@@ -3113,10 +3113,10 @@
     "repository": "neuron-core/neuron-ai",
     "platform": "github",
     "sourceUrl": "https://github.com/neuron-core/neuron-ai",
-    "sourceVersion": "a9fcf596",
+    "sourceVersion": "3aa96632",
     "license": "MIT",
-    "contentHash": "77b460bf6eee44677103951fbd79c75f6847ddb39194e6324b6c80482562032f",
-    "lastHarvestedAt": "2026-12-14T21:25:44.793Z",
+    "contentHash": "406733a8545d4f74c22ce856d728a09200ff96932143f53a7c1460750d63bafa",
+    "lastHarvestedAt": "2026-12-16T02:06:07.209Z",
     "learningId": "learn-github-neuron-core-neuron-ai"
   },
   "geekyants-nativebase": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "68e9e9dd",
+    "sourceVersion": "60bedf42",
     "license": "BSD-3-Clause",
-    "contentHash": "9ed0fdca9a5e0113c750558f45c65cbade4d66f9abe526156637ecaa257b2ae8",
-    "lastHarvestedAt": "2026-12-15T19:55:00.907Z",
+    "contentHash": "6ff4ca8e8606384e0043bad1fcd6cebc4c4f1fdd6694675a1838dcc950228479",
+    "lastHarvestedAt": "2026-12-16T02:06:04.211Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -7683,10 +7683,10 @@
     "repository": "google/tcmalloc",
     "platform": "github",
     "sourceUrl": "https://github.com/google/tcmalloc",
-    "sourceVersion": "efa4ec6f",
+    "sourceVersion": "cfe66826",
     "license": "Apache-2.0",
-    "contentHash": "c8ccd08f9c7aafff4503fee76ed7af9cd61e2e6270e24d7cabdc3c004ea375f1",
-    "lastHarvestedAt": "2026-12-14T12:21:02.342Z",
+    "contentHash": "4dc460fbcb9fb9e8cfacd15bf7035f115495b3aa17f5f74f35f990a7b3998e59",
+    "lastHarvestedAt": "2026-12-16T02:05:55.253Z",
     "learningId": "learn-github-google-tcmalloc"
   },
   "russhwolf-multiplatform-settings": {

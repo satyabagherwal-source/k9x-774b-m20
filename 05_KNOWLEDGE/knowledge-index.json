@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T01:54:26.535Z",
+  "last_updated": "2026-12-16T02:06:16.341Z",
   "total_verified_learnings": 9329,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36302,
+  "total_items": 36314,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112418,10 +112418,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "68e9e9dd",
-      "content_hash": "e8b5e545779aa3003d0ba4f90c56597c2c1b7c91c3af57901454590aa9dbe4a5",
+      "source_version": "60bedf42",
+      "content_hash": "631b2b22d62582731e188707167e10beaa03dfbc19af38dbeca33f437022a733",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T19:55:01.568Z"
+      "persisted_at": "2026-12-16T02:06:04.880Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "68e9e9dd",
-      "content_hash": "d61aacd55c4c92256a718a05b5d45c9106424baca89fc82f3a1ef229ae18ac57",
+      "source_version": "60bedf42",
+      "content_hash": "33069a29c4ebb79efb8aeb6e576e536443b0c3e45a36be46c2fbd30bd5a2e6bb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T19:55:01.936Z"
+      "persisted_at": "2026-12-16T02:06:05.230Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -112790,10 +112790,10 @@
       "relative_path": "08_VERIFICATION/iliyami-macsai-verification-protocol-empirical-defect-shield-for-iliyami-macsai.md",
       "title": "Verification Protocol: Empirical Defect Shield for iliyami/MacSai",
       "repository": "iliyami/MacSai",
-      "source_version": "afc252e8",
-      "content_hash": "ab3c3a56adb0e1bda06e2016a167af2f385d282668e271676eb03da6788e4464",
+      "source_version": "8f6b2852",
+      "content_hash": "5c7a10c2ac35da59006217a5ffbde010806fb2fdbb1c077079c9501685e891f6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:19:28.902Z"
+      "persisted_at": "2026-12-16T02:06:00.533Z"
     },
     "candidate_directive-merge-pull-request-23479-from-asheesh7298-bug-asheesh7298-23478": {
       "item_id": "candidate_directive-merge-pull-request-23479-from-asheesh7298-bug-asheesh7298-23478",
@@ -112875,9 +112875,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for iliyami-macsai-learnings",
       "repository": "iliyami-macsai-learnings",
       "source_version": "HEAD",
-      "content_hash": "518164a43be63ec8f6cda908cefe6702935b6807da7393d8f3eb1dcfe84fc250",
+      "content_hash": "aeb6cd428c1ea96fdb9fdfcbc616cd843ae74d1863822070cac47676aadeee8f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:19:38.503Z"
+      "persisted_at": "2026-12-16T02:06:14.597Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshery-meshery-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-meshery-meshery-learnings-core-invariants",
@@ -227302,8 +227302,8 @@
       "slug": "neuron-core-neuron-ai",
       "platform": "github",
       "source_url": "https://github.com/neuron-core/neuron-ai",
-      "source_version": "a9fcf596",
-      "content_hash": "77b460bf6eee44677103951fbd79c75f6847ddb39194e6324b6c80482562032f",
+      "source_version": "3aa96632",
+      "content_hash": "406733a8545d4f74c22ce856d728a09200ff96932143f53a7c1460750d63bafa",
       "dossier_path": "07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md",
       "promoted_rules": [
@@ -227361,6 +227361,11 @@
           "number": 14047,
           "title": "support canceling tool in pending approval",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14283,
+          "title": "sql toolkits write protection",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227368,7 +227373,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T21:25:44.337Z",
+      "verified_at": "2026-12-16T02:06:06.832Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227422,10 +227427,10 @@
       "relative_path": "08_VERIFICATION/neuron-core-neuron-ai-verification-protocol-empirical-defect-shield-for-neuron-c.md",
       "title": "Verification Protocol: Empirical Defect Shield for neuron-core/neuron-ai",
       "repository": "neuron-core/neuron-ai",
-      "source_version": "a9fcf596",
-      "content_hash": "5a78f89d0777656aaea9283b2c523a526fe075161136cb6a92812b8a8346064c",
+      "source_version": "3aa96632",
+      "content_hash": "c3988ea704a663fcb553593b0b873f2a40a9f5e2ff6c29b9485fff304431afb2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T21:25:46.197Z"
+      "persisted_at": "2026-12-16T02:06:08.474Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-2-learnings-core-invariants",
@@ -228712,8 +228717,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "68e9e9dd",
-      "content_hash": "9ed0fdca9a5e0113c750558f45c65cbade4d66f9abe526156637ecaa257b2ae8",
+      "source_version": "60bedf42",
+      "content_hash": "6ff4ca8e8606384e0043bad1fcd6cebc4c4f1fdd6694675a1838dcc950228479",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -229136,6 +229141,11 @@
           "number": 14216,
           "title": "cmd/tailscale/cli: fix lock revoke-keys help text",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14282,
+          "title": "tsnet,tstest/integration/testcontrol: test Funnel on single-stack nodes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229143,7 +229153,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T19:55:00.525Z",
+      "verified_at": "2026-12-16T02:06:03.826Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229234,9 +229244,9 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "58cf4d47fd4528ca8e60e7b81b970d66e66d92adf212a07edee13b7c25ac16a0",
+      "content_hash": "444a76fa10712decf280ff61aa66c9a225b8e2c4ca4dbc997ab8b910dc0e6bbf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T19:55:46.002Z"
+      "persisted_at": "2026-12-16T02:06:16.055Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings",
@@ -229246,9 +229256,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "111b8faef29793bf6555c8791b67658bd8b7fd661f8ee1721b1d3c1744f4b7b2",
+      "content_hash": "0972ad07a74909e94e15957ca7197567a6e3e82cf8817b0ffc079d9c0033b146",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T19:55:46.332Z"
+      "persisted_at": "2026-12-16T02:06:16.341Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -246066,8 +246076,8 @@
       "slug": "google-tcmalloc",
       "platform": "github",
       "source_url": "https://github.com/google/tcmalloc",
-      "source_version": "efa4ec6f",
-      "content_hash": "c8ccd08f9c7aafff4503fee76ed7af9cd61e2e6270e24d7cabdc3c004ea375f1",
+      "source_version": "cfe66826",
+      "content_hash": "4dc460fbcb9fb9e8cfacd15bf7035f115495b3aa17f5f74f35f990a7b3998e59",
       "dossier_path": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "promoted_rules": [
@@ -246160,6 +246170,11 @@
           "number": 13728,
           "title": "Support running under unusual floating-point modes.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14280,
+          "title": "Clamp low_water_mark_ across lock drop in TryPlunder.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246167,7 +246182,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T12:21:01.810Z",
+      "verified_at": "2026-12-16T02:05:54.874Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246209,10 +246224,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "repository": "google/tcmalloc",
-      "source_version": "efa4ec6f",
-      "content_hash": "31cfd7cb53909297c67c1c6874c37458aac7876cf3d6935edf0e109937835850",
+      "source_version": "cfe66826",
+      "content_hash": "884f01ac171e5ae803da71b60f503255d5ec39df9d7d4da9d154bbe792b347ba",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T12:21:02.892Z"
+      "persisted_at": "2026-12-16T02:05:55.929Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc",
@@ -246221,10 +246236,10 @@
       "relative_path": "08_VERIFICATION/google-tcmalloc-verification-protocol-empirical-defect-shield-for-google-tcmallo.md",
       "title": "Verification Protocol: Empirical Defect Shield for google/tcmalloc",
       "repository": "google/tcmalloc",
-      "source_version": "0c30c0f9",
-      "content_hash": "89c5b1753e656a292a0b14e054724296cf1a0d38d6ca21c3d9309864ff80f6bd",
+      "source_version": "cfe66826",
+      "content_hash": "ca76f860e587ab151b1c5bd05eef454526a6948d057f8f29d9ebd5ebe1e26c42",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T17:09:05.498Z"
+      "persisted_at": "2026-12-16T02:05:56.290Z"
     },
     "learn-github-open-ani-animeko": {
       "learning_id": "learn-github-open-ani-animeko",
@@ -246364,9 +246379,9 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "adef232026eb34781536a59bd8b7985be4feeed7f46df0fb1ad9a2b85deb41f1",
+      "content_hash": "23fb776e9de13df011058657aae5718d394199f473dcd8cd3ca14b11282c02aa",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T12:23:07.382Z"
+      "persisted_at": "2026-12-16T02:06:12.643Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings",
@@ -246376,9 +246391,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for google-tcmalloc-learnings",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "adce91913fd1d841fd2fcd88d76a473ae5e5b353f0a9df5900e82da4cc9dd798",
+      "content_hash": "d07ce0ea91386e33a75948593dd3f72ad6904b2f25ddbcf0318da178aeb2d437",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T17:09:20.958Z"
+      "persisted_at": "2026-12-16T02:06:12.935Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants",
@@ -331474,8 +331489,8 @@
       "slug": "iliyami-macsai",
       "platform": "github",
       "source_url": "https://github.com/iliyami/MacSai",
-      "source_version": "afc252e8",
-      "content_hash": "ef0b5226be9f8f5f16f9f2e71b4851b355d3b54e52a1c6bf48315b2c50cd51b3",
+      "source_version": "8f6b2852",
+      "content_hash": "9b890cf90dac22a2c48756691836c46bb26e84cdac736811731aeec607920827",
       "dossier_path": "07_PROJECT_LEARNING/iliyami-macsai-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iliyami-macsai-learnings.md",
       "promoted_rules": [
@@ -331493,6 +331508,11 @@
           "number": 11991,
           "title": "Keep the update feed answering between a release and its curated appcast",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14281,
+          "title": "#280 and #281: stable title bar over the sidebar, free space that matches System",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -331500,7 +331520,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T12:19:27.883Z",
+      "verified_at": "2026-12-16T02:05:59.104Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -508157,6 +508177,158 @@
       "content_hash": "639d2dbf44beb4b9400c03362102a3485d169b31fa7d00a9324e352a92bc6cdd",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T01:54:21.052Z"
+    },
+    "rule-14280": {
+      "learning_id": "rule-14280",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14280,
+      "title": "Clamp low_water_mark_ across lock drop in TryPlunder.",
+      "source_url": "https://github.com/google/tcmalloc",
+      "source_version": "cfe66826",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T02:05:54.874Z"
+    },
+    "candidate_directive-clamp-low_water_mark_-across-lock-drop-in-tryplunder": {
+      "item_id": "candidate_directive-clamp-low_water_mark_-across-lock-drop-in-tryplunder",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ODID-clamp-low_water_mark_-across-lock-drop-in-tryplunder.md",
+      "title": "Clamp low_water_mark_ across lock drop in TryPlunder.",
+      "repository": "google-tcmalloc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1e411064a4415a05d253ce4443bf380b76cdada6d46df2a83536a41b98f12264",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T02:06:12.330Z"
+    },
+    "rule-14281": {
+      "learning_id": "rule-14281",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14281,
+      "title": "#280 and #281: stable title bar over the sidebar, free space that matches System",
+      "source_url": "https://github.com/iliyami/MacSai",
+      "source_version": "8f6b2852",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T02:05:59.104Z"
+    },
+    "candidate_directive-280-and-281-stable-title-bar-over-the-sidebar-free-space-that-matches-system": {
+      "item_id": "candidate_directive-280-and-281-stable-title-bar-over-the-sidebar-free-space-that-matches-system",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OESJ-280-and-281-stable-title-bar-over-the-sidebar-free-space-that-matches-system.md",
+      "title": "#280 and #281: stable title bar over the sidebar, free space that matches System",
+      "repository": "iliyami-macsai-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e68cc06015bb476cd82783489b4f2262edd08024f7bfbfc1f69f0f93985e1978",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T02:06:13.988Z"
+    },
+    "domain_intelligence-architecture-intelligence-iliyami-macsai-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-iliyami-macsai-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iliyami-macsai-architecture-intelligence-iliyami-macsai-core-invariants.md",
+      "title": "Architecture Intelligence: iliyami/MacSai Core Invariants",
+      "repository": "iliyami/MacSai",
+      "source_version": "8f6b2852",
+      "content_hash": "ece9b0b6d936dbdca87fea9ebb4619991670207167410a2928076f6e426c6eec",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T02:06:00.183Z"
+    },
+    "rule-14282": {
+      "learning_id": "rule-14282",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14282,
+      "title": "tsnet,tstest/integration/testcontrol: test Funnel on single-stack nodes",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "60bedf42",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T02:06:03.826Z"
+    },
+    "candidate_directive-tsnet-tstest-integration-testcontrol-test-funnel-on-single-stack-nodes": {
+      "item_id": "candidate_directive-tsnet-tstest-integration-testcontrol-test-funnel-on-single-stack-nodes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OG52-tsnet-tstest-integration-testcontrol-test-funnel-on-single-stack-nodes.md",
+      "title": "tsnet,tstest/integration/testcontrol: test Funnel on single-stack nodes",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3fbe87cad26c91354681bc6361d0c0e06b14b60778208919884612c5f1b9794a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T02:06:15.734Z"
+    },
+    "rule-14283": {
+      "learning_id": "rule-14283",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14283,
+      "title": "sql toolkits write protection",
+      "source_url": "https://github.com/neuron-core/neuron-ai",
+      "source_version": "3aa96632",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T02:06:06.832Z"
+    },
+    "candidate_directive-sql-toolkits-write-protection": {
+      "item_id": "candidate_directive-sql-toolkits-write-protection",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O9U2-sql-toolkits-write-protection.md",
+      "title": "sql toolkits write protection",
+      "repository": "neuron-core/neuron-ai",
+      "source_version": "3aa96632",
+      "content_hash": "44e74143f6cfed0f1e08ac3756b84539199154004d5935ca83b4bc9e845c05ab",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-16T02:06:07.563Z"
+    },
+    "domain_intelligence-human-need-intelligence-neuron-core-neuron-ai-core-invariants": {
+      "item_id": "domain_intelligence-human-need-intelligence-neuron-core-neuron-ai-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-neuron-core-neuron-ai-human-need-intelligence-neuron-core-neuron-ai-core-invaria.md",
+      "title": "Human & Need Intelligence: neuron-core/neuron-ai Core Invariants",
+      "repository": "neuron-core/neuron-ai",
+      "source_version": "3aa96632",
+      "content_hash": "8dfd6faef8c68d04a394103e9e2faea964170bed160506bf9929e458f1f15c43",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-16T02:06:07.875Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-neuron-core-neuron-ai": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-neuron-core-neuron-ai",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-neuron-core-neuron-ai-adr-subsystem-boundary-modular-decoupling-in-neuron-core-n.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in neuron-core/neuron-ai",
+      "repository": "neuron-core/neuron-ai",
+      "source_version": "3aa96632",
+      "content_hash": "9b682c711e78cf26800a44cf4fac979fadd2ea2d6f26c21e54c1622085d68d2b",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-16T02:06:08.221Z"
+    },
+    "domain_intelligence-architecture-intelligence-iliyami-macsai-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-iliyami-macsai-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iliyami-macsai-learnings-architecture-intelligence-iliyami-macsai-learnings-core.md",
+      "title": "Architecture Intelligence: iliyami-macsai-learnings Core Invariants",
+      "repository": "iliyami-macsai-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4686f6675b386dd92d402193ed99cd274e93cb67f30dfcb704b5712553edf219",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T02:06:14.300Z"
     }
   },
   "ai-builder-brain": {
