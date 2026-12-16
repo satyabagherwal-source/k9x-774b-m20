@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T16:23:44.433Z",
+  "last_updated": "2026-12-16T16:39:06.043Z",
   "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36779,
+  "total_items": 36783,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217622,8 +217622,8 @@
       "slug": "react-navigation-react-navigation",
       "platform": "github",
       "source_url": "https://github.com/react-navigation/react-navigation",
-      "source_version": "2efa8c75",
-      "content_hash": "11d275151c2009433053c2b3b2c4e420d04106d25f879988c6a4c0b8e1cdce34",
+      "source_version": "0b5a6f12",
+      "content_hash": "6cad7bd6fdcd5e35bed7c8401722680d216a4de900dd16a5b314b0eb1a1f6a73",
       "dossier_path": "07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md",
       "promoted_rules": [
@@ -217661,6 +217661,11 @@
           "number": 13848,
           "title": "handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14444,
+          "title": "improve tvOS, macOS and windows compatibility",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217668,7 +217673,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T10:48:39.360Z",
+      "verified_at": "2026-12-16T16:38:18.124Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217723,9 +217728,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-navigation-react-navigation-learnings",
       "repository": "react-navigation-react-navigation-learnings",
       "source_version": "HEAD",
-      "content_hash": "1fc1a2f836c57ddab97ba645889650a1c2e9b4121d9ba89de3bfde430262d92d",
+      "content_hash": "84801ad52edc1135f31c1fdb99402afba4b6ba15a9d07d0f4a786364f3a177df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T10:49:21.583Z"
+      "persisted_at": "2026-12-16T16:39:04.173Z"
     },
     "learn-github-envoyproxy-envoy": {
       "learning_id": "learn-github-envoyproxy-envoy",
@@ -248495,8 +248500,8 @@
       "slug": "vespa-engine-vespa",
       "platform": "github",
       "source_url": "https://github.com/vespa-engine/vespa",
-      "source_version": "2158bdfb",
-      "content_hash": "3d88bc08f47e569644fcdab1d5f3653cc41ed2e6abe2a817f745c40926e14e8a",
+      "source_version": "fbb10a4e",
+      "content_hash": "1d34555ae1797945c9ab8d25f9715f7b2d7ca5096836ae01ff9cb37b3abb97d2",
       "dossier_path": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "promoted_rules": [
@@ -248619,6 +248624,11 @@
           "number": 14138,
           "title": "Substring Lookahead Complexity Guard Rule",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14445,
+          "title": "Empirical Invariant Guard in ConfigChangeReindexAction.java",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248626,7 +248636,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T08:20:02.238Z",
+      "verified_at": "2026-12-16T16:38:30.349Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248668,10 +248678,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "repository": "vespa-engine/vespa",
-      "source_version": "46ca6b69",
-      "content_hash": "c565ad9643a536569f3224db9e0fc67391246c7250542d9df6bd05b1294eead8",
+      "source_version": "fbb10a4e",
+      "content_hash": "65cdccbac9bd95a3c92babf0b28e581d48e97be6389143b3b1f0802f82d85650",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T04:00:48.823Z"
+      "persisted_at": "2026-12-16T16:38:31.307Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona",
@@ -248680,10 +248690,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/vespa-engine-vespa-agent-contract-vespa-engine-vespa-autonomous-specialist-perso.md",
       "title": "Agent Contract: vespa-engine/vespa Autonomous Specialist Persona",
       "repository": "vespa-engine/vespa",
-      "source_version": "2158bdfb",
-      "content_hash": "12cf4e38295e2fa303dff2b96dfd8a25750591fe77d3605d0d066cc5737bdd24",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-15T08:20:04.173Z"
+      "source_version": "fbb10a4e",
+      "content_hash": "dfa592550e239cb2cd6eb150262dd850b5e1f8ffdc4cfc07117f781f298d8f4a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T16:38:31.629Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa",
@@ -248692,10 +248702,10 @@
       "relative_path": "08_VERIFICATION/vespa-engine-vespa-verification-protocol-empirical-defect-shield-for-vespa-engin.md",
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine/vespa",
       "repository": "vespa-engine/vespa",
-      "source_version": "2158bdfb",
-      "content_hash": "5fee634a80f7b8bdcd4976f3138017bedd6cf9094acb26b68b9018725ac318e3",
+      "source_version": "fbb10a4e",
+      "content_hash": "f20d0afa6bb4f4fa6ad394512d2944d3f959e25b9fe3491a926282083b401aa9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T08:20:04.441Z"
+      "persisted_at": "2026-12-16T16:38:31.846Z"
     },
     "candidate_directive-update-lock-file": {
       "item_id": "candidate_directive-update-lock-file",
@@ -248928,9 +248938,9 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce3fc936bacb50b6f9d614a839cd0ea5da29547fb8800dc9e03591ddb244ff4e",
+      "content_hash": "e574dbc5c7966cfef9f74b33e7d4873b443e45ed93f629ac10be91db27640b90",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T08:10:55.974Z"
+      "persisted_at": "2026-12-16T16:39:05.474Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-learnings-autonomous-specialist-persona",
@@ -248940,9 +248950,9 @@
       "title": "Agent Contract: vespa-engine-vespa-learnings Autonomous Specialist Persona",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "e26f93a50e57041402742f6a10d27c3ea96ab2ce2a0503704dbd473d4cec54e5",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-15T08:21:27.988Z"
+      "content_hash": "f45235feb1992b46a574fc0ae576f54abd0f5bd57ed8c17e86607c6111d41d27",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T16:39:05.771Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings",
@@ -248952,9 +248962,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine-vespa-learnings",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "75ef912e4b38f2dc70661ff3bd2fea4500fea6e48f2427e4f9208a1b16c0327c",
+      "content_hash": "5b752b45181c587a8dc009562a9d98790ca417c867cf4cd42882b7a3f9734ee7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T08:21:28.295Z"
+      "persisted_at": "2026-12-16T16:39:06.043Z"
     },
     "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2": {
       "learning_id": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
@@ -258329,7 +258339,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B",
       "source_version": "hf-liquidai-lfm3-omni-2b",
-      "content_hash": "e9b6b7c4971a5bd64c7eaa151694bb5e6f82e4674ca634425b0fc20a03c4716e",
+      "content_hash": "7994b25d593bbc37001c5ec092cde966f3a7886ae683b2bf6d5d03ee4e5adf3d",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md",
       "promoted_rules": [],
@@ -258338,7 +258348,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T13:06:41.298Z",
+      "verified_at": "2026-12-16T16:38:09.578Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258355,9 +258365,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Omni-2B Core Invariants",
       "repository": "LiquidAI/LFM3-Omni-2B",
       "source_version": "hf-liquidai-lfm3-omni-2b",
-      "content_hash": "426824e6ce481f3b9cece35ee2f07e76997cf9cadfb8c9a10f1fec864088762b",
+      "content_hash": "1af7c229d7571bca5c66f62ae58562d9ee2fd7d776bfb7aa2eef26c0da74c5fa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T13:06:42.122Z"
+      "persisted_at": "2026-12-16T16:38:10.214Z"
     },
     "learn-github-orange-opensource-hurl": {
       "learning_id": "learn-github-orange-opensource-hurl",
@@ -258564,9 +258574,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-omni-2b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-omni-2b-learnings",
       "source_version": "HEAD",
-      "content_hash": "3aa71bc0677278189d75b686818831e804b7b08e8b4861d34577dffe699c9ee0",
+      "content_hash": "ca4d36a6f8871cc3726d723e746e5293a6611483bbed590e49d59bbda6456e5d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T13:07:06.337Z"
+      "persisted_at": "2026-12-16T16:38:35.149Z"
     },
     "learn-huggingface-datalab-to-indra-ocr": {
       "learning_id": "learn-huggingface-datalab-to-indra-ocr",
@@ -292507,10 +292517,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-navigation-react-navigation-technical-construction-intelligence-react-navi.md",
       "title": "Technical Construction Intelligence: react-navigation/react-navigation Core Invariants",
       "repository": "react-navigation/react-navigation",
-      "source_version": "d54e2d1d",
-      "content_hash": "bb1d13c57c920ff756cb0ace54a91022551cf5b471ede9ad15bf344beddfde0d",
+      "source_version": "0b5a6f12",
+      "content_hash": "f926020042afaa40528d6bdd5661a55a8acc42afef2b06b345b2c53ac456be0d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T16:11:51.213Z"
+      "persisted_at": "2026-12-16T16:38:19.154Z"
     },
     "candidate_directive-sync-make-the-syncblocker-hand-off-one-shot-and-lock-free": {
       "item_id": "candidate_directive-sync-make-the-syncblocker-hand-off-one-shot-and-lock-free",
@@ -292556,9 +292566,9 @@
       "title": "Technical Construction Intelligence: react-navigation-react-navigation-learnings Core Invariants",
       "repository": "react-navigation-react-navigation-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1785c656481449dc6ca268d8231ffb7a97edaf8c107312d337b42454bca5c62",
+      "content_hash": "6e7e41fbe2d9c93fa5203ef8880b12ac86d8fec2d0c6af4112c7877b7e6e4cd5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-11T16:12:35.544Z"
+      "persisted_at": "2026-12-16T16:39:03.874Z"
     },
     "rule-8961": {
       "learning_id": "rule-8961",
@@ -515091,6 +515101,58 @@
       "content_hash": "556852ff6006d29acbf051fef9ca244ffdac43cae52c31a8f2005abc7dfbde2d",
       "domain_letter": "K",
       "persisted_at": "2026-12-16T16:23:43.480Z"
+    },
+    "rule-14444": {
+      "learning_id": "rule-14444",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14444,
+      "title": "improve tvOS, macOS and windows compatibility",
+      "source_url": "https://github.com/react-navigation/react-navigation",
+      "source_version": "0b5a6f12",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T16:38:18.124Z"
+    },
+    "candidate_directive-improve-tvos-macos-and-windows-compatibility": {
+      "item_id": "candidate_directive-improve-tvos-macos-and-windows-compatibility",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UVDF-improve-tvos-macos-and-windows-compatibility.md",
+      "title": "improve tvOS, macOS and windows compatibility",
+      "repository": "react-navigation-react-navigation-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8ac02f5ad55fd75aeac77065853fe02709e88b31d01ba8f2de1ecaf80c9b1324",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T16:39:03.508Z"
+    },
+    "rule-14445": {
+      "learning_id": "rule-14445",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14445,
+      "title": "Empirical Invariant Guard in ConfigChangeReindexAction.java",
+      "source_url": "https://github.com/vespa-engine/vespa",
+      "source_version": "fbb10a4e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T16:38:30.349Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-configchangereindexaction-java": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-configchangereindexaction-java",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UWN7-empirical-invariant-guard-in-configchangereindexaction-java.md",
+      "title": "Empirical Invariant Guard in ConfigChangeReindexAction.java",
+      "repository": "vespa-engine-vespa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b27646eb87e02921366bb5ace0dd3dcd5f2fe7ccb4ecb148b4c99b47b008cb22",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-16T16:39:05.155Z"
     }
   },
   "ai-builder-brain": {

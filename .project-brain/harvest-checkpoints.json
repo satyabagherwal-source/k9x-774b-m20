@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T16:23:34.249Z",
+  "last_updated": "2026-12-16T16:38:30.727Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4236,14 +4236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-navigation-react-navigation",
-      "content_hash": "11d275151c2009433053c2b3b2c4e420d04106d25f879988c6a4c0b8e1cdce34",
-      "verified_at": "2026-12-13T10:48:39.703Z",
+      "content_hash": "6cad7bd6fdcd5e35bed7c8401722680d216a4de900dd16a5b314b0eb1a1f6a73",
+      "verified_at": "2026-12-16T16:38:18.547Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T10:48:39.703Z"
+      "last_updated": "2026-12-16T16:38:18.547Z"
     },
     "easegress-io/easegress": {
       "repository": "easegress-io/easegress",
@@ -8931,14 +8931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vespa-engine-vespa",
-      "content_hash": "3d88bc08f47e569644fcdab1d5f3653cc41ed2e6abe2a817f745c40926e14e8a",
-      "verified_at": "2026-12-15T08:20:02.618Z",
+      "content_hash": "1d34555ae1797945c9ab8d25f9715f7b2d7ca5096836ae01ff9cb37b3abb97d2",
+      "verified_at": "2026-12-16T16:38:30.727Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T08:20:02.618Z"
+      "last_updated": "2026-12-16T16:38:30.727Z"
     },
     "radix-ui/themes": {
       "repository": "radix-ui/themes",
@@ -17196,14 +17196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
-      "content_hash": "e9b6b7c4971a5bd64c7eaa151694bb5e6f82e4674ca634425b0fc20a03c4716e",
-      "verified_at": "2026-12-08T13:06:41.760Z",
+      "content_hash": "7994b25d593bbc37001c5ec092cde966f3a7886ae683b2bf6d5d03ee4e5adf3d",
+      "verified_at": "2026-12-16T16:38:09.883Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T13:06:41.760Z"
+      "last_updated": "2026-12-16T16:38:09.883Z"
     },
     "fabio-rovai/open-ontologies": {
       "repository": "fabio-rovai/open-ontologies",

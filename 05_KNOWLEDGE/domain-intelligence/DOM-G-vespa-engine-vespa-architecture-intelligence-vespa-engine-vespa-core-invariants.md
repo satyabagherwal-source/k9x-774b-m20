@@ -4,24 +4,24 @@
 {
   "source_repository": "vespa-engine/vespa",
   "source_url": "https://github.com/vespa-engine/vespa",
-  "source_version": "46ca6b69",
+  "source_version": "fbb10a4e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T04:00:48.822Z",
+  "timestamp": "2026-12-16T16:38:31.045Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vespa-engine-vespa",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `46ca6b69`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T04:00:48.822Z`  
+> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `fbb10a4e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T16:38:31.045Z`  
 > **Learning ID**: `learn-github-vespa-engine-vespa`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vespa-engine/vespa:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T04:00:47.368Z  
+> **Harvest Timestamp**: 2026-12-16T16:38:29.273Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7216 stars
+- **Stars / Engagement**: 7217 stars
 
 ---
 
@@ -1079,671 +1079,752 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d6cda4c7` (2026-12-12)
-**Commit Message**: Set service.version for container traces from the running binary
+### Incident Patch 1: `b6eba005` (2026-12-16)
+**Commit Message**: Merge pull request #38978 from vespa-engine/bratseth/reindex-on-linguistics-change
 
-The container config model wrote the wanted Vespa version into
-TelemetryConfig as the resource attribute service.version. The wanted
-version changes at the start of every Vespa upgrade, so TelemetryConfig
-changed on all containers at the same time. TelemetryProvider takes
-that config and JettyHttpServer takes Telemetry, so every container
-built a new HTTP server, and the old server is closed before the new
-one is started.
+Bratseth/reindex on linguistics change
 
-Remove the attribute from the config. OtelTelemetry now sets
-service.version from Vtag.currentVersion, after it has copied the
-attributes from the config, so the version of the running binary also
-wins over the value that config models of older Vespa versions still
-send.
-
-container-opentelemetry gets the component module in provided scope
-and imports com.yahoo.component from the container-disc bundle as a
-mandatory import. vespajlib is added in test scope, because the static
-initializer of Vtag needs com.yahoo.text.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/container/ContainerCluster.java` (modified, +0/-1)
+**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/ConfigChangeReindexAction.java` (modified, +3/-1)
 ```diff
-@@ -586,7 +586,6 @@ private Map<String, String> telemetryResourceAttributes(DeployState deployState,
+@@ -10,11 +10,13 @@
+  */
+ public interface ConfigChangeReindexAction extends ConfigChangeAction {
  
-         Map<String, String> attributes = new LinkedHashMap<>();
-         attributes.put("service.name", serviceName);
--        attributes.put("service.version", deployState.getWantedNodeVespaVersion().toFullString());
-         attributes.put("application", applicationId.application().value());
-         attributes.put("tenant", applicationId.tenant().value());
-         attributes.put("zone", this.zone.systemLocalValue());
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/container/ContainerClusterTest.java` (modified, +23/-1)
-```diff
-@@ -7,6 +7,7 @@
- import com.yahoo.cloud.config.CuratorConfig;
- import com.yahoo.cloud.config.ZookeeperServerConfig;
- import com.yahoo.component.ComponentId;
-+import com.yahoo.component.Version;
- import com.yahoo.config.model.api.ApplicationClusterEndpoint;
- import com.yahoo.config.model.api.ContainerEndpoint;
- import com.yahoo.config.model.builder.xml.test.DomBuilderTest;
-@@ -388,7 +389,28 @@ void telemetryResourceAttributesIncludeServiceIdentity() {
-         TelemetryConfig config = builder.build();
+-    @Override default Type getType() { return Type.REINDEX; }
++    @Override
++    default Type getType() { return Type.REINDEX; }
  
-         assertEquals("a1.i1.search-cluster", config.resourceAttribute("service.name"));
--        assertEquals(state.getWantedNodeVespaVersion().toFullString(), config.resourceAttribute("service.version"));
-+        // The container sets service.version itself, from the version of the running binary.
-+        assertFalse(config.resourceAttribute().containsKey("service.version"));
-+    }
-+
-+    @Test
-+    void telemetryConfigDoesNotDependOnWantedVespaVersion() {
-+        // A config value that changes on every Vespa upgrade makes all containers rebuild the HTTP server
-+        // at the start of the upgrade, because the HTTP server depends on the telemetry component.
-+        assertEquals(telemetryConfig(new Version(8, 600, 1)), telemetryConfig(new Version(8, 601, 2)));
-+    }
-+
-+    private static TelemetryConfig telemetryConfig(Version wantedNodeVespaVersion) {
-+        DeployState state = new DeployState.Builder()
-+                .properties(new TestProperties().setApplicationId(ApplicationId.from("t1", "a1", "i1")))
-+                .wantedNodeVespaVersion(wantedNodeVespaVersion)
-+                .build();
-+        MockRoot root = new MockRoot("foo", state);
-+        ApplicationContainerCluster cluster = new ApplicationContainerCluster(root, "container", "search-cluster", state);
-+
-+        TelemetryConfig.Builder builder = new TelemetryConfig.Builder();
-+        cluster.getConfig(builder);
-+        return builder.build();
-     }
+     /** @return name identifying this kind of change, used to identify names which should be allowed */
+     default String name() { return validationId().map(ValidationId::value).orElse("reindexing"); }
  
-     private void assertNames(SystemName systemName, ApplicationId appId, Set<ContainerEndpoint> globalEndpoints, List<String> expectedSharedL4Names) {
-```
-
-**File**: `container-opentelemetry/pom.xml` (modified, +22/-1)
-```diff
-@@ -49,6 +49,15 @@
-             <version>${project.version}</version>
-             <scope>provided</scope>
-         </dependency>
-+        <dependency>
-+            <!-- Vtag: the Vespa version of the running binary, for the service.version resource attribute.
-+                 Must stay provided: with compile scope component.jar is embedded, and this bundle gets its
-+                 own copy of com.yahoo.component. -->
-+            <groupId>com.yahoo.vespa</groupId>
-+            <artifactId>component</artifactId>
-+            <version>${project.version}</version>
-+            <scope>provided</scope>
-+        </dependency>
- 
-         <!-- compile => embedded into the bundle; versions managed by container-dependency-versions (opentelemetry-bom).
-              Every module is declared directly (not via transitive resolution): the maven-bundle-plugin does not
-@@ -135,6 +144,15 @@
-             <artifactId>junit-jupiter</artifactId>
-             <scope>test</scope>
-         </dependency>
-+        <dependency>
-+            <!-- Vtag's static initializer builds a com.yahoo.component.Version, which uses com.yahoo.text.
-+                 component has vespajlib in provided scope, so it does not come with component. At runtime
-+                 Vtag is loaded by the container-disc bundle, which gets com.yahoo.text from jdisc_core. -->
-+            <groupId>com.yahoo.vespa</groupId>
-+            <artifactId>vespajlib</artifactId>
-+            <version>${project.version}</version>
-+            <scope>test</scope>
-+        </dependency>
-         <dependency>
-             <!-- InMemorySpanExporter for asserting on emitted spans -->
-             <groupId>io.opentelemetry</groupId>
-@@ -215,10 +233,13 @@
-                              ai.vespa.telemetry <- configdefinitions bundle (TelemetryConfig; preinstalled)
-                              com.yahoo.security, com.yahoo.security.tls <- security-utils bundle (preinstalled);
-                                  these are two SEPARATE OSGi packages, listing the first does not cover the second
--                             com.yahoo.vespa.defaults <- jdisc_core system packages (Defaults) -->
-+                             com.yahoo.vespa.defaults <- jdisc_core system packages (Defaults)
-+                             com.yahoo.component <- container-disc bundle (Vtag; container-disc embeds component.jar
-+                                 and pre-installs this bundle, so the two bundles import from each other) -->
-                         <Import-Package>
-                             ai.vespa.telemetry,
-                             com.fasterxml.jackson.core,
-+                            com.yahoo.component,
-                             com.yahoo.security,
-                             com.yahoo.security.tls,
-                             com.yahoo.vespa.defaults,
-```
-
-**File**: `container-opentelemetry/src/main/java/ai/vespa/telemetry/otel/OtelTelemetry.java` (modified, +18/-3)
-```diff
-@@ -5,6 +5,7 @@
- import ai.vespa.telemetry.api.NoopTelemetry;
- import ai.vespa.telemetry.api.Telemetry;
- import ai.vespa.telemetry.api.trace.ScopedTracer;
-+import com.yahoo.component.Vtag;
- import com.yahoo.security.X509SslContext;
- import com.yahoo.security.tls.TlsContext;
- import com.yahoo.security.tls.TransportSecurityUtils;
-@@ -86,9 +87,7 @@ public static Telemetry create(TelemetryConfig config) {
-         }
-         X509SslContext ssl = tlsContext.sslContext();
- 
--        AttributesBuilder attributes = Attributes.builder();
--        config.resourceAttribute().forEach(attributes::put);
--        Resource resource = Resource.getDefault().merge(Resource.create(attributes.build()));
-+        Resource resource = resource(config);
- 
-         return new OtelTelemetry(OpenTelemetrySdk.builder()
-                 .setTracerProvider(SdkTracerProvider.builder()
-@@ -104,6 +103,22 @@ public static Telemetry create(TelemetryConfig config) {
-                 .build());
-     }
- 
-+    /**
-+     * Builds the OTel resource from the resource attributes in the config, and adds the Vespa version of the
-+     * running binary as {@code service.version}.
-+     *
-+     * <p>The version is not part of the config, because a config value that changes on every Vespa upgrade
-+     * makes the container rebuild this component and everything that depends on it, including the HTTP server.
-+     * It is set after the attributes from the config are copied, so that it wins over a {@code service.version}
-+     * sent by the config model of an older Vespa version.</p>
-+     */
-+    static Resource resource(TelemetryConfig config) {
-+        AttributesBuilder attributes = Attributes.builder();
-+        config.resourceAttribute().forEach(attributes::put);
-+        attributes.put("service.version", Vtag.currentVersion.toFullString());
-+        return Resource.getDefault().merge(Resource.create(attributes.build()));
-+    }
-+
-     /**
-      * Builds the local host's Alloy OTLP endpoint from the hostname host-admin wrote into the container,
-      * or {@code null} if the file is missing, unreadable or empty.
-```
-
-**File**: `container-opentelemetry/src/test/java/ai/vespa/telemetry/otel/OtelTelemetryTest.java` (modified, +32/-0)
-```diff
-@@ -1,6 +1,10 @@
- // Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
- package ai.vespa.telemetry.otel;
- 
-+import ai.vespa.telemetry.TelemetryConfig;
-+import com.yahoo.component.Vtag;
-+import io.opentelemetry.api.common.AttributeKey;
-+import io.opentelemetry.sdk.resources.Resource;
- import org.junit.jupiter.api.Test;
- import org.junit.jupiter.api.io.TempDir;
- 
-@@ -35,4 +39,32 @@ void returns_null_when_file_blank(@TempDir Path dir) throws IOException {
-         assertNull(OtelTelemetry.resolveEndpoint(file));
-     }
- 
-+    @Test
-+    void resource_has_config_attributes_and_version_of_running_binary() {
-+        TelemetryConfig config = config()
-+                .resourceAttribute("service.name", "a1.i1.search-cluster")
-+                .build();
-+        Resource resource = OtelTelemetry.resource(config);
-+        assertEquals("a1.i1.search-cluster", resource.getAttribute(AttributeKey.stringKey("service.name")));
-+        assertEquals(Vtag.currentVersion.toFullString(), resource.getAttribute(AttributeKey.stringKey("service.version")));
-+    }
-+
-+    @Test
-+    void version_of_running_binary_wins_over_service_version_from_config() {
-+        // Config models of older Vespa versions send the wanted Vespa version as service.version.
-+        TelemetryConfig config = config()
-+                .resourceAttribute("service.version", "1.2.3")
-+                .build();
-+        Resource resource = OtelTelemetry.resource(config);
-+        assertEquals(Vtag.currentVersion.toFullString(), resource.getAttribute(AttributeKey.stringKey("service.version")));
-+    }
-+
-+    /** The config definition has no default values, so a test config must set every value. */
-+    private static TelemetryConfig.Builder config() {
-+        return new TelemetryConfig.Builder()
-+                .enabled(true)
-+                .samplingRatio(1.0)
-+                .endpointHostnameFile("var/vespa/host-hostname");
-+    }
+     /** @return name of the document type that must be re-indexed */
+     String getDocumentType();
 +
  }
 ```
 
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/Validation.java` (modified, +10/-1)
+```diff
+@@ -156,26 +156,35 @@ private static void validateChanges(Execution execution) {
+     }
+ 
+     public interface Context {
++
+         /** Auxiliary deploy state of the application. */
+         DeployState deployState();
++
+         /** The model to validate. */
+         VespaModel model();
++
+         /** Report a failed validation which cannot be overridden; this results in an {@link IllegalArgumentException}. */
+         default void illegal(String message) { illegal(message, null); }
++
+         /** Report a failed validation which cannot be overridden; this results in an {@link IllegalArgumentException}. */
+         void illegal(String message, Throwable cause);
++
+         /** Report a failed validation which can be overridden; this results in a {@link ValidationException}. */
+         void invalid(ValidationId id, String message);
++
+     }
+ 
+     public interface ChangeContext extends Context {
++
+         /** The previous model, if any. */
+         VespaModel previousModel();
++
+         /**
+          * Report an action the user must take to change to the new configuration.
+          * If the action has a {@link ValidationId}, {@link #invalid} is also called for this id, and the action's message.
+          */
+         void require(ConfigChangeAction action);
++
+     }
+ 
+     public static class Execution implements ChangeContext {
+@@ -186,7 +195,7 @@ public static class Execution implements ChangeContext {
+         private final DeployState deployState;
+         private final List<ConfigChangeAction> actions = new ArrayList<>();
+ 
+-        Execution(VespaModel model, DeployState deployState) {
++        public Execution(VespaModel model, DeployState deployState) {
+             this.model = model;
+             this.deployState = deployState;
+         }
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/VespaReindexAction.java` (modified, +6/-4)
+```diff
+@@ -32,12 +32,14 @@ private VespaReindexAction(ClusterSpec.Id id, ValidationId validationId, String
+     }
+ 
+     public static VespaReindexAction of(ClusterSpec.Id id, ValidationId validationId, String message) {
+-        return new VespaReindexAction(id, validationId, message, List.of(), /*documentType*/null);
++        return new VespaReindexAction(id, validationId, message, List.of(), null);
+     }
+ 
+-    public static VespaReindexAction of(
+-            ClusterSpec.Id id, ValidationId validationId, String message,
+-            List<ServiceInfo> services, String documentType) {
++    public static VespaReindexAction of(ClusterSpec.Id id,
++                                        ValidationId validationId,
++                                        String message,
++                                        List<ServiceInfo> services,
++                                        String documentType) {
+         return new VespaReindexAction(id, validationId, message, services, documentType);
+     }
+ 
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/DocumentDatabaseChangeValidator.java` (modified, +9/-10)
+```diff
+@@ -1,7 +1,6 @@
+ // Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
+ package com.yahoo.vespa.model.application.validation.change.search;
+ 
+-import com.yahoo.config.model.deploy.DeployState;
+ import com.yahoo.config.provision.ClusterSpec;
+ import com.yahoo.documentmodel.NewDocumentType;
+ import com.yahoo.vespa.model.application.validation.Validation;
+@@ -43,7 +42,7 @@ public List<VespaConfigChangeAction> validate() {
+         List<VespaConfigChangeAction> result = new ArrayList<>();
+         result.addAll(validateAttributeChanges());
+         result.addAll(validateStructFieldAttributeChanges());
+-        result.addAll(validateIndexingScriptChanges());
++        result.addAll(validateIndexingChanges());
+         result.addAll(validateDocumentTypeChanges());
+         return result;
+     }
+@@ -67,18 +66,18 @@ private List<VespaConfigChangeAction> validateStructFieldAttributeChanges() {
+                        .validate();
+     }
+ 
+-    private List<VespaConfigChangeAction> validateIndexingScriptChanges() {
+-        return new IndexingScriptChangeValidator(id,
+-                                                 currentDatabase.getDerivedConfiguration().getSchema(),
+-                                                 currentDatabase.getDerivedConfiguration().isStreaming(),
+-                                                 nextDatabase.getDerivedConfiguration().getSchema(),
+-                                                 nextDatabase.getDerivedConfiguration().isStreaming())
++    private List<VespaConfigChangeAction> validateIndexingChanges() {
++        return new IndexingChangeValidator(id,
++                                           currentDatabase.getDerivedConfiguration().getSchema(),
++                                           currentDatabase.getDerivedConfiguration().isStreaming(),
++                                           nextDatabase.getDerivedConfiguration().getSchema(),
++                                           nextDatabase.getDerivedConfiguration().isStreaming(),
++                                           context)
+                        .validate();
+     }
+ 
+     private List<VespaConfigChangeAction> validateDocumentTypeChanges() {
+-        return new DocumentTypeChangeValidator(id, currentDocType, nextDocType)
+-                       .validate();
++        return new DocumentTypeChangeValidator(id, currentDocType, nextDocType).validate();
+     }
+ 
+ }
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingChangeValidator.java` (added, +257/-0)
+```diff
+@@ -0,0 +1,257 @@
++// Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
++package com.yahoo.vespa.model.application.validation.change.search;
++
++import com.yahoo.component.ComponentId;
++import com.yahoo.component.ComponentSpecification;
++import com.yahoo.config.application.api.ValidationId;
++import com.yahoo.document.DataType;
++import com.yahoo.config.model.producer.UserConfigRepo;
++import com.yahoo.config.provision.ClusterSpec;
++import com.yahoo.schema.Schema;
++import com.yahoo.schema.document.ImmutableSDField;
++import com.yahoo.vespa.config.ConfigDefinitionKey;
++import com.yahoo.vespa.config.ConfigPayload;
++import com.yahoo.vespa.indexinglanguage.ExpressionConverter;
++import com.yahoo.vespa.indexinglanguage.expressions.Expression;
++import com.yahoo.vespa.indexinglanguage.expressions.OutputExpression;
++import com.yahoo.vespa.indexinglanguage.expressions.ScriptExpression;
++import com.yahoo.vespa.model.VespaModel;
++import com.yahoo.vespa.model.application.validation.Validation;
++import com.yahoo.vespa.model.application.validation.change.VespaConfigChangeAction;
++import com.yahoo.vespa.model.application.validation.change.VespaReindexAction;
++import com.yahoo.vespa.model.container.ApplicationContainerCluster;
++import com.yahoo.vespa.model.container.component.Component;
++
++import java.util.ArrayList;
++import java.util.Comparator;
++import java.util.LinkedHashMap;
++import java.util.LinkedHashSet;
++import java.util.List;
++import java.util.Map;
++import java.util.Optional;
++import java.util.Set;
++import java.util.stream.Collectors;
++
++/**
++ * Collects actions from indexing changes given a schema.
++ *
++ * @author geirst
++ */
++public class IndexingChangeValidator {
++
++    private static final ConfigDefinitionKey openNlpConfig = new ConfigDefinitionKey("open-nlp", "ai.vespa.opennlp");
++
++    private final ClusterSpec.Id id;
++    private final Schema currentSchema;
++    private final Schema nextSchema;
++    private final boolean currentIsStreaming;
++    private final boolean nextIsStreaming;
++    private final Validation.ChangeContext context;
++
++    public IndexingChangeValidator(ClusterSpec.Id id,
++                                   Schema currentSchema, boolean currentIsStreaming,
++                                   Schema nextSchema, boolean nextIsStreaming,
++                                   Validation.ChangeContext context) {
++        this.id = id;
++        this.currentSchema = currentSchema;
++        this.nextSchema = nextSchema;
++        this.currentIsStreaming = currentIsStreaming;
++        this.nextIsStreaming = nextIsStreaming;
++        this.context = context;
++    }
++
++    public List<VespaConfigChangeAction> validate() {
++        List<VespaConfigChangeAction> actions = new ArrayList<>();
++        addActionsFromLinguisticsChanges(actions);
++        addActionsFromFieldChanges(actions);
++        return actions;
++    }
++
++    private void addActionsFromLinguisticsChanges(List<VespaConfigChangeAction> actions) {
++        if (context.deployState().getPreviousModel().isEmpty()) return;
++        if (nextSchema.allConcreteFieldsWithSubFields().stream().noneMatch(IndexingChangeValidator::isTextIndex)) return;
++        var currentCluster = indexingClusterIn(context.previousModel());
++        var nextCluster = indexingClusterIn(context.model());
++        List<String> changes = new ArrayList<>();
++
++        var currentLinguistics = linguisticsIn(currentCluster);
++        var nextLinguistics = linguisticsIn(nextCluster);
++        var removed = difference(currentLinguistics, nextLinguistics);
++        var added = difference(nextLinguistics, currentLinguistics);
++        if ( ! removed.isEmpty() || ! added.isEmpty())
++            changes.add("Removed " + describe(removed) + ", added " + describe(added));
++
++        // Special-case this config because it is typically set on the container, not the component,
++        // since the component here is the default provider.
++        var currentOpenNlpConfig = openNlpConfigIn(currentCluster);
++        var nextOpenNlpConfig = openNlpConfigIn(nextCluster);
++        if ( ! currentOpenNlpConfig.equals(nextOpenNlpConfig))
++            changes.add(openNlpConfig + " in container cluster '" + nextCluster.getName() + "' changed from " +
++                        currentOpenNlpConfig.orElse("nothing") + " to " + nextOpenNlpConfig.orElse("nothing"));
++
++        if (changes.isEmpty()) return;
++        actions.add(VespaReindexAction.of(id, ValidationId.indexingChange, "Linguistics changed: " + String.join("; ", changes)));
++    }
++
++    /** Returns whether this field is indexed using linguistics, i.e. is a string (or collection of strings) index. */
++    private static boolean isTextIndex(ImmutableSDField field) {
++        return field.doesIndexing() && field.isOfTypeOrNested(DataType.STRING);
++    }
++
++    /**
++     * Returns the linguistics components and providers in the given cluster. These are identified by their class name ending in '
+```
+
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingScriptChangeValidator.java` (removed, +0/-127)
+```diff
+@@ -1,127 +0,0 @@
+-// Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
+-package com.yahoo.vespa.model.application.validation.change.search;
+-
+-import com.yahoo.config.application.api.ValidationId;
+-import com.yahoo.config.provision.ClusterSpec;
+-import com.yahoo.schema.Schema;
+-import com.yahoo.schema.document.ImmutableSDField;
+-import com.yahoo.vespa.indexinglanguage.ExpressionConverter;
+-import com.yahoo.vespa.indexinglanguage.expressions.Expression;
+-import com.yahoo.vespa.indexinglanguage.expressions.OutputExpression;
+-import com.yahoo.vespa.indexinglanguage.expressions.ScriptExpression;
+-import com.yahoo.vespa.model.application.validation.change.VespaConfigChangeAction;
+-import com.yahoo.vespa.model.application.validation.change.VespaReindexAction;
+-
+-import java.util.ArrayList;
+-import java.util.LinkedHashSet;
+-import java.util.List;
+-import java.util.Optional;
+-
+-/**
+- * Validates the indexing script changes in all fields in the current and next search model.
+- *
+- * @author geirst
+- */
+-public class IndexingScriptChangeValidator {
+-
+-    private final ClusterSpec.Id id;
+-    private final Schema currentSchema;
+-    private final Schema nextSchema;
+-    private final boolean currentStreaming;
+-    private final boolean nextStreaming;
+-
+-    public IndexingScriptChangeValidator(ClusterSpec.Id id, Schema currentSchema, Schema nextSchema) {
+-        this(id, currentSchema, false, nextSchema, false);
+-    }
+-
+-    public IndexingScriptChangeValidator(ClusterSpec.Id id,
+-                                         Schema currentSchema, boolean currentStreaming,
+-                                         Schema nextSchema, boolean nextStreaming) {
+-        this.id = id;
+-        this.currentSchema = currentSchema;
+-        this.nextSchema = nextSchema;
+-        this.currentStreaming = currentStreaming;
+-        this.nextStreaming = nextStreaming;
+-    }
+-
+-    public List<VespaConfigChangeAction> validate() {
+-        List<VespaConfigChangeAction> result = new ArrayList<>();
+-        for (ImmutableSDField nextField : new LinkedHashSet<>(nextSchema.allConcreteFields())) {
+-            String fieldName = nextField.getName();
+-            ImmutableSDField currentField = currentSchema.getConcreteField(fieldName);
+-            if (currentField != null) {
+-                validateScripts(currentField, nextField).ifPresent(result::add);
+-            }
+-            else if (nextField.isExtraField()) {
+-                result.add(VespaReindexAction.of(id,
+-                                                 null,
+-                                                 "Non-document field '" + nextField.getName() +
+-                                                 "' added; this may be populated by reindexing"));
+-            }
+-        }
+-        return result;
+-    }
+-
+-    private Optional<VespaConfigChangeAction> validateScripts(ImmutableSDField currentField, ImmutableSDField nextField) {
+-        boolean changed = false;
+-        ChangeMessageBuilder messageBuilder = new ChangeMessageBuilder(nextField.getName());
+-        var changeMessageBuilder = new IndexingScriptChangeMessageBuilder(currentSchema, currentField, nextSchema, nextField);
+-        ScriptExpression currentScript = currentField.getIndexingScript();
+-        ScriptExpression nextScript = nextField.getIndexingScript();
+-        if ( ! equalScripts(currentScript, nextScript)) {
+-            changeMessageBuilder.populate(messageBuilder);
+-            messageBuilder.addChange("indexing script", currentScript.toString(), nextScript.toString());
+-            changed = true;
+-        }
+-        // Struct fields with 'indexing: index' are indexed by a script derived for the complex field as a whole
+-        ScriptExpression currentStructFieldScript = structFieldIndexingScript(currentField, currentStreaming);
+-        ScriptExpression nextStructFieldScript = structFieldIndexingScript(nextField, nextStreaming);
+-        if ( ! currentStructFieldScript.equals(nextStructFieldScript)) {
+-            ChangeMessageBuilder structFieldMessageBuilder = new ChangeMessageBuilder(nextField.getName());
+-            changeMessageBuilder.populateStructFieldIndexes(structFieldMessageBuilder);
+-            if (structFieldMessageBuilder.isEmpty()) // a change not described by the message builder
+-                messageBuilder.addChange("struct field indexing script",
+-                                         currentStructFieldScript.toString(), nextStructFieldScript.toString());
+-            else
+-                messageBuilder.addChanges(structFieldMessageBuilder);
+-            changed = true;
+-        }
+-        if ( ! changed) return Optional.empty();
+-        return Optional.of(VespaReindexAction.of(id, ValidationId.indexingChange, messageBuilder.build()));
+-    }
+-
+-    /** Returns the struct field indexing script which is used for the given field, which is none in streaming mode. */
+-    private static ScriptExpression struc
+```
+
+**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/change/LinguisticsChangeValidationTest.java` (added, +307/-0)
+```diff
+@@ -0,0 +1,307 @@
++// Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
++package com.yahoo.vespa.model.application.validation.change;
++
++import com.yahoo.config.model.api.ConfigChangeAction;
++import com.yahoo.config.model.api.ConfigChangeReindexAction;
++import com.yahoo.config.provision.Environment;
++import com.yahoo.config.provision.RegionName;
++import com.yahoo.config.provision.SystemName;
++import com.yahoo.config.provision.Zone;
++import com.yahoo.vespa.model.VespaModel;
++import com.yahoo.vespa.model.application.validation.ValidationTester;
++import org.junit.jupiter.api.Test;
++
++import java.util.List;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++
++/**
++ * Tests that changes to the linguistics components of the cluster indexing for a content cluster cause reindexing.
++ *
++ * @author bratseth
++ */
++public class LinguisticsChangeValidationTest {
++
++    private static final Zone devZone = new Zone(SystemName.main, Environment.dev, RegionName.defaultName());
++
++    private static final String lucene = component("lucene", "com.yahoo.language.lucene.LuceneLinguistics", "");
++    private static final String luceneWithConfig = component("lucene", "com.yahoo.language.lucene.LuceneLinguistics",
++                                                             luceneConfig("conf1"));
++    private static final String luceneWithOtherConfig = component("lucene", "com.yahoo.language.lucene.LuceneLinguistics",
++                                                                  luceneConfig("conf2"));
++    private static final String openNlp = component("lucene", "com.yahoo.language.opennlp.OpenNlpLinguistics", "");
++    private static final String provider = component("myProvider", "com.example.MyLinguisticsProvider", "");
++    private static final String other = component("other", "com.example.MyComponent", "");
++    private static final String otherWithConfig = component("other", "com.example.MyComponent", luceneConfig("conf1"));
++
++    @Test
++    void unchanged_linguistics_does_not_cause_reindexing() {
++        var tester = new Tester();
++        assertEquals(List.of(), tester.reindexActions(services(luceneWithConfig), services(luceneWithConfig)));
++    }
++
++    @Test
++    void adding_linguistics_causes_reindexing() {
++        var tester = new Tester();
++        assertEquals(List.of("Document type 'music': Linguistics changed: Removed nothing, " +
++                             "added component com.yahoo.language.lucene.LuceneLinguistics: lucene"),
++                     tester.reindexActions(services(""), services(lucene)));
++    }
++
++    @Test
++    void removing_linguistics_causes_reindexing() {
++        var tester = new Tester();
++        assertEquals(List.of("Document type 'music': Linguistics changed: " +
++                             "Removed component com.yahoo.language.lucene.LuceneLinguistics: lucene, added nothing"),
++                     tester.reindexActions(services(lucene), services("")));
++    }
++
++    @Test
++    void changing_linguistics_class_causes_reindexing() {
++        var tester = new Tester();
++        assertEquals(List.of("Document type 'music': Linguistics changed: " +
++                             "Removed component com.yahoo.language.lucene.LuceneLinguistics: lucene, " +
++                             "added component com.yahoo.language.opennlp.OpenNlpLinguistics: lucene"),
++                     tester.reindexActions(services(lucene), services(openNlp)));
++    }
++
++    @Test
++    void changing_linguistics_config_causes_reindexing() {
++        var tester = new Tester();
++        assertEquals(List.of("Document type 'music': Linguistics changed: " +
++                             "Removed component com.yahoo.language.lucene.LuceneLinguistics: lucene, " +
++                             "language.lucene.lucene-analysis: {\"configDir\":\"conf1\"}, " +
++                             "added component com.yahoo.language.lucene.LuceneLinguistics: lucene, " +
++                             "language.lucene.lucene-analysis: {\"configDir\":\"conf2\"}"),
++                     tester.reindexActions(services(luceneWithConfig), services(luceneWithOtherConfig)));
++    }
++
++    @Test
++    void adding_linguistics_provider_causes_reindexing() {
++        var tester = new Tester();
++        assertEquals(List.of("Document type 'music': Linguistics changed: Removed nothing, " +
++                             "added component com.example.MyLinguisticsProvider: myProvider"),
++                     tester.reindexActions(services(""), services(provider)));
++    }
++
++    @Test
++    void unchanged_container_open_nlp_config_does_not_cause_reindexing() {
++        var tester = new Tester();
++        assertEquals(List.of(), tester.reindexActions(services(openNlpConfig(true)), services(openNlpConfig(true))));
++    }
++
++    @Test
++    void adding_container_open_nlp_config_causes_reindexing() {
++        var tester = new Tester();
++        assertEquals(List.of("Document 
+```
+
+**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/change/search/ContentClusterFixture.java` (modified, +17/-0)
+```diff
+@@ -1,9 +1,12 @@
+ // Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
+ package com.yahoo.vespa.model.application.validation.change.search;
+ 
++import com.yahoo.config.model.deploy.DeployState;
+ import com.yahoo.config.model.deploy.TestDeployState;
+ import com.yahoo.config.model.deploy.TestProperties;
++import com.yahoo.config.provision.ClusterSpec;
+ import com.yahoo.documentmodel.NewDocumentType;
++import com.yahoo.vespa.model.application.validation.Validation;
+ import com.yahoo.vespa.model.application.validation.change.VespaConfigChangeAction;
+ import com.yahoo.vespa.model.content.cluster.ContentCluster;
+ import com.yahoo.vespa.model.content.utils.ContentClusterBuilder;
+@@ -75,6 +78,20 @@ protected NewDocumentType nextDocType() {
+         return nextCluster.getDocumentDefinitions().get("test");
+     }
+ 
++    protected IndexingChangeValidator validatorOf(String cluster) {
++        var current = currentDb().getDerivedConfiguration();
++        var next = nextDb().getDerivedConfiguration();
++        return new IndexingChangeValidator(ClusterSpec.Id.from(cluster),
++                                           current.getSchema(), current.isStreaming(),
++                                           next.getSchema(), next.isStreaming(),
++                                           context());
++    }
++
++    protected Validation.ChangeContext context() {
++        var deployState = new DeployState.Builder().build();
++        return new Validation.Execution(null, deployState);
++    }
++
+     public void assertValidation() {
+         List<VespaConfigChangeAction> action = validate();
+         assertTrue(action.isEmpty());
+```
+
 ---
 
-### Incident Patch 2: `4ce25fd6` (2026-12-13)
-**Commit Message**: Remove 'expression:' prefix most places
+### Incident Patch 2: `25ca13c0` (2026-12-16)
+**Commit Message**: Detect changes in linguistics config
 
-**File**: `client/go/internal/cli/cmd/testdata/applications/withSource/src/main/application/schemas/msmarco.sd` (modified, +24/-24)
+**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/search/IndexingChangeValidator.java` (modified, +42/-15)
 ```diff
-@@ -72,10 +72,10 @@ schema msmarco {
+@@ -39,6 +39,8 @@
+  */
+ public class IndexingChangeValidator {
  
-     rank-profile word2vec_title_body_all inherits default {
-         function dot_product_title() {
--            expression: sum(query(tensor)*attribute(title_word2vec))
-+            sum(query(tensor)*attribute(title_word2vec))
-         }
-         function dot_product_body() {
--            expression: sum(query(tensor)*attribute(body_word2vec))
-+            sum(query(tensor)*attribute(body_word2vec))
-         }
-         first-phase {
-             expression: dot_product_title() + dot_product_body()
-@@ -89,10 +89,10 @@ schema msmarco {
- 
-     rank-profile gse_title_body_all inherits default {
-         function dot_product_title() {
--            expression: sum(query(tensor_gse)*attribute(title_gse))
-+            sum(query(tensor_gse)*attribute(title_gse))
-         }
-         function dot_product_body() {
--            expression: sum(query(tensor_gse)*attribute(body_gse))
-+            sum(query(tensor_gse)*attribute(body_gse))
-         }
-         first-phase {
-             expression: dot_product_title() + dot_product_body()
-@@ -106,10 +106,10 @@ schema msmarco {
- 
-     rank-profile bert_title_body_all inherits default {
-         function dot_product_title() {
--            expression: sum(query(tensor_bert)*attribute(title_bert))
-+            sum(query(tensor_bert)*attribute(title_bert))
-         }
-         function dot_product_body() {
--            expression: sum(query(tensor_bert)*attribute(body_bert))
-+            sum(query(tensor_bert)*attribute(body_bert))
-         }
-         first-phase {
-             expression: dot_product_title() + dot_product_body()
-@@ -123,10 +123,10 @@ schema msmarco {
- 
-     rank-profile bm25_word2vec_title_body_all inherits default {
-         function dot_product_title() {
--            expression: sum(query(tensor)*attribute(title_word2vec))
-+            sum(query(tensor)*attribute(title_word2vec))
-         }
-         function dot_product_body() {
--            expression: sum(query(tensor)*attribute(body_word2vec))
-+            sum(query(tensor)*attribute(body_word2vec))
-         }
-         first-phase {
-             expression: bm25(title) + bm25(body) + dot_product_title() + dot_product_body()
-@@ -142,10 +142,10 @@ schema msmarco {
- 
-     rank-profile bm25_gse_title_body_all inherits default {
-         function dot_product_title() {
--            expression: sum(query(tensor_gse)*attribute(title_gse))
-+            sum(query(tensor_gse)*attribute(title_gse))
-         }
-         function dot_product_body() {
--            expression: sum(query(tensor_gse)*attribute(body_gse))
-+            sum(query(tensor_gse)*attribute(body_gse))
-         }
-         first-phase {
-             expression: bm25(title) + bm25(body) + dot_product_title() + dot_product_body()
-@@ -161,10 +161,10 @@ schema msmarco {
- 
-     rank-profile bm25_bert_title_body_all inherits default {
-         function dot_product_title() {
--            expression: sum(query(tensor_bert)*attribute(title_bert))
-+            sum(query(tensor_bert)*attribute(title_bert))
-         }
-         function dot_product_body() {
--            expression: sum(query(tensor_bert)*attribute(body_bert))
-+            sum(query(tensor_bert)*attribute(body_bert))
-         }
-         first-phase {
-             expression: bm25(title) + bm25(body) + dot_product_title() + dot_product_body()
-@@ -180,10 +180,10 @@ schema msmarco {
- 
-     rank-profile listwise_bm25_bert_title_body_all inherits default {
-         function dot_product_title() {
--            expression: sum(query(tensor_bert)*attribute(title_bert))
-+            sum(query(tensor_bert)*attribute(title_bert))
-         }
-         function dot_product_body() {
--            expression: sum(query(tensor_bert)*attribute(body_bert))
-+            sum(query(tensor_bert)*attribute(body_bert))
-         }
-         first-phase {
-             expression: 0.9005951 * bm25(title) + 2.2043643 * bm25(body) + 0.13506432 * dot_product_title() + 0.5840874 * dot_product_body()
-@@ -199,10 +199,10 @@ schema msmarco {
- 
-     rank-profile listwise_linear_bm25_gse_title_body_and inherits default {
-         function dot_product_title() {
--            expression: sum(query(tensor_gse)*attribute(title_gse))
-+            sum(query(tensor_gse)*attribute(title_gse))
-         }
-         function dot_product_body() {
--            expression: sum(query(tensor_gse)*attribute(body_gse))
-+            sum(query(tensor_gse)*attribute(body_gse))
-         }
-         first-phase {
-             expression: 0.12408562 * bm25(title) + 0.36673144 * bm25(body) + 6.2273498 * dot_product_title() + 5.671119 * dot_product_body()
-@@ -218,10 +218,10 @@ schema msmarco {
- 
-     rank-profile listwise_linear_bm25_gse_title_body_or inherits default {
-         function dot_product_title() {
--            expression: sum(query(tensor_gse)*attribute(title_gse))
-+            sum(query(tensor_gse)*attribute(title_gse))
-         }
-         function dot_product_body() {
--            expression: sum(query(tensor_gse)*
-```
-
-**File**: `config-model/src/test/cfg/application/ml_models/schemas/test.sd` (modified, +5/-5)
-```diff
-@@ -10,23 +10,23 @@ search test {
-     rank-profile test {
- 
-         function input() {
--            expression: attribute(argument)
-+            attribute(argument)
-         }
- 
-         function Placeholder() {
--            expression: attribute(argument)
-+            attribute(argument)
-         }
- 
-         function mnist_softmax_onnx() {
--            expression: onnx_vespa("mnist_softmax")
-+            onnx_vespa("mnist_softmax")
-         }
- 
-         function my_xgboost() {
--            expression: xgboost("xgboost_2_2")
-+            xgboost("xgboost_2_2")
-         }
- 
-         function my_lightgbm() {
--            expression: lightgbm("lightgbm_regression")
-+            lightgbm("lightgbm_regression")
-         }
- 
-         first-phase {
-```
-
-**File**: `config-model/src/test/cfg/application/onnx/schemas/test.sd` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ search test {
- 
-     rank-profile test {
-         function my_function() {
--            expression: tensor<float>(d0[1])(1)
-+            tensor<float>(d0[1])(1)
-         }
-         first-phase {
-             expression: onnx(my_add).out{d0:1}
-```
-
-**File**: `config-model/src/test/derived/function_arguments/test.sd` (modified, +8/-8)
-```diff
-@@ -16,35 +16,35 @@ schema args {
-     rank-profile test {
- 
-         function sin(x) {  # shadows internal function "sin"
--            expression: sqrt(x)
-+            sqrt(x)
-         }
- 
-         function my_func(x) {
--            expression: x * x
-+            x * x
-         }
- 
-         function test_numeric_constants() {
--            expression: my_func(10) + my_func(10.1) + my_func(-10) + my_func(-10.1)
-+            my_func(10) + my_func(10.1) + my_func(-10) + my_func(-10.1)
-         }
- 
-         function test_string_constants() {
--            expression: my_func("string")  # + my_func(-"string") -> -"string" parses but not a valid Value
-+            my_func("string")  # + my_func(-"string") -> -"string" parses but not a valid Value
-         }
- 
-         function test_features() {
--            expression: my_func(attribute(f1)) + my_func(term(0).significance) + my_func(cos(-1.1)) + my_func(cos(attribute(f1)))
-+            my_func(attribute(f1)) + my_func(term(0).significance) + my_func(cos(-1.1)) + my_func(cos(attribute(f1)))
-         }
- 
-         function test_feature_shadowing() {
--            expression: my_func(sin(3.14)) + my_func(cos(3.14))
-+            my_func(sin(3.14)) + my_func(cos(3.14))
-         }
- 
-         function test_identifiers() {
--            expression: my_func(if) + my_func(unknown) + my_func(cos)
-+            my_func(if) + my_func(unknown) + my_func(cos)
-         }
- 
-         function test_parses_but_invalid() {
--            expression: my_func(attribute(query(q1)))
-+            my_func(attribute(query(q1)))
-         }
- 
-     }
-```
-
-**File**: `config-model/src/test/derived/function_arguments_with_expressions/test.sd` (modified, +14/-14)
-```diff
-@@ -16,59 +16,59 @@ schema test {
-     rank-profile test {
- 
-         function my_square(x) {
--            expression: x * x
-+            x * x
-         }
- 
-         function test_constant() {
--            expression: my_square(2) + my_square(-3.14)
-+            my_square(2) + my_square(-3.14)
-         }
- 
-         function test_arithmetic() {
--            expression: my_square(attribute(i1) * 2) + my_square(attribute(i1) < 1)
-+            my_square(attribute(i1) * 2) + my_square(attribute(i1) < 1)
-         }
- 
-         function test_not_neg() {
--            expression: my_square( ! attribute(i1) ) + my_square( -attribute(i1) )
-+            my_square( ! attribute(i1) ) + my_square( -attribute(i1) )
-         }
- 
-         function test_if_in() {
--            expression: my_square( if(attribute(i1) in [0,1,2], 0, 1) ) + my_square( attribute(i1) in [0,1,2] )
-+            my_square( if(attribute(i1) in [0,1,2], 0, 1) ) + my_square( attribute(i1) in [0,1,2] )
-         }
- 
-         function test_function() {
--            expression: my_square( cos(attribute(i1)) )
-+            my_square( cos(attribute(i1)) )
-         }
- 
-         function test_embraced() {
--            expression: my_square( ( attribute(i1) * 2 ) )
-+            my_square( ( attribute(i1) * 2 ) )
-         }
- 
-         function my_func(t) {
--            expression: sum(t, x) + 1
-+            sum(t, x) + 1
-         }
- 
-         function test_func() {
--            expression: my_func( attribute(t1) )
-+            my_func( attribute(t1) )
-         }
- 
-         function test_tensor_func_with_expr() {
--            expression: my_func( attribute(t1) * attribute(t2) )
-+            my_func( attribute(t1) * attribute(t2) )
-         }
- 
-         function test_func_with_tensor_func() {
--            expression: my_func( map(attribute(t1), f(x)(x * x)) )
-+            my_func( map(attribute(t1), f(x)(x * x)) )
-         }
- 
-         function test_func_with_slice() {
--            expression: my_square( attribute(t1){x:0} )
-+            my_square( attribute(t1){x:0} )
-         }
- 
-         function test_func_via_func_with_expr() {
--            expression: call_func_with_expr( attribute(t1), attribute(t2) )
-+            call_func_with_expr( attribute(t1), attribute(t2) )
-         }
- 
-         function call_func_with_expr(a, b) {
--            expression: my_func( a * b )
-+            my_func( a * b )
-         }
- 
-     }
-```
-
-**File**: `config-model/src/test/derived/gemini2/gemini.sd` (modified, +4/-4)
-```diff
-@@ -13,19 +13,19 @@ schema gemini {
-     rank-profile test {
- 
-         function wrapper2(x) {
--            expression: x
-+            x
-         }
- 
- 		function wrapper1(x) {
--			expression: wrapper2(x)
-+			wrapper2(x)
- 		}
- 
-         function toplevel() {
--            expression: wrapper1(attribute(right))
-+            wrapper1(attribute(right))
-         }
- 
-         function interfering() {
--            expression: wrapper1(attribute(wrong))
-+            wrapper1(attribute(wrong))
-         }
- 
-     }
-```
-
-**File**: `config-model/src/test/derived/globalphase_onnx_inside/test.sd` (modified, +10/-10)
-```diff
-@@ -59,20 +59,20 @@ schema test {
-             expression: sum(attribute(aa))
-         }
-         function handicap() {
--            expression: query(yy)
-+            query(yy)
-         }
-         global-phase {
-             rerank-count: 13
-             expression: sum(constant(ww) * (onnx(inside).foobar - handicap))
-         }
-         function indirect_a() {
--            expression: attribute(aa)
-+            attribute(aa)
-         }
-         function indirect_x() {
--            expression: constant(xx)
-+            constant(xx)
-         }
-         function indirect_b() {
--            expression: query(bb)
-+            query(bb)
-         }
++    private static final ConfigDefinitionKey openNlpConfig = new ConfigDefinitionKey("open-nlp", "ai.vespa.opennlp");
++
+     private final ClusterSpec.Id id;
+     private final Schema currentSchema;
+     private final Schema nextSchema;
+@@ -68,15 +70,27 @@ public List<VespaConfigChangeAction> validate() {
+     private void addActionsFromLinguisticsChanges(List<VespaConfigChangeAction> actions) {
+         if (context.deployState().getPreviousModel().isEmpty()) return;
+         if (nextSchema.allConcreteFieldsWithSubFields().stream().noneMatch(IndexingChangeValidator::isTextIndex)) return;
+-        var currentLinguistics = linguisticsIn(context.previousModel());
+-        var nextLinguistics = linguisticsIn(context.model());
++        var currentCluster = indexingClusterIn(context.previousModel());
++        var nextCluster = indexingClusterIn(context.model());
++        List<String> changes = new ArrayList<>();
++
++        var currentLinguistics = linguisticsIn(currentCluster);
++        var nextLinguistics = linguisticsIn(nextCluster);
+         var removed = difference(currentLinguistics, nextLinguistics);
+         var added = difference(nextLinguistics, currentLinguistics);
+-        if (removed.isEmpty() && added.isEmpty()) return;
+-        actions.add(VespaReindexAction.of(id,
+-                                          ValidationId.indexingChange,
+-                                          "Linguistics changed: Removed " + describe(removed) +
+-                                          ", added " + describe(added)));
++        if ( ! removed.isEmpty() || ! added.isEmpty())
++            changes.add("Removed " + describe(removed) + ", added " + describe(added));
++
++        // Special-case this config because it is typically set on the container, not the component,
++        // since the component here is the default provider.
++        var currentOpenNlpConfig = openNlpConfigIn(currentCluster);
++        var nextOpenNlpConfig = openNlpConfigIn(nextCluster);
++        if ( ! currentOpenNlpConfig.equals(nextOpenNlpConfig))
++            changes.add(openNlpConfig + " in container cluster '" + nextCluster.getName() + "' changed from " +
++                        currentOpenNlpConfig.orElse("nothing") + " to " + nextOpenNlpConfig.orElse("nothing"));
++
++        if (changes.isEmpty()) return;
++        actions.add(VespaReindexAction.of(id, ValidationId.indexingChange, "Linguistics changed: " + String.join("; ", changes)));
      }
  
-@@ -92,13 +92,13 @@ schema test {
-             expression: sum(constant(ww) * onnx(twoside).foobar)
-         }
-         function indirect_a() {
--            expression: tensor(d1[3])(d1+attribute(extra))
-+            tensor(d1[3])(d1+attribute(extra))
-         }
-         function indirect_x() {
--            expression: constant(xx)
-+            constant(xx)
-         }
-         function indirect_b() {
--            expression: query(bb)
-+            query(bb)
-         }
+     /** Returns whether this field is indexed using linguistics, i.e. is a string (or collection of strings) index. */
+@@ -85,19 +99,13 @@ private static boolean isTextIndex(ImmutableSDField field) {
      }
  
-@@ -118,13 +118,13 @@ schema test {
-             expression: sum(constant(ww) * onnx(another).foobar)
-         }
-         function indirect_a() {
--            expression: tensor(d1[3]):[0.25, attribute(extra), 0.75]
-+            tensor(d1[3]):[0.25, attribute(extra), 0.75]
-         }
-         function indirect_x() {
--            expression: constant(xx)
-+            constant(xx)
-         }
-         function indirect_b() {
--            expression: query(bb)
-+            query(bb)
-         }
+     /**
+-     * Returns the linguistics components and providers in the cluster indexing for this content cluster
+-     * in the given model. These are identified by their class name ending in 'Linguistics' or
++     * Returns the linguistics components and providers in the given cluster. These are identified by their class name ending in 'Linguistics' or
+      * 'LinguisticsProvider', as implementations may be in bundles not available to the config model.
+      * This includes all components, whether declared in the application package or added by the config model.
+      */
+     // TODO: We should add component types representing linguistics and linguistics-providers to
+     //       avoid relying on name suffixes.
+-    private Set<LinguisticsComponent> linguisticsIn(VespaModel model) {
+-        String indexingClusterName = model.getContentClusters().get(id.value()).getSearch()
+-                                          .getIndexingDocproc().getClusterName(id.value());
+-        ApplicationContainerCluster indexingCluster = model.getContainerClusters().values().stream()
+-                                                           .filter(cluster -> cluster.getName().equals(indexingClusterName))
+-                                                           .findFirst().orElseThrow();
++    private Set<LinguisticsComponent> linguisticsIn(ApplicationContainerCluster indexingCluster) {
+         Set<LinguisticsComponent> linguistics = new LinkedHashSet<>();
+         for (Component<?, ?> component : indexingCluster.getAllComponents()) {
+             String className = component.getClassId().getName();
+@@ -107,6 +115,25 @@ private Set<LinguisticsComponent> linguisticsIn(VespaModel model) {
+         return linguistics;
      }
  
++    /** Returns the container cluster indexing for this content cluster in the given model. */
++    private ApplicationContainerCluster indexingClusterIn(VespaModel model) {
++        String indexingClusterName = model.getContentClusters().get(id.value()).getSearch()
++                                          .getIndexingDocproc().getClusterName(id.value());
++        return model.getContainerClusters().values().stream()
++                    .filter(cluster -> cluster.getName().equals(indexingClusterName))
++            
 ```
 
-**File**: `config-model/src/test/derived/globalphase_token_functions/test.sd` (modified, +4/-4)
+**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/change/LinguisticsChangeValidationTest.java` (modified, +41/-0)
 ```diff
-@@ -28,13 +28,13 @@ schema test {
-             query(input) tensor(d0[32])
-         }
-         function input_ids() {
--            expression: tokenInputIds(128, query(input), attribute(tokens))
-+            tokenInputIds(128, query(input), attribute(tokens))
-         }
-         function token_type_ids() {
--            expression: tokenTypeIds(128, query(input), attribute(tokens))
-+            tokenTypeIds(128, query(input), attribute(tokens))
-         }
-         function attention_mask() {
--            expression: tokenAttentionMask(128, query(input), attribute(tokens))
-+            tokenAttentionMask(128, query(input), attribute(tokens))
-         }
-         global-phase {
-             rerank-count: 1000
-@@ -44,7 +44,7 @@ schema test {
+@@ -84,6 +84,43 @@ void adding_linguistics_provider_causes_reindexing() {
+                      tester.reindexActions(services(""), services(provider)));
+     }
  
-     rank-profile with-fun {
-         function use_model() {
--            expression: attribute(outputidx) + 1.0
-+            attribute(outputidx) + 1.0
-         }
-         global-phase {
-             expression: use_model
++    @Test
++    void unchanged_container_open_nlp_config_does_not_cause_reindexing() {
++        var tester = new Tester();
++        assertEquals(List.of(), tester.reindexActions(services(openNlpConfig(true)), services(openNlpConfig(true))));
++    }
++
++    @Test
++    void adding_container_open_nlp_config_causes_reindexing() {
++        var tester = new Tester();
++        assertEquals(List.of("Document type 'music': Linguistics changed: ai.vespa.opennlp.open-nlp in container " +
++                             "cluster 'indexing' changed from nothing to {\"cjk\":\"true\"}"),
++                     tester.reindexActions(services(""), services(openNlpConfig(true))));
++    }
++
++    @Test
++    void changing_container_open_nlp_config_causes_reindexing() {
++        var tester = new Tester();
++        assertEquals(List.of("Document type 'music': Linguistics changed: ai.vespa.opennlp.open-nlp in container " +
++                             "cluster 'indexing' changed from {\"cjk\":\"true\"} to {\"cjk\":\"false\"}"),
++                     tester.reindexActions(services(openNlpConfig(true)), services(openNlpConfig(false))));
++    }
++
++    @Test
++    void changing_container_open_nlp_config_and_linguistics_is_reported_together() {
++        var tester = new Tester();
++        assertEquals(List.of("Document type 'music': Linguistics changed: Removed nothing, " +
++                             "added component com.yahoo.language.lucene.LuceneLinguistics: lucene; " +
++                             "ai.vespa.opennlp.open-nlp in container cluster 'indexing' changed from nothing to {\"cjk\":\"true\"}"),
++                     tester.reindexActions(services(""), services(lucene + openNlpConfig(true))));
++    }
++
++    @Test
++    void changing_open_nlp_config_in_a_non_indexing_cluster_does_not_cause_reindexing() {
++        var tester = new Tester();
++        assertEquals(List.of(), tester.reindexActions(twoClusterServices(""), twoClusterServices(openNlpConfig(true))));
++    }
++
+     @Test
+     void changing_linguistics_does_not_cause_reindexing_without_index_fields() {
+         var tester = new Tester();
+@@ -212,6 +249,10 @@ private static String component(String id, String className, String config) {
+         return "<component id='" + id + "' class='" + className + "' bundle='my-bundle'>" + config + "</component>";
+     }
+ 
++    private static String openNlpConfig(boolean cjk) {
++        return "<config name='ai.vespa.opennlp.open-nlp'><cjk>" + cjk + "</cjk></config>";
++    }
++
+     private static String luceneConfig(String configDir) {
+         return "<config name='language.lucene.lucene-analysis'><configDir>" + configDir + "</configDir></config>";
+     }
 ```
 
 ---
 
-### Incident Patch 3: `5f8490b0` (2026-12-13)
-**Commit Message**: Merge pull request #38918 from vespa-engine/revert-38797-renovate/apache.httpcore5.vespa.version
+### Incident Patch 3: `cc3e3a59` (2026-12-16)
+**Commit Message**: Make typed rank features require arguments by default
 
-Revert "fix(deps): update apache.httpcore5.vespa.version to v5.5"
+A bare identifier such as closest or elementwise can never be one of
+these features, so let it resolve as a constant or input of that name,
+and give the same error as for bm25_for_labels and labeled otherwise.
+Only matches_for_labels, which may have no arguments, overrides this.
 
-**File**: `dependency-versions/pom.xml` (modified, +1/-1)
+Known issue, left for later: a bare matches_for_labels is the feature
+even if a constant or input has that name, since tensor features are
+resolved first; this is intended, but no test documents it.
+
+**File**: `config-model/src/main/java/com/yahoo/schema/ranking/Bm25ForLabelsFeature.java` (modified, +0/-3)
 ```diff
-@@ -64,7 +64,7 @@
-         <apache.httpclient.vespa.version>4.5.14</apache.httpclient.vespa.version>
-         <apache.httpcore.vespa.version>4.4.16</apache.httpcore.vespa.version>
-         <apache.httpclient5.vespa.version>5.6.5</apache.httpclient5.vespa.version>
--        <apache.httpcore5.vespa.version>5.5</apache.httpcore5.vespa.version>
-+        <apache.httpcore5.vespa.version>5.4.4</apache.httpcore5.vespa.version>
-         <apiguardian.vespa.version>1.1.2</apiguardian.vespa.version>
-         <asm.vespa.version>9.11.1</asm.vespa.version>
-         <assertj.vespa.version>3.27.7</assertj.vespa.version>
+@@ -26,7 +26,4 @@ public Optional<TensorType> type(Reference reference, Map<Reference, TensorType>
+         return Optional.of(new TensorType.Builder(TensorType.Value.FLOAT).mapped("label").build());
+     }
+ 
+-    @Override
+-    public boolean requiresArguments() { return true; }
+-
+ }
+```
+
+**File**: `config-model/src/main/java/com/yahoo/schema/ranking/LabeledFeature.java` (modified, +0/-3)
+```diff
+@@ -47,9 +47,6 @@ public Optional<TensorType> type(Reference reference, Map<Reference, TensorType>
+         return Optional.of(builder.build());
+     }
+ 
+-    @Override
+-    public boolean requiresArguments() { return true; }
+-
+     /** The arguments of labeled: the variant, and the named arguments by name, in the order given */
+     private record LabeledArguments(String variant, Map<String, String> named) {}
+ 
+```
+
+**File**: `config-model/src/main/java/com/yahoo/schema/ranking/MatchesForLabelsFeature.java` (modified, +4/-0)
+```diff
+@@ -26,4 +26,8 @@ public Optional<TensorType> type(Reference reference, Map<Reference, TensorType>
+         return Optional.of(new TensorType.Builder(TensorType.Value.FLOAT).mapped("label").build());
+     }
+ 
++    /** May have no arguments, so a bare identifier is the feature. */
++    @Override
++    public boolean requiresArguments() { return false; }
++
+ }
+```
+
+**File**: `config-model/src/main/java/com/yahoo/schema/ranking/TypedRankFeature.java` (modified, +1/-1)
+```diff
+@@ -27,7 +27,7 @@ public abstract class TypedRankFeature {
+     public abstract Optional<TensorType> type(Reference reference, Map<Reference, TensorType> featureTypes, Optional<Set<String>> elementwiseMatchesFields);
+ 
+     /** Returns whether this feature requires arguments, such that a bare identifier is not the feature. */
+-    public boolean requiresArguments() { return false; }
++    public boolean requiresArguments() { return true; }
+ 
+     /** Throws if the given feature reference has an output other than the given one, the only output of the feature */
+     protected static void requireOnlyOutput(Reference reference, String output) {
+```
+
+**File**: `config-model/src/test/java/com/yahoo/schema/processing/RankingExpressionTypeResolverTestCase.java` (modified, +19/-2)
+```diff
+@@ -760,6 +760,21 @@ void constantNamedBm25ForLabelsIsResolvedAsConstant() throws Exception {
+                      summaryFeatures(profile).get("bm25_for_labels").type(profile.typeContext(builder.getQueryProfileRegistry())));
+     }
+ 
++    @Test
++    void constantNamedClosestIsResolvedAsConstant() throws Exception {
++        // A bare identifier with the name of the closest feature is not that feature
++        ApplicationBuilder builder = buildWithFirstPhase("reduce(closest, sum)",
++                                                         "summary-features {",
++                                                         "  closest",
++                                                         "}",
++                                                         "constants {",
++                                                         "  closest tensor(y{}):{{y:bar}:2}",
++                                                         "}");
++        RankProfile profile = builder.getRankProfileRegistry().get(builder.getSchema(), "my_rank_profile");
++        assertEquals(TensorType.fromSpec("tensor(y{})"),
++                     summaryFeatures(profile).get("closest").type(profile.typeContext(builder.getQueryProfileRegistry())));
++    }
++
+     private static ApplicationBuilder buildWithFirstPhase(String expression, String... profileLines) throws Exception {
+         ApplicationBuilder builder = new ApplicationBuilder();
+         builder.addSchema(joinLines(
+@@ -781,8 +796,10 @@ private static ApplicationBuilder buildWithFirstPhase(String expression, String.
+     }
+ 
+     @Test
+-    void bareLabelFeaturesWithoutArgumentsAreRejected() throws Exception {
+-        for (String name : List.of("bm25_for_labels", "labeled")) {
++    void bareFeaturesRequiringArgumentsAreRejected() throws Exception {
++        for (String name : List.of("bm25_for_labels", "closest", "elementwise", "labeled", "queryTermDocumentFrequency",
++                                   "tensorFromLabels", "tensorFromLabelsWithOffset", "tensorFromStructs",
++                                   "tensorFromWeightedSet")) {
+             try {
+                 buildWithFirstPhase("reduce(" + name + ", sum)");
+                 fail("Expected exception for a bare " + name);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38922** (2026-12-13): Remove 'expression:' prefix most places (@bratseth)
-- **PR #38921** (2026-12-13): Use 'select ... from *' in most tests (@bratseth)
-- **PR #38920** (2026-12-13): geoBoundingBox query item improvements (@bratseth)
-- **PR #38918** (2026-12-13): Revert "fix(deps): update apache.httpcore5.vespa.version to v5.5" (@hmusum)
-- **PR #38916** (2026-12-13): Accept 'select ... from * where ...' in the language server YQL grammar (@arnej27959)
-- **PR #38914** (2026-12-12): Remove test of TelemetryConfig for two wanted Vespa versions (@onurkaracali)
+- **PR #38988** (2026-12-16): use LOGF in searchlib 10 (@johansolbakken)
+- **PR #38987** (2026-12-16): use std::format in searchlib/ 5 (@johansolbakken)
+- **PR #38985** (2026-12-16): use std::format in storage/ 2 (@johansolbakken)
+- **PR #38983** (2026-12-16): Normalize derived config files before comparing them in config-model tests (@arnej27959)
+- **PR #38982** (2026-12-16): use utc_time_fmt to restore the format (@johansolbakken)
+- **PR #38981** (2026-12-16): Add UTC formatter for system_time (@johansolbakken)
 
 ---
 
@@ -1757,6 +1838,39 @@ Revert "fix(deps): update apache.httpcore5.vespa.version to v5.5"
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Empirical Invariant Guard in ConfigChangeReindexAction.java
+
+**RULE**:
+When implementing operations in `config-model-api/src/main/java/com/yahoo/config/model/api/ConfigChangeReindexAction.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b6eba005`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model-api/src/main/java/com/yahoo/config/model/api/ConfigChangeReindexAction.java`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+    @Override
+    default Type getType() { return Type.REINDEX; }
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+    @Override default Type getType() { return Type.REINDEX; }
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b6eba005` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -19495,3 +19495,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-16T16:23:20.773Z |
 | `learn-github-kong-kubernetes-ingress-controller` | `https://github.com/Kong/kubernetes-ingress-controller` | `7e58e334` | Multi-dimensional audit evidence | 2026-12-16T16:23:31.383Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `b0beaf55` | Multi-dimensional audit evidence | 2026-12-16T16:23:34.236Z |
+| `learn-huggingface-liquidai-lfm3-omni-2b` | `https://huggingface.co/LiquidAI/LFM3-Omni-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-16T16:38:09.868Z |
+| `learn-github-react-navigation-react-navigation` | `https://github.com/react-navigation/react-navigation` | `0b5a6f12` | Multi-dimensional audit evidence | 2026-12-16T16:38:18.536Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `fbb10a4e` | Multi-dimensional audit evidence | 2026-12-16T16:38:30.719Z |
+| `learn-dom-h-5459fb86` | `project://react-navigation-react-navigation` | `0b5a6f12` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md` | 2026-12-16T16:39:02.495Z |

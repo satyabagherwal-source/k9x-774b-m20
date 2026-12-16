@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T16:23:43.480Z",
+  "last_updated": "2026-12-16T16:39:05.155Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156897,6 +156897,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-UVDF",
+      "directive_title": "improve tvOS, macOS and windows compatibility",
+      "source_repo": "react-navigation-react-navigation-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UVDF-improve-tvos-macos-and-windows-compatibility.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-UWN7",
+      "directive_title": "Empirical Invariant Guard in ConfigChangeReindexAction.java",
+      "source_repo": "vespa-engine-vespa-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UWN7-empirical-invariant-guard-in-configchangereindexaction-java.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-29821D",
+      "directive_title": "Empirical Invariant Guard in ConfigChangeReindexAction.java",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "vespa-engine-vespa",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-29821D-empirical-invariant-guard-in-configchang.md",
+      "staged_date": "2026-12-16"
     }
   ]
 }

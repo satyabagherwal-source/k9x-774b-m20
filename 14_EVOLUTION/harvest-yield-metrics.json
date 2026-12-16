@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T16:23:34.245Z",
-  "total_cycles_completed": 18315,
-  "total_learnings_persisted": 18315,
-  "total_rules_promoted": 15632,
+  "last_updated": "2026-12-16T16:38:30.724Z",
+  "total_cycles_completed": 18318,
+  "total_learnings_persisted": 18318,
+  "total_rules_promoted": 15634,
   "history": [
-    {
-      "timestamp": "2026-12-16T00:25:21.455Z",
-      "repository": "zed-industries/zed",
-      "learningId": "learn-github-zed-industries-zed",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T00:38:49.784Z",
-      "repository": "astral-sh/ruff",
-      "learningId": "learn-github-astral-sh-ruff",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T00:50:38.545Z",
-      "repository": "jestjs/jest",
-      "learningId": "learn-github-jestjs-jest",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T00:50:39.950Z",
       "repository": "wcandillon/react-native-skia",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-16T16:23:34.245Z",
       "repository": "zama-ai/tfhe-rs",
       "learningId": "learn-github-zama-ai-tfhe-rs",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T16:38:09.873Z",
+      "repository": "LiquidAI/LFM3-Omni-2B",
+      "learningId": "learn-huggingface-liquidai-lfm3-omni-2b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T16:38:18.544Z",
+      "repository": "react-navigation/react-navigation",
+      "learningId": "learn-github-react-navigation-react-navigation",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T16:38:30.724Z",
+      "repository": "vespa-engine/vespa",
+      "learningId": "learn-github-vespa-engine-vespa",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

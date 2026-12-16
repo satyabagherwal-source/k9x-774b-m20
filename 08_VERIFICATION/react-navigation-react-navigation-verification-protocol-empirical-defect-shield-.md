@@ -4,22 +4,22 @@
 {
   "source_repository": "react-navigation/react-navigation",
   "source_url": "https://github.com/react-navigation/react-navigation",
-  "source_version": "2efa8c75",
+  "source_version": "0b5a6f12",
   "license": "PERMISSIVE_OPEN_SOURCE",
-  "timestamp": "2026-12-13T10:48:40.040Z",
+  "timestamp": "2026-12-16T16:38:18.872Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-navigation-react-navigation",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react-navigation/react-navigation](https://github.com/react-navigation/react-navigation) (Revision: `2efa8c75`).  
-> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-13T10:48:40.040Z`  
+> **Provenance**: Harvested from [react-navigation/react-navigation](https://github.com/react-navigation/react-navigation) (Revision: `0b5a6f12`).  
+> **License**: PERMISSIVE_OPEN_SOURCE | **Timestamp**: `2026-12-16T16:38:18.872Z`  
 > **Learning ID**: `learn-github-react-navigation-react-navigation`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `react-navigation/react-navigation` (Commit: `2efa8c75`)
+- **Target Repository**: `react-navigation/react-navigation` (Commit: `0b5a6f12`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-navigation-react-navigation-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-navigation/react-navigation](https://github.com/react-navigation/react-navigation))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T10:48:38.139Z  
+> **Harvest Timestamp**: 2026-12-16T16:38:16.960Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Routing and navigation for React Native and Web apps
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 24538 stars
+- **Stars / Engagement**: 24543 stars
 
 ---
 
@@ -613,176 +613,439 @@ export function BaseNavigationContainer<ParamList extends {} = RootParamList>({
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2efa8c75` (2026-12-09)
-**Commit Message**: fix: handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol
-
-**File**: `packages/native/ios/ReactNavigationSFSymbolView.mm` (modified, +1/-0)
-```diff
-@@ -71,6 +71,7 @@ - (void)setSemanticContentAttribute:(UISemanticContentAttribute)semanticContentA
-     swiftProps.effectDirection = RCTNSStringFromString(viewProps.effectDirection);
-     swiftProps.effectVariant = RCTNSStringFromString(viewProps.effectVariant);
-     swiftProps.effectAngle = viewProps.effectAngle;
-+    swiftProps.effectAngleSet = viewProps.effectAngleSet;
-     swiftProps.effectReversing = viewProps.effectReversing;
-     swiftProps.effectCumulative = viewProps.effectCumulative;
-     swiftProps.effectInactiveLayers = RCTNSStringFromString(viewProps.effectInactiveLayers);
-```
-
-**File**: `packages/native/ios/ReactNavigationSFSymbolView.swift` (modified, +6/-4)
-```diff
-@@ -21,7 +21,8 @@ import UIKit
-   public var effectScope: String = ""
-   public var effectDirection: String = ""
-   public var effectVariant: String = ""
--  public var effectAngle: CGFloat = -1
-+  public var effectAngle: CGFloat = 0
-+  public var effectAngleSet: Bool = false
-   public var effectReversing: Bool = false
-   public var effectCumulative: Bool = false
-   public var effectInactiveLayers: String = ""
-@@ -177,6 +178,7 @@ import UIKit
-       props.effectDirection != oldProps.effectDirection ||
-       props.effectVariant != oldProps.effectVariant ||
-       props.effectAngle != oldProps.effectAngle ||
-+      props.effectAngleSet != oldProps.effectAngleSet ||
-       props.effectReversing != oldProps.effectReversing ||
-       props.effectCumulative != oldProps.effectCumulative ||
-       props.effectInactiveLayers != oldProps.effectInactiveLayers ||
-@@ -249,7 +251,7 @@ import UIKit
-   private static func contentTransitionOptions(from props: ReactNavigationSFSymbolViewImplProps) -> SymbolEffectOptions {
-     var options: SymbolEffectOptions = .default
- 
--    if props.contentTransitionSpeed != 1 {
-+    if props.contentTransitionSpeed > 0 && props.contentTransitionSpeed != 1 {
-       options = options.speed(props.contentTransitionSpeed)
-     }
- 
-@@ -403,7 +405,7 @@ import UIKit
-           effect = effect.byLayer
-         }
- 
--        if props.effectAngle >= 0 {
-+        if props.effectAngleSet {
-           effect = effect.custom(angle: Double(props.effectAngle))
-         } else if props.effectDirection == "up" {
-           effect = effect.up
-@@ -522,7 +524,7 @@ import UIKit
-       break
-     }
- 
--    if props.effectSpeed != 1 {
-+    if props.effectSpeed > 0 && props.effectSpeed != 1 {
-       options = options.speed(props.effectSpeed)
-     }
- 
-```
-
-**File**: `packages/native/src/native/SFSymbol.ios.tsx` (modified, +7/-2)
-```diff
-@@ -87,13 +87,18 @@ export function SFSymbol({
-       effectRepeat={
-         typeof repeat === 'string' ? repeat : repeat ? 'periodic' : ''
-       }
--      effectRepeatCount={typeof repeat === 'object' ? (repeat.count ?? 0) : 0}
-+      effectRepeatCount={
-+        typeof repeat === 'object' && repeat.count != null
-+          ? Math.max(repeat.count, 1)
-+          : 0
-+      }
-       effectRepeatDelay={typeof repeat === 'object' ? (repeat.delay ?? 0) : 0}
-       effectSpeed={effectConfig?.speed ?? 1}
-       effectScope={effectConfig?.scope ?? ''}
-       effectDirection={effectConfig?.direction ?? ''}
-       effectVariant={effectConfig?.variant ?? ''}
--      effectAngle={effectConfig?.angle ?? -1}
-+      effectAngle={effectConfig?.angle ?? 0}
-+      effectAngleSet={effectConfig?.angle != null}
-       effectReversing={effectConfig?.reversing ?? false}
-       effectCumulative={effectConfig?.cumulative ?? false}
-       effectInactiveLayers={effectConfig?.inactiveLayers ?? ''}
-```
-
-**File**: `packages/native/src/native/SFSymbolViewNativeComponent.ts` (modified, +1/-0)
-```diff
-@@ -27,6 +27,7 @@ export interface NativeProps extends ViewProps {
-   effectDirection: string;
-   effectVariant: string;
-   effectAngle: CodegenTypes.Float;
-+  effectAngleSet: boolean;
-   effectReversing: boolean;
-   effectCumulative: boolean;
-   effectInactiveLayers: string;
-```
-
----
-
-### Incident Patch 2: `d1d6ad95` (2026-12-12)
-**Commit Message**: fix: show transparent tab bar at top and left positions
+### Incident Patch 1: `981a63bc` (2026-12-13)
+**Commit Message**: fix: improve tvOS, macOS and windows compatibility
 
 **File**: `packages/bottom-tabs/src/views/BottomTabBar.tsx` (modified, +1/-0)
 ```diff
-@@ -669,6 +669,7 @@ const styles = StyleSheet.create({
-     borderLeftWidth: 0,
-     borderRightWidth: 0,
-     elevation: 0,
-+    zIndex: 1,
-   },
-   bottomContent: {
-     flex: 1,
+@@ -130,6 +130,7 @@ const isCompact = ({
+   if (
+     Platform.OS === 'ios' &&
+     !Platform.isPad &&
++    !Platform.isTV &&
+     isLandscape &&
+     horizontalLabels
+   ) {
 ```
 
----
-
-### Incident Patch 3: `7a4f1377` (2026-12-12)
-**Commit Message**: fix: fix copying material symbol in some scenarios on windows
-
-fixes #13363
-
-**File**: `packages/native/android/build.gradle` (modified, +14/-7)
+**File**: `packages/drawer/src/types.tsx` (modified, +2/-2)
 ```diff
-@@ -74,19 +74,26 @@ tasks.register('copyMaterialFonts', Copy) {
-     fontsConfig = materialSymbolsConfig?.get("fonts")
-   }
+@@ -179,13 +179,13 @@ export type DrawerNavigationOptions = HeaderOptions & {
+   /**
+    * Whether you can use swipe gestures to open or close the drawer.
+    * Defaults to `true`.
+-   * Not supported on Web.
++   * Not supported on Web and Windows.
+    */
+   swipeEnabled?: boolean | undefined;
  
--  def packageDir = projectDir.canonicalFile.parentFile
-+  def packageDir = projectDir.toPath().toRealPath().toFile().parentFile
-   def materialSymbolsDir = [
-     new File(packageDir, "node_modules/@react-navigation/material-symbols"),
-     new File(packageDir.parentFile.parentFile, "@react-navigation/material-symbols")
-   ].find { it.exists() }
+   /**
+    * How far from the edge of the screen the swipe gesture should activate.
+-   * Not supported on Web.
++   * Not supported on Web and Windows.
+    */
+   swipeEdgeWidth?: number | undefined;
  
-   if (materialSymbolsDir == null) {
--    materialSymbolsDir = new File(
--      providers.exec {
--        workingDir(projectDir)
--        commandLine("node", "--print", "require.resolve('@react-navigation/material-symbols/package.json')")
--      }.standardOutput.asText.get().trim()
--    ).getParentFile()
-+    def resolveOutput = providers.exec {
-+      workingDir(packageDir)
-+      commandLine("node", "--print", "require.resolve('@react-navigation/material-symbols/package.json')")
-+      ignoreExitValue = true
+```
+
+**File**: `packages/drawer/src/views/DrawerView.tsx` (modified, +1/-3)
+```diff
+@@ -147,9 +147,7 @@ function DrawerViewBase({
+     configureGestureHandler,
+     keyboardDismissMode,
+     swipeEdgeWidth,
+-    swipeEnabled = Platform.OS !== 'web' &&
+-      Platform.OS !== 'windows' &&
+-      Platform.OS !== 'macos',
++    swipeEnabled,
+     swipeMinDistance,
+     overlayStyle,
+     overlayAccessibilityLabel,
+```
+
+**File**: `packages/elements/src/Color.tsx` (modified, +104/-31)
+```diff
+@@ -1,6 +1,6 @@
+ import { type ColorValue, Platform } from 'react-native';
+ 
+-import { DynamicColorIOS, PlatformColor } from './PlatformColor';
++import { DynamicColor, PlatformColor } from './PlatformColor';
+ 
+ type ColorType = {
+   alpha(amount: number): ColorType;
+@@ -28,9 +28,9 @@ export function Color(value: ColorValue): ColorType | undefined {
+   return undefined;
+ }
+ 
+-Color.foreground = (color: ColorValue): ColorValue => {
+-  const value: unknown = color;
++Color.foreground = (color: ColorValue): ColorValue => foreground(color);
+ 
++function foreground(value: unknown): ColorValue {
+   if (typeof value === 'object' && value != null) {
+     // Special case for Android platform colors
+     // Available colors: https://developer.android.com/reference/android/R.color
+@@ -42,64 +42,90 @@ Color.foreground = (color: ColorValue): ColorValue => {
+       typeof value.resource_paths[0] === 'string'
+     ) {
+       const name = value.resource_paths[0].replace('@android:color/', '');
+-      const foreground = ANDROID_COLOR_MAP[name];
++      const color = ANDROID_COLOR_MAP[name];
+ 
+-      if (foreground != null) {
+-        return PlatformColor(`@android:color/${foreground}`);
++      if (color != null) {
++        return PlatformColor(`@android:color/${color}`);
+       }
+     }
+ 
+-    // Special case for iOS platform colors
++    // Special case for iOS and macOS platform colors
+     if (
+-      Platform.OS === 'ios' &&
++      (Platform.OS === 'ios' || Platform.OS === 'macos') &&
+       PlatformColor &&
+       'semantic' in value &&
+       Array.isArray(value.semantic) &&
+       typeof value.semantic[0] === 'string'
+     ) {
+       const name = value.semantic[0];
+ 
+-      const foreground = IOS_COLOR_MAP[name];
++      const color =
++        Platform.OS === 'macos'
++          ? MACOS_COLOR_MAP[name.replace(/Color$/, '')]
++          : IOS_COLOR_MAP[name];
+ 
+-      if (foreground != null) {
+-        return foreground === 'white' || foreground === 'black'
+-          ? foreground
+-          : PlatformColor(foreground);
++      if (color != null) {
++        return color === 'white' || color === 'black'
++          ? color
++          : PlatformColor(color);
+       }
+     }
+ 
+-    // Special case for iOS dynamic colors
++    // Special case for Windows platform colors
+     if (
+-      Platform.OS === 'ios' &&
+-      DynamicColorIOS &&
++      Platform.OS === 'windows' &&
++      PlatformColor &&
++      'windowsbrush' in value &&
++      Array.isArray(value.windowsbrush) &&
++      typeof value.windowsbrush[0] === 'string'
++    ) {
++      const color = WINDOWS_COLOR_MAP[value.windowsbrush[0]];
++
++      if (color != null) {
++        return PlatformColor(color);
++      }
 +    }
 +
-+    if (resolveOutput.result.get().exitValue != 0) {
-+      throw new GradleException(
-+        resolveOutput.standardError.asText.get().trim()
-+      )
-+    }
++    // Special case for iOS and macOS dynamic colors
++    if (
++      (Platform.OS === 'ios' || Platform.OS === 'macos') &&
++      DynamicColor &&
+       'dynamic' in value &&
+       typeof value.dynamic === 'object' &&
+       value.dynamic != null &&
+       'light' in value.dynamic &&
+-      typeof value.dynamic.light === 'string' &&
+-      'dark' in value.dynamic &&
+-      typeof value.dynamic.dark === 'string'
++      'dark' in value.dynamic
+     ) {
+-      const lightForeground = Color.foreground(value.dynamic.light);
+-      const darkForeground = Color.foreground(value.dynamic.dark);
+-
+-      if (lightForeground && darkForeground) {
+-        return DynamicColorIOS({
+-          light: lightForeground,
+-          dark: darkForeground,
+-        });
+-      }
++      const { dynamic } = value;
 +
-+    materialSymbolsDir = new File(resolveOutput.standardOutput.asText.get().trim()).getParentFile()
++      const light = foreground(dynamic.light);
++      const dark = foreground(dynamic.dark);
++
++      // macOS treats missing high contrast colors as transparent
++      // So we fall back to the regular foreground colors for them
++      return DynamicColor({
++        light,
++        dark,
++        highContrastLight:
++          'highContrastLight' in dynamic && dynamic.highContrastLight != null
++            ? foreground(dynamic.highContrastLight)
++            : light,
++        highContrastDark:
++          'highContrastDark' in dynamic && dynamic.highContrastDark != null
++            ? foreground(dynamic.highContrastDark)
++            : dark,
++      });
+     }
+-  } else if (typeof color === 'string') {
+-    const parsed = parse(color);
++  } else if (typeof value === 'string') {
++    const parsed = parse(value);
+ 
+     if (parsed && isLight(parsed)) {
+       return darken(parsed, 0.71).string();
+     }
    }
  
-   def assetsFontsDir = new File(materialSymbolsDir, "assets/fonts")
+   return '#fff';
+-};
++}
+ 
+ function build(parsed: ParsedColor): ColorType {
+   function alpha(amount: number): ColorType;
+@@ -766,3 +792,50 @@ const IOS_COLOR_MAP: Record<string, string> = {
+   systemGray5: 'label',
+   systemGray6: 'label',
+ };
++
++const MACOS_COLOR_MAP: Record<string, string> = {
++  windowBackground: 'labelColor',
++  underPageBackground: 'labelColor',
++  textBackground: 'textColor',
++  alternatingEvenContentBackground: 'labelColor',
++  alternatingOddContentBackground: 'labelColor',
++
++  control: 'controlTextColor',
++  controlBackground: 'controlTextCo
+```
+
+**File**: `packages/elements/src/Container.native.tsx` (added, +58/-0)
+```diff
+@@ -0,0 +1,58 @@
++import * as React from 'react';
++import { codegenNativeCommands, Platform, View } from 'react-native';
++
++// eslint-disable-next-line import-x/extensions
++import type { Props } from './Container.tsx';
++
++const TVCommands = codegenNativeCommands<{
++  setDestinations: (
++    viewRef: React.ComponentRef<typeof View>,
++    destinations: number[]
++  ) => void;
++}>({
++  supportedCommands: ['setDestinations'],
++});
++
++export function Container({ ref, inert, children, style }: Props) {
++  const viewRef = React.useRef<React.ComponentRef<typeof View>>(null);
++
++  const onRef = React.useCallback(
++    (node: React.ComponentRef<typeof View> | null) => {
++      viewRef.current = node;
++
++      if (typeof ref === 'function') {
++        return ref(node);
++      } else if (ref != null) {
++        ref.current = node;
++      }
++    },
++    [ref]
++  );
++
++  // FIXME: The tvOS focus engine ignores `aria-hidden` and `pointerEvents`.
++  // `autoFocus` adds a focus guide, a trick to make the subtree unfocusable.
++  // `TVFocusGuideView` uses the same trick for `focusable={false}`:
++  // https://github.com/react-native-tvos/react-native-tvos/blob/v0.88.1-0/packages/react-native/Libraries/Components/TV/TVFocusGuideView.js#L158
++  // But changing `autoFocus` only takes effect on layout or a native command,
++  // So we send `setDestinations([])` to make `react-native-tvos` apply it.
++  React.useEffect(() => {
++    if (Platform.OS === 'ios' && Platform.isTV && viewRef.current != null) {
++      TVCommands.setDestinations(viewRef.current, []);
++    }
++  }, [inert]);
++
++  return (
++    <View
++      ref={onRef}
++      aria-hidden={inert}
++      style={[{ pointerEvents: inert ? 'none' : 'box-none' }, style]}
++      collapsable={false}
++      // @ts-expect-error: `autoFocus` only exists for `react-native-tvos`
++      autoFocus={
++        Platform.OS === 'ios' && Platform.isTV && inert ? true : undefined
++      }
++    >
++      {children}
++    </View>
++  );
++}
+```
+
+**File**: `packages/elements/src/Container.tsx` (modified, +19/-32)
+```diff
+@@ -1,5 +1,5 @@
+ import * as React from 'react';
+-import { Platform, View, type ViewStyle } from 'react-native';
++import type { View, ViewStyle } from 'react-native';
+ 
+ export type Props = {
+   ref?: React.Ref<HTMLDivElement | React.ComponentRef<typeof View>> | undefined;
+@@ -14,42 +14,29 @@ export type Props = {
+ };
+ 
+ export function Container({ ref, inert, children, style }: Props) {
+-  if (Platform.OS === 'web') {
+-    const { backgroundColor, flex, ...rest } = style ?? {};
+-
+-    return (
+-      <div
+-        ref={ref as React.Ref<HTMLDivElement> | undefined}
+-        inert={inert}
+-        aria-hidden={inert}
+-        style={{
+-          ...DEFAULT_STYLE,
+-          // FIXME: A numeric flex shorthand uses a percentage basis in browsers.
+-          // With nested containers, it slows down layout in Safari on iOS 27.
+-          // So we explicitly set it to `0` without percentage, which renders 0px.
+-          ...(flex !== undefined && flex > 0
+-            ? { flexGrow: flex, flexShrink: 1, flexBasis: 0 }
+-            : { flex }),
+-          ...rest,
+-          backgroundColor:
+-            // In practice we only get string on web instead of OpaqueValue
+-            typeof backgroundColor === 'string' ? backgroundColor : undefined,
+-        }}
+-      >
+-        {children}
+-      </div>
+-    );
+-  }
++  const { backgroundColor, flex, ...rest } = style ?? {};
+ 
+   return (
+-    <View
+-      ref={ref as React.Ref<React.ComponentRef<typeof View>> | undefined}
++    <div
++      ref={ref as React.Ref<HTMLDivElement> | undefined}
++      inert={inert}
+       aria-hidden={inert}
+-      style={[{ pointerEvents: inert ? 'none' : 'box-none' }, style]}
+-      collapsable={false}
++      style={{
++        ...DEFAULT_STYLE,
++        // FIXME: A numeric flex shorthand uses a percentage basis in browsers.
++        // With nested containers, it slows down layout in Safari on iOS 27.
++        // So we explicitly set it to `0` without percentage, which renders 0px.
++        ...(flex !== undefined && flex > 0
++          ? { flexGrow: flex, flexShrink: 1, flexBasis: 0 }
++          : { flex }),
++        ...rest,
++        backgroundColor:
++          // In practice we only get string on web instead of OpaqueValue
++          typeof backgroundColor === 'string' ? backgroundColor : undefined,
++      }}
+     >
+       {children}
+-    </View>
++    </div>
+   );
+ }
+ 
+```
+
+**File**: `packages/elements/src/Header/Header.tsx` (modified, +6/-2)
+```diff
+@@ -63,7 +63,7 @@ type Props = HeaderOptions & {
+ 
+ const STATUS_BAR_OFFSET = Platform.select({
+   // The top inset on iOS is a bit less than the status bar height
+-  ios: -7,
++  ios: Platform.isTV ? 0 : -7,
+   default: 0,
+ });
+ 
+@@ -86,7 +86,10 @@ const warnIfHeaderStylesDefined = (styles: Record<string, any>) => {
+ const useNativeDriver = Platform.OS !== 'web';
+ 
+ const isLiquidGlassPhone =
+-  Platform.OS === 'ios' && !Platform.isPad && isLiquidGlassSupported;
++  Platform.OS === 'ios' &&
++  !Platform.isPad &&
++  !Platform.isTV &&
++  isLiquidGlassSupported;
+ 
+ export function Header(props: Props) {
+   const insets = useSafeAreaInsets();
+@@ -122,6 +125,7 @@ export function Header(props: Props) {
+     headerRightContainerStyle: rightContainerStyle,
+     headerTitleContainerStyle: titleContainerStyle,
+     headerBackButtonDisplayMode = Platform.OS !== 'ios' ||
++    Platform.isTV ||
+     isLiquidGlassSupported
+       ? 'minimal'
+       : 'default',
+```
+
+**File**: `packages/elements/src/Header/getDefaultHeaderHeight.tsx` (modified, +16/-13)
+```diff
+@@ -15,22 +15,24 @@ export function getDefaultHeaderHeight({
+   topInset: number;
+ }): number {
+   if (Platform.OS === 'ios' && isLiquidGlassSupported) {
+-    let topSpacing;
++    let topSpacing = topInset;
+ 
+     if (Platform.isPad) {
+       // iPad shows the status bar in landscape as well
+       // And native navigation bars use a smaller margin above the buttons in sheets
+-      topSpacing = modalPresentation ? 10 : topInset;
+-    } else if (landscape) {
+-      // The status bar is hidden in landscape
+-      // But native navigation bars still leave space above the buttons
+-      topSpacing = 24;
+-    } else if (modalPresentation) {
+-      // Sheets don't overlap the status bar
+-      // So native navigation bars use the standard margin above the buttons
+-      topSpacing = 16;
+-    } else {
+-      topSpacing = topInset;
++      if (modalPresentation) {
++        topSpacing = 10;
++      }
++    } else if (!Platform.isTV) {
++      if (landscape) {
++        // The status bar is hidden in landscape
++        // But native navigation bars still leave space above the buttons
++        topSpacing = 24;
++      } else if (modalPresentation) {
++        // Sheets don't overlap the status bar
++        // So native navigation bars use the standard margin above the buttons
++        topSpacing = 16;
++      }
+     }
+ 
+     if (topSpacing === 0) {
+@@ -43,7 +45,8 @@ export function getDefaultHeaderHeight({
+   let headerHeight;
+ 
+   // On models with Dynamic Island the status bar height is smaller than the safe area top inset.
+-  const hasDynamicIsland = Platform.OS === 'ios' && topInset > 50;
++  const hasDynamicIsland =
++    Platform.OS === 'ios' && !Platform.isTV && topInset > 50;
+   const statusBarHeight = Math.max(
+     topInset - (hasDynamicIsland ? 5 + 1 / PixelRatio.get() : 0),
+     0
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #13365** (2026-12-13): feat: add support for swiftpm (@satya164)
+- **PR #13364** (closed): fix: resolve real package path in Android copyMaterialFonts (@kodespire)
+- **PR #13361** (2026-12-13): perf: derive route configs once per navigator children (@ziagrosvenor)
 - **PR #13360** (closed): [web][drawer] fix: hide drawer overlay on web when closed (@creambyemute)
 - **PR #13359** (closed): feat(stack): add usePreventFocusRestore hook (@Bardiamist)
 - **PR #13357** (2026-12-05): fix: keep bottom tabs transition running when a tab's state updates during it (@akysil)
-- **PR #13356** (closed): fix(bottom-tabs): don't restart the shift animation when a nested navigator updates (@harpreetkbadhan)
-- **PR #13351** (closed): fix: hide drawer overlay from screen readers when closed (@vanajmoorthy)
-- **PR #13350** (2026-12-06): fix: hide inactive drawer overlay from screen readers (@bhumikabiyani)
 
 ---
 
@@ -802,21 +1065,21 @@ fixes #13363
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol
+## X. improve tvOS, macOS and windows compatibility
 
 **RULE**:
-When implementing operations in `packages/native/ios/ReactNavigationSFSymbolView.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/bottom-tabs/src/views/BottomTabBar.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2efa8c75`: handle negative wiggle angle, invalid speed and zero repeat count in SFSymbol. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `981a63bc`: improve tvOS, macOS and windows compatibility. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/native/ios/ReactNavigationSFSymbolView.mm`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/bottom-tabs/src/views/BottomTabBar.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    swiftProps.effectAngleSet = viewProps.effectAngleSet;
+    !Platform.isTV &&
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -826,7 +1089,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2efa8c75` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `981a63bc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

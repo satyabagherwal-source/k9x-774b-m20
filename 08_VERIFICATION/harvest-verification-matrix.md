@@ -19462,3 +19462,7 @@
 | `CYCLE-20261216-ANY6` | `2026-12-16T16:23:20.766Z` | `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-3.5-transcribe-30b-a4b-learnings.md` | Yes (`7889a1a7...`) |
 | `CYCLE-20261216-AW4W` | `2026-12-16T16:23:31.376Z` | `Kong/kubernetes-ingress-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14442` | Yes (`4040b823...`) |
 | `CYCLE-20261216-AYC6` | `2026-12-16T16:23:34.230Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14443` | Yes (`c2a05e48...`) |
+| `CYCLE-20261216-TPZC` | `2026-12-16T16:38:09.864Z` | `LiquidAI/LFM3-Omni-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-omni-2b-learnings.md` | Yes (`7994b25d...`) |
+| `CYCLE-20261216-TWO4` | `2026-12-16T16:38:18.532Z` | `react-navigation/react-navigation` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14444` | Yes (`6cad7bd6...`) |
+| `CYCLE-20261216-U62J` | `2026-12-16T16:38:30.715Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14445` | Yes (`1d34555a...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T16:39:02.495Z` | `react-navigation-react-navigation` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-5459FB86` [Domain H] | Yes (`c59e77c9...`) |

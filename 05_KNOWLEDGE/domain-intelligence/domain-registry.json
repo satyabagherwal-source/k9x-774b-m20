@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T16:23:43.974Z",
-  "total_records": 4220,
+  "last_updated": "2026-12-16T16:39:05.474Z",
+  "total_records": 4221,
   "domains": {
     "A": {
       "total": 45,
@@ -2378,7 +2378,7 @@
       ]
     },
     "H": {
-      "total": 1132,
+      "total": 1133,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3511,7 +3511,8 @@
         "domain_intelligence-technical-construction-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-ablit",
         "DOM-H-08E68D28",
         "DOM-H-58B76FB0",
-        "DOM-H-A5D7CEA9"
+        "DOM-H-A5D7CEA9",
+        "DOM-H-5459FB86"
       ]
     },
     "I": {
@@ -19906,8 +19907,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "c565ad9643a536569f3224db9e0fc67391246c7250542d9df6bd05b1294eead8",
-      "created_at": "2026-12-14T04:00:48.823Z"
+      "content_hash": "65cdccbac9bd95a3c92babf0b28e581d48e97be6389143b3b1f0802f82d85650",
+      "created_at": "2026-12-16T16:38:31.307Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -19976,8 +19977,8 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-learnings-architecture-intelligence-vespa-engine-vespa-learni.md",
       "repository": "vespa-engine-vespa-learnings",
-      "content_hash": "ce3fc936bacb50b6f9d614a839cd0ea5da29547fb8800dc9e03591ddb244ff4e",
-      "created_at": "2026-12-12T08:10:55.974Z"
+      "content_hash": "e574dbc5c7966cfef9f74b33e7d4873b443e45ed93f629ac10be91db27640b90",
+      "created_at": "2026-12-16T16:39:05.474Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-qwen3-8-flash-next-e384-fp4-v2-core-in",
@@ -22127,8 +22128,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-Omni-2B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-omni-2b-research-knowledge-intelligence-liquidai-lfm3-omni-2b-c.md",
       "repository": "LiquidAI/LFM3-Omni-2B",
-      "content_hash": "426824e6ce481f3b9cece35ee2f07e76997cf9cadfb8c9a10f1fec864088762b",
-      "created_at": "2026-12-08T13:06:42.122Z"
+      "content_hash": "1af7c229d7571bca5c66f62ae58562d9ee2fd7d776bfb7aa2eef26c0da74c5fa",
+      "created_at": "2026-12-16T16:38:10.214Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-core-invariants",
@@ -22196,8 +22197,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-omni-2b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-omni-2b-learnings-research-knowledge-intelligence-hf-liquidai-l.md",
       "repository": "hf-liquidai-lfm3-omni-2b-learnings",
-      "content_hash": "3aa71bc0677278189d75b686818831e804b7b08e8b4861d34577dffe699c9ee0",
-      "created_at": "2026-12-08T13:07:06.337Z"
+      "content_hash": "ca4d36a6f8871cc3726d723e746e5293a6611483bbed590e49d59bbda6456e5d",
+      "created_at": "2026-12-16T16:38:35.149Z"
     },
     "DOM-D-7DB1294C": {
       "record_id": "DOM-D-7DB1294C",
@@ -29414,8 +29415,8 @@
       "title": "Technical Construction Intelligence: react-navigation/react-navigation Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-navigation-react-navigation-technical-construction-intelligence-react-navi.md",
       "repository": "react-navigation/react-navigation",
-      "content_hash": "bb1d13c57c920ff756cb0ace54a91022551cf5b471ede9ad15bf344beddfde0d",
-      "created_at": "2026-12-11T16:11:51.213Z"
+      "content_hash": "f926020042afaa40528d6bdd5661a55a8acc42afef2b06b345b2c53ac456be0d",
+      "created_at": "2026-12-16T16:38:19.154Z"
     },
     "domain_intelligence-technical-construction-intelligence-tiangolo-fastapi-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tiangolo-fastapi-learnings-core-invariants",
@@ -29474,8 +29475,8 @@
       "title": "Technical Construction Intelligence: react-navigation-react-navigation-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-navigation-react-navigation-learnings-technical-construction-intelligence-.md",
       "repository": "react-navigation-react-navigation-learnings",
-      "content_hash": "d1785c656481449dc6ca268d8231ffb7a97edaf8c107312d337b42454bca5c62",
-      "created_at": "2026-12-11T16:12:35.544Z"
+      "content_hash": "6e7e41fbe2d9c93fa5203ef8880b12ac86d8fec2d0c6af4112c7877b7e6e4cd5",
+      "created_at": "2026-12-16T16:39:03.874Z"
     },
     "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-image-pe-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-image-pe-core-invariants",
@@ -75276,6 +75277,48 @@
       "confidence": 0.69,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T13:36:07.286Z"
+    },
+    "DOM-H-5459FB86": {
+      "record_id": "DOM-H-5459FB86",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "improve tvOS, macOS and windows compatibility",
+      "content": "When implementing operations in `packages/bottom-tabs/src/views/BottomTabBar.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-navigation/react-navigation. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "c59e77c97d1b10b75553a26dd0cc93873f419324c5b2ccf4ffd48c5a30ff2e5f",
+      "summary": "Prevents defects observed in production commit `981a63bc`: improve tvOS, macOS and windows compatibility. Unvalidated execution paths cause  -> When implementing operations in `packages/bottom-tabs/src/views/BottomTabBar.tsx`, engineers MUST enforce rigorous boundary validation, safe",
+      "provenance": {
+        "source_uri": "project://react-navigation-react-navigation/react-navigation-react-navigation-learnings.md",
+        "source_version": "0b5a6f12",
+        "observed_at": "2026-12-16T16:38:16.964Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-navigation-react-navigation)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-navigation-react-navigation"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T16:39:02.428Z"
     }
   }
 }
