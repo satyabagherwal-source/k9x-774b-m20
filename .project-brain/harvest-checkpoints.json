@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T02:06:07.219Z",
+  "last_updated": "2026-12-16T02:18:06.527Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2556,14 +2556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-saffsanity-sill",
-      "content_hash": "56a2fb55aedfa36655180406a028f2dfef42eccf0c4a5522be9fa3a86558d55a",
-      "verified_at": "2026-12-09T03:46:09.915Z",
+      "content_hash": "f370ef4c1e8d38122c9a3302143a95844c7402bb7805c1a39129fa9c87e39c8c",
+      "verified_at": "2026-12-16T02:17:56.235Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T03:46:09.915Z"
+      "last_updated": "2026-12-16T02:17:56.235Z"
     },
     "textbee/textbee": {
       "repository": "textbee/textbee",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "864016870bf29d0a4aee811f8456a7fa0d74f8707b8c05861c09cf683daba380",
-      "verified_at": "2026-12-14T21:38:05.854Z",
+      "content_hash": "181d4226356b938e00f817264da09713d679e194c2b93d7813f88c96adab047f",
+      "verified_at": "2026-12-16T02:18:06.526Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T21:38:05.854Z"
+      "last_updated": "2026-12-16T02:18:06.526Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",
@@ -5226,14 +5226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mitmproxy-mitmproxy",
-      "content_hash": "0c2a6b06b38b5b80258215eb7559b57187e42fc2ee5120595bb0781fd7b6e4c0",
-      "verified_at": "2026-12-14T22:41:49.051Z",
+      "content_hash": "94e2f778e7f55c3d1ca58a1d7ce40762083f90dc2dc22158e3d95981e312faa1",
+      "verified_at": "2026-12-16T02:18:01.252Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T22:41:49.051Z"
+      "last_updated": "2026-12-16T02:18:01.252Z"
     },
     "parthsarthi03/raptor": {
       "repository": "parthsarthi03/raptor",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "ab2a2aaa99e5e382aa4946f5f168169f1dc8103ce164cfc0481e8c947a8b5f10",
-      "verified_at": "2026-12-14T23:57:44.941Z",
+      "content_hash": "1edaaf1dbd6f8069f5fc73d090255a1eeecc56aba7d0e6958ce7afb1fa09ae89",
+      "verified_at": "2026-12-16T02:17:58.804Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T23:57:44.941Z"
+      "last_updated": "2026-12-16T02:17:58.804Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",

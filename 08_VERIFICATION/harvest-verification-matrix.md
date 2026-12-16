@@ -19271,3 +19271,7 @@
 | `CYCLE-20261216-O3LP` | `2026-12-16T02:05:59.485Z` | `iliyami/MacSai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14281` | Yes (`9b890cf9...`) |
 | `CYCLE-20261216-O78S` | `2026-12-16T02:06:04.204Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14282` | Yes (`6ff4ca8e...`) |
 | `CYCLE-20261216-O9K3` | `2026-12-16T02:06:07.203Z` | `neuron-core/neuron-ai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14283` | Yes (`406733a8...`) |
+| `CYCLE-20261216-3GN1` | `2026-12-16T02:17:56.221Z` | `Saffsanity/sill` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14284` | Yes (`f370ef4c...`) |
+| `CYCLE-20261216-3IMD` | `2026-12-16T02:17:58.789Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14285` | Yes (`1edaaf1d...`) |
+| `CYCLE-20261216-3KIC` | `2026-12-16T02:18:01.236Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 4495` | Yes (`94e2f778...`) |
+| `CYCLE-20261216-3OKW` | `2026-12-16T02:18:06.512Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14286` | Yes (`181d4226...`) |

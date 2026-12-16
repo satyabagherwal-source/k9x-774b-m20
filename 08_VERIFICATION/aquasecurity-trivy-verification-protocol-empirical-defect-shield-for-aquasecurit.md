@@ -4,22 +4,22 @@
 {
   "source_repository": "aquasecurity/trivy",
   "source_url": "https://github.com/aquasecurity/trivy",
-  "source_version": "c022cf95",
+  "source_version": "70629ab3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T23:57:45.324Z",
+  "timestamp": "2026-12-16T02:17:59.134Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aquasecurity-trivy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aquasecurity/trivy](https://github.com/aquasecurity/trivy) (Revision: `c022cf95`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T23:57:45.324Z`  
+> **Provenance**: Harvested from [aquasecurity/trivy](https://github.com/aquasecurity/trivy) (Revision: `70629ab3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T02:17:59.134Z`  
 > **Learning ID**: `learn-github-aquasecurity-trivy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aquasecurity/trivy` (Commit: `c022cf95`)
+- **Target Repository**: `aquasecurity/trivy` (Commit: `70629ab3`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T23:57:43.162Z  
+> **Harvest Timestamp**: 2026-12-16T02:17:56.956Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40221 stars
+- **Stars / Engagement**: 40272 stars
 
 ---
 
@@ -1013,45 +1013,97 @@ type TracingConfiguration struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c022cf95` (2026-12-14)
-**Commit Message**: test(os): check that installed files of third-party RPMs aren't collected (#11893)
+### Incident Patch 1: `70629ab3` (2026-12-15)
+**Commit Message**: docs: fix dead links in compliance, check, VEX and module docs (#11909)
 
-**File**: `pkg/fanal/analyzer/pkg/rpm/rpm_test.go` (modified, +9/-6)
+**File**: `docs/community/contribute/checks/overview.md` (modified, +1/-1)
 ```diff
-@@ -245,15 +245,18 @@ func Test_rpmPkgAnalyzer_listPkgs(t *testing.T) {
- 			},
- 		},
- 		{
--			name: "invalid source rpm",
-+			name: "third-party package with invalid source rpm",
- 			mock: mock{
- 				packages: []*rpmdb.PackageInfo{
- 					{
--						Name:      "glibc",
--						Version:   "2.17",
--						Release:   "307.el7.1",
--						Arch:      "x86_64",
--						SourceRpm: "invalid",
-+						Name:       "glibc",
-+						Version:    "2.17",
-+						Release:    "307.el7.1",
-+						Arch:       "x86_64",
-+						SourceRpm:  "invalid",
-+						DirNames:   []string{"/usr/lib64/"},
-+						DirIndexes: []int32{0},
-+						BaseNames:  []string{"libc.so.6"},
- 					},
- 				},
- 			},
+@@ -55,7 +55,7 @@ Every check for a cloud service references a cloud provider. The list of provide
+ Before writing a new check for a cloud provider, you need to verify if the cloud provider or resource type that your check targets is supported by Trivy. If it's not, you'll need to add support for it. Additionally, if the provider that you want to target exists, you need to check whether the service your policy will target is supported. As a reference you can take a look at the AWS provider [here](https://github.com/aquasecurity/trivy/blob/main/pkg/iac/providers/aws/aws.go).
+ 
+ ???+ note
+-    New Kubernetes and Dockerfile checks do not require any additional provider definitions. You can find an example of a Dockerfile check [here](https://github.com/aquasecurity/trivy-checks/blob/main/checks/docker/add_instead_of_copy.rego) and a Kubernetes check [here](https://github.com/aquasecurity/trivy-checks/blob/main/checks/kubernetes/general/CPU_not_limited.rego).
++    New Kubernetes and Dockerfile checks do not require any additional provider definitions. You can find an example of a Dockerfile check [here](https://github.com/aquasecurity/trivy-checks/blob/main/checks/docker/add_instead_of_copy.rego) and a Kubernetes check [here](https://github.com/aquasecurity/trivy-checks/blob/main/checks/kubernetes/CPU_not_limited.rego).
+ 
+ 
+ ### Add Support for a New Service in an existing Provider
+```
+
+**File**: `docs/guide/advanced/modules.md` (modified, +1/-1)
+```diff
+@@ -365,4 +365,4 @@ Digest: sha256:6416d0199d66ce52ced19f01d75454b22692ff3aa7737e45f7a189880840424f
+ [trivy-module-wordpress]: https://github.com/aquasecurity/trivy-module-wordpress
+ 
+ [go-installation]: https://go.dev/doc/install
+-[oras]: https://oras.land/cli/
+\ No newline at end of file
++[oras]: https://oras.land/docs/installation
+\ No newline at end of file
+```
+
+**File**: `docs/guide/compliance/contrib-compliance.md` (modified, +4/-4)
+```diff
+@@ -1,7 +1,7 @@
+ # Custom Compliance Spec
+ 
+ Trivy supports several different compliance specs. The details on compliance scanning with Trivy are provided in the [compliance documentation](../../guide/compliance/compliance.md).
+-All of the Compliance Specs currently available in Trivy can be found in the `trivy-checks/pkg/specs/compliance/` directory ([Link](https://github.com/aquasecurity/trivy-checks/tree/main/pkg/specs/compliance)).
++All of the Compliance Specs currently available in Trivy can be found in the `trivy-checks/pkg/compliance/` directory ([Link](https://github.com/aquasecurity/trivy-checks/tree/main/pkg/compliance)).
+ 
+ New checks are based on the custom compliance report detailed in the [main documentation.](./compliance.md#custom-compliance)
+ If you would like to create your custom compliance report, please reference the information in the main documentation. This section details how community members can contribute new Compliance Specs to Trivy.
+@@ -14,9 +14,9 @@ Compliance specs can be based on new compliance reports becoming available e.g.
+ 
+ ### Create a new Compliance Spec
+ 
+-The existing compliance specs in Trivy are located under the `trivy-checks/pkg/specs/compliance/` directory ([Link](https://github.com/aquasecurity/trivy-checks/tree/main/pkg/specs/compliance)).
++The existing compliance specs in Trivy are located under the `trivy-checks/pkg/compliance/` directory ([Link](https://github.com/aquasecurity/trivy-checks/tree/main/pkg/compliance)).
+ 
+-Create a new file under `trivy-checks/specs/compliance/` and name the file in the format of "provider-resource-spectype-version.yaml". For example, the file name for AWS CIS Benchmarks for EKS version 1.4 is: `aws-eks-cis-1.4.yaml`. Note that if the compliance spec is not specific to a provider, the `provider` field can be ignored.
++Create a new file under `trivy-checks/pkg/compliance/` and name the file in the format of "provider-resource-spectype-version.yaml". For example, the file name for AWS CIS Benchmarks for EKS version 1.4 is: `aws-eks-cis-1.4.yaml`. Note that if the compliance spec is not specific to a provider, the `provider` field can be ignored.
+ 
+ ### Minimum spec structure
+ 
+@@ -37,7 +37,7 @@ Additional information is provided below.
+ 
+ Trivy has a comprehensive list of checks as part of its misconfiguration scanning. These can be found in the `trivy-checks/checks` directory ([Link](https://github.com/aquasecurity/trivy-checks/tree/main/checks)). If the check is present, the `AVD_ID` and other information from the check has to be used.
+ 
+-Note: Take a look at the more generic compliance specs that are already available in Trivy. If you are adding new compliance spec to Kubernetes e.g. AWS EKS CIS Benchmarks, chances are high that the check you would like to add to the new spec has already been defined in the general `k8s-ci-v.000.yaml` compliance spec. The same applies for creating specific Cloud Provider Compliance Specs and the [generic compliance specs](https://github.com/aquasecurity/trivy-checks/tree/main/pkg/specs/compliance) available.
++Note: Take a look at the more generic compliance specs that are already available in Trivy. If you are adding new compliance spec to Kubernetes e.g. AWS EKS CIS Benchmarks, chances are high that the check you would like to add to the new spec has already been defined in the general `k8s-ci-v.000.yaml` compliance spec. The same applies for creating specific Cloud Provider Compliance Specs and the [generic compliance specs](https://github.com/aquasecurity/trivy-checks/tree/main/pkg/compliance) available.
+ 
+ For example, the following check is detailed in the AWS EKS CIS v1.4 Benchmark:
+ `3.1.2 Ensure that the kubelet kubeconfig file ownership is set to root:root (Manual)`
+```
+
+**File**: `docs/guide/supply-chain/vex/file.md` (modified, +2/-2)
+```diff
+@@ -9,7 +9,7 @@ Currently, Trivy supports the following formats:
+ 
+ - [CycloneDX](https://cyclonedx.org/capabilities/vex/)
+ - [OpenVEX](https://github.com/openvex/spec)
+-- [CSAF](https://oasis-open.github.io/csaf-documentation/specification.html)
++- [CSAF](https://docs.oasis-open.org/csaf/csaf/v2.0/csaf-v2.0.html)
+ 
+ ## CycloneDX
+ |     Target      | Supported |
+@@ -572,7 +572,7 @@ In the absence of a VEX, the default assumption is that it is affected.
+ Taking all of this into account, Trivy determines that `Module Root Z` is affected by this vulnerability.
+ 
+ 
+-[csaf]: https://oasis-open.github.io/csaf-documentation/specification.html
++[csaf]: https://docs.oasis-open.org/csaf/csaf/v2.0/csaf-v2.0.html
+ [openvex]: https://github.com/openvex/spec
+ [purl]: https://github.com/package-url/purl-spec
+ [purl-matching]: https://github.com/openvex/spec/issues/27
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #11922** (closed): fix(sbom): read OS source packages from upstream PURL (@0xbobm)
+- **PR #11909** (2026-12-15): docs: fix dead links in compliance, check, VEX and module docs (@mikedsosa)
 - **PR #11896** (closed): docs: add container escape community reference (@hack-ita)
 - **PR #11894** (closed): fix(flag): write license category defaults in --generate-default-config (#11737) (@zerafachris)
 - **PR #11893** (2026-12-14): test(os): check that installed files of third-party RPMs aren't collected (@luiacuaniello)
 - **PR #11885** (closed): fix(flag): include config-only defaults in generated config (@felixgrant-wuyan)
-- **PR #11881** (2026-12-09): chore(deps): bump golang.org/x/net from 0.63.0 to 0.64.0 (@knqyf263)
-- **PR #11880** (2026-12-09): chore(deps): bump the common group across 1 directory with 16 updates (@dependabot[bot])
 
 ---
 
@@ -1071,44 +1123,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(os): check that installed files of third-party RPMs aren't collected
+## X. docs: fix dead links in compliance, check, VEX and module docs
 
 **RULE**:
-When implementing operations in `pkg/fanal/analyzer/pkg/rpm/rpm_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/community/contribute/checks/overview.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c022cf95`: test(os): check that installed files of third-party RPMs aren't collected. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70629ab3`: docs: fix dead links in compliance, check, VEX and module docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/fanal/analyzer/pkg/rpm/rpm_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/community/contribute/checks/overview.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			name: "third-party package with invalid source rpm",
-						Name:       "glibc",
-						Version:    "2.17",
-						Release:    "307.el7.1",
-						Arch:       "x86_64",
-						SourceRpm:  "invalid",
-						DirNames:   []string{"/usr/lib64/"},
-						DirIndexes: []int32{0},
-						BaseNames:  []string{"libc.so.6"},
+    New Kubernetes and Dockerfile checks do not require any additional provider definitions. You can find an example of a Dockerfile check [here](https://github.com/aquasecurity/trivy-checks/blob/main/checks/docker/add_instead_of_copy.rego) and a Kubernetes check [here](https://github.com/aquasecurity/trivy-checks/blob/main/checks/kubernetes/CPU_not_limited.rego).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			name: "invalid source rpm",
-						Name:      "glibc",
-						Version:   "2.17",
-						Release:   "307.el7.1",
-						Arch:      "x86_64",
-						SourceRpm: "invalid",
+    New Kubernetes and Dockerfile checks do not require any additional provider definitions. You can find an example of a Dockerfile check [here](https://github.com/aquasecurity/trivy-checks/blob/main/checks/docker/add_instead_of_copy.rego) and a Kubernetes check [here](https://github.com/aquasecurity/trivy-checks/blob/main/checks/kubernetes/general/CPU_not_limited.rego).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c022cf95` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70629ab3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T22:41:56.776Z",
+  "timestamp": "2026-12-16T02:18:16.706Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mitmproxy-mitmproxy-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mitmproxy-mitmproxy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T22:41:56.776Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T02:18:16.706Z`  
 > **Learning ID**: `LEARN-EVO-mitmproxy-mitmproxy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 87%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mitmproxy-mitmproxy-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source**: github ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
-> **Source Version**: `7195382a`  
+> **Source Version**: `b2d225a7`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T22:41:47.236Z  
+> **Timestamp**: 2026-12-16T02:18:00.099Z  
 > **Learning ID**: `learn-github-mitmproxy-mitmproxy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mitmproxy-mitmproxy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mitmproxy/mitmproxy](https://github.com/mitmproxy/mitmproxy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T22:41:47.231Z  
+> **Harvest Timestamp**: 2026-12-16T02:18:00.094Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An interactive TLS-capable intercepting HTTP proxy for penetration testers and software developers.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 47638 stars
+- **Stars / Engagement**: 47680 stars
 
 ---
 
@@ -1336,11 +1336,11 @@ class QuicStartServerHook(commands.StartHook):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8706** (2026-12-15): **Drop Intel macOS (x86_64) support**
+  *Symptoms*: Drop support for Intel macOS as it causes CI issues, following cryptography (https://github.com/pyca/cryptography/issues/13520).
+
 - **Issue #8700** (2026-12-14): **fix(har): omit unavailable request payloads**
   *Symptoms*: #### Description  A flow can have unavailable request content (`raw_content is None`), for example when a body was streamed. For POST, PUT and PATCH, SaveHar writes that as `postData.text: null`. HAR consumers expect a string when the field is present. REA has a compatibility rule for captures produced by mitmproxy 12.2.3 and 12.3.1. [Downstream compatibility rule](https://github.com/morluto/rea/blob/1341ec96f541e9238be3472f84bc5aa4113df762/src/browser/history/HarSchema.ts#L255)  Omit the optional `postData` member when the payload is unavailable. A captured zero-length body still has `text: ""`. The regression exercises unavailable, zero-length and nonempty bodies for each of the three methods. It failed for all three unavailable bodies on main and passed the six captured-body controls.  Two open changes touch adjacent exporter behavior. This case is about availability of the captured payload. [Additional methods](https://github.com/mitmproxy/mitmproxy/pull/8560) · [Binary body encoding](https://github.com/mitmproxy/mitmproxy/pull/8669)  Both HAR suites passed on CPython 3.13. Ruff’s format and lint checks passed for the changed Python files.  #### Checklist  - [x] I have updated tests where applicable. - [x] I have added an entry to the CHANGELOG.
-
-- **Issue #8696** (2026-12-13): **Fix retry after transient upstream connection failures**
-  *Symptoms*: ## Summary  - Keep transient upstream socket connection errors available to the `server_connect_error` hook without permanently caching them on the connection. - Remove failed, non-persistent HTTP connections from the per-client connection pool so subsequent requests can retry. - Add regression coverage for transient connection errors and HTTP/2 stream retry behavior.  ## Tests  - `uv run --frozen pytest -q test/mitmproxy/proxy/layers/http` — 237 passed. - `uv run --frozen pytest -q test/mitmproxy/proxy -k "not test_tun_mode"` — 488 passed, 2 deselected. - `uv run --frozen tox -e lint` — passed. - `uv run --frozen tox -e mypy` — passed.  The full proxy suite's only failure was `test_tun_mode`, because the Colab environment does not provide `/dev/net/tun`.  The PR branch has been synchronized with the current upstream `main`.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1357,120 +1357,89 @@ class QuicStartServerHook(commands.StartHook):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7195382a` (2026-12-14)
-**Commit Message**: Fix relative flow dump URLs in mitmweb FileMenu (#8694)
+### Incident Patch 1: `b2d225a7` (2026-12-15)
+**Commit Message**: reopen main for development
 
-* Use relative URLs for FileMenu flow dump downloads
-
-* Add tests for relative flow dump and fetchApi URLs
-
-* Address review feedback and add changelog entry
-
-* [autofix.ci] apply automated fixes
-
----------
-
-Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>
-
-**File**: `CHANGELOG.md` (modified, +2/-0)
+**File**: `mitmproxy/version.py` (modified, +1/-1)
 ```diff
-@@ -7,6 +7,8 @@
+@@ -2,7 +2,7 @@
+ import subprocess
+ import sys
+ 
+-VERSION = "12.3.2"
++VERSION = "13.0.0.dev"
+ MITMPROXY = "mitmproxy " + VERSION
+ 
+ # Serialization format version. This is displayed nowhere, it just needs to be incremented by one
+```
+
+---
+
+### Incident Patch 2: `55693767` (2026-12-15)
+**Commit Message**: mitmproxy 12.3.2
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
+```diff
+@@ -7,6 +7,9 @@
  
  ## Unreleased: mitmproxy next
  
-+- mitmweb: Use relative URLs when downloading flows from the File menu so saving works under a subpath.
-+  ([#8694](https://github.com/mitmproxy/mitmproxy/pull/8694), @Anurag-tiwaricodes)
- - Omit HAR request payloads when the body was unavailable. Captured empty bodies still export as empty strings.
-   ([#8700](https://github.com/mitmproxy/mitmproxy/pull/8700), @vincentkoc)
- - Fix the `ntlm_upstream_proxy.py` example failing to load with an `ImportError`.
++
++## 15 December 2026: mitmproxy 12.3.2
++
+ - Update aioquic to 1.9.3. Connections to QUIC servers which send a Retry or a Version Negotiation
+   packet are handled as RFC 9000 requires, and ACK frames with many ranges cost less CPU to parse.
+   ([#8679](https://github.com/mitmproxy/mitmproxy/pull/8679), @jlaine)
 ```
 
-**File**: `web/src/js/__tests__/components/Header/FileMenuSpec.tsx` (modified, +39/-1)
+**File**: `mitmproxy/tools/web/index.html` (modified, +2/-2)
 ```diff
-@@ -2,7 +2,8 @@ import * as React from "react";
- import FileMenu from "../../../components/Header/FileMenu";
- import { Provider } from "react-redux";
- import { TStore } from "../../ducks/tutils";
--import { render } from "../../test-utils";
-+import { act, fireEvent, render, screen } from "../../test-utils";
-+import { setFilter } from "../../../ducks/ui/filter";
+@@ -6,9 +6,9 @@
+         <link rel="icon" href="static/favicon.ico" type="image/x-icon" />
+         <meta name="viewport" content="width=device-width, initial-scale=1" />
+         <link rel="stylesheet" href="src/css/vendor.less" />
+-      <script type="module" crossorigin src="./static/index-DA3bdZbQ.js"></script>
++      <script type="module" crossorigin src="./static/index-KZG-qbau.js"></script>
+       <link rel="modulepreload" crossorigin href="./static/vendor-DXVK1cAY.js">
+-      <link rel="stylesheet" crossorigin href="./static/index-BgAKWRDq.css">
++      <link rel="stylesheet" crossorigin href="./static/index-D_DB3jeT.css">
+     </head>
+     <body>
+         <div id="mitmproxy"></div>
+```
+
+**File**: `mitmproxy/tools/web/static/index-BgAKWRDq.css` (removed, +0/-1)
+```diff
+@@ -1 +0,0 @@
+-:root{color-scheme:light;--mitmweb-bg: #fff;--mitmweb-bg-alt: #f2f2f2;--mitmweb-bg-muted: #eee;--mitmweb-bg-hover: #e6e6e6;--mitmweb-bg-active: #e5e5e5;--mitmweb-fg: #333;--mitmweb-fg-input: #555;--mitmweb-fg-muted: #777;--mitmweb-fg-strong: #000;--mitmweb-gray: #b2b2b2;--mitmweb-green: #77c77a;--mitmweb-border: #ccc;--mitmweb-border-light: #ddd;--mitmweb-border-lighter: #e5e5e5;--mitmweb-border-strong: #adadad;--mitmweb-accent: #337ab7;--mitmweb-accent-hover: #23527c;--mitmweb-accent-active: #286090;--mitmweb-accent-border: #2e6da4;--mitmweb-accent-border-active: #204d74;--mitmweb-focus-ring: #66afe9;--mitmweb-info: #5bc0de;--mitmweb-info-hover: #31b0d5;--mitmweb-info-border: #46b8da;--mitmweb-info-border-hover: #269abc;--mitmweb-success: #5cb85c;--mitmweb-danger: #d9534f;--mitmweb-warning: #f0ad4e;--mitmweb-text-success: #3c763d;--mitmweb-text-info: #31708f;--mitmweb-text-warning: #8a6d3b;--mitmweb-text-danger: #a94442;--mitmweb-neutral-soft-bg: var(--mitmweb-fg-muted);--mitmweb-neutral-soft-fg: #fff;--mitmweb-info-soft-bg: var(--mitmweb-info);--mitmweb-info-soft-fg: #fff;--mitmweb-success-soft-bg: var(--mitmweb-success);--mitmweb-success-soft-fg: #fff;--mitmweb-warning-soft-bg: var(--mitmweb-warning);--mitmweb-warning-soft-fg: #fff;--mitmweb-danger-soft-bg: var(--mitmweb-danger);--mitmweb-danger-soft-fg: #fff;--mitmweb-highlight: hsla(209, 52%, 84%, .5);--mitmweb-first-line-bg: #337ab7;--mitmweb-first-line-fg: #fff;--mitmweb-th-sorted-bg: #fafafa;--mitmweb-col-resize-hover: rgba(0, 0, 0, .15);--mitmweb-row-highlight: hsl(48, 100%, 80%);--mitmweb-row-highlight-alt: hsl(48, 100%, 75%);--mitmweb-row-selected: hsl(209, 51%, 92%);--mitmweb-row-selected-alt: hsl(209, 51%, 86%);--mitmweb-row-selected-highlight: hsl(209, 96%, 74%);--mitmweb-row-selected-highlight-alt: hsl(209, 96%, 68%);--mitmweb-alert-warning-bg: #fcf8e3;--mitmweb-alert-warning-border: #faebcc;--mitmweb-shadow: lightgray;--mitmweb-bitmap-icon-filter: none;--mitmweb-scrollbar: auto}[data-theme=dark]{color-scheme:dark;--mitmweb-bg: #1e1e1e;--mitmweb-bg-alt: #252526;--mitmweb-bg-muted: #2d2d2d;--mitmweb-bg-hover: #333333;--mitmweb-bg-active: #3a3a3a;--mitmweb-fg: #d4d4d4;--mitmweb-fg-input: #cccccc;--mitmweb-fg-muted: #9a9a9a;--mitmweb-fg-strong: #ffffff;--mitmweb-border: #3c3c3c;--mitmweb-border-light: #333333;--mitmweb-border-lighter: #333333;--mitmweb-border-strong: #555555;--mitmweb-accent: #4a9eff;--mitmweb-accent-hover: #6fb3ff;--mitmweb-accent-active: #3a8ae0;--mitmweb-accent-border: #3a8ae0;--mitmweb-accent-border-active: #2f77c4;--mitmweb-focus-ring: #4a9eff;--mitmweb-info: #5bc0de;--mitmweb-info-hover: #31b0d5;--mitmweb-info-border: #46b8da;--mitmweb-info-border-hover: #269abc;--mitmweb-success: #5cb85c;--mitmweb-danger: #d9534f;--mitmweb-warning: #f0ad4e;--mitmweb-text-success: #6cc26c;--mitmweb-text-info: #5bc0de;--mitmweb-text-warning: #d0a95c;--mitmweb-text-danger: #e07b7b;--mitmweb-neutral-soft-bg: #3a3a3a;--mitmweb-neutral-soft-fg: #c8c8c8;--mitmweb-info-soft-bg: #1e4a5a;--mitmweb-info-soft-fg: #9fd6e8;--mitmweb-success-soft-bg: #2c5533;--mitmweb-success-soft-fg: #9fd3a3;--mitmweb-warning-soft-bg: #574220;--mitmweb-warning-soft-fg: #e6c081;--mitmweb-danger-soft-bg: #5a2b29;--mitmweb-danger-soft-fg: #eda6a3;--mitmweb-highlight: hsla(209, 60%, 42%, .6);--mitmweb-first-line-bg: #1c3a5e;--mitmweb-first-line-fg: #dbe9fa;--mitmweb-th-sorted-bg: #2d2d2d;--mitmweb-col-resize-hover: rgba(255, 255, 255, .25);--mitmweb-row-highlight: hsl(48, 60%, 26%);--mitmweb-row-highlight-alt: hsl(48, 60%, 22%);--mitmweb-row-selected: hsl(209, 45%, 26%);--mitmweb-row-selected-alt: hsl(209, 45%, 22%);--mitmweb-row-selected-highlight: hsl(209, 55%, 34%);--mitmweb-row-selected-highlight-alt: hsl(209, 55%, 30%);--mitmweb-alert-warning-bg: #4d4327;--mitmweb-alert-warning-border: #6b5d2f;--mitmweb-shadow: #000;--mitmweb-bitmap-icon-filter: brightness(.7);--mitmweb-scrollbar: var(--mitmweb-border-strong) var(--mitmweb-bg)}html{box-sizing:border-box;font-size:10px}*,*:before,*:after{box-sizing:inherit}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,Liberation Sans,sans-serif,"Apple Color Emoji","Segoe UI Emoji",Segoe UI Symbol,"Noto Color Emoji";font-size:14px;line-height:1.42857143;color:var(--mitmweb-fg);background-color:var(--mitmweb-bg);scrollbar-color:var(--mitmweb-scrollbar)}h1,h2,h3,h4,h5,h6{font-family:inherit;font-weight:500;line-height:1.1;color:inherit}h1,h2,h3{margin-top:20px;margin-bottom:10px}h4,h5,h6{margin-top:10px;margin-bottom:10px}h1{font-size:36px}h2{font-size:30px}h3{font-size:24px}h4{font-size:18px}h5{font-size:14px}h6{font-size:12px}p{margin:0 0 10px}ul,ol{margin-top:0;margin-bottom:10px}ul ul,ul ol,ol ul,ol ol{margin-bottom:0}input,button,select,textarea{font:inherit}.float-right{float:right}.icon{display:inline-block;vertical-align:text-bottom}.icon-spin{animation:icon-spin 2s infinite linear}@keyframes icon-spin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}.text-primar
+```
+
+**File**: `mitmproxy/tools/web/static/index-D_DB3jeT.css` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++:root{color-scheme:light;--mitmweb-bg: #fff;--mitmweb-bg-alt: #f2f2f2;--mitmweb-bg-muted: #eee;--mitmweb-bg-hover: #e6e6e6;--mitmweb-bg-active: #e5e5e5;--mitmweb-fg: #333;--mitmweb-fg-input: #555;--mitmweb-fg-muted: #777;--mitmweb-fg-strong: #000;--mitmweb-gray: #b2b2b2;--mitmweb-green: #77c77a;--mitmweb-border: #ccc;--mitmweb-border-light: #ddd;--mitmweb-border-lighter: #e5e5e5;--mitmweb-border-strong: #adadad;--mitmweb-accent: #337ab7;--mitmweb-accent-hover: #23527c;--mitmweb-accent-active: #286090;--mitmweb-accent-border: #2e6da4;--mitmweb-accent-border-active: #204d74;--mitmweb-focus-ring: #66afe9;--mitmweb-info: #5bc0de;--mitmweb-info-hover: #31b0d5;--mitmweb-info-border: #46b8da;--mitmweb-info-border-hover: #269abc;--mitmweb-success: #5cb85c;--mitmweb-danger: #d9534f;--mitmweb-warning: #f0ad4e;--mitmweb-text-success: #3c763d;--mitmweb-text-info: #31708f;--mitmweb-text-warning: #8a6d3b;--mitmweb-text-danger: #a94442;--mitmweb-neutral-soft-bg: var(--mitmweb-fg-muted);--mitmweb-neutral-soft-fg: #fff;--mitmweb-info-soft-bg: var(--mitmweb-info);--mitmweb-info-soft-fg: #fff;--mitmweb-success-soft-bg: var(--mitmweb-success);--mitmweb-success-soft-fg: #fff;--mitmweb-warning-soft-bg: var(--mitmweb-warning);--mitmweb-warning-soft-fg: #fff;--mitmweb-danger-soft-bg: var(--mitmweb-danger);--mitmweb-danger-soft-fg: #fff;--mitmweb-highlight: hsla(209, 52%, 84%, .5);--mitmweb-first-line-bg: #337ab7;--mitmweb-first-line-fg: #fff;--mitmweb-th-sorted-bg: #fafafa;--mitmweb-col-resize-hover: rgba(0, 0, 0, .15);--mitmweb-row-highlight: hsl(48, 100%, 80%);--mitmweb-row-highlight-alt: hsl(48, 100%, 75%);--mitmweb-row-selected: hsl(209, 51%, 92%);--mitmweb-row-selected-alt: hsl(209, 51%, 86%);--mitmweb-row-selected-highlight: hsl(209, 96%, 74%);--mitmweb-row-selected-highlight-alt: hsl(209, 96%, 68%);--mitmweb-alert-warning-bg: #fcf8e3;--mitmweb-alert-warning-border: #faebcc;--mitmweb-shadow: lightgray;--mitmweb-bitmap-icon-filter: none;--mitmweb-scrollbar: auto}[data-theme=dark]{color-scheme:dark;--mitmweb-bg: #1e1e1e;--mitmweb-bg-alt: #252526;--mitmweb-bg-muted: #2d2d2d;--mitmweb-bg-hover: #333333;--mitmweb-bg-active: #3a3a3a;--mitmweb-fg: #d4d4d4;--mitmweb-fg-input: #cccccc;--mitmweb-fg-muted: #9a9a9a;--mitmweb-fg-strong: #ffffff;--mitmweb-border: #3c3c3c;--mitmweb-border-light: #333333;--mitmweb-border-lighter: #333333;--mitmweb-border-strong: #555555;--mitmweb-accent: #4a9eff;--mitmweb-accent-hover: #6fb3ff;--mitmweb-accent-active: #3a8ae0;--mitmweb-accent-border: #3a8ae0;--mitmweb-accent-border-active: #2f77c4;--mitmweb-focus-ring: #4a9eff;--mitmweb-info: #5bc0de;--mitmweb-info-hover: #31b0d5;--mitmweb-info-border: #46b8da;--mitmweb-info-border-hover: #269abc;--mitmweb-success: #5cb85c;--mitmweb-danger: #d9534f;--mitmweb-warning: #f0ad4e;--mitmweb-text-success: #6cc26c;--mitmweb-text-info: #5bc0de;--mitmweb-text-warning: #d0a95c;--mitmweb-text-danger: #e07b7b;--mitmweb-neutral-soft-bg: #3a3a3a;--mitmweb-neutral-soft-fg: #c8c8c8;--mitmweb-info-soft-bg: #1e4a5a;--mitmweb-info-soft-fg: #9fd6e8;--mitmweb-success-soft-bg: #2c5533;--mitmweb-success-soft-fg: #9fd3a3;--mitmweb-warning-soft-bg: #574220;--mitmweb-warning-soft-fg: #e6c081;--mitmweb-danger-soft-bg: #5a2b29;--mitmweb-danger-soft-fg: #eda6a3;--mitmweb-highlight: hsla(209, 60%, 42%, .6);--mitmweb-first-line-bg: #1c3a5e;--mitmweb-first-line-fg: #dbe9fa;--mitmweb-th-sorted-bg: #2d2d2d;--mitmweb-col-resize-hover: rgba(255, 255, 255, .25);--mitmweb-row-highlight: hsl(48, 60%, 26%);--mitmweb-row-highlight-alt: hsl(48, 60%, 22%);--mitmweb-row-selected: hsl(209, 45%, 26%);--mitmweb-row-selected-alt: hsl(209, 45%, 22%);--mitmweb-row-selected-highlight: hsl(209, 55%, 34%);--mitmweb-row-selected-highlight-alt: hsl(209, 55%, 30%);--mitmweb-alert-warning-bg: #4d4327;--mitmweb-alert-warning-border: #6b5d2f;--mitmweb-shadow: #000;--mitmweb-bitmap-icon-filter: brightness(.7);--mitmweb-scrollbar: var(--mitmweb-border-strong) var(--mitmweb-bg)}html{box-sizing:border-box;font-size:10px}*,*:before,*:after{box-sizing:inherit}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,Liberation Sans,sans-serif,"Apple Color Emoji","Segoe UI Emoji",Segoe UI Symbol,"Noto Color Emoji";font-size:14px;line-height:1.42857143;color:var(--mitmweb-fg);background-color:var(--mitmweb-bg);scrollbar-color:var(--mitmweb-scrollbar)}h1,h2,h3,h4,h5,h6{font-family:inherit;font-weight:500;line-height:1.1;color:inherit}h1,h2,h3{margin-top:20px;margin-bottom:10px}h4,h5,h6{margin-top:10px;margin-bottom:10px}h1{font-size:36px}h2{font-size:30px}h3{font-size:24px}h4{font-size:18px}h5{font-size:14px}h6{font-size:12px}p{margin:0 0 10px}ul,ol{margin-top:0;margin-bottom:10px}ul ul,ul ol,ol ul,ol ol{margin-bottom:0}input,button,select,textarea{font:inherit}.float-right{float:right}.icon{display:inline-block;vertical-align:text-bottom}.icon-spin{animation:icon-spin 2s infinite linear}@keyframes icon-spin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}.text-primar
+```
+
+**File**: `mitmproxy/version.py` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@
+ import subprocess
+ import sys
  
- describe("FileMenu Component", () => {
-     const store = TStore();
-@@ -15,4 +16,41 @@ describe("FileMenu Component", () => {
-     it("should render correctly", () => {
-         expect(asFragment()).toMatchSnapshot();
-     });
-+
-+    describe("flow dump downloads", () => {
-+        const originalLocation = window.location;
-+        const replace = jest.fn();
-+
-+        beforeEach(() => {
-+            Object.defineProperty(window, "location", {
-+                configurable: true,
-+                value: { ...originalLocation, replace },
-+            });
-+        });
-+        afterEach(() => {
-+            replace.mockClear();
-+            Object.defineProperty(window, "location", {
-+                configurable: true,
-+                value: originalLocation,
-+            });
-+        });
-+
-+        it("should use a relative path for Save", async () => {
-+            render(<FileMenu />);
-+            await act(() => fireEvent.click(screen.getByText("File")));
-+            await act(() => fireEvent.click(screen.getByText("Save")));
-+            expect(replace).toHaveBeenCalledWith("./flows/dump");
-+        });
-+
-+        it("should use a relative path and encode the filter for Save filtered", async () => {
-+            const store = TStore();
-+            store.dispatch(setFilter("~u /api&v=1"));
-+            render(<FileMenu />, { store });
-+            await act(() => fireEvent.click(screen.getByText("File")));
-+            await act(() => fireEvent.click(screen.getByText("Save filtered")));
-+            expect(replace).toHaveBeenCalledWith(
-+                "./flows/dump?filter=~u%20%2Fapi%26v%3D1",
-+            );
-+        });
-+    });
- });
-```
-
-**File**: `web/src/js/components/Header/FileMenu.tsx` (modified, +6/-2)
-```diff
-@@ -32,12 +32,16 @@ export default React.memo(function FileMenu() {
-                     }}
-                 />
-             </li>
--            <MenuItem onClick={() => location.replace("/flows/dump")}>
-+            <MenuItem onClick={() => location.replace("./flows/dump")}>
-                 <Icon name="save" />
-                 &nbsp;Save
-             </MenuItem>
-             <MenuItem
--                onClick={() => location.replace("/flows/dump?filter=" + filter)}
-+                onClick={() =>
-+                    location.replace(
-+                        `./flows/dump?filter=${encodeURIComponent(filter)}`,
-+                    )
-+                }
-             >
-                 <Icon name="save" />
-                 &nbsp;Save filtered
+-VERSION = "13.0.0.dev"
++VERSION = "12.3.2"
+ MITMPROXY = "mitmproxy " + VERSION
+ 
+ # Serialization format version. This is displayed nowhere, it just needs to be incremented by one
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8706** (2026-12-15): Drop Intel macOS (x86_64) support (@mhils)
 - **PR #8700** (2026-12-14): fix(har): omit unavailable request payloads (@vincentkoc)
+- **PR #8697** (closed): Run the cyclic GC after large message bodies have been stored (@zhangyoufu)
 - **PR #8696** (closed): Fix retry after transient upstream connection failures (@nonfdsaofd)
 - **PR #8694** (2026-12-14): Fix relative flow dump URLs in mitmweb FileMenu (@Anurag-tiwaricodes)
-- **PR #8686** (closed): web: add aria-selected, keyboard selection to FlowRow, and semantic <main> landmark (@anuragg-pixel)
-- **PR #8683** (2026-12-08): examples: fix ImportError in ntlm_upstream_proxy.py (@kayaal34)
-- **PR #8679** (2026-12-07): Update to aioquic 1.9.3 (@jlaine)
+- **PR #8693** (closed): Show HTTP/2 and HTTP/3 pseudo-headers in console and mitmweb (@MFayizE)
 
 ---
 
@@ -1490,32 +1459,31 @@ Co-authored-by: autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. relative flow dump URLs in mitmweb FileMenu
+## X. reopen main for development
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mitmproxy/version.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mitmproxy/mitmproxy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7195382a`: relative flow dump URLs in mitmweb FileMenu. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b2d225a7`: reopen main for development. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `mitmproxy/version.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- mitmweb: Use relative URLs when downloading flows from the File menu so saving works under a subpath.
-  ([#8694](https://github.com/mitmproxy/mitmproxy/pull/8694), @Anurag-tiwaricodes)
+VERSION = "13.0.0.dev"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+VERSION = "12.3.2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7195382a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b2d225a7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

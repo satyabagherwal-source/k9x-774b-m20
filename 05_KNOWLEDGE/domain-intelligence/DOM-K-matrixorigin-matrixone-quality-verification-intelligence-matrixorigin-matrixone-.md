@@ -4,24 +4,24 @@
 {
   "source_repository": "matrixorigin/matrixone",
   "source_url": "https://github.com/matrixorigin/matrixone",
-  "source_version": "a4c19d9e",
+  "source_version": "4d320227",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-13T17:30:18.307Z",
+  "timestamp": "2026-12-16T02:18:06.869Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-matrixorigin-matrixone",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `a4c19d9e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T17:30:18.307Z`  
+> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `4d320227`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T02:18:06.869Z`  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from matrixorigin/matrixone:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T17:30:16.951Z  
+> **Harvest Timestamp**: 2026-12-16T02:18:04.865Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI-native HTAP database with Git-for-Data and built-in vector search, serving as the data and memory backbone for intelligent agents and applications.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2071 stars
+- **Stars / Engagement**: 2073 stars
 
 ---
 
@@ -2388,11 +2388,11 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #34553** (2026-12-13): **test: cover grouped scalar correlations in aggregate arguments**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  issue #34401  ## What this PR does / why we need it:  Extend the nested-aggregate BVT on `main` to cover a scalar subquery correlated on an outer grouping key from inside an aggregate argument. The planner fixes are already merged on `main` (#34493) and `4.2-dev` (#34492). This PR adds SQL and expected results on `main`.  - Require the reported query and its independently materialized control to both return `(1, 40)`. - Assert the four exact rows from the multi-key `GROUP BY` and `HAVING` case. This covers duplicate outer rows, missing and NULL keys, and a correlation in the grouped projection. - Use a dedicated database with a pre-run drop and final cleanup.  Validation:  - Ubuntu Linux amd64 at `e314cf3a53da0871b0da83ccc1c380f0e128597d` against `main@8152861d7aa2`. The BVT runner used the checked-out commit, ran the exact-row SQL oracle and invoked `io.mo.Tester` with `method=run rate=100 nometa` for `test/distributed/cases/subquery/nested-aggregate-subquery.sql` and `test/distributed/cases/subquery/correlated_aggregate_membership.sql`. Both cases passed in each iteration (27 and 43 checks per iteration). `SAME_INSTANCE_PASS=2/2 POST_RUN1_CLEANUP_VERIFIED=true`. - The report records error 1064 on `1889f229a77e`. The tested `main` base already includes the planner fix. The SQL oracle passed for
+- **Issue #34826** (2026-12-15): **[4.2-dev] hakeeper: reject ID reservations before counters wrap**
+  *Symptoms*: ## What type of PR is this?  - [x] BUG  ## Which issue(s) this PR fixes  Related to #25887. This is the server-side counter boundary found during validation of #34801. The two fixes can ship independently.  ## Problem and fix  Reserving batches of 1, MaxUint64, then 1 for the same key returned 1, 2, 1 on base. Client-side rejection alone leaves the replicated counter at zero.  - LogService stamps new reservations with `CNAllocateID.CheckRange` before proposal, regardless of the caller's protobuf version. HAKeeper rejects zero or overflowing batches before mutating the shared counter, keyed counter or request ledger. An existing idempotent reservation can still replay after exhaustion. - Return a command rejection over the existing error path. Raft apply succeeds and the not-ready result remains distinct. - The scheduler uses the same reservation path. Near the limit it drains local IDs, requests at most the remaining global capacity and continues running checks when exhausted. Tasks requiring fresh IDs can still fail. The state machine remains authoritative if capacity changes between observation and proposal.  ## Upgrade and recovery  Use a [full shutdown upgrade](https://github.com/matrixorigin/matrixone/blob/2b164711b5dfd0a8768225e32e1f09b92b30f6f9/.agents/skills/mo-dev/references/upgrade-compatibility.md#L1-L7). There is no snapshot schema change. Pre-upgrade entries lack the marker and retain their original arithmetic so snapshot placement cannot change replay results. T
 
-- **Issue #34552** (2026-12-13): **test(fileservice): unblock publisher on assertion failure**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Fixes #34547  ## What this PR does / why we need it:  `publication_in_flight` intentionally blocks a cache publication while the loader indexes the directories it found. Previously, the fatal hold assertion ran before the test released and joined that publisher; if the assertion failed, deferred cache close waited on the still-blocked publication. This change snapshots the hold predicate in the indexing hook, releases and joins before load completion, and asserts the saved value afterward. A once-only fallback cleanup also releases and joins before cache close. The loader hook now handles either publication reaching its barrier or the `Put` finishing early, and reports any `Put` error on the test goroutine. The original hold assertion and cache-content checks remain.  Validation: - `mo-cgo-test -race -json -count=100 -timeout 120s -run '^TestIndexFileCacheLoadWithUnknownTrash$' ./pkg/fileservice` — passed; all five subtests ran and passed 100 times, with no failures or skips. - After rebasing on current `main`, `mo-cgo-test -race -json -count=1 -timeout 30s -run '^TestIndexFileCacheLoadWithUnknownTrash$' ./pkg/fileservice` — passed; all five subtests ran and passed. - A temporary forced-false assertion probe produced the expected `the load holds publications` failure without a test-timeout panic
+- **Issue #34825** (2026-12-15): **[4.2-dev] Stabilize disconnect, local INSERT cleanup and shared decode race tests**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #32744 and #32362. Addresses the UT failures in [attempt 1](https://github.com/matrixorigin/matrixone/actions/runs/49538149071/job/152520066106) and [attempt 2](https://github.com/matrixorigin/matrixone/actions/runs/49538149071/job/152578074246) of #34783.  ## What this PR does / why we need it:  Both attempts ran the same revision. Each failing test passed in the other attempt.  - **Connection setup.** CN exhausted its two-second HAKeeper connection ID deadline three times before the half-close test reached its query. The driver can redial internally, so capturing the first TCP socket can also disconnect a stale socket. Keep the last dial for the single-connection pool, allow one additional acquisition on driver.ErrBadConn within the original context, and connect the waiter before timing the holder. Active SQL and cancellation assertions are never retried. - **Local INSERT object ownership.** Use MemoryFS for the registry tests. They still write, adopt, delete, inject a failed delete, and verify object visibility and cleanup. Host file and directory sync latency no longer consumes the writer shutdown budget. - **Shared decode.** The eight readers exhausted the 200 ms disk path wait and entered the fallback path before publication. Use testing/synctest to coordinate the existing prefe
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2409,14 +2409,19 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a80dd130` (2026-12-13)
-**Commit Message**: fix(plan): preserve correlated aggregate rows in quantified comparisons (#34493)
+### Incident Patch 1: `0cde75d8` (2026-12-15)
+**Commit Message**: fix(schema): isolate publication and CDC admission before instant add (#33780)
+
+Tracking: #33035
+Design record: #33035 (revision 5,
+https://github.com/matrixorigin/matrixone/issues/33035#issuecomment-7513605055;
+supersedes revision 3 and revision 4)
 
 ## What type of PR is this?
 
 - [ ] API-change
-- [x] BUG
-- [ ] Improvement
+- [ ] BUG
+- [x] Improvement
 - [ ] Documentation
 - [ ] Feature
 - [ ] Test and CI
@@ -2424,804 +2429,27 @@ Observed empirical fixes and code patches:
 
 ## Which issue(s) this PR fixes:
 
-Related to #34484, #34470 and #34471.
+issue #33035
+
+This is the admission prerequisite for #33761.
 
 ## What this PR does / why we need it:
 
-Pulling a correlated predicate through an aggregate can drop its
-implicit row on empty input or split an original group by the inner
-correlation key. A MARK join then compares against the wrong set. In
-#34470 that lets UPDATE and DELETE touch key 3 as well as key 2.
+- Protect publication and CDC source admission with a shared lock on the
+publication catalog key. After waiting for a catalog writer to commit,
+refresh the publication transaction's snapshot and recheck the catalog
+while holding the lock.
+- Preserve the recipient and source database lock order for
+publications. Reuse a covering lock held by cluster restore.
+- Acquire the CDC admission lock inside the task storage transaction
+before reading the source and storing task records. Use the catalog data
+key to open CDC sink connections.
+- Bound the synchronous wait for remote lock cleanup after the
+transaction outcome is decided for CDC registration, publication
 
-- Preserve the input relation for IN, NOT IN, ANY and ALL. Reduce
-exactly one row to a scalar comparison only when the executor defines
-how to recover an empty group. A grouped or filtered aggregate can
-return zero rows.
-- For ranges that split a group, group matches by outer occurrence. For
-eligible COUNT queries, count repeated inner keys before joining, sum
-the partial counts and restore the original type and empty-input result.
-Keep all join and group keys. A declared unique key, high estimated
-cardinality or a large input with missing statistics blocks the
-optimization. Drop 
-
-**File**: `pkg/container/types/testdata/typeswitch_baseline.txt` (modified, +0/-2)
+**File**: `pkg/catalog/schema_evolution.go` (added, +22/-0)
 ```diff
-@@ -253,8 +253,6 @@ pkg/sql/plan/build_load.go	isDirectParallelLoadType	vector chain	1	T_array_bf16,
- pkg/sql/plan/build_util.go	buildDefaultExprWithColumnsForceDomain	temporal	1	T_time,T_year
- pkg/sql/plan/build_util.go	zeroTemporalDefaultLiteral	temporal	1	T_time,T_year
- pkg/sql/plan/build_vector_index_util.go	ivfEntryRewritePlan	vector chain	1	T_array_bf16,T_array_float16,T_array_float32,T_array_float4,T_array_float64,T_array_float8
--pkg/sql/plan/cte_reuse.go	cteAggregateIsTotal	decimal	1	T_decimal256
--pkg/sql/plan/cte_reuse.go	cteAggregateIsTotal	float	1	T_bf16,T_float16,T_float4,T_float8
- pkg/sql/plan/expr_opt.go	compositeRangeOrderPreserving	temporal	1	T_year
- pkg/sql/plan/expr_opt.go	numericComparisonWitness	float	1	T_bf16,T_float16,T_float4,T_float8
- pkg/sql/plan/function/arithmetic.go	divOperatorSupports	float	1	T_bf16,T_float16,T_float4,T_float8
-```
-
-**File**: `pkg/sql/colexec/dependent/program.go` (modified, +4/-6)
-```diff
-@@ -1328,9 +1328,8 @@ func (t *pullTask) step(ctx context.Context) (vm.ContinuationStep, error) {
- 				count++
- 			}
- 			for c.boundPC < count {
--				value, err := c.boundFrame.Value(c.boundPC)
--				if err != nil {
--					task, err := c.boundFrame.Task(c.boundPC)
-+				value, task, err := c.boundFrame.ValueOrTask(c.boundPC)
-+				if err != nil || task != nil {
- 					return vm.ContinuationStep{Child: task}, err
- 				}
- 				if value.Length() != 1 || value.IsNull(0) || value.GetType().Oid != types.T_uint64 {
-@@ -1486,9 +1485,8 @@ func (t *pullTask) step(ctx context.Context) (vm.ContinuationStep, error) {
- 			continue
- 		}
- 		if c.expr < nexprs {
--			value, err := c.frame.Value(c.expr)
--			if err != nil {
--				child, err := c.frame.Task(c.expr)
-+			value, child, err := c.frame.ValueOrTask(c.expr)
-+			if err != nil || child != nil {
- 				return vm.ContinuationStep{Child: child}, err
- 			}
- 			if c.expr < nfilters && (value.IsNull(0) || !vector.GetFixedAtNoTypeCheck[bool](value, 0)) {
-```
-
-**File**: `pkg/sql/colexec/dependent/program_test.go` (modified, +8/-1)
-```diff
-@@ -16,6 +16,7 @@ package dependent_test
- 
- import (
- 	"context"
-+	"sync/atomic"
- 	"testing"
- 
- 	"github.com/matrixorigin/matrixone/pkg/common/mpool"
-@@ -29,6 +30,7 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/sql/parsers/dialect/mysql"
- 	plan2 "github.com/matrixorigin/matrixone/pkg/sql/plan"
- 	"github.com/matrixorigin/matrixone/pkg/testutil"
-+	"github.com/matrixorigin/matrixone/pkg/util/errutil"
- 	"github.com/matrixorigin/matrixone/pkg/vm"
- 	"github.com/matrixorigin/matrixone/pkg/vm/process"
- 	"github.com/stretchr/testify/require"
-@@ -57,7 +59,7 @@ func TestPublicDependentStreamingExecution(t *testing.T) {
- 	defer rt.SetGlobalVariables(moruntime.MOProtocolVersion, previous)
- 	rt.SetGlobalVariables(moruntime.MOProtocolVersion, defines.MORPCVersion119)
- 	optimizer := plan2.NewMockOptimizer(true, proc)
--	stmts, err := mysql.Parse(proc.Ctx, `SELECT n1.N_NATIONKEY, (SELECT (SELECT n1.N_NATIONKEY + n2.N_REGIONKEY FROM NATION n3 WHERE n3.N_NATIONKEY = n2.N_NATIONKEY) FROM NATION n2 WHERE n2.N_NATIONKEY = n1.N_NATIONKEY) FROM NATION n1`, 1)
-+	stmts, err := mysql.Parse(proc.Ctx, `SELECT n1.N_NATIONKEY, (SELECT (SELECT n1.N_NATIONKEY + n2.N_REGIONKEY FROM NATION n3 WHERE n3.N_NATIONKEY = n2.N_NATIONKEY) FROM NATION n2 WHERE n2.N_NATIONKEY = n1.N_NATIONKEY) FROM NATION n1 LIMIT 5`, 1)
- 	require.NoError(t, err)
- 	defer stmts[0].Free()
- 	p, err := plan2.BuildPlan(optimizer.CurrentContext(), stmts[0], false, nil)
-@@ -105,6 +107,10 @@ func TestPublicDependentStreamingExecution(t *testing.T) {
- 	})
- 	require.NoError(t, err)
- 	require.Empty(t, opened)
-+	// Demanding a limit or row expression for the first time is not an error.
-+	var reports atomic.Int64
-+	defer errutil.SetErrorReporter(errutil.GetReportErrorFunc())
-+	errutil.SetErrorReporter(func(context.Context, error, int) { reports.Add(1) })
- 	for range 2 {
- 		func() {
- 			op := &dependent.Operator{Template: template}
-@@ -146,4 +152,5 @@ func TestPublicDependentStreamingExecution(t *testing.T) {
- 		}()
- 	}
- 	require.Equal(t, map[int32]int{0: 2, 1: 8, 3: 6}, opened)
-+	require.Zero(t, reports.Load())
- }
-```
-
-**File**: `pkg/sql/colexec/dependent_expression.go` (modified, +31/-7)
-```diff
-@@ -253,15 +253,38 @@ func (p *DependentExpressionProgram) NewFrame(proc *process.Process, inputs []De
- 	return &DependentExpressionFrame{program: p, proc: proc, factory: factory, allocation: allocation, budget: budget, inputs: append([]DependentInput(nil), inputs...), cells: make([]dependentExprCell, len(p.instructions)), charged: size}, nil
- }
- 
--func (f *DependentExpressionFrame) Task(root int) (vm.Continuation, error) {
-+func (f *DependentExpressionFrame) rootIndex(root int) (int, error) {
- 	if f.closed || root < 0 || root >= len(f.program.roots) {
--		return nil, moerr.NewInternalErrorNoCtx("invalid dependent root")
-+		return 0, moerr.NewInternalErrorNoCtx("invalid dependent root")
- 	}
- 	if f.failure != nil {
--		return nil, f.failure
-+		return 0, f.failure
-+	}
-+	return f.program.roots[root], nil
-+}
-+
-+func (f *DependentExpressionFrame) Task(root int) (vm.Continuation, error) {
-+	index, err := f.rootIndex(root)
-+	if err != nil {
-+		return nil, err
- 	}
--	return f.task(f.program.roots[root])
-+	return f.task(index)
- }
-+
-+// ValueOrTask returns a memoized result or the continuation needed to
-+// compute it. A first demand is normal and must not create a diagnostic.
-+func (f *DependentExpressionFrame) ValueOrTask(root int) (*vector.Vector, vm.Continuation, error) {
-+	index, err := f.rootIndex(root)
-+	if err != nil {
-+		return nil, nil, err
-+	}
-+	if cell := &f.cells[index]; cell.ready {
-+		return cell.value, nil, nil
-+	}
-+	task, err := f.task(index)
-+	return nil, task, err
-+}
-+
- func (f *DependentExpressionFrame) task(index int) (vm.Continuation, error) {
- 	size := uint64(unsafe.Sizeof(dependentExpressionTask{}))
- 	if err := f.budget.AcquireAllocationCapacity(size); err != nil {
-@@ -270,10 +293,11 @@ func (f *DependentExpressionFrame) task(index int) (vm.Continuation, error) {
- 	return &dependentExpressionTask{frame: f, index: index, charged: size}, nil
- }
- func (f *DependentExpressionFrame) Value(root int) (*vector.Vector, error) {
--	if f.closed || f.failure != nil || root < 0 || root >= len(f.program.roots) {
--		return nil, moerr.NewInternalErrorNoCtx("dependent frame has no successful result")
-+	index, err := f.rootIndex(root)
-+	if err != nil {
-+		return nil, err
- 	}
--	cell := &f.cells[f.program.roots[root]]
-+	cell := &f.cells[index]
- 	if !cell.ready {
- 		return nil, moerr.NewInternalErrorNoCtx("dependent result not ready")
- 	}
-```
-
-**File**: `pkg/sql/colexec/dependent_expression_test.go` (modified, +9/-2)
-```diff
-@@ -126,11 +126,14 @@ func TestDependentExpressionDemandAndResume(t *testing.T) {
- 			defer frame.Close()
- 			budget, err := proc.GetExecutionResourceBudget()
- 			require.NoError(t, err)
--			root, err := frame.Task(0)
-+			value, root, err := frame.ValueOrTask(0)
- 			require.NoError(t, err)
-+			require.Nil(t, value)
-+			require.NotNil(t, root)
- 			require.NoError(t, vm.RunContinuation(proc.Ctx, budget, root, nil))
--			value, err := frame.Value(0)
-+			value, root, err = frame.ValueOrTask(0)
- 			require.NoError(t, err)
-+			require.Nil(t, root)
- 			require.Equal(t, int64(7), vector.GetFixedAtNoTypeCheck[int64](value, 0))
- 			require.Equal(t, []uint32{7}, factory.opened)
- 			require.Equal(t, []uint32{7}, factory.closed)
-@@ -193,6 +196,10 @@ func TestDependentExpressionCaptureAndCleanupFailure(t *testing.T) {
- 			require.ErrorIs(t, err, sentinel)
- 			_, err = frame.Value(0)
- 			require.Error(t, err)
-+			value, retry, err := frame.ValueOrTask(0)
-+			require.ErrorIs(t, err, sentinel)
-+			require.Nil(t, value)
-+			require.Nil(t, retry)
- 		}
- 		require.Equal(t, []uint32{1}, factory.closed)
- 		frame.Close()
-```
-
-**File**: `pkg/sql/plan/base_binder.go` (modified, +51/-49)
-```diff
-@@ -1211,7 +1211,8 @@ func (b *baseBinder) joinOnNamespaceResolved(db, table string) bool {
- }
- 
- func (b *baseBinder) correlatedGroupByColPos(depth int32, astName, table, col string) (int32, bool) {
--	if depth == 0 || b.ctx == nil || len(b.ctx.groupByAst) == 0 {
-+	// An aggregate argument runs on input rows, before the group tag exists.
-+	if depth == 0 || b.aggregateInputCorrelation || b.ctx == nil || len(b.ctx.groupByAst) == 0 {
- 		return 0, false
- 	}
- 	if pos, ok := b.ctx.groupByAst[astName]; ok && int(pos) < len(b.ctx.groups) {
-@@ -3306,20 +3307,7 @@ func (b *baseBinder) bindComparisonExpr(astExpr *tree.ComparisonExpr, depth int3
- 						return nil, moerr.NewInvalidInput(b.GetContext(), "subquery returns more than 1 column")
- 					}
- 				}
--				leftArg, err = b.useStoredMySQLSpecialTypesForNumericSubquery(leftArg, rightArg)
--				if err != nil {
--					return nil, err
--				}
--
--				subquery.Typ = plan.SubqueryRef_IN
--				subquery.Child = leftArg
--
--				rightArg.Typ = plan.Type{
--					Id:          int32(types.T_bool),
--					NotNullable: leftArg.Typ.NotNullable && rightArg.Typ.NotNullable,
--				}
--
--				return rightArg, nil
-+				return b.bindQuantifiedComparison(leftArg, rightArg, plan.SubqueryRef_IN, "=")
- 			} else {
- 				return BindFuncExprImplByPlanExpr(b.GetContext(), "in", []*plan.Expr{leftArg, rightArg})
- 			}
-@@ -3359,20 +3347,7 @@ func (b *baseBinder) bindComparisonExpr(astExpr *tree.ComparisonExpr, depth int3
- 						return nil, moerr.NewInvalidInput(b.GetContext(), "subquery should return 1 column")
- 					}
- 				}
--				leftArg, err = b.useStoredMySQLSpecialTypesForNumericSubquery(leftArg, rightArg)
--				if err != nil {
--					return nil, err
--				}
--
--				subquery.Typ = plan.SubqueryRef_NOT_IN
--				subquery.Child = leftArg
--
--				rightArg.Typ = plan.Type{
--					Id:          int32(types.T_bool),
--					NotNullable: leftArg.Typ.NotNullable && rightArg.Typ.NotNullable,
--				}
--
--				return rightArg, nil
-+				return b.bindQuantifiedComparison(leftArg, rightArg, plan.SubqueryRef_NOT_IN, "<>")
- 			} else {
- 				expr, err := BindFuncExprImplByPlanExpr(b.GetContext(), "in", []*plan.Expr{leftArg, rightArg})
- 				if err != nil {
-@@ -3422,27 +3397,11 @@ func (b *baseBinder) bindComparisonExpr(astExpr *tree.ComparisonExpr, depth int3
- 					return nil, moerr.NewInvalidInput(b.GetContext(), "subquery should return 1 column")
- 				}
- 			}
--			child, err = b.useStoredMySQLSpecialTypesForNumericSubquery(child, expr)
--			if err != nil {
--				return nil, err
--			}
--
--			subquery.Op = op
--			subquery.Child = child
--
--			switch astExpr.SubOp {
--			case tree.ANY, tree.SOME:
--				subquery.Typ = plan.SubqueryRef_ANY
--			case tree.ALL:
--				subquery.Typ = plan.SubqueryRef_ALL
-+			kind := plan.SubqueryRef_ANY
-+			if astExpr.SubOp == tree.ALL {
-+				kind = plan.SubqueryRef_ALL
- 			}
--
--			expr.Typ = plan.Type{
--				Id:          int32(types.T_bool),
--				NotNullable: expr.Typ.NotNullable && child.Typ.NotNullable,
--			}
--
--			return expr, nil
-+			return b.bindQuantifiedComparison(child, expr, kind, op)
- 		} else {
- 			return nil, moerr.NewInvalidInputf(b.GetContext(), "subquery '%s' is not a quantifying subquery", astExpr.SubOp.ToString())
- 		}
-@@ -3460,6 +3419,46 @@ func (b *baseBinder) bindComparisonExpr(astExpr *tree.ComparisonExpr, depth int3
- 	return b.bindFuncExprImplByAstExpr(op, args, depth)
- }
- 
-+func (b *baseBinder) bindQuantifiedComparison(left, right *Expr, kind plan.SubqueryRef_Type, op string) (*Expr, error) {
-+	left, err := b.useStoredMySQLSpecialTypesForNumericSubquery(left, right)
-+	if err != nil {
-+		return nil, err
-+	}
-+
-+	// All four quantifiers over exactly one row reduce to a comparison,
-+	// including UNKNOWN. Bind before decorrelation so the scalar path owns
-+	// empty aggregate input and range reaggregation. At most one is not enough.
-+	sub := right.GetSub()
-+	_, inner := b.subqueryNodeAndContext(right)
-+	if sub.Typ == plan.SubqueryRef_SCALAR && sub.RowSize == 1 && inner != nil && inner.isCorrelated &&
-+		left.GetList() == nil && b.builder.exactlyOneRow(sub.NodeId) && !hasSubquery(left) &&
-+		canRestoreAggregateResults(inner.aggregates) && !b.builder.planSubtreeContainsVolatile(sub.NodeId) {
-+		inner.scalarizedQuantifier = true
-+		// A positive literal LIMIT with no offset cannot discard this row.
-+		// Remove it before scalar decorrelation tries to partition the input.
-+		for id := sub.NodeId; ; {
-+			n := b.builder.qry.Nodes[id]
-+			n.Limit, n.Offset = nil, nil
-+			if n.NodeType == plan.Node_AGG {
-+				break
-+			}
-+			id = n.Children[0]
-+		}
-+		return b.builder.generateRowComparisonWithSource(op, left, []*Expr{right}, true, inner)
-+	}
-+
-+	sub.Typ = kind
-+	sub.Child = left
-+	if kind == plan.SubqueryRef_ANY || kind == plan.SubqueryRef_ALL {
-+		sub.Op = op
-+	}
-+	right.Typ = plan.Type{
-+		Id:          int32(types.T_bool),
-+		NotNullable: left.Typ.NotNullable && right.Typ.NotNullable,
-+	}
-+	return right, nil
-+}
-+
- // bindRowScalarSubqueryComparison preserves a direct row comparison until the
- // scalar subq
-```
-
-**File**: `pkg/sql/plan/bind_context.go` (modified, +4/-0)
-```diff
-@@ -96,6 +96,10 @@ func NewBindContext(builder *QueryBuilder, parent *BindContext) *BindContext {
- 		bc.mysqlConditionalBooleanContractsValid = parent.mysqlConditionalBooleanContractsValid
- 		bc.existentialBlock = parent.existentialBlock
- 		bc.subqueryNestingDepth = parent.subqueryNestingDepth
-+		// Like parentQuery, skip scopes without a binder (set operations, WITH).
-+		if parent.binder == nil {
-+			bc.aggregateInputParent = parent.aggregateInputParent
-+		}
- 		bc.lower = parent.lower
- 		bc.defaultDatabase = parent.defaultDatabase
- 		bc.cteName = parent.cteName
-```
-
-**File**: `pkg/sql/plan/correlation_range.go` (modified, +297/-0)
-```diff
-@@ -17,9 +17,306 @@ package plan
- import (
- 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
- 	"github.com/matrixorigin/matrixone/pkg/pb/plan"
-+	"github.com/matrixorigin/matrixone/pkg/sql/colexec/aggexec"
- 	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
- )
- 
-+// The scalar rewrite must be able to restore every missing group.
-+func canRestoreAggregateResults(aggregates []*plan.Expr) bool {
-+	for _, agg := range aggregates {
-+		fn := agg.GetF()
-+		if fn == nil || fn.Func == nil ||
-+			aggexec.GetEmptyResultKind(fn.Func.Obj&function.DistinctMask) == aggexec.EmptyResultUnsupported {
-+			return false
-+		}
-+	}
-+	return true
-+}
-+
-+// Pull-up can evaluate a whole group before the outer row asks for it.
-+// Check the expressions feeding and consuming the aggregate as well as the
-+// operation itself. A total MIN, for example, does not make ABS(MIN(x)) total.
-+func (builder *QueryBuilder) aggregateEvaluationIsTotal(n *plan.Node) bool {
-+	if len(n.WinSpecList) != 0 {
-+		return false
-+	}
-+	valueTotal := func(expr *plan.Expr) bool {
-+		return builder.existentialValueIsTotal(expr, nil) || localCTEWidenedAbsIsTotal(expr)
-+	}
-+	for _, list := range [][]*plan.Expr{n.ProjectList, n.GroupBy} {
-+		for _, expr := range list {
-+			if !valueTotal(expr) {
-+				return false
-+			}
-+		}
-+	}
-+	for _, list := range [][]*plan.Expr{n.FilterList, n.OnList} {
-+		for _, expr := range list {
-+			if !builder.aggregatePredicateIsTotal(correlationProofExpr(expr)) {
-+				return false
-+			}
-+		}
-+	}
-+	for _, order := range n.OrderBy {
-+		if !valueTotal(order.Expr) {
-+			return false
-+		}
-+	}
-+	for _, agg := range n.AggList {
-+		fn := agg.GetF()
-+		if fn == nil || fn.Func == nil ||
-+			(!aggregateOperationIsTotal(fn.Func.Obj&function.DistinctMask, fn.Args) && !builder.groupedMeasureTotalSum(agg)) {
-+			return false
-+		}
-+		for _, arg := range fn.Args {
-+			if !valueTotal(arg) {
-+				return false
-+			}
-+		}
-+	}
-+	return true
-+}
-+
-+func (builder *QueryBuilder) aggregatePredicateIsTotal(expr *plan.Expr) bool {
-+	// Null-safe equality has the same non-NULL operand domain as equality.
-+	if fn := expr.GetF(); fn != nil && fn.Func != nil && fn.Func.ObjName == "<=>" {
-+		return len(fn.Args) == 2 && fn.Args[0].Typ.Id == fn.Args[1].Typ.Id &&
-+			isTruncationSafeComparison(function.EQUAL, fn.Args)
-+	}
-+	return builder.existentialPredicateIsTotal(expr, nil) || localCTEGuardedPredicateSafe(expr)
-+}
-+
-+// prepareCorrelatedAggregate returns true when the original relation must
-+// run in its invocation. Otherwise pull-up is safe, possibly after grouping
-+// the matching input by outer row identity.
-+func (builder *QueryBuilder) prepareCorrelatedAggregate(outerID int32, sub *plan.SubqueryRef, ctx *BindContext, guarded bool) bool {
-+	inner := builder.ctxByNode[sub.NodeId]
-+	scalar := sub.Typ == plan.SubqueryRef_SCALAR
-+	if inner == nil || (scalar && !inner.scalarizedQuantifier) || (!scalar && sub.Child == nil) {
-+		return false
-+	}
-+
-+	// Follow only the child edges used by pullupCorrelatedPredicates. A
-+	// predicate above an independent aggregate does not cross that aggregate.
-+	var crossed *plan.Node
-+	var split, hasAggregate, correlatedAbove bool
-+	total := true
-+	var visit func(int32, *plan.Node, bool) bool
-+	visit = func(id int32, agg *plan.Node, paginated bool) bool {
-+		n := builder.qry.Nodes[id]
-+		paginated = paginated || n.Limit != nil || n.Offset != nil
-+		input := agg != nil
-+		if n.NodeType == plan.Node_AGG {
-+			agg = n
-+			hasAggregate = true
-+		}
-+		if n.NodeType == plan.Node_FILTER {
-+			for _, pred := range n.FilterList {
-+				if !hasCorrCol(pred) {
-+					continue
-+				}
-+				if agg == nil {
-+					correlatedAbove = true
-+					continue
-+				}
-+				if crossed != nil && crossed != agg {
-+					return true
-+				}
-+				crossed = agg
-+				if !collectCorrelatedPaginationPartitionKeys(pred, nil) &&
-+					(paginated || !predicateUsesGroupKeys(pred, agg.GroupBy)) {
-+					split = true
-+				}
-+			}
-+		}
-+		for _, child := range n.Children {
-+			if visit(child, agg, paginated) {
-+				return true
-+			}
-+		}
-+		if (crossed == nil && !correlatedAbove) || !hasAggregate {
-+			return false
-+		}
-+		// Only the scalar result is restored after the join. Extra
-+		// projections such as ORDER BY keys still run inside.
-+		if scalar && id == sub.NodeId && n.NodeType == plan.Node_PROJECT && len(n.ProjectList) == 1 {
-+			return false
-+		}
-+		// Filters below the aggregate can be pushed below a domain join.
-+		// Restricting group keys cannot protect a throwing input filter.
-+		if input {
-+			// A second aggregate is independent only if no predicate
-+			// was pulled through it on the way to the enclosing group.
-+			return n == crossed || !builder.aggregateEvaluationIsTotal(n)
-+		}
-+		total = total && builder.aggregateEvaluationIsTotal(n)
-+		return false
-+	}
-+	if visit(sub.NodeId, nil, false) {
-+		return true
-+	}
-+	if !hasAggregate || (crossed == nil && !correlatedAbove) {
-+		return false
-+	}
-+	// MARK evaluates the bound comparison, including implicit casts.
-```
-
----
-
-### Incident Patch 2: `a4c19d9e` (2026-12-13)
-**Commit Message**: fix(plan): handle cyclic foreign key cascades in REPLACE (#34510)
-
-## What type of PR is this?
-
-- [ ] API-change
-- [x] BUG
-- [ ] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-issue #33667
-
-## What this PR does / why we need it:
-
-Fix single-row `REPLACE` on a cross-table cyclic `ON DELETE CASCADE`
-graph. The previous planner could fail with `invalid set operation input
-schema before remap`.
-
-- Traverse the cascade to completion and deduplicate deletions by table
-and row ID. Keep the replacement row separate from the recursive delete
-set.
-- Reject a replacement whose foreign key would lose its last matching
-parent. A surviving parent with the same referenced key prefix still
-satisfies the constraint.
-- Drain the current recursive feedback round when a lock retry requires
-it so the statement can return the retry error without stranding the
-pipeline.
-
-Reject multiple logical input rows before cyclic foreign-key actions,
-including prepared input and `REPLACE SELECT`. Maintain FULLTEXT,
-IVF_FLAT, and MASTER indexes when the cascade deletes another row of the
-target table.
-
-The fix covers cycles made entirely of `
-
-**File**: `pkg/sql/colexec/lockop/lock_op.go` (modified, +6/-0)
-```diff
-@@ -314,6 +314,12 @@ func callNonBlocking(
- 			}
- 			return result, lockOp.ctr.retryError
- 		}
-+		// A feedback round marker bypasses row locking.
-+		// If a retry is pending, a read past it would wait on this same round.
-+		if result.Batch.Last() {
-+			return result, lockOp.ctr.retryError
-+		}
-+
- 		if !result.Batch.IsEmpty() {
- 			lockOp.ctr.lockCount += int64(result.Batch.RowCount())
- 			if err := performLock(result.Batch, proc, lockOp, analyzer, -1); err != nil {
-```
-
-**File**: `pkg/sql/colexec/lockop/lock_op_retry_test.go` (modified, +11/-1)
-```diff
-@@ -56,11 +56,13 @@ func TestLockOpRetryBeforeOutput(t *testing.T) {
- 		retry      bool
- 		definition bool
- 		childError error
-+		feedback   bool
- 		cancel     bool
- 	}{
- 		{name: "streaming without conflict", limit: 1},
- 		{name: "retry without limit", retry: true},
- 		{name: "retry with limit", limit: 1, retry: true},
-+		{name: "retry at feedback round boundary", retry: true, feedback: true},
- 		{name: "definition change overrides row retry", limit: 1, retry: true, definition: true},
- 		{name: "child error while draining", limit: 1, retry: true, childError: assert.AnError},
- 		{name: "cancellation while draining", limit: 1, retry: true, cancel: true},
-@@ -83,6 +85,14 @@ func TestLockOpRetryBeforeOutput(t *testing.T) {
- 						batches = append(batches, batch.EmptyBatch)
- 					}
- 				}
-+				if tc.feedback {
-+					marker := batch.NewWithSize(1)
-+					marker.Vecs[0] = testutil.MakeVarcharVector([]string{"round marker"}, nil, proc.Mp())
-+					marker.SetRowCount(1)
-+					marker.SetLast()
-+					defer marker.Clean(proc.Mp())
-+					batches = append(batches, marker)
-+				}
- 				pulled, ended := 0, false
- 				child := &lockRetryErrorChild{MockOperator: colexec.NewMockOperator().WithBatchs(batches).
- 					WithBatchCallback(func(index int) {
-@@ -163,7 +173,7 @@ func TestLockOpRetryBeforeOutput(t *testing.T) {
- 					require.Equal(t, 1, locks)
- 					lockedKeys = lockedKeys[:1]
- 				} else {
--					require.True(t, ended)
-+					require.Equal(t, !tc.feedback, ended)
- 					require.Equal(t, len(batches), pulled, "finish locking the input before retrying")
- 					require.Equal(t, 2, locks)
- 				}
-```
-
-**File**: `pkg/sql/plan/bind_insert.go` (modified, +11/-4)
-```diff
-@@ -155,7 +155,7 @@ func (builder *QueryBuilder) bindInsert(stmt *tree.Insert, bindCtx *BindContext)
- 
- 	irregularIndexes := getIrregularIndexes(tableDef)
- 
--	lastNodeID, colName2Idx, skipUniqueIdx, autoIncrementGeneratedColumn, err := builder.initInsertReplaceStmt(bindCtx, rowsForBinding, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false)
-+	lastNodeID, colName2Idx, skipUniqueIdx, autoIncrementGeneratedColumn, err := builder.initInsertReplaceStmt(bindCtx, rowsForBinding, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false, false)
- 	if err != nil {
- 		return 0, err
- 	}
-@@ -5676,7 +5676,7 @@ func (builder *QueryBuilder) stripGeneratedDefaultCols(astCols tree.IdentifierLi
- 	return newCols, &newRowsAST, nil
- }
- 
--func (builder *QueryBuilder) initInsertReplaceStmt(bindCtx *BindContext, astRows *tree.Select, astCols tree.IdentifierList, objRef *plan.ObjectRef, tableDef *plan.TableDef, isReplace bool, colRefAsDefault bool) (int32, map[string]int32, []bool, int32, error) {
-+func (builder *QueryBuilder) initInsertReplaceStmt(bindCtx *BindContext, astRows *tree.Select, astCols tree.IdentifierList, objRef *plan.ObjectRef, tableDef *plan.TableDef, isReplace, colRefAsDefault, cyclicReplace bool) (int32, map[string]int32, []bool, int32, error) {
- 	var (
- 		lastNodeID int32
- 		err        error
-@@ -5819,7 +5819,7 @@ func (builder *QueryBuilder) initInsertReplaceStmt(bindCtx *BindContext, astRows
- 	}
- 
- 	_, typedValues := rowsForInsert.Select.(*tree.ValuesClause)
--	return builder.appendInsertReplaceSourceCasts(bindCtx, lastNodeID, insertColumns, objRef, tableDef, isReplace, typedValues)
-+	return builder.appendInsertReplaceSourceCasts(bindCtx, lastNodeID, insertColumns, objRef, tableDef, isReplace, typedValues, cyclicReplace)
- }
- 
- // insertDecimalRadixAssignment uses the visible SELECT field rather than
-@@ -5888,7 +5888,7 @@ func (builder *QueryBuilder) castInsertSourceColumn(projExpr, sourceExpr *plan.E
- // pre-insert nodes (defaults, auto-increment, composite keys, ...) plus the
- // per-table dedup/write nodes. It is shared by single-table INSERT/REPLACE and
- // by every target of a multi-table INSERT.
--func (builder *QueryBuilder) appendInsertReplaceSourceCasts(bindCtx *BindContext, lastNodeID int32, insertColumns []string, objRef *plan.ObjectRef, tableDef *plan.TableDef, isReplace, typedValues bool) (int32, map[string]int32, []bool, int32, error) {
-+func (builder *QueryBuilder) appendInsertReplaceSourceCasts(bindCtx *BindContext, lastNodeID int32, insertColumns []string, objRef *plan.ObjectRef, tableDef *plan.TableDef, isReplace, typedValues, cyclicReplace bool) (int32, map[string]int32, []bool, int32, error) {
- 	var err error
- 	lastNode := builder.qry.Nodes[lastNodeID]
- 	if len(insertColumns) != len(lastNode.ProjectList) {
-@@ -5927,6 +5927,13 @@ func (builder *QueryBuilder) appendInsertReplaceSourceCasts(bindCtx *BindContext
- 		insertColToExpr[column] = projExpr
- 	}
- 
-+	if cyclicReplace {
-+		lastNodeID, err = builder.guardCyclicReplaceSource(bindCtx, lastNodeID)
-+		if err != nil {
-+			return 0, nil, nil, -1, err
-+		}
-+	}
-+
- 	if isReplace {
- 		lastNodeID, colName2Idx, skipUniqueIdx, err := builder.appendNodesForReplaceStmt(bindCtx, lastNodeID, tableDef, objRef, insertColToExpr)
- 		return lastNodeID, colName2Idx, skipUniqueIdx, -1, err
-```
-
-**File**: `pkg/sql/plan/bind_multi_insert.go` (modified, +1/-1)
-```diff
-@@ -588,7 +588,7 @@ func (builder *QueryBuilder) bindMultiInsertGroup(
- 			return err
- 		}
- 		lastNodeID, colName2Idx, skipUniqueIdx, autoIncrementGeneratedColumn, err = builder.appendInsertReplaceSourceCasts(
--			tCtx, lastNodeID, branch.insertColumns, objRef, tableDef, false, false)
-+			tCtx, lastNodeID, branch.insertColumns, objRef, tableDef, false, false, false)
- 		if err != nil {
- 			return err
- 		}
-```
-
-**File**: `pkg/sql/plan/bind_replace.go` (modified, +12/-3)
-```diff
-@@ -72,13 +72,17 @@ func (builder *QueryBuilder) bindReplace(stmt *tree.Replace, bindCtx *BindContex
- 	}
- 
- 	irregularIndexes := getIrregularIndexes(tableDef)
-+	cascade, err := builder.findCyclicReplaceCascade(bindCtx, dmlCtx.objRefs[0], tableDef)
-+	if err != nil {
-+		return 0, err
-+	}
- 
--	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, stmt.IsSetFormat)
-+	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, stmt.IsSetFormat, cascade != nil)
- 	if err != nil {
- 		return 0, err
- 	}
- 
--	return builder.appendDedupAndMultiUpdateNodesForBindReplace(bindCtx, dmlCtx, lastNodeID, colName2Idx, skipUniqueIdx, irregularIndexes)
-+	return builder.appendDedupAndMultiUpdateNodesForBindReplace(bindCtx, dmlCtx, lastNodeID, colName2Idx, skipUniqueIdx, irregularIndexes, cascade)
- }
- 
- func (builder *QueryBuilder) appendReplaceConflictLookup(
-@@ -486,6 +490,7 @@ func (builder *QueryBuilder) appendDedupAndMultiUpdateNodesForBindReplace(
- 	colName2Idx map[string]int32,
- 	skipUniqueIdx []bool,
- 	irregularIndexes []*plan.IndexDef,
-+	cascade *replaceCascadeGraph,
- ) (int32, error) {
- 	objRef := dmlCtx.objRefs[0]
- 	tableDef := dmlCtx.tableDefs[0]
-@@ -1352,7 +1357,11 @@ func (builder *QueryBuilder) appendDedupAndMultiUpdateNodesForBindReplace(
- 		delCtx.sourceStep = actionStep
- 		delCtx.rowIdPos = int(tableDef.Name2ColIndex[catalog.Row_ID])
- 		delCtx.skipTargetDelete = true
--		err := buildDeletePlans(builder.compCtx, builder, bindCtx, delCtx)
-+		if cascade != nil {
-+			err = builder.buildCyclicReplaceCascade(bindCtx, delCtx, actionTag, sharedStep, cascade)
-+		} else {
-+			err = buildDeletePlans(builder.compCtx, builder, bindCtx, delCtx)
-+		}
- 		putDmlPlanCtx(delCtx)
- 		if err != nil {
- 			return 0, err
-```
-
-**File**: `pkg/sql/plan/build_dml_util.go` (modified, +23/-18)
-```diff
-@@ -118,6 +118,7 @@ type dmlPlanCtx struct {
- 	// whose base-table delete is owned by another operator (modern REPLACE).
- 	// Recursive child actions still build their normal delete/update branches.
- 	skipTargetDelete               bool
-+	cascadeClosureResolved         bool
- 	preserveUpdateSourceProjection bool
- 	// fkSetNullColumns records columns that are unconditionally NULL in every
- 	// row of this recursive FK update source. An index representation that
-@@ -999,7 +1000,7 @@ func buildDeletePlans(ctx CompilerContext, builder *QueryBuilder, bindCtx *BindC
- 	// DELETE-driven updates lock their referenced keys during match discovery.
- 	isUpdate := delCtx.updateColLength > 0
- 	resolvedUpdate := isUpdate && builder.deleteFKActions != nil
--	if delCtx.isFkRecursionCall && len(delCtx.tableDef.RefChildTbls) > 0 && !resolvedUpdate {
-+	if delCtx.isFkRecursionCall && len(delCtx.tableDef.RefChildTbls) > 0 && !resolvedUpdate && !delCtx.cascadeClosureResolved {
- 		lockedSourceID := appendDeleteSourceScan()
- 		lockTag := delCtx.sourceTag
- 		var err error
-@@ -1165,7 +1166,7 @@ func buildDeletePlans(ctx CompilerContext, builder *QueryBuilder, bindCtx *BindC
- 	}
- 
- 	// if some table references to this table
--	if enabled && len(delCtx.tableDef.RefChildTbls) > 0 {
-+	if enabled && len(delCtx.tableDef.RefChildTbls) > 0 && !delCtx.cascadeClosureResolved {
- 		nameTypMap := make(map[string]*plan.Type)
- 		idNameMap := make(map[uint64]string)
- 		nameIdxMap := make(map[string]int32)
-@@ -2628,22 +2629,8 @@ func appendSelfReferCascadeSource(
- 	builder.preserveSinkProjection[recursiveSinkID] = struct{}{}
- 	recursiveSourceStep := builder.appendStep(recursiveSinkID)
- 
--	cteScanID := builder.appendNode(&Node{
--		NodeType: plan.Node_RECURSIVE_CTE,
--		SourceStep: []int32{
--			initialSourceStep,
--			recursiveSourceStep,
--		},
--		ProjectList:            getProjectionByLastNodeWithTag(builder, initialSinkID, cteTag),
--		BindingTags:            []int32{cteTag},
--		RecursiveUnionDistinct: true,
--	}, bindCtx)
--	cteSourceStep := int32(len(builder.qry.Steps))
--	builder.qry.Nodes[recursiveScanID].SourceStep[0] = cteSourceStep
--	cteSinkID := appendSinkNodeWithTag(builder, bindCtx, cteScanID, cteTag)
--	builder.qry.Nodes[cteSinkID].RecursiveSink = true
--	builder.preserveSinkProjection[cteSinkID] = struct{}{}
--	cteSourceStep = builder.appendStep(cteSinkID)
-+	cteSourceStep := builder.finishTaggedCascadeClosure(bindCtx, cteTag,
-+		[]int32{initialSourceStep, recursiveSourceStep}, []int32{recursiveScanID})
- 
- 	lastNodeID := builder.appendTaggedSinkScan(bindCtx, cteSourceStep, cteTag)
- 	if builder.preserveScanProjection == nil {
-@@ -2665,6 +2652,24 @@ func appendSelfReferCascadeSource(
- 	return lastNodeID, nil
- }
- 
-+// finishTaggedCascadeClosure gives self and cross-table cascades the same
-+// recursive UNION DISTINCT output and feedback wiring.
-+func (builder *QueryBuilder) finishTaggedCascadeClosure(bindCtx *BindContext, tag int32, steps, feedback []int32) int32 {
-+	anchor := builder.qry.Steps[steps[0]]
-+	read := builder.appendNode(&Node{
-+		NodeType: plan.Node_RECURSIVE_CTE, SourceStep: steps, RecursiveUnionDistinct: true,
-+		ProjectList: getProjectionByLastNodeWithTag(builder, anchor, tag), BindingTags: []int32{tag},
-+	}, bindCtx)
-+	sink := appendSinkNodeWithTag(builder, bindCtx, read, tag)
-+	builder.qry.Nodes[sink].RecursiveSink = true
-+	builder.preserveSinkProjection[sink] = struct{}{}
-+	source := builder.appendStep(sink)
-+	for _, scan := range feedback {
-+		builder.qry.Nodes[scan].SourceStep[0] = source
-+	}
-+	return source
-+}
-+
- // appendSelfReferCascadeSourceLocal builds the legacy DELETE recursive branch
- // after createQuery has already remapped the main query. Every expression uses
- // execution-local input positions; no later global-tag remap is available.
-```
-
-**File**: `pkg/sql/plan/build_replace_cascade.go` (added, +373/-0)
-```diff
-@@ -0,0 +1,373 @@
+@@ -0,0 +1,22 @@
 +// Copyright 2026 Matrix Origin
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -3236,780 +2464,19 @@ The fix covers cycles made entirely of `
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package plan
++package catalog
 +
-+import (
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+	"github.com/matrixorigin/matrixone/pkg/pb/plan"
-+	"github.com/matrixorigin/matrixone/pkg/sql/internal/materialized"
-+)
-+
-+type cascadeTable struct {
-+	ref *ObjectRef
-+	def *TableDef
-+}
-+
-+type replaceCascadeGraph struct {
-+	tables []cascadeTable
-+	edges  map[uint64][]updateParentForeignKey
-+}
-+
-+// Only cross-table cycles made entirely of CASCADE edges use snapshot closure.
-+func (builder *QueryBuilder) findCyclicReplaceCascade(
-+	bindCtx *BindContext, ref *ObjectRef, def *TableDef,
-+) (*replaceCascadeGraph, error) {
-+	if len(def.RefChildTbls) == 0 {
-+		return nil, nil
-+	}
-+	if enabled, err := IsForeignKeyChecksEnabled(builder.compCtx); err != nil || !enabled {
-+		return nil, err
-+	}
-+	tables := []cascadeTable{{ref, def}}
-+	edges := make(map[uint64][]updateParentForeignKey)
-+	active := make(map[uint64]bool)
-+	var cycle, otherAction bool
-+	var visit func(*TableDef) error
-+	visit = func(table *TableDef) error {
-+		active[table.TblId] = true
-+		defer delete(active, table.TblId)
-+		cols := make(map[uint64]struct{}, len(table.Cols))
-+		for _, col := range table.Cols {
-+			cols[col.ColId] = struct{}{}
-+		}
-+		children, err := builder.collectUpdateForeignKeyEdges(bindCtx, table, cols, false)
-+		if err != nil {
-+			return err
-+		}
-+		edges[table.TblId] = children
-+		for _, edge := range children {
-+			child := edge.childTableDef
-+			if edge.fk.OnDelete != plan.ForeignKeyDef_CASCADE {
-+				otherAction = true
-+				continue
-+			}
-+			if active[child.TblId] && child.TblId != table.TblId {
-+				cycle = true
-+			}
-+			if _, seen := edges[child.TblId]; !seen {
-+				tables = append(tables, cascadeTable{edge.childObjRef, child})
-+				if err := visit(child); err != nil {
-+					return err
-+				}
-+			}
-+		}
-+		return nil
-+	}
-+	if err := visit(def); err != nil || !cycle || otherAction {
-+		return nil, err
-+	}
-+	return &replaceCascadeGraph{tables: tables, edges: edges}, nil
-+}
-+
-+func (builder *QueryBuilder) guardCyclicReplaceSource(bindCtx *BindContext, inputID int32) (int32, error) {
-+	ctx := builder.GetContext()
-+	count, err := BindFuncExprImplByPlanExpr(ctx, "count", []*Expr{makePlan2Int64ConstExprWithType(1)})
-+	if err != nil {
-+		return 0, err
-+	}
-+	tag := builder.genNewBindTag()
-+	atMostOne, err := BindFuncExprImplByPlanExpr(ctx, "<=", []*Expr{
-+		GetColExpr(count.Typ, tag, 0), makePlan2Int64ConstExprWithType(1),
-+	})
-+	if err != nil {
-+		return 0, err
-+	}
-+	check, err := BindFuncExprImplByPlanExpr(ctx, "assert", []*Expr{
-+		atMostOne,
-+		makePlan2StringConstExprWithType("multi-row REPLACE on cyclic foreign key CASCADE"),
-+		makePlan2StringConstExprWithType("unsupported_dml"),
-+	})
-+	if err != nil {
-+		return 0, err
-+	}
-+
-+	// Count at most two offered rows before defaults, auto-increment and
-+	// conflict lookup. The whole partition must be read before any row passes.
-+	// A separate LIMIT preserves pagination already bound on the source.
-+	limited := builder.appendNode(&plan.Node{
-+		NodeType: plan.Node_SORT, Children: []int32{inputID}, Limit: makePlan2Uint64ConstExprWithType(2),
-+	}, bindCtx)
-+	window := builder.appendNode(&plan.Node{
-+		NodeType: plan.Node_WINDOW, Children: []int32{limited}, BindingTags: []int32{tag},
-+		WinSpecList: []*Expr{{
-+			Typ: count.Typ,
-+			Expr: &plan.Expr_W{W: &plan.WindowSpec{
-+				WindowFunc: count,
-+				Name:       "count",
-+				Frame: &plan.FrameClause{
-+					Type:  plan.FrameClause_ROWS,
-+					Start: &plan.FrameBound{Type: plan.FrameBound_PRECEDING, UnBounded: true},
-+					End:   &plan.FrameBound{Type: plan.FrameBound_FOLLOWING, UnBounded: true},
-+				},
-+			}},
-+		}},
-+	}, bindCtx)
-+	return builder.appendNode(&plan.Node{
-+		NodeType: plan.Node_ASSERT, Children: []int32{window}, FilterList: []*Expr{check},
-+	}, bindCtx), nil
-+}
-+
-+// Discover (table ID, row ID) pairs before assigning one delete writer per table.
-+func (builder *QueryBuilder) buildCyclicReplaceCascade(
-+	bindCtx *BindContext, root *dmlPlanCtx, rootTag, replaceStep int32, graph *replaceCascadeGraph,
-+) error {
-+	tables, edges := graph.tables, graph.edges
-+
-+	// These streams feed both discovery and the writes that depend on it.
-+	builder.qry.Nodes[builder.qry.Steps[root.sourceStep]].ExtraOptions = materialized.CTESinkOption
-+	builder.qry.Nodes[builder.qry.Steps[replaceStep]].ExtraOptions = materialized.CTESinkOption
-+	cteTag :=
++// SchemaEvolutionAdmissionSQL selects the catalog identity of the publication
++// registry. Source consumers lock this row FOR SHARE in the transaction that
++// records their coverage. Schema layout writers use FOR UPDATE on the same row.
++// This row is distinct from the SNAPSHOT and View lifecycle keys.
++const SchemaEvolutionAdmissionSQL = "select rel_id from mo_catalog.mo_tables " +
++	"where account_id = 0 and reldatabase = 'mo_catalog' and relname = 'mo_pubs'"
 ```
 
-**File**: `pkg/sql/plan/index_table_dml_test.go` (modified, +13/-13)
+**File**: `pkg/cdc/task_creation_sql.go` (added, +422/-0)
 ```diff
-@@ -150,7 +150,7 @@ func TestAppendDedupAndMultiUpdateNodesForBindInsert_CompositeUniqueLockKeyMater
- 	dmlCtx.tableDefs = []*planpb.TableDef{tableDef}
- 
- 	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
--		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false,
-+		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false, false,
- 	)
- 	require.NoError(t, err)
- 
-@@ -190,7 +190,7 @@ func TestAppendDedupAndMultiUpdateNodesForBindInsert_SingleUniqueMissingCol(t *t
- 	dmlCtx.tableDefs = []*planpb.TableDef{tableDef}
- 
- 	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
--		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false,
-+		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false, false,
- 	)
- 	require.NoError(t, err)
- 
-@@ -223,7 +223,7 @@ func TestAppendDedupAndMultiUpdateNodesForBindInsert_CompositeUniqueMissingPartI
- 	dmlCtx.tableDefs = []*planpb.TableDef{tableDef}
- 
- 	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
--		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false,
-+		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false, false,
- 	)
- 	require.NoError(t, err)
- 
-@@ -264,7 +264,7 @@ func TestAppendDedupAndMultiUpdateNodesForBindInsert_CompositeUniqueMissingPartI
- 	dmlCtx.tableDefs = []*planpb.TableDef{tableDef}
- 
- 	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
--		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false,
-+		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false, false,
- 	)
- 	require.NoError(t, err)
- 
-@@ -303,7 +303,7 @@ func TestAppendDedupAndMultiUpdateNodesForBindInsert_SecondaryIndexMissingPart(t
- 	dmlCtx.tableDefs = []*planpb.TableDef{tableDef}
- 
- 	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
--		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false,
-+		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], false, false, false,
- 	)
- 	require.NoError(t, err)
- 
-@@ -475,12 +475,12 @@ func TestBindReplaceWithUniqueSecondaryIndex(t *testing.T) {
- 	require.True(t, hasUnique, "dept table is expected to have a unique secondary index")
- 
- 	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
--		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, false,
-+		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, false, false,
- 	)
- 	require.NoError(t, err)
- 
- 	rootID, err := builder.appendDedupAndMultiUpdateNodesForBindReplace(
--		bindCtx, dmlCtx, lastNodeID, colName2Idx, skipUniqueIdx, nil,
-+		bindCtx, dmlCtx, lastNodeID, colName2Idx, skipUniqueIdx, nil, nil,
- 	)
- 	require.NoError(t, err)
- 	require.NotZero(t, rootID)
-@@ -511,12 +511,12 @@ func TestBindReplaceWithCompositeUniqueIndex(t *testing.T) {
- 	dmlCtx.tableDefs = []*planpb.TableDef{tableDef}
- 
- 	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
--		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, false,
-+		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, false, false,
- 	)
- 	require.NoError(t, err)
- 
- 	rootID, err := builder.appendDedupAndMultiUpdateNodesForBindReplace(
--		bindCtx, dmlCtx, lastNodeID, colName2Idx, skipUniqueIdx, nil,
-+		bindCtx, dmlCtx, lastNodeID, colName2Idx, skipUniqueIdx, nil, nil,
- 	)
- 	require.NoError(t, err)
- 	require.NotZero(t, rootID)
-@@ -546,14 +546,14 @@ func TestBindReplaceSkipsUniqueIndexForStaticNull(t *testing.T) {
- 	require.True(t, tableDef.Indexes[0].Unique)
- 
- 	lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
--		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, false,
-+		bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, false, false,
- 	)
- 	require.NoError(t, err)
- 	require.Len(t, skipUniqueIdx, 1)
- 	require.True(t, skipUniqueIdx[0], "unique index should be skipped when a UK part is static NULL")
- 
- 	rootID, err := builder.appendDedupAndMultiUpdateNodesForBindReplace(
--		bindCtx, dmlCtx, lastNodeID, colName2Idx, skipUniqueIdx, getIrregularIndexes(tableDef),
-+		bindCtx, dmlCtx, lastNodeID, colName2Idx, skipUniqueIdx, getIrregularIndexes(tableDef), nil,
- 	)
- 	require.NoError(t, err)
- 	require.NotZero(t, rootID)
-@@ -608,14 +608,14 @@ func TestBindReplaceSkipsCompositeUniqueIndexForAnyStaticNull(t *testing.T) {
- 			require.True(t, tableDef.Indexes[0].Unique)
- 
- 			lastNodeID, colName2Idx, skipUniqueIdx, _, err := builder.initInsertReplaceStmt(
--				bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0], dmlCtx.tableDefs[0], true, false,
-+				bindCtx, stmt.Rows, stmt.Columns, dmlCtx.objRefs[0]
-```
-
----
-
-### Incident Patch 3: `625f83b4` (2026-12-13)
-**Commit Message**: fix(shuffle): record the shuffle's blocking waits as wait time (#34512)
-
-## What type of PR is this?
-
-- [ ] API-change
-- [x] BUG
-- [ ] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [ ] Test and CI
-- [ ] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-Fixes #34511
-
-## What this PR does / why we need it:
-
-A local shuffle's consumer blocks until its producer has a batch, but never recorded that wait. The idle time counted as active time, so `EXPLAIN ANALYZE` added it to the `timeConsumed` of the join or aggregate above the shuffle. On TPC-H SF100 Q21 the joins reported 34.1 s, where a CPU profile shows about 4.0 s. The same number feeds the statement's CPU time and CU.
-
-- **Waits:** the operator's three blocking waits are now wait time: the local consumer (`callLocal`), a synchronous worker waiting for the other workers, and one waiting for room in the pool.
-- **Producer work:** the producer goroutine's partitioning (key evaluation, hashing or range lookup, writing to the pool) was not measured; it was hidden in the consumer's wait. It is now timed and added to the shuffle's active time in `Reset`, after the producer has been joined, where its row counts are already merged. The 
-
-**File**: `pkg/sql/colexec/shuffle/shuffle.go` (modified, +66/-17)
-```diff
-@@ -21,6 +21,7 @@ import (
- 	"fmt"
- 	"math"
- 	"slices"
-+	"time"
- 
- 	"github.com/matrixorigin/matrixone/pkg/common/hashmap/keycodec"
- 	moerr "github.com/matrixorigin/matrixone/pkg/common/moerr"
-@@ -31,6 +32,7 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/container/vector"
- 	"github.com/matrixorigin/matrixone/pkg/pb/plan"
- 	"github.com/matrixorigin/matrixone/pkg/sql/colexec"
-+	"github.com/matrixorigin/matrixone/pkg/util/resource"
- 	"github.com/matrixorigin/matrixone/pkg/vm"
- 	routing "github.com/matrixorigin/matrixone/pkg/vm/engine/shuffle"
- 	"github.com/matrixorigin/matrixone/pkg/vm/message"
-@@ -164,6 +166,9 @@ func (shuffle *Shuffle) Call(proc *process.Process) (vm.CallResult, error) {
- 
- func (shuffle *Shuffle) callSynchronous(proc *process.Process) (vm.CallResult, error) {
- 	analyzer := shuffle.OpAnalyzer
-+	defer func() {
-+		process.StopAnalyzerWaitDuration(analyzer, shuffle.takeLockWait(), resource.WaitOther)
-+	}()
- 
- 	// Put old buf back to pool after cleaning data
- 	if shuffle.ctr.buf != nil {
-@@ -172,9 +177,12 @@ func (shuffle *Shuffle) callSynchronous(proc *process.Process) (vm.CallResult, e
- 		shuffle.ctr.buf = nil
- 	}
- 
--	getFull := shuffle.ctr.shufflePool.getAnyFullBatch
--	getLast := shuffle.ctr.shufflePool.getAnyStoppedBatch
--	wait := func() { shuffle.ctr.shufflePool.waitAnyBatchOrEnd(proc) }
-+	getFull := func() *batch.Batch { return shuffle.ctr.shufflePool.getAnyFullBatch(&shuffle.ctr.lockWait) }
-+	getLast := func() *batch.Batch { return shuffle.ctr.shufflePool.getAnyStoppedBatch(&shuffle.ctr.lockWait) }
-+	wait := func() {
-+		defer analyzer.WaitStop(time.Now())
-+		shuffle.ctr.shufflePool.waitAnyBatchOrEnd(proc)
-+	}
- 
- 	for {
- 		result := vm.NewCallResult()
-@@ -205,10 +213,7 @@ func (shuffle *Shuffle) callSynchronous(proc *process.Process) (vm.CallResult, e
- 				result.Batch = tmpBat
- 				return result, nil
- 			}
--			select {
--			case <-spaceWaiter:
--			case <-shuffle.ctr.shufflePool.endingWaiter:
--			case <-proc.Ctx.Done():
-+			if !shuffle.waitSpace(proc, spaceWaiter) {
- 				return vm.CancelResult, nil
- 			}
- 			continue
-@@ -274,42 +279,74 @@ func (shuffle *Shuffle) callSynchronous(proc *process.Process) (vm.CallResult, e
- 	}
- }
- 
-+// waitSpace blocks until the pool has room for the pending batch or is ending.
-+// It returns false when the pipeline is canceled.
-+func (shuffle *Shuffle) waitSpace(proc *process.Process, spaceWaiter <-chan struct{}) bool {
-+	defer shuffle.OpAnalyzer.WaitStop(time.Now())
-+	select {
-+	case <-spaceWaiter:
-+	case <-shuffle.ctr.shufflePool.endingWaiter:
-+	case <-proc.Ctx.Done():
-+		return false
-+	}
-+	return true
-+}
-+
- // callLocal is the consumer half of the fixed-bucket local exchange. Its
- // producer runs independently, so bounded pool writes cannot prevent this
- // goroutine from draining its bucket, including when local shuffles nest.
- func (shuffle *Shuffle) callLocal(proc *process.Process) (vm.CallResult, error) {
-+	// ctr.lockWait belongs to the producer goroutine.
-+	var lockWait time.Duration
-+	defer func() {
-+		process.StopAnalyzerWaitDuration(shuffle.OpAnalyzer, lockWait, resource.WaitOther)
-+	}()
- 	shuffle.releasePreviousLocalBatch(proc)
- 	shuffle.startLocalProducer(proc)
- 
- 	for {
--		if bat := shuffle.ctr.shufflePool.getFullBatch(shuffle.CurrentShuffleIdx); bat != nil {
-+		if bat := shuffle.ctr.shufflePool.getFullBatch(shuffle.CurrentShuffleIdx, &lockWait); bat != nil {
- 			return shuffle.returnLocalBatch(proc, bat, true)
- 		}
- 
- 		if shuffle.ctr.shufflePool.allStop() {
- 			if err := shuffle.ctr.shufflePool.terminalError(); err != nil {
- 				return vm.CancelResult, err
- 			}
--			if bat := shuffle.ctr.shufflePool.getStoppedBatch(shuffle.CurrentShuffleIdx); bat != nil {
-+			if bat := shuffle.ctr.shufflePool.getStoppedBatch(shuffle.CurrentShuffleIdx, &lockWait); bat != nil {
- 				return shuffle.returnLocalBatch(proc, bat, true)
- 			}
- 			return vm.CancelResult, nil
- 		}
- 
--		select {
--		case handoff := <-shuffle.ctr.directBatches:
-+		handoff, stopped, err := shuffle.waitLocalBatch(proc)
-+		if stopped {
-+			return vm.CancelResult, err
-+		}
-+		if handoff.bat != nil {
- 			shuffle.ctr.directAck = handoff.ack
- 			return shuffle.returnLocalBatch(proc, handoff.bat, false)
--		case <-shuffle.ctr.shufflePool.batchWaiters[shuffle.CurrentShuffleIdx]:
--		case <-shuffle.ctr.shufflePool.endingWaiters[shuffle.CurrentShuffleIdx]:
--		case <-shuffle.ctr.consumerDone:
--			return vm.CancelResult, nil
--		case <-proc.Ctx.Done():
--			return vm.CancelResult, context.Cause(proc.Ctx)
- 		}
- 	}
- }
- 
-+// waitLocalBatch blocks until this bucket has a batch or the pool is ending.
-+// The producer runs concurrently, so the time spent here is wait time, not
-+// work of this operator. handoff is empty when the batch is in the pool.
-+func (shuffle *Shuffle) waitLocalBatch(proc *process.Process) (handoff directHandoff, stopped bool, err error) {
-+	defer shuffle.OpAnalyzer.WaitStop(time.Now())
-+	select {
-+	case handoff = <-shuffle.ctr.directBatches:
-+	case <-shuffle.ctr.shufflePool.batchWai
-```
-
-**File**: `pkg/sql/colexec/shuffle/shuffle_test.go` (modified, +2/-2)
-```diff
-@@ -865,7 +865,7 @@ func TestEvalAndShuffleConstRoutesForeignBucketThroughPool(t *testing.T) {
- 	require.NoError(t, err)
- 	require.Nil(t, output)
- 	require.Empty(t, arg.ctr.sels[0], "whole-bucket routing must not construct identity indices")
--	pooled := arg.ctr.shufflePool.getLastBatch(0)
-+	pooled := arg.ctr.shufflePool.getLastBatch(0, nil)
- 	require.NotNil(t, pooled)
- 	require.Equal(t, int32(0), pooled.ShuffleIDX)
- 	require.Equal(t, input.RowCount(), pooled.RowCount())
-@@ -939,7 +939,7 @@ func TestEvalAndShuffleSingleBucketExpressionRoutesForeignBucketThroughPool(t *t
- 	output, err := arg.evalAndShuffle(input, proc)
- 	require.NoError(t, err)
- 	require.Nil(t, output)
--	pooled := arg.ctr.shufflePool.getLastBatch(targetBucket)
-+	pooled := arg.ctr.shufflePool.getLastBatch(targetBucket, nil)
- 	require.NotNil(t, pooled)
- 	require.Equal(t, targetBucket, pooled.ShuffleIDX)
- 	require.Equal(t, input.RowCount(), pooled.RowCount())
-```
-
-**File**: `pkg/sql/colexec/shuffle/shufflepool.go` (modified, +41/-20)
-```diff
-@@ -19,6 +19,7 @@ import (
- 	"math"
- 	"sync"
- 	"sync/atomic"
-+	"time"
- 	"unsafe"
- 
- 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-@@ -746,8 +747,11 @@ func (sp *ShufflePool) publishReady(bucket int32, count int) {
- 	}
- }
- 
--func (sp *ShufflePool) getFullBatch(shuffleIDX int32) *batch.Batch {
--	sp.batchLocks[shuffleIDX].Lock()
-+// The functions that take batches out of the pool add the time they were
-+// blocked on bucket locks to lockWait, as tryWriteMode does.
-+
-+func (sp *ShufflePool) getFullBatch(shuffleIDX int32, lockWait *time.Duration) *batch.Batch {
-+	sp.lockBucket(int(shuffleIDX), lockWait)
- 	var bat *batch.Batch
- 	if !sp.closed[shuffleIDX] {
- 		bat = sp.popReadyBatchLocked(shuffleIDX)
-@@ -759,7 +763,7 @@ func (sp *ShufflePool) getFullBatch(shuffleIDX int32) *batch.Batch {
- 	return bat
- }
- 
--func (sp *ShufflePool) getAnyFullBatch() *batch.Batch {
-+func (sp *ShufflePool) getAnyFullBatch(lockWait *time.Duration) *batch.Batch {
- 	if !sp.drainAll {
- 		return nil
- 	}
-@@ -769,7 +773,7 @@ func (sp *ShufflePool) getAnyFullBatch() *batch.Batch {
- 		case <-sp.anyBatchWaiter:
- 		default:
- 		}
--		bat := sp.popReadyBatch(bucket)
-+		bat := sp.popReadyBatch(bucket, lockWait)
- 		if len(sp.readyBuckets) > 0 {
- 			sp.notifyAnyBatch()
- 		}
-@@ -779,8 +783,8 @@ func (sp *ShufflePool) getAnyFullBatch() *batch.Batch {
- 	}
- }
- 
--func (sp *ShufflePool) popReadyBatch(bucket int32) *batch.Batch {
--	sp.batchLocks[bucket].Lock()
-+func (sp *ShufflePool) popReadyBatch(bucket int32, lockWait *time.Duration) *batch.Batch {
-+	sp.lockBucket(int(bucket), lockWait)
- 	bat := sp.popReadyBatchLocked(bucket)
- 	sp.batchLocks[bucket].Unlock()
- 	if bat == nil {
-@@ -806,8 +810,8 @@ func (sp *ShufflePool) popReadyBatchLocked(bucket int32) *batch.Batch {
- 	return bat
- }
- 
--func (sp *ShufflePool) getLastBatch(shuffleIDX int32) *batch.Batch {
--	sp.batchLocks[shuffleIDX].Lock()
-+func (sp *ShufflePool) getLastBatch(shuffleIDX int32, lockWait *time.Duration) *batch.Batch {
-+	sp.lockBucket(int(shuffleIDX), lockWait)
- 	defer sp.batchLocks[shuffleIDX].Unlock()
- 	if sp.closed[shuffleIDX] {
- 		return nil
-@@ -823,28 +827,28 @@ func (sp *ShufflePool) getLastBatch(shuffleIDX int32) *batch.Batch {
- 	return nil
- }
- 
--func (sp *ShufflePool) getStoppedBatch(shuffleIDX int32) *batch.Batch {
-+func (sp *ShufflePool) getStoppedBatch(shuffleIDX int32, lockWait *time.Duration) *batch.Batch {
- 	// The caller's earlier ready check can race with the final publication.
- 	// Once all producers stop, recheck ready batches before draining tails.
--	if bat := sp.getFullBatch(shuffleIDX); bat != nil {
-+	if bat := sp.getFullBatch(shuffleIDX, lockWait); bat != nil {
- 		return bat
- 	}
--	return sp.getLastBatch(shuffleIDX)
-+	return sp.getLastBatch(shuffleIDX, lockWait)
- }
- 
--func (sp *ShufflePool) getAnyStoppedBatch() *batch.Batch {
-+func (sp *ShufflePool) getAnyStoppedBatch(lockWait *time.Duration) *batch.Batch {
- 	// Claim the ready token normally; getAnyLastBatch must not steal a full
- 	// batch whose token another consumer has already claimed.
--	if bat := sp.getAnyFullBatch(); bat != nil {
-+	if bat := sp.getAnyFullBatch(lockWait); bat != nil {
- 		return bat
- 	}
--	return sp.getAnyLastBatch()
-+	return sp.getAnyLastBatch(lockWait)
- }
- 
- // getLastPartialBatch claims only a non-ready tail. Full batches remain owned
- // by their ready queue tokens, including tokens already claimed by a consumer.
--func (sp *ShufflePool) getLastPartialBatch(shuffleIDX, producer int32) *batch.Batch {
--	sp.batchLocks[shuffleIDX].Lock()
-+func (sp *ShufflePool) getLastPartialBatch(shuffleIDX, producer int32, lockWait *time.Duration) *batch.Batch {
-+	sp.lockBucket(int(shuffleIDX), lockWait)
- 	defer sp.batchLocks[shuffleIDX].Unlock()
- 	bs := sp.batchSets[shuffleIDX][producer]
- 	if bs.Length() == bs.ReadyCount() {
-@@ -855,7 +859,7 @@ func (sp *ShufflePool) getLastPartialBatch(shuffleIDX, producer int32) *batch.Ba
- 	return bat
- }
- 
--func (sp *ShufflePool) getAnyLastBatch() *batch.Batch {
-+func (sp *ShufflePool) getAnyLastBatch(lockWait *time.Duration) *batch.Batch {
- 	producerLanes := uint32(max(1, int(sp.maxHolders)))
- 	if sp.producerBatchMaxRows < objectio.BlockMaxRows {
- 		producerLanes++ // include the shared same-provenance tail
-@@ -868,7 +872,7 @@ func (sp *ShufflePool) getAnyLastBatch() *batch.Batch {
- 		}
- 		bucket := int32(idx / producerLanes)
- 		producer := int32(idx % producerLanes)
--		if bat := sp.getLastPartialBatch(bucket, producer); bat != nil {
-+		if bat := sp.getLastPartialBatch(bucket, producer, lockWait); bat != nil {
- 			return bat
- 		}
- 	}
-@@ -899,15 +903,32 @@ func (sp *ShufflePool) tryWrite(
- 	startOffset int,
- 	proc *process.Process,
- ) (nextPosition int, nextOffset int, wait <-chan struct{}, done bool, err error) {
--	return sp.tryWriteMode(srcBatch, sels, producer, startPosition, startOffset, false, proc)
-+	return sp.tryWriteMode(srcBatch, sels, producer, startPosition, startOffset, false, nil, proc)
-+}
-+
-+// lockBucket locks a bucket and adds the time it was blocked to lockWai
-```
-
-**File**: `pkg/sql/colexec/shuffle/shufflepool_rotation_test.go` (modified, +10/-10)
-```diff
-@@ -84,7 +84,7 @@ func TestShufflePoolRotatedMixedResume(t *testing.T) {
- 				require.Equal(t, 4, offset)
- 				require.NotNil(t, waiter)
- 				physical := int32((1 + position) % 3)
--				consume(physical, sp.getFullBatch(physical))
-+				consume(physical, sp.getFullBatch(physical, nil))
- 				select {
- 				case <-waiter:
- 				default:
-@@ -105,10 +105,10 @@ func TestShufflePoolRotatedMixedResume(t *testing.T) {
- 			require.Zero(t, offset)
- 			require.Nil(t, waiter)
- 			for bucket := int32(0); bucket < 3; bucket++ {
--				for output := sp.getFullBatch(bucket); output != nil; output = sp.getFullBatch(bucket) {
-+				for output := sp.getFullBatch(bucket, nil); output != nil; output = sp.getFullBatch(bucket, nil) {
- 					consume(bucket, output)
- 				}
--				if output := sp.getLastBatch(bucket); output != nil {
-+				if output := sp.getLastBatch(bucket, nil); output != nil {
- 					consume(bucket, output)
- 				}
- 				var want []int64
-@@ -133,24 +133,24 @@ func TestShufflePoolWholeResumeKeepsPhysicalBucket(t *testing.T) {
- 		got = append(got, vector.MustFixedColNoTypeCheck[int64](output.Vecs[0])...)
- 		sp.discardBatch(output, proc.Mp())
- 	}
--	position, offset, waiter, done, err := sp.tryWriteMode(input, nil, 1, 2, 0, true, proc)
-+	position, offset, waiter, done, err := sp.tryWriteMode(input, nil, 1, 2, 0, true, nil, proc)
- 	require.NoError(t, err)
- 	for !done {
- 		require.Equal(t, 2, position)
- 		require.NotNil(t, waiter)
--		consume(sp.getFullBatch(2))
--		position, offset, waiter, done, err = sp.tryWriteMode(input, nil, 1, position, offset, true, proc)
-+		consume(sp.getFullBatch(2, nil))
-+		position, offset, waiter, done, err = sp.tryWriteMode(input, nil, 1, position, offset, true, nil, proc)
- 		require.NoError(t, err)
- 	}
--	for output := sp.getFullBatch(2); output != nil; output = sp.getFullBatch(2) {
-+	for output := sp.getFullBatch(2, nil); output != nil; output = sp.getFullBatch(2, nil) {
- 		consume(output)
- 	}
--	if output := sp.getLastBatch(2); output != nil {
-+	if output := sp.getLastBatch(2, nil); output != nil {
- 		consume(output)
- 	}
- 	require.Equal(t, []int64{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, got)
- 	for bucket := int32(0); bucket < 2; bucket++ {
--		require.Nil(t, sp.getFullBatch(bucket))
--		require.Nil(t, sp.getLastBatch(bucket))
-+		require.Nil(t, sp.getFullBatch(bucket, nil))
-+		require.Nil(t, sp.getLastBatch(bucket, nil))
- 	}
- }
-```
-
-**File**: `pkg/sql/colexec/shuffle/shufflepool_test.go` (modified, +34/-34)
-```diff
-@@ -91,11 +91,11 @@ func TestShufflePoolStopDrainsReadyPublishedAfterEmptyRead(t *testing.T) {
- 
- 			var readReady, readStopped func() *batch.Batch
- 			if tc.drainAll {
--				readReady = sp.getAnyFullBatch
--				readStopped = sp.getAnyStoppedBatch
-+				readReady = func() *batch.Batch { return sp.getAnyFullBatch(nil) }
-+				readStopped = func() *batch.Batch { return sp.getAnyStoppedBatch(nil) }
- 			} else {
--				readReady = func() *batch.Batch { return sp.getFullBatch(0) }
--				readStopped = func() *batch.Batch { return sp.getStoppedBatch(0) }
-+				readReady = func() *batch.Batch { return sp.getFullBatch(0, nil) }
-+				readStopped = func() *batch.Batch { return sp.getStoppedBatch(0, nil) }
- 			}
- 
- 			// The producer may publish its last full batch after this empty read
-@@ -138,12 +138,12 @@ func TestShufflePoolDrainAllBucketsIsFair(t *testing.T) {
- 	}
- 
- 	for expected := int32(0); expected < 3; expected++ {
--		bat := sp.getAnyLastBatch()
-+		bat := sp.getAnyLastBatch(nil)
- 		require.NotNil(t, bat)
- 		require.Equal(t, expected, bat.ShuffleIDX)
- 		bat.Clean(proc.Mp())
- 	}
--	require.Nil(t, sp.getAnyLastBatch())
-+	require.Nil(t, sp.getAnyLastBatch(nil))
- 	sp.abort(proc.Mp())
- 	require.Equal(t, int64(0), proc.Mp().CurrNB())
- }
-@@ -217,7 +217,7 @@ func TestShufflePoolBoundsReadyBatchesAndResumes(t *testing.T) {
- 	require.Equal(t, sp.readyLimit, sp.readyCount)
- 
- 	for !done {
--		first := sp.getAnyFullBatch()
-+		first := sp.getAnyFullBatch(nil)
- 		require.NotNil(t, first)
- 		sp.discardBatch(first, proc.Mp())
- 		select {
-@@ -232,10 +232,10 @@ func TestShufflePoolBoundsReadyBatchesAndResumes(t *testing.T) {
- 	require.True(t, done)
- 	require.LessOrEqual(t, sp.readyCount, sp.readyLimit)
- 
--	for bat := sp.getAnyFullBatch(); bat != nil; bat = sp.getAnyFullBatch() {
-+	for bat := sp.getAnyFullBatch(nil); bat != nil; bat = sp.getAnyFullBatch(nil) {
- 		sp.discardBatch(bat, proc.Mp())
- 	}
--	last := sp.getAnyLastBatch()
-+	last := sp.getAnyLastBatch(nil)
- 	if last != nil {
- 		sp.discardBatch(last, proc.Mp())
- 	}
-@@ -253,13 +253,13 @@ func TestShufflePoolWholeBucketResumesWithoutSelection(t *testing.T) {
- 	require.True(t, sp.hold())
- 	input := testutil.NewBatch([]types.Type{types.T_int64.ToType()}, false, objectio.BlockMaxRows*4, proc.Mp())
- 	defer input.Clean(proc.Mp())
--	bucket, offset, waiter, done, err := sp.tryWriteMode(input, nil, 0, 0, 0, true, proc)
-+	bucket, offset, waiter, done, err := sp.tryWriteMode(input, nil, 0, 0, 0, true, nil, proc)
- 	require.NoError(t, err)
- 	require.False(t, done)
- 	require.Equal(t, objectio.BlockMaxRows*2, offset)
- 	rows := 0
- 	for !done {
--		ready := sp.getAnyFullBatch()
-+		ready := sp.getAnyFullBatch(nil)
- 		require.NotNil(t, ready)
- 		rows += ready.RowCount()
- 		sp.discardBatch(ready, proc.Mp())
-@@ -268,14 +268,14 @@ func TestShufflePoolWholeBucketResumesWithoutSelection(t *testing.T) {
- 		default:
- 			t.Fatal("freeing a ready batch did not wake the range writer")
- 		}
--		bucket, offset, waiter, done, err = sp.tryWriteMode(input, nil, 0, bucket, offset, true, proc)
-+		bucket, offset, waiter, done, err = sp.tryWriteMode(input, nil, 0, bucket, offset, true, nil, proc)
- 		require.NoError(t, err)
- 	}
--	for ready := sp.getAnyFullBatch(); ready != nil; ready = sp.getAnyFullBatch() {
-+	for ready := sp.getAnyFullBatch(nil); ready != nil; ready = sp.getAnyFullBatch(nil) {
- 		rows += ready.RowCount()
- 		sp.discardBatch(ready, proc.Mp())
- 	}
--	if last := sp.getAnyLastBatch(); last != nil {
-+	if last := sp.getAnyLastBatch(nil); last != nil {
- 		rows += last.RowCount()
- 		sp.discardBatch(last, proc.Mp())
- 	}
-@@ -320,14 +320,14 @@ func TestShufflePoolKeepsIndependentProducerTails(t *testing.T) {
- 
- 	require.Zero(t, sp.readyCount,
- 		"switching producers must not publish their independent partial tails")
--	require.Nil(t, sp.getFullBatch(0))
-+	require.Nil(t, sp.getFullBatch(0, nil))
- 	for range inputs {
--		tail := sp.getLastBatch(0)
-+		tail := sp.getLastBatch(0, nil)
- 		require.NotNil(t, tail)
- 		require.Equal(t, 2, tail.RowCount())
- 		sp.discardBatch(tail, mp)
- 	}
--	require.Nil(t, sp.getLastBatch(0))
-+	require.Nil(t, sp.getLastBatch(0, nil))
- 
- 	fullSels := make([]int64, objectio.BlockMaxRows)
- 	for producer, input := range inputs {
-@@ -350,12 +350,12 @@ func TestShufflePoolKeepsIndependentProducerTails(t *testing.T) {
- 	}
- 	require.Equal(t, 2, sp.readyCount)
- 	for range inputs {
--		output := sp.getFullBatch(0)
-+		output := sp.getFullBatch(0, nil)
- 		require.NotNil(t, output)
- 		require.Equal(t, objectio.BlockMaxRows, output.RowCount())
- 		sp.discardBatch(output, mp)
- 	}
--	require.Nil(t, sp.getFullBatch(0))
-+	require.Nil(t, sp.getFullBatch(0, nil))
- 	require.Zero(t, sp.readyCount)
- }
- 
-@@ -373,9 +373,9 @@ func TestShufflePoolMatchingProducersCoalesce(t *testing.T) {
- 			defer proc.Free()
- 			sp := NewShufflePool(1, producers, tc.drainAll)
- 			defer sp.abort(proc.Mp())
--			getFull := func() *batch.Batch { return sp.getFullBatch(0) }
-+			getFull := func() *batch.Batch { return sp.getFullBatch(0, nil) }
- 			if 
-```
-
-**File**: `pkg/sql/colexec/shuffle/types.go` (modified, +10/-0)
-```diff
-@@ -17,6 +17,7 @@ package shuffle
- import (
- 	"context"
- 	"sync"
-+	"time"
- 
- 	"github.com/matrixorigin/matrixone/pkg/common/mpool"
- 	"github.com/matrixorigin/matrixone/pkg/common/reuse"
-@@ -116,6 +117,12 @@ type container struct {
- 	producerDone    chan struct{}
- 	producerRows    int64
- 	producerSize    int64
-+	// producerActive is the producer's own partitioning time. The analyzer
-+	// belongs to the consumer goroutine, so Reset adds it after the join.
-+	producerActive time.Duration
-+	// lockWait is the time a local shuffle's producer, or a synchronous
-+	// worker, was blocked on bucket locks, until takeLockWait accounts for it.
-+	lockWait time.Duration
- 
- 	directBatches chan directHandoff
- 	directAck     chan struct{}
-@@ -236,6 +243,7 @@ func (shuffle *Shuffle) Reset(proc *process.Process, pipelineFailed bool, err er
- 			stats := shuffle.OpAnalyzer.GetOpStats()
- 			stats.InputRows += shuffle.ctr.producerRows
- 			stats.InputSize += shuffle.ctr.producerSize
-+			stats.TimeConsumed += int64(shuffle.ctr.producerActive)
- 		}
- 	} else if !pipelineFailed && err == nil {
- 		shuffle.stopWritingOnce()
-@@ -284,6 +292,8 @@ func (shuffle *Shuffle) Reset(proc *process.Process, pipelineFailed bool, err er
- 	shuffle.ctr.producerDone = nil
- 	shuffle.ctr.producerRows = 0
- 	shuffle.ctr.producerSize = 0
-+	shuffle.ctr.producerActive = 0
-+	shuffle.ctr.lockWait = 0
- 	shuffle.ctr.directBatches = nil
- 	shuffle.ctr.directAck = nil
- 	shuffle.ctr.consumerDone = nil
-```
-
-**File**: `pkg/sql/colexec/shuffle/wait_time_test.go` (added, +391/-0)
-```diff
-@@ -0,0 +1,391 @@
+@@ -0,0 +1,422 @@
 +// Copyright 2026 Matrix Origin
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -4024,147 +2491,1840 @@ A local shuffle's consumer blocks until its producer has a batch, but never reco
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package shuffle
++package cdc
++
++import (
++	"context"
++	"encoding/json"
++	"fmt"
++	"regexp"
++	"strings"
++
++	"github.com/matrixorigin/matrixone/pkg/catalog"
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/common/sqlquote"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/container/vector"
++	"github.com/matrixorigin/matrixone/pkg/util/executor"
++)
++
++// ValidateTaskCreationCatalog checks the actual catalog inside the same
++// transaction that writes the CDC task, since the protocol version may
++// advance before the catalog upgrade commits.
++func ValidateTaskCreationCatalog(ctx context.Context, tx executor.TxnExecutor) error {
++	result, err := tx.Exec("SELECT pending_source_table_id, target_identity FROM mo_catalog.mo_cdc_watermark LIMIT 0", executor.StatementOption{})
++	if err != nil {
++		return moerr.NewNotSupportedf(ctx, "CDC target identity catalog columns are not available: %v", err)
++	}
++	defer result.Close()
++	for _, rows := range result.Batches {
++		if rows.RowCount() != 0 {
++			return moerr.NewInternalError(ctx, "CDC target identity catalog probe unexpectedly returned a row")
++		}
++	}
++	return nil
++}
++
++type resolvedCDCSourceObject struct {
++	dbID    uint64
++	tableID uint64
++}
++
++// ValidateTaskSourceEligibility rechecks CDC source primary keys and active
++// PITR retention inside the registration transaction after the schema-evolution
++// shared admission lock is acquired (which can advance the RC snapshot while
++// waiting). This prevents a concurrent PITR reduction, drop/recreate, or source
++// schema change during the wait from committing an ineligible CDC task.
++func ValidateTaskSourceEligibility(
++	ctx context.Context,
++	tx executor.TxnExecutor,
++	accountID uint32,
++	pitrTablesJSON string,
++	excludePattern string,
++	extraOptsJSON string,
++) error {
++	var pts PatternTuples
++	if err := JsonDecode(pitrTablesJSON, &pts); err != nil {
++		return err
++	}
++	resolvedObjects, err := validateTaskSourcePrimaryKeys(ctx, tx, accountID, &pts, excludePattern)
++	if err != nil {
++		return err
++	}
++	minPitrLen, err := requiredTaskPitrHours(extraOptsJSON)
++	if err != nil {
++		return err
++	}
++	return validateTaskSourcePitrRetention(ctx, tx, accountID, &pts, resolvedObjects, minPitrLen)
++}
++
++func validateTaskSourcePrimaryKeys(
++	ctx context.Context,
++	tx executor.TxnExecutor,
++	accountID uint32,
++	pts *PatternTuples,
++	excludePattern string,
++) ([][]resolvedCDCSourceObject, error) {
++	resolvedObjects := make([][]resolvedCDCSourceObject, len(pts.Pts))
++	for idx, pt := range pts.Pts {
++		if pt == nil {
++			continue
++		}
++		isWildcard := pt.Source.Database == CDCPitrGranularity_All || pt.Source.Table == CDCPitrGranularity_All
++		res, err := tx.Exec(
++			CollectCDCSourceCandidateSQL(accountID, pt.Source.Database, pt.Source.Table, pts.SourceCaseMode),
++			executor.StatementOption{},
++		)
++		if err != nil {
++			return nil, err
++		}
++		valid := false
++		var validationErr error
++		res.ReadRows(func(rows int, cols []*vector.Vector) bool {
++			for i := 0; i < rows; i++ {
++				dbName := cols[3].GetStringAt(i)
++				tableName := cols[1].GetStringAt(i)
++				if !CDCSourceNameMatches(dbName, pt.Source.Database, pts.SourceCaseMode) ||
++					!CDCSourceNameMatches(tableName, pt.Source.Table, pts.SourceCaseMode) {
++					continue
++				}
++				if !isWildcard {
++					resolvedObjects[idx] = append(resolvedObjects[idx], resolvedCDCSourceObject{
++						dbID:    vector.GetFixedAtNoTypeCheck[uint64](cols[2], i),
++						tableID: vector.GetFixedAtNoTypeCheck[uint64](cols[0], i),
++					})
++				}
++				if excludePattern != "" {
++					matched, matchErr := regexp.MatchString(excludePattern, dbName+"."+tableName)
++					if matchErr != nil {
++						validationErr = matchErr
++						return false
++					}
++					if matched {
++						if !isWildcard {
++							valid = true
++						}
++						continue
++					}
++				}
++				hasForeignKey, decodeErr := TableHasForeignKeyConstraint(cols[6].GetBytesAt(i))
++				if decodeErr != nil {
++					validationErr = decodeErr
++					return false
++				}
++				if hasForeignKey {
++					if !isWildcard {
++						valid = true
++					}
++					continue
++				}
++				hasUserPK := vector.MustFixedColNoTypeCheck[bool](cols[7])[i]
++				if isWildcard {
++					if !hasUserPK {
++						validationErr = moerr.NewInternalErrorf(ctx, "CDC source scope %s contains table %s.%s
+```
+
+**File**: `pkg/cdc/task_creation_sql_test.go` (added, +223/-0)
+```diff
+@@ -0,0 +1,223 @@
++// Copyright 2024 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package cdc
++
++import (
++	"context"
++	"strings"
++	"testing"
++
++	"github.com/matrixorigin/matrixone/pkg/common/mpool"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/util/executor"
++	"github.com/stretchr/testify/require"
++)
++
++func TestValidateTaskSourceEligibilityUsesActiveObjectIdentity(t *testing.T) {
++	ctx := context.Background()
++
++	makeTableResult := func(dbID, tableID uint64, dbName, tableName string) executor.Result {
++		res := executor.NewMemResult([]types.Type{
++			types.T_uint64.ToType(),
++			types.T_varchar.ToType(),
++			types.T_uint64.ToType(),
++			types.T_varchar.ToType(),
++			types.T_varchar.ToType(),
++			types.T_uint32.ToType(),
++			types.T_blob.ToType(),
++			types.T_bool.ToType(),
++		}, mpool.MustNewZero())
++		res.NewBatchWithRowCount(1)
++		require.NoError(t, executor.AppendFixedRows(res, 0, []uint64{tableID}))
++		require.NoError(t, executor.AppendStringRows(res, 1, []string{tableName}))
++		require.NoError(t, executor.AppendFixedRows(res, 2, []uint64{dbID}))
++		require.NoError(t, executor.AppendStringRows(res, 3, []string{dbName}))
++		require.NoError(t, executor.AppendStringRows(res, 4, []string{""}))
++		require.NoError(t, executor.AppendFixedRows(res, 5, []uint32{7}))
++		require.NoError(t, executor.AppendBytesRows(res, 6, [][]byte{nil}))
++		require.NoError(t, executor.AppendFixedRows(res, 7, []bool{true}))
++		return res.GetResult()
++	}
++
++	makeDBResult := func(dbID uint64, dbName string) executor.Result {
++		res := executor.NewMemResult([]types.Type{
++			types.T_uint64.ToType(),
++			types.T_varchar.ToType(),
++		}, mpool.MustNewZero())
++		res.NewBatchWithRowCount(1)
++		require.NoError(t, executor.AppendFixedRows(res, 0, []uint64{dbID}))
++		require.NoError(t, executor.AppendStringRows(res, 1, []string{dbName}))
++		return res.GetResult()
++	}
++
++	makePitrResult := func(hours uint8) executor.Result {
++		res := executor.NewMemResult([]types.Type{
++			types.T_uint8.ToType(),
++			types.T_varchar.ToType(),
++		}, mpool.MustNewZero())
++		res.NewBatchWithRowCount(1)
++		require.NoError(t, executor.AppendFixedRows(res, 0, []uint8{hours}))
++		require.NoError(t, executor.AppendStringRows(res, 1, []string{"h"}))
++		return res.GetResult()
++	}
++
++	tablePtsJSON, err := JsonEncode(&PatternTuples{
++		Pts: []*PatternTuple{{
++			Source: PatternTable{Database: "src_db", Table: "t1"},
++			Sink:   PatternTable{Database: "dst_db", Table: "t1"},
++		}},
++	})
++	require.NoError(t, err)
++
++	dbPtsJSON, err := JsonEncode(&PatternTuples{
++		Pts: []*PatternTuple{{
++			Source: PatternTable{Database: "src_db", Table: CDCPitrGranularity_All},
++			Sink:   PatternTable{Database: "dst_db", Table: CDCPitrGranularity_All},
++		}},
++	})
++	require.NoError(t, err)
++
++	t.Run("rejects stale table generation when only old obj_id had pitr", func(t *testing.T) {
++		var pitrQueries []string
++		tx := executor.NewMemTxnExecutor(func(sql string) (executor.Result, error) {
++			if strings.Contains(sql, "FROM `mo_catalog`.`mo_tables`") {
++				return makeTableResult(200, 302, "src_db", "t1"), nil
++			}
++			if strings.Contains(sql, "FROM mo_catalog.mo_pitr") {
++				pitrQueries = append(pitrQueries, sql)
++				// Only stale generation obj_id=301 would have existed; active obj_id=302 has none.
++				return executor.Result{}, nil
++			}
++			t.Fatalf("unexpected sql: %s", sql)
++			return executor.Result{}, nil
++		}, nil)
++
++		err := ValidateTaskSourceEligibility(ctx, tx, 7, tablePtsJSON, "", "")
++		require.ErrorContains(t, err, "PITR config")
++		require.Len(t, pitrQueries, 4)
++		require.Contains(t, pitrQueries[0], "level = 'cluster' AND pitr_status = 1")
++		require.Contains(t, pitrQueries[1], "level = 'account' AND account_id = 7 AND obj_id = 7 AND pitr_status = 1")
++		require.Contains(t, pitrQueries[2], "level = 'database' AND account_id = 7 AND obj_id = 200 AND pitr_status = 1")
++		require.Contains(t, pitrQueries[3], "level = 'table' AND account_id = 7 AND obj_id = 302 AND pitr_status = 1")
++	})
++
++	t.Run("accepts active table pitr matching current obj_id", func(t *testing.T) {
++		tx := executor.NewMemTxnExecutor(func(sql string) (executor.Result, error) {
++			if strings.Contains(sql, "FROM `mo_catalog`.`mo_tables`") {
++				return makeTableResult(200, 302, "src_db", "t1"), nil
++			}
++			if strings.Contains(sql, "level = 'table'") &&
++				strings.Contains(sql, "obj_id = 302") &&
++				strings.Con
+```
+
+**File**: `pkg/cdc/types.go` (modified, +0/-4)
+```diff
+@@ -856,10 +856,6 @@ type UriInfo struct {
+ 	Reserved      string `json:"reserved"`
+ }
+ 
+-func (info *UriInfo) GetEncodedPassword() (string, error) {
+-	return AesCFBEncode([]byte(info.Password))
+-}
+-
+ func (info *UriInfo) String() string {
+ 	return fmt.Sprintf("%s%s:%s@%s:%d", CDCSourceUriPrefix, info.User, "******", info.Ip, info.Port)
+ }
+```
+
+**File**: `pkg/cdc/types_test.go` (modified, +0/-48)
+```diff
+@@ -725,54 +725,6 @@ func TestPatternTuples_String(t *testing.T) {
+ 	}
+ }
+ 
+-func TestUriInfo_GetEncodedPassword(t *testing.T) {
+-	AesKey = "test-aes-key-not-use-it-in-cloud"
+-	defer func() { AesKey = "" }()
+-
+-	type fields struct {
+-		SinkTyp       string
+-		User          string
+-		Password      string
+-		Ip            string
+-		Port          int
+-		PasswordStart int
+-		PasswordEnd   int
+-		Reserved      string
+-	}
+-	tests := []struct {
+-		name    string
+-		fields  fields
+-		want    string
+-		wantErr assert.ErrorAssertionFunc
+-	}{
+-		{
+-			fields:  fields{Password: "password"},
+-			want:    "6b66312c27142b570457556a5b11050bb2105255b3d96050",
+-			wantErr: assert.NoError,
+-		},
+-	}
+-	for _, tt := range tests {
+-		t.Run(tt.name, func(t *testing.T) {
+-			info := &UriInfo{
+-				SinkTyp:       tt.fields.SinkTyp,
+-				User:          tt.fields.User,
+-				Password:      tt.fields.Password,
+-				Ip:            tt.fields.Ip,
+-				Port:          tt.fields.Port,
+-				PasswordStart: tt.fields.PasswordStart,
+-				PasswordEnd:   tt.fields.PasswordEnd,
+-				Reserved:      tt.fields.Reserved,
+-			}
+-			_, err := info.GetEncodedPassword()
+-			if !tt.wantErr(t, err, "GetEncodedPassword()") {
+-				return
+-			}
+-			// TODO assert equal
+-			//assert.Equalf(t, tt.want, got, "GetEncodedPassword()")
+-		})
+-	}
+-}
+-
+ func TestUriInfo_String(t *testing.T) {
+ 	type fields struct {
+ 		SinkTyp       string
+```
+
+**File**: `pkg/cnservice/server_task_test.go` (modified, +1/-1)
+```diff
+@@ -435,7 +435,7 @@ func (ts *testTS) GetStorage() taskservice.TaskStorage {
+ 	panic("implement me")
+ }
+ 
+-func (ts *testTS) AddCDCTask(ctx context.Context, metadata task.TaskMetadata, details *task.Details, f func(context.Context, taskservice.SqlExecutor) (int, error)) (int, error) {
++func (ts *testTS) AddCDCTask(ctx context.Context, metadata task.TaskMetadata, details *task.Details, f taskservice.CDCTaskWriter) (int, error) {
+ 	//TODO implement me
+ 	panic("implement me")
+ }
+```
+
+**File**: `pkg/frontend/authenticate_test.go` (modified, +3/-0)
+```diff
+@@ -13609,6 +13609,9 @@ func (bt *backgroundExecTest) GetExecResultSet() []interface{} {
+ 		return bt.resultSets
+ 	}
+ 	result, ok := bt.sql2result[bt.currentSql]
++	if !ok && bt.currentSql == catalog.SchemaEvolutionAdmissionSQL {
++		return []interface{}{newMrsForRestoreStringRows([]string{"rel_id"}, [][]interface{}{{uint64(1)}})}
++	}
+ 	// Legacy fixture databases have no persisted charset/collation row.
+ 	// Tests of the new metadata contract provide explicit results/errors.
+ 	if !ok && strings.HasPrefix(bt.currentSql, "select cast(dd.collation_id as varchar(10)), cast(dd.collation_revision as varchar(10)), cast(dd.version as varchar(20)) from mo_catalog.mo_database") {
+```
+
+**File**: `pkg/frontend/back_exec.go` (modified, +1/-0)
+```diff
+@@ -1202,6 +1202,7 @@ type backSession struct {
+ 	effectiveMatrixOneNativeMode      bool
+ 	hasEffectiveMatrixOneNativeMode   bool
+ 	forcePessimisticRC                bool
++	txnUnlockWait                     time.Duration
+ 	cloneSnapshotUsesBackgroundTxn    bool
+ 	cancelTxnCreateWithRequest        bool
+ 	authorizationSnapshot             *txnclient.SnapshotAdmission
+```
+
+---
+
+### Incident Patch 2: `552a84d0` (2026-12-15)
+**Commit Message**: fix(frontend): show PITR recovery windows across table lifetimes (#34772)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+issue #34635
+
+## What this PR does / why we need it:
+
+Account-, database-, and table-level `SHOW RECOVERY_WINDOW` now include
+tables created after PITR began. Recovery windows follow the catalog
+history of each table and intersect its lifetime with the policy's
+coverage. Dropping and recreating a database or table under the same
+name preserves separate intervals and excludes the gap when the object
+was absent.
+
+A table-level policy contributes a window only when both the historical
+name and object identity match the policy binding. A table restore
+requested during a gap reports that the table was absent at that
+timestamp before making changes. Named snapshot points and existing
+restore authorization retain their semantics.
+
+Backport needed: 4.2-dev
+
+QA required: yes. This changes user-visible PITR availability. After
+merge, verify all three SQL display scopes and restore the recorded
+points on a deployed instance, including a r
+
+**File**: `pkg/catalog/temp_table.go` (modified, +10/-0)
+```diff
+@@ -16,6 +16,8 @@ package catalog
+ 
+ import (
+ 	"fmt"
++	"regexp"
++	"slices"
+ 	"strings"
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/pb/plan"
+@@ -35,6 +37,14 @@ var userVisibleRelationKinds = [...]string{
+ 
+ var userVisibleRelationKindsSQL = "'" + strings.Join(userVisibleRelationKinds[:], "', '") + "'"
+ 
++var legacyTemporaryTableNamePattern = regexp.MustCompile(legacyTemporaryTableNameRegexp)
++
++// IsLegacyTemporaryDerivedRelation matches the name-and-kind fallback used by
++// NonTemporaryTableSQLPredicate for objects without reliable CREATE SQL.
++func IsLegacyTemporaryDerivedRelation(kind, name string) bool {
++	return legacyTemporaryTableNamePattern.MatchString(name) && !slices.Contains(userVisibleRelationKinds[:], kind)
++}
++
+ // NonTemporaryTableSQLPredicate returns the catalog predicate used to exclude
+ // temporary objects from metadata and clone/restore queries.
+ //
+```
+
+**File**: `pkg/embed/show_recovery_window_test.go` (added, +348/-0)
+```diff
+@@ -0,0 +1,348 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package embed
++
++import (
++	"context"
++	"database/sql"
++	"encoding/json"
++	"fmt"
++	"slices"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++)
++
++func TestPitrRecoveryWindowMatchesRestore(t *testing.T) {
++	RunSingleCNBaseClusterTests(t, func(cluster Cluster) {
++		ctx, cancel := context.WithTimeout(t.Context(), time.Minute)
++		defer cancel()
++		cn, err := cluster.GetCNService(0)
++		require.NoError(t, err)
++		port := cn.GetServiceConfig().CN.Frontend.Port
++		system := openRecoveryWindowDB(t, port, "dump")
++		exec := func(query string) {
++			t.Helper()
++			_, err := system.ExecContext(ctx, query)
++			require.NoError(t, err, query)
++		}
++		point := func() time.Time {
++			t.Helper()
++			var value string
++			require.NoError(t, system.QueryRowContext(ctx, "select now(6)").Scan(&value))
++			at, err := time.Parse("2006-01-02 15:04:05.999999", value)
++			require.NoError(t, err)
++			return at
++		}
++		restore := func(what, policy string, at time.Time) error {
++			_, err := system.ExecContext(ctx, fmt.Sprintf("restore %s from pitr %s '%s'",
++				what, policy, at.In(time.Local).Format("2006-01-02 15:04:05.999999")))
++			return err
++		}
++		assertID := func(table string, id int) {
++			t.Helper()
++			rows, err := system.QueryContext(ctx, "select id from recovery_window_34635."+table)
++			require.NoError(t, err)
++			defer rows.Close()
++			var found []int
++			for rows.Next() {
++				var got int
++				require.NoError(t, rows.Scan(&got))
++				found = append(found, got)
++			}
++			require.NoError(t, rows.Err())
++			require.Equal(t, []int{id}, found)
++		}
++		cleanup := []string{
++			"drop pitr if exists recovery_window_34635_db",
++			"drop pitr if exists recovery_window_34635_account",
++			"drop database if exists recovery_window_34635",
++			"drop account if exists recovery_window_34635_other",
++		}
++		defer func() {
++			cleanupCtx, cancel := context.WithTimeout(context.Background(), time.Minute)
++			defer cancel()
++			for _, statement := range cleanup {
++				_, err := system.ExecContext(cleanupCtx, statement)
++				assert.NoError(t, err, statement)
++			}
++		}()
++		for _, statement := range cleanup {
++			exec(statement)
++		}
++		exec("set time_zone = '+00:00'")
++		exec("create database recovery_window_34635")
++		exec("create pitr recovery_window_34635_db for database recovery_window_34635 range 1 'h'")
++		beforeCreate := point()
++		exec("create table recovery_window_34635.after_t (id int primary key)")
++		exec("insert into recovery_window_34635.after_t values (1)")
++		t0 := point()
++		for _, query := range recoveryWindowQueries("after_t") {
++			windows := readPitrWindows(t, ctx, system, query, "sys", "after_t", "recovery_window_34635_db")
++			if assert.Len(t, windows, 1, query) {
++				assert.True(t, windows[0].covers(t0), query)
++				assert.True(t, windows[0].start.After(beforeCreate), query)
++			}
++		}
++		exec("insert into recovery_window_34635.after_t values (2)")
++		require.NoError(t, restore("database recovery_window_34635", "recovery_window_34635_db", t0))
++		assertID("after_t", 1)
++		exec("drop pitr recovery_window_34635_db")
++		exec("drop database recovery_window_34635")
++
++		exec("create account recovery_window_34635_other admin_name='admin' identified by '111'")
++		other := openRecoveryWindowDB(t, port, "recovery_window_34635_other#admin#accountadmin")
++		for _, query := range []string{
++			"create database recovery_window_34635",
++			"create table recovery_window_34635.t (id int primary key)",
++			"insert into recovery_window_34635.t values (99)",
++			"create pitr recovery_window_34635_other_pitr for account range 1 'h'",
++		} {
++			_, err := other.ExecContext(ctx, query)
++			require.NoError(t, err, query)
++		}
++		defer func() {
++			cleanupCtx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
++			defer cancel()
++			_, err := other.ExecContext(cleanupCtx, "drop pitr if exists recovery_window_34635_other_pitr")
++			assert.NoError(t, err)
++		}()
++
++		exec("create pitr recovery_window_34635_account for account range 1 'h'")
++		exec("create database recovery_window_34635")
++		exec("create table recovery_window_34635.t (id int primary key)")
++		exec("insert into recovery_window_34635.t values (11)")
++		tOld := point()
++		time.Sleep(time.Second)
++		exec("drop database recovery_window_34635")
++		tGap := point()
++		time.Sleep(time.Second
+```
+
+**File**: `pkg/frontend/pitr.go` (modified, +10/-1)
+```diff
+@@ -1184,6 +1184,11 @@ func doRestorePitr(ctx context.Context, ses *Session, stmt *tree.RestorePitr) (s
+ 	if err = preflightRestorePitrEntry(
+ 		ctx, ses.GetService(), bh, pitrName, ts, restoreLevel, dbName, tenantInfo.TenantID,
+ 	); err != nil {
++		// The preflight reads the source database at the restore timestamp.
++		// If it is absent, the requested table is absent at that point too.
++		if restoreLevel == tree.RESTORELEVELTABLE && moerr.IsMoErrCode(err, moerr.ErrBadDB) {
++			return stats, missingPitrTable(ctx, dbName, tblName, ts)
++		}
+ 		return stats, err
+ 	}
+ 	if restoreLevel == tree.RESTORELEVELACCOUNT {
+@@ -1527,6 +1532,10 @@ func restoreToDatabaseWithPitr(
+ 		curAccount, source)
+ }
+ 
++func missingPitrTable(ctx context.Context, dbName, tblName string, ts int64) error {
++	return moerr.NewInternalErrorf(ctx, "database '%s' table '%s' does not exists at timestamp: %v", dbName, tblName, nanoTimeFormat(ts))
++}
++
+ func restoreToTableWithPitr(
+ 	ctx context.Context,
+ 	sid string,
+@@ -1547,7 +1556,7 @@ func restoreToTableWithPitr(
+ 		return err
+ 	}
+ 	if !TableExist {
+-		return moerr.NewInternalErrorf(ctx, "database '%s' table '%s' does not exists at timestamp: %v", dbName, tblName, nanoTimeFormat(ts))
++		return missingPitrTable(ctx, dbName, tblName, ts)
+ 	}
+ 	_, err = restoreToDatabaseOrTableWithPitr(
+ 		ctx,
+```
+
+**File**: `pkg/frontend/show_recovery_window.go` (modified, +41/-161)
+```diff
+@@ -18,6 +18,7 @@ import (
+ 	"bytes"
+ 	"context"
+ 	"fmt"
++	"slices"
+ 	"time"
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/catalog"
+@@ -53,6 +54,12 @@ func doShowRecoveryWindow(
+ 	bh := ses.GetBackgroundExec(ctx)
+ 	defer bh.Close()
+ 
++	// A session can sample NOW() after its last write. Start the independent
++	// catalog read at least as fresh as this SHOW request, even on a CN that
++	// normally admits reads at an older applied timestamp.
++	if back, ok := bh.(*backExec); ok {
++		back.backSes.updateLastCommitTS(timestamp.Timestamp{PhysicalTime: time.Now().UnixNano()})
++	}
+ 	err = bh.Exec(ctx, "begin;")
+ 	defer func() {
+ 		err = finishTxn(ctx, bh, err)
+@@ -198,10 +205,10 @@ func constructRecoveryWindow(
+ 	pitrSearchSQL = fmt.Sprintf(
+ 		"select "+
+ 			"	pitr_name, level, account_name, database_name, table_name, "+
+-			"	modified_time, pitr_length, pitr_unit, pitr_status, pitr_status_changed_time "+
++			"	create_time, pitr_length, pitr_unit, pitr_status, pitr_status_changed_time, account_id, obj_id "+
+ 			"from "+
+ 			"`%s`.`%s` "+
+-			"	where %s AND pitr_name != '%s'",
++			"	where (%s) AND pitr_name != '%s'",
+ 		catalog.MO_CATALOG, catalog.MO_PITR, snapPitrSearchCond, SYSMOCATALOGPITR,
+ 	)
+ 
+@@ -218,7 +225,7 @@ func constructRecoveryWindow(
+ 	}
+ 
+ 	newCtx := defines.AttachAccountId(ctx, sysAccountID)
+-	if pitrRecords, err = execPitrSearchSQL(newCtx, ses, bh, pitrSearchSQL); err != nil {
++	if pitrRecords, err = execPitrSearchSQL(newCtx, bh, pitrSearchSQL); err != nil {
+ 		return nil, err
+ 	}
+ 
+@@ -246,7 +253,14 @@ func constructRecoveryWindow(
+ 		keys[key] = struct{}{}
+ 	}
+ 
+-	for val := range keys {
++	orderedKeys := make([][3]string, 0, len(keys))
++	for key := range keys {
++		orderedKeys = append(orderedKeys, key)
++	}
++	slices.SortFunc(orderedKeys, func(a, b [3]string) int {
++		return slices.Compare(a[:], b[:])
++	})
++	for _, val := range orderedKeys {
+ 		row = make([]interface{}, 5)
+ 
+ 		row[0] = levelStr
+@@ -287,7 +301,7 @@ func constructRecoveryWindow(
+ 
+ 		jsonBuf.WriteString("]")
+ 
+-		row[4] = jsonBuf.Bytes()
++		row[4] = bytes.Clone(jsonBuf.Bytes())
+ 
+ 		rows = append(rows, row)
+ 	}
+@@ -362,12 +376,12 @@ func searchTables(
+ 		case tree.RECOVERYWINDOWLEVELDATABASE:
+ 			searchCondB = fmt.Sprintf(
+ 				" AND account_id = %d AND reldatabase = '%s'",
+-				fromAccount, databaseName,
++				fromAccount, sqlquote.EscapeString(databaseName),
+ 			)
+ 		case tree.RECOVERYWINDOWLEVELTABLE:
+ 			searchCondB = fmt.Sprintf(
+ 				" AND account_id = %d AND reldatabase = '%s' AND relname = '%s'",
+-				fromAccount, databaseName, tableName,
++				fromAccount, sqlquote.EscapeString(databaseName), sqlquote.EscapeString(tableName),
+ 			)
+ 		default:
+ 			return moerr.NewInternalErrorNoCtxf("show recovery window level does not exist")
+@@ -376,12 +390,6 @@ func searchTables(
+ 		return nil
+ 	}
+ 
+-	var (
+-		endStr   string
+-		startStr string
+-		startTS  int64
+-	)
+-
+ 	tableToSnaps = make(map[[3]string][]snapItem)
+ 	tableToPitrs = make(map[[3]string][]pitrItem)
+ 
+@@ -405,7 +413,7 @@ func searchTables(
+ 		} else if snap.level == "database" {
+ 			searchCondC = fmt.Sprintf(
+ 				" AND reldatabase = '%s'",
+-				snap.databaseName,
++				sqlquote.EscapeString(snap.databaseName),
+ 			)
+ 
+ 		} else if snap.level == "account" {
+@@ -435,15 +443,17 @@ func searchTables(
+ 
+ 		if execResultArrayHasData(sqlRet) {
+ 			for i := uint64(0); i < sqlRet[0].GetRowCount(); i++ {
+-				if databaseName, err = sqlRet[0].GetString(newCtx, i, 0); err != nil {
++				db, readErr := sqlRet[0].GetString(newCtx, i, 0)
++				if err = readErr; err != nil {
+ 					return
+ 				}
+ 
+-				if tableName, err = sqlRet[0].GetString(newCtx, i, 1); err != nil {
++				table, readErr := sqlRet[0].GetString(newCtx, i, 1)
++				if err = readErr; err != nil {
+ 					return
+ 				}
+ 
+-				key := [3]string{accountName, databaseName, tableName}
++				key := [3]string{accountName, db, table}
+ 				tableToSnaps[key] = append(tableToSnaps[key], snapItem{
+ 					name: snap.snapshotName,
+ 					ts:   ts.ToStdTime().String(),
+@@ -452,88 +462,15 @@ func searchTables(
+ 		}
+ 	}
+ 
+-	for _, pitr := range pitrsRecords {
+-		if startStr, err = getStartTimeOfRecoveryWindowInLoc(pitr); err != nil {
+-			return
+-		}
+-
+-		endStr = getEndTimeOfRecoveryWindowInLoc(pitr)
+-
+-		if startTS, err = doResolveTimeStamp(startStr); err != nil {
+-			return
+-		}
+-
+-		if err = makeCondB(startTS); err != nil {
+-			return
+-		}
+-
+-		if pitr.level == "table" {
+-			key := [3]string{accountName, pitr.databaseName, pitr.tableName}
+-			tableToPitrs[key] = append(tableToPitrs[key], pitrItem{
+-				name:  pitr.pitrName,
+-				end:   endStr,
+-				start: startStr,
+-			})
+-
+-			continue
+-
+-		} else if pitr.level == "database" {
+-			searchCondC = fmt.Sprintf(
+-				" AND reldatabase = '%s'",
+-				pitr.databaseName,
+-			)
+-
+-		} else if pitr.level == "account" {
+-			searchCondC = fmt.Sprintf(
+-				" AND account_id = %d",
+-				fromAccount,
+-			)
+-
+-		} else {
+-			return nil, nil, moerr.NewInternalErrorNoCtxf("unknow snapshot level")
+-		}
+-
+-		searchSQL = fmt
+```
+
+**File**: `pkg/frontend/show_recovery_window_history.go` (added, +336/-0)
+```diff
+@@ -0,0 +1,336 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package frontend
 +
 +import (
 +	"context"
 +	"fmt"
-+	"sync"
-+	"testing"
-+	"testing/synctest"
++	"slices"
++	"strconv"
++	"strings"
 +	"time"
 +
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/bitmap"
-+	"github.com/matrixorigin/matrixone/pkg/common/mpool"
++	"github.com/matrixorigin/matrixone/pkg/catalog"
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/common/sqlquote"
 +	"github.com/matrixorigin/matrixone/pkg/container/batch"
 +	"github.com/matrixorigin/matrixone/pkg/container/types"
 +	"github.com/matrixorigin/matrixone/pkg/container/vector"
-+	"github.com/matrixorigin/matrixone/pkg/objectio"
-+	"github.com/matrixorigin/matrixone/pkg/pb/plan"
-+	"github.com/matrixorigin/matrixone/pkg/sql/colexec"
-+	"github.com/matrixorigin/matrixone/pkg/testutil"
-+	"github.com/matrixorigin/matrixone/pkg/util/resource"
-+	"github.com/matrixorigin/matrixone/pkg/vm"
-+	routing "github.com/matrixorigin/matrixone/pkg/vm/engine/shuffle"
-+	"github.com/matrixorigin/matrixone/pkg/vm/process"
++	"github.com/matrixorigin/matrixone/pkg/defines"
++	"github.com/matrixorigin/matrixone/pkg/frontend/databranchutils"
++	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine"
 +)
 +
-+// The tests in this file run on synctest's fake clock. It advances only while
-+// every goroutine is blocked, so each sleep below is the only elapsed time.
-+
-+// slowChild takes delay to produce each batch and the end of input.
-+type slowChild struct {
-+	*colexec.MockOperator
-+	delay time.Duration
++type recoveryPolicy struct {
++	tableRecoveryWindow
++	start, end int64
 +}
 +
-+func (c *slowChild) Call(proc *process.Process) (vm.CallResult, error) {
-+	time.Sleep(c.delay)
-+	return c.MockOperator.Call(proc)
++type recoveryTableName struct {
++	account   uint32
++	db, table string
 +}
 +
-+// slowKey is a key expression that takes delay to evaluate column 0. It
-+// reports lockWait of that as time blocked on a bucket lock: a goroutine
-+// blocked on a mutex would stop the fake clock.
-+type slowKey struct {
-+	colexec.ExpressionExecutor
-+	shuffle         *Shuffle
-+	delay, lockWait time.Duration
++type recoveryTableIdentity struct {
++	database, physical, logical uint64
 +}
 +
-+func (e *slowKey) Eval(_ *process.Process, bats []*batch.Batch, _ *bitmap.Bitmap) (*vector.Vector, error) {
-+	time.Sleep(e.delay)
-+	e.shuffle.ctr.lockWait += e.lockWait
-+	return bats[0].Vecs[0], nil
++type recoveryTableChange struct {
++	at    types.TS
++	table recoveryTableIdentity // a zero identity denotes a delete
 +}
 +
-+func (e *slowKey) Free() {}
++func searchPitrTableWindows(
++	ctx context.Context, ses *Session, bh BackgroundExec,
++	accountName, dbName, tableName string, opAccount uint32, records []tableRecoveryWindow,
++) (map[[3]string][]pitrItem, error) {
++	op := backgroundExecTxnOperator(bh)
++	if op == nil {
++		return nil, moerr.NewInternalError(ctx, "recovery window requires a catalog transaction")
++	}
++	asOf := min(time.Now().UnixNano(), op.SnapshotTS().PhysicalTime-1)
++	now := time.Unix(0, asOf).UTC()
++	policies := make(map[uint32][]recoveryPolicy)
++	earliest := asOf
 +
-+// onFakeClock runs fn in a synctest bubble with n processes that share mp, and
-+// checks that fn returned all memory. The processes' background services start
-+// outside the bubble, which would otherwise wait for them; their pipeline
-+// contexts belong to it.
-+func onFakeClock(t *testing.T, n int, fn func(t *testing.T, mp *mpool.MPool, procs []*process.Process)) {
-+	mp := mpool.MustNewZero()
-+	parent := testutil.NewProcessWithOwnedMPool(t, "", mp)
-+	defer parent.Free()
-+	synctest.Test(t, func(t *testing.T) {
-+		procs := make([]*process.Process, n)
-+		for i := range procs {
-+			procs[i] = parent.NewNoContextChildProc(0)
-+			procs[i].BuildPipelineContext(parent.GetTopContext())
-+			defer procs[i].Cancel(nil)
++	for _, record := range records {
++		if accountName == ses.GetTenantName() && record.accountID != opAccount {
++			continue
 +		}
-+		fn(t, mp, procs)
++		lower, err := databranchutils.PitrRetentionLowerBound(now, int(record.pitrValue), record.pitrUnit)
++		if err != nil {
++			return nil, err
++		}
++		start := max(lower, record.createTime+1)
++		end := asOf
++		if record.pitrStatus == 0 {
++			end = min(end, record.pitrStatusChangedTime)
++		}
++		if start > end {
++			continue
++		}
++		policies[record.accountID] = append(policies[record.accountID], recoveryPolicy{record, start, end})
++		earliest = min(earliest, start)
++	}
++	if len(policies) == 0 {
++		return nil, nil
++	}
++
++	ctx = defines.AttachAccountId(ctx, sysAccountID)
++	seed, err := seedRecoveryTables(ctx, bh, earliest, policies, dbName, tableName)
++	if err != nil {
++		return nil, err
++	}
++	changes := make(map[recoveryTableName][]recoveryTableChange)
++	if earliest < asOf {
++		storage := ses.GetTxnHandler().GetStorage()
++		_, _, rel, err := storage.GetRelationById(ctx, op, catalog.MO_TABLES_ID)
++		if err != nil {
++			return nil, err
++		}
++		ctx = engine.WithCollectChangesPreserveAllVersions(ctx)
++		ctx = engine.WithCollectChangesDebugLabel(ctx, "show-recovery-window")
++		start := types.BuildTS(earliest, 0)
++		mp := ses.GetMemPool()
++		handle, err := rel.CollectChanges(ctx, start.Next(), types.BuildTS(asOf, 0), false, mp)
++		if err != nil {
++			return nil, err
++		}
++		if handle != nil {
++			defer handle.Close()
++			excludedKinds := append(hiddenIndexTableKinds(), catalog.SystemPartitionRel, catalog.SystemGraphRel)
++			for {
++				data, deletes, _, err := handle.Next(ctx, mp)
++				if err == nil && data == nil && deletes == nil {
++					break
++				}
++				if err == nil {
++					err = appendRecoveryTableChanges(ctx, changes, data, deletes, policies, dbName, tableName, excludedKinds)
++				}
++				if data != nil {
++					data.Clean(mp)
++				}
++				if deletes != nil {
++					deletes.Clean(mp)
++				}
++				if err != nil {
++					return nil, err
++				}
++			}
++		}
++	}
++
++	result := make(map[[3]string][]pitrItem)
++	for name := range seed {
++		if _, ok := changes[name]; !ok {
++			changes[name] = nil
++		}
++	}
++	for name, events := range changes {
++		key := [3]string{accountName, name.db, name.table}
++		active, start := seed[name], earliest
++		for _, event := range groupRecoveryTableChanges(events) {
++			if event.table == active {
++				continue
++			}
++			// RESTORE uses a physical timestamp with logical component zero.
++			// A commit at (n, L>0) becomes visible at physical n+1.
++			next := event.at.Physical()
++			if event.at.Logical() != 0 {
++				next++
++			}
++			result[key] = appendRecoveryPolicyWindows(result[key], name, active, start, next-1, policies[name.account])
++			active, start = event.table, next
++		}
++		result[key] = appendRecoveryPolicyWindows(result[k
+```
+
+**File**: `pkg/frontend/snapshot.go` (modified, +18/-15)
+```diff
+@@ -2889,11 +2889,9 @@ func buildTableInfoListWhereClause(dbName string, tblName string, accountId uint
+ 	clusterTableClause := fmt.Sprintf(" or relkind = %s", quoteSQLStringLiteral(catalog.SystemClusterRel))
+ 	accountClause := fmt.Sprintf("account_id = %v or (account_id = 0 and (%s))", accountId, mustShowTable+clusterTableClause)
+ 	whereClause := fmt.Sprintf(
+-		"reldatabase = %s and relkind not in (%s) and %s and relkind != %s and (%s)",
++		"reldatabase = %s and %s and (%s)",
+ 		quoteSQLStringLiteral(dbName),
+-		hiddenIndexTableTypesSQL(),
+-		catalog.NonTemporaryTableSQLPredicate(""),
+-		quoteSQLStringLiteral(catalog.SystemPartitionRel),
++		restoreTableEligibilitySQL(),
+ 		accountClause,
+ 	)
+ 	if dbName == moCatalog {
+@@ -2906,26 +2904,31 @@ func buildTableInfoListWhereClause(dbName string, tblName string, accountId uint
+ 			quoteSQLStringLiteral(`\`),
+ 		)
+ 	}
+-	// A property graph has no data to clone; restorePropertyGraphs replays it.
+-	whereClause += fmt.Sprintf(" and relkind != %s", quoteSQLStringLiteral(catalog.SystemGraphRel))
+ 	if len(tblName) > 0 {
+ 		whereClause += fmt.Sprintf(" and relname = %s", quoteSQLStringLiteral(tblName))
+ 	}
+ 	return whereClause
+ }
+ 
+-func hiddenIndexTableTypesSQL() string {
+-	types := []string{catalog.SystemIndexRel}
++func hiddenIndexTableKinds() []string {
++	kinds := []string{catalog.SystemIndexRel}
+ 	for _, plugin := range indexplugin.All() {
+-		types = append(types, plugin.Catalog().HiddenTableTypes()...)
++		kinds = append(kinds, plugin.Catalog().HiddenTableTypes()...)
+ 	}
+-	slices.Sort(types)
+-	types = slices.Compact(types)
+-	quoted := make([]string, len(types))
+-	for i, typ := range types {
+-		quoted[i] = quoteSQLStringLiteral(typ)
++	slices.Sort(kinds)
++	return slices.Compact(kinds)
++}
++
++func restoreTableEligibilitySQL() string {
++	kinds := hiddenIndexTableKinds()
++	quoted := make([]string, len(kinds))
++	for i, kind := range kinds {
++		quoted[i] = quoteSQLStringLiteral(kind)
+ 	}
+-	return strings.Join(quoted, ", ")
++	// Graphs are restored separately by restorePropertyGraphs.
++	return fmt.Sprintf("relkind not in (%s) and %s and relkind != %s and relkind != %s",
++		strings.Join(quoted, ", "), catalog.NonTemporaryTableSQLPredicate(""),
++		quoteSQLStringLiteral(catalog.SystemPartitionRel), quoteSQLStringLiteral(catalog.SystemGraphRel))
+ }
+ 
+ func quoteSQLLikePattern(literalPrefix string) string {
+```
+
+**File**: `test/distributed/cases/snapshot/show_recovery_window.result` (modified, +87/-0)
+```diff
+@@ -145,3 +145,90 @@ drop pitr pitr2;
+ drop snapshot sp0;
+ drop snapshot sp1;
+ drop snapshot sp2;
++
++drop pitr if exists rw34635_db;
++drop pitr if exists rw34635_account;
++drop database if exists recovery_window_34635;
++create database recovery_window_34635;
++create pitr rw34635_db for database recovery_window_34635 range 1 'h';
++create table recovery_window_34635.after_t (id int primary key);
++insert into recovery_window_34635.after_t values (1);
++show recovery_window for account sys;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++account    sys    recovery_window_34635    after_t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_db'}]
++show recovery_window for database recovery_window_34635;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++database    sys    recovery_window_34635    after_t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_db'}]
++show recovery_window for table recovery_window_34635 after_t;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++table    sys    recovery_window_34635    after_t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_db'}]
++drop pitr rw34635_db;
++drop database recovery_window_34635;
++create pitr rw34635_account for account range 1 'h';
++create database recovery_window_34635;
++create table recovery_window_34635.t (id int primary key);
++insert into recovery_window_34635.t values (11);
++drop database recovery_window_34635;
++create database recovery_window_34635;
++create table recovery_window_34635.t (id int primary key);
++insert into recovery_window_34635.t values (22);
++show recovery_window for account sys;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++account    sys    recovery_window_34635    t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_account'}, {'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_account'}]
++show recovery_window for database recovery_window_34635;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++database    sys    recovery_window_34635    t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_account'}, {'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_account'}]
++show recovery_window for table recovery_window_34635 t;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++table    sys    recovery_window_34635    t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_account'}, {'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_account'}]
++drop pitr rw34635_account;
++drop database recovery_window_34635;
++
++drop pitr if exists rw34635_table;
++drop database if exists recovery_window_34635;
++create database recovery_window_34635;
++create table recovery_window_34635.t (id int primary key);
++create pitr rw34635_table for table recovery_window_34635 t range 1 'h';
++insert into recovery_window_34635.t values (11);
++rename table recovery_window_34635.t to recovery_window_34635.u;
++show recovery_window for account sys;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++account    sys    recovery_window_34635    t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_table'}]
++show recovery_window for database recovery_window_34635;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++database    sys    recovery_window_34635    t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_table'}]
++show recovery_window for table recovery_window_34635 t;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++table    sys    recovery_window_34635    t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_table'}]
++show recovery_window for table recovery_window_34635 u;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++drop pitr rw34635_table;
++drop database recovery_window_34635;
++
++drop pitr if exists rw34772_replay;
++drop pitr if exists rw34772_seed;
++drop database if exists rw34772_objects;
++create database rw34772_objects;
++create pitr rw34772_replay for database rw34772_objects range 1 'h';
++create table rw34772_objects.indexed_t (id int 
+```
+
+**File**: `test/distributed/cases/snapshot/show_recovery_window.sql` (modified, +74/-1)
+```diff
+@@ -156,4 +156,77 @@ drop pitr pitr1;
+ drop pitr pitr2;
+ drop snapshot sp0;
+ drop snapshot sp1;
+-drop snapshot sp2;
+\ No newline at end of file
++drop snapshot sp2;
++
++-- Dynamic interval bounds and matching RESTORE results are asserted by TestPitrRecoveryWindowMatchesRestore.
++drop pitr if exists rw34635_db;
++drop pitr if exists rw34635_account;
++drop database if exists recovery_window_34635;
++create database recovery_window_34635;
++create pitr rw34635_db for database recovery_window_34635 range 1 'h';
++create table recovery_window_34635.after_t (id int primary key);
++insert into recovery_window_34635.after_t values (1);
++-- @regex("account +¦ +sys +¦ +recovery_window_34635 +¦ +after_t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_db'[}].*",true)
++show recovery_window for account sys;
++-- @regex("database +¦ +sys +¦ +recovery_window_34635 +¦ +after_t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_db'[}].*",true)
++show recovery_window for database recovery_window_34635;
++-- @regex("table +¦ +sys +¦ +recovery_window_34635 +¦ +after_t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_db'[}].*",true)
++show recovery_window for table recovery_window_34635 after_t;
++drop pitr rw34635_db;
++drop database recovery_window_34635;
++create pitr rw34635_account for account range 1 'h';
++create database recovery_window_34635;
++create table recovery_window_34635.t (id int primary key);
++insert into recovery_window_34635.t values (11);
++drop database recovery_window_34635;
++create database recovery_window_34635;
++create table recovery_window_34635.t (id int primary key);
++insert into recovery_window_34635.t values (22);
++-- @regex("account +¦ +sys +¦ +recovery_window_34635 +¦ +t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_account'[}], [{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_account'[}].*",true)
++show recovery_window for account sys;
++-- @regex("database +¦ +sys +¦ +recovery_window_34635 +¦ +t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_account'[}], [{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_account'[}].*",true)
++show recovery_window for database recovery_window_34635;
++-- @regex("table +¦ +sys +¦ +recovery_window_34635 +¦ +t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_account'[}], [{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_account'[}].*",true)
++show recovery_window for table recovery_window_34635 t;
++drop pitr rw34635_account;
++drop database recovery_window_34635;
++
++drop pitr if exists rw34635_table;
++drop database if exists recovery_window_34635;
++create database recovery_window_34635;
++create table recovery_window_34635.t (id int primary key);
++create pitr rw34635_table for table recovery_window_34635 t range 1 'h';
++insert into recovery_window_34635.t values (11);
++rename table recovery_window_34635.t to recovery_window_34635.u;
++-- @regex("account +¦ +sys +¦ +recovery_window_34635 +¦ +t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_table'[}].*",true)
++show recovery_window for account sys;
++-- @regex("database +¦ +sys +¦ +recovery_window_34635 +¦ +t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_table'[}].*",true)
++show recovery_window for database recovery_window_34635;
++-- @regex("table +¦ +sys +¦ +recovery_window_34635 +¦ +t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_table'[}].*",true)
++show recovery_window for table recovery_window_34635 t;
++show recovery_window for table recovery_window_34635 u;
++drop pitr rw34635_table;
++drop database recovery_window_34635;
++
++drop pitr if exists rw34772_replay;
++drop pitr if exists rw34772_seed;
++drop database if exists rw34772_objects;
++create database rw34772_objects;
++create pitr rw34772_replay for database rw34772_objects range 1 'h';
++create table rw34772_objects.indexed_t (id int primary key, v int, key idx_v (v));
++create table rw34772_objects.partitioned_t (id int primary key) partition by range columns (id) (partition p0 values less than (10), partition p1 values less than (20));
++create temporary table rw34772_objects.temp_t (id int primary key);
++select relkind, count(*) from mo_catalog.mo_tables where reldatabase = 'rw34772_objects' group by relkind order by relkind;
++-- @regex("database +¦ +sys +¦ +rw34772_objects +¦ ++(?!indexed_t +¦|partitioned_t +¦)",false)
++-- @regex("database +
+```
+
+---
+
+### Incident Patch 3: `923e81ad` (2026-12-15)
+**Commit Message**: fix(frontend): preserve publications and subscriptions on account restore (#34715)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+issue #34636
+
+## What this PR does / why we need it:
+
+Single-account restore could return success after restoring the
+publisher's tables while leaving its publications missing and existing
+subscriber databases unreadable.
+
+- Replay the publisher's historical publication definitions and grants
+after its databases have been rebuilt. Bind each publication to the
+restored database ID and update surviving subscriptions through the
+existing publication lifecycle.
+- Cover account snapshot, account PITR, and single-account restore from
+a cluster snapshot. Keep the restored table and subscriber grants
+bounded to the selected restore point and preserve isolation from other
+publishers.
+- Add a two-CN regression and a SQL BVT for the reported failure. Update
+six existing BVT expectations to match the restore point and resulting
+subscription state.
+
+QA required: yes. This changes backup and restore behavior for persisted
+publicatio
+
+**File**: `pkg/frontend/pitr.go` (modified, +18/-2)
+```diff
+@@ -26,6 +26,7 @@ import (
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/catalog"
+ 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/common/pubsub"
+ 	"github.com/matrixorigin/matrixone/pkg/common/sqlquote"
+ 	"github.com/matrixorigin/matrixone/pkg/defines"
+ 	"github.com/matrixorigin/matrixone/pkg/frontend/databranchutils"
+@@ -1069,6 +1070,9 @@ func doRestorePitr(ctx context.Context, ses *Session, stmt *tree.RestorePitr) (s
+ 		if err != nil {
+ 			return stats, err
+ 		}
++		if err = checkAccountPublicationRestoreGeneration(ctx, bh, fromAccount, accountName, uint32(accountRecord.accountId), targetAccount, targetExists, ts); err != nil {
++			return stats, err
++		}
+ 		if err = preflightIcebergAccountRestore(ctx, bh, ts, uint32(accountRecord.accountId), targetAccount, targetExists); err != nil {
+ 			return stats, err
+ 		}
+@@ -1230,6 +1234,14 @@ func doRestorePitr(ctx context.Context, ses *Session, stmt *tree.RestorePitr) (s
+ 		}
+ 	}
+ 
++	var accountPubs []*pubsub.PubInfo
++	if restoreLevel == tree.RESTORELEVELACCOUNT {
++		accountPubs, err = prepareAccountPublicationRestore(ctx, bh, tenantInfo.TenantID, tenantInfo.TenantID, ts)
++		if err != nil {
++			return stats, err
++		}
++	}
++
+ 	//drop foreign key related tables first
+ 	if err = deleteCurFkTableInPitrRestore(ctx, ses.GetService(), bh, pitrName, dbName, tblName); err != nil {
+ 		return
+@@ -1310,6 +1322,9 @@ func doRestorePitr(ctx context.Context, ses *Session, stmt *tree.RestorePitr) (s
+ 	}
+ 
+ 	if restoreLevel == tree.RESTORELEVELACCOUNT {
++		if err = createPubs(ctx, ses.GetService(), bh, pitrName, ts, accountPubs, publicationOmittedViews(viewMap)); err != nil {
++			return stats, err
++		}
+ 		// Account PITR recreates databases and relations just like snapshot
+ 		// restore. Run the same catalog-owner phase only after FK tables and
+ 		// views exist, so every physical or logical source ID has a final target
+@@ -1683,8 +1698,9 @@ func restoreToDatabaseOrTableWithPitr(
+ 		}
+ 	}
+ 
+-	// restore publication record
+-	if !restoreToTbl {
++	// Only database-level PITR replays here. Account PITR waits for all
++	// restored databases, foreign keys, and views before replaying grants.
++	if !restoreToTbl && ctx.Value(tree.CloneLevelCtxKey{}) != tree.RestoreCloneLevelAccount {
+ 		getLogger(sid).Info(fmt.Sprintf("[%s] start to create pub: %v", pitrName, dbName))
+ 		if err = createPubByPitr(ctx, sid, bh, pitrName, dbName, curAccount, ts, nil); err != nil {
+ 			return
+```
+
+**File**: `pkg/frontend/publication_replay.go` (modified, +115/-0)
+```diff
+@@ -13,13 +13,128 @@ package frontend
+ 
+ import (
+ 	"context"
++	"fmt"
+ 	"strings"
+ 
++	"github.com/matrixorigin/matrixone/pkg/catalog"
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
+ 	"github.com/matrixorigin/matrixone/pkg/common/pubsub"
+ 	"github.com/matrixorigin/matrixone/pkg/defines"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
+ )
+ 
++func accountPublicationsAtTS(ctx context.Context, bh BackgroundExec, accountID uint32, ts int64) ([]*pubsub.PubInfo, error) {
++	sysCtx := defines.AttachAccountId(ctx, catalog.System_Account)
++	query := getAllPubInfoSql + fmt.Sprintf(" {MO_TS = %d} where account_id = %d order by pub_name", ts, accountID)
++	bh.ClearExecResultSet()
++	if err := bh.Exec(sysCtx, query); err != nil {
++		return nil, err
++	}
++	rows, err := getResultSet(sysCtx, bh)
++	if err != nil {
++		return nil, err
++	}
++	return extractPubInfosFromExecResult(sysCtx, rows)
++}
++
++// Single-account restore cannot safely transfer historical subscriber bindings
++// to a different generation of the publisher. Check before account creation,
++// which can commit independently of the enclosing restore transaction.
++func checkAccountPublicationRestoreGeneration(
++	ctx context.Context, bh BackgroundExec, sourceName, targetName string, sourceID, targetID uint32, targetExists bool, ts int64,
++) error {
++	if sourceName != targetName || targetExists && sourceID == targetID {
++		return nil
++	}
++	pubs, err := accountPublicationsAtTS(ctx, bh, sourceID, ts)
++	if err != nil {
++		return err
++	}
++	if len(pubs) != 0 {
++		return moerr.NewInternalErrorf(ctx, "cannot restore publication %s: publisher account identity changed", pubs[0].PubName)
++	}
++	return nil
++}
++
++// Before taking database locks, pin the historical explicit grantees to
++// their current account identities. An account recreated under the same
++// name must not receive the old grant. ACCOUNT ALL keeps its dynamic scope.
++func prepareAccountPublicationRestore(
++	ctx context.Context, bh BackgroundExec, sourceID, targetID uint32, ts int64,
++) ([]*pubsub.PubInfo, error) {
++	if sourceID != targetID {
++		return nil, nil // Cross-account clones do not copy publication grants.
++	}
++	pubs, err := accountPublicationsAtTS(ctx, bh, sourceID, ts)
++	if err != nil {
++		return nil, err
++	}
++	publisherCtx := defines.AttachAccountId(ctx, targetID)
++	if len(pubs) != 0 {
++		_, accounts, err := getAccounts(ctx, bh, false)
++		if err != nil {
++			return nil, err
++		}
++		sysCtx := defines.AttachAccountId(ctx, catalog.System_Account)
++		targets := make(map[int32]*pubsub.AccountInfo)
++		for _, pub := range pubs {
++			if pub.DbName != pubsub.TableAll {
++				// Ordinary CREATE can fall back to a database in another
++				// account. Single-account restore must own the historical source.
++				query := fmt.Sprintf(
++					"select datname from mo_catalog.mo_database {MO_TS = %d} where account_id = %d and dat_id = %d and datname = %s",
++					ts, sourceID, pub.DbId, quoteSQLStringLiteral(pub.DbName),
++				)
++				rows, err := getStringColsListFromTS(publisherCtx, bh, query, sourceID, targetID, 0)
++				if err != nil {
++					return nil, err
++				}
++				if len(rows) != 1 {
++					return nil, moerr.NewInternalErrorf(ctx, "cannot restore publication %s: historical database is outside the account restore", pub.PubName)
++				}
++			}
++			if strings.ToLower(pub.SubAccountsStr) == pubsub.AccountAll {
++				continue
++			}
++			for _, name := range pub.GetSubAccountNames() {
++				account := accounts[name]
++				if account == nil {
++					return nil, moerr.NewInternalErrorf(ctx, "cannot restore publication %s: subscriber account %s no longer exists", pub.PubName, name)
++				}
++				if _, locked := targets[account.Id]; locked {
++					continue
++				}
++				query := fmt.Sprintf("select account_id from mo_catalog.mo_account {MO_TS = %d} where account_name = %s", ts, quoteSQLStringLiteral(name))
++				oldID, err := getAccountIdHelper(sysCtx, bh, query, name)
++				if err != nil {
++					return nil, err
++				}
++				if uint32(account.Id) != oldID {
++					return nil, moerr.NewInternalErrorf(ctx, "cannot restore publication %s: subscriber account %s identity changed", pub.PubName, name)
++				}
++				targets[account.Id] = account
++			}
++		}
++		if err := lockPublicationTargetAccounts(ctx, bh, targets, false); err != nil {
++			return nil, err
++		}
++	}
++
++	// Drop publications through the ordinary lifecycle so existing subscriber
++	// databases keep their rows. This also covers DATABASE * publications,
++	// which are not tied to any database dropped by the restore.
++	current, err := getPubInfos(publisherCtx, bh, "")
++	if err != nil {
++		return nil, err
++	}
++	for _, pub := range current {
++		if err := dropPublication(publisherCtx, bh, true, pub.PubAccountName, pub.PubName); err != nil {
++			return nil, err
++		}
++	}
++	return pubs, nil
++}
++
+ func publicationStatementForReplay(pub *pubsub.PubInfo) *tree.CreatePublication {
+ 	// Catalog names are already canonical. Reparsing SQL with a different
+ 	// lower_case_table_names mode co
+```
+
+**File**: `pkg/frontend/snapshot.go` (modified, +28/-2)
+```diff
+@@ -1066,6 +1066,14 @@ func doRestoreSnapshot(ctx context.Context, ses *Session, stmt *tree.RestoreSnap
+ 		}
+ 	}
+ 
++	var accountPubs []*pubsub.PubInfo
++	if stmt.Level == tree.RESTORELEVELACCOUNT {
++		accountPubs, err = prepareAccountPublicationRestore(ctx, bh, restoreAccount, toAccountId, snapshot.ts)
++		if err != nil {
++			return stats, err
++		}
++	}
++
+ 	// drop foreign key related tables first
+ 	if err = deleteCurFkTables(ctx, ses.GetService(), bh, dbName, tblName, toAccountId); err != nil {
+ 		return
+@@ -1193,6 +1201,9 @@ func doRestoreSnapshot(ctx context.Context, ses *Session, stmt *tree.RestoreSnap
+ 	}
+ 
+ 	if stmt.Level == tree.RESTORELEVELACCOUNT {
++		if err = createPubs(ctx, ses.GetService(), bh, snapshotName, snapshot.ts, accountPubs, publicationOmittedViews(viewMap)); err != nil {
++			return stats, err
++		}
+ 		if err = restoreSystemCatalogsAfterObjects(ctx, ses.GetService(), bh, snapshot.ts, restoreAccount, toAccountId); err != nil {
+ 			return stats, err
+ 		}
+@@ -1251,6 +1262,9 @@ func preflightRestoreSnapshotEntry(
+ 		if err != nil {
+ 			return err
+ 		}
++		if err = checkAccountPublicationRestoreGeneration(ctx, bh, string(stmt.AccountName), targetName, sourceAccount, targetAccount, targetExists, snapshot.ts); err != nil {
++			return err
++		}
+ 		if err = preflightRestoreAccountMetadata(ctx, bh, snapshot.ts, sourceAccount, targetAccount, targetExists); err != nil {
+ 			return err
+ 		}
+@@ -4061,6 +4075,14 @@ func restoreAccountUsingClusterSnapshotToNew(ctx context.Context,
+ 	}
+ 	ctx = ownershipCtx
+ 
++	var accountPubs []*pubsub.PubInfo
++	if !isRestoreCluster {
++		accountPubs, err = prepareAccountPublicationRestore(ctx, bh, uint32(fromAccount), uint32(toAccountId), snapshotTs)
++		if err != nil {
++			return err
++		}
++	}
++
+ 	// drop foreign key related tables first
+ 	if isNeedToCleanToDatabase {
+ 		if err = deleteCurFkTables(ctx, ses.GetService(), bh, "", "", uint32(toAccountId)); err != nil {
+@@ -4162,6 +4184,9 @@ func restoreAccountUsingClusterSnapshotToNew(ctx context.Context,
+ 	}
+ 
+ 	if !isRestoreCluster {
++		if err = createPubs(ctx, ses.GetService(), bh, snapshotName, snapshotTs, accountPubs, publicationOmittedViews(viewMap)); err != nil {
++			return err
++		}
+ 		if err = restoreSystemCatalogsAfterObjects(
+ 			ctx,
+ 			ses.GetService(),
+@@ -4443,7 +4468,7 @@ func restorePubsWithSnapshotName(
+ 		}
+ 	}
+ 
+-	return createPubs(ctx, sid, bh, snapshotName, restoreTs, pubInfos)
++	return createPubs(ctx, sid, bh, snapshotName, restoreTs, pubInfos, nil)
+ }
+ 
+ // createPub create pub after the database is created
+@@ -4454,6 +4479,7 @@ func createPubs(
+ 	snapshotName string,
+ 	snapshotTs int64,
+ 	pubInfos []*pubsub.PubInfo,
++	omittedViews map[restoreObjectName]struct{},
+ ) (err error) {
+ 	if len(pubInfos) == 0 {
+ 		return nil
+@@ -4504,7 +4530,7 @@ func createPubs(
+ 		// The CREATE statement carries the stable database name. createPublication
+ 		// resolves it inside the target tenant and persists the current database
+ 		// ID, so the historical PubInfo.DbId must not be replayed.
+-		err = createPublicationFromRestoreInfo(toCtx, bh, pubInfo, snapshotTs, nil)
++		err = createPublicationFromRestoreInfo(toCtx, bh, pubInfo, snapshotTs, omittedViews)
+ 		if err != nil {
+ 			return
+ 		}
+```
+
+**File**: `pkg/frontend/snapshot_catalog_restore_test.go` (modified, +3/-3)
+```diff
+@@ -283,22 +283,22 @@ func TestLoadCatalogRestorePrincipalIdentityMap(t *testing.T) {
+ }
+ 
+ func TestCreatePubsValidatesTargetAccount(t *testing.T) {
+-	require.NoError(t, createPubs(t.Context(), "", nil, "snapshot", 42, nil))
++	require.NoError(t, createPubs(t.Context(), "", nil, "snapshot", 42, nil, nil))
+ 
+ 	pubInfo := &pubsub.PubInfo{PubAccountName: "publisher", PubName: "orders_pub"}
+ 	bh := &backgroundExecTest{}
+ 	bh.init()
+ 	bh.sql2result[getAccountIdNamesSql] = newMrsForGetAllAccounts(
+ 		[][]interface{}{{uint64(1), "another_account", "open", uint64(1), nil}},
+ 	)
+-	err := createPubs(t.Context(), "", bh, "snapshot", 42, []*pubsub.PubInfo{pubInfo})
++	err := createPubs(t.Context(), "", bh, "snapshot", 42, []*pubsub.PubInfo{pubInfo}, nil)
+ 	require.ErrorContains(t, err, "target account publisher does not exist")
+ 
+ 	bh = &backgroundExecTest{}
+ 	bh.init()
+ 	accountErr := errors.New("account lookup failed")
+ 	bh.sql2err[getAccountIdNamesSql] = accountErr
+-	err = createPubs(t.Context(), "", bh, "snapshot", 42, []*pubsub.PubInfo{pubInfo})
++	err = createPubs(t.Context(), "", bh, "snapshot", 42, []*pubsub.PubInfo{pubInfo}, nil)
+ 	require.ErrorIs(t, err, accountErr)
+ }
+ 
+```
+
+**File**: `pkg/frontend/snapshot_pubsub_restore_test.go` (modified, +95/-2)
+```diff
+@@ -114,11 +114,104 @@ func TestRestorePublicationsRejectsMissingTarget(t *testing.T) {
+ 	bh.init()
+ 	bh.sql2result[getAccountIdNamesSql] = newMrsForRestoreStringRows(nil, nil)
+ 	pub := &pubsub.PubInfo{PubAccountId: 1, PubAccountName: "publisher", PubName: "p"}
+-	require.ErrorContains(t, createPubs(t.Context(), "", bh, "s", 42, []*pubsub.PubInfo{pub}), "target account publisher does not exist")
++	require.ErrorContains(t, createPubs(t.Context(), "", bh, "s", 42, []*pubsub.PubInfo{pub}, nil), "target account publisher does not exist")
+ 	require.Equal(t, []string{getAccountIdNamesSql}, bh.executedSQLs)
+ 	failure := errors.New("account lookup failed")
+ 	bh.sql2err[getAccountIdNamesSql] = failure
+-	require.ErrorIs(t, createPubs(t.Context(), "", bh, "s", 42, []*pubsub.PubInfo{pub}), failure)
++	require.ErrorIs(t, createPubs(t.Context(), "", bh, "s", 42, []*pubsub.PubInfo{pub}, nil), failure)
++}
++
++func TestCheckAccountPublicationRestoreGeneration(t *testing.T) {
++	const historical = getAllPubInfoSql + " {MO_TS = 42} where account_id = 10 order by pub_name"
++	bh := &backgroundExecTest{}
++	bh.init()
++	bh.sql2result[historical] = newMrsForSqlForGetPubs([][]interface{}{
++		{int64(10), "publisher", "p", "app", uint64(300), "*", "subscriber", "", nil, uint64(2), uint64(0), ""},
 +	})
-+	require.Zero(t, mp.CurrNB())
++	ctx := t.Context()
++	require.NoError(t, checkAccountPublicationRestoreGeneration(ctx, bh, "publisher", "clone", 10, 20, true, 42))
++	require.NoError(t, checkAccountPublicationRestoreGeneration(ctx, bh, "publisher", "publisher", 10, 10, true, 42))
++	require.Empty(t, bh.executedSQLs)
++
++	require.ErrorContains(t, checkAccountPublicationRestoreGeneration(ctx, bh, "publisher", "publisher", 10, 20, true, 42),
++		"cannot restore publication p: publisher account identity changed")
++	require.Equal(t, []string{historical}, bh.executedSQLs)
++	require.Equal(t, []uint32{0}, bh.executionAccountIDs)
++
++	bh.sql2result[historical] = newMrsForSqlForGetPubs(nil)
++	require.NoError(t, checkAccountPublicationRestoreGeneration(ctx, bh, "publisher", "publisher", 10, 0, false, 42))
++	bh.sql2err[historical] = context.Canceled
++	require.ErrorIs(t, checkAccountPublicationRestoreGeneration(ctx, bh, "publisher", "publisher", 10, 0, false, 42), context.Canceled)
 +}
 +
-+// keysForBucket returns n distinct int64 keys that hash to bucket.
-+func keysForBucket(bucket, bucketNum uint64, n int) []int64 {
-+	keys := make([]int64, 0, n)
-+	for v := int64(0); len(keys) < n; v++ {
-+		if routing.SimpleInt64HashToRange(uint64(v), bucketNum) == bucket {
-+			keys = append(keys, v)
-+		}
-+	}
-+	return keys
-+}
-+
-+func newKeyBatch(mp *mpool.MPool, keys []int64) *batch.Batch {
-+	bat := batch.NewWithSize(1)
-+	bat.Vecs[0] = testutil.NewInt64Vector(len(keys), types.T_int64.ToType(), mp, false, nil, keys)
-+	bat.SetRowCount(len(keys))
-+	return bat
-+}
-+
-+func newHashShuffle(bucketNum, idx int32, pool *ShufflePool, child vm.Operator) *Shuffle {
-+	arg := NewArgument()
-+	arg.BucketNum = bucketNum
-+	arg.CurrentShuffleIdx = idx
-+	arg.ShuffleType = int32(plan.ShuffleType_Hash)
-+	arg.SetShufflePool(pool)
-+	arg.AppendChild(child)
-+	return arg
-+}
-+
-+func drainRows(t *testing.T, arg *Shuffle, proc *process.Process) (rows int) {
-+	for {
-+		result, err := vm.Exec(arg, proc)
-+		require.NoError(t, err)
-+		if result.Batch == nil || result.Status == vm.ExecStop {
-+			return rows
-+		}
-+		rows += result.Batch.RowCount()
-+	}
-+}
-+
-+// A local shuffle's consumer is idle while its producer runs the child, and
-+// the producer's partitioning is the shuffle's only work.
-+func TestLocalShuffleSeparatesWaitFromWork(t *testing.T) {
-+	const childDelay, keyDelay, lockWait = time.Second, 5 * time.Second, 2 * time.Second
++func TestPrepareAccountPublicationRestoreValidatesHistoricalGrant(t *testing.T) {
++	const historical = getAllPubInfoSql + " {MO_TS = 42} where account_id = 10 order by pub_name"
++	const historicalDB = "select datname from mo_catalog.mo_database {MO_TS = 42} where account_id = 10 and dat_id = 300 and datname = 'app'"
++	const historicalSubscriber = "select account_id from mo_catalog.mo_account {MO_TS = 42} where account_name = 'subscriber'"
++	const subscriberLock = "select account_id from mo_catalog.mo_account where account_id in (30)"
++	current := fmt.Sprintf(getPubInfoSql, 10) + " order by update_time desc, created_time desc"
 +
 +	for _, tc := range []struct {
-+		name   string
-+		bucket uint64 // bucket of the input rows; the consumer drains bucket 0
-+		rows   int
++		name       string
++		scope      string
++		dbExists   bool
++		subscriber bool
++		oldID      int64
++		lockErr    error
++		wantErr    string
++		wantSQL    []string
 +	}{
-+		{"direct handoff", 0, 4},
-+		{"other bucket", 1, 0},
++		{"all subscribers", pubsub.AccountAll, true, false, 0, nil, "",
++			[]string{historical, getAccountIdNamesSql, historicalDB, current}},
++		{"matching subscriber", "subscriber", true, true, 30, nil, "",
++			[]string{historical, getAccountIdNamesSql, historicalDB, historicalSubscriber, subscriberLock, current}},
++		{"database outside publisher", "subscriber", false, true, 30, nil, "historical database is outside the account restore",
++			[]string{historical, getAccountIdNamesSql, historicalDB}},
++		{"missing subscriber", "subscriber", true, false, 30, nil, "subscriber account subscriber no longer exists",
++			[]string{historical, getAccountIdNamesSql, historicalDB}},
++		{"recreated subscriber", "subscriber", true, true, 31, nil, "subscriber account subscriber identity changed",
++			[]string{historical, getAccountIdNamesSql, historicalDB, historicalSubscriber}},
++		{"canceled while locking", "subscriber", true, true, 30, context.Canceled, "",
++			[]string{historical, getAccountIdNamesSql, historicalDB, historicalSubscriber, subscriberLock}},
 +	} {
 +		t.Run(tc.name, func(t *testing.T) {
-+			onFakeClock(t, 1, func(t *testing.T, mp *mpool.MPool, procs [
++			bh := &backgroundExecTest{}
++			bh.init()
++			bh.sql2result[historical] = newMrsForSqlForGetPubs([][]interface{}{
++				{int64(10), "publisher", "p", "app", uint64(300), "*", tc.scope, "", nil, uint64(2), uint64(0), ""},
++			})
++			bh.sql2result[historicalDB] = newMrsForRestoreStringRows(nil, nil)
++			bh.sql2result[getAccountIdNamesSql] = newMrsForGetAllAccounts(nil)
++			bh.sql2result[current] = newMrsForSqlForGetPubs(nil)
++			if tc.dbExists {
++				bh.sql2result[historicalDB] = newMrsForRestoreStringRows([]string{"datname"}, [][]interface{}{{"app"}})
++			}
++			if tc.subscriber {
++				bh.sql2result[getAccountIdNamesSql] = newMrsForGetAllAccounts([][]interface{}{
++					{int64(30), "subscriber", "open", uint64(1), nil},
++				})
++			}
++			bh.sql2result[historicalSubscriber] = newMrsForRestoreStringRows([]
+```
+
+**File**: `pkg/tests/issues/isolated/issue_34636_account_restore_publications_test.go` (added, +282/-0)
+```diff
+@@ -0,0 +1,282 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package isolated
++
++import (
++	"context"
++	"database/sql"
++	"fmt"
++	"testing"
++	"time"
++
++	"github.com/matrixorigin/matrixone/pkg/embed"
++	"github.com/matrixorigin/matrixone/pkg/pb/metadata"
++	"github.com/matrixorigin/matrixone/pkg/util/fault"
++	"github.com/stretchr/testify/require"
++)
++
++func TestIssue34636AccountRestorePublications(t *testing.T) {
++	cluster, err := embed.StartTestCluster(embed.WithCNCount(2), embed.WithPreStart(func(service embed.ServiceOperator) {
++		if service.ServiceType() == metadata.ServiceType_CN {
++			service.Adjust(func(config *embed.ServiceConfig) { config.CN.Frontend.SkipCheckUser = false })
++		}
++	}))
++	if cluster != nil {
++		t.Cleanup(func() { require.NoError(t, cluster.Close()) })
++	}
++	require.NoError(t, err)
++
++	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Minute)
++	defer cancel()
++	open := func(t *testing.T, index int, user string) *sql.DB {
++		t.Helper()
++		cn, err := cluster.GetCNService(index)
++		require.NoError(t, err)
++		db, err := sql.Open("mysql", fmt.Sprintf("%s:111@tcp(127.0.0.1:%d)/", user, cn.GetServiceConfig().CN.Frontend.Port))
++		require.NoError(t, err)
++		t.Cleanup(func() { require.NoError(t, db.Close()) })
++		return db
++	}
++	sys := open(t, 0, "dump")
++	require.NoError(t, waitSystemBootstrap(ctx, sys))
++	require.NoError(t, waitSystemBootstrap(ctx, open(t, 1, "dump")))
++
++	exec := func(t *testing.T, db *sql.DB, query string) {
++		t.Helper()
++		execSQLRequire(t, ctx, db, query)
++	}
++	account := func(t *testing.T, name string, cn int) *sql.DB {
++		t.Helper()
++		exec(t, sys, "create account "+name+" admin_name 'admin' identified by '111'")
++		return open(t, cn, name+"#admin#accountadmin")
++	}
++	value := func(t *testing.T, db *sql.DB, table string, want int) {
++		t.Helper()
++		rows, err := db.QueryContext(ctx, "select id from "+table+" order by id")
++		require.NoError(t, err)
++		defer rows.Close()
++		require.True(t, rows.Next())
++		var id int
++		require.NoError(t, rows.Scan(&id))
++		require.Equal(t, want, id)
++		require.False(t, rows.Next())
++		require.NoError(t, rows.Err())
++	}
++	status := func(t *testing.T, db *sql.DB, sub string, want int) {
++		t.Helper()
++		rows, err := db.QueryContext(ctx, "show subscriptions all")
++		require.NoError(t, err)
++		defer rows.Close()
++		matches := 0
++		for rows.Next() {
++			var pub, publisher, database, tables, pubTime, comment, subName, subTime sql.NullString
++			var got int
++			require.NoError(t, rows.Scan(&pub, &publisher, &database, &tables, &pubTime, &comment, &subName, &subTime, &got))
++			if subName.Valid && subName.String == sub {
++				require.Equal(t, want, got, sub)
++				matches++
++			}
++		}
++		require.NoError(t, rows.Err())
++		require.Equal(t, 1, matches, sub)
++	}
++	publication := func(t *testing.T, db *sql.DB, publisher string, wantTables, wantAccounts string) uint64 {
++		t.Helper()
++		var pubID, dbID uint64
++		var count int
++		var tables, accounts string
++		require.NoError(t, sys.QueryRowContext(ctx, "select count(*), coalesce(max(database_id), 0), coalesce(max(table_list), ''), coalesce(max(account_list), '') from mo_catalog.mo_pubs where account_name = ? and pub_name = 'p'", publisher).Scan(&count, &pubID, &tables, &accounts))
++		require.Equal(t, 1, count, publisher)
++		require.NoError(t, db.QueryRowContext(ctx, "select dat_id from mo_catalog.mo_database where datname = 'd'").Scan(&dbID))
++		require.Equal(t, dbID, pubID)
++		require.Equal(t, wantTables, tables)
++		require.Equal(t, wantAccounts, accounts)
++		return pubID
++	}
++
++	for _, variant := range []string{"snapshot", "pitr", "self_pitr", "cluster_snapshot"} {
++		t.Run(variant, func(t *testing.T) {
++			pubName, subName := "pub_34636_"+variant, "sub_34636_"+variant
++			pub, sub := account(t, pubName, 0), account(t, subName, 1)
++			exec(t, pub, "create database d")
++			exec(t, pub, "create table d.t(id int primary key)")
++			exec(t, pub, "insert into d.t values (1)")
++			exec(t, pub, "create publication p database d account "+subName)
++			exec(t, sub, "create database sd from "+pubName+" publication p")
++			value(t, sub, "sd.t", 1)
++
++			restore, restorer := "", sys
++			switch variant {
++			case "pitr", "self_pitr":
++				policy := "pitr_34636_" + variant
++				if variant == "self_pitr" {
++					exec(t, pub, "create pitr "+policy+" for account range 1 'h'")
++					restorer = pub
++				} else {
++					exec(t, sys, "create pitr "+policy+" f
+```
+
+**File**: `test/distributed/cases/snapshot/account_restore_publication.result` (added, +35/-0)
+```diff
+@@ -0,0 +1,35 @@
++drop snapshot if exists account_restore_pub_sp;
++drop account if exists account_restore_src;
++drop account if exists account_restore_sub;
++create account account_restore_src admin_name 'admin' identified by '111';
++create account account_restore_sub admin_name 'admin' identified by '111';
++drop database if exists pub_db;
++create database pub_db;
++create table pub_db.t(id int primary key);
++insert into pub_db.t values (1);
++drop publication if exists p;
++create publication p database pub_db account account_restore_sub;
++drop database if exists sd;
++create database sd from account_restore_src publication p;
++select id from sd.t;
++id
++1
++create snapshot account_restore_pub_sp for account account_restore_src;
++drop publication p;
++update pub_db.t set id = 9;
++restore account account_restore_src{snapshot='account_restore_pub_sp'};
++select count(*) as publications from mo_catalog.mo_pubs where account_name='account_restore_src' and pub_name='p';
++publications
++1
++select id from pub_db.t;
++id
++1
++select id from sd.t;
++id
++1
++drop database sd;
++drop publication p;
++drop database pub_db;
++drop snapshot account_restore_pub_sp;
++drop account account_restore_sub;
++drop account account_restore_src;
+```
+
+**File**: `test/distributed/cases/snapshot/account_restore_publication.sql` (added, +45/-0)
+```diff
+@@ -0,0 +1,45 @@
++-- Account restore rebinds existing subscriptions to restored data.
++drop snapshot if exists account_restore_pub_sp;
++drop account if exists account_restore_src;
++drop account if exists account_restore_sub;
++create account account_restore_src admin_name 'admin' identified by '111';
++create account account_restore_sub admin_name 'admin' identified by '111';
++
++-- @session:id=1&user=account_restore_src:admin&password=111
++drop database if exists pub_db;
++create database pub_db;
++create table pub_db.t(id int primary key);
++insert into pub_db.t values (1);
++drop publication if exists p;
++create publication p database pub_db account account_restore_sub;
++-- @session
++
++-- @session:id=2&user=account_restore_sub:admin&password=111
++drop database if exists sd;
++create database sd from account_restore_src publication p;
++select id from sd.t;
++-- @session
++
++create snapshot account_restore_pub_sp for account account_restore_src;
++-- @session:id=1&user=account_restore_src:admin&password=111
++drop publication p;
++update pub_db.t set id = 9;
++-- @session
++
++restore account account_restore_src{snapshot='account_restore_pub_sp'};
++select count(*) as publications from mo_catalog.mo_pubs where account_name='account_restore_src' and pub_name='p';
++-- @session:id=1&user=account_restore_src:admin&password=111
++select id from pub_db.t;
++-- @session
++-- @session:id=2&user=account_restore_sub:admin&password=111
++select id from sd.t;
++drop database sd;
++-- @session
++-- @session:id=1&user=account_restore_src:admin&password=111
++drop publication p;
++drop database pub_db;
++-- @session
++
++drop snapshot account_restore_pub_sp;
++drop account account_restore_sub;
++drop account account_restore_src;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #34553** (2026-12-13): test: cover grouped scalar correlations in aggregate arguments (@VioletQwQ-0)
-- **PR #34552** (2026-12-13): test(fileservice): unblock publisher on assertion failure (@XuPeng-SH)
-- **PR #34551** (closed): [4.2.9-hotfix] fix: reduce bulk insert fragmentation and improve range scans (backport #34236) (@LeftHandCold)
-- **PR #34550** (closed): [4.2.9-hotfix] fix: preserve SUM semantics across join pushdown (backport #34206) (@LeftHandCold)
-- **PR #34549** (2026-12-13): perf(plan, readutil): reduce repeated session analysis and PK filter test work (@XuPeng-SH)
-- **PR #34546** (2026-12-13): fix(fileservice): avoid unbounded staging links on exclusive local writes (@LeftHandCold)
+- **PR #34826** (2026-12-15): [4.2-dev] hakeeper: reject ID reservations before counters wrap (@XuPeng-SH)
+- **PR #34825** (2026-12-15): [4.2-dev] Stabilize disconnect, local INSERT cleanup and shared decode race tests (@XuPeng-SH)
+- **PR #34824** (2026-12-15): [4.2-dev] test(plan): keep mock table IDs out of the reserved catalog range (@XuPeng-SH)
+- **PR #34821** (2026-12-15): [RFC] XCall runtimes: SCALAR and VECTOR modes for every UDF language (@fengttt)
+- **PR #34817** (2026-12-15): [RFC] XCall runtimes: no-regression and failure-handling review (@fengttt)
+- **PR #34814** (2026-12-15): [4.2-dev] Batch NEXTVAL metadata access across interleaved sequence names (@XuPeng-SH)
 
 ---
 
@@ -4178,6 +4338,58 @@ A local shuffle's consumer blocks until its producer has a batch, but never reco
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. schema): isolate publication and CDC admission before instant add
+
+**RULE**:
+When implementing operations in `pkg/catalog/schema_evolution.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0cde75d8`: schema): isolate publication and CDC admission before instant add. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/catalog/schema_evolution.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+// Copyright 2026 Matrix Origin
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package catalog
+
+// SchemaEvolutionAdmissionSQL selects the catalog identity of the publication
+// registry. Source consumers lock this row FOR SHARE in the transaction that
+// records their coverage. Schema layout writers use FOR UPDATE on the same row.
+// This row is distinct from the SNAPSHOT and View lifecycle keys.
+const SchemaEvolutionAdmissionSQL = "select rel_id from mo_catalog.mo_tables " +
+	"where account_id = 0 and reldatabase = 'mo_catalog' and relname = 'mo_pubs'"
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0cde75d8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

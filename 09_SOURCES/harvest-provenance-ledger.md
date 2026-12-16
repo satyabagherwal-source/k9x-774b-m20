@@ -19304,3 +19304,7 @@ Every entry in this ledger must capture:
 | `learn-github-iliyami-macsai` | `https://github.com/iliyami/MacSai` | `8f6b2852` | Multi-dimensional audit evidence | 2026-12-16T02:05:59.491Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `60bedf42` | Multi-dimensional audit evidence | 2026-12-16T02:06:04.211Z |
 | `learn-github-neuron-core-neuron-ai` | `https://github.com/neuron-core/neuron-ai` | `3aa96632` | Multi-dimensional audit evidence | 2026-12-16T02:06:07.209Z |
+| `learn-github-saffsanity-sill` | `https://github.com/Saffsanity/sill` | `43765e50` | Multi-dimensional audit evidence | 2026-12-16T02:17:56.227Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `70629ab3` | Multi-dimensional audit evidence | 2026-12-16T02:17:58.795Z |
+| `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `b2d225a7` | Multi-dimensional audit evidence | 2026-12-16T02:18:01.243Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `4d320227` | Multi-dimensional audit evidence | 2026-12-16T02:18:06.517Z |

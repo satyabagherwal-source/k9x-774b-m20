@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source**: github ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
-> **Source Version**: `a32ce322`  
+> **Source Version**: `4d320227`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T21:38:03.955Z  
+> **Timestamp**: 2026-12-16T02:18:04.872Z  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T21:38:03.787Z  
+> **Harvest Timestamp**: 2026-12-16T02:18:04.865Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: AI-native HTAP database with Git-for-Data and built-in vector search, serving as the data and memory backbone for intelligent agents and applications.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2071 stars
+- **Stars / Engagement**: 2073 stars
 
 ---
 
@@ -2374,11 +2374,11 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #34695** (2026-12-14): **[4.2-dev] Split parallel JSONLINE loads only at record boundaries**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [x] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [ ] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Fixes #34694  ## What this PR does / why we need it:  **Merge after #34693** for complete multiline support. This PR targets 4.2-dev directly and does not include the reader changes. It also restores parallel reads for ordinary multi-column JSONL independently.  The strict CSV probe can scan to EOF looking for the target column count in a JSON record. A physical newline alone can split a multiline object. With #34693 alone the 513-row example in the issue succeeds serially but fails in parallel with error 20301.  - Probe at most 1 MiB per proposed cut without populating the cache. For valid object/array records, a closing container followed across LF or CRLF by an opening container without a comma cannot be inside a JSON value. A raw newline cannot be inside a JSON string. - Skip unproven cuts. Keep one range for unsupported framing such as line prefixes or comments. Leave parsing and validation to the reader. - Schedule the actual number of ranges in both strict modes. This also prevents out-of-bounds slicing when fewer ranges are available. Keep CSV boundary detection and whole-file fanout unchanged. - Give each reader its own copy of the options before installing the I/O context. Real parallel loads under the race detector exposed concurrent context writes in External.Prepare and crt.GetIORea
+- **Issue #34826** (2026-12-15): **[4.2-dev] hakeeper: reject ID reservations before counters wrap**
+  *Symptoms*: ## What type of PR is this?  - [x] BUG  ## Which issue(s) this PR fixes  Related to #25887. This is the server-side counter boundary found during validation of #34801. The two fixes can ship independently.  ## Problem and fix  Reserving batches of 1, MaxUint64, then 1 for the same key returned 1, 2, 1 on base. Client-side rejection alone leaves the replicated counter at zero.  - LogService stamps new reservations with `CNAllocateID.CheckRange` before proposal, regardless of the caller's protobuf version. HAKeeper rejects zero or overflowing batches before mutating the shared counter, keyed counter or request ledger. An existing idempotent reservation can still replay after exhaustion. - Return a command rejection over the existing error path. Raft apply succeeds and the not-ready result remains distinct. - The scheduler uses the same reservation path. Near the limit it drains local IDs, requests at most the remaining global capacity and continues running checks when exhausted. Tasks requiring fresh IDs can still fail. The state machine remains authoritative if capacity changes between observation and proposal.  ## Upgrade and recovery  Use a [full shutdown upgrade](https://github.com/matrixorigin/matrixone/blob/2b164711b5dfd0a8768225e32e1f09b92b30f6f9/.agents/skills/mo-dev/references/upgrade-compatibility.md#L1-L7). There is no snapshot schema change. Pre-upgrade entries lack the marker and retain their original arithmetic so snapshot placement cannot change replay results. T
 
-- **Issue #34693** (2026-12-14): **[4.2-dev] Preserve JSONL continuations and reject incomplete records at EOF**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [x] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [ ] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Fixes #34690  ## What this PR does / why we need it:  Read JSONL as intact physical lines in both LOAD offset planning and execution. CSV field splitting and unquoting previously discarded text after a tab or interpreted a leading JSON quote as a CSV enclosure. The reader still handles line terminators, comments, I/O and decompression.  Single-line records go directly to bytejson. Only an incomplete object or array in a non-tolerant file read starts a continuation. Scan each fragment once for nesting outside quoted strings, keep newlines and enforce the size limit before appending. Parse the assembled record with bytejson for validation and conversion. This removes retained partial state from CsvReader and avoids reparsing every growing prefix. A truncated record fails the statement. Tolerant reads report each physical line independently and Kafka stays message-scoped.  ### Validation  - Full race tests and go vet -race passed for pkg/sql/util/csvparser, pkg/sql/colexec/external and pkg/sql/plan. - The strict EOF and JSON null SQL suites passed twice, 14/14 and 20/20 per run. The EOF fixtures come from #29855. - Strict SQL checks covered object and array continuations, malformed tokens, tabs, quoted keys, escaped quotes, nested containers, CRLF and gzip. A malformed record after 20,000 valid row
+- **Issue #34825** (2026-12-15): **[4.2-dev] Stabilize disconnect, local INSERT cleanup and shared decode race tests**
+  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to #32744 and #32362. Addresses the UT failures in [attempt 1](https://github.com/matrixorigin/matrixone/actions/runs/49538149071/job/152520066106) and [attempt 2](https://github.com/matrixorigin/matrixone/actions/runs/49538149071/job/152578074246) of #34783.  ## What this PR does / why we need it:  Both attempts ran the same revision. Each failing test passed in the other attempt.  - **Connection setup.** CN exhausted its two-second HAKeeper connection ID deadline three times before the half-close test reached its query. The driver can redial internally, so capturing the first TCP socket can also disconnect a stale socket. Keep the last dial for the single-connection pool, allow one additional acquisition on driver.ErrBadConn within the original context, and connect the waiter before timing the holder. Active SQL and cancellation assertions are never retried. - **Local INSERT object ownership.** Use MemoryFS for the registry tests. They still write, adopt, delete, inject a failed delete, and verify object visibility and cleanup. Host file and directory sync latency no longer consumes the writer shutdown budget. - **Shared decode.** The eight readers exhausted the 200 ms disk path wait and entered the fallback path before publication. Use testing/synctest to coordinate the existing prefe
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2395,13 +2395,18 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ff65bff3` (2026-12-14)
-**Commit Message**: fix(fileservice): forward-port shared review contracts from 4.2 (#34005)
+### Incident Patch 1: `0cde75d8` (2026-12-15)
+**Commit Message**: fix(schema): isolate publication and CDC admission before instant add (#33780)
+
+Tracking: #33035
+Design record: #33035 (revision 5,
+https://github.com/matrixorigin/matrixone/issues/33035#issuecomment-7513605055;
+supersedes revision 3 and revision 4)
 
 ## What type of PR is this?
 
 - [ ] API-change
-- [x] BUG
+- [ ] BUG
 - [x] Improvement
 - [ ] Documentation
 - [ ] Feature
@@ -2410,163 +2415,34 @@ Observed empirical fixes and code patches:
 
 ## Which issue(s) this PR fixes:
 
-Related to #32985 and #33675.
+issue #33035
+
+This is the admission prerequisite for #33761.
 
 ## What this PR does / why we need it:
 
-Forward-port the shared mechanisms and correctness fixes developed,
-reviewed, and merged in #33675. This PR adapts those reviewed contracts
-to main. Since the initial submission, main merged the FileService
-cache-v2 refactor (#33544); this rebase preserves its native disk-cache
-range layout, publisher, per-storage scheduling, and range-selection
-owner, rather than reintroducing the v1 estimator and range-window
-planner.
+- Protect publication and CDC source admission with a shared lock on the
+publication catalog key. After waiting for a catalog writer to commit,
+refresh the publication transaction's snapshot and recheck the catalog
+while holding the lock.
+- Preserve the recipient and source database lock order for
+publications. Reuse a covering lock held by cluster restore.
+- Acquire the CDC admission lock inside the task storage transaction
+before reading the source and storing task records. Use the catalog data
+key to open CDC sink connections.
+- Bound the synchronous wait for remote lock cleanup after the
+transaction outcome is decided for CDC registration, publication
 
-- Preserve atomic local create and overwrite semantics, operation-owned
-directory handles, and visibility before a post-publication directory
-sync failure.
-- Give cache values explicit representation identity (including remote
-reads). Retire source generations at mutations and fence old memory/disk
-fills and shared decodes.
-- Preserve fixed vs. at-most read semantics, exact raw and decoded
-outputs, bounded streaming, error/cancellation semant
-
-**File**: `cmd/mo-object-tool/ckp/checkpoint_test.go` (modified, +3/-6)
+**File**: `pkg/catalog/schema_evolution.go` (added, +22/-0)
 ```diff
-@@ -30,7 +30,6 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/common/mpool"
- 	"github.com/matrixorigin/matrixone/pkg/container/types"
- 	"github.com/matrixorigin/matrixone/pkg/fileservice"
--	"github.com/matrixorigin/matrixone/pkg/fileservice/fscache"
- 	"github.com/matrixorigin/matrixone/pkg/objectio"
- 	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
- 	"github.com/matrixorigin/matrixone/pkg/tools/checkpointtool"
-@@ -527,11 +526,9 @@ func TestOpenReaderResolveSnapshotAndFileServiceWriteCloser(t *testing.T) {
- 	vec := &fileservice.IOVector{
- 		FilePath: "remote/out.csv",
- 		Entries: []fileservice.IOEntry{{
--			Offset: 0,
--			Size:   4,
--			ToCacheData: func(ctx context.Context, _ io.Reader, data []byte, allocator fileservice.CacheDataAllocator) (fscache.Data, error) {
--				return allocator.CopyToCacheData(ctx, data), nil
--			},
-+			Offset:      0,
-+			Size:        4,
-+			ToCacheData: fileservice.CacheOriginalData,
- 		}},
- 	}
- 	require.NoError(t, fs.Read(ctx, vec))
-```
-
-**File**: `docs/design/20261207-fileservice-forward-port.md` (added, +292/-0)
-```diff
-@@ -0,0 +1,292 @@
-+# Forward-port FileService contracts from 4.2-dev
-+
-+Tracking: #32985, source PR #33675. Target baseline `9c9b7200af5fffcc2b7b0f5d613dbb75fb1e38aa`.
-+Reviewed release precedent: [`reuse-cache-admission.md` at `88f1d9642cc`](https://github.com/matrixorigin/matrixone/blob/88f1d9642ccce83b5c283151d69e37f20c767621/docs/design/reuse-cache-admission.md), accepted in #33675. The main-specific design decision for #34005 is recorded in section H.
-+
-+## Problem and scope
-+
-+Main already owns S3-FIFO, non-evicting late-scan admission, jemalloc arenas, index-file caching, per-table prefetch feedback, statement pin admission, storage range leases, and RSS-pressure recovery. Preserve these mechanisms. Do not import the release's mmap or RPC-generation compatibility work. Shared ANALYZE / plan-cache review fixes form a separate closure, compared against main #33093.
-+
-+Main still keys a decoded value by path, offset and physical size alone. It declares that a conversion can suppress raw destinations, and uses separate codec/validator metadata for scoped sharing. `LocalFS.Replace` and mutators can change an object's bytes, while an earlier read can subsequently publish its result. File locality and backend rate are also different boundaries, not one process-wide property. The release's later review established contracts and regression tests for these cases; main-specific reproduction and evidence are required before claiming a fix there.
-+
-+The first independent maintenance slice ports create-only local publication and directory FD ownership, per-cache download/range cost estimation, and the bounded sparse planner for ordered buffered vectors. It preserves main's 2–4-entry fast path, HDFS envelope, mixed destination behavior and index-file cache. It neither changes the wire format nor claims to finish the following cross-owner work.
-+
-+## B. Explicit value identity and generation-safe publication
-+
-+### Invariants
-+
-+* A cache hit or an in-flight decode must identify the representation, not merely the source extent: identity is canonical object name, physical offset and size, plus a stable format including conversion parameters and validation contract. A converter without a reusable format still executes; its value is never published, advertised or shared. Raw physical bytes and validated/decompressed data cannot satisfy one another's destinations.
-+* Every fill or borrowed decode belongs to exactly one source generation. A delete or completed replacement retires prior generations before returning. No old fill may become newly visible afterward. A read already holding its immutable result can finish/release it without waiting for the mutator. A cache miss or admission rejection is not a storage failure.
-+* Warm resident reads need no new registry or generation allocation. No change to actual allocator backing charge, admission/eviction policy, pressure cancellation, pin budget, or reference ownership.
-+
-+### Owner and state transitions
-+
-+Use a named constructor descriptor (format, decode, optional peer validator) rather than independent codec and function-pointer guesses. ObjectIO creates descriptors for canonical column validation, decompressed raw extent, and scoped conversion; it includes algorithm, expected size and any output/validation parameters. Cache-only APIs retain their explicit value lookup contract, while normal file reads accept a value hit only when the requested destination is the converted value. A request for raw Data/Writer/Reader must use the physical tiers even if the conversion is cached. Audit each current main caller, including `DecodeFromBytes`, scoped block/top-N reads, metadata reads, peer RPC and signed HTTP reads. Keep the pin admission and validated vector owner contracts. Direct metadata/other S3-FIFO users with a fixed semantic key do not need a new independent generation or descriptor.
-+
-+Add an optional `Representation` field to the cache-key message at unused field number 4, thread it through peer lookup and gossip, hashing/equality, cache-only queries, and shared decode keys. Unknown/unverified peer format is a miss, not guessed canonical data. Do not overload the existing size field or invent a function-pointer identity; a closure can capture parameters and raw/decoded bytes can have equal lengths. Cache data is not durable database state. Shutdown upgrade only: regenerate checked-in protobufs for both producer and consumer, no per-feature RPC gate; old peer/cache data is cold/disposable, not a persistent catalog change.
-+
-+Use the release's sharded registry of active exact-name source generations, with one owner per fill and one retained reference per borrowed decode/async publication. Register only on a cacheable miss or sharing path before the source is read. A deletion detaches and atomically marks the generation invalid; new work uses another token. Empty active-generation maps do not retain names forever. Release the reference at successful publication/borrow 
-```
-
-**File**: `pkg/datalink/datalink.go` (modified, +1/-7)
-```diff
-@@ -281,13 +281,7 @@ func (d Datalink) NewReadCloser(proc *process.Process) (io.ReadCloser, error) {
- 	var r io.ReadCloser
- 	vec := fileservice.IOVector{
- 		FilePath: readPath,
--		Entries: []fileservice.IOEntry{
--			0: {
--				Offset:            d.Offset, //0 - default
--				Size:              d.Size,   //-1 - default
--				ReadCloserForRead: &r,
--			},
--		},
-+		Entries:  []fileservice.IOEntry{fileservice.ReadAtMostEntry(d.Offset, d.Size, &r)},
- 	}
- 	// A named service may hold ranges or whole files warmed by other
- 	// consumers. External names can be deleted and reused by a peer
-```
-
-**File**: `pkg/fileservice/cache.go` (modified, +32/-0)
-```diff
-@@ -430,10 +430,42 @@ type IOVectorCache interface {
- 
- var slowCacheReadThreshold = time.Second * 0
- 
-+// Only optional caches are invalidated here. Retire disk sources before
-+// memory values so in-flight reads cannot leave stale data newly visible.
-+func invalidateFileCaches(ctx context.Context, paths []string, disk *DiskCache, memory *MemCache, release func(), storageErr error) error {
-+	canonical, cacheErr := canonicalFilePaths(paths)
-+	if cacheErr == nil {
-+		if disk != nil {
-+			cacheErr = disk.deletePrepared(context.WithoutCancel(ctx), canonical, release)
-+		}
-+		if memory != nil {
-+			cacheErr = errors.Join(cacheErr, memory.DeletePaths(ctx, canonical))
-+		}
-+	}
-+	if cacheErr == nil {
-+		return storageErr
-+	}
-+	if storageErr == nil {
-+		return cacheErr
-+	}
-+	return errors.Join(storageErr, cacheErr)
-+}
-+
- func readCache(ctx context.Context, cache IOVectorCache, vector *IOVector) error {
- 	return readCacheWith(ctx, cache, vector, cache.Read)
- }
- 
-+func readFileCache(ctx context.Context, cache IOVectorCache, vector *IOVector) error {
-+	read := cache.Read
-+	switch c := cache.(type) {
-+	case *MemCache:
-+		read = func(ctx context.Context, v *IOVector) error { return c.readValues(ctx, v, false) }
-+	case *RemoteCache:
-+		read = func(ctx context.Context, v *IOVector) error { return c.readValues(ctx, v, false) }
-+	}
-+	return readCacheWith(ctx, cache, vector, read)
-+}
-+
- func readCacheWith(caller context.Context, cache IOVectorCache, vector *IOVector, read func(context.Context, *IOVector) error) error {
- 	if vector.allDone() {
- 		return nil
-```
-
-**File**: `pkg/fileservice/cache_generation_test.go` (added, +231/-0)
-```diff
-@@ -0,0 +1,231 @@
+@@ -0,0 +1,22 @@
 +// Copyright 2026 Matrix Origin
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
 +// you may not use this file except in compliance with the License.
 +// You may obtain a copy of the License at
 +//
-+// http://www.apache.org/licenses/LICENSE-2.0
++//     http://www.apache.org/licenses/LICENSE-2.0
 +//
 +// Unless required by applicable law or agreed to in writing, software
 +// distributed under the License is distributed on an "AS IS" BASIS,
@@ -2574,203 +2450,20 @@ outputs, bounded streaming, error/cancellation semant
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package fileservice
++package catalog
 +
-+import (
-+	"context"
-+	"errors"
-+	"fmt"
-+	"io"
-+	"strings"
-+	"testing"
-+	"testing/iotest"
-+
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
-+	"github.com/matrixorigin/matrixone/pkg/fileservice/fscache"
-+	"github.com/matrixorigin/matrixone/pkg/util/toml"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestFileServiceDeleteDuringMemoryFill(t *testing.T) {
-+	for _, backend := range []string{"local", "s3"} {
-+		t.Run(backend, func(t *testing.T) {
-+			ctx := t.Context()
-+			config := CacheConfig{MemoryCapacity: ptrTo[toml.ByteSize](1 << 20)}
-+			var fs FileService
-+			var err error
-+			if backend == "s3" {
-+				fs, err = NewS3FS(ctx, ObjectStorageArguments{Name: "qa", Endpoint: "disk", Bucket: t.TempDir()}, config, nil, false, false)
-+			} else {
-+				fs, err = NewLocalFS(ctx, "qa", t.TempDir(), config, nil)
-+			}
-+			require.NoError(t, err)
-+			t.Cleanup(func() { fs.Close(context.Background()) })
-+
-+			{
-+				const path = "ordinary"
-+				const policy = Policy(0)
-+				t.Run(path, func(t *testing.T) {
-+					write := func(value string) {
-+						t.Helper()
-+						require.NoError(t, fs.Write(ctx, IOVector{FilePath: path, Entries: []IOEntry{{Size: int64(len(value)), Data: []byte(value)}}}))
-+					}
-+					read := func() *IOVector {
-+						v := &IOVector{FilePath: path, Policy: policy, Entries: []IOEntry{{
-+							Size: 3, CachedDataSize: 3, ToCacheData: CacheOriginalData,
-+							DecodeSharing: DecodeSharing{Codec: "test/raw"},
-+						}}}
-+						t.Cleanup(v.Release)
-+						return v
-+					}
-+					write("old")
-+					old := read()
-+					old.Entries[0].ToCacheData.Decode = func(ctx context.Context, r io.Reader, b []byte, alloc CacheDataAllocator) (fscache.Data, error) {
-+						if err := fs.Delete(ctx, "qa:/"+path); err != nil {
-+							return nil, err
-+						}
-+						return CacheOriginalData.Decode(ctx, r, b, alloc)
-+					}
-+					require.NoError(t, fs.Read(ctx, old))
-+					require.Equal(t, "old", string(old.Entries[0].CachedData.Bytes()))
-+					require.True(t, moerr.IsMoErrCode(fs.Read(ctx, read()), moerr.ErrFileNotFound))
-+					write("new")
-+					current := read()
-+					require.NoError(t, fs.Read(ctx, current))
-+					require.Equal(t, "new", string(current.Entries[0].CachedData.Bytes()))
-+					hit := read()
-+					require.NoError(t, fs.ReadCache(ctx, hit))
-+					require.NotNil(t, hit.Entries[0].CachedData)
-+					require.Equal(t, "new", string(hit.Entries[0].CachedData.Bytes()))
-+				})
-+			}
-+		})
-+	}
-+}
-+
-+func TestS3FSDeletedRangeCannotBeRepublished(t *testing.T) {
-+	for _, async := range []bool{false, true} {
-+		t.Run(fmt.Sprint("async=", async), func(t *testing.T) {
-+			ctx := t.Context()
-+			dir := t.TempDir()
-+			fs, err := NewS3FS(ctx, ObjectStorageArguments{Name: "data", Endpoint: "disk", Bucket: t.TempDir()},
-+				CacheConfig{DiskPath: &dir, DiskCapacity: ptrTo[toml.ByteSize](1 << 20)}, nil, false, false)
-+			require.NoError(t, err)
-+			defer fs.Close(ctx)
-+			_ = async // publication scheduling is owned by cache v2
-+			write := func(data string) error {
-+				return fs.Write(ctx, IOVector{FilePath: "dir/obj", Policy: SkipDiskCacheWrites,
-+					Entries: []IOEntry{{Size: int64(len(data)), Data: []byte(data)}}})
-+			}
-+			require.NoError(t, write("xoldz"))
-+			old := IOVector{FilePath: "dir/obj", Policy: SkipFullFilePreloads | SkipMemoryCache, Entries: []IOEntry{{
-+				Offset: 1, Size: 3,
-+				ToCacheData: CacheDataConstructor{Format: rawCacheFormat, Decode: func(ctx context.Context, r io.Reader, b []byte, a CacheDataAllocator) (fscache.Data, error) {
-+					if err := fs.Delete(ctx, "data:/dir//obj"); err != nil {
-+						return nil, err
-+					}
-+					if err := write("xnewz"); err != nil {
-+						return nil, err
-+					}
-+					return CacheOriginalData.Decode(ctx, r, b, a)
-+				}},
-+			}}}
-+			defer old.Release()
-+			require.NoError(t, fs.Read(ctx, &old))
-+			require.Equal(t, "old", string(old.Entries[0].CachedData.Bytes()))
-+			fs.diskCache.Flush(ctx)
-+			next := IOVector{FilePath: "dir/obj", Policy: SkipFullFilePreloads | SkipMemoryCache,
-+				Entries: []IOEntry{{Offset: 1, Size: 3}}}
-+			defer next.Release()
-+			require.NoError(t, fs.Read(ctx, &next))
-+			require.Equal(t, "new", string(next.Entries[0].Data))
-+		})
-+	}
-+}
-+
-+func TestLocalFSWritesRetireCachedReads(t *testing.T) {
-+	for _, operation := range []string{"replace", "mutate", "partial-mutate"} {
-+		t.Run(operation, fu
++// SchemaEvolutionAdmissionSQL selects the catalog identity of the publication
++// registry. Source consumers lock this row FOR SHARE in the transaction that
++// records their coverage. Schema layout writers use FOR UPDATE on the same row.
++// This row is distinct from the SNAPSHOT and View lifecycle keys.
++const SchemaEvolutionAdmissionSQL = "select rel_id from mo_catalog.mo_tables " +
++	"where account_id = 0 and reldatabase = 'mo_catalog' and relname = 'mo_pubs'"
 ```
 
-**File**: `pkg/fileservice/cache_identity_test.go` (added, +70/-0)
+**File**: `pkg/cdc/task_creation_sql.go` (added, +422/-0)
 ```diff
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,422 @@
 +// Copyright 2026 Matrix Origin
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package fileservice
-+
-+import (
-+	"context"
-+	"io"
-+	"testing"
-+
-+	"github.com/matrixorigin/matrixone/pkg/fileservice/fscache"
-+	"github.com/matrixorigin/matrixone/pkg/util/toml"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestFileServiceCacheRepresentation(t *testing.T) {
-+	for _, backend := range []string{"local", "s3"} {
-+		t.Run(backend, func(t *testing.T) {
-+			ctx := t.Context()
-+			config := CacheConfig{MemoryCapacity: ptrTo[toml.ByteSize](1 << 20)}
-+			var fs FileService
-+			var err error
-+			if backend == "local" {
-+				fs, err = NewLocalFS(ctx, "qa", t.TempDir(), config, nil)
-+			} else {
-+				fs, err = NewS3FS(ctx, ObjectStorageArguments{Name: "qa", Endpoint: "disk", Bucket: t.TempDir()}, config, nil, false, false)
-+			}
-+			require.NoError(t, err)
-+			t.Cleanup(func() { fs.Close(context.Background()) })
-+			reverse := CacheDataConstructor{Format: "test/reverse-v1", Decode: func(ctx context.Context, _ io.Reader, b []byte, a CacheDataAllocator) (fscache.Data, error) {
-+				return a.CopyToCacheData(ctx, []byte{b[2], b[1], b[0]}), nil
-+			}}
-+			for _, path := range []string{"raw-first", "converted-first"} {
-+				require.NoError(t, fs.Write(ctx, publicationVector(path, "abc")))
-+				read := func(c CacheDataConstructor, want string, hit bool) {
-+					t.Helper()
-+					v := &IOVector{FilePath: path, Entries: []IOEntry{{Size: 3, ToCacheData: c}}}
-+					defer v.ReleaseReadResultOnError()
-+					require.NoError(t, fs.Read(ctx, v))
-+					require.Equal(t, want, string(v.Entries[0].CachedData.Bytes()))
-+					require.Equal(t, hit, v.Entries[0].WasFromCache())
-+				}
-+				if path == "raw-first" {
-+					read(CacheOriginalData, "abc", false)
-+					read(reverse, "cba", false)
-+				} else {
-+					read(reverse, "cba", false)
-+					read(CacheOriginalData, "abc", false)
-+				}
-+				read(CacheOriginalData, "abc", true)
-+				read(reverse, "cba", true)
-+				unnamed := reverse
-+				unnamed.Format = ""
-+				read(unnamed, "cba", false)
-+				read(unnamed, "cba", false)
-+			}
-+		})
-+	}
-+}
-```
-
-**File**: `pkg/fileservice/cache_reads.go` (added, +130/-0)
-```diff
-@@ -0,0 +1,130 @@
-+// Copyright 2022 Matrix Origin
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
 +// you may not use this file except in compliance with the License.
@@ -2784,1236 +2477,1840 @@ outputs, bounded streaming, error/cancellation semant
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
-+package fileservice
++package cdc
 +
 +import (
-+	"hash/maphash"
-+	"sync"
-+	"sync/atomic"
++	"context"
++	"encoding/json"
++	"fmt"
++	"regexp"
++	"strings"
 +
-+	"github.com/matrixorigin/matrixone/pkg/fileservice/fscache"
++	"github.com/matrixorigin/matrixone/pkg/catalog"
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/common/sqlquote"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/container/vector"
++	"github.com/matrixorigin/matrixone/pkg/util/executor"
 +)
 +
-+// Only an outstanding fill or borrowed decode keeps a path registered.
-+// A deletion detaches that generation before another reader can join it.
-+type cacheReads [64]cacheReadShard
-+
-+type cacheReadShard struct {
-+	sync.Mutex
-+	paths map[string]*cacheRead
-+}
-+
-+type cacheRead struct {
-+	shard       *cacheReadShard
-+	path        string
-+	refs        int
-+	invalidated atomic.Bool
-+}
-+
-+var cacheReadHashSeed = maphash.MakeSeed()
-+
-+func (r *cacheReads) shard(path string) *cacheReadShard {
-+	return &r[maphash.String(cacheReadHashSeed, path)%uint64(len(r))]
-+}
-+
-+func (r *cacheReads) begin(path string) *cacheRead {
-+	s := r.shard(path)
-+	s.Lock()
-+	defer s.Unlock()
-+	if old := s.paths[path]; old != nil {
-+		old.refs++
-+		return old
-+	}
-+	if s.paths == nil {
-+		s.paths = make(map[string]*cacheRead)
-+	}
-+	read := &cacheRead{shard: s, path: path, refs: 1}
-+	s.paths[path] = read
-+	return read
-+}
-+
-+func (r *cacheReads) invalidate(paths []string) {
-+	for _, path := range paths {
-+		s := r.shard(path)
-+		s.Lock()
-+		if old := s.paths[path]; old != nil {
-+			old.invalidated.Store(true)
-+			delete(s.paths, path)
-+		}
-+		s.Unlock()
-+	}
-+}
-+
-+func (r *cacheRead) retain() {
-+	if r != nil {
-+		r.shard.Lock()
-+		r.refs++
-+		r.shard.Unlock()
-+	}
-+}
-+
-+func (r *cacheRead) release() {
-+	if r == nil {
-+		return
-+	}
-+	s := r.shard
-+	s.Lock()
-+	r.refs--
-+	if r.refs == 0 && s.paths[r.path] == r {
-+		delete(s.paths, r.path)
-+	}
-+	s.Unlock()
-+}
-+
-+func (r *cacheRead) version() fscache.ReadVersion {
-+	if r == nil {
-+		return fscache.ReadVersion{}
-+	}
-+	return fscache.ReadVersion{Invalidated: &r.invalidated}
-+}
-+
-+func beginCacheRead(vector *IOVector, memory *MemCache) *cacheRead {
-+	var reads *cacheReads
-+	switch {
-+	case memory != nil && !vector.Policy.Any(SkipMemoryCacheWrites):
-+		reads = &memory.reads
-+	default:
-+		return nil
-+	}
-+	path, err := ParsePath(vector.FilePath)
++// ValidateTaskCreationCatalog checks the actual catalog inside the same
++// transaction that writes the CDC task, since the protocol version may
++// advance before the catalog upgrade commits.
++func ValidateTaskCreationCatalog(ctx context.Context, tx executor.TxnExecutor) error {
++	result, err := tx.Exec("SELECT pending_source_table_id, target_identity FROM mo_catalog.mo_cdc_watermark LIMIT 0", executor.StatementOption{})
 +	if err != nil {
-+		return nil // The cache or storage read reports the path error.
++		return moerr.NewNotSupportedf(ctx, "CDC target identity catalog columns are not available: %v", err)
 +	}
-+	return reads.begin(cleanObjectPath(path.File))
-+}
-+
-+func (r *cacheRead) current() bool { return r == nil || !r.invalidated.Load() }
-+
-+// Begin once after memory misses; publication and decode leases retain the
-+// same generation until they no longer have a source-dependent effect.
-+func (i *IOVector) beginSourceRead(memory *MemCache) {
-+	if i.sourceRead == nil {
-+		i.sourceRead = beginCacheRead(i, memory)
-+	}
-+}
-+func (i *IOVector) releaseSourceRead() {
-+	i.sourceRead.release()
-+	i.sourceRead = nil
-+}
-```
-
-**File**: `pkg/fileservice/cache_test.go` (modified, +4/-4)
-```diff
-@@ -47,11 +47,11 @@ func Test_readCache(t *testing.T) {
- 			Entries: []IOEntry{
- 				{
- 					Size: 3,
--					ToCacheData: func(ctx context.Context, reader io.Reader, data []byte, allocator CacheDataAllocator) (fscache.Data, error) {
-+					ToCacheData: CacheDataConstructor{Format: rawCacheFormat, Decode: func(ctx context.Context, reader io.Reader, data []byte, allocator CacheDataAllocator) (fscache.Data, error) {
- 						cacheData := allocator.AllocateCacheData(ctx, 1)
- 						cacheData.Bytes()[0] = 42
- 						return cacheData, nil
--					},
-+					}},
- 				},
- 			},
- 		}
-@@ -70,9 +70,9 @@ func Test_readCache(t *testing.T) {
- 			Entries: []IOEntry{
- 				{
- 					Size: 3,
--					ToCacheData: func(ctx context.Context, reader io.Reader, data []byte, allocator CacheDataAllocator) (fscache.Data, error) {
-+					ToCacheData: CacheDataConstructor{Format: rawCacheFormat, Decode: func(ctx context.Context, reader io.Reader, data []byte, allocator CacheDataAllocator) (fscache.Data, error) {
- 						return nil, context.DeadlineExceeded
--					},
-+					}},
- 				},
- 			},
- 		}
-```
-
----
-
-### Incident Patch 2: `3f7fe593` (2026-12-14)
-**Commit Message**: fix(lockservice): retry ungranted locks after a CN owner restart (#34567)
-
-## What type of PR is this?
-
-- [x] BUG
-
-## Which issue(s) this PR fixes
-
-Fixes #31184
-
-## What this PR does / why we need it
-
-After SIGKILL and restart, a CN with a cold lock-table cache can resolve
-a newer incarnation of its old binding. It used to reply with
-LockTableNotFound even though it had rejected the request before
-admission. The caller had to preserve a possible grant for cleanup. Even
-a warm redirect could leave an ungranted intent behind. When TN
-confirmed the route change, that intent fenced the transaction. The SQL
-retry loop then spent its 10-second budget retrying a transaction that
-could no longer lock.
-
-- Return the existing NewBind response for ordinary Lock and
-LockWriterFair requests rejected before admission on a cold cache.
-- Retire only the first request's unshared intent and exact remote
-reference on an explicit redirect. Revalidate the route through the
-existing allocator path. Keep the fence for prior grants, overlapping
-requests on the same table, uncertain RPC outcomes, closing transactions
-and NOWAIT. A restart also fences the transaction if another table still
-has a grant or un
-
-**File**: `pkg/lockservice/lock_table_keeper.go` (modified, +16/-27)
-```diff
-@@ -515,30 +515,20 @@ func (k *lockTableKeeper) maybeHandleRemoteBindChanged(
- 	)
- 	if err != nil {
- 		logGetRemoteBindFailed(k.service.logger, bind.Table, err)
--		if invalidateAfterRefresh {
--			k.invalidateRemoteBind(bind)
-+	} else if newBind.Changed(bind) {
-+		err = k.service.handleBindChangedFromAllocator(
-+			ctx, "keep-remote-refresh", bind, newBind, allocator, requestAllocator)
-+		if err == nil {
-+			// Publication already retired the old generation under bindChangeMu.
-+			// Fencing again without the successor would cancel pending first locks.
-+			return
- 		}
--		return
--	}
--	if newBind.Changed(bind) {
--		if err := k.service.handleBindChangedFromAllocator(
--			ctx,
--			"keep-remote-refresh",
--			bind,
--			newBind,
--			allocator,
--			requestAllocator); err != nil {
--			if !moerr.IsMoErrCode(err, moerr.ErrLockTableBindChanged) {
--				logGetRemoteBindFailed(k.service.logger, bind.Table, err)
--			}
-+		if !moerr.IsMoErrCode(err, moerr.ErrLockTableBindChanged) {
-+			logGetRemoteBindFailed(k.service.logger, bind.Table, err)
- 		}
- 	}
--	// ErrLockTableBindChanged, ErrLockTableNotFound, and NewBind are
--	// authoritative evidence that the owner no longer accepts this exact
--	// generation. Even if allocator refresh still returns the stale bind (or a
--	// concurrent publisher already installed the replacement), fence the old
--	// consumers and stop heartbeating it. Allocator convergence remains
--	// responsible for publishing the replacement route.
-+	// An explicit owner rejection remains authoritative when the allocator
-+	// lookup failed, returned the old bind, or could not be accepted.
- 	if invalidateAfterRefresh {
- 		k.invalidateRemoteBind(bind)
- 	}
-@@ -550,16 +540,15 @@ func (k *lockTableKeeper) invalidateRemoteBind(
- 	k.service.bindChangeMu.Lock()
- 	defer k.service.bindChangeMu.Unlock()
- 
--	key := makeRemoteBindKey(bind)
--	removed := k.groupTables.detachWithFilter(func(_ uint64, table lockTable) bool {
--		return makeRemoteBindKey(table.getBind()) == key
--	})
-+	removed := k.groupTables.detachExactBind(bind)
- 	// A transaction-owned remoteBindRef intentionally outlives route-cache
- 	// membership. Stop heartbeating the unusable generation before fencing exact
- 	// consumers, even when another path already removed or replaced the route.
- 	// Transaction cleanup retains and eventually releases the tombstoned ref.
--	k.service.fenceByExactBind(bind)
--	closeLockTables(removed, closeReasonBindChanged)
-+	k.service.fenceByExactBind(bind, remoteBindKey{})
-+	if removed != nil {
-+		removed.close(closeReasonBindChanged)
-+	}
- }
- 
- func (k *lockTableKeeper) doKeepLockTableBind(ctx context.Context) {
-```
-
-**File**: `pkg/lockservice/lock_table_keeper_test.go` (modified, +1/-1)
-```diff
-@@ -1767,7 +1767,7 @@ func TestKeepRemoteLockMissingOwnerFencesActiveTxn(t *testing.T) {
- 				txn := svc.activeTxnHolder.getActiveTxn(id, true, "")
- 				svc.bindChangeMu.RLock()
- 				txn.Lock()
--				acquired := svc.acquireRemoteTxnBindRef(txn, cached.getBind())
-+				acquired := svc.acquireRemoteTxnBindRef(txn, cached.getBind(), &lockAdmission{})
- 				txn.Unlock()
- 				svc.bindChangeMu.RUnlock()
- 				require.True(t, acquired, "fresh admission must recover before old transaction cleanup")
-```
-
-**File**: `pkg/lockservice/lock_table_remote.go` (modified, +37/-13)
-```diff
-@@ -153,6 +153,10 @@ func (l *remoteLockTable) lock(
- 		return
- 	}
- 	txnGeneration := txn.generation
-+	first := opts.firstRemoteBind != nil && req.Method != pb.Method_TryLock
-+	if first {
-+		txn.setBindReplyPendingLocked(l.bind, true)
-+	}
- 
- 	// rpc maybe wait too long, to avoid deadlock, we need unlock txn, and lock again
- 	// after rpc completed
-@@ -219,6 +223,14 @@ func (l *remoteLockTable) lock(
- 		cb(pb.Result{}, ErrTxnNotFound)
- 		return
- 	}
-+	// Keep a redirected request visible to the bind fence until the allocator
-+	// refresh below completes. NewBind itself may already be out of date.
-+	if first && (err != nil || resp.NewBind == nil) {
-+		if trackErr := txn.finishBindReplyLocked(l.bind, req.Lock.Rows, req.Lock.Options, l.logger); trackErr != nil {
-+			cb(pb.Result{}, errors.Join(ErrLockTableBindChanged, trackErr))
-+			return
++	defer result.Close()
++	for _, rows := range result.Batches {
++		if rows.RowCount() != 0 {
++			return moerr.NewInternalError(ctx, "CDC target identity catalog probe unexpectedly returned a row")
 +		}
 +	}
- 	// A complete negative acknowledgement may follow a partial grant. Record
- 	// the physical cleanup route before any origin-side bind fence can suppress
- 	// it. The table-scoped route is bounded and the owner remains authoritative
-@@ -280,10 +292,20 @@ func (l *remoteLockTable) lock(
- 	if err == nil {
- 		if resp.NewBind != nil {
- 			txn.Unlock()
--			err = l.maybeHandleBindChanged(ctx, resp)
-+			successor, err := l.handleReturnedBind(ctx, resp, false)
-+			if first {
-+				opts.firstRemoteBind.bindChangeMu.RLock()
-+			}
- 			txn.Lock()
--			if txnGeneration != txn.generation ||
--				!bytes.Equal(req.Lock.TxnID, txn.txnID) {
-+			sameTxn := txnGeneration == txn.generation && bytes.Equal(req.Lock.TxnID, txn.txnID)
-+			if first {
-+				s := opts.firstRemoteBind
-+				if sameTxn && !txn.bindChanged {
-+					s.releaseRedirectedBind(txn, l.bind, successor)
-+				}
-+				s.bindChangeMu.RUnlock()
-+			}
-+			if !sameTxn {
- 				cb(pb.Result{}, ErrTxnNotFound)
- 				return
- 			}
-@@ -772,7 +794,8 @@ func (l *remoteLockTable) doUnlock(
- 	resp, err := l.client.Send(ctx, req)
- 	if err == nil {
- 		defer releaseResponse(resp)
--		return l.handleReturnedBind(ctx, resp, true)
-+		_, err = l.handleReturnedBind(ctx, resp, true)
++	return nil
++}
++
++type resolvedCDCSourceObject struct {
++	dbID    uint64
++	tableID uint64
++}
++
++// ValidateTaskSourceEligibility rechecks CDC source primary keys and active
++// PITR retention inside the registration transaction after the schema-evolution
++// shared admission lock is acquired (which can advance the RC snapshot while
++// waiting). This prevents a concurrent PITR reduction, drop/recreate, or source
++// schema change during the wait from committing an ineligible CDC task.
++func ValidateTaskSourceEligibility(
++	ctx context.Context,
++	tx executor.TxnExecutor,
++	accountID uint32,
++	pitrTablesJSON string,
++	excludePattern string,
++	extraOptsJSON string,
++) error {
++	var pts PatternTuples
++	if err := JsonDecode(pitrTablesJSON, &pts); err != nil {
 +		return err
- 	}
- 	return moerr.AttachCause(ctx, err)
- }
-@@ -989,16 +1012,17 @@ func (l *remoteLockTable) maybeHandleBindChanged(
- 	ctx context.Context,
- 	resp *pb.Response,
- ) error {
--	return l.handleReturnedBind(ctx, resp, false)
-+	_, err := l.handleReturnedBind(ctx, resp, false)
-+	return err
- }
- 
- func (l *remoteLockTable) handleReturnedBind(
- 	ctx context.Context,
- 	resp *pb.Response,
- 	lookupOnly bool,
--) error {
-+) (pb.LockTable, error) {
- 	if resp.NewBind == nil {
--		return nil
-+		return pb.LockTable{}, nil
- 	}
- 	newBind := *resp.NewBind
- 	if l.allocatorBindChangedHandler != nil &&
-@@ -1015,12 +1039,12 @@ func (l *remoteLockTable) handleReturnedBind(
- 		if err != nil {
- 			logGetRemoteBindFailed(l.logger, l.bind.Table, err)
- 			if ctxErr := ctx.Err(); ctxErr != nil {
--				return ctxErr
-+				return pb.LockTable{}, ctxErr
- 			}
--			return ErrLockTableBindChanged
-+			return pb.LockTable{}, ErrLockTableBindChanged
- 		}
- 		if !refreshedBind.Changed(l.bind) {
--			return ErrLockTableBindChanged
-+			return pb.LockTable{}, ErrLockTableBindChanged
- 		}
- 		if err := l.allocatorBindChangedHandler(
- 			ctx,
-@@ -1029,12 +1053,12 @@ func (l *remoteLockTable) handleReturnedBind(
- 			refreshedBind,
- 			allocator,
- 			requestAllocator); err != nil {
--			return err
-+			return pb.LockTable{}, err
- 		}
--		return ErrLockTableBindChanged
-+		return refreshedBind, ErrLockTableBindChanged
- 	}
- 	l.bindChangedHandler(newBind)
--	return ErrLockTableBindChanged
-+	return pb.LockTable{}, ErrLockTableBindChanged
- }
- 
- func isRetryError(err error) bool {
-```
-
-**File**: `pkg/lockservice/service.go` (modified, +70/-21)
-```diff
-@@ -624,6 +624,7 @@ func (s *service) Lock(
- 		rows,
- 		LockOptions{
- 			LockOptions:     options,
-+			firstRemoteBind: admission.firstRemoteBind,
- 			replaceTxnLocks: replaceTxnLocks,
- 			originalRows:    originalRows,
- 			originalOptions: originalOptions,
-@@ -916,7 +917,7 @@ func (s *service) unlockRemoteLockTable(
- 	}
- 	recordedBind, touched := holder.tableBinds[bind.Table]
- 	if !touched {
--		recordedBind, touched = holder.tableBindIntents[bind.Table]
-+		recordedBind, touched = holder.intentBind(bind.Table)
- 	}
- 	if !touched {
- 		return nil
-@@ -1034,7 +1035,7 @@ func (s *service) unlockRemoteLockTables(
- 			}
- 			recorded, touched := holder.tableBinds[bind.Table]
- 			if !touched {
--				recorded, touched = holder.tableBindIntents[bind.Table]
-+				recorded, touched = holder.intentBind(bind.Table)
- 			}
- 			if touched && !recorded.Equal(bind) {
- 				return moerr.NewInternalErrorNoCtx(
-@@ -1276,7 +1277,7 @@ func (s *service) adoptRemoteHandoffLockTableRefs(
- 			recordedBind, holdsTable := holder.tableBinds[bind.Table]
- 			_, ownsRef := holder.tableBindIntents[bind.Table]
- 			if holdsTable && recordedBind.Equal(bind) && !ownsRef {
--				holder.tableBindIntents[bind.Table] = recordedBind
-+				holder.tableBindIntents[bind.Table] = bindIntent{LockTable: recordedBind}
- 				adopted = true
- 			}
- 		}
-@@ -1507,7 +1508,7 @@ func (s *service) acquireTxnBindRef(
- 	admission *lockAdmission,
- ) error {
- 	if bind.ServiceID != s.serviceID {
--		if !s.acquireRemoteTxnBindRef(txn, bind) {
-+		if !s.acquireRemoteTxnBindRef(txn, bind, admission) {
- 			return ErrLockTableBindChanged
- 		}
- 		return nil
-@@ -1550,17 +1551,24 @@ func (s *service) detachRejectedRemoteBind(bind pb.LockTable) {
- // heartbeat eligibility of an exact remote bind. The caller holds txn's mutex
- // and bindChangeMu for reading, so an invalidation cannot fence existing users
- // between this check and publication of the new intent/ref pair.
--func (s *service) acquireRemoteTxnBindRef(txn *activeTxn, bind pb.LockTable) bool {
-+func (s *service) acquireRemoteTxnBindRef(txn *activeTxn, bind pb.LockTable, admission *lockAdmission) bool {
- 	key := makeRemoteBindKey(bind)
- 	if holder := txn.lockHolders[bind.Group]; holder != nil {
- 		if recorded, ok := holder.tableBindIntents[bind.Table]; ok {
--			if makeRemoteBindKey(recorded) != key {
-+			if makeRemoteBindKey(recorded.LockTable) != key {
- 				return false
- 			}
- 			s.mu.RLock()
- 			ref, exists := s.mu.remoteBindRefs[key]
- 			s.mu.RUnlock()
--			return exists && !ref.invalidated
-+			if !exists || ref.invalidated {
-+				return false
-+			}
-+			if _, held := holder.tableBinds[bind.Table]; !held {
-+				recorded.shared = true
-+				holder.tableBindIntents[bind.Table] = recorded
-+			}
-+			return true
- 		}
- 	}
- 
-@@ -1576,9 +1584,45 @@ func (s *service) acquireRemoteTxnBindRef(txn *activeTxn, bind pb.LockTable) boo
- 	if s.mu.remoteBindRefs == nil {
- 		s.mu.remoteBindRefs = make(map[remoteBindKey]remoteBindRef)
- 	}
-+	admission.firstRemoteBind = s
- 	return s.acquireRemoteBindRefLocked(key, bind)
- }
- 
-+// A NewBind response rejects the request before admission. Only retire a
-+// freshly published intent while it is still exclusive to that request.
-+// The caller holds bindChangeMu for reading and txn's mutex.
-+func (s *service) releaseRedirectedBind(txn *activeTxn, bind, successor pb.LockTable) {
-+	// Check the refreshed route under the same publication barrier as admission.
-+	current := s.tableGroups.get(bind.Group, bind.Table)
-+	next := makeRemoteBindKey(successor)
-+	if !successor.Valid || current == nil || makeRemoteBindKey(current.getBind()) != next {
-+		txn.markBindChangedLocked(s.logger)
-+		return
 +	}
-+	if txn.closing.Load() {
-+		return
++	resolvedObjects, err := validateTaskSourcePrimaryKeys(ctx, tx, accountID, &pts, excludePattern)
++	if err != nil {
++		return err
 +	}
-+	h := txn.lockHolders[bind.Group]
-+	if h == nil || !h.tableBindIntents[bind.Table].Equal(bind) {
-+		return
++	minPitrLen, err := requiredTaskPitrHours(extraOptsJSON)
++	if err != nil {
++		return err
 +	}
-+	if _, held := h.tableBinds[bind.Table]; held || txn.isRemoteUnlockRequiredLocked(bind.Group, bind.Table) {
-+		return
-+	}
-+	intent := h.tableBindIntents[bind.Table]
-+	// The owner reply proves refusal, not the current generation. Only a
-+	// confirmed restart observed during publication can justify a retry.
-+	if intent.shared || !txn.matchesRestartLocked(bind, next) {
-+		txn.markBindChangedLocked(s.logger)
-+		return
-+	}
-+	delete(txn.restartFences, makeRemoteBindKey(bind))
-+	delete(h.tableBindIntents, bind.Table)
-+	s.mu.Lock()
-+	s.releaseRemoteBindRefLocked(bind)
-+	s.mu.Unlock()
++	return validateTaskSourcePitrRetention(ctx, tx, accountID, &pts, resolvedObjects, minPitrLen)
 +}
 +
- func (s *service) acquireRemoteBindRef(bind pb.LockTable) bool {
- 	if bind.ServiceID == s.serviceID {
- 		return true
-@@ -1761,10 +1805,11 @@ func (s *service) canLockOnServiceStatusLocked(
- }
- 
- type lockAdmission struct {
--	preDrain     bool
--	reservedBind pb.LockTable
--	reserved     bool
--	serviceCtx   context.Context
-+	firstRemoteBind *service
-+	preDrain        bool
-+	reservedBind    pb.LockTable
-+	reserved        bool
-+	serviceCtx      context.Context
- }
- 
- func (a *lockAdmission) consume(bind pb.LockTable) bool {
-@@ -2432,17 +2477,21 @@ func (s *service) handleBindChangedFromAllocator(
- 	// 
-```
-
-**File**: `pkg/lockservice/service_remote.go` (modified, +5/-1)
-```diff
-@@ -620,6 +620,7 @@ func (s *service) handleRemoteLock(
- 		rows,
- 		LockOptions{
- 			LockOptions:                opts,
-+			firstRemoteBind:            admission.firstRemoteBind,
- 			async:                      true,
- 			remoteLockOwnerWaitTimeout: s.cfg.RemoteLockOwnerWaitTimeout.Duration,
- 			replaceTxnLocks:            replaceTxnLocks,
-@@ -799,6 +800,7 @@ func (s *service) handleForwardLock(
- 		rows,
- 		LockOptions{
- 			LockOptions:                opts,
-+			firstRemoteBind:            admission.firstRemoteBind,
- 			async:                      true,
- 			remoteLockOwnerWaitTimeout: s.cfg.RemoteLockOwnerWaitTimeout.Duration,
- 			replaceTxnLocks:            replaceTxnLocks,
-@@ -1182,7 +1184,9 @@ func (s *service) getLocalLockTableWithContext(
- 			}
- 			return nil, ErrLockTableNotFound
- 		}
--		if l.getBind().Changed(req.LockTable) {
-+		// A cold owner can redirect an ordinary Lock just like a warm owner.
-+		// No transaction or grant has been created for this request yet.
-+		if req.Method != pb.Method_Lock && req.Method != pb.Method_LockWriterFair && l.getBind().Changed(req.LockTable) {
- 			return nil, ErrLockTableNotFound
- 		}
- 	}
-```
-
-**File**: `pkg/lockservice/service_remote_test.go` (modified, +366/-0)
-```diff
-@@ -3329,3 +3329,369 @@ func TestAsyncRemoteLockCompletionUsesPooledRequestSnapshot(t *testing.T) {
- 		},
- 	)
- }
-+
-+func TestFirstLockAfterOwnerRestart(t *testing.T) {
-+	for _, route := range []string{"direct", "proxy", "forward", "forward-proxy"} {
-+		t.Run(route, func(t *testing.T) {
-+			runLockServiceTests(t, []string{"owner", "survivor", "source"}, func(alloc *lockTableAllocator, services []*service) {
-+				owner, origin := services[0], services[1]
-+				ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
-+				defer cancel()
-+				const table = uint64(1)
-+				ts, uuid := parseServiceID(owner.serviceID)
-+				old := alloc.Get(getServiceIdentifier(uuid, ts-1), 0, table, table, pb.Sharding_None)
-+				require.True(t, old.Valid)
-+				proxy := route == "proxy" || route == "forward-proxy"
-+				origin.cfg.EnableRemoteLocalProxy = proxy
-+				cached := origin.createLockTableByBind(old)
-+				_, proxied := cached.(*localLockTableProxy)
-+				require.Equal(t, proxy, proxied)
-+				origin.tableGroups.set(0, table, cached)
-+				txn := []byte("first-ddl")
-+				defer func() { assert.NoError(t, origin.Unlock(ctx, txn, timestamp.Timestamp{})) }()
-+				opts := pb.LockOptions{Granularity: pb.Granularity_Row, Mode: pb.LockMode_Exclusive, Policy: pb.WaitPolicy_Wait}
-+				caller := origin
-+				if route == "forward" || route == "forward-proxy" {
-+					caller = services[2]
-+					opts.ForwardTo = origin.serviceID
++func validateTaskSourcePrimaryKeys(
++	ctx context.Context,
++	tx executor.TxnExecutor,
++	accountID uint32,
++	pts *PatternTuples,
++	excludePattern string,
++) ([][]resolvedCDCSourceObject, error) {
++	resolvedObjects := make([][]resolvedCDCSourceObject, len(pts.Pts))
++	for idx, pt := range pts.Pts {
++		if pt == nil {
++			continue
++		}
++		isWildcard := pt.Source.Database == CDCPitrGranularity_All || pt.Source.Table == CDCPitrGranularity_All
++		res, err := tx.Exec(
++			CollectCDCSourceCandidateSQL(accountID, pt.Source.Database, pt.Source.Table, pts.SourceCaseMode),
++			executor.StatementOption{},
++		)
++		if err != nil {
++			return nil, err
++		}
++		valid := false
++		var validationErr error
++		res.ReadRows(func(rows int, cols []*vector.Vector) bool {
++			for i := 0; i < rows; i++ {
++				dbName := cols[3].GetStringAt(i)
++				tableName := cols[1].GetStringAt(i)
++				if !CDCSourceNameMatches(dbName, pt.Source.Database, pts.SourceCaseMode) ||
++					!CDCSourceNameMatches(tableName, pt.Source.Table, pts.SourceCaseMode) {
++					continue
 +				}
-+				if proxy {
-+					opts.Mode = pb.LockMode_Shared
++				if !isWildcard {
++					resolvedObjects[idx] = append(resolvedObjects[idx], resolvedCDCSourceObject{
++						dbID:    vector.GetFixedAtNoTypeCheck[uint64](cols[2], i),
++						tableID: vector.GetFixedAtNoTypeCheck[uint64](cols[0], i),
++					})
 +				}
-+				rows := [][]byte{[]byte("database")}
-+				_, err := caller.Lock(ctx, table, rows, txn, opts)
-+				require.True(t, moerr.IsMoErrCode(err, moerr.ErrLockTableBindChanged), "%v", err)
-+				require.False(t, owner.activeTxnHolder.hasActiveTxn(txn))
-+				origin.mu.RLock()
-+				_, retained := origin.mu.remoteBindRefs[makeRemoteBindKey(old)]
-+				origin.mu.RUnlock()
-+				require.False(t, retained)
-+				result, err := caller.Lock(ctx, table, rows, txn, opts)
-+				require.NoError(t, err)
-+				require.Equal(t, owner.serviceID, result.LockedOn.ServiceID)
-+				require.Greater(t, result.LockedOn.Version, old.Version)
-+				require.True(t, owner.activeTxnHolder.hasActiveTxn(txn))
-+			})
-+		})
-+	}
-+}
-+
-+func TestRedirectRetainsSharedOrUncertainIntent(t *testing.T) {
-+	for _, scenario := range []string{"overlap", "grant", "unknown", "closing", "other table"} {
-+		t.Run(scenario, func(t *testing.T) {
-+			s := &service{}
-+			bind := pb.LockTable{ServiceID: getServiceIdentifier("owner", 1699999999999999999), Table: 1, Version: 1, Valid: true}
-+			txn := &activeTxn{RWMutex: &sync.RWMutex{}, lockHolders: make(map[uint32]*tableLockHolder)}
-+			s.bindChangeMu.RLock()
-+			defer s.bindChangeMu.RUnlock()
-+			txn.Lock()
-+			defer txn.Unlock()
-+			var first lockAdmission
-+			require.True(t, s.acquireRemoteTxnBindRef(txn, bind, &first))
-+			require.Same(t, s, first.firstRemoteBind)
-+
-+			successor := bind
-+			successor.ServiceID = getServiceIdentifier("owner", 1700000000000000000)
-+			successor.Version++
-+			s.tableGroups = &lockTableHolders{holders: make(map[uint32]*lockTableHolder)}
-+			s.tableGroups.set(bind.Group, bind.Table, &remoteLockTable{bind: successor})
-+			txn.setBindReplyPendingLocked(bind, true)
-+			require.False(t, txn.fenceByBindChangedLocked(successor, s.logger))
-+
-+			h := txn.lockHolders[bind.Group]
-+			switch scenario {
-+			case "other table":
-+				other := bind
-+				other.Table++
-+				other.ServiceID = "healthy-owner"
-+				require.True(t, s.acquireRemoteTxnBindRef(txn, other, &lockAdmission{}))
-+				s.releaseRedirectedBind(txn, bind, successor)
-+				require.NotContains(t, h.tableBindIntents, bind.Table)
-+				require.NotContains(t, s.mu.remoteBindRefs, makeRemoteBindKey(bind))
-+				require.Equal(t, other, h.tableBindIntents[other.Table].LockTable)
-+				require.Contains(t, s.mu.remoteBindRefs, makeRemoteBindKey(other))
-+				return
-+			case "overlap":
-+				var next lockAdmission
-+				require.True(t, s.acquireRemoteTxnBindRef(txn, bind, &next))
-+				require.Nil(t, next.firstRemoteBind)
-+			case "grant":
-+				h.tableBinds[bind.Table] = bind
-+			case "unknown":
-+				txn.markRemoteUnlockRequiredLocked(bind.Group, bind.Table)
-+			case "closing":
-+				txn.closing.Store(true)
-+			}
-+			s.releaseRedirectedBind(txn, bind, successor)
-+			require.Equal(t, bind, h.tableBindIntents[bind.Table].LockTable)
-+			require.Contains(t, s.mu.remoteBindRefs, makeRemoteBindKey(bind))
-+		})
-+	}
-+}
-+
-+// Hold one owner reply until another transaction has published the replacement
-+// bind. A delayed grant and a lost reply must both retain the old cleanup route.
-+type delayedRestartClient struct {
-+	Client
-+	arrived, resume chan struct{}
-+	outcome         string
-+	staleOwner      string
-+}
-+
-+func (c *delayedRestartClient) Send(ctx context.Context, req *pb.Request) (*pb.Response, error) {
-+	if req.Method == pb.Method_GetBind && c.outcome == "refresh-failed" && req.GetBind.ServiceID != "" {
-+		select {
-+		case <-c.resume:
-+			return nil, syscall.ECONNRESET
-+		default:
-+		}
-+	}
-+	resp,
++				if excludePattern != "" {
++					matched, matchErr := regexp.MatchString(excludePattern, dbName+"."+tableName)
++					if matchErr != nil {
++						validationErr = matchErr
++						return false
++					}
++					if matched {
++						if !isWildcard {
++							valid = true
++						}
++						continue
++					}
++				}
++				hasForeignKey, decodeErr := TableHasForeignKeyConstraint(cols[6].GetBytesAt(i))
++				if decodeErr != nil {
++					validationErr = decodeErr
++					return false
++				}
++				if hasForeignKey {
++					if !isWildcard {
++						valid = true
++					}
++					continue
++				}
++				hasUserPK := vector.MustFixedColNoTypeCheck[bool](cols[7])[i]
++				if isWildcard {
++					if !hasUserPK {
++						validationErr = moerr.NewInternalErrorf(ctx, "CDC source scope %s contains table %s.%s
 ```
 
-**File**: `pkg/lockservice/txn.go` (modified, +117/-6)
+**File**: `pkg/cdc/task_creation_sql_test.go` (added, +223/-0)
 ```diff
-@@ -46,7 +46,20 @@ type tableLockHolder struct {
- 	// doubles the common holder allocation size and regresses Lock+Unlock.
- 	extra *tableLockHolderExtra
- 	// tableBindIntents is common admission bookkeeping and remains inline.
--	tableBindIntents map[uint64]pb.LockTable
-+	tableBindIntents map[uint64]bindIntent
-+}
+@@ -0,0 +1,223 @@
++// Copyright 2024 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+// A bind intent is owned by one transaction and table. Only the first
-+// outstanding remote RPC can prove that the intent never became a grant.
-+type bindIntent struct {
-+	pb.LockTable
-+	shared        bool
-+	awaitingReply bool
-+}
++package cdc
 +
-+func (h *tableLockHolder) intentBind(table uint64) (pb.LockTable, bool) {
-+	intent, ok := h.tableBindIntents[table]
-+	return intent.LockTable, ok
- }
- 
- type tableLockHolderExtra struct {
-@@ -161,6 +174,10 @@ type activeTxn struct {
- 	// cleanup while holding bindChangeMu.
- 	closing atomic.Bool
- 
-+	// Only restart redirects need generation evidence. Keep it out of the
-+	// per-table intent value so ordinary lock maps stay in their size class.
-+	restartFences map[remoteBindKey]remoteBindKey
++import (
++	"context"
++	"strings"
++	"testing"
 +
- 	// test-only hook: called before lockAdded; return non-nil to abort
- 	beforeLockAdded func(txnID []byte, locks [][]byte) error
- }
-@@ -1048,7 +1065,7 @@ func (txn *activeTxn) lockTableBindTouched(bind pb.LockTable) bool {
- 	if _, ok := h.tableBindIntents[bind.Table]; ok {
- 		return false
- 	}
--	h.tableBindIntents[bind.Table] = bind
-+	h.tableBindIntents[bind.Table] = bindIntent{LockTable: bind}
- 	return true
- }
- 
-@@ -1064,7 +1081,7 @@ func (txn *activeTxn) iterLockTableBindsLocked(
- 		}
- 		for table, bind := range h.tableBindIntents {
- 			if _, ok := h.tableBinds[table]; !ok {
--				fn(group, table, bind)
-+				fn(group, table, bind.LockTable)
- 			}
- 		}
- 	}
-@@ -1343,6 +1360,7 @@ func (txn *activeTxn) reset() {
- 	txn.remoteService = ""
- 	txn.deadlockFound = false
- 	txn.bindChanged = false
-+	txn.restartFences = nil
- 	txn.closing.Store(false)
- }
- 
-@@ -1380,6 +1398,62 @@ func (txn *activeTxn) markDeadlockLocked(
- 	}
- }
- 
-+// The first ordinary RPC can defer a restart fence until its outcome is
-+// known. A redirect stays pending through the allocator refresh.
-+func (txn *activeTxn) setBindReplyPendingLocked(bind pb.LockTable, pending bool) {
-+	h := txn.lockHolders[bind.Group]
-+	intent := h.tableBindIntents[bind.Table]
-+	intent.awaitingReply = pending
-+	h.tableBindIntents[bind.Table] = intent
-+}
++	"github.com/matrixorigin/matrixone/pkg/common/mpool"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/util/executor"
++	"github.com/stretchr/testify/require"
++)
 +
-+// A grant or ambiguous outcome cannot discharge a deferred restart fence.
-+// Preserve the old physical route even if recording the rows fails.
-+func (txn *activeTxn) finishBindReplyLocked(bind pb.LockTable, rows [][]byte, opts pb.LockOptions, logger *log.MOLogger) error {
-+	txn.setBindReplyPendingLocked(bind, false)
-+	if _, deferred := txn.restartFences[makeRemoteBindKey(bind)]; !deferred {
-+		return nil
-+	}
-+	txn.markRemoteUnlockRequiredLocked(bind.Group, bind.Table)
-+	err := txn.ensureRemoteLockTableTracked(bind.Group, bind, rows, opts, false, logger)
-+	txn.markBindChangedLocked(logger)
-+	return err
-+}
++func TestValidateTaskSourceEligibilityUsesActiveObjectIdentity(t *testing.T) {
++	ctx := context.Background()
 +
-+// A redirect settles only one request. TN rebinds individual tables, so a
-+// grant on another table can still pass commit validation after its owner
-+// has restarted. Include outstanding intents since their grants may be in
-+// flight. After multiple restarts different tables can still refer to
-+// different generations of the same CN. A current or newer grant is safe.
-+// Only called on route changes, never on ordinary lock admission.
-+func (txn *activeTxn) hasStaleOwnerDependencyLocked(bind pb.LockTable, restartTS int64) bool {
-+	uuid := getUUIDFromServiceIdentifier(bind.ServiceID)
-+	stale := func(serviceID string) bool {
-+		if serviceID == bind.ServiceID {
-+			return true
-+		}
-+		if getUUIDFromServiceIdentifier(serviceID) != uuid {
-+			return false
-+		}
-+		ts, _ := parseServiceID(serviceID)
-+		return ts < restartTS
++	makeTableResult := func(dbID, tableID uint64, dbName, tableName string) executor.Result {
++		res := executor.NewMemResult([]types.Type{
++			types.T_uint64.ToType(),
++			types.T_varchar.ToType(),
++			types.T_uint64.ToType(),
++			types.T_varchar.ToType(),
++			types.T_varchar.ToType(),
++			types.T_uint32.ToType(),
++			types.T_blob.ToType(),
++			types.T_bool.ToType(),
++		}, mpool.MustNewZero())
++		res.NewBatchWithRowCount(1)
++		require.NoError(t, executor.AppendFixedRows(res, 0, []uint64{tableID}))
++		require.NoError(t, executor.AppendStringRows(res, 1, []string{tableName}))
++		require.NoError(t, executor.AppendFixedRows(res, 2, []uint64{dbID}))
++		require.NoError(t, executor.AppendStringRows(res, 3, []string{dbName}))
++		require.NoError(t, executor.AppendStringRows(res, 4, []string{""}))
++		require.NoError(t, executor.AppendFixedRows(res, 5, []uint32{7}))
++		require.NoError(t, executor.AppendBytesRows(res, 6, [][]byte{nil}))
++		require.NoError(t, executor.AppendFixedRows(res, 7, []bool{true}))
++		return res.GetResult()
 +	}
 +
-+	for group, h := range txn.lockHolders {
-+		for table, held := range h.tableBinds {
-+			if (group != bind.Group || table != bind.Table) && stale(held.ServiceID) {
-+				return true
++	makeDBResult := func(dbID uint64, dbName string) executor.Result {
++		res := executor.NewMemResult([]types.Type{
++			types.T_uint64.ToType(),
++			types.T_varchar.ToType(),
++		}, mpool.MustNewZero())
++		res.NewBatchWithRowCount(1)
++		require.NoError(t, executor.AppendFixedRows(res, 0, []uint64{dbID}))
++		require.NoError(t, executor.AppendStringRows(res, 1, []string{dbName}))
++		return res.GetResult()
++	}
++
++	makePitrResult := func(hours uint8) executor.Result {
++		res := executor.NewMemResult([]types.Type{
++			types.T_uint8.ToType(),
++			types.T_varchar.ToType(),
++		}, mpool.MustNewZero())
++		res.NewBatchWithRowCount(1)
++		require.NoError(t, executor.AppendFixedRows(res, 0, []uint8{hours}))
++		require.NoError(t, executor.AppendStringRows(res, 1, []string{"h"}))
++		return res.GetResult()
++	}
++
++	tablePtsJSON, err := JsonEncode(&PatternTuples{
++		Pts: []*PatternTuple{{
++			Source: PatternTable{Database: "src_db", Table: "t1"},
++			Sink:   PatternTable{Database: "dst_db", Table: "t1"},
++		}},
++	})
++	require.NoError(t, err)
++
++	dbPtsJSON, err := JsonEncode(&PatternTuples{
++		Pts: []*PatternTuple{{
++			Source: PatternTable{Database: "src_db", Table: CDCPitrGranularity_All},
++			Sink:   PatternTable{Database: "dst_db", Table: CDCPitrGranularity_All},
++		}},
++	})
++	require.NoError(t, err)
++
++	t.Run("rejects stale table generation when only old obj_id had pitr", func(t *testing.T) {
++		var pitrQueries []string
++		tx := executor.NewMemTxnExecutor(func(sql string) (executor.Result, error) {
++			if strings.Contains(sql, "FROM `mo_catalog`.`mo_tables`") {
++				return makeTableResult(200, 302, "src_db", "t1"), nil
 +			}
-+		}
-+		for table, intent := range h.tableBindIntents {
-+			if (group != bind.Group || table != bind.Table) && stale(intent.ServiceID) {
-+				return true
++			if strings.Contains(sql, "FROM mo_catalog.mo_pitr") {
++				pitrQueries = append(pitrQueries, sql)
++				// Only stale generation obj_id=301 would have existed; active obj_id=302 has none.
++				return executor.Result{}, nil
 +			}
-+		}
-+	}
-+	return false
-+}
++			t.Fatalf("unexpected sql: %s", sql)
++			return executor.Result{}, nil
++		}, nil)
 +
- func (txn *activeTxn) fenceByBindChanged(bind pb.LockTable, logger *log.MOLogger) bool {
- 	txn.Lock()
- 	defer txn.Unlock()
-@@ -1398,11 +1472,44 @@ func (txn *activeTxn) fenceByBindChangedLocked(bind pb.LockTable, logger *log.MO
- 		return false
- 	}
- 
-+	// A concurrent redirect can publish the restarted owner before our own
-+	// reply arrives. Let that RPC settle its intent under txn.Lock before
-+	// publishing any result. Other ownership changes still cancel immediately.
-+	if !actualOK && intent.awaitingReply && !intent.shared && bind.Valid &&
-+		intent.AllocatorID == bind.AllocatorID && !txn.isRemoteUnlockRequiredLocked(bind.Group, bind.Table) {
-+		oldTS, oldID := parseServiceID(intent.ServiceID)
-+		newTS, newID := parseServiceID(bind.ServiceID)
-+		if oldTS > 0 && newTS > oldTS && oldID == newID
++		err := ValidateTaskSourceEligibility(ctx, tx, 7, tablePtsJSON, "", "")
++		require.ErrorContains(t, err, "PITR config")
++		require.Len(t, pitrQueries, 4)
++		require.Contains(t, pitrQueries[0], "level = 'cluster' AND pitr_status = 1")
++		require.Contains(t, pitrQueries[1], "level = 'account' AND account_id = 7 AND obj_id = 7 AND pitr_status = 1")
++		require.Contains(t, pitrQueries[2], "level = 'database' AND account_id = 7 AND obj_id = 200 AND pitr_status = 1")
++		require.Contains(t, pitrQueries[3], "level = 'table' AND account_id = 7 AND obj_id = 302 AND pitr_status = 1")
++	})
++
++	t.Run("accepts active table pitr matching current obj_id", func(t *testing.T) {
++		tx := executor.NewMemTxnExecutor(func(sql string) (executor.Result, error) {
++			if strings.Contains(sql, "FROM `mo_catalog`.`mo_tables`") {
++				return makeTableResult(200, 302, "src_db", "t1"), nil
++			}
++			if strings.Contains(sql, "level = 'table'") &&
++				strings.Contains(sql, "obj_id = 302") &&
++				strings.Con
 ```
 
-**File**: `pkg/lockservice/txn_test.go` (modified, +1/-1)
+**File**: `pkg/cdc/types.go` (modified, +0/-4)
 ```diff
-@@ -567,7 +567,7 @@ func TestLockTableBindTouchedTracksFenceIntentOnly(t *testing.T) {
+@@ -856,10 +856,6 @@ type UriInfo struct {
+ 	Reserved      string `json:"reserved"`
+ }
  
- 		h := txn.getHoldLocksLocked(bind.Group)
- 		assert.Empty(t, h.tableBinds)
--		assert.Equal(t, bind, h.tableBindIntents[bind.Table])
-+		assert.Equal(t, bind, h.tableBindIntents[bind.Table].LockTable)
+-func (info *UriInfo) GetEncodedPassword() (string, error) {
+-	return AesCFBEncode([]byte(info.Password))
+-}
+-
+ func (info *UriInfo) String() string {
+ 	return fmt.Sprintf("%s%s:%s@%s:%d", CDCSourceUriPrefix, info.User, "******", info.Ip, info.Port)
+ }
+```
+
+**File**: `pkg/cdc/types_test.go` (modified, +0/-48)
+```diff
+@@ -725,54 +725,6 @@ func TestPatternTuples_String(t *testing.T) {
+ 	}
+ }
  
- 		refs := make(map[uint32]map[uint64]uint64)
- 		txn.incLockTableRef(refs, bind.ServiceID)
+-func TestUriInfo_GetEncodedPassword(t *testing.T) {
+-	AesKey = "test-aes-key-not-use-it-in-cloud"
+-	defer func() { AesKey = "" }()
+-
+-	type fields struct {
+-		SinkTyp       string
+-		User          string
+-		Password      string
+-		Ip            string
+-		Port          int
+-		PasswordStart int
+-		PasswordEnd   int
+-		Reserved      string
+-	}
+-	tests := []struct {
+-		name    string
+-		fields  fields
+-		want    string
+-		wantErr assert.ErrorAssertionFunc
+-	}{
+-		{
+-			fields:  fields{Password: "password"},
+-			want:    "6b66312c27142b570457556a5b11050bb2105255b3d96050",
+-			wantErr: assert.NoError,
+-		},
+-	}
+-	for _, tt := range tests {
+-		t.Run(tt.name, func(t *testing.T) {
+-			info := &UriInfo{
+-				SinkTyp:       tt.fields.SinkTyp,
+-				User:          tt.fields.User,
+-				Password:      tt.fields.Password,
+-				Ip:            tt.fields.Ip,
+-				Port:          tt.fields.Port,
+-				PasswordStart: tt.fields.PasswordStart,
+-				PasswordEnd:   tt.fields.PasswordEnd,
+-				Reserved:      tt.fields.Reserved,
+-			}
+-			_, err := info.GetEncodedPassword()
+-			if !tt.wantErr(t, err, "GetEncodedPassword()") {
+-				return
+-			}
+-			// TODO assert equal
+-			//assert.Equalf(t, tt.want, got, "GetEncodedPassword()")
+-		})
+-	}
+-}
+-
+ func TestUriInfo_String(t *testing.T) {
+ 	type fields struct {
+ 		SinkTyp       string
+```
+
+**File**: `pkg/cnservice/server_task_test.go` (modified, +1/-1)
+```diff
+@@ -435,7 +435,7 @@ func (ts *testTS) GetStorage() taskservice.TaskStorage {
+ 	panic("implement me")
+ }
+ 
+-func (ts *testTS) AddCDCTask(ctx context.Context, metadata task.TaskMetadata, details *task.Details, f func(context.Context, taskservice.SqlExecutor) (int, error)) (int, error) {
++func (ts *testTS) AddCDCTask(ctx context.Context, metadata task.TaskMetadata, details *task.Details, f taskservice.CDCTaskWriter) (int, error) {
+ 	//TODO implement me
+ 	panic("implement me")
+ }
+```
+
+**File**: `pkg/frontend/authenticate_test.go` (modified, +3/-0)
+```diff
+@@ -13609,6 +13609,9 @@ func (bt *backgroundExecTest) GetExecResultSet() []interface{} {
+ 		return bt.resultSets
+ 	}
+ 	result, ok := bt.sql2result[bt.currentSql]
++	if !ok && bt.currentSql == catalog.SchemaEvolutionAdmissionSQL {
++		return []interface{}{newMrsForRestoreStringRows([]string{"rel_id"}, [][]interface{}{{uint64(1)}})}
++	}
+ 	// Legacy fixture databases have no persisted charset/collation row.
+ 	// Tests of the new metadata contract provide explicit results/errors.
+ 	if !ok && strings.HasPrefix(bt.currentSql, "select cast(dd.collation_id as varchar(10)), cast(dd.collation_revision as varchar(10)), cast(dd.version as varchar(20)) from mo_catalog.mo_database") {
+```
+
+**File**: `pkg/frontend/back_exec.go` (modified, +1/-0)
+```diff
+@@ -1202,6 +1202,7 @@ type backSession struct {
+ 	effectiveMatrixOneNativeMode      bool
+ 	hasEffectiveMatrixOneNativeMode   bool
+ 	forcePessimisticRC                bool
++	txnUnlockWait                     time.Duration
+ 	cloneSnapshotUsesBackgroundTxn    bool
+ 	cancelTxnCreateWithRequest        bool
+ 	authorizationSnapshot             *txnclient.SnapshotAdmission
 ```
 
 ---
 
-### Incident Patch 3: `b434000c` (2026-12-14)
-**Commit Message**: fix(iceberg): allow dropping catalogs with committed publish history (#34504)
+### Incident Patch 2: `552a84d0` (2026-12-15)
+**Commit Message**: fix(frontend): show PITR recovery windows across table lifetimes (#34772)
 
 ## What type of PR is this?
 
+- [ ] API-change
 - [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
 
 ## Which issue(s) this PR fixes:
 
-issue #33855
+issue #34635
 
 ## What this PR does / why we need it:
 
-`DROP ICEBERG CATALOG` can remove an otherwise unused catalog after a
-successful append. A publish job with status `committed` stays in the
-audit table under the original catalog ID. Other publish-job states and
-existing catalog dependencies still block deletion. SQL append and
-row-level writes register before the external commit so a concurrent
-DROP cannot remove their catalog. Terminal audit retries are scoped to
-their own registration and use a consistent digest for oversized REST
-commit identifiers. Existing tenants and restored snapshots get the
-required registration column.
+Account-, database-, and table-level `SHOW RECOVERY_WINDOW` now include
+tables created after PITR began. Recovery windows follow the catalog
+history of each table and intersect its lifetime with the policy's
+coverage. Dropping and recreating a database or table under the same
+name preserves separate intervals and excludes the gap when the object
+was absent.
 
-Validation:
+A table-level policy contributes a window only when both the historical
+name and object identity match the policy binding. A table restore
+requested during a gap reports that the table was absent at that
+timestamp before making changes. Named snapshot points and existing
+restore authorization retain their semantics.
 
-Validation on personal Ubuntu at
-`d127ae5711f4b90a6ba182b83189902c06f6214c`.
+Backport needed: 4.2-dev
 
-- Race-enabled tests passed for `./pkg/bootstrap/versions/v4_0_7`,
-`./pkg/embed`, `./pkg/frontend`, `./pkg/iceberg/api`,
-`./pkg/sql/iceberg`, and `./test/iceberg`. The embedded suite ran in
-eight shards with 222 passed and 2 skipped.
-- `go vet` and `make err-check` passed. Regressions cover independent
-registrati
+QA required: yes. This changes user-visible PITR availability. After
+merge, verify all three SQL display scopes and restore the recorded
+points on a deployed instance, including a r
 
-**File**: `pkg/bootstrap/versions/v4_0_7/catalog_upgrade_entries_test.go` (modified, +7/-2)
+**File**: `pkg/catalog/temp_table.go` (modified, +10/-0)
 ```diff
-@@ -35,8 +35,8 @@ import (
+@@ -16,6 +16,8 @@ package catalog
  
- func TestConsolidatedTenantEntriesKeepWriterProtocolGates(t *testing.T) {
- 	require.Equal(t, "4.0.7", Handler.Metadata().Version)
--	require.Equal(t, uint32(66), Handler.Metadata().VersionOffset)
--	require.Len(t, tenantUpgEntries, 46)
-+	require.Equal(t, uint32(67), Handler.Metadata().VersionOffset)
-+	require.Len(t, tenantUpgEntries, 47)
- 	require.Len(t, clusterUpgEntries, 20)
- 	require.Equal(t, catalog.MO_BRANCH_ORIGIN, clusterUpgEntries[19].TableName)
- 	require.Contains(t, upgradeInformationSchemaStatistics().UpgSql, "sub_part")
-@@ -331,6 +331,11 @@ func TestInformationSchemaMetadataVisibilityUpgradeChecks(t *testing.T) {
- 	require.Equal(t, catalog.MO_CATALOG, allocatorIndex.Schema)
- 	require.Equal(t, "mo_iceberg_catalogs", allocatorIndex.TableName)
- 	require.Contains(t, strings.ToLower(allocatorIndex.UpgSql), "create index catalog_id_allocator")
-+	admission := addIcebergPublishAdmissionToken()
-+	require.Equal(t, versions.ADD_COLUMN, admission.UpgType)
-+	require.Equal(t, catalog.MO_CATALOG, admission.Schema)
-+	require.Equal(t, "mo_iceberg_publish_jobs", admission.TableName)
-+	require.Equal(t, "alter table mo_catalog.mo_iceberg_publish_jobs add column admission_token varchar(36)", admission.UpgSql)
- }
- 
- func TestMoColumnsUnsignedBackfillPredicate(t *testing.T) {
-```
-
-**File**: `pkg/bootstrap/versions/v4_0_7/tenant_upgrade_list.go` (modified, +15/-0)
-```diff
-@@ -20,6 +20,7 @@ import (
- 	"github.com/matrixorigin/matrixone/pkg/bootstrap/versions"
- 	"github.com/matrixorigin/matrixone/pkg/catalog"
- 	"github.com/matrixorigin/matrixone/pkg/defines"
-+	icebergsql "github.com/matrixorigin/matrixone/pkg/sql/iceberg"
- 	"github.com/matrixorigin/matrixone/pkg/util/executor"
- 	"github.com/matrixorigin/matrixone/pkg/util/sysview"
- )
-@@ -52,6 +53,7 @@ var tenantUpgEntries = append([]versions.UpgradeEntry{
- 	upgradeInformationSchemaMetadataVisibilityView("SCHEMATA", sysview.InformationSchemaSchemataDDL),
- 	upgradeDatabaseDefaultsColumns(),
- 	versions.InformationSchemaTablesUpgradeEntry(),
-+	addIcebergPublishAdmissionToken(),
- }, append(propertyGraphViewEntries(), routineUpgEntries...)...)
- 
- // propertyGraphViewEntries creates the SQL/PGQ information schema views. They
-@@ -113,3 +115,16 @@ func routineSQLModeColumn(table, after string) versions.UpgradeEntry {
- 		},
- 	}
- }
-+
-+func addIcebergPublishAdmissionToken() versions.UpgradeEntry {
-+	return versions.UpgradeEntry{
-+		Schema:    catalog.MO_CATALOG,
-+		TableName: icebergsql.TablePublishJobs,
-+		UpgType:   versions.ADD_COLUMN,
-+		UpgSql:    "alter table mo_catalog." + icebergsql.TablePublishJobs + " add column admission_token varchar(36)",
-+		CheckFunc: func(txn executor.TxnExecutor, accountID uint32) (bool, error) {
-+			column, err := versions.CheckTableColumn(txn, accountID, catalog.MO_CATALOG, icebergsql.TablePublishJobs, "admission_token")
-+			return column.IsExits, err
-+		},
-+	}
-+}
-```
-
-**File**: `pkg/embed/iceberg_ref_test.go` (modified, +280/-11)
-```diff
-@@ -17,12 +17,20 @@ package embed
  import (
- 	"bytes"
- 	"context"
-+	"crypto/sha256"
-+	"database/sql"
-+	"errors"
-+	"fmt"
-+	"net/http"
-+	"net/http/httptest"
+ 	"fmt"
++	"regexp"
++	"slices"
  	"strings"
- 	"sync"
-+	"sync/atomic"
- 	"testing"
- 	"time"
  
- 	"github.com/matrixorigin/matrixone/pkg/cnservice"
-+	"github.com/matrixorigin/matrixone/pkg/common/moerr"
- 	"github.com/matrixorigin/matrixone/pkg/iceberg/api"
- 	"github.com/matrixorigin/matrixone/pkg/iceberg/catalog"
- 	icebergio "github.com/matrixorigin/matrixone/pkg/iceberg/io"
-@@ -33,10 +41,77 @@ import (
- 	"github.com/stretchr/testify/require"
- )
+ 	"github.com/matrixorigin/matrixone/pkg/pb/plan"
+@@ -35,6 +37,14 @@ var userVisibleRelationKinds = [...]string{
  
-+type embeddedIcebergPublishSQL struct {
-+	sqliceberg.InternalSQLExecutorAdapter
-+	loseNextAdmission  atomic.Bool
-+	failNextFinish     atomic.Bool
-+	loseFinishResponse bool
-+	afterDelete        func()
+ var userVisibleRelationKindsSQL = "'" + strings.Join(userVisibleRelationKinds[:], "', '") + "'"
+ 
++var legacyTemporaryTableNamePattern = regexp.MustCompile(legacyTemporaryTableNameRegexp)
++
++// IsLegacyTemporaryDerivedRelation matches the name-and-kind fallback used by
++// NonTemporaryTableSQLPredicate for objects without reliable CREATE SQL.
++func IsLegacyTemporaryDerivedRelation(kind, name string) bool {
++	return legacyTemporaryTableNamePattern.MatchString(name) && !slices.Contains(userVisibleRelationKinds[:], kind)
 +}
 +
-+func (e *embeddedIcebergPublishSQL) ExecTxn(ctx context.Context, fn func(sqliceberg.SQLExecutor) error) error {
-+	loseResponse := e.loseNextAdmission.Swap(false)
-+	err := e.InternalSQLExecutorAdapter.ExecTxn(ctx, fn)
-+	if err != nil || !loseResponse {
-+		return err
-+	}
-+	return moerr.NewTxnUnknown(ctx, "committed-publish-admission")
-+}
-+
-+func (e *embeddedIcebergPublishSQL) Exec(ctx context.Context, stmt string) (uint64, error) {
-+	if e.afterDelete != nil && strings.HasPrefix(stmt, "delete from mo_catalog.mo_iceberg_publish_jobs where") {
-+		afterDelete := e.afterDelete
-+		e.afterDelete = nil
-+		if _, err := e.InternalSQLExecutorAdapter.Exec(ctx, stmt); err != nil {
-+			return 0, err
-+		}
-+		afterDelete()
-+		return 0, errors.New("injected loss of committed publish cleanup response")
-+	}
-+	if !strings.HasPrefix(stmt, "update mo_catalog.mo_iceberg_publish_jobs set snapshot_id") || !e.failNextFinish.CompareAndSwap(true, false) {
-+		return e.InternalSQLExecutorAdapter.Exec(ctx, stmt)
-+	}
-+	if e.loseFinishResponse {
-+		if _, err := e.InternalSQLExecutorAdapter.Exec(ctx, stmt); err != nil {
-+			return 0, err
-+		}
-+		return 0, errors.New("injected loss of committed publish audit response")
-+	}
-+	return 0, errors.New("injected publish audit transaction failure")
-+}
-+
-+func TestIcebergSQLEngineEmbeddedTypedRefsAndAppendDrop(t *testing.T) {
-+	testIcebergSQLEngineEmbeddedTypedRefsAndDrop(t, false)
-+}
-+
-+func TestIcebergSQLEngineEmbeddedTypedRefsAndDeleteDrop(t *testing.T) {
-+	testIcebergSQLEngineEmbeddedTypedRefsAndDrop(t, true)
-+}
-+
-+func testIcebergSQLEngineEmbeddedTypedRefsAndDrop(t *testing.T, deleteRows bool) {
-+	RunSingleCNBaseClusterTests(t, func(c Cluster) {
-+		rootDB := openIcebergRootTestDB(t, c)
-+		defer rootDB.Close()
-+		fixture := newEmbeddedIcebergFixture(t, c)
-+		defer fixture.Close()
-+		var userID, roleID uint32
-+		require.NoError(t, rootDB.QueryRow("select current_user_id(), current_role_id()").Scan(&userID, &roleID))
-+		fixture.userID, fixture.roleID = uint64(userID), uint64(roleID)
-+		mustExec(t, rootDB, "create database "+fixture.databaseName)
-+		mustExec(t, rootDB, fmt.Sprintf(
-+			"create iceberg catalog %s with ('uri'='%s','warehouse'='s3://warehouse/embed')",
-+			fixture.catalogName, fixture.catalogURI))
-+		require.NoError(t, rootDB.QueryRow("select catalog_id from mo_catalog.mo_iceberg_catalogs where name = ?", fixture.catalogName).Scan(&fixture.catalogID))
-+		installEmbeddedIcebergAccessRows(t, c, fixture, true, true)
-+		db := newEmbeddedSQLSession(t, c, "sys", 0, userID, roleID)
-+		runIcebergSQLEngineEmbeddedTypedRefs(t, c, db, fixture, deleteRows)
-+	})
-+}
-+
- // #30522 and #30523: keep SQL compilation, runtime ref routing, native metadata
- // planning, Parquet reads and append coordination real. Only catalog storage and
- // object IO are injected, reusing the harness's cluster and four existing rows.
--func runIcebergSQLEngineEmbeddedTypedRefs(t *testing.T, c Cluster, db *embeddedSQLSession, fixture *embeddedIcebergFixture) {
-+func runIcebergSQLEngineEmbeddedTypedRefs(t *testing.T, c Cluster, db *embeddedSQLSession, fixture *embeddedIcebergFixture, deleteRows bool) {
- 	const base = "s3://warehouse/embed/typed-refs/"
- 	schema := api.Schema{SchemaID: 0, Fields: []api.SchemaField{
- 		{ID: 1, Name: "id", Type: api.IcebergType{Kind: api.TypeLong}},
-@@ -71,8 +146,33 @@ func runIcebergSQLEngineEmbeddedTypedRefs(t *testing.T, c Cluster, db *embeddedS
- 		},
- 		Refs: map[string]api.SnapshotRef{"main": {SnapshotID: currentID, Type: "branch"}},
- 	}
-+	commitIDs := []string{strings.Repeat("a", 128), strings.Repeat("b", 129)}
-+	commitHeaders := []string{"X-Iceberg-Commit-ID", "X-Request-ID"}
-+	if deleteRows {
-+		commitHeaders[0], commitHeaders[1] = commitHeaders[1], commitHeaders[0]
-+	}
-+	var restCommits atomic.Int32
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		n := restCommits.Add(1)
-+		if r.Method != http.MethodPost || n > int32(len(commitIDs)) {
-+			http.Error(w, "unexpected commit request", http.StatusBadRequest)
-+			return
-+		}
-+		w.Header().Set(commitHeaders[n-1], commitIDs[n-1])
-+		if commitHeaders[n-1] == "X-Iceberg-Commit-ID" {
-+			w.Header().Set("X-Request-ID", "fallback-must-not-wi
+ // NonTemporaryTableSQLPredicate returns the catalog predicate used to exclude
+ // temporary objects from metadata and clone/restore queries.
+ //
 ```
 
-**File**: `pkg/embed/iceberg_sql_harness_test.go` (modified, +0/-1)
+**File**: `pkg/embed/show_recovery_window_test.go` (added, +348/-0)
 ```diff
-@@ -246,7 +246,6 @@ func TestIcebergSQLEngineEmbeddedHarness(t *testing.T) {
- 			{name: "write DML and maintenance SQL", run: runIcebergSQLEngineEmbeddedWriteDMLAndMaintenanceSQL},
- 			{name: "native schema evolution", run: runIcebergSQLEngineEmbeddedSchemaEvolution},
- 			{name: "native snapshot-less table", run: runIcebergSQLEngineEmbeddedSnapshotlessTable},
--			{name: "native typed refs", run: runIcebergSQLEngineEmbeddedTypedRefs},
- 			{name: "native parquet row group pruning", run: runIcebergSQLEngineEmbeddedParquetRowGroups},
- 			// This scenario replaces the fixture's object provider and disables its
- 			// residency row, so keep it last while the suite shares catalog state.
-```
-
-**File**: `pkg/embed/iceberg_sql_test.go` (modified, +114/-0)
-```diff
-@@ -23,6 +23,9 @@ import (
- 	"time"
- 
- 	_ "github.com/go-sql-driver/mysql"
-+	"github.com/matrixorigin/matrixone/pkg/cnservice"
-+	"github.com/matrixorigin/matrixone/pkg/iceberg/model"
-+	sqliceberg "github.com/matrixorigin/matrixone/pkg/sql/iceberg"
- 	"github.com/stretchr/testify/require"
- )
- 
-@@ -118,6 +121,117 @@ func TestIcebergSQLEngineEmbeddedDDLAndRedaction(t *testing.T) {
- 	})
- }
- 
-+func TestIcebergSQLEngineEmbeddedDropCatalogPublishJobs(t *testing.T) {
-+	RunSingleCNBaseClusterTests(t, func(c Cluster) {
-+		db := openIcebergTestDB(t, c)
-+		defer db.Close()
+@@ -0,0 +1,348 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+		const catalogName = "iceberg_drop_publish_jobs"
-+		const dropCatalog = "drop iceberg catalog " + catalogName
-+		mustExec(t, db, "create iceberg catalog "+catalogName+" with ('uri'='https://catalog.example/v1')")
-+		defer func() {
-+			_, err := db.Exec("drop iceberg catalog if exists " + catalogName)
++package embed
++
++import (
++	"context"
++	"database/sql"
++	"encoding/json"
++	"fmt"
++	"slices"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++)
++
++func TestPitrRecoveryWindowMatchesRestore(t *testing.T) {
++	RunSingleCNBaseClusterTests(t, func(cluster Cluster) {
++		ctx, cancel := context.WithTimeout(t.Context(), time.Minute)
++		defer cancel()
++		cn, err := cluster.GetCNService(0)
++		require.NoError(t, err)
++		port := cn.GetServiceConfig().CN.Frontend.Port
++		system := openRecoveryWindowDB(t, port, "dump")
++		exec := func(query string) {
++			t.Helper()
++			_, err := system.ExecContext(ctx, query)
++			require.NoError(t, err, query)
++		}
++		point := func() time.Time {
++			t.Helper()
++			var value string
++			require.NoError(t, system.QueryRowContext(ctx, "select now(6)").Scan(&value))
++			at, err := time.Parse("2006-01-02 15:04:05.999999", value)
 +			require.NoError(t, err)
++			return at
++		}
++		restore := func(what, policy string, at time.Time) error {
++			_, err := system.ExecContext(ctx, fmt.Sprintf("restore %s from pitr %s '%s'",
++				what, policy, at.In(time.Local).Format("2006-01-02 15:04:05.999999")))
++			return err
++		}
++		assertID := func(table string, id int) {
++			t.Helper()
++			rows, err := system.QueryContext(ctx, "select id from recovery_window_34635."+table)
++			require.NoError(t, err)
++			defer rows.Close()
++			var found []int
++			for rows.Next() {
++				var got int
++				require.NoError(t, rows.Scan(&got))
++				found = append(found, got)
++			}
++			require.NoError(t, rows.Err())
++			require.Equal(t, []int{id}, found)
++		}
++		cleanup := []string{
++			"drop pitr if exists recovery_window_34635_db",
++			"drop pitr if exists recovery_window_34635_account",
++			"drop database if exists recovery_window_34635",
++			"drop account if exists recovery_window_34635_other",
++		}
++		defer func() {
++			cleanupCtx, cancel := context.WithTimeout(context.Background(), time.Minute)
++			defer cancel()
++			for _, statement := range cleanup {
++				_, err := system.ExecContext(cleanupCtx, statement)
++				assert.NoError(t, err, statement)
++			}
++		}()
++		for _, statement := range cleanup {
++			exec(statement)
++		}
++		exec("set time_zone = '+00:00'")
++		exec("create database recovery_window_34635")
++		exec("create pitr recovery_window_34635_db for database recovery_window_34635 range 1 'h'")
++		beforeCreate := point()
++		exec("create table recovery_window_34635.after_t (id int primary key)")
++		exec("insert into recovery_window_34635.after_t values (1)")
++		t0 := point()
++		for _, query := range recoveryWindowQueries("after_t") {
++			windows := readPitrWindows(t, ctx, system, query, "sys", "after_t", "recovery_window_34635_db")
++			if assert.Len(t, windows, 1, query) {
++				assert.True(t, windows[0].covers(t0), query)
++				assert.True(t, windows[0].start.After(beforeCreate), query)
++			}
++		}
++		exec("insert into recovery_window_34635.after_t values (2)")
++		require.NoError(t, restore("database recovery_window_34635", "recovery_window_34635_db", t0))
++		assertID("after_t", 1)
++		exec("drop pitr recovery_window_34635_db")
++		exec("drop database recovery_window_34635")
++
++		exec("create account recovery_window_34635_other admin_name='admin' identified by '111'")
++		other := openRecoveryWindowDB(t, port, "recovery_window_34635_other#admin#accountadmin")
++		for _, query := range []string{
++			"create database recovery_window_34635",
++			"create table recovery_window_34635.t (id int primary key)",
++			"insert into recovery_window_34635.t values (99)",
++			"create pitr recovery_window_34635_other_pitr for account range 1 'h'",
++		} {
++			_, err := other.ExecContext(ctx, query)
++			require.NoError(t, err, query)
++		}
++		defer func() {
++			cleanupCtx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
++			defer cancel()
++			_, err := other.ExecContext(cleanupCtx, "drop pitr if exists recovery_window_34635_other_pitr")
++			assert.NoError(t, err)
 +		}()
 +
-+		const catalogQuery = "select catalog_id from mo_catalog.mo_iceberg_catalogs where account_id = 0 and name = '" + catalogName + "'"
-+		var catalogID uint64
-+		require.NoError(t, db.QueryRow(catalogQuery).Scan(&catalogID))
-+		require.NotZero(t, catalogID)
-+		// Only fixture setup uses the embedded internal executor. DROP and
-+		// all assertions use the ordinary MySQL connection.
-+		fixture := &embeddedIcebergFixture{}
-+		jobs := fmt.Sprintf(" from mo_catalog.mo_iceberg_publish_jobs where account_id = 0 and target_catalog_id = %d", catalogID)
-+		defer execEmbeddedIcebergSystemSQL(t, c, fixture, "delete"+jobs)
-+		execEmbeddedIcebergSystemSQL(t, c, fixture, fmt.Sprintf(
-+			"insert into mo_catalog.mo_iceberg_publish_jobs (job_id, account_id, target_catalog_id, target_namespace, target_table, status) values ('drop-catalog-committed', 0, %d, 'sales', 'orders', 'committed')",
-+			catalogID))
-+
-+		for _, status := range []string{"running", "unknown"} {
-+			execEmbeddedIcebergSystemSQL(t, c, fixture, fmt.Sprintf(
-+				"insert into mo_catalog.mo_iceberg_publish_jobs (job_id, account_id, target_catalog_id, target_namespace, target_table, status) values ('drop-catalog-active', 0, %d, 'sales', 'orders', '%s')",
-+				catalogID, status))
-+			_, err := db.Exec(dropCatalog)
-+			require.ErrorContains(t, err, "still has dependent metadata: publish jobs")
-+			var keptID uint64
-+			require.NoError(t, db.QueryRow(catalogQuery).Scan(&keptID))
-+			require.Equal(t, catalogID, keptID)
-+			var keptStatus string
-+			require.NoError(t, db.QueryRow("select status"+jobs+" and job_id = 'drop-catalog-active'").Scan(&keptStatus))
-+			require.Equal(t, status, keptStatus)
-+			execEmbeddedIcebergSystemSQL(t, c, fixture, "delete"+jobs+" and job_id = 'drop-catalog-active'")
++		exec("create pitr recovery_window_34635_account for account range 1 'h'")
++		exec("create database recovery_window_34635")
++		exec("create table recovery_window_34635.t (id int primary key)")
++		exec("insert into recovery_window_34635.t values (11)")
++		tOld := point()
++		time.Sleep(time.Second)
++		exec("drop database recovery_window_34635")
++		tGap := point()
++		time.Sleep(time.Second
+```
+
+**File**: `pkg/frontend/pitr.go` (modified, +10/-1)
+```diff
+@@ -1184,6 +1184,11 @@ func doRestorePitr(ctx context.Context, ses *Session, stmt *tree.RestorePitr) (s
+ 	if err = preflightRestorePitrEntry(
+ 		ctx, ses.GetService(), bh, pitrName, ts, restoreLevel, dbName, tenantInfo.TenantID,
+ 	); err != nil {
++		// The preflight reads the source database at the restore timestamp.
++		// If it is absent, the requested table is absent at that point too.
++		if restoreLevel == tree.RESTORELEVELTABLE && moerr.IsMoErrCode(err, moerr.ErrBadDB) {
++			return stats, missingPitrTable(ctx, dbName, tblName, ts)
 +		}
-+
-+		mustExec(t, db, dropCatalog)
-+		var droppedID uint64
-+		require.ErrorIs(t, db.QueryRow(catalogQuery).Scan(&droppedID), sql.ErrNoRows)
-+		var keptStatus string
-+		require.NoError(t, db.QueryRow("select status"+jobs).Scan(&keptStatus))
-+		require.Equal(t, "committed", keptStatus)
-+	})
+ 		return stats, err
+ 	}
+ 	if restoreLevel == tree.RESTORELEVELACCOUNT {
+@@ -1527,6 +1532,10 @@ func restoreToDatabaseWithPitr(
+ 		curAccount, source)
+ }
+ 
++func missingPitrTable(ctx context.Context, dbName, tblName string, ts int64) error {
++	return moerr.NewInternalErrorf(ctx, "database '%s' table '%s' does not exists at timestamp: %v", dbName, tblName, nanoTimeFormat(ts))
 +}
 +
-+func TestIcebergSQLEngineEmbeddedRestoresLegacyPublishJobs(t *testing.T) {
-+	// Restoring sys requires a clean catalog and must not affect the shared
-+	// fixture used by the other Iceberg SQL cases.
-+	require.NoError(t, CloseBaseClusterTests())
-+	require.NoError(t, CloseSingleCNBaseClusterTests())
-+	c, err := startBasicCluster(1, basicClusterSetupTracer(t, 1))
-+	require.NoError(t, err)
-+	t.Cleanup(func() { require.NoError(t, c.Close()) })
-+	db := openIcebergRootTestDB(t, c)
-+	defer db.Close()
-+
-+	const jobs = "mo_catalog.mo_iceberg_publish_jobs"
-+	const catalogName = "restored_publish_catalog"
-+	const snapshotName = "before_publish_admission"
-+	fixture := &embeddedIcebergFixture{}
-+	execEmbeddedIcebergSystemSQL(t, c, fixture, "alter table "+jobs+" drop column admission_token")
-+	mustExec(t, db, "create snapshot "+snapshotName+" for account")
-+	defer db.Exec("drop snapshot if exists " + snapshotName)
-+	execEmbeddedIcebergSystemSQL(t, c, fixture, "alter table "+jobs+" add column admission_token varchar(36)")
-+
-+	cn, err := c.GetCNService(0)
-+	require.NoError(t, err)
-+	dao := sqliceberg.NewDAO(sqliceberg.InternalSQLExecutorAdapter{
-+		Executor: cn.(*operator).reset.svc.(cnservice.Service).GetSQLExecutor(),
-+	})
-+	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
-+	defer cancel()
-+	for attempt := 0; attempt < 2; attempt++ {
-+		mustExec(t, db, `restore account sys{snapshot="`+snapshotName+`"}`)
-+		mustExec(t, db, "create iceberg catalog "+catalogName+" with ('uri'='https://catalog.example/v1')")
-+		job := model.PublishJob{JobID: "reused-publish-id", TargetNamespace: "sales", TargetTable: "orders", Status: "running"}
-+		require.NoError(t, db.QueryRow("select catalog_id from mo_catalog.mo_iceberg_catalogs where account_id = 0 and name = ?", catalogName).Scan(&job.TargetCatalogID))
-+
-+		previousToken, err := dao.AdmitPublishJob(ctx, job)
-+		require.NoError(t, err)
-+		require.NoError(t, dao.RemoveRunningPublishJob(ctx, job, previousToken))
-+		token, err := dao.AdmitPublis
-```
-
-**File**: `pkg/frontend/iceberg.go` (modified, +3/-1)
-```diff
-@@ -489,7 +489,9 @@ var icebergCatalogDependencySpecs = []icebergCatalogDependencySpec{
- 		table: sqliceberg.TablePublishJobs,
- 		label: "publish jobs",
- 		whereClause: func(accountID uint32, catalogID uint64) string {
--			return fmt.Sprintf("account_id = %d and target_catalog_id = %d", accountID, catalogID)
-+			// A confirmed commit leaves audit history keyed by the original
-+			// catalog ID. Other states can still need the catalog for recovery.
-+			return fmt.Sprintf("account_id = %d and target_catalog_id = %d and status <> 'committed'", accountID, catalogID)
- 		},
- 	},
- 	{
-```
-
-**File**: `pkg/frontend/iceberg_test.go` (modified, +3/-3)
-```diff
-@@ -145,7 +145,7 @@ func TestIcebergCatalogStatementLoggingRedactsSecret(t *testing.T) {
- 	}
- }
- 
--func TestIcebergCatalogDropBlocksAllCatalogScopedMetadata(t *testing.T) {
-+func TestIcebergCatalogDropChecksAllBlockingDependencies(t *testing.T) {
- 	ctx := context.Background()
- 	countByTable := map[string]uint64{
- 		icebergsql.TableTables:          1,
-@@ -186,11 +186,11 @@ func TestIcebergCatalogDropBlocksAllCatalogScopedMetadata(t *testing.T) {
- 	}
- 	require.Contains(t, seen[icebergsql.TablePrincipalMap], "account_id = 42 and catalog_id = 7")
- 	require.Contains(t, seen[icebergsql.TableResidencyPolicy], "(scope_type = 'cluster' or account_id = 42) and catalog_id = 7")
--	require.Contains(t, seen[icebergsql.TablePublishJobs], "account_id = 42 and target_catalog_id = 7")
-+	require.Contains(t, seen[icebergsql.TablePublishJobs], "account_id = 42 and target_catalog_id = 7 and status <> 'committed'")
- 	require.Contains(t, seen[icebergsql.TableOrphanFiles], "account_id = 42 and catalog_id = 7")
- }
- 
--func TestIcebergCatalogDropAllowsIdReuseOnlyWhenNoScopedMetadataRemains(t *testing.T) {
-+func TestIcebergCatalogDropAllowsDropWithoutBlockingDependencies(t *testing.T) {
- 	ctx := context.Background()
- 	queried := 0
- 	stub := gostub.Stub(&ExeSqlInBgSes, func(_ context.Context, _ BackgroundExec, sql string) ([]ExecResult, error) {
-```
-
-**File**: `pkg/frontend/pitr.go` (modified, +1/-1)
-```diff
-@@ -1780,7 +1780,7 @@ func reCreateTableWithPitr(
- 	if err = recordRestoredBranchOrigin(ctx, bh, accountID, tblInfo.dbName, tblInfo.tblName, receipt); err != nil {
+ func restoreToTableWithPitr(
+ 	ctx context.Context,
+ 	sid string,
+@@ -1547,7 +1556,7 @@ func restoreToTableWithPitr(
  		return err
  	}
--	return ensureRestoredIcebergAllocator(ctx, bh, tblInfo)
-+	return repairRestoredIcebergCatalogSchema(ctx, bh, tblInfo)
+ 	if !TableExist {
+-		return moerr.NewInternalErrorf(ctx, "database '%s' table '%s' does not exists at timestamp: %v", dbName, tblName, nanoTimeFormat(ts))
++		return missingPitrTable(ctx, dbName, tblName, ts)
+ 	}
+ 	_, err = restoreToDatabaseOrTableWithPitr(
+ 		ctx,
+```
+
+**File**: `pkg/frontend/show_recovery_window.go` (modified, +41/-161)
+```diff
+@@ -18,6 +18,7 @@ import (
+ 	"bytes"
+ 	"context"
+ 	"fmt"
++	"slices"
+ 	"time"
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/catalog"
+@@ -53,6 +54,12 @@ func doShowRecoveryWindow(
+ 	bh := ses.GetBackgroundExec(ctx)
+ 	defer bh.Close()
+ 
++	// A session can sample NOW() after its last write. Start the independent
++	// catalog read at least as fresh as this SHOW request, even on a CN that
++	// normally admits reads at an older applied timestamp.
++	if back, ok := bh.(*backExec); ok {
++		back.backSes.updateLastCommitTS(timestamp.Timestamp{PhysicalTime: time.Now().UnixNano()})
++	}
+ 	err = bh.Exec(ctx, "begin;")
+ 	defer func() {
+ 		err = finishTxn(ctx, bh, err)
+@@ -198,10 +205,10 @@ func constructRecoveryWindow(
+ 	pitrSearchSQL = fmt.Sprintf(
+ 		"select "+
+ 			"	pitr_name, level, account_name, database_name, table_name, "+
+-			"	modified_time, pitr_length, pitr_unit, pitr_status, pitr_status_changed_time "+
++			"	create_time, pitr_length, pitr_unit, pitr_status, pitr_status_changed_time, account_id, obj_id "+
+ 			"from "+
+ 			"`%s`.`%s` "+
+-			"	where %s AND pitr_name != '%s'",
++			"	where (%s) AND pitr_name != '%s'",
+ 		catalog.MO_CATALOG, catalog.MO_PITR, snapPitrSearchCond, SYSMOCATALOGPITR,
+ 	)
+ 
+@@ -218,7 +225,7 @@ func constructRecoveryWindow(
+ 	}
+ 
+ 	newCtx := defines.AttachAccountId(ctx, sysAccountID)
+-	if pitrRecords, err = execPitrSearchSQL(newCtx, ses, bh, pitrSearchSQL); err != nil {
++	if pitrRecords, err = execPitrSearchSQL(newCtx, bh, pitrSearchSQL); err != nil {
+ 		return nil, err
+ 	}
+ 
+@@ -246,7 +253,14 @@ func constructRecoveryWindow(
+ 		keys[key] = struct{}{}
+ 	}
+ 
+-	for val := range keys {
++	orderedKeys := make([][3]string, 0, len(keys))
++	for key := range keys {
++		orderedKeys = append(orderedKeys, key)
++	}
++	slices.SortFunc(orderedKeys, func(a, b [3]string) int {
++		return slices.Compare(a[:], b[:])
++	})
++	for _, val := range orderedKeys {
+ 		row = make([]interface{}, 5)
+ 
+ 		row[0] = levelStr
+@@ -287,7 +301,7 @@ func constructRecoveryWindow(
+ 
+ 		jsonBuf.WriteString("]")
+ 
+-		row[4] = jsonBuf.Bytes()
++		row[4] = bytes.Clone(jsonBuf.Bytes())
+ 
+ 		rows = append(rows, row)
+ 	}
+@@ -362,12 +376,12 @@ func searchTables(
+ 		case tree.RECOVERYWINDOWLEVELDATABASE:
+ 			searchCondB = fmt.Sprintf(
+ 				" AND account_id = %d AND reldatabase = '%s'",
+-				fromAccount, databaseName,
++				fromAccount, sqlquote.EscapeString(databaseName),
+ 			)
+ 		case tree.RECOVERYWINDOWLEVELTABLE:
+ 			searchCondB = fmt.Sprintf(
+ 				" AND account_id = %d AND reldatabase = '%s' AND relname = '%s'",
+-				fromAccount, databaseName, tableName,
++				fromAccount, sqlquote.EscapeString(databaseName), sqlquote.EscapeString(tableName),
+ 			)
+ 		default:
+ 			return moerr.NewInternalErrorNoCtxf("show recovery window level does not exist")
+@@ -376,12 +390,6 @@ func searchTables(
+ 		return nil
+ 	}
+ 
+-	var (
+-		endStr   string
+-		startStr string
+-		startTS  int64
+-	)
+-
+ 	tableToSnaps = make(map[[3]string][]snapItem)
+ 	tableToPitrs = make(map[[3]string][]pitrItem)
+ 
+@@ -405,7 +413,7 @@ func searchTables(
+ 		} else if snap.level == "database" {
+ 			searchCondC = fmt.Sprintf(
+ 				" AND reldatabase = '%s'",
+-				snap.databaseName,
++				sqlquote.EscapeString(snap.databaseName),
+ 			)
+ 
+ 		} else if snap.level == "account" {
+@@ -435,15 +443,17 @@ func searchTables(
+ 
+ 		if execResultArrayHasData(sqlRet) {
+ 			for i := uint64(0); i < sqlRet[0].GetRowCount(); i++ {
+-				if databaseName, err = sqlRet[0].GetString(newCtx, i, 0); err != nil {
++				db, readErr := sqlRet[0].GetString(newCtx, i, 0)
++				if err = readErr; err != nil {
+ 					return
+ 				}
+ 
+-				if tableName, err = sqlRet[0].GetString(newCtx, i, 1); err != nil {
++				table, readErr := sqlRet[0].GetString(newCtx, i, 1)
++				if err = readErr; err != nil {
+ 					return
+ 				}
+ 
+-				key := [3]string{accountName, databaseName, tableName}
++				key := [3]string{accountName, db, table}
+ 				tableToSnaps[key] = append(tableToSnaps[key], snapItem{
+ 					name: snap.snapshotName,
+ 					ts:   ts.ToStdTime().String(),
+@@ -452,88 +462,15 @@ func searchTables(
+ 		}
+ 	}
+ 
+-	for _, pitr := range pitrsRecords {
+-		if startStr, err = getStartTimeOfRecoveryWindowInLoc(pitr); err != nil {
+-			return
+-		}
+-
+-		endStr = getEndTimeOfRecoveryWindowInLoc(pitr)
+-
+-		if startTS, err = doResolveTimeStamp(startStr); err != nil {
+-			return
+-		}
+-
+-		if err = makeCondB(startTS); err != nil {
+-			return
+-		}
+-
+-		if pitr.level == "table" {
+-			key := [3]string{accountName, pitr.databaseName, pitr.tableName}
+-			tableToPitrs[key] = append(tableToPitrs[key], pitrItem{
+-				name:  pitr.pitrName,
+-				end:   endStr,
+-				start: startStr,
+-			})
+-
+-			continue
+-
+-		} else if pitr.level == "database" {
+-			searchCondC = fmt.Sprintf(
+-				" AND reldatabase = '%s'",
+-				pitr.databaseName,
+-			)
+-
+-		} else if pitr.level == "account" {
+-			searchCondC = fmt.Sprintf(
+-				" AND account_id = %d",
+-				fromAccount,
+-			)
+-
+-		} else {
+-			return nil, nil, moerr.NewInternalErrorNoCtxf("unknow snapshot level")
+-		}
+-
+-		searchSQL = fmt
+```
+
+**File**: `pkg/frontend/show_recovery_window_history.go` (added, +336/-0)
+```diff
+@@ -0,0 +1,336 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package frontend
++
++import (
++	"context"
++	"fmt"
++	"slices"
++	"strconv"
++	"strings"
++	"time"
++
++	"github.com/matrixorigin/matrixone/pkg/catalog"
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/common/sqlquote"
++	"github.com/matrixorigin/matrixone/pkg/container/batch"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/container/vector"
++	"github.com/matrixorigin/matrixone/pkg/defines"
++	"github.com/matrixorigin/matrixone/pkg/frontend/databranchutils"
++	"github.com/matrixorigin/matrixone/pkg/sql/plan/function"
++	"github.com/matrixorigin/matrixone/pkg/vm/engine"
++)
++
++type recoveryPolicy struct {
++	tableRecoveryWindow
++	start, end int64
++}
++
++type recoveryTableName struct {
++	account   uint32
++	db, table string
++}
++
++type recoveryTableIdentity struct {
++	database, physical, logical uint64
++}
++
++type recoveryTableChange struct {
++	at    types.TS
++	table recoveryTableIdentity // a zero identity denotes a delete
++}
++
++func searchPitrTableWindows(
++	ctx context.Context, ses *Session, bh BackgroundExec,
++	accountName, dbName, tableName string, opAccount uint32, records []tableRecoveryWindow,
++) (map[[3]string][]pitrItem, error) {
++	op := backgroundExecTxnOperator(bh)
++	if op == nil {
++		return nil, moerr.NewInternalError(ctx, "recovery window requires a catalog transaction")
++	}
++	asOf := min(time.Now().UnixNano(), op.SnapshotTS().PhysicalTime-1)
++	now := time.Unix(0, asOf).UTC()
++	policies := make(map[uint32][]recoveryPolicy)
++	earliest := asOf
++
++	for _, record := range records {
++		if accountName == ses.GetTenantName() && record.accountID != opAccount {
++			continue
++		}
++		lower, err := databranchutils.PitrRetentionLowerBound(now, int(record.pitrValue), record.pitrUnit)
++		if err != nil {
++			return nil, err
++		}
++		start := max(lower, record.createTime+1)
++		end := asOf
++		if record.pitrStatus == 0 {
++			end = min(end, record.pitrStatusChangedTime)
++		}
++		if start > end {
++			continue
++		}
++		policies[record.accountID] = append(policies[record.accountID], recoveryPolicy{record, start, end})
++		earliest = min(earliest, start)
++	}
++	if len(policies) == 0 {
++		return nil, nil
++	}
++
++	ctx = defines.AttachAccountId(ctx, sysAccountID)
++	seed, err := seedRecoveryTables(ctx, bh, earliest, policies, dbName, tableName)
++	if err != nil {
++		return nil, err
++	}
++	changes := make(map[recoveryTableName][]recoveryTableChange)
++	if earliest < asOf {
++		storage := ses.GetTxnHandler().GetStorage()
++		_, _, rel, err := storage.GetRelationById(ctx, op, catalog.MO_TABLES_ID)
++		if err != nil {
++			return nil, err
++		}
++		ctx = engine.WithCollectChangesPreserveAllVersions(ctx)
++		ctx = engine.WithCollectChangesDebugLabel(ctx, "show-recovery-window")
++		start := types.BuildTS(earliest, 0)
++		mp := ses.GetMemPool()
++		handle, err := rel.CollectChanges(ctx, start.Next(), types.BuildTS(asOf, 0), false, mp)
++		if err != nil {
++			return nil, err
++		}
++		if handle != nil {
++			defer handle.Close()
++			excludedKinds := append(hiddenIndexTableKinds(), catalog.SystemPartitionRel, catalog.SystemGraphRel)
++			for {
++				data, deletes, _, err := handle.Next(ctx, mp)
++				if err == nil && data == nil && deletes == nil {
++					break
++				}
++				if err == nil {
++					err = appendRecoveryTableChanges(ctx, changes, data, deletes, policies, dbName, tableName, excludedKinds)
++				}
++				if data != nil {
++					data.Clean(mp)
++				}
++				if deletes != nil {
++					deletes.Clean(mp)
++				}
++				if err != nil {
++					return nil, err
++				}
++			}
++		}
++	}
++
++	result := make(map[[3]string][]pitrItem)
++	for name := range seed {
++		if _, ok := changes[name]; !ok {
++			changes[name] = nil
++		}
++	}
++	for name, events := range changes {
++		key := [3]string{accountName, name.db, name.table}
++		active, start := seed[name], earliest
++		for _, event := range groupRecoveryTableChanges(events) {
++			if event.table == active {
++				continue
++			}
++			// RESTORE uses a physical timestamp with logical component zero.
++			// A commit at (n, L>0) becomes visible at physical n+1.
++			next := event.at.Physical()
++			if event.at.Logical() != 0 {
++				next++
++			}
++			result[key] = appendRecoveryPolicyWindows(result[key], name, active, start, next-1, policies[name.account])
++			active, start = event.table, next
++		}
++		result[key] = appendRecoveryPolicyWindows(result[k
+```
+
+**File**: `pkg/frontend/snapshot.go` (modified, +18/-15)
+```diff
+@@ -2889,11 +2889,9 @@ func buildTableInfoListWhereClause(dbName string, tblName string, accountId uint
+ 	clusterTableClause := fmt.Sprintf(" or relkind = %s", quoteSQLStringLiteral(catalog.SystemClusterRel))
+ 	accountClause := fmt.Sprintf("account_id = %v or (account_id = 0 and (%s))", accountId, mustShowTable+clusterTableClause)
+ 	whereClause := fmt.Sprintf(
+-		"reldatabase = %s and relkind not in (%s) and %s and relkind != %s and (%s)",
++		"reldatabase = %s and %s and (%s)",
+ 		quoteSQLStringLiteral(dbName),
+-		hiddenIndexTableTypesSQL(),
+-		catalog.NonTemporaryTableSQLPredicate(""),
+-		quoteSQLStringLiteral(catalog.SystemPartitionRel),
++		restoreTableEligibilitySQL(),
+ 		accountClause,
+ 	)
+ 	if dbName == moCatalog {
+@@ -2906,26 +2904,31 @@ func buildTableInfoListWhereClause(dbName string, tblName string, accountId uint
+ 			quoteSQLStringLiteral(`\`),
+ 		)
+ 	}
+-	// A property graph has no data to clone; restorePropertyGraphs replays it.
+-	whereClause += fmt.Sprintf(" and relkind != %s", quoteSQLStringLiteral(catalog.SystemGraphRel))
+ 	if len(tblName) > 0 {
+ 		whereClause += fmt.Sprintf(" and relname = %s", quoteSQLStringLiteral(tblName))
+ 	}
+ 	return whereClause
  }
  
- func getTableInfoWithPitr(
+-func hiddenIndexTableTypesSQL() string {
+-	types := []string{catalog.SystemIndexRel}
++func hiddenIndexTableKinds() []string {
++	kinds := []string{catalog.SystemIndexRel}
+ 	for _, plugin := range indexplugin.All() {
+-		types = append(types, plugin.Catalog().HiddenTableTypes()...)
++		kinds = append(kinds, plugin.Catalog().HiddenTableTypes()...)
+ 	}
+-	slices.Sort(types)
+-	types = slices.Compact(types)
+-	quoted := make([]string, len(types))
+-	for i, typ := range types {
+-		quoted[i] = quoteSQLStringLiteral(typ)
++	slices.Sort(kinds)
++	return slices.Compact(kinds)
++}
++
++func restoreTableEligibilitySQL() string {
++	kinds := hiddenIndexTableKinds()
++	quoted := make([]string, len(kinds))
++	for i, kind := range kinds {
++		quoted[i] = quoteSQLStringLiteral(kind)
+ 	}
+-	return strings.Join(quoted, ", ")
++	// Graphs are restored separately by restorePropertyGraphs.
++	return fmt.Sprintf("relkind not in (%s) and %s and relkind != %s and relkind != %s",
++		strings.Join(quoted, ", "), catalog.NonTemporaryTableSQLPredicate(""),
++		quoteSQLStringLiteral(catalog.SystemPartitionRel), quoteSQLStringLiteral(catalog.SystemGraphRel))
+ }
+ 
+ func quoteSQLLikePattern(literalPrefix string) string {
+```
+
+**File**: `test/distributed/cases/snapshot/show_recovery_window.result` (modified, +87/-0)
+```diff
+@@ -145,3 +145,90 @@ drop pitr pitr2;
+ drop snapshot sp0;
+ drop snapshot sp1;
+ drop snapshot sp2;
++
++drop pitr if exists rw34635_db;
++drop pitr if exists rw34635_account;
++drop database if exists recovery_window_34635;
++create database recovery_window_34635;
++create pitr rw34635_db for database recovery_window_34635 range 1 'h';
++create table recovery_window_34635.after_t (id int primary key);
++insert into recovery_window_34635.after_t values (1);
++show recovery_window for account sys;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++account    sys    recovery_window_34635    after_t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_db'}]
++show recovery_window for database recovery_window_34635;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++database    sys    recovery_window_34635    after_t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_db'}]
++show recovery_window for table recovery_window_34635 after_t;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++table    sys    recovery_window_34635    after_t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_db'}]
++drop pitr rw34635_db;
++drop database recovery_window_34635;
++create pitr rw34635_account for account range 1 'h';
++create database recovery_window_34635;
++create table recovery_window_34635.t (id int primary key);
++insert into recovery_window_34635.t values (11);
++drop database recovery_window_34635;
++create database recovery_window_34635;
++create table recovery_window_34635.t (id int primary key);
++insert into recovery_window_34635.t values (22);
++show recovery_window for account sys;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++account    sys    recovery_window_34635    t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_account'}, {'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_account'}]
++show recovery_window for database recovery_window_34635;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++database    sys    recovery_window_34635    t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_account'}, {'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_account'}]
++show recovery_window for table recovery_window_34635 t;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++table    sys    recovery_window_34635    t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_account'}, {'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_account'}]
++drop pitr rw34635_account;
++drop database recovery_window_34635;
++
++drop pitr if exists rw34635_table;
++drop database if exists recovery_window_34635;
++create database recovery_window_34635;
++create table recovery_window_34635.t (id int primary key);
++create pitr rw34635_table for table recovery_window_34635 t range 1 'h';
++insert into recovery_window_34635.t values (11);
++rename table recovery_window_34635.t to recovery_window_34635.u;
++show recovery_window for account sys;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++account    sys    recovery_window_34635    t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_table'}]
++show recovery_window for database recovery_window_34635;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++database    sys    recovery_window_34635    t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_table'}]
++show recovery_window for table recovery_window_34635 t;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++table    sys    recovery_window_34635    t    [{'start_time':'2026-12-15 00:00:00.1', 'end_time':'2026-12-15 00:00:00.2', 'source':'pitr', 'source_name':'rw34635_table'}]
++show recovery_window for table recovery_window_34635 u;
++RecoveryWindowLevel    AccountName    DatabaseName    TableName    RecoveryWindows
++drop pitr rw34635_table;
++drop database recovery_window_34635;
++
++drop pitr if exists rw34772_replay;
++drop pitr if exists rw34772_seed;
++drop database if exists rw34772_objects;
++create database rw34772_objects;
++create pitr rw34772_replay for database rw34772_objects range 1 'h';
++create table rw34772_objects.indexed_t (id int 
+```
+
+**File**: `test/distributed/cases/snapshot/show_recovery_window.sql` (modified, +74/-1)
+```diff
+@@ -156,4 +156,77 @@ drop pitr pitr1;
+ drop pitr pitr2;
+ drop snapshot sp0;
+ drop snapshot sp1;
+-drop snapshot sp2;
+\ No newline at end of file
++drop snapshot sp2;
++
++-- Dynamic interval bounds and matching RESTORE results are asserted by TestPitrRecoveryWindowMatchesRestore.
++drop pitr if exists rw34635_db;
++drop pitr if exists rw34635_account;
++drop database if exists recovery_window_34635;
++create database recovery_window_34635;
++create pitr rw34635_db for database recovery_window_34635 range 1 'h';
++create table recovery_window_34635.after_t (id int primary key);
++insert into recovery_window_34635.after_t values (1);
++-- @regex("account +¦ +sys +¦ +recovery_window_34635 +¦ +after_t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_db'[}].*",true)
++show recovery_window for account sys;
++-- @regex("database +¦ +sys +¦ +recovery_window_34635 +¦ +after_t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_db'[}].*",true)
++show recovery_window for database recovery_window_34635;
++-- @regex("table +¦ +sys +¦ +recovery_window_34635 +¦ +after_t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_db'[}].*",true)
++show recovery_window for table recovery_window_34635 after_t;
++drop pitr rw34635_db;
++drop database recovery_window_34635;
++create pitr rw34635_account for account range 1 'h';
++create database recovery_window_34635;
++create table recovery_window_34635.t (id int primary key);
++insert into recovery_window_34635.t values (11);
++drop database recovery_window_34635;
++create database recovery_window_34635;
++create table recovery_window_34635.t (id int primary key);
++insert into recovery_window_34635.t values (22);
++-- @regex("account +¦ +sys +¦ +recovery_window_34635 +¦ +t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_account'[}], [{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_account'[}].*",true)
++show recovery_window for account sys;
++-- @regex("database +¦ +sys +¦ +recovery_window_34635 +¦ +t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_account'[}], [{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_account'[}].*",true)
++show recovery_window for database recovery_window_34635;
++-- @regex("table +¦ +sys +¦ +recovery_window_34635 +¦ +t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_account'[}], [{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_account'[}].*",true)
++show recovery_window for table recovery_window_34635 t;
++drop pitr rw34635_account;
++drop database recovery_window_34635;
++
++drop pitr if exists rw34635_table;
++drop database if exists recovery_window_34635;
++create database recovery_window_34635;
++create table recovery_window_34635.t (id int primary key);
++create pitr rw34635_table for table recovery_window_34635 t range 1 'h';
++insert into recovery_window_34635.t values (11);
++rename table recovery_window_34635.t to recovery_window_34635.u;
++-- @regex("account +¦ +sys +¦ +recovery_window_34635 +¦ +t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_table'[}].*",true)
++show recovery_window for account sys;
++-- @regex("database +¦ +sys +¦ +recovery_window_34635 +¦ +t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_table'[}].*",true)
++show recovery_window for database recovery_window_34635;
++-- @regex("table +¦ +sys +¦ +recovery_window_34635 +¦ +t +¦ +.*[{]'start_time':'[0-9-]+ [0-9:.]+', 'end_time':'[0-9-]+ [0-9:.]+', 'source':'pitr', 'source_name':'rw34635_table'[}].*",true)
++show recovery_window for table recovery_window_34635 t;
++show recovery_window for table recovery_window_34635 u;
++drop pitr rw34635_table;
++drop database recovery_window_34635;
++
++drop pitr if exists rw34772_replay;
++drop pitr if exists rw34772_seed;
++drop database if exists rw34772_objects;
++create database rw34772_objects;
++create pitr rw34772_replay for database rw34772_objects range 1 'h';
++create table rw34772_objects.indexed_t (id int primary key, v int, key idx_v (v));
++create table rw34772_objects.partitioned_t (id int primary key) partition by range columns (id) (partition p0 values less than (10), partition p1 values less than (20));
++create temporary table rw34772_objects.temp_t (id int primary key);
++select relkind, count(*) from mo_catalog.mo_tables where reldatabase = 'rw34772_objects' group by relkind order by relkind;
++-- @regex("database +¦ +sys +¦ +rw34772_objects +¦ ++(?!indexed_t +¦|partitioned_t +¦)",false)
++-- @regex("database +
+```
+
+---
+
+### Incident Patch 3: `923e81ad` (2026-12-15)
+**Commit Message**: fix(frontend): preserve publications and subscriptions on account restore (#34715)
+
+## What type of PR is this?
+
+- [ ] API-change
+- [x] BUG
+- [ ] Improvement
+- [ ] Documentation
+- [ ] Feature
+- [ ] Test and CI
+- [ ] Code Refactoring
+
+## Which issue(s) this PR fixes:
+
+issue #34636
+
+## What this PR does / why we need it:
+
+Single-account restore could return success after restoring the
+publisher's tables while leaving its publications missing and existing
+subscriber databases unreadable.
+
+- Replay the publisher's historical publication definitions and grants
+after its databases have been rebuilt. Bind each publication to the
+restored database ID and update surviving subscriptions through the
+existing publication lifecycle.
+- Cover account snapshot, account PITR, and single-account restore from
+a cluster snapshot. Keep the restored table and subscriber grants
+bounded to the selected restore point and preserve isolation from other
+publishers.
+- Add a two-CN regression and a SQL BVT for the reported failure. Update
+six existing BVT expectations to match the restore point and resulting
+subscription state.
+
+QA required: yes. This changes backup and restore behavior for persisted
+publicatio
+
+**File**: `pkg/frontend/pitr.go` (modified, +18/-2)
+```diff
+@@ -26,6 +26,7 @@ import (
+ 
+ 	"github.com/matrixorigin/matrixone/pkg/catalog"
+ 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
++	"github.com/matrixorigin/matrixone/pkg/common/pubsub"
+ 	"github.com/matrixorigin/matrixone/pkg/common/sqlquote"
+ 	"github.com/matrixorigin/matrixone/pkg/defines"
+ 	"github.com/matrixorigin/matrixone/pkg/frontend/databranchutils"
+@@ -1069,6 +1070,9 @@ func doRestorePitr(ctx context.Context, ses *Session, stmt *tree.RestorePitr) (s
+ 		if err != nil {
+ 			return stats, err
+ 		}
++		if err = checkAccountPublicationRestoreGeneration(ctx, bh, fromAccount, accountName, uint32(accountRecord.accountId), targetAccount, targetExists, ts); err != nil {
++			return stats, err
++		}
+ 		if err = preflightIcebergAccountRestore(ctx, bh, ts, uint32(accountRecord.accountId), targetAccount, targetExists); err != nil {
+ 			return stats, err
+ 		}
+@@ -1230,6 +1234,14 @@ func doRestorePitr(ctx context.Context, ses *Session, stmt *tree.RestorePitr) (s
+ 		}
+ 	}
+ 
++	var accountPubs []*pubsub.PubInfo
++	if restoreLevel == tree.RESTORELEVELACCOUNT {
++		accountPubs, err = prepareAccountPublicationRestore(ctx, bh, tenantInfo.TenantID, tenantInfo.TenantID, ts)
++		if err != nil {
++			return stats, err
++		}
++	}
++
+ 	//drop foreign key related tables first
+ 	if err = deleteCurFkTableInPitrRestore(ctx, ses.GetService(), bh, pitrName, dbName, tblName); err != nil {
+ 		return
+@@ -1310,6 +1322,9 @@ func doRestorePitr(ctx context.Context, ses *Session, stmt *tree.RestorePitr) (s
+ 	}
+ 
+ 	if restoreLevel == tree.RESTORELEVELACCOUNT {
++		if err = createPubs(ctx, ses.GetService(), bh, pitrName, ts, accountPubs, publicationOmittedViews(viewMap)); err != nil {
++			return stats, err
++		}
+ 		// Account PITR recreates databases and relations just like snapshot
+ 		// restore. Run the same catalog-owner phase only after FK tables and
+ 		// views exist, so every physical or logical source ID has a final target
+@@ -1683,8 +1698,9 @@ func restoreToDatabaseOrTableWithPitr(
+ 		}
+ 	}
+ 
+-	// restore publication record
+-	if !restoreToTbl {
++	// Only database-level PITR replays here. Account PITR waits for all
++	// restored databases, foreign keys, and views before replaying grants.
++	if !restoreToTbl && ctx.Value(tree.CloneLevelCtxKey{}) != tree.RestoreCloneLevelAccount {
+ 		getLogger(sid).Info(fmt.Sprintf("[%s] start to create pub: %v", pitrName, dbName))
+ 		if err = createPubByPitr(ctx, sid, bh, pitrName, dbName, curAccount, ts, nil); err != nil {
+ 			return
+```
+
+**File**: `pkg/frontend/publication_replay.go` (modified, +115/-0)
+```diff
+@@ -13,13 +13,128 @@ package frontend
+ 
+ import (
+ 	"context"
++	"fmt"
+ 	"strings"
+ 
++	"github.com/matrixorigin/matrixone/pkg/catalog"
++	"github.com/matrixorigin/matrixone/pkg/common/moerr"
+ 	"github.com/matrixorigin/matrixone/pkg/common/pubsub"
+ 	"github.com/matrixorigin/matrixone/pkg/defines"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
+ )
+ 
++func accountPublicationsAtTS(ctx context.Context, bh BackgroundExec, accountID uint32, ts int64) ([]*pubsub.PubInfo, error) {
++	sysCtx := defines.AttachAccountId(ctx, catalog.System_Account)
++	query := getAllPubInfoSql + fmt.Sprintf(" {MO_TS = %d} where account_id = %d order by pub_name", ts, accountID)
++	bh.ClearExecResultSet()
++	if err := bh.Exec(sysCtx, query); err != nil {
++		return nil, err
++	}
++	rows, err := getResultSet(sysCtx, bh)
++	if err != nil {
++		return nil, err
++	}
++	return extractPubInfosFromExecResult(sysCtx, rows)
++}
++
++// Single-account restore cannot safely transfer historical subscriber bindings
++// to a different generation of the publisher. Check before account creation,
++// which can commit independently of the enclosing restore transaction.
++func checkAccountPublicationRestoreGeneration(
++	ctx context.Context, bh BackgroundExec, sourceName, targetName string, sourceID, targetID uint32, targetExists bool, ts int64,
++) error {
++	if sourceName != targetName || targetExists && sourceID == targetID {
++		return nil
++	}
++	pubs, err := accountPublicationsAtTS(ctx, bh, sourceID, ts)
++	if err != nil {
++		return err
++	}
++	if len(pubs) != 0 {
++		return moerr.NewInternalErrorf(ctx, "cannot restore publication %s: publisher account identity changed", pubs[0].PubName)
++	}
++	return nil
++}
++
++// Before taking database locks, pin the historical explicit grantees to
++// their current account identities. An account recreated under the same
++// name must not receive the old grant. ACCOUNT ALL keeps its dynamic scope.
++func prepareAccountPublicationRestore(
++	ctx context.Context, bh BackgroundExec, sourceID, targetID uint32, ts int64,
++) ([]*pubsub.PubInfo, error) {
++	if sourceID != targetID {
++		return nil, nil // Cross-account clones do not copy publication grants.
++	}
++	pubs, err := accountPublicationsAtTS(ctx, bh, sourceID, ts)
++	if err != nil {
++		return nil, err
++	}
++	publisherCtx := defines.AttachAccountId(ctx, targetID)
++	if len(pubs) != 0 {
++		_, accounts, err := getAccounts(ctx, bh, false)
++		if err != nil {
++			return nil, err
++		}
++		sysCtx := defines.AttachAccountId(ctx, catalog.System_Account)
++		targets := make(map[int32]*pubsub.AccountInfo)
++		for _, pub := range pubs {
++			if pub.DbName != pubsub.TableAll {
++				// Ordinary CREATE can fall back to a database in another
++				// account. Single-account restore must own the historical source.
++				query := fmt.Sprintf(
++					"select datname from mo_catalog.mo_database {MO_TS = %d} where account_id = %d and dat_id = %d and datname = %s",
++					ts, sourceID, pub.DbId, quoteSQLStringLiteral(pub.DbName),
++				)
++				rows, err := getStringColsListFromTS(publisherCtx, bh, query, sourceID, targetID, 0)
++				if err != nil {
++					return nil, err
++				}
++				if len(rows) != 1 {
++					return nil, moerr.NewInternalErrorf(ctx, "cannot restore publication %s: historical database is outside the account restore", pub.PubName)
++				}
++			}
++			if strings.ToLower(pub.SubAccountsStr) == pubsub.AccountAll {
++				continue
++			}
++			for _, name := range pub.GetSubAccountNames() {
++				account := accounts[name]
++				if account == nil {
++					return nil, moerr.NewInternalErrorf(ctx, "cannot restore publication %s: subscriber account %s no longer exists", pub.PubName, name)
++				}
++				if _, locked := targets[account.Id]; locked {
++					continue
++				}
++				query := fmt.Sprintf("select account_id from mo_catalog.mo_account {MO_TS = %d} where account_name = %s", ts, quoteSQLStringLiteral(name))
++				oldID, err := getAccountIdHelper(sysCtx, bh, query, name)
++				if err != nil {
++					return nil, err
++				}
++				if uint32(account.Id) != oldID {
++					return nil, moerr.NewInternalErrorf(ctx, "cannot restore publication %s: subscriber account %s identity changed", pub.PubName, name)
++				}
++				targets[account.Id] = account
++			}
++		}
++		if err := lockPublicationTargetAccounts(ctx, bh, targets, false); err != nil {
++			return nil, err
++		}
++	}
++
++	// Drop publications through the ordinary lifecycle so existing subscriber
++	// databases keep their rows. This also covers DATABASE * publications,
++	// which are not tied to any database dropped by the restore.
++	current, err := getPubInfos(publisherCtx, bh, "")
++	if err != nil {
++		return nil, err
++	}
++	for _, pub := range current {
++		if err := dropPublication(publisherCtx, bh, true, pub.PubAccountName, pub.PubName); err != nil {
++			return nil, err
++		}
++	}
++	return pubs, nil
++}
++
+ func publicationStatementForReplay(pub *pubsub.PubInfo) *tree.CreatePublication {
+ 	// Catalog names are already canonical. Reparsing SQL with a different
+ 	// lower_case_table_names mode co
+```
+
+**File**: `pkg/frontend/snapshot.go` (modified, +28/-2)
+```diff
+@@ -1066,6 +1066,14 @@ func doRestoreSnapshot(ctx context.Context, ses *Session, stmt *tree.RestoreSnap
+ 		}
+ 	}
+ 
++	var accountPubs []*pubsub.PubInfo
++	if stmt.Level == tree.RESTORELEVELACCOUNT {
++		accountPubs, err = prepareAccountPublicationRestore(ctx, bh, restoreAccount, toAccountId, snapshot.ts)
++		if err != nil {
++			return stats, err
++		}
++	}
++
+ 	// drop foreign key related tables first
+ 	if err = deleteCurFkTables(ctx, ses.GetService(), bh, dbName, tblName, toAccountId); err != nil {
+ 		return
+@@ -1193,6 +1201,9 @@ func doRestoreSnapshot(ctx context.Context, ses *Session, stmt *tree.RestoreSnap
+ 	}
+ 
+ 	if stmt.Level == tree.RESTORELEVELACCOUNT {
++		if err = createPubs(ctx, ses.GetService(), bh, snapshotName, snapshot.ts, accountPubs, publicationOmittedViews(viewMap)); err != nil {
++			return stats, err
++		}
+ 		if err = restoreSystemCatalogsAfterObjects(ctx, ses.GetService(), bh, snapshot.ts, restoreAccount, toAccountId); err != nil {
+ 			return stats, err
+ 		}
+@@ -1251,6 +1262,9 @@ func preflightRestoreSnapshotEntry(
+ 		if err != nil {
+ 			return err
+ 		}
++		if err = checkAccountPublicationRestoreGeneration(ctx, bh, string(stmt.AccountName), targetName, sourceAccount, targetAccount, targetExists, snapshot.ts); err != nil {
++			return err
++		}
+ 		if err = preflightRestoreAccountMetadata(ctx, bh, snapshot.ts, sourceAccount, targetAccount, targetExists); err != nil {
+ 			return err
+ 		}
+@@ -4061,6 +4075,14 @@ func restoreAccountUsingClusterSnapshotToNew(ctx context.Context,
+ 	}
+ 	ctx = ownershipCtx
+ 
++	var accountPubs []*pubsub.PubInfo
++	if !isRestoreCluster {
++		accountPubs, err = prepareAccountPublicationRestore(ctx, bh, uint32(fromAccount), uint32(toAccountId), snapshotTs)
++		if err != nil {
++			return err
++		}
++	}
++
+ 	// drop foreign key related tables first
+ 	if isNeedToCleanToDatabase {
+ 		if err = deleteCurFkTables(ctx, ses.GetService(), bh, "", "", uint32(toAccountId)); err != nil {
+@@ -4162,6 +4184,9 @@ func restoreAccountUsingClusterSnapshotToNew(ctx context.Context,
+ 	}
+ 
+ 	if !isRestoreCluster {
++		if err = createPubs(ctx, ses.GetService(), bh, snapshotName, snapshotTs, accountPubs, publicationOmittedViews(viewMap)); err != nil {
++			return err
++		}
+ 		if err = restoreSystemCatalogsAfterObjects(
+ 			ctx,
+ 			ses.GetService(),
+@@ -4443,7 +4468,7 @@ func restorePubsWithSnapshotName(
+ 		}
+ 	}
+ 
+-	return createPubs(ctx, sid, bh, snapshotName, restoreTs, pubInfos)
++	return createPubs(ctx, sid, bh, snapshotName, restoreTs, pubInfos, nil)
+ }
+ 
+ // createPub create pub after the database is created
+@@ -4454,6 +4479,7 @@ func createPubs(
+ 	snapshotName string,
+ 	snapshotTs int64,
+ 	pubInfos []*pubsub.PubInfo,
++	omittedViews map[restoreObjectName]struct{},
+ ) (err error) {
+ 	if len(pubInfos) == 0 {
+ 		return nil
+@@ -4504,7 +4530,7 @@ func createPubs(
+ 		// The CREATE statement carries the stable database name. createPublication
+ 		// resolves it inside the target tenant and persists the current database
+ 		// ID, so the historical PubInfo.DbId must not be replayed.
+-		err = createPublicationFromRestoreInfo(toCtx, bh, pubInfo, snapshotTs, nil)
++		err = createPublicationFromRestoreInfo(toCtx, bh, pubInfo, snapshotTs, omittedViews)
+ 		if err != nil {
+ 			return
+ 		}
+```
+
+**File**: `pkg/frontend/snapshot_catalog_restore_test.go` (modified, +3/-3)
+```diff
+@@ -283,22 +283,22 @@ func TestLoadCatalogRestorePrincipalIdentityMap(t *testing.T) {
+ }
+ 
+ func TestCreatePubsValidatesTargetAccount(t *testing.T) {
+-	require.NoError(t, createPubs(t.Context(), "", nil, "snapshot", 42, nil))
++	require.NoError(t, createPubs(t.Context(), "", nil, "snapshot", 42, nil, nil))
+ 
+ 	pubInfo := &pubsub.PubInfo{PubAccountName: "publisher", PubName: "orders_pub"}
+ 	bh := &backgroundExecTest{}
+ 	bh.init()
+ 	bh.sql2result[getAccountIdNamesSql] = newMrsForGetAllAccounts(
+ 		[][]interface{}{{uint64(1), "another_account", "open", uint64(1), nil}},
+ 	)
+-	err := createPubs(t.Context(), "", bh, "snapshot", 42, []*pubsub.PubInfo{pubInfo})
++	err := createPubs(t.Context(), "", bh, "snapshot", 42, []*pubsub.PubInfo{pubInfo}, nil)
+ 	require.ErrorContains(t, err, "target account publisher does not exist")
+ 
+ 	bh = &backgroundExecTest{}
+ 	bh.init()
+ 	accountErr := errors.New("account lookup failed")
+ 	bh.sql2err[getAccountIdNamesSql] = accountErr
+-	err = createPubs(t.Context(), "", bh, "snapshot", 42, []*pubsub.PubInfo{pubInfo})
++	err = createPubs(t.Context(), "", bh, "snapshot", 42, []*pubsub.PubInfo{pubInfo}, nil)
+ 	require.ErrorIs(t, err, accountErr)
+ }
+ 
+```
+
+**File**: `pkg/frontend/snapshot_pubsub_restore_test.go` (modified, +95/-2)
+```diff
+@@ -114,11 +114,104 @@ func TestRestorePublicationsRejectsMissingTarget(t *testing.T) {
+ 	bh.init()
+ 	bh.sql2result[getAccountIdNamesSql] = newMrsForRestoreStringRows(nil, nil)
+ 	pub := &pubsub.PubInfo{PubAccountId: 1, PubAccountName: "publisher", PubName: "p"}
+-	require.ErrorContains(t, createPubs(t.Context(), "", bh, "s", 42, []*pubsub.PubInfo{pub}), "target account publisher does not exist")
++	require.ErrorContains(t, createPubs(t.Context(), "", bh, "s", 42, []*pubsub.PubInfo{pub}, nil), "target account publisher does not exist")
+ 	require.Equal(t, []string{getAccountIdNamesSql}, bh.executedSQLs)
+ 	failure := errors.New("account lookup failed")
+ 	bh.sql2err[getAccountIdNamesSql] = failure
+-	require.ErrorIs(t, createPubs(t.Context(), "", bh, "s", 42, []*pubsub.PubInfo{pub}), failure)
++	require.ErrorIs(t, createPubs(t.Context(), "", bh, "s", 42, []*pubsub.PubInfo{pub}, nil), failure)
++}
++
++func TestCheckAccountPublicationRestoreGeneration(t *testing.T) {
++	const historical = getAllPubInfoSql + " {MO_TS = 42} where account_id = 10 order by pub_name"
++	bh := &backgroundExecTest{}
++	bh.init()
++	bh.sql2result[historical] = newMrsForSqlForGetPubs([][]interface{}{
++		{int64(10), "publisher", "p", "app", uint64(300), "*", "subscriber", "", nil, uint64(2), uint64(0), ""},
++	})
++	ctx := t.Context()
++	require.NoError(t, checkAccountPublicationRestoreGeneration(ctx, bh, "publisher", "clone", 10, 20, true, 42))
++	require.NoError(t, checkAccountPublicationRestoreGeneration(ctx, bh, "publisher", "publisher", 10, 10, true, 42))
++	require.Empty(t, bh.executedSQLs)
++
++	require.ErrorContains(t, checkAccountPublicationRestoreGeneration(ctx, bh, "publisher", "publisher", 10, 20, true, 42),
++		"cannot restore publication p: publisher account identity changed")
++	require.Equal(t, []string{historical}, bh.executedSQLs)
++	require.Equal(t, []uint32{0}, bh.executionAccountIDs)
++
++	bh.sql2result[historical] = newMrsForSqlForGetPubs(nil)
++	require.NoError(t, checkAccountPublicationRestoreGeneration(ctx, bh, "publisher", "publisher", 10, 0, false, 42))
++	bh.sql2err[historical] = context.Canceled
++	require.ErrorIs(t, checkAccountPublicationRestoreGeneration(ctx, bh, "publisher", "publisher", 10, 0, false, 42), context.Canceled)
++}
++
++func TestPrepareAccountPublicationRestoreValidatesHistoricalGrant(t *testing.T) {
++	const historical = getAllPubInfoSql + " {MO_TS = 42} where account_id = 10 order by pub_name"
++	const historicalDB = "select datname from mo_catalog.mo_database {MO_TS = 42} where account_id = 10 and dat_id = 300 and datname = 'app'"
++	const historicalSubscriber = "select account_id from mo_catalog.mo_account {MO_TS = 42} where account_name = 'subscriber'"
++	const subscriberLock = "select account_id from mo_catalog.mo_account where account_id in (30)"
++	current := fmt.Sprintf(getPubInfoSql, 10) + " order by update_time desc, created_time desc"
++
++	for _, tc := range []struct {
++		name       string
++		scope      string
++		dbExists   bool
++		subscriber bool
++		oldID      int64
++		lockErr    error
++		wantErr    string
++		wantSQL    []string
++	}{
++		{"all subscribers", pubsub.AccountAll, true, false, 0, nil, "",
++			[]string{historical, getAccountIdNamesSql, historicalDB, current}},
++		{"matching subscriber", "subscriber", true, true, 30, nil, "",
++			[]string{historical, getAccountIdNamesSql, historicalDB, historicalSubscriber, subscriberLock, current}},
++		{"database outside publisher", "subscriber", false, true, 30, nil, "historical database is outside the account restore",
++			[]string{historical, getAccountIdNamesSql, historicalDB}},
++		{"missing subscriber", "subscriber", true, false, 30, nil, "subscriber account subscriber no longer exists",
++			[]string{historical, getAccountIdNamesSql, historicalDB}},
++		{"recreated subscriber", "subscriber", true, true, 31, nil, "subscriber account subscriber identity changed",
++			[]string{historical, getAccountIdNamesSql, historicalDB, historicalSubscriber}},
++		{"canceled while locking", "subscriber", true, true, 30, context.Canceled, "",
++			[]string{historical, getAccountIdNamesSql, historicalDB, historicalSubscriber, subscriberLock}},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			bh := &backgroundExecTest{}
++			bh.init()
++			bh.sql2result[historical] = newMrsForSqlForGetPubs([][]interface{}{
++				{int64(10), "publisher", "p", "app", uint64(300), "*", tc.scope, "", nil, uint64(2), uint64(0), ""},
++			})
++			bh.sql2result[historicalDB] = newMrsForRestoreStringRows(nil, nil)
++			bh.sql2result[getAccountIdNamesSql] = newMrsForGetAllAccounts(nil)
++			bh.sql2result[current] = newMrsForSqlForGetPubs(nil)
++			if tc.dbExists {
++				bh.sql2result[historicalDB] = newMrsForRestoreStringRows([]string{"datname"}, [][]interface{}{{"app"}})
++			}
++			if tc.subscriber {
++				bh.sql2result[getAccountIdNamesSql] = newMrsForGetAllAccounts([][]interface{}{
++					{int64(30), "subscriber", "open", uint64(1), nil},
++				})
++			}
++			bh.sql2result[historicalSubscriber] = newMrsForRestoreStringRows([]
+```
+
+**File**: `pkg/tests/issues/isolated/issue_34636_account_restore_publications_test.go` (added, +282/-0)
+```diff
+@@ -0,0 +1,282 @@
++// Copyright 2026 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package isolated
++
++import (
++	"context"
++	"database/sql"
++	"fmt"
++	"testing"
++	"time"
++
++	"github.com/matrixorigin/matrixone/pkg/embed"
++	"github.com/matrixorigin/matrixone/pkg/pb/metadata"
++	"github.com/matrixorigin/matrixone/pkg/util/fault"
++	"github.com/stretchr/testify/require"
++)
++
++func TestIssue34636AccountRestorePublications(t *testing.T) {
++	cluster, err := embed.StartTestCluster(embed.WithCNCount(2), embed.WithPreStart(func(service embed.ServiceOperator) {
++		if service.ServiceType() == metadata.ServiceType_CN {
++			service.Adjust(func(config *embed.ServiceConfig) { config.CN.Frontend.SkipCheckUser = false })
++		}
++	}))
++	if cluster != nil {
++		t.Cleanup(func() { require.NoError(t, cluster.Close()) })
++	}
++	require.NoError(t, err)
++
++	ctx, cancel := context.WithTimeout(context.Background(), 4*time.Minute)
++	defer cancel()
++	open := func(t *testing.T, index int, user string) *sql.DB {
++		t.Helper()
++		cn, err := cluster.GetCNService(index)
++		require.NoError(t, err)
++		db, err := sql.Open("mysql", fmt.Sprintf("%s:111@tcp(127.0.0.1:%d)/", user, cn.GetServiceConfig().CN.Frontend.Port))
++		require.NoError(t, err)
++		t.Cleanup(func() { require.NoError(t, db.Close()) })
++		return db
++	}
++	sys := open(t, 0, "dump")
++	require.NoError(t, waitSystemBootstrap(ctx, sys))
++	require.NoError(t, waitSystemBootstrap(ctx, open(t, 1, "dump")))
++
++	exec := func(t *testing.T, db *sql.DB, query string) {
++		t.Helper()
++		execSQLRequire(t, ctx, db, query)
++	}
++	account := func(t *testing.T, name string, cn int) *sql.DB {
++		t.Helper()
++		exec(t, sys, "create account "+name+" admin_name 'admin' identified by '111'")
++		return open(t, cn, name+"#admin#accountadmin")
++	}
++	value := func(t *testing.T, db *sql.DB, table string, want int) {
++		t.Helper()
++		rows, err := db.QueryContext(ctx, "select id from "+table+" order by id")
++		require.NoError(t, err)
++		defer rows.Close()
++		require.True(t, rows.Next())
++		var id int
++		require.NoError(t, rows.Scan(&id))
++		require.Equal(t, want, id)
++		require.False(t, rows.Next())
++		require.NoError(t, rows.Err())
++	}
++	status := func(t *testing.T, db *sql.DB, sub string, want int) {
++		t.Helper()
++		rows, err := db.QueryContext(ctx, "show subscriptions all")
++		require.NoError(t, err)
++		defer rows.Close()
++		matches := 0
++		for rows.Next() {
++			var pub, publisher, database, tables, pubTime, comment, subName, subTime sql.NullString
++			var got int
++			require.NoError(t, rows.Scan(&pub, &publisher, &database, &tables, &pubTime, &comment, &subName, &subTime, &got))
++			if subName.Valid && subName.String == sub {
++				require.Equal(t, want, got, sub)
++				matches++
++			}
++		}
++		require.NoError(t, rows.Err())
++		require.Equal(t, 1, matches, sub)
++	}
++	publication := func(t *testing.T, db *sql.DB, publisher string, wantTables, wantAccounts string) uint64 {
++		t.Helper()
++		var pubID, dbID uint64
++		var count int
++		var tables, accounts string
++		require.NoError(t, sys.QueryRowContext(ctx, "select count(*), coalesce(max(database_id), 0), coalesce(max(table_list), ''), coalesce(max(account_list), '') from mo_catalog.mo_pubs where account_name = ? and pub_name = 'p'", publisher).Scan(&count, &pubID, &tables, &accounts))
++		require.Equal(t, 1, count, publisher)
++		require.NoError(t, db.QueryRowContext(ctx, "select dat_id from mo_catalog.mo_database where datname = 'd'").Scan(&dbID))
++		require.Equal(t, dbID, pubID)
++		require.Equal(t, wantTables, tables)
++		require.Equal(t, wantAccounts, accounts)
++		return pubID
++	}
++
++	for _, variant := range []string{"snapshot", "pitr", "self_pitr", "cluster_snapshot"} {
++		t.Run(variant, func(t *testing.T) {
++			pubName, subName := "pub_34636_"+variant, "sub_34636_"+variant
++			pub, sub := account(t, pubName, 0), account(t, subName, 1)
++			exec(t, pub, "create database d")
++			exec(t, pub, "create table d.t(id int primary key)")
++			exec(t, pub, "insert into d.t values (1)")
++			exec(t, pub, "create publication p database d account "+subName)
++			exec(t, sub, "create database sd from "+pubName+" publication p")
++			value(t, sub, "sd.t", 1)
++
++			restore, restorer := "", sys
++			switch variant {
++			case "pitr", "self_pitr":
++				policy := "pitr_34636_" + variant
++				if variant == "self_pitr" {
++					exec(t, pub, "create pitr "+policy+" for account range 1 'h'")
++					restorer = pub
++				} else {
++					exec(t, sys, "create pitr "+policy+" f
+```
+
+**File**: `test/distributed/cases/snapshot/account_restore_publication.result` (added, +35/-0)
+```diff
+@@ -0,0 +1,35 @@
++drop snapshot if exists account_restore_pub_sp;
++drop account if exists account_restore_src;
++drop account if exists account_restore_sub;
++create account account_restore_src admin_name 'admin' identified by '111';
++create account account_restore_sub admin_name 'admin' identified by '111';
++drop database if exists pub_db;
++create database pub_db;
++create table pub_db.t(id int primary key);
++insert into pub_db.t values (1);
++drop publication if exists p;
++create publication p database pub_db account account_restore_sub;
++drop database if exists sd;
++create database sd from account_restore_src publication p;
++select id from sd.t;
++id
++1
++create snapshot account_restore_pub_sp for account account_restore_src;
++drop publication p;
++update pub_db.t set id = 9;
++restore account account_restore_src{snapshot='account_restore_pub_sp'};
++select count(*) as publications from mo_catalog.mo_pubs where account_name='account_restore_src' and pub_name='p';
++publications
++1
++select id from pub_db.t;
++id
++1
++select id from sd.t;
++id
++1
++drop database sd;
++drop publication p;
++drop database pub_db;
++drop snapshot account_restore_pub_sp;
++drop account account_restore_sub;
++drop account account_restore_src;
+```
+
+**File**: `test/distributed/cases/snapshot/account_restore_publication.sql` (added, +45/-0)
+```diff
+@@ -0,0 +1,45 @@
++-- Account restore rebinds existing subscriptions to restored data.
++drop snapshot if exists account_restore_pub_sp;
++drop account if exists account_restore_src;
++drop account if exists account_restore_sub;
++create account account_restore_src admin_name 'admin' identified by '111';
++create account account_restore_sub admin_name 'admin' identified by '111';
++
++-- @session:id=1&user=account_restore_src:admin&password=111
++drop database if exists pub_db;
++create database pub_db;
++create table pub_db.t(id int primary key);
++insert into pub_db.t values (1);
++drop publication if exists p;
++create publication p database pub_db account account_restore_sub;
++-- @session
++
++-- @session:id=2&user=account_restore_sub:admin&password=111
++drop database if exists sd;
++create database sd from account_restore_src publication p;
++select id from sd.t;
++-- @session
++
++create snapshot account_restore_pub_sp for account account_restore_src;
++-- @session:id=1&user=account_restore_src:admin&password=111
++drop publication p;
++update pub_db.t set id = 9;
++-- @session
++
++restore account account_restore_src{snapshot='account_restore_pub_sp'};
++select count(*) as publications from mo_catalog.mo_pubs where account_name='account_restore_src' and pub_name='p';
++-- @session:id=1&user=account_restore_src:admin&password=111
++select id from pub_db.t;
++-- @session
++-- @session:id=2&user=account_restore_sub:admin&password=111
++select id from sd.t;
++drop database sd;
++-- @session
++-- @session:id=1&user=account_restore_src:admin&password=111
++drop publication p;
++drop database pub_db;
++-- @session
++
++drop snapshot account_restore_pub_sp;
++drop account account_restore_sub;
++drop account account_restore_src;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #34695** (2026-12-14): [4.2-dev] Split parallel JSONLINE loads only at record boundaries (@XuPeng-SH)
-- **PR #34693** (2026-12-14): [4.2-dev] Preserve JSONL continuations and reject incomplete records at EOF (@XuPeng-SH)
-- **PR #34691** (2026-12-14): [4.2-dev] Avoid repeated frame scans for single-peer RANGE and cumulative bit aggregates (@XuPeng-SH)
-- **PR #34687** (2026-12-14): [4.2.9-hotfix] fix(cdc): retry when the target cannot start a transaction (@VioletQwQ-0)
-- **PR #34686** (2026-12-14): test(upgrade): keep orphan privilege scan bounds stable across flushes (@XuPeng-SH)
-- **PR #34683** (2026-12-14): test: reduce restore fixture and validation costs in UT racing (@XuPeng-SH)
+- **PR #34826** (2026-12-15): [4.2-dev] hakeeper: reject ID reservations before counters wrap (@XuPeng-SH)
+- **PR #34825** (2026-12-15): [4.2-dev] Stabilize disconnect, local INSERT cleanup and shared decode race tests (@XuPeng-SH)
+- **PR #34824** (2026-12-15): [4.2-dev] test(plan): keep mock table IDs out of the reserved catalog range (@XuPeng-SH)
+- **PR #34821** (2026-12-15): [RFC] XCall runtimes: SCALAR and VECTOR modes for every UDF language (@fengttt)
+- **PR #34817** (2026-12-15): [RFC] XCall runtimes: no-regression and failure-handling review (@fengttt)
+- **PR #34814** (2026-12-15): [4.2-dev] Batch NEXTVAL metadata access across interleaved sequence names (@XuPeng-SH)
 
 ---
 
@@ -4033,35 +4330,49 @@ registrati
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fileservice): forward-port shared review contracts from 4.2
+## X. schema): isolate publication and CDC admission before instant add
 
 **RULE**:
-When implementing operations in `cmd/mo-object-tool/ckp/checkpoint_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/catalog/schema_evolution.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ff65bff3`: fileservice): forward-port shared review contracts from 4.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0cde75d8`: schema): isolate publication and CDC admission before instant add. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/mo-object-tool/ckp/checkpoint_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/catalog/schema_evolution.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			Offset:      0,
-			Size:        4,
-			ToCacheData: fileservice.CacheOriginalData,
+// Copyright 2026 Matrix Origin
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package catalog
+
+// SchemaEvolutionAdmissionSQL selects the catalog identity of the publication
+// registry. Source consumers lock this row FOR SHARE in the transaction that
+// records their coverage. Schema layout writers use FOR UPDATE on the same row.
+// This row is distinct from the SNAPSHOT and View lifecycle keys.
+const SchemaEvolutionAdmissionSQL = "select rel_id from mo_catalog.mo_tables " +
+	"where account_id = 0 and reldatabase = 'mo_catalog' and relname = 'mo_pubs'"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	"github.com/matrixorigin/matrixone/pkg/fileservice/fscache"
-			Offset: 0,
-			Size:   4,
-			ToCacheData: func(ctx context.Context, _ io.Reader, data []byte, allocator fileservice.CacheDataAllocator) (fscache.Data, error) {
-				return allocator.CopyToCacheData(ctx, data), nil
-			},
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ff65bff3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0cde75d8` are properly handled with clean fallback behavior.

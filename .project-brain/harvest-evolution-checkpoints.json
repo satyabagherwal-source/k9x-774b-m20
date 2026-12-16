@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T02:06:16.595Z",
+  "last_updated": "2026-12-16T02:18:17.689Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T00:39:00.484Z",
@@ -988,7 +988,7 @@
       "staged_for_review": 1
     },
     "aquasecurity-trivy-learnings.md": {
-      "processed_at": "2026-12-14T23:57:58.375Z",
+      "processed_at": "2026-12-16T02:18:11.822Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1928,7 +1928,7 @@
       "staged_for_review": 1
     },
     "mitmproxy-mitmproxy-learnings.md": {
-      "processed_at": "2026-12-14T22:41:55.497Z",
+      "processed_at": "2026-12-16T02:18:15.918Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1948,7 +1948,7 @@
       "staged_for_review": 0
     },
     "saffsanity-sill-learnings.md": {
-      "processed_at": "2026-12-09T03:46:18.610Z",
+      "processed_at": "2026-12-16T02:18:10.495Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4928,7 +4928,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11181,
+  "total_dossiers_evaluated": 11184,
   "total_canonical_promoted": 995,
-  "total_staged_for_review": 8346
+  "total_staged_for_review": 8349
 }

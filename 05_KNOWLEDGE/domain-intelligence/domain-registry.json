@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T02:06:16.055Z",
-  "total_records": 4156,
+  "last_updated": "2026-12-16T02:18:17.172Z",
+  "total_records": 4158,
   "domains": {
     "A": {
       "total": 45,
@@ -3809,7 +3809,7 @@
       ]
     },
     "K": {
-      "total": 333,
+      "total": 335,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4143,7 +4143,9 @@
         "DOM-K-55BE42C2",
         "DOM-K-601DC360",
         "domain_intelligence-quality-verification-intelligence-jestjs-jest-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-jestjs-jest-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-jestjs-jest-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-aquasecurity-trivy-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-aquasecurity-trivy-learnings-core-invariants"
       ]
     },
     "L": {
@@ -10148,8 +10150,8 @@
       "title": "Architecture Intelligence: mitmproxy/mitmproxy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-architecture-intelligence-mitmproxy-mitmproxy-core-invariant.md",
       "repository": "mitmproxy/mitmproxy",
-      "content_hash": "b8402ddc5df96ea03d178cda8802d7629220b353457affe5737de470fb417e41",
-      "created_at": "2026-12-14T22:41:49.847Z"
+      "content_hash": "e4b850ea90f98461fd59845a7fdd2f4c5e924d761615b12039d7481ce732f98b",
+      "created_at": "2026-12-16T02:18:01.902Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-core-invariants",
@@ -10226,8 +10228,8 @@
       "title": "Architecture Intelligence: mitmproxy-mitmproxy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mitmproxy-mitmproxy-learnings-architecture-intelligence-mitmproxy-mitmproxy-lear.md",
       "repository": "mitmproxy-mitmproxy-learnings",
-      "content_hash": "2bf634e1d33240a3cff6f704a5681404cf3011c4f787379becd7bd317180ea69",
-      "created_at": "2026-12-14T22:41:57.336Z"
+      "content_hash": "303f1cb3107ee426ac2718bcd323b9258ba58ca696b9e78863dda5103d021766",
+      "created_at": "2026-12-16T02:18:17.172Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastino-gliner2-5-decide-core-invariants",
@@ -10349,8 +10351,8 @@
       "title": "Quality & Verification Intelligence: Saffsanity/sill Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-saffsanity-sill-quality-verification-intelligence-saffsanity-sill-core-invariant.md",
       "repository": "Saffsanity/sill",
-      "content_hash": "494d07cfdf36f06e408d1a32cbc653e64ee2e1b4d3f6d1c1d864096e22b04c98",
-      "created_at": "2026-12-09T03:46:10.765Z"
+      "content_hash": "bb083b63b3d7d64e41c59f00b176bf272143782fb65c972b149cf6f213bd7dd0",
+      "created_at": "2026-12-16T02:17:56.889Z"
     },
     "domain_intelligence-technical-construction-intelligence-bridgecrewio-checkov-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bridgecrewio-checkov-core-invariants",
@@ -10427,8 +10429,8 @@
       "title": "Quality & Verification Intelligence: saffsanity-sill-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-saffsanity-sill-learnings-quality-verification-intelligence-saffsanity-sill-lear.md",
       "repository": "saffsanity-sill-learnings",
-      "content_hash": "71648ac922965c279fac6290d0a6867f8815dfc7105835e14a0648a1142dba17",
-      "created_at": "2026-12-09T03:46:19.588Z"
+      "content_hash": "ad938ac6cdf133587a7f06393b31048017ca6bc47ca1e53e4a15c93c95cf9b38",
+      "created_at": "2026-12-16T02:18:11.254Z"
     },
     "domain_intelligence-technical-construction-intelligence-bridgecrewio-checkov-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bridgecrewio-checkov-learnings-core-invarian",
@@ -23726,8 +23728,8 @@
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "5d93dfb7e16bc4fae2ff3a40e80db6d2e942610439827e431b4256d534cd40b1",
-      "created_at": "2026-12-13T17:30:18.315Z"
+      "content_hash": "86ef1f13cf10278ea57f1f220e494754df598ecdd5b5da1c247bc6cb569b4f22",
+      "created_at": "2026-12-16T02:18:07.161Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-learnings-core-invarian",
@@ -74071,6 +74073,24 @@
       "repository": "iliyami-macsai-learnings",
       "content_hash": "4686f6675b386dd92d402193ed99cd274e93cb67f30dfcb704b5712553edf219",
       "created_at": "2026-12-16T02:06:14.300Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-aquasecurity-trivy-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-aquasecurity-trivy-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: aquasecurity/trivy Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-aquasecurity-trivy-quality-verification-intelligence-aquasecurity-trivy-core-inv.md",
+      "repository": "aquasecurity/trivy",
+      "content_hash": "fff0c09d6e578a15aaef8782147cf80fb9961720b21040f6b0e29f08bb7305da",
+      "created_at": "2026-12-16T02:17:59.429Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-aquasecurity-trivy-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-aquasecurity-trivy-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: aquasecurity-trivy-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-aquasecurity-trivy-learnings-quality-verification-intelligence-aquasecurity-triv.md",
+      "repository": "aquasecurity-trivy-learnings",
+      "content_hash": "bfd3fab3dec803ea0ae42393bc58803ccdafe5c2c20492d4d5ce774921bebd4d",
+      "created_at": "2026-12-16T02:18:15.373Z"
     }
   }
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "Saffsanity/sill",
   "source_url": "https://github.com/Saffsanity/sill",
-  "source_version": "1d4cbe30",
+  "source_version": "43765e50",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-09T03:46:10.403Z",
+  "timestamp": "2026-12-16T02:17:56.585Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-saffsanity-sill",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Saffsanity/sill](https://github.com/Saffsanity/sill) (Revision: `1d4cbe30`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-09T03:46:10.403Z`  
+> **Provenance**: Harvested from [Saffsanity/sill](https://github.com/Saffsanity/sill) (Revision: `43765e50`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T02:17:56.585Z`  
 > **Learning ID**: `learn-github-saffsanity-sill`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Saffsanity/sill` (Commit: `1d4cbe30`)
+- **Target Repository**: `Saffsanity/sill` (Commit: `43765e50`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/saffsanity-sill-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Saffsanity/sill](https://github.com/Saffsanity/sill))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T03:46:07.912Z  
+> **Harvest Timestamp**: 2026-12-16T02:17:54.340Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Any window from your Mac, live on your iPhone or iPad. Touch, Apple Pencil, trackpad and keys. Free, open source, no servers.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5370 stars
+- **Stars / Engagement**: 5503 stars
 
 ---
 
@@ -1535,13 +1535,14 @@ func took(_ header: StreamHeader, _ payload: Data) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #423** (2026-12-10): **Can't drag a window or anything using only finger. (Landscape)**
+  *Symptoms*: ### What happened  How can I perform a mouse drag while in full screen or landscape?  ### How to make it happen again  _No response_  ### Your Mac and its macOS  Mini M4  ### Sill for Mac's version  0.6.3  ### Your iPhone or iPad and its iOS or iPadOS  iPad Pro M4 11 Inch  ### The Sill app's version  0.6.2  ### How the device reached the Mac  Wi-Fi  ### Sill's log on your Mac  ```text  ```
+  **Post-Mortem & Fix Analysis**:
+  > @heyflorin thanks for asking. Today a finger on the picture scrolls, and touching and holding right-clicks, so a finger can't drag yet; an Apple Pencil, or a mouse or trackpad connected to the iPad, can. Hold, Then Drag fixes this: touch and hold the picture a moment, then move your finger, and the window, slider or selection under it moves with you. Lift without moving to right-click. It was merged today and will be in the next update of Sill for iPhone and iPad; I'll post here when a TestFlight build with it is out. 
+  > Hold, Then Drag is in Sill 0.7.0 and is on by default: touch and hold the picture a moment, then move your finger, and the window, slider or selection under it moves with you. Lift without moving to right-click.
+
 - **Issue #379** (2026-11-24): **Locking the iPhone or iPad during Picture in Picture leaves the stream running for about 40 seconds, far behind**
   *Symptoms*: ### What happened  I left Sill on my iPhone with my Mac's picture in Picture in Picture, then locked the iPhone. The session didn't end with the lock. For its last 38 seconds the iPhone took the stream at a trickle: Sill's log on the Mac shows about one frame a second arriving up to 35 seconds late, every sound packet dropped, and a warning that blames the connection:  ``` Link to iPhone (iPhone16,1): cannot carry Extreme (withheld 35 of 55 frames in the last second; the link carried about 3.4 Mbps); suggesting Low · Standard. client iPhone (iPhone16,1): 1 fps, frame age 18138/18138 ms, rtt – client iPhone (iPhone16,1): 1 fps, frame age 34906/34906 ms, rtt – ```  Then the iPhone left by itself and the Mac stopped capturing. The connection was fine: seconds before, the same iPhone showed 60 frames a second, 7 to 10 ms old, and it did again a minute later.  Nothing of this shows on the locked iPhone. What it costs is on the Mac: it keeps capturing and encoding its whole desktop for a device nobody is looking at, and its log says the connection can't keep up when the connection is fine.  ### What I think is going on  When the device locks, Sill ends Picture in Picture, but nothing ends or pauses the session. Sill is then in the background with a live connection and no picture to show, and it reads the stream slowly until iOS suspends it.  This looks new with Picture in Picture: in the 125 sessions before it in my Mac's log, no device ever fell 10 seconds behind. I haven't confir
-
-- **Issue #370** (2026-11-24): **Apps list doesn't show apps installed on an external drive (e.g. /Volumes/Drive/Applications), even via aliases**
-  *Symptoms*: ### What happened  Apps installed on an external drive (e.g. `/Volumes/Drive/Applications`) don't appear in Sill's Apps list. Adding aliases to them in `/Applications` doesn't help either.  The Mac App Store has a setting to download and install large apps to a separate disk, and apps installed that way never show up in the Apps list. I expected Sill to list them alongside apps in `/Applications`.  ### How to make it happen again  1. In the App Store's settings, turn on downloading and installing large apps to a separate disk (or put an app in `/Volumes/<Drive>/Applications`). 2. Optionally, add an alias to that app in `/Applications`. 3. Open the Apps list in Sill on the iPhone or iPad: the app isn't listed.  ### Your Mac and its macOS  MacBook Pro (M4 Pro), macOS 27.2.1  ### Sill for Mac's version  0.6.0  ### Your iPhone or iPad and its iOS or iPadOS  iPad 11" M4 Pro  ### The Sill app's version  0.6.0  ### How the device reached the Mac  Remote (Remote Access)  ### Sill's log on your Mac  ```text  ```
-  **Post-Mortem & Fix Analysis**:
-  > Will look into this thanks for reporting!
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1558,718 +1559,111 @@ func took(_ header: StreamHeader, _ payload: Data) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `508a2bda` (2026-12-08)
-**Commit Message**: Merge main (70896467: set B, the tour pass) into privacy-darken-fixes
+### Incident Patch 1: `6429bea0` (2026-12-09)
+**Commit Message**: device-files: under way read from the sender, not the throttled snapshot
 
-Every conflict was "both sides added"; both kept in each:
-- Sources/SillHost/HostConfig.swift (4 hunks): set B's shareFiles, filesFolder (and the LockWait
-  enum beside them), the init's shareFiles/filesFolder before this branch's darkenCoversDrops,
-  darkenVoiceOverLocks, lockNotAfterUnlockHere, darkenSilencesSpeakers, lockWait; `standard` with
-  both; the changes comment with clipboard images and the lock's wait.
-- Sources/SillHost/StreamServer.swift: set B's inputAt, clipboard-image payload cap, lastFrameAt and
-  image/file pumps (`[weak self]`) with this branch's Departure, endedByMac = .cutOff,
-  lastProgressAt and sendFailed (the completions keep `error`).
-- Sources/SillMenuBar/DebugHooks.swift: the -SillSetAfter list with shareClipboardImages and
-  lockWait, darkenCoversDrops, darkenVoiceOverLocks, lockNotAfterUnlockHere, darkenSilencesSpeakers.
-- Sources/SillMenuBar/HostSettings.swift: both sides' keys, loads and saves.
-- Tests/checks/away-quality/main.swift: both sides' HostConfig arguments; also (not flagged by git)
-  set B's Include images `made` takes the three run-9 switches, and the lock wait's `wi
+With the stand-in holding its parts, the published snapshot kept acked 0 while 2.6 MB were acknowledged:
+DeviceFiles stores an ack in the snapshot before its 0.1 s throttle, so the clock's look never sees a
+change to publish. The check reads DeviceFiles.progress instead; the product quirk is in the step file.
 
-**File**: `.github/workflows/ci.yml` (modified, +3/-1)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Tests/checks/device-files/main.swift` (modified, +11/-7)
 ```diff
-@@ -55,7 +55,9 @@ jobs:
-     # with: macOS 27 with Xcode 27.0, Xcode_27.1_beta.app and a 27.2 beta, a public preview, in
-     # October 2026. macos-latest (macOS 26) has Xcode 26.6 at most. See docs/release-checklist.md.
-     runs-on: xcode-27
--    timeout-minutes: 30
-+    # 60 since set B (2026-12-08): the pure checks alone took 21 minutes on main and over 26 with set B's,
-+    # so the 30 this had cancelled the job before the iOS build.
-+    timeout-minutes: 60
-     steps:
-       - name: Check out
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-```
-
-**File**: `CLAUDE.md` (modified, +1/-0)
-```diff
-@@ -45,6 +45,7 @@ Rules found in the steps that hold for all work (each where it is written):
+@@ -266,6 +266,10 @@ final class Device {
+         return last
+     }
+     func send(_ sources: [DeviceFiles.Source]) { files.send(sources, on: connection) }
++    /// The running transfer's bytes acknowledged, from its sender. Not the last snapshot's: a snapshot goes out at most
++    /// every 0.1 s and the clock's look publishes only a count it has not stored yet, so acknowledgements that came in a
++    /// burst and then stopped (the stand-in holding its parts) may never show in one.
++    var acked: UInt64 { files.progress?.acked ?? 0 }
+     func stop() { connection.cancel() }
+ }
  
- Every file and folder, what it holds and what checks it: docs/LAYOUT.md (this section until
- 2026-11-18). The code: `Sources/StreamProtocol/` (the wire, shared by both sides),
-+`Sources/SillAudio/` (the sound's encoder, decoder, packetizer and playout, linked by both sides),
- `Sources/SillHost/` (the host, `SillHostCore`), `Sources/SillMenuBar/` (Sill.app),
- `Sources/SillHostCLI/` (the CLI, `SillHost`) and `iOSClient/` (Sill for iPhone and iPad; a new file
- needs its four pbxproj entries by hand). Where the rest is written:
+@@ -397,7 +401,7 @@ do {
+     dev.files.windowOverride = 64 * 1024
+     mac.parts.set(40)   // 2.6 MB of 40: it cannot end before what this part does to it
+     dev.send([DeviceFiles.Source(url: big, name: "big.bin")])
+-    check(waitFor(20) { (dev.last?.acked ?? 0) >= 1_000_000 }, "under way: \(String(describing: dev.last?.acked))")
++    check(waitFor(20) { dev.acked >= 1_000_000 }, "under way: \(dev.acked)")
+     dev.files.cancel()
+     let end = dev.end(10)
+     mac.parts.set(nil)
+@@ -412,7 +416,7 @@ do {
+     // The Mac stops the next one (it locked).
+     mac.parts.set(40)   // 2.6 MB of 40: it cannot end before what this part does to it
+     dev.send([DeviceFiles.Source(url: big, name: "big.bin")])
+-    check(waitFor(20) { dev.last?.phase == .sending && (dev.last?.acked ?? 0) >= 500_000 }, "the next one under way")
++    check(waitFor(20) { dev.last?.phase == .sending && dev.acked >= 500_000 }, "the next one under way")
+     mac.hub.stopAll(.locked, tellPeer: true)
+     let locked = dev.end(10)
+     mac.parts.set(nil)
+@@ -445,7 +449,7 @@ do {
+     dev.files.windowOverride = 64 * 1024
+     mac.parts.set(40)   // 2.6 MB of 40: it cannot end before what this part does to it
+     dev.send([DeviceFiles.Source(url: big, name: "big.bin")])
+-    check(waitFor(20) { (dev.last?.acked ?? 0) >= 1_000_000 }, "under way")
++    check(waitFor(20) { dev.acked >= 1_000_000 }, "under way")
+     check(dev.link.hold(dev.connection), "the session's connection held (its path gone)")
+     mac.parts.set(nil)   // held now: whatever the Mac reads from here was handed before the hold, or is a defect
+     // Two of the clock's looks before the inputs: a part it handed while held would go out ahead of them.
+@@ -466,7 +470,7 @@ do {
+     // A hold with nothing else sent: no completion calls the file back, so the clock's look resumes it.
+     mac.parts.set(40)   // 2.6 MB of 40: it cannot end before what this part does to it
+     dev.send([DeviceFiles.Source(url: big, name: "again.bin")])
+-    check(waitFor(20) { dev.snapshots.count > 0 && dev.last?.names == ["again.bin"] && (dev.last?.acked ?? 0) >= 1_000_000 }, "the next under way")
++    check(waitFor(20) { dev.snapshots.count > 0 && dev.last?.names == ["again.bin"] && dev.acked >= 1_000_000 }, "the next under way")
+     _ = dev.link.hold(dev.connection)
+     mac.parts.set(nil)
+     usleep(500_000)
+@@ -521,7 +525,7 @@ do {
+     dev.files.windowOverride = 64 * 1024
+     mac.parts.set(40)   // 2.6 MB of 40: it cannot end before what this part does to it
+     dev.send([DeviceFiles.Source(url: big, name: "big.bin")])
+-    check(waitFor(20) { (dev.last?.acked ?? 0) >= 500_000 }, "under way")
++    check(waitFor(20) { dev.acked >= 500_000 }, "under way")
+     let old = dev.connection!
+     let other = dev.dial(mac) { dev.link.connection = $0 }   // a move without a fence: the session's connection is another
+     let end = dev.end(5)
+@@ -544,7 +548,7 @@ do {
+     dev.files.windowOverride = 64 * 1024
+     mac.parts.set(40)   // 2.6 MB of 40: it cannot end before what this part does to it
+     dev.send([DeviceFiles.Source(url: big, name: "big.bin")])
+-    check(waitFor(20) { (dev.last?.acked ?? 0) >= 500_000 }, "under way")
++    check(waitFor(20) { dev.acked >= 500_000 }, "under way")
+     let old = dev.connection!
+     // The stand-in never echoes pings, so this fence stays up: what is sent from now waits for it.
+     let nonce = Data((0..<8).map { _ in UInt8.random(in: 0 ... 255) })
+@@ -596,7 +600,7 @@ do {
+     let k = dev.snapshots.count
+     mac.parts.set(40)   // 2.6 MB of 40: it cannot end before what this part does to it
+     dev.send([DeviceFiles.Source(url: shrink, name: "shrink.bin")])
+-    check(waitFor(20) { dev.snapshots.count > k && (dev.last?.acked ?? 0) >= 300_000 }, "under way")
++    check(waitFor(20) { dev.snapshots.count > k && dev.acked >= 300_000 }, "under way")
+     // Ten bytes short of its size: every part reads whole but the last, which comes up short. A short part
+     // sent anyway would end at the Mac (`damaged`, by the Mac) instead of here.
+     let h = try! FileHandle(forWritingTo: shrink); try! h.truncate(atOffset: 30_000_000 - 10); try! h.close()
 ```
 
-**File**: `Package.swift` (modified, +11/-1)
+**File**: `docs/steps/2026-12-08-device-files-deterministic.md` (modified, +1/-0)
 ```diff
-@@ -6,6 +6,9 @@ let package = Package(
-     platforms: [.macOS(.v14), .iOS(.v17)],
-     products: [
-         .library(name: "StreamProtocol", targets: ["StreamProtocol"]),
-+        // The sound's code both apps share: AAC-ELD's encoder and decoder, the packetizer and the
-+        // playout. The iOS project links it beside StreamProtocol; SillHostCore depends on it.
-+        .library(name: "SillAudio", targets: ["SillAudio"]),
-         // The CLI keeps the product name SillHost, so `swift run -c release SillHost …` and
-         // .build/release/SillHost are what they always were.
-         .executable(name: "SillHost", targets: ["SillHostCLI"]),
-@@ -15,11 +18,14 @@ let package = Package(
-     ],
-     targets: [
-         .target(name: "StreamProtocol"),
-+        // AudioToolbox and Foundation only, and nothing of the wire, so the checks and the sound's
-+        // harness compile its files as they are (Tests/checks/audio-*, Scripts/audio).
-+        .target(name: "SillAudio"),
-         // The Mac host itself (capture, encode, network, input, virtual display), shared by the CLI
-         // and the menu bar app; they reach it through `package` access. The folder keeps its old
-         // name (Sources/SillHost) so the paths in the docs and the VirtualDisplayProbe symlink to
-         // ../SillHost/VirtualDisplay.swift stay valid.
--        .target(name: "SillHostCore", dependencies: ["StreamProtocol"], path: "Sources/SillHost"),
-+        .target(name: "SillHostCore", dependencies: ["StreamProtocol", "SillAudio"], path: "Sources/SillHost"),
-         // The command-line host: flags, the run loop, the Terminal permission hint.
-         .executableTarget(name: "SillHostCLI", dependencies: ["SillHostCore", "StreamProtocol"]),
-         // The menu bar app: status item, Settings and Log windows (AppKit lifecycle, SwiftUI panes).
-@@ -28,5 +34,9 @@ let package = Package(
-         // is a symlink to the host's copy. Not shipped.
-         .executableTarget(name: "CaptureProbe"),
-         .executableTarget(name: "VirtualDisplayProbe"),
-+        // Step 0 of docs/pencil-pressure-plan.md: posts test strokes of synthesized tablet events
-+        // (PenEvents), to see whether drawing apps take their pressure and tilt. Posts to the Mac
-+        // only with --post-to-this-mac. Not shipped.
-+        .executableTarget(name: "PenProbe", dependencies: ["SillHostCore"]),
-     ]
- )
-```
-
-**File**: `README.md` (modified, +6/-3)
-```diff
-@@ -110,7 +110,9 @@ Sill has layouts of its own.
-   text you copy on your Mac is ready to paste on your device, and Paste in
-   Sill pastes what you copied on your device where your Mac's cursor is (with
-   Paste on … Right Away off, it only goes to your Mac's clipboard, where you
--  press ⌘V). Sill never reads your device's clipboard by itself.
-+  press ⌘V). Images go too once you turn on Include Images under it on your
-+  device (Include images in Sill for Mac is on unless you turn it off). Sill
-+  never reads your device's clipboard by itself.
- - **Sound from your Mac** is a beta, on by default; Send Audio (Beta) in the
-   Sill menu or Sill's Settings on your Mac, or in the settings panel of Sill on
-   your iPhone or iPad, turns it off and on. Sill for Mac captures the sound of
-@@ -186,8 +188,9 @@ Sill has layouts of its own.
- Good to know: Sill shows one window, or the whole desktop, at a time, and it
- plays your Mac's sound on your device as a beta, on by default. While the
- virtual display is on, the window your device shows isn't on your Mac's screen
--until you stop. The clipboard carries text only, up to 256 KB at a time, and
--only between apps that both have it. Your Mac needs to be awake, with Sill
-+until you stop. The clipboard carries text up to 256 KB and, with Include Images on, images up to
-+8 MB, 2 MB away from home (a bigger one is made smaller to fit), and only between apps that both
-+have it. Your Mac needs to be awake, with Sill
- open. Sill may not be able to wake it. After a restart Sill opens only once
- someone logs in, with Launch at Login on.
- Only the iPhones and iPads you paired can connect, unless you turn off Require
-```
-
-**File**: `Scripts/audio/build.sh` (modified, +13/-11)
-```diff
-@@ -1,12 +1,13 @@
- #!/bin/bash
- # Builds the encoder-free sound harness (docs/audio-plan.md §11; run.sh's first step):
- #   - the host: the working tree's Sources/SillHost/StreamServer.swift with the neighbours it compiles
--#     with (Scripts/pacing/build.sh's list) and the sound's host files (AudioPipeline, AudioPacketizer,
--#     AudioEncoder, SyntheticAudio, TestTone), its Sources/StreamProtocol and Scripts/audio/main.swift,
--#     as a throwaway SwiftPM package under .build/audio/host (git-ignored); named "sill" like the real
-+#     with (Scripts/pacing/build.sh's list) and the sound's host files (AudioPipeline, AudioSourceRule,
-+#     SyntheticAudio, TestTone), its Sources/StreamProtocol, Sources/SillAudio (the encoder and the
-+#     packetizer among it, a target of its own as in the real package) and Scripts/audio/main.swift, as
-+#     a throwaway SwiftPM package under .build/audio/host (git-ignored); named "sill" like the real
- #     package, so the host files' `package` access compiles unchanged;
--#   - the device: Scripts/audiocheck.swift with Sources/StreamProtocol, iOSClient/AudioDecoder.swift,
--#     iOSClient/AudioPlayout.swift and Sources/SillHost/TestTone.swift as one module (swiftc),
-+#   - the device: Scripts/audiocheck.swift with Sources/StreamProtocol, Sources/SillAudio/AudioDecoder.swift,
-+#     Sources/SillAudio/AudioPlayout.swift and Sources/SillHost/TestTone.swift as one module (swiftc),
- #     .build/audio/audiocheck.
- # Nothing is copied into the repository, and a file is rewritten only when it changed, so a second build
- # is quick. Refuses a binary that links VideoToolbox, ScreenCaptureKit, CoreMedia or AVFoundation: the
-@@ -19,7 +20,7 @@ out="$root/.build/audio"
- cd "$root"
- host_files=(StreamServer Backlog CableLink ClientLink DeviceGate Door DoorPolicy HomePacing HostIdentity HostLog InterfaceSnapshot KeyStrokes
-             LinkJudge LockPolicy OriginPolicy PairingWindow PointerControl PointerWatch RefusalSummary Stats
--            AudioPipeline AudioPacketizer AudioEncoder SyntheticAudio TestTone)
-+            AudioPipeline AudioSourceRule SyntheticAudio TestTone)
- 
- put() {   # put DEST: stdin to DEST, only if it differs
-     local dest="$1" tmp
-@@ -37,7 +38,7 @@ refuse_media() {
- 
- mkdir -p "$out"
- pkg="$out/host" keep=()
--mkdir -p "$pkg/Sources/StreamProtocol" "$pkg/Sources/Harness"
-+mkdir -p "$pkg/Sources/StreamProtocol" "$pkg/Sources/SillAudio" "$pkg/Sources/Harness"
- put "$pkg/Package.swift" <<'SWIFT'
- // swift-tools-version:5.9
- // Generated by Scripts/audio/build.sh: the sound harness's host.
-@@ -47,11 +48,12 @@ let package = Package(
-     platforms: [.macOS(.v14)],
-     targets: [
-         .target(name: "StreamProtocol"),
--        .executableTarget(name: "Harness", dependencies: ["StreamProtocol"]),
-+        .target(name: "SillAudio"),
-+        .executableTarget(name: "Harness", dependencies: ["StreamProtocol", "SillAudio"]),
-     ]
- )
- SWIFT
--for f in Sources/StreamProtocol/*.swift; do put "$pkg/$f" < "$f"; keep+=("$pkg/$f"); done
-+for f in Sources/StreamProtocol/*.swift Sources/SillAudio/*.swift; do put "$pkg/$f" < "$f"; keep+=("$pkg/$f"); done
- for f in "${host_files[@]}"; do put "$pkg/Sources/Harness/$f.swift" < "Sources/SillHost/$f.swift"; keep+=("$pkg/Sources/Harness/$f.swift"); done
- put "$pkg/Sources/Harness/main.swift" < "$here/main.swift"
- keep+=("$pkg/Sources/Harness/main.swift")
-@@ -71,8 +73,8 @@ echo "    $pkg/.build/release/Harness"
- dev="$out/device"
- mkdir -p "$dev"
- for f in Sources/StreamProtocol/*.swift; do put "$dev/$(basename "$f")" < "$f"; done
--put "$dev/AudioDecoder.swift" < iOSClient/AudioDecoder.swift
--put "$dev/AudioPlayout.swift" < iOSClient/AudioPlayout.swift
-+put "$dev/AudioDecoder.swift" < Sources/SillAudio/AudioDecoder.swift
-+put "$dev/AudioPlayout.swift" < Sources/SillAudio/AudioPlayout.swift
- put "$dev/TestTone.swift" < Sources/SillHost/TestTone.swift
- put "$dev/main.swift" < Scripts/audiocheck.swift
- if ! swiftc -O "$dev"/*.swift -o "$out/audiocheck" > "$out/audiocheck-build.log" 2>&1; then
-```
-
-**File**: `Scripts/audio/main.swift` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ import StreamProtocol
- 
- // The encoder-free sound harness's host (docs/audio-plan.md §11, H5–H8, H12; Scripts/audio/run.sh says
- // how the harness runs): the real StreamServer.swift and the sound's host files (AudioPipeline,
--// AudioPacketizer, AudioEncoder, SyntheticAudio, TestTone), built by build.sh from the working tree,
-+// AudioSourceRule, SyntheticAudio, TestTone, with SillAudio's), built by build.sh from the working tree,
- // fed FAKE frames of chosen sizes by a timer, and the real test tone through the real pipeline and send
- // path. Nothing here touches VideoToolbox, ScreenCaptureKit, CoreMedia or AVFoundation, and build.sh
- // refuses a binary that links any of them: no picture is encoded, no sound captured, nothing played.
-```
-
-**File**: `Scripts/audio/summarize.py` (modified, +1/-1)
-```diff
-@@ -45,7 +45,7 @@ def num(pattern, cast=float, default=None):
-     d["fage"] = [num(r"frameAge p50 ([\d.–]+)"), num(r"frameAge p50 [\d.–]+ p95 ([\d.–]+)"), num(r"frameAge p50 [\d.–]+ p95 [\d.–]+ max ([\d.–]+)")]
-     d["aage"] = [num(r"packetAge p50 ([\d.–]+)"), num(r"packetAge p50 [\d.–]+ p95 ([\d.–]+)"), num(r"packetAge p50 [\d.–]+ p95 [\d.–]+ max ([\d.–]+)")]
-     d["closed"] = "closed the connection" in text
--    # The playout model on these arrivals (iOSClient/AudioPlayout.swift, with an ideal output).
-+    # The playout model on these arrivals (Sources/SillAudio/AudioPlayout.swift, with an ideal output).
-     for key in ("placed", "late", "lateAfter2", "jumps", "jumpsAfter3", "joins", "dups"):
-         d["m_" + key] = num(r"model: .*?\b" + key + r"=(\d+)", int, None)
-     for key in ("coverMax", "coverMaxAfter3", "needMax"):
-```
-
-**File**: `Scripts/audiocheck.swift` (modified, +2/-2)
-```diff
-@@ -2,8 +2,8 @@ import Foundation
- import Network
- 
- // The encoder-free sound harness's device (docs/audio-plan.md §11, H5–H8; Scripts/audio/build.sh
--// compiles it with Sources/StreamProtocol, iOSClient/AudioDecoder.swift, iOSClient/AudioPlayout.swift and
--// Sources/SillHost/TestTone.swift as one module, so nothing here imports StreamProtocol). What the device's StreamClient does with the
-+// compiles it with Sources/StreamProtocol, SillAudio's AudioDecoder.swift and AudioPlayout.swift, and
-+// Sources/SillHost/TestTone.swift as one module, so nothing here imports StreamProtocol or SillAudio). What the device's StreamClient does with the
- // Mac's sound, minus a speaker: a hello that lists "aac-eld" first, pings every 0.25 s and stats every
- // second (so a remote door never takes it for gone), every message read, every kind 43 parsed, each
- // epoch's decoder made from its format, every packet decoded, and each decoded sample placed by its
-```
-
----
-
-### Incident Patch 2: `5255123d` (2026-12-08)
-**Commit Message**: Merge pull request #459 from Saffsanity/privacy-darken-fixes
-
-Privacy: the darkening's known defects, fixed or explained (on #400)
-
-**File**: `Packaging/Info.plist` (modified, +2/-0)
-```diff
-@@ -42,6 +42,8 @@
- 	<string>NSApplication</string>
- 	<key>NSRemovableVolumesUsageDescription</key>
- 	<string>Sill lists the apps on your external drives in the Apps list on your iPhone and iPad.</string>
-+	<key>NSAudioCaptureUsageDescription</key>
-+	<string>Sill silences this Mac’s speakers while its screen is dark, when Silence this Mac’s speakers too is on. Nothing is recorded or saved.</string>
- 	<key>NSSupportsAutomaticTermination</key>
- 	<false/>
- 	<key>NSSupportsSuddenTermination</key>
-```
-
-**File**: `Scripts/privacy-check/darken.py` (modified, +249/-11)
-```diff
-@@ -38,12 +38,32 @@
-             hide made again after each, whatever the dry run reads, each cause's line once per read; with `pointer
-             showing` the look hides it again twice and then says once that it still shows; nothing with the pointer
-             shown (--darken-pointer=show), and nothing after the black comes down
-+  drop      run 9 (PR #400's known defect 1), no SILL_TEST_PRIVACY_GRACE: a device silent for 4 s before its connection
-+            ends (it stopped pinging and reading, then closed: an end after silence) is a drop, and the black stays the
-+            drop's 30 s, said so; with --darken-drops=wait it waits 5 s, said as a leave. (The Mac's own drops, silent
-+            away or not draining at home, are DarkenPolicy's check's: on loopback the kernel's buffers take a stopped
-+            reader's frames for minutes, so a test host never finds it not draining.)
-+  rawunlock run 9 (defect 7): unlocked at the Mac (the lock file): lit at the raw unlock, before the gate's settled
-+            "Unlocked" line; locked again before it settled (written as soon as the lift is seen): dark again, said so
-+  unlockhere run 9 (defect 3), with --lock-after-session: a visit unlocked at the Mac is not locked when the last device
-+            leaves (its line, no "would lock"); with --lock-after-session=afterunlock it is, as main's
-+  unlockcarry (Noah's test of 2026-12-08), with --lock-after-session: locked and unlocked at the Mac in the wait after
-+            the last device left: lit, said with no device kept, and the next device to connect darkens the screen again
-+  clicks    run 9 (defect 6): the black would take the Mac's own clicks once no device is connected (the wait), would let
-+            them through again when one comes back, and a click in the wait lights the screen
-+  voiceover run 9 (defect 12): VoiceOver turning on while dark (the input file's `voiceover on`) locks (dry), not when a
-+            device's input came just before (a test client's key), not with --darken-voiceover=pass
-+  hiddenkey run 9 (defect 5): with secure input on (`secure on`), a rise of the key count no observer saw (`hidden key`)
-+            locks (dry), with its line; Sill's own (`hidden key tagged`) and one with secure input off do nothing
-+  speakers  run 9 (defect 2): with --darken-speakers=silence, the speakers would be silenced at the raise and play again at
-+            the lift, each said once (dry: no tap is ever made); without it, never a word of them
- 
- Every time is counted from the host's first line on its stdout (run 7): the bare SillMenuBar binary's -SillSetAfter and
- -SillQuitAfter count from its launch, which can come 1.6 s after the spawn while other work runs on this Mac (2026-11-25:
- three verdicts of `switch` failed for that alone), and a test's own writes and clients wait on the same clock.
- 
--    Scripts/privacy-check/darken.py OUT [order|home|away|wait|keys|pass|takeback|hold|quit|watchdog|switch|pointer|waits|keyleft|renew|all]
-+    Scripts/privacy-check/darken.py OUT [order|home|away|wait|keys|pass|takeback|hold|quit|watchdog|switch|pointer|waits|keyleft|renew|
-+                                         drop|rawunlock|unlockhere|unlockcarry|clicks|voiceover|hiddenkey|speakers|vddrop|all]
- 
- Needs .build/release/SillHost (and .build/release/SillMenuBar for switch). Exits 1 when a verdict fails."""
- import os, re, signal, subprocess, sys, threading, time
-@@ -71,6 +91,12 @@
- DISPLAYS_SETTLE = 0.25   # DarkenPolicy.displaysSettle
- POINTER_SHOW = "Privacy (dry run): would show this Mac’s pointer again; it was never hidden."
- LIT_KEY = "Privacy: someone pressed a key or clicked on this Mac after the last device left; its screen is lit again, and nothing locks."
-+UNLOCKED = "Unlocked: this Mac's screen is unlocked; devices see its windows again."
-+TAKEN_BACK = "Privacy: unlocked on this Mac itself; its screen stays lit until every device has left."
-+TAKEN_BACK_NONE = "Privacy: unlocked on this Mac itself with no device connected; its screen is lit again."
-+CLICKS_TAKEN = "Privacy (dry run): would take this Mac’s own clicks on the black, so none reaches an app; nothing is drawn."
-+CLICKS_LET = "Privacy (dry run): would let clicks through the black again; nothing is drawn."
-+DROPPED = "Privacy: the last device’s connection dropped; this Mac’s screen stays dark for 30 s in case it comes back, or until a key or click on it."
- WATCHDOG_DRY = ("Privacy (dry run): Sill’s main thread hasn’t answered for 10 s while this Mac’s screen was dark; would quit Sill and open "
-                 "it again; nothing quits.")
- 
-@@ -173,8 +199,8 @@ def case_home(out):
-     h = Host(out, "home", {}, ["--darken=away"])
-     c = client(h, "home", 3, 1.0)
-     c.join(); h.at(5); h.stop()
--    start = h.find("Privacy: Darken this Mac’s screen is on: while a device away from home is connected and for 5 s after the last one leaves; "
--                   "a key or click on this Mac locks it; the pointer is hidden o
-```
-
-**File**: `Scripts/privacy-check/live.py` (modified, +80/-2)
-```diff
-@@ -8,7 +8,13 @@
- SILL_TEST_LOCK_IGNORE_MAC), and test clients (Scripts/sillclient.py) come and go. Nothing here locks this Mac, switches
- its user, sleeps its display, posts input or a notification another app hears. Each host lives under 60 s.
- 
--    Scripts/privacy-check/live.py OUT [off|wait|back|move|locked|offconsole|nodisplay|nosymbol|quit|crash|pairing|gate|nosleep|away|all]
-+    Scripts/privacy-check/live.py OUT [off|wait|back|move|locked|offconsole|nodisplay|nosymbol|quit|crash|pairing|gate|nosleep|away|
-+                                       choice|choicedrop|choicedefault|all]
-+
-+The three choice cases (2026-12-08, Wait before locking: Noah, "Make it a choice of 5 or 30 like darkening has") run
-+without SILL_TEST_PRIVACY_GRACE, with --lock-wait=5: a device that leaves locks 5 s later; one whose connection drops (a
-+client silent 4 s before its end, as darken.py's drop) waits 30 s, said so, and one back within it is never locked; the
-+default and a value it does not take say 30 s.
- 
- Prints one verdict per rule and exits 1 when one fails. Needs .build/release/SillHost."""
- import os, re, signal, subprocess, sys, tempfile, threading, time
-@@ -383,9 +389,81 @@ def run_away(out):
-     verdict(len(h.all(WOULD_LOCK)) == 1 and len(h.all(NOT_AWAY)) == 1, "one lock, and one visit at home said")
- 
- 
-+# MARK: Wait before locking (2026-12-08)
-+
-+LEFT5 = r"^Privacy: the last device left; this Mac locks in 5 s unless one connects again\.$"
-+LOCKING5 = r"^Privacy: locking this Mac: the last device left 5 s ago\.$"
-+DROPPED30 = r"^Privacy: the last device’s connection dropped; this Mac locks in 30 s unless one connects again\.$"
-+BACK30 = r"^Privacy: a device connected again within 30 s; this Mac won’t be locked\.$"
-+
-+
-+def choice_env(out, label):
-+    lock = os.path.join(out, label + ".lock"); write(lock, "0")
-+    return {"SILL_TEST_LOCKED_FILE": lock}, lock
-+
-+
-+def run_choice(out):
-+    """--lock-wait=5, no hook: a device that leaves on purpose; the lock 5 s after, said in 5 s."""
-+    print("== choice: Wait before locking 5 s, a device leaves; the lock 5 s later", flush=True)
-+    e, lock = choice_env(out, "choice")
-+    h = Host(out, "choice", e, args=("--lock-after-session", "--lock-wait=5"))
-+    start = h.first(r"^Privacy: Lock this Mac when the last device leaves is on: 5 s after the last device leaves \(30 s after a dropped connection\), Sill locks this Mac and puts its display to sleep\.")
-+    verdict(start is not None, f"the start line says 5 s, and 30 s after a dropped connection ({start} s)")
-+    verdict(h.first(r"SILL_TEST_PRIVACY_GRACE") is None, "no wait hook: the choice's own seconds")
-+    c = client(h, out, "choice-c", 1.0, 3); c.join()
-+    L = h.wait_for(LEFT5, timeout=5)
-+    verdict(L is not None and 3.5 <= L <= 6.0, f"the departure, a leave: locks in 5 s ({L} s)")
-+    K = h.wait_for(LOCKING5, timeout=8)
-+    W = h.wait_for(WOULD_LOCK, timeout=2)
-+    if W is not None: write(lock, "1")
-+    verdict(L is not None and K is not None and 4.95 <= K - L <= 5.8, f"the lock {((K or 0) - (L or 0)):.2f} s after it (5 s and a tick)")
-+    C = h.wait_for(LOCKED, after=W or 0, timeout=4)
-+    verdict(C is not None, f"confirmed by the reading ({C} s)")
-+    h.at(h.now() + 1); h.stop()
-+    verdict(len(h.all(WOULD_LOCK)) == 1 and not h.all(DROPPED30), "one lock, no drop said")
-+
-+
-+def run_choicedrop(out):
-+    """--lock-wait=5, no hook: a connection that drops waits 30 s, said so; a device back 10 s later is never locked;
-+    its own leave then locks 5 s after."""
-+    print("== choicedrop: Wait before locking 5 s, a connection drops; 30 s, and back within it: no lock", flush=True)
-+    e, lock = choice_env(out, "choicedrop")
-+    h = Host(out, "choicedrop", e, args=("--lock-after-session", "--lock-wait=5"))
-+    a = client(h, out, "choicedrop-a", 1.0, 6, args=("none", "--stop-ping@2", "--stop-read@2")); a.join()
-+    D = h.wait_for(DROPPED30, timeout=6)
-+    verdict(D is not None and not h.all(LEFT5), f"its end after 4 s of silence: a drop, locks in 30 s ({D} s)")
-+    b = client(h, out, "choicedrop-b", (D or 8) + 10.0, 3)
-+    B = h.wait_for(BACK30, after=D or 0, timeout=14)
-+    verdict(B is not None and D is not None and 9.5 <= B - D <= 12, f"a device back {((B or 0) - (D or 0)):.2f} s after the drop: within 30 s, said so")
-+    verdict(not h.all(ANY_LOCK, before=B or 1e9), "no lock at 5 s after the drop, nor before the device came back")
-+    b.join()
-+    L = h.wait_for(LEFT5, after=B or 0, timeout=6)
-+    K = h.wait_for(LOCKING5, after=L or 0, timeout=8)
-+    W = h.wait_for(WOULD_LOCK, after=L or 0, timeout=2)
-+    if W is not None: write(lock, "1")
-+    verdict(L is not None and K is not None and 4.95 <= K - L <= 5.8, f"its own leave then: the lock {((K or 0) - (L or 0)):.2f} s after it")
-+    h.at(h.now() + 1.5); h.stop()
-+    verdict(len(h.all(WOULD_LOCK)) == 1, "one lock in all")
-+
-+
-+def run_choicedefault(out):
-+    """No --lock-wait: 30 s as ever, no drop's clause; --lock-wait=7 is
-```
-
-**File**: `Scripts/privacy-probe/run9.sh` (added, +46/-0)
-```diff
-@@ -0,0 +1,46 @@
-+#!/bin/zsh
-+# TEST ONLY. Run 9's probe (PR #459, the darkening's known defects 4 and 5): two answers only a real Mac gives, for Noah
-+# to run himself in Terminal.app, about 3 minutes. Never run by an agent (no agent posts input or darkens a screen here).
-+#   1. keys (about a minute; nothing goes dark): a window with a field and a password field. You type five letters in
-+#      each; the probe reads the window server's count of key downs and says whether it rose while the password field
-+#      had the keyboard (secure input on). Then it types five letters into its own first field, as Sill posts a device's
-+#      keys, and says whether those were counted too. Sill's run 9 notices a key at the dark Mac under secure input from
-+#      that count (DarkenPolicy.hiddenKey); it never prints which key.
-+#   2. plug (about a minute; every screen black for at most 40 s, under a hard 42 s kill from this shell): plug a monitor
-+#      in (or connect Sidecar) while black, and say how long its picture showed before it turned black; the probe says
-+#      how long after macOS's reconfiguration callback its black window was made and listed on screen.
-+# usage: Scripts/privacy-probe/run9.sh [REPORT]      (default .build/privacy-probe/run9-report.txt; appended to)
-+#        Scripts/privacy-probe/run9.sh --build-only  (compiles, runs nothing; what an agent may run)
-+# Refused without a terminal and while Sill, the bare SillMenuBar or a SillHost runs. Needs Accessibility for Terminal
-+# (step 1's own five key presses), as G0 did. Ctrl-C ends it at any time, the screens back at once.
-+set -u
-+ROOT=${0:A:h:h:h}
-+HERE=${0:A:h}
-+OUT=$ROOT/.build/privacy-probe
-+mkdir -p $OUT
-+swiftc -O $HERE/run9.swift -o $OUT/run9 || exit 1
-+if otool -L $OUT/run9 | grep -q VideoToolbox; then print -r -- "REFUSED: run9 links VideoToolbox"; exit 1; fi
-+if [[ ${1:-} == --build-only ]]; then print -r -- "Built $OUT/run9; nothing run."; exit 0; fi
-+if [[ ! -t 0 || ! -t 1 ]]; then
-+  print -r -- "REFUSED: no terminal. This probe posts five key presses into its own window and darkens the screens: only Noah runs it, from Terminal.app."
-+  exit 2
-+fi
-+for p in Sill SillMenuBar SillHost; do
-+  if pgrep -x $p >/dev/null; then print -r -- "REFUSED: $p is running. Quit it first: the probe runs on a Mac at rest."; exit 2; fi
-+done
-+REPORT=${1:-$OUT/run9-report.txt}
-+mkdir -p ${REPORT:h}
-+exec > >(tee -a $REPORT) 2>&1
-+print -r -- "=== Sill run 9 probe, $(date), $(sw_vers -productVersion), $(sysctl -n hw.model)"
-+ask() { print -r -- "$1"; local a; read -r a; print -r -- "ANSWER: $a" }
-+print -r -- "--- 1. keys: nothing goes dark. A window opens; follow its three lines (about 40 s)."
-+$OUT/run9 keys 40
-+ask "Did the window take your letters in both fields? (yes / no)"
-+print -r -- "--- 2. plug: every screen goes black for at most 40 s. Have a monitor's cable (or Sidecar) ready; press Return to start."
-+read -r _
-+( sleep 42; pkill -9 -x run9 ) &
-+GUARD=$!
-+$OUT/run9 plug 40
-+kill $GUARD 2>/dev/null
-+ask "Did the new screen show its picture before it turned black? If so, about how long (a flash, half a second, a second or more)?"
-+print -r -- "=== done. The report: $REPORT"
-```
-
-**File**: `Scripts/privacy-probe/run9.swift` (added, +185/-0)
-```diff
-@@ -0,0 +1,185 @@
-+import AppKit
-+import Carbon.HIToolbox
-+import CoreGraphics
-+import Darwin
-+
-+// TEST ONLY. Run 9's probe (PR #459, the darkening's known defects 4 and 5), for Noah to run himself in Terminal.app
-+// (Scripts/privacy-probe/run9.sh): two answers only a real Mac gives. Never run by an agent.
-+//   run9 keys SECONDS   nothing goes dark: a window with a field and a password field. Every tenth of a second it reads
-+//                       the window server's count of key downs (CGEventSourceCounterForEventType, the HID system's state,
-+//                       as Sill's DarkenPolicy.hiddenKey does) and whether secure input is on (IsSecureEventInputEnabled),
-+//                       and says how far the count rose while each field had the keyboard; at its end it posts five key
-+//                       presses of its own into its first field (a source of the HID system's state carrying Sill's tag,
-+//                       as Sill's InputInjector posts) and says whether the count counted them too.
-+//   run9 plug SECONDS   the black windows (Sill's recipe: opaque, borderless, at level 1501, ignoring the mouse) on every
-+//                       screen for SECONDS (40 at most); a screen plugged in meanwhile gets its own at the reconfiguration
-+//                       callback, and the probe says how long after the callback it was made and listed on screen.
-+// It prints no key or character, only counts and times; the black windows go with the process whatever happens.
-+
-+setvbuf(stdout, nil, _IOLBF, 0)
-+let tag: Int64 = 0x5349_4C4C_5052_5631          // DarkenPolicy.eventTag
-+let argv = Array(CommandLine.arguments.dropFirst())
-+let command = argv.first ?? ""
-+let seconds = min(40, max(5, Double(argv.dropFirst().first ?? "30") ?? 30))
-+let start = Date()
-+func now() -> Double { Date().timeIntervalSince(start) }
-+func say(_ s: String) { print(String(format: "%6.2f s  ", now()) + s) }
-+
-+// The deadline: the process ends itself whatever the main thread does, and its windows with it.
-+let deadline = DispatchSource.makeTimerSource(queue: DispatchQueue(label: "run9.deadline"))
-+deadline.schedule(deadline: .now() + seconds + 0.5)
-+deadline.setEventHandler { print("deadline: the probe ends itself"); fflush(stdout); _exit(3) }
-+deadline.resume()
-+
-+let app = NSApplication.shared
-+app.setActivationPolicy(command == "keys" ? .regular : .accessory)
-+
-+func keyCount() -> UInt32 { CGEventSource.counterForEventType(.hidSystemState, eventType: .keyDown) }
-+
-+// MARK: keys
-+
-+final class KeysProbe: NSObject, NSWindowDelegate {
-+    let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 520, height: 230), styleMask: [.titled], backing: .buffered, defer: false)
-+    let plain = NSTextField(frame: NSRect(x: 20, y: 120, width: 480, height: 24))
-+    let secret = NSSecureTextField(frame: NSRect(x: 20, y: 80, width: 480, height: 24))
-+    var last = keyCount()
-+    var rosePlain: UInt32 = 0, roseSecret: UInt32 = 0, roseOther: UInt32 = 0, secureSeen = false
-+
-+    func run() {
-+        window.title = "Sill run 9 probe: keys"
-+        let label = NSTextField(wrappingLabelWithString: "1. Click the first field and type five letters.\n2. Click the password field and type five letters.\n3. Then wait: the probe types five letters into the first field itself.")
-+        label.frame = NSRect(x: 20, y: 150, width: 480, height: 70)
-+        for v in [label, plain, secret] { window.contentView?.addSubview(v) }
-+        plain.placeholderString = "Five letters here"
-+        secret.placeholderString = "Five letters here (a password field)"
-+        window.center()
-+        window.makeKeyAndOrderFront(nil)
-+        app.activate(ignoringOtherApps: true)
-+        Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { _ in self.look() }
-+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds - 6) { self.post() }
-+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds - 1) { self.report(); exit(0) }
-+        say("keys: the window is up; follow its three lines")
-+    }
-+
-+    func look() {
-+        let c = keyCount(), rose = c &- last
-+        last = c
-+        let secure = IsSecureEventInputEnabled()
-+        if secure && !secureSeen { secureSeen = true; say("secure input is on (the password field has the keyboard)") }
-+        guard rose > 0 else { return }
-+        let editing = window.firstResponder as? NSView
-+        if secure || editing.map({ $0 === secret || $0.isDescendant(of: secret) }) == true {
-+            roseSecret &+= rose; say("the count rose \(rose) (the password field; secure input \(secure ? "on" : "off"))")
-+        } else if editing.map({ $0 === plain || $0.isDescendant(of: plain) }) == true {
-+            rosePlain &+= rose; say("the count rose \(rose) (the first field)")
-+        } else {
-+            roseOther &+= rose; say("the count rose \(rose) (no field of the probe had the keyboard)")
-+        }
-+    }
-+
-+    var posted: UInt32 = 0
-+    func post() {
-+        app.activate(i
-```
-
-**File**: `Scripts/privacy-probe/speakers.sh` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+#!/bin/zsh
-+# TEST ONLY, NOAH ONLY. Run 9's speakers probe (PR #459, known defect 2 of PR #400): about 15 s, in Terminal.app, with
-+# Screen Recording for Terminal. A system sound plays in a loop; 4 s as it is, 4 s under a muted tap of every app's sound
-+# (macOS asks for System Audio Recording the first time), 4 s as it is again. It prints how loud ScreenCaptureKit heard
-+# it in each spell (whether a device would still get the sound while the speakers are silent) and you say whether the
-+# speakers went quiet in the middle spell. Never run by an agent: no agent makes an audio tap on this Mac.
-+# usage: Scripts/privacy-probe/speakers.sh [REPORT]   (default .build/privacy-probe/speakers-report.txt; appended to)
-+#        Scripts/privacy-probe/speakers.sh --build-only  (compiles, runs nothing; what an agent may run)
-+set -u
-+ROOT=${0:A:h:h:h}
-+HERE=${0:A:h}
-+OUT=$ROOT/.build/privacy-probe
-+mkdir -p $OUT
-+swiftc -O -o $OUT/speakers $HERE/speakers.swift || exit 1
-+if otool -L $OUT/speakers | grep -q VideoToolbox; then print -r -- "REFUSED: speakers links VideoToolbox"; exit 1; fi
-+if [[ ${1:-} == --build-only ]]; then print -r -- "Built $OUT/speakers; nothing run."; exit 0; fi
-+if [[ ! -t 0 || ! -t 1 ]]; then
-+  print -r -- "REFUSED: no terminal. This probe makes an audio tap and plays a sound: only Noah runs it, from Terminal.app."
-+  exit 2
-+fi
-+for p in Sill SillMenuBar SillHost; do
-+  if pgrep -x $p >/dev/null; then print -r -- "REFUSED: $p is running. Quit it first."; exit 2; fi
-+done
-+REPORT=${1:-$OUT/speakers-report.txt}
-+{ print -r -- "== speakers probe $(date '+%Y-%m-%d %H:%M:%S'), macOS $(sw_vers -productVersion)"; $OUT/speakers; } 2>&1 | tee -a $REPORT
-+print -n "Did the speakers go quiet in spell 2 only (y/n)? "; read answer; print -r -- "Noah: quiet in spell 2 only: $answer" >> $REPORT
-+print -r -- "Written to $REPORT"
-```
-
-**File**: `Scripts/privacy-probe/speakers.swift` (added, +88/-0)
-```diff
-@@ -0,0 +1,88 @@
-+// TEST ONLY, NOAH ONLY (Scripts/privacy-probe/speakers.sh runs it): run 9's question about Silence this Mac's speakers
-+// too (PR #459, known defect 2 of PR #400). A sound plays (afplay, a system sound, in a loop) while ScreenCaptureKit
-+// captures this Mac's sound as Send Audio does, 4 s without a tap, then 4 s with a muted tap of every app's sound made as
-+// Sill's SpeakerTap makes it, then 4 s without. It prints the capture's loudness in each spell and System Audio
-+// Recording as TCC says it; the person says whether the speakers went quiet in the middle spell.
-+import AVFoundation
-+import CoreAudio
-+import Foundation
-+import ScreenCaptureKit
-+
-+final class Loudness: NSObject, SCStreamOutput, @unchecked Sendable {
-+    private let lock = NSLock()
-+    private var sum = 0.0, count = 0
-+    func stream(_ stream: SCStream, didOutputSampleBuffer buffer: CMSampleBuffer, of type: SCStreamOutputType) {
-+        guard type == .audio, let block = CMSampleBufferGetDataBuffer(buffer) else { return }
-+        var length = 0
-+        var pointer: UnsafeMutablePointer<Int8>?
-+        guard CMBlockBufferGetDataPointer(block, atOffset: 0, lengthAtOffsetOut: nil, totalLengthOut: &length, dataPointerOut: &pointer) == noErr,
-+              let pointer else { return }
-+        let floats = UnsafeBufferPointer(start: UnsafeRawPointer(pointer).assumingMemoryBound(to: Float.self), count: length / 4)
-+        var s = 0.0
-+        for f in floats { s += Double(f * f) }
-+        lock.lock(); sum += s; count += floats.count; lock.unlock()
-+    }
-+    func take() -> Double {
-+        lock.lock(); defer { sum = 0; count = 0; lock.unlock() }
-+        return count == 0 ? -1 : (sum / Double(count)).squareRoot()
-+    }
-+}
-+
-+func tcc() -> String {
-+    guard let h = dlopen("/System/Library/PrivateFrameworks/TCC.framework/Versions/A/TCC", RTLD_NOW),
-+          let p = dlsym(h, "TCCAccessPreflight") else { return "not readable (TCCAccessPreflight not found)" }
-+    typealias Preflight = @convention(c) (CFString, CFDictionary?) -> Int
-+    return "TCCAccessPreflight says \(unsafeBitCast(p, to: Preflight.self)("kTCCServiceAudioCapture" as CFString, nil)) (0 allowed, 1 denied, else not asked)"
-+}
-+
-+@available(macOS 14.2, *)
-+func makeTap() -> (AudioObjectID, AudioObjectID, AudioDeviceIOProcID?)? {
-+    let d = CATapDescription(stereoGlobalTapButExcludeProcesses: [])
-+    d.name = "Sill probe"; d.isPrivate = true; d.muteBehavior = .mutedWhenTapped
-+    var tap = AudioObjectID(kAudioObjectUnknown), dev = AudioObjectID(kAudioObjectUnknown)
-+    var st = AudioHardwareCreateProcessTap(d, &tap)
-+    guard st == noErr else { print("tap: error \(st)"); return nil }
-+    let agg: [String: Any] = [kAudioAggregateDeviceNameKey: "Sill probe", kAudioAggregateDeviceUIDKey: "me.saffer.sill.probe.\(UUID().uuidString)",
-+                              kAudioAggregateDeviceIsPrivateKey: true, kAudioAggregateDeviceIsStackedKey: false,
-+                              kAudioAggregateDeviceTapAutoStartKey: true,
-+                              kAudioAggregateDeviceTapListKey: [[kAudioSubTapUIDKey: d.uuid.uuidString, kAudioSubTapDriftCompensationKey: true]]]
-+    st = AudioHardwareCreateAggregateDevice(agg as CFDictionary, &dev)
-+    guard st == noErr else { print("aggregate: error \(st)"); AudioHardwareDestroyProcessTap(tap); return nil }
-+    var proc: AudioDeviceIOProcID?
-+    st = AudioDeviceCreateIOProcIDWithBlock(&proc, dev, DispatchQueue(label: "probe")) { _, _, _, _, _ in }
-+    if st == noErr, let proc { st = AudioDeviceStart(dev, proc) }
-+    print("tap made, its reader started: \(st == noErr ? "yes" : "error \(st)")")
-+    return (tap, dev, proc)
-+}
-+
-+guard #available(macOS 14.2, *) else { print("macOS 14.2 or later is needed (no process taps before it)."); exit(0) }
-+print("System Audio Recording for this Terminal: \(tcc())")
-+let player = Process()
-+player.executableURL = URL(fileURLWithPath: "/bin/zsh")
-+player.arguments = ["-c", "while true; do afplay /System/Library/Sounds/Submarine.aiff; done"]
-+try player.run()
-+let loud = Loudness()
-+let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
-+guard let display = content.displays.first else { print("no display"); player.terminate(); exit(1) }
-+let config = SCStreamConfiguration()
-+config.capturesAudio = true; config.excludesCurrentProcessAudio = true; config.width = 64; config.height = 64
-+let stream = SCStream(filter: SCContentFilter(display: display, excludingWindows: []), configuration: config, delegate: nil)
-+try stream.addStreamOutput(loud, type: .audio, sampleHandlerQueue: DispatchQueue(label: "audio"))
-+try await stream.startCapture()
-+func spell(_ name: String) async {
-+    _ = loud.take()
-+    try? await Task.sleep(for: .seconds(4))
-+    print(String(format: "%@: the capture's loudness (RMS) %.4f", name, loud.take()))
-+}
-+await spell("1. no tap (the sound should play)")
-+let made = makeTap()
-+await spell("2. the muted tap (t
-```
-
-**File**: `Sources/SillHost/DarkenPolicy.swift` (modified, +355/-41)
-```diff
-@@ -27,19 +27,27 @@ import StreamProtocol
- ///   lift, unless a session that counts comes back meanwhile (one line each). If that departure also started the lock's
- ///   wait (no session at all left, Lock this Mac when the last device leaves on: `lockFollows`), the dark holds at its
- ///   end while the lock is under way (`lockHolds`: PrivacyPolicy's wait or confirmation pending), so the room never sees
--///   the desktop between the dark and the lock screen; never longer than `lockGrace` (the lock's 30 s) + `lockConfirm` +
--///   `holdSlack` after the departure (R0: the screen never stays dark). With no lock to follow (`lightsAtKey`), the
-+///   the desktop between the dark and the lock screen; never longer than `lockGrace` (the lock's longest wait, 30 s:
-+///   Wait before locking is 5 or 30 s, a drop's 30 whatever it says) + `lockConfirm` + `holdSlack` after the departure
-+///   (R0: the screen never stays dark). A lock after 5 s that comes before the dark's own 30 s leaves the black under
-+///   the lock screen until that wait ends. With no lock to follow (`lightsAtKey`), the
- ///   wait's hint says when the screen comes back, and a key or click on this Mac lights it at once and locks nothing:
- ///   the lock at a key is for while a device is connected. With a lock to follow, a key or click locks, as before.
--///   Whether a device left on purpose cannot be told without a change to the wire (a device's own Disconnect and its
--///   liveness check both close the connection cleanly, and the second reconnects), so every departure waits the same.
- ///   **The Virtual Desktop first** (2026-11-29; Noah: its wait "a choice in Settings of 5 or 30 seconds, with 5 as the
- ///   default", HostConfig.virtualDesktopWait): its grace and this wait start at the same departure, and macOS dims the
- ///   screens as it removes a display. So when the wait ends with no lock to hold for while Sill's own display goes
- ///   (`sillDisplayGoes`: its removal due within `displaysHold`, under way, or done less than `displaysReport` ago; the
- ///   coordinator's, VirtualDesktopLife's rule), the dark holds (`displaysHoldSince`, one line) until it has gone and the
- ///   displays have been still `displaysSettle` (`displaysSettling`: Sill.app's DisplayChanges), never longer than
- ///   `displaysHold` past the wait (R0). A key or click lights it at once then too. A display change alone never holds it.
-+/// - **A dropped connection** (rule 6, run 9; PR #400's known defect 1: with the 5 s wait, a connection that dropped
-+///   showed the desktop to the room until it came back): a departure is a leave only when the device ended its session
-+///   itself while the Mac still heard it and its link drained (`dropped`: StreamServer's `Departure`); then the wait is
-+///   Settings' choice. Any other (the Mac's own drop for silence or a stalled link, a timeout, an end after silence) is a
-+///   drop, and with Stay dark 30 seconds if a connection drops on (`coversDrops`) the black stays `dropWait`, the old
-+///   cover. How a connection ends on the wire tells nothing (a close with frames unread is a reset on macOS, as a crash
-+///   is); a device that ends its own session does it while it still pings four times a second. Either wait ends into the
-+///   Virtual Desktop first's hold, and an unlock here ends that hold as it ends the waits (rule 8, raw or settled).
- /// - **Someone at the Mac** (rule 7, `local`): while the windows are up and the Mac reads unlocked, a key or a click Sill
- ///   did not post (`ownEvent`: it carries neither `eventTag` nor Sill's own process as its source) asks `lock` with the
- ///   switch "A key or click on this Mac locks it" on (at most once per `lockConfirm`), and shows the hint; with it off,
-@@ -51,7 +59,26 @@ import StreamProtocol
- ///   Mac's own unless a paired device's input was posted at the locked screen within `remoteUnlockWindow` before it
- ///   (LockPolicy lets only a paired session type there); off console nothing is posted, so a return to the console is
- ///   always the Mac's own. The Mac's own: the windows lift and stay down until no session at all is connected, or a
--///   switch of darkening changes. The device's: the screen stays dark.
-+///   switch of darkening changes; with no session connected at that unlock (in the wait or the hold after the last
-+///   device left) the waits end and nothing is kept, so the next device to connect darkens as usual (Noah's test,
-+///   2026-12-08). The device's: the screen stays dark. Decided at the raw unlock (run 9, known defect
-+///   7: `raw`, SessionLock's every witness saying unlocked, the session dictionary included), not 2 s later at the
-+///   gate's settled one, which keeps the devices' view from flapping when macOS locks itself again just after a return
-+///   to the console; the person at the Mac has just unlocked. Witnesses that say locked again before the settle ends
-+///   take a takeback made then back (the black up again, under the lock screen).
-```
-
----
-
-### Incident Patch 3: `68859e39` (2026-12-08)
-**Commit Message**: CI: the build job's limit 60 minutes, not 30: set B's pure checks run past 26
-
-The pure checks step took 21 minutes on main (run of 1f1aaa3d) and was cancelled at
-26 minutes twice on this branch (runs 48012677182, 48011000558), before the iOS build.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/ci.yml` (modified, +3/-1)
-```diff
-@@ -55,7 +55,9 @@ jobs:
-     # with: macOS 27 with Xcode 27.0, Xcode_27.1_beta.app and a 27.2 beta, a public preview, in
-     # October 2026. macos-latest (macOS 26) has Xcode 26.6 at most. See docs/release-checklist.md.
-     runs-on: xcode-27
--    timeout-minutes: 30
-+    # 60 since set B (2026-12-08): the pure checks alone took 21 minutes on main and over 26 with set B's,
-+    # so the 30 this had cancelled the job before the iOS build.
-+    timeout-minutes: 60
-     steps:
-       - name: Check out
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+@@ -2,5 +2,6 @@
+ - **The cause**: the check's stand-in device started its `MessageReader` (`queue.async { reader.start() }` in `Device.dial`) before `Device.init` made the connection the session's (`link.connection = connection`). The reader asks `SessionLink.reads(c)` before its first read and stops for good at a no (MessageReader's contract), so when the device's queue ran first the device never read a word from the Mac: its offer was accepted, the answer never heard, the transfer sat in `offering` until `FilePolicy.answerWait` (60 s) ended it `noAnswer`. The failing run took 136 s, the passing one 75 s: the minute is that wait. Forcing the race (a 50 ms pause between the two lines) fails main's check every time (14 FAIL lines, from the first transfer on).
+ - **The fix**: `dial(mac, adopt:)` runs the adoption (the session's connection, a move without a fence, or the fenced hand-over) before the reader starts. Then every other place where the outcome hung on a race with the clock: the stand-in Mac rations the parts it reads from a device and the rooms it gives after its own (`Allowance`, 40 parts: 2.6 MB of 30 or 40) until a Cancel, a lock, a hold, a move, a shrink or a second send has acted, so the transfer is still running when it does (a 50 ms pause in `dial` let the 30 MB transfer finish before the move); the lanes test gives 5 parts an input (508 of 610 by the last), so the transfer outlasts the 100 inputs on any runner (it was `during >= 50`, now 100 of 100); a next offer or pick from the Mac waits for the hub to let the last transfer go (`FileHub.onRunning`) instead of a 1.1 s sleep, and one offer that had no wait at all (the second in "from-mac") now has it.
+ - **Left as they are**: the 1.1 s and 5.1 s sleeps before a device's next offer or pick are lower bounds the hub's own rules need (two offers a second, `FilePolicy.pickSpacing`), measured on the hub's clock after the test has seen the last one handled; the sleeps where a check is that nothing happens (after a hold, a cancel, the fence) can only pass wrongly on a slow runner, never fail. The "whole" test's `samples > 10` needs its 23 MB transfer to last 10 ms of 1 ms samples.
++- **Found in product code and left (a note for Noah)**: `DeviceFiles` stores each acknowledgement in the outgoing snapshot (`o.snapshot.acked = …`) before it decides whether 0.1 s has passed since the last publish, and the clock's look publishes only when `o.snapshot.acked != o.sender.ackedTotal`, which is then never true. So acknowledgements that come in a burst inside 0.1 s and then stop are not published until the next one: a transfer that stalls shows the progress it had up to 0.1 s earlier until it moves again or ends (seen here when the stand-in held its parts: the published count stayed 0 while 2.6 MB were acknowledged). Small on screen and outside this task; the check reads the sender's own count (`dev.acked`, from `DeviceFiles.progress`).
+ - **Product code**: nothing changed. `FilePolicy.answerWait` (60 s) is not too short: the device never read the answer at all. StreamClient makes a connection the session's before it starts reading it (startReading after `connection = c` or the hand-over), so the race was the check's own. The neighbours in set B (`files`, `recording`, `clipboard`, `pen`) are pure: every rule there takes `now` as an argument, no sleeps, no real timers.
+ - **Verified**: see the pull request's description (30 runs in a row under load, the mutants, run-all).
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #491** (2026-12-09): Settings › Permissions: Removable Volumes' row; iOS Info.plists name each key once (@Saffsanity)
-- **PR #490** (2026-12-09): Version 0.7.0 for both apps, the 0.7 release (@Saffsanity)
-- **PR #488** (2026-12-08): Tour: What's New covers 0.7's switches, and Trackpad mode's own card (on #487) (@Saffsanity)
-- **PR #487** (2026-12-08): 0.7, set B: recording to Files, files and photos both ways, Pencil pressure and tilt, pinch choices, clipboard images (@Saffsanity)
-- **PR #460** (2026-12-08): Virtual Desktop: its wait a choice in Settings, 5 or 30 seconds (5 by default) (@Saffsanity)
-- **PR #459** (2026-12-08): Privacy: the darkening's known defects, fixed or explained (on #400) (@Saffsanity)
+- **PR #524** (2026-12-15): Support page: what the mail taught, as troubleshooting steps (@Saffsanity)
+- **PR #523** (2026-12-15): Tip links: Buy Me a Coffee and Ko-fi wherever GitHub Sponsors is named (@Saffsanity)
+- **PR #516** (2026-12-14): Update FUNDING.yml with new sponsor links (@Saffsanity)
+- **PR #501** (2026-12-09): Version 0.7.1 for both apps, after the 0.7.0 release (@Saffsanity)
+- **PR #494** (2026-12-09): iOS release: a time limit on the export and the upload, and one safe retry of each (@Saffsanity)
+- **PR #493** (2026-12-09): device-files: the check no longer races the runner's speed (@Saffsanity)
 
 ---
 
@@ -2289,33 +1683,47 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge main (70896467: set B, the tour pass) into privacy-darken-fixes
+## X. device-files: under way read from the sender, not the throttled snapshot
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Saffsanity/sill. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Tests/checks/device-files/main.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Saffsanity/sill. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `508a2bda`: Merge main (70896467: set B, the tour pass) into privacy-darken-fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6429bea0`: device-files: under way read from the sender, not the throttled snapshot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/checks/device-files/main.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    # 60 since set B (2026-12-08): the pure checks alone took 21 minutes on main and over 26 with set B's,
-    # so the 30 this had cancelled the job before the iOS build.
-    timeout-minutes: 60
+    /// The running transfer's bytes acknowledged, from its sender. Not the last snapshot's: a snapshot goes out at most
+    /// every 0.1 s and the clock's look publishes only a count it has not stored yet, so acknowledgements that came in a
+    /// burst and then stopped (the stand-in holding its parts) may never show in one.
+    var acked: UInt64 { files.progress?.acked ?? 0 }
+    check(waitFor(20) { dev.acked >= 1_000_000 }, "under way: \(dev.acked)")
+    check(waitFor(20) { dev.last?.phase == .sending && dev.acked >= 500_000 }, "the next one under way")
+    check(waitFor(20) { dev.acked >= 1_000_000 }, "under way")
+    check(waitFor(20) { dev.snapshots.count > 0 && dev.last?.names == ["again.bin"] && dev.acked >= 1_000_000 }, "the next under way")
+    check(waitFor(20) { dev.acked >= 500_000 }, "under way")
+    check(waitFor(20) { dev.acked >= 500_000 }, "under way")
+    check(waitFor(20) { dev.snapshots.count > k && dev.acked >= 300_000 }, "under way")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-    timeout-minutes: 30
+    check(waitFor(20) { (dev.last?.acked ?? 0) >= 1_000_000 }, "under way: \(String(describing: dev.last?.acked))")
+    check(waitFor(20) { dev.last?.phase == .sending && (dev.last?.acked ?? 0) >= 500_000 }, "the next one under way")
+    check(waitFor(20) { (dev.last?.acked ?? 0) >= 1_000_000 }, "under way")
+    check(waitFor(20) { dev.snapshots.count > 0 && dev.last?.names == ["again.bin"] && (dev.last?.acked ?? 0) >= 1_000_000 }, "the next under way")
+    check(waitFor(20) { (dev.last?.acked ?? 0) >= 500_000 }, "under way")
+    check(waitFor(20) { (dev.last?.acked ?? 0) >= 500_000 }, "under way")
+    check(waitFor(20) { dev.snapshots.count > k && (dev.last?.acked ?? 0) >= 300_000 }, "under way")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `508a2bda` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6429bea0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
