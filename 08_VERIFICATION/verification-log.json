@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-CK1Y",
-    "timestamp": "2026-12-13T23:33:42.406Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "583344266cf6c41cee507bf6917c9b56a6febb6fddcf825e4e03b2379cae689e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-CNE3",
-    "timestamp": "2026-12-13T23:33:46.731Z",
-    "repository": "sqlpage/SQLPage",
-    "learningId": "learn-github-sqlpage-sqlpage",
-    "contentHash": "cfe0a0e68904d52115a74f15295192f23686cc36e6ac4656554866744569cdac",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-TVFV",
-    "timestamp": "2026-12-13T23:47:10.315Z",
-    "repository": "Aleph-Alpha/Bienenelfe-1",
-    "learningId": "learn-huggingface-aleph-alpha-kolibri-1",
-    "contentHash": "38aaec41aadff9ee2dae14b15b0cd01e0e1ca571db2a408efff667d7e968456b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-U3FG",
     "timestamp": "2026-12-13T23:47:20.668Z",
     "repository": "bridgecrewio/checkov",
@@ -7490,6 +7445,51 @@
     "repository": "meshery/meshery",
     "learningId": "learn-github-meshery-meshery",
     "contentHash": "e7e513f584b2dd64f777cc06f40bf836009e2e71925dd7920fb079e81b6edb26",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-WIUI",
+    "timestamp": "2026-12-16T04:04:30.954Z",
+    "repository": "erkamyaman/rust-anything",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "b054fb521383524d9bc70615f11d2cf643433fc7e4be3399d374a797ebbcb658",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-WM1N",
+    "timestamp": "2026-12-16T04:04:35.099Z",
+    "repository": "nitrojs/nitro",
+    "learningId": "learn-github-nitrojs-nitro",
+    "contentHash": "871aaa0fce764c1312812baa3da17876248cf97ad768731e142354669b0b9c3a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-WNNG",
+    "timestamp": "2026-12-16T04:04:37.180Z",
+    "repository": "Jarvis322/macos-sysdata",
+    "learningId": "learn-github-jarvis322-macos-sysdata",
+    "contentHash": "df758ba1ad12552220a52f475877aae65ec5a386abee92bc44260ccdfae1f033",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

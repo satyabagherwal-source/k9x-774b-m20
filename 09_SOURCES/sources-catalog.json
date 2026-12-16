@@ -2023,10 +2023,10 @@
     "repository": "nitrojs/nitro",
     "platform": "github",
     "sourceUrl": "https://github.com/unjs/nitro",
-    "sourceVersion": "a8929855",
+    "sourceVersion": "666c03f1",
     "license": "NOASSERTION",
-    "contentHash": "0f52f4c8a37d48a3c51edf76df0cc611667e4887fc071d19af7e0029f7c838be",
-    "lastHarvestedAt": "2026-12-08T01:41:07.060Z",
+    "contentHash": "871aaa0fce764c1312812baa3da17876248cf97ad768731e142354669b0b9c3a",
+    "lastHarvestedAt": "2026-12-16T04:04:35.105Z",
     "learningId": "learn-github-nitrojs-nitro"
   },
   "unjs-h3": {
@@ -11933,10 +11933,10 @@
     "repository": "Jarvis322/macos-sysdata",
     "platform": "github",
     "sourceUrl": "https://github.com/Jarvis322/macos-sysdata",
-    "sourceVersion": "780a8ad8",
+    "sourceVersion": "761801bb",
     "license": "NOASSERTION",
-    "contentHash": "498fbb56d2f6ee449e9a1cd02637b9bf416625745b931e14d169325ed4a8c4a9",
-    "lastHarvestedAt": "2026-12-06T04:07:18.901Z",
+    "contentHash": "df758ba1ad12552220a52f475877aae65ec5a386abee92bc44260ccdfae1f033",
+    "lastHarvestedAt": "2026-12-16T04:04:37.185Z",
     "learningId": "learn-github-jarvis322-macos-sysdata"
   },
   "hf-nvidia-nvidia-nemotronlabs-re-use": {
@@ -12913,10 +12913,10 @@
     "repository": "erkamyaman/rust-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/rust-anything",
-    "sourceVersion": "8b2b69ba",
+    "sourceVersion": "82b64aba",
     "license": "MIT",
-    "contentHash": "5dfcb65297c6c8e1eda23a4b76d10b574f8ab620f9e9e177e3e61a44b11b3526",
-    "lastHarvestedAt": "2026-12-14T15:34:12.172Z",
+    "contentHash": "b054fb521383524d9bc70615f11d2cf643433fc7e4be3399d374a797ebbcb658",
+    "lastHarvestedAt": "2026-12-16T04:04:30.959Z",
     "learningId": "learn-github-erkamyaman-rust-anything"
   },
   "hf-akhaliq-minimax-h3-image-character-swap": {

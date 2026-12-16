@@ -19295,3 +19295,6 @@
 | `CYCLE-20261216-0NJK` | `2026-12-16T03:39:44.048Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14299, Rule 14300, Rule 14301` | Yes (`96213bb3...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T03:40:25.770Z` | `fastify-fastify` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-AED44545` [Domain H] | Yes (`15088f1f...`) |
 | `CYCLE-20261216-H8CV` | `2026-12-16T03:52:37.519Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14302` | Yes (`e7e513f5...`) |
+| `CYCLE-20261216-WIUI` | `2026-12-16T04:04:30.954Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14303` | Yes (`b054fb52...`) |
+| `CYCLE-20261216-WM1N` | `2026-12-16T04:04:35.099Z` | `nitrojs/nitro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14304` | Yes (`871aaa0f...`) |
+| `CYCLE-20261216-WNNG` | `2026-12-16T04:04:37.180Z` | `Jarvis322/macos-sysdata` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14305` | Yes (`df758ba1...`) |

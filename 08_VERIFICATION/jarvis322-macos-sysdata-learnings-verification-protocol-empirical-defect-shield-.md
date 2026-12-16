@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-06T04:07:25.874Z",
+  "timestamp": "2026-12-16T04:04:45.188Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-jarvis322-macos-sysdata-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jarvis322-macos-sysdata-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-06T04:07:25.874Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T04:04:45.188Z`  
 > **Learning ID**: `LEARN-EVO-jarvis322-macos-sysdata-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md`  
 > **Source**: github ([https://github.com/Jarvis322/macos-sysdata](https://github.com/Jarvis322/macos-sysdata))  
-> **Source Version**: `780a8ad8`  
+> **Source Version**: `761801bb`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T04:07:17.376Z  
+> **Timestamp**: 2026-12-16T04:04:35.356Z  
 > **Learning ID**: `learn-github-jarvis322-macos-sysdata`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Jarvis322/macos-sysdata](https://github.com/Jarvis322/macos-sysdata))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T04:07:17.370Z  
+> **Harvest Timestamp**: 2026-12-16T04:04:35.348Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: See what is really inside macOS System Data and delete it item by item. A free menu bar app that explains every category and shows each command before it runs.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2452 stars
+- **Stars / Engagement**: 2513 stars
 
 ---
 
@@ -330,9 +330,12 @@ extension Recovery {
         let id = item.id
 
         // Logs, temporary files and memory images: nothing reads them back.
-        if id.hasPrefix("log-") || id.hasPrefix("temp-") || id == "sys-vm" || id.hasPrefix("sim-unavailable-") {
+        if id.hasPrefix("log-") || id.hasPrefix("temp-") || id == "sys-vm" {
             return .notNeeded
         }
+        // Its apps and their data would be back with its runtime; deleted,
+        // they are not.
+        if id.hasPrefix("sim-unavailable-") { return .gone }
 
         if localCaches.contains(id) || id.hasPrefix("jetbrains-caches-") || id.hasPrefix("android-studio-cache-")
             || id.hasPrefix("fcp-renders-") || id.hasPrefix("xcode-deriveddata-") || id == "xcode-DerivedData"
@@ -379,13 +382,72 @@ import ServiceManagement
 @MainActor
 @Observable
 final class ScanModel {
-    private(set) var items: [StorageItem] = []
-    private(set) var isScanning = false
+    /// Per-row observable selection and busy flags so ticking one checkbox or
+    /// reclaiming one row only invalidates that row instead of the entire list.
+    @MainActor
+    @Observable
+    final class RowState {
+        var isSelected: Bool
+        var isBusy: Bool
+
+        init(isSelected: Bool, isBusy: Bool) {
+            self.isSelected = isSelected
+            self.isBusy = isBusy
+        }
+    }
+
+    /// Per-category observable fold and header-selection flags so toggling one
+    /// category never invalidates sibling category cards.
+    @MainActor
+    @Observable
+    final class CategoryState {
+        var isCollapsed: Bool
+        var isSelected: Bool
+
+        init(isCollapsed: Bool, isSelected: Bool) {
+            self.isCollapsed = isCollapsed
+            self.isSelected = isSelected
+        }
+    }
+
+    private(set) var items: [StorageItem] = [] {
+        didSet {
+            visibleRevision += 1
+            listRevision += 1
+            syncCategorySelectionStates()
+        }
+    }
+    private(set) var isScanning = false {
+        didSet {
+            if isScanning != oldValue { listRevision += 1 }
+        }
+    }
     private(set) var hasScanned = false
     private(set) var freeBytes: Int64 = DiskSize.freeSpace()
     private(set) var capacityBytes: Int64 = DiskSize.capacity()
     private(set) var reclaimedBytes: Int64 = 0
-    private(set) var busyItemIDs: Set<String> = []
+    /// Items being deleted or shrunk right now.
+    private(set) var busyItemIDs: Set<String> = [] {
+        didSet {
+            guard busyItemIDs != oldValue else { return }
+            syncRowBusyStates(previously: oldValue.union(_queuedItemIDs))
+        }
+    }
+    /// Items in a delete still waiting for the one before it. Shown as busy,
+    /// so a queued delete does not look like nothing happened, but kept apart
+    /// from `busyItemIDs`, which a batch reads as "another delete has it".
+    private(set) var queuedItemIDs: Set<String> = [] {
+        didSet {
+            guard queuedItemIDs != oldValue else { return }
+            syncRowBusyStates(previously: _busyItemIDs.union(oldValue))
+        }
+    }
+    /// How many queued batches hold each item, so one finishing does not
+    /// clear an item another batch still waits to delete.
+    @ObservationIgnored private var queuedCounts: [String: Int] = [:]
+
+    /// Everything a row or button should show as in progress.
+    var pendingItemIDs: Set<String> { busyItemIDs.union(queuedItemIDs) }
     /// Short description of what the scan is doing right now.
     private(set) var phase = ""
     /// How far through the probes the scan is. The window shows the count
@@ -401,19 +463,41 @@ final class ScanModel {
     private(set) var purgeableBytes: Int64 = DiskSize.purgeableSpace()
     private(set) var lastScan: Date?
     /// Items the user chose not to see again. Persisted; ids are path-based.
-    private(set) var hiddenIDs: Set<String>
+    private(set) var hiddenIDs: Set<String> {
+        didSet {
+            visibleRevision += 1
+            listRevision += 1
+            syncCategorySelectionStates()
+        }
+    }
     /// Answers about a row that need the disk: whether its folder can be
-    /// expanded, and whether it can be shrunk. They used to be worked out
-    /// while the view was built, once per row and per redraw, so a scroll
-    /// that laid rows out again was also making filesystem calls. The disk
-    /// changes between scans far less often than the list redraws.
+    /// expanded, whether it can be shrunk, and its precomputed age in days.
+    /// Precomputed off the main thread during scans so SwiftUI body passes
+    /// never issue filesystem syscalls or Calendar math while scrolling.
     @ObservationIgnored private var rowFacts: [String: RowFacts] = [:]
+    @ObservationIgnored private var rowStates: [String: RowState] = [:]
+    @ObservationIgnored private var categoryStates: [StorageCategory: CategoryState] = [:]
+    @ObservationIgnored private var visibleRevision = 0
+    @ObservationIgnored private var listRevision = 0
+    @ObservationIgnored private var visibleCache: (
+        revision: Int, items: [StorageItem],
+        safe: Int64, review: Int64, manual: Int64, measured: Int64
+    )?
+    @ObservationIgnored private var listedCache: (
+        revision: Int, items: [StorageItem],
+        categories: [(category: StorageCategory, items: [StorageItem], total: Int64)],
+        selectableByCategory: [StorageCategory: [String]],
+        listedSafeIDs: Set<String>
+    )?
     var selectedIDs: Set<String> = [] {
         // A plan ends the moment the selection stops being it. Checking only
         // at read time kept an empty plan ("nothing here can be freed") alive
         // whenever nothing was ticked, so its Clear button did nothing.
         didSet {
+            guard selectedIDs != oldValue else { return }
             if let plan = spacePlan, selectedIDs != Set(plan.items.map(\.id)) { spacePlan = nil }
+            syncRowSelectionStates(oldValue: oldValue)
+            syncCategorySelectionStates()
         }
     }
     /// Narrows the list to matching items. The selection survives it: ticking
@@ -429,6 +513,8 @@ final class ScanModel {
         didSet {
             guard filterText != oldValue else { return }
             selectionAnchorID = nil
+            listRevision += 1
+            syncCategorySelectionStates()
         }
     }
     /// Categories folded shut. It lives here rather than in the view because
@@ -438,6 +524,7 @@ final class ScanModel {
         didSet {
             guard collapsedCategories != oldValue else { return }
             selectionAnchorID = nil
+            syncCategoryCollapsedStates(oldValue: oldValue)
         }
     }
     /// Narrows the list to the items Shrink is offered for. Shrink lives on
@@ -448,6 +535,8 @@ final class ScanModel {
         didSet {
             guard showsOnlyShrinkable != oldValue else { return }
             selectionAnchorID = nil
+            listRevision += 1
+            syncCategorySelectionStates()
             if showsOnlyShrinkable {
                 collapsedCategories.subtract(shrinkableItems.map(\.category))
             }
@@ -460,9 +549,16 @@ final class ScanModel {
     private(set) var history = ScanHistory.load()
     /// Bumped whenever `history` is replaced, so the answers derived from it
     /// can be kept instead of walking the log again for every redraw.
-    @ObservationIgnored private var historyRevision = 0
+    @ObservationIgnored private(set) var historyRevision = 0
+    /// Bumped whenever the row facts are forgotten or replaced. Tracked, and
+    /// read by every question answered from them: a Shrink that finds its
+    /// folder already compressed changes nothing else a view observes, and
+    /// its row and the "can be stored compressed" card stayed as they were.
+    private(set) var rowFactsRevision = 0
     @ObservationIgnored private var growthCache: (revision: Int, value: [StorageCategory: Int64])?
     @ObservationIgnored private var weeklyChangeCache: (revision: Int, value: Int64?)?
+    @ObservationIgnored private var itemChangeCache: (revision: Int, value: [String: Int64])?
+    @ObservationIgnored private var itemSeriesCache: (revision: Int, value: [String: [Int64]])?
     /// Whether scans and deletions are written down at all. On by default:
     /// the app already knows everything the log holds, and without it the
     /// list cannot say anything about change. Turning it off deletes the file.
@@ -480,7 +576,10 @@ final class ScanModel {
     /// range is how the untouched things get selected, which is safer than a
     /// button that ticks them all on the person's behalf.
     var sortOrder: SortOrder = SortOrder(rawValue: UserDefaults.standard.string(forKey: ScanModel.sortKey) ?? "") ?? .size {
-        didSet { UserDefaults.standard.set(sortOrder.rawValue, forKey: Self.sortKey) }
+        didSet {
+            UserDefaults.standard.set(sortOrder.rawValue, forKey: Self.sortKey)
+            if sortOrder != oldValue { listRevision += 1 }
+        }
     }
     /// Whether the app puts an icon in the menu bar at all. With it off the
     /// app lives in its window, and the Dock is what reopens it.
@@ -488,66 +587,7 @@ final class ScanModel {
         didSet { UserDefaults.standard.set(showsMenuBarIcon, forKey: Self.menuBarIconKey) }
     }
     /// What the menu bar shows at rest.
-    var menuBarContent: MenuBarContent = MenuBarContent(rawValue: UserDefaults.standard.string(forKey: ScanModel.menuBarKey) ?? "") ?? .systemData {
-        didSet { UserDefaults.standard.set(menuBarContent.rawValue, forKey: Self.menuBarKey) }
-    }
-    /// Send Safe items to the Trash instead of deleting them outright, so a
-    /// delete can be undone until the Trash is emptied. Off by default: Safe
-    /// items regenerate, and trashing them frees no space until the Trash goes.
-    var movesSafeToTrash: Bool = UserDefaults.standard.bool(forKey: ScanModel.safeToTrashKey) {
-        didSet { UserDefaults.standard.set(movesSafeToTrash, forKey: Self.safeToTrashKey) }
-    }
-    /// Ask for Touch ID, an Apple Watch or the Mac's password before a delete
-    /// confirmed in the window runs. Off by default.
-    var requiresAuthenticationToDelete: Bool = UserDefaults.standard.bool(forKey: ScanModel.authenticationKey) {
-        didSet { UserDefaults.standard.set(requiresAuthenticationToDelete, forKey: Self.authenticationKey) }
-    }
-    /// The category a growth notification was about, set when it is opened.
-    /// The history view reads it to say which items made that category grow.
-    var growthFocus: StorageCategory?
-    /// Whether items marked Review are deleted outright instead of going to
-    /// the Trash first. Chosen in the confirmation, where it is shown next to
-    /// what it does, and remembered. Off by default: the Trash is the undo.
-    var deletesReviewItemsImmediately: Bool = UserDefaults.standard.bool(forKey: ScanModel.reviewImmediatelyKey) {
-        didSet { UserDefaults.standard.set(deletesReviewItemsImmediately, forKey: Self.reviewImmediatelyKey) }
-    }
-    /// Also look for projects on plugged-in drives. Off by default.
-    var scansExternalDrives: Bool = UserDefaults.standard.bool(forKey: ExternalVolumes.preferenceKey) {
-        didSet { UserDefaults.standard.set(scansExternalDrives, forKey: ExternalVolumes.preferenceKey) }
-    }
-    var errorMessage: String?
-    /// Set when a delete gave back less than it removed and local snapshots
-    /// are why. The notice explains it; this puts the way out next to it
-    /// instead of leaving the person to find the row.
-    var offersSnapshotCleanup = false
-    /// Failures collected during one batch, shown together when it ends.
-    @ObservationIgnored private var failures: [String] = []
-    /// Whether anything in this batch was trashed rather than deleted. The
-    /// Trash frees nothing until it is emptied, which the notice already says.
-    @ObservationIgnored private var anythingWentToTheTrash = false
-    /// Items deleted while a scan was still running, kept out of its results.
-    @ObservationIgnored private var deletedDuringScan: Set<String> = []
-    /// Non-error feedback, such as "moved to the Trash".
-    var notice: String?
-    /// When each item was last shrunk, so the button does not come back
-    /// until the folder has been written to since.
-    private var shrunkDates: [String: Date] =
-        (UserDefaults.standard.dictionary(forKey: ScanModel.shrunkKey) as? [String: Date]) ?? [:]
-
-    /// False for the headless modes and the Shortcuts actions, which run a
-    /// model of their own and must not overwrite what the widget shows.
-    @ObservationIgnored private let scansAutomatically: Bool
-
-    private static let hiddenKey = "hiddenItemIDs"
-    private static let shrunkKey = "shrunkItemDates"
-    private static let sortKey = "sortOrder"
-    private static let historyKey = ScanHistory.enabledKey
-    private static let menuBarKey = "menuBarContent"
-    /// Read by the app scene too, which needs `@AppStorage` to notice the
-    /// change: an app scene does not track this model the way a view does.
-    static let menuBarIconKey = "showsMenuBarIcon"
-    private static let safeToTrashKey = "movesSafeToTrash"
-    private static let a
+    var menuBarContent:
 ```
 
 ### Core Architecture Module: `Sources/SysDataMenu/Model/SpacePlan.swift`
@@ -702,7 +742,7 @@ enum Safety: Sendable {
     }
 }
 
-enum ReclaimAction: Sendable {
+enum ReclaimAction: Sendable, Equatable {
     case removePaths([URL])
     case emptyDirectories([URL])
     case pruneOlderThan(URL, days: Int)
@@ -810,7 +850,10 @@ enum ReclaimAction: Sendable {
     }
 }
 
-struct StorageItem: Identifiable, Sendable {
+/// Equatable over every field: rows compare items to skip redraws, and a row
+/// kept because its size and name matched held on to the old item's paths
+/// in the closures its Delete, Reveal and Shrink buttons run.
+struct StorageItem: Identifiable, Sendable, Equatable {
     let id: String
     let category: StorageCategory
     let name: String
@@ -882,8 +925,12 @@ struct StorageItem: Identifiable, Sendable {
 
     /// Whole days since anything inside changed.
     var idleDays: Int? {
+        idleDays(relativeTo: .now)
+    }
+
+    func idleDays(relativeTo now: Date) -> Int? {
         guard let lastModified else { return nil }
-        return Calendar.current.dateComponents([.day], from: lastModified, to: .now).day.map { max($0, 0) }
+        return Calendar.current.dateComponents([.day], from: lastModified, to: now).day.map { max($0, 0) }
     }
 
     /// Short "untouched for" phrase, or nil when the item is too recent to be
@@ -899,13 +946,7 @@ struct StorageItem: Identifiable, Sendable {
         guard days >= 14 else { return nil }
         let months = days / 30
         let years = days / 365
-        if years >= 1 { return years == 1 ? L("1 year idle") : L("%lld years idle", years) }
-        if months >= 1 { return months == 1 ? L("1 month idle") : L("%lld months idle", months) }
-        return L("%lld days idle", days)
-    }
-
-    /// Every location this item accounts for, so the catch-all scan can skip it.
-    var claimedURLs: [U
+        if year
 ```
 
 ### Core Architecture Module: `Sources/SysDataMenu/Probes/AIModelProbes.swift`
@@ -1120,7 +1161,7 @@ import Foundation
 /// dot-folders. Known ones get a name and a safety level; anything else over
 /// the threshold is listed generically so nothing large stays invisible.
 struct DeveloperToolProbe: StorageProbe {
-    private struct Known {
+    private struct Known: Sendable {
         let path: String
         let name: String
         let detail: String
@@ -1157,7 +1198,9 @@ struct DeveloperToolProbe: StorageProbe {
         Known(".sdkman/candidates", "SDKMAN toolchains", "`sdk install` again.", .review),
         Known("miniconda3", "Miniconda", "Conda environments and packages.", .review),
         Known("anaconda3", "Anaconda", "Conda environments and packages.", .review),
-        Known(".conda/pkgs", "Conda package cache", "Downloaded packages.", .safe, tool: ("conda", ["clean", "--all", "-y"])),
+        // `conda clean --all` works on every package cache conda knows, so it can
+        // free more than this one folder; it keeps packages environments use.
+        Known(".conda/pkgs", "Conda package cache", "Downloaded packages. conda clean --all also clears unused packages from conda's other package caches.", .safe, tool: ("conda", ["clean", "--all", "-y"])),
         Known(".m2/repository", "Maven repository", "Downloaded jars. Re-fetched on the next build.", .safe),
         // Only the cache: the rest of ~/.ivy2 holds `sbt publishLocal`
         // artifacts that exist nowhere else, and the credentials file sbt's
@@ -1211,46 +1254,45 @@ struct DeveloperToolProbe: StorageProbe {
     private static let threshold = 100 * ProbeSupport.megabyte
 
     func probe() async -> [StorageItem] {
-        var items: [StorageItem] = []
         var claimedTopLevel: Set<String> = Self.coveredTopLevel
         var claimedCache: Set<String> = ["uv", "huggingface", "torch"]
 
+        var knownToMeasure: [Known] = []
         for entry in Self.known {
+            Self.claim(entry, into: &claimedTopLevel, &claimedCache)
+            if entry.reports { knownToMeasure.append(entry) }
+        }
+
+        let hiddenFolders = URL.home.children(includeHidden: true)
+            .filter { $0.isDirectory && $0.lastPathComponent.hasPrefix(".") && !claimedTopLevel.contains($0.lastPathComponent) }
+        let cacheFolders = URL.home(".cache").children(includeHidden: true)
+            .filter { $0.isDirectory && !claimedCache.contains($0.lastPathComponent) }
+
+        async let knownItems = ProbeSupport.items(for: knownToMeasure) { entry in
             let url = URL.home(entry.path)
-            if !entry.reports {
-                Self.claim(entry, into: &claimedTopLevel, &claimedCache)
-                continue
-            }
             let action: ReclaimAction
             if let tool = entry.tool, let executable = Shell.which(tool.name) {
                 action = .command(executable: executable, arguments: tool.arguments)
             } else {
                 action = .removePaths([url])
             }
-            if let item = await ProbeSupport.directoryItem(
+            return await ProbeSupport.directoryItem(
                 id: "tool-\(entry.path)", category: entry.category, name: entry.name, detail: entry.detail,
                 url: url, safety: entry.safety, action: action, minimumBytes: 10 * ProbeSupport.megabyte
-            ) {
-                items.append(item)
-            }
-            Self.claim(entry, into: &claimedTopLevel, &claimedCache)
+            )
         }
 
-        for folder in URL.home.children(includeHidden: true)
-        where folder.isDirectory && folder.lastPathComponent.hasPrefix(".") && !claimedTopLevel.contains(folder.lastPathComponent) {
-            if let item = await ProbeSupport.directoryItem(
+        async let hiddenItems = ProbeSupport.items(for: hiddenFolders) { folder in
+            await ProbeSupport.directoryItem(
                 id: "tool-hidden-\(folder.lastPathComponent)", category: .tools,
                 name: "Hidden folder \(folder.lastPathComponent)",
                 detail: "Not recognised by this app. Usually a tool's data or cache; check what created it.",
                 url: folder, safety: .review, action: .removePaths([folder]), minimumBytes: Self.threshold
-            ) {
-                items.append(item)
-            }
+            )
         }
 
-        for folder in URL.home(".cache").children(includeHidden: true)
-        where folder.isDirectory && !claimedCache.contains(folder.lastPathComponent) {
-            if let item = await ProbeSupport.directoryItem(
+        async let cacheItems = ProbeSupport.items(for: cacheFolders) { folder in
+            await ProbeSupport.directoryItem(
                 id: "tool-cache-\(folder.lastPathComponent)", category: .tools,
                 name: "Cache: \(folder.lastPathComponent)",
                 detail: "~/.cache entry. Usually a cache, but some tools keep downloaded models or their own data here.",
@@ -1258,11 +1300,10 @@ struct DeveloperToolProbe: StorageProbe {
                 // (Whisper) and even chats (older LM Studio), and Safe rows are
                 // what the unattended clean deletes without asking.
                 url: folder, safety: .review, action: .removePaths([folder]), minimumBytes: Self.threshold
-            ) {
-                items.append(item)
-            }
+            )
         }
 
+        let items = await knownItems + hiddenItems + cacheItems
         return items.sorted { ($0.sizeBytes ?? 0) > ($1.sizeBytes ?? 0) }
     }
 }
@@ -1273,16 +1314,7 @@ struct DeveloperToolProbe: StorageProbe {
 /// over the threshold that no other item accounts for. This is the safety net
 /// that keeps the inventory complete on machines with software this app has
 /// never heard of.
-struct LargeFolderProbe: StorageProbe {
-    let claimed: [URL]
-
-    private static let roots: [URL] = [
-        .home,
-        URL(fileURLWithPath: "/Library"),
-        URL(fileURLWithPath: "/private/var"),
-        URL(fileURLWithPath: "/opt"),
-        URL(fileURLWithPath: "/usr/local"),
-        URL(fileURLWithPath
+s
 ```
 
 ### Core Architecture Module: `Sources/SysDataMenu/Probes/DeveloperProbes.swift`
@@ -1322,12 +1354,39 @@ struct SimulatorProbe: StorageProbe {
     private let root = URL.home("Library/Developer/CoreSimulator")
 
     func probe() async -> [StorageItem] {
+        let sharedDyld = root.appending(path: "Caches/dyld")
+        let systemDyld = URL(fileURLWithPath: "/Library/Developer/CoreSimulator/Caches/dyld")
+
+        async let devicesJSON = ProbeSupport.json(xcrun, ["simctl", "list", "devices", "-j"])
+        async let sharedDyldBytes: Int64 = sharedDyld.exists ? DiskSize.allocated(at: sharedDyld) : 0
+        async let systemDyldItem = ProbeSupport.directoryItem(
+            id: "sim-system-dyld",
+            category: .simulators,
+            name: "System dyld cache",
+            detail: "One shared cache per installed runtime, built by CoreSimulator. Protected by macOS: it goes away with its runtime, not on its own.",
+            url: systemDyld,
+            safety: .manual,
+            action: .manual("Delete the runtime it belongs to (Simulator runtimes above), or:\nxcrun simctl runtime delete <UUID>\nThe cache is rebuilt when the runtime is installed again."),
+            minimumBytes: 50 * ProbeSupport.megabyte
+        )
+
         var items: [StorageItem] = []
         var cacheDirectories: [URL] = []
         var cacheBytes: Int64 = 0
         var deviceCount = 0
 
-        if let json = await ProbeSupport.json(xcrun, ["simctl", "list", "devices", "-j"]),
+        struct AvailableDevice: Sendable {
+            let name: String
+            let udid: String
+            let runtimeName: String
+            let data: URL
+            let dataSize: Int64?
+            let caches: [URL]
+        }
+
+        var availableDevices: [AvailableDevice] = []
+
+        if let json = await devicesJSON,
            let byRuntime = json["devices"] as? [String: [[String: Any]]] {
             for (runtime, devices) in byRuntime {
                 for device in devices {
@@ -1343,9 +1402,13 @@ struct SimulatorProbe: StorageProbe {
                             id: "sim-unavailable-\(udid)",
                             category: .simulators,
                             name: "Unavailable: \(name)",
-                            detail: "Its runtime (\(runtimeName)) is no longer installed, so this device can never boot.",
+                            // Review, not Safe: "unavailable" also means a runtime
+                            // that is installed but not mounted right now, and
+                            // reinstalling one brings its devices and their app
+                            // data back.
+                            detail: "Its runtime (\(runtimeName)) is not available, so this device cannot boot until that runtime is installed again. Deleting it removes its apps and their data.",
                             sizeBytes: dataSize,
-                            safety: .safe,
+                            safety: .review,
                             action: .command(executable: xcrun, arguments: ["simctl", "delete", udid]),
                             revealURL: URL(fileURLWithPath: dataPath)
                         ))
@@ -1357,69 +1420,68 @@ struct SimulatorProbe: StorageProbe {
                     let deviceCaches = [data.appending(path: "Library/Caches"), data.appending(path: "tmp")]
                         .filter(\.exists)
                     cacheDirectories += deviceCaches
-                    var deviceCacheBytes: Int64 = 0
-                    for directory in deviceCaches { deviceCacheBytes += await DiskSize.allocated(at: directory) }
-                    cacheBytes += deviceCacheBytes
-                    // The device's caches are their own row above; counted in
-                    // the erase row as well, the total said the same bytes twice.
-                    let eraseBytes = dataSize.map { max($0 - deviceCacheBytes, 0) }
-
-                    // Erasing keeps the device, so an erased one comes back on
-                    // the next scan at a few megabytes and reads as a delete
-                    // that did not happen. Below this there is nothing to reset.
-                    if let eraseBytes, eraseBytes < 100 * ProbeSupport.megabyte { continue }
-
-                    items.append(StorageItem(
-                        id: "sim-erase-\(udid)",
-                        category: .simulators,
-                        name: "Erase \(name)",
-                        detail: "Resets this \(runtimeName) simulator to factory state. Installed apps and their data are lost.",
-                        sizeBytes: eraseBytes,
-                        safety: .review,
-                        action: .eraseSimulator(udid: udid),
-                        revealURL: data
+                    availableDevices.append(AvailableDevice(
+                        name: name, udid: udid, runtimeName: runtimeName,
+                        data: data, dataSize: dataSize, caches: deviceCaches
                     ))
                 }
             }
         }
 
-        let sharedDyld = root.appending(path: "Caches/dyld")
+        let measuredDevices = await withTaskGroup(of: (Int64, StorageItem?).self) { group in
+            for device in availableDevices {
+                group.addTask {
+                    var deviceCacheBytes: Int64 = 0
+                    for directory in device.caches {
+                        deviceCacheBytes += await DiskSize.allocated(at: directory)
+                    }
+                    let eraseBytes = device.dataSize.map { max($0 - deviceCacheBytes, 0) }
+                    if let eraseBytes, eraseBytes < 100 * ProbeSupport.megabyte {
+                        return (deviceCacheBytes, nil)
+                    }
+                    let item = StorageItem(
+                        id: "sim-erase-\(device.udid)",
+                        category: .simulators,
+                        name: "Erase \(device.name)",
+                        detail: "Resets this \(device.runtimeName) simulator to factory state. Installed apps and their data are lost.",
+                        sizeBytes: eraseBytes,
+                        safety: .review,
+                        action: .eraseSimulator(udid: device.udid),
+                        revealURL: device.data
+                    )
+                    return (deviceCacheBytes, item)
+                }
+            }
+            var totalDeviceCache: Int64 = 0
+            var deviceItems: [StorageItem] = []
+            for await (bytes, item) in group {
+                totalDeviceCache += bytes
+                if let item { deviceItems.append(item) }
+            }
+            return (totalDeviceCache, deviceItems)
+        }
+        cacheBytes += measuredDevices.0
+        items += measuredDevices.1
+
         if sharedDyld.exists {
             cacheDirectories.append(sharedDyld)
-            cacheBytes += await DiskSize.allocated(at: sharedDyld)
+            cacheBytes += await sharedDyldBytes
         }
 
-        if !cacheDirectories.isEmpty {
-            let total = cacheBytes
-            if total > 0 {
-                items.insert(StorageItem(
-                    id: "sim-caches",
-                    category: .simulators,
-                    name: "Device caches (\(deviceCount) devices)",
-                    detail: "Per-device Caches and tmp plus the shared dyld cache. Rebuilt on the next boot.",
-                    sizeBytes: total,
-                    safety: .safe,
-                    action: .steps([.shutdownSimulators, .emptyDirectories(cacheDirectories)]),
-                    revealURL: root.appending(path: "Devices")
-                ), at: 0)
-            }
+        if !cacheDirectories.isEmpty, cacheBytes > 0 {
+            items.insert(StorageItem(
+                id: "sim-caches",
+                category: .simulators,
+                name: "Device caches (\(deviceCount) devices)",
+                detail: "Per-device Caches and tmp plus the shared dyld cache. Rebuilt on the next boot.",
+                sizeBytes: cacheBytes,
+                safety: .safe,
+                action: .steps([.shutdownSimulators, .emptyDirectories(cacheDirectories)]),
+                revealURL: root.appending(path: "Devices")
+            ), at: 0)
         }
 
-        // macOS refuses to unlink anything under this folder, even for root
-        // (verified on macOS 26: rm as uid 0 returns EPERM on an empty
-        // subdirectory). Only CoreSimulator's own daemon can remove it, which
-        // happens when the runtime it belongs to is deleted.
-        let systemDyld = URL(fileURLWithPath: "/Library/Developer/CoreSimulator/Caches/dyld")
-        if let item = await ProbeSupport.directoryItem(
-            id: "sim-system-dyld",
-            category: .simulators,
-            name: "System dyld cache",
-            detail: "One shared cache per installed runtime, built by CoreSimulator. Protected by macOS: it goes away with its runtime, not on its own.",
-            url: systemDyld,
-            safety: .manual,
-            action: .manual("Delete the runtime it belongs to (Simulator runtimes above), or:\nxcrun simctl runtime delete <UUID>\nThe cache is rebuilt when the runtime is installed again."),
-            minimumBytes: 50 * ProbeSupport.megabyte
-        ) {
+        if let item = await systemDyldItem {
             items.append(item)
         }
 
@@ -1431,13 +1493,14 @@ struct SimulatorProbe: StorageProbe {
 
 struct RuntimeProbe: StorageProbe {
     func probe() async -> [StorageItem] {
-        guard let json = await ProbeSupport.json(xcrun, ["simctl", "runtime", "list", "-j"]) else { return [] }
-        // Which runtime each installed SDK builds against, and which runtimes
-        // still have a simulator on them. Either answer missing means nothing
-        // is claimed about use at all: "unused" has to be known, not guessed.
-        let chosenBuilds = await ProbeSupport.json(xcrun, ["simctl", "runtime", "match", "list", "-j"])
-            .map(Self.chosenBuilds)
-        let devices = await ProbeSupport.json(xcrun, ["simctl", "list", "devices", "-j"])?["devices"] as? [String: [Any]]
+        // Run all three simctl queries concurrently; a scan runs each once.
+        async let runtimeJSON = ProbeSupport.json(xcrun, ["simctl", "runtime", "list", "-j"])
+        async let matchJSON = ProbeSupport.json(xcrun, ["simctl", "runtime", "match", "list", "-j"])
+        async let devicesJSON = ProbeSupport.json(xcrun, ["simctl", "list", "devices", "-j"])
+
+        guard let json = await runtimeJSON else { return [] }
+        let chosenBuilds = await matchJSON.map(Self.chosenBuilds)
+        let devices = await devicesJSON?["devices"] as? [String: [Any]]
 
         return json.compactMap { identifier, value -> StorageItem? in
             guard let runtime = value as? [String: Any],
@@ -1464,27 +1527,7 @@ struct RuntimeProbe: StorageProbe {
             return StorageItem(
                 id: "runtime-\(identifier)",
                 category: .runtimes,
-                name: unused ? "\(platform) \(version) (\(build)) · unused" : "\(platform) \(version) (\(build))",
-                detail: detail,
-                sizeBytes: size,
-                safety: .review,
-                action: .command(executable: xcrun, arguments: ["simctl", "runtime", "delete", identifier]),
-                revealURL: (runtime["path"] as? String).map { URL(fileURLWithPath: $0) },
-                lastModified: lastUsedAt
-            )
-        }
-        .sorted { ($0.sizeBytes ?? 0) > ($1.sizeBytes ?? 0) }
-    }
-
-    /// The runtime builds the installed SDKs are matched to, from
-    /// `simctl runtime match list -j`.
-    static func chosenBuilds(from match: [String: Any]) -> Set<String> {
-        Set(match.values.compactMap { ($0 as? [String: Any])?["chosenRuntimeBuild"] as? String })
-    }
-
-    /// A runtime no installed SDK is matched to, with no simulator on it, is
-    /// one nothing on this Mac can reach: building for the platform picks a
-    /// different one, and there i
+                name: unused ? "\(platform)
 ```
 
 
@@ -1519,33 +1562,430 @@ struct RuntimeProbe: StorageProbe {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `48df971d` (2026-12-03)
-**Commit Message**: fix(scripts): read the DMG attributes before grepping
+### Incident Patch 1: `29feadb3` (2026-12-10)
+**Commit Message**: fix(reclaim): bound stuck deletes, spot locked files
 
-With pipefail, grep -q can exit before GetFileInfo finishes writing,
-and the SIGPIPE then fails the whole check. ShellCheck 0.12 flags it
-(SC2337) and stopped the release.
+Deletes run one batch at a time, so one that never ends held every
+later delete and the daily scan behind it:
+- a timeout now signals the whole process group, so a shim's child
+  stops too instead of keeping its lock;
+- the password dialog gives up after 20 minutes;
+- unattended runs give a command 2 minutes instead of 10.
 
-**File**: `scripts/make-dmg.sh` (modified, +1/-1)
+An unattended delete also checked only that folders were writable, so
+a locked file stopped it halfway and left the folder partly deleted
+and listed at its old size. Locked entries now keep the folder whole.
+
+**File**: `Sources/SysDataMenu/Model/ScanModel.swift` (modified, +5/-1)
 ```diff
-@@ -65,7 +65,7 @@ hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$mount" "$dmg" >/dev
- check_image() {
-   codesign --verify --deep --strict "$mount/$app_name.app" &&
-   [ -d "$mount/$name.app" ] &&
--  GetFileInfo -a "$mount/$name.app" | grep -q V &&
-+  grep -q V <<<"$(GetFileInfo -a "$mount/$name.app")" &&
-   [ "$(readlink "$mount/Applications")" = "/Applications" ] &&
-   [ -f "$mount/.background.tiff" ]
- }
+@@ -1403,8 +1403,12 @@ final class ScanModel {
+         }
+         let before = DiskSize.freeSpace()
+         do {
++            // A run nobody watches — no password allowed — gives a stuck
++            // command two minutes, not ten: the daily scan and any delete
++            // the person starts wait behind it.
+             let movedToTrash = try await Reclaimer.perform(
+-                action, preferTrash: toTrash, allowsAdministrator: allowsAdministrator
++                action, preferTrash: toTrash, allowsAdministrator: allowsAdministrator,
++                commandTimeout: allowsAdministrator ? .seconds(600) : .seconds(120)
+             )
+             recordReclaimed(affected, freeBefore: before, movedToTrash: movedToTrash)
+         } catch {
+```
+
+**File**: `Sources/SysDataMenu/Services/Reclaimer.swift` (modified, +23/-7)
+```diff
+@@ -40,6 +40,16 @@ enum Reclaimer {
+ 
+     /// Whether `action` cleans uv's cache, by `uv cache clean` or, when uv is
+     /// not on the search path, by emptying the folder itself.
++    /// What a command stopped by its timeout reports, in place of the
++    /// nothing it printed.
++    static func stopped(after limit: Duration) -> CommandResult {
++        CommandResult(
++            status: SIGTERM,
++            output: L("It was still running after %lld minutes, so it was stopped. Another program may be holding it; try again once that one has finished.",
++                      max(Int(limit.components.seconds / 60), 1))
++        )
++    }
++
+     static func touchesUVCache(_ action: ReclaimAction) -> Bool {
+         let cache = uvCache.standardizedFileURL.path
+         switch action {
+@@ -98,11 +108,7 @@ enum Reclaimer {
+             let command = ([executable] + arguments).joined(separator: " ")
+             let result = try await Shell.run(executable, arguments, timeout: commandTimeout)
+             if result.timedOut {
+-                throw CommandError(command: command, result: CommandResult(
+-                    status: SIGTERM,
+-                    output: L("It was still running after %lld minutes, so it was stopped. Another program may be holding it; try again once that one has finished.",
+-                              Int(commandTimeout.components.seconds / 60))
+-                ))
++                throw CommandError(command: command, result: Self.stopped(after: commandTimeout))
+             }
+             guard result.succeeded else {
+                 throw CommandError(command: command, result: result)
+@@ -113,7 +119,7 @@ enum Reclaimer {
+             guard allowsAdministrator else { throw NeedsAdministrator() }
+             let result = try await Shell.runPrivileged(script)
+             guard result.succeeded else {
+-                throw CommandError(command: script, result: result)
++                throw CommandError(command: script, result: result.timedOut ? Self.stopped(after: Shell.privilegedTimeout) : result)
+             }
+             return false
+ 
+@@ -164,13 +170,23 @@ enum Reclaimer {
+         ) else { return true }
+         if !fileManager.isWritableFile(atPath: root.path) { return true }
+         for case let url as URL in walk {
++            // A locked file (Finder's Locked, `chflags uchg`) sits in a
++            // writable folder yet stops `removeItem` halfway through the tree.
++            if isLocked(url) { return true }
+             let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
+             guard values?.isDirectory == true, values?.isSymbolicLink != true else { continue }
+             if !fileManager.isWritableFile(atPath: url.path) { return true }
+         }
+         return false
+     }
+ 
++    private static func isLocked(_ url: URL) -> Bool {
++        var info = stat()
++        guard lstat(url.path, &info) == 0 else { return false }
++        let locks = UInt32(UF_IMMUTABLE | UF_APPEND | SF_IMMUTABLE | SF_APPEND)
++        return info.st_flags & locks != 0
++    }
++
+     private static func isSymlink(_ url: URL) -> Bool {
+         (try? url.resourceValues(forKeys: [.isSymbolicLinkKey]))?.isSymbolicLink == true
+     }
+@@ -213,7 +229,7 @@ enum Reclaimer {
+         let script = "rm -rf " + needsRoot.map { Shell.shellQuote($0.path) }.joined(separator: " ")
+         let result = try await Shell.runPrivileged(script)
+         guard result.succeeded else {
+-            throw CommandError(command: script, result: result)
++            throw CommandError(command: script, result: result.timedOut ? stopped(after: Shell.privilegedTimeout) : result)
+         }
+         return trashed
+     }
+```
+
+**File**: `Sources/SysDataMenu/Services/Shell.swift` (modified, +16/-3)
+```diff
+@@ -107,11 +107,11 @@ enum Shell {
+         let deadline = timeout.map { limit in
+             let item = DispatchWorkItem {
+                 timedOut.withLock { $0 = true }
+-                kill(pid, SIGTERM)
++                signalGroup(of: pid, SIGTERM)
+                 // A program that ignores SIGTERM — a wedged daemon client —
+                 // would otherwise hold `waitUntilExit` for good.
+                 DispatchQueue.global(qos: .userInitiated).asyncAfter(deadline: .now() + terminationGrace) {
+-                    if !exited.withLock({ $0 }) { kill(pid, SIGKILL) }
++                    if !exited.withLock({ $0 }) { signalGroup(of: pid, SIGKILL) }
+                 }
+             }
+             let seconds = Double(limit.components.seconds) + Double(limit.components.attoseconds) / 1e18
+@@ -143,13 +143,26 @@ enum Shell {
+         )
+     }
+ 
++    /// Signals the program and everything it started. `Process` makes the
++    /// program the leader of its own group; a shim that runs the real tool as
++    /// a child (a version manager's) left that child running after a timeout,
++    /// still holding the lock the retry then waited for.
++    private static func signalGroup(of pid: pid_t, _ signal: Int32) {
++        if kill(-pid, signal) != 0 { kill(pid, signal) }
++    }
++
++    /// Long enough for a password typed after a while and a large delete as
++    /// root; short enough that a dialog lost behind other windows does not
++    /// hold every later delete and the daily scan behind it for good.
++    static let privilegedTimeout: Duration = .seconds(20 * 60)
++
+     /// Runs a shell snippet as root through the system authorization dialog.
+     static func runPrivileged(_ script: String) async throws -> CommandResult {
+         let escaped = script
+             .replacingOccurrences(of: "\\", with: "\\\\")
+             .replacingOccurrences(of: "\"", with: "\\\"")
+         let source = "do shell script \"\(escaped)\" with administrator privileges"
+-        return try await run("/usr/bin/osascript", ["-e", source])
++        return try await run("/usr/bin/osascript", ["-e", source], timeout: privilegedTimeout)
+     }
+ 
+     /// Finds a tool the way a login shell would, without depending on the
+```
+
+**File**: `Tests/SysDataMenuTests/StuckReclaimTests.swift` (added, +51/-0)
+```diff
+@@ -0,0 +1,51 @@
++import Darwin
++import Foundation
++import Testing
++@testable import SysDataMenu
++
++/// Deletes that could hang or end halfway without saying so.
++@Suite struct StuckReclaimTests {
++    /// A timeout stops what the program started too. A shim that ran the real
++    /// tool as a child left it running, holding the lock the retry then
++    /// waited for.
++    @Test func aTimeoutStopsTheProgramsChildren() async throws {
++        let folder = FileManager.default.temporaryDirectory.appending(path: "sysdata-group-\(UUID().uuidString)")
++        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
++        defer { try? FileManager.default.removeItem(at: folder) }
++        let pidFile = folder.appending(path: "child.pid")
++
++        let result = try await Shell.run(
++            "/bin/bash", ["-c", "sleep 60 & echo $! > '\(pidFile.path)'; wait"],
++            timeout: .seconds(1)
++        )
++        #expect(result.timedOut)
++
++        let child = try #require(pid_t(String(contentsOf: pidFile, encoding: .utf8)
++            .trimmingCharacters(in: .whitespacesAndNewlines)))
++        // Reaped by launchd once orphaned; give the signal a moment to land.
++        var alive = true
++        for _ in 0..<50 where alive {
++            alive = kill(child, 0) == 0
++            if alive { try await Task.sleep(for: .milliseconds(100)) }
++        }
++        if alive { kill(child, SIGKILL) }
++        #expect(!alive, "the child the program started outlived the timeout")
++    }
++
++    /// An unattended delete must not stop halfway at a locked file and leave
++    /// the folder partly gone, still listed at its old size.
++    @Test func aLockedFileKeepsTheFolderWholeWithoutAnAdministrator() throws {
++        let folder = FileManager.default.temporaryDirectory.appending(path: "sysdata-locked-\(UUID().uuidString)")
++        let locked = folder.appending(path: "b/locked.txt")
++        try FileManager.default.createDirectory(at: locked.deletingLastPathComponent(), withIntermediateDirectories: true)
++        try Data("keep".utf8).write(to: folder.appending(path: "a.txt"))
++        try Data("keep".utf8).write(to: locked)
++        #expect(chflags(locked.path, UInt32(UF_IMMUTABLE)) == 0)
++        defer {
++            chflags(locked.path, 0)
++            try? FileManager.default.removeItem(at: folder)
++        }
++
++        #expect(Reclaimer.containsEntryNeedingRoot(folder))
++    }
++}
+```
+
+---
+
+### Incident Patch 2: `c293520a` (2026-12-10)
+**Commit Message**: test(list): take the quietest CPU window
+
+The idle check measured one 0.6 s window and failed now and then while
+other suites loaded the machine. The livelock it guards against keeps
+every window busy, so the quietest of three still catches it.
+
+**File**: `Tests/SysDataMenuTests/ScrollListPerformanceTests.swift` (modified, +13/-6)
+```diff
+@@ -129,16 +129,23 @@ import Testing
+         // Let the resize layout settle before measuring idle main-thread CPU.
+         RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.6))
+ 
+-        let cpuBefore = Self.currentThreadCPUTime()
+-        let wallBefore = Date()
+-        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.6))
+-        let cpuElapsed = Self.currentThreadCPUTime() - cpuBefore
+-        let wallElapsed = max(Date().timeIntervalSince(wallBefore), 0.001)
++        // The quietest of three windows: the livelock this guards against
++        // keeps every window busy, while other suites running in parallel
++        // can load any single one.
++        var quietest = Double.infinity
++        for _ in 0..<3 where quietest >= 0.2 {
++            let cpuBefore = Self.currentThreadCPUTime()
++            let wallBefore = Date()
++            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.6))
++            let cpuElapsed = Self.currentThreadCPUTime() - cpuBefore
++            let wallElapsed = max(Date().timeIntervalSince(wallBefore), 0.001)
++            quietest = min(quietest, cpuElapsed / wallElapsed)
++        }
+ 
+         window.close()
+         window.contentView = nil
+ 
+-        #expect(cpuElapsed / wallElapsed < 0.2)
++        #expect(quietest < 0.2)
+     }
+ 
+     @Test func isolatedRowAndCategoryStatesStaySynchronized() {
+```
+
+---
+
+### Incident Patch 3: `62ad3a1f` (2026-12-10)
+**Commit Message**: fix(walker): measure folders beyond PATH_MAX
+
+Every walker opens a directory by its full path, and open(2) refuses a
+path longer than PATH_MAX, so anything nested that deep counted as an
+empty folder. When open fails with ENAMETOOLONG, open the directory in
+pieces with openat, each under the limit. Paths within the limit, all
+but a few on a real disk, still take the single open they took before,
+so the recursion and the helper hand-off are unchanged.
+
+**File**: `Sources/SysDataMenu/Services/FastWalker.swift` (modified, +40/-5)
+```diff
+@@ -187,6 +187,41 @@ enum FastWalker {
+         return fstat(fd, &st) != 0 || st.st_dev == rootDev
+     }
+ 
++    /// Opens a directory the walk reached, by its full path. A path longer
++    /// than `PATH_MAX`, which open(2) refuses, is opened in pieces with
++    /// openat(2), each short enough, so a deeply nested folder is measured
++    /// instead of silently counting as empty.
++    private static func openDirectory(_ path: UnsafePointer<CChar>) -> Int32 {
++        let flags = O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC
++        let fd = open(path, flags)
++        guard fd < 0, errno == ENAMETOOLONG else { return fd }
++
++        let length = strlen(path)
++        let limit = Int(PATH_MAX) - 1
++        var dirFD = AT_FDCWD
++        var start = 0
++        while start < length {
++            var end = length
++            if end - start > limit {
++                // Cut at the last slash that keeps the piece under the limit.
++                end = start + limit
++                while end > start && path[end] != CChar(UInt8(ascii: "/")) { end -= 1 }
++            }
++            guard end > start else {
++                if dirFD != AT_FDCWD { close(dirFD) }
++                return -1
++            }
++            var piece = Array(UnsafeBufferPointer(start: path + start, count: end - start))
++            piece.append(0)
++            let next = openat(dirFD, piece, flags)
++            if dirFD != AT_FDCWD { close(dirFD) }
++            guard next >= 0 else { return -1 }
++            dirFD = next
++            start = end + 1
++        }
++        return dirFD
++    }
++
+     /// Reads the next batch of entries. A read a signal interrupted is
+     /// retried, and so is one `EAGAIN` per batch; either used to end the
+     /// directory as if it were empty. Other failures return `count == -1`
+@@ -497,7 +532,7 @@ enum FastWalker {
+ 
+         let fd = pathBuf.withUnsafeBufferPointer { buf -> Int32 in
+             buf.baseAddress!.withMemoryRebound(to: CChar.self, capacity: buf.count) { cStr in
+-                open(cStr, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
++                openDirectory(cStr)
+             }
+         }
+         guard fd >= 0 else { return MeasureAccum() }
+@@ -687,7 +722,7 @@ enum FastWalker {
+         if progress?.isAbandoned == true { return }
+         let fd = pathBuf.withUnsafeBufferPointer { buf -> Int32 in
+             buf.baseAddress!.withMemoryRebound(to: CChar.self, capacity: buf.count) { cStr in
+-                open(cStr, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
++                openDirectory(cStr)
+             }
+         }
+         guard fd >= 0 else { return }
+@@ -1101,7 +1136,7 @@ enum FastWalker {
+         helperSlot: inout HelperSlot
+     ) -> Int64 {
+         if progress?.isAbandoned == true { return 0 }
+-        let fd = dirPath.withCString { open($0, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC) }
++        let fd = dirPath.withCString { openDirectory($0) }
+         guard fd >= 0 else { return 0 }
+         if !isOnDevice(fd, rootDev) && !isSameVolume(dirPath, rootVolumeID: rootVolumeID) {
+             close(fd)
+@@ -1294,7 +1329,7 @@ enum FastWalker {
+         if progress?.isAbandoned == true { return }
+         let fd = pathBuf.withUnsafeBufferPointer { buf -> Int32 in
+             buf.baseAddress!.withMemoryRebound(to: CChar.self, capacity: buf.count) {
+-                open($0, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
++                openDirectory($0)
+             }
+         }
+         guard fd >= 0 else { return }
+@@ -1603,7 +1638,7 @@ enum FastWalker {
+             let dirPath = queue[qIdx]
+             qIdx += 1
+ 
+-            let fd = dirPath.withCString { open($0, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC) }
++            let fd = dirPath.withCString { openDirectory($0) }
+             guard fd >= 0 else { continue }
+             guard isOnDevice(fd, rootDev) else {
+                 close(fd)
+```
+
+**File**: `Tests/SysDataMenuTests/FastScanTests.swift` (modified, +50/-0)
+```diff
+@@ -336,6 +336,56 @@ import Testing
+         #expect(FastWalker.measure(at: target).bytes >= 500_000)
+     }
+ 
++    /// open(2) refuses a path longer than `PATH_MAX`, and the walkers open
++    /// every directory by its full path, so a deeply nested folder counted
++    /// as empty.
++    @Test func filesBeyondPathMaxAreMeasured() throws {
++        let fm = FileManager.default
++        let root = fm.temporaryDirectory.appending(path: "sysdata-deep-\(UUID().uuidString)")
++        try fm.createDirectory(at: root, withIntermediateDirectories: true)
++        defer { Self.removeDeepTree(root) }
++
++        // mkdirat from each new directory, since the full path soon exceeds
++        // what mkdir(2) accepts.
++        let component = String(repeating: "d", count: 200)
++        var fd = open(root.path, O_RDONLY | O_DIRECTORY)
++        try #require(fd >= 0)
++        var depthPath = root.path
++        for _ in 0..<8 {
++            try #require(mkdirat(fd, component, 0o755) == 0)
++            let next = openat(fd, component, O_RDONLY | O_DIRECTORY)
++            close(fd)
++            try #require(next >= 0)
++            fd = next
++            depthPath += "/" + component
++        }
++        #expect(depthPath.utf8.count > Int(PATH_MAX))
++        let fileFD = openat(fd, "deep.bin", O_WRONLY | O_CREAT, 0o644)
++        close(fd)
++        try #require(fileFD >= 0)
++        let payload = [UInt8](repeating: 0x44, count: 300_000)
++        let written = payload.withUnsafeBytes { write(fileFD, $0.baseAddress, $0.count) }
++        var st = stat()
++        fstat(fileFD, &st)
++        close(fileFD)
++        try #require(written == payload.count)
++        let onDisk = Int64(st.st_blocks) * 512
++
++        #expect(FastWalker.measure(at: root).bytes == onDisk)
++        let sizes = FastWalker.directorySizes(under: root, maxDepth: 1)
++        #expect(sizes[DiskSize.realPath(root.path)] == onDisk)
++        let latest = FastWalker.latestModificationDate(in: root, skippingNames: [])
++        #expect(latest != nil)
++    }
++
++    private static func removeDeepTree(_ url: URL) {
++        let process = Process()
++        process.executableURL = URL(fileURLWithPath: "/bin/rm")
++        process.arguments = ["-rf", url.path]
++        guard (try? process.run()) != nil else { return }
++        process.waitUntilExit()
++    }
++
+     private static func hdiutil(_ arguments: [String]) -> Bool {
+         let process = Process()
+         process.executableURL = URL(fileURLWithPath: "/usr/bin/hdiutil")
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #36** (closed): feat(scan): add disk-validated cross-scan cache with open-handle detection (@lzuliuyun)
+- **PR #35** (2026-12-09): feat(scan): accelerate scans with getattrlistbulk, parallel probes, and FSEvents binary cache (@lzuliuyun)
+- **PR #34** (2026-12-09): fix(ui): eliminate macOS 26 scroll livelock and optimize long-list rendering (@lzuliuyun)
+- **PR #33** (2026-12-09): fix(window): eliminate main-thread CPU spin and layout thrashing (@lzuliuyun)
 - **PR #30** (2026-11-12): fix(menu-bar): make the icon switch take effect from the window (@MaiwulanjiangMaiming)
 - **PR #29** (2026-11-12): perf(window): stop re-laying out the list on every hover and fold (@MaiwulanjiangMaiming)
-- **PR #23** (closed): fix(localization): declare CFBundleLocalizations so macOS 27 matches non-English languages (@Souitou-iop)
-- **PR #22** (2026-09-25): fix(localization): declare packaged languages in the app bundle (@VailElla)
-- **PR #19** (2026-09-07): feat(i18n): add Simplified Chinese localization (@Mavlan)
-- **PR #18** (closed): fix: avoid inventory layout crashes while scanning and scrolling (@dzy1997)
 
 ---
 
@@ -1565,31 +2005,35 @@ and the SIGPIPE then fails the whole check. ShellCheck 0.12 flags it
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. scripts): read the DMG attributes before grepping
+## X. reclaim): bound stuck deletes, spot locked files
 
 **RULE**:
-When implementing operations in `scripts/make-dmg.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Jarvis322/macos-sysdata. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Sources/SysDataMenu/Model/ScanModel.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Jarvis322/macos-sysdata. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `48df971d`: scripts): read the DMG attributes before grepping. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `29feadb3`: reclaim): bound stuck deletes, spot locked files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/make-dmg.sh`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/SysDataMenu/Model/ScanModel.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-  grep -q V <<<"$(GetFileInfo -a "$mount/$name.app")" &&
+            // A run nobody watches — no password allowed — gives a stuck
+            // command two minutes, not ten: the daily scan and any delete
+            // the person starts wait behind it.
+                action, preferTrash: toTrash, allowsAdministrator: allowsAdministrator,
+                commandTimeout: allowsAdministrator ? .seconds(600) : .seconds(120)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-  GetFileInfo -a "$mount/$name.app" | grep -q V &&
+                action, preferTrash: toTrash, allowsAdministrator: allowsAdministrator
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `48df971d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `29feadb3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

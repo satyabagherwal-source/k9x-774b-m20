@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T03:52:47.941Z",
+  "last_updated": "2026-12-16T04:04:46.387Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T03:09:40.430Z",
@@ -1383,7 +1383,7 @@
       "staged_for_review": 1
     },
     "unjs-nitro-learnings.md": {
-      "processed_at": "2026-12-08T01:41:25.742Z",
+      "processed_at": "2026-12-16T04:04:42.933Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3013,7 +3013,7 @@
       "staged_for_review": 0
     },
     "jarvis322-macos-sysdata-learnings.md": {
-      "processed_at": "2026-12-06T04:07:25.416Z",
+      "processed_at": "2026-12-16T04:04:44.634Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3458,7 +3458,7 @@
       "staged_for_review": 0
     },
     "erkamyaman-rust-anything-learnings.md": {
-      "processed_at": "2026-12-14T15:34:27.703Z",
+      "processed_at": "2026-12-16T04:04:41.388Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4928,7 +4928,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11205,
+  "total_dossiers_evaluated": 11208,
   "total_canonical_promoted": 998,
-  "total_staged_for_review": 8366
+  "total_staged_for_review": 8369
 }

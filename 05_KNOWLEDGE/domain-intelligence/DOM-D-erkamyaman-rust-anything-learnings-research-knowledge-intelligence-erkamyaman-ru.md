@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-10T11:13:11.441Z",
+  "timestamp": "2026-12-16T04:04:41.698Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-erkamyaman-rust-anything-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [erkamyaman-rust-anything-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-10T11:13:11.441Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T04:04:41.698Z`  
 > **Learning ID**: `LEARN-EVO-erkamyaman-rust-anything-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from erkamyaman-rust-anything-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `43c0a4c4`  
+> **Source Version**: `82b64aba`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T11:12:52.474Z  
+> **Timestamp**: 2026-12-16T04:04:29.185Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T11:12:52.469Z  
+> **Harvest Timestamp**: 2026-12-16T04:04:29.027Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 15800 stars
+- **Stars / Engagement**: 16939 stars
 
 ---
 
@@ -1947,11 +1947,11 @@ pub fn is_default_this_binding(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2078** (2026-12-10): **C++: Unsuccessful port of JavaScriptCore, failed at the first step**
-  *Symptoms*: ### What happened  i gave claude code the JSCore checkout from the webkit repository (https://github.com/webkit/webkit). and it said the following: "I haven't started porting or launched any agents. Before splitting this across agents, I need you to choose an approach, because rust-anything can't port JavaScriptCore the way its normal process expects." followed by "What I found  - Size: this checkout's JavaScriptCore is about 1.14 million lines of C++. It also needs WTF (605k lines), the LLInt interpreter written in offlineasm (22.7k lines), the Ruby assembler that builds it (13k), Python code generators (12.5k) and built-in functions written in JS (3.5k). It has several JIT tiers (Baseline, DFG, FTL/B3/Air, the Wasm compilers and the regex JIT). There is a built jsc at WebKitBuild/JSCOnly/Release/bin/jsc. The JSTests folder isn't in this checkout. - rust-anything doesn't support C++. analyze --whole-app treated the code as C and read only the header files:   - 1,992 of 2,014 files failed to parse.   - It found no good first units to port.   - It marked 26 core folders (runtime/, parser/, bytecode/, heap/, jit/, dfg/, wasm/…) as "keep in the original".   - It took the program for a server, because of the remote inspector socket.   - It listed 1,078 decisions, mostly side effects of the wrong language. I won't walk you through those.    So its per-unit check (record, diff, gate) can't compare C++ engine code against the original. I won't claim that check passed for any engine 
+- **Issue #2356** (2026-12-14): **A Python unit on top of another: size never leaves the gated one out, N_ fails clippy, and a module dict written by an export is not noticed**
+  *Symptoms*: ### What happened  Three problems met while porting a Python package one module at a time, each module a unit, a unit on top of another taking it as a path dependency with `default-features = false`.  1. **`size` never leaves a gated dependency out.** `gated_crate` (`src/gate.rs`) reads    `last["stamp"]["port"]` and `last["stamp"]["at"]` from the dependency's `last-gate.json`, but    `gate` saves `GateOutcome`, whose `stamp` is `#[serde(flatten)]`: the file has `port` and    `at` at the top level. So a dependency whose own gate passed is never recognized, and the    upper unit's `size` counts it whole, its generated bindings included. Expected: the dependency    named "gated rust-anything crate ... not counted", as `a_gated_rust_anything_crate_is_named_and_left_out_of_size_while_its_gate_holds`    describes; that test writes the file by hand with a nested `stamp`, so it passes. 2. **The bindings of an export whose name ends in `_` fail clippy.** gettext's `N_` is `n_` in    Rust, and `lib_rs` (`src/codegen_py.rs`) generates `n__inner` and `n__py`. rustc's    `non_snake_case` lint rejects them, so `cargo clippy --all-targets -- -D warnings`, which    `gate` runs, fails on generated code. Expected: the generated `lib.rs` passes clippy. The    Wasm, C-ABI and FFI bindings in `src/codegen.rs` also write `{name}_inner`, so a TypeScript    `N_` probably fails the same way (read in the code, not run); `src/codegen_c.rs` already    allows `non_snake_case` on the C structs it generat
 
-- **Issue #2044** (2026-12-09): **gate --held-out-seed passes without replaying anything while known-failures.txt lists a failing case**
-  *Symptoms*: ## What is wrong  `gate_with` refuses `--held-out-seed` together with `--held-out-cases 0`, "so a seed left in a script never passes for a replay that did not happen" ([`src/gate.rs:1963-1969`](https://github.com/erkamyaman/rust-anything/blob/e32dd51937f6eb96ac5b86f71469b4d2be82b6ee/src/gate.rs#L1963-L1969)).  But when `known-failures.txt` has a listed case that still fails, the held-out check is skipped for every function and passes ([`src/gate.rs:2571-2584`](https://github.com/erkamyaman/rust-anything/blob/e32dd51937f6eb96ac5b86f71469b4d2be82b6ee/src/gate.rs#L2571-L2584)). So `--held-out-seed 12345`, given to replay a held-out failure, is accepted, the gate passes, and nothing is replayed. This is what #1250 closed for `--held-out-cases 0`, now coming back through known failures.  A related gap: one listed case in one function also turns off held-out inputs for every other function in the unit.  ```sh mkdir -p even/src && cd even echo '{"name":"even","private":true,"type":"module"}' > package.json cat > src/even.ts <<'EOF' export function isEven(n: number): boolean {   return n % 2 === 0 } EOF rust-anything bridge . src/even.ts --kind napi cat > rust/even-rs/src/port.rs <<'EOF' #![forbid(unsafe_code)]  pub fn is_even(n: f64) -> Result<bool, String> {     Ok((n as i64) % 2 == 0) } EOF rust-anything record rust/even-rs && rust-anything build rust/even-rs rust-anything diff rust/even-rs --write-known-failures | grep '^wrote' rust-anything gate rust/even-rs --held-out-seed 1234
+- **Issue #2353** (2026-12-14): **Java import comments can misclassify project BigDecimal as the JDK type**
+  *Symptoms*: ### What happened  Java project imports are scanned as source lines when deciding whether an unqualified `BigDecimal` is a project class or `java.math.BigDecimal`. A trailing `//` or `/* */` comment makes a real project import invisible. Conversely, a line that looks like an import inside a multi-line block comment or text block can be counted as real code.  The result is the wrong blocker and bridge guidance for methods that use `BigDecimal`.  ### How to reproduce  Create `Fees.java`:  ```java import com.acme.BigDecimal; // project value  public class Fees {     public static BigDecimal fee() {         return BigDecimal.current();     } } ```  Run:  ```text rust-anything analyze . --lang java --include '**' ```  The same false JDK classification occurs with a trailing `/* project value */` comment. The inverse happens when `import com.acme.BigDecimal;` appears only inside a multi-line block comment while the real import is `java.math.BigDecimal`: the project class is reported even though it was never imported.  ### Output  Current output for the reproduction identifies the type as the JDK value:  ```text fee stays in Java: uses `java.math.BigDecimal`, an immutable JDK value ```  Expected output identifies the imported project class:  ```text fee stays in Java: uses the class `BigDecimal` ```  ### rust-anything version  rust-anything 6.0.0, main 3ae0b7b8  ### Language being ported  Java  ### Environment  macOS arm64, stable Rust 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1968,386 +1968,336 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c9da27f4` (2026-12-10)
-**Commit Message**: fix(python): count time.process_time, thread_time and clock_gettime as clock reads (#2103)
+### Incident Patch 1: `229f3ff8` (2026-12-15)
+**Commit Message**: Take #2418’s updated argument checks and clean up unique MCP fixtures on failure
 
-**File**: `CHANGELOG.md` (modified, +4/-0)
+**File**: `src/mcp.rs` (modified, +2/-2)
 ```diff
-@@ -2,6 +2,10 @@
+@@ -5185,7 +5185,8 @@ mod tests {
  
- ## Unreleased
+     #[test]
+     fn the_profile_tool_imports_a_pprof_profile_like_the_cli() {
+-        let dir = crate::app::temp_dir("mcp-pprof").unwrap();
++        let scratch = crate::harness::Scratch(crate::app::temp_dir("mcp-pprof").unwrap());
++        let dir = scratch.path();
+         std::fs::write(
+             dir.join("calc.py"),
+             "def run(x):\n    return step(x)\ndef step(x):\n    return x + 1\n",
+@@ -5259,7 +5260,6 @@ mod tests {
+             prefix["structuredContent"]["code"], "invalid_arguments",
+             "{prefix}"
+         );
+-        std::fs::remove_dir_all(&dir).unwrap();
+     }
  
-+- Python: `bridge` and `analyze` count `time.process_time`, `time.thread_time`,
-+  `time.clock_gettime` and their `_ns` forms as clock reads, as they already did `time.monotonic`
-+  and `time.perf_counter`. Before, an export that took nothing and returned one of them came out
-+  ready and `bridge` scaffolded it, though its one recorded case is one moment.
- - A comment inside a Go, PHP, Ruby or C# parameter list is no longer read as a parameter. Go
-   read it as a parameter of an empty type, PHP and Ruby as an unknown parameter kind and C# as
-   `params`, so the function stayed in its language; a C# record or constructor with such a
+     #[test]
 ```
 
-**File**: `src/lang/effects.rs` (modified, +20/-0)
+---
+
+### Incident Patch 2: `9ef1da2d` (2026-12-15)
+**Commit Message**: fix(mcp): allow every source language for pprof imports and classify argument clashes
+
+**File**: `docs/tools.md` (modified, +5/-3)
 ```diff
-@@ -459,6 +459,13 @@ fn clock_and_random(lang: Lang) -> &'static [&'static str] {
-             "time.monotonic_ns(",
-             "time.perf_counter(",
-             "time.perf_counter_ns(",
-+            // The CPU time of the process or thread, and any clock by id.
-+            "time.process_time(",
-+            "time.process_time_ns(",
-+            "time.thread_time(",
-+            "time.thread_time_ns(",
-+            "time.clock_gettime(",
-+            "time.clock_gettime_ns(",
-             "os.urandom(",
-             // An aliased import (`from time import time as now_s`) is not seen here: this list
-             // reads the text, and `now_s(` names nothing it knows. `analyze` resolves the alias.
-@@ -3608,6 +3615,19 @@ mod tests {
-             let code = format!("def f():\n    return {body}\n");
-             assert!(reason(Lang::Python, &[], &code).is_some(), "{body}");
+@@ -152,15 +152,17 @@ Runs the built port against recorded cases.
+ 
+ Tool `profile` · CLI `rust-anything profile`
+ 
+-Run a real workload (a command: node or python3 script, `go test -bench`, java, ruby) under the language's profiler and rank the repository's hot functions by inclusive time, with their callers, call counts and advice: what to port together, and which loops to batch (`bridge` with `batch`). Compiled JavaScript whose script names a source map (`//# sourceMappingURL=`, tsc's `sourceMap`) is reported at the TypeScript source and line the map gives; `source_maps` lists each such script with its sources, why one could not be used, and sources edited since the build. Profile before porting: leaf functions called one at a time are slower in Rust.
++Run a real workload (a command: node or python3 script, `go test -bench`, java, ruby) under the language's profiler and rank the repository's hot functions by inclusive time, with their callers, call counts and advice: what to port together, and which loops to batch (`bridge` with `batch`). Compiled JavaScript whose script names a source map (`//# sourceMappingURL=`, tsc's `sourceMap`) is reported at the TypeScript source and line the map gives; `source_maps` lists each such script with its sources, why one could not be used, and sources edited since the build. With `pprof`, import a symbolized CPU profile exported by Pyroscope or Go (protobuf, optionally gzip) from a file instead of running a workload. Profile before porting: leaf functions called one at a time are slower in Rust.
+ 
+ Runs the original's code or commands.
+ 
+ | Parameter | Type | Required | Description |
+ | --- | --- | --- | --- |
+ | `root` | string | yes | Repository root. |
+-| `command` | string[] | yes | The workload, run in root: ["node", "bench.mjs"]. |
+-| `lang` | string |  | Detected from the repository when omitted. |
++| `command` | string[] |  | The workload, run in root: ["node", "bench.mjs"]. Required unless `pprof` is given. |
++| `lang` | string |  | Source language; detected from the repository when omitted. With `pprof`, any supported source language; without it, a workload only runs for ts, python, go, java and ruby. |
++| `pprof` | string |  | Import a symbolized pprof CPU profile exported by Pyroscope or Go (protobuf, optionally gzip) instead of running `command`. A file path: `-` (stdin) is for the CLI only, where stdin is not the JSON-RPC connection. |
++| `strip_prefix` | string |  | Map this profile source directory (for example `/app`) to the repository root. Only with `pprof`. |
+ 
+ ## Port the hot path end to end
+ 
+```
+
+**File**: `src/mcp.rs` (modified, +98/-7)
+```diff
+@@ -1143,12 +1143,14 @@ fn tool_schemas() -> Value {
+         },
+         {
+             "name": "profile",
+-            "description": "Run a real workload (a command: node or python3 script, `go test -bench`, java, ruby) under the language's profiler and rank the repository's hot functions by inclusive time, with their callers, call counts and advice: what to port together, and which loops to batch (`bridge` with `batch`). Compiled JavaScript whose script names a source map (`//# sourceMappingURL=`, tsc's `sourceMap`) is reported at the TypeScript source and line the map gives; `source_maps` lists each such script with its sources, why one could not be used, and sources edited since the build. Profile before porting: leaf functions called one at a time are slower in Rust.",
++            "description": "Run a real workload (a command: node or python3 script, `go test -bench`, java, ruby) under the language's profiler and rank the repository's hot functions by inclusive time, with their callers, call counts and advice: what to port together, and which loops to batch (`bridge` with `batch`). Compiled JavaScript whose script names a source map (`//# sourceMappingURL=`, tsc's `sourceMap`) is reported at the TypeScript source and line the map gives; `source_maps` lists each such script with its sources, why one could not be used, and sources edited since the build. With `pprof`, import a symbolized CPU profile exported by Pyroscope or Go (protobuf, optionally gzip) from a file instead of running a workload. Profile before porting: leaf functions called one at a time are slower in Rust.",
+             "inputSchema": { "type": "object", "properties": {
+                 "root": { "type": "string", "description": "Repository root." },
+-                "command": { "type": "array", "items": { "type": "string" }, "description": "The workload, run in root: [\"node\", \"bench.mjs\"]." },
+-                "lang": { "type": "string", "enum": ["ts", "python", "go", "java", "ruby"], "description": "Detected from the repository when omitted." },
+-            }, "required": ["root", "command"] },
++                "command": { "type": "array", "items": { "type": "string" }, "description": "The workload, run in root: [\"node\", \"bench.mjs\"]. Required unless `pprof` is given." },
++                "lang": { "type": "string", "enum": ["ts", "python", "c", "go", "ruby", "java", "kotlin", "php", "csharp", "powershell", "swift"], "description": "Source language; detected from the repository when omitted. With `pprof`, any supported source language; without it, a workload only runs for ts, python, go, java and ruby." },
++                "pprof": { "type": "string", "description": "Import a symbolized pprof CPU profile exported by Pyroscope or Go (protobuf, optionally gzip) instead of running `command`. A file path: `-` (stdin) is for the CLI only, where stdin is not the JSON-RPC connection." },
++                "strip_prefix": { "type": "string", "description": "Map this profile source directory (for example `/app`) to the repository root. Only with `pprof`." },
++            }, "required": ["root"] },
+         },
+         {
+             "name": "go",
+@@ -1920,10 +1922,34 @@ fn call(name: &str, args: &Value) -> Result<Value> {
+             })?
          }
-+        // The process and thread CPU clocks and `clock_gettime` read the clock as `time.time`
-+        // does: one recorded case is one moment.
-+        for body in [
-+            "time.process_time()",
-+            "time.process_time_ns()",
-+            "time.thread_time()",
-+            "time.thread_time_ns()",
-+            "time.clock_gettime(time.CLOCK_MONOTONIC)",
-+            "time.clock_gettime_ns(time.CLOCK_REALTIME)",
-+        ] {
-+            let code = format!("def f():\n    return {body}\n");
-+            assert!(reason(Lang::Python, &[], &code).is_some(), "{body}");
-+        }
-         // A method named `Date` on an object is not the global one. A `.` with spaces after it
-         // is not read as a member access: in PHP it joins strings (`'year: ' . date('Y')`).
-         for body in ["x.Date()", "toDate()"] {
-```
-
-**File**: `src/lang/python.rs` (modified, +18/-0)
-```diff
-@@ -591,6 +591,12 @@ pub fn scan_in(source: &str, tree: Option<&tree_sitter::Tree>) -> FileFacts {
-                 | "time.monotonic_ns"
-                 | "time.perf_counter"
-                 | "time.perf_counter_ns"
-+                | "time.process_time"
-+                | "time.process_time_ns"
-+                | "time.thread_time"
-+                | "time.thread_time_ns"
-+                | "time.clock_gettime"
-+                | "time.clock_gettime_ns"
-                 | "time.localtime"
-                 | "time.gmtime"
-                 | "time.strftime"
-@@ -3129,6 +3135,18 @@ mod tests {
-                 "from time import monotonic_ns\ndef f():\n    return monotonic_ns()\n",
-                 Risk::ClockAndRandom,
-             ),
-+            (
-+                "import time\ndef f():\n    return time.process_time()\n",
-+                Risk::ClockAndRandom,
-+            ),
-+            (
-+                "from time import thread_time_ns\ndef f():\n    return thread_time_ns()\n",
-+                Risk::ClockAndRandom,
-+            ),
-+            (
-+                "import time\ndef f():\n    return time.clock_gettime(time.CLOCK_MONOTONIC)\n",
-+                Risk::ClockAndRandom,
-+            ),
-             (
-                 "import random as r\ndef f():\n    return r.random()\n",
-                 Risk::ClockAndRandom,
-```
-
----
-
-### Incident Patch 2: `f2116360` (2026-12-10)
-**Commit Message**: fix(gate): a `#` line comment that mentions `/*` or `<#` is not a block start (#2088)
-
-**File**: `src/error_paths.rs` (modified, +148/-36)
-```diff
-@@ -47,13 +47,21 @@ fn indent(line: &str) -> usize {
- 
- fn is_comment(lang: Lang, line: &str) -> bool {
-     let t = line.trim_start();
--    t.starts_with("//")
--        || t.starts_with("/*")
-+    let comments = comments(lang);
-+    comments.line.iter().any(|prefix| t.starts_with(prefix))
-+        || comments.block.is_some_and(|(open, _)| t.starts_with(open))
-+        // The middle line of a block comment, which starts with `*` in every language that has one.
-         || t.starts_with('*')
--        || (matches!(
--            lang,
--            Lang::Python | Lang::Ruby | Lang::Php | Lang::Powershell
--        ) && t.starts_with('#'))
-+}
-+
-+/// Whether the block comment of `lang` opens at the start of `line`: such a line is a comment of
-+/// its own, but it also decides what the lines below it are, so [`body`] reads it rather than
-+/// skipping it.
-+fn opens_block(lang: Lang, line: &str) -> bool {
-+    let t = line.trim_start();
-+    comments(lang)
-+        .block
-+        .is_some_and(|(open, _)| t.starts_with(open))
- }
- 
- /// How many more brackets a Python line opens than it closes, outside strings and comments.
-@@ -132,8 +140,11 @@ fn body(lang: Lang, lines: &[&str], start: usize) -> Range<usize> {
-             let mut opened = false;
-             let mut scan = Scanner::new(lang);
-             for (i, line) in lines.iter().enumerate().skip(start) {
--                if !scan.inside() && is_comment(lang, line) && !line.trim_start().starts_with("/*")
--                {
-+                // A comment line hides its braces, and `Scanner` blanks them anyway: skip it so a
-+                // body that starts inside a block comment does not read a `*` line as code. The
-+                // line that *opens* the block is read, because it is what tells the scanner the
-+                // lines below it are comment too.
-+                if !scan.inside() && is_comment(lang, line) && !opens_block(lang, line) {
-                     continue;
-                 }
-                 for c in scan.line(line, true).chars() {
-@@ -156,40 +167,67 @@ fn body(lang: Lang, lines: &[&str], start: usize) -> Range<usize> {
-     }
- }
- 
--/// How a language comments out a block of code: its opener and its closer. One closed set, so a
--/// language added to [`Lang`] has to say which it is; `None` reads its lines as they are.
--fn block_comment(lang: Lang) -> Option<(&'static str, &'static str)> {
-+/// How a language comments code out: the prefixes that comment out the rest of their line, and the
-+/// opener and closer of a block comment, when it has one. One closed set, so a language added to
-+/// [`Lang`] has to say which it is, and [`is_comment`] and [`Scanner`] read the same answer.
-+struct Comments {
-+    /// Prefixes that comment out the rest of their line; PHP takes both `#` and `//`.
-+    line: &'static [&'static str],
-+    /// Whether one of `line` comments its line out from wherever it sits. Ruby's `%w[...]` and
-+    /// `/.../` hold a `#` that [`Scanner`] cannot see, so Ruby reads `#` at the start of a line
-+    /// only, which is where the language writes it and where `is_comment` already read it.
-+    line_anywhere: bool,
-+    block: Option<(&'static str, &'static str)>,
-+}
-+
-+fn comments(lang: Lang) -> Comments {
-     match lang {
-         // Python has no block comment: a docstring is a string.
--        Lang::Python => None,
-+        Lang::Python => Comments {
-+            line: &["#"],
-+            line_anywhere: true,
-+            block: None,
-+        },
-         // `=begin` ... `=end`, which Ruby writes alone on their line.
--        Lang::Ruby => Some(("=begin", "=end")),
-+        Lang::Ruby => Comments {
-+            line: &["#"],
-+            line_anywhere: false,
-+            block: Some(("=begin", "=end")),
-+        },
-         // `<#` ... `#>`, which can sit anywhere on the line.
--        Lang::Powershell => Some(("<#", "#>")),
--        Lang::Ts
--        | Lang::Go
--        | Lang::C
--        | Lang::Java
--        | Lang::Kotlin
--        | Lang::Php
--        | Lang::Csharp
--        | Lang::Swift => Some(("/*", "*/")),
-+        Lang::Powershell => Comments {
-+            line: &["#"],
-+            line_anywhere: true,
-+            block: Some(("<#", "#>")),
-+        },
-+        Lang::Php => Comments {
-+            line: &["#", "//"],
-+            line_anywhere: true,
-+            block: Some(("/*", "*/")),
-+        },
-+        Lang::Ts | Lang::Go | Lang::C | Lang::Java | Lang::Kotlin | Lang::Csharp | Lang::Swift => {
-+            Comments {
-+                line: &["//"],
-+                line_anywhere: true,
-+                block: Some(("/*", "*/")),
+         "profile" => {
+-            let command = strings("command")?;
+-            anyhow::ensure!(!command.is_empty(), "missing `command`");
++            let root = path("root")?;
+             let lang = lang_arg(args)?;
+-            serde_json::to_value(crate::profile::profile(&path("root")?, &command, lang)?)?
++            let pprof = opt_path("pprof")?;
++            let strip_prefix = opt_path("strip_prefix")?;
++            let command = strings("command")?;
++            match pprof {
++                Some(file) => {
++                    anyhow::ensure!(
++                        file != Path::new("-"),
++                        "`pprof` must be a profile file path; `-` (stdin) is for the CLI, where stdin is not the JSON-RPC connection"
++                    );
++                    anyhow::ensure!(
++                        command.is_empty(),
++                        "`pprof` cannot be combined with `command`; give one or the other"
++                    );
++                    serde_json::to_value(crate::profile::pprof::import(
++                        &root,
++                        &file,
++                        lang,
++                        strip_prefix.as_deref(),
++                    )?)?
++                }
++                None => {
++                    anyhow::ensure!(strip_prefix.is_none(), "`strip_prefix` needs `pprof`");
++                    anyhow::ensure!(!command.is_empty(), "missing `command`");
++                    serde_json::to_value(crate::profile::profile(&root, &command, lang)?)?
++                }
 +            }
-+        }
-     }
+         }
+         "build" => {
+             let crate_dir = path("crate")?;
+@@ -5127,6 +5153,71 @@ mod tests {
+         assert!(call("app_record"
+```
+
+**File**: `src/profile/pprof.rs` (modified, +73/-0)
+```diff
+@@ -446,6 +446,79 @@ pub fn import(
+     imported(&root, profile, lang, prefix)
  }
  
- struct Scanner {
-     in_comment: bool,
-     in_string: Option<char>,
--    /// The block comment of the file being read, when it has one this scanner can find.
--    block: Option<(&'static str, &'static str)>,
-+    /// How the file being read comments its code, so a marker inside a line comment opens nothing.
-+    comments: Comments
++#[cfg(test)]
++pub(crate) fn fixture_bytes() -> Vec<u8> {
++    use prost::Message;
++    Profile {
++        types: vec![
++            ValueType { kind: 1, unit: 2 },
++            ValueType { kind: 3, unit: 4 },
++        ],
++        strings: [
++            "",
++            "samples",
++            "count",
++            "cpu",
++            "nanoseconds",
++            "run",
++            "step",
++            "/app/calc.py",
++        ]
++        .into_iter()
++        .map(String::from)
++        .collect(),
++        functions: vec![
++            Function {
++                id: 1,
++                name: 5,
++                filename: 7,
++                start: 1,
++            },
++            Function {
++                id: 2,
++                name: 6,
++                filename: 7,
++                start: 3,
++            },
++        ],
++        locations: vec![
++            Location {
++                id: 1,
++                lines: vec![
++                    Line {
++                        function: 2,
++                        line: 4,
++                    },
++                    Line {
++                        function: 1,
++                        line: 2,
++                    },
++                ],
++            },
++            Location {
++                id: 2,
++                lines: vec![],
++            },
++        ],
++        samples: vec![
++            Sample {
++                locations: vec![1],
++                values: vec![200, 3_000_000],
++            },
++            Sample {
++                locations: vec![2, 1],
++                values: vec![400, 1_000_000],
++            },
++            Sample {
++                locations: vec![2],
++                values: vec![10, 1_000_000],
++            },
++        ],
++        duration_nanos: 9_000_000,
++    }
++    .encode_to_vec()
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
 ```
 
 ---
 
-### Incident Patch 3: `ce655988` (2026-12-10)
-**Commit Message**: fix(enable): put the Python block before the module's main guard, read from the syntax tree (#2081)
+### Incident Patch 3: `32c5023c` (2026-12-15)
+**Commit Message**: Respect fixed arrays and slice conversions and capture range sources only once
 
-**File**: `src/enable.rs` (modified, +72/-7)
+**File**: `src/lang/go.rs` (modified, +95/-19)
 ```diff
-@@ -817,20 +817,39 @@ fn powershell_block(manifest: &Manifest, crate_dir: &Path, dir: &Path, switch: &
-     )
- }
- 
-+/// Where a Python file's module guard is: the byte offset of the line that holds the first
-+/// top-level `if __name__ == "__main__":`, read from the syntax tree.
-+///
-+/// The guard is a statement, not a line of text. `analyze` reads it from this same tree
-+/// ([`crate::lang::python::exports`]), so a docstring that spells the guard out is not a script
-+/// there. Read as two spelled-out line prefixes instead, `enable` disagreed with `analyze`: the
-+/// block went inside the docstring, and after the guard when it was written without spaces
-+/// around `==` or the other way round — so the script ran its body first, every caller kept
-+/// running the original, and `enable` still said the unit was on.
-+fn python_main_guard(text: &str) -> Option<usize> {
-+    let Some(tree) = crate::lang::python::parse(text) else {
-+        // The grammar did not load, so there is no tree to read the guard from: the lines spelled
-+        // out below are the degraded answer, and the one that matched a docstring.
-+        return line_starts(text).find(|&i| {
-+            let line = &text[i..];
-+            line.starts_with("if __name__ == \"__main__\"")
-+                || line.starts_with("if __name__ == '__main__'")
-+        });
-+    };
-+    let guard = crate::lang::syntax::named_children(tree.root_node())
-+        .into_iter()
-+        .find(|statement| crate::lang::python::is_main_guard(*statement, text))?;
-+    Some(text[..guard.start_byte()].rfind('\n').map_or(0, |i| i + 1))
-+}
-+
- /// Puts the block on its own lines: Python before a top-level `if __name__ == "__main__":`
- /// (else at the end, after every `def`), JS after a shebang and `"use strict"`, where hoisted
- /// function declarations can already be rebound.
- fn insert(text: &str, block: &str, lang: Lang) -> String {
-     let at = if lang == Lang::Powershell {
-         crate::lang::powershell::after_functions(text).unwrap_or(text.len())
-     } else if lang == Lang::Python {
--        line_starts(text)
--            .find(|&i| {
--                let line = &text[i..];
--                line.starts_with("if __name__ == \"__main__\"")
--                    || line.starts_with("if __name__ == '__main__'")
--            })
--            .unwrap_or(text.len())
-+        python_main_guard(text).unwrap_or(text.len())
-     } else {
-         line_starts(text)
-             .find(|&i| {
-@@ -1219,4 +1238,50 @@ mod tests {
-         assert_eq!(find_block(&format!("{start}\nx = 1\n"), "fuzzy-rs"), None);
-         assert_eq!(find_block("x = 1\n", "fuzzy-rs"), None);
-     }
-+
-+    /// The guard is a statement in the syntax tree, not a line of text: written without spaces
-+    /// around `==` it is the same guard, and Python runs the body of that guard as the script.
-+    #[test]
-+    fn python_goes_before_a_main_guard_written_without_spaces() {
-+        let text = "def f(a):\n    return a\n\nif __name__==\"__main__\":\n    print(f(1))\n";
-+        let on = insert(text, BLOCK, Lang::Python);
-+        assert!(
-+            on.find("x = 1").unwrap() < on.find("if __name__").unwrap(),
-+            "the block lands after the guard, so the script runs the original:\n{on}"
-+        );
-+        assert_eq!(remove(&on, "fuzzy-rs").unwrap(), text);
-+    }
-+
-+    /// A docstring that spells the guard out is a string, not the module's main guard: the block
-+    /// inserted there is text inside the string, never runs, and `enable` says the unit is on.
-+    #[test]
-+    fn python_does_not_put_the_block_inside_a_docstring_that_names_the_guard() {
-+        let text = "\"\"\"Runs as a script:\nif __name__ == \"__main__\":\n    print(f()) \"\"\"\n\n\ndef f(a):\n    return a\n";
-+        let on = insert(text, BLOCK, Lang::Python);
-+        assert!(
-+            on.starts_with(text),
-+            "the block is inside the docstring, so it never runs:\n{on}"
-+        );
-+        assert_eq!(remove(&on, "fuzzy-rs").unwrap(), text);
-+    }
-+
-+    #[test]
-+    fn python_goes_at_the_end_when_the_only_guard_like_if_is_not_the_guard() {
-+        let text = "if not (__name__ == \"__main__\"):\n    pass\n\n\ndef f(a):\n    return a\n";
-+        let on = insert(text, BLOCK, Lang::Python);
-+        assert!(on.starts_with(text), "{on}");
-+        assert_eq!(remove(&on, "fuzzy-rs").unwrap(), text);
-+    }
-+
-+    /// The guard the other way round is the same guard.
-+    #[test]
-+    fn python_goes_before_a_main_guard_that_compares_the_other_way() {
-+        let text = "def f(a):\n    return a\n\nif '__main__' == __name__:\n    print(f(1))\n";
-+        let on = insert(text, BLOCK, Lang::Python);
-+        assert!(
-+            on.find("x = 1").unwrap() < on.find("if '__main__'").unwrap(),
-+            "the block lands after the guard, so the script runs the original:\n{on}"
-+        );
-+        assert_eq!(remove(&on, "fuzzy-rs").unwrap(), text);
-+    }
- }
-```
-
-**File**: `src/lang/python.rs` (modified, +9/-6)
-```diff
-@@ -1429,6 +1429,14 @@ pub fn dataclass_types(source: &str) -> Vec<crate::ts::exports::LocalType> {
-     out
- }
- 
-+pub(crate) fn is_main_guard(statement: Node, source: &str) -> bool {
-+    statement.kind() == "if_statement"
-+        && statement.child_by_field_name("condition").is_some_and(|c| {
-+            let c = text(c, source).replace(' ', "").replace('\'', "\"");
-+            c == "__name__==\"__main__\"" || c == "\"__main__\"==__name__"
-+        })
-+}
-+
- /// Functions the file runs as a program: the calls inside `if __name__ == "__main__":`, or
- /// every top-level call in a package's `__main__.py`.
- fn entry_calls<'s>(root: Node, source: &'s str, main_module: bool) -> Vec<&'s str> {
-@@ -1444,12 +1452,7 @@ fn entry_calls<'s>(root: Node, source: &'s str, main_module: bool) -> Vec<&'s st
-         });
-     };
-     for statement in named_children(root) {
--        let guard = statement.kind() == "if_statement"
--            && statement.child_by_field_name("condition").is_some_and(|c| {
--                let c = text(c, source).replace(' ', "").replace('\'', "\"");
--                c == "__name__==\"__main__\"" || c == "\"__main__\"==__name__"
--            });
--        if guard {
-+        if is_main_guard(statement, source) {
-             if let Some(body) = statement.child_by_field_name("consequence") {
-                 collect(body);
+@@ -1541,10 +1541,15 @@ impl<'a> GoWrites<'a> {
+             "slice_expression" | "selector_expression" => {
+                 value(expr.child_by_field_name("operand")?)
              }
-```
-
-**File**: `src/obligations/py_file.rs` (modified, +1/-5)
-```diff
-@@ -171,11 +171,7 @@ fn from_import(stmt: Node, source: &str) -> (String, Vec<(String, bool)>, bool)
- /// `if __name__ == "__main__":` (in both orders): what this block binds is the program, not an
- /// API.
- fn is_main_guard(node: Node, source: &str) -> bool {
--    node.kind() == "if_statement"
--        && node.child_by_field_name("condition").is_some_and(|c| {
--            let c = text(c, source).replace(' ', "").replace('\'', "\"");
--            c == "__name__==\"__main__\"" || c == "\"__main__\"==__name__"
--        })
-+    crate::lang::python::is_main_guard(node, source)
- }
+-            "type_conversion_expression"
+-                if expr.child_by_field_name("type")?.kind() == "interface_type" =>
+-            {
+-                value(expr.child_by_field_name("operand")?)
++            "type_conversion_expression" => {
++                let operand = value(expr.child_by_field_name("operand")?)?;
++                match expr.child_by_field_name("type")?.kind() {
++                    "slice_type" | "map_type" | "interface_type" => Some(operand),
++                    // Conversion to an array copies the slots, not the rows.
++                    "array_type" if self.element(operand) == Direct => Some(Elements),
++                    "array_type" => Some(Detached),
++                    _ => None,
++                }
+             }
+             "literal_element" | "parenthesized_expression" | "variadic_argument" => {
+                 value(expr.named_child(0)?)
+@@ -1643,7 +1648,7 @@ impl<'a> GoWrites<'a> {
+         false
+     }
  
- fn definition_of(node: Node) -> Node {
+-    fn assign(&mut self, n: Node) -> bool {
++    fn assign(&mut self, n: Node, range_row: Option<Alias>) -> bool {
+         let lhs = n
+             .child_by_field_name("left")
+             .map(go_items)
+@@ -1663,12 +1668,7 @@ impl<'a> GoWrites<'a> {
+             // starts detached in this arm. For =, retain a possible alias.
+             Vec::new()
+         } else if range {
+-            vec![
+-                Some(Alias::Detached),
+-                right
+-                    .and_then(|r| self.value(r, 0))
+-                    .map(|a| self.element(a)),
+-            ]
++            vec![Some(Alias::Detached), range_row]
+         } else {
+             right
+                 .map(go_items)
+@@ -1954,9 +1954,26 @@ impl<'a> GoWrites<'a> {
+             if init.is_some_and(|v| self.visit(v, depth) == Write) {
+                 return Write;
+             }
++            // A range loop evaluates its source once, before binding keys and
++            // values. Rebinding the source in the body doesn't change that copy.
++            let range = clause.filter(|c| c.kind() == "range_clause");
++            let source = range.and_then(|c| c.child_by_field_name("right"));
++            if source.is_some_and(|v| self.visit(v, depth) == Write) {
++                return Write;
++            }
++            let row = source
++                .and_then(|v| self.value(v, 0))
++                .map(|a| self.element(a));
+             loop {
+                 let mut head = self.scopes.clone();
+-                if test.is_some_and(|v| self.visit(v, depth) == Write) {
++                if let Some(range) = range {
++                    let left = range.child_by_field_name("left");
++                    if left.is_some_and(|v| self.visit(v, depth) == Write)
++                        || self.assign(range, row)
++                    {
++                        return Write;
++                    }
++                } else if test.is_some_and(|v| self.visit(v, depth) == Write) {
+                     return Write;
+                 }
+                 let flow = self.visit(body, depth);
+@@ -1994,14 +2011,13 @@ impl<'a> GoWrites<'a> {
+             "return_statement" => Return,
+             "break_statement" | "continue_statement" | "goto_statement" => self.jump(n),
+             "fallthrough_statement" => Fallthrough,
+-            "range_clause"
+-            | "receive_statement"
++            "receive_statement"
+             | "short_var_declaration"
+             | "assignment_statement"
+             | "var_spec"
+             | "parameter_declaration"
+             | "variadic_parameter_declaration"
+-                if self.assign(n) =>
++                if self.assign(n, None) =>
+             {
+                 Write
+             }
+@@ -2023,11 +2039,12 @@ fn container_write(
+     imports: &HashMap<String, String>,
+     package_names: &HashSet<String>,
+     nested: bool,
++    seed: Alias,
+ ) -> bool {
+     let Some(body) = node.child_by_field_name("body") else {
+         return false;
+     };
+-    let mut params = HashMap::from([(param, Alias::Direct)]);
++    let mut params = HashMap::from([(param, seed)]);
+     for list in ["parameters", "result"]
+         .into_iter()
+         .filter_map(|k| node.child_by_field_name(k))
+@@ -2214,10 +2231,34 @@ fn exports_in(path: &str, source: &str, root: Node, context: &Declarations) -> V
+         let prints = observed.prints;
+         let mut mutates = Vec::new();
+         for p in &params {
+-            let nested = p.ts_type.matches("[]").count() + p.ts_type.matches("Record<").count() > 1;
++            let shared_slots = containers.contains(&p.name.as_str());
++            // Defined arrays may have no wire type at all. Resolve their
++            // underlying item before deciding whether a row can be shared.
++            let array_rows = !shared_slots
++                && p.native_type.as_
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2104** (2026-12-10): fix(mismatch): read the $num marker as a number, so NaN and Infinity are not "object" (@bhesaniaaarish)
-- **PR #2103** (2026-12-10): fix(python): count time.process_time, thread_time and clock_gettime as clock reads (@nmnhut0208)
-- **PR #2102** (2026-12-10): fix(python): keep a function that reads os.getcwdb or os.path.realpath out of the port (@nmnhut0208)
-- **PR #2101** (2026-12-10): perf(csharp): look up a using's folder in a map built once in analyze (@kolinabir)
-- **PR #2100** (2026-12-10): fix(go,php,c): keep a function that reads the process's supplementary groups out of the port (@nmnhut0208)
-- **PR #2099** (2026-12-10): fix(diff): say "1/1 case matches" for a recording of one case (@nmnhut0208)
+- **PR #2418** (2026-12-15): fix(mcp): expose profile pprof and strip_prefix so the new import works over MCP (@XiaoBinGan)
+- **PR #2417** (2026-12-15): Windows: @argfile for javac and java driver; RUST_ANYTHING_KOTLINC_ARGS (@MraK0ff)
+- **PR #2416** (2026-12-15): Export gate results to JUnit, compare saved benchmarks and fix language checks (@erkamyaman)
+- **PR #2415** (2026-12-15): feat(gate): export saved checks as JUnit XML for CI (@mvanhorn)
+- **PR #2414** (2026-12-15): fix(profile): preserve spaces in Go pprof raw file paths (@brixtonpham)
+- **PR #2413** (2026-12-15): Document how jsc-rs adapted rust-anything to port JavaScriptCore (@sinisterMage)
 
 ---
 
@@ -2367,34 +2317,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): count time.process_time, thread_time and clock_gettime as clock reads
+## X. Take #2418’s updated argument checks and clean up unique MCP fixtures on failure
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/mcp.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c9da27f4`: python): count time.process_time, thread_time and clock_gettime as clock reads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `229f3ff8`: Take #2418’s updated argument checks and clean up unique MCP fixtures on failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/mcp.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Python: `bridge` and `analyze` count `time.process_time`, `time.thread_time`,
-  `time.clock_gettime` and their `_ns` forms as clock reads, as they already did `time.monotonic`
-  and `time.perf_counter`. Before, an export that took nothing and returned one of them came out
-  ready and `bridge` scaffolded it, though its one recorded case is one moment.
+        let scratch = crate::harness::Scratch(crate::app::temp_dir("mcp-pprof").unwrap());
+        let dir = scratch.path();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        let dir = crate::app::temp_dir("mcp-pprof").unwrap();
+        std::fs::remove_dir_all(&dir).unwrap();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c9da27f4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `229f3ff8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

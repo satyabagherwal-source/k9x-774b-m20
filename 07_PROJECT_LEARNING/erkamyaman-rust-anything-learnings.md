@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source**: github ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
-> **Source Version**: `8b2b69ba`  
+> **Source Version**: `82b64aba`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T15:34:10.759Z  
+> **Timestamp**: 2026-12-16T04:04:29.185Z  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T15:34:10.754Z  
+> **Harvest Timestamp**: 2026-12-16T04:04:29.027Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 16677 stars
+- **Stars / Engagement**: 16939 stars
 
 ---
 
@@ -1919,11 +1919,11 @@ pub fn is_default_this_binding(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2326** (2026-12-13): **Boolean N-API batches fail `bench --batch-sweep` even when both recorded calls match**
-  *Symptoms*: The two-call example passes `diff` with `2/2 cases match`. The sweep stops with `batch size 1 mismatch at case 1`.  ### Reproduce  Complete the [first-port walkthrough](https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/docs/examples/first-port.md#change-one-line-and-replay-the-same-calls) through the corrected `hasAt` implementation. Run these commands from `rust-anything-example`.  ```sh rust-anything refresh rust/check-rs --batch hasAt:text rust-anything build rust/check-rs rust-anything diff rust/check-rs rust-anything bench rust/check-rs --batch-sweep hasAt --batch-sizes 1,2 --min-ms 1 ```  The [generated boolean batch](https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/src/codegen_batch.rs#L300-L303) returns `Uint8Array [1, 0]` for these inputs. The [sweep comparison](https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/src/batch_sweep.mjs#L120-L126) checks `Object.is(1, true)`, which fails.  ### Acceptance  - Decode exactly 0 and 1 for declared boolean batch results. Keep strict equality for numbers and reject incorrect boolean results. - Extend the [native sweep test](https://github.com/erkamyaman/rust-anything/blob/6df8e54eb05f3bcb63696a81923c39f0debbd793/tests/native.rs#L2858-L2882) to cover true, false and a partial final batch. The command above should report timings for both sizes.
+- **Issue #2356** (2026-12-14): **A Python unit on top of another: size never leaves the gated one out, N_ fails clippy, and a module dict written by an export is not noticed**
+  *Symptoms*: ### What happened  Three problems met while porting a Python package one module at a time, each module a unit, a unit on top of another taking it as a path dependency with `default-features = false`.  1. **`size` never leaves a gated dependency out.** `gated_crate` (`src/gate.rs`) reads    `last["stamp"]["port"]` and `last["stamp"]["at"]` from the dependency's `last-gate.json`, but    `gate` saves `GateOutcome`, whose `stamp` is `#[serde(flatten)]`: the file has `port` and    `at` at the top level. So a dependency whose own gate passed is never recognized, and the    upper unit's `size` counts it whole, its generated bindings included. Expected: the dependency    named "gated rust-anything crate ... not counted", as `a_gated_rust_anything_crate_is_named_and_left_out_of_size_while_its_gate_holds`    describes; that test writes the file by hand with a nested `stamp`, so it passes. 2. **The bindings of an export whose name ends in `_` fail clippy.** gettext's `N_` is `n_` in    Rust, and `lib_rs` (`src/codegen_py.rs`) generates `n__inner` and `n__py`. rustc's    `non_snake_case` lint rejects them, so `cargo clippy --all-targets -- -D warnings`, which    `gate` runs, fails on generated code. Expected: the generated `lib.rs` passes clippy. The    Wasm, C-ABI and FFI bindings in `src/codegen.rs` also write `{name}_inner`, so a TypeScript    `N_` probably fails the same way (read in the code, not run); `src/codegen_c.rs` already    allows `non_snake_case` on the C structs it generat
 
-- **Issue #2150** (2026-12-11): **Hard-coded /bin/kill: cancel and timeout don't work on NixOS/Nix**
-  *Symptoms*: ### What happened  While packaging rust-anything for Nix I found that timeouts and cancels kill the process group with `Command::new("/bin/kill")` (process.rs, app.rs, harness.rs, harness_swift.rs). There is no /bin/kill on NixOS or in the Nix build sandbox. The error is swallowed (`let _ =`), so only the direct child gets killed and its descendants keep running.  It also breaks 8 unit tests (list below). One more test calls /bin/echo by absolute path.  The simplest fix would be "kill" resolved via PATH. Alternatively rustix::process::kill_process_group, since rustix is already a dependency. I'm happy to send a PR for whichever you prefer.  ### How to reproduce  ```shell Make /bin/kill unreachable on Linux (e.g. bind-mount /dev/null over it in a mount namespace, keep `kill` on PATH) and run:    cargo test --lib -- cancelled_call descendant_holding  8 tests fail, e.g.:   process::tests::a_cancelled_call_stops_its_programs_and_starts_no_more   process::tests::a_descendant_holding_the_pipes_does_not_outlast_the_limit   harness::tests::a_cancelled_call_stops_the_driver_it_runs   mcp::tests::a_cancelled_call_has_its_child_killed_and_is_waited_for_at_the_end_of_input   (plus 4 more of the same kind in app, harness, mcp and process)  With "/bin/kill" changed to "kill" in the four places, they all pass. ```  ### Output  ```text process.rs:1104:9: assertion failed: !out.success() ```  ### rust-anything version  5.3.1  ### Language being ported  Not language specific  ### Environment  
+- **Issue #2353** (2026-12-14): **Java import comments can misclassify project BigDecimal as the JDK type**
+  *Symptoms*: ### What happened  Java project imports are scanned as source lines when deciding whether an unqualified `BigDecimal` is a project class or `java.math.BigDecimal`. A trailing `//` or `/* */` comment makes a real project import invisible. Conversely, a line that looks like an import inside a multi-line block comment or text block can be counted as real code.  The result is the wrong blocker and bridge guidance for methods that use `BigDecimal`.  ### How to reproduce  Create `Fees.java`:  ```java import com.acme.BigDecimal; // project value  public class Fees {     public static BigDecimal fee() {         return BigDecimal.current();     } } ```  Run:  ```text rust-anything analyze . --lang java --include '**' ```  The same false JDK classification occurs with a trailing `/* project value */` comment. The inverse happens when `import com.acme.BigDecimal;` appears only inside a multi-line block comment while the real import is `java.math.BigDecimal`: the project class is reported even though it was never imported.  ### Output  Current output for the reproduction identifies the type as the JDK value:  ```text fee stays in Java: uses `java.math.BigDecimal`, an immutable JDK value ```  Expected output identifies the imported project class:  ```text fee stays in Java: uses the class `BigDecimal` ```  ### rust-anything version  rust-anything 6.0.0, main 3ae0b7b8  ### Language being ported  Java  ### Environment  macOS arm64, stable Rust 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1940,384 +1940,336 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a42e16de` (2026-12-13)
-**Commit Message**: Limit the exception identity fixture to its intended public parser
+### Incident Patch 1: `229f3ff8` (2026-12-15)
+**Commit Message**: Take #2418’s updated argument checks and clean up unique MCP fixtures on failure
 
-**File**: `tests/error_classes_jvm_php_ruby_cs.rs` (modified, +1/-0)
+**File**: `src/mcp.rs` (modified, +2/-2)
 ```diff
-@@ -778,6 +778,7 @@ fn python_ports_raise_the_units_own_exception_class() {
-             (
-                 "parse/__init__.py",
-                 r##"import builtins
-+__all__ = ["parse"]
- class ParseError(ValueError):
-     pass
- class TypeError(Exception):
-```
-
----
-
-### Incident Patch 2: `de950ee7` (2026-12-13)
-**Commit Message**: Check the three contributor regressions for JVM namespaces and PowerShell CRs against integrated parsers
-
-**File**: `src/lang/effects.rs` (modified, +26/-0)
-```diff
-@@ -5736,6 +5736,32 @@ end
+@@ -5185,7 +5185,8 @@ mod tests {
+ 
+     #[test]
+     fn the_profile_tool_imports_a_pprof_profile_like_the_cli() {
+-        let dir = crate::app::temp_dir("mcp-pprof").unwrap();
++        let scratch = crate::harness::Scratch(crate::app::temp_dir("mcp-pprof").unwrap());
++        let dir = scratch.path();
+         std::fs::write(
+             dir.join("calc.py"),
+             "def run(x):\n    return step(x)\ndef step(x):\n    return x + 1\n",
+@@ -5259,7 +5260,6 @@ mod tests {
+             prefix["structuredContent"]["code"], "invalid_arguments",
+             "{prefix}"
          );
+-        std::fs::remove_dir_all(&dir).unwrap();
      }
  
-+    #[test]
-+    fn fully_qualified_kotlin_io_print_is_stdout() {
-+        for code in [
-+            "fun f(x: Int): Int { println(x); return x }",
-+            "fun f(x: Int): Int { kotlin.io.println(x); return x }",
-+        ] {
-+            assert!(observed(Lang::Kotlin, &[], code).prints, "{code}");
-+        }
-+    }
-+
-+    #[test]
-+    fn fully_qualified_java_charset_is_a_shared_state_risk() {
-+        for code in [
-+            "public static Object f() { return Charset.defaultCharset(); }",
-+            "public static Object f() { return java.nio.charset.Charset.defaultCharset(); }",
-+        ] {
-+            let mut facts = crate::ts::scan::FileFacts::default();
-+            scan_risks(Lang::Java, code, &mut facts);
-+            assert!(
-+                facts.risks.contains_key(&crate::risks::Risk::SharedState),
-+                "{code}: {:?}",
-+                facts.risks
-+            );
-+        }
-+    }
-+
      #[test]
-     fn jvm_namespaces_do_not_reclassify_other_languages() {
-         assert_eq!(
-```
-
-**File**: `src/lang/powershell.rs` (modified, +6/-0)
-```diff
-@@ -1286,6 +1286,12 @@ mod tests {
-         assert_eq!(required_modules(text), ["Pester", "PSReadLine"]);
-     }
- 
-+    #[test]
-+    fn a_lone_carriage_return_ends_a_comment() {
-+        let text = "@{\rModuleVersion = '1.0'\r# note\rRequiredModules = @('Pester')\r}\r";
-+        assert_eq!(required_modules(text), ["Pester"]);
-+    }
-+
-     #[test]
-     fn a_double_here_string_keeps_quotes_literal() {
-         let text = "@{\n    ModuleVersion = '1.0'\n    Description = @\"\nA \u{201c}quoted\u{201d} \"value\".\n\"@\n    RequiredModules = @(\n        # 'OldModule'\n        'Pester'\n    )\n}\n";
 ```
 
 ---
 
-### Incident Patch 3: `a9746a28` (2026-12-14)
-**Commit Message**: Publish incremental Rust migration guide, seven Pro skills and checkout evidence
+### Incident Patch 2: `9ef1da2d` (2026-12-15)
+**Commit Message**: fix(mcp): allow every source language for pprof imports and classify argument clashes
 
-**File**: `website/components/pro/CheckoutExample.tsx` (added, +69/-0)
+**File**: `docs/tools.md` (modified, +5/-3)
 ```diff
-@@ -0,0 +1,69 @@
-+// Synthetic checkout from the v6.0.0 walkthrough. Amounts are shipping fees in USD.
-+const orders = [
-+  { subtotal: 49, original: 5, port: 5, fixed: 5 },
-+  { subtotal: 50, original: 0, port: 5, fixed: 0 },
-+  { subtotal: 51, original: 0, port: 0, fixed: 0 },
-+]
-+const link = 'font-medium text-fg underline underline-offset-4 hover:text-rust'
-+
-+export default function CheckoutExample() {
-+  return (
-+    <section id="case-study" aria-labelledby="checkout-title" className="mt-14 scroll-mt-24 border-t border-line pt-10">
-+      <p className="font-mono text-sm text-rust">Case study · Checkout service</p>
-+      <h2 id="checkout-title" className="mt-3 font-display text-3xl font-semibold tracking-tight text-balance">
-+        Catching a shipping error at the order threshold
-+      </h2>
-+      <div className="mt-5 grid items-start gap-7 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
-+        <div className="space-y-4 leading-relaxed text-muted">
-+          <p>
-+            In this checkout simulation, <strong className="font-semibold text-fg">orders of $50 or more ship free</strong>.
-+            The Rust rewrite used <code className="text-fg">&gt;</code> instead of <code className="text-fg">&gt;=</code>.
-+            Both recorded orders and 20 additional comparisons passed because none hit the threshold.
-+          </p>
-+          <p>
-+            We specified the threshold in the migration review skill. It flagged the missing case, an order of exactly $50.
-+            Replaying that order with the free CLI exposed an incorrect $5 delivery charge.
-+          </p>
-+          <p>
-+            After the fix, all three orders and 21 additional comparisons matched. Restoring the bug made the new test fail.
-+          </p>
-+          <div className="flex flex-wrap gap-x-6 gap-y-3 pt-1 text-sm">
-+            <a href="/reports/checkout-migration-v6.pdf" className={link}>Sample report (PDF, 3 pages)</a>
-+            <a href="/docs/introduction/quick-start#reproduce-the-checkout-example" className={link}>Run it with the free CLI</a>
-+          </div>
-+        </div>
-+        <figure className="min-w-0 rounded-xl border border-line bg-card">
-+          <figcaption id="fees-title" className="flex flex-wrap justify-between gap-1 border-b border-line px-4 py-4 sm:px-6">
-+            <span className="font-semibold">Delivery fee by order subtotal</span>
-+            <span className="font-mono text-xs leading-6 text-muted">USD · TypeScript to Rust</span>
-+          </figcaption>
-+          <table aria-labelledby="fees-title" className="w-full table-fixed text-[13px] tabular-nums sm:text-[15px]">
-+            <thead className="text-muted">
-+              <tr>
-+                {['Subtotal', 'Original', 'First port', 'After fix'].map((label) => (
-+                  <th scope="col" className="px-1 py-3 text-center font-medium" key={label}>{label}</th>
-+                ))}
-+              </tr>
-+            </thead>
-+            <tbody>
-+              {orders.map(({ subtotal, original, port, fixed }) => (
-+                <tr key={subtotal} className={port !== original ? 'bg-bad-soft' : ''}>
-+                  <th scope="row" className="py-3 text-center font-semibold">${subtotal}</th>
-+                  {[original, port, fixed].map((fee, i) => (
-+                    <td key={i} className={fee !== original ? 'text-center font-semibold text-bad' : 'text-center'}>
-+                      {fee ? '$' + fee : 'Free'}
-+                      {fee !== original && <span className="block text-xs"> Error</span>}
-+                    </td>
-+                  ))}
-+                </tr>
-+              ))}
-+            </tbody>
-+          </table>
-+          <p className="mt-2 border-t border-line px-4 py-4 text-sm leading-relaxed text-muted sm:px-6">
-+            Rust Anything v6.0.0 · Synthetic inputs. This check covers the delivery fee calculation only.
-+          </p>
-+        </figure>
-+      </div>
-+    </section>
-+  )
-+}
-```
-
-**File**: `website/components/pro/Faq.tsx` (modified, +14/-4)
-```diff
-@@ -6,15 +6,25 @@ const FAQ = [
-     q: 'Do I need Pro to verify a port?',
-     a: (
-       <>
--        No. The free CLI records cases, checks output and runs the gate. Pro gives an agent additional guidance on
--        dependencies and porting. You still need to review changes and{' '}
-+        No. The free CLI records behavior, compares outputs and runs the gate. You can add any test input yourself.
-+        Pro adds specialist workflows for checking business rules and preparing a report. You still need to review changes and{' '}
-         <a className={link} href="/verify">
-           check the resulting behavior
-         </a>
-         .
-       </>
-     ),
-   },
-+  {
-+    q: 'Does a passing report mean the migration is complete?',
-+    a: (
-+      <>
-+        A pass covers the comparisons you ran. The report separates matches from accepted differences, skipped cases
-+        and missing evidence. Review the remaining risks, measure how often calls still use the original and{' '}
-+        <a className={link} href="/docs/guides/rollout">test your rollback plan</a> before switching traffic.
-+      </>
-+    ),
-+  },
-   {
-     q: 'Will Pro cover my dependencies?',
-     a: (
-@@ -33,8 +43,8 @@ const FAQ = [
-     a: (
-       <>
-         Your client sends the license key for authentication and tool arguments such as package names and search terms.
--        Lookups don’t require file uploads. Review what your agent sends and keep private code and secrets out of search
--        terms. Your agent provider has its own data policies.
-+        The gap detector and report generator run locally. Keep recordings, database snapshots and license keys out
-+        of prompts and search terms. Your agent provider has its own data policies.
-       </>
-     ),
-   },
-```
-
-**File**: `website/components/pro/Pricing.tsx` (modified, +1/-1)
-```diff
-@@ -74,7 +74,7 @@ export default function Pricing() {
-           <h3 className="text-lg font-semibold text-rust">Pro</h3>
-           <Rate rate={PRO} />
-           <div className={details}>
--            <p>One developer gets unlimited crate lookups, porting recipes and private skills through hosted MCP.</p>
-+            <p>One developer gets unlimited crate lookups, porting recipes and all seven migration skills through hosted MCP.</p>
-             <p>Use Claude Code, Codex, Cursor or VS Code with a license key.</p>
-           </div>
-           <div className="mt-auto text-sm">
-```
-
-**File**: `website/components/pro/SetupGuide.tsx` (modified, +25/-0)
-```diff
-@@ -3,6 +3,7 @@ import CopyButton from './CopyButton'
+@@ -152,15 +152,17 @@ Runs the built port against recorded cases.
  
- const NAME = 'rust-anything-pro'
- const CHECK = `Use ${NAME} to call crate_lookup for the npm package express. Show the tool result.`
-+const SKILLS = `Use ${NAME} to call skills_list. Show the available skills, then fetch the migration-review manifest with skill_get. Do not write files or run commands yet.`
- const ENV = 'RUST_ANYTHING_PRO_KEY'
- const ENV_NOTE = `Set ${ENV} to your key in the environment that starts the client. Restart the client from that environment. Keep the key out of shell history and project files.`
+ Tool `profile` · CLI `rust-anything profile`
  
-@@ -116,6 +117,30 @@ export default function SetupGuide() {
-           from the model alone doesn’t confirm the connection.
-         </p>
-       </section>
-+      <section id="install-skills" className="scroll-mt-24">
-+        <h2 className="text-xl font-semibold text-fg">4. Install a migration skill</h2>
-+        <p className="mt-2">
-+          Choose one of the <a href="/pro#skills" className="underline underline-offset-4 hover:text-fg">seven skills</a>.
-+          Start with this prompt to inspect the files for a migration review.
-+        </p>
-+        <div className="my-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-card p-4 text-fg">
-+          <p className="min-w-[min(100%,16rem)] flex-1 font-mono text-sm leading-relaxed">{SKILLS}</p>
-+          <CopyButton text={SKILLS} label="Copy skill prompt" />
-+        </div>
-+        <p>
-+          Ask your agent to download the listed files using <code>skill_get</code>, follow each{' '}
-+          <code>next_offset</code> until it is null and verify the file sizes and SHA-256 hashes against the manifest.
-+          Save the files together in your private skills directory. Review the instructions before running any scripts.
-+        </p>
-+        <p className="mt-3">
-+          Migration review uses Rust Anything v6 and Python 3.11 or newer. Run it locally and keep raw recordings
-+          out of chat. You can try the{' '}
-+          <a href="/docs/introduction/quick-start#reproduce-the-checkout-example" className="underline underline-offset-4 hover:text-fg">
-+            checkout example
-+          </a>{' '}
-+          with synthetic data first.
-+        </p>
-+      </section>
-     </div>
-   )
+-Run a real workload (a command: node or python3 script, `go test -bench`, java, ruby) under the language's profiler and rank the repository's hot functions by inclusive time, with their callers, call counts and advice: what to port together, and which loops to batch (`bridge` with `batch`). Compiled JavaScript whose script names a source map (`//# sourceMappingURL=`, tsc's `sourceMap`) is reported at the TypeScript source and line the map gives; `source_maps` lists each such script with its sources, why one could not be used, and sources edited since the build. Profile before porting: leaf functions called one at a time are slower in Rust.
++Run a real workload (a command: node or python3 script, `go test -bench`, java, ruby) under the language's profiler and rank the repository's hot functions by inclusive time, with their callers, call counts and advice: what to port together, and which loops to batch (`bridge` with `batch`). Compiled JavaScript whose script names a source map (`//# sourceMappingURL=`, tsc's `sourceMap`) is reported at the TypeScript source and line the map gives; `source_maps` lists each such script with its sources, why one could not be used, and sources edited since the build. With `pprof`, import a symbolized CPU profile exported by Pyroscope or Go (protobuf, optionally gzip) from a file instead of running a workload. Profile before porting: leaf functions called one at a time are slower in Rust.
+ 
+ Runs the original's code or commands.
+ 
+ | Parameter | Type | Required | Description |
+ | --- | --- | --- | --- |
+ | `root` | string | yes | Repository root. |
+-| `command` | string[] | yes | The workload, run in root: ["node", "bench.mjs"]. |
+-| `lang` | string |  | Detected from the repository when omitted. |
++| `command` | string[] |  | The workload, run in root: ["node", "bench.mjs"]. Required unless `pprof` is given. |
++| `lang` | string |  | Source language; detected from the repository when omitted. With `pprof`, any supported source language; without it, a workload only runs for ts, python, go, java and ruby. |
++| `pprof` | string |  | Import a symbolized pprof CPU profile exported by Pyroscope or Go (protobuf, optionally gzip) instead of running `command`. A file path: `-` (stdin) is for the CLI only, where stdin is not the JSON-RPC connection. |
++| `strip_prefix` | string |  | Map this profile source directory (for example `/app`) to the repository root. Only with `pprof`. |
+ 
+ ## Port the hot path end to end
+ 
+```
+
+**File**: `src/mcp.rs` (modified, +98/-7)
+```diff
+@@ -1143,12 +1143,14 @@ fn tool_schemas() -> Value {
+         },
+         {
+             "name": "profile",
+-            "description": "Run a real workload (a command: node or python3 script, `go test -bench`, java, ruby) under the language's profiler and rank the repository's hot functions by inclusive time, with their callers, call counts and advice: what to port together, and which loops to batch (`bridge` with `batch`). Compiled JavaScript whose script names a source map (`//# sourceMappingURL=`, tsc's `sourceMap`) is reported at the TypeScript source and line the map gives; `source_maps` lists each such script with its sources, why one could not be used, and sources edited since the build. Profile before porting: leaf functions called one at a time are slower in Rust.",
++            "description": "Run a real workload (a command: node or python3 script, `go test -bench`, java, ruby) under the language's profiler and rank the repository's hot functions by inclusive time, with their callers, call counts and advice: what to port together, and which loops to batch (`bridge` with `batch`). Compiled JavaScript whose script names a source map (`//# sourceMappingURL=`, tsc's `sourceMap`) is reported at the TypeScript source and line the map gives; `source_maps` lists each such script with its sources, why one could not be used, and sources edited since the build. With `pprof`, import a symbolized CPU profile exported by Pyroscope or Go (protobuf, optionally gzip) from a file instead of running a workload. Profile before porting: leaf functions called one at a time are slower in Rust.",
+             "inputSchema": { "type": "object", "properties": {
+                 "root": { "type": "string", "description": "Repository root." },
+-                "command": { "type": "array", "items": { "type": "string" }, "description": "The workload, run in root: [\"node\", \"bench.mjs\"]." },
+-                "lang": { "type": "string", "enum": ["ts", "python", "go", "java", "ruby"], "description": "Detected from the repository when omitted." },
+-            }, "required": ["root", "command"] },
++                "command": { "type": "array", "items": { "type": "string" }, "description": "The workload, run in root: [\"node\", \"bench.mjs\"]. Required unless `pprof` is given." },
++                "lang": { "type": "string", "enum": ["ts", "python", "c", "go", "ruby", "java", "kotlin", "php", "csharp", "powershell", "swift"], "description": "Source language; detected from the repository when omitted. With `pprof`, any supported source language; without it, a workload only runs for ts, python, go, java and ruby." },
++                "pprof": { "type": "string", "description": "Import a symbolized pprof CPU profile exported by Pyroscope or Go (protobuf, optionally gzip) instead of running `command`. A file path: `-` (stdin) is for the CLI only, where stdin is not the JSON-RPC connection." },
++                "strip_prefix": { "type": "string", "description": "Map this profile source directory (for example `/app`) to the repository root. Only with `pprof`." },
++            }, "required": ["root"] },
+         },
+         {
+             "name": "go",
+@@ -1920,10 +1922,34 @@ fn call(name: &str, args: &Value) -> Result<Value> {
+             })?
+         }
+         "profile" => {
+-            let command = strings("command")?;
+-            anyhow::ensure!(!command.is_empty(), "missing `command`");
++            let root = path("root")?;
+             let lang = lang_arg(args)?;
+-            serde_json::to_value(crate::profile::profile(&path("root")?, &command, lang)?)?
++            let pprof = opt_path("pprof")?;
++            let strip_prefix = opt_path("strip_prefix")?;
++            let command = strings("command")?;
++            match pprof {
++                Some(file) => {
++                    anyhow::ensure!(
++                        file != Path::new("-"),
++                        "`pprof` must be a profile file path; `-` (stdin) is for the CLI, where stdin is not the JSON-RPC connection"
++                    );
++                    anyhow::ensure!(
++                        command.is_empty(),
++                        "`pprof` cannot be combined with `command`; give one or the other"
++                    );
++                    serde_json::to_value(crate::profile::pprof::import(
++                        &root,
++                        &file,
++                        lang,
++                        strip_prefix.as_deref(),
++                    )?)?
++                }
++                None => {
++                    anyhow::ensure!(strip_prefix.is_none(), "`strip_prefix` needs `pprof`");
++                    anyhow::ensure!(!command.is_empty(), "missing `command`");
++                    serde_json::to_value(crate::profile::profile(&root, &command, lang)?)?
++                }
++            }
+         }
+         "build" => {
+             let crate_dir = path("crate")?;
+@@ -5127,6 +5153,71 @@ mod tests {
+         assert!(call("app_record"
+```
+
+**File**: `src/profile/pprof.rs` (modified, +73/-0)
+```diff
+@@ -446,6 +446,79 @@ pub fn import(
+     imported(&root, profile, lang, prefix)
  }
-```
-
-**File**: `website/components/pro/SkillCatalog.tsx` (added, +33/-0)
-```diff
-@@ -0,0 +1,33 @@
-+import { proSkills } from '../../lib/proSkills'
-+
-+export default function SkillCatalog() {
-+  return (
-+    <section id="skills" aria-labelledby="skills-title" className="mt-14 scroll-mt-24 border-t border-line pt-10">
-+      <div className="grid gap-x-14 gap-y-6 lg:grid-cols-[1fr_2fr]">
-+        <div>
-+          <h2 id="skills-title" className="font-display text-3xl font-semibold tracking-tight text-balance">
-+            Seven migration skills
-+          </h2>
-+          <p className="mt-3 max-w-lg leading-relaxed text-muted">
-+            Each skill gives your coding agent a workflow for a specific task. Use the skill name to request it from the
-+            Pro MCP server.
-+          </p>
-+          <a href="/pro/setup#install-skills" className="mt-5 inline-block font-medium underline underline-offset-4 hover:text-rust">
-+            How to install a skill
-+          </a>
-+        </div>
-+        <dl className="divide-y divide-line">
-+          {proSkills.map((skill) => (
-+            <div key={skill.id} className="py-5 first:pt-0 last:pb-0">
-+              <dt className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-+                <span className="text-[17px] font-semibold">{skill.title}</span>
-+                <code className="font-mono text-[13px] text-rust">{skill.id}</code>
-+              </dt>
-+              <dd className="mt-1.5 max-w-2xl text-[15px] leading-relaxed text-muted">{skill.description}</dd>
-+            </div>
-+          ))}
-+        </dl>
-+      </div>
-+    </section>
-+  )
-+}
-```
-
-**File**: `website/components/site/SearchDialog.tsx` (modified, +4/-2)
-```diff
-@@ -2,6 +2,7 @@ import type { Messages } from '../../lib/messages/en'
- import { useEffect, useMemo, useRef, useState } from 'react'
- import { createPortal } from 'react-dom'
- import { SearchIcon, CloseIcon } from './icons'
-+import { proSkills } from '../../lib/proSkills'
- import { withLocale } from '../../lib/locales'
  
- interface Entry {
-@@ -33,9 +34,10 @@ function loadIndex(locale: string) {
-           {
-             href: '/pro',
-             title: 'Rust Anything Pro',
--            description: 'Pricing, plans and billing',
-+            description: 'Migration skills, reports, pricing and billing',
-             headings: [],
--            body: 'pricing cost billing teams',
-+            body: 'pricing cost billing teams coverage gaps shipping checkout case study migration reports skills ' +
-+              proSkills.map((skill) => skill.id).join(' '),
-           },
-           {
-             href: '/pro/setup',
++#[cfg(test)]
++pub(crate) fn fixture_bytes() -> Vec<u8> {
++    use prost::Message;
++    Profile {
++        types: vec![
++            ValueType { kind: 1, unit: 2 },
++            ValueType { kind: 3, unit: 4 },
++        ],
++        strings: [
++            "",
++            "samples",
++            "count",
++            "cpu",
++            "nanoseconds",
++            "run",
++            "step",
++            "/app/calc.py",
++        ]
++        .into_iter()
++        .map(String::from)
++        .collect(),
++        functions: vec![
++            Function {
++                id: 1,
++                name: 5,
++                filename: 7,
++                start: 1,
++            },
++            Function {
++                id: 2,
++                name: 6,
++                filename: 7,
++                start: 3,
++            },
++        ],
++        locations: vec![
++            Location {
++                id: 1,
++                lines: vec![
++                    Line {
++                        function: 2,
++                        line: 4,
++                    },
++                    Line {
++                        function: 1,
++                        line: 2,
++                    },
++                ],
++            },
++            Location {
++                id: 2,
++                lines: vec![],
++            },
++        ],
++        samples: vec![
++            Sample {
++                locations: vec![1],
++                values: vec![200, 3_000_000],
++            },
++            Sample {
++                locations: vec![2, 1],
++                values: vec![400, 1_000_000],
++            },
++            Sample {
++                locations: vec![2],
++                values: vec![10, 1_000_000],
++            },
++        ],
++        duration_nanos: 9_000_000,
++    }
++    .encode_to_vec()
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
 ```
 
-**File**: `website/lib/messages/en.ts` (modified, +1/-1)
-```diff
-@@ -126,7 +126,7 @@ export const en = {
-     } as Record<string, string>,
-   },
-   hero: {
--    announce: 'Crate lookups and porting recipes for your agent',
-+    announce: 'Seven migration skills and a printable review report',
-     title1: 'Rewrite your app in Rust.',
-     title2: 'Check it against the original.',
-     sub: 'Record real inputs and outputs, replay them against your Rust port and inspect every difference. Run the free CLI locally, with or without an agent.',
-```
+---
 
-**File**: `website/lib/proSkills.ts` (added, +38/-0)
+### Incident Patch 3: `32c5023c` (2026-12-15)
+**Commit Message**: Respect fixed arrays and slice conversions and capture range sources only once
+
+**File**: `src/lang/go.rs` (modified, +95/-19)
 ```diff
-@@ -0,0 +1,38 @@
-+// Public catalog only. The licensed files are delivered by the Pro MCP server.
-+export const proSkills = [
-+  {
-+    id: 'migration-review',
-+    title: 'Plan and review a migration',
-+    description: 'Choose a first module, check for missing inputs around business rules and prepare a printable report.',
-+  },
-+  {
-+    id: 'port-pitfalls',
-+    title: 'Check library behavior',
-+    description: 'Identify differences in rounding, sorting, string length and JSON output before choosing a Rust crate.',
-+  },
-+  {
-+    id: 'port-web-server',
-+    title: 'Move an HTTP service',
-+    description: 'Port one route at a time and check status codes, headers, query parameters and error responses.',
-+  },
-+  {
-+    id: 'port-database-layer',
-+    title: 'Migrate database access',
-+    description: 'Check how Rust handles nulls, numeric types, row ordering and transaction outcomes.',
-+  },
-+  {
-+    id: 'port-cli',
-+    title: 'Preserve a CLI contract',
-+    description: 'Keep help text, exit codes and output streams consistent for scripts that depend on them.',
-+  },
-+  {
-+    id: 'port-erp-reports',
-+    title: 'Reconcile invoice exports',
-+    description: 'Compare individual rows and CSV formatting to catch billing errors that cancel out in the grand total.',
-+  },
-+  {
-+    id: 'fix-diff-mismatches',
-+    title: 'Investigate failing cases',
-+    description: 'Group differences by cause, find a relevant porting recipe and rerun the cases that exposed the issue.',
-+  },
-+] as const
+@@ -1541,10 +1541,15 @@ impl<'a> GoWrites<'a> {
+             "slice_expression" | "selector_expression" => {
+                 value(expr.child_by_field_name("operand")?)
+             }
+-            "type_conversion_expression"
+-                if expr.child_by_field_name("type")?.kind() == "interface_type" =>
+-            {
+-                value(expr.child_by_field_name("operand")?)
++            "type_conversion_expression" => {
++                let operand = value(expr.child_by_field_name("operand")?)?;
++                match expr.child_by_field_name("type")?.kind() {
++                    "slice_type" | "map_type" | "interface_type" => Some(operand),
++                    // Conversion to an array copies the slots, not the rows.
++                    "array_type" if self.element(operand) == Direct => Some(Elements),
++                    "array_type" => Some(Detached),
++                    _ => None,
++                }
+             }
+             "literal_element" | "parenthesized_expression" | "variadic_argument" => {
+                 value(expr.named_child(0)?)
+@@ -1643,7 +1648,7 @@ impl<'a> GoWrites<'a> {
+         false
+     }
+ 
+-    fn assign(&mut self, n: Node) -> bool {
++    fn assign(&mut self, n: Node, range_row: Option<Alias>) -> bool {
+         let lhs = n
+             .child_by_field_name("left")
+             .map(go_items)
+@@ -1663,12 +1668,7 @@ impl<'a> GoWrites<'a> {
+             // starts detached in this arm. For =, retain a possible alias.
+             Vec::new()
+         } else if range {
+-            vec![
+-                Some(Alias::Detached),
+-                right
+-                    .and_then(|r| self.value(r, 0))
+-                    .map(|a| self.element(a)),
+-            ]
++            vec![Some(Alias::Detached), range_row]
+         } else {
+             right
+                 .map(go_items)
+@@ -1954,9 +1954,26 @@ impl<'a> GoWrites<'a> {
+             if init.is_some_and(|v| self.visit(v, depth) == Write) {
+                 return Write;
+             }
++            // A range loop evaluates its source once, before binding keys and
++            // values. Rebinding the source in the body doesn't change that copy.
++            let range = clause.filter(|c| c.kind() == "range_clause");
++            let source = range.and_then(|c| c.child_by_field_name("right"));
++            if source.is_some_and(|v| self.visit(v, depth) == Write) {
++                return Write;
++            }
++            let row = source
++                .and_then(|v| self.value(v, 0))
++                .map(|a| self.element(a));
+             loop {
+                 let mut head = self.scopes.clone();
+-                if test.is_some_and(|v| self.visit(v, depth) == Write) {
++                if let Some(range) = range {
++                    let left = range.child_by_field_name("left");
++                    if left.is_some_and(|v| self.visit(v, depth) == Write)
++                        || self.assign(range, row)
++                    {
++                        return Write;
++                    }
++                } else if test.is_some_and(|v| self.visit(v, depth) == Write) {
+                     return Write;
+                 }
+                 let flow = self.visit(body, depth);
+@@ -1994,14 +2011,13 @@ impl<'a> GoWrites<'a> {
+             "return_statement" => Return,
+             "break_statement" | "continue_statement" | "goto_statement" => self.jump(n),
+             "fallthrough_statement" => Fallthrough,
+-            "range_clause"
+-            | "receive_statement"
++            "receive_statement"
+             | "short_var_declaration"
+             | "assignment_statement"
+             | "var_spec"
+             | "parameter_declaration"
+             | "variadic_parameter_declaration"
+-                if self.assign(n) =>
++                if self.assign(n, None) =>
+             {
+                 Write
+             }
+@@ -2023,11 +2039,12 @@ fn container_write(
+     imports: &HashMap<String, String>,
+     package_names: &HashSet<String>,
+     nested: bool,
++    seed: Alias,
+ ) -> bool {
+     let Some(body) = node.child_by_field_name("body") else {
+         return false;
+     };
+-    let mut params = HashMap::from([(param, Alias::Direct)]);
++    let mut params = HashMap::from([(param, seed)]);
+     for list in ["parameters", "result"]
+         .into_iter()
+         .filter_map(|k| node.child_by_field_name(k))
+@@ -2214,10 +2231,34 @@ fn exports_in(path: &str, source: &str, root: Node, context: &Declarations) -> V
+         let prints = observed.prints;
+         let mut mutates = Vec::new();
+         for p in &params {
+-            let nested = p.ts_type.matches("[]").count() + p.ts_type.matches("Record<").count() > 1;
++            let shared_slots = containers.contains(&p.name.as_str());
++            // Defined arrays may have no wire type at all. Resolve their
++            // underlying item before deciding whether a row can be shared.
++            let array_rows = !shared_slots
++                && p.native_type.as_
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2342** (2026-12-13): fix(bench): decode boolean N-API results during batch sweeps (@ChinesePrince07)
-- **PR #2325** (2026-12-13): Measure Node batch crossover and publish all 150 Three-rs timing pairs for v6.0.0 (@erkamyaman)
-- **PR #2324** (2026-12-13): Integrate contributor fixes for verification, language bridges and agent guides for 6.0 (@erkamyaman)
-- **PR #2323** (2026-12-13): chore(skill): guard CLI and language skill sections with SkillUnit target blocks (@Elecash)
-- **PR #2321** (2026-12-13): docs(skill): sync CLI flags, subcommands, and language notes with src/ (@Elecash)
-- **PR #2320** (2026-12-13): Plan safer Rust ports and verify input coverage, mutations and replay evidence (@erkamyaman)
+- **PR #2418** (2026-12-15): fix(mcp): expose profile pprof and strip_prefix so the new import works over MCP (@XiaoBinGan)
+- **PR #2417** (2026-12-15): Windows: @argfile for javac and java driver; RUST_ANYTHING_KOTLINC_ARGS (@MraK0ff)
+- **PR #2416** (2026-12-15): Export gate results to JUnit, compare saved benchmarks and fix language checks (@erkamyaman)
+- **PR #2415** (2026-12-15): feat(gate): export saved checks as JUnit XML for CI (@mvanhorn)
+- **PR #2414** (2026-12-15): fix(profile): preserve spaces in Go pprof raw file paths (@brixtonpham)
+- **PR #2413** (2026-12-15): Document how jsc-rs adapted rust-anything to port JavaScriptCore (@sinisterMage)
 
 ---
 
@@ -2337,28 +2289,30 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Limit the exception identity fixture to its intended public parser
+## X. Take #2418’s updated argument checks and clean up unique MCP fixtures on failure
 
 **RULE**:
-When implementing operations in `tests/error_classes_jvm_php_ruby_cs.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/mcp.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a42e16de`: Limit the exception identity fixture to its intended public parser. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `229f3ff8`: Take #2418’s updated argument checks and clean up unique MCP fixtures on failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/error_classes_jvm_php_ruby_cs.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/mcp.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-__all__ = ["parse"]
+        let scratch = crate::harness::Scratch(crate::app::temp_dir("mcp-pprof").unwrap());
+        let dir = scratch.path();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        let dir = crate::app::temp_dir("mcp-pprof").unwrap();
+        std::fs::remove_dir_all(&dir).unwrap();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a42e16de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `229f3ff8` are properly handled with clean fallback behavior.

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T01:41:27.356Z",
+  "timestamp": "2026-12-16T04:04:43.442Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-unjs-nitro-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [unjs-nitro-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T01:41:27.356Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T04:04:43.442Z`  
 > **Learning ID**: `LEARN-EVO-unjs-nitro-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from unjs-nitro-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/unjs-nitro-learnings.md`  
 > **Source**: github ([https://github.com/unjs/nitro](https://github.com/unjs/nitro))  
-> **Source Version**: `a8929855`  
+> **Source Version**: `666c03f1`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T01:41:05.090Z  
+> **Timestamp**: 2026-12-16T04:04:33.307Z  
 > **Learning ID**: `learn-github-nitrojs-nitro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/unjs-nitro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/unjs/nitro](https://github.com/unjs/nitro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T01:41:05.081Z  
+> **Harvest Timestamp**: 2026-12-16T04:04:33.303Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Next Generation Server Toolkit. Create web servers with everything you need and deploy them wherever you prefer.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 11575 stars
+- **Stars / Engagement**: 11530 stars
 
 ---
 
@@ -225,7 +225,7 @@ import {
 } from "./utils.ts";
 import { getPrerenderMeta } from "./_meta.ts";
 import { scanUnprefixedPublicAssets } from "../build/assets.ts";
-import { toRequest } from "h3";
+import { toRequest, type HTTPError } from "h3";
 import { EnvServer } from "env-runner";
 
 const JsonSigRx = /^\s*["[{]|^\s*-?\d{1,16}(\.\d{1,17})?([Ee][+-]?\d+)?\s*$/; // From unjs/destr
@@ -474,7 +474,6 @@ export async function prerender(nitro: Nitro) {
       // @ts-expect-error (typed as readonly)
       _route.error!.status = res.status;
       // @ts-expect-error (typed as readonly)
-      _route.er
 ```
 
 ### Core Architecture Module: `src/prerender/utils.ts`
@@ -519,7 +518,12 @@ export async function extractLinks(
       }
 
       const link = escapeHtml(node.attributes.href);
-      if (!decodeURIComponent(link).startsWith("#") && allowedExtensions.has(getExtension(link))) {
+      const decodedLink = tryDecodeURIComponent(link);
+      if (
+        decodedLink !== undefined &&
+        !decodedLink.startsWith("#") &&
+        allowedExtensions.has(getExtension(link))
+      ) {
         _links.push(link);
       }
     });
@@ -527,7 +531,12 @@ export async function extractLinks(
 
   // Extract from x-nitro-prerender headers
   const header = res.headers.get("x-nitro-prerender") || "";
-  _links.push(...header.split(",").map((i) => decodeURIComponent(i.trim())));
+  for (const value of header.split(",")) {
+    const link = tryDecodeURIComponent(value.trim());
+    if (link) {
+      _links.push(link);
+    }
+  }
 
   for (const link of _links.filter(Boolean)) {
     const _link = parseURL(link);
@@ -556,6 +565,14 @@ export async function extractLinks(
     }
   }
   return links;
+}
+
+function tryDecodeURIComponent(value: string): string | undefined {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return undefined;
+  }
 }
 
 const EXT_REGEX = /\.[\da-z]+$/;
@@ -664,11 +681,11 @@ export default [baseWorker] as const;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5208** (2026-12-05): **fix(dev): rebuild worker manifest when public files or dirs are added**
-  *Symptoms*: Fixes #5200  ### Root Cause In development, external HTTP requests to public assets are served directly from disk by the dev server, while internal \serverFetch\ calls route through the dev worker's build-time \#nitro/virtual/public-assets-data\ manifest. \watchPublicDirs\ in \src/build/build.ts\ only watched parent scan directories at \depth: 0\ for \unlinkDir\, so recreating \public/\ (or adding files to it) did not trigger \uild:reload\, leaving \serverFetch\ returning 404.  ### Fix - Update \watchPublicDirs\ in \src/build/build.ts\ to watch the \public/\ directories directly for \dd\, \ddDir\, \unlink\, and \unlinkDir\ events and trigger \uild:reload\. - Add a regression test in \	est/unit/dev-scan-reload.test.ts\ verifying that recreating \public/\ restores both external requests and \serverFetch\.  ### Verification - \pnpm vitest run test/unit/dev-scan-reload.test.ts test/vite/scan-reload.test.ts\: 2 test files passed (19 tests passed) - \pnpm exec oxlint src/build/build.ts test/unit/dev-scan-reload.test.ts\: 0 warnings, 0 errors - \pnpm typecheck\: passed
+- **Issue #5284** (2026-12-11): **fix(prerender): skip un-decodable links instead of failing build**
+  *Symptoms*: ### ❓ Type of change  - [ ] 📖 Documentation (updates to the documentation, readme, or JSdoc annotations) - [x] 🐞 Bug fix (a non-breaking change that fixes an issue) - [ ] 👌 Enhancement (improving an existing functionality like performance) - [ ] ✨ New feature (a non-breaking change that adds functionality) - [ ] 🧹 Chore (updates to the build process or auxiliary tools and libraries) - [ ] ⚠️ Breaking change (fix or feature that would cause existing functionality to change)  ### 📚 Description  spotted when upgrading nuxt to `v3.0.261211-rc`. a prerendered page that contains a link which isn't valid percent-encoding now fails the whole build:  ``` URIError: URI malformed NUXT_B1024: 1 route failed to prerender: /links ```  because we decode every `href` with `decodeURIComponent` before filtering out `#` anchors and non-HTML extensions, a failure there is fatal to the entire build.  instead, this PR skips a link when it can't be decoded, which is what nuxt's prerenderer does, and skips undecodable header values the same way.  ### 📝 Checklist  <!-- Put an `x` in all the boxes that apply. --> <!-- If your change requires a documentation PR, please link it appropriately --> <!-- If you're unsure about any of these, don't hesitate to ask. We're here to help! -->  - [ ] I have linked an issue or discussion. - [ ] I have updated the documentation accordingly. 
 
-- **Issue #5192** (2026-12-07): **fix(build): inline non-Node-compatible ESM externals in dev (#5191)**
-  *Symptoms*: ### 🔗 Linked issue  Fixes #5191  ### ❓ Type of change  - [ ] 📖 Documentation (updates to the documentation, readme, or JSdoc annotations) - [x] 🐞 Bug fix (a non-breaking change that fixes an issue) - [ ] 👌 Enhancement (improving an existing functionality like performance) - [ ] ✨ New feature (a non-breaking change that adds functionality) - [ ] 🧹 Chore (updates to the build process or auxiliary tools and libraries) - [ ] ⚠️ Breaking change (fix or feature that would cause existing functionality to change)  ### 📚 Description  In non-traced mode (`trace: false`, used by `nitro-dev` and `nitro-prerender`), `nitro:externals` previously externalized every resolved `node_modules` file as a `file://` URL. When a route imported a bundler-only ESM subpath such as `dayjs/esm`, Node attempted to execute `.../node_modules/dayjs/esm/index.js` natively and threw `ERR_MODULE_NOT_FOUND` on extensionless relative imports like `./constant`.  - Added `isValidNodeExternal` (using Nitro's existing `importOXC` helper, cleared in `buildStart` and cached per build) when `!opts.trace` resolves to an existing `.js` or `.mjs` file on disk:   - Leaves non-ESM / CommonJS `.js` files (without static ESM syntax or `import.meta`) externalized for fast dev builds, including files whose comments or string literals mention `import`/`export`.   - Inlines `.js` files with ESM module syntax whose nearest enclosing `package.json` inside `node_modules` does not set `"type": "module"`.   - Inlines `.js` / `.mj
+- **Issue #5283** (2026-12-11): **fix(cloudflare): forward compatibilityDate to miniflare dev runner**
+  *Symptoms*: ### 🔗 Linked issue  Resolves #5281  ### ❓ Type of change  - [ ] 📖 Documentation (updates to the documentation, readme, or JSdoc annotations) - [x] 🐞 Bug fix (a non-breaking change that fixes an issue) - [ ] 👌 Enhancement (improving an existing functionality like performance) - [ ] ✨ New feature (a non-breaking change that adds functionality) - [ ] 🧹 Chore (updates to the build process or auxiliary tools and libraries) - [ ] ⚠️ Breaking change (fix or feature that would cause existing functionality to change)  ### 📚 Description  In `resolveMiniflareDeps` (`src/dev/runner-deps.ts`), `compatibilityDate` was hardcoded to `"latest"`, which overrode both Nitro's `compatibilityDate` and any `compatibility_date` in the Wrangler configuration (causing `nitro dev` with `miniflare@5.20261208.1` to run with `new_module_registry` enabled even when an earlier compatibility date was configured).  Changes: - Forward `nitro.options.compatibilityDate.cloudflare || nitro.options.compatibilityDate.default` to the `miniflare` dev runner when neither the inline `cloudflare.wrangler` config nor the project's Wrangler config file defines `compatibility_date`; omit `compatibilityDate` when Wrangler defines it so Wrangler's `compatibility_date` (including `wranglerEnv` overrides) takes precedence, matching production `writeWranglerConfig`. - Pass `enable_nodejs_fs_module` and `enable_nodejs_process_v2` in `miniflareOptions.compatibilityFlags` so the dev bundle's `node:fs` and `process.on` usage 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -685,453 +702,328 @@ export default [baseWorker] as const;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e1753312` (2026-12-06)
-**Commit Message**: fix(vercel): only rewrite ISR requests to a same-origin pathname (#5222)
+### Incident Patch 1: `6d8bef6b` (2026-12-11)
+**Commit Message**: fix(prerender): skip un-decodable links instead of failing build (#5284)
 
-* fix(vercel): validate internal paths in ISR route rewrites
-
-Problem:
-`isrRouteRewrite` returned the extracted `__isr_route` value from
-`x-now-route-matches` or the request query string without checking that
-it represents a same-origin internal path. Craftable values such as
-protocol-relative paths (`//evil.example/x`), backslashes
-(`/\evil.example/x`), ASCII control characters (`/\t/evil.example/x`),
-leading percent-encoded slashes/backslashes (`/%2F%2Fevil.example/x`,
-`/%5Cevil.example/x`), full URLs, or relative paths without a leading `/`
-could reach `vercel.node.ts` (`req.url`) and `vercel.web.ts`
-(`new URL(..., req.url)`), resolving off-origin or producing invalid paths.
-
-Root cause:
-`URLSearchParams.prototype.get` extracts and percent-decodes `__isr_route`,
-but no structural or origin validation was applied before returning
-`[isrURL, reqParams.toString()]`.
-
-Fix:
-Add `isInternalPath` in `src/presets/vercel/runtime/isr.ts` to require a
-leading `/`, reject `//`, backslashes, ASCII control characters
-(`[\u0000-\u001f\u007f]`), and leading `/%2f` / `/%5c` (case-insensitive),
-and verify same-origin resolut
-
-**File**: `src/presets/vercel/runtime/isr.ts` (modified, +9/-2)
+**File**: `src/prerender/utils.ts` (modified, +20/-2)
 ```diff
-@@ -18,13 +18,20 @@ export function isrRouteRewrite(
-   const isrURL =
-     (xNowRouteMatches ? new URLSearchParams(xNowRouteMatches).get(ISR_URL_PARAM) : null) ??
-     reqParams.get(ISR_URL_PARAM);
--  if (!isrURL) return;
-+  if (!isrURL?.startsWith("/")) return;
-+
-+  // The query carrier is client-controlled (the function is reachable at its
-+  // own path), so only keep the same-origin pathname the URL parser resolves:
-+  // this drops `?`/`#` splits and dot segments, and `\`, tab or newline tricks
-+  // that resolve to a protocol-relative `//host` path are rejected (#5221).
-+  const { pathname } = new URL(`http://localhost${isrURL}`);
-+  if (pathname.startsWith("//")) return;
+@@ -38,15 +38,25 @@ export async function extractLinks(
+       }
  
-   // Preserve `allowQuery` params, which Vercel forwards onto the rewritten
-   // request URL. `x-now-route-matches` is intentionally not merged in: it
-   // carries the route regex capture groups (named like `slug`, numeric like
-   // `0`), not user query, and merging them would pollute the render and the
-   // shared ISR cache entry.
-   reqParams.delete(ISR_URL_PARAM);
--  return [isrURL, reqParams.toString()];
-+  return [pathname, reqParams.toString()];
+       const link = escapeHtml(node.attributes.href);
+-      if (!decodeURIComponent(link).startsWith("#") && allowedExtensions.has(getExtension(link))) {
++      const decodedLink = tryDecodeURIComponent(link);
++      if (
++        decodedLink !== undefined &&
++        !decodedLink.startsWith("#") &&
++        allowedExtensions.has(getExtension(link))
++      ) {
+         _links.push(link);
+       }
+     });
+   }
+ 
+   // Extract from x-nitro-prerender headers
+   const header = res.headers.get("x-nitro-prerender") || "";
+-  _links.push(...header.split(",").map((i) => decodeURIComponent(i.trim())));
++  for (const value of header.split(",")) {
++    const link = tryDecodeURIComponent(value.trim());
++    if (link) {
++      _links.push(link);
++    }
++  }
+ 
+   for (const link of _links.filter(Boolean)) {
+     const _link = parseURL(link);
+@@ -77,6 +87,14 @@ export async function extractLinks(
+   return links;
  }
+ 
++function tryDecodeURIComponent(value: string): string | undefined {
++  try {
++    return decodeURIComponent(value);
++  } catch {
++    return undefined;
++  }
++}
++
+ const EXT_REGEX = /\.[\da-z]+$/;
+ 
+ function getExtension(link: string): string {
 ```
 
-**File**: `test/unit/vercel-isr.test.ts` (modified, +40/-0)
+**File**: `test/prerender/malformed-href-fixture/server.ts` (added, +12/-0)
 ```diff
-@@ -113,4 +113,44 @@ describe("isrRouteRewrite", () => {
-       ]);
-     });
-   });
-+
-+  // Regression: https://github.com/nitrojs/nitro/issues/5221
-+  // A direct request to the function path can carry any `__isr_route` value.
-+  describe("only rewrites to a same-origin pathname", () => {
-+    const rewrite = (route: string) => [
-+      isrRouteRewrite(`/__server?__isr_route=${encodeURIComponent(route)}&lang=es`, null),
-+      isrRouteRewrite("/__server", `__isr_route=${encodeURIComponent(route)}`),
-+    ];
-+
-+    it.each([
-+      "//evil.example/x",
-+      "///evil.example/x",
-+      "/\\evil.example/x",
-+      "/\t/evil.example/x",
-+      "/\n/evil.example/x",
-+      "/.//evil.example/x",
-+      "https://evil.example/x",
-+      "\\\\evil.example/x",
-+      "admin",
-+      "",
-+    ])("rejects %j", (route) => {
-+      expect(rewrite(route)).toEqual([undefined, undefined]);
+@@ -0,0 +1,12 @@
++export default {
++  fetch(req: Request) {
++    const { pathname } = new URL(req.url);
++    const body =
++      pathname === "/"
++        ? `<a href="/price/100%">price</a><a href="/about">about</a>`
++        : `rendered ${pathname}`;
++    return new Response(`<!DOCTYPE html><html><body>${body}</body></html>`, {
++      headers: { "content-type": "text/html" },
 +    });
++  },
++};
+```
+
+**File**: `test/prerender/malformed-href.test.ts` (added, +21/-0)
+```diff
+@@ -0,0 +1,21 @@
++import { readFile } from "node:fs/promises";
++import { join } from "pathe";
++import { afterAll, describe, expect, it } from "vitest";
++import { cleanupFixtures, prerenderFixture } from "./_utils.ts";
 +
-+    it.each([
-+      ["/a/../admin", "/admin"],
-+      ["/%2e%2e/admin", "/admin"],
-+      ["/admin?x", "/admin"],
-+      ["/admin#x", "/admin"],
-+      ["/posts/x y", "/posts/x%20y"],
-+      ["/posts/a%2Fb", "/posts/a%2Fb"],
-+      ["/posts/caf%C3%A9", "/posts/caf%C3%A9"],
-+      ["/%2F%2Fevil.example/x", "/%2F%2Fevil.example/x"],
-+    ])("resolves %j to %j", (route, pathname) => {
-+      expect(rewrite(route)).toEqual([
-+        [pathname, "lang=es"],
-+        [pathname, ""],
-+      ]);
-+    });
++describe("prerender malformed links", () => {
++  afterAll(async () => {
++    await cleanupFixtures(["malformed-href-fixture"]);
 +  });
- });
++
++  it("skips a crawled link it cannot decode and still crawls the page", async () => {
++    const { nitro, outDir } = await prerenderFixture("malformed-href-fixture", {
++      config: { prerender: { crawlLinks: true, routes: ["/"], failOnError: true } },
++    });
++
++    expect(nitro._prerenderedRoutes!.map((route) => route.route)).toEqual(["/", "/about"]);
++    expect(await readFile(join(outDir, "public/index.html"), "utf8")).toContain(
++      `<a href="/price/100%">price</a>`
++    );
++  }, 120_000);
++});
+```
+
+**File**: `test/unit/prerender-utils.test.ts` (modified, +15/-0)
+```diff
+@@ -36,6 +36,21 @@ describe("prerender utils", () => {
+     expect(getLinkParents("/café")).toEqual(["/"]);
+   });
+ 
++  it("skips crawled links it cannot decode", async () => {
++    const links = await extractLinks(
++      `<a href="/price/100%">price</a><a href="/a%20b">a</a><a href="/about">about</a>`,
++      "/",
++      new Response(),
++      true
++    );
++    expect(links).toEqual(["/a%20b", "/about"]);
++  });
++
++  it("skips header links it cannot decode", async () => {
++    const res = new Response(null, { headers: { "x-nitro-prerender": "/ignored%,/api/ok" } });
++    expect(await extractLinks("", "/", res, false)).toEqual(["/api/ok"]);
++  });
++
+   it("does not throw when a header link cannot be decoded", async () => {
+     const res = new Response(null, { headers: { "x-nitro-prerender": "/ignored%25" } });
+     expect(await extractLinks("", "/", res, false)).toEqual(["/ignored%"]);
 ```
 
 ---
 
-### Incident Patch 2: `a8929855` (2026-12-08)
-**Commit Message**: fix(vercel): do not redirect requests that are already at the redirect target (#5252)
+### Incident Patch 2: `1540c33e` (2026-12-11)
+**Commit Message**: fix(build): keep public asset names that are not valid percent-encoding (#5276)
 
-* fix(vercel): do not redirect requests that are already at the redirect target
+* fix(build): keep public asset names that are not valid percent-encoding
 
-Like the runtime, keep paths at the target of a redirect (and of a more
-specific one) out of the CDN redirect routes, so that redirects such as
-`/docs/**` to `/docs/v2/**` or `/**` to `/maintenance` do not loop.
+Public asset ids are decoded with `decodeURIComponent`, which throws on a
+file name such as `100%.txt` and fails the whole build. Use ufo's `decode`,
+which gives the same result for valid names and keeps the name otherwise.
 
-* fix(vercel): keep self-redirects of other methods with the same path at the cdn
+* fix(build): decode each public asset path segment on its own
 
-A method-scoped redirect only gives up the CDN route of another redirect
-for the same path when their methods overlap.
+A malformed escape in a file name kept the whole path undecoded, so
+`space%20dir/100%.txt` was stored as `/space%20dir/100%.txt` and a
+request for `/space%20dir/100%25.txt` (decoded to `/space dir/100%.txt`)
+missed it. Decoding per segment gives the same id for valid names.
 
-* fix(vercel): keep redirect headers on requests at the redirect target
+* fix(build): decode each run of valid escapes in public asset names
 
-A CDN redirect route carries the headers of its rule, so the paths it
-skips at the redirect target need a header route of their own.
+A segment mixing a valid escape with a stray `%` (`one%20hundred%.txt`)
+was kept undecoded, so a request for `/one%20hundred%25.txt` missed it.
+Decoding each run of escapes gives the same id as `decodeURIComponent`
+for valid names, and keeps runs that are not valid UTF-8.
 
-* refactor(vercel): treat paths at a redirect target as opt-outs
+**File**: `src/build/virtual/public-assets.ts` (modified, +5/-2)
+```diff
+@@ -5,7 +5,7 @@ import mime from "mime";
+ import type { Nitro } from "nitro/types";
+ import type { PublicAsset } from "nitro/types";
+ import { relative, resolve } from "pathe";
+-import { joinURL, withTrailingSlash } from "ufo";
++import { decode, joinURL, withTrailingSlash } from "ufo";
+ import { runParallel } from "../../utils/parallel.ts";
+ import { getPrerenderMeta } from "../../prerender/_meta.ts";
+ import { globPublicAssets } from "../assets.ts";
+@@ -72,7 +72,10 @@ export default function publicAssets(nitro: Nitro) {
+               ? createEtag(assetData)
+               : await getFileEtag(fullPath, { size: stat.size });
+ 
+-            const assetId = joinURL(nitro.options.baseURL, decodeURIComponent(id));
++            const assetId = joinURL(
++              nitro.options.baseURL,
++              id.replace(/(?:%[\da-f]{2})+/gi, (escapes) => decode(escapes))
++            );
+ 
+             let encoding;
+             if (id.endsWith(".gz")) {
+```
 
-Paths at a redirect target are excluded with the same rules as `redirect: false`
-paths, so they go through `getOptOutPaths` instead of a near copy of it.
-The generated config is unchanged.
+**File**: `test/fixture/public/100%.txt` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++one hundred percent
+```
+
+**File**: `test/fixture/public/space%20dir/one%20hundred%.txt` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++percent in a folder with an escape
+```
+
+**File**: `test/presets/cloudflare-pages.test.ts` (modified, +2/-0)
+```diff
+@@ -47,6 +47,7 @@ describe.skipIf(isWindows)("nitro:preset:cloudflare-pages", async () => {
+           "/_openapi.json.zst",
+           "/_scalar",
+           "/_swagger",
++          "/100%.txt",
+           "/favicon.ico",
+           "/foo.css",
+           "/foo.js",
+@@ -67,6 +68,7 @@ describe.skipIf(isWindows)("nitro:preset:cloudflare-pages", async () => {
+           "/prerender/index.html.br",
+           "/prerender/index.html.gz",
+           "/prerender/index.html.zst",
++          "/space%20dir/one%20hundred%.txt",
+           "/api/param/foo.json",
+           "/api/param/hidden",
+           "/api/param/prerender1",
+```
+
+**File**: `test/tests.ts` (modified, +9/-0)
+```diff
+@@ -608,6 +608,15 @@ export function testNitro(
+       expect(headers["content-type"]).toBe("image/vnd.microsoft.icon");
+     });
+ 
++    it("serve static asset with a percent sign in its name", async () => {
++      const { status, data } = await callHandler({ url: "/100%25.txt" });
++      expect(status).toBe(200);
++      expect(data).toContain("one hundred percent");
++      const nested = await callHandler({ url: "/space%20dir/one%20hundred%25.txt" });
++      expect(nested.status).toBe(200);
++      expect(nested.data).toContain("percent in a folder with an escape");
++    });
++
+     it("serve static asset /build/test.txt", async () => {
+       const { status, headers } = await callHandler({ url: "/build/test.txt" });
+       expect(status).toBe(200);
+```
+
+---
+
+### Incident Patch 3: `dc2f2377` (2026-12-11)
+**Commit Message**: fix(scan): ignore patterns outside the scan dir no longer crawl parent directories (#5278)
+
+* fix(scan): ignore patterns outside the scan dir no longer crawl parent directories
+
+* test(scan): regression test for `../` ignore patterns
+
+Also shortens the comment.
 
 ---------
 
 Co-authored-by: Pooya Parsa <[REDACTED_EMAIL]>
 
-**File**: `src/presets/vercel/utils.ts` (modified, +89/-17)
+**File**: `src/scan.ts` (modified, +6/-1)
 ```diff
-@@ -63,6 +63,10 @@ const ISR_SUFFIX = "-isr"; // Avoid using . as it can conflict with routing
+@@ -13,6 +13,9 @@ const GLOB_SCAN_IGNORE = [
+   "**/*.d.{ts,mts,cts}",
+ ];
  
- const SAFE_FS_CHAR_RE = /[^a-zA-Z0-9_.[\]/]/g;
- 
-+const TRAILING_CATCH_ALL_RE = /\/\*\*(?::[^/]+)?$/;
++// `../` ignore patterns never match scanned files but make the globber crawl parent dirs
++const PARENT_DIR_GLOB_RE = /!?\.\.\//;
 +
-+const ROUTE_SPECIAL_CHARS_RE = /[*:?+(){}]/;
-+
- // Vercel serves `<dir>/index.html` (and extensionless `<dir>/index`) at `<dir>`
- // using built-in directory indexes.
- const INDEX_FILE_RE = /(^|\/)index(\.html)?$/;
-@@ -267,13 +271,28 @@ function generateBuildConfig(nitro: Nitro, o11Routes?: ObservabilityRoute[]) {
-   );
- 
-   // `redirect: false` paths opt out of broader CDN redirects
--  const optOuts = rules
-+  const optOuts: OptOut[] = rules
-     .filter(([_, routeRules]) => routeRules.redirect === false)
--    .map(([path]) => parseRouteKey(path));
-+    .map(([path]) => {
-+      const key = parseRouteKey(path);
-+      return { ...key, key: path, src: routeSrc(key.path) };
-+    });
-+  // So do the paths that a redirect matches at its own target, which the runtime
-+  // does not redirect
-+  for (const [path, routeRules] of rules) {
-+    const key = parseRouteKey(path);
-+    const target =
-+      routeRules.redirect &&
-+      atTargetSrc(routeRules.redirect.to, joinURL(nitro.options.baseURL, key.path));
-+    if (target) {
-+      const src = new RegExp(`^(?=${routeSrc(key.path).source.slice(1, -1)}$)${target}$`);
-+      optOuts.push({ ...key, key: path, src, atTarget: true });
-+    }
-+  }
- 
-   // Determine which redirect rules can be offloaded to Vercel CDN redirects,
-   // and the opted out paths to keep out of each
--  const cdnRedirectPaths = new Map<string, string[]>();
-+  const cdnRedirectPaths = new Map<string, OptOut[]>();
-   for (const [path, routeRules] of rules) {
-     if (
-       !routeRules.redirect ||
-@@ -282,7 +301,7 @@ function generateBuildConfig(nitro: Nitro, o11Routes?: ObservabilityRoute[]) {
-     ) {
-       continue;
-     }
--    const optOutPaths = getOptOutPaths(parseRouteKey(path), optOuts);
-+    const optOutPaths = getOptOutPaths(path, optOuts);
-     if (optOutPaths) {
-       cdnRedirectPaths.set(path, optOutPaths);
-     }
-@@ -301,11 +320,14 @@ function generateBuildConfig(nitro: Nitro, o11Routes?: ObservabilityRoute[]) {
-     },
-     overrides: getPrerenderOverrides(nitro._prerenderedRoutes),
-     routes: [
--      // Header-only rules (least specific first, so more specific headers override on `continue`)
-+      // Header-only rules, and the headers of CDN redirects for the paths they skip
-+      // (least specific first, so more specific headers override on `continue`)
-       ...rules
-         .filter(
-           ([path, routeRules]) =>
--            hasHeaders(routeRules) && !cdnRedirectPaths.has(path) && !cdnProxyPaths.has(path)
-+            hasHeaders(routeRules) &&
-+            !cdnProxyPaths.has(path) &&
-+            (cdnRedirectPaths.get(path)?.some((optOut) => optOut.atTarget) ?? true)
-         )
-         .reverse()
-         .map(([path, routeRules]) => {
-@@ -345,7 +367,10 @@ function generateBuildConfig(nitro: Nitro, o11Routes?: ObservabilityRoute[]) {
-         if (optOutPaths) {
-           const redirect = routeRules.redirect as RedirectRuleOptions;
-           let route = {
--            src: excludePaths(src, optOutPaths.map(routeSrc)),
-+            src: excludePaths(
-+              src,
-+              optOutPaths.map((optOut) => optOut.src)
-+            ),
-             ...(methods && { methods }),
-             status: redirect.status,
-             headers: {
-@@ -891,24 +916,31 @@ function matchPattern<T>(router: RouterContext<{ route: string; data: T }>, patt
-     .map(({ data }) => data.data);
- }
- 
-+/** Paths of a rule that the runtime does not redirect, as `src` matches them. */
-+type OptOut = ReturnType<typeof parseRouteKey> & { key: string; src: RegExp; atTarget?: true };
-+
- /**
-- * Paths of the `redirect: false` rules that keep a CDN redirect from matching,
-- * or `undefined` when one opts out only some of the methods of the redirect,
-- * which a route cannot express, so the redirect is left to the server function.
-+ * Opted out paths that keep the CDN redirect `key` from matching: the paths of
-+ * more specific `redirect: false` rules and redirect targets, and of its own
-+ * target. `undefined` when one opts out only some of the methods of the
-+ * redirect, which a route cannot express, so the redirect is left to the
-+ * server function.
-  */
--function getOptOutPaths(
--  redirect: ReturnType<typeof parseRouteKey>,
--  optOuts: ReturnType<typeof parseRouteKey>[]
--): string[] | undefined {
--  const paths: string[] = [];
-+function getOptOutPaths(key: string, optOuts: OptOut[]): OptOut[] | undefined {
-+  const redirect = parseRouteKey(key);
-+  const paths: OptOut[] = [];
-   for (const optOut of optOuts) {
-+    if (optOut.key === key) {
-+      paths.push(optOut);
-+      continue;
-+    }
-     const comparison = compareRoutes(redirect.path, optOut.path);
-     if (comparison !== "superset" && comparison !== "equal") {
-       continue;
-     }
-     if (!optOut.methods) {
-       if (c
+ // Modules are only auto-registered from `modules/*` and `modules/*/index` (any supported
+ // extension) so that a module's own nested files are not registered as modules themselves.
+ const GLOB_MODULES_SCAN_PATTERN = [
+@@ -241,7 +244,9 @@ async function scanDir(
+   const fileNames = await glob(patterns, {
+     cwd: dir,
+     dot: true,
+-    ignore: [...GLOB_SCAN_IGNORE, ...(nitro.options.ignore || [])],
++    ignore: [...GLOB_SCAN_IGNORE, ...(nitro.options.ignore || [])].filter(
++      (pattern) => !PARENT_DIR_GLOB_RE.test(pattern)
++    ),
+     absolute: true,
+   }).catch((error) => {
+     if (error?.code === "ENOTDIR") {
 ```
 
-**File**: `test/unit/vercel-build-config.test.ts` (modified, +121/-2)
+**File**: `test/unit/scan-ignore.test.ts` (added, +49/-0)
 ```diff
-@@ -44,8 +44,14 @@ async function buildRoutes(options: Partial<NitroOptions>): Promise<Route[]> {
- }
- 
- // Vercel stops at the first matching route that does not `continue`
--const firstMatch = (routes: Route[], path: string) =>
--  routes.find((r) => r.src && !r.continue && new RegExp(r.src).test(path));
-+const firstMatch = (routes: Route[], path: string, method?: string) =>
-+  routes.find(
-+    (r) =>
-+      r.src &&
-+      !r.continue &&
-+      (!method || !r.methods || r.methods.includes(method)) &&
-+      new RegExp(r.src).test(path)
-+  );
- 
- describe("vercel config with a baseURL", () => {
-   let routes: Route[];
-@@ -56,6 +62,7 @@ describe("vercel config with a baseURL", () => {
-       routeRules: {
-         "/hdr/**": { headers: { "x-hdr": "1" } },
-         "/old/**": { redirect: { to: "/new/**", status: 307 } },
-+        "/self/**": { redirect: { to: "/base/self/v2/**", status: 307 } },
-         "/cdn/**": { proxy: { to: "https://example.com/**" } },
-         "/isr/**": { isr: true },
-       },
-@@ -81,6 +88,11 @@ describe("vercel config with a baseURL", () => {
-     });
-   });
- 
-+  it("does not redirect requests at a redirect target with the baseURL", () => {
-+    expect(firstMatch(routes, "/base/self/v2/a")?.headers?.Location).toBeUndefined();
-+    expect(firstMatch(routes, "/base/self/a")?.headers?.Location).toBe("/base/self/v2/$1");
+@@ -0,0 +1,49 @@
++import fs, { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
++import { syncBuiltinESMExports } from "node:module";
++import { tmpdir } from "node:os";
++import { join, resolve } from "node:path";
++import { afterAll, beforeAll, describe, expect, it } from "vitest";
++import { scanPlugins } from "../../src/scan.ts";
++import type { Nitro } from "nitro/types";
++
++let root: string;
++let dir: string;
++
++describe("scan ignore", () => {
++  beforeAll(() => {
++    root = mkdtempSync(join(tmpdir(), "nitro-scan-ignore-"));
++    dir = join(root, "app");
++    mkdirSync(join(dir, "plugins"), { recursive: true });
++    mkdirSync(join(root, "sibling"));
++    writeFileSync(join(dir, "plugins/example.ts"), "export default {}");
 +  });
 +
-   it("prefixes proxy rules", () => {
-     expect(firstMatch(routes, "/base/cdn/a")?.dest).toBe("https://example.com/$1");
-   });
-@@ -218,6 +230,113 @@ describe("vercel config with `redirect: false`", () => {
-   });
- });
- 
-+// h3 skips a redirect when the request is already at its target (#4707)
-+describe("vercel config with redirects that match their own target", () => {
-+  let routes: Route[];
-+
-+  beforeAll(async () => {
-+    routes = await buildRoutes({
-+      routeRules: {
-+        "/**": { redirect: { to: "/x", status: 307 } },
-+        "/docs/**": { redirect: { to: "/docs/v2/**", status: 302 } },
-+        "/new/**": { redirect: { to: "/new/**/index.html", status: 302 } },
-+        "/a/:x": { redirect: { to: "/a/b?ref=1", status: 302 } },
-+        "/old/**": { redirect: { to: "/**", status: 302 } },
-+        "/ext/**": { redirect: { to: "https://example.com/ext/**", status: 302 } },
-+      },
-+    } as Partial<NitroOptions>);
++  afterAll(() => {
++    rmSync(root, { recursive: true, force: true });
 +  });
 +
-+  const location = (path: string) => firstMatch(routes, path)?.headers?.Location;
++  it("does not crawl parent directories for `../` ignore patterns", async () => {
++    const nitro = {
++      options: { scanDirs: [dir], ignore: ["../vendor", "!../other"] },
++      logger: console,
++    } as unknown as Nitro;
 +
-+  it("does not redirect requests at a catch-all target", () => {
-+    expect(location("/docs/v2")).toBeUndefined();
-+    expect(location("/docs/v2/")).toBeUndefined();
-+    expect(location("/docs/v2/intro")).toBeUndefined();
-+    expect(location("/docs/intro")).toBe("/docs/v2/$1");
-+    expect(location("/docs/v20")).toBe("/docs/v2/$1");
-+  });
-+
-+  it("does not redirect requests at a target with a suffix", () => {
-+    expect(location("/new/a/index.html")).toBeUndefined();
-+    expect(location("/new/a")).toBe("/new/$1/index.html");
-+  });
-+
-+  it("does not redirect requests at an exact target", () => {
-+    expect(location("/a/b")).toBeUndefined();
-+    expect(location("/a/c")).toBe("/a/b?ref=1");
-+  });
-+
-+  it("keeps a less specific redirect from matching requests at the target", () => {
-+    expect(location("/docs/v2/intro")).toBeUndefined();
-+    expect(location("/x")).toBeUndefined();
-+    expect(location("/other")).toBe("/x");
-+  });
-+
-+  it("keeps redirects to `/**` or another host", () => {
-+    expect(location("/old/a")).toBe("/$1");
-+    expect(location("/ext/a")).toBe("https://example.com/ext/$1");
-+    expect(location("/ext/ext/a")).toBe("https://example.com/ext/$1");
-+  });
-+
-+  it("does not redirect a maintenance page to itself", async () => {
-+    const routes = await buildRoutes({
-+      routeRules: { "/**": { redirect: { to: "/maintenance", status: 307 } } },
-+    } as Partial<NitroOptions>);
-+    expect(firstMatch(routes, "/maintenance")?.headers?.Location).toBeUndefined();
-+    expect(firstMatch(routes, "/maintenance/")?.headers?.Location).toBe("/maintenance");
-+    expect(firstMatch(routes, "/a")?.headers?.Location).toBe("/maintenance");
-+  });
-+
-+  it("keeps the headers of a redirect on requests at its target", async () => {
-+    const routes = await buildRoutes({
-+      routeRules: {
-+        "/**": {
-+          redirect: { to: "/maintenance", status: 307 },
-+          headers: { "x-robots-tag": "noindex" },
-+        },
-+      },
-+    } as Partial<NitroOptions>);
-+    const headers = (path: string) =>
-+      routes.find((r) => r.src && new RegExp(r.src).test(path) && r.headers?.["x-robots-tag"]);
-+    expect(headers("/maintenance")).toMatchObject({ continue: true });
-+    expect(firstMatch(routes, "/maintenance")?.headers?.Location).toBeUndefined();
-+    expect(firstMatch(routes, "/a")?.headers).toEqual({
-+      Location: "/maintenance",
-+      "x-robots-tag": "noindex",
-+    });
-+  });
-+
-+  it("leaves a redirect to the server function when its target is method-scoped", async () => {
-+    const routes = await buildRout
-```
-
----
-
-### Incident Patch 3: `1e563ad7` (2026-12-04)
-**Commit Message**: fix(dev): pass the shutdown timeout to the dev worker (#5137)
-
-**File**: `src/dev/shutdown.ts` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- import type { RunnerManager } from "env-runner";
- 
--const SHUTDOWN_TIMEOUT = 5000;
-+export const SHUTDOWN_TIMEOUT = 5000;
- 
- /**
-  * Ask the dev runner to shut down gracefully and wait for it to acknowledge.
-@@ -29,7 +29,7 @@ export async function shutdownRunner(
-     };
-     manager.onMessage(listener);
-     try {
--      manager.sendMessage({ event: "shutdown" });
-+      manager.sendMessage({ event: "shutdown", timeout: SHUTDOWN_TIMEOUT });
-     } catch (error) {
-       opts.warn?.(
-         `Could not send shutdown message to the dev worker: ${error instanceof Error ? error.message : String(error)}`
-```
-
-**File**: `test/unit/dev-shutdown.test.ts` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+import { describe, expect, it } from "vitest";
-+import { SHUTDOWN_TIMEOUT, shutdownRunner } from "../../src/dev/shutdown.ts";
-+
-+describe("shutdownRunner", () => {
-+  it("sends the shutdown timeout so an open socket cannot block close hooks", async () => {
-+    const messages: unknown[] = [];
-+    const listeners = new Set<(message: any) => void>();
-+    const manager = {
-+      sendMessage(message: unknown) {
-+        messages.push(message);
-+      },
-+      onMessage(listener: (message: any) => void) {
-+        listeners.add(listener);
-+      },
-+      offMessage(listener: (message: any) => void) {
-+        listeners.delete(listener);
-+      },
-+    };
-+
-+    const pending = shutdownRunner(manager as any);
++    const readDirs: string[] = [];
++    const readdir = fs.readdir;
++    fs.readdir = ((path: string, ...args: any[]) => {
++      readDirs.push(resolve(String(path)));
++      return (readdir as any)(path, ...args);
++    }) as typeof fs.readdir;
++    syncBuiltinESMExports();
 +    try {
-+      expect(messages).toStrictEqual([{ event: "shutdown", timeout: SHUTDOWN_TIMEOUT }]);
++      const files = await scanPlugins(nitro);
++      expect(files.map((f) => f.slice(dir.length + 1))).toEqual(["plugins/example.ts"]);
 +    } finally {
-+      for (const listener of listeners) {
-+        listener({ event: "exit" });
-+      }
-+      await pending;
++      fs.readdir = readdir;
++      syncBuiltinESMExports();
 +    }
++
++    expect(readDirs.length).toBeGreaterThan(0);
++    expect(readDirs.filter((p) => !p.startsWith(dir))).toEqual([]);
 +  });
 +});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5253** (2026-12-08): fix(vite): respect preview port 0 (@pi0x)
-- **PR #5252** (2026-12-08): fix(vercel): do not redirect requests that are already at the redirect target (@pi0x)
-- **PR #5251** (2026-12-08): fix(dev): pass the cloudflare context to tasks run from the dev task route (@pi0x)
-- **PR #5250** (2026-12-07): perf(vite): add a hook filter to `nitro:server-aliases` (@pi0x)
-- **PR #5248** (closed): perf(static): omit static middleware when no public assets exist (@SHANNWD)
-- **PR #5247** (closed): feat(tracing): wrap routed middleware handlers with wrapHandlerWithTracing (@SHANNWD)
+- **PR #5292** (2026-12-15): docs(storage): add a custom drivers section (@parsajiravand)
+- **PR #5286** (2026-12-11): fix(vercel): trust proxy headers in the node entry (@pi0x)
+- **PR #5284** (2026-12-11): fix(prerender): skip un-decodable links instead of failing build (@danielroe)
+- **PR #5283** (closed): fix(cloudflare): forward compatibilityDate to miniflare dev runner (@1rayhan-r)
+- **PR #5282** (2026-12-11): chore: fix lint and bun unit test on main (@pi0x)
+- **PR #5280** (2026-12-11): chore(deps): update all dependencies (@pi0x)
 
 ---
 
@@ -1151,40 +1043,51 @@ Co-authored-by: Pooya Parsa <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. vercel): only rewrite ISR requests to a same-origin pathname
+## X. prerender): skip un-decodable links instead of failing build
 
 **RULE**:
-When implementing operations in `src/presets/vercel/runtime/isr.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nitrojs/nitro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/prerender/utils.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nitrojs/nitro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e1753312`: vercel): only rewrite ISR requests to a same-origin pathname. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6d8bef6b`: prerender): skip un-decodable links instead of failing build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/presets/vercel/runtime/isr.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/prerender/utils.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  if (!isrURL?.startsWith("/")) return;
+      const decodedLink = tryDecodeURIComponent(link);
+      if (
+        decodedLink !== undefined &&
+        !decodedLink.startsWith("#") &&
+        allowedExtensions.has(getExtension(link))
+      ) {
+  for (const value of header.split(",")) {
+    const link = tryDecodeURIComponent(value.trim());
+    if (link) {
+      _links.push(link);
+    }
+  }
+function tryDecodeURIComponent(value: string): string | undefined {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return undefined;
+  }
+}
 
-  // The query carrier is client-controlled (the function is reachable at its
-  // own path), so only keep the same-origin pathname the URL parser resolves:
-  // this drops `?`/`#` splits and dot segments, and `\`, tab or newline tricks
-  // that resolve to a protocol-relative `//host` path are rejected (#5221).
-  const { pathname } = new URL(`http://localhost${isrURL}`);
-  if (pathname.startsWith("//")) return;
-  return [pathname, reqParams.toString()];
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  if (!isrURL) return;
-  return [isrURL, reqParams.toString()];
+      if (!decodeURIComponent(link).startsWith("#") && allowedExtensions.has(getExtension(link))) {
+  _links.push(...header.split(",").map((i) => decodeURIComponent(i.trim())));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e1753312` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6d8bef6b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
