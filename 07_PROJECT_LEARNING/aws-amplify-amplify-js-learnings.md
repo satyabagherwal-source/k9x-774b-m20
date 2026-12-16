@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md`  
 > **Source**: github ([https://github.com/aws-amplify/amplify-js](https://github.com/aws-amplify/amplify-js))  
-> **Source Version**: `7356a57f`  
+> **Source Version**: `d1d038ea`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T21:44:28.298Z  
+> **Timestamp**: 2026-12-16T22:54:39.785Z  
 > **Learning ID**: `learn-github-aws-amplify-amplify-js`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws-amplify/amplify-js](https://github.com/aws-amplify/amplify-js))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T21:44:28.291Z  
+> **Harvest Timestamp**: 2026-12-16T22:54:39.779Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A declarative JavaScript library for application development using cloud services.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 9555 stars
+- **Stars / Engagement**: 9554 stars
 
 ---
 
@@ -446,11 +446,14 @@ export const getAccessTokenUsername = (accessToken: string): string =>
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15026** (2026-11-26): **GraphQL subscriptions: after a retry that follows a connection ack timeout, the state stays ConnectedPendingDisconnect**
-  *Symptoms*: ### Before opening, please confirm:  - [x] I have searched for duplicate or closed issues.  ### Category  GraphQL API (subscriptions)  ### Describe the bug  When the `connection_ack` of the real-time WebSocket does not come within `CONNECTION_INIT_TIMEOUT` (15 s), `_initiateHandshake` records `CONNECTION_CHANGE.CONNECTION_FAILED`. In `ConnectionStateMonitor`, that change sets `intendedConnectionState: 'disconnected'`.  `jitteredExponentialRetry` then calls `_establishConnection` again. The retry does not record `OPENING_CONNECTION`, which happens only once, in `_startSubscriptionWithAWSAppSyncRealTime`. When the retry socket gets its ack and the subscription starts, `CONNECTION_ESTABLISHED` sets `connectionState: 'connected'`, but the intended state stays `disconnected`.  So the Hub reports `ConnectedPendingDisconnect` for a subscription that works, and it never reports `Connected`. An app that waits for `Connected` (to refetch data after a reconnect, for example) never sees it.  Observed states: `Disconnected -> Connecting -> Disconnected -> ConnectedPendingDisconnect`  ### Expected behavior  After the retry socket is connected and the subscription starts, the state is `Connected`.  ### Reproduction steps  Run the script below with Node.js 24 (`node repro.ts`, aws-amplify 6.22.2). It uses a fake `WebSocket` and the real timers, and runs about 21 s. The first socket never gets an ack. The retry socket gets `connection_ack` and `start_ack`.  Output:  ``` states: Disconnected -
+- **Issue #15056** (2026-12-15): **api-graphql, pubsub: ReconnectionMonitor leaks timers when halted synchronously during reconnect or when close() is called**
+  *Symptoms*: ### Describe the bug  In both \packages/api-graphql/src/utils/ReconnectionMonitor.ts\ and \packages/pubsub/src/utils/ReconnectionMonitor.ts\:  1. Inside \ecord(ReconnectEvent.START_RECONNECT)\, \	his._triggerReconnect()\ runs before \	his.reconnectIntervalId = setInterval(...)\:    \\\	s    this.reconnectSetTimeoutId = setTimeout(() => {    	// Reconnect now    	this._triggerReconnect();    	// Retry reconnect every periodically until it works    	this.reconnectIntervalId = setInterval(() => {    		this._triggerReconnect();    	}, RECONNECT_INTERVAL);    }, RECONNECT_DELAY);    \\\    If an observer synchronously triggers \ecord(ReconnectEvent.HALT_RECONNECT)\ during \_triggerReconnect()\, \	his.reconnectIntervalId\ is still \undefined\, so \HALT_RECONNECT\ clears nothing and \setInterval\ starts immediately afterward and keeps firing. Also \	his.reconnectSetTimeoutId\ is never reset to \undefined\ when the timeout fires.  2. \close()\ completes all \econnectObservers\ without halting pending reconnect timers (\	his.record(ReconnectEvent.HALT_RECONNECT)\), leaving \econnectSetTimeoutId\ or \econnectIntervalId\ active if \close()\ is called while reconnecting.  ### Expected behavior  - \econnectSetTimeoutId\ should be cleared and \econnectIntervalId\ should be assigned before \_triggerReconnect()\ so a synchronous \HALT_RECONNECT\ clears it. - \close()\ should halt any pending reconnect timers before completing observers.  ### Environment  - Packages: \@aws-amplify/api-
+  **Post-Mortem & Fix Analysis**:
+  > Hi @AP24110011695, thank you for the report.  I checked `main`: in both copies of `ReconnectionMonitor`, the reconnect interval is assigned after the first `_triggerReconnect()` call, and `close()` completes the observers without clearing the pending timers. I have marked this as a bug.  #15057 is linked to this issue. The next step is CI and review on that pull request, and feedback will come there.  One question that will help us set the priority: did you see this in an application, for example a timer that kept firing after a subscription closed, or did you find it by reading the code? 
+  > Hi @xyos, I found this by reading the code in \packages/api-graphql\ and \packages/pubsub\ and reproduced both cases with unit tests (fake timers), rather than observing it in a live application.
 
-- **Issue #15025** (2026-11-30): **GraphQL subscriptions: a socket whose connection ack timed out is never closed, and its later close stops the keep-alive check of the new socket**
-  *Symptoms*: ### Before opening, please confirm:  - [x] I have searched for duplicate or closed issues.  ### Category  GraphQL API (subscriptions)  ### Describe the bug  When the `connection_ack` of a real-time WebSocket does not arrive within `CONNECTION_INIT_TIMEOUT` (15 s), `_initiateHandshake` rejects and `_establishRetryableConnection` opens a new socket. Nothing closes the first socket, and it keeps its handshake handlers. The two handlers act on the provider, not on their own socket:  1. The first socket stays open for as long as the server or the network keeps it. 2. When the first socket closes later, its `onclose` calls `this._closeSocket()`. This clears `keepAliveHeartbeatIntervalId`, which now belongs to the new, working socket. It also records `CLOSED`, so the Hub reports `Disconnected` while the new socket still delivers data. 3. After that, the keep-alive check does not run for the new socket. If the new socket goes silent (a half-open connection), the provider never detects it, and the subscriptions hang with no error.  A late `connection_ack` on the first socket has a similar effect: `_registerWebsocketHandlers` starts a second interval and loses the id of the first one.  This is likely on a slow mobile network: the ack is late, and the close event of the old socket comes minutes later, when the TCP connection times out.  ### Expected behavior  The socket whose handshake timed out is closed, and its handlers have no effect on the socket that replaced it. The keep-alive ch
+- **Issue #15053** (2026-12-16): **fetchDevices returns some or none of the remembered devices once a user has more than 60 device records**
+  *Symptoms*: ### Before opening, please confirm:  - [x] I have [searched for duplicate or closed issues](https://github.com/aws-amplify/amplify-js/issues?q=is%3Aissue+) and [discussions](https://github.com/aws-amplify/amplify-js/discussions). - [x] I have read the guide for [submitting bug reports](https://github.com/aws-amplify/amplify-js/blob/main/CONTRIBUTING.md#bug-reports). - [x] I have done my best to include a minimal, self-contained set of instructions for consistently reproducing the issue.  ### JavaScript Framework  React  ### Amplify APIs  Authentication  ### Amplify Version  v6  ### Amplify Categories  auth  ### Backend  CDK ### Environment information  ``` @aws-amplify/auth: 6.21.2 @aws-amplify/core: 6.19.3 aws-amplify: 6.22.2 ```  `fetchDevices` on `main` still makes the same single `ListDevices` call (`packages/auth/src/providers/cognito/apis/fetchDevices.ts`), so the latest release has the bug too.  ### Describe the bug  `fetchDevices()` calls `ListDevices` once with `Limit: 60` and never reads the `PaginationToken` in the response. Callers can't pass one either.  That misses devices because of how `ListDevices` pages:  - Cognito keeps a device record for every sign-in from a browser with no stored device key. Amplify confirms each one with `ConfirmDevice` (`getNewDeviceMetadata`), so every new browser, private window or cleared storage adds a record. In a user pool where users choose whether to remember a device, the records they never remember stay `not_remembered`. - `L
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -467,332 +470,395 @@ export const getAccessTokenUsername = (accessToken: string): string =>
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7356a57f` (2026-12-10)
-**Commit Message**: chore(deps): remediate open Dependabot alerts (#369) (#15039)
+### Incident Patch 1: `b4dfdf61` (2026-12-16)
+**Commit Message**: fix(auth): fetchDevices reads every ListDevices page (#15054)
 
-**File**: `package.json` (modified, +5/-4)
+* fix(auth): fetchDevices reads every ListDevices page
+
+* chore(auth): add changeset for fetchDevices pagination
+
+* fix(auth): keep devices without a key and simplify the token guard
+
+**File**: `.changeset/auth-fetch-devices-pagination.md` (added, +5/-0)
 ```diff
-@@ -104,7 +104,7 @@
- 		"eslint-plugin-promise": "^7.1.0",
- 		"eslint-plugin-unused-imports": "^4.1.4",
- 		"expect": "^29.7.0",
--		"glob": "^14.0.2",
-+		"glob": "^14.0.9",
- 		"husky": "^9.0.11",
- 		"jest": "^29.7.0",
- 		"jest-environment-jsdom": "^29.7.0",
-@@ -145,9 +145,10 @@
- 		"**/next/sharp": "^0.35.0",
- 		"fast-uri": "^3.1.6",
- 		"@humanfs/node": "^0.16.8",
--		"**/babel-plugin-module-resolver/glob": "^14.0.2",
--		"**/@typescript-eslint/typescript-estree/minimatch": "^11.0.4",
--		"**/type-coverage-core/minimatch": "^11.0.4",
-+		"**/babel-plugin-module-resolver/glob": "^14.0.9",
-+		"terser": "^5.51.4",
-+		"**/@typescript-eslint/typescript-estree/minimatch": "^11.0.12",
-+		"**/type-coverage-core/minimatch": "^11.0.12",
- 		"**/typedoc/minimatch": "6.2.3"
- 	},
- 	"packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+@@ -0,0 +1,5 @@
++---
++'@aws-amplify/auth': patch
++---
++
++fix(auth): fetchDevices reads every ListDevices page
 ```
 
-**File**: `yarn.lock` (modified, +20/-29)
+**File**: `packages/auth/__tests__/providers/cognito/fetchDevices.test.ts` (modified, +70/-0)
 ```diff
-@@ -2962,10 +2962,10 @@
-     chardet "^2.1.1"
-     iconv-lite "^0.7.0"
+@@ -107,6 +107,76 @@ describe('fetchDevices', () => {
+ 		expect(mockListDevices).toHaveBeenCalledTimes(1);
+ 	});
  
--"@isaacs/nonrecursive-glob-match@^1.0.3":
--  version "1.0.3"
--  resolved "https://registry.yarnpkg.com/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz#7f6724fd8a6ca315d6bb7f63f0e4d079060da246"
--  integrity sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==
-+"@isaacs/nonrecursive-glob-match@^1.1.0":
-+  version "1.1.0"
-+  resolved "https://registry.yarnpkg.com/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz#b1d69b8938aab4c292f7fde628c47dc1dbd737ef"
-+  integrity sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==
++	it('should read every page when a page is empty but carries a pagination token', async () => {
++		mockListDevices
++			.mockResolvedValueOnce({
++				Devices: [],
++				PaginationToken: 'page-2',
++				$metadata: {},
++			})
++			.mockResolvedValueOnce({
++				Devices: [clientResponseDevice],
++				$metadata: {},
++			});
++
++		const devices = await fetchDevices(mockCtx);
++
++		expect(devices.map(({ id }) => id)).toEqual([apiOutputDevice.id]);
++		expect(mockListDevices).toHaveBeenCalledTimes(2);
++		expect(mockListDevices).toHaveBeenNthCalledWith(
++			1,
++			expect.anything(),
++			expect.objectContaining({ PaginationToken: undefined }),
++		);
++		expect(mockListDevices).toHaveBeenNthCalledWith(
++			2,
++			expect.anything(),
++			expect.objectContaining({
++				AccessToken: mockAccessToken,
++				Limit: 60,
++				PaginationToken: 'page-2',
++			}),
++		);
++	});
++
++	it('should return a device listed on two pages once', async () => {
++		const otherDevice = { ...clientResponseDevice, DeviceKey: 'OtherKey' };
++		mockListDevices
++			.mockResolvedValueOnce({
++				Devices: [clientResponseDevice],
++				PaginationToken: 'page-2',
++				$metadata: {},
++			})
++			.mockResolvedValueOnce({
++				Devices: [clientResponseDevice, otherDevice],
++				$metadata: {},
++			});
++
++		const devices = await fetchDevices(mockCtx);
++
++		expect(devices.map(({ id }) => id)).toEqual(['DeviceKey', 'OtherKey']);
++	});
++
++	it('should stop when the service returns a pagination token it already returned', async () => {
++		const otherDevice = { ...clientResponseDevice, DeviceKey: 'OtherKey' };
++		mockListDevices
++			.mockResolvedValueOnce({
++				Devices: [clientResponseDevice],
++				PaginationToken: 'page-2',
++				$metadata: {},
++			})
++			.mockResolvedValue({
++				Devices: [otherDevice],
++				PaginationToken: 'page-2',
++				$metadata: {},
++			});
++
++		const devices = await fetchDevices(mockCtx);
++
++		expect(devices.map(({ id }) => id)).toEqual(['DeviceKey', 'OtherKey']);
++		expect(mockListDevices).toHaveBeenCalledTimes(2);
++	});
++
+ 	it('invokes mockCreateCognitoUserPoolEndpointResolver with expected endpointOverride', async () => {
+ 		const expectedUserPoolEndpoint = 'https://my-custom-endpoint.com';
+ 		const customCtx = createMockAmplifyContext({
+```
+
+**File**: `packages/auth/src/providers/cognito/apis/fetchDevices.ts` (modified, +31/-11)
+```diff
+@@ -47,18 +47,38 @@ export async function fetchDevices(
+ 			endpointOverride: userPoolEndpoint,
+ 		}),
+ 	});
+-	const response = await listDevices(
+-		{
+-			region: getRegionFromUserPoolId(userPoolId),
+-			userAgentValue: getAuthUserAgentValue(AuthAction.FetchDevices),
+-		},
+-		{
+-			AccessToken: tokens.accessToken.toString(),
+-			Limit: MAX_DEVICES,
+-		},
+-	);
++	// ListDevices pages through every device record of the user, remembered or
++	// not, and returns only the remembered devices of each page, so a page can
++	// be empty and still carry a PaginationToken: every page has to be read.
++	const devicesByKey = new Map<string, DeviceType>();
++	const seenTokens = new Set<string>();
++	let paginationToken: string | undefined;
++	do {
++		const response = await listDevices(
++			{
++				region: getRegionFromUserPoolId(userPoolId),
++				userAgentValue: getAuthUserAgentValue(AuthAction.FetchDevices),
++			},
++			{
++				AccessToken: tokens.accessToken.toString(),
++				Limit: MAX_DEVICES,
++				PaginationToken: paginationToken,
++			},
++		);
++		// A device removed between two page reads can shift a later device onto
++		// both pages.
++		for (const device of response.Devices ?? []) {
++			const deviceKey = device.DeviceKey ?? '';
++			if (!devicesByKey.has(deviceKey)) devicesByKey.set(deviceKey, device);
++		}
++		// A token Cognito already returned would make this loop forever.
++		const nextToken = response.PaginationToken;
++		if (!nextToken || seenTokens.has(nextToken)) break;
++		seenTokens.add(nextToken);
++		paginationToken = nextToken;
++	} while (paginationToken);
  
- "@isaacs/ttlcache@^1.4.1":
-   version "1.4.1"
-@@ -5619,7 +5619,7 @@ acorn-walk@^8.0.2:
-   dependencies:
-     acorn "^8.11.0"
+-	return parseDevicesResponse(response.Devices ?? []);
++	return parseDevicesResponse([...devicesByKey.values()]);
+ }
  
--acorn@^8.1.0, acorn@^8.11.0, acorn@^8.14.0, acorn@^8.15.0, acorn@^8.8.1:
-+acorn@^8.1.0, acorn@^8.11.0, acorn@^8.15.0, acorn@^8.8.1:
-   version "8.15.0"
-   resolved "https://registry.yarnpkg.com/acorn/-/acorn-8.15.0.tgz#a360898bc415edaac46c8241f6383975b930b816"
-   integrity sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg==
-@@ -8082,21 +8082,12 @@ glob-to-regexp@^0.4.1:
-   resolved "https://registry.yarnpkg.com/glob-to-regexp/-/glob-to-regexp-0.4.1.tgz#c75297087c851b9a578bd217dd59a92f59fe546e"
-   integrity sha512-lkX1HJXwyMcprw/5YUZc2s7DrpAiHB21/V+E1rHUrVNokkvB6bqMzT0VfV6/86ZNabt1k14YOIaT7nDvOX3Iiw==
- 
--glob@^14.0.2, glob@^9.3.3:
--  version "14.0.2"
--  resolved "https://registry.yarnpkg.com/glob/-/glob-14.0.2.tgz#17a9838fb6502b6a32d2125fe55bff6a0960e2b7"
--  integrity sha512-vfMgTR2djMHPUchsJMLpZlYQvtjVL+mHpEr5wPpoCbQs2vr/FBNK+3Gnl9Ara1DSs4Aeg4eG9HiADb5/rkY/ZA==
-+glob@^14.0.3, glob@^14.0.9, glob@^9.3.3:
-+  version "14.0.9"
-+  resolved "https://registry.yarnpkg.com/glob/-/glob-14.0.9.tgz#be87ef7a3dbf685daa142223d1df18bfb8587566"
-+  integrity sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==
-   dependencies:
--    minimatch "^11.0.0"
--    minipass "^7.1.3"
--    path-scurry "^3.0.0"
--
--glob@^14.0.3:
--  version "14.0.3"
--  resolved "https://registry.yarnpkg.com/glob/-/glob-14.0.3.tgz#71e124649b3e28fdb09bdb07ef478b10c68fd6e1"
--  integrity sha512-A1vjIwC3qpdCso45Iw127gnp7sPhqgY8lUQhDrArIs+GbmfaaVPFuoyy7WyLT9EPZCRZ7j7aLdwUhQmHWesEow==
--  dependencies:
--    minimatch "^11.0.2"
-+    minimatch "^11.0.8"
-     minipass "^7.1.3"
-     path-scurry "^3.0.0"
- 
-@@ -10202,12 +10193,12 @@ mimic-response@^3.1.0:
-   resolved "https://registry.yarnpkg.com/mimic-response/-/mimic-response-3.1.0.tgz#2d1d59af9c1b129815accc2c46a022a5ce1fa3c9"
-   integrity sha512-z0yWI+4FDrrweS8Zmt4Ej5HdJmky15+L2e6Wgn3+iK5fWzb6T3fhNFq2+MeTRb064c6Wr4N/wv0DzQTjNzHNGQ==
- 
--minimatch@*, "minimatch@6 || 7 || 8 || 9 || 10", minimatch@^10.2.2, minimatch@^11.0.0, minimatch@^11.0.2, minimatch@^11.0.4, minimatch@^9.0.4:
--  version "11.0.4"
--  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.4.tgz#3ed156790c2754647ee94dab305a3f93cd16481e"
--  integrity sha512-/UJ1dEoVQTjPNDh6SGlUo+ueLMmoHTas4q+8yaAR/5t6nLAIiBDJtoYUh20IYleix7ehiQkgczb84PE3uzHkxg==
-+minimatch@*, "minimatch@6 || 7 || 8 || 9 || 10", minimatch@^10.2.2, minimatch@^11.0.12, minimatch@^11.0.8, minimatch@^9.0.4:
-+  version "11.0.12"
-+  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.12.tgz#39457022d518aa122861b4506288d7b26ea63eaa"
-+  integrity sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==
-   dependencies:
--    "@isaacs/nonrecursive-glob-match" "^1.0.3"
-+    "@isaacs/nonrecursive-glob-match" "^1.1.0"
-     brace-expansion "^5.0.12"
- 
- minimatch@6.2.3, minimatch@^9.0.5:
-@@ -12231,13 +12222,13 @@ terser-webpack-plugin@^5.3.17:
-     schema-utils "^4.3.0"
-     terser "^5.31.1"
- 
--terser@^5.15.0, terser@^5.31.1:
--  version "5.43.1"
--  resolved "https://registry.yarnpkg.com/terser/-/terser-5.43.1.tgz#88387f4f9794ff1a29e7ad61fb2932e25b4fdb6d"
--  integrity sha512-+6erLbBm0+LROX2sPXlUYx/ux5PyE9K/a92Wrt6oA+WDAoFTdpHE5tCYCI5PNzq2y8df4rA+QgHLJuR4jNymsg==
-+terser@^5.15.0, terser@^5.31.1, terser@^5.51.4:
-+  version "5.51.4"
-+  resolved "https://registry.yarnpkg.com/terser/-/terser-5.51.4.tgz#b3874fdb414054ec2cb54522fef78c6773a0fc85"
-+  integrity sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==
-   dependencies:
-     "@jridgewell/source-map" "^0.3.3"
--    acorn "^8.14.0"
-+    acorn "^8.15.0"
-     commander "^2.20.0"
-     source-map-support "~0.5.20"
- 
+ const parseDevicesResponse = async (
 ```
 
 ---
 
-### Incident Patch 2: `1dbd6661` (2026-12-10)
-**Commit Message**: chore(ci): use aws-amplify-ops-app token instead of PATs (#15052)
+### Incident Patch 2: `5c4b9456` (2026-12-15)
+**Commit Message**: fix(auth): clear the code autoSignIn timeout when confirmSignUp completes (#15046)
 
-* chore(ci): use aws-amplify-ops-app token instead of PATs
+Co-authored-by: Ayush Kumar Saha <[REDACTED_EMAIL]>
 
-* chore(ci): use the default token in the publish jobs
-
-* chore(ci): use client-id input for create-github-app-token
-
-**File**: `.github/actions/setup-samples-staging/action.yml` (modified, +15/-3)
+**File**: `.changeset/auth-clear-autosignin-timeout-on-confirm.md` (added, +5/-0)
 ```diff
-@@ -2,8 +2,11 @@ name: Setup Amplify Integration Test Package
- description: Checks out "amplify-js-samples-staging" and builds the package with caching
- 
- inputs:
--  GH_TOKEN_STAGING_READ:
--    description: The token that grants read access to the sample staging repo
-+  CLIENT_ID:
-+    description: The client ID of the aws-amplify-ops-app GitHub App
-+    required: true
-+  APP_PRIVATE_KEY:
-+    description: The private key of the aws-amplify-ops-app GitHub App
-     required: true
- 
- runs:
-@@ -19,12 +22,21 @@ runs:
-           /home/runner/.cache/Cypress
-       env:
-         SEGMENT_DOWNLOAD_TIMEOUT_MINS: 2
-+    - name: Generate ops app token
-+      id: app-token
-+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-+      with:
-+        client-id: ${{ inputs.CLIENT_ID }}
-+        private-key: ${{ inputs.APP_PRIVATE_KEY }}
-+        repositories: amplify-js-samples-staging
-+        permission-contents: read
+@@ -0,0 +1,5 @@
++---
++'@aws-amplify/auth': patch
++---
 +
-     - name: Checkout staging repo
-       uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-       with:
-         repository: ${{ github.repository_owner }}/amplify-js-samples-staging
-         path: amplify-js-samples-staging
--        token: ${{ inputs.GH_TOKEN_STAGING_READ }}
-+        token: ${{ steps.app-token.outputs.token }}
- 
-     # We test on the staging branch that corresponds to the amplify-js branch
-     #   when it exists and test on the default branch `main` otherwise
++fix(auth): clear the code autoSignIn timeout when confirmSignUp completes
 ```
 
-**File**: `.github/workflows/callable-canary-e2e-tests.yml` (modified, +2/-1)
+**File**: `packages/auth/__tests__/providers/cognito/autoSignIn.test.ts` (modified, +34/-0)
 ```diff
-@@ -77,7 +77,8 @@ jobs:
-       - name: Setup samples staging repository
-         uses: ./amplify-js/.github/actions/setup-samples-staging
-         with:
--          GH_TOKEN_STAGING_READ: ${{ secrets.GH_TOKEN_STAGING_READ }}
-+          CLIENT_ID: ${{ vars.AWS_AMPLIFY_OPS_APP_CLIENT_ID }}
-+          APP_PRIVATE_KEY: ${{ secrets.AWS_AMPLIFY_OPS_APP_PRIVATE_KEY }}
-       - name: Modify package.json to run against aws-amplify latest
-         env:
-           E2E_FRAMEWORK: ${{ inputs.framework }}
-```
-
-**File**: `.github/workflows/callable-canary-sampleapp-tests.yml` (modified, +2/-1)
-```diff
-@@ -28,7 +28,8 @@ jobs:
-       - name: Setup samples staging repository
-         uses: ./amplify-js/.github/actions/setup-samples-staging
-         with:
--          GH_TOKEN_STAGING_READ: ${{ secrets.GH_TOKEN_STAGING_READ }}
-+          CLIENT_ID: ${{ vars.AWS_AMPLIFY_OPS_APP_CLIENT_ID }}
-+          APP_PRIVATE_KEY: ${{ secrets.AWS_AMPLIFY_OPS_APP_PRIVATE_KEY }}
-       - name: Setup node and build the repository
-         uses: ./amplify-js/.github/actions/node-and-build
- 
-```
-
-**File**: `.github/workflows/callable-docs-update.yml` (modified, +12/-4)
-```diff
-@@ -3,7 +3,7 @@ name: Build the API References and open a docs PR
- on:
-   workflow_call:
-     secrets:
--      GH_TOKEN_AMPLIFY_JS_WRITE:
-+      AWS_AMPLIFY_OPS_APP_PRIVATE_KEY:
-         required: true
- 
- jobs:
-@@ -23,6 +23,14 @@ jobs:
-     runs-on: ubuntu-latest
-     needs: docs-update-prep
-     steps:
-+      - name: Generate ops app token
-+        id: app-token
-+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-+        with:
-+          client-id: ${{ vars.AWS_AMPLIFY_OPS_APP_CLIENT_ID }}
-+          private-key: ${{ secrets.AWS_AMPLIFY_OPS_APP_PRIVATE_KEY }}
-+          repositories: docs
+@@ -276,5 +276,39 @@ describe('autoSignIn()', () => {
+ 			expect(autoSignInResult.nextStep.signInStep).toBe('DONE');
+ 			expect(autoSignInStore.getState()).toMatchObject({ active: false });
+ 		});
 +
-       - name: Checkout repository
-         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-         with:
-@@ -34,7 +42,7 @@ jobs:
-         with:
-           repository: ${{ github.repository_owner }}/docs
-           path: docs
--          token: ${{ secrets.GH_TOKEN_AMPLIFY_JS_WRITE }}
-+          token: ${{ steps.app-token.outputs.token }}
- 
-       - name: Setup node and build the repository
-         uses: ./amplify-js/.github/actions/node-and-build
-@@ -56,7 +64,7 @@ jobs:
-         working-directory: ./docs
-         env:
-           TEMP_BRANCH_NAME: ${{ needs.docs-update-prep.outputs.branch_name }}
--          GITHUB_TOKEN: ${{ secrets.GH_TOKEN_AMPLIFY_JS_WRITE }}
-+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-         run: |
-           # First sync pre-prod/main with main using the "theirs" strategy to resolve conflicts
-           git fetch origin main pre-prod/main
-@@ -85,7 +93,7 @@ jobs:
-         working-directory: ./docs
-         env:
-           TEMP_BRANCH_NAME: ${{ needs.docs-update-prep.outputs.branch_name }}
--          GITHUB_TOKEN: ${{ secrets.GH_TOKEN_AMPLIFY_JS_WRITE }}
-+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
-         run: |
-           git push origin $TEMP_BRANCH_NAME
-           
++		it('should clear the autoSignIn timeout when confirmSignUp completes', async () => {
++			mockCacheCognitoTokens.mockResolvedValue(undefined);
++			mockDispatchSignedInHubEvent.mockResolvedValue(undefined);
++
++			await signUp({
++				username: user1.username,
++				password: user1.password,
++				options: {
++					userAttributes: { email: user1.email },
++					autoSignIn: {
++						authFlowType: 'USER_AUTH',
++					},
++				},
++			});
++
++			await confirmSignUp({
++				username: user1.username,
++				confirmationCode: '123456',
++			});
++
++			// Advance past MAX_AUTOSIGNIN_POLLING_MS (3 minutes) before calling autoSignIn()
++			jest.advanceTimersByTime(3 * 60 * 1000);
++
++			expect(autoSignInStore.getState()).toMatchObject({
++				active: true,
++				username: user1.username,
++				session: 'ASDFGHJKL',
++			});
++
++			const autoSignInResult = await autoSignIn();
++			expect(autoSignInResult.isSignedIn).toBe(true);
++			expect(autoSignInResult.nextStep.signInStep).toBe('DONE');
++		});
+ 	});
+ });
 ```
 
-**File**: `.github/workflows/callable-e2e-test-detox.yml` (modified, +2/-1)
+**File**: `packages/auth/src/providers/cognito/utils/signUpHelpers.ts` (modified, +1/-1)
 ```diff
-@@ -115,7 +115,8 @@ jobs:
-       - name: Setup samples staging repository
-         uses: ./amplify-js/.github/actions/setup-samples-staging
-         with:
--          GH_TOKEN_STAGING_READ: ${{ secrets.GH_TOKEN_STAGING_READ }}
-+          CLIENT_ID: ${{ vars.AWS_AMPLIFY_OPS_APP_CLIENT_ID }}
-+          APP_PRIVATE_KEY: ${{ secrets.AWS_AMPLIFY_OPS_APP_PRIVATE_KEY }}
-       - name: Load Verdaccio with AmplifyJs
-         uses: ./amplify-js/.github/actions/load-verdaccio-with-amplify-js
-         env:
+@@ -28,6 +28,7 @@ export function handleCodeAutoSignIn(signInInput: SignInInput) {
+ 						});
+ 						setAutoSignIn(autoSignInWithCode(signInInput));
+ 						stopHubListener();
++						clearTimeout(timeOutId);
+ 					}
+ 				}
+ 			}
+@@ -37,7 +38,6 @@ export function handleCodeAutoSignIn(signInInput: SignInInput) {
+ 	// This will stop the listener if confirmSignUp is not resolved.
+ 	const timeOutId = setTimeout(() => {
+ 		stopHubListener();
+-		clearTimeout(timeOutId);
+ 		resetAutoSignIn();
+ 	}, MAX_AUTOSIGNIN_POLLING_MS);
+ }
 ```
 
-**File**: `.github/workflows/callable-e2e-test-headless.yml` (modified, +2/-1)
+---
+
+### Incident Patch 3: `d1d038ea` (2026-12-16)
+**Commit Message**: fix(storage): preserve bucket in DeleteObjects path-style URLs (#15041)
+
+* fix(storage): preserve bucket in DeleteObjects path-style URLs
+
+* fix(storage): remove redundant DeleteObjects pathname assignment
+
+**File**: `.changeset/storage-delete-objects-path-style.md` (added, +5/-0)
 ```diff
-@@ -37,7 +37,8 @@ jobs:
-       - name: Setup samples staging repository
-         uses: ./amplify-js/.github/actions/setup-samples-staging
-         with:
--          GH_TOKEN_STAGING_READ: ${{ secrets.GH_TOKEN_STAGING_READ }}
-+          CLIENT_ID: ${{ vars.AWS_AMPLIFY_OPS_APP_CLIENT_ID }}
-+          APP_PRIVATE_KEY: ${{ secrets.AWS_AMPLIFY_OPS_APP_PRIVATE_KEY }}
- 
-       - name: Change directory into build and run link
-         run: |
+@@ -0,0 +1,5 @@
++---
++'@aws-amplify/storage': patch
++---
++
++fix(storage): preserve bucket in DeleteObjects path-style URLs
 ```
 
-**File**: `.github/workflows/callable-e2e-test.yml` (modified, +2/-1)
+**File**: `packages/storage/__tests__/providers/s3/utils/client/S3/cases/deleteObjects.ts` (added, +91/-0)
 ```diff
-@@ -73,7 +73,8 @@ jobs:
-       - name: Setup samples staging repository
-         uses: ./amplify-js/.github/actions/setup-samples-staging
-         with:
--          GH_TOKEN_STAGING_READ: ${{ secrets.GH_TOKEN_STAGING_READ }}
-+          CLIENT_ID: ${{ vars.AWS_AMPLIFY_OPS_APP_CLIENT_ID }}
-+          APP_PRIVATE_KEY: ${{ secrets.AWS_AMPLIFY_OPS_APP_PRIVATE_KEY }}
-       - name: Load Verdaccio with AmplifyJs
-         uses: ./amplify-js/.github/actions/load-verdaccio-with-amplify-js
-         env:
+@@ -0,0 +1,91 @@
++// Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
++// SPDX-License-Identifier: Apache-2.0
++
++import { deleteObjects } from '../../../../../../../src/providers/s3/utils/client/s3data';
++import { ApiFunctionalTestCase } from '../../testUtils/types';
++
++import {
++	DEFAULT_RESPONSE_HEADERS,
++	defaultConfig,
++	expectedMetadata,
++} from './shared';
++
++// API Reference: https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjects.html
++const deleteObjectsHappyCaseVirtualHostedBucket: ApiFunctionalTestCase<
++	typeof deleteObjects
++> = [
++	'happy case',
++	'deleteObjects with virtual-hosted bucket',
++	deleteObjects,
++	defaultConfig,
++	{
++		Bucket: 'bucket',
++		Delete: {
++			Objects: [{ Key: 'key' }],
++			Quiet: false,
++		},
++	},
++	expect.objectContaining({
++		url: expect.objectContaining({
++			href: 'https://bucket.s3.us-east-1.amazonaws.com/?delete=',
++		}),
++		method: 'POST',
++	}),
++	{
++		status: 200,
++		headers: DEFAULT_RESPONSE_HEADERS,
++		body: `<?xml version="1.0" encoding="UTF-8"?>
++		<DeleteResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
++			<Deleted>
++				<Key>key</Key>
++			</Deleted>
++		</DeleteResult>`,
++	},
++	{
++		Deleted: [{ Key: 'key' }],
++		Errors: [],
++		$metadata: expect.objectContaining(expectedMetadata),
++	},
++];
++
++const deleteObjectsHappyCaseDottedBucket: ApiFunctionalTestCase<
++	typeof deleteObjects
++> = [
++	'happy case',
++	'deleteObjects with dotted bucket',
++	deleteObjects,
++	defaultConfig,
++	{
++		Bucket: 'project.example.com',
++		Delete: {
++			Objects: [{ Key: 'key' }],
++			Quiet: false,
++		},
++	},
++	expect.objectContaining({
++		url: expect.objectContaining({
++			href: 'https://s3.us-east-1.amazonaws.com/project.example.com?delete=',
++		}),
++		method: 'POST',
++	}),
++	{
++		status: 200,
++		headers: DEFAULT_RESPONSE_HEADERS,
++		body: `<?xml version="1.0" encoding="UTF-8"?>
++		<DeleteResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
++			<Deleted>
++				<Key>key</Key>
++			</Deleted>
++		</DeleteResult>`,
++	},
++	{
++		Deleted: [{ Key: 'key' }],
++		Errors: [],
++		$metadata: expect.objectContaining(expectedMetadata),
++	},
++];
++
++export default [
++	deleteObjectsHappyCaseVirtualHostedBucket,
++	deleteObjectsHappyCaseDottedBucket,
++];
 ```
 
-**File**: `.github/workflows/callable-prebuild-samples-staging.yml` (modified, +3/-2)
+**File**: `packages/storage/__tests__/providers/s3/utils/client/S3/cases/index.ts` (modified, +2/-0)
 ```diff
-@@ -3,7 +3,7 @@ name: Prebuild AmplifyJsSamplesStaging
- on:
-   workflow_call:
-     secrets:
--      GH_TOKEN_STAGING_READ:
-+      AWS_AMPLIFY_OPS_APP_PRIVATE_KEY:
-         required: true
- jobs:
-   pre-staging:
-@@ -17,4 +17,5 @@ jobs:
-       - name: Setup samples staging
-         uses: ./amplify-js/.github/actions/setup-samples-staging
-         with:
--          GH_TOKEN_STAGING_READ: ${{ secrets.GH_TOKEN_STAGING_READ }}
-+          CLIENT_ID: ${{ vars.AWS_AMPLIFY_OPS_APP_CLIENT_ID }}
-+          APP_PRIVATE_KEY: ${{ secrets.AWS_AMPLIFY_OPS_APP_PRIVATE_KEY }}
+@@ -10,6 +10,7 @@ import abortMultipartUploadCases from './abortMultipartUpload';
+ import listPartsCases from './listParts';
+ import copyObjectCases from './copyObject';
+ import deleteObjectCases from './deleteObject';
++import deleteObjectsCases from './deleteObjects';
+ import getObjectCases from './getObject';
+ import headObjectCases from './headObject';
+ import getDataAccess from './getDataAccess';
+@@ -25,6 +26,7 @@ export default [
+ 	...listPartsCases,
+ 	...copyObjectCases,
+ 	...deleteObjectCases,
++	...deleteObjectsCases,
+ 	...getObjectCases,
+ 	...headObjectCases,
+ 	...listCallerAccessGrants,
+```
+
+**File**: `packages/storage/src/providers/s3/utils/client/s3data/deleteObjects.ts` (modified, +0/-1)
+```diff
+@@ -43,7 +43,6 @@ const deleteObjectsSerializer = async (
+ ): Promise<HttpRequest> => {
+ 	const url = new AmplifyUrl(endpoint.url.toString());
+ 	validateS3RequiredParameter(!!input.Delete, 'Delete');
+-	url.pathname = '/';
+ 	url.search = new AmplifyUrlSearchParams({
+ 		delete: '',
+ 	}).toString();
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15057** (2026-12-15): fix(api-graphql,pubsub): clear ReconnectionMonitor timers when halted synchronously or closed (@AP24110011695)
+- **PR #15054** (2026-12-16): fix(auth): fetchDevices reads every ListDevices page (@belgac)
 - **PR #15052** (2026-12-10): chore(ci): use aws-amplify-ops-app token instead of PATs (@soberm)
 - **PR #15051** (closed): chore(ci): use aws-amplify-ops-app token instead of PATs (@soberm)
-- **PR #15043** (closed): chore(deps): bump terser from 5.43.1 to 5.51.4 (@dependabot[bot])
-- **PR #15042** (2026-12-09): chore(deps): bump ws from 6.2.4 to 6.2.7 (@dependabot[bot])
-- **PR #15039** (2026-12-10): chore(deps): remediate open Dependabot alerts (#369) (@bobbor)
-- **PR #15037** (2026-12-09): chore(deps): bump cross-spawn from 7.0.5 to 7.1.2 (@dependabot[bot])
+- **PR #15050** (2026-12-16): docs(datastore): fix typos in README and docs (@m3tinbekar)
+- **PR #15046** (2026-12-15): fix(auth): clear the code autoSignIn timeout when confirmSignUp completes (@AP24110011695)
 
 ---
 
@@ -812,35 +878,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): remediate open Dependabot alerts
+## X. auth): fetchDevices reads every ListDevices page
 
 **RULE**:
-When implementing operations in `package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws-amplify/amplify-js. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/auth-fetch-devices-pagination.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws-amplify/amplify-js. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7356a57f`: deps): remediate open Dependabot alerts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b4dfdf61`: auth): fetchDevices reads every ListDevices page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/auth-fetch-devices-pagination.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-		"glob": "^14.0.9",
-		"**/babel-plugin-module-resolver/glob": "^14.0.9",
-		"terser": "^5.51.4",
-		"**/@typescript-eslint/typescript-estree/minimatch": "^11.0.12",
-		"**/type-coverage-core/minimatch": "^11.0.12",
+---
+'@aws-amplify/auth': patch
+---
+
+fix(auth): fetchDevices reads every ListDevices page
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-		"glob": "^14.0.2",
-		"**/babel-plugin-module-resolver/glob": "^14.0.2",
-		"**/@typescript-eslint/typescript-estree/minimatch": "^11.0.4",
-		"**/type-coverage-core/minimatch": "^11.0.4",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7356a57f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b4dfdf61` are properly handled with clean fallback behavior.

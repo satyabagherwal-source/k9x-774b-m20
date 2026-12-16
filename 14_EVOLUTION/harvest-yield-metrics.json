@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T22:41:02.232Z",
-  "total_cycles_completed": 18398,
-  "total_learnings_persisted": 18398,
-  "total_rules_promoted": 15681,
+  "last_updated": "2026-12-16T22:54:41.931Z",
+  "total_cycles_completed": 18401,
+  "total_learnings_persisted": 18401,
+  "total_rules_promoted": 15683,
   "history": [
-    {
-      "timestamp": "2026-12-16T06:26:09.559Z",
-      "repository": "abue-ammar/tinycast",
-      "learningId": "learn-github-abue-ammar-tinycast",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T06:37:49.392Z",
-      "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
-      "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T06:49:50.514Z",
-      "repository": "dealignai/DeepSeek-V4.1-Flash-1017-UNCENSORED-FP8",
-      "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-1017-uncensored-fp8",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T06:49:52.722Z",
       "repository": "iii-hq/iii",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-16T22:41:02.232Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T22:54:34.144Z",
+      "repository": "microsoft/Mage-VL-Cowork",
+      "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T22:54:36.193Z",
+      "repository": "kucherenko/jscpd",
+      "learningId": "learn-github-kucherenko-jscpd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T22:54:41.931Z",
+      "repository": "aws-amplify/amplify-js",
+      "learningId": "learn-github-aws-amplify-amplify-js",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

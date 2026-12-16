@@ -4253,10 +4253,10 @@
     "repository": "aws-amplify/amplify-js",
     "platform": "github",
     "sourceUrl": "https://github.com/aws-amplify/amplify-js",
-    "sourceVersion": "7356a57f",
+    "sourceVersion": "d1d038ea",
     "license": "Apache-2.0",
-    "contentHash": "26170b6334f9b42dab71a4f59b374de004ce927885544b1f654d2c23537b5c3d",
-    "lastHarvestedAt": "2026-12-11T21:44:30.261Z",
+    "contentHash": "07691fb3db359134236906fb6454818fc5fb2e670c07e52751ecba45c250a51a",
+    "lastHarvestedAt": "2026-12-16T22:54:41.921Z",
     "learningId": "learn-github-aws-amplify-amplify-js"
   },
   "go-eagle-eagle": {
@@ -4983,10 +4983,10 @@
     "repository": "kucherenko/jscpd",
     "platform": "github",
     "sourceUrl": "https://github.com/kucherenko/jscpd",
-    "sourceVersion": "55b9f3e7",
+    "sourceVersion": "db7a76f1",
     "license": "MIT",
-    "contentHash": "4d4b30c23b8c34af6f4a3e4f710a472a1144c3b7bbb53dab0085d16c8a42f290",
-    "lastHarvestedAt": "2026-12-12T00:46:59.955Z",
+    "contentHash": "9f0da9006a37bca5fb2d8be1044dd311ccc1ee8fce7964b80110c2c3569a478e",
+    "lastHarvestedAt": "2026-12-16T22:54:36.186Z",
     "learningId": "learn-github-kucherenko-jscpd"
   },
   "akveo-kittentricks": {
@@ -11855,8 +11855,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/Mage-VL-Cowork",
     "sourceVersion": "hf-microsoft-mage-vl-cowork",
     "license": "Open-Source",
-    "contentHash": "7c6fccee4429865f21c190d56042fc9e5d72b9bb84e80017ef6a77f33c3fe16f",
-    "lastHarvestedAt": "2026-12-08T19:29:36.980Z",
+    "contentHash": "24e3940cfa64460c37e8fbc7a157f17f6a5fe9fc624f44bc2a15b78954af4538",
+    "lastHarvestedAt": "2026-12-16T22:54:34.136Z",
     "learningId": "learn-huggingface-microsoft-mage-vl-cowork"
   },
   "hf-qwen-qwen3-embedding-0.6b": {

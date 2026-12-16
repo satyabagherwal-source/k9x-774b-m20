@@ -19554,3 +19554,6 @@
 | `CYCLE-20261216-CKLH` | `2026-12-16T22:28:44.741Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14489` | Yes (`6ca53f1d...`) |
 | `CYCLE-20261216-S0KZ` | `2026-12-16T22:40:45.299Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-turbo-quantized-learnings.md` | Yes (`88d3b88b...`) |
 | `CYCLE-20261216-SDMY` | `2026-12-16T22:41:02.218Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14490` | Yes (`808427f1...`) |
+| `CYCLE-20261216-9S41` | `2026-12-16T22:54:34.129Z` | `microsoft/Mage-VL-Cowork` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-mage-vl-cowork-learnings.md` | Yes (`24e3940c...`) |
+| `CYCLE-20261216-9TP0` | `2026-12-16T22:54:36.180Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14491` | Yes (`9f0da900...`) |
+| `CYCLE-20261216-9Y4B` | `2026-12-16T22:54:41.915Z` | `aws-amplify/amplify-js` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14492` | Yes (`07691fb3...`) |

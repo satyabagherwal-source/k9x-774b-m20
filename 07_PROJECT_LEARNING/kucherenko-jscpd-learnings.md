@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source**: github ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
-> **Source Version**: `55b9f3e7`  
+> **Source Version**: `db7a76f1`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T00:46:59.133Z  
+> **Timestamp**: 2026-12-16T22:54:34.004Z  
 > **Learning ID**: `learn-github-kucherenko-jscpd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T00:46:59.128Z  
+> **Harvest Timestamp**: 2026-12-16T22:54:33.995Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Copy/paste detector for source code. 220+ languages, Rust engine, SARIF/HTML/badge reporters, GitHub Action, MCP server for AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6689 stars
+- **Stars / Engagement**: 6705 stars
 
 ---
 
@@ -1879,905 +1879,918 @@ impl CpdClone {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `257c7fbb` (2026-12-10)
-**Commit Message**: fix(sarif): review of #1371
+### Incident Patch 1: `4024f111` (2026-12-15)
+**Commit Message**: fix(similarity): review of #1389, sort a group by source and span
 
-The SARIF root comes from ReporterOptions::sarif_root, set in main, so
-the reporter no longer reads the working directory itself and library
-users keep paths from each scan path.
+A copy links to the first LINKS copies of its group, so the order of
+the group is what made the pairs drift. Sorting it by source id, start
+and end offset is enough: with that order the edges come out the same
+on every run, and the stable sorts after it keep their ties in that
+order. The longer keys, the extra tie-breakers in edge_order,
+report_order and links, and the two tests for inputs the walk never
+gives are gone. The test with ten look-alikes fails without the sort.
 
-New --git-root flag (config gitRoot) starts the paths at the root of the
-repository that holds the working directory, for a run inside a package
-of a monorepo: cd packages/app && jscpd src --git-root writes
-packages/app/src/a.js. Outside a repository it warns and keeps the
-working directory.
+Changelog entry for #1302.
 
-%SRCROOT% always names that folder when a path starts there. On Windows
-originalUriBaseIds are file:///C:/... URIs now, not \\?\C:\ paths.
-
-Docs, the monorepo page and the changelog say so and credit the author.
-
-**File**: `docs/monorepos.md` (modified, +15/-0)
+**File**: `rust/CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -80,6 +80,21 @@ Turborepo runs a package task in the package folder, and jscpd reads `.jscpd.jso
- 
- Without `$TURBO_ROOT$/.jscpd.json` in `inputs`, a change to the root config is a cache hit and the old result is replayed.
- 
-+### SARIF from a package run
-+
-+GitHub code scanning reads the file paths of a SARIF report from the repository root. A per-package run starts them at the package folder, `src/a.ts`, and the alerts point at files that are not there. Add `--git-root`, or `"gitRoot": true` to the shared config, so the paths start at the repository root.
-+
-+`package.json` of each package:
-+
-+```json
-+{ "scripts": { "dup": "jscpd src --git-root --reporters console,sarif --output report" } }
-+```
-+
-+| Run in `packages/app` | Path in `report/jscpd-report.sarif` |
-+|---|---|
-+| `jscpd src` | `src/a.ts` |
-+| `jscpd src --git-root` | `packages/app/src/a.ts` |
-+
- ### Root task for cross-package clones
- 
- Define the task on the root package with the `//#` prefix and add a script to the root `package.json`. This run starts at the root, so it reads the root `.jscpd.json` as is.
-```
-
-**File**: `docs/rust.md` (modified, +2/-1)
-```diff
-@@ -87,6 +87,7 @@ A path can be a file, as in a pre-commit hook that passes the staged files. A fi
- | `--workers` | | Number of worker threads for parallel tokenization/detection | auto (all CPU cores) |
- | `--no-colors` | | Disable ANSI color output. Colors are also off when `NO_COLOR` is set or stdout is not a terminal (a pipe, a file, a CI log). `FORCE_COLOR` decides over both: `0` or `false` turns colors off, any other value on | off |
- | `--absolute` | `-a` | Use absolute paths in reports | off |
-+| `--git-root` | | Start the file paths of the SARIF report at the root of the git repository that holds the working directory, not at the working directory: `cd packages/app && jscpd src --git-root -r sarif` writes `packages/app/src/a.ts`, where GitHub code scanning looks for it. Config `gitRoot: true` | off |
- | `--follow-symlinks` | | Follow symbolic links while walking. A file reached through a link is reported by the path it was found at (relative to the scan root, like any other file), and a file reachable through several paths is scanned once. v4 followed links by default | off |
- | `--ignore-case` | | Ignore case of symbols in code (experimental) | off |
- | `--ignore-identifiers[=MATCHING]` | | Treat identifiers as equal, so clones that differ only in variable, function or type names are found. Alone or as `=consistent`, two fragments match only when every name stands for one name on the other side; `=blind` lets any name match any other, in `--similarity` too, as jscpd 5.4 did. See [Type-2 clones](#type-2-clones-renamed-identifiers-literals-and-annotations) | off |
-@@ -155,7 +156,7 @@ A path can be a file, as in a pre-commit hook that passes the staged files. A fi
- | `html` | `report/jscpd-report.html` |
- | `markdown` | `report/jscpd-report.md` |
- | `badge` | `report/jscpd-badge.svg` + `report/jscpd-lines-badge.svg` |
--| `sarif` | `report/jscpd-report.sarif` (GitHub Code Scanning). File paths start at the working directory when the scanned path is inside it (`jscpd ./src` writes `src/a.ts`), so code scanning finds them from the repository root |
-+| `sarif` | `report/jscpd-report.sarif` (GitHub Code Scanning). File paths start at the working directory when the scanned path is inside it (`jscpd ./src` writes `src/a.ts`), so code scanning finds them when jscpd runs at the repository root; add `--git-root` for a run in a subfolder |
- | `codeclimate` (alias `gitlab`) | `report/gl-code-quality-report.json` — CodeClimate issue format, ready for GitLab `artifacts:reports:codequality` |
- | `openmetrics` | `report/jscpd-metrics.txt` — OpenMetrics text format, ready for GitLab `artifacts:reports:metrics` |
- | `ai` | Token-efficient output for LLM pipelines |
-```
-
-**File**: `rust/CHANGELOG.md` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+@@ -8,6 +8,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
  
  ### Bug Fixes
  
--- **GitHub code scanning could not find the files of a SARIF report over a subfolder.** `jscpd ./src -r sarif` wrote each file's path from the scanned folder (`a.ts`), and GitHub reads a relative path from the root of the repository, so the alerts pointed at files that don't exist. A path in the SARIF report now starts at the working directory when the scanned folder is inside it: `src/a.ts`. A scan path outside the working directory keeps its own base, as before. The other reports are unchanged. ([#1353](https://github.com/kucherenko/jscpd/issues/1353))
-+- **GitHub code scanning could not find the files of a SARIF report over a subfolder.** `jscpd ./src -r sarif` wrote each file's path from the scanned folder (`a.ts`), and GitHub reads a relative path from the root of the repository, so the alerts pointed at files that don't exist. A path in the SARIF report now starts at the working directory when the scanned folder is inside it: `src/a.ts`. A run inside a package of a monorepo can start the paths at the repository root with the new `--git-root` flag (config `gitRoot: true`): `cd packages/app && jscpd src --git-root` writes `packages/app/src/a.ts`. A scan path outside that folder keeps its own base, as before. On Windows the folders in `originalUriBaseIds` are `file:///C:/...` URIs now, not paths like `\\?\C:\...`. The other reports are unchanged. By [@OnurrUgur](https://github.com/OnurrUgur). ([#1353](https://github.com/kucherenko/jscpd/issues/1353), [#1371](https://github.com/kucherenko/jscpd/pull/1371))
++- **`--similarity` paired functions differently from run to run.** With one scan path the files came in the order the walker threads found them, and a function with many look-alikes is linked to the first eight of them only, so on Linux an unchanged tree could report other pairs on the next run and `--baseline` failed with new clones nobody wrote. The files are now sorted by path for one scan path too, and the look-alikes of a function by their place in the files, so the pairs are the same on every run and with any `--workers`. By [@hackandtoss](https://github.com/hackandtoss). ([#1302](https://github.com/kucherenko/jscpd/issues/1302), [#1389](https://github.com/kucherenko/jscpd/pull/1389))
++
+ - **`--workers 0` held `--history` and `--dashboard` to one thread.** The main scan reads `--workers 0` as "pick the count", but `--history` and `--dashboard` read it as one thread and ran the clone and dead-code scans one after the other. `--workers 0` now means the same as no `--workers` everywhere. The docs no longer say the default is all CPU cores: it is the CPUs jscpd may use, and on Linux a container CPU limit already counts. A new section in [docs/monorepos.md](../docs/monorepos.md#large-monorepos-and-memory-limits) covers pods without a CPU limit and trees too large for one run. By [@hackandtoss](https://github.com/hackandtoss). ([#1363](https://github.com/kucherenko/jscpd/issues/1363), [#1390](https://github.com/kucherenko/jscpd/pull/1390))
  
- - **`NO_COLOR` and redirected output kept the colors.** `NO_COLOR=1 jscpd src > out.txt` wrote escape codes, which CI jobs that parse the console output had to strip. Colors are now off when `NO_COLOR` is set or stdout is not a terminal, as in 4.x. `FORCE_COLOR` turns them back on, and `FORCE_COLOR=0` turns them off on a terminal too. A GitHub Actions log is not a terminal either, so the console output there is plain now; set `FORCE_COLOR=1` to keep the colors. The "Badge saved to" line of the badge reporter follows `--no-colors` too. By [@jmichelsen](https://github.com/jmichelsen). ([#1352](https://github.com/kucherenko/jscpd/issues/1352), [#1372](https://github.com/kucherenko/jscpd/pull/1372))
+ - **`pip install jscpd` found nothing on glibc older than 2.34, and the npm package could not start on NixOS ([#1362](https://github.com/kucherenko/jscpd/issues/1362)).** The Linux wheels for glibc were tagged `manylinux_2_34`, so Debian 11, Ubuntu 20.04 and RHEL 8 had no wheel to install, and the pre-commit hook failed there. The static musl wheels are now tagged `manylinux_2_17` too, and pip and uv take them where the glibc wheel can't be installed. On npm, `npm install jscpd --libc=musl` installs the static build, on NixOS and on glibc older than 2.34. The `jscpd` and `cpd` commands now run it when the glibc build is not installed, or when its loader is missing, as on NixOS. When only the glibc build is there and it can't start, the command says so and names this install, not `binary not found`.
+```
+
+**File**: `rust/crates/cpd-similarity/src/lib.rs` (modified, +21/-253)
+```diff
+@@ -394,8 +394,9 @@ impl SimilarityIndex {
+                 }
+             }
+         }
+-        // Canonicalize each group's unit order so representative grouping and
+-        // bounded link generation never depend on source arrival order.
++        // A copy links to the first `LINKS` copies of its group only, so the
++        // units of a group go in the order of their places, not of the
++        // sources: the pairs then do not depend on the order of the walk.
+         for items in groups.values_mut() {
+             items.sort_by(|&a, &b| {
+                 unit_key(&sources, a)
+@@ -523,19 +524,17 @@ impl SimilarityIndex {
+                 .should_skip_sources((&src_a.id, &src_a.real_path), (&src_b.id, &src_b.real_path))
+     }
+ 
+-    /// Most similar first, then by the canonical places of the two units, so
+-    /// the links chosen do not depend on the order of the search or inputs.
++    /// Most similar first, then by the places of the two units, so the links
++    /// chosen do not depend on the order of the search.
+     fn edge_order(&self, x: &Edge, y: &Edge) -> std::cmp::Ordering {
+         let product = |e: &Edge, f: &Edge| u64::from(e.shared) * u64::from(f.total);
+         product(y, x)
+             .cmp(&product(x, y))
+             .then_with(|| self.ends(x).cmp(&self.ends(y)))
+-            .then_with(|| y.shared.cmp(&x.shared))
+-            .then_with(|| y.total.cmp(&x.total))
+     }
+ 
+-    /// The two units of a pair by canonical unit key, the first first.
+-    fn ends(&self, edge: &Edge) -> (UnitKey<'_>, UnitKey<'_>) {
++    /// The two units of a pair as their source and span, the first first.
++    fn ends(&self, edge: &Edge) -> ((&str, u32, u32), (&str, u32, u32)) {
+         let (a, b) = (
+             unit_key(&self.sources, edge.a),
+             unit_key(&self.sources, edge.b),
+@@ -573,7 +572,7 @@ impl SimilarityIndex {
+             .filter(|edge| join_sets(&mut parent, id(edge.a), id(edge.b)))
+             .map(|edge| self.clone_of(edge))
+             .collect();
+-        reported.sort_by(reported_position_order);
++        reported.sort_by(|x, y| x.position_key().cmp(&y.position_key()));
+         reported
+     }
+ 
+@@ -679,114 +678,25 @@ pub fn find_similar(
+         .pairs(threshold, existing, filters, keep_all)
+ }
+ 
+-/// Canonical key for a unit, covering every output- and filter-relevant
+-/// field so ordering never falls back to input indexes unless two units are
+-/// identical records.
+-#[derive(PartialEq, Eq, PartialOrd, Ord)]
+-struct UnitKey<'a> {
+-    source_id: &'a str,
+-    start_offset: u32,
+-    end_offset: u32,
+-    start_line: u32,
+-    start_column: u32,
+-    end_line: u32,
+-    end_column: u32,
+-    name: &'a str,
+-    format: &'a str,
+-    real_path: &'a str,
+-    nodes: u32,
+-    tokens: u32,
+-    range: [u32; 2],
+-    fingerprints: &'a [u64],
++/// A unit as its source and span: one unit of the walked files, whatever
++/// the order of the sources.
++fn unit_key(sources: &[FormSource], (si, fi): (usize, usize)) -> (&str, u32, u32) {
++    let (source, form) = (&sources[si], &sources[si].forms[fi]);
++    (source.id.as_str(), form.start.offset, form.end.offset)
+ }
+ 
+-fn unit_key(sources: &[FormSource], (si, fi): (usize, usize)) -> UnitKey<'_> {
+-    let source = &sources[si];
+-    let form = &source.forms[fi];
+-    form_key(source, form)
+-}
+-
+-fn form_key<'a>(source: &'a FormSource, form: &'a Form) -> UnitKey<'a> {
+-    UnitKey {
+-        source_id: source.id.as_str(),
+-        start_offset: form.start.offset,
+-        end_offset: form.end.offset,
+-        start_line: form.start.line,
+-        start_column: form.start.column,
+-        end_line: form.end.line,
+-        end_column: form.end.column,
+-        name: form.name.as_str(),
+-        format: source.format.as_str(),
+-        real_path: source.real_path.as_str(),
+-        nodes: form.nodes,
+-        tokens: form.tokens,
+-        range: form.range,
+-        fingerprints: form.fingerprints.as_slice(),
+-    }
+-}
+-
+-#[derive(PartialEq, Eq, PartialOrd, Ord)]
+-struct FragmentKey<'a> {
+-    source_id: &'a str,
+-    start_line: u32,
+-    start_offset: u32,
+-    start_column: u32,
+-    end_line: u32,
+-    end_offset: u32,
+-    end_column: u32,
+-    range: [u32; 2],
+-}
+-
+-fn fragment_key(f: &Fragment) -> FragmentKey<'_> {
+-    FragmentKey {
+-        source_id: f.source_id.as_str(),
+-        start_line: f.start.line,
+-        start_offset: f.start.offset,
+-        start_column: f.start.column,
+-        end_line: f.end.line,
+-        end_offset: f.end.offset,
+-        end_column: f.end.column,
+-        range: f.range,
+-    }
+-}
+-
+-fn structure_key(c: &CpdClone) -> Option<(&str, [u32; 2], u32, u32)> {
+-    c.structure
+-        .as_ref()
+-        .map(|s| (s.language.as_str(), s.nodes, s.shared, s.total))
+-}
+-
+-/// Position-first total order for reported clones, matching `position_key()`
+-/// and breaking same-line ties deterministically.
+-fn reported_position_order(x: &CpdClone, y: &CpdClone) -> std::cmp::Ordering {
+-    x.position_ke
+```
+
+---
+
+### Incident Patch 2: `65f32a4e` (2026-12-15)
+**Commit Message**: fix(cli): review of #1390, keep the docs and --workers 0
+
+std::thread::available_parallelism already counts the cgroup CPU limit
+on Linux (cpu.max up the tree, cfs quota on v1) and the affinity mask,
+and rayon uses it when --workers is not given. So the cgroup reader is
+gone, along with the round-up that gave a 1.5 CPU pod two threads.
+
+--history keeps its measured default: the clone scan takes every core
+and the dead-code scan runs beside it with half as many.
+
+--workers 0 now means auto in every mode, set once in Options. The
+docs, the monorepo memory section and the help text say how the
+default count is picked.
+
+**File**: `README.md` (modified, +1/-1)
+```diff
+@@ -115,7 +115,7 @@ jscpd v5 is a Rust engine that ships as a self-contained binary — no runtime r
+ - **`--lsp`**: a language server over stdio. Clones, similar functions, semantic clones, dead code and complexity show up as diagnostics in the files you edit and follow the text as you type, each analysis with a switch of its own (see [Editors](#editors) below)
+ - **AI reporter** — token-efficient output for LLM pipelines (~79% fewer tokens than console)
+ - **Prebuilt for 8 platforms** — macOS arm64/x64, Linux arm64/x64 (glibc and musl), Windows arm64/x64
+-- **`--workers`** — control parallelism for file tokenization and detection (default: CPU cores, capped by container CPU quota on Linux)
++- **`--workers`** — control parallelism for file tokenization and detection (default: the CPUs jscpd may use, a container CPU limit included on Linux)
+ - **Config discovery** — `.jscpd.json`, `.config/jscpd.json`, or the `jscpd` key in `package.json`
+ - **Symbolic links are skipped unless `--follow-symlinks`** — v4 followed them by default. With the flag, a file reached through a link is reported by the path it was found at, and a file reachable through several paths is counted once
+ - **Quiet in pipelines** — tips and sponsor lines print only on an interactive terminal; `--no-tips`, `CI` or `JSCPD_NO_TIPS` switch them off everywhere
+```
+
+**File**: `docs/monorepos.md` (modified, +3/-3)
+```diff
+@@ -28,10 +28,10 @@ In a config file the groups are nested arrays: `"skipIsolated": [["packages/a",
+ 
+ ## Large monorepos and memory limits
+ 
+-Without `--workers`, jscpd uses `RAYON_NUM_THREADS` (or legacy `RAYON_RS_NUM_CPUS`) if set to a positive integer, else the host's available CPU cores, capped on Linux by the container's cgroup CPU quota (`cpu.max` on cgroup v2, `cpu.cfs_quota_us` / `cpu.cfs_period_us` on cgroup v1), with fractional quotas rounded up (`ceil`) and a minimum of `1` (for example, a 1.5-CPU quota permits `2` workers). Passing a positive `--workers N` explicitly overrides all of these, while `--workers 0` uses the automatic default. Note that a Linux cgroup namespace hides ancestor quotas above the container's visible mount root.
++Without `--workers`, jscpd starts one thread for every CPU it may use. On Linux that count already takes the container's CPU limit into account (`cpu.max` on cgroup v2, `cpu.cfs_quota_us` / `cpu.cfs_period_us` on cgroup v1) and the CPUs the process is pinned to, so a pod limited to 2 CPUs on a 16-core node gets 2 threads. A limit of 1.5 CPUs gives 1 thread. `RAYON_NUM_THREADS=N` sets the count too, and `--workers N` wins over both; `--workers 0` is the same as leaving it out.
+ 
+-- **Containers without a CPU limit:** The scan pool requests a 64 MiB stack per worker to accommodate deeply nested JS/TS files. Actual memory consumption depends on stack usage and scan data. In memory-limited pods without a CPU quota, consider setting `--workers 1` or `--workers 2`.
+-- **Peak memory across large polyglot trees:** Threads are only part of memory usage because tokenized streams for all scanned files stay in memory together during matching. When a single full-tree run approaches a runner's RAM limit, run formats separately or scan packages individually, and exclude generated or oversized files:
++- **Containers without a CPU limit:** a pod with a memory limit but no CPU limit sees every core of the node and starts a thread for each. Every thread gets a 64 MiB stack for deeply nested JS and TS files, though only the part a thread uses counts against the limit. Set `--workers 1` or `--workers 2` in such pods.
++- **Large trees in several languages:** threads are the smaller part of the memory. The tokens of every scanned file stay in memory while clones are matched, so peak memory grows with the size of the tree. When one run gets close to the runner's memory, scan one language or one package at a time, and leave out generated and minified files:
+ 
+ ```bash
+ # Scan one language group at a time to reduce peak memory
+```
+
+**File**: `docs/rust.md` (modified, +3/-3)
+```diff
+@@ -92,7 +92,7 @@ A path can be a file, as in a pre-commit hook that passes the staged files. A fi
+ | `--max-size` | `-z` | Skip files larger than SIZE (e.g. `1kb`, `1mb`, `100kb`) | no limit |
+ | `--mode` | `-m` | Detection mode: `mild`, `weak`, `strict` | `mild` |
+ | `--ignore-pattern` | | Comma-separated regular expressions; source text matched by a pattern is excluded from clone detection. See [Ignoring source regions](#ignoring-source-regions) | — |
+-| `--workers` | | Number of worker threads for parallel tokenization/detection | auto (CPU cores, capped by Linux container cgroup CPU quota) |
++| `--workers` | | Number of worker threads for parallel tokenization/detection | auto: the CPUs jscpd may use, a container CPU limit included on Linux. `0` is auto too. See [Large monorepos and memory limits](monorepos.md#large-monorepos-and-memory-limits) |
+ | `--no-colors` | | Disable ANSI color output. Colors are also off when `NO_COLOR` is set or stdout is not a terminal (a pipe, a file, a CI log). `FORCE_COLOR` decides over both: `0` or `false` turns colors off, any other value on | off |
+ | `--absolute` | `-a` | Use absolute paths in reports | off |
+ | `--git-root` | | Start the file paths of the SARIF report at the root of the git repository that holds the working directory, not at the working directory: `cd packages/app && jscpd src --git-root -r sarif` writes `packages/app/src/a.ts`, where GitHub code scanning looks for it. Config `gitRoot: true` | off |
+@@ -291,7 +291,7 @@ Reporters: `console` (the badge), `ai` (one line: `health 74 B (duplication 75,
+ 
+ `--history [range]` answers "is the code getting better or worse?" without a hosted dashboard. Every commit `git log --first-parent` yields for the range is checked out into a temporary detached worktree (the same machinery as `--baseline-from-ref`), scanned with the run's own configuration, and becomes one point of a series: its duplication totals and its [health score](#health-score), the one `--health` gives the same tree. The current run is the last point. The walk follows the first parents, the states the branch itself went through, so a merged branch counts as its merge commit rather than as its own commits in between. The commits are chosen before the working tree is scanned, so a range git cannot read fails at once.
+ 
+-A commit is scanned as the working tree is: `--ignore` and `--pattern` see its files at their place in the working tree, not in the temporary folder, and the `--skip-isolated` folders and the files a run leaves out, such as the baseline file of `--changed`, are the commit's own. The checkout runs none of the repository's hooks and leaves Git LFS files as pointers. Commits are scanned one after another, since each scan is already parallel across files, and the dead-code scan of a commit runs beside its clone scan: the two share the resolved worker budget (from `--workers`, `RAYON_NUM_THREADS`, or available CPU cores capped by container CPU quota on Linux), just as in `--dashboard`, and a single-worker budget runs them one after the other. On a terminal, a line on stderr says which commit is being scanned.
++A commit is scanned as the working tree is: `--ignore` and `--pattern` see its files at their place in the working tree, not in the temporary folder, and the `--skip-isolated` folders and the files a run leaves out, such as the baseline file of `--changed`, are the commit's own. The checkout runs none of the repository's hooks and leaves Git LFS files as pointers. Commits are scanned one after another, since each scan is already parallel across files, and the dead-code scan of a commit runs beside its clone scan: without `--workers`, the clone scan takes every core and the dead-code scan half as many threads, and `--workers N` is a budget the two share, as in `--dashboard`. On a terminal, a line on stderr says which commit is being scanned.
+ 
+ ```bash
+ jscpd --history                                  # the current folder over the last 30 commits of the branch
+@@ -450,7 +450,7 @@ jscpd --skip-local /path/to/source
+ # Monorepo: don't compare team-owned packages with each other
+ jscpd . --skip-isolated "packages/team-a|packages/team-b"
+ 
+-# Constrained CI pod or large monorepo: bound workers and scan formats separately
++# A pod without a CPU limit, or a large monorepo: fewer threads, one language at a time
+ jscpd . --workers 2 --format typescript,tsx
+ ```
  
 ```
 
-**File**: `rust/crates/cpd-reporter/src/reporter.rs` (modified, +5/-0)
+**File**: `rust/CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -23,6 +23,10 @@ pub struct ReporterOptions {
-     /// extension. Aggregators that run several linters into one directory need
-     /// this to avoid clobbering each other's `jscpd-report.json` (#1015).
-     pub report_name: String,
-+    /// The folder the file paths of the SARIF report start from when a scan
-+    /// path lies inside it: the working directory, or with --git-root the
-+    /// root of its repository. None starts them at each scan path.
-+    pub sarif_root: Option<PathBuf>,
- }
+@@ -8,6 +8,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
  
- /// Base name used for report files when `--report-name` is not given.
-@@ -64,6 +68,7 @@ impl ReporterOptions {
-             tool_version: env!("CARGO_PKG_VERSION").to_string(),
-             sarif_error_tokens: None,
-             report_name: DEFAULT_REPORT_NAME.to_string(),
-+            sarif_root: None,
-         }
-     }
+ ### Bug Fixes
  
++- **`--workers 0` held `--history` and `--dashboard` to one thread.** The main scan reads `--workers 0` as "pick the count", but `--history` and `--dashboard` read it as one thread and ran the clone and dead-code scans one after the other. `--workers 0` now means the same as no `--workers` everywhere. The docs no longer say the default is all CPU cores: it is the CPUs jscpd may use, and on Linux a container CPU limit already counts. A new section in [docs/monorepos.md](../docs/monorepos.md#large-monorepos-and-memory-limits) covers pods without a CPU limit and trees too large for one run. By [@hackandtoss](https://github.com/hackandtoss). ([#1363](https://github.com/kucherenko/jscpd/issues/1363), [#1390](https://github.com/kucherenko/jscpd/pull/1390))
++
+ - **`pip install jscpd` found nothing on glibc older than 2.34, and the npm package could not start on NixOS ([#1362](https://github.com/kucherenko/jscpd/issues/1362)).** The Linux wheels for glibc were tagged `manylinux_2_34`, so Debian 11, Ubuntu 20.04 and RHEL 8 had no wheel to install, and the pre-commit hook failed there. The static musl wheels are now tagged `manylinux_2_17` too, and pip and uv take them where the glibc wheel can't be installed. On npm, `npm install jscpd --libc=musl` installs the static build, on NixOS and on glibc older than 2.34. The `jscpd` and `cpd` commands now run it when the glibc build is not installed, or when its loader is missing, as on NixOS. When only the glibc build is there and it can't start, the command says so and names this install, not `binary not found`.
+ 
+ - **GitHub code scanning could not find the files of a SARIF report over a subfolder.** `jscpd ./src -r sarif` wrote each file's path from the scanned folder (`a.ts`), and GitHub reads a relative path from the root of the repository, so the alerts pointed at files that don't exist. A path in the SARIF report now starts at the working directory when the scanned folder is inside it: `src/a.ts`. A run inside a package of a monorepo can start the paths at the repository root with the new `--git-root` flag (config `gitRoot: true`): `cd packages/app && jscpd src --git-root` writes `packages/app/src/a.ts`. A scan path outside that folder keeps its own base, as before. On Windows the folders in `originalUriBaseIds` are `file:///C:/...` URIs now, not paths like `\\?\C:\...`. The other reports are unchanged. By [@OnurrUgur](https://github.com/OnurrUgur). ([#1353](https://github.com/kucherenko/jscpd/issues/1353), [#1371](https://github.com/kucherenko/jscpd/pull/1371))
 ```
 
-**File**: `rust/crates/cpd-reporter/src/sarif.rs` (modified, +81/-27)
+**File**: `rust/crates/cpd-finder/src/lib.rs` (modified, +0/-1)
 ```diff
-@@ -63,10 +63,10 @@ pub struct SarifReporter {
-     threshold: Option<f64>,
-     /// `--report-name` with this report's extension.
-     file_name: String,
--    /// The folder URIs start from when a scan path lies inside it: the
--    /// working directory, which is the repository root in a CI checkout.
--    /// GitHub code scanning reads a relative URI from the repository root,
--    /// so `jscpd ./src` must write `src/a.ts`, not `a.ts`.
-+    /// The folder URIs start from when a scan path lies inside it, from
-+    /// [`ReporterOptions::sarif_root`]. GitHub code scanning reads a relative
-+    /// URI from the repository root, so `jscpd ./src` must write `src/a.ts`,
-+    /// not `a.ts`.
-     base: Option<PathBuf>,
+@@ -4,4 +4,3 @@ pub mod orchestrate;
+ pub mod pass;
+ pub mod statistics;
+ pub mod walker;
+-mod workers;
+```
+
+**File**: `rust/crates/cpd-finder/src/orchestrate.rs` (modified, +7/-41)
+```diff
+@@ -184,18 +184,6 @@ pub struct PreparedScan {
+     pub prepared: Vec<PreparedSource>,
  }
  
-@@ -79,7 +79,7 @@ impl SarifReporter {
-             error_tokens: opts.sarif_error_tokens,
-             threshold: opts.threshold,
-             file_name: opts.report_file("sarif"),
--            base: std::env::current_dir().and_then(std::fs::canonicalize).ok(),
-+            base: opts.sarif_root.clone(),
-         }
-     }
- 
-@@ -124,6 +124,33 @@ impl SarifReporter {
-     }
- }
- 
-+/// A scan root as the `file:` URI of a folder, with the trailing slash
-+/// SARIF wants in `originalUriBaseIds`: `/repo` is `file:///repo/`, and on
-+/// Windows `C:\repo` and its canonical form `\\?\C:\repo` are
-+/// `file:///C:/repo/`, a share `\\server\x` or `\\?\UNC\server\x` is
-+/// `file://server/x/`.
-+fn folder_file_uri(root: &str) -> String {
-+    let path = root.replace('\\', "/");
-+    let path = if let Some(share) = path.strip_prefix("//?/UNC/") {
-+        format!("//{share}")
-+    } else if let Some(local) = path.strip_prefix("//?/") {
-+        local.to_string()
-+    } else {
-+        path
-+    };
-+    let mut uri = if let Some(share) = path.strip_prefix("//") {
-+        format!("file://{share}")
-+    } else if path.starts_with('/') {
-+        format!("file://{path}")
-+    } else {
-+        format!("file:///{path}")
-+    };
-+    if !uri.ends_with('/') {
-+        uri.push('/');
+-/// Resolve the default worker thread count for this process.
+-///
+-/// Uses `RAYON_NUM_THREADS` (falling back to deprecated `RAYON_RS_NUM_CPUS`)
+-/// when set to a positive integer, else `std::thread::available_parallelism()`,
+-/// capped by the Linux container's cgroup v2 (`cpu.max`) or cgroup v1
+-/// (`cpu.cfs_quota_us` / `cpu.cfs_period_us`) CPU quota when present, always
+-/// returning at least `1`. The resolved count is cached for the process
+-/// lifetime.
+-pub fn default_workers() -> usize {
+-    crate::workers::default_workers()
+-}
+-
+ /// Build the rayon thread pool used for tokenization and detection.
+ ///
+ /// The pool uses a large stack to survive OXC parsing of deeply-nested
+@@ -206,21 +194,14 @@ pub fn default_workers() -> usize {
+ /// A local pool (not build_global) avoids poisoning any caller-owned global pool
+ /// and can be created unconditionally.
+ pub fn build_thread_pool(workers: Option<usize>) -> rayon::ThreadPool {
+-    let threads = crate::workers::resolve_workers(workers);
+-    rayon::ThreadPoolBuilder::new()
+-        .stack_size(64 * 1024 * 1024 /* 64 MiB */)
+-        .num_threads(threads)
++    let mut builder =
++        rayon::ThreadPoolBuilder::new().stack_size(64 * 1024 * 1024 /* 64 MiB */);
++    if let Some(n) = workers {
++        builder = builder.num_threads(n);
 +    }
-+    uri
-+}
-+
- fn make_region(frag: &cpd_core::models::Fragment) -> Value {
-     json!({
-         "startLine": frag.start.line,
-@@ -166,6 +193,19 @@ impl Reporter for SarifReporter {
-         let mut seen_artifacts: Vec<(Option<String>, String)> = Vec::new();
-         let mut root_to_base_id: std::collections::HashMap<String, String> =
-             std::collections::HashMap::new();
-+        // `%SRCROOT%` is the folder URIs start from; scan paths outside it
-+        // get `%SRCROOT1%`, `%SRCROOT2%`, ... When no URI starts there, the
-+        // first scan path seen gets `%SRCROOT%`.
-+        let base_root = self
-+            .base
-+            .as_ref()
-+            .map(|b| b.to_string_lossy().into_owned())
-+            .filter(|base| {
-+                clones
-+                    .iter()
-+                    .flat_map(|c| [&c.fragment_a, &c.fragment_b])
-+                    .any(|f| self.artifact_uri(f).0.as_ref() == Some(base))
-+            });
++    builder
+         .build()
+-        .or_else(|_| {
+-            // Preserve the resolved worker count even if 64 MiB stacks fail to allocate.
+-            rayon::ThreadPoolBuilder::new().num_threads(threads).build()
+-        })
+-        .unwrap_or_else(|_| {
+-            rayon::ThreadPoolBuilder::new()
+-                .num_threads(1)
+-                .build()
+-                .expect("rayon pool")
+-        })
++        .unwrap_or_else(|_| rayon::ThreadPoolBuilder::new().build().expect("rayon pool"))
+ }
  
-         let make_artifact_loc = |frag: &cpd_core::models::Fragment,
-                                  seen: &mut Vec<(Option<String>, String)>,
-@@ -182,15 +222,16 @@ impl Reporter for SarifReporter {
-             };
-             let mut loc = json!({ "uri": uri, "index": idx });
-             if let Some(root) = root {
--                let next_id = roots.len();
-+                let is_base = match &base_root {
-+                    Some(base) => *base == root,
-+                    None => roots.is_empty(),
-+                };
-+                let others = roots.values().filter(|id| *id != "%SRCROOT%").count();
-                 let base_id = roots
-                     .entry(root)
--                    .or_insert_with(|| {
--                        if next_id == 0 {
--                            "%SRCROOT%".to_string()
--                        } else {
--                            format!("%SRCROOT{}%", next_id)
--                        }
-+                    .or_insert_with(|| match is_base {
-+                        true => "%SRCROOT%".to_string(),
-+                        false => format!("%SRCROOT{}%", others + 1),
-                     })
-                     .clone();
-                 loc["uriBaseId"] = json!(base_id);
-@@ -278,16 +319,7 @@ impl Reporter for SarifReporter {
- 
-         let mut original_uri_base_ids = json!({});
-         for (root, base_id) in &root_to_base_id {
--            let uri = if root.starts_with('/') {
--                format!("file://{}/", root)
--            } else {
--                let mut s = root.clone();
--                if !s.ends_with('\\') && !s.ends_with('/') {
--                    s.push('\\');
--                }
--                s
--            };
--            original_uri_base_ids[base_id] = json!({ "uri": uri });
-+            original_uri_base_ids[base_id] = json!({ "uri": folder_file_uri(root) });
-         }
- 
-         // The duplicate-code rule is always declared; the others only when a
-@@ -563,15 +595,37 @@ mod tests {
-             "jscpd-rep
+ /// Run the full detection pipeline.
+@@ -1074,19 +1055,4 @@ mod tests {
+             "--workers 1 must produce same source count as default"
+         );
+     }
+-
+-    #[test]
+-    fn explicit_workers_overrides_default_in_thread_pool() {
+-        let pool_one = build_thread_pool(Some(1));
+-        assert_eq!(pool_one.current_num_threads(), 1);
+-
+-        let pool_three = build_thread_pool(Some(3));
+-        assert_eq!(pool_three.current_num_threads(), 3);
+-
+-        let pool_default = build_thread_pool(None);
+-        assert_eq!(pool_default.current_num_threads(), default_workers());
+-
+-        let pool_zero = build_thread_pool(Some(0));
+-        assert_eq!(pool_zero.current_num_threads(), default_workers());
+-    }
+ }
 ```
 
-**File**: `rust/crates/cpd/src/cli.rs` (modified, +15/-0)
+**File**: `rust/crates/cpd-finder/src/workers.rs` (removed, +0/-998)
 ```diff
-@@ -491,6 +491,10 @@ pub struct Cli {
-     #[arg(long, short = 'a')]
-     pub absolute: bool,
+@@ -1,998 +0,0 @@
+-// workers.rs — Default worker thread resolution with Linux container cgroup CPU quota support.
+-
+-use std::sync::OnceLock;
+-
+-/// Resolve the default worker thread count for this process.
+-///
+-/// Uses `RAYON_NUM_THREADS` (when set to a positive integer), falling back to
+-/// deprecated `RAYON_RS_NUM_CPUS`, or `std::thread::available_parallelism()`,
+-/// capped by the Linux container's cgroup v2 (`cpu.max`) or cgroup v1
+-/// (`cpu.cfs_quota_us` / `cpu.cfs_period_us`) CPU quota when present, always
+-/// returning at least `1`.
+-///
+-/// Cached for the process lifetime via `OnceLock`.
+-pub fn default_workers() -> usize {
+-    static DEFAULT_WORKERS: OnceLock<usize> = OnceLock::new();
+-    *DEFAULT_WORKERS.get_or_init(|| {
+-        let rayon_env = std::env::var("RAYON_NUM_THREADS").ok();
+-        let rayon_legacy_env = std::env::var("RAYON_RS_NUM_CPUS").ok();
+-        resolve_auto_workers_with_env(
+-            host_parallelism(),
+-            rayon_env.as_deref(),
+-            rayon_legacy_env.as_deref(),
+-            detect_cgroup_cpu_quota(),
+-        )
+-    })
+-}
+-
+-/// Resolve the worker count from an optional explicit `--workers` override.
+-///
+-/// Positive explicit values take precedence over `RAYON_NUM_THREADS`,
+-/// `RAYON_RS_NUM_CPUS`, host parallelism, and cgroup quota. `None` and
+-/// `Some(0)` resolve to [`default_workers()`] (preserving Rayon's `0 => auto`
+-/// semantics).
+-pub fn resolve_workers(workers: Option<usize>) -> usize {
+-    match workers {
+-        Some(0) | None => default_workers(),
+-        Some(n) => n,
+-    }
+-}
+-
+-/// Parse `RAYON_NUM_THREADS` and lower-priority deprecated `RAYON_RS_NUM_CPUS`
+-/// using Rayon's direct `str::parse::<usize>()` semantics: positive integers
+-/// override the base count; `RAYON_NUM_THREADS=0` explicitly selects automatic
+-/// resolution; negative, whitespace-padded, malformed, or overflowing values
+-/// fall through.
+-fn parse_rayon_env(
+-    rayon_num_threads: Option<&str>,
+-    rayon_rs_num_cpus: Option<&str>,
+-) -> Option<usize> {
+-    if let Some(raw) = rayon_num_threads
+-        && let Ok(n) = raw.parse::<usize>()
+-    {
+-        return (n > 0).then_some(n);
+-    }
+-    if let Some(raw) = rayon_rs_num_cpus
+-        && let Ok(n) = raw.parse::<usize>()
+-    {
+-        return (n > 0).then_some(n);
+-    }
+-    None
+-}
+-
+-/// Pure automatic worker resolution including `RAYON_NUM_THREADS` and
+-/// `RAYON_RS_NUM_CPUS`.
+-fn resolve_auto_workers_with_env(
+-    host_cpus: usize,
+-    rayon_num_threads: Option<&str>,
+-    rayon_rs_num_cpus: Option<&str>,
+-    cgroup_cpus: Option<usize>,
+-) -> usize {
+-    let base = parse_rayon_env(rayon_num_threads, rayon_rs_num_cpus).unwrap_or(host_cpus);
+-    effective_workers(base, cgroup_cpus)
+-}
+-
+-/// Cap host CPU count by an optional container CPU quota, returning at least `1`.
+-fn effective_workers(host_cpus: usize, cgroup_cpus: Option<usize>) -> usize {
+-    let host = host_cpus.max(1);
+-    match cgroup_cpus {
+-        Some(quota) => host.min(quota.max(1)),
+-        None => host,
+-    }
+-}
+-
+-fn host_parallelism() -> usize {
+-    std::thread::available_parallelism().map_or(1, std::num::NonZeroUsize::get)
+-}
+-
+-#[cfg(target_os = "linux")]
+-fn detect_cgroup_cpu_quota() -> Option<usize> {
+-    cgroup::detect_linux()
+-}
+-
+-#[cfg(not(target_os = "linux"))]
+-fn detect_cgroup_cpu_quota() -> Option<usize> {
+-    None
+-}
+-
+-#[cfg(any(target_os = "linux", test))]
+-mod cgroup {
+-    use std::path::{Path, PathBuf};
+-
+-    #[cfg(target_os = "linux")]
+-    pub(super) fn detect_linux() -> Option<usize> {
+-        let proc_cgroup = match std::fs::read("/proc/self/cgroup") {
+-            Ok(contents) => contents,
+-            Err(_) => {
+-                // Restricted environments without /proc: still probe standard mount points.
+-                return detect_cgroup_quota_from_proc_bytes(b"0::/\n1:cpu,cpuacct:/\n", b"", None);
+-            }
+-        };
+-        let proc_mountinfo = std::fs::read("/proc/self/mountinfo").unwrap_or_default();
+-        detect_cgroup_quota_from_proc_bytes(&proc_cgroup, &proc_mountinfo, None)
+-    }
+-
+-    fn quota_to_cpus(quota: u64, period: u64) -> Option<usize> {
+-        if quota == 0 || period == 0 {
+-            return None;
+-        }
+-        let cpus = quota.div_ceil(period);
+-        Some(usize::try_from(cpus).unwrap_or(usize::MAX).max(1))
+-    }
+-
+-    /// Parse a cgroup v2 `cpu.max` file (`"<quota> <period>"` or `"max <period>"`).
+-    pub(super) fn parse_cgroup_v2_cpu_max(contents: &str) -> Option<usize> {
+-        let mut parts = contents.split_whitespace();
+-        let quota_str = parts.next()?;
+-        let period_str = parts.next()?;
+-        if parts.next().is_some() || quota_str == "max" {
+-            return None;
+-        }
+-        let quota: u64 = quota_str.parse().ok()?;
+-        let period: u64 = period_str.parse().ok()?;
+-        quota_to_cpus(quota, period)
+-    }
+-
+-    /// Parse cgroup v1 `cpu.cfs_quota_us` and `cpu.cfs_period_us` files.
+-    pub(s
+```
+
+**File**: `rust/crates/cpd/src/cli.rs` (modified, +11/-11)
+```diff
+@@ -479,7 +479,7 @@ pub struct Cli {
+     #[arg(long, short = 'z')]
+     pub max_size: Option<String>,
  
-+    /// Start the file paths of the SARIF report at the root of the git repository that holds the working directory, not at the working directory. For a run inside a package of a monorepo, `cd packages/app && jscpd src --git-root`, so GitHub code scanning finds the files. Outside a repository the paths start at the working directory
-+    #[arg(long)]
-+    pub git_root: bool,
-+
-     /// Ignore case of symbols in code (experimental)
+-    /// Number of worker threads (default: auto, capped by container CPU quota on Linux)
++    /// Number of worker threads (default: auto, the CPUs jscpd may use, which on Linux counts a container CPU limit; 0 also means auto)
      #[arg(long)]
-     pub ignore_case: bool,
-@@ -776,6 +780,7 @@ pub struct ConfigFile {
-     #[serde(alias = "no-colors")]
-     pub no_colors: Option<bool>,
-     pub absolute: Option<bool>,
-+    pub git_root: Option<bool>,
-     #[serde(alias = "ignore-case")]
-     pub ignore_case: Option<bool>,
-     #[serde(alias = "ignore-identifiers")]
-@@ -1203,6 +1208,7 @@ pub(crate) static KNOWN_CONFIG_FIELDS: &[&str] = &[
-     "maxSize",
-     "noColors",
-     "absolute",
-+    "gitRoot",
-     "ignoreCase",
-     "ignoreIdentifiers",
-     "ignoreLiterals",
-@@ -2686,6 +2692,15 @@ mod tests {
-         "absolute"
-     );
- 
-+    bool_flag_tests!(
-+        git_root_defaults_to_false,
-+        git_root_flag_long,
-+        git_root_propagates_to_options,
-+        git_root_from_config,
-+        git_root,
-+        "git-root"
-+    );
-+
-     bool_flag_tests!(
-         ignore_case_defaults_to_false,
-         ignore_case_flag,
-```
-
-**File**: `rust/crates/cpd/src/main.rs` (modified, +27/-0)
-```diff
-@@ -917,6 +917,7 @@ fn detect_and_report(
-         tool_version: env!("CARGO_PKG_VERSION").to_string(),
-         sarif_error_tokens: opts.sarif_error_tokens,
-         report_name: opts.report_name.clone(),
-+        sarif_root: sarif_root(opts),
-     };
-     let plan = plan_reporters(opts);
-     let ctx = ReportContext::new(&statistics, elapsed)
-@@ -1105,6 +1106,7 @@ fn scan_options(opts: &Options) -> serde_json::Value {
-         "workers",
-         "no_colors",
-         "absolute",
-+        "git_root",
-         "no_tips",
-         "silent",
-         "summary",
-@@ -1483,6 +1485,31 @@ fn relativize_to_scan_root(
-     fragment.source_id = strip_dot_prefix(&fragment.source_id);
- }
- 
-+/// The folder SARIF file paths start from when a scan path lies inside it
-+/// (#1353): the working directory, or with --git-root the root of the
-+/// repository that holds it, so a run inside a package of a monorepo writes
-+/// `packages/app/src/a.ts` where GitHub code scanning looks for it.
-+fn sarif_root(opts: &Options) -> Option<PathBuf> {
-+    let cwd = std::env::current_dir()
-+        .and_then(std::fs::canonicalize)
-+        .ok()?;
-+    if !opts.git_root {
-+        return Some(cwd);
-+    }
-+    match find_vcs_root(&cwd) {
-+        Some((root, _)) => Some(root),
-+        None => {
-+            if opts.reporters.iter().any(|r| r == "sarif") {
-+                eprintln!(
-+                    "Warning: --git-root: {} is not in a git repository, SARIF paths start there",
-+                    cwd.display()
-+                );
-+            }
-+            Some(cwd)
-+        }
-+    }
-+}
-+
- /// What the nearest version control folder above a path belongs to.
- #[derive(Clone, Copy, Debug, PartialEq, Eq)]
- pub(crate) enum Vcs {
-```
-
-**File**: `rust/crates/cpd/src/options.rs` (modified, +3/-0)
-```diff
-@@ -74,6 +74,8 @@ pub struct Options {
      pub workers: Option<usize>,
-     pub no_colors: bool,
-     pub absolute: bool,
-+    /// SARIF paths start at the repository root, not the working directory.
-+    pub git_root: bool,
-     pub ignore_case: bool,
-     pub ignore_identifiers: bool,
-     /// With `ignore_identifiers`, any name matches any other
-@@ -338,6 +340,7 @@ impl Options {
-                     std::io::stdout().is_terminal(),
-                 ),
-             absolute: cli.absolute || config.absolute.unwrap_or(false),
-+            git_root: cli.git_root || config.git_root.unwrap_or(false),
-             ignore_case: cli.ignore_case || config.ignore_case.unwrap_or(false),
-             ignore_identifiers: identifiers != IdentifierMatching::Off,
-             blind_identifiers: identifiers == IdentifierMatching::Blind,
+ 
+@@ -4233,16 +4233,16 @@ mod tests {
+         assert!(v.no_gitignore.is_none());
+     }
+ 
++    /// `--workers 0` picks the thread count as no `--workers` does, in every
++    /// mode: `--history` and `--dashboard` read it as one thread before.
+     #[test]
+-    fn workers_cli_flag_overrides_default_and_propagates_to_options() {
+-        let default_cli = Cli::parse_from(["cpd", "."]);
+-        let default_opts =
+-            crate::options::Options::from_cli_and_config(&default_cli, &ConfigFile::default());
+-        assert_eq!(default_opts.workers, None);
+-
+-        let override_cli = Cli::parse_from(["cpd", "--workers", "3", "."]);
+-        let override_opts =
+-            crate::options::Options::from_cli_and_config(&override_cli, &ConfigFile::default());
+-        assert_eq!(override_opts.workers, Some(3));
++    fn workers_zero_means_auto() {
++        let opts = |args: &[&str]| {
++            let cli = Cli::parse_from(args);
++            crate::options::Options::from_cli_and_config(&cli, &ConfigFile::default()).workers
++        };
++        assert_eq!(opts(&["cpd", "."]), None);
++        assert_eq!(opts(&["cpd", "--workers", "0", "."]), None);
++        assert_eq!(opts(&["cpd", "--workers", "3", "."]), Some(3));
+     }
+ }
 ```
 
 ---
 
-### Incident Patch 2: `69bf672a` (2026-12-10)
-**Commit Message**: Merge remote-tracking branch 'origin/master' into fix-1371
+### Incident Patch 3: `db7a76f1` (2026-12-16)
+**Commit Message**: Merge pull request #1389 from hackandtoss/fix/1302-deterministic-similarity
 
-# Conflicts:
-#	rust/CHANGELOG.md
+fix(similarity): make --similarity pair selection deterministic
 
-**File**: `.github/workflows/audit.yml` (modified, +1/-1)
+**File**: `rust/CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -47,7 +47,7 @@ jobs:
-           persist-credentials: false
+@@ -8,6 +8,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
  
-       - name: cargo deny check
--        uses: EmbarkStudios/cargo-deny-action@17aeb3c839e42274e2b8adf721c8c65edfdc74dd # v2.1.3
-+        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
-         with:
-           manifest-path: rust/Cargo.toml
-           command: check
-```
-
-**File**: `docs/rust.md` (modified, +2/-2)
-```diff
-@@ -85,7 +85,7 @@ A path can be a file, as in a pre-commit hook that passes the staged files. A fi
- | `--mode` | `-m` | Detection mode: `mild`, `weak`, `strict` | `mild` |
- | `--ignore-pattern` | | Comma-separated regular expressions; source text matched by a pattern is excluded from clone detection. See [Ignoring source regions](#ignoring-source-regions) | — |
- | `--workers` | | Number of worker threads for parallel tokenization/detection | auto (all CPU cores) |
--| `--no-colors` | | Disable ANSI color output | off |
-+| `--no-colors` | | Disable ANSI color output. Colors are also off when `NO_COLOR` is set or stdout is not a terminal (a pipe, a file, a CI log). `FORCE_COLOR` decides over both: `0` or `false` turns colors off, any other value on | off |
- | `--absolute` | `-a` | Use absolute paths in reports | off |
- | `--follow-symlinks` | | Follow symbolic links while walking. A file reached through a link is reported by the path it was found at (relative to the scan root, like any other file), and a file reachable through several paths is scanned once. v4 followed links by default | off |
- | `--ignore-case` | | Ignore case of symbols in code (experimental) | off |
-@@ -469,7 +469,7 @@ Isolation groups use the nested-array form in the config file: `"skipIsolated":
+ ### Bug Fixes
  
- The `boundaries` key holds rules that keep the code of a module, a folder, a file or a method out of other places; see [Boundaries](#boundaries).
- 
--Config discovery order: `--config <path>` → `.jscpd.json` → `.config/jscpd.json` (the [dot-config convention](https://dot-config.github.io/), also accepts `.config/.jscpd.json`) → the `jscpd` key in `package.json`.
-+Config discovery order: `--config <path>` → `.jscpd.json` → `.config/jscpd.json` (the [dot-config convention](https://dot-config.github.io/), also accepts `.config/.jscpd.json`) → the `jscpd` key in `package.json`. A found config file that cannot be read or is not valid JSON is passed over with a warning for the next one in this order; when every config file found is broken, the run stops with exit code 1, as it does for a broken `--config` file. A `package.json` that is not valid JSON is only a warning, since it may hold no `jscpd` key.
- 
- ### Ignoring source regions
- 
-```
-
-**File**: `rust/CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -10,6 +10,10 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
- 
- - **GitHub code scanning could not find the files of a SARIF report over a subfolder.** `jscpd ./src -r sarif` wrote each file's path from the scanned folder (`a.ts`), and GitHub reads a relative path from the root of the repository, so the alerts pointed at files that don't exist. A path in the SARIF report now starts at the working directory when the scanned folder is inside it: `src/a.ts`. A scan path outside the working directory keeps its own base, as before. The other reports are unchanged. ([#1353](https://github.com/kucherenko/jscpd/issues/1353))
- 
-+- **`NO_COLOR` and redirected output kept the colors.** `NO_COLOR=1 jscpd src > out.txt` wrote escape codes, which CI jobs that parse the console output had to strip. Colors are now off when `NO_COLOR` is set or stdout is not a terminal, as in 4.x. `FORCE_COLOR` turns them back on, and `FORCE_COLOR=0` turns them off on a terminal too. A GitHub Actions log is not a terminal either, so the console output there is plain now; set `FORCE_COLOR=1` to keep the colors. The "Badge saved to" line of the badge reporter follows `--no-colors` too. By [@jmichelsen](https://github.com/jmichelsen). ([#1352](https://github.com/kucherenko/jscpd/issues/1352), [#1372](https://github.com/kucherenko/jscpd/pull/1372))
++- **`--similarity` paired functions differently from run to run.** With one scan path the files came in the order the walker threads found them, and a function with many look-alikes is linked to the first eight of them only, so on Linux an unchanged tree could report other pairs on the next run and `--baseline` failed with new clones nobody wrote. The files are now sorted by path for one scan path too, and the look-alikes of a function by their place in the files, so the pairs are the same on every run and with any `--workers`. By [@hackandtoss](https://github.com/hackandtoss). ([#1302](https://github.com/kucherenko/jscpd/issues/1302), [#1389](https://github.com/kucherenko/jscpd/pull/1389))
 +
-+- **A `.jscpd.json` that is not valid JSON was skipped.** A config file jscpd found in the working directory and could not parse printed one line, and the run went on with the defaults, without the file's threshold and ignores, and exited 0. A CI gate passed after a typo such as a trailing comma. Now a broken file is passed over with a warning for the next config file, `.config/jscpd.json` or the `jscpd` key in `package.json`, and when no config file found can be used the run stops with exit code 1, as it does with `--config`. A file jscpd cannot read, such as a `.jscpd.json` saved in UTF-16, counts as broken; before, it was skipped without a word. An empty `.jscpd.json` is broken too. A `package.json` that is not valid JSON is still only a warning, because it may hold no `jscpd` key. By [@OnurrUgur](https://github.com/OnurrUgur). ([#1355](https://github.com/kucherenko/jscpd/issues/1355), [#1370](https://github.com/kucherenko/jscpd/pull/1370))
-+
- - **`--fail-on-new-clones .` failed with exit 2.** The baseline recipe in the docs, `jscpd --baseline .jscpd-baseline.json --fail-on-new-clones .`, stopped with `invalid value '.' for '--fail-on-new-clones [<N>]'`: the flag's number is optional, and the path after it was read as the number. `--exit-code src` failed the same way. Like `--similarity`, these flags now take a value after a space only when it is a number, so a path after them stays a path; `--fail-on-new-clones 3` and `--exit-code=7` work as before. The GitHub Action passes these values after `=`, and `false` in its `fail-on-new-clones` and `exit-code` inputs leaves the flag off. By [@OnurrUgur](https://github.com/OnurrUgur). ([#1350](https://github.com/kucherenko/jscpd/issues/1350), [#1369](https://github.com/kucherenko/jscpd/pull/1369))
+ - **`--workers 0` held `--history` and `--dashboard` to one thread.** The main scan reads `--workers 0` as "pick the count", but `--history` and `--dashboard` read it as one thread and ran the clone and dead-code scans one after the other. `--workers 0` now means the same as no `--workers` everywhere. The docs no longer say the default is all CPU cores: it is the CPUs jscpd may use, and on Linux a container CPU limit already counts. A new section in [docs/monorepos.md](../docs/monorepos.md#large-monorepos-and-memory-limits) covers pods without a CPU limit and trees too large for one run. By [@hackandtoss](https://github.com/hackandtoss). ([#1363](https://github.com/kucherenko/jscpd/issues/1363), [#1390](https://github.com/kucherenko/jscpd/pull/1390))
  
- - **A list of colors in a style sheet matched itself under `--ignore-identifiers`.** The tokenizer read a color such as `#fee3c909` as `#` and a name, and `--ignore-identifiers` renamed the name, so `--tint-a1: #e0f2fe0a;` and the next line looked the same. In CSS, Less, Sass, SCSS and Stylus a color in a declaration value is now one literal: `#` and 3, 4, 6 or 8 hex digits. An id selector such as `#add` or `#cafe` stays `#` and a name. A color keeps its value under `--ignore-identifiers`, so two rules that differ only in colors, or in the case of a color (`#FFF`, `#fff`), are no longer a renamed clone; add `--ignore-literals` to fold colors like numbers. A style sheet has fewer tokens now (a color is one token instead of two or three), so token counts and some clone ranges change even without these flags: run `--update-baseline` after upgrading if you keep a baseline of style sheets. By [@abrahamguo](https://github.com/abrahamguo). ([#1322](https://github.com/kucherenko/jscpd/pull/1322))
+ - **`pip install jscpd` found nothing on glibc older than 2.34, and the npm package could not start on NixOS ([#1362](https://github.com/kucherenko/jscpd/issues/1362)).** The Linux wheels for glibc were tagged `manylinux_2_34`, so Debian 11, Ubuntu 20.04 and RHEL 8 had no wheel to install, and the pre-commit hook failed there. The static musl wheels are now tagged `manylinux_2_17` too, and pip and uv take them where the glibc wheel can't be installed. On npm, `npm install jscpd --libc=musl` installs the static build, on NixOS and on glibc older than 2.34. The `jscpd` and `cpd` commands now run it when the glibc build is not installed, or when its loader is missing, as on NixOS. When only the glibc build is there and it can't start, the command says so and names this install, not `binary not found`.
 ```
 
-**File**: `rust/Cargo.lock` (modified, +5/-73)
+**File**: `rust/crates/cpd-finder/src/walker.rs` (modified, +36/-1)
 ```diff
-@@ -584,7 +584,7 @@ checksum = "417bef24afe1460300965a25ff4a24b8b45ad011948302ec221e8a0a81eb2c79"
- name = "cpd-core"
- version = "0.1.23"
- dependencies = [
-- "jiff 0.2.37",
-+ "jiff",
-  "rayon",
-  "rustc-hash",
-  "serde",
-@@ -839,37 +839,6 @@ dependencies = [
-  "serde",
- ]
- 
--[[package]]
--name = "defmt"
--version = "1.1.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e2953bfe4f93bbd20cc71198842756f77d161884c99ebbabc41d80231ded88d1"
--dependencies = [
-- "bitflags 1.3.2",
-- "defmt-macros",
--]
--
--[[package]]
--name = "defmt-macros"
--version = "1.1.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "bad9c72e7ca2137e0dc3813245a0d282fd6daad32fd800af018306a9169b5fe8"
--dependencies = [
-- "defmt-parser",
-- "proc-macro2",
-- "quote",
-- "syn 2.0.119",
--]
--
--[[package]]
--name = "defmt-parser"
--version = "1.0.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "10d60334b3b2e7c9d91ef8150abfb6fa4c1c39ebbcf4a81c2e346aad939fee3e"
--dependencies = [
-- "thiserror 2.0.21",
--]
--
- [[package]]
- name = "der"
- version = "0.8.2"
-@@ -1041,7 +1010,7 @@ dependencies = [
-  "anstream",
-  "anstyle",
-  "env_filter",
-- "jiff 1.1.0",
-+ "jiff",
-  "log",
- ]
- 
-@@ -1653,45 +1622,20 @@ version = "1.0.18"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
- 
--[[package]]
--name = "jiff"
--version = "0.2.37"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0ab1baf72f08796de0260609515130699b890ac25f30e610ad894bc5856cafdb"
--dependencies = [
-- "defmt",
-- "jiff-core 0.1.1",
-- "jiff-static 0.2.37",
-- "log",
-- "portable-atomic",
-- "portable-atomic-util",
-- "serde_core",
--]
--
- [[package]]
- name = "jiff"
- version = "1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
- dependencies = [
-- "jiff-core 1.1.0",
-- "jiff-static 1.1.0",
-+ "jiff-core",
-+ "jiff-static",
-  "log",
-  "portable-atomic",
-  "portable-atomic-util",
-  "serde_core",
- ]
- 
--[[package]]
--name = "jiff-core"
--version = "0.1.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5e52fe76043ccecc9005d2305ebaadf7d7fc0cc89ca6baa10a94d6bc68c7128c"
--dependencies = [
-- "defmt",
-- "log",
--]
--
- [[package]]
- name = "jiff-core"
- version = "1.1.0"
-@@ -1701,25 +1645,13 @@ dependencies = [
-  "log",
- ]
- 
--[[package]]
--name = "jiff-static"
--version = "0.2.37"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "378268a1116ad67ae6228701118ac9f491d78fda38a40a1f1a9e1348de6f7212"
--dependencies = [
-- "jiff-core 0.1.1",
-- "proc-macro2",
-- "quote",
-- "syn 2.0.119",
--]
--
- [[package]]
- name = "jiff-static"
- version = "1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
- dependencies = [
-- "jiff-core 1.1.0",
-+ "jiff-core",
-  "proc-macro2",
-  "quote",
-  "syn 3.0.10",
-```
-
-**File**: `rust/crates/cpd-core/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ rustc-hash = "2"
- xxhash-rust = { version = "0.8", features = ["xxh3"] }
- rayon = "1"
- serde = { version = "1", features = ["derive"] }
--jiff = { version = "0.2", default-features = false, features = ["std"] }
-+jiff = { version = "1.1", default-features = false, features = ["std"] }
- 
- [dev-dependencies]
- serde_json = "1"
-```
-
-**File**: `rust/crates/cpd-reporter/src/badge.rs` (modified, +13/-5)
-```diff
-@@ -2,15 +2,20 @@
- 
- use crate::context::ReportContext;
- use crate::reporter::{Reporter, ReporterError, ReporterOptions};
-+use crate::shared::Style;
- use cpd_core::health::Health;
- use cpd_core::models::CpdClone;
- use std::{fs, path::Path};
- 
--pub struct BadgeReporter;
-+pub struct BadgeReporter {
-+    style: Style,
-+}
- 
- impl BadgeReporter {
--    pub fn new(_opts: &ReporterOptions) -> Self {
--        Self
-+    pub fn new(opts: &ReporterOptions) -> Self {
-+        Self {
-+            style: Style::new(opts.no_colors),
-+        }
+@@ -132,6 +132,10 @@ pub fn walk_excluding(config: &WalkConfig, exclude_dirs: &[PathBuf]) -> Vec<Disc
      }
+     if config.follow_symlinks || config.paths.len() > 1 {
+         dedup_by_real_path(&mut results);
++    } else {
++        // Keep parallel walk output deterministic across runs regardless of
++        // channel arrival order.
++        results.sort_by(|a, b| a.path.cmp(&b.path).then_with(|| a.format.cmp(&b.format)));
+     }
+     results
  }
- 
-@@ -37,8 +42,11 @@ impl Reporter for BadgeReporter {
-         fs::write(output_dir.join("jscpd-lines-badge.svg"), lines_badge)?;
- 
-         println!(
--            "\x1b[32mBadge saved to {}\x1b[39m",
--            output_dir.join("jscpd-badge.svg").display()
-+            "{}",
-+            self.style.green_prefix(&format!(
-+                "Badge saved to {}",
-+                output_dir.join("jscpd-badge.svg").display()
-+            ))
+@@ -145,7 +149,13 @@ pub fn walk_excluding(config: &WalkConfig, exclude_dirs: &[PathBuf]) -> Vec<Disc
+ /// between links the lexicographically first walked path wins, so the result
+ /// does not depend on the parallel walk order.
+ fn dedup_by_real_path(results: &mut Vec<DiscoveredFile>) {
+-    results.sort_by(|a, b| (a.path != a.real_path, &a.path).cmp(&(b.path != b.real_path, &b.path)));
++    results.sort_by(|a, b| {
++        (a.path != a.real_path, &a.path, &a.format).cmp(&(
++            b.path != b.real_path,
++            &b.path,
++            &b.format,
++        ))
++    });
+     let mut seen: HashSet<PathBuf> = HashSet::with_capacity(results.len());
+     results.retain(|f| seen.insert(f.real_path.clone()));
+ }
+@@ -1309,4 +1319,29 @@ mod tests {
          );
-         Ok(())
+         let _ = std::fs::remove_dir_all(&dir);
      }
-```
-
-**File**: `rust/crates/cpd/src/cli.rs` (modified, +78/-13)
-```diff
-@@ -954,6 +954,18 @@ pub(crate) enum ConfigSource {
-     AutoPackageJson(PathBuf),
- }
- 
-+impl ConfigSource {
-+    /// The file the config was read from.
-+    pub fn path(&self) -> &Path {
-+        match self {
-+            ConfigSource::Explicit(path)
-+            | ConfigSource::AutoJscpdJson(path)
-+            | ConfigSource::AutoDotConfig(path)
-+            | ConfigSource::AutoPackageJson(path) => path,
-+        }
-+    }
-+}
-+
- #[derive(Debug, Clone)]
- pub(crate) enum ConfigDiagnostic {
-     IoError {
-@@ -985,6 +997,17 @@ pub(crate) enum ConfigDiagnostic {
- }
- 
- impl ConfigDiagnostic {
-+    /// The config file the diagnostic is about.
-+    pub fn source(&self) -> &Path {
-+        match self {
-+            ConfigDiagnostic::IoError { source, .. }
-+            | ConfigDiagnostic::ParseError { source, .. }
-+            | ConfigDiagnostic::UnknownField { source, .. }
-+            | ConfigDiagnostic::InvalidValue { source, .. }
-+            | ConfigDiagnostic::SecretInConfig { source, .. } => source,
-+        }
-+    }
-+
-     pub fn is_fatal(&self) -> bool {
-         matches!(
-             self,
-@@ -1088,6 +1111,27 @@ pub(crate) struct ConfigResult {
-     pub diagnostics: Vec<ConfigDiagnostic>,
- }
- 
-+impl ConfigResult {
-+    /// Whether a CLI run stops on this config. It stops when the config in
-+    /// use could not be read, and when config files were found but none of
-+    /// them could be read: going on with defaults would drop their threshold
-+    /// and ignores, and a CI gate would pass without them. A broken file
-+    /// found before a good one is only a warning, the run uses the good one.
-+    /// A `package.json` that does not parse is a warning too: it may hold no
-+    /// `jscpd` section at all. A credential stops any run.
-+    pub fn stops_cli_run(&self) -> bool {
-+        let in_use = self.source.as_ref().map(ConfigSource::path);
-+        self.diagnostics.iter().any(|d| {
-+            d.stops_any_run()
-+                || d.is_fatal()
-+                    && match in_use {
-+                        Some(path) => d.source() == path,
-+                        None => d.source().file_name() != Some("package.json".as_ref()),
-+                    }
-+        })
-+    }
-+}
-+
- pub(crate) fn print_diagnostics(diagnostics: &[ConfigDiagnostic]) {
-     for d in diagnostics {
-         eprintln!("{}", d);
-@@ -1548,9 +1592,10 @@ fn resolve_config_paths(cfg: &mut ConfigFile, config_dir: &Path) {
- /// a config beside the scanned path (e.g. `fixtures/.jscpd.json` with
- /// `"silent": true`) must not change what `jscpd fixtures` prints.
- /// Reports diagnostics for any errors encountered (IO, parse, unknown fields, invalid values).
--/// For explicit --config paths, all diagnostics are fatal (caller should exit with code 1).
--/// For auto-discovered configs, diagnostics are warnings and the cascade falls through
--/// to the next source on IO/parse errors.
-+/// A discovered config file that cannot be read or parsed is skipped for the
-+/// next one, and its diagnostic stays in the result: it is a warning when a
-+/// later file is used, and stops the run when none is (see
-+/// [`ConfigResult::stops_cli_run`]). A broken --config file always stops it.
- /// Paths in the config file are resolved relative to the config file's directory,
- /// matching jscpd v4 behavior.
- pub fn load_config(path: Option<&Path>) -> ConfigResult {
-@@ -1565,7 +1610,9 @@ pub fn load_config(path: Option<&Path>) -> ConfigResult {
-         try_load_dot_config,
-         try_load_package_json,
-     ] {
--        if let Some(result) = attempt(Path::new(""), &mut auto_diagnostics) {
-+        if let Some(mut result) = attempt(Path::new(""), &mut auto_diagnostics) {
-+            auto_diagnostics.append(&mut result.diagnostics);
-+            result.diagnostics = auto_diagnostics;
-             return result;
-         }
-     }
-@@ -1648,8 +1695,7 @@ fn try_load_jscpd_json(
-     auto_diagnostics: &mut Vec<ConfigDiagnostic>,
- ) -> Option<ConfigResult> {
-     let path = directory.join(".jscpd.json");
--    let content = std::fs::read_to_string(&path).ok()?;
--    let value = parse_json_config(&content, &path, auto_diagnostics)?;
-+    let value = read_json_config(&path, auto_diagnostics)?;
-     Some(build_config_result(
-         value,
-         ConfigSource::AutoJscpdJson(path.clone()),
-@@ -1666,8 +1712,7 @@ fn try_load_dot_config(
- ) -> Option<ConfigResult> {
-     for candidate in [".config/jscpd.json", ".config/.jscpd.json"] {
-         let path = directory.join(candidate);
--        if let Ok(content) = std::fs::read_to_string(&path) {
--            let value = parse_json_config(&content, &path, auto_diagnostics)?;
-+        if let Some(value) = read_json_config(&path, auto_diagnostics) {
-             return Some(build_config_result(
-                 value,
-                 ConfigSource::AutoDotConfig(path.clone()),
-@@ -1683,8 +1728,7 @@ fn try_load_package_json(
-     auto_diagnostics: &mut Vec<ConfigDiagnostic>,
- ) -> Option<ConfigResult> {
-     let path = directory.j
-```
-
-**File**: `rust/crates/cpd/src/main.rs` (modified, +7/-16)
-```diff
-@@ -14,7 +14,7 @@ mod options;
- #[cfg(test)]
- mod testing;
- 
--use cli::{Cli, ConfigSource, load_config, print_diagnostics};
-+use cli::{Cli, load_config, print_diagnostics};
- use cpd_core::models::{CpdClone, KindFilter, Statistics};
- use cpd_finder::blame::BlameMap;
- use cpd_finder::orchestrate::{RunConfig, run};
-@@ -304,23 +304,14 @@ fn run_cli(cli: &Cli) -> Result<(), Exit> {
- /// diagnostics, and every flag value that is ignored or corrected.
- fn load_options(cli: &Cli) -> Result<Options, Exit> {
-     let config_result = load_config(cli.config.as_deref());
--    if let Some(
--        ConfigSource::Explicit(path)
--        | ConfigSource::AutoJscpdJson(path)
--        | ConfigSource::AutoDotConfig(path)
--        | ConfigSource::AutoPackageJson(path),
--    ) = &config_result.source
--    {
--        eprintln!("Using config from {}", path.display());
-+    if let Some(source) = &config_result.source {
-+        eprintln!("Using config from {}", source.path().display());
-     }
-     print_diagnostics(&config_result.diagnostics);
--    // For explicit --config, exit with error code 1 only on fatal diagnostics
--    // (IO errors and parse errors). Unknown fields and invalid values are warnings.
--    // A credential in the file stops any run, wherever the file came from.
--    if (matches!(config_result.source, Some(ConfigSource::Explicit(_)))
--        && config_result.diagnostics.iter().any(|d| d.is_fatal()))
--        || config_result.diagnostics.iter().any(|d| d.stops_any_run())
--    {
-+    // Exit 1 when the config in use, or every config file found, cannot be
-+    // read, and on a credential in it. Unknown fields and invalid values,
-+    // and a broken file passed over for a good one, are warnings.
-+    if config_result.stops_cli_run() {
-         return Err(Exit(1));
-     }
- 
-```
-
----
-
-### Incident Patch 3: `6ec75340` (2026-12-10)
-**Commit Message**: fix(cli): review of #1372
-
-FORCE_COLOR=0 or false turns colors off on a terminal too, as in Node.
-The badge reporter's "Badge saved to" line follows --no-colors, it
-always wrote escape codes. env_disables_colors goes above the semantic
-options doc comment it split. Its unit test moves next to it, and an
-integration test checks piped output, FORCE_COLOR and --no-colors.
-Docs and changelog say colors, credit the author and mention plain
-GitHub Actions logs.
-
-**File**: `docs/rust.md` (modified, +1/-1)
-```diff
-@@ -85,7 +85,7 @@ A path can be a file, as in a pre-commit hook that passes the staged files. A fi
- | `--mode` | `-m` | Detection mode: `mild`, `weak`, `strict` | `mild` |
- | `--ignore-pattern` | | Comma-separated regular expressions; source text matched by a pattern is excluded from clone detection. See [Ignoring source regions](#ignoring-source-regions) | — |
- | `--workers` | | Number of worker threads for parallel tokenization/detection | auto (all CPU cores) |
--| `--no-colors` | | Disable ANSI color output. Colours are also off when `NO_COLOR` is set or stdout is not a terminal, unless `FORCE_COLOR` is set | off |
-+| `--no-colors` | | Disable ANSI color output. Colors are also off when `NO_COLOR` is set or stdout is not a terminal (a pipe, a file, a CI log). `FORCE_COLOR` decides over both: `0` or `false` turns colors off, any other value on | off |
- | `--absolute` | `-a` | Use absolute paths in reports | off |
- | `--follow-symlinks` | | Follow symbolic links while walking. A file reached through a link is reported by the path it was found at (relative to the scan root, like any other file), and a file reachable through several paths is scanned once. v4 followed links by default | off |
- | `--ignore-case` | | Ignore case of symbols in code (experimental) | off |
-```
-
-**File**: `rust/crates/cpd-reporter/src/badge.rs` (modified, +13/-5)
-```diff
-@@ -2,15 +2,20 @@
- 
- use crate::context::ReportContext;
- use crate::reporter::{Reporter, ReporterError, ReporterOptions};
-+use crate::shared::Style;
- use cpd_core::health::Health;
- use cpd_core::models::CpdClone;
- use std::{fs, path::Path};
- 
--pub struct BadgeReporter;
-+pub struct BadgeReporter {
-+    style: Style,
-+}
- 
- impl BadgeReporter {
--    pub fn new(_opts: &ReporterOptions) -> Self {
--        Self
-+    pub fn new(opts: &ReporterOptions) -> Self {
-+        Self {
-+            style: Style::new(opts.no_colors),
-+        }
-     }
- }
- 
-@@ -37,8 +42,11 @@ impl Reporter for BadgeReporter {
-         fs::write(output_dir.join("jscpd-lines-badge.svg"), lines_badge)?;
- 
-         println!(
--            "\x1b[32mBadge saved to {}\x1b[39m",
--            output_dir.join("jscpd-badge.svg").display()
-+            "{}",
-+            self.style.green_prefix(&format!(
-+                "Badge saved to {}",
-+                output_dir.join("jscpd-badge.svg").display()
-+            ))
-         );
-         Ok(())
-     }
-```
-
-**File**: `rust/crates/cpd/src/options.rs` (modified, +38/-8)
-```diff
-@@ -456,21 +456,24 @@ fn semantic_download(cli: &super::cli::Cli) -> DownloadRequest {
-     }
- }
- 
--/// `--semantic` and its tuning flags laid over the config file's `semantic`
--/// section, with `model` (from the command line) over the section's model.
--/// Whether the mode is on is decided by the caller.
--/// Colours are off when `NO_COLOR` is set or stdout is not a terminal,
--/// unless `FORCE_COLOR` (other than `0`) asks for them.
-+/// Whether the environment turns the console colors off, as in 4.x.
-+/// `FORCE_COLOR` decides when it is set: `0` or `false` turns them off, any
-+/// other value on, as in Node. Without it the colors are off when `NO_COLOR`
-+/// is set and not empty, or when stdout is not a terminal.
- pub(crate) fn env_disables_colors(
-     no_color: Option<&str>,
-     force_color: Option<&str>,
-     stdout_is_terminal: bool,
- ) -> bool {
--    let forced = force_color.is_some_and(|v| v != "0");
--    let no_color = no_color.is_some_and(|v| !v.is_empty());
--    !forced && (no_color || !stdout_is_terminal)
-+    match force_color {
-+        Some(force) => matches!(force, "0" | "false"),
-+        None => no_color.is_some_and(|v| !v.is_empty()) || !stdout_is_terminal,
-+    }
- }
- 
-+/// `--semantic` and its tuning flags laid over the config file's `semantic`
-+/// section, with `model` (from the command line) over the section's model.
-+/// Whether the mode is on is decided by the caller.
- pub(crate) fn semantic_options(
-     cli: &super::cli::Cli,
-     config: &super::cli::ConfigFile,
-@@ -586,3 +589,30 @@ mod report_name_tests {
-         }
-     }
- }
-+
-+#[cfg(test)]
-+mod color_env_tests {
-+    use super::env_disables_colors;
 +
 +    #[test]
-+    fn colors_follow_no_color_force_color_and_the_terminal() {
-+        // (NO_COLOR, FORCE_COLOR, stdout is a terminal) -> colors off
-+        let cases = [
-+            (None, None, true, false),
-+            (None, None, false, true),
-+            (Some("1"), None, true, true),
-+            (Some(""), None, true, false),
-+            (Some("1"), Some("1"), false, false),
-+            (None, Some(""), false, false),
-+            (None, Some("0"), true, true),
-+            (None, Some("false"), true, true),
-+        ];
-+        for (no_color, force_color, terminal, off) in cases {
-+            assert_eq!(
-+                env_disables_colors(no_color, force_color, terminal),
-+                off,
-+                "NO_COLOR={no_color:?} FORCE_COLOR={force_color:?} terminal={terminal}"
-+            );
++    fn walk_is_deterministic_across_repeated_runs() {
++        let dir = temp_dir("deterministic-walk");
++        for i in 0..24 {
++            let sub = match i % 3 {
++                0 => "a",
++                1 => "b",
++                _ => "c",
++            };
++            write(&dir, &format!("{sub}/file_{i:02}.py"), "def f(): pass\n");
 +        }
++        let config = WalkConfig {
++            paths: vec![dir.clone()],
++            ..Default::default()
++        };
++        let baseline: Vec<PathBuf> = walk(&config).into_iter().map(|f| f.path).collect();
++        assert_eq!(baseline.len(), 24);
++        assert!(baseline.windows(2).all(|w| w[0] <= w[1]));
++        for run in 0..20 {
++            let current: Vec<PathBuf> = walk(&config).into_iter().map(|f| f.path).collect();
++            assert_eq!(current, baseline, "walk order drifted on run {run}");
++        }
++        let _ = std::fs::remove_dir_all(&dir);
 +    }
+ }
+```
+
+**File**: `rust/crates/cpd-similarity/src/lib.rs` (modified, +243/-7)
+```diff
+@@ -394,6 +394,16 @@ impl SimilarityIndex {
+                 }
+             }
+         }
++        // A copy links to the first `LINKS` copies of its group only, so the
++        // units of a group go in the order of their places, not of the
++        // sources: the pairs then do not depend on the order of the walk.
++        for items in groups.values_mut() {
++            items.sort_by(|&a, &b| {
++                unit_key(&sources, a)
++                    .cmp(&unit_key(&sources, b))
++                    .then_with(|| a.cmp(&b))
++            });
++        }
+         Self {
+             sources,
+             groups,
+@@ -523,13 +533,12 @@ impl SimilarityIndex {
+             .then_with(|| self.ends(x).cmp(&self.ends(y)))
+     }
+ 
+-    /// The two units of a pair as their source and offset, the first first.
+-    fn ends(&self, edge: &Edge) -> ((&str, u32), (&str, u32)) {
+-        let end = |(si, fi): (usize, usize)| {
+-            let source = &self.sources[si];
+-            (source.id.as_str(), source.forms[fi].start.offset)
+-        };
+-        let (a, b) = (end(edge.a), end(edge.b));
++    /// The two units of a pair as their source and span, the first first.
++    fn ends(&self, edge: &Edge) -> ((&str, u32, u32), (&str, u32, u32)) {
++        let (a, b) = (
++            unit_key(&self.sources, edge.a),
++            unit_key(&self.sources, edge.b),
++        );
+         match a <= b {
+             true => (a, b),
+             false => (b, a),
+@@ -669,6 +678,13 @@ pub fn find_similar(
+         .pairs(threshold, existing, filters, keep_all)
+ }
+ 
++/// A unit as its source and span: one unit of the walked files, whatever
++/// the order of the sources.
++fn unit_key(sources: &[FormSource], (si, fi): (usize, usize)) -> (&str, u32, u32) {
++    let (source, form) = (&sources[si], &sources[si].forms[fi]);
++    (source.id.as_str(), form.start.offset, form.end.offset)
 +}
++
+ /// Most similar first, then by language, the first file and line, and the
+ /// second file and line.
+ fn report_order(x: &CpdClone, y: &CpdClone) -> std::cmp::Ordering {
+@@ -1106,4 +1122,224 @@ mod tests {
+         assert!(found.all.is_empty());
+         assert_eq!(found.reported.len(), 4);
+     }
++
++    #[test]
++    fn similarity_pairs_do_not_depend_on_source_order_across_ten_look_alikes() {
++        let make_ctor = |index: usize, rows: &[&str]| -> FormSource {
++            let fields: Vec<Vec<&str>> = rows
++                .iter()
++                .map(|r| r.split_whitespace().collect())
++                .collect();
++            let params = fields
++                .iter()
++                .map(|f| format!("{}: {}", f[1], f[2]))
++                .collect::<Vec<_>>()
++                .join(", ");
++            let body = fields
++                .iter()
++                .map(|f| format!("        self.{} = {}\n", f[0], f[1]))
++                .collect::<String>();
++            let code = format!(
++                "class Service{index}:\n    def __init__(self, *, {params}) -> None:\n{body}"
++            );
++            source(&format!("service_{index}.py"), "python", &code)
++        };
++        let same_a = ["_a1 a1 T1", "_a2 a2 T2", "_a3 a3 T3", "_c c C", "_a4 a4 T4"];
++        let same_b = [
++            "_b1 b1 U1",
++            "_b2 b2 U2",
++            "_b3 b3 U3",
++            "_b4 b4 U4",
++            "_b5 b5 U5",
++        ];
++        let constructors: Vec<[&str; 5]> = vec![
++            ["_p1 p1 P1", "_p2 p2 P2", "_c c C", "_p3 p3 P3", "_p4 p4 P4"],
++            same_a,
++            same_a,
++            [
++                "_d1 d1 D1",
++                "_d2 d2 D2",
++                "_d3 d3 D3",
++                "_d4 d4 D4",
++                "_d5 d5 D5",
++            ],
++            [
++                "_d1 d1 D1",
++                "_e2 e2 E2",
++                "_e3 e3 E3",
++                "_d4 d4 D4",
++                "_e5 e5 E5",
++            ],
++            same_b,
++            same_b,
++            same_b,
++            same_b,
++            ["_p1 p1 Q1", "_q2 q2 Q2", "_q3 q3 Q3", "_c c C", "_a4 a4 T4"],
++        ];
++        let base_sources: Vec<FormSource> = constructors
++            .iter()
++            .enumerate()
++            .map(|(i, rows)| make_ctor(i, rows))
++            .collect();
++
++        let exact_clone = |a_idx: usize, b_idx: usize| -> CpdClone {
++            let fa = &base_sources[a_idx].forms[0];
++            let fb = &base_sources[b_idx].forms[0];
++            CpdClone {
++                format: "python".into(),
++                fragment_a: Fragment::new(
++                    base_sources[a_idx].id.clone(),
++                    fa.start.clone(),
++                    fa.end.clone(),
++                    [0, 50],
++                ),
++                fragment_b: Fragment::new(
++                    base_sources[b_idx].id.clone(),
++                    fb.start.clone(),
++                    fb.end.clone(),
++                    [0, 50],
++                ),
++                token_count: 50,
++                is_new: false,
++                
+```
+
+**File**: `rust/crates/cpd-similarity/tests/search.rs` (modified, +5/-1)
+```diff
+@@ -77,7 +77,11 @@ fn the_pairs_do_not_depend_on_the_order_of_the_sources() {
+     ];
+     let mut backward = forward.clone();
+     backward.reverse();
+-    assert_eq!(pairs(&search(forward, 0.5)), pairs(&search(backward, 0.5)));
++    let fwd = search(forward, 0.5);
++    let bwd = search(backward, 0.5);
++    assert_eq!(pairs(&fwd), pairs(&bwd));
++    assert_eq!(fwd.all, bwd.all);
++    assert_eq!(fwd.reported, bwd.reported);
+ }
+ 
+ #[test]
+```
+
+**File**: `rust/crates/cpd/tests/integration.rs` (modified, +177/-0)
+```diff
+@@ -5587,3 +5587,180 @@ fn the_dashboard_says_it_ignores_the_report_name() {
+         "{stderr}"
+     );
+ }
++
++/// Issue #1302: `--similarity` must produce the exact same clone pairs across
++/// repeated runs and worker counts so `--baseline` never reports spurious new
++/// clones on an unchanged tree.
++#[test]
++fn similarity_and_baseline_stay_deterministic_across_runs_and_workers() {
++    if maybe_bin().is_none() {
++        return;
++    }
++    let root = std::env::temp_dir().join(format!("cpd-1302-{}", std::process::id()));
++    let _ = std::fs::remove_dir_all(&root);
++    let src = root.join("src");
++    std::fs::create_dir_all(&src).unwrap();
++
++    let same_a = ["_a1 a1 T1", "_a2 a2 T2", "_a3 a3 T3", "_c c C", "_a4 a4 T4"];
++    let same_b = [
++        "_b1 b1 U1",
++        "_b2 b2 U2",
++        "_b3 b3 U3",
++        "_b4 b4 U4",
++        "_b5 b5 U5",
++    ];
++    let constructors: Vec<[&str; 5]> = vec![
++        ["_p1 p1 P1", "_p2 p2 P2", "_c c C", "_p3 p3 P3", "_p4 p4 P4"],
++        same_a,
++        same_a,
++        [
++            "_d1 d1 D1",
++            "_d2 d2 D2",
++            "_d3 d3 D3",
++            "_d4 d4 D4",
++            "_d5 d5 D5",
++        ],
++        [
++            "_d1 d1 D1",
++            "_e2 e2 E2",
++            "_e3 e3 E3",
++            "_d4 d4 D4",
++            "_e5 e5 E5",
++        ],
++        same_b,
++        same_b,
++        same_b,
++        same_b,
++        ["_p1 p1 Q1", "_q2 q2 Q2", "_q3 q3 Q3", "_c c C", "_a4 a4 T4"],
++    ];
++    for (index, rows) in constructors.iter().enumerate() {
++        let fields: Vec<Vec<&str>> = rows
++            .iter()
++            .map(|r| r.split_whitespace().collect())
++            .collect();
++        let params = fields
++            .iter()
++            .map(|f| format!("{}: {}", f[1], f[2]))
++            .collect::<Vec<_>>()
++            .join(", ");
++        let body = fields
++            .iter()
++            .map(|f| format!("        self.{} = {}\n", f[0], f[1]))
++            .collect::<String>();
++        std::fs::write(
++            src.join(format!("service_{index}.py")),
++            format!("class Service{index}:\n    def __init__(self, *, {params}) -> None:\n{body}"),
++        )
++        .unwrap();
++    }
++
++    let baseline_path = root.join(".jscpd-baseline.json");
++    let report_dir = root.join("report");
++    let config_path = root.join(".jscpd.json");
++    std::fs::write(
++        &config_path,
++        serde_json::json!({
++            "format": ["python"],
++            "similarity": 1,
++            "minNodes": 50,
++            "kind": ["ast"],
++            "reporters": ["json", "silent"],
++            "output": report_dir,
++            "baseline": baseline_path,
++            "failOnNewClones": 0
++        })
++        .to_string(),
++    )
++    .unwrap();
++
++    let run_once = |extra: &[&str]| -> (Output, serde_json::Value) {
++        let report_file = report_dir.join("jscpd-report.json");
++        let _ = std::fs::remove_file(&report_file);
++        let mut cmd = Command::new(maybe_bin().unwrap());
++        cmd.current_dir(&root)
++            .arg("--config")
++            .arg(&config_path)
++            .args(extra)
++            .arg(&src);
++        let out = cmd.output().expect("failed to run cpd");
++        let json = serde_json::from_str(&std::fs::read_to_string(&report_file).unwrap()).unwrap();
++        (out, json)
++    };
++
++    let pair_signatures = |json: &serde_json::Value| -> Vec<serde_json::Value> {
++        json["duplicates"]
++            .as_array()
++            .unwrap()
++            .iter()
++            .map(|d| {
++                serde_json::json!({
++                    "format": d["format"],
++                    "kind": d["kind"],
++                    "method": d["method"],
++                    "similarity": d["similarity"],
++                    "first": {
++                        "name": d["firstFile"]["name"],
++                        "startLoc": d["firstFile"]["startLoc"],
++                        "endLoc": d["firstFile"]["endLoc"],
++                        "nodes": d["firstFile"]["nodes"],
++                    },
++                    "second": {
++                        "name": d["secondFile"]["name"],
++                        "startLoc": d["secondFile"]["startLoc"],
++                        "endLoc": d["secondFile"]["endLoc"],
++                        "nodes": d["secondFile"]["nodes"],
++                    },
++                })
++            })
++            .collect()
++    };
++
++    let (init_out, init_json) = run_once(&["--workers", "1", "--update-baseline"]);
++    assert!(
++        init_out.status.success(),
++        "initial --update-baseline failed: {}",
++        String::from_utf8_lossy(&init_out.stderr)
++    );
++    assert_eq!(init_json["duplicates"].as_array().unwrap().len(), 5);
++    let expected_baseline = std::fs::read_to_string(&baseline_path).unwrap();
++
++    let (first_check_out, first_check_json) = run_once(&["--workers", "1"]);
++    assert!(
++        first_check_out.status.success(),
++        
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1390** (2026-12-15): fix(cli): --workers 0 means auto everywhere, docs for workers and memory in containers (@hackandtoss)
+- **PR #1389** (2026-12-16): fix(similarity): make --similarity pair selection deterministic (@hackandtoss)
 - **PR #1383** (2026-12-11): chore(deps): bump dorny/test-reporter from 3.2.0 to 3.3.1 (@dependabot[bot])
 - **PR #1382** (2026-12-11): chore(deps): bump taiki-e/install-action from 2.90.11 to 2.90.16 (@dependabot[bot])
 - **PR #1381** (2026-12-11): chore(deps): bump clap from 4.6.8 to 4.6.10 in /rust (@dependabot[bot])
 - **PR #1380** (2026-12-11): chore(deps): bump serde-saphyr from 2.1.1 to 3.0.0 in /rust (@dependabot[bot])
-- **PR #1379** (2026-12-11): chore(deps): bump actions/setup-node from 7.1.0 to 7.2.0 (@dependabot[bot])
-- **PR #1378** (2026-12-11): chore(deps): bump rustc-hash from 2.1.3 to 2.1.4 in /rust (@dependabot[bot])
 
 ---
 
@@ -2797,34 +2810,21 @@ GitHub Actions logs.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sarif): review of #1371
+## X. similarity): review of #1389, sort a group by source and span
 
 **RULE**:
-When implementing operations in `docs/monorepos.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `257c7fbb`: sarif): review of #1371. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4024f111`: similarity): review of #1389, sort a group by source and span. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/monorepos.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### SARIF from a package run
-
-GitHub code scanning reads the file paths of a SARIF report from the repository root. A per-package run starts them at the package folder, `src/a.ts`, and the alerts point at files that are not there. Add `--git-root`, or `"gitRoot": true` to the shared config, so the paths start at the repository root.
-
-`package.json` of each package:
-
-```json
-{ "scripts": { "dup": "jscpd src --git-root --reporters console,sarif --output report" } }
-```
-
-| Run in `packages/app` | Path in `report/jscpd-report.sarif` |
-|---|---|
-| `jscpd src` | `src/a.ts` |
-| `jscpd src --git-root` | `packages/app/src/a.ts` |
+- **`--similarity` paired functions differently from run to run.** With one scan path the files came in the order the walker threads found them, and a function with many look-alikes is linked to the first eight of them only, so on Linux an unchanged tree could report other pairs on the next run and `--baseline` failed with new clones nobody wrote. The files are now sorted by path for one scan path too, and the look-alikes of a function by their place in the files, so the pairs are the same on every run and with any `--workers`. By [@hackandtoss](https://github.com/hackandtoss). ([#1302](https://github.com/kucherenko/jscpd/issues/1302), [#1389](https://github.com/kucherenko/jscpd/pull/1389))
 
 ```
 
@@ -2835,4 +2835,4 @@ GitHub code scanning reads the file paths of a SARIF report from the repository 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `257c7fbb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4024f111` are properly handled with clean fallback behavior.

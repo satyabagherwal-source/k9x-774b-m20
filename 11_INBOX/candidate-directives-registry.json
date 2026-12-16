@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T22:41:10.316Z",
+  "last_updated": "2026-12-16T22:54:52.952Z",
   "directives": [
     {
       "id": "CD-001",
@@ -157953,6 +157953,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-43B237-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-9U31",
+      "directive_title": "review of #1389, sort a group by source and span",
+      "source_repo": "kucherenko/jscpd",
+      "source_commit": "db7a76f1",
+      "staged_file": "11_INBOX/candidate-directives/CD-9U31-review-of-1389-sort-a-group-by-source-and-span.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-9YIH",
+      "directive_title": "fetchDevices reads every ListDevices page",
+      "source_repo": "aws-amplify/amplify-js",
+      "source_commit": "d1d038ea",
+      "staged_file": "11_INBOX/candidate-directives/CD-9YIH-fetchdevices-reads-every-listdevices-page.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-A3JZ",
+      "directive_title": "similarity): review of #1389, sort a group by source and span",
+      "source_repo": "kucherenko-jscpd-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-A3JZ-similarity-review-of-1389-sort-a-group-by-source-and-span.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-A6MW",
+      "directive_title": "auth): fetchDevices reads every ListDevices page",
+      "source_repo": "aws-amplify-amplify-js-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-A6MW-auth-fetchdevices-reads-every-listdevices-page.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T22:41:11.279Z",
+  "last_updated": "2026-12-16T22:54:54.023Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T22:41:09.639Z",
@@ -858,7 +858,7 @@
       "staged_for_review": 0
     },
     "kucherenko-jscpd-learnings.md": {
-      "processed_at": "2026-12-12T00:47:12.516Z",
+      "processed_at": "2026-12-16T22:54:46.640Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1053,7 +1053,7 @@
       "staged_for_review": 0
     },
     "hf-microsoft-mage-vl-cowork-learnings.md": {
-      "processed_at": "2026-12-08T19:30:00.575Z",
+      "processed_at": "2026-12-16T22:54:50.080Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2393,7 +2393,7 @@
       "staged_for_review": 0
     },
     "aws-amplify-amplify-js-learnings.md": {
-      "processed_at": "2026-12-11T21:44:48.145Z",
+      "processed_at": "2026-12-16T22:54:51.093Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4958,7 +4958,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11415,
+  "total_dossiers_evaluated": 11418,
   "total_canonical_promoted": 1023,
-  "total_staged_for_review": 8502
+  "total_staged_for_review": 8504
 }

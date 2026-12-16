@@ -19587,3 +19587,6 @@ Every entry in this ledger must capture:
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `e361b9e9` | Multi-dimensional audit evidence | 2026-12-16T22:28:44.746Z |
 | `learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-16T22:40:45.307Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `28be0267` | Multi-dimensional audit evidence | 2026-12-16T22:41:02.225Z |
+| `learn-huggingface-microsoft-mage-vl-cowork` | `https://huggingface.co/microsoft/Mage-VL-Cowork` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-16T22:54:34.136Z |
+| `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `db7a76f1` | Multi-dimensional audit evidence | 2026-12-16T22:54:36.186Z |
+| `learn-github-aws-amplify-amplify-js` | `https://github.com/aws-amplify/amplify-js` | `d1d038ea` | Multi-dimensional audit evidence | 2026-12-16T22:54:41.921Z |

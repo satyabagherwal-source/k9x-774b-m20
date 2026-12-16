@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T22:41:10.690Z",
+  "last_updated": "2026-12-16T22:54:53.339Z",
   "total_records": 4241,
   "domains": {
     "A": {
@@ -11703,8 +11703,8 @@
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "repository": "kucherenko/jscpd",
-      "content_hash": "ebf3d564e22bac3dc5bc9ba7dd317c3379c6204ba94b1b3fa081f9e69d6f21e4",
-      "created_at": "2026-12-12T00:47:00.635Z"
+      "content_hash": "2f5eb11f001388dd8f7891db7c48a643c5ea2c6eaa3052026897359af0d0add5",
+      "created_at": "2026-12-16T22:54:37.085Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants",
@@ -11721,8 +11721,8 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-learnings-technical-construction-intelligence-kucherenko-jscpd-.md",
       "repository": "kucherenko-jscpd-learnings",
-      "content_hash": "1e16ecb6203dc08ce6a12eb7c8b002c372e8bf16852d2e2ff86ef99b76ac5c7e",
-      "created_at": "2026-12-12T00:47:14.819Z"
+      "content_hash": "f83fbe7c17dfac6cf6f4610b9c25161f684e3f15471b182b2ea55e7b796dff81",
+      "created_at": "2026-12-16T22:54:49.351Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -15371,8 +15371,8 @@
       "title": "Technical Construction Intelligence: aws-amplify/amplify-js Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-amplify-amplify-js-technical-construction-intelligence-aws-amplify-amplify-j.md",
       "repository": "aws-amplify/amplify-js",
-      "content_hash": "2465a71966a8e23779f264f3f5e0207e97b4c921566df1cec99185414330844b",
-      "created_at": "2026-11-17T17:02:32.639Z"
+      "content_hash": "a7b7d8f10e835d139b494302b5e04c5e0242de25319f491a7fcf1eb5fc491177",
+      "created_at": "2026-12-16T22:54:42.960Z"
     },
     "domain_intelligence-product-intelligence-domcyrus-rustnet-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-domcyrus-rustnet-learnings-core-invariants",
@@ -15482,8 +15482,8 @@
       "title": "Technical Construction Intelligence: aws-amplify-amplify-js-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-amplify-amplify-js-learnings-technical-construction-intelligence-aws-amplify.md",
       "repository": "aws-amplify-amplify-js-learnings",
-      "content_hash": "51a7ef3be45e6360fe6d3889db928a2828f6610e8b19ceff2016ca04fefe3fc8",
-      "created_at": "2026-11-17T17:02:42.276Z"
+      "content_hash": "7e3c26219f9eb19d93d82a6ca3301989ccc840a8e423d048d5e7da7c6386dd79",
+      "created_at": "2026-12-16T22:54:53.339Z"
     },
     "domain_intelligence-architecture-intelligence-berty-berty-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-berty-berty-core-invariants",
@@ -27698,8 +27698,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/Mage-VL-Cowork Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-mage-vl-cowork-research-knowledge-intelligence-microsoft-mage-vl-co.md",
       "repository": "microsoft/Mage-VL-Cowork",
-      "content_hash": "50425bd2d6c73b3d3add6e1ca4dc9685ff92f61581180ce347bce636d5854a2f",
-      "created_at": "2026-12-08T19:29:37.428Z"
+      "content_hash": "0d0ace97fcb8e706995db3c7b387af90390a1bbf7cac4b31bb4280e61336d063",
+      "created_at": "2026-12-16T22:54:34.651Z"
     },
     "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-core-invariants",
@@ -27716,8 +27716,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-mage-vl-cowork-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-mage-vl-cowork-learnings-research-knowledge-intelligence-hf-microso.md",
       "repository": "hf-microsoft-mage-vl-cowork-learnings",
-      "content_hash": "4fb99c57a020ed6e12a8303f570ccff8c006e89b45f69d3657fed5ba4a663e42",
-      "created_at": "2026-12-08T19:30:01.092Z"
+      "content_hash": "bb057e30b8217f617a1a2365c8a5f3da88646deec2a854564b40e2896b2d3bc1",
+      "created_at": "2026-12-16T22:54:50.593Z"
     },
     "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants",

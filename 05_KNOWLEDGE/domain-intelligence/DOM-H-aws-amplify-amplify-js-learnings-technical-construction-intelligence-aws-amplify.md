@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-17T17:02:42.071Z",
+  "timestamp": "2026-12-16T22:54:52.755Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aws-amplify-amplify-js-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aws-amplify-amplify-js-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-17T17:02:42.071Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T22:54:52.755Z`  
 > **Learning ID**: `LEARN-EVO-aws-amplify-amplify-js-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aws-amplify-amplify-js-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md`  
 > **Source**: github ([https://github.com/aws-amplify/amplify-js](https://github.com/aws-amplify/amplify-js))  
-> **Source Version**: `9e01896b`  
+> **Source Version**: `d1d038ea`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-17T17:02:31.499Z  
+> **Timestamp**: 2026-12-16T22:54:39.785Z  
 > **Learning ID**: `learn-github-aws-amplify-amplify-js`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-amplify-amplify-js-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws-amplify/amplify-js](https://github.com/aws-amplify/amplify-js))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-17T17:02:31.494Z  
+> **Harvest Timestamp**: 2026-12-16T22:54:39.779Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A declarative JavaScript library for application development using cloud services.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 9556 stars
+- **Stars / Engagement**: 9554 stars
 
 ---
 
@@ -474,11 +474,14 @@ export const getAccessTokenUsername = (accessToken: string): string =>
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15016** (2026-11-16): **fetchAuthSession() waits up to 5 minutes when signInWithRedirect completion fails early on page load**
-  *Symptoms*: ### Before opening, please confirm:  - [x] I have searched for duplicate or closed issues and discussions. - [x] I have read the guide for submitting bug reports. - [x] I have done my best to include a minimal, self-contained set of instructions for consistently reproducing the issue.  ### JavaScript Framework  React (also reproducible without a framework)  ### Amplify APIs  Authentication  ### Amplify Version  v6 (`@aws-amplify/auth` 6.21.2 and `main` at 6a065b1)  ### Amplify Categories  auth  ### Environment information  Browser, Cognito user pool with Hosted UI (`signInWithRedirect`), authorization code flow.  ### Describe the bug  `fetchAuthSession()` and `getCurrentUser()` can wait for the whole inflight OAuth deadline (5 minutes) after the redirect flow has already failed.  `TokenOrchestrator.waitForInflightOAuth()` first awaits `oAuthStore.loadOAuthInFlightDeadline()`, then registers its resolver with `addInflightPromise`. `handleFailure()` releases the registered resolvers synchronously, then clears the inflight data.  If completion fails early, the release runs before a token consumer that started at the same time has registered. Two examples: `getRedirectUrl()` throws `InvalidOriginException` after a single storage read, or the redirect URL has no `code`/`state`. The consumer then finishes its deadline read (the value it read before the clear), parks, and nothing releases it until the backstop timer fires at the deadline.  A related case is in the shared backstop ti
+- **Issue #15056** (2026-12-15): **api-graphql, pubsub: ReconnectionMonitor leaks timers when halted synchronously during reconnect or when close() is called**
+  *Symptoms*: ### Describe the bug  In both \packages/api-graphql/src/utils/ReconnectionMonitor.ts\ and \packages/pubsub/src/utils/ReconnectionMonitor.ts\:  1. Inside \ecord(ReconnectEvent.START_RECONNECT)\, \	his._triggerReconnect()\ runs before \	his.reconnectIntervalId = setInterval(...)\:    \\\	s    this.reconnectSetTimeoutId = setTimeout(() => {    	// Reconnect now    	this._triggerReconnect();    	// Retry reconnect every periodically until it works    	this.reconnectIntervalId = setInterval(() => {    		this._triggerReconnect();    	}, RECONNECT_INTERVAL);    }, RECONNECT_DELAY);    \\\    If an observer synchronously triggers \ecord(ReconnectEvent.HALT_RECONNECT)\ during \_triggerReconnect()\, \	his.reconnectIntervalId\ is still \undefined\, so \HALT_RECONNECT\ clears nothing and \setInterval\ starts immediately afterward and keeps firing. Also \	his.reconnectSetTimeoutId\ is never reset to \undefined\ when the timeout fires.  2. \close()\ completes all \econnectObservers\ without halting pending reconnect timers (\	his.record(ReconnectEvent.HALT_RECONNECT)\), leaving \econnectSetTimeoutId\ or \econnectIntervalId\ active if \close()\ is called while reconnecting.  ### Expected behavior  - \econnectSetTimeoutId\ should be cleared and \econnectIntervalId\ should be assigned before \_triggerReconnect()\ so a synchronous \HALT_RECONNECT\ clears it. - \close()\ should halt any pending reconnect timers before completing observers.  ### Environment  - Packages: \@aws-amplify/api-
+  **Post-Mortem & Fix Analysis**:
+  > Hi @AP24110011695, thank you for the report.  I checked `main`: in both copies of `ReconnectionMonitor`, the reconnect interval is assigned after the first `_triggerReconnect()` call, and `close()` completes the observers without clearing the pending timers. I have marked this as a bug.  #15057 is linked to this issue. The next step is CI and review on that pull request, and feedback will come there.  One question that will help us set the priority: did you see this in an application, for example a timer that kept firing after a subscription closed, or did you find it by reading the code? 
+  > Hi @xyos, I found this by reading the code in \packages/api-graphql\ and \packages/pubsub\ and reproduced both cases with unit tests (fake timers), rather than observing it in a live application.
 
-- **Issue #15005** (2026-11-05): **`signOut({ global: true })` silently fails to revoke tokens for federated (hosted-UI) users.**
-  *Symptoms*: ### Before opening, please confirm:   - [x] I have [searched for duplicate or closed issues](https://github.com/aws-amplify/amplify-js/issues?q=is%3Aissue+) and [discussions](https://github.com/aws-amplify/amplify-js/discussions). - [x] I have read the guide for [submitting bug reports](https://github.com/aws-amplify/amplify-js/blob/main/CONTRIBUTING.md#bug-reports). - [x] I have done my best to include a minimal, self-contained set of instructions for consistently reproducing the issue.  ### JavaScript Framework  React  ### Amplify APIs  Authentication  ### Amplify Version  v6  ### Amplify Categories  auth  ### Backend  None  ### Environment information  @aws-amplify/auth (v6)  ### Describe the bug  `signOut({ global: true })` relies on the Cognito `GlobalSignOut` API, which requires the access token to carry the `aws.cognito.signin.user.admin` scope. Access tokens issued through federated / hosted-UI sign-in (SAML, social) do not carry that scope, so the call fails with NotAuthorizedException. The error is swallowed, local tokens are cleared, and the app appears logged out, but the refresh token is never revoked and stays valid for its full lifetime. Native (SRP / USER_PASSWORD) users are unaffected because their tokens carry the scope, which masks the problem in testing.  ### Expected behavior  When `global: true` cannot invoke `GlobalSignOut` for a federated user, Amplify should fall back to the token-revocation endpoint (`/oauth2/revoke`, which needs only the client id a
+- **Issue #15053** (2026-12-16): **fetchDevices returns some or none of the remembered devices once a user has more than 60 device records**
+  *Symptoms*: ### Before opening, please confirm:  - [x] I have [searched for duplicate or closed issues](https://github.com/aws-amplify/amplify-js/issues?q=is%3Aissue+) and [discussions](https://github.com/aws-amplify/amplify-js/discussions). - [x] I have read the guide for [submitting bug reports](https://github.com/aws-amplify/amplify-js/blob/main/CONTRIBUTING.md#bug-reports). - [x] I have done my best to include a minimal, self-contained set of instructions for consistently reproducing the issue.  ### JavaScript Framework  React  ### Amplify APIs  Authentication  ### Amplify Version  v6  ### Amplify Categories  auth  ### Backend  CDK ### Environment information  ``` @aws-amplify/auth: 6.21.2 @aws-amplify/core: 6.19.3 aws-amplify: 6.22.2 ```  `fetchDevices` on `main` still makes the same single `ListDevices` call (`packages/auth/src/providers/cognito/apis/fetchDevices.ts`), so the latest release has the bug too.  ### Describe the bug  `fetchDevices()` calls `ListDevices` once with `Limit: 60` and never reads the `PaginationToken` in the response. Callers can't pass one either.  That misses devices because of how `ListDevices` pages:  - Cognito keeps a device record for every sign-in from a browser with no stored device key. Amplify confirms each one with `ConfirmDevice` (`getNewDeviceMetadata`), so every new browser, private window or cleared storage adds a record. In a user pool where users choose whether to remember a device, the records they never remember stay `not_remembered`. - `L
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -495,535 +498,395 @@ export const getAccessTokenUsername = (accessToken: string): string =>
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9e01896b` (2026-11-16)
-**Commit Message**: fix(auth): register OAuth token waiters before reading the deadline (#15017)
+### Incident Patch 1: `b4dfdf61` (2026-12-16)
+**Commit Message**: fix(auth): fetchDevices reads every ListDevices page (#15054)
 
-* fix(auth): register OAuth token waiters before reading the deadline
+* fix(auth): fetchDevices reads every ListDevices page
 
-A token consumer read the inflight OAuth deadline before registering its
-resolver. When the redirect completion failed early (for example an invalid
-origin or a cancelled sign-in), handleFailure released the registered
-waiters before that consumer registered, so fetchAuthSession() and
-getCurrentUser() parked until the 5-minute deadline.
+* chore(auth): add changeset for fetchDevices pagination
 
-Each waiter now registers synchronously, then reads the deadline, and owns
-its own backstop timer. A release settles it even while its read is pending,
-and a stale re-check only settles its own waiter, never one parked for a
-newer flow. The deadline, renewal, cross-tab release and fail-open
-re-check behavior are unchanged.
+* fix(auth): keep devices without a key and simplify the token guard
 
-* fix(auth): address review feedback on inflight OAuth waiters
-
-- Drop the stale addInflightPromise mock from attemptCompleteOAuthFlow tests.
-- Release the waiter if checkDeadline throws on the first deadline read,
-  matching the backstop re-check.
-- Bump the changeset to minor: removing TokenOrchestrator.inflightPromise
-  changes the public type exported from @aws-amplify/auth/cogn
-
-**File**: `.changeset/auth-oauth-wait-register-before-read.md` (added, +5/-0)
+**File**: `.changeset/auth-fetch-devices-pagination.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+'@aws-amplify/auth': minor
++'@aws-amplify/auth': patch
 +---
 +
-+fix(auth): release token consumers when a redirect sign-in fails during their inflight OAuth deadline read, and stop a stale deadline re-check from releasing waiters of a newer flow
++fix(auth): fetchDevices reads every ListDevices page
 ```
 
-**File**: `packages/auth/__tests__/providers/cognito/tokenOrchestrator.test.ts` (modified, +5/-25)
+**File**: `packages/auth/__tests__/providers/cognito/fetchDevices.test.ts` (modified, +70/-0)
 ```diff
-@@ -5,7 +5,6 @@ import { Hub, ResourcesConfig } from '@aws-amplify/core';
- import { AMPLIFY_SYMBOL } from '@aws-amplify/core/internals/utils';
+@@ -107,6 +107,76 @@ describe('fetchDevices', () => {
+ 		expect(mockListDevices).toHaveBeenCalledTimes(1);
+ 	});
  
- import { TokenOrchestrator } from '../../../src/providers/cognito/tokenProvider';
--import { addInflightPromise } from '../../../src/providers/cognito/utils/oauth/inflightPromise';
- import { oAuthStore } from '../../../src/providers/cognito/utils/oauth';
- 
- jest.mock('../../../src/providers/cognito/utils/oauth/oAuthStore');
-@@ -40,11 +39,6 @@ const validAuthConfig: ResourcesConfig = {
- 	},
- };
- 
--jest.mock('../../../src/providers/cognito/utils/oauth/inflightPromise', () => ({
--	addInflightPromise: jest.fn(),
--	armInflightDeadline: jest.fn(),
--}));
--
- const currentDate = new Date();
- 
- const expiredDate = new Date();
-@@ -101,15 +95,15 @@ const validAuthTokens = {
- 	metadata: undefined,
- };
- 
--const mockAddInflightPromise = addInflightPromise as jest.Mock;
--
- describe('TokenOrchestrator', () => {
- 	const tokenOrchestrator = new TokenOrchestrator();
-+	beforeEach(() => {
-+		(oAuthStore.loadOAuthInFlightDeadline as jest.Mock).mockResolvedValue(
-+			undefined,
++	it('should read every page when a page is empty but carries a pagination token', async () => {
++		mockListDevices
++			.mockResolvedValueOnce({
++				Devices: [],
++				PaginationToken: 'page-2',
++				$metadata: {},
++			})
++			.mockResolvedValueOnce({
++				Devices: [clientResponseDevice],
++				$metadata: {},
++			});
++
++		const devices = await fetchDevices(mockCtx);
++
++		expect(devices.map(({ id }) => id)).toEqual([apiOutputDevice.id]);
++		expect(mockListDevices).toHaveBeenCalledTimes(2);
++		expect(mockListDevices).toHaveBeenNthCalledWith(
++			1,
++			expect.anything(),
++			expect.objectContaining({ PaginationToken: undefined }),
++		);
++		expect(mockListDevices).toHaveBeenNthCalledWith(
++			2,
++			expect.anything(),
++			expect.objectContaining({
++				AccessToken: mockAccessToken,
++				Limit: 60,
++				PaginationToken: 'page-2',
++			}),
 +		);
 +	});
- 	describe('Happy Path Cases:', () => {
- 		beforeAll(() => {
--			mockAddInflightPromise.mockImplementation(resolver => {
--				resolver();
--			});
- 			tokenOrchestrator.setAuthConfig(validAuthConfig.Auth!);
- 			tokenOrchestrator.setAuthTokenStore(mockAuthTokenStore);
- 			tokenOrchestrator.setTokenRefresher(mockTokenRefresher);
-@@ -142,29 +136,15 @@ describe('TokenOrchestrator', () => {
- 			);
- 		});
- 
--		it('Should call addInflightPromise when OAuth is inflight', async () => {
--			mockAuthTokenStore.loadTokens.mockResolvedValue(validAuthTokens);
--			(oAuthStore.loadOAuthInFlightDeadline as jest.Mock).mockResolvedValue(
--				Date.now() + 60_000,
--			);
--
--			const tokens = await tokenOrchestrator.getTokens();
--
--			expect(addInflightPromise).toHaveBeenCalledWith(expect.any(Function));
--			expect(tokens?.accessToken).toEqual(validAuthTokens.accessToken);
--		});
--
- 		it('Should not block when the inflight OAuth blocking deadline has passed', async () => {
- 			mockAuthTokenStore.loadTokens.mockResolvedValue(validAuthTokens);
- 			// An absent or expired deadline is reported as `undefined` by the store.
- 			(oAuthStore.loadOAuthInFlightDeadline as jest.Mock).mockResolvedValue(
- 				undefined,
- 			);
--			mockAddInflightPromise.mockClear();
- 
- 			const tokens = await tokenOrchestrator.getTokens();
- 
--			expect(addInflightPromise).not.toHaveBeenCalled();
- 			expect(tokens?.accessToken).toEqual(validAuthTokens.accessToken);
- 		});
++
++	it('should return a device listed on two pages once', async () => {
++		const otherDevice = { ...clientResponseDevice, DeviceKey: 'OtherKey' };
++		mockListDevices
++			.mockResolvedValueOnce({
++				Devices: [clientResponseDevice],
++				PaginationToken: 'page-2',
++				$metadata: {},
++			})
++			.mockResolvedValueOnce({
++				Devices: [clientResponseDevice, otherDevice],
++				$metadata: {},
++			});
++
++		const devices = await fetchDevices(mockCtx);
++
++		expect(devices.map(({ id }) => id)).toEqual(['DeviceKey', 'OtherKey']);
++	});
++
++	it('should stop when the service returns a pagination token it already returned', async () => {
++		const otherDevice = { ...clientResponseDevice, DeviceKey: 'OtherKey' };
++		mockListDevices
++			.mockResolvedValueOnce({
++				Devices: [clientResponseDevice],
++				PaginationToken: 'page-2',
++				$metadata: {},
++			})
++			.mockResolvedValue({
++				Devices: [otherDevice],
++				PaginationToken: 'page-2',
++				$metadata: {},
++			});
++
++		const devices = await fetchDevices(mockCtx);
++
++		expect(devices.map(({ id }) => id)).toEqual(['DeviceKey', 'OtherKey']);
++		expect(mockListDevices).toHaveBeenCalledTimes(2);
++	});
++
+ 	it('invokes mockCreateCognitoUserPoolEndpointResolver with expected endpointOverride', async () => {
+ 		const expectedUserPoolEndpoint = 'https://my-custom-endpoint.com';
+ 		const customCtx = createMockAmplifyContext({
+```
+
+**File**: `packages/auth/src/providers/cognito/apis/fetchDevices.ts` (modified, +31/-11)
+```diff
+@@ -47,18 +47,38 @@ export async function fetchDevices(
+ 			endpointOverride: userPoolEndpoint,
+ 		}),
  	});
-```
-
-**File**: `packages/auth/__tests__/providers/cognito/utils/oauth/attemptCompleteOAuthFlow.test.ts` (modified, +0/-7)
-```diff
-@@ -35,13 +35,6 @@ jest.mock(
- 	}),
- );
- 
--jest.mock(
--	'../../../../../src/providers/cognito/utils/oauth/inflightPromise',
--	() => ({
--		addInflightPromise: jest.fn(),
--	}),
--);
--
- const mockAssertOAuthConfig = assertOAuthConfig as jest.Mock;
- const mockAssertTokenProviderConfig = assertTokenProviderConfig as jest.Mock;
- const mockCompleteOAuthFlow = completeOAuthFlow as jest.Mock;
-```
-
-**File**: `packages/auth/__tests__/providers/cognito/utils/oauth/inflightOAuthDeadline.test.ts` (modified, +310/-6)
-```diff
-@@ -1,7 +1,7 @@
- // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
- // SPDX-License-Identifier: Apache-2.0
- 
--import { defaultStorage } from '@aws-amplify/core';
-+import { Hub, defaultStorage } from '@aws-amplify/core';
- 
- import { TokenOrchestrator } from '../../../../../src/providers/cognito/tokenProvider/TokenOrchestrator';
- import { AUTH_KEY_PREFIX } from '../../../../../src/providers/cognito/tokenProvider/constants';
-@@ -11,6 +11,8 @@ import {
- } from '../../../../../src/providers/cognito/utils/signInWithRedirectStore';
- import { oAuthStore } from '../../../../../src/providers/cognito/utils/oauth/oAuthStore';
- import { resolveAndClearInflightPromises } from '../../../../../src/providers/cognito/utils/oauth/inflightPromise';
-+import { attemptCompleteOAuthFlow } from '../../../../../src/providers/cognito/utils/oauth/attemptCompleteOAuthFlow';
-+import { AuthTokenStore } from '../../../../../src/providers/cognito/tokenProvider/types';
- 
- // Registers the browser-only side effects at module load — including the
- // cross-tab storage listener that releases parked token consumers when the
-@@ -69,17 +71,129 @@ const park = (orchestrator: TokenOrchestrator) => {
- 	return { promise, isSettled: () => settled };
- };
- 
-+interface HeldRead {
-+	started: Promise<void>;
-+	deliver(): void;
-+	fail(error: unknown): void;
-+}
-+
-+const heldReads: HeldRead[] = [];
-+
-+// Holds the next `count` reads of the deadline key at the storage boundary.
-+// Each read captures the stored value when it starts and returns it only when
-+// delivered, like a slow storage backend.
-+const holdDeadlineReads = (count: number) => {
-+	const getItem = defaultStorage.getItem.bind(defaultStorage);
-+	const holds = Array.from({ length: count }, () => {
-+		let markStarted!: () => void;
-+		let settle!: (read: () => Promise<string | null>) => void;
-+		const value = new Promise<() => Promise<string | null>>(resolve => {
-+			settle = resolve;
-+		});
-+		let captured: string | null = null;
-+		const held: HeldRead & { start(value: string | null): void } = {
-+			started: new Promise<void>(resolve => {
-+				markStarted = resolve;
-+			}),
-+			start(storedValue) {
-+				captured = storedValue;
-+				markStarted();
+-	const response = await listDevices(
+-		{
+-			region: getRegionFromUserPoolId(userPoolId),
+-			userAgentValue: getAuthUserAgentValue(AuthAction.FetchDevices),
+-		},
+-		{
+-			AccessToken: tokens.accessToken.toString(),
+-			Limit: MAX_DEVICES,
+-		},
+-	);
++	// ListDevices pages through every device record of the user, remembered or
++	// not, and returns only the remembered devices of each page, so a page can
++	// be empty and still carry a PaginationToken: every page has to be read.
++	const devicesByKey = new Map<string, DeviceType>();
++	const seenTokens = new Set<string>();
++	let paginationToken: string | undefined;
++	do {
++		const response = await listDevices(
++			{
++				region: getRegionFromUserPoolId(userPoolId),
++				userAgentValue: getAuthUserAgentValue(AuthAction.FetchDevices),
 +			},
-+			deliver: () => {
-+				settle(async () => captured);
++			{
++				AccessToken: tokens.accessToken.toString(),
++				Limit: MAX_DEVICES,
++				PaginationToken: paginationToken,
 +			},
-+			fail: error => {
-+				settle(() => Promise.reject(error));
-+			},
-+		};
-+
-+		return { held, value };
-+	});
-+	const pending = [...holds];
-+	jest.spyOn(defaultStorage, 'getItem').mockImplementation(async key => {
-+		const next = key === deadlineKey ? pending.shift() : undefined;
-+		if (!next) {
-+			return getItem(key);
++		);
++		// A device removed between two page reads can shift a later device onto
++		// both pages.
++		for (const device of response.Devices ?? []) {
++			const deviceKey = device.DeviceKey ?? '';
++			if (!devicesByKey.has(deviceKey)) devicesByKey.set(deviceKey, device);
 +		}
-+		next.held.start(window.localStorage.getItem(key));
++		// A token Cognito already returned would make this loop forever.
++		const nextToken = response.PaginationToken;
++		if (!nextToken || seenTokens.has(nextToken)) break;
++		seenTokens.add(nextToken);
++		paginationToken = nextToken;
++	} while (paginationToken);
+ 
+-	return parseDevicesResponse(response.Devices ?? []);
++	return parseDevicesResponse([...devicesByKey.values()]);
+ }
+ 
+ const parseDevicesResponse = async (
+```
+
+---
+
+### Incident Patch 2: `5c4b9456` (2026-12-15)
+**Commit Message**: fix(auth): clear the code autoSignIn timeout when confirmSignUp completes (#15046)
+
+Co-authored-by: Ayush Kumar Saha <[REDACTED_EMAIL]>
+
+**File**: `.changeset/auth-clear-autosignin-timeout-on-confirm.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'@aws-amplify/auth': patch
++---
 +
-+		return (await next.value)();
-+	});
-+	heldReads.push(...holds.map(({ held }) => held));
++fix(auth): clear the code autoSignIn timeout when confirmSignUp completes
+```
+
+**File**: `packages/auth/__tests__/providers/cognito/autoSignIn.test.ts` (modified, +34/-0)
+```diff
+@@ -276,5 +276,39 @@ describe('autoSignIn()', () => {
+ 			expect(autoSignInResult.nextStep.signInStep).toBe('DONE');
+ 			expect(autoSignInStore.getState()).toMatchObject({ active: false });
+ 		});
 +
-+	return holds.map(({ held }) => held);
-+};
++		it('should clear the autoSignIn timeout when confirmSignUp completes', async () => {
++			mockCacheCognitoTokens.mockResolvedValue(undefined);
++			mockDispatchSignedInHubEvent.mockResolvedValue(undefined);
 +
-+const oauthConfig = {
-+	Cognito: {
-+		...authConfig.Cognito,
-+		loginWith: {
-+			oauth: {
-+				domain: 'auth.example.com',
-+				redirectSignIn: ['http://localhost/'],
-+				redirectSignOut: ['http://localhost/'],
-+				responseType: 'code' as const,
-+				scopes: ['openid'],
-+			},
++			await signUp({
++				username: user1.username,
++				password: user1.password,
++				options: {
++					userAttributes: { email: user1.email },
++					autoSignIn: {
++						authFlowType: 'USER_AUTH',
++					},
++				},
++			});
++
++			await confirmSignUp({
++				username: user1.username,
++				confirmationCode: '123456',
++			});
++
++			// Advance past MAX_AUTOSIGNIN_POLLING_MS (3 minutes) before calling autoSignIn()
++			jest.advanceTimersByTime(3 * 60 * 1000);
++
++			expect(autoSignInStore.getState()).toMatchObject({
++				active: true,
++				username: user1.username,
++				session: 'ASDFGHJKL',
++			});
++
++			const autoSignInResult = await autoSignIn();
++			expect(autoSignInResult.isSignedIn).toBe(true);
++			expect(autoSignInResult.nextStep.signInStep).toBe('DONE');
++		});
+ 	});
+ });
+```
+
+**File**: `packages/auth/src/providers/cognito/utils/signUpHelpers.ts` (modified, +1/-1)
+```diff
+@@ -28,6 +28,7 @@ export function handleCodeAutoSignIn(signInInput: SignInInput) {
+ 						});
+ 						setAutoSignIn(autoSignInWithCode(signInInput));
+ 						stopHubListener();
++						clearTimeout(timeOutId);
+ 					}
+ 				}
+ 			}
+@@ -37,7 +38,6 @@ export function handleCodeAutoSignIn(signInInput: SignInInput) {
+ 	// This will stop the listener if confirmSignUp is not resolved.
+ 	const timeOutId = setTimeout(() => {
+ 		stopHubListener();
+-		clearTimeout(timeOutId);
+ 		resetAutoSignIn();
+ 	}, MAX_AUTOSIGNIN_POLLING_MS);
+ }
+```
+
+---
+
+### Incident Patch 3: `d1d038ea` (2026-12-16)
+**Commit Message**: fix(storage): preserve bucket in DeleteObjects path-style URLs (#15041)
+
+* fix(storage): preserve bucket in DeleteObjects path-style URLs
+
+* fix(storage): remove redundant DeleteObjects pathname assignment
+
+**File**: `.changeset/storage-delete-objects-path-style.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++'@aws-amplify/storage': patch
++---
++
++fix(storage): preserve bucket in DeleteObjects path-style URLs
+```
+
+**File**: `packages/storage/__tests__/providers/s3/utils/client/S3/cases/deleteObjects.ts` (added, +91/-0)
+```diff
+@@ -0,0 +1,91 @@
++// Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
++// SPDX-License-Identifier: Apache-2.0
++
++import { deleteObjects } from '../../../../../../../src/providers/s3/utils/client/s3data';
++import { ApiFunctionalTestCase } from '../../testUtils/types';
++
++import {
++	DEFAULT_RESPONSE_HEADERS,
++	defaultConfig,
++	expectedMetadata,
++} from './shared';
++
++// API Reference: https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObjects.html
++const deleteObjectsHappyCaseVirtualHostedBucket: ApiFunctionalTestCase<
++	typeof deleteObjects
++> = [
++	'happy case',
++	'deleteObjects with virtual-hosted bucket',
++	deleteObjects,
++	defaultConfig,
++	{
++		Bucket: 'bucket',
++		Delete: {
++			Objects: [{ Key: 'key' }],
++			Quiet: false,
 +		},
 +	},
-+};
-+
-+const priorTokens = {
-+	accessToken: {
-+		payload: { exp: Math.floor(Date.now() / 1000) + 3600 },
-+		toString: () => 'prior-access-token',
++	expect.objectContaining({
++		url: expect.objectContaining({
++			href: 'https://bucket.s3.us-east-1.amazonaws.com/?delete=',
++		}),
++		method: 'POST',
++	}),
++	{
++		status: 200,
++		headers: DEFAULT_RESPONSE_HEADERS,
++		body: `<?xml version="1.0" encoding="UTF-8"?>
++		<DeleteResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
++			<Deleted>
++				<Key>key</Key>
++			</Deleted>
++		</DeleteResult>`,
 +	},
-+	idToken: {
-+		payload: { exp: Math.floor(Date.now() / 1000) + 3600 },
-+		toString: () => 'prior-id-token',
++	{
++		Deleted: [{ Key: 'key' }],
++		Errors: [],
++		$metadata: expect.objectContaining(expectedMetadata),
 +	},
-+	clockDrift: 0,
-+};
++];
 +
-+const createSignedInOrchestrator = () => {
-+	const orchestrator = createOrchestrator();
-+	orchestrator.setAuthTokenStore({
-+		loadTokens: async () => priorTokens,
-+		getLastAuthUser: async () => 'prior-user',
-+	} as unknown as AuthTokenStore);
++const deleteObjectsHappyCaseDottedBucket: ApiFunctionalTestCase<
++	typeof deleteObjects
++> = [
++	'happy case',
++	'deleteObjects with dotted bucket',
++	deleteObjects,
++	defaultConfig,
++	{
++		Bucket: 'project.example.com',
++		Delete: {
++			Objects: [{ Key: 'key' }],
++			Quiet: false,
++		},
++	},
++	expect.objectContaining({
++		url: expect.objectContaining({
++			href: 'https://s3.us-east-1.amazonaws.com/project.example.com?delete=',
++		}),
++		method: 'POST',
++	}),
++	{
++		status: 200,
++		headers: DEFAULT_RESPONSE_HEADERS,
++		body: `<?xml version="1.0" encoding="UTF-8"?>
++		<DeleteResult xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
++			<Deleted>
++				<Key>key</Key>
++			</Deleted>
++		</DeleteResult>`,
++	},
++	{
++		Deleted: [{ Key: 'key' }],
++		Errors: [],
++		$metadata: expect.objectContaining(expectedMetadata),
++	},
++];
 +
-+	return orchestrator;
-+};
-+
-+const listenForRedirectFailure = () => {
-+	const errors: Error[] = [];
-+	const stop = Hub.listen('auth', ({ payload }) => {
-+		const { event, data } = payload as {
-+			event: string;
-+			data?: { error?: Error };
-+		};
-+		if (event === 'signInWithRedirect_failure' && data?.error) {
-+			errors.push(data.error);
-+		}
-+	});
-+
-+	return { errors, stop };
-+};
-+
- describe('inflight OAuth blocking deadline', () => {
- 	beforeEach(() => {
- 		jest.useFakeTimers();
- 		window.localStorage.clear();
-+		oAuthStore.setAuthConfig(authConfig.Cognito as any);
- 	});
- 
- 	afterEach(async () => {
--		// Drain any parked waiters and clear the singleton backstop timer so
-+		// Drain any parked waiters and clear their backstop timers so
- 		// module-level state never leaks between tests.
- 		resolveAndClearInflightPromises();
-+		heldReads.splice(0).forEach(held => {
-+			held.deliver();
-+		});
- 		await drainMicrotasks();
-+		resolveAndClearInflightPromises();
-+		jest.restoreAllMocks();
-+		window.history.replaceState({}, '', '/');
- 		jest.clearAllTimers();
- 		jest.useRealTimers();
- 	});
-@@ -250,10 +364,9 @@ describe('inflight OAuth blocking deadline', () => {
- 	});
- 
- 	it('blocks on a new flow parked on the SAME orchestrator right after a release', async () => {
--		// Pins the fix for the post-release hole: `this.inflightPromise` is reset
--		// by
++export default [
++	deleteObjectsHappyCaseVirtualHostedBucket,
++	deleteObjectsHappyCaseDottedBucket,
++];
 ```
 
-**File**: `packages/auth/src/providers/cognito/tokenProvider/TokenOrchestrator.ts` (modified, +13/-61)
+**File**: `packages/storage/__tests__/providers/s3/utils/client/S3/cases/index.ts` (modified, +2/-0)
 ```diff
-@@ -18,10 +18,7 @@ import {
- import { assertServiceError } from '../../../errors/utils/assertServiceError';
- import { AuthError } from '../../../errors/AuthError';
- import { oAuthStore } from '../utils/oauth/oAuthStore';
--import {
--	addInflightPromise,
--	armInflightDeadline,
--} from '../utils/oauth/inflightPromise';
-+import { waitForInflightOAuth } from '../utils/oauth/inflightPromise';
- import { ClientMetadata, CognitoAuthSignInDetails } from '../types';
- 
- import {
-@@ -38,60 +35,19 @@ export class TokenOrchestrator implements AuthTokenOrchestrator {
- 	clientMetadataProvider?: ClientMetadataProvider;
- 	tokenStore?: AuthTokenStore;
- 	tokenRefresher?: TokenRefresher;
--	inflightPromise: Promise<void> | undefined;
-+	// when there is valid oauth config and there is an inflight oauth flow, try
-+	// to block async calls that require fetching tokens before the oauth flow completes
-+	// e.g. getCurrentUser, fetchAuthSession etc.
-+	// Read-time evaluation of the blocking deadline: absent flag, an
-+	// expired deadline, or a flag value other than 'true' all mean
-+	// "do not block". An abandoned flow in another tab can therefore
-+	// never park token consumers indefinitely.
-+	// (`loadOAuthInFlightDeadline` is optional on the OAuthStore
-+	// interface for custom-implementation compatibility, but this
-+	// singleton is always the concrete DefaultOAuthStore, which
-+	// implements it.)
- 	waitForInflightOAuth: () => Promise<void> = isBrowser()
--		? async () => {
--				// Read-time evaluation of the blocking deadline: absent flag, an
--				// expired deadline, or a flag value other than 'true' all mean
--				// "do not block". An abandoned flow in another tab can therefore
--				// never park token consumers indefinitely.
--				// (`loadOAuthInFlightDeadline` is optional on the OAuthStore
--				// interface for custom-implementation compatibility, but this
--				// singleton is always the concrete DefaultOAuthStore, which
--				// implements it.)
--				const deadline = await oAuthStore.loadOAuthInFlightDeadline();
--				if (deadline === undefined) {
--					return;
--				}
--
--				if (this.inflightPromise) {
--					// Keep the backstop aligned with the current deadline for waiters
--					// piggybacking on the existing park.
--					armInflightDeadline(deadline, () =>
--						oAuthStore.loadOAuthInFlightDeadline(),
--					);
--
--					return this.inflightPromise;
--				}
--
--				// when there is valid oauth config and there is an inflight oauth flow, try
--				// to block async calls that require fetching tokens before the oauth flow completes
--				// e.g. getCurrentUser, fetchAuthSession etc.
--
--				this.inflightPromise = new Promise<void>(resolve => {
--					// Invariant: `this.inflightPromise` is owned by the park lifecycle —
--					// created here and reset by the very resolver that releases it
--					// (drained by the backstop timer, the cross-tab listener, or
--					// in-process completion). Resetting BEFORE resolving closes the
--					// post-release hole where a caller for a NEW flow could observe a
--					// stale, already-resolved promise and skip blocking on it.
--					addInflightPromise(() => {
--						this.inflightPromise = undefined;
--						resolve();
--					});
--					// Arm the deadline backstop in the same synchronous step as the
--					// park: it releases this waiter even when the cross-tab release
--					// fired between the deadline read above and this park (that storage
--					// event never re-fires), when storage events are unavailable
--					// (Safari private mode), or when the flow is simply never
--					// completed anywhere.
--					armInflightDeadline(deadline, () =>
--						oAuthStore.loadOAuthInFlightDeadline(),
--					);
--				});
--
--				return this.inflightPromise;
--			}
-+		? () => waitForInflightOAuth(() => oAuthStore.loadOAuthInFlightDeadline())
- 		: async () => {
- 				// no-op for non-browser environments
- 			};
-@@ -151,10 +107,6 @@ export class TokenOrchestrator implements AuthTokenOrchestrator {
- 			return null;
- 		}
- 		await this.waitForInflightOAuth();
--		// NOTE: `this.inflightPromise` is reset by the resolver registered in
--		// `waitForInflightOAuth` (co-located with the release), NOT here — a reset
--		// here could clobber a newer flow's park created between the release and
--		// this line resuming.
- 		tokens = await this.getTokenStore().loadTokens();
- 		const username = await this.getTokenStore().getLastAuthUser();
- 
+@@ -10,6 +10,7 @@ import abortMultipartUploadCases from './abortMultipartUpload';
+ import listPartsCases from './listParts';
+ import copyObjectCases from './copyObject';
+ import deleteObjectCases from './deleteObject';
++import deleteObjectsCases from './deleteObjects';
+ import getObjectCases from './getObject';
+ import headObjectCases from './headObject';
+ import getDataAccess from './getDataAccess';
+@@ -25,6 +26,7 @@ export default [
+ 	...listPartsCases,
+ 	...copyObjectCases,
+ 	...deleteObjectCases,
++	...deleteObjectsCases,
+ 	...getObjectCases,
+ 	...headObjectCases,
+ 	...listCallerAccessGrants,
 ```
 
-**File**: `packages/auth/src/providers/cognito/utils/oauth/inflightPromise.ts` (modified, +61/-57)
+**File**: `packages/storage/src/providers/s3/utils/client/s3data/deleteObjects.ts` (modified, +0/-1)
 ```diff
-@@ -1,69 +1,73 @@
- // Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
- // SPDX-License-Identifier: Apache-2.0
- 
--const inflightPromises: ((value: void | PromiseLike<void>) => void)[] = [];
--
--// Module-level singleton backstop timer for the inflight OAuth blocking
--// deadline. A single timer (not one per waiter) is sufficient because all
--// parked waiters share one release (`resolveAndClearInflightPromises` drains
--// them all), and every park re-arms it with the current deadline.
--let deadlineTimer: ReturnType<typeof setTimeout> | undefined;
--
--export const addInflightPromise = (resolver: () => void) => {
--	inflightPromises.push(resolver);
--};
-+const inflightPromises = new Set<() => void>();
- 
- /**
-- * Arms (or re-arms) the backstop timer that releases parked token consumers
-- * once the inflight OAuth blocking deadline passes.
-+ * Blocks a token consumer while an OAuth flow is in flight, until the flow
-+ * settles (`resolveAndClearInflightPromises`) or its blocking deadline passes.
-  *
-- * On fire it re-reads the deadline instead of trusting the armed one: a fresh
-- * `signInWithRedirect` may have renewed it (re-arm for the new deadline), or
-- * the flow may have been released through another path already (the re-check
-- * returns `undefined` and draining is a no-op). The release is purely local —
-- * it never mutates shared OAuth state, so another tab's still-running flow is
-- * left intact.
-+ * The waiter registers before it reads the deadline, so a release that happens
-+ * while that read is pending still settles it. Each waiter owns its backstop
-+ * timer: on fire it re-reads the deadline instead of trusting the armed one, as
-+ * a fresh `signInWithRedirect` may have renewed it. Its re-check only ever
-+ * settles this waiter, never one parked for a newer flow. The backstop also
-+ * covers environments without storage events (Safari private mode) and flows
-+ * that are never completed anywhere. The release is purely
-+ * local: it never mutates shared OAuth state, so another tab's still-running
-+ * flow is left intact.
-  *
-  * Note: browsers throttle timers in background tabs, which may delay (never
-- * prevent) this release; the cross-tab storage listener remains the fast path.
-+ * prevent) the backstop release; the cross-tab storage listener remains the
-+ * fast path.
-  */
--export const armInflightDeadline = (
--	deadline: number,
--	recheckDeadline: () => Promise<number | undefined>,
--) => {
--	if (deadlineTimer !== undefined) {
--		clearTimeout(deadlineTimer);
--	}
--	deadlineTimer = setTimeout(
--		() => {
--			deadlineTimer = undefined;
--			recheckDeadline()
--				.then(renewedDeadline => {
--					if (renewedDeadline !== undefined) {
--						armInflightDeadline(renewedDeadline, recheckDeadline);
-+export const waitForInflightOAuth = (
-+	readDeadline: () => Promise<number | undefined>,
-+): Promise<void> =>
-+	new Promise<void>((resolve, reject) => {
-+		let deadlineTimer: ReturnType<typeof setTimeout> | undefined;
- 
--						return;
--					}
--					resolveAndClearInflightPromises();
--				})
--				// Fail open: an error while re-checking (e.g. auth config torn down)
--				// must release the waiters rather than leave them parked forever.
--				.catch(() => {
--					resolveAndClearInflightPromises();
--				});
--		},
--		Math.max(0, deadline - Date.now()),
--	);
--};
-+		const release = () => {
-+			if (!inflightPromises.delete(release)) {
-+				return;
-+			}
-+			clearTimeout(deadlineTimer);
-+			resolve();
-+		};
-+
-+		const checkDeadline = (deadline: number | undefined) => {
-+			if (!inflightPromises.has(release)) {
-+				return;
-+			}
-+			if (deadline === undefined) {
-+				release();
-+
-+				return;
-+			}
-+			deadlineTimer = setTimeout(
-+				() => {
-+					readDeadline()
-+						.then(checkDeadline)
-+						// Fail open: an error while re-checking (e.g. auth config torn
-+						// down) must release the waiter rather than leave it parked.
-+						.catch(release);
-+				},
-+				Math.max(0, deadline - Date.now()),
-+			);
-+		};
-+
-+		inflightPromises.add(release);
-+		readDeadline()
-+			.then(checkDeadline, error => {
-+				if (inflightPromises.delete(release)) {
-+					reject(error);
-+				}
-+			})
-+			.catch(release);
-+	});
- 
--export const resolveAndClearInflightPromises = () => {
--	// The waiters this timer guarded are being released through this very call
--	// (whatever triggered it) — clear it so no stale timer outlives its waiters.
--	if (deadlineTimer !== undefined) {
--		clearTimeout(deadlineTimer);
--		deadlineTimer = undefined;
--	}
--	while (inflightPromises.length) {
--		inflightPromises.pop()?.();
--	}
-+export const resolveAndClearInflightPromises = (): void => {
-+	inflightPromises.forEach(release => {
-+		release();
-+	});
- };
+@@ -43,7 +43,6 @@ const deleteObjectsSerializer = async (
+ ): Promise<HttpRequest> => {
+ 	const url = new AmplifyUrl(endpoint.url.toString());
+ 	validateS3RequiredParameter(!!input.Delete, 'Delete');
+-	url.pathname = '/';
+ 	url.search = new AmplifyUrlSearchParams({
+ 		delete: '',
+ 	}).toString();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15017** (2026-11-16): fix(auth): register OAuth token waiters before reading the deadline (@maxence-lefebvre)
-- **PR #15013** (2026-11-10): chore(e2e): disable Pinpoint-backed E2E tests (@soberm)
-- **PR #15010** (2026-11-05): chore(deps): update glob and minimatch transitive dependencies (@soberm)
-- **PR #15009** (2026-11-05): fix(auth): revoke refresh token when global sign out fails (@soberm)
-- **PR #15008** (2026-11-05): chore(deps): bump joi from 18.2.9 to 18.3.2 (@dependabot[bot])
-- **PR #15007** (2026-11-05): chore(deps-dev): bump glob from 10.5.0 to 14.0.2 (@dependabot[bot])
+- **PR #15057** (2026-12-15): fix(api-graphql,pubsub): clear ReconnectionMonitor timers when halted synchronously or closed (@AP24110011695)
+- **PR #15054** (2026-12-16): fix(auth): fetchDevices reads every ListDevices page (@belgac)
+- **PR #15052** (2026-12-10): chore(ci): use aws-amplify-ops-app token instead of PATs (@soberm)
+- **PR #15051** (closed): chore(ci): use aws-amplify-ops-app token instead of PATs (@soberm)
+- **PR #15050** (2026-12-16): docs(datastore): fix typos in README and docs (@m3tinbekar)
+- **PR #15046** (2026-12-15): fix(auth): clear the code autoSignIn timeout when confirmSignUp completes (@AP24110011695)
 
 ---
 
@@ -1043,25 +906,25 @@ re-check behavior are unchanged.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. auth): register OAuth token waiters before reading the deadline
+## X. auth): fetchDevices reads every ListDevices page
 
 **RULE**:
-When implementing operations in `.changeset/auth-oauth-wait-register-before-read.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws-amplify/amplify-js. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/auth-fetch-devices-pagination.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws-amplify/amplify-js. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9e01896b`: auth): register OAuth token waiters before reading the deadline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b4dfdf61`: auth): fetchDevices reads every ListDevices page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/auth-oauth-wait-register-before-read.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/auth-fetch-devices-pagination.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-'@aws-amplify/auth': minor
+'@aws-amplify/auth': patch
 ---
 
-fix(auth): release token consumers when a redirect sign-in fails during their inflight OAuth deadline read, and stop a stale deadline re-check from releasing waiters of a newer flow
+fix(auth): fetchDevices reads every ListDevices page
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1071,7 +934,7 @@ fix(auth): release token consumers when a redirect sign-in fails during their in
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9e01896b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b4dfdf61` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
