@@ -4,22 +4,22 @@
 {
   "source_repository": "opentofu/opentofu",
   "source_url": "https://github.com/opentofu/opentofu",
-  "source_version": "48c49372",
+  "source_version": "b606da9f",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-15T06:36:07.213Z",
+  "timestamp": "2026-12-16T09:47:09.382Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-opentofu-opentofu",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [opentofu/opentofu](https://github.com/opentofu/opentofu) (Revision: `48c49372`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-15T06:36:07.213Z`  
+> **Provenance**: Harvested from [opentofu/opentofu](https://github.com/opentofu/opentofu) (Revision: `b606da9f`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-16T09:47:09.382Z`  
 > **Learning ID**: `learn-github-opentofu-opentofu`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `opentofu/opentofu` (Commit: `48c49372`)
+- **Target Repository**: `opentofu/opentofu` (Commit: `b606da9f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T06:36:05.338Z  
+> **Harvest Timestamp**: 2026-12-16T09:47:07.271Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: OpenTofu lets you declaratively manage your cloud infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 31223 stars
+- **Stars / Engagement**: 31245 stars
 
 ---
 
@@ -1430,51 +1430,132 @@ func consolidateFileAndValue(value, fileName, fieldName string, acceptEmpty bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a2fab8e0` (2026-12-09)
-**Commit Message**: Delayed data resource has a null prior value
+### Incident Patch 1: `c1f7ab0d` (2026-12-09)
+**Commit Message**: Fix panic in move error reporting
 
 Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
 
-**File**: `internal/engine/planning/plan_data.go` (modified, +1/-1)
+**File**: `internal/addrs/move_endpoint_module.go` (modified, +1/-1)
 ```diff
-@@ -332,7 +332,7 @@ func (p *planGlue) planDelayedDataResourceInstance(ctx context.Context, inst *ev
- 		PrevRunAddr:  inst.Addr,
- 		ProviderAddr: providerAddr.Config.Module.ProviderConfigDefault(providerAddr.Config.Config.Provider),
- 		Action:       plans.Read,
--		Before:       proposedNewVal, // this is provided to the execgraph_data during read as "priorStateRef"
-+		Before:       cty.NullVal(proposedNewVal.Type()), // this is provided to the execgraph_data during read as "priorStateRef"
- 		After:        proposedNewVal,
- 		ActionReason: reason,
+@@ -152,7 +152,7 @@ func (e *MoveEndpointInModule) InModuleInstance(modInst ModuleInstance) AbsMovea
+ 		// because it would be expensive to do that repeatedly for every
+ 		// instance of a module, but if the lengths don't match then that's
+ 		// _obviously_ wrong.
+-		panic("given instance address does not match module address")
++		panic(fmt.Sprintf("given instance address does not match module address: %q in %q", e.module, modInst))
  	}
+ 	switch relSubject := e.relSubject.(type) {
+ 	case ModuleInstance:
+```
+
+**File**: `internal/engine/planning/plan_moved.go` (modified, +14/-7)
+```diff
+@@ -342,8 +342,7 @@ func (p *planGlue) validateMoves(ctx context.Context) tfdiags.Diagnostics {
+ 		filteredMoves := make([]*moveStep, 0, len(moves))
+ 		for _, move := range moves {
+ 			isNop := move.to == nil
+-			isImplicitNop := move.statement.Implied && move.to.to == nil
+-			if isNop || isImplicitNop {
++			if isNop {
+ 				if nopMove != nil {
+ 					panic("Assertion: there should only ever be one nopMove")
+ 				}
+@@ -360,8 +359,10 @@ func (p *planGlue) validateMoves(ctx context.Context) tfdiags.Diagnostics {
+ 			// refers to something that is still declared in the configuration.
+ 			for _, stepTaken := range moves {
+ 				move := stepTaken.statement
+-				absFrom := move.From.InModuleInstance(nopMove.from.Module)
+-				absTo := move.To.InModuleInstance(nopMove.from.Module)
++				src := nopMove.from.Module
++				src = src[:min(len(move.From.Module()), len(src))]
++				absFrom := move.From.InModuleInstance(src)
++				absTo := move.To.InModuleInstance(src)
+ 				noun := absFrom.Noun()
+ 				shortNoun := absFrom.ShortNoun()
+ 
+@@ -388,10 +389,16 @@ func (p *planGlue) validateMoves(ctx context.Context) tfdiags.Diagnostics {
+ 				first := moves[(i+1)%len(moves)]
+ 				log.Printf("[TRACE] AmbiguousMove: %s -> (%s||%s)", first.from, first.to.from, stepTaken.to.from)
+ 
+-				absFrom := first.statement.From.InModuleInstance(first.from.Module)
+-				absTo := first.statement.To.InModuleInstance(first.from.Module)
++				src := first.from.Module
++				srcFrom := src[:min(len(first.statement.From.Module()), len(src))]
++				absFrom := first.statement.From.InModuleInstance(srcFrom)
++				srcTo := src[:min(len(first.statement.To.Module()), len(src))]
++				absTo := first.statement.To.InModuleInstance(srcTo)
+ 				// This diag input is wrong, but fires in the correct circumstances
+-				absOtherTo := stepTaken.statement.To.InModuleInstance(stepTaken.from.Module)
++
++				other := stepTaken.from.Module
++				other = other[:min(len(stepTaken.statement.To.Module()), len(other))]
++				absOtherTo := stepTaken.statement.To.InModuleInstance(other)
+ 
+ 				diags = diags.Append(&hcl.Diagnostic{
+ 					Severity: hcl.DiagError,
 ```
 
 ---
 
-### Incident Patch 2: `14be6aec` (2026-12-08)
-**Commit Message**: Fix error handling in check_rule
+### Incident Patch 2: `c194b519` (2026-12-08)
+**Commit Message**: Fix wroteConfig detection during generate changes
+
+This was causing spurrious errors during testing
 
 Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
 
-**File**: `internal/lang/eval/internal/configgraph/check_rule.go` (modified, +1/-1)
+**File**: `internal/backend/local/backend_plan.go` (modified, +3/-1)
 ```diff
-@@ -134,7 +134,7 @@ You can correct this by removing references to sensitive values, or by carefully
- 			Subject:  r.ErrorMessageValuer.ValueSourceRange().ToHCL().Ptr(),
- 		})
+@@ -270,10 +270,12 @@ func maybeWriteGeneratedConfig(plan *plans.Plan, out string) (wroteConfig bool,
+ 			}
+ 
+ 			var moreDiags tfdiags.Diagnostics
+-			writer, wroteConfig, moreDiags = change.MaybeWriteConfig(writer, out)
++			var wroteConfigFix bool
++			writer, wroteConfigFix, moreDiags = change.MaybeWriteConfig(writer, out)
+ 			if moreDiags.HasErrors() {
+ 				return false, diags.Append(moreDiags)
+ 			}
++			wroteConfig = wroteConfig || wroteConfigFix
+ 		}
  	}
--	if errMsg != "" {
-+	if errMsg != "" || err != nil {
- 		return errMsg, diags
- 	}
- 	// TODO: Handle "deprecated" marks, adding any deprecation-related
+ 
+```
+
+---
+
+### Incident Patch 3: `f7b8120f` (2026-12-10)
+**Commit Message**: Fix apply tracer using incorrect data read hooks
+
+Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
+
+**File**: `internal/tofu/context_temp_runtime.go` (modified, +2/-2)
+```diff
+@@ -462,13 +462,13 @@ func (c *Context) newEngineApplyTracer() *applying.Tracer {
+ 				// situations like "tofu console", but the prior state value
+ 				// cannot be used in the main codepath because the protocol
+ 				// includes no way to "upgrade" when the provider schema changes.)
+-				return h.PreRefresh(addr, addrs.CurrentResourceInstanceObjectGeneration, cty.NullVal(cty.DynamicPseudoType))
++				return h.PreApply(addr, addrs.CurrentResourceInstanceObjectGeneration, plans.Read, cty.NullVal(cty.DynamicPseudoType), cty.NullVal(cty.DynamicPseudoType))
+ 			})
+ 			return ctx
+ 		},
+ 		EndDataResourceInstanceRead: func(ctx context.Context, addr addrs.AbsResourceInstance, resultVal cty.Value, diags tfdiags.Diagnostics) {
+ 			c.eachHook(func(h Hook) (HookAction, error) {
+-				return h.PostRefresh(addr, addrs.CurrentResourceInstanceObjectGeneration, cty.NullVal(cty.DynamicPseudoType), resultVal)
++				return h.PostApply(addr, addrs.CurrentResourceInstanceObjectGeneration, resultVal, diags.Err())
+ 			})
+ 		},
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4960** (2026-12-15): go.mod: Upgrade to Go 1.26.12 [v1.12] (@apparentlymart)
+- **PR #4959** (2026-12-15): go.mod: Upgrade to Go 1.27.5 [v1.13 backport] (@apparentlymart)
+- **PR #4958** (2026-12-15): go.mod: Upgrade to Go 1.27.5 (@apparentlymart)
 - **PR #4946** (2026-12-14): Fix check issues discovered in the new runtime (@cam72cam)
+- **PR #4945** (2026-12-15): Fix a variety of moved resource issues in the new runtime (@cam72cam)
 - **PR #4944** (2026-12-14): Fix data resource related bugs in the new runtime (@cam72cam)
-- **PR #4939** (closed): fix: broken pr-open action (@TerryHowe)
-- **PR #4937** (closed): Add a test to check the same issue as in #4935 (@yottta)
-- **PR #4935** (2026-12-10): Lock/Unlock `tofu test` `errored_test.tfstate` state manager to call `Close` on the file (@yottta)
-- **PR #4930** (2026-12-09): Cleanup test skips in the new Runtime (@cam72cam)
 
 ---
 
@@ -1494,31 +1575,31 @@ Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Delayed data resource has a null prior value
+## X. panic in move error reporting
 
 **RULE**:
-When implementing operations in `internal/engine/planning/plan_data.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/addrs/move_endpoint_module.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a2fab8e0`: Delayed data resource has a null prior value. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c1f7ab0d`: panic in move error reporting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/engine/planning/plan_data.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/addrs/move_endpoint_module.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		Before:       cty.NullVal(proposedNewVal.Type()), // this is provided to the execgraph_data during read as "priorStateRef"
+		panic(fmt.Sprintf("given instance address does not match module address: %q in %q", e.module, modInst))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		Before:       proposedNewVal, // this is provided to the execgraph_data during read as "priorStateRef"
+		panic("given instance address does not match module address")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a2fab8e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c1f7ab0d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

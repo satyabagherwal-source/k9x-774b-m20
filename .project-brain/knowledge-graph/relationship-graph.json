@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-16T08:52:45.329Z",
+  "updated_at": "2026-12-16T09:51:37.774Z",
   "statistics": {
-    "total_nodes": 1017,
+    "total_nodes": 1018,
     "total_edges": 362,
     "domain_distribution": {
       "D": 510,
       "M": 1,
-      "H": 260,
+      "H": 261,
       "J": 31,
       "K": 87,
       "L": 27,
@@ -22664,6 +22664,28 @@
       ],
       "created_at": "2026-12-16T08:52:45.328Z",
       "updated_at": "2026-12-16T08:52:45.328Z"
+    },
+    "DOM-H-58865099": {
+      "id": "DOM-H-58865099",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "KV Cache Memory Exhaustion via Sliding Window Unbound (BUG-OMNI-02)",
+      "summary": "The audio encoder attention mechanism lacked a sliding window cache eviction policy. Keys and values accumulated indefinitely along the sequ -> Streaming encoders processing unbounded real-time input must enforce localized sliding-window attention constraints directly within the kern",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-fishaudio-realtime1-mini-thinker/hf-fishaudio-realtime1-mini-thinker-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T09:51:06.509Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-fishaudio-realtime1-mini-thinker)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-16T09:51:37.774Z",
+      "updated_at": "2026-12-16T09:51:37.774Z"
     }
   },
   "edges": [

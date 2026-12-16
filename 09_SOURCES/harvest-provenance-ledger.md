@@ -19408,3 +19408,9 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-flint-gguf` | `https://huggingface.co/unsloth/flint-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-16T09:13:51.081Z |
 | `learn-github-googleworkspace-cli` | `https://github.com/googleworkspace/cli` | `a03c82b8` | Multi-dimensional audit evidence | 2026-12-16T09:34:39.067Z |
 | `learn-huggingface-minimaxai-minimax-m3-1-flash` | `https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-16T09:34:56.765Z |
+| `learn-github-anshpay-simbox` | `https://github.com/anshpay/simbox` | `c1c11bc3` | Multi-dimensional audit evidence | 2026-12-16T09:47:06.353Z |
+| `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `b606da9f` | Multi-dimensional audit evidence | 2026-12-16T09:47:09.035Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `9311d86e` | Multi-dimensional audit evidence | 2026-12-16T09:47:13.942Z |
+| `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-16T09:50:18.552Z |
+| `learn-huggingface-fishaudio-realtime1-mini-thinker` | `https://huggingface.co/fishaudio/realtime1-mini-thinker` | `hf-fishaud` | Multi-dimensional audit evidence | 2026-12-16T09:51:02.302Z |
+| `learn-dom-h-58865099` | `project://hf-fishaudio-realtime1-mini-thinker` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-fishaudio-realtime1-mini-thinker-learnings.md` | 2026-12-16T09:51:37.780Z |

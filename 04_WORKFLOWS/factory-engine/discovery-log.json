@@ -24271,5 +24271,17 @@
     "downloads": 20800,
     "qualityScore": 5590,
     "discoveredAt": "2026-12-16T07:11:25.651Z"
+  },
+  {
+    "name": "fishaudio/realtime1-mini-thinker",
+    "fullName": "fishaudio/realtime1-mini-thinker",
+    "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: fishaudio/realtime1-mini-thinker (226 likes, 638 downloads)",
+    "likes": 226,
+    "downloads": 638,
+    "qualityScore": 2898,
+    "discoveredAt": "2026-12-16T09:44:39.377Z"
   }
 ]

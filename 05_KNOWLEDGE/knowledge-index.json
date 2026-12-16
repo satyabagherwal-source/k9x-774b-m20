@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T09:35:06.926Z",
-  "total_verified_learnings": 9332,
+  "last_updated": "2026-12-16T09:51:43.554Z",
+  "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36601,
+  "total_items": 36627,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216818,8 +216818,8 @@
       "slug": "opentofu-opentofu",
       "platform": "github",
       "source_url": "https://github.com/opentofu/opentofu",
-      "source_version": "48c49372",
-      "content_hash": "aedab402d34ddca37d5c9b5a5ae16554b156a42187358282991342eae11747aa",
+      "source_version": "b606da9f",
+      "content_hash": "9d7fbffc1ccfb186b4a8f9db0f16b903e5a670a70aed304be42e0b490a794fdf",
       "dossier_path": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "promoted_rules": [
@@ -216927,6 +216927,11 @@
           "number": 14117,
           "title": "Delayed data resource has a null prior value",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14382,
+          "title": "panic in move error reporting",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216934,7 +216939,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T06:36:06.566Z",
+      "verified_at": "2026-12-16T09:47:08.665Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216976,10 +216981,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "repository": "opentofu/opentofu",
-      "source_version": "48c49372",
-      "content_hash": "517c85b87757de70994aed4488c49e60ed9306b031c8ab454f8abdc0af83195d",
+      "source_version": "b606da9f",
+      "content_hash": "3b6fe32e6dd275fcd1cc1557f4f5435bfb5153c0862853aa59279f7e688b4ca3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T06:36:07.486Z"
+      "persisted_at": "2026-12-16T09:47:09.692Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu",
@@ -216988,10 +216993,10 @@
       "relative_path": "08_VERIFICATION/opentofu-opentofu-verification-protocol-empirical-defect-shield-for-opentofu-ope.md",
       "title": "Verification Protocol: Empirical Defect Shield for opentofu/opentofu",
       "repository": "opentofu/opentofu",
-      "source_version": "48c49372",
-      "content_hash": "2fb7a630ba450ac1325d3d81b1f5ab86653b94fe27a4a37473a0fd3d750df66a",
+      "source_version": "b606da9f",
+      "content_hash": "16420b9710783151a83219464c33716c40dc23e5940b049f1c3748032b00e45b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:36:07.818Z"
+      "persisted_at": "2026-12-16T09:47:10.035Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -268059,8 +268064,8 @@
       "slug": "apache-shardingsphere",
       "platform": "github",
       "source_url": "https://github.com/apache/shardingsphere",
-      "source_version": "ff5f38e0",
-      "content_hash": "ba033a8c4e95404e5f60639fa455576967e5aaa0f1aa81c1a7bba84392211c02",
+      "source_version": "9311d86e",
+      "content_hash": "e799081b6869cde8f40107cd3b568583cc1396ffcad95385833e3fedf2d43181",
       "dossier_path": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "promoted_rules": [
@@ -268198,6 +268203,11 @@
           "number": 14100,
           "title": "SQL parsing and Proxy prepared statement registration",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14383,
+          "title": "Allow a fresh Checkstyle cache for complete XML reports",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -268205,7 +268215,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T04:14:34.069Z",
+      "verified_at": "2026-12-16T09:47:13.542Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268247,10 +268257,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "repository": "apache/shardingsphere",
-      "source_version": "355bc5b6",
-      "content_hash": "d3ec67a109a7fa54a3ab67c69fc9f616877bbe6a8574a1a5778ea442e1274517",
+      "source_version": "9311d86e",
+      "content_hash": "c399f6aad25dfea08e277710e472cca0fed3b943c845dbda607f3d7cad454290",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T00:12:26.878Z"
+      "persisted_at": "2026-12-16T09:47:14.582Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere",
@@ -268259,10 +268269,10 @@
       "relative_path": "08_VERIFICATION/apache-shardingsphere-verification-protocol-empirical-defect-shield-for-apache-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/shardingsphere",
       "repository": "apache/shardingsphere",
-      "source_version": "ff5f38e0",
-      "content_hash": "b1cb6be20fa3b2e777ceeda041d21207c67c23718308e9b2b5bd740fb4c555fd",
+      "source_version": "9311d86e",
+      "content_hash": "759db93c479dd3ebb431f25fe47d4530af22b238c7676ad755ebd3eec6d41d26",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T04:14:35.201Z"
+      "persisted_at": "2026-12-16T09:47:14.858Z"
     },
     "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection": {
       "item_id": "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection",
@@ -296865,16 +296875,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
-      "content_hash": "01d9ff52c1988cb233ee66a5589213268d0ce809c31a1a44212dd567444856e3",
+      "content_hash": "84e781c583b21f3850aa49cab5135ec191351acb8ec38b450e9e7885679403f2",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14384,
+          "title": "In-Place Binary Metadata Rewriting for Multi-Gigabyte Shards",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14385,
+          "title": "Multi-Shard Symlink Invariant Validation for Decoupled Quantized Models",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T06:18:47.480Z",
+      "verified_at": "2026-12-16T09:50:18.190Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -483000,14 +483021,19 @@
       "slug": "anshpay-simbox",
       "platform": "github",
       "source_url": "https://github.com/anshpay/simbox",
-      "source_version": "deb97480",
-      "content_hash": "2ed0faa03346379565e31165beed942efcd75e73b23ec1bad25ec994d6b59777",
+      "source_version": "c1c11bc3",
+      "content_hash": "b53534c41af1b900e6d477e0f4d97e73dbdc278eef7f093ba1b69944c2f8bab3",
       "dossier_path": "07_PROJECT_LEARNING/anshpay-simbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/anshpay-simbox-learnings.md",
       "promoted_rules": [
         {
           "number": 13602,
           "title": "harden live simulator CLI timeouts, open-ui Xcode lookup, and optimize reporting",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14381,
+          "title": "restore socket timeout and bound reads strictly to deadline",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -483016,7 +483042,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T04:36:43.303Z",
+      "verified_at": "2026-12-16T09:47:05.981Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -483058,10 +483084,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anshpay-simbox-architecture-intelligence-anshpay-simbox-core-invariants.md",
       "title": "Architecture Intelligence: anshpay/simbox Core Invariants",
       "repository": "anshpay/simbox",
-      "source_version": "deb97480",
-      "content_hash": "d8e48c26398f781d6062309a65a5aeed12a5a1ec46147640761a4c94d9914313",
+      "source_version": "c1c11bc3",
+      "content_hash": "73c58a91177e1c2a501774631e3685c8a18ac7fc35bfd6c90ad48b31b1ec164a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T04:36:44.720Z"
+      "persisted_at": "2026-12-16T09:47:07.052Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-anshpay-simbox": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-anshpay-simbox",
@@ -483082,10 +483108,10 @@
       "relative_path": "08_VERIFICATION/anshpay-simbox-verification-protocol-empirical-defect-shield-for-anshpay-simbox.md",
       "title": "Verification Protocol: Empirical Defect Shield for anshpay/simbox",
       "repository": "anshpay/simbox",
-      "source_version": "deb97480",
-      "content_hash": "86f014a355d7b83b692544ad28a4b27734e48872d983b42c7bbcd087e0d7eba5",
+      "source_version": "c1c11bc3",
+      "content_hash": "5ac395506704edf4d9064fcc860ce53db92421c1daa151d979785f4cfbb2f474",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T04:36:45.470Z"
+      "persisted_at": "2026-12-16T09:47:07.413Z"
     },
     "rule-13603": {
       "learning_id": "rule-13603",
@@ -483159,9 +483185,9 @@
       "title": "Architecture Intelligence: anshpay-simbox-learnings Core Invariants",
       "repository": "anshpay-simbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2db01db7e181e2de31a77d880abab4e1756bd7511e470552c79e3968c9b6ea8",
+      "content_hash": "d5046d03c2aca473402ba9ee2df4a82e61529bd95a4164a239dd7ad013d615dd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T04:37:43.888Z"
+      "persisted_at": "2026-12-16T09:51:43.219Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-anshpay-simbox-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-anshpay-simbox-learnings",
@@ -483183,9 +483209,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for anshpay-simbox-learnings",
       "repository": "anshpay-simbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "28585b49ae4af65b4c6456988e4526ae5f77044bd0fd1f2e90264e24bd3dc35f",
+      "content_hash": "087a6115264a9759af658a5e065c8be50ff797a58f163c6108d793716707c9c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T04:37:44.696Z"
+      "persisted_at": "2026-12-16T09:51:43.554Z"
     },
     "candidate_directive-build-bump-go-to-1-27-5": {
       "item_id": "candidate_directive-build-bump-go-to-1-27-5",
@@ -512487,6 +512513,358 @@
       "content_hash": "43bcbc50ad4ef6f7c90fc6e62fa6fab40ab94841d976b1ddd057c146abb751b4",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T09:35:03.658Z"
+    },
+    "rule-14381": {
+      "learning_id": "rule-14381",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14381,
+      "title": "restore socket timeout and bound reads strictly to deadline",
+      "source_url": "https://github.com/anshpay/simbox",
+      "source_version": "c1c11bc3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T09:47:05.981Z"
+    },
+    "candidate_directive-restore-socket-timeout-and-bound-reads-strictly-to-deadline": {
+      "item_id": "candidate_directive-restore-socket-timeout-and-bound-reads-strictly-to-deadline",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-53SG-restore-socket-timeout-and-bound-reads-strictly-to-deadline.md",
+      "title": "restore socket timeout and bound reads strictly to deadline",
+      "repository": "anshpay/simbox",
+      "source_version": "c1c11bc3",
+      "content_hash": "637055a6539f246a5ace50a7e561d05d0fbce4bfb59cb04b982977f832ac9852",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T09:47:06.737Z"
+    },
+    "rule-14382": {
+      "learning_id": "rule-14382",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14382,
+      "title": "panic in move error reporting",
+      "source_url": "https://github.com/opentofu/opentofu",
+      "source_version": "b606da9f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T09:47:08.665Z"
+    },
+    "candidate_directive-panic-in-move-error-reporting": {
+      "item_id": "candidate_directive-panic-in-move-error-reporting",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-55TY-panic-in-move-error-reporting.md",
+      "title": "panic in move error reporting",
+      "repository": "opentofu/opentofu",
+      "source_version": "b606da9f",
+      "content_hash": "6a2b20c6d9108200bdfa41d7b00a54b1bb9eb3c9f39b4375a29f154071cbfaac",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T09:47:09.383Z"
+    },
+    "rule-14383": {
+      "learning_id": "rule-14383",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14383,
+      "title": "Allow a fresh Checkstyle cache for complete XML reports",
+      "source_url": "https://github.com/apache/shardingsphere",
+      "source_version": "9311d86e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T09:47:13.542Z"
+    },
+    "candidate_directive-allow-a-fresh-checkstyle-cache-for-complete-xml-reports": {
+      "item_id": "candidate_directive-allow-a-fresh-checkstyle-cache-for-complete-xml-reports",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-59M1-allow-a-fresh-checkstyle-cache-for-complete-xml-reports.md",
+      "title": "Allow a fresh Checkstyle cache for complete XML reports",
+      "repository": "apache/shardingsphere",
+      "source_version": "9311d86e",
+      "content_hash": "5b2938fe9d5fc778c1e3ce2eef3260840113197e8c82c9587d3f6fb3291c151f",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-16T09:47:14.282Z"
+    },
+    "rule-14384": {
+      "learning_id": "rule-14384",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14384,
+      "title": "In-Place Binary Metadata Rewriting for Multi-Gigabyte Shards",
+      "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T09:50:18.190Z"
+    },
+    "rule-14385": {
+      "learning_id": "rule-14385",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14385,
+      "title": "Multi-Shard Symlink Invariant Validation for Decoupled Quantized Models",
+      "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T09:50:18.190Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-technical-construction-inte.md",
+      "title": "Technical Construction Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF Core Invariants",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
+      "content_hash": "f4431d29d3736a25e3c08a663ca02a27719350afcc1a5434e07ece6dd8469d4a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T09:50:19.188Z"
+    },
+    "agent_contract-agent-contract-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-autonomous-spec": {
+      "item_id": "agent_contract-agent-contract-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-autonomous-spec",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-agent-contract-ista-daslab-.md",
+      "title": "Agent Contract: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF Autonomous Specialist Persona",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
+      "content_hash": "e4b4337280dd2420a3e7e161421fce7c3ce405081c3dd3859d9c247ea9540ac7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T09:50:19.529Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-ista-daslab-deepseek-v4-1-flas": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ista-daslab-deepseek-v4-1-flas",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-verification-protocol-empir.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
+      "content_hash": "72cacd83c3f585159d290e172605e56d2df08a70ccc5aae86073c61103ec5dd3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T09:50:19.775Z"
+    },
+    "learn-huggingface-fishaudio-realtime1-mini-thinker": {
+      "learning_id": "learn-huggingface-fishaudio-realtime1-mini-thinker",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "fishaudio/realtime1-mini-thinker",
+      "repository": "fishaudio/realtime1-mini-thinker",
+      "slug": "hf-fishaudio-realtime1-mini-thinker",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+      "source_version": "hf-fishaudio-realtime1-mini-thinker",
+      "content_hash": "89e04bf780d9c591b988213a69c9ab1279a2931e3c87314765835f2ba5facf52",
+      "dossier_path": "07_PROJECT_LEARNING/hf-fishaudio-realtime1-mini-thinker-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-fishaudio-realtime1-mini-thinker-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 14386,
+          "title": "Causal Mel-Spectrogram Streaming Framing",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14387,
+          "title": "Multi-Turn Scratchpad State Compaction Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-16T09:51:01.949Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-14386": {
+      "learning_id": "rule-14386",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14386,
+      "title": "Causal Mel-Spectrogram Streaming Framing",
+      "source_url": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+      "source_version": "hf-fishaudio-realtime1-mini-thinker",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T09:51:01.949Z"
+    },
+    "rule-14387": {
+      "learning_id": "rule-14387",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14387,
+      "title": "Multi-Turn Scratchpad State Compaction Invariant",
+      "source_url": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+      "source_version": "hf-fishaudio-realtime1-mini-thinker",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T09:51:01.949Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-fishaudio-realtime1-mini-thinker-core-invari": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-fishaudio-realtime1-mini-thinker-core-invari",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-fishaudio-realtime1-mini-thinker-technical-construction-intelligence-fishaudi.md",
+      "title": "Technical Construction Intelligence: fishaudio/realtime1-mini-thinker Core Invariants",
+      "repository": "fishaudio/realtime1-mini-thinker",
+      "source_version": "hf-fishaudio-realtime1-mini-thinker",
+      "content_hash": "522a6722eca5d4244c4329955ce6e28d0390abd7033c3f5cffe0ff1ea46089e2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T09:51:02.930Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-fishaudio-realtime1-mini-think": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fishaudio-realtime1-mini-think",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-fishaudio-realtime1-mini-thinker-verification-protocol-empirical-defect-shiel.md",
+      "title": "Verification Protocol: Empirical Defect Shield for fishaudio/realtime1-mini-thinker",
+      "repository": "fishaudio/realtime1-mini-thinker",
+      "source_version": "hf-fishaudio-realtime1-mini-thinker",
+      "content_hash": "d22b5c966c48f976826426d7e2c3d3c10126b470e9f75fc20f876e856de49d4d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T09:51:03.258Z"
+    },
+    "candidate_directive-causal-mel-spectrogram-streaming-framing": {
+      "item_id": "candidate_directive-causal-mel-spectrogram-streaming-framing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AXE9-causal-mel-spectrogram-streaming-framing.md",
+      "title": "Causal Mel-Spectrogram Streaming Framing",
+      "repository": "hf-fishaudio-realtime1-mini-thinker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "257d90cd866d8352969a3c201616b78469870b75fb47a9fb7a00629735b21f9c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T09:51:38.386Z"
+    },
+    "candidate_directive-multi-turn-scratchpad-state-compaction-invariant": {
+      "item_id": "candidate_directive-multi-turn-scratchpad-state-compaction-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AXE9-multi-turn-scratchpad-state-compaction-invariant.md",
+      "title": "Multi-Turn Scratchpad State Compaction Invariant",
+      "repository": "hf-fishaudio-realtime1-mini-thinker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "86224437052c22e2a31002be850d712dc75eba9ecda4e4178d3e1c34e9be1730",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T09:51:38.725Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-fishaudio-realtime1-mini-thinker-learning": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-fishaudio-realtime1-mini-thinker-learning",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-fishaudio-realtime1-mini-thinker-learnings-technical-construction-intelligenc.md",
+      "title": "Technical Construction Intelligence: hf-fishaudio-realtime1-mini-thinker-learnings Core Invariants",
+      "repository": "hf-fishaudio-realtime1-mini-thinker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "30f8ea7c02bb2620ebb995a430c84a2fa7ae6f94c7ec7bcfac1298fa16b304c6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T09:51:39.062Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-fishaudio-realtime1-mini-th": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-fishaudio-realtime1-mini-th",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-fishaudio-realtime1-mini-thinker-learnings-verification-protocol-empirical-de.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-fishaudio-realtime1-mini-thinker-learnings",
+      "repository": "hf-fishaudio-realtime1-mini-thinker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "07254d2d496faedee7c3b705c4eab17605362ec9753bcc226a9ae79c28dd2bf9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T09:51:39.381Z"
+    },
+    "candidate_directive-in-place-binary-metadata-rewriting-for-multi-gigabyte-shards": {
+      "item_id": "candidate_directive-in-place-binary-metadata-rewriting-for-multi-gigabyte-shards",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AYU5-in-place-binary-metadata-rewriting-for-multi-gigabyte-shards.md",
+      "title": "In-Place Binary Metadata Rewriting for Multi-Gigabyte Shards",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c2c32f5c866e2e13a8446951a9e295bbb01eee8b261f90bb109fe5013e28779f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T09:51:40.254Z"
+    },
+    "candidate_directive-multi-shard-symlink-invariant-validation-for-decoupled-quantized-models": {
+      "item_id": "candidate_directive-multi-shard-symlink-invariant-validation-for-decoupled-quantized-models",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AYU5-multi-shard-symlink-invariant-validation-for-decoupled-quantized-models.md",
+      "title": "Multi-Shard Symlink Invariant Validation for Decoupled Quantized Models",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "397ffe4e03a0460953759259495e4d2b0cf4284ce7b7f6a22a39cd3add54355a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T09:51:40.596Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-technical-constru.md",
+      "title": "Technical Construction Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f60cb857065c9df5f8c418de0206a3bab9fd386814789c7e50a6a05951224652",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T09:51:40.932Z"
+    },
+    "agent_contract-agent-contract-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-au": {
+      "item_id": "agent_contract-agent-contract-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-au",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-agent-contract-hf.md",
+      "title": "Agent Contract: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Autonomous Specialist Persona",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3e4bfe400a55fe6712cc5bd7a44ea88247300078108b44a0db8632567468d70d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T09:51:41.249Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-ista-daslab-deepseek-v4-1-f": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-ista-daslab-deepseek-v4-1-f",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-verification-prot.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c2f3102fd6dd34b1c2ebed2944ea6f5e00c0fb4c9808dc4e7b3f75fdd01e88b0",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T09:51:41.538Z"
+    },
+    "candidate_directive-net-restore-socket-timeout-and-bound-reads-strictly-to-deadline": {
+      "item_id": "candidate_directive-net-restore-socket-timeout-and-bound-reads-strictly-to-deadline",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B0UK-net-restore-socket-timeout-and-bound-reads-strictly-to-deadline.md",
+      "title": "net): restore socket timeout and bound reads strictly to deadline",
+      "repository": "anshpay-simbox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "76078d961850c024af1500892d2f0e403718f1df17145ee424847ff9ce230aa7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T09:51:42.861Z"
     }
   },
   "ai-builder-brain": {

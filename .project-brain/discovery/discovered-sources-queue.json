@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T09:35:02.474Z",
+  "updated_at": "2026-12-16T09:51:42.025Z",
   "stats": {
-    "total_discovered": 19231,
-    "approved_pending_harvest": 18290,
+    "total_discovered": 19233,
+    "approved_pending_harvest": 18292,
     "harvested_count": 0,
     "rejected_count": 941,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18248,
+      "COMMUNITY_AND_EXPERT": 18250,
       "OFFICIAL_DOCUMENTATION": 560,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -416525,6 +416525,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/googleworkspace-cli-learnings.md",
         "fileName": "googleworkspace-cli-learnings.md"
+      }
+    },
+    "SRC-C57E45770949": {
+      "id": "SRC-C57E45770949",
+      "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+      "title": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T09:51:37.865Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-fishaudio-realtime1-mini-thinker-learnings.md",
+        "fileName": "hf-fishaudio-realtime1-mini-thinker-learnings.md"
+      }
+    },
+    "SRC-078E21D42F8B": {
+      "id": "SRC-078E21D42F8B",
+      "url": "https://app.coderabbit.ai/change-stack/anshpay/simbox/pull/102?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "title": "https://app.coderabbit.ai/change-stack/anshpay/simbox/pull/102?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T09:51:42.025Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/anshpay-simbox-learnings.md",
+        "fileName": "anshpay-simbox-learnings.md"
       }
     }
   }

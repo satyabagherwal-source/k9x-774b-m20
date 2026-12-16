@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "ff5f38e0",
+    "sourceVersion": "9311d86e",
     "license": "Apache-2.0",
-    "contentHash": "ba033a8c4e95404e5f60639fa455576967e5aaa0f1aa81c1a7bba84392211c02",
-    "lastHarvestedAt": "2026-12-15T04:14:34.408Z",
+    "contentHash": "e799081b6869cde8f40107cd3b568583cc1396ffcad95385833e3fedf2d43181",
+    "lastHarvestedAt": "2026-12-16T09:47:13.942Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {
@@ -6363,10 +6363,10 @@
     "repository": "opentofu/opentofu",
     "platform": "github",
     "sourceUrl": "https://github.com/opentofu/opentofu",
-    "sourceVersion": "48c49372",
+    "sourceVersion": "b606da9f",
     "license": "MPL-2.0",
-    "contentHash": "aedab402d34ddca37d5c9b5a5ae16554b156a42187358282991342eae11747aa",
-    "lastHarvestedAt": "2026-12-15T06:36:06.883Z",
+    "contentHash": "9d7fbffc1ccfb186b4a8f9db0f16b903e5a670a70aed304be42e0b490a794fdf",
+    "lastHarvestedAt": "2026-12-16T09:47:09.035Z",
     "learningId": "learn-github-opentofu-opentofu"
   },
   "surrealdb-surrealdb": {
@@ -10605,8 +10605,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "01d9ff52c1988cb233ee66a5589213268d0ce809c31a1a44212dd567444856e3",
-    "lastHarvestedAt": "2026-12-08T06:18:47.937Z",
+    "contentHash": "84e781c583b21f3850aa49cab5135ec191351acb8ec38b450e9e7885679403f2",
+    "lastHarvestedAt": "2026-12-16T09:50:18.552Z",
     "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf"
   },
   "hf-comfy-org-fibo-2.0": {
@@ -14713,10 +14713,10 @@
     "repository": "anshpay/simbox",
     "platform": "github",
     "sourceUrl": "https://github.com/anshpay/simbox",
-    "sourceVersion": "deb97480",
+    "sourceVersion": "c1c11bc3",
     "license": "MIT",
-    "contentHash": "2ed0faa03346379565e31165beed942efcd75e73b23ec1bad25ec994d6b59777",
-    "lastHarvestedAt": "2026-12-12T04:36:43.797Z",
+    "contentHash": "b53534c41af1b900e6d477e0f4d97e73dbdc278eef7f093ba1b69944c2f8bab3",
+    "lastHarvestedAt": "2026-12-16T09:47:06.353Z",
     "learningId": "learn-github-anshpay-simbox"
   },
   "pierridotite-mobile-agent-testers": {
@@ -14938,5 +14938,15 @@
     "contentHash": "9a48eaf1c24f80ae0420a940df324d6cbab806a1b8658c8d2d6cc28a68a4e324",
     "lastHarvestedAt": "2026-12-16T07:13:40.523Z",
     "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf"
+  },
+  "hf-fishaudio-realtime1-mini-thinker": {
+    "repository": "fishaudio/realtime1-mini-thinker",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+    "sourceVersion": "hf-fishaudio-realtime1-mini-thinker",
+    "license": "Open-Source",
+    "contentHash": "89e04bf780d9c591b988213a69c9ab1279a2931e3c87314765835f2ba5facf52",
+    "lastHarvestedAt": "2026-12-16T09:51:02.302Z",
+    "learningId": "learn-huggingface-fishaudio-realtime1-mini-thinker"
   }
 }

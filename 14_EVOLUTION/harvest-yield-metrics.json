@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T09:34:56.772Z",
-  "total_cycles_completed": 18238,
-  "total_learnings_persisted": 18238,
-  "total_rules_promoted": 15562,
+  "last_updated": "2026-12-16T09:51:02.309Z",
+  "total_cycles_completed": 18243,
+  "total_learnings_persisted": 18243,
+  "total_rules_promoted": 15569,
   "history": [
-    {
-      "timestamp": "2026-12-15T16:23:56.536Z",
-      "repository": "chaos-mesh/chaos-mesh",
-      "learningId": "learn-github-chaos-mesh-chaos-mesh",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T16:24:00.609Z",
-      "repository": "run-llama/llama_index",
-      "learningId": "learn-github-run-llama-llama_index",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T16:24:03.351Z",
-      "repository": "Bitterbot-AI/bitterbot-desktop",
-      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T16:36:05.300Z",
-      "repository": "urllib3/urllib3",
-      "learningId": "learn-github-urllib3-urllib3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T16:36:08.555Z",
-      "repository": "superhighfives/pika",
-      "learningId": "learn-github-superhighfives-pika",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T16:36:14.274Z",
       "repository": "aleo-labs-protocol/snarkOS",
@@ -1403,6 +1368,41 @@
       "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
       "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T09:47:06.361Z",
+      "repository": "anshpay/simbox",
+      "learningId": "learn-github-anshpay-simbox",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T09:47:09.042Z",
+      "repository": "opentofu/opentofu",
+      "learningId": "learn-github-opentofu-opentofu",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T09:47:13.949Z",
+      "repository": "apache/shardingsphere",
+      "learningId": "learn-github-apache-shardingsphere",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T09:50:18.558Z",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T09:51:02.309Z",
+      "repository": "fishaudio/realtime1-mini-thinker",
+      "learningId": "learn-huggingface-fishaudio-realtime1-mini-thinker",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

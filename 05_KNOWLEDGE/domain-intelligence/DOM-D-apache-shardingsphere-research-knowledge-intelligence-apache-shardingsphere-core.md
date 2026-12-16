@@ -4,24 +4,24 @@
 {
   "source_repository": "apache/shardingsphere",
   "source_url": "https://github.com/apache/shardingsphere",
-  "source_version": "355bc5b6",
+  "source_version": "9311d86e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T00:12:26.456Z",
+  "timestamp": "2026-12-16T09:47:14.281Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-shardingsphere",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `355bc5b6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T00:12:26.456Z`  
+> **Provenance**: Harvested from [apache/shardingsphere](https://github.com/apache/shardingsphere) (Revision: `9311d86e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T09:47:14.281Z`  
 > **Learning ID**: `learn-github-apache-shardingsphere`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache/shardingsphere:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T00:12:23.918Z  
+> **Harvest Timestamp**: 2026-12-16T09:47:12.259Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1448,15 +1448,13 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40621** (2026-12-13): **Fix missing-user error message in privilege checks**
+- **Issue #40635** (2026-12-15): **Allow a fresh Checkstyle cache for complete XML reports**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > ### Summary  Both dialects throw the same exception when a user cannot be found. The original message incorrectly said that the user existed. The fix updates the shared exception constructor, and the existing openGauss test verifies the full message.  ### Result  Review Result: Mergeable  Two independent reviews and the final validation are complete. The reviews found no blocking issues.  ### Evidence  The shared exception retains its original type and throw conditions, SQLSTATE `42S02`, and vendor error code `10007`. All 13 tests across the two privilege checkers passed.  ### Coverage  The review covered the two local string changes against baseline `68aece64691` and the missing-user path in both dialects. Style checks covered both modified files.
+  > ### Summary  The fix is warranted. A successful Checkstyle run with a warm cache can omit per-file entries from its XML report, leading to repeated verification. Checks that require complete XML use a separate cache and retain the existing file scope and failure criteria.  ### Result  Review Result: Mergeable  Both repositories completed two independent reviews with no outstanding issues.  ### Evidence  In each repository, a single parallel Maven invocation produced both expected XML file entries and preserved the default caches. The default effective Maven configurations matched before and after the change across 448 ShardingSphere projects and 800 dbplus-engine projects. Spotless, Apache RAT, policy validation, and all 260 source-read checks per repository passed.  ### Coverage  The local code correctness review covered two changed files in each repository, against ShardingSphere baseline `b6a9215ec3be` and dbplus-engine baseline `ca9aebd70855`. Runtime verification of the separate c
 
-- **Issue #40620** (2026-12-13): **Fix PostgreSQL and openGauss RowDescription type lengths**
+- **Issue #40634** (2026-12-15): **Preserve exclusive lower bounds in Pipeline estimated integer splits**
   *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > ### Summary  PR #40620 fixes PostgreSQL and openGauss RowDescription packets that reported JDBC display width as the protocol type size. Query and Describe now share one type-length mapping, so the reported length matches the emitted OID. Both test argument lists identified in the previous review now meet the repository’s line-length rule.  ### Result  Review Result: Mergeable  Both previous findings are resolved. No blocking issues remain.  ### Evidence  All 89 focused tests passed. Spotless and Checkstyle passed for all eight changed files.  ### Coverage  Reviewed all eight changed files at public head `15ee24da121`. This review covers code correctness and local verification. Remote CI was outside its scope.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1473,399 +1471,89 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `355bc5b6` (2026-12-13)
-**Commit Message**: Fix missing-user error message in privilege checks (#40621)
+### Incident Patch 1: `9311d86e` (2026-12-15)
+**Commit Message**: Allow a fresh Checkstyle cache for complete XML reports (#40635)
 
-**File**: `database/connector/core/src/main/java/org/apache/shardingsphere/database/connector/core/exception/MissingRequiredUserException.java` (modified, +1/-1)
+**File**: `.codex/skills/code-implementation/references/verification.md` (modified, +4/-0)
 ```diff
-@@ -28,6 +28,6 @@ public final class MissingRequiredUserException extends MetaDataSQLException {
-     private static final long serialVersionUID = -656859547059598488L;
-     
-     public MissingRequiredUserException(final String username) {
--        super(XOpenSQLState.NOT_FOUND, 7, "User '%s' does exist", username);
-+        super(XOpenSQLState.NOT_FOUND, 7, "User '%s' does not exist", username);
-     }
- }
+@@ -47,6 +47,10 @@ After the last code-affecting action and before the applicable pre-handoff revie
+ 
+ After the last file-changing action and before the applicable pre-handoff review, run Apache RAT when applicable.
+ 
++When Checkstyle XML must list every checked file, add `-Dcheckstyle.cache.file.name=<unused-basename>` to the first Maven command that runs `checkstyle:check` with `-Pcheck`.
++Choose a filename that is absent from every selected module's build directory because Checkstyle can omit cached clean files from the XML.
++Compare the reported paths with the exact expected file set.
++
+ 1. Run `./mvnw apache-rat:check -Pcheck -T1C` from the repository root when the task adds a file that is not unambiguously excluded by an existing `src/resources/rat.txt` pattern, changes a license header, changes RAT/POM configuration, or explicitly requires CI-equivalent verification. When every new file matches an explicit existing RAT exclusion, record each exact path and matching pattern and skip full RAT; an ambiguous match requires RAT. A nonzero or inconclusive required result blocks review and handoff; fix only in-scope violations.
+ 2. Resolve the exact task-changed files governed by Spotless or Checkstyle and their smallest owning Maven project sets. When both tools govern the same owner set, run them once with both exact filters: `./mvnw -pl <explicit-owner-set> -DspotlessFiles='<comma-separated exact absolute-path regular expressions>' -Dcheckstyle.includes='<comma-separated source-root-relative task files>' -Dcheckstyle.includeResources=false -Dcheckstyle.includeTestResources=false spotless:check checkstyle:check -Pcheck -T1C`. When the owner sets differ or only one tool applies, run the applicable goal with the same exact filter in a separate narrow command. Construct Spotless expressions from the current workspace and task path without hard-coding a local workspace path, and ensure every filter selects only allowlisted files.
+ 3. Run `spotless:apply` only after `spotless:check` reports an in-scope formatting failure and the user authorizes every file it can modify. Inspect every resulting hunk and rerun the same `spotless:check`; do not use a modifying formatter as the default verification path.
 ```
 
-**File**: `database/connector/dialect/opengauss/src/test/java/org/apache/shardingsphere/database/connector/opengauss/checker/OpenGaussDatabasePrivilegeCheckerTest.java` (modified, +1/-1)
+**File**: `pom.xml` (modified, +4/-0)
 ```diff
-@@ -68,7 +68,7 @@ void assertCheckWithPipelinePrivilegeRole(final String name, final String userna
-     void assertCheckWhenUserMissing() {
-         MissingRequiredUserException actual = assertThrows(MissingRequiredUserException.class,
-                 () -> checker.check(mockPipelineDataSource("ghost", false, "f", "f", "f"), PrivilegeCheckType.PIPELINE));
--        assertThat(actual.getMessage(), is("User 'ghost' does exist"));
-+        assertThat(actual.getMessage(), is("User 'ghost' does not exist"));
-     }
-     
-     @Test
+@@ -1447,6 +1447,9 @@
+         </profile>
+         <profile>
+             <id>check</id>
++            <properties>
++                <checkstyle.cache.file.name>checkstyle-cachefile</checkstyle.cache.file.name>
++            </properties>
+             <build>
+                 <pluginManagement>
+                     <plugins>
+@@ -1536,6 +1539,7 @@
+                         <plugin>
+                             <artifactId>maven-checkstyle-plugin</artifactId>
+                             <configuration>
++                                <cacheFile>${project.build.directory}/${checkstyle.cache.file.name}</cacheFile>
+                                 <consoleOutput>true</consoleOutput>
+                                 <failOnViolation>true</failOnViolation>
+                                 <failsOnError>true</failsOnError>
 ```
 
 ---
 
-### Incident Patch 2: `68aece64` (2026-12-13)
-**Commit Message**: Fix PostgreSQL and openGauss RowDescription type lengths (#40620)
+### Incident Patch 2: `911a72fe` (2026-12-15)
+**Commit Message**: Refine scoped agent and review handoffs (#40633)
 
-* Fix PostgreSQL and openGauss RowDescription type lengths
-
-* Fix PostgreSQL and openGauss RowDescription type lengths
-
-**File**: `proxy/frontend/dialect/opengauss/src/main/java/org/apache/shardingsphere/proxy/frontend/opengauss/command/query/simple/OpenGaussComQueryExecutor.java` (modified, +2/-6)
+**File**: `.codex/context/token-efficiency.md` (modified, +6/-0)
 ```diff
-@@ -34,7 +34,6 @@
- import org.apache.shardingsphere.proxy.backend.handler.ProxyBackendHandler;
- import org.apache.shardingsphere.proxy.backend.handler.ProxyBackendHandlerFactory;
- import org.apache.shardingsphere.proxy.backend.handler.ProxySQLComQueryParser;
--import org.apache.shardingsphere.proxy.backend.postgresql.response.header.query.PostgreSQLQueryHeaderBuilder;
- import org.apache.shardingsphere.proxy.backend.response.header.ResponseHeader;
- import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeader;
- import org.apache.shardingsphere.proxy.backend.response.header.query.QueryResponseHeader;
-@@ -43,6 +42,7 @@
- import org.apache.shardingsphere.proxy.frontend.command.executor.QueryCommandExecutor;
- import org.apache.shardingsphere.proxy.frontend.command.executor.ResponseType;
- import org.apache.shardingsphere.proxy.frontend.postgresql.command.PortalContext;
-+import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.PostgreSQLColumnDescriptionBuilder;
- import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.PostgreSQLCommand;
- import org.apache.shardingsphere.sql.parser.statement.core.segment.dal.VariableAssignSegment;
- import org.apache.shardingsphere.sql.parser.statement.core.statement.SQLStatement;
-@@ -95,11 +95,7 @@ private Collection<PostgreSQLColumnDescription> createColumnDescriptions(final Q
-         Collection<PostgreSQLColumnDescription> result = new LinkedList<>();
-         int columnIndex = 0;
-         for (QueryHeader each : queryResponseHeader.getQueryHeaders()) {
--            int currentColumnIndex = ++columnIndex;
--            Integer typeOID = (Integer) each.getProtocolAttributes().get(PostgreSQLQueryHeaderBuilder.TYPE_OID);
--            result.add(null == typeOID
--                    ? new PostgreSQLColumnDescription(each.getColumnLabel(), currentColumnIndex, each.getColumnType(), each.getColumnLength(), each.getColumnTypeName())
--                    : new PostgreSQLColumnDescription(each.getColumnLabel(), currentColumnIndex, typeOID, each.getColumnLength(), PostgreSQLValueFormat.TEXT.getCode()));
-+            result.add(PostgreSQLColumnDescriptionBuilder.build(each, ++columnIndex, PostgreSQLValueFormat.TEXT));
-         }
-         return result;
-     }
-```
-
-**File**: `proxy/frontend/dialect/opengauss/src/test/java/org/apache/shardingsphere/proxy/frontend/opengauss/command/query/simple/OpenGaussComQueryExecutorTest.java` (modified, +3/-0)
-```diff
-@@ -120,10 +120,13 @@ void assertExecuteQueryReturnsRowDescription() throws SQLException, ReflectiveOp
-         PostgreSQLColumnDescription actualColumn = (PostgreSQLColumnDescription) actualColumns.get(0);
-         assertThat(actualColumn.getColumnName(), is("label"));
-         assertThat(actualColumn.getColumnIndex(), is(1));
-+        assertThat(actualColumn.getTypeOID(), is(18));
-+        assertThat(actualColumn.getColumnLength(), is(1));
-         PostgreSQLColumnDescription actualCompositeColumn = (PostgreSQLColumnDescription) actualColumns.get(1);
-         assertThat(actualCompositeColumn.getColumnName(), is("composite_label"));
-         assertThat(actualCompositeColumn.getColumnIndex(), is(2));
-         assertThat(actualCompositeColumn.getTypeOID(), is(2249));
-+        assertThat(actualCompositeColumn.getColumnLength(), is(-1));
-     }
-     
-     @Test
-```
-
-**File**: `proxy/frontend/dialect/postgresql/src/main/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/PostgreSQLColumnDescriptionBuilder.java` (modified, +35/-3)
-```diff
-@@ -21,6 +21,7 @@
- import lombok.NoArgsConstructor;
- import org.apache.shardingsphere.database.protocol.postgresql.constant.PostgreSQLValueFormat;
- import org.apache.shardingsphere.database.protocol.postgresql.packet.command.query.PostgreSQLColumnDescription;
-+import org.apache.shardingsphere.database.protocol.postgresql.packet.command.query.extended.PostgreSQLBinaryColumnType;
- import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
- import org.apache.shardingsphere.proxy.backend.postgresql.response.header.query.PostgreSQLQueryHeaderBuilder;
- import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeader;
-@@ -43,8 +44,39 @@ public final class PostgreSQLColumnDescriptionBuilder {
-     public static PostgreSQLColumnDescription build(final QueryHeader queryHeader, final int columnIndex, final PostgreSQLValueFormat valueFormat) {
-         Integer typeOID = (Integer) queryHeader.getProtocolAttributes().get(PostgreSQLQueryHeaderBuilder.TYPE_OID);
-         return PostgreSQLValueFormat.TEXT == valueFormat && null != typeOID
--                ? new PostgreSQLColumnDescription(queryHeader.getColumnLabel(), columnIndex, typeOID, queryHeader.getColumnLength(), valueFormat.getCode())
--                : new PostgreSQLColumnDescription(queryHeader.getColumnLabel(), columnIndex, queryHeader.getColumnType(), queryHeader.getColumnLength(), queryHeader.getColumnTypeName(),
--                        valueFormat.getCode());
-+                ? new PostgreSQLColumnDescription(queryHeader.getColumnLabel(), columnIndex, typeOID, -1, valueFormat.getCode())
-+                : new PostgreSQLColumnDescription(queryHeader.getColumnLabel(), columnIndex, queryHeader.getColumnType(), getTypeLength(queryHeader.getColumnType(), queryHeader.getColumnTypeName()),
-+                        queryHeader.getColumnTypeName(), valueFormat.getCode());
-+    }
-+    
-+    /**
-+     * Get the protocol storage length for a mapped JDBC type.
-+     *
-+     * @param jdbcType JDBC column type
-+     * @param typeName database column type name, or an empty string when unavailable
-+     * @return type length in bytes, or -1 for a variable-length type
-+     */
-+    @HighFrequencyInvocation
-+    public static int getTypeLength(final int jdbcType, final String typeName) {
-+        switch (PostgreSQLBinaryColumnType.valueOfJDBCType(jdbcType, typeName)) {
-+            case BOOL:
-+            case CHAR:
-+                return 1;
-+            case INT2:
-+                return 2;
-+            case INT4:
-+            case FLOAT4:
-+            case DATE:
-+                return 4;
-+            case INT8:
-+            case FLOAT8:
-+            case TIME:
-+            case TIMESTAMP:
-+                return 8;
-+            case UUID:
-+                return 16;
-+            default:
-+                return -1;
-+        }
-     }
- }
-```
-
-**File**: `proxy/frontend/dialect/postgresql/src/main/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/extended/describe/PostgreSQLComDescribeExecutor.java` (modified, +6/-14)
-```diff
-@@ -41,6 +41,7 @@
- import org.apache.shardingsphere.proxy.backend.session.ConnectionSession;
- import org.apache.shardingsphere.proxy.frontend.command.executor.CommandExecutor;
- import org.apache.shardingsphere.proxy.frontend.postgresql.command.PortalContext;
-+import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.PostgreSQLColumnDescriptionBuilder;
- import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.extended.PostgreSQLPreparedStatementMetadataFactory;
- import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.extended.PostgreSQLPreparedStatementParameterTypeResolver;
- import org.apache.shardingsphere.proxy.frontend.postgresql.command.query.extended.PostgreSQLServerPreparedStatement;
-@@ -225,16 +226,7 @@ private PostgreSQLColumnDescription convertExpressionToDescription(final Express
-     }
-     
-     private int estimateColumnLength(final int jdbcType) {
--        switch (jdbcType) {
--            case Types.SMALLINT:
--                return 2;
--            case Types.INTEGER:
--                return 4;
--            case Types.BIGINT:
--                return 8;
--            default:
--                return -1;
--        }
-+        return PostgreSQLColumnDescriptionBuilder.getTypeLength(jdbcType, "");
-     }
-     
-     private Map<Integer, Integer> loadColumnTypeOIDs(final PostgreSQLServerPreparedStatement preparedStatement, final int expectedColumnCount) throws SQLException {
-@@ -271,12 +263,12 @@ private void populateColumnTypes(final PostgreSQLServerPreparedStatement logicPr
-         for (int columnIndex = 1; columnIndex <= columnCount; columnIndex++) {
-             String columnName = resultSetMetaData.getColumnName(columnIndex);
-             int columnType = resultSetMetaData.getColumnType(columnIndex);
--            int columnLength = resultSetMetaData.getColumnDisplaySize(columnIndex);
-             String columnTypeName = resultSetMetaData.getColumnTypeName(columnIndex);
-+            int columnLength = PostgreSQLColumnDescriptionBuilder.getTypeLength(columnType, columnTypeName);
-             Integer typeOID = columnTypeOIDs.get(columnIndex);
-             columnDescriptions.add(null == typeOID
-                     ? new PostgreSQLColumnDescription(columnName, columnIndex, columnType, columnLength, columnTypeName)
--                    : new PostgreSQLColumnDescription(columnName, columnIndex, typeOID, columnLength, PostgreSQLValueFormat.TEXT.getCode()));
-+                    : new PostgreSQLColumnDescription(columnName, columnIndex, typeOID, -1, PostgreSQLValueFormat.TEXT.getCode()));
-         }
-         logicPreparedStatement.setRowDescription(new PostgreSQLRowDescriptionPacket(columnDescriptions));
-     }
-@@ -289,8 +281,8 @@ private void applyColumnTypeOIDs(final List<PostgreSQLColumnDescription> columnD
-             Integer typeOID = columnTypeOIDs.get(columnIndex);
-             if (null != typeOID) {
-                 PostgreSQLColumnDescription columnDescription = columnDescriptions.get(columnIndex - 1);
--                columnDescriptions.set(columnIndex - 1, new PostgreSQLColumnDescription(
--                        columnDescription.getColumnName(), columnDescription.getColumnIndex(), typeOID, columnDescription.getColumnLength(), columnDescription.getDataFormat()));
-+                columnDescriptions.set(columnIndex - 1, new PostgreSQLColumnDescription(columnDescription.getColumnName(), columnDescription.getColumnIndex(), typeOID, -1,
-+                        columnDescription.getDataFormat()));
-             }
-         }
-     }
-```
-
-**File**: `proxy/frontend/dialect/postgresql/src/test/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/PostgreSQLColumnDescriptionBuilderTest.java` (added, +84/-0)
-```diff
-@@ -0,0 +1,84 @@
-+/*
-+ * Licensed to the Apache Software Foundation (ASF) under one or more
-+ * contributor license agreements.  See the NOTICE file distributed with
-+ * this work for additional information regarding copyright ownership.
-+ * The ASF licenses this file to You under the Apache License, Version 2.0
-+ * (the "License"); you may not use this file except in compliance with
-+ * the License.  You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
+@@ -54,6 +54,12 @@ exit "$rc"
+ - Prefer read-only queries and bound rows, columns, object names, and metadata filters. Avoid `SELECT *` without a specific reason.
+ - Wrap unbounded rows, metadata, diagnostics, and broad `SHOW` output. A database write requires its purpose, exact impact, rollback plan, and explicit confirmation.
+ 
++## Subagent Handoffs
 +
-+package org.apache.shardingsphere.proxy.frontend.postgresql.command.query;
++When a subagent can complete a scoped task from a focused handoff, start it without inherited conversation history if the launcher supports it.
++Provide the objective, authorized scope, exact candidate or other inputs, and references to the required evidence.
++Include any earlier decisions needed to complete the task and identify their sources.
 +
-+import org.apache.shardingsphere.database.protocol.postgresql.constant.PostgreSQLValueFormat;
-+import org.apache.shardingsphere.database.protocol.postgresql.packet.command.query.PostgreSQLColumnDescription;
-+import org.apache.shardingsphere.proxy.backend.postgresql.response.header.query.PostgreSQLQueryHeaderBuilder;
-+import org.apache.shardingsphere.proxy.backend.response.header.query.QueryHeader;
-+import org.junit.jupiter.params.ParameterizedTest;
-+import org.junit.jupiter.params.provider.Arguments;
-+import org.junit.jupiter.params.provider.MethodSource;
-+
-+import java.sql.Types;
-+import java.util.stream.Stream;
-+
-+import static org.hamcrest.MatcherAssert.assertThat;
-+import static org.hamcrest.Matchers.is;
-+
-+class PostgreSQLColumnDescriptionBuilderTest {
-+    
-+    @ParameterizedTest(name = "{1} in {4}")
-+    @MethodSource("columnTypes")
-+    void assertBuildWithColumnType(final int jdbcType, final String typeName, final int expectedOID, final int expectedLength, final PostgreSQLValueFormat valueFormat) {
-+        QueryHeader header = new QueryHeader("", "", "foo_label", "foo_column", jdbcType, typeName, 32, 0, false, false, false, false);
-+        PostgreSQLColumnDescription actual = PostgreSQLColumnDescriptionBuilder.build(header, 1, valueFormat);
-+        assertThat(actual.getColumnName(), is("foo_label"));
-+        assertThat(actual.getColumnIndex(), is(1));
-+        assertThat(actual.getTypeOID(), is(expectedOID));
-+        assertThat(actual.getColumnLength(), is(expectedLength));
-+        assertThat(actual.getTypeModifier(), is(-1));
-+        assertThat(actual.getDataFormat(), is(valueFormat.getCode()));
-+    }
-+    
-+    private static Stream<Arguments> columnTypes() {
-+        return Stream.of(
-+                Arguments.of(Types.BOOLEAN, "bool", 16, 1, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.CHAR, "char", 18, 1, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.SMALLINT, "int2", 21, 2, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.INTEGER, "int4", 23, 4, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.INTEGER, "int4", 23, 4, PostgreSQLValueFormat.BINARY),
-+                Arguments.of(Types.REAL, "float4", 700, 4, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.DATE, "date", 1082, 4, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.BIGINT, "int8", 20, 8, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.DOUBLE, "float8", 701, 8, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.TIME, "time", 1083, 8, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.TIMESTAMP, "timestamp", 1114, 8, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.OTHER, "uuid", 2950, 16, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.VARCHAR, "varchar", 1043, -1, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.VARCHAR, "varchar", 1043, -1, PostgreSQLValueFormat.BINARY),
-+                Arguments.of(Types.NUMERIC, "numeric", 1700, -1, PostgreSQLValueFormat.TEXT),
-+                Arguments.of(Types.ARRAY, "_int4", 1007, -1, PostgreSQLValueFormat.TEXT));
-+    }
-+    
-+    @ParameterizedTest(name = "{0} in {1}")
-+    @MethodSource("nativeTypes")
-+    void assertBuildWithNativeType(final int typeOID, final PostgreSQLValueFormat valueFormat, final int expectedOID) {
-+        QueryHeader header = new QueryHeader("", "", "foo_label", "foo_column", Types.STRUCT, "record", 32, 0, false, false, false, false);
-+        header.getProtocolAttributes().put(PostgreSQLQueryHeaderBuilder.TYPE_OID, typeOID);
-+        PostgreSQLColumnDescription actual = PostgreSQLColumnDescriptionBuilder.build(header, 1, valueFormat);
-+        assertThat(actual.getTypeOID(), is(expectedOID));
-+        assertThat(actual.getColumnLength(), is(-1));
-+        assertThat(actual.getTypeModifier(), is(-1));
-+        assertThat(actual.getDataFormat(), is(valueFormat.getCode()));
-+    }
-+    
-+    private static Stream<Arguments> nativeTypes() {
-+        return Stream.of(
+ ## Structured Output Constraints
+ 
+ Apply this section only to large analysis, review, handoff, or repeated evidence output.
 ```
 
-**File**: `proxy/frontend/dialect/postgresql/src/test/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/extended/PortalTest.java` (modified, +2/-0)
+**File**: `.codex/skills/review-pr/references/review-coordination.md` (modified, +3/-0)
 ```diff
-@@ -158,8 +158,10 @@ void assertExecuteSelectStatementAndReturnAllRows() throws SQLException, Reflect
-         PostgreSQLColumnDescription textColumnDescription = columnDescriptionIterator.next();
-         PostgreSQLColumnDescription binaryColumnDescription = columnDescriptionIterator.next();
-         assertThat(textColumnDescription.getTypeOID(), is(2249));
-+        assertThat(textColumnDescription.getColumnLength(), is(-1));
-         assertThat(textColumnDescription.getDataFormat(), is(PostgreSQLValueFormat.TEXT.getCode()));
-         assertThat(binaryColumnDescription.getTypeOID(), is(PostgreSQLBinaryColumnType.VARCHAR.getValue()));
-+        assertThat(binaryColumnDescription.getColumnLength(), is(-1));
-         assertThat(binaryColumnDescription.getDataFormat(), is(PostgreSQLValueFormat.BINARY.getCode()));
-         List<DatabasePacket> actualPackets = portal.execute(0);
-         assertThat(actualPackets.size(), is(3));
-```
-
-**File**: `proxy/frontend/dialect/postgresql/src/test/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/extended/describe/PostgreSQLComDescribeExecutorTest.java` (modified, +85/-13)
-```diff
-@@ -461,21 +461,91 @@ void assertDescribeSelectPreparedStatement() throws SQLException {
-         verify(mockPayload).writeInt4(PostgreSQLBinaryColumnType.INT4.getValue());
-         PostgreSQLRowDescriptionPacket actualRowDescription = (PostgreSQLRowDescriptionPacket) actualPacketsIterator.next();
-         List<PostgreSQLColumnDescription> actualColumnDescriptions = getColumnDescriptions(actualRowDescription);
--        List<PostgreSQLColumnDescription> expectedColumnDescriptions = Arrays.asList(
--                new PostgreSQLColumnDescription("id", 1, 2249, 11, PostgreSQLValueFormat.TEXT.getCode()),
--                new PostgreSQLColumnDescription("k", 2, Types.INTEGER, 11, "int4"),
--                new PostgreSQLColumnDescription("c", 3, Types.CHAR, 60, "int4"),
--                new PostgreSQLColumnDescription("pad", 4, Types.CHAR, 120, "int4"));
--        for (int i = 0; i < expectedColumnDescriptions.size(); i++) {
--            PostgreSQLColumnDescription expectedColumnDescription = expectedColumnDescriptions.get(i);
-+        List<String> expectedColumnNames = Arrays.asList("id", "k", "c", "pad");
-+        List<Integer> expectedTypeOIDs = Arrays.asList(2249, 23, 18, 18);
-+        List<Integer> expectedColumnLengths = Arrays.asList(-1, 4, 1, 1);
-+        for (int i = 0; i < expectedColumnNames.size(); i++) {
-             PostgreSQLColumnDescription actualColumnDescription = actualColumnDescriptions.get(i);
--            assertThat(actualColumnDescription.getColumnName(), is(expectedColumnDescription.getColumnName()));
--            assertThat(actualColumnDescription.getColumnIndex(), is(expectedColumnDescription.getColumnIndex()));
--            assertThat(actualColumnDescription.getColumnLength(), is(expectedColumnDescription.getColumnLength()));
--            assertThat(actualColumnDescription.getTypeOID(), is(expectedColumnDescription.getTypeOID()));
-+            assertThat(actualColumnDescription.getColumnName(), is(expectedColumnNames.get(i)));
-+            assertThat(actualColumnDescription.getColumnIndex(), is(i + 1));
-+            assertThat(actualColumnDescription.getColumnLength(), is(expectedColumnLengths.get(i)));
-+            assertThat(actualColumnDescription.getTypeOID(), is(expectedTypeOIDs.get(i)));
-+            assertThat(actualColumnDescription.getTypeModifier(), is(-1));
-+            assertThat(actualColumnDescription.getDataFormat(), is(PostgreSQLValueFormat.TEXT.getCode()));
-         }
-     }
-     
-+    @Test
-+    void assertDescribePreparedStatementWithUuidColumn() throws SQLException {
-+        when(packet.getType()).thenReturn('S');
-+        when(packet.getName()).thenReturn("foo_uuid");
-+        String sql = "SELECT foo_column FROM t_order";
-+        SelectStatementContext sqlStatementContext = mock(SelectStatementContext.class);
-+        when(sqlStatementContext.getSqlStatement()).thenReturn((SelectStatement) SQL_PARSER_ENGINE.parse(sql, false));
-+        ResultSetMetaData resultSetMetaData = mock(ResultSetMetaData.class);
-+        when(resultSetMetaData.getColumnCount()).thenReturn(1);
-+        when(resultSetMetaData.getColumnName(1)).thenReturn("foo_column");
-+        when(resultSetMetaData.getColumnType(1)).thenReturn(Types.OTHER);
-+        when(resultSetMetaData.getColumnTypeName(1)).thenReturn("uuid");
-+        PreparedStatement preparedStatement = mock(PreparedStatement.class);
-+        when(preparedStatement.getMetaData()).thenReturn(resultSetMetaData);
-+        Connection connection = mock(Connection.class);
-+        when(preparedStatement.getConnection()).thenReturn(connection);
-+        when(connection.prepareStatement(sql)).thenReturn(preparedStatement);
-+        ProxyDatabaseConnectionManager databaseConnectionManager = mock(ProxyDatabaseConnectionManager.class);
-+        when(databaseConnectionManager.getConnections(any(), nullable(String.class), anyInt(), anyInt(), any(ConnectionMode.class))).thenReturn(Collections.singletonList(connection));
-+        when(connectionSession.getDatabaseConnectionManager()).thenReturn(databaseConnectionManager);
-+        ShardingSphereTable table = new ShardingSphereTable(TABLE_NAME, Collections.singletonList(new ShardingSphereColumn("foo_column", Types.OTHER, true, false, false, true, false, false)),
-+                Collections.emptyList(), Collections.emptyList());
-+        ContextManager contextManager = mockContextManager(table);
-+        when(contextManager.getDatabase(DATABASE_NAME).getDefaultSchemaName()).thenReturn("public");
-+        when(ProxyContext.getInstance().getContextManager()).thenReturn(contextManager);
-+        ConnectionContext connectionContext = mock(ConnectionContext.class);
-+        when(connectionContext.getCurrentDatabaseName()).thenReturn(Optional.of(DATABASE_NAME));
-+        when(connectionSession.getConnectionContext()).thenReturn(connectionContext);
-+        connectionSession.getServerPreparedStatementRegistry().addPreparedStatement("foo_uuid",
-+                new PostgreSQLServerPreparedStatement(sql, sq
-```
-
-**File**: `proxy/frontend/dialect/postgresql/src/test/java/org/apache/shardingsphere/proxy/frontend/postgresql/command/query/simple/PostgreSQLComQueryExecutorTest.java` (modified, +2/-2)
-```diff
-@@ -130,7 +130,7 @@ void assertExecuteQueryWithColumnDescription() throws SQLException, ReflectiveOp
-         assertThat(columnDescriptions.size(), is(1));
-         assertThat(columnDescription.getColumnName(), is("label"));
-         assertThat(columnDescription.getColumnIndex(), is(1));
--        assertThat(columnDescription.getColumnLength(), is(2));
-+        assertThat(columnDescription.getColumnLength(), is(-1));
-         assertThat(columnDescription.getTypeOID(), is(2249));
-         assertThat(columnDescription.getDataFormat(), is(PostgreSQLValueFormat.TEXT.getCode()));
-         assertThat(queryExecutor.getResponseType(), is(ResponseType.QUERY));
-@@ -146,7 +146,7 @@ void assertExecuteQueryWithArrayColumnDescription() throws SQLException, Reflect
-         PostgreSQLColumnDescription actual = getColumnDescriptions(rowDescriptionPacket).iterator().next();
-         assertThat(actual.getColumnName(), is("array_label"));
-         assertThat(actual.getColumnIndex(), is(1));
--        assertThat(actual.getColumnLength(), is(42));
-+        assertThat(actual.getColumnLength(), is(-1));
-         assertThat(actual.getTypeOID(), is(1007));
-         assertThat(actual.getDataFormat(), is(PostgreSQLValueFormat.TEXT.getCode()));
-     }
+@@ -27,6 +27,9 @@ Launch the initial pair in parallel, starting both isolated reviewer contexts be
+ A reply limited to one finding remains scoped to that finding and does not require a full-candidate pair unless it makes an overall readiness conclusion.
+ Reviewers may discover different relevant raw evidence, but shared evidence must refer to the same content version and all outcome-sensitive evidence must be reconciled before completion.
+ Use isolated reviewer contexts within the active task; do not create another user-owned task or send repository material to an external review service.
++Start each reviewer without inherited conversation history if the launcher supports it.
++Prepare one shared handoff for the current review basis before launching reviewers.
++Include references to still-valid verification evidence for the candidate, including applicable pre-review checks completed for a locally implemented candidate.
+ Give every independent reviewer the current requirements and their provenance, complete candidate inventory and relevant raw evidence without the author's full session history, earlier assessments, candidate lists or dispositions, a target conclusion or an expected finding count.
+ Apply the [main Skill](../SKILL.md)'s evidence-reuse rules when sharing current raw facts and verification evidence.
+ Never share reviewed-file statuses, candidate findings, proof conclusions or convergence results between independent reviewers.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40621** (2026-12-13): Fix missing-user error message in privilege checks (@terrymanu)
-- **PR #40620** (2026-12-13): Fix PostgreSQL and openGauss RowDescription type lengths (@terrymanu)
-- **PR #40619** (2026-12-12): Preserve Firebird BLR text lengths and output metadata (@terrymanu)
-- **PR #40618** (2026-12-12): Remove useless comment (@terrymanu)
-- **PR #40617** (2026-12-12): Fix Firebird test helper ordering and line wrapping (@terrymanu)
-- **PR #40616** (2026-12-12): Fix sharding suffix validation review follow-ups (@terrymanu)
+- **PR #40635** (2026-12-15): Allow a fresh Checkstyle cache for complete XML reports (@terrymanu)
+- **PR #40634** (closed): Preserve exclusive lower bounds in Pipeline estimated integer splits (@terrymanu)
+- **PR #40633** (2026-12-15): Refine scoped agent and review handoffs (@terrymanu)
+- **PR #40632** (2026-12-15): Compose dollar quote delimiter handling in generated lexers (@terrymanu)
+- **PR #40631** (2026-12-15): Replace dollar quote tag stacks with a single delimiter (@terrymanu)
+- **PR #40630** (2026-12-15): Protect version-dependent ordered GROUP_CONCAT DISTINCT across shards (@terrymanu)
 
 ---
 
@@ -1885,31 +1573,34 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. missing-user error message in privilege checks
+## X. Allow a fresh Checkstyle cache for complete XML reports
 
 **RULE**:
-When implementing operations in `database/connector/core/src/main/java/org/apache/shardingsphere/database/connector/core/exception/MissingRequiredUserException.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.codex/skills/code-implementation/references/verification.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `355bc5b6`: missing-user error message in privilege checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9311d86e`: Allow a fresh Checkstyle cache for complete XML reports. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `database/connector/core/src/main/java/org/apache/shardingsphere/database/connector/core/exception/MissingRequiredUserException.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `.codex/skills/code-implementation/references/verification.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        super(XOpenSQLState.NOT_FOUND, 7, "User '%s' does not exist", username);
+When Checkstyle XML must list every checked file, add `-Dcheckstyle.cache.file.name=<unused-basename>` to the first Maven command that runs `checkstyle:check` with `-Pcheck`.
+Choose a filename that is absent from every selected module's build directory because Checkstyle can omit cached clean files from the XML.
+Compare the reported paths with the exact expected file set.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        super(XOpenSQLState.NOT_FOUND, 7, "User '%s' does exist", username);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `355bc5b6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9311d86e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

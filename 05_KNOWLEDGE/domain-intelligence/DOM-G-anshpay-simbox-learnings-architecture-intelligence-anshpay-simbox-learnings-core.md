@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-12T04:37:43.201Z",
+  "timestamp": "2026-12-16T09:51:42.659Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-anshpay-simbox-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [anshpay-simbox-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-12T04:37:43.201Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T09:51:42.659Z`  
 > **Learning ID**: `LEARN-EVO-anshpay-simbox-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from anshpay-simbox-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/anshpay-simbox-learnings.md`  
 > **Source**: github ([https://github.com/anshpay/simbox](https://github.com/anshpay/simbox))  
-> **Source Version**: `deb97480`  
+> **Source Version**: `c1c11bc3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T04:36:41.679Z  
+> **Timestamp**: 2026-12-16T09:47:04.633Z  
 > **Learning ID**: `learn-github-anshpay-simbox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,24 +45,24 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/anshpay-simbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/anshpay/simbox](https://github.com/anshpay/simbox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T04:36:41.671Z  
+> **Harvest Timestamp**: 2026-12-16T09:47:04.494Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `anshpay/simbox`
-- **Description**: Run Apple's ecosystem at near-native speed on Linux, zero-VM iOS/iPadOS/watchOS/tvOS 27.2 simulators, Mac-free SwiftUI/XCTest dev, and 316ms instant-wake macOS KVM.
+- **Description**: Open-source execution fabric for mobile & Apple development: Linux x86sim/KVM/Android, outbound Mac/device mesh, policy routing, .simtrace/.simstate, and visual sweeps.
 - **Primary Language / Ecosystem**: Python
-- **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2115 stars
+- **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
+- **Stars / Engagement**: 3508 stars
 
 ---
 
 ## 2. Multi-Dimensional 8-Axis Investigation & Real Code Patches
 
 ### D1: Architecture & Structural Boundaries
-- Entry configurations inspected via direct stream: pyproject.toml, README.md.
+- Entry configurations inspected via direct stream: pyproject.toml, README.md, Dockerfile.
 - Evaluated system abstractions and modular contracts.
 
 ### Core Architecture Module: `src/simbox/cli/engine.py`
@@ -111,6 +111,7 @@ def register_engine_parsers(
     engine_install = engine_sub.add_parser(
         "install", parents=[json_parent], help="Install or update an engine backend."
     )
+    engine_install.set_defaults(apple_notice=True)
     engine_install.add_argument(
         "--backend",
         choices=("reims", "x86sim"),
@@ -331,9 +332,281 @@ def handle_engine_command(
         overall_ok = reims_present and qemu_present and all_present_ok
         if args.json:
             print_json(
-                {
-                    "ok": overall_ok,
-          
+               
+```
+
+### Core Architecture Module: `src/simbox/cli/state.py`
+```
+"""PEP 562 lazy CLI registration and handlers for ``simbox state``."""
+
+from __future__ import annotations
+
+import argparse
+from typing import TYPE_CHECKING, Any
+
+from simbox.cli.common import (
+    optional_cli_path,
+    parse_kv_pairs,
+    print_output,
+    require_cli_path,
+    resolve_attr,
+)
+from simbox.cli.fabric_common import (
+    add_remote_mesh_flags,
+    build_optional_remote_client,
+    emit_fabric_json,
+    load_optional_spec,
+    make_child_json_parent,
+)
+from simbox.core.fs import read_bounded_regular_bytes
+from simbox.core.validate import strict_json_loads
+from simbox.errors import FabricError
+from simbox.paths import SimboxPaths
+
+if TYPE_CHECKING:
+    from simbox.config import SimboxConfig
+
+_BACKEND_CHOICES: tuple[str, ...] = ("linux-x86sim", "mac-native")
+_MAX_DEFAULTS_JSON_BYTES = 4 * 1024 * 1024
+
+
+def _add_node_flags(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--spec", default=None, metavar="PATH", help="Path to simbox.toml.")
+    parser.add_argument("--target-node", default=None, help="Pin execution to a specific node_id.")
+    parser.add_argument(
+        "--backend",
+        action="append",
+        choices=_BACKEND_CHOICES,
+        default=[],
+        help="Prefer a backend with app state capture and restore (repeatable).",
+    )
+    parser.add_argument(
+        "--timeout",
+        type=float,
+        default=120.0,
+        help="Operation timeout in seconds (default: 120.0).",
+    )
+    add_remote_mesh_flags(parser)
+
+
+def register_state_parsers(
+    subparsers: argparse._SubParsersAction[argparse.ArgumentParser],
+    json_parent: argparse.ArgumentParser,
+) -> None:
+    """Register ``simbox state`` subcommands."""
+    child_json = make_child_json_parent()
+    state_p = subparsers.add_parser(
+        "state",
+        parents=[json_parent],
+        allow_abbrev=False,
+        help="Pack, verify, extract, diff, capture, and restore portable .simstate fixtures.",
+    )
+    state_sub = state_p.add_subparsers(dest="state_cmd", required=True)
+
+    pack_p = state_sub.add_parser(
+        "pack",
+        parents=[child_json],
+        allow_abbrev=False,
+        help="Pack app-container files, defaults, and permissions into a .simstate fixture.",
+    )
+    pack_p.add_argument("dest", help="Output .simstate archive path.")
+    pack_p.add_argument("--name", required=True, help="Fixture name slug.")
+    pack_p.add_argument("--bundle-id", required=True, help="Target app bundle identifier.")
+    pack_p.add_argument("--platform", default="ios", help="Target platform (default: ios).")
+    pack_p.add_argument(
+        "--files-dir",
+        default=None,
+        metavar="DIR",
+        help="Directory containing Documents/, Library/Preferences/, etc.",
+    )
+    pack_p.add_argument(
+        "--defaults-json",
+        default=None,
+        metavar="PATH",
+        help="Optional JSON file containing raw UserDefaults key/value pairs.",
+    )
+    pack_p.add_argument(
+        "--encoded-defaults",
+        action="store_true",
+        default=False,
+        help=(
+            "Interpret --defaults-json as already-encoded Simbox plist marker JSON "
+            "(for lossless data/date markers)."
+        ),
+    )
+    pack_p.add_argument(
+        "--permission",
+        action="append",
+        default=[],
+        metavar="SERVICE=ACTION",
+        help="TCC permission mapping (repeatable, e.g. photos=grant).",
+    )
+    pack_p.add_argument("--notes", default="", help="Optional fixture description.")
+    pack_p.add_argument(
+        "--no-redact",
+        action="store_true",
+        help="Disable automatic secret redaction on defaults/notes.",
+    )
+
+    insp_p = state_sub.add_parser(
+        "inspect",
+        parents=[child_json],
+        allow_abbrev=False,
+        help="Verify and display metadata for a .simstate fixture.",
+    )
+    insp_p.add_argument("state_file", help="Path to .simstate archive.")
+
+    ver_p = state_sub.add_parser(
+        "verify",
+        parents=[child_json],
+        allow_abbrev=False,
+        help="Stream-verify SHA-256 integrity and safety limits of a .simstate fixture.",
+    )
+    ver_p.add_argument("state_file", help="Path to .simstate archive.")
+
+    ext_p = state_sub.add_parser(
+        "extract",
+        parents=[child_json],
+        allow_abbrev=False,
+        help="Verify and atomically extract a .simstate fixture to a directory.",
+    )
+    ext_p.add_argument("state_file", help="Path to .simstate archive.")
+    ext_p.add_argument("dest_dir", help="Destination directory.")
+    ext_p.add_argument("--overwrite", action="store_true", help="Replace existing destination.")
+
+    diff_p = state_sub.add_parser(
+        "diff",
+        parents=[child_json],
+        allow_abbrev=False,
+        help="Compare two verified .simstate fixtures.",
+    )
+    diff_p.add_argument("left_state", help="Baseline .simstate archive.")
+    diff_p.add_argument("right_state", help="Candidate .simstate archive.")
+
+    cap_p = state_sub.add_parser(
+        "capture",
+        parents=[child_json],
+        allow_abbrev=False,
+        help="Capture live app state from a simulator/device into a .simstate fixture.",
+    )
+    cap_p.add_argument("device", help="Target simulator/device name.")
+    cap_p.add_argument("bundle_id", help="Target app bundle identifier.")
+    cap_p.add_argument("dest", help="Output .simstate archive path.")
+    cap_p.add_argument("--name", default=None, help="Optional fixture name slug.")
+    cap_p.add_argument("--platform", default="ios", help="Target platform (default: ios).")
+    cap_p.add_argument(
+        "--permission",
+        action="append",
+        default=[],
+        metavar="SERVICE=ACTION",
+        help="Additional TCC permission metadata to record (repeatable).",
+    )
+    cap_p.add_argument("--notes", default="", help="Optional fixture notes.")
+    cap_p.add_argument(
+        "--no-redact",
+        action="store_true",
+        help="Disable automatic secret redaction on captured defaults/notes.",
+    )
+    _add_node_flags(cap_p)
+
+    rest_p = state_sub.add_parser(
+        "restore",
+        parents=[child_json],
+        allow_abbrev=False,
+        help="Verify and restore a .simstate fixture onto a target simulator/device.",
+    )
+    rest_p.add_argument("state_file", help="Path to .simstate archive.")
+    rest_p.add_argument("device", help="Target simulator/device name.")
+    rest_p.add_argument(
+        "--bundle-id",
+        default=None,
+        help="Optional bundle_id assertion (must match fixture bundle_id).",
+    )
+    rest_p.add_argument(
+        "--strict-permissions",
+        action="store_true",
+        help="Fail closed when the target backend cannot apply fixture TCC permissions.",
+    )
+    _add_node_flags(rest_p)
+
+
+def handle_state_command(
+    paths: SimboxPaths,
+    args: argparse.Namespace,
+    *,
+    config: SimboxConfig | None = None,
+) -> int:
+    """Handle ``simbox state`` subcommands."""
+    _ = config
+    cmd = args.state_cmd
+    want_json = bool(getattr(args, "json", False))
+
+    if cmd == "pack":
+        dest = require_cli_path(args.dest, "dest", err_cls=FabricError)
+        files_dir = optional_cli_path(args.files_dir, "--files-dir", err_cls=FabricError)
+        defaults: dict[str, Any] = {}
+        if args.defaults_json is not None:
+            def_path = require_cli_path(args.defaults_json, "--defaults-json", err_cls=FabricError)
+            try:
+                raw_bytes = read_bounded_regular_bytes(def_path, _MAX_DEFAULTS_JSON_BYTES)
+            except OSError as exc:
+                raise FabricError(f"Failed to read {def_path}: {exc}") from exc
+            try:
+                parsed = strict_json_loads(raw_bytes.decode("utf-8"))
+            except RecursionError as exc:
+                raise FabricError(
+                    "Defaults JSON exceeds maximum nesting depth",
+                    hint="Flatten nested structures in --defaults-json to 32 levels or fewer.",
+                ) from exc
+            except (UnicodeDecodeError, ValueError) as exc:
+                raise FabricError(f"Invalid JSON in {def_path}: {exc}") from exc
+            if not isinstance(parsed, dict):
+                raise FabricError("--defaults-json must contain a JSON object")
+            defaults = parsed
+        perms = parse_kv_pairs(args.permission or [])
+        fixture = resolve_attr("create_simstate")(
+            dest,
+            name=args.name,
+            bundle_id=args.bundle_id,
+            platform=args.platform,
+            files_dir=files_dir,
+            defaults=defaults,
+            defaults_encoded=bool(getattr(args, "encoded_defaults", False)),
+            permissions=perms,
+            notes=args.notes,
+            redact=not bool(args.no_redact),
+        )
+        if want_json:
+            emit_fabric_json(
+                {"ok": True, "path": str(dest), "fixture": fixture.to_dict()}, domain="state"
+            )
+        else:
+            print_output(
+                f"Packed .simstate {fixture.state_id} ({len(fixture.member_hashes)} file(s), "
+                f"redacted={fixture.redacted}) -> {dest}"
+            )
+        return 0
+
+    if cmd in ("inspect", "verify"):
+        src = require_cli_path(args.state_file, "state_file", err_cls=FabricError)
+        fixture = resolve_attr("load_simstate")(src)
+        if want_json:
+            emit_fabric_json(
+                {"ok": True, "verified": True, "path": str(src), "fixture": fixture.to_dict()},
+                domain="state",
+            )
+        else:
+            print_output(
+                f"Verified .simstate {fixture.state_id}: name={fixture.name} "
+                f"bundle_id={fixture.bundle_id} platform={fixture.platform} "
+                f"files={len(fixture.member_hashes)} defaults={len(fixture.defaults)} "
+                f"permissions={len(fixture.permissions)} redacted={fixture.redacted}"
+            )
+        return 0
+
+    if cmd == "extract":
+        src = require_cli_path(args.state_file, "state_file", err_cls=FabricError)
+        dest_dir = re
 ```
 
 ### Core Architecture Module: `src/simbox/core/__init__.py`
@@ -600,6 +873,7 @@ import os
 import secrets
 import shutil
 import stat
+import sys
 import tempfile
 import threading
 import weakref
@@ -622,7 +896,9 @@ MAX_TOML_BYTES = 2 * 1024 * 1024  # 2 MiB cap for reading vm.toml / vms.toml
 VM_LIFECYCLE_LOCK_NAME = ".simbox-vm.lock"
 
 _AT_FDCWD = -100
+_RENAME_NOREPLACE = 1
 _RENAME_EXCHANGE = 2
+_DARWIN_RENAME_EXCL = 0x00000004
 
 
 def fsync_dir(directory: Path) -> None:
@@ -636,6 +912,16 @@ def fsync_dir(directory: Path) -> None:
         os.fsync(dir_fd)
     except OSError:
         pass
+    finally:
+        os.close(dir_fd)
+
+
+def fsync_dir_strict(directory: Path) -> None:
+    """Strictly fsync a directory fd, propagating open or sync OSErrors."""
+    flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_CLOEXEC", 0)
+    dir_fd = os.open(directory, flags)
+    try:
+        os.fsync(dir_fd)
     finally:
         os.close(dir_fd)
 
@@ -785,6 +1071,81 @@ def try_atomic_dir_exchange(path_a: Path, path_b: Path) -> bool:
     return rc == 0
 
 
+def try_rename_noreplace(src: Path, dst: Path) -> bool | None:
+    """Atomically rename ``src`` to ``dst`` only when ``dst`` does not exist.
+
+    Uses macOS ``renamex_np(RENAME_EXCL)`` and Linux ``renameat2(RENAME_NOREPLACE)``.
+    Returns ``True`` on success, ``False`` if ``dst`` already exists (``EEXIST``/``ENOTEMPTY``),
+    or ``None`` if atomic no-replace rename is unavailable on this host/filesystem.
+    Re-raises ``OSError`` for any other rename failure.
+    """
+    if sys.platform == "darwin":
+        import ctypes
+
+        try:
+            libsystem = ctypes.CDLL("libSystem.B.dylib", use_errno=True)
+            renamex_np = libsystem.renamex_np
+        except (OSError, AttributeError):
+            return None
+
+        renamex_np.argtypes = [
+            ctypes.c_char_p,
+            ctypes.c_char_p,
+            ctypes.c_uint,
+        ]
+        renamex_np.restype = ctypes.c_int
+        ctypes.set_errno(0)
+        rc = renamex_np(
+            os.fsencode(src),
+            os.fsencode(dst),
+            _DARWIN_RENAME_EXCL,
+        )
+        if rc == 0:
+            return True
+        err = ctypes.get_errno()
+        if err in (errno.EEXIST, errno.ENOTEMPTY):
+            return False
+        if err in (errno.ENOTSUP, errno.EOPNOTSUPP, errno.EINVAL, errno.ENOSYS):
+            return None
+        raise OSError(err, os.strerror(err), str(src), None, str(dst))
+
+    if sys.platform != "linux":
+        return None
+
+    import ctypes
+
+    try:
+        libc = ctypes.CDLL(None, use_errno=True)
+        renameat2 = libc.renameat2
+    except (OSError, AttributeError):
+        return None
+
+    renameat2.argtypes = [
+        ctypes.c_int,
+        ctypes.c_char_p,
+        ctypes.c_int,
+        ctypes.c_char_p,
+        ctypes.c_uint,
+    ]
+    renameat2.restype = ctypes.c_int
+    ctypes.set_errno(0)
+    rc = renameat2(
+        _AT_FDCWD,
+        os.fsencode(src),
+        _AT_FDCWD,
+        os.fsencode(dst),
+        _RENAME_NOREPLACE,
+    )
+    if rc == 0:
+        return True
+    err = ctypes.get_errno()
+    if err in (errno.EEXIST, errno.ENOTEMPTY):
+        return False
+    if err in (errno.ENOSYS, errno.EINVAL, errno.EOPNOTSUPP, errno.ENOTSUP):
+        return None
+    raise OSError(err, os.strerror(err), str(src), None, str(dst))
+
+
 def read_bounded_proc_bytes(path: Path, max_bytes: int) -> bytes:
     """Read at most max_bytes from a virtual procfs/sysfs file."""
     with path.open("rb") as fh:
@@ -834,76 +1195,7 @@ def ensure_free_disk_space(
     probe = target_dir.expanduser()
     while not probe.exists() and probe != probe.parent:
         probe = probe.parent
-    usage = shutil.disk_usage(probe)
-    if usage.free < min_bytes:
-        free_gib = usage.free / (1024**3)
-        need_gib = min_bytes / (1024**3)
-        raise DiskSpaceError(
-            f"Insufficient free disk space at {probe}: {free_gib:.2f} GiB free, "
-            f"need at least {need_gib:.2f} GiB",
-            path=probe,
-            required_bytes=min_bytes,
-            available_bytes=usage.free,
-            hint=hint,
-        )
-
-
-@contextlib.contextmanager
-def vm_lifecycle_lock(vm_dir: Path, *, action: str) -> Iterator[None]:
-    """Acquire a non-blocking exclusive advisory lock guarding VM start/--defrag concurrency."""
-    lock_path = vm_dir / VM_LIFECYCLE_LOCK_NAME
-    flags = os.O_CREAT | os.O_RDWR | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
-    fd = -1
-    try:
-        fd = os.open(lock_path, flags, 0o600)
-        st = os.fstat(fd)
-        if not stat.S_ISREG(st.st_mode):
-            raise VmError(
-                f"Refusing to use non-regular VM lifecycle lock file {lock_path}",
-                hint="Remove the unexpected non-regular lock file and retry.",
-            )
-        try:
-            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError as exc:
-            raise VmError(
-                f"Cannot {action}: another VM lifecycle operation (such as start or --defrag) "
-                f"is currently in progress for {vm_dir.name!r}",
-                hint="Wait for the concurrent operation to finish and retry.",
-            ) from exc
-    except OSError as exc:
-        if fd >= 0:
-            with contextlib.suppress(OSError):
-                os.close(fd)
-        if exc.errno in (errno.EAGAIN, errno.EWOULDBLOCK):
-            raise VmError(
-                f"Cannot {action}: another VM lifecycle operation (such as start or --defrag) "
-                f"is currently in progress for {vm_dir.name!r}",
-                hint="Wait for the concurrent operation to finish and retry.",
-            ) from exc
-        raise VmError(f"Failed to acquire VM lifecycle lock {lock_path}: {exc}") from exc
-    except BaseException:
-        if fd >= 0:
-            with contextlib.suppress(OSError):
-                os.close(fd)
-        raise
-
-    try:
-        yield
-    finally:
-        with contextlib.suppress(OSError):
-            fcntl.flock(fd, fcntl.LOCK_UN)
-        with contextlib.suppress(OSError):
-            os.close(fd)
-
-
-def open_dir_anchored(
-    target_dir: Path,
-    *,
-    create: bool = True,
-    resolve: bool = True,
-) -> int:
-    """Open target_dir via step-by-step O_DIRECTORY|O_NOFOLLOW traversal from '/'."""
-    canonical = target_dir.resolve() if resolve else target
+    usage = shutil.disk_usag
 ```
 
 ### Core Architecture Module: `src/simbox/core/host.py`
@@ -916,16 +1208,29 @@ import ctypes
 import fcntl
 import os
 import re
+import shutil
 import stat
 import struct
+import subprocess
 import sys
 from collections.abc import Mapping
+from dataclasses import dataclass
 from pathlib import Path
+from typing import Literal
 
 from simbox.core.fs import read_bounded_proc_bytes
 from simbox.core.validate import has_control_chars
 
 _OCTAL_ESCAPE_RE = re.compile(r"\\([0-7]{3})")
+_GPU_HEADER_RE = re.compile(r"^(GPU\d+)\s*:\s*$")
+_KV_RE = re.compile(r"^\s*([A-Za-z0-9_]+)\s*=\s*(.+?)\s*$")
+_HARDWARE_VULKAN_DEVICE_TYPES: frozenset[str] = frozenset(
+    {
+        "PHYSICAL_DEVICE_TYPE_DISCRETE_GPU",
+        "PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU",
+        "PHYSICAL_DEVICE_TYPE_VIRTUAL_GPU",
+    }
+)
 _MAX_CPUINFO_BYTES = 4 * 1024 * 1024  # 4 MiB cap for /proc/cpuinfo
 
 # Linux ext2/btrfs file-attribute ioctl constants (FS_IOC_GETFLAGS / FS_NOCOMP_FL).
@@ -1059,6 +1364,156 @@ def is_software_vulkan_gpu(gpu: Mapping[str, str]) -> bool:
     driver_lower = gpu.get("driver_name", "").lower()
     return any(marker in name_lower or marker in driver_lower for marker in SW_RENDERER_MARKERS)
 
+
+def _append_valid_gpu(gpus: list[dict[str, str]], candidate: dict[str, str] | None) -> None:
+    if candidate is not None and ("device_name" in candidate or "api_version" in candidate):
+        gpus.append(candidate)
+
+
+def parse_vulkaninfo_summary(output: str) -> list[dict[str, str]]:
+    """Extract GPU device summaries from ``vulkaninfo --summary`` output."""
+    gpus: list[dict[str, str]] = []
+    current: dict[str, str] | None = None
+    in_devices = False
+
+    key_map = {
+        "deviceName": "device_name",
+        "driverName": "driver_name",
+        "driverInfo": "driver_info",
+        "apiVersion": "api_version",
+        "driverVersion": "driver_version",
+        "deviceType": "device_type",
+        "vendorID": "vendor_id",
+        "deviceID": "device_id",
+    }
+
+    for raw_line in output.splitlines():
+        stripped = raw_line.strip()
+        is_indented = bool(raw_line) and raw_line[0].isspace()
+
+        if not in_devices:
+            if not is_indented and stripped == "Devices:":
+                in_devices = True
+            continue
+
+        if not stripped:
+            continue
+
+        if not is_indented:
+            # Skip underline separator lines like "========" or "--------".
+            if set(stripped) <= {"=", "-"}:
+                continue
+            header_match = _GPU_HEADER_RE.match(stripped)
+            if header_match:
+                _append_valid_gpu(gpus, current)
+                current = {"id": header_match.group(1)}
+                continue
+            # Any other non-indented section header ends the Devices: section.
+            if stripped.endswith(":"):
+                _append_valid_gpu(gpus, current)
+                current = None
+                break
+            continue
+
+        if current is None:
+            continue
+
+        kv_match = _KV_RE.match(raw_line)
+        if kv_match:
+            raw_key, value = kv_match.group(1), kv_match.group(2)
+            mapped = key_map.get(raw_key)
+            if mapped is not None:
+                current[mapped] = value
+
+    _append_valid_gpu(gpus, current)
+    return gpus
+
+
+@dataclass(frozen=True)
+class HostVulkanGpuProbe:
+    """Outcome of probing the host Vulkan GPU stack via ``vulkaninfo --summary``."""
+
+    gpu_available: bool
+    gpu_name: str | None
+    state: Literal["hardware", "software", "unavailable", "unknown"]
+    gpus: tuple[dict[str, str], ...] = ()
+    warning: str | None = None
+
+
+def probe_host_vulkan_gpu(*, timeout: float = 5.0) -> HostVulkanGpuProbe:
+    """Probe the Linux host's usable Vulkan GPUs via ``vulkaninfo --summary``.
+
+    Distinguishes hardware Vulkan GPUs (discrete/integrated/virtual) from CPU
+    software renderers (``lavapipe``/``llvmpipe``/``swiftshader``), unavailable
+    stacks, and missing/failing probes. Always runs with ``LC_ALL=C`` and a
+    bounded timeout and never raises on missing tools or subprocess failure.
+    """
+    vulkaninfo = shutil.which("vulkaninfo")
+    if not vulkaninfo:
+        return HostVulkanGpuProbe(
+            gpu_available=False,
+            gpu_name=None,
+            state="unknown",
+            gpus=(),
+            warning="vulkaninfo not found in PATH; unable to verify hardware Vulkan GPU.",
+        )
+
+    try:
+        proc = subprocess.run(
+            [vulkaninfo, "--summary"],
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            env={**os.environ, "LC_ALL": "C"},
+            timeout=timeout,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return HostVulkanGpuProbe(
+            gpu_available=False,
+            gpu_name=None,
+            state="unknown",
+            gpus=(),
+            warning=f"vulkaninfo --summary failed to run: {exc}",
+        )
+
+    if proc.returncode != 0:
+        stderr_snippet = " | ".join(proc.stderr.strip().splitlines()[:2])
+        detail = f" ({stderr_snippet})" if stderr_snippet else ""
+        return HostVulkanGpuProbe(
+            gpu_available=False,
+            gpu_name=None,
+            state="unknown",
+            gpus=(),
+            warning=f"vulkaninfo --summary exited with status {proc.returncode}{detail}.",
+        )
+
+    gpus = parse_vulkaninfo_summary(proc.stdout)
+    if not gpus:
+        return HostVulkanGpuProbe(
+            gpu_available=False,
+            gpu_name=None,
+            state="unavailable",
+            gpus=(),
+            warning="No Vulkan GPUs detected by vulkaninfo --summary.",
+        )
+
+    hw_gpus = [
+        gpu
+        for gpu in gpus
+        if not is_software_vulkan_gpu(gpu)
+        and bool(gpu.get("device_name", "").strip())
+        and gpu.get("device_type") in _HARDWARE_VULKAN_DEVICE_TYPES
+    ]
+    if hw_gpus:
+        primary = next(
+            (
+                gpu
+                for gpu in hw_gpus
+                if gpu.get("device_type") == "PHYSICAL_DEVICE_TYPE_DISCRETE_GPU"
+            ),
+            hw_gpus[0],
+     
 ```
 
 ### Core Architecture Module: `src/simbox/core/net.py`
@@ -1113,6 +1568,14 @@ def validate_https_url(url: str, *, allowed_hosts: frozenset[str]) -> str:
         raise EngineInstallError(f"Refusing non-HTTPS URL: {url!r}")
     if parsed.username is not None or parsed.password is not None:
         raise EngineInstallError(f"Refusing URL with embedded credentials: {url!r}")
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise EngineInstallError(f"Malformed URL {url!r}: {exc}") from exc
+    if port is not None and port != 443:
+        raise EngineInstallError(
+            f"Refusing URL with non-default HTTPS port {port}: {url!r} (only port 443 is allowed)"
+        )
     hostname = (parsed.hostname or "").lower()
     if hostname not in allowed_hosts:
         allowed = ", ".join(sorted(allowed_hosts))
@@ -1288,6 +1751,16 @@ def _validate_declared_content_length(resp: Any, *, max_bytes: int, url: str) ->
     return declared
 
 
+def _extract_response_socket(resp: Any) -> Any:
+    """Best-effort lookup of the underlying socket for per-read deadline enforcement."""
+    fp = getattr(resp, "fp", None)
+    raw = getattr(fp, "raw", None) if fp is not None else None
+    sock = getattr(raw, "_sock", None) if raw is not None else None
+    if sock is not None and callable(getattr(sock, "settimeout", None)):
+        return sock
+    return None
+
+
 def read_bounded_stream(
     resp: Any,
     *,
@@ -1295,24 +1768,9 @@ def read_bounded_stream(
     deadline: float,
     url: str,
     sink: BinaryIO | None = None,
+    sock: Any = None,
 ) -> bytes:
-    """Stream from an HTTP response with strict byte limit, deadline, and Content-Length checks."""
-    declared = _validate_declared_content_length(resp, max_bytes=max_bytes, url=url)
-    # When a server sends repeated identical Content-Length values (e.g. "9, 9"),
-    # CPython's HTTPResponse leaves resp.length = None and would read until connection EOF.
-    # Bound non-chunked HTTPResponse reads to the validated length before the first read.
-    if (
-        declared is not None
-        and getattr(resp, "chunked", None) is False
-        and getattr(resp, "length", -1) is None
-    ):
-        resp.length = declared
-    chunks: list[bytes] = []
-    total_bytes = 0
-    while True:
-        if time.monotonic() > deadline:
-            raise EngineInstallError(f"Download from {url} exceeded wall-clock deadline")
-        chunk = resp.read(DOWNLOA
+    """Stream from an HTTP response with strict byte limit, deadline, and Content-Length che
 ```
 
 ### Core Architecture Module: `src/simbox/core/subproc.py`
@@ -1324,6 +1782,7 @@ from __future__ import annotations
 import contextlib
 import os
 import selectors
+import signal
 import subprocess
 import threading
 import time
@@ -1506,6 +1965,98 @@ def wait_proc_locked(
             time.sleep(step)
         delay = min(delay * 2.0, 0.025)
 
+
+def run_bounded(
+    argv: list[str],
+    *,
+    env: Mapping[str, str],
+    cwd: str | None,
+    timeout: float,
+    max_bytes: int,
+    stage_out: list[str] | None = None,
+) -> subprocess.CompletedProcess[str]:
+    """Drain both pipes on one thread, retaining a bounded tail of each stream.
+
+    When ``stage_out`` is provided, records:
+    - ``["pre_launch"]`` before validation and selector creation (``Popen`` was never entered),
+    - ``["spawning"]`` immediately before calling ``subprocess.Popen`` (errors inside ``Popen``
+      may be confirmed pre-exec/pipe-setup failures or post-fork parent-side errors), and
+    - ``["launched"]`` immediately after ``subprocess.Popen`` returns (child has launched).
+    """
+    if stage_out is not None:
+        stage_out[:] = ["pre_launch"]
+    if max_bytes <= 0:
+        raise ValueError("max_bytes must be positive")
+    deadline = time.monotonic() + timeout
+    buffers = (bytearray(), bytearray())
+    truncated = [False, False]
+    with selectors.DefaultSelector() as selector:
+        if stage_out is not None:
+            stage_out[:] = ["spawning"]
+        with subprocess.Popen(
+            argv,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            env=env,
+            cwd=cwd,
+        ) as proc:
+            if stage_out is not None:
+                stage_out[:] = ["launched"]
+            try:
+                for index, pipe in enumerate((proc.stdout, proc.stderr)):
+                    if pipe is None:
+                        raise OSError("Missing subprocess pipe")
+                    os.set_blocking(pipe.fileno(), False)
+                    selector.register(pipe, selectors.EVENT_READ, index)
+                while selector.get_map():
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise subprocess.TimeoutExpired(argv, timeout)
+                    for key, _ in selector.select(min(remaining, 1.0)):
+                        try:
+                            chunk = os.read(key.fd, 65536)
+                        except BlockingIOError:
+                            continue
+                        if not chunk:
+                            selector.unregister(key.fd)
+                            continue
+                        buf = buffers[key.data]
+                        buf.extend(chunk)
+                        if len(buf) > max_bytes:
+                            truncated[key.data] = True
+                            del buf[:-max_bytes]
+                code = proc.wait(timeout=max(0.0, deadline - time.monotonic()))
+            except BaseException:
+                if proc.poll() is None:
+                    proc.terminate()
+                    try:
+                        proc.wait(timeout=0.2)
+                    except subprocess.TimeoutExpired:
+                        proc.kill()
+                raise
+
+    def decode(index: int) -> str:
+        # Never let a truncated suffix masquerade as a complete JSON document.
+        prefix = "[output truncated]\n" if truncated[index] else ""
+        value = buffers[index].decode("utf-8", errors="replace")
+        return prefix + value.replace("\r\n", "\n").replace("\r", "\n")
+
+    return subprocess.CompletedProcess(argv, code, decode(0), decode(1))
+
+
+def _terminate_process_group(proc: subprocess.Popen[bytes], pgid: int) -> None:
+    """Terminate and unconditionally SIGKILL the entire process group, then reap ``proc``."""
+    with contextlib.suppress(ProcessLookupError, PermissionError, OSError):
+        os.killpg(pgid, signal.SIGTERM)
+    with contextlib.suppress(subprocess.TimeoutExpired):
+        proc.wait(timeout=2.0)
+    # Always escalate SIGKILL to the entire process group so surviving descendants holding
+    # pipes open are terminated even when the group leader already exited cleanly on SIGTERM.
+    with contextlib.suppress(ProcessLookupError, PermissionError, OSError):
+        os.killpg(pgid, signal.SIGKILL)
+    with contextlib.suppress(subprocess.TimeoutExpired, OSError):
+        proc
 ```
 
 ### Core Architecture Module: `src/simbox/core/validate.py`
@@ -1775,345 +2326,326 @@ def read_exact_fd(fd: int, size: int) -> bytes:
 
 ```
 
-### Core Architecture Module: `src/simbox/engine/__init__.py`
+### Core Architecture Module: `src/simbox/deploy/mesh_worker.py`
 ```
-"""reims-vgpu engine management: status, library checks, prebuilt & source installs."""
+"""Outbound heterogeneous mesh worker daemon powering ``simbox join``."""
 
 from __future__ import annotations
 
+import base64
+import contextlib
+import errno
+import fcntl
+import hashlib
+import http.client
+import io
+import json
+import logging
+import os
+import secrets
+import select
+import shutil
+import socket
+import ssl
+import stat
+import subprocess
+import tempfile
+import threading
+import time
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field, replace
+from pathlib import Path
 from typing import Any
 
-from simbox.core.archive import parse_sha256sums, safe_extract_tar_gz, verify_sha256
-from simbox.core.fs import (
-    atomic_update_symlink,
-    remove_path_force,
-    try_atomic_dir_exchange,
+from simbox._png import parse_and_validate_png_bytes
+from simbox.core.fs import atomic_write_bytes, atomic_write_json, read_bounded_regular_bytes
+from simbox.core.net import read_bounded_stream
+from simbox.core.subproc import run_process_group_bounded
+from simbox.core.validate import has_control_chars, has_surrogates, strict_json_loads
+from simbox.errors import FabricError, SimboxError, SubprocessError
+from simbox.fabric.artifacts import ArtifactStore
+from simbox.fabric.cas_transfer import (
+    MAX_CAS_WIRE_BYTES,
+    materialize_artifact_for_install,
+    pack_artifact_archive,
+    unpack_and_import_artifact_archive,
+    validate_cas_artifact_id,
 )
-from simbox.core.net import (
-    ALLOWED_API_HOSTS,
-    ALLOWED_DOWNLOAD_HOSTS,
-    MAX_ARCHIVE_DOWNLOAD_BYTES,
-    MAX_CHECKSUMS_BYTES,
-    USER_AGENT,
-    build_url_opener,
-    get_redirect_handler_class,
-    read_bounded_stream,
-    validate_https_url,
+from simbox.fabric.drivers import build_default_registry
+from simbox.fabric.mesh_protocol import (
+    DEFAULT_EXEC_TIMEOUT_SECONDS,
+    DEFAULT_INSTALL_EXEC_TIMEOUT_SECONDS,
+    MAX_MESH_BODY_BYTES,
+    MAX_MESH_FRAME_BYTES,
+    MAX_MESH_TIMEOUT_SECONDS,
+    MAX_OPS_JOURNAL_BYTES,
+    MAX_STEP_LOG_BYTES,
+    MAX_WORKER_OPS,
+    MESH_OFFLINE_SECONDS,
+    MESH_PROTOCOL_VERSION,
+    VALID_MESH_OPS,
+    MeshJobRequest,
+    MeshJobResult,
+    MeshOperationError,
+    check_mandatory_step_provenance,
+    decode_and_validate_mesh_png,
+    normalize_console_origin,
+    normalize_remote_manifest,
+    sanitize_optional_timing_ms,
+    validate_console_origin,
+    validate_enrollment_id,
+    validate_exec_timeout,
+    validate_job_id,
+    validate_join_code,
+    validate_lease_generation,
+    validate_mesh_features,
+    validate_mesh_labels,
+    validate_mesh_outcome,
+    validate_mesh_timeout,
+    validate_op_id,
+    validate_relative_exec_path,
+    validate_request_digest,
+    validate_session_id,
+    validate_step_command,
+    validate_step_env,
+    validate_worker_token,
+    verify_git_source_rev,
 )
-from simbox.core.validate import validate_safe_segment
-from simbox.engine.libs import (
-    check_engine_libs,
-    detect_spice_openssl_mismatch,
-    parse_ldd_missing,
-    should_disable_spice_for_source_build,
+from simbox.fabric.models import (
+    ArtifactManifest,
+    BackendKind,
+    DeviceSpec,
+    DriverActionResult,
+    NodeCapabilityManifest,
+    NodeStatus,
+    StepKind,
+    validate_fabric_slug,
 )
-from simbox.engine.models import (
-    MAX_ARCHIVE_MEMBERS,
-    MAX_ARCHIVE_UNCOMPRESSED_BYTES,
-    MAX_RELEASES_JSON_BYTES,
-    MIN_INSTALL_FREE_BYTES,
-    REIMS_RELEASES_API,
-    REIMS_REPO_URL,
-    EngineStatus,
-    LibCheckResult,
-    QemuRsPatchResult,
-    ReleaseAsset,
-    ReleaseInfo,
+from simbox.fabric.protocol import (
+    BootPinUnsupported,
+    DriverRegistry,
+    SimboxDriver,
+    call_driver_boot_device,
+    call_driver_stop_device,
+    host_cpu_cores,
+    host_memory_gb,
+    merge_labels,
+    normalize_host_arch,
+    normalize_host_os,
+    sanitize_json_data,
+    sanitize_single_line,
+    sanitize_warning,
+    utc_now_iso,
 )
-from simbox.engine.prebuilt import install_prebuilt_engine, select_linux_x86_64_release
-from simbox.engine.source_build import install_engine_from_source
-from simbox.engine.status import get_engine_status
+from simbox.paths import SimboxPaths
 
+logger = logging.getLogger(__name__)
 
-def __getattr__(name: str) -> Any:
-    if name == "_AllowlistedRedirectHandler":
-        return get_redirect_handler_class()
-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-
-
-def __dir__() -> list[str]:
-    return sorted(set(globals()) | {"_AllowlistedRedirectHandler"})
-
-
-__all__ = [
-    "ALLOWED_API_HOSTS",
-    "ALLOWED_DOWNLOAD_HOSTS",
-    "MAX_ARCHIVE_DOWNLOAD_BYTES",
-    "MAX_ARCHIVE_MEMBERS",
-    "MAX_ARCHIVE_UNCOMPRESSED_BYTES",
-    "MAX_CHECKSUMS_BYTES",
-    "MAX_RELEASES_JSON_BYTES",
-    "MIN_INSTALL_FREE_BYTES",
-    "REIMS_RELEASES_API",
-    "REIMS_REPO_URL",
-    "USER_AGENT",
-    "EngineStatus",
-    "LibCheckResult",
-    "QemuRsPatchResult",
-    "ReleaseAsset",
-    "ReleaseInfo",
-    "atomic_update_symlink",
-    "build_url_opener",
-    "check_engine_libs",
-    "detect_spice_openssl_mismatch",
-    "get_engine_status",
-    "get_redirect_handler_class",
-    "install_engine_from_source",
-    "install_prebuilt_engine",
-    "parse_ldd_missing",
-    "parse_sha256sums",
-    "read_bounded_stream",
-    "remove_path_force",
-    "safe_extract_tar_gz",
-    "select_linux_x86_64_release",
-    "should_disable_spice_for_source_build",
-    "try_atomic_dir_exchange",
-    "validate_https_url",
-    "validate_safe_segment",
-    "verify_sha256",
-]
-
-```
-
-### Core Architecture Module: `src/simbox/engine/libs.py`
-```
-"""Shared library (`ldd` / `ldconfig`) and SPICE OpenSSL compatibility checks."""
-
-from __future__ import annotations
-
-import os
-import platform
-import re
-import shutil
-import subprocess
-from pathlib import Path
-
-from simbox.engine.models import LibCheckResult
-from simbox.paths import (
-    SimboxPaths,
-    find_engine_tool,
-    find_qemu_binary,
-    find_reims_ctl,
+WORKER_JOURNAL_SCHEMA_VERSION = 1
+_DEFAULT_EXCHANGE_TIMEOUT = 15.0
+_MAX_RESPONSE_BYTES = 256 * 1024
+_MAX_CREDENTIAL_BYTES = 64 * 1024
+_MAX_BACKOFF_SECONDS = 30.0
+_DEFAULT_HEARTBEAT_INTERVAL = max(1.0, min(5.0, MESH_OFFLINE_SECONDS / 3.0))
+_VALID_MESH_ROUTES: frozenset[str] = frozenset({"pair", "poll"})
+_BACKEND_PREFERENCE: tuple[BackendKind, ...] = (
+    BackendKind.MAC_NATIVE,
+    BackendKind.LINUX_X86SIM,
+    BackendKind.LINUX_KVM_VM,
+    BackendKind.ANDROID,
+    BackendKind.MAC_TART_VM,
+    BackendKind.PHYSICAL_IOS,
 )
-
-_LDD_MISSING_RE = re.compile(r"^\s*([^\s=>]+)\s*=>\s*not found\b")
-_LDCONFIG_LEFT_RE = re.compile(r"^\s*([^\s(]+)\s*\(([^)]*)\)\s*$")
-_MACHINE_ABI_QUALIFIER: dict[str, str] = {
-    "x86_64": "x86-64",
-    "amd64": "x86-64",
-    "aarch64": "aarch64",
-    "arm64": "aarch64",
-}
-_LDCONFIG_FALLBACK_PATHS: tuple[Path, ...] = (
-    Path("/sbin/ldconfig"),
-    Path("/usr/sbin/ldconfig"),
+_BACKEND_RANK: dict[BackendKind, int] = {b: i for i, b in enumerate(_BACKEND_PREFERENCE)}
+_JOURNAL_STATES: frozenset[str] = frozenset({"running", "completed", "failed", "uncertain"})
+_CAS_STREAM_CHUNK_BYTES = 64 * 1024
+_ALLOWED_REMOTE_TOOLS: frozenset[str] = frozenset(
+    {"swift", "xcodebuild", "xcrun", "xtool", "simbox", "gradle"}
 )
-_SPICE_LIB_CANDIDATES: tuple[Path, ...] = (
-    Path("/usr/lib64/libspice-server.so"),
-    Path("/usr/lib64/libspice-server.so.1"),
-    Path("/usr/lib/x86_64-linux-gnu/libspice-server.so.1"),
-    Path("/usr/lib/x86_64-linux-gnu/libspice-server.so"),
-    Path("/usr/lib/aarch64-linux-gnu/libspice-server.so.1"),
-    Path("/usr/lib/aarch64-linux-gnu/libspice-server.so"),
-    Path("/usr/lib/libspice-server.so"),
-    Path("/usr/lib/libspice-server.so.1"),
+_SAFE_PASSTHROUGH_ENV_EXACT: frozenset[str] = frozenset(
+    {
+        "PATH",
+        "HOME",
+        "USER",
+        "LOGNAME",
+        "LANG",
+        "TMPDIR",
+        "TEMP",
+        "TMP",
+        "TERM",
+        "DEVELOPER_DIR",
+        "SIMBOX_HOME",
+        "ANDROID_HOME",
+        "ANDROID_SDK_ROOT",
+        "JAVA_HOME",
+    }
 )
+_SAFE_PASSTHROUGH_ENV_PREFIXES: tuple[str, ...] = ("XDG_", "SWIFT_")
+_SENSITIVE_ENV_SUBSTRINGS: tuple[str, ...] = ("TOKEN", "SECRET", "PASSWORD", "PASSWD", "API_KEY")
 
 
-def parse_ldd_missing(output: str) -> list[str]:
-    """Extract missing shared library sonames (`libfoo.so.X => not found`) from `ldd` output."""
-    missing: list[str] = []
-    seen: set[str] = set()
-    for line in output.splitlines():
-        match = _LDD_MISSING_RE.match(line)
-        if match:
-            lib = match.group(1)
-            if lib not in seen:
-                seen.add(lib)
-                missing.append(lib)
-    return missing
+_NON_INSTALLABLE_BACKENDS: frozenset[BackendKind] = frozenset({BackendKind.MAC_TART_VM})
 
 
-def detect_spice_openssl_mismatch(ldd_output: str) -> bool:
-    """Return True if `ldd` output for libspice-server reports missing OpenSSL/transitive libs."""
-    if not isinstance(ldd_output, str) or not ldd_output:
-        return False
-    missing = parse_ldd_missing(ldd_output)
-    return bool(missing)
+def compute_worker_mesh_features(
+    *,
+    allow_remote_exec: bool = False,
+    exec_root: Path | None = None,
+    backend: BackendKind | None = None,
+) -> tuple[str, ...]:
+    """Return canonical mesh feature flags advertised by this worker.
+
+    Omits ``cas-install`` for backends whose ``install_app()`` is unsupported
+    (such as ``mac-tart-vm``).
+    """
+    features: list[str] = []
+    if backend is None or backend not in _NON_INSTALLABLE_BACKENDS:
+        features.append("cas-install")
+    if allow_remote_exec and exec_root is not None:
+        features.append("run-step")
+    return validate_mesh_features(features)
 
 
-def _parse_ldconfig_spice_path(output: str, *, machine: str | None = None) -> Path | None:
-    """Resolve native 64-bit libspice-server.so path from `ldconfig -p` output."""
-    arch = (machine if machine is not None else platform.machine()).strip().lower()
-    required_abi = _MACHINE_ABI_QUALIFIER.get(arch)
+class MeshWorkerRejected(MeshOperationError):
+    """Console rejected the join code or worker credential (HTTP 401); stop retrying."""
 
-    for line in output.splitlines():
-        if "=>" not in line:
-            continue
-        left, right = line.split("=>", 1)
-        lib_path = right.strip()
-        if not lib_path or "/lib32/" in lib_path or "/i386-linux-gnu/" in lib_path:
-            continue
-
-        match = _LDCONFIG_LEFT_RE.match(left)
-        if not match:
-            continue
-        soname = match.group(1)
-        if soname != "libspice-server.so" and not soname.startswith("libspice-server.so."):
-            continue
-        abi_tokens = {token.strip().lower() for token in match.group(2).split(",")}
-        if required_abi is not None and required_abi not in abi_tokens:
-            continue
-        return Path(lib_path)
-    return None
+    def __init__(self, message: str, *, hint: str | None = None) -> None:
+        super().__init__(message, code="worker_rejected", http_status=401, hint=hint)
 
 
-def _find_spice_library() -> Path | None:
-    ldconfig_bin = shutil.which("ldconfig")
-    if ldconfig_bin is None:
-        for fallback in _LDCONFIG_FALLBACK_PATHS:
-            try:
-                if fallback.is_file():
-                    ldconfig_bin = str(fallback)
-                    break
-            except OSError:
-                continue
+class MeshUploadRejected(MeshOperationError):
+    """Console or proxy rejected payload size (HTTP 413); degrade result and resume polling."""
 
-    if ldconfig_bin is not None:
-        try:
-            proc = subprocess.run(
-                [ldconfig_bin, "-p"],
-                capture_output=True,
-                text=True,
-                env={**os.environ, "LC_ALL": "C"},
-                timeout=15,
-                check=False,
-            )
-            if proc.returncode == 0:
-                resolved = _parse_ldconfig_spice_path(proc.stdout)
-                if resolved is not None:
-                    try:
-                        if resolved.is_file():
-                            return resolved
-                    except OSError:
-                        pass
-        except (OSError, subprocess.TimeoutExpired):
-            pass
-
-    for candidate in _SPICE_LIB_CANDIDATES:
-        try:
-            if candidate.is_file():
-                return candidate
-        except OSError:
-            continue
-    return None
+    def __init__(self, message: str, *, hint: str | None = None) -> None:
+        super().__init__(message, code="upload_too_large", http_status=413, hint=hint)
 
 
-def should_disable_spice_for_source_build() -> bool:
-    """Probe host libspice-server.so with `LC_ALL=C ldd` for missing transitive libraries."""
-    ldd_bin = shutil.which("ldd")
-    if ldd_bin is None:
-        return False
+class MeshLeaseSuperseded(MeshOperationError):
+    """Console rejected a superseded worker session or lease generation (HTTP 409 stale_lease)."""
 
-    target = _find_spice_library()
-    if target is None:
-        return False
+    def __init__(self, message: str, *, hint: str | None = None) -> None:
+        super().__init__(message, code="stale_lease", http_status=409, hint=hint)
 
+
+def _fsync_dir_strict(directory: Path) -> None:
+    flags = os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
+    fd = os.open(directory, flags)
     try:
-        proc = subprocess.run(
-            [ldd_bin, "--", str(target)],
-            capture_output=True,
-            text=True,
-            env={**os.environ, "LC_ALL": "C"},
-            timeout=15,
-            check=False,
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def _sanitize_worker_labels(labels: Sequence[object]) -> tuple[str, ...]:
+    """Validate mesh labels and strip ``local`` so remote nodes never suppress ``remote``."""
+    return tuple(lbl for lbl in validate_mesh_labels(labels) if lbl.strip().lower() != "local")
+
+
+def worker_journal_dir(paths: SimboxPaths) -> Path:
+    """Return the dedicated directory for worker operation journals (separate from credentials)."""
+    return paths.home / "mesh" / "worker-ops"
+
+
+def worker_journal_path(paths: SimboxPaths, node_id: str) -> Path:
+    """Return the persisted ``0o600`` operation journal path for ``node_id``."""
+    return worker_journal_dir(paths) / f"{validate_fabric_slug(node_id, 'node_id')}.json"
+
+
+class _WorkerPostReplaceFsyncError(MeshOperationError):
+    """Raised when worker journal replacement succeeded on disk before dir fsync failed."""
+
+
+@dataclass
+class _WorkerOpEntry:
+    op_id: str
+    job_id: str
+    op: str
+    request_digest: str
+    session_id: str
+    lease_generation: int
+    state: str
+    acked: bool
+    seq: int
+    exec_ms: float | None = None
+    result_ok: bool | None = None
+    outcome: str | None = None
+    detail: str = ""
+    data: dict[str, Any] = field(default_factory=dict)
+    error: str | None = None
+    error_type: str | None = None
+    frame_stored: bool = False
+    compacted: bool = False
+    delivery_abandoned: bool = False
+    artifact_upload_pending: bool = False
+
+    def to_persisted_dict(self) -> dict[str, Any]:
+        return {
+            "op_id": self.op_id,
+            "job_id": self.job_id,
+            "op": self.op,
+            "request_digest": self.request_digest,
+            "session_id": self.session_id,
+            "lease_generation": self.lease_generation,
+            "state": self.state,
+            "acked": self.acked,
+            "seq": self.seq,
+            "exec_ms": self.exec_ms,
+            "result_ok": self.result_ok,
+            "outcome": self.outcome,
+            "detail": self.detail,
+            "data": sanitize_json_data(self.data),
+            "error": self.error,
+            "error_type": self.error_type,
+            "frame_stored": self.frame_stored,
+            "compacted": self.compacted,
+            "delivery_abandoned": self.delivery_abandoned,
+            "artifact_upload_pending": self.artifact_upload_pending,
+        }
+
+
+class WorkerOpJournal:
+    """Exclusive, crash-safe local operation journal for one enrolled mesh worker.
+
+    Stored under ``<SIMBOX_HOME>/mesh/worker-ops/<node_id>.json`` (never under
+    ``mesh/worker-*.json`` so it cannot collide with saved worker credentials).
+    Bound to ``(origin, node_id, enrollment_id)`` so re-pairing never replays another
+    enrollment's outcomes.
+    """
+
+    def __init__(
+        self,
+        paths: SimboxPaths,
+        *,
+        origin: str,
+        node_id: str,
+        enrollment_id: str | None = None,
+    ) -> None:
+        self.paths = paths
+        self.origin = normalize_console_origin(origin)
+        self.node_id = validate_fabric_slug(node_id, "node_id")
+        self.enrollment_id = (
+            validate_enrollment_id(enrollment_id) if enrollment_id is not None else None
         )
-    except (OSError, subprocess.TimeoutExpired):
-        return False
-
-    if proc.returncode != 0:
-        return False
-    return detect_spice_openssl_mismatch(f"{proc.stdout}\n{proc.stderr}")
-
-
-def check_engine_libs(paths: SimboxPaths) -> list[LibCheckResult]:
-    """Run `ldd` on discovered engine binaries and report any missing shared libraries."""
-    targets: list[tuple[str, Path | None]] = [
-        ("reims-ctl", find_reims_ctl(paths)),
-        ("qemu-system-x86_64", find_qemu_binary("x86_64", paths)),
-        ("qemu-system-aarch64", find_qemu_binary("aarch64", paths)),
-        ("reims-vgpu-compile", find_engine_tool("reims-vgpu-compile", paths)),
-    ]
-
-    ldd_bin = shutil.which("ldd")
-    ldd_env = {**os.environ, "LC_ALL": "C"}
-    results: list[LibCheckResult] = []
-    for name, binary_path in targets:
-        if binary_path is None:
-            results.append(LibCheckResult(binary_name=name, binary_path=None, present=False))
-            continue
-        if ldd_bin is None:
-            results.append(
-                LibCheckResult(
-                    binary_name=name,
-                    binary_path=binary_path,
-                    present=True,
-                    error="ldd binary not found in PATH",
-                )
-            )
-            continue
+        self.dir_path = worker_journal_dir(paths)
+        self.journal_path = worker_journal_path(paths, self.node_id)
+        self.frames_dir = self.dir_path / "frames"
+        self.lock_path = self.dir_path / f"{self.node_id}.lock"
+        self._lock_fd: int | None = None
+        self._entries: dict[str, _WorkerOpEntry] = {}
+        self._seq = 0
+        self.last_lease_generation: int | None = None
+        self.pending_session_id: str | None = None
 
         try:
-            proc = subprocess.run(
-                [ldd_bin, str(binary_path)],
-                capture_output=True,
-                text=True,
-                env=ldd_env,
-                timeout=15,
-                check=False,
-            )
-        except (OSError, subprocess.TimeoutExpired) as exc:
-            results.append(
-                LibCheckResult(
-                    binary_name=name,
-                    binary_path=binary_path,
-                    present=True,
-                    error=str(exc),
-                )
-            )
-            continue
+            self._acquire_lock()
+            self._load()
+        except BaseException:
+            self.close()
+            raise
 
-        combined = f"{proc.stdout}\n{proc.stderr}"
-        missing = tuple(parse_ldd_missing(combined))
-        # Static executables make ldd exit 1 with "not a dynamic executable" — treat as clean.
-        if (
-            proc.returncode != 0
-            and "not a dynamic executable" not in combined.lower()
-            and not missing
-        ):
-            err_msg = (
-                proc.stderr.strip() or proc.stdout.strip() or f"ldd exited with {proc.returncode}"
-            )
-            results.append(
-                LibCheckResult(
-                    binary_name=name,
-                    binary_path=binary_path,
-                    present=True,
-                    missing_libs=missing,
-                    error=err_msg,
-                )
-            )
-        else:
-            results.append(
-                LibCheckResult(
-                    binary_name=name,
-                    binary_path=binary_path,
-                    present=True,
-                    missing_libs=missing,
-                )
-            )
-    return results
-
+    def __del__(self) -> None:
+        with contextlib.suppress(Exception):
+      
 ```
 
 
@@ -2122,11 +2654,13 @@ def check_engine_libs(paths: SimboxPaths) -> list[LibCheckResult]:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31** (2026-12-11): **chore(release): prepare v0.1.1**
-  *Symptoms*: ## Summary Prepares the **`v0.1.1`** release (first automated PyPI Trusted Publishing release): - Bump package version to `0.1.1` in `pyproject.toml` and `src/simbox/__init__.py` (`_FALLBACK_VERSION`), and update `ARCHITECTURE.md` to reference `_FALLBACK_VERSION` generically. - Document `## [0.1.1] - 2026-12-11` in `CHANGELOG.md` covering #17, #22, #24, #26, and #27 with updated comparison links. - Bump `[build-system]` lower bound to `setuptools>=77.0.3` (matching PEP 639 `license`/`license-files` support) and add `Changelog` under `[project.urls]`. - Rewrite all 9 relative image paths and 8 relative repository links in `README.md` to absolute GitHub/raw URLs (and fix the `#mac-free-apple-dev-loop-simbox-dev--simbox-turbo` anchor) so every asset and legal link renders cleanly on PyPI.  ## Verification - [x] `ruff check .` & `ruff format --check .` pass - [x] `mypy src/simbox` passes (0 issues in 75 source files) - [x] `pytest` passes (819 passed) - [x] `uv build` + `twine check --strict` pass on both wheel and sdist (`Metadata-Version: 2.4`, `License-Expression: MIT`, all 3 license files included) - [x] Neon Extra (XHigh) review: approved (all 17 URLs verified `200 OK`) - [x] CodeRabbit CLI review: 0 findings across all 5 files  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Release**   * Updated the app version to 0.1.1. * **Documentation**   * Added the 0.1.1 release notes and u
+- **Issue #103** (2026-12-15): **chore(release): prepare v0.2.0 release metadata, changelog, and docs sync**
+  *Symptoms*: ## Summary Implements Phase 2 / PR 2.3: prepares `simbox` `v0.2.0` release metadata, comprehensive `CHANGELOG.md`, and final product/engineering documentation reconciliation covering Slices 1–4B, Phase 1 fixes, and Phase 4 features.  ### Changes - `pyproject.toml` & `src/simbox/__init__.py`: bumps version to `0.2.0` (preserving MIT license, `LICENSE`/`NOTICE.md`/`TRADEMARK.md` packaging metadata, and zero runtime third-party dependencies). - `CHANGELOG.md`: adds full `[0.2.0] - 2026-12-15` release notes covering Slices 1–4A, Phase 1 hardening (`#69`, `#80`, `#81`, `#82`, `#83`, `#84`, `#85`), Slice 4B cloud/multi-arch/K8s (`#57`, `#86`, `#88`, `#90`, `#98`), and Phase 4 workflows/hardening (`#89`, `#91`, `#92`, `#93`, `#94`, `#95`, `#96`, `#97`, `#99`, `#100`, `#101`). - `README.md`, `ROADMAP.md`, `docs/PARITY.md`, `docs/engineering/{current-state,known-issues,roadmap}.md`, `tests/test_docs_contracts.py`: synchronized truthfully with current `main` (including marking Slice 4B and Phase 4 implemented, `#MAIN-2` resolved, Android binary AXML `verify`/`sweep` supported, and honestly preserving pending live-hardware sign-off boundaries).  ## Verification - `ruff check .`, `ruff format --check .`, `mypy src/simbox` (133 source files), `shellcheck` + `bash -O compat32 -n` - Full `pytest` suite (**5,109 passed**) - Wheel + sdist build, `--no-deps` isolated venv install, `simbox --version` == `simbox 0.2.0`, `simbox --help`, `simbox completion bash | bash -n`, MIT + 3 license files +
 
-- **Issue #27** (2026-12-11): **fix(net): validate HTTP Content-Length to reject truncated downloads**
-  *Symptoms*: ## Summary Ports and hardens @MSedgeMC's PR #16 (`fix(engine): reject truncated HTTP bodies against Content-Length`) onto the post-refactor shared networking core (`src/simbox/core/net.py`), protecting both `reims-vgpu` (`simbox.engine.prebuilt`) and `x86sim` (`simbox.native.installer`) downloads and GitHub release fetches.  Supersedes #16 (co-authored with `MSedgeMC`).  ### Hardened HTTP Framing & `Content-Length` Validation (`src/simbox/core/net.py`) - **Truncated & over-length body rejection:** Rejects premature EOF (`total_bytes < declared`) and fails fast inside the read loop before writing/buffering when `total_bytes > declared` or `declared > max_bytes`. - **RFC 9112 §6.3 fail-closed `Content-Length` parsing:** Strictly accepts ASCII `[0-9]+` tokens trimmed of HTTP OWS (`" \t"`) and non-`bool` non-negative integers; rejects malformed, negative, Unicode-digit, oversized (>64 significant digits or >256 raw chars), mixed valid+malformed, and conflicting multi-value headers with `EngineInstallError`. - **Safe `Transfer-Encoding` transport guard:** Accepts single `Transfer-Encoding: chunked` only when affirmatively decoded (`resp.chunked is True`), failing closed on unsupported or undecoded framings (such as `gzip, chunked` paired with `Content-Length: 0` on CPython `HTTPResponse`) before opening `dest_path`. - **Keep-alive bounding on repeated identical `Content-Length`:** Applies the normalized length to non-chunked `HTTPResponse` when CPython leaves `resp.length is None`
+- **Issue #102** (2026-12-15): **feat(cli): wire deterministic multi-node --shards flags into simbox test**
+  *Symptoms*: ## Summary Completes the CLI surface for Phase 4 / PR 4.2: adds opt-in deterministic multi-node test sharding flags (`--shards`, `--shard-target`, `--max-concurrency`) to `simbox test`.  ### Changes - `src/simbox/cli/workflow.py`:   - Adds `--shards N`, repeatable `--shard-target TARGET`, `--max-concurrency N`, and `--output-artifact` alias for `--output` on `simbox test`.   - Validates flag combinations fail-closed (`--shards` <-> `--shard-target`, rejecting `--output`/`--output-artifact`/`--op-id`/`--workflow` with sharding).   - Lazily dispatches to `run_sharded_test_step` (preserving PEP 562 lazy CLI imports), formats both `--json` and human summaries for dry-run plans and shard execution results, and exits `0` on pass/dry-run or `1` on partial/full shard failure. - `tests/test_fabric_sharding.py`: 12 new CLI regression tests covering validation, dry runs, all-pass and partial-failure exit codes, and host-env isolation.  ## Verification - `ruff check .`, `ruff format --check .`, `mypy src/simbox` (133 source files), `shellcheck` + `bash -O compat32 -n` - Full `pytest` suite (**5,117 passed**, 4 skipped) + PEP 562 lazy-import check
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/anshpay/simbox/pull/102?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <details> <summary><strong>
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2143,1955 +2677,745 @@ def check_engine_libs(paths: SimboxPaths) -> list[LibCheckResult]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4c3c9a3b` (2026-12-09)
-**Commit Message**: fix: harden live simulator CLI timeouts, open-ui Xcode lookup, and optimize reporting (#9)
+### Incident Patch 1: `a93a7b2f` (2026-12-15)
+**Commit Message**: fix(net): restore socket timeout and bound reads strictly to deadline (#81)
 
-* fix: harden live simulator CLI timeouts, open-ui Xcode lookup, and optimize reporting
+Completes #64 by restoring the original socket timeout in `finally`, clamping each read to `min(orig_timeout, remaining)` without the 50 ms floor, temporarily using the remaining deadline on nonblocking (`0.0`) sockets while restoring `0.0` afterward, and adding real-socket regression coverage.
 
-* fix: enforce wall-clock SECONDS in guest watchdog and stub sudo in install tests
+Refs #64.
+Co-authored-by: MSedge <[REDACTED_EMAIL]>
 
-**File**: `src/simbox/cli.py` (modified, +91/-10)
+**File**: `src/simbox/core/net.py` (modified, +48/-25)
 ```diff
-@@ -949,17 +949,35 @@ def _register_iphone_parsers(
- 
-     iphone_list = iphone_sub.add_parser("list", help="List iOS Simulators on the guest.")
-     iphone_list.add_argument("name", help="VM name.")
-+    iphone_list.add_argument(
-+        "--timeout",
-+        type=float,
-+        default=None,
-+        help="Guest simctl list timeout in seconds (default: 90).",
-+    )
-     _add_ssh_options(iphone_list)
-     iphone_list.add_argument("--json", action="store_true", help="Output JSON.")
- 
-     iphone_boot = iphone_sub.add_parser("boot", help="Boot an iOS Simulator.")
-     iphone_boot.add_argument("name", help="VM name.")
-     iphone_boot.add_argument("device", help="Simulator UDID or exact device name.")
-+    iphone_boot.add_argument(
-+        "--timeout",
-+        type=float,
-+        default=None,
-+        help="Guest simctl boot timeout in seconds (default: 180).",
-+    )
-     _add_ssh_options(iphone_boot)
- 
-     iphone_shutdown = iphone_sub.add_parser("shutdown", help="Shut down an iOS Simulator.")
-     iphone_shutdown.add_argument("name", help="VM name.")
-     iphone_shutdown.add_argument("device", help="Simulator UDID, 'booted', or device name.")
-+    iphone_shutdown.add_argument(
-+        "--timeout",
-+        type=float,
-+        default=None,
-+        help="Guest simctl shutdown timeout in seconds (default: 60).",
-+    )
-     _add_ssh_options(iphone_shutdown)
- 
-     iphone_install = iphone_sub.add_parser(
-@@ -969,6 +987,12 @@ def _register_iphone_parsers(
-     iphone_install.add_argument("name", help="VM name.")
-     iphone_install.add_argument("device", help="Simulator UDID, 'booted', or device name.")
-     iphone_install.add_argument("app_path", help="Local path to simulator-built .app directory.")
-+    iphone_install.add_argument(
-+        "--timeout",
-+        type=float,
-+        default=None,
-+        help="Guest simctl install timeout in seconds (default: 300).",
-+    )
-     _add_ssh_options(iphone_install)
- 
-     iphone_launch = iphone_sub.add_parser("launch", help="Launch an installed app by bundle ID.")
-@@ -987,6 +1011,12 @@ def _register_iphone_parsers(
-     iphone_open_url.add_argument("name", help="VM name.")
-     iphone_open_url.add_argument("device", help="Simulator UDID, 'booted', or device name.")
-     iphone_open_url.add_argument("url", help="URL or custom scheme deep link.")
-+    iphone_open_url.add_argument(
-+        "--timeout",
-+        type=float,
-+        default=None,
-+        help="Guest simctl openurl timeout in seconds (default: 60).",
-+    )
-     _add_ssh_options(iphone_open_url)
- 
-     iphone_screenshot = iphone_sub.add_parser(
-@@ -1008,7 +1038,7 @@ def _register_iphone_parsers(
-         "--timeout",
-         type=float,
-         default=60.0,
--        help="Screenshot timeout in seconds (default: 60).",
-+        help="Screenshot timeout in seconds per guest command (default: 60).",
-     )
-     _add_ssh_options(iphone_screenshot)
-     iphone_screenshot.add_argument("--json", action="store_true", help="Output JSON.")
-@@ -1019,6 +1049,12 @@ def _register_iphone_parsers(
-     )
-     iphone_displays.add_argument("name", help="VM name.")
-     iphone_displays.add_argument("device", help="Simulator UDID, 'booted', or device name.")
-+    iphone_displays.add_argument(
-+        "--timeout",
-+        type=float,
-+        default=None,
-+        help="Guest simctl display enumeration timeout in seconds (default: 60).",
-+    )
-     _add_ssh_options(iphone_displays)
-     iphone_displays.add_argument("--json", action="store_true", help="Output JSON.")
- 
-@@ -1045,6 +1081,12 @@ def _register_iphone_parsers(
-         default=None,
-         help="Power state for --display (on or off).",
-     )
-+    iphone_display.add_argument(
-+        "--timeout",
-+        type=float,
-+        default=None,
-+        help="Guest simctl display command timeout in seconds per step (default: 60).",
-+    )
-     _add_ssh_options(iphone_display)
-     iphone_display.add_argument("--json", action="store_true", help="Output JSON.")
- 
-@@ -1059,6 +1101,12 @@ def _register_iphone_parsers(
-         default=None,
-         help="Optional simulator UDID, 'booted', or device name to focus.",
-     )
-+    iphone_open_ui.add_argument(
-+        "--timeout",
-+        type=float,
-+        default=None,
-+        help="Guest UI launch timeout in seconds (default: 30).",
-+    )
-     _add_ssh_options(iphone_open_ui)
-     iphone_open_ui.add_argument("--json", action="store_true", help="Output JSON.")
- 
-@@ -1569,23 +1617,37 @@ def _handle_iphone_command(paths: SimboxPaths, args: argparse.Namespace) -> int:
-         return 0
- 
-     if args.iphone_cmd == "list":
--        devices = bridge.list_devices()
-+        devices = (
-+            bridge.list_devices(timeout=args.timeout)
-+            if args.timeout is not None
-+            else bridge.list_devices()
-+        )
-         if args.json:
-             _print_json([dev.to_dict() for dev in devices])
-         else:
-             print(_format_simulator_list(devices))
-         return 0
- 
-  
-```
-
-**File**: `src/simbox/iphone.py` (modified, +178/-66)
-```diff
-@@ -52,10 +52,11 @@
- _MAX_GUEST_SCRIPT_BYTES = 4 * 1024 * 1024  # 4 MiB
- _SIMCTL_LIST_TIMEOUT = 90.0  # Cold-boot simdiskimaged runtime mount can take ~35-45s
- _GUEST_TIMEOUT_GRACE_SECONDS = 10.0
--_MAX_GUEST_TIMEOUT_SECS = 86400 * 30
-+_MAX_GUEST_TIMEOUT_SECS = 86400 * 7  # 7 days (well under Linux epoll/poll INT32_MAX ms cap)
-+_MAX_HOST_SSH_TIMEOUT_SECS = _MAX_GUEST_TIMEOUT_SECS + _GUEST_TIMEOUT_GRACE_SECONDS
- _VALID_POSTURES: frozenset[str] = frozenset({"folded", "unfolded", "both"})
- _DEVICE_HUB_APP_PATH = "/Applications/Xcode.app/Contents/Applications/DeviceHub.app"
--_SIMULATOR_APP_PATH = "/Applications/Xcode.app/Contents/Applications/Simulator.app"
-+_SIMULATOR_APP_PATH = "/Applications/Xcode.app/Contents/Developer/Applications/Simulator.app"
- _CONTROL_SOCKET_ERROR_MARKERS: tuple[str, ...] = (
-     "control socket connect",
-     "mux_client_hello_exchange",
-@@ -221,7 +222,12 @@ def _validate_timeout_int(timeout: int) -> int:
-     return timeout
- 
- 
--def _validate_timeout_float(timeout: float, label: str = "timeout") -> float:
-+def _validate_timeout_float(
-+    timeout: float,
-+    label: str = "timeout",
-+    *,
-+    max_value: float = _MAX_GUEST_TIMEOUT_SECS,
-+) -> float:
-     if isinstance(timeout, bool) or not isinstance(timeout, (int, float)):
-         raise SshError(f"{label} must be a finite number > 0, got {timeout!r}")
-     try:
-@@ -232,6 +238,8 @@ def _validate_timeout_float(timeout: float, label: str = "timeout") -> float:
-         ) from exc
-     if not math.isfinite(val) or val <= 0:
-         raise SshError(f"{label} must be a finite number > 0, got {timeout!r}")
-+    if val > max_value:
-+        raise SshError(f"{label} must be <= {max_value:g} seconds, got {val:g}")
-     return val
- 
- 
-@@ -730,12 +738,18 @@ def validate_display_selector(display: str) -> str:
-     return display
- 
- 
--def _wrap_guest_timeout(cmd: str, timeout_seconds: float) -> str:
-+def _wrap_guest_timeout(
-+    cmd: str,
-+    timeout_seconds: float,
-+    *,
-+    secs_arg: str | None = None,
-+) -> str:
-     """Wrap a guest command in a Bash 3.2-safe watchdog with HUP/INT/TERM cleanup (exit 124)."""
-     if not isinstance(cmd, str) or not cmd or "\x00" in cmd:
-         raise IphoneBridgeError("Guest command must be a non-empty string without NUL bytes")
-     clean_timeout = _validate_timeout_float(timeout_seconds, "timeout")
-     secs = min(_MAX_GUEST_TIMEOUT_SECS, max(1, math.ceil(clean_timeout)))
-+    limit_expr = '"$1"' if secs_arg is not None else str(secs)
-     script = (
-         '_sbx_pid=""; _sbx_wd=""; _sbx_tree=""; '
-         '_sbx_flag="$(mktemp "${TMPDIR:-/tmp}/.simbox-to.XXXXXX" 2>/dev/null '
-@@ -803,12 +817,11 @@ def _wrap_guest_timeout(cmd: str, timeout_seconds: float) -> str:
-         '_sbx_slp=""; '
-         'trap \'if [ -n "$_sbx_slp" ]; then kill "$_sbx_slp" 2>/dev/null || true; fi; exit 0\' '
-         "TERM INT HUP; "
--        "_sbx_i=0; "
--        f'while [ "$_sbx_i" -lt {secs} ]; do '
-+        "SECONDS=0; "
-+        f'while [ "$SECONDS" -lt {limit_expr} ]; do '
-         'kill -0 "$_sbx_pid" 2>/dev/null || exit 0; '
-         'sleep 1 </dev/null >/dev/null 2>&1 & _sbx_slp=$!; wait "$_sbx_slp" 2>/dev/null || true; '
-         '_sbx_slp=""; '
--        "_sbx_i=$((_sbx_i + 1)); "
-         "done; "
-         'if kill -0 "$_sbx_pid" 2>/dev/null; then '
-         'if [ -n "$_sbx_flag" ]; then printf \'1\\n\' > "$_sbx_flag" 2>/dev/null || true; fi; '
-@@ -848,6 +861,8 @@ def _wrap_guest_timeout(cmd: str, timeout_seconds: float) -> str:
-         "fi; "
-         'exit "$_sbx_rc"'
-     )
-+    if secs_arg is not None:
-+        return f"bash -c {shlex.quote(script)} _ {secs_arg}"
-     return f"bash -c {shlex.quote(script)}"
- 
- 
-@@ -1836,7 +1851,9 @@ def _exec(
-         retry_on_stale_mux: bool = False,
-         _control_path: Path | None | _UnsetType = _UNSET,
-     ) -> subprocess.CompletedProcess[str]:
--        clean_timeout = _validate_timeout_float(timeout, "timeout")
-+        clean_timeout = _validate_timeout_float(
-+            timeout, "timeout", max_value=_MAX_HOST_SSH_TIMEOUT_SECS
-+        )
-         ctrl_path = (
-             self._prepare_control_path() if isinstance(_control_path, _UnsetType) else _control_path
-         )
-@@ -1903,7 +1920,9 @@ def run(
-         retry_on_stale_mux: bool = False,
-     ) -> subprocess.CompletedProcess[str]:
-         """Run a command inside the guest over SSH."""
--        clean_timeout = _validate_timeout_float(timeout, "timeout")
-+        clean_timeout = _validate_timeout_float(
-+            timeout, "timeout", max_value=_MAX_HOST_SSH_TIMEOUT_SECS
-+        )
-         clean_cmd = self._validate_remote_cmd(remote_cmd)
-         ctrl_path = self._prepare_control_path()
-         argv = self.build_ssh_argv(clean_cmd, _control_path=ctrl_path)
-@@ -1924,7 +1943,9 @@ def run_bytes(
-         retry_on_stale_mux: bool = False,
-     ) -> subprocess.CompletedProcess[bytes]:
-         """Run an SSH command with raw binary stdin/stdout and optional stale-mux recovery."""
--        clean_timeout = _va
-```
-
-**File**: `src/simbox/optimize.py` (modified, +120/-11)
-```diff
-@@ -1527,6 +1527,104 @@ def _defrag_btrfs_disk(vm_dir: Path, vm_name: str, disk_path: Path, fstype: str
-         raise VmError(f"btrfs filesystem defragment failed for {disk_path}: {detail}")
- 
- 
-+def _parse_guest_optimize_summary(guest_out: str) -> tuple[str, str]:
-+    """Parse debloat-macos.sh summary into `(step_status, concise_detail)`."""
-+    lines = guest_out.splitlines()
-+    start_idx = 0
-+    for idx, raw_line in enumerate(lines):
-+        if raw_line.strip() == "=== simbox macOS debloat summary ===":
-+            start_idx = idx + 1
-+            break
-+    summary_lines = lines[start_idx:]
-+
-+    applied_idx: int | None = None
-+    applied_header = ""
-+    applied_header_count: int | None = None
-+    for idx, raw_line in enumerate(summary_lines):
-+        stripped = raw_line.strip()
-+        m = re.match(r"^Applied\s*\(([0-9]{1,9})\)\s*:$", stripped)
-+        if m:
-+            applied_idx = idx
-+            applied_header = stripped
-+            applied_header_count = int(m.group(1))
-+            break
-+    if applied_idx is None:
-+        for idx, raw_line in enumerate(summary_lines):
-+            stripped = raw_line.strip()
-+            if stripped.startswith("Applied"):
-+                applied_idx = idx
-+                applied_header = stripped
-+                break
-+    if applied_idx is None:
-+        return ("applied", "Completed guest optimization")
-+
-+    applied_items: list[str] = []
-+    skipped_idx: int | None = None
-+    skipped_header_count: int | None = None
-+    for idx, raw_line in enumerate(summary_lines[applied_idx + 1 :], start=applied_idx + 1):
-+        stripped = raw_line.strip()
-+        if not stripped:
-+            continue
-+        m_skip = re.match(r"^Skipped/Warnings\s*\(([0-9]{1,9})\)\s*:$", stripped)
-+        if m_skip:
-+            skipped_idx = idx
-+            skipped_header_count = int(m_skip.group(1))
-+            break
-+        if stripped.startswith("+ "):
-+            item = stripped[2:].strip()
-+            if item:
-+                applied_items.append(item)
-+            continue
-+        break
-+
-+    skipped_items: list[str] = []
-+    if skipped_idx is None:
-+        for idx, raw_line in enumerate(summary_lines[applied_idx + 1 :], start=applied_idx + 1):
-+            stripped = raw_line.strip()
-+            m_skip = re.match(r"^Skipped/Warnings\s*\(([0-9]{1,9})\)\s*:$", stripped)
-+            if m_skip:
-+                skipped_idx = idx
-+                skipped_header_count = int(m_skip.group(1))
-+                break
-+    if skipped_idx is not None:
-+        for raw_line in summary_lines[skipped_idx + 1 :]:
-+            stripped = raw_line.strip()
-+            if not stripped:
-+                continue
-+            if stripped.startswith("- "):
-+                item = stripped[2:].strip()
-+                if item:
-+                    skipped_items.append(item)
-+                continue
-+            break
-+
-+    skipped_count = len(skipped_items) if skipped_items else (skipped_header_count or 0)
-+    skip_suffix = f" ({skipped_count} skipped/warning(s))" if skipped_count > 0 else ""
-+
-+    if applied_items:
-+        preview = ", ".join(applied_items[:6])
-+        if len(applied_items) > 6:
-+            preview = f"{preview} (+{len(applied_items) - 6} more)"
-+        return ("applied", f"Applied {len(applied_items)} optimization(s): {preview}{skip_suffix}")
-+
-+    if applied_header_count is not None:
-+        if applied_header_count == 0:
-+            status = "skipped" if skipped_count > 0 else "applied"
-+            return (status, f"Applied 0 optimizations{skip_suffix}")
-+        return ("applied", f"Applied {applied_header_count} optimization(s){skip_suffix}")
-+
-+    if applied_header.endswith(":"):
-+        cleaned = applied_header.rstrip(":").strip() or "Completed guest optimization"
-+        return ("applied", f"{cleaned}{skip_suffix}")
-+    return ("applied", f"{applied_header}{skip_suffix}")
-+
-+
-+def _summarize_guest_optimize_output(guest_out: str) -> str:
-+    """Summarize debloat-macos.sh stdout into a concise single-line OptimizeStep detail."""
-+    _, detail = _parse_guest_optimize_summary(guest_out)
-+    return detail
-+
-+
- @contextlib.contextmanager
- def _resolve_debloat_script(vm_manager: VmManager) -> Iterator[Path]:
-     import importlib.resources
-@@ -1985,7 +2083,11 @@ def _tune_regular_aux(aux_file: Path) -> None:
-             OptimizeStep(
-                 name="cpuid_flags",
-                 status="skipped",
--                detail=f"Skipped offline vm.toml CPUID flag tuning ({reason})",
-+                detail=(
-+                    f"Skipped offline vm.toml CPUID flag tuning ({reason})"
-+                    if profile == "q35-x86_64"
-+                    else f"x86_64 CPUID flags do not apply to profile {profile!r}"
-+                ),
-             )
-         )
-         steps.append(
-@@ -1999,14 +2101,24 @@ def _tune_regular_aux(aux_file: Path) -> None:
-             OptimizeStep(
-                 name="legacy_hda",
-           
-```
-
-**File**: `tests/test_cli.py` (modified, +106/-0)
-```diff
-@@ -1622,3 +1622,109 @@ def test_wave4_optimize_iphone_displays_posture_screenshot_all_open_ui_and_launc
-             assert main(["iphone", "smoke-test", "macos27", "--display", "inner", "--json"]) == 0
-             capsys.readouterr()
-             assert m_smoke.call_args.kwargs["display"] == "inner"
-+
-+    def test_wave5_iphone_timeout_flags(
-+        self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
-+    ) -> None:
-+        from simbox.iphone import IphoneBridge, SimulatorDisplay
-+
-+        app_dir = tmp_path / "Demo.app"
-+        app_dir.mkdir()
-+        displays = [
-+            SimulatorDisplay(
-+                screen_id="1",
-+                name="LCD",
-+                device_name="primary",
-+                screen_type="Integrated",
-+                width=1398,
-+                height=2034,
-+                scale=3,
-+                colorspace="DCI-P3",
-+                unique_id="768F4CAA-6A88-4016-9D58-0E175AAFB4BE",
-+                role="cover",
-+            )
-+        ]
-+        with (
-+            patch.object(IphoneBridge, "list_devices", return_value=[]) as m_list,
-+            patch.object(IphoneBridge, "boot", return_value="Booted") as m_boot,
-+            patch.object(IphoneBridge, "shutdown", return_value="Shut down") as m_shut,
-+            patch.object(IphoneBridge, "install_app", return_value="Installed") as m_inst,
-+            patch.object(IphoneBridge, "open_url", return_value="Opened") as m_url,
-+            patch.object(IphoneBridge, "list_displays", return_value=displays) as m_disp,
-+            patch.object(IphoneBridge, "set_posture", return_value="Set posture") as m_post,
-+            patch.object(IphoneBridge, "set_display_power", return_value="Set power") as m_pow,
-+            patch.object(IphoneBridge, "open_ui", return_value="Opened UI") as m_ui,
-+        ):
-+            assert main(["iphone", "list", "macos27", "--timeout", "150"]) == 0
-+            m_list.assert_called_once_with(timeout=150.0)
-+
-+            assert main(["iphone", "boot", "macos27", "booted", "--timeout", "240"]) == 0
-+            m_boot.assert_called_once_with("booted", timeout=240.0)
-+
-+            assert main(["iphone", "shutdown", "macos27", "booted", "--timeout", "90"]) == 0
-+            m_shut.assert_called_once_with("booted", timeout=90.0)
-+
-+            assert (
-+                main(["iphone", "install", "macos27", "booted", str(app_dir), "--timeout", "480"])
-+                == 0
-+            )
-+            m_inst.assert_called_once_with("booted", app_dir, timeout=480.0)
-+
-+            assert (
-+                main(
-+                    [
-+                        "iphone",
-+                        "open-url",
-+                        "macos27",
-+                        "booted",
-+                        "x10x-dev://pulse",
-+                        "--timeout",
-+                        "90",
-+                    ]
-+                )
-+                == 0
-+            )
-+            m_url.assert_called_once_with("booted", "x10x-dev://pulse", timeout=90.0)
-+
-+            assert main(["iphone", "displays", "macos27", "booted", "--timeout", "120"]) == 0
-+            m_disp.assert_called_once_with("booted", timeout=120.0)
-+
-+            assert (
-+                main(
-+                    [
-+                        "iphone",
-+                        "display",
-+                        "macos27",
-+                        "booted",
-+                        "--posture",
-+                        "folded",
-+                        "--timeout",
-+                        "120",
-+                    ]
-+                )
-+                == 0
-+            )
-+            m_post.assert_called_once_with("booted", "folded", timeout=120.0)
-+
-+            assert (
-+                main(
-+                    [
-+                        "iphone",
-+                        "display",
-+                        "macos27",
-+                        "booted",
-+                        "--display",
-+                        "cover",
-+                        "--power",
-+                        "on",
-+                        "--timeout",
-+                        "120",
-+                    ]
-+                )
-+                == 0
-+            )
-+            m_pow.assert_called_once_with("booted", "cover", True, timeout=120.0)
-+
-+            assert main(["iphone", "open-ui", "macos27", "booted", "--timeout", "75"]) == 0
-+            m_ui.assert_called_once_with("booted", timeout=75.0)
-+            capsys.readouterr()
-```
-
-**File**: `tests/test_iphone.py` (modified, +425/-13)
-```diff
-@@ -609,12 +609,14 @@ def test_boot_by_name_and_launch_and_open_url(self) -> None:
-         bridge.shutdown("booted")
- 
-         cmds = [call.args[0] for call in ssh.run.call_args_list]
--        assert cmds[1] == f"xcrun simctl boot {SAMPLE_UDID}"
-+        assert f"xcrun simctl boot {SAMPLE_UDID}" in cmds[1]
-+        assert "exit 124" in cmds[1]
-         assert f"xcrun simctl launch {SAMPLE_UDID} com.x10x.app --env staging" in cmds[2]
-         assert "exit 124" in cmds[2]
-         assert "xcrun simctl openurl booted exp://127.0.0.1:8081" in cmds[3]
-         assert "exit 124" in cmds[3]
--        assert cmds[4] == "xcrun simctl shutdown booted"
-+        assert "xcrun simctl shutdown booted" in cmds[4]
-+        assert "exit 124" in cmds[4]
- 
-     def test_install_app_rejects_ipa_and_nul_and_uploads_validated_tar_preserving_symlinks(
-         self, tmp_path: Path
-@@ -694,15 +696,20 @@ def inspect_tar_stream(
-         assert bin_link.linkname == "Versions/Current/Core"
- 
-         cmd = captured_cmd[0]
--        assert "mkdir -p -- /tmp/simbox-app-" in cmd
--        assert "chmod -- 700 /tmp/simbox-app-" in cmd
--        assert "trap 'chmod -R -- u+w /tmp/simbox-app-" in cmd
--        assert "trap 'exit 129' HUP" in cmd
--        assert "trap 'exit 130' INT" in cmd
--        assert "trap 'exit 143' TERM" in cmd
--        assert "tar -xf - -C /tmp/simbox-app-" in cmd
--        assert f"xcrun simctl install {SAMPLE_UDID} /tmp/simbox-app-" in cmd
--        assert "/app.app" in cmd
-+        argv = shlex.split(cmd)
-+        assert argv[:2] == ["bash", "-c"]
-+        assert len(argv) == 3
-+        script = argv[2]
-+        assert "SECONDS=0;" in script
-+        assert "mkdir -p -- /tmp/simbox-app-" in script
-+        assert "chmod -- 700 /tmp/simbox-app-" in script
-+        assert "trap 'chmod -R -- u+w /tmp/simbox-app-" in script
-+        assert "trap 'exit 129' HUP" in script
-+        assert "trap 'exit 130' INT" in script
-+        assert "trap 'exit 143' TERM" in script
-+        assert "tar -xf - -C /tmp/simbox-app-" in script
-+        assert f"xcrun simctl install {SAMPLE_UDID} /tmp/simbox-app-" in script
-+        assert "/app.app" in script
- 
-     def test_validate_app_bundle_tree_rejects_escaping_symlinks_and_special_files(
-         self, tmp_path: Path
-@@ -6094,8 +6101,8 @@ def fake_stream_fail_second(cmd: str, dest: Path, *, max_bytes: int, timeout: fl
-         assert ui_cmd.index("$XDP/../Applications/DeviceHub.app") < ui_cmd.index(
-             "/Applications/Xcode.app/Contents/Applications/DeviceHub.app"
-         )
--        assert ui_cmd.index("$XDP/../Applications/Simulator.app") < ui_cmd.index(
--            "/Applications/Xcode.app/Contents/Applications/Simulator.app"
-+        assert ui_cmd.index("$XDP/Applications/Simulator.app") < ui_cmd.index(
-+            "/Applications/Xcode.app/Contents/Developer/Applications/Simulator.app"
-         )
-         assert "launchctl asuser" in ui_cmd
-         assert f"-CurrentDeviceUDID {SAMPLE_UDID}" in ui_cmd
-@@ -6114,6 +6121,10 @@ def fake_stream_fail_second(cmd: str, dest: Path, *, max_bytes: int, timeout: fl
-         (ui_bin / "xcode-select").chmod(0o755)
-         (ui_bin / "open").write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
-         (ui_bin / "open").chmod(0o755)
-+        (ui_bin / "stat").write_text("#!/bin/sh\nprintf 'simbox\\n'\n", encoding="utf-8")
-+        (ui_bin / "stat").chmod(0o755)
-+        (ui_bin / "sudo").write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
-+        (ui_bin / "sudo").chmod(0o755)
-         (ui_bin / "launchctl").write_text("#!/bin/sh\nexit 42\n", encoding="utf-8")
-         (ui_bin / "launchctl").chmod(0o755)
-         ui_fail_proc = subprocess.run(
-@@ -7779,3 +7790,404 @@ def fake_foreign_fstat(fd: int) -> os.stat_result:
-             mock_rmdir.assert_not_called()
-         finally:
-             os.close(foreign_fd)
-+
-+    def test_wave5_open_ui_custom_xcode_console_guard_and_timeout_propagation(
-+        self, tmp_path: Path
-+    ) -> None:
-+        ssh = MagicMock(spec=GuestSshClient)
-+        bridge = IphoneBridge(ssh)
-+        valid_png = _minimal_valid_png()
-+
-+        # 1. open_ui finds Simulator.app under custom Xcode $XDP/Applications/Simulator.app
-+        #    (e.g. /Applications/Xcode-26.6.0.app/Contents/Developer/Applications/Simulator.app),
-+        #    probing all $XDP-relative candidates before hardcoded /Applications/Xcode.app paths.
-+        ssh.run.return_value = _completed("Opened Simulator.app\n")
-+        bridge.open_ui(SAMPLE_UDID, timeout=45.0)
-+        ui_cmd = ssh.run.call_args.args[0]
-+        assert ssh.run.call_args.kwargs["timeout"] == pytest.approx(55.0)
-+        assert ui_cmd.index("$XDP/Applications/Simulator.app") < ui_cmd.index(
-+            "/Applications/Xcode.app/Contents/Applications/DeviceHub.app"
-+        )
-+
-+        # Default open_ui / screenshot preserve _SIMCTL_LIST_TIMEOUT (90s) floor for name lookup.
-+        devices_json_90 = json.dumps(
-+            {
-+                "devices": {
-+          
-```
-
-**File**: `tests/test_optimize.py` (modified, +70/-0)
-```diff
-@@ -2720,3 +2720,73 @@ def test_optimize_vm_jemalloc_and_legacy_hda_lifecycle(
-         steps_arm = {s.name: s for s in rep_arm.steps}
-         assert steps_arm["legacy_hda"].status == "skipped"
-         assert "only applies to q35-x86_64" in steps_arm["legacy_hda"].detail
-+
-+    def test_wave5_guest_summary_and_running_arm64_skip_messages(self, tmp_path: Path) -> None:
-+        from simbox.optimize import _parse_guest_optimize_summary, _summarize_guest_optimize_output
-+
-+        full_out = (
-+            "Applied noise before summary\n"
-+            "=== simbox macOS debloat summary ===\n"
-+            "Applied (8):\n"
-+            "  + spotlight:off\n"
-+            "  + siri:off\n"
-+            "  + timemachine:off\n"
-+            "  + ui:dock-no-delay\n"
-+            "  + screensaver:off\n"
-+            "  + power:sleep-off\n"
-+            "  + macos:disable:com.apple.audiomxd\n"
-+            "  + sshd:multiplexing\n"
-+            "Skipped/Warnings (1):\n"
-+            "  - sim:cache-prune (xcrun timed out)\n"
-+        )
-+        summary = _summarize_guest_optimize_output(full_out)
-+        assert summary.startswith("Applied 8 optimization(s): spotlight:off, siri:off")
-+        assert "(+2 more)" in summary
-+        assert "(1 skipped/warning(s))" in summary
-+        assert not summary.endswith(":")
-+
-+        zero_with_skips = (
-+            "=== simbox macOS debloat summary ===\n"
-+            "Applied (0):\n"
-+            "Skipped/Warnings (2):\n"
-+            "  - sudo unavailable\n"
-+            "  - defaults unavailable\n"
-+        )
-+        zero_status, zero_detail = _parse_guest_optimize_summary(zero_with_skips)
-+        assert zero_status == "skipped"
-+        assert zero_detail == "Applied 0 optimizations (2 skipped/warning(s))"
-+        assert "already tuned" not in zero_detail
-+
-+        zero_clean_status, zero_clean_detail = _parse_guest_optimize_summary(
-+            "=== simbox macOS debloat summary ===\nApplied (0):\nSkipped/Warnings (0):\n"
-+        )
-+        assert zero_clean_status == "applied"
-+        assert zero_clean_detail == "Applied 0 optimizations"
-+
-+        # Running vmapple-arm64 VM reports x86_64-only steps as profile-inapplicable,
-+        # and does not instruct stopping the VM for legacy HDA / CPUID tuning.
-+        paths = SimboxPaths(home=tmp_path / "home")
-+        mgr = VmManager(paths)
-+        arm_dir = tmp_path / "vms" / "macos27"
-+        arm_dir.mkdir(parents=True)
-+        (arm_dir / "disk.img").write_bytes(b"\x00" * 4096)
-+        (arm_dir / "vm.toml").write_text(
-+            'name = "macos27"\nprofile = "vmapple-arm64"\ncpus = 4\ndisk = "disk.img"\n',
-+            encoding="utf-8",
-+        )
-+        mounts = tmp_path / "mounts"
-+        mounts.write_text(f"/dev/sda1 {tmp_path} ext4 rw 0 0\n", encoding="utf-8")
-+        with (
-+            patch.object(mgr, "vm_dir", return_value=arm_dir),
-+            patch("simbox.optimize.resolve_live_vm_pid", return_value=12345),
-+        ):
-+            rep_running_arm = optimize_vm(
-+                mgr, "macos27", pin=False, mounts_path=mounts, proc_root=tmp_path / "p"
-+            )
-+        steps = {s.name: s for s in rep_running_arm.steps}
-+        assert "do not apply to profile" in steps["cpuid_flags"].detail
-+        assert "only applies to q35-x86_64" in steps["legacy_hda"].detail
-+        joined_notes = "\n".join(rep_running_arm.notes)
-+        assert "legacy HDA" not in joined_notes
-+        assert "CPUID" not in joined_notes
-+        assert "jemalloc" in joined_notes
-```
-
----
-
-### Incident Patch 2: `5c21bff1` (2026-12-11)
-**Commit Message**: fix(net): validate HTTP Content-Length to reject truncated downloads (#27)
-
-Port and harden PR #16 on top of the modularized simbox.core.net layout:
-- Validate Content-Length headers defensively in read_bounded_stream() across
-  HTTPMessage (.get_all), dict/mapping (.items, case-insensitive), and
-  .get()-only response headers.
-- Enforce strict ASCII decimal digits ([0-9]+) with bounded digit/bit length
-  so Unicode digits, signs, underscores, booleans, and huge integers never
-  bypass validation or trigger int-to-str conversion limits.
-- Respect RFC 9112 §6.3 (Transfer-Encoding overrides Content-Length) and
-  RFC 9110 §8.6 (accept repeated/comma-separated identical values; reject
-  conflicting values with EngineInstallError).
-- Fail fast before reading when declared Content-Length exceeds max_bytes,
-  and reject both truncated (total_bytes < declared) and over-length
-  (total_bytes > declared) responses while preserving partial-file cleanup
-  in download_https_file() and _download_x86sim_file().
-
-Co-authored-by: MSedgeMC <[REDACTED_EMAIL]>
-
-**File**: `src/simbox/core/net.py` (modified, +145/-10)
-```diff
-@@ -4,6 +4,7 @@
- 
- import contextlib
- import json
-+import re
- import time
- import urllib.parse
- from collections.abc import Callable
-@@ -30,6 +31,10 @@
- MAX_ARCHIVE_DOWNLOAD_BYTES = 2 * 1024 * 1024 * 1024  # 2 GiB
- MAX_REDIRECTS = 5
- DOWNLOAD_CHUNK_SIZE = 1024 * 1024  # 1 MiB
-+_ASCII_UINT_RE = re.compile(r"[0-9]+")
-+_MAX_CONTENT_LENGTH_RAW_CHARS = 256
-+_MAX_CONTENT_LENGTH_DIGITS = 64
-+_MAX_CONTENT_LENGTH_BITS = 212  # ~6.5e63, safely below CPython's 4300-digit int-to-str limit
- 
- 
- def validate_https_url(url: str, *, allowed_hosts: frozenset[str]) -> str:
-@@ -110,6 +115,114 @@ def build_url_opener(allowed_hosts: frozenset[str]) -> urllib.request.OpenerDire
-     return urllib.request.build_opener(handler_cls(allowed_hosts, max_redirects=MAX_REDIRECTS))
- 
- 
-+def _get_header_values(headers: Any, name: str) -> list[Any]:
-+    """Return all non-None values for an HTTP header name from HTTPMessage or mapping headers."""
-+    if headers is None:
-+        return []
-+    get_all = getattr(headers, "get_all", None)
-+    if callable(get_all):
-+        values = get_all(name)
-+        if values is None:
-+            return []
-+        if isinstance(values, (list, tuple)):
-+            return [v for v in values if v is not None]
-+        return [values]
-+    items = getattr(headers, "items", None)
-+    if callable(items):
-+        target = name.lower()
-+        return [
-+            v for k, v in items() if isinstance(k, str) and k.lower() == target and v is not None
-+        ]
-+    get = getattr(headers, "get", None)
-+    if callable(get):
-+        value = get(name)
-+        if value is None:
-+            value = get(name.lower())
-+        return [] if value is None else [value]
-+    return []
-+
-+
-+def _declared_content_length(resp: Any, *, url: str) -> int | None:
-+    """Return a validated non-negative Content-Length from resp headers, if declared.
-+
-+    Per RFC 9112 §6.3, Transfer-Encoding overrides Content-Length. Because CPython's
-+    ``http.client.HTTPResponse`` only decodes a single ``chunked`` transfer coding,
-+    any unsupported or undecoded Transfer-Encoding framing fails closed with
-+    EngineInstallError before opening/streaming the response.
-+    Repeated or comma-separated identical ASCII decimal values are accepted per
-+    RFC 9110 §8.6; malformed, negative, non-ASCII, oversized, or conflicting
-+    Content-Length values fail closed with EngineInstallError per RFC 9112 §6.3.
-+    """
-+    headers = getattr(resp, "headers", None)
-+    if headers is None:
-+        return None
-+
-+    te_tokens: list[str] = []
-+    for raw_te in _get_header_values(headers, "Transfer-Encoding"):
-+        if not isinstance(raw_te, str):
-+            raise EngineInstallError(f"Unsupported Transfer-Encoding header received from {url}")
-+        for part in raw_te.split(","):
-+            token = part.strip(" \t").lower()
-+            if token:
-+                te_tokens.append(token)
-+    if te_tokens:
-+        if te_tokens != ["chunked"] or getattr(resp, "chunked", False) is not True:
-+            raise EngineInstallError(
-+                f"Unsupported Transfer-Encoding framing received from {url}: {', '.join(te_tokens)}"
-+            )
-+        return None
-+
-+    raw_values = _get_header_values(headers, "Content-Length")
-+    if not raw_values:
-+        return None
-+
-+    parsed_values: set[int] = set()
-+    for raw in raw_values:
-+        if isinstance(raw, bool):
-+            raise EngineInstallError(f"Invalid Content-Length header received from {url}")
-+        if isinstance(raw, int):
-+            if raw < 0:
-+                raise EngineInstallError(f"Invalid Content-Length header received from {url}")
-+            if raw.bit_length() > _MAX_CONTENT_LENGTH_BITS:
+@@ -269,33 +269,56 @@ def read_bounded_stream(
+     read_fn = resp.read1 if callable(getattr(resp, "read1", None)) else resp.read
+     chunks: list[bytes] = []
+     total_bytes = 0
+-    while True:
+-        remaining_time = deadline - time.monotonic()
+-        if remaining_time <= 0.0:
+-            raise EngineInstallError(f"Download from {url} exceeded wall-clock deadline")
++    orig_timeout: float | None = None
++    if active_sock is not None:
++        try:
++            orig_timeout = active_sock.gettimeout()
++        except (AttributeError, OSError):
++            # Leave the socket untouched if its original mode cannot be restored.
++            active_sock = None
++    try:
++        while True:
++            remaining_time = deadline - time.monotonic()
++            if remaining_time <= 0.0:
++                raise EngineInstallError(f"Download from {url} exceeded wall-clock deadline")
++            if active_sock is not None:
++                # None or nonblocking (0.0) wait up to the remaining deadline so a
++                # nonblocking read1() returning None/b"" on EAGAIN never silently truncates
++                # an undeclared-length body; finally: always restores orig_timeout.
++                if orig_timeout is not None and orig_timeout > 0.0:
++                    remaining_time = min(orig_timeout, remaining_time)
++                with contextlib.suppress(OSError):
++                    active_sock.settimeout(remaining_time)
++            try:
++                chunk = read_fn(DOWNLOAD_CHUNK_SIZE)
++            except TimeoutError as exc:
 +                raise EngineInstallError(
-+                    f"Response from {url} declared an oversized Content-Length header"
-+                )
-+            parsed_values.add(raw)
-+            continue
-+        if not isinstance(raw, str):
-+            raise EngineInstallError(f"Invalid Content-Length header received from {url}")
-+        for part in raw.split(","):
-+            token = part.strip(" \t")
-+            if _ASCII_UINT_RE.fullmatch(token) is None:
-+                raise EngineInstallError(f"Invalid Content-Length header received from {url}")
-+            # Guard both significant digit count and raw token length so absurdly padded
-+            # headers (including >4300-digit values that exceed CPython's int-to-str
-+            # limit in HTTPResponse.begin()) fail closed consistently across Python versions.
-+            normalized = token.lstrip("0") or "0"
-+            if len(normalized) > _MAX_CONTENT_LENGTH_DIGITS:
++                    f"Download from {url} exceeded wall-clock deadline"
++                ) from exc
++            if chunk is None:
 +                raise EngineInstallError(
-+                    f"Response from {url} declared an oversized Content-Length header"
++                    f"Download from {url} failed: nonblocking stream returned no data before EOF"
 +                )
-+            if len(token) > _MAX_CONTENT_LENGTH_RAW_CHARS:
-+                raise EngineInstallError(f"Invalid Content-Length header received from {url}")
-+            parsed_va
++            if not chunk:
++                break
++            total_bytes += len(chunk)
++            if total_bytes > max_bytes:
++                raise EngineInstallError(
++                    f"Response from {url} exceeded size limit of {max_bytes} bytes"
++                )
++            if declared is not None and total_bytes > declared:
++                raise EngineInstallError(
++                    f"Download from {url} exceeded declared Content-Length: received {total_bytes} "
++                    f"of {declared} bytes"
++                )
++            if sink is not None:
++                sink.write(chunk)
++            else:
++                chunks.append(chunk)
++    finally:
+         if active_sock is not None:
+             with contextlib.suppress(OSError):
+-                active_sock.settimeout(max(0.05, remaining_time))
+-        try:
+-            chunk = read_fn(DOWNLOAD_CHUNK_SIZE)
+-        except TimeoutError as exc:
+-            raise EngineInstallError(f"Download from {url} exceeded wall-clock deadline") from exc
+-        if not chunk:
+-            break
+-        total_bytes += len(chunk)
+-        if total_bytes > max_bytes:
+-            raise EngineInstallError(
+-                f"Response from {url} exceeded size limit of {max_bytes} bytes"
+-            )
+-        if declared is not None and total_bytes > declared:
+-            raise EngineInstallError(
+-                f"Download from {url} exceeded declared Content-Length: received {total_bytes} "
+-                f"of {declared} bytes"
+-            )
+-        if sink is not None:
+-            sink.write(chunk)
+-        else:
+-            chunks.append(chunk)
++                active_sock.settimeout(orig_timeout)
+     if declared is not None and total_bytes < declared:
+         raise EngineInstallError(
+             f"Download from {url} was truncated: received {total_bytes} of "
 ```
 
-**File**: `tests/_engine_helpers.py` (modified, +15/-1)
+**File**: `tests/test_core.py` (modified, +99/-0)
 ```diff
-@@ -7,6 +7,7 @@
- import shutil
- import tarfile
- from pathlib import Path
-+from typing import Any
- 
- _REAL_SHUTIL_WHICH = shutil.which
- 
-@@ -34,10 +35,23 @@ def _build_tar_gz(path: Path, entries: list[tuple[tarfile.TarInfo, bytes | None]
- 
- 
- class _FakeHttpResponse:
--    def __init__(self, chunks: list[bytes], *, interrupt_after: int | None = None) -> None:
-+    def __init__(
-+        self,
-+        chunks: list[bytes],
-+        *,
-+        interrupt_after: int | None = None,
-+        content_length: int | str | None = None,
-+        headers: Any | None = None,
-+    ) -> None:
-         self._chunks = list(chunks)
-         self._reads = 0
-         self._interrupt_after = interrupt_after
-+        if headers is not None:
-+            self.headers: Any = headers
-+        elif content_length is not None:
-+            self.headers = {"Content-Length": str(content_length)}
-+        else:
-+            self.headers = {}
- 
-     def read(self, _size: int = -1) -> bytes:
-         self._reads += 1
-```
-
-**File**: `tests/test_core.py` (modified, +550/-1)
-```diff
-@@ -3,12 +3,15 @@
- from __future__ import annotations
- 
- import hashlib
-+import http.client
+@@ -6,10 +6,12 @@
+ import http.client
  import io
  import os
++import socket
  import stat
+ import subprocess
  import sys
  import tarfile
-+import time
++import threading
+ import time
  from pathlib import Path
-+from typing import Any
+ from typing import Any
+@@ -744,6 +746,103 @@ def open(self, *_args: object, **_kwargs: object) -> _HeadersResp:
+                 )
+             assert not dest_conflict.exists()
  
- import pytest
- 
-@@ -27,6 +30,9 @@
- from simbox.core.net import (
-     ALLOWED_API_HOSTS,
-     ALLOWED_DOWNLOAD_HOSTS,
-+    download_https_file,
-+    fetch_github_releases,
-+    read_bounded_stream,
-     validate_https_url,
- )
- from simbox.core.subproc import c_locale_env, run_argv
-@@ -178,6 +184,550 @@ def test_sha256_and_safe_extract(self, tmp_path: Path) -> None:
-         with pytest.raises(UnsafeArchiveError):
-             safe_extract_tar_gz(bad_tar, tmp_path / "bad_out")
- 
-+    def test_content_length_truncation_exact_and_cleanup(self, tmp_path: Path) -> None:
-+        class _StreamResp:
-+            def __init__(self, chunks: list[bytes], headers: Any = None) -> None:
-+                self._chunks = list(chunks)
-+                self.headers = headers
-+                self.read_calls = 0
++    @pytest.mark.parametrize(
++        ("socket_timeout", "budget"), [(2.0, 0.2), (0.1, 2.0)], ids=["deadline", "shorter-socket"]
++    )
++    def test_deadline_bounds_blocking_socket_read(
++        self, socket_timeout: float, budget: float
++    ) -> None:
++        server, client = socket.socketpair()
++        with server, client, http.client.HTTPResponse(client) as resp:
++            client.settimeout(socket_timeout)
++            # Leave the peer open without sending the promised body.
++            server.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 10\r\n\r\n")
++            resp.begin()
++            started = time.monotonic()
++            with pytest.raises(EngineInstallError, match="deadline"):
++                read_bounded_stream(resp, max_bytes=1024, deadline=started + budget, url="console")
++            assert time.monotonic() - started < 0.8
++            assert client.gettimeout() == socket_timeout
 +
-+            def read(self, _size: int = -1) -> bytes:
-+                self.read_calls += 1
-+                return self._chunks.pop(0) if self._chunks else b""
++    @pytest.mark.parametrize("original", [12.0, None, 0.0])
++    def test_reused_connection_preserves_timeout(self, original: float | None) -> None:
++        server, client = socket.socketpair()
++        with server, client:
++            client.settimeout(original)
++            for body in (b"{}", b"[]"):
++                server.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n" + body)
++                with http.client.HTTPResponse(client) as resp:
++                    resp.begin()
++                    result = read_bounded_stream(
++                        resp, max_bytes=2, deadline=time.monotonic() + 0.2, url="console"
++                    )
++                    assert result == body
++                    assert client.gettimeout() == original
 +
-+            def __enter__(self) -> _StreamResp:
-+                return self
++    def test_size_limit_restores_explicit_socket_timeout(self) -> None:
++        server, client = socket.socketpair()
++        with server, client, client.makefile("rb") as stream:
++            client.settimeout(12.0)
++            server.sendall(b"abc")
++            with pytest.raises(EngineInstallError, match="size limit"):
++                read_bounded_stream(
++                    stream, max_bytes=2, deadline=time.monotonic() + 0.2, url="console", sock=client
++                )
++            assert client.gettimeout() == 12.0
 +
-+            def __exit__(self, *args: object) -> None:
++    def test_nonblocking_socket_waits_for_delayed_undeclared_length_body(self) -> None:
++        server, client = socket.socketpair()
++        headers_sent = threading.Event()
++
++        def peer() -> None:
++            server.sendall(b"HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n")
++            headers_sent.set()
++            time.sleep(0.05)
++            server.sendall(b"delayed-body")
++            server.shutdown(socket.SHUT_WR)
++
++        writer = threading.Thread(target=peer, daemon=True)
++        writer.start()
++        try:
++            with server, client, http.client.HTTPResponse(client) as resp:
++                assert headers_sent.wait(timeout=1.0)
++                client.settimeout(2.0)
++                resp.begin()
++                client.settimeout(0.0)
++                body = read_bounded_stream(
++                    resp, max_bytes=1024, deadline=time.monotonic() + 1.0, url="console"
++                )
++                assert body == b"delayed-body"
++                assert client.gettimeout() == 0.0
++        finally:
++            writer.join(timeout=2.0)
++
++    def test_nonblocking_socket_stalled_undeclared_length_body_times_out(self) -> None:
++        server, client = socket.socketpair()
++        with server, client, http.client.HTTPResponse(client) as resp:
++            server.sendall(b"HTTP/1.1 200 OK\r\nConnection: close\r\n\r\n")
++            client.settimeout(2.0)
++            resp.begin()
++            client.settimeout(0.0)
++            with pytest.raises(EngineInstallError, match="deadline"):
++                read_bounded_stream(
++                    resp, max_bytes=1024, deadline=time.monotonic() + 0.15, url="console"
++                )
++            assert client.gettimeout() == 0.0
++
++    def test_nonblocking_stream_returning_none_raises_instead_of_truncating(self) -> None:
++        class _NoneStream:
++            def __init__(self) -> None:
++                self.headers: dict[str, str] = {}
++
++            def read1(self, _n: int) -> bytes | None:
 +                return None
 +
-+        class _StaticOpener:
-+            def __init__(self, resp: _StreamResp) -> None:
-+                self._resp = resp
-+
-+            def open(self, *_args: object, **_kwargs: object) -> _StreamResp:
-+                return self._resp
-+
-+        url = "https://github.com/x86sim/x86sim/releases/download/v0.12.6/archive.tar.gz"
-+        dest = tmp_path / "archive.tar.gz"
-+
-+        # 1. Truncated binary file download is rejected and partial file is unlinked.
-+        with pytest.raises(EngineInstallError, match="received 5 of 64 bytes"):
-+            download_https_file(
-+                url,
-+                dest,
-+                max_bytes=1024,
-+                opener_factory=lambda _hosts: _StaticOpener(
-+                    _StreamResp([b"short"], headers={"Content-Length": "64"})
-+                ),
-+            )
-+        assert not dest.exists()
-+
-+        # 2. Truncated JSON releases response is rejected.
-+        with pytest.raises(EngineInstallError, match="truncated"):
-+            fetch_github_releases(
-+                "https://api.github.com/repos/x86sim/x86sim/releases",
-+                opener_factory=lambda _hosts: _StaticOpener(
-+                    _StreamResp([b'[{"tag_name": "v1.0.0"}]'], headers={"Content-Length": "4096"})
-+                ),
-+            )
-+
-+        # 3. Exact matching Content-Length (dict, lowercase key, HTTPMessage, 0-byte) succeeds.
-+        download_https_file(
-+            url,
-+            dest,
-+            max_bytes=1024,
-+            opener_factory=lambda _hosts: _StaticOpener(
-+                _StreamResp([b"full", b"-body"], headers={"content-length": " 9\t"})
-+            ),
-+        )
-+        assert dest.read_bytes() == b"full-body"
-+
-+        msg_exact = http.client.HTTPMessage()
-+        msg_exact.add_header("Content-Length", "0")
-+        assert (
++        with pytest.raises(EngineInstallError, match="nonblocking stream"):
 +            read_bounded_stream(
-+                _StreamResp([], headers=msg_exact),
-+                max_bytes=1024,
-+                deadline=time.monotonic() + 10.0,
-+                url=url,
++                _NoneStream(), max_bytes=1024, deadline=time.monotonic() + 1.0, url="console"
 +            )
-+            == b""
-+        )
 +
-+        # 4. Oversized declared Content-Length fails fast BEFORE calling resp.read()
-+        # and does not create or clobber dest_path.
-+        oversized_resp = _StreamResp([b"should-not-read"], headers={"Content-Length": "2048"})
-+        dest_oversized = tmp_path / "oversized.bin"
-+        with pytest.raises(EngineInstallError, match="exceeding size limit of 1024 bytes"):
-+            download_https_file(
-+                url,
-+                dest_oversized,
-+                max_bytes=1024,
-+                opener_factory=lambda _hosts: _StaticOpener(oversized_resp),
-+            )
-+        assert oversized_resp.read_calls == 0
-+        assert not dest_oversized.exists()
-+
-+        existing_dest = tmp_path / "existing.bin"
-+        existing_dest.write_bytes(b"preserve-me")
-+        oversized_resp_existing = _StreamResp(
-+            [b"should-not-read"], headers={"Content-Length": "2048"}
-+        )
-+        with pytest.raises(EngineInstallError, match="exceeding size limit of 1024 bytes"):
-+            download_https_file(
-+                url,
-+                existing_dest,
-+                max_bytes=1024,
-+                opener_factory=lambda _hosts: _StaticOpener(oversized_resp_existing),
-+            )
-+        assert oversized_resp_existing.read_calls == 0
-+        assert existing_dest.read_bytes() == b"preserve-me"
-+
-+        # 5. Body larger than declared Content-Length fails fast inside the read loop
-+        # before draining subsequent chunks, and unlinks the partial file.
-+        over_resp = _StreamResp(
-+  
-```
-
-**File**: `tests/test_engine_prebuilt.py` (modified, +35/-0)
-```diff
-@@ -422,6 +422,41 @@ def open(self, req: urllib.request.Request, timeout: float = 30.0) -> _FakeHttpR
-             _download_to_file(url, dest, timeout=10.0, max_bytes=1024)
-         assert not dest.exists()
  
-+    def test_read_bounded_stream_rejects_truncated_content_length_bodies(
-+        self, tmp_path: Path
-+    ) -> None:
-+        url = "https://github.com/steelbrain/reims-vgpu/releases/download/v1.0.0/a.tar.gz"
-+        dest = tmp_path / "a.tar.gz"
-+
-+        class TruncatedOpener:
-+            def open(self, req: urllib.request.Request, timeout: float = 30.0) -> _FakeHttpResponse:
-+                return _FakeHttpResponse([b"short"], content_length=64)
-+
-+        with (
-+            patch("simbox.engine.prebuilt._build_url_opener", return_value=TruncatedOpener()),
-+            pytest.raises(EngineInstallError, match="truncated"),
-+        ):
-+            _download_to_file(url, dest, max_bytes=1024)
-+        assert not dest.exists()
-+
-+        class TruncatedJsonOpener:
-+            def open(self, req: urllib.request.Request, timeout: float = 30.0) -> _FakeHttpResponse:
-+                return _FakeHttpResponse([b'[{"tag_name": "v1.0.0"}]'], content_length=4096)
-+
-+        with (
-+            patch("simbox.engine.prebuilt._build_url_opener", return_value=TruncatedJsonOpener()),
-+            pytest.raises(EngineInstallError, match="truncated"),
-+        ):
-+            _fetch_releases()
-+
-+        class CompleteOpener:
-+            def open(self, req: urllib.request.Request, timeout: float = 30.0) -> _FakeHttpResponse:
-+                return _FakeHttpResponse([b"full-body"], content_length=9)
-+
-+        with patch("simbox.engine.prebuilt._build_url_opener", return_value=CompleteOpener()):
-+            _download_to_file(url, dest, max_bytes=1024)
-+        assert dest.read_bytes() == b"full-body"
-+
-     def test_fetch_releases_catches_invalid_utf8(self) -> None:
-         class BadUtf8Opener:
-             def open(self, req: urllib.request.Request, timeout: float = 30.0) -> _FakeHttpResponse:
-```
-
-**File**: `tests/test_x86sim.py` (modified, +44/-0)
-```diff
-@@ -990,6 +990,50 @@ def open(self, *_a: object, **_kw: object) -> object:
-             timeout=5.0,
-         )
- 
-+    # 9b. Truncated and invalid Content-Length headers fail closed in x86sim installer helpers.
-+    class _X86SimResp:
-+        def __init__(self, payload: bytes, headers: dict[str, str]) -> None:
-+            self._chunks = [payload]
-+            self.headers = headers
-+
-+        def read(self, _size: int = -1) -> bytes:
-+            return self._chunks.pop(0) if self._chunks else b""
-+
-+        def __enter__(self) -> _X86SimResp:
-+            return self
-+
-+        def __exit__(self, *args: object) -> None:
-+            return None
-+
-+    class _X86SimOpener:
-+        def __init__(self, payload: bytes, headers: dict[str, str]) -> None:
-+            self._payload = payload
-+            self._headers = headers
-+
-+        def open(self, *_a: object, **_kw: object) -> _X86SimResp:
-+            return _X86SimResp(self._payload, self._headers)
-+
-+    x86_dest = tmp_path / "x86sim-trunc.txt"
-+    monkeypatch.setattr(
-+        "simbox.native.installer._build_url_opener",
-+        lambda _hosts: _X86SimOpener(b"short", {"Content-Length": "64"}),
-+    )
-+    with pytest.raises(EngineInstallError, match="truncated"):
-+        _download_x86sim_file(
-+            "https://github.com/x86sim/x86sim/releases/download/v0.12.6/SHA256SUMS",
-+            x86_dest,
-+            max_bytes=1024,
-+            timeout=5.0,
-+        )
-+    assert not x86_dest.exists()
-+
-+    monkeypatch.setattr(
-+        "simbox.native.installer._build_url_opener",
-+        lambda _hosts: _X86SimOpener(b'[{"tag_name": "v0.12.6"}]', {"Content-Length": "bogus"}),
-+    )
-+    with pytest.raises(EngineInstallError, match="Invalid Content-Length"):
-+        _fetch_x86sim_releases(timeout=5.0)
-+
-     # 10. SIMBOX_X86SIM_BIN invalid override does NOT fall through to managed binary.
-     paths = SimboxPaths(tmp_path / "simbox-home")
-     managed_bin = paths.x86sim_current_link / "x86sim.AppImage"
+ class TestCoreSubprocAndHost:
+     def test_bounded_capture_drains_both_pipes_and_keeps_exit_status(self) -> None:
 ```
 
 ---
 
-### Incident Patch 3: `96b8d38e` (2026-12-09)
-**Commit Message**: Wave 3: ARM64 vmapple TCG optimization, native engine build, QMP HID/JIT telemetry & diagnostics (#7)
+### Incident Patch 2: `e670ad7d` (2026-12-15)
+**Commit Message**: fix(turbo): verify x86sim dedicated scope helpers and add Linux pidfd syscall fallback (#79)
 
-* Wave 3: ARM64 vmapple TCG optimization, native engine build, QMP HID/JIT telemetry & diagnostics
+* fix(turbo): bind x86sim dedicated scope helpers and add Linux pidfd syscall fallback
 
-* Address CodeRabbit Round 1 review findings on PR #7
+Fixes real-infrastructure blocker #MAIN-1 found during post-merge Stage 2
+verification on live x86sim 0.12.6:
 
-* Address CodeRabbit Round 2 review findings on PR #7
+- Exclude AppImage squashfuse mount servers (*.appimage) from
+  _is_x86sim_runtime_executable so UUID-bound freeze never attempts to
+  SIGSTOP a userspace FUSE server sitting in the caller's cgroup.
+- Include XPC_SIMULATOR_LAUNCHD_NAME and SIMULATOR_DEVICE_UDID in
+  _PROC_UUID_ENV_KEYS and match embedded UUIDs in simulator env values
+  while ignoring unrelated non-simulator environment UUIDs.
+- Verify helper daemons (mtlvk, x86sim ctl simaudio, x86sim ctl
+  mdnsresponder) via _verify_pids_uuid_binding when they share a
+  dedicated per-instance x86sim.slice/x86sim-<pid>.scope (or
+  device-dedicated) cgroup v2 with >=1 directly UUID-matched process
+  and zero conflicting UUIDs or foreign-UID processes in that scope.
+- Add lazy Linux x86_64/aarch64 SYS_pidfd_open (434) and
+  SYS_pidfd_send_signal (424) ctypes fallbacks when standalone Python
+  builds omit os.pidfd_open / signal.pidfd_send_signal.
 
-* fix(wave3): harden source-install hashing, path containment, and doctor hints
 
-* fix(wave3): unify Bash configure scanner, pin Cargo root, and harden doctor/paths
-
-* fix(wave3): harden lock scoping, liburing >=0.3 check, invalid overrides, and doctor hints
-
-* fix(wave3): surface override discovery errors, validate ssh_port, lock cache root, and normalize pkg-config
-
-* fix(wave3): harden PKG_CONFIG probing, doctor discovery errors, and aux.img.trimmed fstype
-
-* fix(doctor,engine): address CodeRabbit Round 8 discovery and PKG_CONFIG findings
-
-* fix(doctor,engine): address CodeRabbit Round 9 registry, pkg-config, and cargo lock findings
-
-**File**: `COMMON_ISSUES.md` (modified, +7/-0)
+**File**: `src/simbox/turbo/freeze.py` (modified, +374/-31)
 ```diff
-@@ -117,3 +117,10 @@ This file records every recurring or notable finding caught by **Gemini 4 Neon (
-   - Check `network.get("enabled", True) is False` when resolving `ssh_port` from `vm.toml` (`reims-ctl` retains `ssh_port` when networking is disabled).
-   - Guard stopped-only `--defrag` and `start_vm` with a shared non-blocking advisory lock (`<vm_dir>/.simbox-vm.lock`, `O_CREAT | O_RDWR | O_NOFOLLOW`, `0o600`, `S_ISREG`, `LOCK_EX | LOCK_NB`).
-   - Always stub BOTH `launchctl` and `xcrun` (and isolate `SIMBOX_GUEST_STATE_DIR` + `SIMBOX_SSHD_ETC_DIR`) in every test that executes `debloat-macos.sh` so pytest on macOS never touches the developer's GUI session or simulators.
-+
-+## 12. ARM64 `vmapple` TCG Optimization & Native Build Lessons (Wave 3)
-+- **Never disable networking (`network.enabled = false`) on `vmapple-arm64` VMs:** Removing the `virtio-net-pci` device shifts `reims-graphics-pci` from PCI slot `00:05.0` to `00:04.0`, which can hang macOS 27 boot at ~50% progress during graphics initialization. Keep `network.enabled = true` on `vmapple-arm64` VMs (`simbox doctor` warns via `arm64_tcg`).
-+- **Never compile QEMU TCG with `-O3 --enable-lto` on Zen 3:** Empirical benchmarks on AMD Ryzen (Zen 3) with GCC 16 proved that `-O3 --enable-lto` causes L1 instruction cache bloat in the TCG interpreter/translator hot paths, regressing ARM64 TCG boot time by **+4.7%** and QMP latency by **+35%**. Keep default `-O2` (no LTO); only inject `--disable-qom-cast-debug`, optional `--enable-linux-io-uring` (when `pkg-config --exists -- liburing` succeeds), and opt-in `'--extra-cflags=-march=native'` (plus Rust `RUSTFLAGS="-C target-cpu=native"`) via `--native`.
-+- **Cap ARM64 TCG `vmapple` VMs at 4 vCPUs on x86-64 hosts:** Assigning 8 vCPUs under MTTCG causes host APU all-core downclocking and cross-vCPU MTTCG lock contention, resulting in >2× slower boot (and potential display handoff stalls) compared to 4 vCPUs. Both `simbox vm optimize` and `simbox doctor` (`arm64_tcg`) flag `cpus > 4` on `vmapple-arm64` VMs running on `x86_64`.
-+- **Raise ARM64 TCG TB cache to 2 GiB (`tb-size=2048`) only on >=12 GiB hosts:** QEMU's default 1 GiB TCG Translation Block cache overflows and triggers costly full TB flushes during macOS 27 boot and Xcode/Simulator workloads; raising `tb-size=2048` in `crates/reims-ctl/src/host.rs` eliminates mid-boot TB flushes (verifiable live via `simbox vm jit-stats <name>` / QMP `human-monitor-command` `"info jit"`), while gating on host RAM >= 12 GiB protects 8 GiB hosts from OOM pressure.
-+- **`hao-runtime` architectural wall for `PLATFORM_IOSSIMULATOR` / `dyld_sim`:** `hao-runtime` cannot execute `iOS 27.1+` `arm64`-only simulator binaries (`PLATFORM_IOSSIMULATOR` / `dyld_sim` shared cache and `MAP_JIT` enforcement). Native `macos27-arm64` (`vmapple-arm64`, 4 vCPUs, 2 GiB TB cache) remains the required execution path for `iOS 27.1+` / `iPhone Duo` Simulator while `macos26-x64` (KVM) remains the 60fps x86-64 daily driver.
-```
-
-**File**: `src/simbox/cli.py` (modified, +137/-3)
-```diff
-@@ -4,6 +4,7 @@
- import contextlib
- import importlib.resources
+@@ -11,10 +11,12 @@
  import json
-+import math
- import re
- import sys
- from collections.abc import Iterator, Sequence
-@@ -125,11 +126,48 @@ def _format_engine_status(status: EngineStatus) -> str:
-         rows.append(("SHA-256", status.sha256))
-     if status.installed_at:
-         rows.append(("Installed At", status.installed_at))
-+    if status.tcg_tb_size_mb is not None:
-+        rows.append(("TCG TB Cache", f"{status.tcg_tb_size_mb} MiB"))
-+    if status.qemu_native_march is not None or status.rust_native_cpu is not None:
-+        if status.qemu_native_march is True and status.rust_native_cpu is True:
-+            native_str = "yes"
-+        elif status.qemu_native_march is False and status.rust_native_cpu is False:
-+            native_str = "no"
-+        else:
-+            qemu_label = (
-+                "native"
-+                if status.qemu_native_march is True
-+                else ("non-native" if status.qemu_native_march is False else "unknown")
-+            )
-+            rust_label = (
-+                "native"
-+                if status.rust_native_cpu is True
-+                else ("non-native" if status.rust_native_cpu is False else "unknown")
-+            )
-+            prefix = (
-+                "partial"
-+                if (status.qemu_native_march is True or status.rust_native_cpu is True)
-+                else "no"
-+            )
-+            native_str = f"{prefix} (QEMU: {qemu_label}, Rust: {rust_label})"
-+        rows.append(("Native CPU", native_str))
-+    elif status.native_cpu is not None:
-+        rows.append(("Native CPU", "yes" if status.native_cpu else "no"))
-+    if status.qom_cast_debug_disabled is not None:
-+        rows.append(("QOM Cast Debug", "disabled" if status.qom_cast_debug_disabled else "enabled"))
-+    if status.io_uring_enabled is not None:
-+        rows.append(("Linux io_uring", "enabled" if status.io_uring_enabled else "disabled"))
-+    elif status.io_uring_state == "auto":
-+        rows.append(("Linux io_uring", "auto"))
- 
-     width = max(len(label) for label, _ in rows) + 1
-     lines = [f"reims-vgpu engine: {state}"]
-     for label, value in rows:
-         lines.append(f"  {f'{label}:':<{width}} {value}")
-+    if status.warnings:
-+        lines.append("  Warnings:")
-+        for warning in status.warnings:
-+            lines.append(f"    - {warning}")
-     return "\n".join(lines)
- 
- 
-@@ -336,14 +374,69 @@ def _format_optimize_report(report: OptimizeReport) -> str:
-     }
-     for step in report.steps:
-         badge = badges.get(step.status, f"[{step.status.upper()}]")
--        lines.append(f"  {badge} {step.name:<18} {step.detail}")
-+        lines.append(f"  {badge} {step.name:<22} {step.detail}")
-     if report.notes:
-         lines.append("  Notes:")
-         for note in report.notes:
-             lines.append(f"    - {note}")
-     return "\n".join(lines)
- 
- 
-+def _format_jit_stats(vm_name: str, stats: dict[str, Any]) -> str:
-+    if not stats.get("tcg_active"):
-+        detail = stats.get("message") or "JIT information is only available with accel=tcg"
-+        return f"TCG JIT Stats for VM '{vm_name}': inactive ({detail})"
-+
-+    gen_bytes = stats.get("gen_code_bytes")
-+    cap_bytes = stats.get("tb_capacity_bytes")
-+    util = stats.get("utilization_pct")
-+    if (
-+        isinstance(gen_bytes, int)
-+        and not isinstance(gen_bytes, bool)
-+        and isinstance(cap_bytes, int)
-+        and not isinstance(cap_bytes, bool)
-+    ):
-+        try:
-+            gen_mib = gen_bytes / (1024 * 1024)
-+            cap_mib = cap_bytes / (1024 * 1024)
-+        except OverflowError:
-+            code_line = "-"
-+        else:
-+            if math.isfinite(gen_mib) and math.isfinite(cap_mib):
-+                util_str = ""
-+                if isinstance(util, (int, float)) and not isinstance(util, bool):
-+                    try:
-+                        if math.isfinite(util):
-+                            util_str = f" ({util:.2f}%)"
-+                    except OverflowError:
-+                        util_str = ""
-+                code_line = (
-+                    f"{gen_mib:.1f} / {cap_mib:.1f} MiB ({gen_bytes}/{cap_bytes} bytes){util_str}"
-+                )
-+            else:
-+                code_line = "-"
-+    else:
-+        code_line = "-"
-+
-+    def _fmt_int(val: Any) -> str:
-+        return f"{val:,}" if isinstance(val, int) and not isinstance(val, bool) else "-"
-+
-+    return "\n".join(
-+        [
-+            f"TCG JIT Stats for VM '{vm_name}' (active)",
-+            f"  TB Cache:       {code_line}",
-+            f"  TB Count:       {_fmt_int(stats.get('tb_count'))}",
-+            f"  TB Flushes:     {_fmt_int(stats.get('tb_flush_count'))}",
-+            f"  TB Invalidates: {_fmt_int(stats.get('tb_invalidate_count'))}",
-+            (
-+                f"  TLB Flushes:    full={_fmt_int(stats.get('tlb_full_flushes'))}, "
-+                f"partial={_fmt_int(stats.get('tlb_partial_flushes'))}, "
-+       
-```
-
-**File**: `src/simbox/doctor.py` (modified, +782/-72)
-```diff
-@@ -13,9 +13,17 @@
- from pathlib import Path
- from typing import Any
- 
--from simbox.errors import HostCheckError
--from simbox.optimize import _MAX_TOML_BYTES, _read_bounded_regular_bytes, detect_btrfs_nocomp
-+from simbox.engine import EngineStatus, get_engine_status
-+from simbox.errors import HostCheckError, VmError
-+from simbox.optimize import (
-+    _MAX_TOML_BYTES,
-+    MAX_VM_CPUS,
-+    _read_bounded_regular_bytes,
-+    detect_btrfs_nocomp,
-+)
- from simbox.paths import (
-+    REIMS_CTL_CONFIG_DIR_ENV,
-+    REIMS_CTL_DATA_DIR_ENV,
-     SimboxPaths,
-     find_engine_tool,
-     find_qemu_binary,
-@@ -24,6 +32,7 @@
-     reims_data_dir,
- )
- from simbox.profiles import Architecture, VmProfile, get_profile, recommend_resources
-+from simbox.vm import validate_vm_name
- 
- MIN_KERNEL_VERSION: tuple[int, int, int] = (7, 2, 0)
- DEFAULT_MIN_FREE_GB = 80
-@@ -79,6 +88,7 @@
- _BYTES_PER_GIB = 1024.0**3
- _MAX_SYSFS_BYTES = 64 * 1024
- _MAX_PROC_BYTES = 4 * 1024 * 1024
-+_REIMS_MAX_SAVE_CPUS = 256
- 
- 
- def _read_bounded_text(path: Path, max_bytes: int) -> str:
-@@ -579,7 +589,7 @@ def _check_disk(paths: SimboxPaths, min_free_gb: int) -> tuple[CheckResult, floa
-                 _read_bounded_text(_PROC_MOUNTS, _MAX_PROC_BYTES),
-                 target.resolve(),
-             )
--        except (OSError, UnicodeDecodeError):
-+        except (OSError, RuntimeError, UnicodeDecodeError):
-             fstype = None
- 
-     cow_supported = fstype in COW_REFLINK_FSTYPES
-@@ -700,14 +710,52 @@ def _check_host_libs() -> CheckResult:
-     )
- 
- 
--def _check_engine(paths: SimboxPaths, profile: VmProfile | None = None) -> CheckResult:
--    reims_ctl = find_reims_ctl(paths)
--    qemu_x64 = find_qemu_binary("x86_64", paths)
--    qemu_arm64 = find_qemu_binary("aarch64", paths)
--    companions = {
--        tool: find_engine_tool(tool, paths)
--        for tool in ("reims-vgpu-compile", "reims-restore", "reims-util")
--    }
-+class _EngineStatusUnsetType:
-+    pass
-+
-+
-+_ENGINE_STATUS_UNSET = _EngineStatusUnsetType()
-+
-+
-+def _check_engine(
-+    paths: SimboxPaths,
-+    profile: VmProfile | None = None,
-+    *,
-+    engine_status: EngineStatus | None | _EngineStatusUnsetType = _ENGINE_STATUS_UNSET,
-+) -> CheckResult:
-+    if engine_status is None:
-+        return CheckResult(
-+            name="engine",
-+            severity=Severity.WARN,
-+            summary="Could not inspect reims-vgpu engine installation",
-+            detail="Engine status lookup failed due to a filesystem or path error.",
-+            fix_hint="Run 'simbox engine status' or check permissions under SIMBOX_HOME.",
-+        )
-+    if isinstance(engine_status, _EngineStatusUnsetType):
-+        try:
-+            reims_ctl = find_reims_ctl(paths)
-+            qemu_x64 = find_qemu_binary("x86_64", paths)
-+            qemu_arm64 = find_qemu_binary("aarch64", paths)
-+            companions = {
-+                tool: find_engine_tool(tool, paths)
-+                for tool in ("reims-vgpu-compile", "reims-restore", "reims-util")
-+            }
-+        except (OSError, ValueError, RuntimeError) as exc:
-+            return CheckResult(
-+                name="engine",
-+                severity=Severity.WARN,
-+                summary="Could not inspect reims-vgpu engine installation",
-+                detail=f"Engine binary discovery failed: {exc}",
-+                fix_hint="Run 'simbox engine status' or check permissions under SIMBOX_HOME.",
-+            )
-+    else:
-+        reims_ctl = engine_status.reims_ctl
-+        qemu_x64 = engine_status.qemu_x86_64
-+        qemu_arm64 = engine_status.qemu_aarch64
-+        companions = {
-+            tool: engine_status.tools.get(tool)
-+            for tool in ("reims-vgpu-compile", "reims-restore", "reims-util")
-+        }
- 
-     if reims_ctl is None:
-         return CheckResult(
-@@ -874,61 +922,286 @@ def _check_kvm_tuning() -> CheckResult:
-     )
- 
- 
--def _collect_reims_vm_dirs() -> list[tuple[Path, str | None]]:
-+def _format_discovery_error(env_var: str, fallback_label: str, exc: Exception) -> str:
-+    msg = _escape_control_chars(str(exc)) or type(exc).__name__
-+    if os.environ.get(env_var, "").strip():
-+        if msg.startswith((f"{env_var}:", f"Invalid {env_var} ")):
-+            return msg
-+        return f"{env_var}: {msg}"
-+    return f"{fallback_label}: {msg}"
-+
-+
-+def _discovery_fix_hint(discovery_errors: list[str]) -> str:
-+    failed_env_vars = [
-+        var
-+        for var in (REIMS_CTL_CONFIG_DIR_ENV, REIMS_CTL_DATA_DIR_ENV)
-+        if any(err.startswith((f"{var}:", f"Invalid {var} ")) for err in discovery_errors)
-+    ]
-+    if len(failed_env_vars) == 1:
-+        return f"Fix or unset invalid {failed_env_vars[0]} environment variable"
-+    if len(failed_env_vars) > 1:
-+        return f"Fix or unset invalid {' and '.join(failed_env_vars)} environment variables"
-+    return (
-+        "Verify HOME, XDG_CONFIG_HOME, XDG_DATA_HOME, vms.toml validity, "
-+        "vm.toml files, and reims-ctl directory permissions"
-+    )
-+
-+
-+def 
-```
-
-**File**: `src/simbox/drivers.py` (modified, +1/-1)
-```diff
-@@ -688,7 +688,7 @@ def _read_set_toml_min_kernels(
-     raw_bytes = _read_bounded_regular_file(set_toml_path)
-     try:
-         parsed = tomllib.loads(raw_bytes.decode("utf-8"))
--    except (UnicodeDecodeError, tomllib.TOMLDecodeError) as exc:
-+    except (UnicodeDecodeError, tomllib.TOMLDecodeError, RecursionError) as exc:
-         raise DriverError(f"Failed to parse {set_toml_path}: {exc}") from exc
- 
-     if not isinstance(parsed, dict):
-```
-
-**File**: `src/simbox/engine.py` (modified, +1643/-113)
-```diff
-@@ -2,6 +2,8 @@
- 
- import contextlib
- import ctypes
-+import errno
-+import fcntl
- import hashlib
- import hmac
- import http.client
-@@ -11,15 +13,18 @@
- import platform
- import re
- import secrets
-+import shlex
- import shutil
-+import stat
- import subprocess
- import tarfile
- import tempfile
- import time
- import urllib.error
- import urllib.parse
- import urllib.request
--from dataclasses import dataclass
-+from collections.abc import Callable, Iterator, Mapping, Sequence
-+from dataclasses import dataclass, replace
- from datetime import UTC, datetime
- from pathlib import Path, PurePosixPath
- from typing import Any, BinaryIO
-@@ -33,6 +38,7 @@
-     UnsafeArchiveError,
- )
- from simbox.paths import (
-+    XDG_DATA_HOME_ENV,
-     SimboxPaths,
-     atomic_write_json,
-     atomic_write_text,
-@@ -67,7 +73,7 @@
- 
- _SHA256_CHUNK_SIZE = 1024 * 1024  # 1 MiB
- _DOWNLOAD_CHUNK_SIZE = 256 * 1024  # 256 KiB
--_HEX64_RE = re.compile(r"^[0-9a-fA-F]{64}$")
-+_HEX64_RE = re.compile(r"^[0-9a-fA-F]{64}\Z")
- _SAFE_SEGMENT_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
- _GIT_REF_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,127}$")
- _FULL_SHA_RE = re.compile(r"^[0-9a-fA-F]{40}(?:[0-9a-fA-F]{24})?$")
-@@ -93,13 +99,38 @@
-     Path("/usr/lib/libspice-server.so"),
-     Path("/usr/lib/libspice-server.so.1"),
- )
-+_CASE_ARM_BODY_RE = r"(?:(?!;;|;&|^[ \t]*esac(?:\s|;|#|$)).)*?"
- _LINUX_X64_CASE_RE = re.compile(
--    r"(Linux/x86_64\)(?:(?!;;).)*?^[ \t]*QEMU_CONFIGURE=)(\([^)]*\))",
-+    rf"(^[ \t]*Linux/x86_64\){_CASE_ARM_BODY_RE}^[ \t]*QEMU_CONFIGURE=)(\([^)]*\))",
-     flags=re.DOTALL | re.MULTILINE,
- )
--_ENABLE_SPICE_FLAG_RE = re.compile(r"(?<=[\s(])--enable-spice(?=\s|\)|$)")
--_DISABLE_SPICE_FLAG_RE = re.compile(r"(?<=[\s(])--disable-spice(?=\s|\)|$)")
--_ENABLE_SPICE_PROTOCOL_FLAG_RE = re.compile(r"(?<=[\s(])--enable-spice-protocol(?=\s|\)|$)")
-+_MARCH_FLAG_RE = re.compile(r"(?:^|\s)-march=(\S+)")
-+_RUSTFLAGS_TARGET_CPU_RE = re.compile(r"(?:^|\s)(?:-C\s*|--codegen(?:\s+|=))target[-_]cpu=")
-+_TARGET_CPU_PREFIXES: tuple[str, ...] = ("target-cpu=", "target_cpu=")
-+_COMBINED_TARGET_CPU_PREFIXES: tuple[str, ...] = (
-+    "-Ctarget-cpu=",
-+    "-Ctarget_cpu=",
-+    "--codegen=target-cpu=",
-+    "--codegen=target_cpu=",
-+)
-+_MAX_SOURCE_PATCH_FILE_BYTES = 2 * 1024 * 1024  # 2 MiB
-+_MAX_MANIFEST_BYTES = 256 * 1024  # 256 KiB
-+_BINARY_HASH_CHUNK_SIZE = 64 * 1024  # 64 KiB
-+_MAX_BINARY_HASH_BYTES = 512 * 1024 * 1024  # 512 MiB
-+_MAX_TCG_TB_SIZE_MB = 1_048_576
-+_PKG_CONFIG_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}\Z")
-+_PKG_CONFIG_VERSION_RE = re.compile(r"^[0-9]+(?:\.[0-9]+)*\Z")
-+_MIN_LIBURING_VERSION = "0.3"
-+_BASH_UNQUOTED_SEPARATORS: tuple[str, ...] = (" ", "\t", "\n")
-+_MEMTOTAL_RE = re.compile(r"^MemTotal:\s+([0-9]+)\s*kB\s*$")
-+_PROC_MEMINFO = Path("/proc/meminfo")
-+_MAX_MEMINFO_BYTES = 256 * 1024
-+_MAX_MEMINFO_KB_DIGITS = 20
-+_MIN_TCG_TB_2G_RAM_BYTES = 12 * 1024 * 1024 * 1024  # 12 GiB
-+_DEFAULT_TCG_TB_SIZE_MB = 2048
-+_SOURCE_INSTALL_LOCK_NAME = ".source-install.lock"
-+_SHARED_SOURCE_INSTALL_LOCK_NAME = ".simbox-source-install.lock"
-+_HOST_RS_VMAPPLE_TCG_LINE = '(Profile::VmappleArm64, "tcg") => "tcg,thread=multi",'
- _COMPANION_TOOLS: tuple[str, ...] = ("reims-vgpu-compile", "reims-restore", "reims-util")
- _BIN_COMPANION_TOOLS: tuple[str, ...] = ("reims-restore", "reims-util")
- 
-@@ -161,8 +192,21 @@ class EngineStatus:
-     manifest_path: Path | None
-     sha256: str | None = None
-     installed_at: str | None = None
-+    tcg_tb_size_mb: int | None = None
-+    native_cpu: bool | None = None
-+    qemu_native_march: bool | None = None
-+    rust_native_cpu: bool | None = None
-+    qom_cast_debug_disabled: bool | None = None
-+    io_uring_enabled: bool | None = None
-+    io_uring_state: str | None = None
-+    warnings: tuple[str, ...] = ()
- 
-     def to_dict(self) -> dict[str, Any]:
-+        effective_native_cpu = (
-+            _derive_native_cpu(self.qemu_native_march, self.rust_native_cpu)
-+            if (self.qemu_native_march is not None or self.rust_native_cpu is not None)
-+            else self.native_cpu
-+        )
-         return {
-             "installed": self.installed,
-             "version": self.version,
-@@ -176,6 +220,14 @@ def to_dict(self) -> dict[str, Any]:
-             "manifest_path": str(self.manifest_path) if self.manifest_path else None,
-             "sha256": self.sha256,
-             "installed_at": self.installed_at,
-+            "tcg_tb_size_mb": self.tcg_tb_size_mb,
-+            "native_cpu": effective_native_cpu,
-+            "qemu_native_march": self.qemu_native_march,
-+            "rust_native_cpu": self.rust_native_cpu,
-+            "qom_cast_debug_disabled": self.qom_cast_debug_disabled,
-+            "io_uring_enabled": self.io_uring_enabled,
-+            "io_uring_state": self.io_uring_state,
-+            "warnings": list(self.warnings),
-         }
- 
- 
-@@ -774,47 +826,1163 @@ def should_disable_spice_for_source_build() -> bool:
-     return detect_spice_openssl_mismatch(f"{proc.stdout}\n{proc.
-```
-
-**File**: `src/simbox/optimize.py` (modified, +323/-33)
-```diff
-@@ -8,6 +8,7 @@
- import json
- import math
+ import logging
  import os
 +import platform
  import re
- import shutil
+ import shlex
+ import signal
  import stat
-@@ -451,9 +452,9 @@ def resolve_live_vm_pid(vm_dir: Path, *, proc_root: Path = Path("/proc")) -> int
-         return None
- 
-     pid_strs = {str(pid_file)}
--    with contextlib.suppress(OSError):
-+    with contextlib.suppress(OSError, RuntimeError):
-         pid_strs.add(str(pid_file.resolve()))
--    with contextlib.suppress(OSError):
-+    with contextlib.suppress(OSError, RuntimeError):
-         pid_strs.add(str(vm_dir.resolve() / "qemu.pid"))
- 
-     if any(_arg_references_pidfile(arg, pid_strs) for arg in argv):
-@@ -735,7 +736,7 @@ def _classify_toml_table_header(body: str) -> tuple[bool, bool]:
-         return True, False
-     try:
-         parsed = tomllib.loads(f"{body}\n")
--    except (tomllib.TOMLDecodeError, ValueError):
-+    except (tomllib.TOMLDecodeError, ValueError, RecursionError):
-         return False, False
-     if not isinstance(parsed, dict) or len(parsed) != 1:
-         return False, False
-@@ -755,7 +756,13 @@ def update_vm_toml_cpu_flags(
-         raw_bytes, toml_mode = _read_bounded_regular_bytes_with_mode(toml_path, _MAX_TOML_BYTES)
-         raw_text = raw_bytes.decode("utf-8")
-         doc = tomllib.loads(raw_text)
--    except (OSError, tomllib.TOMLDecodeError, UnicodeDecodeError, ValueError) as exc:
-+    except (
-+        OSError,
-+        tomllib.TOMLDecodeError,
-+        UnicodeDecodeError,
-+        ValueError,
-+        RecursionError,
-+    ) as exc:
-         raise VmError(f"Failed to read or parse {toml_path}: {exc}") from exc
- 
-     if doc.get("profile") != "q35-x86_64":
-@@ -858,7 +865,7 @@ def update_vm_toml_cpu_flags(
-     new_text = "".join(new_lines)
-     try:
-         reparsed = tomllib.loads(new_text)
--    except (tomllib.TOMLDecodeError, ValueError) as exc:
-+    except (tomllib.TOMLDecodeError, ValueError, RecursionError) as exc:
-         raise VmError(f"Refusing to write invalid TOML to {toml_path}: {exc}") from exc
- 
-     reparsed_q35 = reparsed.get("q35")
-@@ -918,6 +925,61 @@ def to_dict(self) -> dict[str, Any]:
-         }
++import sys
+ import threading
+ import time
+ from collections.abc import Callable, Iterator, Mapping, Sequence
+@@ -1155,6 +1157,89 @@ def _read_pidfd_pid(
+     return None
  
  
-+def _resolve_vm_toml_file_path(
-+    raw_value: Any,
-+    vm_dir: Path,
-+    resolved_vm_dir: Path,
-+    toml_path: Path,
-+    label: str,
-+) -> tuple[Path | None, bool]:
-+    """Validate and resolve a file path configured in vm.toml, returning (path, is_relative)."""
-+    if not isinstance(raw_value, str) or not raw_value.strip():
-+        return None, False
-+    if _has_control_chars(raw_value):
-+        raise VmError(f"Invalid {label} path in {toml_path}: {raw_value!r}")
-+    if raw_value.endswith("/") or (os.sep != "/" and raw_value.endswith(os.sep)):
-+        raise VmError(f"Invalid {label} path in {toml_path}: {raw_value!r} must refer to a file")
-+    raw_p = Path(raw_value)
-+    if (
-+        raw_p.name in {"", ".", ".."}
-+        or raw_value in {".", ".."}
-+        or raw_value.endswith(("/.", "/.."))
-+    ):
-+        raise VmError(f"Invalid {label} path in {toml_path}: {raw_value!r} must refer to a file")
-+    if raw_p.is_absolute():
-+        return raw_p, False
-+    if ".." in raw_p.parts:
-+        raise VmError(
-+            f"Refusing relative {label} path containing '..' in {toml_path}: {raw_value!r}"
-+        )
-+    candidate = vm_dir / raw_p
-+    cur_ancestor = vm_dir
-+    for part in raw_p.parent.parts:
-+        cur_ancestor = cur_ancestor / part
-+        try:
-+            resolved_ancestor = cur_ancestor.resolve()
-+        except (OSError, RuntimeError) as exc:
-+            raise VmError(f"Cannot resolve {label} path {candidate}: {exc}") from exc
-+        if not resolved_ancestor.is_relative_to(resolved_vm_dir):
-+            raise VmError(
-+                f"Refusing relative {label} path with ancestor escaping VM directory "
-+                f"{resolved_vm_dir}: {raw_value!r}"
++_SYS_PIDFD_SEND_SIGNAL = 424
++_SYS_PIDFD_OPEN = 434
++_UNIFIED_PIDFD_ARCHES = frozenset({"x86_64", "amd64", "aarch64", "arm64"})
++_PIDFD_LIBC: Any | None = None
++_PIDFD_LIBC_INITIALIZED = False
++_PIDFD_LIBC_LOCK = threading.Lock()
++
++
++def _load_linux_pidfd_libc() -> Any | None:
++    """Lazily load libc for Linux pidfd syscalls when Python lacks os.pidfd_open."""
++    global _PIDFD_LIBC, _PIDFD_LIBC_INITIALIZED
++    if _PIDFD_LIBC_INITIALIZED:
++        return _PIDFD_LIBC
++    with _PIDFD_LIBC_LOCK:
++        if _PIDFD_LIBC_INITIALIZED:
++            return _PIDFD_LIBC
++        if sys.platform == "linux" and platform.machine().lower() in _UNIFIED_PIDFD_ARCHES:
++            try:
++                import ctypes
++
++                libc = ctypes.CDLL(None, use_errno=True)
++                libc.syscall.restype = ctypes.c_long
++                _PIDFD_LIBC = libc
++            except OSError:
++                _PIDFD_LIBC = None
++        _PIDFD_LIBC_INITIALIZED = True
++        return _PIDFD_LIBC
++
++
++def _pidfd_open(pid: int, flags: int = 0) -> int:
++    """Open a Linux pidfd via ``os.pidfd_open`` or direct ``SYS_pidfd_open`` fallback."""
++    native = getattr(os, "pidfd_open", None)
++    if callable(native):
++        return int(native(pid, flags))
++    libc = _load_linux_pidfd_libc()
++    if libc is not None:
++        import ctypes
++
++        ctypes.set_errno(0)
++        fd = int(
++            libc.syscall(
++                ctypes.c_long(_SYS_PIDFD_OPEN),
++                ctypes.c_int(int(pid)),
++                ctypes.c_uint(int(flags)),
 +            )
-+    try:
-+        resolved_candidate = candidate.resolve()
-+    except (OSError, RuntimeError) as exc:
-+        raise VmError(f"Cannot resolve {label} path {candidate}: {exc}") from exc
-+    if not resolved_candidate.is_relative_to(resolved_vm_dir):
-+        raise VmError(
-+            f"Refusing relative {label} path escaping VM directory {resolved_vm_dir}: {raw_value!r}"
 +        )
-+    if resolved_candidate == resolved_vm_dir:
-+        raise VmError(
-+            f"Invalid {label} path in {toml_path}: {raw_value!r} resolves to the VM directory"
++        if fd < 0:
++            err = ctypes.get_errno() or errno.ENOSYS
++            raise OSError(err, os.strerror(err))
++        return fd
++    raise OSError(errno.ENOSYS, "pidfd_open is unavailable on this platform")
++
++
++def _pidfd_send_signal(pidfd: int, sig: int, flags: int = 0) -> None:
++    """Signal a Linux pidfd via ``signal.pidfd_send_signal`` or ``SYS_pidfd_send_signal``."""
++    native = getattr(signal, "pidfd_send_signal", None)
++    if callable(native):
++        if flags:
++            native(pidfd, sig, None, flags)
++        else:
++            native(pidfd, sig)
++        return
++    libc = _load_linux_pidfd_libc()
++    if libc is not None:
++        import ctypes
++
++        ctypes.set_errno(0)
++        rc = int(
++            libc.syscall(
++                ctypes.c_long(_SYS_PIDFD_SEND_SIGNAL),
++                ctypes.c_int(int(pidfd)),
++                ctypes.c_int(int(sig)),
++                ctypes.c_void_p(0),
++                ctypes.c_uint(int(flags)),
++            )
 +        )
-+    return resolved_vm_dir / raw_p, True
++        if rc < 0:
++            err = ctypes.get_errno() or errno.ENOSYS
++            raise OSError(err, os.strerror(err))
++        return
++    raise OSError(errno.ENOSYS, "pidfd_send_signal is unavailable on this platform")
 +
 +
- def _detect_path_fstype(target_path: Path, mounts_path: Path) -> str | None:
-     from simbox.doctor import parse_mount_fstype
- 
-@@ -927,7 +989,7 @@ def _detect_path_fstype(target_path: Path, mounts_path: Path) -> str | None:
-         return None
+ def _open_verified_pidfd(
+     pid: int,
+     expected_uid: int,
+@@ -1174,7 +1259,7 @@ def _open_verified_pidfd(
+     pidfd = -1
      try:
-         resolved = target_path.resolve()
--    except OSError:
-+    except (OSError, RuntimeError):
-         resolved = target_path
-     return parse_mount_fstype(mounts_text, resolved)
- 
-@@ -950,7 +1012,7 @@ def _defrag_btrfs_disk(vm_dir: Path, vm_name: str, disk_path: Path, fsty
-```
-
-**File**: `src/simbox/paths.py` (modified, +60/-14)
-```diff
-@@ -27,6 +27,22 @@
- }
+         try:
+-            pidfd = os.pidfd_open(pid, 0)
++            pidfd = _pidfd_open(pid, 0)
+         except ProcessLookupError:
+             return None
+         cur = _read_proc_uid_and_starttime(pid, proc_root=proc_root, raise_on_io_error=True)
+@@ -1383,11 +1468,20 @@ def _probe_pid_liveness_independent(
+     return "live"
  
  
-+def _safe_home() -> Path | None:
-+    """Return Path.home(), or None if the user's home directory cannot be determined."""
-+    try:
-+        return Path.home()
-+    except (RuntimeError, OSError):
-+        return None
-+
-+
-+def _safe_reims_data_dir() -> Path | None:
-+    """Return reims_data_dir(), or None if override is invalid or HOME cannot be resolved."""
-+    try:
-+        return reims_data_dir()
-+    except (ValueError, RuntimeError, OSError):
-+        return None
-+
-+
- def xdg_data_home() -> Path:
-     """Return $XDG_DATA_HOME if absolute and non-empty, otherwise ~/.local/share."""
-     env_xdg = os.environ.get(XDG_DATA_HOME_ENV, "").strip()
-@@ -47,19 +63,34 @@ def xdg_config_home() -> Path:
-     return Path.home() / ".config"
- 
- 
-+def _safe_expanduser(raw: str) -> Path | None:
-+    """Expand leading ``~`` safely, returning None when ``~user`` cannot be expanded."""
-+    path = Path(raw)
-+    try:
-+        return path.expanduser()
-+    except (RuntimeError, ValueError, OSError):
-+        return None
-+
-+
- def reims_data_dir() -> Path:
-     """Return reims-ctl's data directory (REIMS_CTL_DATA_DIR, else $XDG_DATA_HOME/reims-ctl)."""
-     env_dir = os.environ.get(REIMS_CTL_DATA_DIR_ENV, "").strip()
-     if env_dir:
--        return Path(env_dir).expanduser()
-+        expanded = _safe_expanduser(env_dir)
-+        if expanded is None:
-+            raise ValueError(f"Invalid {REIMS_CTL_DATA_DIR_ENV} override: {env_dir!r}")
-+        return expanded
-     return xdg_data_home() / "reims-ctl"
- 
- 
- def reims_config_dir() -> Path:
-     """Return reims-ctl's config directory (REIMS_CTL_CONFIG_DIR -> XDG_CONFIG_HOME/reims-ctl)."""
-     env_dir = os.environ.get(REIMS_CTL_CONFIG_DIR_ENV, "").strip()
-     if env_dir:
--        return Path(env_dir).expanduser()
-+        expanded = _safe_expanduser(env_dir)
-+        if expanded is None:
-+            raise ValueError(f"Invalid {REIMS_CTL_CONFIG_DIR_ENV} override: {env_dir!r}")
-+        return expanded
-     return xdg_config_home() / "reims-ctl"
- 
- 
-@@ -117,14 +148,20 @@ def is_generic_system_root(root: Path) -> bool:
-     """Return True for shared system/toolchain prefixes (/, /usr, /usr/local, ~/.cargo)."""
-     try:
-         resolved = root.resolve()
--    except OSError:
-+    except (OSError, RuntimeError):
-         resolved = root
-     generic_roots = {
-         Path("/"),
-         Path("/usr"),
-         Path("/usr/local"),
--        (Path.home() / ".cargo").resolve(),
-     }
-+    home = _safe_home()
-+    if home is not None:
-+        cargo_root = home / ".cargo"
-+        try:
-+            generic_roots.add(cargo_root.resolve())
-+        except (OSError, RuntimeError):
-+            generic_roots.add(cargo_root)
-     return resolved in generic_roots
- 
- 
-@@ -202,18 +239,23 @@ def _append_unique(items: list[Path], candidate: Path) -> None:
-         items.append(candidate)
- 
- 
--def _reims_ctl_qemu_current_dir() -> Path:
--    return reims_data_dir() / "qemu" / "current"
-+def _reims_ctl_qemu_current_dir() -> Path | None:
-+    reims_data = _safe_reims_data_dir()
-+    if reims_data is None:
-+        return None
-+    return reims_data / "qemu" / "current"
- 
- 
- def find_reims_ctl(paths: SimboxPaths | None = None) -> Path | None:
-     """Locate the reims-ctl binary across managed, cargo, system, and PATH locations."""
-     resolved_paths = paths or SimboxPaths()
-     candidates = [
-         resolved_paths.engine_current_link / "bin" / "reims-ctl",
--        Path.home() / ".cargo" / "bin" / "reims-ctl",
--        _OPT_REIMS_DIR / "bin" / "reims-ctl",
-     ]
-+    home = _safe_home()
-+    if home is not None:
-+        candidates.append(home / ".cargo" / "bin" / "reims-ctl")
-+    candidates.append(_OPT_REIMS_DIR / "bin" / "reims-ctl")
-     for candidate in candidates:
-         if _is_executable_file(candidate):
-             return candidate
-@@ -258,9 +300,10 @@ def find_qemu_binary(arch: str, paths: SimboxPaths | None = None) -> Path | None
-         _append_unique(candidates, root / "qemu" / "bin" / binary_name)
-         _append_unique(candidates, root / "qemu" / binary_name)
- 
--    # 3. Source-built / reims-ctl managed QEMU under $XDG_DATA_HOME/reims-ctl/qemu/current
--    _append_unique(candidates, reims_qemu_current / "bin" / binary_name)
--    _append_unique(candidates, reims_qemu_current / binary_name)
-+    # 3. Source-built / reims-ctl managed QEMU under $REIMS_CTL_DATA_DIR or $XDG_DATA_HOME/reims-ctl
-+    if reims_qemu_current is not None:
-+        _append_unique(candidates, reims_qemu_current / "bin" / binary_name)
-+        _append_unique(candidates, reims_qemu_current / binary_name)
- 
-     # 4. System /opt/reims-vgpu/qemu/bin
-     _append_unique(candidates, _OPT_REIMS_DIR / "qemu" / "bin" / binary_name)
-@@ -300,8 +343,9 @@ def find_engine_tool(tool_name: str, paths: SimboxPaths | None = None) -> Path |
-                 _append_unique(candidates, root / "qemu" / tool_name)
- 
-     reims_qemu_current = _reims_ctl_qemu_current_dir()
--    _append_unique(candid
-```
-
-**File**: `src/simbox/qmp.py` (modified, +204/-26)
-```diff
-@@ -34,6 +34,38 @@
- _VALID_SCREENDUMP_FORMATS = frozenset({"png", "ppm"})
- _VALID_MOUSE_BUTTONS = frozenset({"left", "right", "middle"})
- 
-+_MAX_INPUT_DELAY_MS = 60_000
-+_MAX_JIT_INT_DIGITS = 30
-+
-+_JIT_GEN_CODE_RE = re.compile(
-+    r"^[ \t]*gen code size[ \t]+([0-9]+)/([0-9]+)(?=[ \t]*(?:\r?$|\())",
-+    re.MULTILINE,
-+)
-+_JIT_TB_COUNT_RE = re.compile(
-+    r"^[ \t]*TB count[ \t]+([0-9]+)(?=[ \t]*(?:\r?$|\())",
-+    re.MULTILINE,
-+)
-+_JIT_TB_FLUSH_RE = re.compile(
-+    r"^[ \t]*TB flush count[ \t]+([0-9]+)(?=[ \t]*(?:\r?$|\())",
-+    re.MULTILINE,
-+)
-+_JIT_TB_INVALIDATE_RE = re.compile(
-+    r"^[ \t]*TB invalidate count[ \t]+([0-9]+)(?=[ \t]*(?:\r?$|\())",
-+    re.MULTILINE,
-+)
-+_JIT_TLB_FULL_RE = re.compile(
-+    r"^[ \t]*TLB full flushes[ \t]+([0-9]+)(?=[ \t]*(?:\r?$|\())",
-+    re.MULTILINE,
-+)
-+_JIT_TLB_PARTIAL_RE = re.compile(
-+    r"^[ \t]*TLB partial flushes[ \t]+([0-9]+)(?=[ \t]*(?:\r?$|\())",
-+    re.MULTILINE,
-+)
-+_JIT_TLB_ELIDED_RE = re.compile(
-+    r"^[ \t]*TLB elided flushes[ \t]+([0-9]+)(?=[ \t]*(?:\r?$|\())",
-+    re.MULTILINE,
-+)
-+
- _QMP_CONTENTION_HINT = (
-     "Verify the VM is running and no other QMP client (such as reims-ctl) is holding "
-     "QEMU's single-client QMP monitor socket open."
-@@ -104,22 +136,37 @@ def _validate_raw_path(path: Path | str, label: str) -> Path:
-     return Path(raw)
- 
- 
-+def _safe_value_repr(value: Any) -> str:
-+    if isinstance(value, int) and not isinstance(value, bool) and value.bit_length() > 1024:
-+        return f"<int ({value.bit_length()} bits)>"
-+    return repr(value)
-+
-+
- def _validate_positive_timeout(value: float, label: str) -> float:
--    if (
--        isinstance(value, bool)
--        or not isinstance(value, (int, float))
--        or not math.isfinite(value)
--        or value <= 0
--    ):
--        raise QmpError(f"{label} must be a finite number > 0, got {value!r}")
-+    if isinstance(value, bool) or not isinstance(value, (int, float)):
-+        raise QmpError(f"{label} must be a finite number > 0, got {_safe_value_repr(value)}")
-+    try:
-+        finite = math.isfinite(value)
-+    except OverflowError:
-+        finite = False
-+    if not finite or value <= 0:
-+        raise QmpError(f"{label} must be a finite number > 0, got {_safe_value_repr(value)}")
-     return float(value)
- 
- 
--def _validate_int(value: int, label: str, *, minimum: int | None = None) -> int:
-+def _validate_int(
-+    value: int,
-+    label: str,
+-def _read_proc_cgroup_v2_relpath(pid: int, *, proc_root: Path | None = None) -> str | None:
++def _read_proc_cgroup_v2_relpath(
++    pid: int,
 +    *,
-+    minimum: int | None = None,
-+    maximum: int | None = None,
-+) -> int:
-     if isinstance(value, bool) or not isinstance(value, int):
--        raise QmpError(f"{label} must be an integer, got {value!r}")
-+        raise QmpError(f"{label} must be an integer, got {_safe_value_repr(value)}")
-     if minimum is not None and value < minimum:
--        raise QmpError(f"{label} must be >= {minimum}, got {value}")
-+        raise QmpError(f"{label} must be >= {minimum}, got {_safe_value_repr(value)}")
-+    if maximum is not None and value > maximum:
-+        raise QmpError(f"{label} must be <= {maximum}, got {_safe_value_repr(value)}")
-     return value
++    proc_root: Path | None = None,
++    raise_on_io_error: bool = False,
++) -> str | None:
+     if isinstance(pid, bool) or not isinstance(pid, int) or not (1 < pid <= _MAX_LINUX_PID):
+         return None
+     root = proc_root if proc_root is not None else _PROC_ROOT
+-    txt = _read_bounded_sysfs_text(root / str(pid) / "cgroup", max_bytes=4096)
++    txt = _read_bounded_sysfs_text(
++        root / str(pid) / "cgroup",
++        max_bytes=4096,
++        raise_on_io_error=raise_on_io_error,
++    )
+     if not txt:
+         return None
+     for line in txt.splitlines():
+@@ -1405,14 +1499,32 @@ def _build_device_marker_re(device_name: str) -> re.Pattern[str]:
+     )
  
  
-@@ -140,6 +187,68 @@ def fnv1a_64(data: bytes) -> int:
-     return h
++def _is_appimage_executable(argv0: str, exe_target: str = "") -> bool:
++    """Return True for AppImage squashfuse mount servers (*.appimage).
++
++    On Linux, AppImage runtimes fork a squashfuse daemon that stays in the caller's
++    cgroup serving /tmp/.mount_x86sim*; stopping a FUSE server risks D-state hangs.
++    Also strips the kernel's ``" (deleted)"`` suffix on unlinked ``/proc/<pid>/exe`` targets.
++    """
++    for candidate in (exe_target, argv0):
++        if not candidate:
++            continue
++        cleaned = candidate.removesuffix(" (deleted)")
++ 
+```
+
+**File**: `src/simbox/turbo/pool.py` (modified, +25/-37)
+```diff
+@@ -66,10 +66,10 @@
+     open_verified_pidfd,
+     parse_thaw_intent,
+     pid_uuid_binding,
++    pidfd_send_signal,
+     probe_pid_liveness_independent,
+     read_bounded_json_file,
+     read_bounded_json_with_bytes,
+-    read_proc_cmdline_args,
+     read_proc_uid_state_and_starttime,
+     read_regular_file_bytes_bounded,
+     read_strict_freeze_json_file,
+@@ -81,6 +81,7 @@
+     validate_non_flag_text,
+     validate_safe_name,
+     verify_cgroup_frozen_membership,
++    verify_pids_uuid_binding,
+     wait_cgroup_frozen,
+     write_cgroup_freeze_value,
+ )
+@@ -768,7 +769,7 @@ def _refreeze_resumed_pids_best_effort(
+                         clean_dev,
+                     )
+                     continue
+-                signal.pidfd_send_signal(fd_slot[0], signal.SIGSTOP)
++                pidfd_send_signal(fd_slot[0], signal.SIGSTOP)
+                 signaled.append((r_pid, r_start))
+             except ProcessLookupError:
+                 continue
+@@ -900,7 +901,7 @@ def _resume_verified_pid(
+         on_before_signal()
+         maybe_resumed_pids.append((pid, starttime))
+         try:
+-            signal.pidfd_send_signal(pidfd_slot[0], signal.SIGCONT)
++            pidfd_send_signal(pidfd_slot[0], signal.SIGCONT)
+         except ProcessLookupError:
+             maybe_resumed_pids.pop()
+             on_not_resumed()
+@@ -1397,22 +1398,16 @@ def _verify_pinned_freeze_membership(
+                 cgroup_root=cgroup_root,
+             )
  
+-        for cand_pid, cand_st in post_pids:
+-            binding = pid_uuid_binding(
+-                cand_pid,
+-                read_proc_cmdline_args(cand_pid, proc_root=proc_root),
+-                expected_uuid=clean_expected_uuid,
+-                starttime=cand_st,
+-                ps_uuid_bound_pids=merged_bound,
+-                proc_root=proc_root,
+-            )
+-            if binding != "match":
+-                raise FreezeIdentityMismatchError(
+-                    f"Refusing pinned freeze for native device {clean_dev!r}: "
+-                    f"post-freeze PID {cand_pid} lacks verified ownership for UUID "
+-                    f"{clean_expected_uuid!r} (status={binding})."
+-                )
+-            if record.method == "sigstop":
++        verify_pids_uuid_binding(
++            post_pids,
++            device_name=clean_dev,
++            expected_uuid=clean_expected_uuid,
++            ps_uuid_bound_pids=merged_bound,
++            proc_root=proc_root,
++            pid_uuid_binding_fn=pid_uuid_binding,
++        )
++        if record.method == "sigstop":
++            for cand_pid, cand_st in post_pids:
+                 try:
+                     post_info = read_proc_uid_state_and_starttime(
+                         cand_pid, proc_root=proc_root, raise_on_io_error=True
+@@ -1447,7 +1442,7 @@ def _rollback_early_sigstop_handles(
+         try:
+             for spid, _stime, spidfd in stopped_handles:
+                 try:
+-                    signal.pidfd_send_signal(spidfd, signal.SIGCONT)
++                    pidfd_send_signal(spidfd, signal.SIGCONT)
+                 except ProcessLookupError:
+                     unresolved_pids.pop(spid, None)
+                 except OSError:
+@@ -1571,21 +1566,14 @@ def freeze_device(
+                     hint=f"Boot it first with 'simbox native boot {clean_dev}'.",
+                 )
+             if clean_expected_uuid is not None:
+-                for cand_pid, cand_st in pids:
+-                    binding = pid_uuid_binding(
+-                        cand_pid,
+-                        read_proc_cmdline_args(cand_pid, proc_root=proc_root),
+-                        expected_uuid=clean_expected_uuid,
+-                        starttime=cand_st,
+-                        ps_uuid_bound_pids=ps_uuid_bound_pids,
+-                        proc_root=proc_root,
+-                    )
+-                    if binding != "match":
+-                        raise FreezeIdentityMismatchError(
+-                            f"Refusing UUID-bound freeze for native device {clean_dev!r}: "
+-                            f"PID {cand_pid} lacks verified ownership for UUID "
+-                            f"{clean_expected_uuid!r} (status={binding})."
+-                        )
++                verify_pids_uuid_binding(
++                    pids,
++                    device_name=clean_dev,
++                    expected_uuid=clean_expected_uuid,
++                    ps_uuid_bound_pids=ps_uuid_bound_pids,
++                    proc_root=proc_root,
++                    pid_uuid_binding_fn=pid_uuid_binding,
++                )
  
-+def _parse_jit_int_digits(raw_digits: str) -> int | None:
-+    if len(raw_digits) > _MAX_JIT_INT_DIGITS:
-+        return None
-+    try:
-+        return int(raw_digits)
-+    except ValueError:
-+        return None
+             # Only use cgroup.freeze when the cgroup manager explicitly guarantees
+             # exclusive device ownership across the write; otherwise use race-free pidfd handles.
+@@ -1685,7 +1673,7 @@ def freeze_device(
+                             # transfers ownership to stopped_handles before SIGINT can surface.
+                             with defer_sigint():
+                                 try:
+-                                   
+```
+
+**File**: `tests/test_turbo.py` (modified, +428/-0)
+```diff
+@@ -10384,3 +10384,431 @@ def _g_write(path: Path, payload: Any) -> None:
+             g_live.discard(fd)
+             with contextlib.suppress(OSError):
+                 real_close(fd)
 +
 +
-+def _parse_optional_jit_int(pattern: re.Pattern[str], raw_text: str) -> int | None:
-+    match = pattern.search(raw_text)
-+    return _parse_jit_int_digits(match.group(1)) if match is not None else None
++def test_x86sim_appimage_fuse_excluded_and_launchd_name_uuid_matched(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    """AppImage FUSE mount servers are never matched as simulator workload PIDs, while
++    XPC_SIMULATOR_LAUNCHD_NAME embedded UUIDs verify binding and unrelated env UUIDs are ignored."""
++    from simbox.turbo.freeze import (
++        FreezeIdentityMismatchError,
++        _discover_device_pids,
++        _is_x86sim_runtime_executable,
++        _pid_uuid_binding,
++    )
++
++    udid_a = "11111111-aaaa-4bbb-8ccc-111111111111"
++    udid_b = "22222222-aaaa-4bbb-8ccc-222222222222"
++    unrelated_uuid = "33333333-aaaa-4bbb-8ccc-333333333333"
++    assert (
++        _is_x86sim_runtime_executable(
++            "/home/user/.local/share/simbox/engine/x86sim/releases/0.12.6/x86sim.AppImage",
++            "/home/user/.local/share/simbox/engine/x86sim/releases/0.12.6/x86sim.AppImage",
++        )
++        is False
++    )
++    assert (
++        _is_x86sim_runtime_executable(
++            "/usr/local/bin/x86sim",
++            "/home/u/.local/share/simbox/engine/x86sim/0.12.6/x86sim.AppImage (deleted)",
++        )
++        is False
++    )
++    assert (
++        _is_x86sim_runtime_executable(
++            "/home/user/.local/share/x86sim/app/0.12.6/tools/launcher/target/release/x86sim",
++            "",
++        )
++        is True
++    )
++
++    fake_proc = tmp_path / "proc"
++    my_uid = os.geteuid()
++    monkeypatch.setattr(os, "getpid", lambda: 99991)
++    monkeypatch.setattr(os, "getppid", lambda: 99990)
++
++    def _mk_proc(
++        pid: int,
++        *,
++        start: int,
++        cmdline: bytes,
++        env: bytes = b"",
++        cgroup: str | None = None,
++    ) -> None:
++        pdir = fake_proc / str(pid)
++        pdir.mkdir(parents=True, exist_ok=True)
++        (pdir / "status").write_text(
++            f"Name:\tx86sim\nUid:\t{my_uid}\t{my_uid}\t{my_uid}\t{my_uid}\n",
++            encoding="utf-8",
++        )
++        (pdir / "stat").write_text(
++            f"{pid} (x86sim) S " + " ".join(["0"] * 18) + f" {start} 0 0\n",
++            encoding="utf-8",
++        )
++        (pdir / "cmdline").write_bytes(cmdline)
++        (pdir / "environ").write_bytes(env)
++        if cgroup is not None:
++            (pdir / "cgroup").write_text(f"0::{cgroup}\n", encoding="utf-8")
++
++    # AppImage squashfuse server sits in caller's cgroup with no UUID — must be excluded,
++    # including when explicitly passed in ps_pids even if placed in the dedicated scope.
++    _mk_proc(
++        70001,
++        start=100,
++        cmdline=(
++            b"/home/u/.local/share/simbox/engine/x86sim/releases/0.12.6/x86sim.AppImage\x00"
++            b"x86sim\x00start\x00/home/u/.local/share/x86sim/var/device-a64-iphone18\x00"
++        ),
++        env=f"T3CODE_THREAD_ID={unrelated_uuid}\x00".encode(),
++        cgroup="/user.slice/user-1000.slice/user@1000.service/x86sim.slice/x86sim-70000.scope",
++    )
++    # Real iOS daemon carrying XPC_SIMULATOR_LAUNCHD_NAME + unrelated LaunchInstanceID.
++    _mk_proc(
++        70002,
++        start=200,
++        cmdline=b"/opt/x86sim/RuntimeRoot/System/Library/CoreServices/SpringBoard\x00",
++        env=(
++            f"XPC_SIMULATOR_LAUNCHD_NAME=com.apple.CoreSimulator.SimDevice.{udid_a.upper()}\x00"
++            f"LaunchInstanceID={unrelated_uuid}\x00"
++        ).encode(),
++        cgroup="/user.slice/user-1000.slice/user@1000.service/x86sim.slice/x86sim-70000.scope",
++    )
++    assert (
++        _pid_uuid_binding(
++            70002,
++            ["/opt/x86sim/RuntimeRoot/System/Library/CoreServices/SpringBoard"],
++            expected_uuid=udid_a,
++            starttime=200,
++            proc_root=fake_proc,
++        )
++        == "match"
++    )
++    assert (
++        _pid_uuid_binding(
++            70002,
++            ["/opt/x86sim/RuntimeRoot/System/Library/CoreServices/SpringBoard"],
++            expected_uuid=udid_b,
++            starttime=200,
++            proc_root=fake_proc,
++        )
++        == "mismatch"
++    )
++    assert _discover_device_pids(
++        "iphone18",
++        ps_pids=[70001, 70002],
++        proc_root=fake_proc,
++        expected_uuid=udid_a,
++        ps_uuid_bound_pids={70001: 100},
++    ) == [(70002, 200)]
++
++    # Conflicting UUID in XPC_SIMULATOR_LAUNCHD_NAME still fails closed.
++    with pytest.raises(FreezeIdentityMismatchError, match="70002"):
++        _discover_device_pids(
++            "iphone18",
++            ps_pids=[70002],
++            proc_root=fake_proc,
++            expected_uuid=udid_b,
++        )
 +
 +
-+def parse_qemu_jit_info(raw_text: str) -> dict[str, bool | int | float | str | None]:
-+    """Parse QEMU HMP `info jit` output into structured TCG JIT cache and TLB statistics."""
-+    if not isinstance(raw_text, str):
-+        raise QmpError(f"raw_text must be a string, got {type(raw_text).__name__}")
++@pytest.mark.parametrize(
++    "case",
++    [
++        "same_scope",
++        "unnamed_helper_in_scope",
++        "shared_cgroup",
++        "slice_only",
++        "other_scope",
++        "poisoned_uuid",
++        "poisoned_uid",
++        "unrea
+```
+
+---
+
+### Incident Patch 3: `9a19e2f1` (2026-12-14)
+**Commit Message**: fix(native): give x86sim start the boot timeout budget
+
+The start subprocess was capped at a hard-coded 60 s while the
+--timeout value only applied to the later wait-home step, so a first
+boot that legitimately takes longer failed with:
+x86sim command timed out after 60.0s: start <name>
+
+Derive the start timeout from home_timeout (plus any --wait-slot
+budget), clamped to the maximum supported timeout, and cover it with
+a regression test.
+
+(cherry picked from commit 17a844f9afc9c2be8d9b4807dda467af01974e7e)
+
+**File**: `src/simbox/native/client.py` (modified, +4/-1)
+```diff
+@@ -698,7 +698,10 @@ def start_device(
+         start_args = ["start", target_selector]
+         if clean_wait_slot > 0:
+             start_args.extend(["--wait", str(clean_wait_slot)])
+-        start_proc = self._run(start_args, timeout=max(60.0, float(clean_wait_slot) + 60.0))
++        start_timeout = min(
++            _MAX_TIMEOUT_SECONDS, max(60.0, float(clean_wait_slot) + clean_home_timeout)
++        )
++        start_proc = self._run(start_args, timeout=start_timeout)
+ 
+         if not wait_home:
+             elapsed = time.monotonic() - t0
+```
+
+**File**: `tests/test_x86sim.py` (modified, +30/-0)
+```diff
+@@ -3728,3 +3728,33 @@ def test_device_path_through_regular_file_invalidates_uuid(tmp_path: Path) -> No
+     device = {"id": uid, "path": str(path / "device")}
+     assert inspect_x86sim_device_identity(device) == ("invalid", None)
+     assert x86sim_device_claims_uuid(device, uid)
 +
-+    gen_match = _JIT_GEN_CODE_RE.search(raw_text)
-+    if gen_match is None:
-+        cleaned_msg = raw_text.strip() or None
-+        return {
-+            "tcg_active": False,
-+            "gen_code_bytes": None,
-+            "tb_capacity_bytes": None,
-+            "utilization_pct": None,
-+            "tb_count": None,
-+            "tb_flush_count": None,
-+            "tb_invalidate_count": None,
-+            "tlb_full_flushes": None,
-+            "tlb_partial_flushes": None,
-+            "tlb_elided_flushes": None,
-+            "message": cleaned_msg,
-+        }
 +
-+    gen_code_bytes = _parse_jit_int_digits(gen_match.group(1))
-+    tb_capacity_bytes = _parse_jit_int_digits(gen_match.group(2))
-+    utilization_pct: float | None = None
-+    if gen_code_bytes is not None and tb_capacity_bytes is not None and tb_capacity_bytes > 0:
-+        try:
-+            pct = (gen_code_bytes / tb_capacity_bytes) * 100.0
-+        except OverflowError:
-+            pct = math.nan
-+        if math.isfinite(pct):
-+            utilization_pct = round(pct, 2)
++def test_start_device_start_timeout_tracks_boot_timeout(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    """Regression for issue #67: x86sim start must get the boot timeout budget.
 +
-+    return {
-+        "tcg_active":
++    The start subprocess used to be hard-coded to 60 s while --timeout only
++    applied to the later wait-home step, so a first boot taking longer than a
++    minute failed with: x86sim command timed out after 60.0s: start <name>.
++    """
++    fake_exe = tmp_path / "x86sim"
++    fake_exe.write_text("#!/bin/sh\n", encoding="utf-8")
++    fake_exe.chmod(0o755)
++    client = NativeSimulatorClient(binary_path=fake_exe)
++    start_timeouts: list[float] = []
++
++    def fake_run(cmd: list[str], **kwargs: object) -> subprocess.CompletedProcess[str]:
++        if "start" in cmd:
++            timeout = kwargs.get("timeout")
++            assert isinstance(timeout, float)
++            start_timeouts.append(timeout)
++        return subprocess.CompletedProcess(cmd, 0, "ok\n", "")
++
++    monkeypatch.setattr("simbox.native.models.run_bounded", fake_run)
++    client.start_device("iphone18", wait_home=False, home_timeout=180.0)
++    assert start_timeouts and start_timeouts[-1] >= 180.0
++
++    client.start_device("iphone18", wait_home=False, wait_slot_seconds=30, home_timeout=180.0)
++    assert start_timeouts[-1] >= 210.0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31** (2026-12-11): chore(release): prepare v0.1.1 (@anshpay)
-- **PR #27** (2026-12-11): fix(net): validate HTTP Content-Length to reject truncated downloads (@anshpay)
-- **PR #26** (2026-12-11): fix: update compat baselines, wire config.toml into dev/turbo/host/drivers, and check relative imports (@anshpay)
-- **PR #24** (2026-12-11): chore: align changelog, narrow trademark scope, and SHA-pin GitHub Actions (@anshpay)
-- **PR #22** (2026-12-11): fix(iphone): ignore non-string fields in simctl device listing (@MSedgeMC)
-- **PR #21** (closed): chore(deps): bump softprops/action-gh-release from 2 to 3 (@dependabot[bot])
+- **PR #103** (2026-12-15): chore(release): prepare v0.2.0 release metadata, changelog, and docs sync (@anshpay)
+- **PR #102** (2026-12-15): feat(cli): wire deterministic multi-node --shards flags into simbox test (@anshpay)
+- **PR #101** (2026-12-15): feat(fabric): verify Android APK binary AXML identity and enable Android verify & sweep (@anshpay)
+- **PR #100** (2026-12-15): feat(fabric): support distributed topology plan/up/down over outbound mesh workers (@anshpay)
+- **PR #99** (2026-12-15): fix(guest): prevent canceled debloat watchdogs from deleting parent temp captures (@anshpay)
+- **PR #98** (2026-12-15): ci(docker): build, smoke-test, and publish multi-arch amd64/arm64 GHCR manifests (@anshpay)
 
 ---
 
@@ -4111,72 +3435,78 @@ Co-authored-by: MSedgeMC <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. harden live simulator CLI timeouts, open-ui Xcode lookup, and optimize reporting
+## X. net): restore socket timeout and bound reads strictly to deadline
 
 **RULE**:
-When implementing operations in `src/simbox/cli.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in anshpay/simbox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/simbox/core/net.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in anshpay/simbox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4c3c9a3b`: harden live simulator CLI timeouts, open-ui Xcode lookup, and optimize reporting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a93a7b2f`: net): restore socket timeout and bound reads strictly to deadline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/simbox/cli.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/simbox/core/net.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    iphone_list.add_argument(
-        "--timeout",
-        type=float,
-        default=None,
-        help="Guest simctl list timeout in seconds (default: 90).",
-    )
-    iphone_boot.add_argument(
-        "--timeout",
-        type=float,
-        default=None,
-        help="Guest simctl boot timeout in seconds (default: 180).",
-    )
-    iphone_shutdown.add_argument(
-        "--timeout",
-        type=float,
-        default=None,
-        help="Guest simctl shutdown timeout in seconds (default: 60).",
-    )
-    iphone_install.add_argument(
-        "--timeout",
-        type=float,
-        default=None,
-        help="Guest simctl install timeout in seconds (default: 300).",
-    )
-    iphone_open_url.add_argument(
-        "--timeout",
-        type=float,
-        default=None,
-        help="Guest simctl openurl timeout in seconds (default: 60).",
-    )
-        help="Screenshot timeout in seconds per guest command (default: 60).",
-    iphone_displays.add_argument(
-        "--timeout",
-        type=float,
-        default=None,
-        help="Guest simctl display enumeration timeout in seconds (default: 60).",
-    )
-    iphone_display.add_argument(
-        "--timeout",
-        type=float,
-   
+    orig_timeout: float | None = None
+    if active_sock is not None:
+        try:
+            orig_timeout = active_sock.gettimeout()
+        except (AttributeError, OSError):
+            # Leave the socket untouched if its original mode cannot be restored.
+            active_sock = None
+    try:
+        while True:
+            remaining_time = deadline - time.monotonic()
+            if remaining_time <= 0.0:
+                raise EngineInstallError(f"Download from {url} exceeded wall-clock deadline")
+            if active_sock is not None:
+                # None or nonblocking (0.0) wait up to the remaining deadline so a
+                # nonblocking read1() returning None/b"" on EAGAIN never silently truncates
+                # an undeclared-length body; finally: always restores orig_timeout.
+                if orig_timeout is not None and orig_timeout > 0.0:
+                    remaining_time = min(orig_timeout, remaining_time)
+                with contextlib.suppress(OSError):
+                    active_sock.settimeout(remaining_time)
+            try:
+                chunk = read_fn(DOWNLOAD_CHUNK_SIZE)
+            except TimeoutError as exc:
+                raise EngineInstal
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        help="Screenshot timeout in seconds (default: 60).",
-        devices = bridge.list_devices()
+    while True:
+        remaining_time = deadline - time.monotonic()
+        if remaining_time <= 0.0:
+            raise EngineInstallError(f"Download from {url} exceeded wall-clock deadline")
+                active_sock.settimeout(max(0.05, remaining_time))
+        try:
+            chunk = read_fn(DOWNLOAD_CHUNK_SIZE)
+        except TimeoutError as exc:
+            raise EngineInstallError(f"Download from {url} exceeded wall-clock deadline") from exc
+        if not chunk:
+            break
+        total_bytes += len(chunk)
+        if total_bytes > max_bytes:
+            raise EngineInstallError(
+                f"Response from {url} exceeded size limit of {max_bytes} bytes"
+            )
+        if declared is not None and total_bytes > declared:
+            raise EngineInstallError(
+                f"Download from {url} exceeded declared Content-Length: received {total_bytes} "
+                f"of {declared} bytes"
+            )
+        if sink is not None:
+            sink.write(chunk)
+        else:
+            chunks.append(chunk)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4c3c9a3b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a93a7b2f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

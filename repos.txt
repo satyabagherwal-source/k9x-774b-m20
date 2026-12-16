@@ -5988,3 +5988,7 @@ https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF
 # --- Automatically Discovered by AI Scout Engine [2026-12-16T07:13:33.665Z] ---
 # [HUGGINGFACE-AI-MODELS] AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF (5590 score) - Verified Hugging Face Model: AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-
 https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-16T09:46:48.133Z] ---
+# [HUGGINGFACE-AI-MODELS] fishaudio/realtime1-mini-thinker (2898 score) - Verified Hugging Face Model: fishaudio/realtime1-mini-thinker (226 likes, 638 do
+https://huggingface.co/fishaudio/realtime1-mini-thinker

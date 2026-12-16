@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T09:35:06.558Z",
-  "total_records": 4197,
+  "last_updated": "2026-12-16T09:51:43.219Z",
+  "total_records": 4202,
   "domains": {
     "A": {
       "total": 45,
@@ -2375,7 +2375,7 @@
       ]
     },
     "H": {
-      "total": 1119,
+      "total": 1124,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3495,7 +3495,12 @@
         "domain_intelligence-technical-construction-intelligence-unsloth-flint-gguf-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hf-unsloth-flint-gguf-learnings-core-invaria",
         "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-learnings-core-invariant"
+        "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-learnings-core-invariant",
+        "domain_intelligence-technical-construction-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco",
+        "domain_intelligence-technical-construction-intelligence-fishaudio-realtime1-mini-thinker-core-invari",
+        "DOM-H-58865099",
+        "domain_intelligence-technical-construction-intelligence-hf-fishaudio-realtime1-mini-thinker-learning",
+        "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-"
       ]
     },
     "I": {
@@ -12508,8 +12513,8 @@
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "repository": "opentofu/opentofu",
-      "content_hash": "517c85b87757de70994aed4488c49e60ed9306b031c8ab454f8abdc0af83195d",
-      "created_at": "2026-12-15T06:36:07.486Z"
+      "content_hash": "3b6fe32e6dd275fcd1cc1557f4f5435bfb5153c0862853aa59279f7e688b4ca3",
+      "created_at": "2026-12-16T09:47:09.692Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -24960,8 +24965,8 @@
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "d3ec67a109a7fa54a3ab67c69fc9f616877bbe6a8574a1a5778ea442e1274517",
-      "created_at": "2026-12-14T00:12:26.878Z"
+      "content_hash": "c399f6aad25dfea08e277710e472cca0fed3b943c845dbda607f3d7cad454290",
+      "created_at": "2026-12-16T09:47:14.582Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants",
@@ -68465,8 +68470,8 @@
       "title": "Architecture Intelligence: anshpay/simbox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anshpay-simbox-architecture-intelligence-anshpay-simbox-core-invariants.md",
       "repository": "anshpay/simbox",
-      "content_hash": "d8e48c26398f781d6062309a65a5aeed12a5a1ec46147640761a4c94d9914313",
-      "created_at": "2026-12-12T04:36:44.720Z"
+      "content_hash": "73c58a91177e1c2a501774631e3685c8a18ac7fc35bfd6c90ad48b31b1ec164a",
+      "created_at": "2026-12-16T09:47:07.052Z"
     },
     "DOM-D-474BE051": {
       "record_id": "DOM-D-474BE051",
@@ -68525,8 +68530,8 @@
       "title": "Architecture Intelligence: anshpay-simbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-anshpay-simbox-learnings-architecture-intelligence-anshpay-simbox-learnings-core.md",
       "repository": "anshpay-simbox-learnings",
-      "content_hash": "f2db01db7e181e2de31a77d880abab4e1756bd7511e470552c79e3968c9b6ea8",
-      "created_at": "2026-12-12T04:37:43.888Z"
+      "content_hash": "d5046d03c2aca473402ba9ee2df4a82e61529bd95a4164a239dd7ad013d615dd",
+      "created_at": "2026-12-16T09:51:43.219Z"
     },
     "domain_intelligence-human-need-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -74744,6 +74749,76 @@
       "repository": "googleworkspace-cli-learnings",
       "content_hash": "43bcbc50ad4ef6f7c90fc6e62fa6fab40ab94841d976b1ddd057c146abb751b4",
       "created_at": "2026-12-16T09:35:03.658Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-technical-construction-inte.md",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+      "content_hash": "f4431d29d3736a25e3c08a663ca02a27719350afcc1a5434e07ece6dd8469d4a",
+      "created_at": "2026-12-16T09:50:19.188Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-fishaudio-realtime1-mini-thinker-core-invari": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-fishaudio-realtime1-mini-thinker-core-invari",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: fishaudio/realtime1-mini-thinker Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-fishaudio-realtime1-mini-thinker-technical-construction-intelligence-fishaudi.md",
+      "repository": "fishaudio/realtime1-mini-thinker",
+      "content_hash": "522a6722eca5d4244c4329955ce6e28d0390abd7033c3f5cffe0ff1ea46089e2",
+      "created_at": "2026-12-16T09:51:02.930Z"
+    },
+    "DOM-H-58865099": {
+      "record_id": "DOM-H-58865099",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "KV Cache Memory Exhaustion via Sliding Window Unbound (BUG-OMNI-02)",
+      "content": "Streaming encoders processing unbounded real-time input must enforce localized sliding-window attention constraints directly within the kernel dispatch to establish an absolute $O(1)$ memory ceiling.",
+      "content_hash": "f029acb3f2cfd8101b9db6165b9941b585b66ab8529718575a215a9eade7fa34",
+      "summary": "The audio encoder attention mechanism lacked a sliding window cache eviction policy. Keys and values accumulated indefinitely along the sequ -> Streaming encoders processing unbounded real-time input must enforce localized sliding-window attention constraints directly within the kern",
+      "provenance": {
+        "source_uri": "project://hf-fishaudio-realtime1-mini-thinker/hf-fishaudio-realtime1-mini-thinker-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T09:51:06.509Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-fishaudio-realtime1-mini-thinker)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json`: `\"attention_window_size\": [255, 0]`, `\"max_source_positions\": 32000`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T09:51:37.714Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-fishaudio-realtime1-mini-thinker-learning": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-fishaudio-realtime1-mini-thinker-learning",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-fishaudio-realtime1-mini-thinker-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-fishaudio-realtime1-mini-thinker-learnings-technical-construction-intelligenc.md",
+      "repository": "hf-fishaudio-realtime1-mini-thinker-learnings",
+      "content_hash": "30f8ea7c02bb2620ebb995a430c84a2fa7ae6f94c7ec7bcfac1298fa16b304c6",
+      "created_at": "2026-12-16T09:51:39.062Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-technical-constru.md",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
+      "content_hash": "f60cb857065c9df5f8c418de0206a3bab9fd386814789c7e50a6a05951224652",
+      "created_at": "2026-12-16T09:51:40.932Z"
     }
   }
 }
