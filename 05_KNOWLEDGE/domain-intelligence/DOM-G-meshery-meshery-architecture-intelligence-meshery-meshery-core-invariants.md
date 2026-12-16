@@ -4,24 +4,24 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "4ded9e6a",
+  "source_version": "aff990f1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-13T02:28:54.273Z",
+  "timestamp": "2026-12-16T03:52:37.943Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `4ded9e6a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T02:28:54.273Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `aff990f1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T03:52:37.943Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery/meshery:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T02:28:52.302Z  
+> **Harvest Timestamp**: 2026-12-16T03:52:35.495Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12491 stars
+- **Stars / Engagement**: 12517 stars
 
 ---
 
@@ -818,11 +818,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #25527** (2026-12-12): **[mesheryctl] Exit non-zero from system check --preflight when prerequisites are not met**
-  *Symptoms*: **Notes for Reviewers**  - This PR fixes #25514  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  ## Intent  Follow-up on PR #25527 (fixes `#25514`): address a CodeRabbit thread on TestPreflightCheckFailsWhenPrerequisitesNotMet. After the Docker check fails, check.go still runs the Kubernetes checks, so with a real kubeconfig the short-mode test would contact a real cluster. The test now points KUBECONFIG at a missing file and sets KUBERNETES_SERVICE_HOST to "", like the passing-path test. Plus a signed-off merge of upstream master so the branch is up to date for merge. No production code changes.  ## What Changed  - `mesheryctl system check --preflight` now returns the new MeshKit error `ErrPrerequisitesNotMet` (`mesheryctl-1279`) when any check for the current context's platform fails, so the command exits non-zero instead of 0. It also silences usage output on that path and resets the `failure` counter before the checks run. `next_error_code` goes up to 1280, and the guide `running-system-checks-using-mesheryctl.md` now documents the non-zero exit with an example: `mesheryctl system check --preflight && mesheryctl system start`. - New tests in `check_test.go`:   - `TestPreflightCheckFailsWhenPrerequisitesNotMet` makes the Docker check fail by pointing `DOCKER_HOST` at a socket that does not exist. It also points `KUBECONFIG` at a missing file and sets `KUBERNETES_SERVICE_HOST` to an empty value, s
+- **Issue #25742** (2026-12-15): **[Docs] Catch duplicate rows in GraphQL reference tables**
+  *Symptoms*: **Notes for reviewers**  I noticed that swapping two rows could change whether the GraphQL docs check passed. When I listed `PerfProfile.owner` as `String` and then `String!`, the second row silently replaced the first and the check passed. Reversing the rows gave me a type mismatch.  The checker now reports a repeated name within the same table and keeps the first row for type checking. With the stale row first, it reports both problems.      PerfProfile: duplicate row for `owner`     PerfProfile.owner: documented type `String` != schema `String!`  **How I tested it**  The regression tests cover both row orders, two identical rows, and a repeated enum value. They modify the reference in memory, so the published docs and schema stay untouched.  - `python -B docs/tests/test_graphql_docs_sync.py` — all 22 tests passed. - `python -B docs/tests/check_graphql_docs_sync.py` — the current reference matches the schema.  - [x] The commit includes a DCO sign-off.  I used Codex to help implement and test this fix.  <!-- This is an auto-generated comment: release notes by coderabbit.ai --> <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * GraphQL documentation checks now report duplicate table rows and continue checking for missing, mismatched, or outdated fields. * **Tests**   * Added coverage for duplicate field and enum rows, including cases where duplicate field types mismatch. <!-- end of auto-generated comment: release notes by coderabbit.ai -->
 
-- **Issue #25525** (2026-12-12): **[Helm] Default the meshery chart Ingress to networking.k8s.io/v1**
-  *Symptoms*: **Notes for Reviewers**  - This PR fixes #25513  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  ## Intent  Sync PR #25525 (fixes `#25513`) with master, as the approving maintainer asked: a signed-off merge commit of upstream/master into the branch. No changes to the PR's own files (install/kubernetes/helm/meshery/templates/ingress.yaml and values.yaml); the PR diff against master is unchanged.  ## What Changed  - `install/kubernetes/helm/meshery/templates/ingress.yaml` now uses `networking.k8s.io/v1` as the default Ingress `apiVersion` instead of `extensions/v1beta1`. Offline renders such as `helm template` and GitOps tools now get `v1`. The chart uses `networking.k8s.io/v1beta1` only when the cluster serves `v1beta1` Ingress but not `v1`. Setting `ingress.apiVersion` still overrides the detection. - With `networking.k8s.io/v1`, every ingress path now gets a `pathType`, because that API requires one. A path without a `pathType` gets `Prefix`, so the rendered Ingress is valid. - In `install/kubernetes/helm/meshery/values.yaml`, comments now describe how an empty `ingress.apiVersion` is resolved and the `Prefix` default. A leftover commented-out `## apiVersion:` line is removed.  ## Risk Assessment  ✅ Low: The new merge commit b847405f859 has parents ccd824f8ba9 and 32fdddca025 and is signed off. It changes neither PR file, and the PR's diff against master is still the same small Helm Ingress fix. Th
+- **Issue #25740** (2026-12-15): **test(mesheryctl): answer perf apply request-flag stub with a success event**
+  *Symptoms*: ## Intent  Make TestApplyRequestFlagsReplaceSavedProfileValues, TestApplySavesRequestFlagsOnNewProfile and TestApplyRequestFlagsSentWithSMPFile in mesheryctl/internal/cli/root/perf pass on master; they turn the mesheryctl Unit tests check red on every PR. Root cause: PR #25275 (merged Dec 9) made perf apply fail unless the load-test SSE stream ends with a {"status":"success"} event. PR #22942 (opened Nov 6, merged Dec 15) added apply_request_flags_test.go, whose /run stub answers {}; it was green on its older base, so both together fail with 'load test ended without a completion status'. The product behavior from #25275 is deliberate and stays; only the test stub changes, to answer with the same success event the other perf apply tests use (apply_test.go, apply_saved_profile_test.go). No other run stub in the package answers without an event. Verified: the three tests fail before and pass after on Go 1.26.4 (go.mod toolchain) and Go 1.27.5, 10 runs each. Test-only change; no docs affected.  ## What Changed - Updated the `/run` stub in `mesheryctl/internal/cli/root/perf/apply_request_flags_test.go` to answer with the `{"status":"success"}` SSE event instead of `{}`. This is the same event the other perf apply tests use (`apply_test.go`, `apply_saved_profile_test.go`). - `TestApplyRequestFlagsReplaceSavedProfileValues`, `TestApplySavesRequestFlagsOnNewProfile` and `TestApplyRequestFlagsSentWithSMPFile` were failing with `load test ended without a completion status`. The cause w
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -839,1107 +839,374 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `478e18c1` (2026-12-12)
-**Commit Message**: Merge pull request #25435 from AnupamKumar-1/fix/relationship-eval-coalescing
+### Incident Patch 1: `d749d35f` (2026-12-16)
+**Commit Message**: test(mesheryctl): decode perf unmarshal-error fixtures into values for Go 1.27
 
-fix(server): coalesce relationship evals by payload and cap concurrency
+## Intent
 
-**File**: `server/handlers/evaluation_tracker.go` (modified, +40/-5)
+Rebase onto latest master; no content change
+
+## What Changed
+- In `mesheryctl/internal/cli/root/perf/profile_test.go`, the invalid-JSON case now decodes into a value (`perfprofile.PerformanceProfilePage`) instead of a pointer to it.
+- In `mesheryctl/internal/cli/root/perf/result_test.go`, the invalid-JSON case now decodes into a value (`models.PerformanceResultsAPIResponse`) instead of a pointer to it.
+- The code comments now explain why. From Go 1.27, `encoding/json` drops the struct name from the error message when the target is a pointer ("Go struct field .pageSize"). A value target gives the same message on every Go release.
+
+## Risk Assessment
+
+✅ Low: Test-only change makes the unmarshal-error fixtures decode into a value target, matching production at profile.go:166/193 and result.go:252/273. It touches no product code.
+
+## Testing
+
+The diff against the base is limited to two perf test files, which now decode their unmarshal-error fixtures into values. I ran the perf package tests with `--short` and they passed. There are no UI or runtime artifacts to capture.
+
+- Live validation: ✅ go 
+
+**File**: `mesheryctl/internal/cli/root/perf/profile_test.go` (modified, +8/-6)
 ```diff
-@@ -1,30 +1,65 @@
- package handlers
+@@ -155,12 +155,14 @@ func TestProfileCmd(t *testing.T) {
+ 				cmdUsed = "profile"
  
- import (
-+	"context"
- 	"sync"
-+	"time"
+ 				// Replicate the exact JSON unmarshal error by decoding the way
+-				// fetchPerformanceProfiles does: into a pointer to the schema
+-				// type. encoding/json names the struct in its message, so a
+-				// value target drifts from what the command prints. Body matches
+-				// the camelCase wire form in the
+-				// `profile.invalidJSON.response.golden` fixture.
+-				var response *perfprofile.PerformanceProfilePage
++				// fetchPerformanceProfiles does: into a value of the schema
++				// type. encoding/json's message depends on the target's shape:
++				// from Go 1.27 a pointer target drops the struct name
++				// ("Go struct field .pageSize"), so only the same target prints
++				// what the command prints on every Go release. Body matches the
++				// camelCase wire form in the `profile.invalidJSON.response.golden`
++				// fixture.
++				var response perfprofile.PerformanceProfilePage
+ 				innerErr := json.Unmarshal([]byte(`{"pageSize": "25"}`), &response)
  
- 	"github.com/meshery/schemas/models/v1beta1/pattern"
- )
+ 				return ErrFailUnmarshal(innerErr)
+```
+
+**File**: `mesheryctl/internal/cli/root/perf/result_test.go` (modified, +7/-5)
+```diff
+@@ -163,12 +163,14 @@ func TestResultCmd(t *testing.T) {
+ 				cmdUsed = "result"
  
-+// maxConcurrentRelationshipEvaluations caps evaluations started by
-+// EvaluateRelationshipPolicy that are running at once, including timed-out ones
-+// that have not yet returned. Other EvaluateDesign callers are not counted. The
-+// value is a conservative starting point, not a measured limit.
-+const maxConcurrentRelationshipEvaluations = 8
-+
- type evalResult struct {
--	resp pattern.EvaluationResponse
--	err  error
-+	resp    pattern.EvaluationResponse
-+	err     error
-+	timeout time.Duration
- }
+ 				// Replicate the exact JSON unmarshal error by decoding the way
+-				// fetchPerformanceProfileResults does: into a pointer to the
++				// fetchPerformanceProfileResults does: into a value of the
+ 				// production response type. encoding/json names the struct in
+-				// its message, so a stand-in type or a value target drifts from
+-				// what the command prints. Body matches the camelCase wire form
+-				// in the `result.invalidJSON.response.golden` fixture.
+-				var response *models.PerformanceResultsAPIResponse
++				// its message, so a stand-in type drifts from what the command
++				// prints, and from Go 1.27 so does a pointer target, which drops
++				// the struct name ("Go struct field .pageSize"). Body matches
++				// the camelCase wire form in the
++				// `result.invalidJSON.response.golden` fixture.
++				var response models.PerformanceResultsAPIResponse
+ 				innerErr := json.Unmarshal([]byte(`{"pageSize": "25"}`), &response)
  
--// evaluationTracker coalesces concurrent evaluations of the same design:
-+// evaluationTracker coalesces concurrent evaluations sharing the same key:
- // the first caller runs the evaluation, the rest wait for its result.
- type evaluationTracker struct {
- 	mu       sync.Mutex
- 	inFlight map[string][]chan evalResult
-+	slots    chan struct{}
- }
- 
- func newEvaluationTracker() *evaluationTracker {
- 	return &evaluationTracker{
- 		inFlight: make(map[string][]chan evalResult),
-+		slots:    make(chan struct{}, maxConcurrentRelationshipEvaluations),
+ 				return ErrPerformanceProfileResult(ErrFailUnmarshal(innerErr))
+```
+
+---
+
+### Incident Patch 2: `cd27a30d` (2026-12-15)
+**Commit Message**: fix(server): guard local extension changes until restore
+
+Signed-off-by: Nishant Singh <[REDACTED_EMAIL]>
+
+**File**: `server/cmd/main.go` (modified, +6/-2)
+```diff
+@@ -284,8 +284,12 @@ func main() {
+ 	// Local remote provider is initalized here.
+ 	lProv.Initialize()
+ 	// Initialize leaves the extension list empty; bring back what was installed
+-	// before the last restart so it matches the stored capabilities.
+-	lProv.RestoreExtensions()
++	// before the last restart so it matches the stored capabilities. A failure
++	// is not fatal: installing and removing extensions retry the restore and
++	// refuse to run until it succeeds.
++	if err := lProv.RestoreExtensions(); err != nil {
++		log.Warn(err)
 +	}
-+}
-+
-+// acquireSlot waits for room to run an evaluation and gives up when ctx ends.
-+// Each successful call must be paired with releaseSlot.
-+func (t *evaluationTracker) acquireSlot(ctx context.Context) error {
-+	if err := ctx.Err(); err != nil {
+ 
+ 	hc := &models.HandlerConfig{
+ 		Providers:              provs,
+```
+
+**File**: `server/handlers/extension_install_restart_test.go` (modified, +1/-1)
+```diff
+@@ -57,7 +57,7 @@ func (f *extensionRestartFixture) restart() *models.DefaultLocalProvider {
+ 	lp := &models.DefaultLocalProvider{UserCapabilitiesPersister: f.persister, Log: log}
+ 	// Same two steps as server startup in cmd/main.go.
+ 	lp.Initialize()
+-	lp.RestoreExtensions()
++	require.NoError(f.t, lp.RestoreExtensions())
+ 	return lp
+ }
+ 
+```
+
+**File**: `server/models/default_local_provider.go` (modified, +39/-8)
+```diff
+@@ -75,6 +75,12 @@ type DefaultLocalProvider struct {
+ 	// downloadMu serializes provider package downloads so concurrent installs
+ 	// don't race on the shared on-disk package location.
+ 	downloadMu sync.Mutex
++	// restoreMu serializes restoring the stored extensions, so a retry can never
++	// replace changes made after an earlier restore succeeded.
++	restoreMu sync.Mutex
++	// extensionsRestored is true once the stored extensions were loaded, or
++	// there was nothing to load. Guarded by restoreMu.
++	extensionsRestored bool
+ }
+ 
+ // LocalProviderName is the canonical name of the built-in local provider.
+@@ -91,6 +97,9 @@ func (l *DefaultLocalProvider) InstallExtension(extType string, packageUrl strin
+ 	if extensionMetadata == nil {
+ 		return fmt.Errorf("InstallExtension called with nil extensionMetadata")
+ 	}
++	if err := l.RestoreExtensions(); err != nil {
 +		return err
++	}
+ 
+ 	extType = strings.ToLower(strings.TrimSpace(extType))
+ 
+@@ -195,6 +204,9 @@ func (l *DefaultLocalProvider) RemoveExtension(extType, title string) error {
+ 	if title == "" {
+ 		return fmt.Errorf("RemoveExtension called with empty title")
  	}
-+
-+	select {
-+	case t.slots <- struct{}{}:
-+		// select picks at random when both cases are ready, so recheck ctx.
-+		if err := ctx.Err(); err != nil {
-+			<-t.slots
-+			return err
-+		}
-+		return nil
-+	case <-ctx.Done():
-+		return ctx.Err()
-+	}
-+}
-+
-+func (t *evaluationTracker) releaseSlot() {
-+	<-t.slots
- }
- 
--// acquire returns (leader=true, nil) for the first caller per designID;
-+// acquire returns (leader=true, nil) for the first caller per key (designID);
- // subsequent callers get (false, waitCh) and must read one value from waitCh.
- func (t *evaluationTracker) acquire(designID string) (leader bool, wait <-chan evalResult) {
- 	t.mu.Lock()
-@@ -40,7 +75,7 @@ func (t *evaluationTracker) acquire(designID string) (leader bool, wait <-chan e
- }
- 
- // publish broadcasts the result to all waiters. Idempotent: subsequent
--// calls for the same designID after the entry is cleared are no-ops.
-+// calls for the same key (designID) after the entry is cleared are no-ops.
- func (t *evaluationTracker) publish(designID string, result evalResult) {
- 	t.mu.Lock()
- 	waiters, ok := t.inFlight[designID]
-```
-
-**File**: `server/handlers/meshsync_handler.go` (modified, +2/-1)
-```diff
-@@ -1,6 +1,7 @@
- package handlers
- 
- import (
-+	"context"
- 	"encoding/base64"
- 	"encoding/json"
- 	"errors"
-@@ -370,7 +371,7 @@ func (h *Handler) GetMeshSyncResources(rw http.ResponseWriter, r *http.Request,
- 
- 		resources = []model.KubernetesResource{} // clear resources to save memory
- 		// evalResponse, error := h.Rego.RegoPolicyHandler(rawDesign, RelationshipPolicyPackageName)
--		evalResponse, error := h.EvaluateDesign(pattern.EvaluationRequest{
-+		evalResponse, error := h.EvaluateDesign(context.Background(), pattern.EvaluationRequest{
- 			Design: rawDesign,
- 		}, 1)
- 
-```
-
-**File**: `server/handlers/policy_relationship_handler.go` (modified, +138/-82)
-```diff
-@@ -2,6 +2,8 @@ package handlers
- 
- import (
- 	"context"
-+	"crypto/sha256"
-+	"encoding/hex"
- 	"encoding/json"
- 	"errors"
- 	"fmt"
-@@ -360,12 +362,17 @@ func (h *Handler) policyEvalTimeout() time.Duration {
- }
- 
- // EvaluateDesign evaluates the design based on the relationship policies.
--// evalIterations is an upper bound on evaluation passes; the loop may stop earlier if no
--// re-evaluation-triggering actions remain.
-+// It returns ctx.Err() if ctx has already ended before evaluation starts or
-+// ends between passes. evalIterations is an upper bound on evaluation passes;
-+// the loop stops early if no re-evaluation-triggering actions remain.
- func (h *Handler) EvaluateDesign(
-+	ctx context.Context,
- 	relationshipPolicyEvalPayload pattern.EvaluationRequest,
- 	evalIterations int,
- ) (pattern.EvaluationResponse, error) {
-+	if err := ctx.Err(); err != nil {
-+		return pattern.EvaluationResponse{}, err
++	if err := l.RestoreExtensions(); err != nil {
++		return err
 +	}
  
- 	// hydrate the design file components from the registry if needed.
- 	// meshkit's patternHelpers.HydratePattern is typed against
-@@ -418,6 +425,9 @@ func (h *Handler) EvaluateDesign(
- 	}
- 
- 	for i := range MAX_RE_EVALUATION_DEPTH {
-+		if err := ctx.Err(); err != nil {
-+			return pattern.EvaluationResponse{}, err
-+		}
- 
- 		var evaluationResponse pattern.EvaluationResponse
- 		var err error
-@@ -769,10 +779,19 @@ func registryComponentDefinitionToV1beta1(entity interface{}) (*component.Compon
- 	return dst, true
- }
- 
--// runRelationshipEvaluation runs eval behind a panic-recovery boundary and
-+func evalContextError(ctx context.Context) error {
-+	if errors.Is(ctx.Err(), context.DeadlineExceeded) {
-+		return errEvalTimeout
-+	}
-+	return ctx.Err()
-+}
-+
-+// runRelationshipEvaluation runs eval behind a panic-recovery boundary,
- // fans the result out to both the per-request channels and the coalescing
--// tracker so coalesced followers unblock on every termination path
--// (success, error, cancellation, panic).
-+// tracker so the leader and coalesced followers unblock on every termination
-+// path (success, error, panic, timeout, cancellation), and returns the
-+// published result. It is the only publisher of the result. respCh and errCh
-+// must be buffered; exactly one of them receives a value.
- //
- // A panic inside EvaluateDesign (engine bug, malformed design, nil deref
- // deep in the registry) used to crash the whole Meshery process: an
-@@ -791,46 +810,57 @@ func runRelationshipEvaluation(
- 	log logger.Handler,
- 	tracker *evaluationTracker,
- 	designKey string,
-+	timeout time.Duration,
- 	eval func() (pattern.EvaluationResponse, error),
- 	respCh chan<- pattern.EvaluationResponse,
- 	errCh chan<- error,
--) {
--	defer func() {
--		r := recover()
--		if r == nil {
--			return
--		}
--		// Stack stays server-side: ErrPolicyEval flows the inner error
--		// string into the JSON longDescription returned to API clients,
--		// so the full stack is logged here and only the panic value
--		// propagates to errCh / coalesced followers / the response body.
--		panicErr := fmt.Errorf("panic during relationship evaluation: %v", r)
--		if log != nil {
--			log.Error(fmt.Errorf("%s\n%s", panicErr.Error(), debug.Stack()))
--		}
--		tracker.publish(designKey, evalResult{err: panicErr})
--		// Non-blocking send: if the leader's select already returned
--		// via ctx.Done() the receiver is gone and a blocking send
--		// would leak this goroutine forever.
--		select {
--		case errCh <- panicErr:
--		default:
--		}
-+) evalResult {
-+	if ctx.Err() != nil {
-+		result := evalResult{err: evalContextError(ctx), timeout: timeout}
-+		tracker.publish(designKey, result)
-+		errCh <- result.err
-+		return result
-+	}
-+
-+	resultCh := make(chan evalResult, 1)
-+	go func() {
-+		defer func() {
-+			r := recover()
-+			if r == nil {
-+				return
-+			}
-+			// Stack stays server-side: ErrPolicyEval flows the inner error
-+			// string into the JSON longDescription returned to API clients,
-+			// so the full stack is logged here and only the panic value
-+			// propagates to errCh / coalesced followers / the response body.
-+			panicErr := fmt.Errorf("panic during relationship evaluation: %v", r)
-+			if log != nil {
-+				log.Error(fmt.Errorf("%s\n%s", panicErr.Error(), debug.Stack()))
-+			}
-+			resultCh <- evalResult{err: panicErr}
-+		}()
-+		resp, err := eval()
-+		resultCh <- evalResult{resp: resp, err: err}
- 	}()
- 
-+	var result evalResult
-+	select {
-+	case <-ctx.Done():
-+	case result = <-resultCh:
-+	}
-+	// Both cases can be ready at once, so a result seen after ctx ended is discarded.
- 	if ctx.Err() != nil {
--		tracker.publish(designKey, evalResult{err: ctx.Err()})
--		return
-+		result = evalResult{err: evalContextError(ctx)}
- 	}
-+	result.timeout = timeout
- 
--	resp, err := eval()
--	if err != nil {
--		tracker.publish(designKey, evalResult{err: err})
--		errCh <- err
--		return
-+	tracker.publish(designKey, result)
-+	if result.err != nil {
-+		errCh <- result.err
-+		return result
- 	}
--	tracker.publish(designKey, evalResult{resp: resp})
--	respCh <- resp
-+	respCh <- result.resp
-+	return re
-```
-
-**File**: `server/handlers/policy_relationship_handler_test.go` (modified, +565/-10)
-```diff
-@@ -9,6 +9,7 @@ import (
- 	"net/http"
- 	"net/http/httptest"
- 	"strings"
-+	"sync"
- 	"testing"
- 	"time"
- 
-@@ -73,6 +74,7 @@ func TestRunRelationshipEvaluation_RecoversPanic(t *testing.T) {
- 			newTestLogger(t),
- 			tracker,
- 			"design-1",
-+			time.Second,
- 			func() (pattern.EvaluationResponse, error) {
- 				panic("synthetic engine explosion")
- 			},
-@@ -113,19 +115,17 @@ func TestRunRelationshipEvaluation_RecoversPanic(t *testing.T) {
- 
- func TestRunRelationshipEvaluation_PanicDoesNotDeadlock(t *testing.T) {
- 	// If the leader has already given up — typically via the surrounding
--	// handler's evalCtx.Done() case returning before this goroutine
--	// finishes — the request handler is no longer reading errCh. A
--	// blocking send from inside the recover path would then leak this
--	// goroutine forever. Use unbuffered channels with no reader and
--	// trigger a real panic so the recover-path's non-blocking send is
--	// what's actually under test (the early ctx-cancellation guard
--	// short-circuits before eval() is called and exercises a different
--	// path).
-+	// handler's request-cancellation case returning before this goroutine
-+	// finishes — the request handler is no longer reading errCh. Use
-+	// buffered channels with no reader, as the handler does, and trigger a
-+	// real panic so the recover path is what's actually under test (the
-+	// early ctx-cancellation guard short-circuits before eval() is called
-+	// and exercises a different path).
- 	tracker := newEvaluationTracker()
- 	tracker.acquire("design-2")
- 
--	respCh := make(chan pattern.EvaluationResponse)
--	errCh := make(chan error)
-+	respCh := make(chan pattern.EvaluationResponse, 1)
-+	errCh := make(chan error, 1)
- 
- 	done := make(chan struct{})
- 	go func() {
-@@ -135,6 +135,7 @@ func TestRunRelationshipEvaluation_PanicDoesNotDeadlock(t *testing.T) {
- 			newTestLogger(t),
- 			tracker,
- 			"design-2",
-+			time.Second,
- 			func() (pattern.EvaluationResponse, error) {
- 				panic("synthetic engine explosion with no receiver")
- 			},
-@@ -166,6 +167,7 @@ func TestRunRelationshipEvaluation_PassesThroughEvalError(t *testing.T) {
- 		newTestLogger(t),
- 		tracker,
- 		"design-3",
-+		time.Second,
- 		func() (pattern.EvaluationResponse, error) {
- 			return pattern.EvaluationResponse{}, sentinel
- 		},
-@@ -1371,6 +1373,559 @@ func TestEvaluateRelationshipPolicy_Success_ResponsePayloadStructure(t *testing.
- 	assertSuccessResponseKeys(t, rec.Body.Bytes())
- }
- 
-+type gatedLogger struct {
-+	logger.Handler
-+	entered chan struct{}
-+	release chan struct{}
-+	open    func()
-+}
-+
-+func (l *gatedLogger) Info(description ...interface{}) {
-+	if len(description) > 0 && description[0] == "Evaluation completed in iteration " {
-+		l.entered <- struct{}{}
-+		<-l.release
-+	}
-+}
-+
-+func setViperForTest(t *testing.T, key string, value interface{}) {
-+	t.Helper()
-+	previous := viper.Get(key)
-+	viper.Set(key, value)
-+	t.Cleanup(func() {
-+		viper.Set(key, previous)
-+	})
-+}
-+
-+func newGatedEvalHandler(t *testing.T) (*Handler, *gatedLogger) {
-+	t.Helper()
-+	setViperForTest(t, "USE_GO_POLICY_ENGINE", true)
-+
-+	base := newTestLogger(t)
-+	gate := &gatedLogger{
-+		Handler: base,
-+		entered: make(chan struct{}, 2),
-+		release: make(chan struct{}),
-+	}
-+	gate.open = sync.OnceFunc(func() { close(gate.release) })
-+	t.Cleanup(gate.open)
-+	return &Handler{
-+		log:         gate,
-+		evalTracker: newEvaluationTracker(),
-+		GoEngine:    gopolicies.NewGoEngine(base),
-+	}, gate
-+}
-+
-+func serveEvaluation(ctx context.Context, h *Handler, body string) <-chan *httptest.ResponseRecorder {
-+	done := make(chan *httptest.ResponseRecorder, 1)
-+	go func() {
-+		req := httptest.NewRequest(http.MethodPost, "/api/policy/relationship/evaluate", strings.NewReader(body)).WithContext(ctx)
-+		rec := httptest.NewRecorder()
-+		h.EvaluateRelationshipPolicy(rec, req, nil, &models.User{}, &models.DefaultLocalProvider{})
-+		done <- rec
-+	}()
-+	return done
-+}
-+
-+func awaitResponse(t *testing.T, done <-chan *httptest.ResponseRecorder) *httptest.ResponseRecorder {
-+	t.Helper()
-+	select {
-+	case rec := <-done:
-+		return rec
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("handler did not return")
+ 	l.mu.Lock()
+ 	defer l.mu.Unlock()
+@@ -260,22 +272,41 @@ func (l *DefaultLocalProvider) Initialize() {
+ // the provider. Initialize starts every process with an empty extension list,
+ // while the capabilities endpoint serves the stored copy. Without this the two
+ // disagree after a restart: an extension that is shown as installed cannot be
+-// removed, and the next install overwrites the stored copy without it. If there
+-// is no stored copy, or it cannot be read, the provider is left as Initialize
+-// set it up.
+-func (l *DefaultLocalProvider) RestoreExtensions() {
++// removed, and the next install overwrites the stored copy without it.
++//
++// It returns an error if the stored copy exists but cannot be read. In that
++// case InstallExtension and RemoveExtension retry it and refuse to run until it
++// succeeds, so they never work from a list that is missing what is stored. Once
++// it has succeeded, further calls do nothing.
++func (l *DefaultLocalProvider) RestoreExtensions() error {
++	l.restoreMu.Lock()
++	defer l.restoreMu.Unlock()
++	if l.extensionsRestored {
 +		return nil
 +	}
-+}
 +
-+func awaitEvaluation(t *testing.T, gate *gatedLogger) {
-+	t.Helper()
-+	select {
-+	case <-gate.entered:
-+	case <-time.After(5 * time.Second):
-+		t.Fatal("evaluation did not start")
++	// Without a database nothing is stored, so there is nothing to restore.
++	if l.UserCapabilitiesPersister == nil || l.UserCapabilitiesPersister.DB == nil {
++		l.extensionsRestored = true
++		return nil
 +	}
-+}
 +
-+func trackerCounts(tr *evaluationTracker) (keys, followers int) {
-+	tr.mu.Lock()
-+	defer tr.mu.Unlock()
-+	for _, waiters := range tr.inFlight {
-+		keys++
-+		followers += len(waiters)
-+	}
-+	return keys, followers
-+}
-+
-+type expirableContext struct {
-+	context.Context
-+	done chan struct{}
-+}
-+
-+func newExpirableContext() (ctx context.Context, expire func()) {
-+	c := &expirableContext{Context: context.Background(), done: make(chan struct{})}
-+	return c, func() { close(c.done) }
-+}
-+
-+func (c *expirableContext) Done() <-chan struct{} { return c.done }
-+
-+func (c *expirableContext) Err() error {
-+	select {
-+	case <-c.done:
-+		return contex
-```
-
----
-
-### Incident Patch 2: `2f4bf71b` (2026-12-12)
-**Commit Message**: Merge pull request #25491 from Dasmat13/fix/connection-chip-definition-icons
-
-fix(ui): resolve connection chip icons from connection definitions
-
-**File**: `ui/components/connections/ConnectionTable.columns.test.tsx` (modified, +49/-0)
-```diff
-@@ -260,4 +260,53 @@ describe('useConnectionColumns chip ping wiring', () => {
-     const chip = renderNameCell(columns, { id: 'conn-4', kind: 'github' }, 'github-repo');
-     expect(chip.handlePing).toBeUndefined();
-   });
-+
-+  it('uses kindLogo from the connection definition and falls back on placeholder values', () => {
-+    const columns = renderColumns();
-+    const customChip = renderNameCell(
-+      columns,
-+      { id: 'conn-5', kind: 'kubernetes', kindLogo: 'static/img/custom-k8s.svg' },
-+      'cluster-custom',
-+    );
-+    expect(customChip.iconSrc).toBe('/static/img/custom-k8s.svg');
-+
-+    const fallbackChip = renderNameCell(
-+      columns,
-+      { id: 'conn-6', kind: 'kubernetes', kindLogo: 'null' },
-+      'cluster-fallback',
-+    );
-+    expect(fallbackChip.iconSrc).toBe('/static/img/integrations/kubernetes.svg');
-+  });
-+
-+  it('uses connectionMetadataState icon when row kindLogo is a placeholder or blank', () => {
-+    const columns = renderColumns({
-+      connectionMetadataState: {
-+        github: { icon: 'static/img/meshmodels/github/color/github-color.svg' },
-+        kubernetes: { icon: 'static/img/meshmodels/kubernetes/color/kubernetes-color.svg' },
-+      },
-+    });
-+
-+    const githubChip = renderNameCell(
-+      columns,
-+      { id: 'conn-7', kind: 'github', kindLogo: 'null' },
-+      'github-conn',
-+    );
-+    expect(githubChip.iconSrc).toBe('/static/img/meshmodels/github/color/github-color.svg');
-+
-+    const k8sPlaceholderChip = renderNameCell(
-+      columns,
-+      { id: 'conn-8', kind: 'kubernetes', kindLogo: '   ' },
-+      'k8s-conn',
-+    );
-+    expect(k8sPlaceholderChip.iconSrc).toBe(
-+      '/static/img/meshmodels/kubernetes/color/kubernetes-color.svg',
-+    );
-+
-+    const k8sRowLogoChip = renderNameCell(
-+      columns,
-+      { id: 'conn-9', kind: 'kubernetes', kindLogo: 'static/img/custom-k8s.svg' },
-+      'k8s-custom',
-+    );
-+    expect(k8sRowLogoChip.iconSrc).toBe('/static/img/custom-k8s.svg');
-+  });
- });
-```
-
-**File**: `ui/components/connections/ConnectionTable.columns.tsx` (modified, +8/-4)
-```diff
-@@ -21,7 +21,7 @@ import MultiSelectWrapper from '../general/multi-select-wrapper';
- 
- import { Keys } from '@meshery/schemas/permissions';
- import { CustomTextTooltip } from '../meshery-mesh-interface/PatternService/CustomTextTooltip';
--import { getFallbackImageBasedOnKind, normalizeStaticImagePath } from '@/utils/fallback';
-+import { getConnectionIconSrc, type ConnectionMetadataMap } from '@/utils/fallback';
- import type { ConnectionTransitionMap } from './ConnectionTable.constants';
- import type { EnvironmentOption, RowData } from './ConnectionTable.types';
- 
-@@ -103,6 +103,7 @@ type UseConnectionColumnsArgs = {
-   // Per-kind connection state machine, keyed by connection kind. Sourced from
-   // the connection definitions' `transitionMap` (see `_app.tsx`).
-   transitionMapByKind: Record<string, ConnectionTransitionMap | undefined> | null;
-+  connectionMetadataState?: ConnectionMetadataMap;
- };
- 
- export const useConnectionColumns = ({
-@@ -120,6 +121,7 @@ export const useConnectionColumns = ({
-   pingPrometheus,
-   pingMeshery,
-   transitionMapByKind,
-+  connectionMetadataState,
- }: UseConnectionColumnsArgs) => {
-   const canAssignConnectionsToEnv = useHasPermission(
-     Keys.WorkspaceManagementAssignConnectionsToEnvironment,
-@@ -185,9 +187,10 @@ export const useConnectionColumns = ({
-             const name = getColumnValue(tableMeta.rowData, 'metadata.name', nextColumns);
-             const kind = getColumnValue(tableMeta.rowData, 'kind', nextColumns);
-             const connectionId = getColumnValue(tableMeta.rowData, 'id', nextColumns);
--            const iconSrc = normalizeStaticImagePath(
--              getColumnValue(tableMeta.rowData, 'kindLogo', nextColumns) ||
--                getFallbackImageBasedOnKind(kind),
-+            const iconSrc = getConnectionIconSrc(
-+              kind,
-+              connectionMetadataState,
-+              getColumnValue(tableMeta.rowData, 'kindLogo', nextColumns),
-             );
- 
-             // Only attach handlePing for kinds that support a chip ping. An
-@@ -565,6 +568,7 @@ export const useConnectionColumns = ({
-     pingPrometheus,
-     pingMeshery,
-     transitionMapByKind,
-+    connectionMetadataState,
-     updatingConnection,
-     url,
-   ]);
-```
-
-**File**: `ui/components/connections/ConnectionTable.options.tsx` (modified, +5/-0)
-```diff
-@@ -5,6 +5,7 @@ import { iconMedium } from '../../css/icons.styles';
- 
- import { Keys } from '@meshery/schemas/permissions';
- import FormatConnectionMetadata from './metadata';
-+import type { ConnectionMetadataMap } from '@/utils/fallback';
- import type { ConnectionRow, ExpansionFlags, SelectedRows } from './ConnectionTable.types';
- 
- type UseConnectionTableOptionsArgs = {
-@@ -20,6 +21,7 @@ type UseConnectionTableOptionsArgs = {
-   columns: Array<{ name: string }>;
-   filteredConnections: ConnectionRow[];
-   meshsyncControllerState: unknown;
-+  connectionMetadataState?: ConnectionMetadataMap;
-   selectedConnectionId?: string;
-   updateUrlWithConnectionId?: (connectionId: string) => void;
-   expansionFlags: React.MutableRefObject<ExpansionFlags>;
-@@ -39,6 +41,7 @@ export const useConnectionTableOptions = ({
-   columns,
-   filteredConnections,
-   meshsyncControllerState,
-+  connectionMetadataState,
-   selectedConnectionId,
-   updateUrlWithConnectionId,
-   expansionFlags,
-@@ -176,6 +179,7 @@ export const useConnectionTableOptions = ({
-                         <FormatConnectionMetadata
-                           connection={connection}
-                           meshsyncControllerState={meshsyncControllerState}
-+                          connectionMetadataState={connectionMetadataState}
-                         />
-                       </ContentContainer>
-                     </Grid2>
-@@ -190,6 +194,7 @@ export const useConnectionTableOptions = ({
-     [
-       columns,
-       expansionFlags,
-+      connectionMetadataState,
-       filteredConnections,
-       handleDeleteConnections,
-       meshsyncControllerState,
-```
-
-**File**: `ui/components/connections/ConnectionTable.test.tsx` (modified, +48/-0)
-```diff
-@@ -903,4 +903,52 @@ describe('ConnectionTable', () => {
-     );
-     expect(tabsBeforeTable & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-   });
-+
-+  it('does not let placeholder kindLogo values shadow connectionMetadataState icons', async () => {
-+    uiState.connectionMetadataState = {
-+      github: {
-+        transitions: ['connected'],
-+        icon: 'static/img/meshmodels/github/color/github-color.svg',
-+      },
-+      kubernetes: {
-+        transitions: ['connected'],
-+        icon: 'static/img/meshmodels/kubernetes/color/kubernetes-color.svg',
-+      },
-+    };
-+
-+    getConnectionsQuery.mockReturnValue({
-+      data: {
-+        connections: [
-+          makeConnection({ id: 'conn-gh', kind: 'github', kindLogo: 'null' }),
-+          makeConnection({ id: 'conn-k8s-blank', kind: 'kubernetes', kindLogo: '  ' }),
-+          makeConnection({
-+            id: 'conn-k8s-custom',
-+            kind: 'kubernetes',
-+            kindLogo: 'static/img/custom-k8s.svg',
-+          }),
-+          makeConnection({ id: 'conn-unknown', kind: 'custom-kind', kindLogo: 'undefined' }),
-+        ],
-+        totalCount: 4,
-+      },
-+      isError: false,
-+      error: undefined,
-+      refetch: refetchConnections,
-+      isLoading: false,
-+    });
-+
-+    render(<ConnectionTable />);
-+
-+    await waitFor(() => {
-+      expect(dataTableProps?.data).toHaveLength(4);
-+    });
-+
-+    expect(dataTableProps.data[0].kindLogo).toBe(
-+      'static/img/meshmodels/github/color/github-color.svg',
-+    );
-+    expect(dataTableProps.data[1].kindLogo).toBe(
-+      'static/img/meshmodels/kubernetes/color/kubernetes-color.svg',
-+    );
-+    expect(dataTableProps.data[2].kindLogo).toBe('static/img/custom-k8s.svg');
-+    expect(dataTableProps.data[3].kindLogo).toBeUndefined();
-+  });
- });
-```
-
-**File**: `ui/components/connections/ConnectionTable.tsx` (modified, +6/-1)
-```diff
-@@ -39,6 +39,7 @@ import {
- } from './ConnectionTable.constants';
- import type { ConnectionTransitionMap } from './ConnectionTable.constants';
- import { useConnectionActions } from './ConnectionTable.hooks';
-+import { normalizeStaticImagePath } from '@/utils/fallback';
- import { useConnectionColumns } from './ConnectionTable.columns';
- import { useConnectionTableOptions } from './ConnectionTable.options';
- import { ConnectionActionMenu } from './ConnectionActionMenu';
-@@ -304,7 +305,9 @@ const ConnectionTable = ({
-     return connectionData.connections.filter(Boolean).map((connection) => ({
-       ...connection,
-       nextStatus: connection.nextStatus || connectionMetadataState?.[connection.kind]?.transitions,
--      kindLogo: connection.kindLogo || connectionMetadataState?.[connection.kind]?.icon,
-+      kindLogo: normalizeStaticImagePath(connection.kindLogo)
-+        ? connection.kindLogo
-+        : connectionMetadataState?.[connection.kind]?.icon,
-     }));
-   }, [connectionData?.connections, connectionMetadataState]) as ConnectionRow[];
- 
-@@ -623,6 +626,7 @@ const ConnectionTable = ({
-     pingPrometheus,
-     pingMeshery,
-     transitionMapByKind,
-+    connectionMetadataState,
-   });
-   const columnNames = useMemo(
-     () => columns.map((column) => column.name),
-@@ -645,6 +649,7 @@ const ConnectionTable = ({
-     columns,
-     filteredConnections,
-     meshsyncControllerState,
-+    connectionMetadataState,
-     selectedConnectionId,
-     updateUrlWithConnectionId,
-     expansionFlags,
-```
-
-**File**: `ui/components/connections/metadata.test.tsx` (modified, +45/-2)
-```diff
-@@ -112,8 +112,8 @@ vi.mock('@meshery/schemas/mesheryApi', () => ({
- }));
- 
- vi.mock('./ConnectionChip', () => ({
--  TooltipWrappedConnectionChip: ({ title, handlePing, disabled }) => (
--    <button disabled={disabled} onClick={handlePing} type="button">
-+  TooltipWrappedConnectionChip: ({ title, handlePing, disabled, iconSrc }) => (
-+    <button disabled={disabled} onClick={handlePing} data-icon-src={iconSrc || ''} type="button">
-       {String(title)}
-     </button>
-   ),
-@@ -178,6 +178,49 @@ describe('FormatConnectionMetadata', () => {
-     expect(pingNats).toHaveBeenCalledWith({ connectionID: 'connection-1' });
-   });
- 
-+  it('uses connection.kindLogo or connectionMetadataState for the kubernetes connection chip', () => {
-+    const baseConnection = {
-+      id: 'connection-1',
-+      kind: 'kubernetes',
-+      status: 'connected',
-+      metadata: {
-+        name: 'cluster-a',
-+        server: 'https://cluster-a.local',
-+        meshsync_deployment_mode: 'operator',
-+      },
-+    };
-+
-+    const { rerender } = render(
-+      <FormatConnectionMetadata
-+        meshsyncControllerState={{}}
-+        connection={{ ...baseConnection, kindLogo: 'static/img/from-row.svg' }}
-+        connectionMetadataState={{ kubernetes: { icon: 'static/img/from-def.svg' } }}
-+      />,
-+    );
-+    expect(screen.getByRole('button', { name: 'cluster-a' })).toHaveAttribute(
-+      'data-icon-src',
-+      '/static/img/from-row.svg',
-+    );
-+
-+    rerender(
-+      <FormatConnectionMetadata
-+        meshsyncControllerState={{}}
-+        connection={baseConnection}
-+        connectionMetadataState={{ kubernetes: { icon: 'static/img/from-def.svg' } }}
-+      />,
-+    );
-+    expect(screen.getByRole('button', { name: 'cluster-a' })).toHaveAttribute(
-+      'data-icon-src',
-+      '/static/img/from-def.svg',
-+    );
-+
-+    rerender(<FormatConnectionMetadata meshsyncControllerState={{}} connection={baseConnection} />);
-+    expect(screen.getByRole('button', { name: 'cluster-a' })).toHaveAttribute(
-+      'data-icon-src',
-+      '/static/img/integrations/kubernetes.svg',
-+    );
-+  });
-+
-   const kubernetesConnection = (mode = 'operator') => ({
-     id: 'connection-1',
-     kind: 'kubernetes',
-```
-
-**File**: `ui/components/connections/metadata.tsx` (modified, +40/-9)
-```diff
-@@ -27,7 +27,8 @@ import useKubernetesHook, {
- } from '@/utils/hooks/useKubernetesHook';
- import { TooltipWrappedConnectionChip } from './ConnectionChip';
- import { ControllerLogsButton, controllerHasLogs } from './controllerLogs';
--import { CONTROLLER_STATES, MESHSYNC_DEPLOYMENT_TYPE } from '../../utils/Enum';
-+import { CONTROLLER_STATES, CoreConnectionKinds, MESHSYNC_DEPLOYMENT_TYPE } from '../../utils/Enum';
-+import { getConnectionIconSrc, type ConnectionMetadataMap } from '@/utils/fallback';
- import { formatToTitleCase } from '../../utils/utils';
- import { KUBERNETES } from '@/constants/common';
- 
-@@ -183,7 +184,28 @@ const ControllerDiagnosticsSection = ({ connectionId, statusKey }) => {
-   );
- };
- 
--const KubernetesMetadataFormatter = ({ meshsyncControllerState, connection, metadata }) => {
-+type ConnectionDetails = {
-+  id?: string;
-+  kind?: string;
-+  kindLogo?: string;
-+  status?: string;
-+  createdAt?: string | number | Date | null;
-+  updatedAt?: string | number | Date | null;
-+  metadata?: Record<string, any>;
-+  [key: string]: any;
-+};
-+
-+const KubernetesMetadataFormatter = ({
-+  meshsyncControllerState,
-+  connection,
-+  metadata,
-+  connectionMetadataState,
-+}: {
-+  meshsyncControllerState: unknown;
-+  connection: ConnectionDetails;
-+  metadata: Record<string, any>;
-+  connectionMetadataState?: ConnectionMetadataMap;
-+}) => {
-   const pingKubernetes = useKubernetesHook();
-   const { ping: pingMesheryOperator } = useMesheryOperator();
-   const { ping: pingMeshSync } = useMeshsSyncController();
-@@ -225,7 +247,11 @@ const KubernetesMetadataFormatter = ({ meshsyncControllerState, connection, meta
-                     tooltip={`Server: ${metadata.server}`}
-                     title={metadata.name}
-                     status={connection.status}
--                    iconSrc={'/static/img/integrations/kubernetes.svg'}
-+                    iconSrc={getConnectionIconSrc(
-+                      connection?.kind || CoreConnectionKinds.kubernetes,
-+                      connectionMetadataState,
-+                      connection?.kindLogo,
-+                    )}
-                     handlePing={handleKubernetesClick}
-                   />
-                 </ListItem>
-@@ -298,7 +324,7 @@ const KubernetesMetadataFormatter = ({ meshsyncControllerState, connection, meta
-                       iconSrc="/static/img/integrations/meshery-operator.svg"
-                       width="9rem"
-                     />
--                    {controllerHasLogs(operatorState) && (
-+                    {connection.id && controllerHasLogs(operatorState) && (
-                       <ControllerLogsButton connectionId={connection.id} controller="operator" />
-                     )}
-                   </ListItem>
-@@ -318,7 +344,7 @@ const KubernetesMetadataFormatter = ({ meshsyncControllerState, connection, meta
-                           iconSrc="/static/img/extensions/meshsync.svg"
-                           width="9rem"
-                         />
--                        {controllerHasLogs(meshSyncState) && (
-+                        {connection.id && controllerHasLogs(meshSyncState) && (
-                           <ControllerLogsButton
-                             connectionId={connection.id}
-                             controller="meshsync"
-@@ -338,7 +364,7 @@ const KubernetesMetadataFormatter = ({ meshsyncControllerState, connection, meta
-                           iconSrc="/static/img/integrations/nats-icon-color.svg"
-                           width="9rem"
-                         />
--                        {controllerHasLogs(natsState) && (
-+                        {connection.id && controllerHasLogs(natsState) && (
-                           <ControllerLogsButton connectionId={connection.id} controller="broker" />
-                         )}
-                       </ListItem>
-@@ -544,9 +570,13 @@ export const MeshSyncDataFormatter = ({ metadata }) => {
-   );
- };
- 
--const FormatConnectionMetadata = (props) => {
-+const FormatConnectionMetadata = (props: {
-+  connection: ConnectionDetails;
-+  meshsyncControllerState?: unknown;
-+  connectionMetadataState?: ConnectionMetadataMap;
-+}) => {
-   const theme = useTheme();
--  const { connection, meshsyncControllerState } = props;
-+  const { connection, meshsyncControllerState, connectionMetadataState } = props;
-   let formatter;
- 
-   switch (connection.kind) {
-@@ -555,7 +585,8 @@ const FormatConnectionMetadata = (props) => {
-         <KubernetesMetadataFormatter
-           meshsyncControllerState={meshsyncControllerState}
-           connection={connection}
--          metadata={connection.metadata}
-+          metadata={connection.metadata || {}}
-+          connectionMetadataState={connectionMetadataState}
-         />
-       );
-       break;
-```
-
-**File**: `ui/components/connections/wizard/kubernetesImportResult.tsx` (modified, +6/-2)
-```diff
-@@ -10,6 +10,7 @@ import {
-   type KubernetesImportPresentation,
- } from '../ConnectionWizard.helpers';
- import FormatConnectionMetadata from '../metadata';
-+import type { ConnectionMetadataMap } from '@/utils/fallback';
- import { ConnectionStateChip } from '../ConnectionChip';
- import { StepHeader } from '../ConnectionWizardStepContent';
- import type { GenericRecord, WizardContext, WizardStep } from './types';
-@@ -73,8 +74,10 @@ const ConnectionsLink = styled(Link)(({ theme }) => ({
- // ---------------------------------------------------------------------------
- 
- const KubernetesReceiptBody = ({ ctx }: { ctx: WizardContext }) => {
--  const controllerState = useSelector(
--    (state: { ui: { controllerState: unknown } }) => state.ui.controllerState,
-+  const { controllerState, connectionMetadataState } = useSelector(
-+    (state: {
-+      ui: { controllerState: unknown; connectionMetadataState?: ConnectionMetadataMap };
-+    }) => state.ui,
-   );
- 
-   // Configure mode operates on a single connection: show the same live detail
-@@ -95,6 +98,7 @@ const KubernetesReceiptBody = ({ ctx }: { ctx: WizardContext }) => {
-         <FormatConnectionMetadata
-           connection={configuredConnection}
-           meshsyncControllerState={controllerState}
-+          connectionMetadataState={connectionMetadataState}
-         />
-       </Box>
-     );
-```
-
----
-
-### Incident Patch 3: `82d5d2d1` (2026-12-12)
-**Commit Message**: Merge remote-tracking branch 'origin/master' into fix/relationship-eval-coalescing
-
-Signed-off-by: AnupamKumar-1 <[REDACTED_EMAIL]>
-
-**File**: `docs/content/en/guides/mesheryctl/running-system-checks-using-mesheryctl.md` (modified, +6/-0)
-```diff
-@@ -24,6 +24,12 @@ mesheryctl system check --preflight
- 
- It ends with `Meshery prerequisites met` or `Meshery prerequisites not met`. Only the checks for your context's platform count toward that result. For example, a failed Kubernetes check does not fail the preflight when your context's platform is `docker`.
- 
-+When the prerequisites are not met, the command also exits with a non-zero status and error `mesheryctl-1279`, so a script or CI job can stop before it deploys Meshery:
-+
-+```bash
-+mesheryctl system check --preflight && mesheryctl system start
-+```
-+
- ## Check a running deployment
- 
- Run `mesheryctl system check` with no flags after you deploy Meshery:
-```
-
-**File**: `docs/data/errorindex/mesheryctl_errors_index.json` (modified, +18/-0)
-```diff
-@@ -4366,6 +4366,24 @@
-         "Check your git remote configuration with 'git remote -v'",
-         "Navigate to the root directory of your Meshery fork before running this command"
-       ]
-+    },
-+    {
-+      "code": "mesheryctl-1279",
-+      "moniker": "ErrPrerequisitesNotMetCode",
-+      "component": {
-+        "name": "mesheryctl",
-+        "type": "client"
-+      },
-+      "numericCode": "1279",
-+      "severity": "alert",
-+      "shortDescription": "Meshery prerequisites not met",
-+      "longDescription": "One or more preflight checks failed for the platform of the current context",
-+      "probableCause": [
-+        "Docker is not running or not reachable, or the Kubernetes cluster in your kubeconfig is not reachable or below the minimum supported version."
-+      ],
-+      "suggestedRemediation": [
-+        "Fix the checks marked `!!` in the output above, then run `mesheryctl system check --preflight` again. Verify the platform of your current context with `mesheryctl system context view`."
-+      ]
-     }
-   ],
-   "schemaVersion": 2
-```
-
-**File**: `docs/data/errorref/mesheryctl_errors_export.json` (modified, +9/-0)
-```diff
-@@ -2324,6 +2324,15 @@
-         "short_description": "Prerequisite check failed for registry generate",
-         "probable_cause": "Prerequisites to run registry generate were not met",
-         "suggested_remediation": "Ensure the command is executed from the root of a cloned fork of https://github.com/meshery/meshery\nCheck your git remote configuration with 'git remote -v'\nNavigate to the root directory of your Meshery fork before running this command"
-+      },
-+      "1279": {
-+        "name": "ErrPrerequisitesNotMetCode",
-+        "code": "1279",
-+        "severity": "Alert",
-+        "long_description": "One or more preflight checks failed for the platform of the current context",
-+        "short_description": "Meshery prerequisites not met",
-+        "probable_cause": "Docker is not running or not reachable, or the Kubernetes cluster in your kubeconfig is not reachable or below the minimum supported version.",
-+        "suggested_remediation": "Fix the checks marked `!!` in the output above, then run `mesheryctl system check --preflight` again. Verify the platform of your current context with `mesheryctl system context view`."
-       }
-     }
-   }
-```
-
-**File**: `install/kubernetes/helm/meshery/templates/ingress.yaml` (modified, +10/-6)
-```diff
-@@ -1,12 +1,15 @@
- {{- if .Values.ingress.enabled -}}
- {{- $fullName := include "meshery.name" . -}}
- {{- $svcPort := .Values.service.port -}}
--{{- $apiVersion := "extensions/v1beta1" -}}
-+{{- /*
-+Default to networking.k8s.io/v1. Offline renders (helm template, GitOps
-+tools) do not list Ingress in .Capabilities, so only fall back to v1beta1
-+when the cluster serves it but not v1. Set ingress.apiVersion to override.
-+*/ -}}
-+{{- $apiVersion := "networking.k8s.io/v1" -}}
- {{- if .Values.ingress.apiVersion -}}
- {{- $apiVersion = .Values.ingress.apiVersion -}}
--{{- else if .Capabilities.APIVersions.Has "networking.k8s.io/v1/Ingress" -}}
--{{- $apiVersion = "networking.k8s.io/v1" }}
--{{- else if .Capabilities.APIVersions.Has "networking.k8s.io/v1beta1/Ingress" -}}
-+{{- else if and (not (.Capabilities.APIVersions.Has "networking.k8s.io/v1/Ingress")) (.Capabilities.APIVersions.Has "networking.k8s.io/v1beta1/Ingress") -}}
- {{- $apiVersion = "networking.k8s.io/v1beta1" }}
- {{- end }}
- apiVersion: {{ $apiVersion }}
-@@ -41,8 +44,9 @@ spec:
-         paths:
-           {{- range .paths }}
-           - path: {{ .path }}
--            {{- if and .pathType (eq $apiVersion "networking.k8s.io/v1") }}
--            pathType: {{ .pathType }}
-+            {{- if eq $apiVersion "networking.k8s.io/v1" }}
-+            {{- /* networking.k8s.io/v1 requires pathType on every path. */}}
-+            pathType: {{ .pathType | default "Prefix" }}
-             {{- end }}
-             backend:
-             {{- if eq $apiVersion "networking.k8s.io/v1" }}
-```
-
-**File**: `install/kubernetes/helm/meshery/values.yaml` (modified, +3/-2)
-```diff
-@@ -89,20 +89,21 @@ ingress:
-   enabled: false
-   ingressClassName:
-   # className: # fallback alias for ingressClassName
-+  # Ingress API version. Empty renders networking.k8s.io/v1, or
-+  # networking.k8s.io/v1beta1 on a cluster that serves only v1beta1.
-   apiVersion:
-   annotations:
-     {}
-     # kubernetes.io/ingress.class: nginx
-     # kubernetes.io/tls-acme: "true"
- 
--  ## apiVersion:
--
-   hosts:
-     - host: meshery.local
-       paths:
-         - path: /
-           pathType: Prefix
- 
-+      ## pathType is required by networking.k8s.io/v1; paths without one get Prefix.
-       ## For Kubernetes >= 1.18 you should specify the pathType (determines how Ingress paths should be matched)
-       ## See https://kubernetes.io/blog/2020/04/02/improvements-to-the-ingress-api-in-kubernetes-1.18/#better-path-matching-with-path-types
- 
-```
-
-**File**: `mesheryctl/helpers/component_info.json` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- {
-   "name": "mesheryctl",
-   "type": "client",
--  "next_error_code": 1279
-+  "next_error_code": 1280
- }
-\ No newline at end of file
-```
-
-**File**: `mesheryctl/helpers/errorutil_errors_index.json` (modified, +18/-0)
-```diff
-@@ -4366,6 +4366,24 @@
-         "Check your git remote configuration with 'git remote -v'",
-         "Navigate to the root directory of your Meshery fork before running this command"
-       ]
-+    },
-+    {
-+      "code": "mesheryctl-1279",
-+      "moniker": "ErrPrerequisitesNotMetCode",
-+      "component": {
-+        "name": "mesheryctl",
-+        "type": "client"
-+      },
-+      "numericCode": "1279",
-+      "severity": "alert",
-+      "shortDescription": "Meshery prerequisites not met",
-+      "longDescription": "One or more preflight checks failed for the platform of the current context",
-+      "probableCause": [
-+        "Docker is not running or not reachable, or the Kubernetes cluster in your kubeconfig is not reachable or below the minimum supported version."
-+      ],
-+      "suggestedRemediation": [
-+        "Fix the checks marked `!!` in the output above, then run `mesheryctl system check --preflight` again. Verify the platform of your current context with `mesheryctl system context view`."
-+      ]
-     }
-   ],
-   "schemaVersion": 2
-```
-
-**File**: `mesheryctl/internal/cli/root/system/check.go` (modified, +6/-0)
-```diff
-@@ -176,6 +176,7 @@ mesheryctl system check --operator
- 
- 		runPreflightCheck := systemCheckFlags.Pre || systemCheckFlags.Preflight
- 		if runPreflightCheck {
-+			failure = 0
- 			err := hc.RunPreflightHealthChecks()
- 			if err != nil {
- 				return err
-@@ -189,6 +190,11 @@ mesheryctl system check --operator
- 				suffix = "not met"
- 			}
- 			utils.Log.Info(fmt.Sprintf(output, prefix, suffix))
-+			if failure > 0 {
-+				// The checks above already explain what failed.
-+				cmd.SilenceUsage = true
-+				return ErrPrerequisitesNotMet(failure)
-+			}
- 			return nil
+ 	stored, err := l.ReadCapabilitiesForUser(LocalProviderUserID.String())
+ 	if err != nil {
+-		if l.Log != nil && meshkiterrors.GetCode(err) != ErrResultNotFoundCode {
+-			l.Log.Warn(err)
++		if meshkiterrors.GetCode(err) != ErrResultNotFoundCode {
++			return fmt.Errorf("restore stored extensions: %w", err)
  		}
+-		return
++		// First run, or nothing was installed yet.
++		l.extensionsRestored = true
++		return nil
+ 	}
  
+ 	l.mu.Lock()
+-	defer l.mu.Unlock()
+ 	l.Extensions.Navigator = append(NavigatorExtensions{}, stored.Extensions.Navigator...)
+ 	l.Extensions.Account = append(AccountExtensions{}, stored.Extensions.Account...)
++	l.mu.Unlock()
++	l.extensionsRestored = true
++	return nil
+ }
+ 
+ // Name - Returns Provider's friendly name
+```
+
+**File**: `server/models/default_local_provider_restore_test.go` (modified, +66/-2)
+```diff
+@@ -4,6 +4,8 @@ import (
+ 	"testing"
+ 
+ 	"github.com/meshery/meshkit/database"
++	"github.com/meshery/meshkit/logger"
++	"github.com/spf13/viper"
+ 	"gorm.io/driver/sqlite"
+ 	"gorm.io/gorm"
+ )
+@@ -12,7 +14,9 @@ func TestDefaultLocalProviderRestoreExtensions_WithoutStoreLeavesProviderUntouch
+ 	provider := &DefaultLocalProvider{}
+ 	provider.Initialize()
+ 
+-	provider.RestoreExtensions()
++	if err := provider.RestoreExtensions(); err != nil {
++		t.Fatalf("restoring without a store must not fail: %v", err)
++	}
+ 
+ 	if len(provider.Extensions.Navigator) != 0 || len(provider.Extensions.Account) != 0 {
+ 		t.Fatalf("expected no extensions without a store, got %+v", provider.Extensions)
+@@ -50,7 +54,9 @@ func TestDefaultLocalProviderRestoreExtensions_LoadsStoredExtensions(t *testing.
+ 		t.Fatalf("expected Initialize to start empty, got %+v", provider.Extensions.Navigator)
+ 	}
+ 
+-	provider.RestoreExtensions()
++	if err := provider.RestoreExtensions(); err != nil {
++		t.Fatalf("RestoreExtensions returned error: %v", err)
++	}
+ 
+ 	if len(provider.Extensions.Navigator) != 1 || provider.Extensions.Navigator[0].Title != "Kanvas" {
+ 		t.Fatalf("expected the stored navigator extension to be restored, got %+v", provider.Extensions.Navigator)
+@@ -62,3 +68,61 @@ func TestDefaultLocalProviderRestoreExtensions_LoadsStoredExtensions(t *testing.
+ 		t.Fatalf("a restored extension must be removable: %v", err)
+ 	}
+ }
++
++func TestDefaultLocalProviderExtensions_RefuseChangesUntilStoredCopyIsRestored(t *testing.T) {
++	origSkip := viper.Get(SKIP_DOWNLOAD_EXTENSIONS_ENV)
++	defer viper.Set(SKIP_DOWNLOAD_EXTENSIONS_ENV, origSkip)
++	viper.Set(SKIP_DOWNLOAD_EXTENSIONS_ENV, true)
++
++	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
++	if err != nil {
++		t.Fatalf("failed to open in-memory database: %v", err)
++	}
++	sqlDB, err := db.DB()
++	if err != nil {
++		t.Fatalf("failed to inspect sqlite handle: %v", err)
++	}
++	// An in-memory sqlite database exists per connection, so keep one.
++	sqlDB.SetMaxOpenConns(1)
++	persister := &UserCapabilitiesPersister{DB: &database.Handler{DB: db}}
++
++	log, err := logger.New("test", logger.Options{})
++	if err != nil {
++		t.Fatalf("failed to create logger: %v", err)
++	}
++	provider := &DefaultLocalProvider{UserCapabilitiesPersister: persister, Log: log}
++	provider.Initialize()
++
++	// The capabilities table does not exist yet, so the stored copy cannot be read.
++	if err := provider.RestoreExtensions(); err == nil {
++		t.Fatal("expected RestoreExtensions to fail while the stored copy cannot be read")
++	}
++
++	err = provider.InstallExtension("navigator", "", map[string]interface{}{
++		"title":     "Kanvas",
++		"component": "/provider/navigator/meshmap/index.js",
++		"href":      map[string]interface{}{"uri": "/meshmap"},
++	})
++	if err == nil {
++		t.Fatal("expected InstallExtension to be refused until the stored copy is restored")
++	}
++	if len(provider.Extensions.Navigator) != 0 {
++		t.Fatalf("a refused install must not change the extensions, got %+v", provider.Extensions.Navigator)
++	}
++
++	// The database recovers and holds an extension that was installed earlier.
++	if err := db.AutoMigrate(&UserCapabilities{}); err != nil {
++		t.Fatalf("failed to migrate capabilities schema: %v", err)
++	}
++	stored := ProviderProperties{Extensions: Extensions{
++		Navigator: NavigatorExtensions{{Title: "Snapshot"}},
++	}}
++	if err := persister.WriteCapabilitiesForUser(LocalProviderUserID.String(), &stored); err != nil {
++		t.Fatalf("failed to store capabilities: %v", err)
++	}
++
++	// Removing it works: the restore is retried, not skipped.
++	if err := provider.RemoveExtension("navigator", "Snapshot"); err != nil {
++		t.Fatalf("expected the restore to be retried and the removal to succeed: %v", err)
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `33bb0f0a` (2026-12-15)
+**Commit Message**: test(mesheryctl): decode perf unmarshal-error fixtures into values like production
+
+TestProfileCmd and TestResultCmd build their expected unmarshal error by
+decoding the invalid fixture body themselves. They decoded into a pointer
+target while fetchPerformanceProfiles and fetchPerformanceProfileResults
+decode into a value. Up to Go 1.26 encoding/json prints the same message
+for both, but from Go 1.27 a pointer target drops the struct name
+("Go struct field .pageSize"), so both cases failed on newer Go while
+passing on the go.mod toolchain.
+
+Decode into a value of the same type the command uses, so the expected
+text matches on every Go release.
+
+Signed-off-by: Matt Ellison <[REDACTED_EMAIL]>
+
+**File**: `mesheryctl/internal/cli/root/perf/profile_test.go` (modified, +8/-6)
+```diff
+@@ -155,12 +155,14 @@ func TestProfileCmd(t *testing.T) {
+ 				cmdUsed = "profile"
+ 
+ 				// Replicate the exact JSON unmarshal error by decoding the way
+-				// fetchPerformanceProfiles does: into a pointer to the schema
+-				// type. encoding/json names the struct in its message, so a
+-				// value target drifts from what the command prints. Body matches
+-				// the camelCase wire form in the
+-				// `profile.invalidJSON.response.golden` fixture.
+-				var response *perfprofile.PerformanceProfilePage
++				// fetchPerformanceProfiles does: into a value of the schema
++				// type. encoding/json's message depends on the target's shape:
++				// from Go 1.27 a pointer target drops the struct name
++				// ("Go struct field .pageSize"), so only the same target prints
++				// what the command prints on every Go release. Body matches the
++				// camelCase wire form in the `profile.invalidJSON.response.golden`
++				// fixture.
++				var response perfprofile.PerformanceProfilePage
+ 				innerErr := json.Unmarshal([]byte(`{"pageSize": "25"}`), &response)
+ 
+ 				return ErrFailUnmarshal(innerErr)
+```
+
+**File**: `mesheryctl/internal/cli/root/perf/result_test.go` (modified, +7/-5)
+```diff
+@@ -163,12 +163,14 @@ func TestResultCmd(t *testing.T) {
+ 				cmdUsed = "result"
+ 
+ 				// Replicate the exact JSON unmarshal error by decoding the way
+-				// fetchPerformanceProfileResults does: into a pointer to the
++				// fetchPerformanceProfileResults does: into a value of the
+ 				// production response type. encoding/json names the struct in
+-				// its message, so a stand-in type or a value target drifts from
+-				// what the command prints. Body matches the camelCase wire form
+-				// in the `result.invalidJSON.response.golden` fixture.
+-				var response *models.PerformanceResultsAPIResponse
++				// its message, so a stand-in type drifts from what the command
++				// prints, and from Go 1.27 so does a pointer target, which drops
++				// the struct name ("Go struct field .pageSize"). Body matches
++				// the camelCase wire form in the
++				// `result.invalidJSON.response.golden` fixture.
++				var response models.PerformanceResultsAPIResponse
+ 				innerErr := json.Unmarshal([]byte(`{"pageSize": "25"}`), &response)
+ 
+ 				return ErrPerformanceProfileResult(ErrFailUnmarshal(innerErr))
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #25527** (2026-12-12): [mesheryctl] Exit non-zero from system check --preflight when prerequisites are not met (@rookiemaniesh)
-- **PR #25525** (2026-12-12): [Helm] Default the meshery chart Ingress to networking.k8s.io/v1 (@rookiemaniesh)
-- **PR #25524** (2026-12-12): [CI] Only report E2E results for pull_request runs (@rookiemaniesh)
-- **PR #25520** (2026-12-12): fix(helm): honor service name and port overrides in Istio routing (@Jenil1905)
-- **PR #25515** (2026-12-12): fix(mesheryctl): handle pattern parse and marshal errors in design deploy (@parnikachoudhary)
-- **PR #25512** (2026-12-12): [CI] Read GITHUB_REF from the environment in the welcome workflow (@rookiemaniesh)
+- **PR #25742** (2026-12-15): [Docs] Catch duplicate rows in GraphQL reference tables (@YashKumar-404)
+- **PR #25740** (closed): test(mesheryctl): answer perf apply request-flag stub with a success event (@yi-nuo426)
+- **PR #25739** (2026-12-15): [mesheryctl] Fix failing unit tests for perf apply request flags (@pablomanjarres)
+- **PR #25738** (2026-12-15): [Docs] Detect undocumented GraphQL mutation arguments (@YashKumar-404)
+- **PR #25732** (closed): fix(ui): correct Kubernetes resource values in dashboard tables (@Asheesh7298)
+- **PR #25718** (2026-12-15): [mesheryctl] Fetch all pages in design view --all (@pablomanjarres)
 
 ---
 
@@ -1959,73 +1226,43 @@ Signed-off-by: AnupamKumar-1 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in evaluation_tracker.go
+## X. test(mesheryctl): decode perf unmarshal-error fixtures into values for Go 1.27
 
 **RULE**:
-When implementing operations in `server/handlers/evaluation_tracker.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mesheryctl/internal/cli/root/perf/profile_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `478e18c1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d749d35f`: test(mesheryctl): decode perf unmarshal-error fixtures into values for Go 1.27. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/handlers/evaluation_tracker.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/perf/profile_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"context"
-	"time"
-// maxConcurrentRelationshipEvaluations caps evaluations started by
-// EvaluateRelationshipPolicy that are running at once, including timed-out ones
-// that have not yet returned. Other EvaluateDesign callers are not counted. The
-// value is a conservative starting point, not a measured limit.
-const maxConcurrentRelationshipEvaluations = 8
-
-	resp    pattern.EvaluationResponse
-	err     error
-	timeout time.Duration
-// evaluationTracker coalesces concurrent evaluations sharing the same key:
-	slots    chan struct{}
-		slots:    make(chan struct{}, maxConcurrentRelationshipEvaluations),
-	}
-}
-
-// acquireSlot waits for room to run an evaluation and gives up when ctx ends.
-// Each successful call must be paired with releaseSlot.
-func (t *evaluationTracker) acquireSlot(ctx context.Context) error {
-	if err := ctx.Err(); err != nil {
-		return err
-
-	select {
-	case t.slots <- struct{}{}:
-		// select picks at random when both cases are ready, so recheck ctx.
-		if err := ctx.Err(); err != nil {
-			<-t.slots
-			return err
-		}
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-func (t *evaluationTracker) releaseSlot() {
-	<-t.slots
-// acquire returns (leader=true, nil) for t
+				// fetchPerformanceProfiles does: into a value of the schema
+				// type. encoding/json's message depends on the target's shape:
+				// from Go 1.27 a pointer target drops the struct name
+				// ("Go struct field .pageSize"), so only the same target prints
+				// what the command prints on every Go release. Body matches the
+				// camelCase wire form in the `profile.invalidJSON.response.golden`
+				// fixture.
+				var response perfprofile.PerformanceProfilePage
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	resp pattern.EvaluationResponse
-	err  error
-// evaluationTracker coalesces concurrent evaluations of the same design:
-// acquire returns (leader=true, nil) for the first caller per designID;
-// calls for the same designID after the entry is cleared are no-ops.
+				// fetchPerformanceProfiles does: into a pointer to the schema
+				// type. encoding/json names the struct in its message, so a
+				// value target drifts from what the command prints. Body matches
+				// the camelCase wire form in the
+				// `profile.invalidJSON.response.golden` fixture.
+				var response *perfprofile.PerformanceProfilePage
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `478e18c1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d749d35f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

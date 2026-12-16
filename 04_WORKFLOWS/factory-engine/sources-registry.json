@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T03:39:49.054Z",
-    "lastVerified": "2026-12-16T03:39:49.054Z",
+    "lastChecked": "2026-12-16T03:52:41.536Z",
+    "lastVerified": "2026-12-16T03:52:41.536Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T02:54:33.023Z",
-    "lastVerified": "2026-12-16T02:54:33.023Z",
+    "lastChecked": "2026-12-16T03:52:37.614Z",
+    "lastVerified": "2026-12-16T03:52:37.614Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -564,8 +564,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T21:48:07.102Z",
-    "lastVerified": "2026-12-15T21:48:07.102Z",
+    "lastChecked": "2026-12-16T03:52:32.584Z",
+    "lastVerified": "2026-12-16T03:52:32.584Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -3720,9 +3720,9 @@
   "dingodb-dingo": {
     "name": "dingo",
     "officialUrl": "https://github.com/dingodb/dingo",
-    "lastChecked": "2026-12-14T23:09:21.642Z",
+    "lastChecked": "2026-12-16T03:52:35.172Z",
     "revisionIdentifier": "bb96a741",
-    "lastVerified": "2026-12-14T23:09:21.642Z"
+    "lastVerified": "2026-12-16T03:52:35.172Z"
   },
   "pimalaya-himalaya": {
     "name": "himalaya",
@@ -4997,14 +4997,14 @@
     "officialUrl": "https://github.com/meshery/meshery",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T01:24:07.441Z",
-    "lastVerified": "2026-12-15T01:24:07.441Z",
+    "lastChecked": "2026-12-16T03:52:35.495Z",
+    "lastVerified": "2026-12-16T03:52:35.495Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meshery-meshery",
-    "contentHash": "788c94cd086504f516b3e9e2bb21dfde113e69cfa208aa93cdf24f694cd57abd",
+    "contentHash": "e7e513f584b2dd64f777cc06f40bf836009e2e71925dd7920fb079e81b6edb26",
     "promotedRulesCount": 1,
-    "recentFixesCount": 19,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8341,9 +8341,9 @@
   "folkbench-folkbench": {
     "name": "folkbench",
     "officialUrl": "https://github.com/Folkbench/folkbench",
-    "lastChecked": "2026-12-14T15:23:34.213Z",
+    "lastChecked": "2026-12-16T03:52:22.527Z",
     "revisionIdentifier": "9474530f",
-    "lastVerified": "2026-12-14T15:23:34.213Z"
+    "lastVerified": "2026-12-16T03:52:22.527Z"
   },
   "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf": {
     "name": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
@@ -11511,5 +11511,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "expressjs-express": {
+    "name": "express",
+    "officialUrl": "https://github.com/expressjs/express",
+    "lastChecked": "2026-12-16T03:52:25.131Z",
+    "revisionIdentifier": "43fca52d",
+    "lastVerified": "2026-12-16T03:52:25.131Z"
+  },
+  "krishhgg-insomnia": {
+    "name": "Insomnia",
+    "officialUrl": "https://github.com/krishhgg/Insomnia",
+    "lastChecked": "2026-12-16T03:52:27.597Z",
+    "revisionIdentifier": "3f474ff2",
+    "lastVerified": "2026-12-16T03:52:27.597Z"
   }
 }

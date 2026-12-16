@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T01:24:13.786Z",
+  "timestamp": "2026-12-16T03:52:42.114Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T01:24:13.786Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T03:52:42.114Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `9609bfc4`  
+> **Source Version**: `aff990f1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T01:24:07.576Z  
+> **Timestamp**: 2026-12-16T03:52:35.731Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T01:24:07.441Z  
+> **Harvest Timestamp**: 2026-12-16T03:52:35.495Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12509 stars
+- **Stars / Engagement**: 12517 stars
 
 ---
 
@@ -829,14 +829,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #25654** (2026-12-14): **[Server] Require admin role for GraphQL database reset and MeshSync flush**
-  *Symptoms*: **Notes for Reviewers**  Stacked on #25641 (REST database-reset authorization); this closes the GraphQL entry point that PR deliberately left for a separate change. Retarget to `master` once #25641 merges.  `Query.resyncCluster` with `selector = {clearDB: "true", hardReset: "true"}` dropped every system table except `events` and re-seeded with no role check at all: the authenticated user was in the request context (`UserCtxKey`) but never read, so any authenticated member could wipe the deployment database through GraphQL — the very path the UI reset button uses (`DatabaseSummary.tsx` → `ResetDatabaseQuery`), gated client-side only by the Reset Database permission key. The `clearDB` flush without a hard reset likewise deleted a cluster's recorded MeshSync resources for any authenticated member.  This change authorizes first in `resyncCluster`, before any archive write, persister access, reset-lock acquisition, or cluster lookup:  - Hard reset requires Provider Admin or Org Admin — denied with `ErrResetForbidden` (`meshery-server-1523`), exactly as the REST reset in #25641. - Flush requires Workspace Admin, Org Admin, or Provider Admin — the Flush Meshsync data permission key's role set in `server/permissions/keys.csv` — denied with the new `ErrFlushMeshSyncForbidden` (`meshery-server-1524`; `next_error_code` bumped to 1525, error reference exports updated). - Both predicates share one authorization core in `server/handlers` (`CanResetSystemDatabase`, `CanFlushMeshSyncData`): 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/meshery/meshery/pull/25654?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <details> <summary><stro
-  > @coderabbitai review
+- **Issue #25742** (2026-12-15): **[Docs] Catch duplicate rows in GraphQL reference tables**
+  *Symptoms*: **Notes for reviewers**  I noticed that swapping two rows could change whether the GraphQL docs check passed. When I listed `PerfProfile.owner` as `String` and then `String!`, the second row silently replaced the first and the check passed. Reversing the rows gave me a type mismatch.  The checker now reports a repeated name within the same table and keeps the first row for type checking. With the stale row first, it reports both problems.      PerfProfile: duplicate row for `owner`     PerfProfile.owner: documented type `String` != schema `String!`  **How I tested it**  The regression tests cover both row orders, two identical rows, and a repeated enum value. They modify the reference in memory, so the published docs and schema stay untouched.  - `python -B docs/tests/test_graphql_docs_sync.py` — all 22 tests passed. - `python -B docs/tests/check_graphql_docs_sync.py` — the current reference matches the schema.  - [x] The commit includes a DCO sign-off.  I used Codex to help implement and test this fix.  <!-- This is an auto-generated comment: release notes by coderabbit.ai --> <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * GraphQL documentation checks now report duplicate table rows and continue checking for missing, mismatched, or outdated fields. * **Tests**   * Added coverage for duplicate field and enum rows, including cases where duplicate field types mismatch. <!-- end of auto-generated comment: release notes by coderabbit.ai -->
 
-- **Issue #25652** (2026-12-14): **[Server] Enforce organization membership on GET org users keys**
-  *Symptoms*: ## Summary  `GET /api/identity/orgs/{orgID}/users/keys` returned the key-records catalogue for whatever organization ID appeared in the request, without checking that the caller belongs to that organization. `GetUsersKeys` discarded the authenticated user entirely (`_ *models.User`), and `DefaultLocalProvider.GetUsersKeys` ignored the organization ID. The records are metadata only (function, category, subcategory, owner, timestamps — no secrets), but the cross-organization boundary should still hold.  ## Fix  - The handler now checks organization membership from the caller's resolved `OrganizationsWithRoles` before consulting the provider. Non-members get **403**, failing closed for a nil user and for unresolved memberships (schemas documents null memberships as "not measured," so they cannot be treated as a grant). The same 403 covers nonexistent organizations, so the response does not act as an existence oracle. - A missing organization ID is now **400** instead of an unscoped listing. The route always carries `{orgID}`; keeping an empty-ID bypass would leave a hole if the handler were ever remounted without the path variable. Two pre-existing provider-status tests that called the handler unscoped were updated to the org-scoped contract. - The single-user local provider is exempt from the membership check via a concrete type assertion — deliberately not a provider-properties check, which a remote provider could spoof by advertising itself as local. A wrapper around the loca
+- **Issue #25740** (2026-12-15): **test(mesheryctl): answer perf apply request-flag stub with a success event**
+  *Symptoms*: ## Intent  Make TestApplyRequestFlagsReplaceSavedProfileValues, TestApplySavesRequestFlagsOnNewProfile and TestApplyRequestFlagsSentWithSMPFile in mesheryctl/internal/cli/root/perf pass on master; they turn the mesheryctl Unit tests check red on every PR. Root cause: PR #25275 (merged Dec 9) made perf apply fail unless the load-test SSE stream ends with a {"status":"success"} event. PR #22942 (opened Nov 6, merged Dec 15) added apply_request_flags_test.go, whose /run stub answers {}; it was green on its older base, so both together fail with 'load test ended without a completion status'. The product behavior from #25275 is deliberate and stays; only the test stub changes, to answer with the same success event the other perf apply tests use (apply_test.go, apply_saved_profile_test.go). No other run stub in the package answers without an event. Verified: the three tests fail before and pass after on Go 1.26.4 (go.mod toolchain) and Go 1.27.5, 10 runs each. Test-only change; no docs affected.  ## What Changed - Updated the `/run` stub in `mesheryctl/internal/cli/root/perf/apply_request_flags_test.go` to answer with the `{"status":"success"}` SSE event instead of `{}`. This is the same event the other perf apply tests use (`apply_test.go`, `apply_saved_profile_test.go`). - `TestApplyRequestFlagsReplaceSavedProfileValues`, `TestApplySavesRequestFlagsOnNewProfile` and `TestApplyRequestFlagsSentWithSMPFile` were failing with `load test ended without a completion status`. The cause w
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -853,1110 +850,374 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `adc96ff9` (2026-12-14)
-**Commit Message**: [Server] Require admin role for GraphQL database reset and MeshSync flush
+### Incident Patch 1: `d749d35f` (2026-12-16)
+**Commit Message**: test(mesheryctl): decode perf unmarshal-error fixtures into values for Go 1.27
 
-Query.resyncCluster with clearDB+hardReset dropped every system table
-except events and re-seeded with no role check at all: the authenticated
-user was in the request context but never read, so any authenticated
-member could wipe the deployment database through GraphQL - the very
-path the UI reset button uses, gated client-side only. The clearDB
-flush without a hard reset likewise deleted a cluster's recorded
-MeshSync resources for any authenticated member.
+## Intent
 
-Authorize first in resyncCluster, before any archive write, persister
-access, reset-lock acquisition, or cluster lookup. The hard reset
-requires Provider Admin or Org Admin and is denied with
-ErrResetForbidden (meshery-server-1523), exactly as the REST reset; the
-flush requires Workspace Admin, Org Admin, or Provider Admin - the
-Flush Meshsync data permission key's role set - and is denied with the
-new ErrFlushMeshSyncForbidden (meshery-server-1524). ReSync alone only
-triggers discovery and stays ungated.
+Rebase onto latest master; no content change
 
-Both predicates share one authorization core in server/handlers
-(CanResetSystemDatabase, CanFlushMeshSyncData): the local provider is
-exempt, role nam
+## What Changed
+- In `mesheryctl/internal/cli/root/perf/profile_test.go`, the invalid-JSON case now decodes into a value (`perfprofile.PerformanceProfilePage`) instead of a pointer to it.
+- In `mesheryctl/internal/cli/root/perf/result_test.go`, the invalid-JSON case now decodes into a value (`models.PerformanceResultsAPIResponse`) instead of a pointer to it.
+- The code comments now explain why. From Go 1.27, `encoding/json` drops the struct name from the error message when the target is a pointer ("Go struct field .pageSize"). A value target gives the same message on every Go release.
 
-**File**: `docs/data/errorindex/meshery-server_errors_index.json` (modified, +18/-0)
+## Risk Assessment
+
+✅ Low: Test-only change makes the unmarshal-error fixtures decode into a value target, matching production at profile.go:166/193 and result.go:252/273. It touches no product code.
+
+## Testing
+
+The diff against the base is limited to two perf test files, which now decode their unmarshal-error fixtures into values. I ran the perf package tests with `--short` and they passed. There are no UI or runtime artifacts to capture.
+
+- Live validation: ✅ go 
+
+**File**: `mesheryctl/internal/cli/root/perf/profile_test.go` (modified, +8/-6)
 ```diff
-@@ -8147,6 +8147,24 @@
-       "suggestedRemediation": [
-         "Ask a Provider Admin or Org Admin to reset the database, or sign in with an account that holds one of those roles"
-       ]
-+    },
-+    {
-+      "code": "meshery-server-1524",
-+      "moniker": "ErrFlushMeshSyncForbiddenCode",
-+      "component": {
-+        "name": "meshery-server",
-+        "type": "component"
-+      },
-+      "numericCode": "1524",
-+      "severity": "alert",
-+      "shortDescription": "Flushing MeshSync data is restricted to administrators",
-+      "longDescription": "Flushing deletes the MeshSync resources recorded for a cluster, so only a Workspace Admin, an Org Admin, or a Provider Admin may request it",
-+      "probableCause": [
-+        "The signed-in account does not hold a Workspace Admin, Org Admin, or Provider Admin role in any organization"
-+      ],
-+      "suggestedRemediation": [
-+        "Ask a Workspace Admin, Org Admin, or Provider Admin to flush the MeshSync data, or sign in with an account that holds one of those roles"
-+      ]
-     }
-   ],
-   "schemaVersion": 2
-```
-
-**File**: `docs/data/errorref/meshery-server_errors_export.json` (modified, +9/-0)
-```diff
-@@ -4606,6 +4606,15 @@
-         "short_description": "Database reset is restricted to administrators",
-         "probable_cause": "The signed-in account does not hold a Provider Admin or Org Admin role in any organization",
-         "suggested_remediation": "Ask a Provider Admin or Org Admin to reset the database, or sign in with an account that holds one of those roles"
-+      },
-+      "1524": {
-+        "name": "ErrFlushMeshSyncForbiddenCode",
-+        "code": "1524",
-+        "severity": "Alert",
-+        "long_description": "Flushing deletes the MeshSync resources recorded for a cluster, so only a Workspace Admin, an Org Admin, or a Provider Admin may request it",
-+        "short_description": "Flushing MeshSync data is restricted to administrators",
-+        "probable_cause": "The signed-in account does not hold a Workspace Admin, Org Admin, or Provider Admin role in any organization",
-+        "suggested_remediation": "Ask a Workspace Admin, Org Admin, or Provider Admin to flush the MeshSync data, or sign in with an account that holds one of those roles"
-       }
-     }
-   }
-```
-
-**File**: `server/handlers/database_handlers.go` (modified, +83/-15)
-```diff
-@@ -79,14 +79,16 @@ func (h *Handler) GetSystemDatabase(w http.ResponseWriter, r *http.Request, _ *m
- 	}
- }
+@@ -155,12 +155,14 @@ func TestProfileCmd(t *testing.T) {
+ 				cmdUsed = "profile"
  
--// canResetSystemDatabase reports whether the caller may reset the system
-+// CanResetSystemDatabase reports whether the caller may reset the system
- // database. Resetting drops every system table except events and re-seeds,
- // so authentication alone is not enough: on a remote provider the caller
- // must hold an administrative role - Provider Admin (the seeded global
- // "admin" role) or Org Admin ("organization admin") - globally or in at
- // least one organization. That is the same role set the Reset Database
- // permission key (server/permissions/keys.csv) is granted to; the UI gate
--// on that key is client-side only and authorizes nothing server-side.
-+// on that key is client-side only and authorizes nothing server-side. Both
-+// reset entry points - DELETE /api/system/database/reset and the GraphQL
-+// resyncCluster hard reset - must consult this predicate.
- //
- // The local provider is exempt: it is single-user, so the caller owns the
- // deployment and there is no other member whose data a reset could wipe.
-@@ -95,39 +97,105 @@ func (h *Handler) GetSystemDatabase(w http.ResponseWriter, r *http.Request, _ *m
- // organization memberships were not measured (Organizations or
- // OrganizationsWithRoles nil), and every non-admin role - including Team,
- // Workspace and Academy Admin - are denied.
--func canResetSystemDatabase(user *models.User, provider models.Provider) bool {
-+func CanResetSystemDatabase(user *models.User, provider models.Provider) bool {
-+	return canPerformAdminAction(user, provider, resetAdminRoles)
-+}
-+
-+// CanFlushMeshSyncData reports whether the caller may flush a cluster's
-+// MeshSync data (the GraphQL resyncCluster clearDB action without a hard
-+// reset). Flushing deletes the discovered resources recorded for a cluster,
-+// so - as with a reset - authentication alone is not enough on a remote
-+// provider: the caller must hold Workspace Admin, Org Admin, or Provider
-+// Admin, globally or in at least one organization. That is the role set
-+// the Flush Meshsync data permission key (server/permissions/keys.csv) is
-+// granted to. The local provider is exempt and everything else fails
-+// closed, exactly as in CanResetSystemDatabase.
-+func CanFlushMeshSyncData(user *models.User, provider models.Provider) bool {
-+	return canPerformAdminAction(user, provider, flushAdminRoles)
-+}
-+
-+// resetAdminRoles and flushAdminRoles are the normalized role names allowed
-+// to reset the system database and to flush MeshSync data respectively,
-+// mirroring the Reset Database and Flush Meshsync data rows of
-+// server/permissions/keys.csv.
-+var (
-+	resetAdminRoles = map[string]bool{
-+		"admin":              true,
-+		"provider admin":     true,
-+		"org admin":          true,
-+		"organization admin": true,
-+		"organisation admin": true,
-+	}
-+	flushAdminRoles = map[string]bool{
-+		"admin":              true,
-+		"provider admin":     true,
-+		"org admin":          true,
-+		"organization admin": true,
-+		"organisation admin": true,
-+		"workspace admin":    true,
-+	}
-+)
-+
-+// canPerformAdminAction is the shared authorization core behind
-+// CanResetSystemDatabase and CanFlushMeshSyncData: the local provider is
-+// exempt, a remote caller must hold one of allowedRoles globally or in at
-+// least one organization, and anything unmeasured or malformed fails
-+// closed.
-+func canPerformAdminAction(user *models.User, provider models.Provider, allowedRoles map[string]bool) bool {
- 	if provider == nil {
- 		return false
- 	}
--	if _, ok := provider.(*models.DefaultLocalProvider); ok || provider.GetProviderType() == models.LocalProviderType {
-+	local, valid := classifyProvider(provider)
-+	if !valid {
-+		return false
-+	}
-+	if local {
- 		return true
- 	}
- 	if user == nil {
- 		return false
- 	}
--	if hasResetAdminRole(user.RoleNames) {
-+	if hasAdminRole(user.RoleNames, allowedRoles) {
- 		return true
- 	}
- 	if user.Organizations == nil || user.Organizations.OrganizationsWithRoles == nil {
- 		return false
- 	}
- 	for _, org := range *user.Organizations.OrganizationsWithRoles {
--		if hasResetAdminRole(org.RoleNames) {
-+		if hasAdminRole(org.RoleNames, allowedRoles) {
- 			return true
- 		}
- 	}
- 	return false
- }
+ 				// Replicate the exact JSON unmarshal error by decoding the way
+-				// fetchPerformanceProfiles does: into a pointer to the schema
+-				// type. encoding/json names the struct in its message, so a
+-				// value target drifts from what the command prints. Body matches
+-				// the camelCase wire form in the
+-				// `profile.invalidJSON.response.golden` fixture.
+-				var response *perfprofile.PerformanceProfilePage
++				// fetchPerformanceProfiles does: into a value of the schema
++				// type. encoding/json's message depends on the target's shape:
++				// from Go 1.27 a pointer target drops the struct name
++				// ("Go struct field .pageSize"), so only the same target prints
++				// what the command prints on every Go release. Body matches the
++				// camelCase wire form in the `profile.invalidJSON.response.golden`
++				// fixture.
++				var response perfprofile.PerformanceProfilePage
+ 				innerErr := json.Unmarshal([]byte(`{"pageSize": "25"}`), &response)
  
--// hasResetAdminRole reports whether any of the given role names is an
--// administrative role allowed to reset the system database. Role names are
--// free-form values assigned by the provider, so compare them normalized:
--// case, surrounding and repeated whitespace, and hyphen/underscore
--// separators do not change which role a name denotes.
--func hasResetAdminRole(roleNames []string) bool {
-+// classifyProvider reports whether provider is the local provider and
-+// whether it is usable at all. A provider whose GetProviderType panics -
-+// for example a struct embedding a nil models.Provider interface, as test
-+// stubs do - is not valid, so authorization fails closed instead of
-+// crashing the requ
+ 				return ErrFailUnmarshal(innerErr)
 ```
 
-**File**: `server/handlers/database_handlers_test.go` (modified, +123/-1)
+**File**: `mesheryctl/internal/cli/root/perf/result_test.go` (modified, +7/-5)
 ```diff
-@@ -406,7 +406,129 @@ func TestCanResetSystemDatabase(t *testing.T) {
+@@ -163,12 +163,14 @@ func TestResultCmd(t *testing.T) {
+ 				cmdUsed = "result"
  
- 	for _, tc := range tests {
- 		t.Run(tc.name, func(t *testing.T) {
--			assert.Equal(t, tc.want, canResetSystemDatabase(tc.user, tc.provider))
-+			assert.Equal(t, tc.want, CanResetSystemDatabase(tc.user, tc.provider))
- 		})
- 	}
- }
-+
-+// TestCanFlushMeshSyncData covers who may flush a cluster's MeshSync data:
-+// Workspace Admin, Org Admin, and Provider Admin - the Flush Meshsync data
-+// permission key's role set - plus the single-user local provider. The
-+// workspace-admin case is the one that distinguishes flush from reset:
-+// a workspace admin may flush but must not reset the system database.
-+func TestCanFlushMeshSyncData(t *testing.T) {
-+	remote := &resetAuthProvider{DefaultLocalProvider: &models.DefaultLocalProvider{}}
-+	local := &models.DefaultLocalProvider{}
-+	local.Initialize()
-+
-+	tests := []struct {
-+		name     string
-+		user     *models.User
-+		provider models.Provider
-+		want     bool
-+	}{
-+		{
-+			name:     "workspace admin in one organization",
-+			user:     resetTestUser(t, `{"roleNames":["user"],"organizations":{"organizationsWithRoles":[{"roleNames":["workspace admin"]}]}}`),
-+			provider: remote,
-+			want:     true,
-+		},
-+		{
-+			name:     "workspace admin role name is normalized",
-+			user:     resetTestUser(t, `{"roleNames":[" Workspace-Admin "]}`),
-+			provider: remote,
-+			want:     true,
-+		},
-+		{
-+			name:     "org admin",
-+			user:     resetTestUser(t, `{"organizations":{"organizationsWithRoles":[{"roleNames":["organization admin"]}]}}`),
-+			provider: remote,
-+			want:     true,
-+		},
-+		{
-+			name:     "global admin role is provider admin",
-+			user:     resetTestUser(t, `{"roleNames":["admin"]}`),
-+			provider: remote,
-+			want:     true,
-+		},
-+		{
-+			name:     "team admin is not a workspace, org, or provider admin",
-+			user:     resetTestUser(t, `{"roleNames":["team admin"],"organizations":{"organizationsWithRoles":[{"roleNames":["team admin"]}]}}`),
-+			provider: remote,
-+			want:     false,
-+		},
-+		{
-+			name:     "academy admin is not a workspace, org, or provider admin",
-+			user:     resetTestUser(t, `{"roleNames":["academy admin"]}`),
-+			provider: remote,
-+			want:     false,
-+		},
-+		{
-+			name:     "plain member",
-+			user:     resetTestUser(t, `{"roleNames":["user"],"organizations":{"organizationsWithRoles":[{"roleNames":["user"]}]}}`),
-+			provider: remote,
-+			want:     false,
-+		},
-+		{
-+			name:     "organization memberships not measured",
-+			user:     resetTestUser(t, `{"roleNames":["user"],"organizations":{}}`),
-+			provider: remote,
-+			want:     false,
-+		},
-+		{
-+			name:     "nil user on a remote provider",
-+			user:     nil,
-+			provider: remote,
-+			want:     false,
-+		},
-+		{
-+			name:     "nil provider",
-+			user:     resetTestUser(t, `{"roleNames":["workspace admin"]}`),
-+			provider: nil,
-+			want:     false,
-+		},
-+		{
-+			name:     "local provider is exempt",
-+			user:     resetTestUser(t, `{}`),
-+			provider: local,
-+			want:     true,
-+		},
-+		{
-+			name:     "local provider is exempt without a user",
-+			user:     nil,
-+			provider: local,
-+			want:     true,
-+		},
-+	}
-+
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			assert.Equal(t, tc.want, CanFlushMeshSyncData(tc.user, tc.provider))
-+		})
-+	}
-+
-+	workspaceAdmin := resetTestUser(t, `{"roleNames":["workspace admin"]}`)
-+	assert.True(t, CanFlushMeshSyncData(workspaceAdmin, remote), "workspace admin may flush")
-+	assert.False(t, CanResetSystemDatabase(workspaceAdmin, remote), "workspace admin must not reset the system database")
-+}
-+
-+// embeddedNilProvider embeds a nil models.Provider interface, so any method
-+// call on it panics - the shape resolver test stubs take. Authorization
-+// must fail closed on it rather than crash.
-+type embeddedNilProvider struct {
-+	models.Provider
-+}
-+
-+func TestAdminActionPredicates_PanickingProviderFailsClosed(t *testing.T) {
-+	admin := resetTestUser(t, `{"roleNames":["admin"]}`)
-+	provider := &embeddedNilProvider{}
-+
-+	assert.NotPanics(t, func() {
-+		assert.False(t, CanResetSystemDatabase(admin, provider))
-+		assert.False(t, CanFlushMeshSyncData(admin, provider))
-+	})
-+
-+	var typedNilLocal *models.DefaultLocalProvider
-+	assert.False(t, CanResetSystemDatabase(admin, typedNilLocal), "typed-nil local provider is not exempt")
-+	assert.False(t, CanFlushMeshSyncData(admin, typedNilLocal), "typed-nil local provider is not exempt")
-+}
-```
-
-**File**: `server/handlers/error.go` (modified, +32/-23)
-```diff
-@@ -228,29 +228,30 @@ const (
- 	// cause "Result Identifier provided is not valid") - a performance-results
- 	// code with nothing to do with any of them. The codes below exist so the
- 	// error a user and a maintainer see actually describes what failed.
--	ErrGetEnvironmentsCode       = "meshery-server-1446"
--	ErrGetEnvironmentCode        = "meshery-server-1447"
--	ErrSaveEnvironmentCode       = "meshery-server-1448"
--	ErrUpdateEnvironmentCode     = "meshery-server-1449"
--	ErrDeleteEnvironmentCode     = "meshery-server-1450"
--	ErrEnvironmentConnectionCode = "meshery-server-1451"
--	ErrGetWorkspacesCode         = "meshery-server-1452"
--	ErrGetWorkspaceCode          = "meshery-server-1453"
--	ErrSaveWorkspaceCode         = "meshery-server-1454"
--	ErrUpdateWorkspaceCode       = "meshery-server-1455"
--	ErrDeleteWorkspaceCode       = "meshery-server-1456"
--	ErrWorkspaceResourceCode     = "meshery-server-1457"
--	ErrGetOrganizationsCode      = "meshery-server-1458"
--	ErrGetUsersCode              = "meshery-server-1459"
--	ErrGetUserCode               = "meshery-server-1460"
--	ErrGetUsersKeysCode          = "meshery-server-1461"
--	ErrFetchProfilesCode         = "meshery-server-1464"
--	ErrResetInProgressCode       = "meshery-server-1481"
--	ErrResetForbiddenCode        = "meshery-server-1523"
--	ErrInvalidClientEventCode    = "meshery-server-1489"
--	ErrNilProviderCode           = "meshery-server-1492"
--	ErrRequestTooLargeCode       = "meshery-server-1494"
--	ErrInvalidBoolQueryParamCode = "meshery-server-1506"
-+	ErrGetEnvironmentsCode        = "meshery-server-1446"
-+	ErrGetEnvironmentCode         = "meshery-server-1447"
-+	ErrSaveEnvironmentCode        = "meshery-server-1448"
-+	ErrUpdateEnvironmentCode      = "meshery-server-1449"
-+	ErrDeleteEnvironmentCode      = "meshery-server-1450"
-+	ErrEnvironmentConnectionCode  = "meshery-server-1451"
-+	ErrGetWorkspacesCode          = "meshery-server-1452"
-+	ErrGetWorkspaceCode           = "meshery-server-1453"
-+	ErrSaveWorkspaceCode          = "meshery-server-1454"
-+	ErrUpdateWorkspaceCode        = "meshery-server-1455"
-+	ErrDeleteWorkspaceCode        = "meshery-server-1456"
-+	ErrWorkspaceResourceCode      = "meshery-server-1457"
-+	ErrGetOrganizationsCode       = "meshery-server-1458"
-+	ErrGetUsersCode               = "meshery-server-1459"
-+	ErrGetUserCode                = "meshery-server-1460"
-+	ErrGetUsersKeysCode           = "meshery-server-1461"
-+	ErrFetchProfilesCode          = "meshery-server-1464"
-+	ErrResetInProgressCode        = "meshery-server-1481"
-+	ErrResetForbiddenCode         = "meshery-server-1523"
-+	ErrFlushMeshSyncForbiddenCode = "meshery-server-1524"
-+	ErrInvalidClientEventCode     = "meshery-server-1489"
-+	ErrNilProviderCode            = "meshery-server-1492"
-+	ErrRequestTooLargeCode        = "meshery-server-1494"
-+	ErrInvalidBoolQueryParamCode  = "meshery-server-1506"
- )
+ 				// Replicate the exact JSON unmarshal error by decoding the way
+-				// fetchPerformanceProfileResults does: into a pointer to the
++				// fetchPerformanceProfileResults does: into a value of the
+ 				// production response type. encoding/json names the struct in
+-				// its message, so a stand-in type or a value target drifts from
+-				// what the command prints. Body matches the camelCase wire form
+-				// in the `result.invalidJSON.response.golden` fixture.
+-				var response *models.PerformanceResultsAPIResponse
++				// its message, so a stand-in type drifts from what the command
++				// prints, and from Go 1.27 so does a pointer target, which drops
++				// the struct name ("Go struct field .pageSize"). Body matches
++				// the camelCase wire form in the
++				// `result.invalidJSON.response.golden` fixture.
++				var response models.PerformanceResultsAPIResponse
+ 				innerErr := json.Unmarshal([]byte(`{"pageSize": "25"}`), &response)
  
- var (
-@@ -1307,6 +1308,14 @@ func ErrResetForbidden() error {
- 		[]string{"Ask a Provider Admin or Org Admin to reset the database, or sign in with an account that holds one of those roles"})
- }
- 
-+func ErrFlushMeshSyncForbidden() error {
-+	return errors.New(ErrFlushMeshSyncForbiddenCode, errors.Alert,
-+		[]string{"Flushing MeshSync data is restricted to administrators"},
-+		[]string{"Flushing deletes the MeshSync resources recorded for a cluster, so only a Workspace Admin, an Org Admin, or a Provider Admin may request it"},
-+		[]string{"The signed-in account does not hold a Workspace Admin, Org Admin, or Provider Admin role in any organization"},
-+		[]string{"Ask a Workspace Admin, Org Admin, or Provider Admin to flush the MeshSync data, or sign in with an account that holds one of those roles"})
-+}
-+
- func ErrModelNotFound(modelName string) error {
- 	return errors.New(
- 		ErrModelNotFoundCode,
-```
-
-**File**: `server/helpers/component_info.json` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- {
-   "name": "meshery-server",
-   "type": "component",
--  "next_error_code": 1524
-+  "next_error_code": 1525
- }
-\ No newline at end of file
-```
-
-**File**: `server/internal/graphql/resolver/meshsync.go` (modified, +23/-0)
-```diff
-@@ -48,6 +48,29 @@ func (r *Resolver) resyncCluster(ctx context.Context, provider models.Provider,
- 		return model.StatusUnknown, ErrInvalidRequest
- 	}
- 
-+	// Authorize destructive actions before anything else: no archive write,
-+	// persister access, reset-lock acquisition, or cluster lookup may happen
-+	// for a caller who may not perform them. Authentication alone is not
-+	// enough - the hard reset drops every system table except events and
-+	// re-seeds, and the flush deletes a cluster's recorded MeshSync
-+	// resources - so both require an administrative role, exactly as the
-+	// REST database reset does. The authenticated user is in the context
-+	// (SessionInjectorMiddleware); a missing user fails closed. ReSync alone
-+	// only triggers discovery and stays ungated.
-+	if actions.ClearDb == "true" {
-+		var user *models.User
-+		if ctx != nil {
-+			user, _ = ctx.Value(models.UserCtxKey).(*models.User)
-+		}
-+		if actions.HardReset == "true" {
-+			if !handlers.CanResetSystemDatabase(user, provider) {
-+				return model.StatusUnknown, handlers.ErrResetForbidden()
-+			}
-+		} else if !handlers.CanFlushMeshSyncData(user, provider) {
-+			return model.StatusUnknown, handlers.ErrFlushMeshSyncForbidden()
-+		}
-+	}
-+
- 	if actions.ClearDb == "true" {
- 		// copies the contents .meshery/config/mesherydb.sql to .meshery/config/.archive/mesherydb.sql
- 		// then drops all the DB table and then migrate/create tables, missing foreign keys, constraints, columns and indexes.
-```
-
-**File**: `server/internal/graphql/resolver/meshsync_test.go` (added, +246/-0)
-```diff
-@@ -0,0 +1,246 @@
-+package resolver
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"testing"
-+
-+	"github.com/meshery/meshery/server/handlers"
-+	"github.com/meshery/meshery/server/internal/graphql/model"
-+	"github.com/meshery/meshery/server/models"
-+	"github.com/meshery/meshkit/database"
-+	meshkiterrors "github.com/meshery/meshkit/errors"
-+)
-+
-+// resyncAuthProvider is a remote provider for the resyncCluster
-+// authorization tests. It records whether the resolver reached the database
-+// persister, so a denied reset or flush can be shown never to have touched
-+// the database. Unlike stubTestProvider it is a concrete provider, so
-+// GetProviderType answers instead of panicking on a nil embedded interface.
-+type resyncAuthProvider struct {
-+	*models.DefaultLocalProvider
-+	persisterCalled bool
-+}
-+
-+func (p *resyncAuthProvider) GetProviderType() models.ProviderType {
-+	return models.RemoteProviderType
-+}
-+
-+func (p *resyncAuthProvider) GetGenericPersister() *database.Handler {
-+	p.persisterCalled = true
-+	return nil
-+}
-+
-+// resyncTestUser builds a user the way the remote provider returns one,
-+// from its wire shape, so the organization/role nesting under test is the
-+// one SessionInjectorMiddleware actually puts in the context.
-+func resyncTestUser(t *testing.T, wire string) *models.User {
-+	t.Helper()
-+	var user models.User
-+	if err := json.Unmarshal([]byte(wire), &user); err != nil {
-+		t.Fatalf("failed to build test user: %v", err)
-+	}
-+	return &user
-+}
-+
-+func resyncCtxWithUser(user *models.User) context.Context {
-+	if user == nil {
-+		return context.Background()
-+	}
-+	return context.WithValue(context.Background(), models.UserCtxKey, user)
-+}
-+
-+// TestResyncCluster_HardResetNonAdminIsForbidden is the regression test for
-+// any authenticated member being able to wipe the system database through
-+// GraphQL: resyncCluster with clearDB+hardReset dropped every table except
-+// events and re-seeded without ever looking at the caller, who is in the
-+// context. A non-admin must now be denied before the database is reached.
-+func TestResyncCluster_HardResetNonAdminIsForbidden(t *testing.T) {
-+	tests := []struct {
-+		name string
-+		user *models.User
-+	}{
-+		{
-+			name: "plain member",
-+			user: resyncTestUser(t, `{"roleNames":["user"],"organizations":{"organizationsWithRoles":[{"roleNames":["user"]}]}}`),
-+		},
-+		{
-+			name: "team admin is not an org or provider admin",
-+			user: resyncTestUser(t, `{"roleNames":["user"],"organizations":{"organizationsWithRoles":[{"roleNames":["team admin"]}]}}`),
-+		},
-+		{
-+			name: "workspace admin is not an org or provider admin",
-+			user: resyncTestUser(t, `{"roleNames":["workspace admin"],"organizations":{"organizationsWithRoles":[{"roleNames":["workspace admin"]}]}}`),
-+		},
-+		{
-+			name: "no roles measured",
-+			user: resyncTestUser(t, `{}`),
-+		},
-+		{
-+			name: "nil user",
-+			user: nil,
-+		},
-+	}
-+
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			r := &Resolver{}
-+			provider := &resyncAuthProvider{DefaultLocalProvider: &models.DefaultLocalProvider{}}
-+			actions := &model.ReSyncActions{ClearDb: "true", HardReset: "true", ReSync: "true"}
-+
-+			status, err := r.resyncCluster(resyncCtxWithUser(tc.user), provider, actions, "")
-+
-+			if err == nil {
-+				t.Fatalf("expected hard reset to be forbidden, got nil error")
-+			}
-+			if code := meshkiterrors.GetCode(err); code != handlers.ErrResetForbiddenCode {
-+				t.Fatalf("expected code %s, got %s", handlers.ErrResetForbiddenCode, code)
-+			}
-+			if status != model.StatusUnknown {
-+				t.Fatalf("expected StatusUnknown, got %v", status)
-+			}
-+			if provider.persisterCalled {
-+				t.Fatalf("a denied hard reset must not reach the database")
-+			}
-+		})
-+	}
-+}
-+
-+// TestResyncCluster_FlushNonAdminIsForbidden covers the clearDB flush
-+// without a hard reset: deleting a cluster's recorded MeshSync resources
-+// requires Workspace, Org, or Provider Admin, so plain members, team
-+// admins, and a missing user are denied before any cluster lookup or
-+// database access.
-+func TestResyncCluster_FlushNonAdminIsForbidden(t *testing.T) {
-+	tests := []struct {
-+		name string
-+		user *models.User
-+	}{
-+		{
-+			name: "plain member",
-+			user: resyncTestUser(t, `{"roleNames":["user"],"organizations":{"organizationsWithRoles":[{"roleNames":["user"]}]}}`),
-+		},
-+		{
-+			name: "team admin is not a workspace, org, or provider admin",
-+			user: resyncTestUser(t, `{"roleNames":["team admin"],"organizations":{"organizationsWithRoles":[{"roleNames":["team admin"]}]}}`),
-+		},
-+		{
-+			name: "no roles measured",
-+			user: resyncTestUser(t, `{}`),
-+		},
-+		{
-+			name: "nil user",
-+			user: nil,
-+		},
-+	}
-+
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			r := &Resolver{}
-+			provider := &resyncAuthProvider{DefaultLocalProvider: &models.DefaultLocalProvider{}}
-+			actions := &model.ReSyncActions{ClearDb: "true"}
-+
-+			status, err := r.resyncCluster(resyncCtxWithUser(tc.user), provider, actions, "ctx-1
+ 				return ErrPerformanceProfileResult(ErrFailUnmarshal(innerErr))
 ```
 
 ---
 
-### Incident Patch 2: `2a8e035c` (2026-12-14)
-**Commit Message**: [Server] Bound token introspection with context and timeout
+### Incident Patch 2: `cd27a30d` (2026-12-15)
+**Commit Message**: fix(server): guard local extension changes until restore
 
-introspectToken used http.Post with no timeout or request context, so a remote provider that accepts the connection and never responds hung the login callback (and GetSession) goroutine indefinitely. Thread the caller's context through ValidateLoginToken and GetSession into introspectToken and bound each call at 10s (between the 3s capabilities fetch and 30s token refresh budgets), with a hanging-provider regression test.
+Signed-off-by: Nishant Singh <[REDACTED_EMAIL]>
 
-Signed-off-by: craig-hollis <[REDACTED_EMAIL]>
-
-**File**: `server/models/remote_auth.go` (modified, +30/-2)
+**File**: `server/cmd/main.go` (modified, +6/-2)
 ```diff
-@@ -694,7 +694,23 @@ func (l *RemoteProvider) revokeToken(tokenString string) error {
- 	return nil
+@@ -284,8 +284,12 @@ func main() {
+ 	// Local remote provider is initalized here.
+ 	lProv.Initialize()
+ 	// Initialize leaves the extension list empty; bring back what was installed
+-	// before the last restart so it matches the stored capabilities.
+-	lProv.RestoreExtensions()
++	// before the last restart so it matches the stored capabilities. A failure
++	// is not fatal: installing and removing extensions retry the restore and
++	// refuse to run until it succeeds.
++	if err := lProv.RestoreExtensions(); err != nil {
++		log.Warn(err)
++	}
+ 
+ 	hc := &models.HandlerConfig{
+ 		Providers:              provs,
+```
+
+**File**: `server/handlers/extension_install_restart_test.go` (modified, +1/-1)
+```diff
+@@ -57,7 +57,7 @@ func (f *extensionRestartFixture) restart() *models.DefaultLocalProvider {
+ 	lp := &models.DefaultLocalProvider{UserCapabilitiesPersister: f.persister, Log: log}
+ 	// Same two steps as server startup in cmd/main.go.
+ 	lp.Initialize()
+-	lp.RestoreExtensions()
++	require.NoError(f.t, lp.RestoreExtensions())
+ 	return lp
  }
  
--func (l *RemoteProvider) introspectToken(tokenString string) error {
-+// defaultTokenIntrospectTimeout bounds a single token introspection call.
-+// Introspection sits on request paths (GetSession, the login callback), so
-+// a provider that accepts the connection and never responds must not hang
-+// the handler goroutine indefinitely. It sits between the 3s capabilities
-+// fetch and the 30s token refresh budgets used elsewhere in this package.
-+const defaultTokenIntrospectTimeout = 10 * time.Second
-+
-+func (l *RemoteProvider) introspectToken(ctx context.Context, tokenString string) error {
-+	if ctx == nil {
-+		ctx = context.Background()
-+	}
-+	timeout := l.introspectTimeout
-+	if timeout <= 0 {
-+		timeout = defaultTokenIntrospectTimeout
-+	}
-+	ctx, cancel := context.WithTimeout(ctx, timeout)
-+	defer cancel()
- 	jsonData := make(map[string]string)
- 	token, err := l.DecodeTokenData(tokenString)
+```
+
+**File**: `server/models/default_local_provider.go` (modified, +39/-8)
+```diff
+@@ -75,6 +75,12 @@ type DefaultLocalProvider struct {
+ 	// downloadMu serializes provider package downloads so concurrent installs
+ 	// don't race on the shared on-disk package location.
+ 	downloadMu sync.Mutex
++	// restoreMu serializes restoring the stored extensions, so a retry can never
++	// replace changes made after an earlier restore succeeded.
++	restoreMu sync.Mutex
++	// extensionsRestored is true once the stored extensions were loaded, or
++	// there was nothing to load. Guarded by restoreMu.
++	extensionsRestored bool
+ }
  
-@@ -714,7 +730,19 @@ func (l *RemoteProvider) introspectToken(tokenString string) error {
- 		l.Log.Error(ErrUrlParse(err))
- 		return err
+ // LocalProviderName is the canonical name of the built-in local provider.
+@@ -91,6 +97,9 @@ func (l *DefaultLocalProvider) InstallExtension(extType string, packageUrl strin
+ 	if extensionMetadata == nil {
+ 		return fmt.Errorf("InstallExtension called with nil extensionMetadata")
  	}
--	r, err := http.Post(remoteURL.String(), "application/json", bytes.NewReader(body))
-+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, remoteURL.String(), bytes.NewReader(body))
-+	if err != nil {
-+		err = ErrTokenIntrospect(err)
-+		l.Log.Error(err)
++	if err := l.RestoreExtensions(); err != nil {
 +		return err
 +	}
-+	req.Header.Set("Content-Type", "application/json")
-+
-+	client := l.requestHTTPClient
-+	if client == nil {
-+		client = &http.Client{}
+ 
+ 	extType = strings.ToLower(strings.TrimSpace(extType))
+ 
+@@ -195,6 +204,9 @@ func (l *DefaultLocalProvider) RemoveExtension(extType, title string) error {
+ 	if title == "" {
+ 		return fmt.Errorf("RemoveExtension called with empty title")
+ 	}
++	if err := l.RestoreExtensions(); err != nil {
++		return err
 +	}
-+	r, err := client.Do(req)
+ 
+ 	l.mu.Lock()
+ 	defer l.mu.Unlock()
+@@ -260,22 +272,41 @@ func (l *DefaultLocalProvider) Initialize() {
+ // the provider. Initialize starts every process with an empty extension list,
+ // while the capabilities endpoint serves the stored copy. Without this the two
+ // disagree after a restart: an extension that is shown as installed cannot be
+-// removed, and the next install overwrites the stored copy without it. If there
+-// is no stored copy, or it cannot be read, the provider is left as Initialize
+-// set it up.
+-func (l *DefaultLocalProvider) RestoreExtensions() {
++// removed, and the next install overwrites the stored copy without it.
++//
++// It returns an error if the stored copy exists but cannot be read. In that
++// case InstallExtension and RemoveExtension retry it and refuse to run until it
++// succeeds, so they never work from a list that is missing what is stored. Once
++// it has succeeded, further calls do nothing.
++func (l *DefaultLocalProvider) RestoreExtensions() error {
++	l.restoreMu.Lock()
++	defer l.restoreMu.Unlock()
++	if l.extensionsRestored {
++		return nil
++	}
++
++	// Without a database nothing is stored, so there is nothing to restore.
++	if l.UserCapabilitiesPersister == nil || l.UserCapabilitiesPersister.DB == nil {
++		l.extensionsRestored = true
++		return nil
++	}
++
+ 	stored, err := l.ReadCapabilitiesForUser(LocalProviderUserID.String())
  	if err != nil {
- 		err = ErrTokenIntrospect(err)
- 		l.Log.Error(err)
-```
-
-**File**: `server/models/remote_provider.go` (modified, +8/-7)
-```diff
-@@ -95,7 +95,8 @@ type RemoteProvider struct {
- 	refreshCalls             map[[32]byte]*tokenRefreshCall
- 	refreshTombstoneDuration time.Duration // Optional retention override for tests.
- 	refreshHTTPClient        *http.Client
--	requestHTTPClient        *http.Client // Optional HTTP client override for tests.
-+	requestHTTPClient        *http.Client  // Optional HTTP client override for tests.
-+	introspectTimeout        time.Duration // Optional introspection timeout override for tests.
- 	Keys                     []map[string]string
- 	keysMu                   sync.RWMutex
- 
-@@ -1331,7 +1332,7 @@ func (l *RemoteProvider) GetSession(req *http.Request) error {
- 	jwtClaims, verifyErr := l.VerifyToken(ts)
- 	if verifyErr != nil {
- 		// Local verification failed — try introspection as fallback
--		if introspectErr := l.introspectToken(ts); introspectErr == nil {
-+		if introspectErr := l.introspectToken(req.Context(), ts); introspectErr == nil {
- 			return nil
+-		if l.Log != nil && meshkiterrors.GetCode(err) != ErrResultNotFoundCode {
+-			l.Log.Warn(err)
++		if meshkiterrors.GetCode(err) != ErrResultNotFoundCode {
++			return fmt.Errorf("restore stored extensions: %w", err)
  		}
- 		l.Log.Info("Token verification and introspection failed, attempting refresh")
-@@ -1356,15 +1357,15 @@ func (l *RemoteProvider) GetSession(req *http.Request) error {
- 	// Step 2: If JWT has an expiry claim, introspect to confirm it's not revoked.
- 	// Tokens without exp are infinite JWTs — skip introspection for those.
- 	if (*jwtClaims)["exp"] != nil {
--		if introspectErr := l.introspectToken(ts); introspectErr != nil {
-+		if introspectErr := l.introspectToken(req.Context(), ts); introspectErr != nil {
- 			l.Log.Info("Token introspection failed, attempting refresh")
- 			// Introspection failed — attempt token refresh before giving up
- 			newts, refreshErr := l.refreshToken(req.Context(), ts)
- 			if refreshErr != nil {
- 				l.Log.Error(ErrTokenRefresh(refreshErr))
- 				return ErrTokenRefresh(refreshErr)
- 			}
--			if introspectErr2 := l.introspectToken(newts); introspectErr2 != nil {
-+			if introspectErr2 := l.introspectToken(req.Context(), newts); introspectErr2 != nil {
- 				return introspectErr2
- 			}
- 		}
-@@ -4703,11 +4704,11 @@ func (l *RemoteProvider) RecordPreferences(req *http.Request, userID string, dat
- // same way GetSession verifies a session token: local JWT signature and
- // expiry verification first, remote introspection as the fallback for
- // tokens that cannot be verified locally (opaque tokens, unreachable JWKS).
--func (l *RemoteProvider) ValidateLoginToken(tokenString string) error {
-+func (l *RemoteProvider) ValidateLoginToken(ctx context.Context, tokenString string) error {
- 	if _, err := l.VerifyToken(tokenString); err == nil {
- 		return nil
+-		return
++		// First run, or nothing was installed yet.
++		l.extensionsRestored = true
++		return nil
  	}
--	return l.introspectToken(tokenString)
-+	return l.introspectToken(ctx, tokenString)
+ 
+ 	l.mu.Lock()
+-	defer l.mu.Unlock()
+ 	l.Extensions.Navigator = append(NavigatorExtensions{}, stored.Extensions.Navigator...)
+ 	l.Extensions.Account = append(AccountExtensions{}, stored.Extensions.Account...)
++	l.mu.Unlock()
++	l.extensionsRestored = true
++	return nil
  }
  
- // TokenHandler - specific to remote auth
-@@ -4732,7 +4733,7 @@ func (l *RemoteProvider) TokenHandler(w http.ResponseWriter, r *http.Request, _
- 		httputil.WriteMeshkitError(w, ErrTokenVerify(fmt.Errorf("login callback does not carry the state issued for this browser's login attempt")), http.StatusForbidden)
- 		return
- 	}
--	if err := l.ValidateLoginToken(tokenString); err != nil {
-+	if err := l.ValidateLoginToken(r.Context(), tokenString); err != nil {
- 		l.Log.Info(fmt.Sprintf("[AUTH_FLOW] step=TokenHandler action=reject reason=invalid_token err=%v", err))
- 		httputil.WriteMeshkitError(w, ErrTokenVerify(err), http.StatusUnauthorized)
- 		return
+ // Name - Returns Provider's friendly name
 ```
 
-**File**: `server/models/remote_provider_token_handler_test.go` (modified, +37/-0)
+**File**: `server/models/default_local_provider_restore_test.go` (modified, +66/-2)
 ```diff
-@@ -283,3 +283,40 @@ func TestInitiateLogin_AnonymousExitClearsStaleLoginState(t *testing.T) {
- 		t.Errorf("anonymous exit did not clear stale login state cookie: %v", ck)
- 	}
- }
-+
-+// A provider that accepts the introspection connection and never responds
-+// must not hang login-token validation: the call is bounded by the
-+// introspection timeout (and the caller's context).
-+func TestValidateLoginToken_IntrospectionTimeout(t *testing.T) {
-+	release := make(chan struct{})
-+	mux := http.NewServeMux()
-+	mux.HandleFunc("/introspect", func(_ http.ResponseWriter, r *http.Request) {
-+		select {
-+		case <-release:
-+		case <-r.Context().Done():
-+		}
-+	})
-+	srv := httptest.NewServer(mux)
-+	t.Cleanup(func() {
-+		close(release)
-+		srv.Close()
-+	})
-+
-+	provider := newTokenHandlerProvider(t, srv)
-+	provider.introspectTimeout = 100 * time.Millisecond
-+
-+	// Opaque token: local JWT verification fails, so validation falls back
-+	// to introspection against the hanging provider.
-+	token := base64.RawStdEncoding.EncodeToString([]byte(`{"access_token":"opaque-token"}`))
-+
-+	start := time.Now()
-+	err := provider.ValidateLoginToken(context.Background(), token)
-+	elapsed := time.Since(start)
-+
-+	if err == nil {
-+		t.Fatal("ValidateLoginToken succeeded against a hanging introspection endpoint")
+@@ -4,6 +4,8 @@ import (
+ 	"testing"
+ 
+ 	"github.com/meshery/meshkit/database"
++	"github.com/meshery/meshkit/logger"
++	"github.com/spf13/viper"
+ 	"gorm.io/driver/sqlite"
+ 	"gorm.io/gorm"
+ )
+@@ -12,7 +14,9 @@ func TestDefaultLocalProviderRestoreExtensions_WithoutStoreLeavesProviderUntouch
+ 	provider := &DefaultLocalProvider{}
+ 	provider.Initialize()
+ 
+-	provider.RestoreExtensions()
++	if err := provider.RestoreExtensions(); err != nil {
++		t.Fatalf("restoring without a store must not fail: %v", err)
 +	}
-+	if elapsed > 5*time.Second {
-+		t.Errorf("ValidateLoginToken took %v against a hanging provider, want it bounded by the introspection timeout", elapsed)
+ 
+ 	if len(provider.Extensions.Navigator) != 0 || len(provider.Extensions.Account) != 0 {
+ 		t.Fatalf("expected no extensions without a store, got %+v", provider.Extensions)
+@@ -50,7 +54,9 @@ func TestDefaultLocalProviderRestoreExtensions_LoadsStoredExtensions(t *testing.
+ 		t.Fatalf("expected Initialize to start empty, got %+v", provider.Extensions.Navigator)
+ 	}
+ 
+-	provider.RestoreExtensions()
++	if err := provider.RestoreExtensions(); err != nil {
++		t.Fatalf("RestoreExtensions returned error: %v", err)
++	}
+ 
+ 	if len(provider.Extensions.Navigator) != 1 || provider.Extensions.Navigator[0].Title != "Kanvas" {
+ 		t.Fatalf("expected the stored navigator extension to be restored, got %+v", provider.Extensions.Navigator)
+@@ -62,3 +68,61 @@ func TestDefaultLocalProviderRestoreExtensions_LoadsStoredExtensions(t *testing.
+ 		t.Fatalf("a restored extension must be removable: %v", err)
+ 	}
+ }
++
++func TestDefaultLocalProviderExtensions_RefuseChangesUntilStoredCopyIsRestored(t *testing.T) {
++	origSkip := viper.Get(SKIP_DOWNLOAD_EXTENSIONS_ENV)
++	defer viper.Set(SKIP_DOWNLOAD_EXTENSIONS_ENV, origSkip)
++	viper.Set(SKIP_DOWNLOAD_EXTENSIONS_ENV, true)
++
++	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
++	if err != nil {
++		t.Fatalf("failed to open in-memory database: %v", err)
++	}
++	sqlDB, err := db.DB()
++	if err != nil {
++		t.Fatalf("failed to inspect sqlite handle: %v", err)
++	}
++	// An in-memory sqlite database exists per connection, so keep one.
++	sqlDB.SetMaxOpenConns(1)
++	persister := &UserCapabilitiesPersister{DB: &database.Handler{DB: db}}
++
++	log, err := logger.New("test", logger.Options{})
++	if err != nil {
++		t.Fatalf("failed to create logger: %v", err)
++	}
++	provider := &DefaultLocalProvider{UserCapabilitiesPersister: persister, Log: log}
++	provider.Initialize()
++
++	// The capabilities table does not exist yet, so the stored copy cannot be read.
++	if err := provider.RestoreExtensions(); err == nil {
++		t.Fatal("expected RestoreExtensions to fail while the stored copy cannot be read")
++	}
++
++	err = provider.InstallExtension("navigator", "", map[string]interface{}{
++		"title":     "Kanvas",
++		"component": "/provider/navigator/meshmap/index.js",
++		"href":      map[string]interface{}{"uri": "/meshmap"},
++	})
++	if err == nil {
++		t.Fatal("expected InstallExtension to be refused until the stored copy is restored")
++	}
++	if len(provider.Extensions.Navigator) != 0 {
++		t.Fatalf("a refused install must not change the extensions, got %+v", provider.Extensions.Navigator)
++	}
++
++	// The database recovers and holds an extension that was installed earlier.
++	if err := db.AutoMigrate(&UserCapabilities{}); err != nil {
++		t.Fatalf("failed to migrate capabilities schema: %v", err)
++	}
++	stored := ProviderProperties{Extensions: Extensions{
++		Navigator: NavigatorExtensions{{Title: "Snapshot"}},
++	}}
++	if err := persister.WriteCapabilitiesForUser(LocalProviderUserID.String(), &stored); err != nil {
++		t.Fatalf("failed to store capabilities: %v", err)
++	}
++
++	// Removing it works: the restore is retried, not skipped.
++	if err := provider.RemoveExtension("navigator", "Snapshot"); err != nil {
++		t.Fatalf("expected the restore to be retried and the removal to succeed: %v", err)
 +	}
 +}
-```
-
-**File**: `server/router/server.go` (modified, +2/-2)
-```diff
-@@ -625,13 +625,13 @@ func NewRouter(_ context.Context, h models.HandlerInterface, port int, g http.Ha
- 			return
- 		}
- 		validator, ok := r.Context().Value(models.ProviderCtxKey).(interface {
--			ValidateLoginToken(string) error
-+			ValidateLoginToken(context.Context, string) error
- 		})
- 		if !ok || validator == nil {
- 			http.Redirect(w, r, "/provider", http.StatusFound)
- 			return
- 		}
--		if err := validator.ValidateLoginToken(token); err != nil {
-+		if err := validator.ValidateLoginToken(r.Context(), token); err != nil {
- 			http.Redirect(w, r, "/provider", http.StatusFound)
- 			return
- 		}
 ```
 
 ---
 
-### Incident Patch 3: `aa0c87d1` (2026-12-14)
-**Commit Message**: [Server] Require admin role to reset system database
+### Incident Patch 3: `33bb0f0a` (2026-12-15)
+**Commit Message**: test(mesheryctl): decode perf unmarshal-error fixtures into values like production
 
-DELETE /api/system/database/reset only required authentication, so any
-authenticated member could drop every system table except events and
-re-seed, regardless of role. Authorize first, before any archive write,
-table drop, or reset-lock acquisition: the local provider is exempt
-(single user owns the deployment), otherwise the caller must hold
-Provider Admin or Org Admin globally or in at least one organization.
-Non-admins get 403 with the new error meshery-server-1523
-(ErrResetForbidden), fail-closed.
+TestProfileCmd and TestResultCmd build their expected unmarshal error by
+decoding the invalid fixture body themselves. They decoded into a pointer
+target while fetchPerformanceProfiles and fetchPerformanceProfileResults
+decode into a value. Up to Go 1.26 encoding/json prints the same message
+for both, but from Go 1.27 a pointer target drops the struct name
+("Go struct field .pageSize"), so both cases failed on newer Go while
+passing on the go.mod toolchain.
 
-Signed-off-by: Craig Hollis <[REDACTED_EMAIL]>
+Decode into a value of the same type the command uses, so the expected
+text matches on every Go release.
 
-**File**: `docs/data/errorindex/meshery-server_errors_index.json` (modified, +18/-0)
+Signed-off-by: Matt Ellison <[REDACTED_EMAIL]>
+
+**File**: `mesheryctl/internal/cli/root/perf/profile_test.go` (modified, +8/-6)
 ```diff
-@@ -8129,6 +8129,24 @@
-       "suggestedRemediation": [
-         "Set PROVIDER to the base URL of the one remote provider to pin, or list only that URL in PROVIDER_BASE_URLS"
-       ]
-+    },
-+    {
-+      "code": "meshery-server-1523",
-+      "moniker": "ErrResetForbiddenCode",
-+      "component": {
-+        "name": "meshery-server",
-+        "type": "component"
-+      },
-+      "numericCode": "1523",
-+      "severity": "alert",
-+      "shortDescription": "Database reset is restricted to administrators",
-+      "longDescription": "Resetting the system database drops its tables and re-seeds it, so only a Provider Admin or an Org Admin may request it",
-+      "probableCause": [
-+        "The signed-in account does not hold a Provider Admin or Org Admin role in any organization"
-+      ],
-+      "suggestedRemediation": [
-+        "Ask a Provider Admin or Org Admin to reset the database, or sign in with an account that holds one of those roles"
-+      ]
-     }
-   ],
-   "schemaVersion": 2
-```
-
-**File**: `docs/data/errorref/meshery-server_errors_export.json` (modified, +9/-0)
-```diff
-@@ -4597,6 +4597,15 @@
-         "short_description": "Configured PROVIDER names more than one registered provider",
-         "probable_cause": "With PROVIDER_CAPABILITIES_FILEPATH set, every remote provider listed in PROVIDER_BASE_URLS loads that one file and publishes its providerName; without it, more than one listed remote provider publishes the same providerName",
-         "suggested_remediation": "Set PROVIDER to the base URL of the one remote provider to pin, or list only that URL in PROVIDER_BASE_URLS"
-+      },
-+      "1523": {
-+        "name": "ErrResetForbiddenCode",
-+        "code": "1523",
-+        "severity": "Alert",
-+        "long_description": "Resetting the system database drops its tables and re-seeds it, so only a Provider Admin or an Org Admin may request it",
-+        "short_description": "Database reset is restricted to administrators",
-+        "probable_cause": "The signed-in account does not hold a Provider Admin or Org Admin role in any organization",
-+        "suggested_remediation": "Ask a Provider Admin or Org Admin to reset the database, or sign in with an account that holds one of those roles"
-       }
-     }
-   }
-```
-
-**File**: `server/handlers/database_handlers.go` (modified, +67/-1)
-```diff
-@@ -79,8 +79,74 @@ func (h *Handler) GetSystemDatabase(w http.ResponseWriter, r *http.Request, _ *m
- 	}
- }
+@@ -155,12 +155,14 @@ func TestProfileCmd(t *testing.T) {
+ 				cmdUsed = "profile"
  
-+// canResetSystemDatabase reports whether the caller may reset the system
-+// database. Resetting drops every system table except events and re-seeds,
-+// so authentication alone is not enough: on a remote provider the caller
-+// must hold an administrative role - Provider Admin (the seeded global
-+// "admin" role) or Org Admin ("organization admin") - globally or in at
-+// least one organization. That is the same role set the Reset Database
-+// permission key (server/permissions/keys.csv) is granted to; the UI gate
-+// on that key is client-side only and authorizes nothing server-side.
-+//
-+// The local provider is exempt: it is single-user, so the caller owns the
-+// deployment and there is no other member whose data a reset could wipe.
-+//
-+// Anything else fails closed: a nil provider, a nil user, a user whose
-+// organization memberships were not measured (Organizations or
-+// OrganizationsWithRoles nil), and every non-admin role - including Team,
-+// Workspace and Academy Admin - are denied.
-+func canResetSystemDatabase(user *models.User, provider models.Provider) bool {
-+	if provider == nil {
-+		return false
-+	}
-+	if _, ok := provider.(*models.DefaultLocalProvider); ok || provider.GetProviderType() == models.LocalProviderType {
-+		return true
-+	}
-+	if user == nil {
-+		return false
-+	}
-+	if hasResetAdminRole(user.RoleNames) {
-+		return true
-+	}
-+	if user.Organizations == nil || user.Organizations.OrganizationsWithRoles == nil {
-+		return false
-+	}
-+	for _, org := range *user.Organizations.OrganizationsWithRoles {
-+		if hasResetAdminRole(org.RoleNames) {
-+			return true
-+		}
-+	}
-+	return false
-+}
-+
-+// hasResetAdminRole reports whether any of the given role names is an
-+// administrative role allowed to reset the system database. Role names are
-+// free-form values assigned by the provider, so compare them normalized:
-+// case, surrounding and repeated whitespace, and hyphen/underscore
-+// separators do not change which role a name denotes.
-+func hasResetAdminRole(roleNames []string) bool {
-+	for _, roleName := range roleNames {
-+		switch normalizeRoleName(roleName) {
-+		case "admin", "provider admin", "org admin", "organization admin", "organisation admin":
-+			return true
-+		}
-+	}
-+	return false
-+}
-+
-+func normalizeRoleName(roleName string) string {
-+	roleName = strings.NewReplacer("-", " ", "_", " ").Replace(roleName)
-+	return strings.Join(strings.Fields(strings.ToLower(roleName)), " ")
-+}
-+
- // ResetSystemDatabase resets the system database to its initial state.
--func (h *Handler) ResetSystemDatabase(w http.ResponseWriter, r *http.Request, _ *models.Preference, _ *models.User, provider models.Provider) {
-+func (h *Handler) ResetSystemDatabase(w http.ResponseWriter, r *http.Request, _ *models.Preference, user *models.User, provider models.Provider) {
-+	// Authorize before anything else: no archive write, table drop, or
-+	// reset-lock acquisition may happen for a caller who may not reset.
-+	if !canResetSystemDatabase(user, provider) {
-+		writeMeshkitError(w, ErrResetForbidden(), http.StatusForbidden)
-+		return
-+	}
+ 				// Replicate the exact JSON unmarshal error by decoding the way
+-				// fetchPerformanceProfiles does: into a pointer to the schema
+-				// type. encoding/json names the struct in its message, so a
+-				// value target drifts from what the command prints. Body matches
+-				// the camelCase wire form in the
+-				// `profile.invalidJSON.response.golden` fixture.
+-				var response *perfprofile.PerformanceProfilePage
++				// fetchPerformanceProfiles does: into a value of the schema
++				// type. encoding/json's message depends on the target's shape:
++				// from Go 1.27 a pointer target drops the struct name
++				// ("Go struct field .pageSize"), so only the same target prints
++				// what the command prints on every Go release. Body matches the
++				// camelCase wire form in the `profile.invalidJSON.response.golden`
++				// fixture.
++				var response perfprofile.PerformanceProfilePage
+ 				innerErr := json.Unmarshal([]byte(`{"pageSize": "25"}`), &response)
  
- 	mesherydbPath := path.Join(utils.GetHome(), ".meshery/config")
- 	err := os.Mkdir(path.Join(mesherydbPath, ".archive"), os.ModePerm)
+ 				return ErrFailUnmarshal(innerErr)
 ```
 
-**File**: `server/handlers/database_handlers_test.go` (modified, +181/-0)
+**File**: `mesheryctl/internal/cli/root/perf/result_test.go` (modified, +7/-5)
 ```diff
-@@ -229,3 +229,184 @@ func TestGetSystemDatabase_Ordering(t *testing.T) {
- 		})
- 	}
- }
-+
-+// resetAuthProvider is a remote provider for the reset authorization tests.
-+// It records whether the handler reached the database persister, so a denied
-+// reset can be shown never to have touched the database.
-+type resetAuthProvider struct {
-+	*models.DefaultLocalProvider
-+	persisterCalled bool
-+}
-+
-+func (p *resetAuthProvider) GetProviderType() models.ProviderType {
-+	return models.RemoteProviderType
-+}
-+
-+func (p *resetAuthProvider) GetGenericPersister() *database.Handler {
-+	p.persisterCalled = true
-+	return nil
-+}
-+
-+// resetTestUser builds a user the way the remote provider returns one, from
-+// its wire shape, so the organization/role nesting under test is the one
-+// SessionInjectorMiddleware actually hands the handler.
-+func resetTestUser(t *testing.T, wire string) *models.User {
-+	t.Helper()
-+	var user models.User
-+	require.NoError(t, json.Unmarshal([]byte(wire), &user))
-+	return &user
-+}
-+
-+// TestResetSystemDatabase_NonAdminIsForbidden is the regression test for any
-+// authenticated member being able to reset the system database: the route
-+// only required authentication, and the handler never looked at the caller,
-+// so a plain member could drop every system table. A non-admin must now get
-+// 403 before the database is reached at all.
-+func TestResetSystemDatabase_NonAdminIsForbidden(t *testing.T) {
-+	tests := []struct {
-+		name string
-+		user *models.User
-+	}{
-+		{
-+			name: "plain member",
-+			user: resetTestUser(t, `{"roleNames":["user"],"organizations":{"organizationsWithRoles":[{"roleNames":["user"]}]}}`),
-+		},
-+		{
-+			name: "team admin is not an org or provider admin",
-+			user: resetTestUser(t, `{"roleNames":["user"],"organizations":{"organizationsWithRoles":[{"roleNames":["team admin"]}]}}`),
-+		},
-+		{
-+			name: "workspace admin is not an org or provider admin",
-+			user: resetTestUser(t, `{"roleNames":["workspace admin"],"organizations":{"organizationsWithRoles":[{"roleNames":["workspace admin"]}]}}`),
-+		},
-+		{
-+			name: "no roles measured",
-+			user: resetTestUser(t, `{}`),
-+		},
-+		{
-+			name: "nil user",
-+			user: nil,
-+		},
-+	}
-+
-+	for _, tc := range tests {
-+		t.Run(tc.name, func(t *testing.T) {
-+			h := &Handler{config: &models.HandlerConfig{}, log: newTestLogger(t)}
-+			provider := &resetAuthProvider{DefaultLocalProvider: &models.DefaultLocalProvider{}}
-+			req := httptest.NewRequest(http.MethodDelete, "/api/system/database/reset", nil)
-+			rec := httptest.NewRecorder()
-+
-+			h.ResetSystemDatabase(rec, req, nil, tc.user, provider)
-+
-+			require.Equal(t, http.StatusForbidden, rec.Code, rec.Body.String())
-+			assert.Equal(t, ErrResetForbiddenCode, decodeErrorBody(t, rec.Body.Bytes()).Code)
-+			assert.False(t, provider.persisterCalled, "a denied reset must not reach the database")
-+		})
-+	}
-+}
-+
-+// TestResetSystemDatabase_NilProviderIsForbidden pins the fail-closed nil
-+// case: without a provider there is no local-provider exemption to claim and
-+// no role to trust, so the reset is refused rather than attempted.
-+func TestResetSystemDatabase_NilProviderIsForbidden(t *testing.T) {
-+	h := &Handler{config: &models.HandlerConfig{}, log: newTestLogger(t)}
-+	user := resetTestUser(t, `{"roleNames":["admin"]}`)
-+	req := httptest.NewRequest(http.MethodDelete, "/api/system/database/reset", nil)
-+	rec := httptest.NewRecorder()
-+
-+	h.ResetSystemDatabase(rec, req, nil, user, nil)
-+
-+	require.Equal(t, http.StatusForbidden, rec.Code, rec.Body.String())
-+	assert.Equal(t, ErrResetForbiddenCode, decodeErrorBody(t, rec.Body.Bytes()).Code)
-+}
-+
-+// TestCanResetSystemDatabase covers who may reset: Provider Admin and Org
-+// Admin, globally or in any one organization, plus the single-user local
-+// provider. The allowed cases are asserted on the authorization decision
-+// itself rather than by driving the handler, so the test never performs a
-+// reset.
-+func TestCanResetSystemDatabase(t *testing.T) {
-+	remote := &resetAuthProvider{DefaultLocalProvider: &models.DefaultLocalProvider{}}
-+	local := &models.DefaultLocalProvider{}
-+	local.Initialize()
-+
-+	tests := []struct {
-+		name     string
-+		user     *models.User
-+		provider models.Provider
-+		want     bool
-+	}{
-+		{
-+			name:     "global admin role is provider admin",
-+			user:     resetTestUser(t, `{"roleNames":["admin"]}`),
-+			provider: remote,
-+			want:     true,
-+		},
-+		{
-+			name:     "provider admin role",
-+			user:     resetTestUser(t, `{"roleNames":["Provider Admin"]}`),
-+			provider: remote,
-+			want:     true,
-+		},
-+		{
-+			name:     "org admin in one organization",
-+			user:     resetTestUser(t, `{"roleNames":["user"],"organizations":{"organizationsWithRoles":[{"roleNames":["user"]},{"roleNames":["org admin"]}]}}`),
-+			provider: remote,
-+			want:     true,
-+		},
-+		{
-+			name:     "organization admin role name is normalized",
-+			user:     resetTestUser(t, `{"organizations":{"organizationsWithRoles":[{"roleNames":[" Organization-Adm
-```
-
-**File**: `server/handlers/error.go` (modified, +9/-0)
-```diff
-@@ -246,6 +246,7 @@ const (
- 	ErrGetUsersKeysCode          = "meshery-server-1461"
- 	ErrFetchProfilesCode         = "meshery-server-1464"
- 	ErrResetInProgressCode       = "meshery-server-1481"
-+	ErrResetForbiddenCode        = "meshery-server-1523"
- 	ErrInvalidClientEventCode    = "meshery-server-1489"
- 	ErrNilProviderCode           = "meshery-server-1492"
- 	ErrRequestTooLargeCode       = "meshery-server-1494"
-@@ -1298,6 +1299,14 @@ func ErrResetInProgress() error {
- 		[]string{"Wait for the in-flight reset to finish, then retry"})
- }
+@@ -163,12 +163,14 @@ func TestResultCmd(t *testing.T) {
+ 				cmdUsed = "result"
  
-+func ErrResetForbidden() error {
-+	return errors.New(ErrResetForbiddenCode, errors.Alert,
-+		[]string{"Database reset is restricted to administrators"},
-+		[]string{"Resetting the system database drops its tables and re-seeds it, so only a Provider Admin or an Org Admin may request it"},
-+		[]string{"The signed-in account does not hold a Provider Admin or Org Admin role in any organization"},
-+		[]string{"Ask a Provider Admin or Org Admin to reset the database, or sign in with an account that holds one of those roles"})
-+}
-+
- func ErrModelNotFound(modelName string) error {
- 	return errors.New(
- 		ErrModelNotFoundCode,
-```
-
-**File**: `server/helpers/component_info.json` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- {
-   "name": "meshery-server",
-   "type": "component",
--  "next_error_code": 1523
-+  "next_error_code": 1524
- }
-\ No newline at end of file
+ 				// Replicate the exact JSON unmarshal error by decoding the way
+-				// fetchPerformanceProfileResults does: into a pointer to the
++				// fetchPerformanceProfileResults does: into a value of the
+ 				// production response type. encoding/json names the struct in
+-				// its message, so a stand-in type or a value target drifts from
+-				// what the command prints. Body matches the camelCase wire form
+-				// in the `result.invalidJSON.response.golden` fixture.
+-				var response *models.PerformanceResultsAPIResponse
++				// its message, so a stand-in type drifts from what the command
++				// prints, and from Go 1.27 so does a pointer target, which drops
++				// the struct name ("Go struct field .pageSize"). Body matches
++				// the camelCase wire form in the
++				// `result.invalidJSON.response.golden` fixture.
++				var response models.PerformanceResultsAPIResponse
+ 				innerErr := json.Unmarshal([]byte(`{"pageSize": "25"}`), &response)
+ 
+ 				return ErrPerformanceProfileResult(ErrFailUnmarshal(innerErr))
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #25654** (2026-12-14): [Server] Require admin role for GraphQL database reset and MeshSync flush (@craig-hollis)
-- **PR #25652** (2026-12-14): [Server] Enforce organization membership on GET org users keys (@craig-hollis)
-- **PR #25651** (2026-12-14): [Server] Default empty design/filter visibility to private on remote save (@craig-hollis)
-- **PR #25650** (2026-12-15): [Server] Validate login callback token and bind it to login state (@craig-hollis)
-- **PR #25643** (2026-12-14): fix(server): close capability response bodies (@Nixantsingh943)
-- **PR #25641** (2026-12-14): [Server] Require admin role to reset system database (@craig-hollis)
+- **PR #25742** (2026-12-15): [Docs] Catch duplicate rows in GraphQL reference tables (@YashKumar-404)
+- **PR #25740** (closed): test(mesheryctl): answer perf apply request-flag stub with a success event (@yi-nuo426)
+- **PR #25739** (2026-12-15): [mesheryctl] Fix failing unit tests for perf apply request flags (@pablomanjarres)
+- **PR #25738** (2026-12-15): [Docs] Detect undocumented GraphQL mutation arguments (@YashKumar-404)
+- **PR #25732** (closed): fix(ui): correct Kubernetes resource values in dashboard tables (@Asheesh7298)
+- **PR #25718** (2026-12-15): [mesheryctl] Fetch all pages in design view --all (@pablomanjarres)
 
 ---
 
@@ -1976,48 +1237,43 @@ Signed-off-by: Craig Hollis <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [Server] Require admin role for GraphQL database reset and MeshSync flush
+## X. test(mesheryctl): decode perf unmarshal-error fixtures into values for Go 1.27
 
 **RULE**:
-When implementing operations in `docs/data/errorindex/meshery-server_errors_index.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mesheryctl/internal/cli/root/perf/profile_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `adc96ff9`: [Server] Require admin role for GraphQL database reset and MeshSync flush. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d749d35f`: test(mesheryctl): decode perf unmarshal-error fixtures into values for Go 1.27. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/data/errorindex/meshery-server_errors_index.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/perf/profile_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    },
-    {
-      "code": "meshery-server-1524",
-      "moniker": "ErrFlushMeshSyncForbiddenCode",
-      "component": {
-        "name": "meshery-server",
-        "type": "component"
-      },
-      "numericCode": "1524",
-      "severity": "alert",
-      "shortDescription": "Flushing MeshSync data is restricted to administrators",
-      "longDescription": "Flushing deletes the MeshSync resources recorded for a cluster, so only a Workspace Admin, an Org Admin, or a Provider Admin may request it",
-      "probableCause": [
-        "The signed-in account does not hold a Workspace Admin, Org Admin, or Provider Admin role in any organization"
-      ],
-      "suggestedRemediation": [
-        "Ask a Workspace Admin, Org Admin, or Provider Admin to flush the MeshSync data, or sign in with an account that holds one of those roles"
-      ]
+				// fetchPerformanceProfiles does: into a value of the schema
+				// type. encoding/json's message depends on the target's shape:
+				// from Go 1.27 a pointer target drops the struct name
+				// ("Go struct field .pageSize"), so only the same target prints
+				// what the command prints on every Go release. Body matches the
+				// camelCase wire form in the `profile.invalidJSON.response.golden`
+				// fixture.
+				var response perfprofile.PerformanceProfilePage
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+				// fetchPerformanceProfiles does: into a pointer to the schema
+				// type. encoding/json names the struct in its message, so a
+				// value target drifts from what the command prints. Body matches
+				// the camelCase wire form in the
+				// `profile.invalidJSON.response.golden` fixture.
+				var response *perfprofile.PerformanceProfilePage
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `adc96ff9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d749d35f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

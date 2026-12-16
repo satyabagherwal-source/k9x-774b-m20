@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T03:40:31.997Z",
+  "last_updated": "2026-12-16T03:52:47.653Z",
   "total_verified_learnings": 9329,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36364,
+  "total_items": 36366,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112899,9 +112899,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb9139c4be90641db989b667375e50f98a8d787f9d79465a1a10146b714b24a0",
+      "content_hash": "438b95acef8983a724951d8065f0431f8c4826914c57155cfb7f834cc1c59082",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T01:24:14.593Z"
+      "persisted_at": "2026-12-16T03:52:43.047Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -235700,9 +235700,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "6bcd3e0d370db16037f99115505c1e91961915cfc30ea0766561f8e07e692ff3",
+      "content_hash": "5958a021c62edd9a02c645b339c0fbc8145a2c83e2d6a092feb68c5084f6906f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T01:03:11.332Z"
+      "persisted_at": "2026-12-16T03:52:47.296Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235712,9 +235712,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "6658b2aa7f1cfe6b648b6f94dc02fed08e4ce89c61b516f75d6d5bbbc5111bca",
+      "content_hash": "b1c67b3b39513b648e970434e614fb843224101ab0c1495e59bb5ef44358b2f0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:03:11.614Z"
+      "persisted_at": "2026-12-16T03:52:47.653Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -248149,9 +248149,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd582bb9ef843f27be5e8a210270460d2bffb2db7563a52d7731d8cbdb161507",
+      "content_hash": "77ba4e97e7d9f5439cbfb5affc0c282cd9578612a3ca6bb6296d87fccbf4d8c3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T03:21:19.234Z"
+      "persisted_at": "2026-12-16T03:52:45.606Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -248983,8 +248983,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "9609bfc4",
-      "content_hash": "788c94cd086504f516b3e9e2bb21dfde113e69cfa208aa93cdf24f694cd57abd",
+      "source_version": "aff990f1",
+      "content_hash": "e7e513f584b2dd64f777cc06f40bf836009e2e71925dd7920fb079e81b6edb26",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -249147,6 +249147,11 @@
           "number": 14084,
           "title": "[Server] Require admin role for GraphQL database reset and MeshSync flush",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14302,
+          "title": "test(mesheryctl): decode perf unmarshal-error fixtures into values for Go 1.27",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249154,7 +249159,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T01:24:08.910Z",
+      "verified_at": "2026-12-16T03:52:37.036Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249208,10 +249213,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "9609bfc4",
-      "content_hash": "053928aacd6ceb23f284bef730c70edf8070a9dd3ecf6985ed9e21c1b7349034",
+      "source_version": "aff990f1",
+      "content_hash": "edc14c6890ada70daac7f0c77b3c6193f78791d5a507158bf4aa6223927dd60d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T01:24:10.250Z"
+      "persisted_at": "2026-12-16T03:52:38.722Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -291514,10 +291519,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "4ded9e6a",
-      "content_hash": "c0e0f4b286bc40d777a86566e08a4dbbba37ad1b1292df1951c45285dcd24838",
+      "source_version": "aff990f1",
+      "content_hash": "906fa10862e7d678a51dfa6b196f8cdf56dd21d934a6ea16c49c5a8ba3a0ee48",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T02:28:54.561Z"
+      "persisted_at": "2026-12-16T03:52:38.336Z"
     },
     "rule-8954": {
       "learning_id": "rule-8954",
@@ -291589,9 +291594,9 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "a45cc6c2c594484faf22a84b8001ae1a91a0affec68301670446015db2998702",
+      "content_hash": "1d6f9b0fe4d187371a273ee9061dfc2fc902ffae5d5760fca951ebccb4f5d6dc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T02:29:00.320Z"
+      "persisted_at": "2026-12-16T03:52:42.741Z"
     },
     "rule-8955": {
       "learning_id": "rule-8955",
@@ -456620,13 +456625,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FBU1-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HFMU-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "7bca1b1dfe17945cd8043c2cc61dd502d1c3002fa9ad1fa3c00576fb2d0fc3cb",
+      "content_hash": "370e3ac573c631b6046e08318cc2abf4a230e93ea7edc9dd3294e83479667614",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T01:03:11.018Z"
+      "persisted_at": "2026-12-16T03:52:46.972Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -509053,6 +509058,32 @@
       "content_hash": "68fe3eda317e138afde2e0b07cf38e412d8c1c3ed800bf1d494644eb07a08ad5",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T03:40:31.166Z"
+    },
+    "rule-14302": {
+      "learning_id": "rule-14302",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14302,
+      "title": "test(mesheryctl): decode perf unmarshal-error fixtures into values for Go 1.27",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "aff990f1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T03:52:37.036Z"
+    },
+    "candidate_directive-test-mesheryctl-decode-perf-unmarshal-error-fixtures-into-values-for-go-1-27": {
+      "item_id": "candidate_directive-test-mesheryctl-decode-perf-unmarshal-error-fixtures-into-values-for-go-1-27",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HC1A-test-mesheryctl-decode-perf-unmarshal-error-fixtures-into-values-for-go-1-27.md",
+      "title": "test(mesheryctl): decode perf unmarshal-error fixtures into values for Go 1.27",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9cb907d64e0f95abbaf07d475e89cb63156b27b564d8d220384d5d438664e442",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T03:52:42.287Z"
     }
   },
   "ai-builder-brain": {
