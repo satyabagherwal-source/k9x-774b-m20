@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-FY1Y",
-    "timestamp": "2026-12-14T18:16:05.158Z",
-    "repository": "kumahq/kuma",
-    "learningId": "learn-github-kumahq-kuma",
-    "contentHash": "7ccfdfe3b7b8869c22f6a7c662ccf12c734c9ae144be9196323af8bbee2328f3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-FZK1",
-    "timestamp": "2026-12-14T18:16:07.105Z",
-    "repository": "DefGuard/defguard",
-    "learningId": "learn-github-defguard-defguard",
-    "contentHash": "a417a54f45ecfed449659433d4a7ee788bea3b5830320ae1e96c60ddb438a263",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-G0MB",
-    "timestamp": "2026-12-14T18:16:08.483Z",
-    "repository": "crate/crate",
-    "learningId": "learn-github-crate-crate",
-    "contentHash": "f68c034882e4b38a5029c820114a5dfbe63c8867a9fca4e317128fd5a1b98d72",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-345A",
     "timestamp": "2026-12-14T18:34:06.142Z",
     "repository": "jacklandrin/OnlySwitch",
@@ -7490,6 +7445,51 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "49aab20dbc3d57149196729e68c7b834806ebc2f8607c69b5a2e6ca7d2450f03",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-QR0U",
+    "timestamp": "2026-12-16T18:55:49.326Z",
+    "repository": "LiquidAI/LFM3-1.7B-GGUF",
+    "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
+    "contentHash": "17c6327bfce3939449923a9a2b110c9bbc2052a176376935ae4fecd251729a03",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-QZLH",
+    "timestamp": "2026-12-16T18:56:00.437Z",
+    "repository": "siderolabs/talos",
+    "learningId": "learn-github-siderolabs-talos",
+    "contentHash": "9d833a782ff89af17b2153f4867fdb5c57c3b2feb9f1db60192cf46444165deb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-R0OO",
+    "timestamp": "2026-12-16T18:56:01.848Z",
+    "repository": "microsoft/agent-governance-toolkit",
+    "learningId": "learn-github-microsoft-agent-governance-toolkit",
+    "contentHash": "f185d72fe8bdfc65571bcb394d081cf3547d4985b7817c5af0db263e06f5ac8e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

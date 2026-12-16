@@ -19536,3 +19536,6 @@ Every entry in this ledger must capture:
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `d82a58ba` | Multi-dimensional audit evidence | 2026-12-16T18:41:50.971Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `7fd32d35` | Multi-dimensional audit evidence | 2026-12-16T18:41:57.314Z |
 | `learn-dom-k-354850f2` | `project://loft-sh-vcluster` | `d82a58ba` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md` | 2026-12-16T18:42:35.800Z |
+| `learn-huggingface-liquidai-lfm3-1-7b-gguf` | `https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-16T18:55:49.331Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `1e37270b` | Multi-dimensional audit evidence | 2026-12-16T18:56:00.442Z |
+| `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `b455f4ea` | Multi-dimensional audit evidence | 2026-12-16T18:56:01.853Z |

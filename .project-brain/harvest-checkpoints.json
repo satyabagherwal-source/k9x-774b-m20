@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T18:41:57.324Z",
+  "last_updated": "2026-12-16T18:56:01.864Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3321,14 +3321,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-agent-governance-toolkit",
-      "content_hash": "f37f3ca48392a14bf22eb9ceb12a435641f175333265bd76d33377c184a6508f",
-      "verified_at": "2026-12-15T21:09:15.007Z",
+      "content_hash": "f185d72fe8bdfc65571bcb394d081cf3547d4985b7817c5af0db263e06f5ac8e",
+      "verified_at": "2026-12-16T18:56:01.864Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T21:09:15.007Z"
+      "last_updated": "2026-12-16T18:56:01.864Z"
     },
     "SynaLinks/synalinks-skills": {
       "repository": "SynaLinks/synalinks-skills",
@@ -11121,14 +11121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "8475e52a3295f8976c53e08ff52178235b6591e8c2cdaf563775d39f5210d68e",
-      "verified_at": "2026-12-15T15:20:48.960Z",
+      "content_hash": "9d833a782ff89af17b2153f4867fdb5c57c3b2feb9f1db60192cf46444165deb",
+      "verified_at": "2026-12-16T18:56:00.451Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T15:20:48.960Z"
+      "last_updated": "2026-12-16T18:56:00.451Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",
@@ -17436,14 +17436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
-      "content_hash": "84dd1a1bfba418a903bef219939428636fa1c10b439599e70b4821dbe52ac317",
-      "verified_at": "2026-12-08T14:57:28.663Z",
+      "content_hash": "17c6327bfce3939449923a9a2b110c9bbc2052a176376935ae4fecd251729a03",
+      "verified_at": "2026-12-16T18:55:49.349Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T14:57:28.663Z"
+      "last_updated": "2026-12-16T18:55:49.349Z"
     },
     "speridlabs/idol": {
       "repository": "speridlabs/idol",

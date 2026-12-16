@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T18:42:46.072Z",
+  "last_updated": "2026-12-16T18:56:10.997Z",
   "total_records": 4233,
   "domains": {
     "A": {
@@ -10723,8 +10723,8 @@
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "repository": "microsoft/agent-governance-toolkit",
-      "content_hash": "a75cefe0f6fdbb16083ecd0ff4ccabacead40a9e01307e2025394cbc339114f6",
-      "created_at": "2026-12-15T21:09:15.900Z"
+      "content_hash": "5acacfbdfe876a43c95416b3a9ef30da443111f771ac1d43746381b4a68c1d68",
+      "created_at": "2026-12-16T18:56:02.586Z"
     },
     "DOM-D-21095CB7": {
       "record_id": "DOM-D-21095CB7",
@@ -10783,8 +10783,8 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-learnings-architecture-intelligence-microsoft.md",
       "repository": "microsoft-agent-governance-toolkit-learnings",
-      "content_hash": "4f2a674fceb2c1542c15212dc0c7a87389cdf01e94b5f97d8b668865a730f6c9",
-      "created_at": "2026-12-15T21:10:10.212Z"
+      "content_hash": "cb724d75e99ebc33ea578d689ece4124f510c1a3f224661866f9a50387795e2e",
+      "created_at": "2026-12-16T18:56:10.997Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -14938,8 +14938,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "4652af8b263c9f79ad2a95391c762d5270e105c0403248c365d58f34cda5cbfa",
-      "created_at": "2026-12-15T15:20:49.885Z"
+      "content_hash": "812f5090e659d1797fe8fd3265bfbdf03aa366b61eb2c1dbdf627d5e63cc99db",
+      "created_at": "2026-12-16T18:56:01.336Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -15060,8 +15060,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "05d704564fb5660579a19588eddb7d8a072d0bd00b839c2e67b4b469e4310ecd",
-      "created_at": "2026-12-15T15:21:01.676Z"
+      "content_hash": "331518638111daac66d4a7fc9d63f8f6c8ecedd27d97b87a29d6e10f975e5f43",
+      "created_at": "2026-12-16T18:56:09.615Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -28053,8 +28053,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-1.7B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-gguf-research-knowledge-intelligence-liquidai-lfm3-1-7b-gg.md",
       "repository": "LiquidAI/LFM3-1.7B-GGUF",
-      "content_hash": "0a41a72009fbf5b9dc33376fd04c67d5c9188e2d03c8bf476914774325728bf2",
-      "created_at": "2026-12-08T14:57:28.958Z"
+      "content_hash": "ef8ac85fb34baf6bb5f0b109a18d24d5036ec3d5588062ba8fac6ec11602063c",
+      "created_at": "2026-12-16T18:55:49.732Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-gguf-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-gguf-learnings-core-invari",
@@ -28062,8 +28062,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-1.7b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-gguf-learnings-research-knowledge-intelligence-hf-liquidai.md",
       "repository": "hf-liquidai-lfm3-1.7b-gguf-learnings",
-      "content_hash": "9c622ab41d4e36ad6a92ee22650837e732017c42a12dcb09cac8a598c881749b",
-      "created_at": "2026-12-08T14:57:49.047Z"
+      "content_hash": "1dc2cc9280d8e0913426a3318bff1f897c75a194c19cd114ce5cebb201906ccb",
+      "created_at": "2026-12-16T18:56:06.638Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-query-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-query-core-invariants",

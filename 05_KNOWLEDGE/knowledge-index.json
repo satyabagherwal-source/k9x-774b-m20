@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T18:42:46.072Z",
+  "last_updated": "2026-12-16T18:56:11.552Z",
   "total_verified_learnings": 9335,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36853,
+  "total_items": 36856,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113414,10 +113414,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "9a34cb44",
-      "content_hash": "a75cefe0f6fdbb16083ecd0ff4ccabacead40a9e01307e2025394cbc339114f6",
+      "source_version": "b455f4ea",
+      "content_hash": "5acacfbdfe876a43c95416b3a9ef30da443111f771ac1d43746381b4a68c1d68",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T21:09:15.900Z"
+      "persisted_at": "2026-12-16T18:56:02.586Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit",
@@ -113426,10 +113426,10 @@
       "relative_path": "12_DECISIONS/ADR-microsoft-agent-governance-toolkit-adr-subsystem-boundary-modular-decoupling-in-.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft/agent-governance-toolkit",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "9a34cb44",
-      "content_hash": "7010c52d6f67917cadb789810ffea5d5ea00adc722c2bf42ddcea8ee9a70367f",
+      "source_version": "b455f4ea",
+      "content_hash": "fd869132fa8a0462e5aa15c12e8eafc462eafab3b5cbac98d6f5c002b6483719",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T21:09:16.289Z"
+      "persisted_at": "2026-12-16T18:56:02.876Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too",
@@ -113439,9 +113439,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for microsoft-agent-governance-toolkit-learnings",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "4151d6a9dc7713bf8f7116754bfe5e8109a26404db43eacc3db69a75cabd5191",
+      "content_hash": "6e08c2df0ce8812e80acaddda2b2ef62bbff66aae41710549e983e8e47800bf6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T21:10:10.986Z"
+      "persisted_at": "2026-12-16T18:56:11.552Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari",
@@ -113463,9 +113463,9 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f2a674fceb2c1542c15212dc0c7a87389cdf01e94b5f97d8b668865a730f6c9",
+      "content_hash": "cb724d75e99ebc33ea578d689ece4124f510c1a3f224661866f9a50387795e2e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T21:10:10.212Z"
+      "persisted_at": "2026-12-16T18:56:10.997Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit-": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit-",
@@ -113475,9 +113475,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft-agent-governance-toolkit-learnings",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee8cdd19a6fe35c18d24f4eaadde5c5b6ae3cd6f1ad220580ce87a55b906d0b6",
+      "content_hash": "940a17796a4779ba345192774054c423439e12dc27e4619ae76e1203a52e0761",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T21:10:10.615Z"
+      "persisted_at": "2026-12-16T18:56:11.290Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -227780,8 +227780,8 @@
       "slug": "siderolabs-talos",
       "platform": "github",
       "source_url": "https://github.com/siderolabs/talos",
-      "source_version": "e7a7d5c8",
-      "content_hash": "8475e52a3295f8976c53e08ff52178235b6591e8c2cdaf563775d39f5210d68e",
+      "source_version": "1e37270b",
+      "content_hash": "9d833a782ff89af17b2153f4867fdb5c57c3b2feb9f1db60192cf46444165deb",
       "dossier_path": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "promoted_rules": [
@@ -227919,6 +227919,11 @@
           "number": 14183,
           "title": "report restart pending for deferred VM profile edits",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14468,
+          "title": "seed disk image GUIDs with the UKI digest",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227926,7 +227931,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T15:20:48.500Z",
+      "verified_at": "2026-12-16T18:55:59.907Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227968,10 +227973,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "repository": "siderolabs/talos",
-      "source_version": "e7a7d5c8",
-      "content_hash": "4652af8b263c9f79ad2a95391c762d5270e105c0403248c365d58f34cda5cbfa",
+      "source_version": "1e37270b",
+      "content_hash": "812f5090e659d1797fe8fd3265bfbdf03aa366b61eb2c1dbdf627d5e63cc99db",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T15:20:49.885Z"
+      "persisted_at": "2026-12-16T18:56:01.336Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos",
@@ -227980,10 +227985,10 @@
       "relative_path": "08_VERIFICATION/siderolabs-talos-verification-protocol-empirical-defect-shield-for-siderolabs-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs/talos",
       "repository": "siderolabs/talos",
-      "source_version": "43c3fa20",
-      "content_hash": "1124fe55ddbbb7f879024375c836a3ac4f8d8feead58c1fd10f93db93f5c23ff",
+      "source_version": "1e37270b",
+      "content_hash": "feb7238b06d80852fd64e0d9d7778a865a27bee26afb7f6e27cfc603f23439aa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T11:48:25.952Z"
+      "persisted_at": "2026-12-16T18:56:01.843Z"
     },
     "learn-github-trufflesecurity-trufflehog": {
       "learning_id": "learn-github-trufflesecurity-trufflehog",
@@ -228671,9 +228676,9 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "repository": "siderolabs-talos-learnings",
       "source_version": "HEAD",
-      "content_hash": "05d704564fb5660579a19588eddb7d8a072d0bd00b839c2e67b4b469e4310ecd",
+      "content_hash": "331518638111daac66d4a7fc9d63f8f6c8ecedd27d97b87a29d6e10f975e5f43",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T15:21:01.676Z"
+      "persisted_at": "2026-12-16T18:56:09.615Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos-learnings",
@@ -228683,9 +228688,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs-talos-learnings",
       "repository": "siderolabs-talos-learnings",
       "source_version": "HEAD",
-      "content_hash": "a1169eb598406f422ea1ce44139803f9830e1ef045de902aca27afb040c9b12d",
+      "content_hash": "bd9413c6aabfe1b83c21bbd3c5b285841a567143db72d2bff1441ecf66edd59d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T15:21:02.045Z"
+      "persisted_at": "2026-12-16T18:56:09.900Z"
     },
     "learn-huggingface-bigscience-bloom": {
       "learning_id": "learn-huggingface-bigscience-bloom",
@@ -286166,7 +286171,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
       "source_version": "hf-liquidai-lfm3-1.7b-gguf",
-      "content_hash": "84dd1a1bfba418a903bef219939428636fa1c10b439599e70b4821dbe52ac317",
+      "content_hash": "17c6327bfce3939449923a9a2b110c9bbc2052a176376935ae4fecd251729a03",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-gguf-learnings.md",
       "promoted_rules": [],
@@ -286175,7 +286180,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T14:57:28.333Z",
+      "verified_at": "2026-12-16T18:55:48.911Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286192,9 +286197,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-1.7B-GGUF Core Invariants",
       "repository": "LiquidAI/LFM3-1.7B-GGUF",
       "source_version": "hf-liquidai-lfm3-1.7b-gguf",
-      "content_hash": "0a41a72009fbf5b9dc33376fd04c67d5c9188e2d03c8bf476914774325728bf2",
+      "content_hash": "ef8ac85fb34baf6bb5f0b109a18d24d5036ec3d5588062ba8fac6ec11602063c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T14:57:28.958Z"
+      "persisted_at": "2026-12-16T18:55:49.732Z"
     },
     "rule-8870": {
       "learning_id": "rule-8870",
@@ -286230,9 +286235,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-1.7b-gguf-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-1.7b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c622ab41d4e36ad6a92ee22650837e732017c42a12dcb09cac8a598c881749b",
+      "content_hash": "1dc2cc9280d8e0913426a3318bff1f897c75a194c19cd114ce5cebb201906ccb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T14:57:49.047Z"
+      "persisted_at": "2026-12-16T18:56:06.638Z"
     },
     "learn-github-saffsanity-sill": {
       "learning_id": "learn-github-saffsanity-sill",
@@ -516178,6 +516183,44 @@
       "content_hash": "67d442b87a206e39906af2e050776fdd8a5108d7393e2a3a1ac062271bb0db7c",
       "domain_letter": "K",
       "persisted_at": "2026-12-16T18:42:36.865Z"
+    },
+    "rule-14468": {
+      "learning_id": "rule-14468",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14468,
+      "title": "seed disk image GUIDs with the UKI digest",
+      "source_url": "https://github.com/siderolabs/talos",
+      "source_version": "1e37270b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T18:55:59.907Z"
+    },
+    "candidate_directive-seed-disk-image-guids-with-the-uki-digest": {
+      "item_id": "candidate_directive-seed-disk-image-guids-with-the-uki-digest",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R6E5-seed-disk-image-guids-with-the-uki-digest.md",
+      "title": "seed disk image GUIDs with the UKI digest",
+      "repository": "siderolabs-talos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "375a69c8371a9579c19d6eabe900f953f7cf596d4679b26d5c4d9e2439a9eab2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T18:56:09.246Z"
+    },
+    "candidate_directive-test-control-plane-cover-newline-separated-exec-xp_cmdshell-sp_-denial-in-sql": {
+      "item_id": "candidate_directive-test-control-plane-cover-newline-separated-exec-xp_cmdshell-sp_-denial-in-sql",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R7GC-test-control-plane-cover-newline-separated-exec-xp_cmdshell-sp_-denial-in-sql.md",
+      "title": "test(control-plane): cover newline-separated EXEC xp_cmdshell/sp_* denial in SQL",
+      "repository": "microsoft-agent-governance-toolkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0710846cbd9e15d08df70f710be70c1dc7559c6eb8a09720226a16c31bc81616",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T18:56:10.620Z"
     }
   },
   "ai-builder-brain": {

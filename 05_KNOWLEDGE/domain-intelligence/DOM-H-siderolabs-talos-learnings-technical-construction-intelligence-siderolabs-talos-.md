@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T15:21:01.056Z",
+  "timestamp": "2026-12-16T18:56:09.074Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-siderolabs-talos-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [siderolabs-talos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T15:21:01.056Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T18:56:09.074Z`  
 > **Learning ID**: `LEARN-EVO-siderolabs-talos-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 57%
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from siderolabs-talos-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source**: github ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
-> **Source Version**: `e7a7d5c8`  
+> **Source Version**: `1e37270b`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T15:20:46.852Z  
+> **Timestamp**: 2026-12-16T18:55:58.636Z  
 > **Learning ID**: `learn-github-siderolabs-talos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T15:20:46.845Z  
+> **Harvest Timestamp**: 2026-12-16T18:55:58.631Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Talos Linux is a modern Linux distribution built for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11694 stars
+- **Stars / Engagement**: 11705 stars
 
 ---
 
@@ -1920,11 +1920,11 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15302** (2026-12-14): **fix: bump default open file limit for containers**
-  *Symptoms*: Resolves: https://github.com/siderolabs/talos/issues/15301  Containers declared via ContainerConfig inherited containerd's default `RLIMIT_NOFILE` of 1024, which is too low for general purpose workloads.  Set `RLIMIT_NOFILE` to 1048576 (soft and hard) for them, matching the limit Kubernetes pods and extension services already get. The value stays within the default fs.nr_open. 
+- **Issue #15322** (2026-12-16): **refactor: drop k8s.io/utils from machinery**
+  *Symptoms*: Machinery validates CPU partition and virtual machine pin lists with k8s.io/utils/cpuset, which made it depend on a Kubernetes module.  Copy the set operations machinery uses into an internal package, as pkg/machinery/labels does for label validation. The exported helpers now take and return CPU ID slices or canonical list strings, so no set type leaves machinery. machined keeps k8s.io/utils/cpuset and converts at the call sites.
 
-- **Issue #15301** (2026-12-14): **Bump default ulimit for containers**
-  *Symptoms*: Currently Talos Containers get the default OCI ulimit of 1024:  ```yaml apiVersion: v1alpha1 kind: ContainerConfig name: limits-check image: docker.io/library/busybox:1.37 entrypoint:   - /bin/sh   - -c args:   - |     echo "== /proc/self/limits =="; cat /proc/self/limits     echo "== ulimit -n / -u =="; ulimit -n; ulimit -u     echo "== cgroup pids.max =="; cat /sys/fs/cgroup/pids.max 2>/dev/null || echo n/a     echo "== parent pids.max =="; cat /sys/fs/cgroup/../pids.max 2>/dev/null || echo n/a     exec sleep 3600 ```   ```sh == /proc/self/limits ==  Limit                     Soft Limit           Hard Limit           Units  Max cpu time              unlimited            unlimited            seconds  Max file size             unlimited            unlimited            bytes  Max data size             unlimited            unlimited            bytes  Max stack size            8388608              unlimited            bytes  Max core file size        0                    unlimited            bytes  Max resident set          unlimited            unlimited            bytes  Max processes             30673                30673                processes  Max open files            1024                 1024                 files  Max locked memory         8388608              8388608              bytes  Max address space         unlimited            unlimited            bytes  Max file locks            unlimited            unlimited            locks  Max pending signals       30673    
+- **Issue #15317** (2026-12-16): **Enable CONFIG_I2C_CHARDEV=m (i2c-dev) on amd64 kernel**
+  *Symptoms*: ## Feature Request  ### Description  Please enable `CONFIG_I2C_CHARDEV=m` (the `i2c-dev` kernel module) in the `amd64` Talos kernel config (`siderolabs/pkgs` `kernel/build/config-amd64`), matching `arm64` where `CONFIG_I2C_CHARDEV=y` is already enabled.  #### Use Case On `amd64` bare-metal appliances and NAS systems (such as the LincStation N1 / Intel N100, which drives its front-panel SATA/NVMe/network activity LEDs over Intel `i801_smbus` at I2C address `0x26`, as well as fan/LED/sensor controllers on other x86_64 appliances), the SMBus host controller driver (`i2c_i801` + `i2c_smbus`) is already included and loaded in Talos, exposing `/sys/bus/i2c/devices/i2c-0`.  However, because `CONFIG_I2C_CHARDEV` is unset on `amd64`, `/dev/i2c-*` device nodes cannot be created (`machine.kernel.modules: [{ name: i2c_dev }]` fails with `module not found`). When running with UEFI SecureBoot and Linux Kernel Lockdown enabled, direct userspace SMBus/PCI I/O port access (`ioperm` / PCI BAR writes) is also restricted by Lockdown, leaving no way to interact with I2C/SMBus peripherals from a workload without building and signing a custom kernel.  #### Proposed Change Set `CONFIG_I2C_CHARDEV=m` in `kernel/build/config-amd64` (so it has zero runtime footprint unless explicitly loaded via `machine.kernel.modules: [{ name: i2c_dev }]`).  #### Environment - Talos version: `v1.14.8` (`6.18.67-talos`, `amd64`, UEFI SecureBoot enabled) - Hardware: LincStation N1 (Intel N100, `8086:54a3` `i801_smbus`)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1941,720 +1941,854 @@ func ValidateMemoryManagerState(raw []byte, cfg MemoryManagerConfig, machine Mac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a4b82ad1` (2026-12-14)
-**Commit Message**: fix: report restart pending for deferred VM profile edits
+### Incident Patch 1: `31a1325a` (2026-12-15)
+**Commit Message**: feat: seed disk image GUIDs with the UKI digest
 
-A hardware-profile-only edit is deferred to the next cold boot, but
-VirtualMachineStatus stayed Ready with nothing to show the running
-domain was still on the old definition.
+Derive the disk GUID, partition GUIDs and filesystem UUIDs of disk
+images in a namespace which is the SHA-256 digest of the UKI, so the
+images stay reproducible, but differ across Talos versions, kernel
+arguments and extension sets. This lets Talos tell apart disks created
+from different images (e.g. a host and its Talos guests).
 
-- Expose the definition digest recorded in libvirt metadata as
-  VirtualMachineDomainStatus.definition
-- Set VirtualMachineStatus.restartPending when a running, Ready VM
-  differs from the live DomainSpec; add "Restart Pending" column
+Gated by an imager quirk for Talos >= 1.16; older versions keep the
+label-only GUIDs.
 
-Stage stays Ready: forced reboot, the path that applies the edit,
-is refused unless Ready.
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-Signed-off-by: Mateusz Urbanek <[REDACTED_EMAIL]>
-
-**File**: `api/resource/definitions/hypervisor/hypervisor.proto` (modified, +5/-0)
+**File**: `cmd/installer/pkg/install/imageguid/imageguid.go` (added, +47/-0)
 ```diff
-@@ -202,6 +202,8 @@ message VirtualMachineDomainStatusSpec {
-   uint64 memory_ki_b = 6;
-   uint32 vcp_us = 7;
-   repeated VirtualMachineGuestInterfaceSpec interfaces = 8;
-+  // Definition is the digest of the definition Talos started the domain from, empty when unowned.
-+  string definition = 9;
- }
- 
- // VirtualMachineFirmwareSpec describes firmware selection without host firmware paths.
-@@ -338,6 +340,9 @@ message VirtualMachineStatusSpec {
-   string observed_generation = 6;
-   // StateSince is when PowerState or Stage last changed: how long the VM has been in its current state.
-   google.protobuf.Timestamp state_since = 7;
-+  // RestartPending reports that the running domain was started from an older definition, which
-+  // differs only in its hardware profile: the change applies at the next cold boot.
-+  bool restart_pending = 8;
- }
- 
- // VirtualMachineVCPUPinSpec pins one guest vCPU to a host CPU list.
-```
-
-**File**: `internal/app/machined/pkg/controllers/hypervisor/virtual_machine_domain_status.go` (modified, +1/-0)
-```diff
-@@ -331,6 +331,7 @@ func (ctrl *VirtualMachineDomainStatusController) observeDomain(ctx context.Cont
- 	status.MaxMemoryKiB = info.MaxMemoryKiB
- 	status.MemoryKiB = info.MemoryKiB
- 	status.VCPUs = info.VCPUs
-+	status.Definition = info.Definition
- 
- 	switch libvirt.DomainState(info.State) {
- 	case libvirt.DomainRunning, libvirt.DomainBlocked:
-```
-
-**File**: `internal/app/machined/pkg/controllers/hypervisor/virtual_machine_status.go` (modified, +18/-0)
-```diff
-@@ -249,6 +249,7 @@ func (ctrl *VirtualMachineStatusController) reconcile(ctx context.Context, runti
- 
- 		status := composeVirtualMachineStatus(&effective, stopMode, name, released, machineUUID, machineErr, renderErr, byName[name])
- 		setVirtualMachineStatusGeneration(&status, &effective, generation, definition, rendered)
-+		status.RestartPending = restartPending(&status, definition, byName[name], libvirtdomain.Domain{Name: name, UUID: libvirtdomain.UUID(machineUUID, name)})
- 
- 		now := time.Now()
- 
-@@ -287,6 +288,23 @@ func setVirtualMachineStatusGeneration(status *hypervisor.VirtualMachineStatusSp
- 	}
- }
- 
-+// restartPending reports a running, ready VM whose domain was started from a definition other than
-+// the live one. VirtualMachineController replaces a domain on any other difference, so on a ready VM
-+// this is a deferred hardware profile edit: it waits for a cold boot, which a graceful reboot is not.
-+// The stage stays ready, as a forced reboot (the way to apply it) requires.
-+func restartPending(status *hypervisor.VirtualMachineStatusSpec, definition *hypervisor.VirtualMachineDomainSpec,
-+	observed *hypervisor.VirtualMachineDomainStatus, domain libvirtdomain.Domain,
-+) bool {
-+	if status.Stage != hypervisorhelpers.VirtualMachineStageReady || status.PowerState != hypervisorhelpers.VirtualMachinePowerStateRunning ||
-+		definition == nil || observed == nil || observed.TypedSpec().Definition == "" {
-+		return false
+@@ -0,0 +1,47 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++// Package imageguid derives the namespace of the GUIDs and UUIDs of a Talos disk image.
++//
++// The GUIDs of a disk image (the disk GUID, the partition GUIDs and the filesystem UUIDs) are deterministic,
++// so that the image is reproducible. But they shouldn't be the same in every Talos disk image: Talos finds the disk
++// it was booted from by the boot partition GUID, and the disks created from different images should not share it
++// (e.g. the disk of a Talos host and the disks of its Talos guests).
++//
++// So the GUIDs are derived (see makefs.GUIDFromLabel) in a namespace which is the digest of the UKI: it is specific
++// to the Talos version, the kernel arguments and the set of system extensions.
++package imageguid
++
++import (
++	"crypto/sha256"
++	"fmt"
++	"io"
++	"os"
++
++	"github.com/google/uuid"
++)
++
++// version is mixed into the digest, it should be bumped if the digest changes in an incompatible way.
++const version = "talos-disk-image-guid-v1"
++
++// Namespace returns the namespace of the GUIDs of the disk image built with the UKI at the given path.
++func Namespace(ukiPath string) (uuid.UUID, error) {
++	f, err := os.Open(ukiPath)
++	if err != nil {
++		return uuid.Nil, fmt.Errorf("error opening the UKI: %w", err)
 +	}
 +
-+	desired, err := libvirtdomain.DefinitionDigest(domain, definition.TypedSpec().DomainXML)
++	defer f.Close() //nolint:errcheck
 +
-+	return err == nil && desired != observed.TypedSpec().Definition
++	h := sha256.New()
++
++	h.Write([]byte(version)) //nolint:errcheck
++
++	if _, err = io.Copy(h, f); err != nil {
++		return uuid.Nil, fmt.Errorf("error hashing the UKI: %w", err)
++	}
++
++	// the namespace is a UUID itself (version 8, custom hashing)
++	return uuid.NewHash(sha256.New(), uuid.Nil, h.Sum(nil), 8), nil
++}
+```
+
+**File**: `cmd/installer/pkg/install/imageguid/imageguid_test.go` (added, +59/-0)
+```diff
+@@ -0,0 +1,59 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++package imageguid_test
++
++import (
++	"io/fs"
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/google/uuid"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	"github.com/siderolabs/talos/cmd/installer/pkg/install/imageguid"
++)
++
++func writeUKI(t *testing.T, contents string) string {
++	t.Helper()
++
++	path := filepath.Join(t.TempDir(), "vmlinuz.efi")
++
++	require.NoError(t, os.WriteFile(path, []byte(contents), 0o644))
++
++	return path
 +}
 +
- // stateSince carries the previous transition time forward while the power state and stage hold,
- // so a changing error message or address list does not restart the clock.
- func stateSince(previous, next *hypervisor.VirtualMachineStatusSpec, now time.Time) time.Time {
-```
-
-**File**: `internal/app/machined/pkg/controllers/hypervisor/virtual_machine_status_test.go` (modified, +52/-0)
-```diff
-@@ -10,6 +10,7 @@ import (
- 	"net/netip"
- 	"os"
- 	"path/filepath"
-+	"strings"
- 	"sync/atomic"
- 	"testing"
- 	"time"
-@@ -572,6 +573,57 @@ func (s *VirtualMachineStatusSuite) TestRunningStatusWaitsForAMissingRenderedDef
- 	s.assertStatus(name, "running", hypervisorhelpers.VirtualMachineStagePending, "domain definition has not caught up")
- }
- 
-+func (s *VirtualMachineStatusSuite) TestRunningStatusReportsRestartPending() {
-+	const name = "deferred"
++func namespace(t *testing.T, ukiPath string) uuid.UUID {
++	t.Helper()
 +
-+	s.Create(newRenderableSpec(name, "running"))
-+	domain := libvirtdomain.Domain{Name: name, UUID: libvirtdomain.UUID(uuid.MustParse(machineUUID), name)}
-+	s.client.domains[name] = domain
++	ns, err := imageguid.Namespace(ukiPath)
++	require.NoError(t, err)
 +
-+	s.start()
-+	s.assertStatus(name, "running", hypervisorhelpers.VirtualMachineStageReady, "")
-+
-+	live, err := safe.StateGetByID[*hypervisor.VirtualMachineDomainSpec](s.Ctx(), s.State(), name)
-+	s.Require().NoError(err)
-+
-+	assertRestartPending := func(want bool) {
-+		s.Require().Eventually(func() bool {
-+			status, getErr := safe.StateGetByID[*hypervisor.VirtualMachineStatus](s.Ctx(), s.State(), name)
-+
-+			return getErr == nil && status.TypedSpec().Stage == hypervisorhelpers.VirtualMachineStageReady &&
-+				status.TypedSpec().RestartPending == want
-+		}, 5*time.Second, 10*time.Millisecond)
-+	}
-+
-+	// Started from the live definition: nothing to apply.
-+	s.client.mu.Lock()
-+	s.client.texts[name] = live.TypedSpec().DomainXML
-+	s.client.mu.Unlock()
-+
-+	s.events <- struct{}{}
-+
-+	assertRestartPending(false)
-+
-+	// Still running an older definition, as after a deferred profile edit: pending, yet ready, so
-+	// the forced reboot which applies it is not refused.
-+	s.client.mu.Lock()
-+	s.client.texts[name] = strings.Replace(live.TypedSpec().DomainXML, "</domain>", "<description>older</description></domain>", 1)
-+	s.client.mu.Unlock()
-+
-+	s.events <- struct{}{}
-+
-+	assertRestartPending(true)
-+
-+	// A cold boot from the live definition clears it.
-+	s.client.mu.Lock()
-+	s.client.texts[name] = live.TypedSpec().DomainXML
-+	s.client.mu.Unlock()
-+
-+	s.events <- struct{}{}
-+
-+	assertRestartPending(false)
++	return ns
 +}
 +
- func (s *VirtualMachineStatusSuite) TestRunningStatusWaitsForCurrentRenderedDefinition() {
- 	const name = "render-lag"
- 
++func TestNamespace(t *testing.T) {
++	t.Parallel()
++
++	reference := namespace(t, writeUKI(t, "uki"))
++
++	assert.NotEqual(t, uuid.Nil, reference)
++	assert.EqualValues(t, 8, reference.Version())
++
++	// the same UKI (at another path) gives the same namespace
++	assert.Equal(t, reference, namespace(t, writeUKI(t, "uki")))
++
++	// another UKI (Talos version, kernel arguments, extensions) gives another namespace
++	assert.NotEqual(t, reference, namespace(t, writeUKI(t, "another uki")))
++}
++
++func TestNamespaceNoUKI(t *testing.T) {
++	t.Parallel()
++
++	_, err := imageguid.Namespace(filepath.Join(t.TempDir(), "vmlinuz.efi"))
++	require.ErrorIs(t, err, fs.ErrNotExist)
++}
 ```
 
-**File**: `internal/app/machined/pkg/controllers/hypervisor/virtual_machine_test.go` (modified, +8/-1)
+**File**: `cmd/installer/pkg/install/install.go` (modified, +21/-8)
 ```diff
-@@ -132,7 +132,14 @@ func (c *domainClient) Info(domain libvirtdomain.Domain) (libvirtdomain.Info, er
- 		return libvirtdomain.Info{}, fmt.Errorf("domain %q disappeared", domain.Name)
+@@ -28,6 +28,7 @@ import (
+ 	"go.yaml.in/yaml/v4"
+ 	"golang.org/x/sys/unix"
+ 
++	"github.com/siderolabs/talos/cmd/installer/pkg/install/imageguid"
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/runtime"
+ 	bootloaderpkg "github.com/siderolabs/talos/internal/app/machined/pkg/runtime/v1alpha1/bootloader"
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/runtime/v1alpha1/bootloader/grub"
+@@ -956,10 +957,6 @@ func (i *Installer) getPartitionOptions(ctx context.Context, mode Mode, hostTalo
+ 		gptOptions = append(gptOptions, gpt.WithMarkPMBRBootable())
  	}
  
--	return libvirtdomain.Info{State: 1, MaxMemoryKiB: 1048576, MemoryKiB: 524288, VCPUs: 2}, nil
-+	info := libvirtdomain.Info{State: 1, MaxMemoryKiB: 1048576, MemoryKiB: 524288, VCPUs: 2}
-+
-+	// Like libvirt, report the definition the domain was last started from.
-+	if text, ok := c.texts[domain.Name]; ok {
-+		info.Definition, _ = libvirtdomain.DefinitionDigest(domain, text) //nolint:errcheck // unparsable text reads as unowned
-+	}
-+
-+	return info, nil
- }
+-	if mode == ModeImage {
+-		gptOptions = append(gptOptions, gpt.WithDiskGUID(makefs.GUIDFromLabel(diskImageLabel)))
+-	}
+-
+ 	quirk := quirks.New(i.options.Version)
  
- func (c *domainClient) GuestInterfaces(domain libvirtdomain.Domain) ([]libvirtdomain.GuestInterface, error) {
+ 	// boot partitions
+@@ -1013,11 +1010,27 @@ func (i *Installer) getPartitionOptions(ctx context.Context, mode Mode, hostTalo
+ 	}
+ 
+ 	if mode == ModeImage {
+-		partitions = xslices.Map(partitions, func(p partition.Options) partition.Options {
+-			partitionGUID := makefs.GUIDFromLabel(p.PartitionLabel)
++		// the GUIDs are unique for the UKI (Talos version, kernel arguments, extensions), but reproducible
++		//
++		// older Talos versions keep the GUIDs derived from the partition labels only (namespace uuid.Nil)
++		var namespace uuid.UUID
++
++		if quirk.UseSeededImageGUIDs() {
++			var err error
+ 
+-			// Generate deterministic partition GUID from label for reproducible images
+-			p.PartitionOpts = append(p.PartitionOpts, gpt.WithUniqueGUID(partitionGUID))
++			namespace, err = imageguid.Namespace(i.options.BootAssets.UKIPath)
++			if err != nil {
++				return nil, nil, fmt.Errorf("failed to derive the disk image GUID namespace: %w", err)
++			}
++		}
++
++		i.options.Printf("disk image GUID namespace: %s", namespace)
++
++		gptOptions = append(gptOptions, gpt.WithDiskGUID(makefs.GUIDFromLabel(namespace, diskImageLabel)))
++
++		partitions = xslices.Map(partitions, func(p partition.Options) partition.Options {
++			p.PartitionOpts = append(p.PartitionOpts, gpt.WithUniqueGUID(makefs.GUIDFromLabel(namespace, p.PartitionLabel)))
++			p.GUIDNamespace = namespace
+ 
+ 			return p
+ 		})
 ```
 
-**File**: `internal/integration/hypervisor/suite.go` (modified, +14/-0)
+**File**: `hack/release.toml` (modified, +10/-0)
 ```diff
-@@ -84,6 +84,20 @@ func (suite *LibvirtSuite) assertVirtualMachineStatus(ctx context.Context, name
- 	)
+@@ -26,6 +26,16 @@ Kubernetes: 1.38.0-rc.1
+ Linux 7.3.9
+ 
+ Talos is built with Go 1.27.5.
++"""
++
++    [notes.20_disk_image_guids]
++        title = "Disk Image GUIDs"
++        description = """\
++Starting with Talos 1.16, the disk GUID, the partition GUIDs and the filesystem UUIDs of Talos disk images are derived from the UKI
++(so they depend on the Talos version, kernel arguments and system extensions) instead of being the same in every disk image.
++Disk images for older Talos versions built with the new imager keep the old GUIDs.
++The images are still reproducible: the same inputs produce the same image.
++This lets Talos tell apart the disks created from different images, e.g. the disk of a host and the disks of its Talos guests.
+ """
+ 
+     [notes.20_trustd_listen_addresses]
+```
+
+**File**: `internal/pkg/partition/format.go` (modified, +5/-1)
+```diff
+@@ -9,6 +9,7 @@ import (
+ 	"context"
+ 	"fmt"
+ 
++	"github.com/google/uuid"
+ 	"github.com/siderolabs/go-blockdevice/v2/block"
+ 
+ 	"github.com/siderolabs/talos/pkg/machinery/constants"
+@@ -25,6 +26,9 @@ type FormatOptions struct {
+ 	Force               bool
+ 	UnsupportedFSOption bool
+ 	Reproducible        bool
++
++	// GUIDNamespace is the namespace of the filesystem UUID of a reproducible filesystem, see makefs.GUIDFromLabel.
++	GUIDNamespace uuid.UUID
  }
  
-+// assertRestartPending checks a running, ready VM reports whether a deferred definition change waits
-+// for its next cold boot. Stage stays ready either way: a forced reboot, which applies it, requires that.
-+func (suite *LibvirtSuite) assertRestartPending(ctx context.Context, name string, pending bool) {
-+	suite.T().Helper()
+ // FormatOption to control options.
+@@ -100,7 +104,7 @@ func Format(ctx context.Context, devname string, t *FormatOptions, talosVersion
+ 	}
+ 
+ 	if t.Reproducible {
+-		opts = append(opts, makefs.WithReproducible(true))
++		opts = append(opts, makefs.WithReproducible(true), makefs.WithGUIDNamespace(t.GUIDNamespace))
+ 	}
+ 
+ 	if t.SectorSize > 0 {
+```
+
+**File**: `pkg/machinery/imager/quirks/quirks.go` (modified, +18/-0)
+```diff
+@@ -424,3 +424,21 @@ func (q Quirks) UseGRUBBootDiskPrefix() bool {
+ 
+ 	return q.v.GTE(minVersionGRUBBootDiskPrefix)
+ }
 +
-+	rtestutils.AssertResource(ctx, suite.T(), suite.Client.State(), name,
-+		func(status *hypervisor.VirtualMachineStatus, asrt *assert.Assertions) {
-+			asrt.Equal(hypervisorhelpers.VirtualMachinePowerStateRunning, status.TypedSpec().PowerState)
-+			asrt.Equal(hypervisorhelpers.VirtualMachineStageReady, status.TypedSpec().Stage)
-+			asrt.Equal(pending, status.TypedSpec().RestartPending)
++var minVersionSeededImageGUIDs = semver.MustParse("1.16.0")
++
++// UseSeededImageGUIDs returns true if the GUIDs of the disk image (the disk GUID, the partition GUIDs
++// and the filesystem UUIDs) should be seeded with the digest of the UKI.
++//
++// The GUIDs are still deterministic (so the image is reproducible), but they are different for different
++// Talos versions, kernel arguments and system extensions.
++//
++// Older Talos versions keep the GUIDs derived from the partition labels only (the same in every disk image).
++func (q Quirks) UseSeededImageGUIDs() bool {
++	// if the version doesn't parse, we assume it's latest Talos
++	if q.v == nil {
++		return true
++	}
++
++	return q.v.GTE(minVersionSeededImageGUIDs)
++}
+```
+
+**File**: `pkg/machinery/imager/quirks/quirks_test.go` (modified, +36/-0)
+```diff
+@@ -447,3 +447,39 @@ func TestUseGRUBBootDiskPrefix(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestUseSeededImageGUIDs(t *testing.T) {
++	t.Parallel()
++
++	for _, test := range []struct {
++		version string
++
++		expected bool
++	}{
++		{
++			version:  "1.16.0",
++			expected: true,
 +		},
-+	)
-+}
++		{
++			version:  "1.16.0-alpha.0",
++			expected: true,
++		},
++		{
++			expected: true,
++		},
++		{
++			version:  "1.15.2",
++			expected: false,
++		},
++		{
++			version:  "1.14.3",
++			expected: false,
++		},
++	} {
++		t.Run(test.version, func(t *testing.T) {
++			t.Parallel()
 +
- func (suite *LibvirtSuite) assertNoDomain(node, name string) {
- 	suite.T().Helper()
- 
++			assert.Equal(t, test.expected, quirks.New(test.version).UseSeededImageGUIDs())
++		})
++	}
++}
 ```
 
-**File**: `internal/integration/hypervisor/virtual_machine_alpine.go` (modified, +21/-6)
+**File**: `pkg/makefs/btrfs.go` (modified, +1/-1)
 ```diff
-@@ -241,7 +241,7 @@ func (suite *AlpineSuite) TestAlpineProfileSwitch() {
+@@ -76,7 +76,7 @@ func BTRFS(ctx context.Context, partname string, setters ...Option) error {
+ 			return errors.New("label must be set for reproducible BTRFS filesystem")
  		}
- 	})
  
--	assertProjected := func(profile builtinProfile, power string) {
-+	assertProjected := func(profile builtinProfile, power string) string {
- 		suite.T().Helper()
+-		partitionGUID := GUIDFromLabel(opts.Label)
++		partitionGUID := GUIDFromLabel(opts.GUIDNamespace, opts.Label)
  
- 		rtestutils.AssertResource(nodeCtx, suite.T(), suite.Client.State(), name,
-@@ -251,12 +251,16 @@ func (suite *AlpineSuite) TestAlpineProfileSwitch() {
- 				asrt.EqualValues(cpuCount, spec.TypedSpec().CPU.Count)
- 				asrt.EqualValues(memoryBytes, spec.TypedSpec().Memory.Size)
- 			})
-+
-+		var renderedXML string
-+
- 		rtestutils.AssertResource(nodeCtx, suite.T(), suite.Client.State(), name,
- 			func(spec *hypervisor.VirtualMachineDomainSpec, asrt *assert.Assertions) {
- 				asrt.Equal(power, spec.TypedSpec().PowerState)
-+				renderedXML = spec.TypedSpec().DomainXML
- 
- 				var domain libvirtxml.Domain
--				if !asrt.NoError(domain.Unmarshal(spec.TypedSpec().DomainXML)) || !asrt.NotNil(domain.OS) ||
-+				if !asrt.NoError(domain.Unmarshal(renderedXML)) || !asrt.NotNil(domain.OS) ||
- 					!asrt.NotNil(domain.OS.Type) || !asrt.NotNil(domain.CPU) {
- 					return
- 				}
-@@ -274,6 +278,8 @@ func (suite *AlpineSuite) TestAlpineProfileSwitch() {
- 					asrt.Nil(domain.CPU.Model)
- 				}
- 			})
-+
-+		return renderedXML
- 	}
- 
- 	readLive := func() libvirtxml.Domain {
-@@ -289,7 +295,7 @@ func (suite *AlpineSuite) TestAlpineProfileSwitch() {
- 		return domain
- 	}
- 
--	assertProjected(arch.profile("host"), "running")
-+	bootXML := assertProjected(arch.profile("host"), "running")
- 
- 	console := suite.loginAlpineConsole(nodeCtx, name)
- 	consoles := make([]*alpineConsole, 0, 4)
-@@ -305,6 +311,8 @@ func (suite *AlpineSuite) TestAlpineProfileSwitch() {
- 		}
- 	}()
- 
-+	suite.assertRestartPending(nodeCtx, name, false)
-+
- 	initial := readLive()
- 	suite.Require().NotEmpty(initial.UUID)
- 	suite.Require().EqualValues(cpuCount, initial.VCPU.Value)
-@@ -320,10 +328,12 @@ func (suite *AlpineSuite) TestAlpineProfileSwitch() {
- 
- 		doc.ProfileConfig = &next.name
- 		suite.PatchMachineConfig(nodeCtx, doc)
--		assertProjected(next, "running")
--		// Desired XML moved ahead; QEMU must still be the original domain.
-+
-+		desiredXML := assertProjected(next, "running")
-+		// On arm64, host and passthrough render the same hardware.
- 		suite.Require().Equal(beforeID, suite.runVirsh(node, "domid", name))
- 		suite.Require().Equal(beforeXML, suite.runVirsh(node, "dumpxml", name))
-+		suite.assertRestartPending(nodeCtx, name, desiredXML != bootXML)
- 		suite.assertAlpineCPU(console, arch)
- 		stillBootID, stillMarker := suite.alpineProfileBootIdentity(console)
- 		suite.Require().Equal(bootID, stillBootID)
-@@ -338,8 +348,11 @@ func (suite *AlpineSuite) TestAlpineProfileSwitch() {
- 
- 		doc.PowerStateConfig = hypervisorhelpers.PowerStateRunning
- 		suite.PatchMachineConfig(nodeCtx, doc)
--		assertProjected(next, "running")
-+
-+		bootXML = assertProjected(next, "running")
-+
- 		suite.assertRunningTransientDomainWithDevices(node, name, cpuCount, 1, 0)
-+		suite.assertRestartPending(nodeCtx, name, false)
- 
- 		live := readLive()
- 		suite.Require().Equal(initial.UUID, live.UUID)
-@@ -484,6 +497,7 @@ func (suite *AlpineSuite) TestAlpineCustomProfileTimers() {
- 	assertProfile(hypervisor.DefaultVirtualMachineProfileTimersSpec())
- 	assertRendered("running", defaults)
- 	suite.Require().Equal(beforeID, suite.runVirsh(node, "domid", name))
-+	suite.assertRestartPending(nodeCtx, name, true)
- 	suite.assertLiveClock(node, name, custom)
- 	suite.assertAlpineHPET(console, true)
- 	suite.detachAlpineConsole(console)
-@@ -497,6 +511,7 @@ func (suite *AlpineSuite) TestAlpineCustomProfileTimers() {
- 	suite.PatchMachineConfig(nodeCtx, doc)
- 	assertRendered("running", defaults)
- 	suite.assertRunningTransientDomainWithDevices(node, name, 1, 1, 0)
-+	suite.assertRestartPending(nodeCtx, name, false)
- 	suite.assertLiveClock(node, name, defaults)
- 
- 	console = suite.loginAlpineConsole(nodeCtx, name)
-```
-
-**File**: `internal/pkg/libvirt/domain/client.go` (modified, +17/-2)
-```diff
-@@ -133,6 +133,7 @@ type Info struct {
- 	MaxMemoryKiB uint64
- 	MemoryKiB    uint64
- 	VCPUs        uint32
-+	Definition   string
- }
- 
- // GuestInterface is one network interface as reported by the qemu-guest-agent.
-@@ -256,12 +257,18 @@ func (c *client) Info(domain Domain) (Info, error) {
- 		return Info{}, err
- 	}
- 
--	return Info{
-+	info := Info{
- 		State:        uint32(state),
- 		MaxMemoryKiB: maxMemory,
- 		MemoryKiB:    memory,
- 		VCPUs:        uint32(vcpus),
--	}, nil
-+	}
-+
-+	if digests, metaErr := c.definitionMetadata(found); metaErr == nil {
-+		info.Definition = digests.Full
-+	}
-+
-+	return info, nil
- }
- 
- // GuestInterfaces reports interfaces as seen by the qemu-guest-agent running inside the guest.
-@@ -489,6 +496,14 @@ func domainDefinition(d Domain, renderedXML string) (string, definitionDigests,
- 	return definition, digests, nil
- }
- 
-+// DefinitionDigest is the digest Start records for d rendered from renderedXML: it matches
-+// Info.Definition once the running domain was started from exactly this definition.
-+func DefinitionDigest(d Domain, renderedXML string) (string, error) {
-+	_, digests, err := domainDefinition(d, renderedXML)
-+
-+	return digests.Full, err
-+}
-+
- func setSerialCapture(desc *libvirtxml.Domain, id uuid.UUID) {
- 	if desc.Devices == nil {
- 		return
+ 		// Btrfs embeds randomly-generated UUIDs in every tree block header, so
+ 		// mkfs.btrfs output is not byte-identical even with -U/--device-uuid
 ```
 
 ---
 
-### Incident Patch 2: `996103cf` (2026-12-14)
-**Commit Message**: fix: bump default open file limit for containers
+### Incident Patch 2: `3222abd0` (2026-12-15)
+**Commit Message**: fix: apply more redaction to manifest URLs
 
-Containers declared via ContainerConfig inherited containerd's default
-`RLIMIT_NOFILE` of 1024, which is too low for general purpose workloads.
+Redact query strings by default, also redact legacy machine config
+inputs where the URL becomes the ID of the resource.
 
-Set `RLIMIT_NOFILE` to 1048576 (soft and hard) for them, matching the
-limit Kubernetes pods and extension services already get. The value
-stays within the default fs.nr_open.
+Clarify in the documentation that arguments and command lines are not
+considered to be sensitive, as they are readable anyways via the ps.
 
-Signed-off-by: Maja Bojarska <[REDACTED_EMAIL]>
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `hack/release.toml` (modified, +8/-0)
+**File**: `THREAT_MODEL.md` (modified, +4/-0)
 ```diff
-@@ -39,6 +39,14 @@ The SideroLink address and the Kubernetes pod and service addresses are excluded
+@@ -196,6 +196,10 @@ Problems in them are handled as ordinary bugs, and the docs should say plainly t
+ 
+ - The operator's workstation and the talosconfig file stored on it.
+ - Protecting a `talos.config` URL and the config behind it, apart from the OAuth2 flow Talos provides.
++- Secrets passed as command line arguments: `extraArgs`, container `entrypoint` and `args`, static pod `command` and `args`.
++  The command line of every process can be read with the `os:reader` role (`talosctl processes`), so arguments are not a place for secrets.
++  The redaction of `--flag=value` values in sensitive resources is best-effort only.
++  Environment variables, HTTP headers and files are the places for secrets.
+ - Physical attacks beyond what disk encryption and Secure Boot address, such as hardware implants or cold-boot attacks.
+ - Releases outside the two latest minor versions, as [SECURITY.md](SECURITY.md) states.
+ - Takeover of a node in maintenance mode without SideroLink, by applying a machine config.
+```
+
+**File**: `hack/release.toml` (modified, +14/-0)
+```diff
+@@ -40,6 +40,20 @@ The SideroLink address and the Kubernetes pod and service addresses are excluded
          description = """\
  The `kube-root-ca.crt` ConfigMap (mounted into every pod as `ca.crt`) now contains all accepted Kubernetes CAs instead of just the issuing CA.
  This allows the pods to trust both the old and the new CA while the Kubernetes CA is being rotated.
 +"""
 +
-+    [notes.20_talos_containers]
-+        title = "Talos Containers"
++    [notes.20_extra_manifest_url_credentials]
++        title = "Extra Manifest URL Credentials"
 +        description = """\
-+#### Open File Limit
++Credentials in the URLs of extra manifests (`KubeExternalManifestConfig`, `.cluster.extraManifests` and `.cluster.externalCloudProvider.manifests`)
++are now redacted for `os:reader` clients and in the logs: the user info is replaced whole, and the query parameters keep their names but lose their values.
++Pass the credentials for a manifest download in the headers instead of the URL whenever possible.
 +
-+Containers declared via `ContainerConfig` now get an open file limit (`RLIMIT_NOFILE`) of 1048576 instead of containerd's default of 1024.
++The manifests which are named after their URL (`.cluster.extraManifests` and `.cluster.externalCloudProvider.manifests`) are now named after the redacted URL,
++so a URL which carries credentials gets a new name, and a new `Manifests.kubernetes.talos.dev` resource ID, on upgrade.
++
++Command line arguments (`extraArgs`, container `entrypoint` and `args`, static pod `command` and `args`) are not treated as secrets:
++the command line of every process can be read with the `os:reader` role (`talosctl processes`), so pass secrets with environment variables or in files instead.
  """
  
- [make_deps]
+     [notes.20_talos_containers]
 ```
 
-**File**: `internal/app/machined/pkg/controllers/containers/containerd_runner.go` (modified, +10/-0)
+**File**: `internal/app/machined/pkg/controllers/k8s/control_plane.go` (modified, +40/-2)
 ```diff
-@@ -207,6 +207,7 @@ func (r *containerdRunner) ociSpecOpts(spec containersres.ContainerInstanceSpecS
- 		// Always applied: it is what resolves each half of the argv against the image, so leaving it
- 		// out when neither is overridden would run a container with no argv at all.
- 		WithProcessArgs(spec, image),
-+		WithDefaultRlimits(),
- 	}
- 
- 	if spec.WorkingDir != "" {
-@@ -400,6 +401,15 @@ func WithProcessArgs(containerInstanceSpec containersres.ContainerInstanceSpecSp
- 	}
+@@ -32,6 +32,7 @@ import (
+ 	talosconfig "github.com/siderolabs/talos/pkg/machinery/config/config"
+ 	"github.com/siderolabs/talos/pkg/machinery/constants"
+ 	"github.com/siderolabs/talos/pkg/machinery/nethelpers"
++	"github.com/siderolabs/talos/pkg/machinery/redactable"
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/config"
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/k8s"
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/network"
+@@ -532,6 +533,35 @@ func NewControlPlaneBootstrapManifestsController() *ControlPlaneBootstrapManifes
+ 	)
  }
  
-+// WithDefaultRlimits replaces containerd's default 1024 open file limit.
-+func WithDefaultRlimits() oci.SpecOpts {
-+	return oci.WithRlimit(&specs.POSIXRlimit{
-+		Type: "RLIMIT_NOFILE",
-+		Soft: constants.TalosContainersDefaultNofile,
-+		Hard: constants.TalosContainersDefaultNofile,
-+	})
-+}
++// manifestNamer names the extra manifests which have no name of their own but their URL.
++//
++// The name of a manifest ends up in the IDs of the manifest resources and in the manifest status, none
++// of which can be redacted, while the URL may well carry the credentials for the download. So the
++// name is the URL with the credentials taken out, see [redactable.RedactURL].
++//
++// Two URLs which differ only in what is taken out would get the same name, and so would be stored as
++// the same manifest: the later ones get a counter appended to their names. The same URL listed twice
++// keeps the same name, as it always did.
++type manifestNamer map[string]string // name -> URL
 +
- // WithRunAs applies the configured uid and gid, leaving whichever half is unset at what the image's
- // USER resolved to.
- func WithRunAs(runAs containersres.ContainerRunAsSpec) oci.SpecOpts {
-```
-
-**File**: `internal/app/machined/pkg/controllers/containers/containerd_runner_test.go` (modified, +18/-0)
-```diff
-@@ -13,6 +13,7 @@ import (
- 	"golang.org/x/sys/unix"
- 
- 	containersctrl "github.com/siderolabs/talos/internal/app/machined/pkg/controllers/containers"
-+	"github.com/siderolabs/talos/pkg/machinery/constants"
- 	"github.com/siderolabs/talos/pkg/machinery/resources/containers"
- )
- 
-@@ -400,3 +401,20 @@ func TestWithResolvedDevicesMissingSource(t *testing.T) {
- 	})(t.Context(), nil, nil, spec)
- 	require.ErrorContains(t, err, `failed to add device "/dev/data"`)
- }
++func (names manifestNamer) fromURL(rawURL string) string {
++	redacted, _ := redactable.RedactURL(rawURL)
 +
-+func TestWithDefaultRlimits(t *testing.T) {
-+	t.Parallel()
++	name := redacted
 +
-+	// containerd's default spec carries RLIMIT_NOFILE 1024/1024, which must be replaced, not duplicated.
-+	spec := &specs.Spec{
-+		Process: &specs.Process{
-+			Rlimits: []specs.POSIXRlimit{{Type: "RLIMIT_NOFILE", Soft: 1024, Hard: 1024}},
-+		},
++	for i := 2; ; i++ {
++		if existing, taken := names[name]; !taken || existing == rawURL {
++			break
++		}
++
++		name = fmt.Sprintf("%s (%d)", redacted, i)
 +	}
 +
-+	require.NoError(t, containersctrl.WithDefaultRlimits()(t.Context(), nil, nil, spec))
++	names[name] = rawURL
 +
-+	assert.Equal(t, []specs.POSIXRlimit{
-+		{Type: "RLIMIT_NOFILE", Soft: constants.TalosContainersDefaultNofile, Hard: constants.TalosContainersDefaultNofile},
-+	}, spec.Process.Rlimits)
++	return name
 +}
++
+ // ControlPlaneExtraManifestsController manages k8s.ExtraManifestsConfig based on configuration.
+ type ControlPlaneExtraManifestsController = transform.Controller[*config.MachineConfig, *k8s.ExtraManifestsConfig]
+ 
+@@ -545,18 +575,26 @@ func NewControlPlaneExtraManifestsController() *ControlPlaneExtraManifestsContro
+ 				cfgProvider := machineConfig.Config()
+ 
+ 				spec := k8s.ExtraManifestsConfigSpec{}
++				names := manifestNamer{}
+ 
+ 				for _, url := range cfgProvider.Cluster().ExternalCloudProvider().ManifestURLs() {
+ 					spec.ExtraManifests = append(spec.ExtraManifests, k8s.ExtraManifest{
+-						Name:     url,
++						Name:     names.fromURL(url),
+ 						URL:      url,
+ 						Priority: "30", // after default manifests
+ 					})
+ 				}
+ 
+ 				for _, manifest := range cfgProvider.K8sExternalManifestConfigs() {
++					name := manifest.Name()
++
++					if name == manifest.URL() {
++						// the v1alpha1 extra manifests are named after their URL
++						name = names.fromURL(name)
++					}
++
+ 					spec.ExtraManifests = append(spec.ExtraManifests, k8s.ExtraManifest{
+-						Name:         manifest.Name(),
++						Name:         name,
+ 						URL:          manifest.URL(),
+ 						Priority:     "99", // make sure extra manifests come last
+ 						ExtraHeaders: manifest.Headers(),
 ```
 
-**File**: `internal/integration/api/containers.go` (modified, +16/-0)
+**File**: `internal/app/machined/pkg/controllers/k8s/control_plane_test.go` (modified, +85/-0)
 ```diff
-@@ -795,6 +795,22 @@ func (suite *ContainersSuite) TestRunAs() {
- 		"the container process did not run as the configured user and group")
+@@ -803,6 +803,91 @@ func (suite *K8sControlPlaneSuite) TestReconcileExternalCloudProvider() {
+ 	)
  }
  
-+// TestDefaultRlimits verifies that containers get the Talos default open file limit instead of
-+// containerd's 1024.
-+func (suite *ContainersSuite) TestDefaultRlimits() {
-+	ctx, name, _ := suite.setupContainer("rlimits")
++func (suite *K8sControlPlaneSuite) TestReconcileExtraManifestURLCredentials() {
++	u, err := url.Parse("https://foo:6443")
++	suite.Require().NoError(err)
 +
-+	doc := suite.shellContainer(name, "echo nofile=$(ulimit -Sn)/$(ulimit -Hn)")
++	cfg := config.NewMachineConfig(
++		container.NewV1Alpha1(
++			&v1alpha1.Config{
++				ConfigVersion: "v1alpha1",
++				MachineConfig: &v1alpha1.MachineConfig{
++					MachineType: "controlplane",
++				},
++				ClusterConfig: &v1alpha1.ClusterConfig{
++					ClusterNetwork: &v1alpha1.ClusterNetworkConfig{}, //nolint:staticcheck // testing deprecated field
++					ControlPlane: &v1alpha1.ControlPlaneConfig{ //nolint:staticcheck // testing deprecated field
++						Endpoint: &v1alpha1.Endpoint{
++							URL: u,
++						},
++					},
++					ExternalCloudProviderConfig: &v1alpha1.ExternalCloudProviderConfig{
++						ExternalEnabled: new(true),
++						ExternalManifests: []string{
++							"https://example.com/ccm.yaml?token=s3cret",
++						},
++					},
++					ExtraManifests: []string{ //nolint:staticcheck // legacy config
++						"https://example.com/cni.yaml",
++						"https://user:hunter2@example.com/csi.yaml",
++						"https://example.com/manifest?name=a",
++						"https://example.com/manifest?name=b",
++						"https://example.com/manifest?name=a",
++					},
++				},
++			},
++		),
++	)
 +
-+	suite.applyContainers(ctx, doc)
++	suite.setupMachine(cfg)
 +
-+	logs := suite.assertContainerLogged(ctx, name, "nofile=")
++	r := constants.Redacted
 +
-+	suite.Assert().Contains(logs,
-+		fmt.Sprintf("nofile=%d/%d", constants.TalosContainersDefaultNofile, constants.TalosContainersDefaultNofile),
-+		"the container did not get the default open file limit")
++	rtestutils.AssertResources(
++		suite.Ctx(), suite.T(), suite.State(), []resource.ID{k8s.ExtraManifestsConfigID},
++		func(extraManifests *k8s.ExtraManifestsConfig, assert *assert.Assertions) {
++			// the URLs stay as they are, the names lose the credentials, as they make the resource IDs
++			assert.Equal(
++				[]k8s.ExtraManifest{
++					{
++						Name:     "https://example.com/ccm.yaml?token=" + r,
++						URL:      "https://example.com/ccm.yaml?token=s3cret",
++						Priority: "30",
++					},
++					{
++						Name:     "https://example.com/cni.yaml",
++						URL:      "https://example.com/cni.yaml",
++						Priority: "99",
++					},
++					{
++						Name:     "https://" + r + "@example.com/csi.yaml",
++						URL:      "https://user:hunter2@example.com/csi.yaml",
++						Priority: "99",
++					},
++					{
++						Name:     "https://example.com/manifest?name=" + r,
++						URL:      "https://example.com/manifest?name=a",
++						Priority: "99",
++					},
++					{
++						// a different URL with the same redacted name gets a name of its own
++						Name:     "https://example.com/manifest?name=" + r + " (2)",
++						URL:      "https://example.com/manifest?name=b",
++						Priority: "99",
++					},
++					{
++						// the same URL listed twice keeps the same name
++						Name:     "https://example.com/manifest?name=" + r,
++						URL:      "https://example.com/manifest?name=a",
++						Priority: "99",
++					},
++				},
++				extraManifests.TypedSpec().ExtraManifests,
++			)
++		},
++	)
 +}
 +
- // TestCapabilities verifies that the capability set the container ends up with follows the profile
- // and the explicit add/drop lists.
- func (suite *ContainersSuite) TestCapabilities() {
+ func (suite *K8sControlPlaneSuite) TestReconcileInlineManifests() {
+ 	u, err := url.Parse("https://foo:6443")
+ 	suite.Require().NoError(err)
 ```
 
-**File**: `pkg/machinery/constants/constants.go` (modified, +5/-0)
+**File**: `internal/app/machined/pkg/controllers/k8s/extra_manifest.go` (modified, +6/-2)
 ```diff
-@@ -903,6 +903,11 @@ const (
- 	// calculation the kubelet applies to kubepods with KubeletSystemReservedPid.
- 	CgroupTalosContainersReservedPids = 100
+@@ -21,6 +21,7 @@ import (
+ 	k8sadapter "github.com/siderolabs/talos/internal/app/machined/pkg/adapters/k8s"
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/k8s/internal/manifestdownload"
+ 	"github.com/siderolabs/talos/pkg/httpdefaults"
++	"github.com/siderolabs/talos/pkg/machinery/redactable"
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/k8s"
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/network"
+ )
+@@ -160,12 +161,15 @@ func (ctrl *ExtraManifestController) processURL(ctx context.Context, r controlle
  
-+	// TalosContainersDefaultNofile is the default RLIMIT_NOFILE (soft and hard) for containers declared via ContainerConfig.
-+	//
-+	// It replaces containerd's 1024 default, matching the limit inherited by Kubernetes pods and extension services.
-+	TalosContainersDefaultNofile = 1048576
+ 	defer client.CloseIdleConnections()
+ 
++	// the URL may carry the credentials for the download, so only the redacted one goes to the logs
++	redactedURL, _ := redactable.RedactURL(manifest.URL)
 +
- 	// CgroupVirtualMachinesRoot is the root name for virtual machine cgroups.
- 	CgroupVirtualMachinesRoot = "virtualmachines"
+ 	contents, err := manifestdownload.Download(ctx, client, manifest.URL, manifest.ExtraHeaders)
+ 	if err != nil {
+-		return fmt.Errorf("error downloading %q: %w", manifest.URL, err)
++		return fmt.Errorf("error downloading %q: %w", redactedURL, err)
+ 	}
  
+-	logger.Sugar().Infof("downloaded manifest %q", manifest.URL)
++	logger.Sugar().Infof("downloaded manifest %q", redactedURL)
+ 
+ 	if err = safe.WriterModify(ctx, r, k8s.NewManifest(k8s.ControlPlaneNamespaceName, id),
+ 		func(r *k8s.Manifest) error {
+```
+
+**File**: `internal/app/machined/pkg/controllers/k8s/internal/manifestdownload/manifestdownload.go` (modified, +16/-3)
+```diff
+@@ -40,6 +40,7 @@ import (
+ 	"github.com/ulikunitz/xz"
+ 
+ 	"github.com/siderolabs/talos/pkg/machinery/fipsmode"
++	"github.com/siderolabs/talos/pkg/machinery/redactable"
+ )
+ 
+ // MaxSize is the maximum size of the downloaded and of the decompressed manifest.
+@@ -78,7 +79,7 @@ func Download(ctx context.Context, client *http.Client, rawURL string, headers m
+ func fetch(ctx context.Context, client *http.Client, u *url.URL, headers map[string]string) ([]byte, error) {
+ 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
+ 	if err != nil {
+-		return nil, err
++		return nil, redactURLError(err)
+ 	}
+ 
+ 	for k, v := range headers {
+@@ -87,7 +88,7 @@ func fetch(ctx context.Context, client *http.Client, u *url.URL, headers map[str
+ 
+ 	resp, err := client.Do(req)
+ 	if err != nil {
+-		return nil, err
++		return nil, redactURLError(err)
+ 	}
+ 
+ 	defer resp.Body.Close() //nolint:errcheck
+@@ -150,7 +151,7 @@ func parseSource(rawURL string) (*source, error) {
+ 
+ 	u, err := url.Parse(rawURL)
+ 	if err != nil {
+-		return nil, fmt.Errorf("error parsing URL: %w", err)
++		return nil, fmt.Errorf("error parsing URL: %w", redactURLError(err))
+ 	}
+ 
+ 	if u.Scheme != "http" && u.Scheme != "https" {
+@@ -205,6 +206,18 @@ func (src *source) parseMagicQuery() error {
+ 	return nil
+ }
+ 
++// redactURLError takes the credentials out of the URL which a [url.Error] carries in its message.
++//
++// The URL may carry the credentials for the download, and the error ends up in the logs, which can be
++// read by more clients than the machine configuration can.
++func redactURLError(err error) error {
++	if urlErr, ok := errors.AsType[*url.Error](err); ok {
++		urlErr.URL, _ = redactable.RedactURL(urlErr.URL)
++	}
++
++	return err
++}
++
+ // stripForcedGetter strips the go-getter forced getter prefix, e.g. https::https://example.com/manifest.yaml.
+ func stripForcedGetter(rawURL string) (string, error) {
+ 	forced, rest, found := strings.Cut(rawURL, "::")
+```
+
+**File**: `internal/app/machined/pkg/controllers/k8s/internal/manifestdownload/manifestdownload_test.go` (modified, +38/-0)
+```diff
+@@ -396,6 +396,44 @@ func TestDownloadInvalidURL(t *testing.T) {
+ 	}
+ }
+ 
++// TestDownloadErrorRedactsURL checks that the credentials carried in the URL don't make it into the
++// error, which ends up in the logs.
++func TestDownloadErrorRedactsURL(t *testing.T) {
++	t.Parallel()
++
++	// a server which is gone by the time it is downloaded from, so that the HTTP client fails
++	srv := httptest.NewServer(http.NotFoundHandler())
++	srv.Close()
++
++	for _, test := range []struct {
++		name          string
++		url           string
++		expectedError string
++	}{
++		{
++			name:          "unparsable URL",
++			url:           "https://user:hunter2@example.com/%zz?token=s3cret",
++			expectedError: "error parsing URL",
++		},
++		{
++			name:          "failed request",
++			url:           strings.Replace(srv.URL, "://", "://user:hunter2@", 1) + "/manifest.yaml?token=s3cret",
++			expectedError: "token=REDACTED",
++		},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			t.Parallel()
++
++			_, err := manifestdownload.Download(t.Context(), http.DefaultClient, test.url, nil)
++			require.ErrorContains(t, err, test.expectedError)
++
++			assert.NotContains(t, err.Error(), "hunter2")
++			assert.NotContains(t, err.Error(), "s3cret")
++			assert.NotContains(t, err.Error(), "user")
++		})
++	}
++}
++
+ func TestDownloadSizeLimit(t *testing.T) {
+ 	t.Parallel()
+ 
+```
+
+**File**: `pkg/machinery/config/schemas/config.schema.json` (modified, +39/-39)
+```diff
+@@ -1552,19 +1552,19 @@
+           },
+           "type": "array",
+           "title": "entrypoint",
+-          "description": "Overrides the image’s ENTRYPOINT.\n\nUnset means the image’s own entrypoint is used.\n",
+-          "markdownDescription": "Overrides the image's ENTRYPOINT.\n\nUnset means the image's own entrypoint is used.",
+-          "x-intellij-html-description": "\u003cp\u003eOverrides the image\u0026rsquo;s ENTRYPOINT.\u003c/p\u003e\n\n\u003cp\u003eUnset means the image\u0026rsquo;s own entrypoint is used.\u003c/p\u003e\n"
++          "description": "Overrides the image’s ENTRYPOINT.\n\nUnset means the image’s own entrypoint is used.\n\nArgument values are not treated as secrets: the command line of every process can be\nread with the os:reader role (talosctl processes). Pass secrets with environment or in mounted files instead.\n",
++          "markdownDescription": "Overrides the image's ENTRYPOINT.\n\nUnset means the image's own entrypoint is used.\n\nArgument values are not treated as secrets: the command line of every process can be\nread with the `os:reader` role (`talosctl processes`). Pass secrets with `environment` or in mounted files instead.",
++          "x-intellij-html-description": "\u003cp\u003eOverrides the image\u0026rsquo;s ENTRYPOINT.\u003c/p\u003e\n\n\u003cp\u003eUnset means the image\u0026rsquo;s own entrypoint is used.\u003c/p\u003e\n\n\u003cp\u003eArgument values are not treated as secrets: the command line of every process can be\nread with the \u003ccode\u003eos:reader\u003c/code\u003e role (\u003ccode\u003etalosctl processes\u003c/code\u003e). Pass secrets with \u003ccode\u003eenvironment\u003c/code\u003e or in mounted files instead.\u003c/p\u003e\n"
+         },
+         "args": {
+           "items": {
+             "type": "string"
+           },
+           "type": "array",
+           "title": "args",
+-          "description": "Overrides the image’s CMD.\n",
+-          "markdownDescription": "Overrides the image's CMD.",
+-          "x-intellij-html-description": "\u003cp\u003eOverrides the image\u0026rsquo;s CMD.\u003c/p\u003e\n"
++          "description": "Overrides the image’s CMD.\n\nArgument values are not treated as secrets: the command line of every process can be\nread with the os:reader role (talosctl processes). Pass secrets with environment or in mounted files instead.\n",
++          "markdownDescription": "Overrides the image's CMD.\n\nArgument values are not treated as secrets: the command line of every process can be\nread with the `os:reader` role (`talosctl processes`). Pass secrets with `environment` or in mounted files instead.",
++          "x-intellij-html-description": "\u003cp\u003eOverrides the image\u0026rsquo;s CMD.\u003c/p\u003e\n\n\u003cp\u003eArgument values are not treated as secrets: the command line of every process can be\nread with the \u003ccode\u003eos:reader\u003c/code\u003e role (\u003ccode\u003etalosctl processes\u003c/code\u003e). Pass secrets with \u003ccode\u003eenvironment\u003c/code\u003e or in mounted files instead.\u003c/p\u003e\n"
+         },
+         "workingDir": {
+           "type": "string",
+@@ -2800,9 +2800,9 @@
+           },
+           "type": "object",
+           "title": "extraArgs",
+-          "description": "Extra arguments to supply to etcd.\n\nNote that the following args are not allowed:\n\n\nname\ndata-dir\ninitial-cluster-state\nlisten-peer-urls\nlisten-client-urls\ncert-file\nkey-file\ntrusted-ca-file\npeer-client-cert-auth\npeer-cert-file\npeer-trusted-ca-file\npeer-key-file\n\n",
+-          "markdownDescription": "Extra arguments to supply to etcd.\n\nNote that the following args are not allowed:\n\n- `name`\n- `data-dir`\n- `initial-cluster-state`\n- `listen-peer-urls`\n- `listen-client-urls`\n- `cert-file`\n- `key-file`\n- `trusted-ca-file`\n- `peer-client-cert-auth`\n- `peer-cert-file`\n- `peer-trusted-ca-file`\n- `peer-key-file`",
+-          "x-intellij-html-description": "\u003cp\u003eExtra arguments to supply to etcd.\u003c/p\u003e\n\n\u003cp\u003eNote that the following args are not allowed:\u003c/p\u003e\n\n\u003cul\u003e\n\u003cli\u003e\u003ccode\u003ename\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003edata-dir\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003einitial-cluster-state\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003elisten-peer-urls\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003elisten-client-urls\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003ecert-file\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003ekey-file\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003etrusted-ca-file\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003epeer-client-cert-auth\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003epeer-cert-file\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003epeer-trusted-ca-file\u003c/code\u003e\u003c/li\u003e\n\u003cli\u003e\u003ccode\u003epeer-ke
 ```
 
 ---
 
-### Incident Patch 3: `d8d12408` (2026-12-14)
-**Commit Message**: test: cover Trident NVMe/TCP in the NetApp suite
+### Incident Patch 3: `b9c30a80` (2026-12-14)
+**Commit Message**: fix: do not retry fatal errors in image cache
 
-Trident 26.10 detects the built-in nvme_tcp transport on Talos, so
-the NetApp suite can now exercise ontap-san over NVMe/TCP next to
-iSCSI and NFS. The test adds an NVMe backend and storage class on
-the same SVM and runs fio against it.
+retryImages retried every registry error for up to 30 minutes, so a
+missing image or a refused login hung cache-create. Return those
+errors at once. 429, 5xx and network errors still retry.
 
-The Trident node plugin runs the nvme CLI on the host, so the CI job
-now builds and installs the nvme-cli extension.
+Fixes #15003
 
-Signed-off-by: Noel Georgi <[REDACTED_EMAIL]>
+Signed-off-by: imusmanmalik <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/ci.yaml` (modified, +2/-2)
+**File**: `pkg/imager/cache/cache.go` (modified, +5/-6)
 ```diff
-@@ -4705,10 +4705,10 @@ jobs:
-           PUSH: "true"
-           REGISTRY: registry.dev.siderolabs.io
-         run: |
--          make iscsi-tools multipath-tools nfs-utils trident-iscsi-tools util-linux-tools extensions-metadata -C _out/extensions
-+          make iscsi-tools multipath-tools nfs-utils nvme-cli trident-iscsi-tools util-linux-tools extensions-metadata -C _out/extensions
-       - name: installer extensions
-         env:
--          EXTENSIONS_FILTER_COMMAND: grep -E '/iscsi-tools|multipath-tools|nfs-utils|trident-iscsi-tools|util-linux-tools'
-+          EXTENSIONS_FILTER_COMMAND: grep -E '/iscsi-tools|multipath-tools|nfs-utils|nvme-cli|trident-iscsi-tools|util-linux-tools'
-           IMAGE_REGISTRY: registry.dev.siderolabs.io
-         run: |
-           make installer-with-extensions
-```
-
-**File**: `.github/workflows/integration-qemu-csi-netapp-triggered.yaml` (modified, +2/-2)
-```diff
-@@ -91,10 +91,10 @@ jobs:
-           PUSH: "true"
-           REGISTRY: registry.dev.siderolabs.io
-         run: |
--          make iscsi-tools multipath-tools nfs-utils trident-iscsi-tools util-linux-tools extensions-metadata -C _out/extensions
-+          make iscsi-tools multipath-tools nfs-utils nvme-cli trident-iscsi-tools util-linux-tools extensions-metadata -C _out/extensions
-       - name: installer extensions
-         env:
--          EXTENSIONS_FILTER_COMMAND: grep -E '/iscsi-tools|multipath-tools|nfs-utils|trident-iscsi-tools|util-linux-tools'
-+          EXTENSIONS_FILTER_COMMAND: grep -E '/iscsi-tools|multipath-tools|nfs-utils|nvme-cli|trident-iscsi-tools|util-linux-tools'
-           IMAGE_REGISTRY: registry.dev.siderolabs.io
-         run: |
-           make installer-with-extensions
-```
-
-**File**: `.kres.yaml` (modified, +2/-2)
-```diff
-@@ -2055,7 +2055,7 @@ spec:
-           nonMakeStep: true
-           command: cat _out/talos-metadata >> "$GITHUB_ENV"
-         - name: build extensions
--          command: iscsi-tools multipath-tools nfs-utils trident-iscsi-tools util-linux-tools extensions-metadata
-+          command: iscsi-tools multipath-tools nfs-utils nvme-cli trident-iscsi-tools util-linux-tools extensions-metadata
-           arguments:
-             - -C
-             - _out/extensions
-@@ -2066,7 +2066,7 @@ spec:
-         - name: installer extensions
-           command: installer-with-extensions
-           environment:
--            EXTENSIONS_FILTER_COMMAND: "grep -E '/iscsi-tools|multipath-tools|nfs-utils|trident-iscsi-tools|util-linux-tools'"
-+            EXTENSIONS_FILTER_COMMAND: "grep -E '/iscsi-tools|multipath-tools|nfs-utils|nvme-cli|trident-iscsi-tools|util-linux-tools'"
-             IMAGE_REGISTRY: registry.dev.siderolabs.io
-         - name: e2e-qemu-csi-netapp
-           command: e2e-qemu
-```
-
-**File**: `internal/integration/k8s/netapp.go` (modified, +21/-4)
-```diff
-@@ -31,12 +31,18 @@ var (
- 	//go:embed testdata/trident-backend-nas.yaml
- 	tridentBackendNASTemplate string
+@@ -12,7 +12,6 @@ import (
+ 	"fmt"
+ 	"io"
+ 	"io/fs"
+-	"net/http"
+ 	"os"
+ 	"path/filepath"
+ 	"runtime"
+@@ -287,8 +286,10 @@ func retryImages(images []string, fn func(src string) error) error {
  
-+	//go:embed testdata/trident-backend-nvme.yaml
-+	tridentBackendNVMeTemplate string
+ 		if err := r.Retry(func() error {
+ 			if err := fn(src); err != nil {
++				transportErr, isTransportErr := errors.AsType[*transport.Error](err)
 +
- 	//go:embed testdata/trident-storageclass-san.yaml
- 	tridentStorageClassSAN []byte
+ 				switch {
+-				case errors.Is(err, new(name.ErrBadName)):
++				case errors.Is(err, new(name.ErrBadName)), isTransportErr && !transportErr.Temporary():
+ 					return err
  
- 	//go:embed testdata/trident-storageclass-nas.yaml
- 	tridentStorageClassNAS []byte
+ 				default:
+@@ -477,8 +478,7 @@ func processCosignSignature(
  
-+	//go:embed testdata/trident-storageclass-nvme.yaml
-+	tridentStorageClassNVMe []byte
-+
- 	//go:embed testdata/trident-fio.fio
- 	tridentFIOConfig []byte
- )
-@@ -51,7 +57,7 @@ type tridentONTAPConfig struct {
- 	Password      string
- }
+ 		sigManifest, err := crane.Manifest(sigRef.String(), craneOpts...)
+ 		if err != nil {
+-			var transportErr *transport.Error
+-			if errors.As(err, &transportErr) && transportErr.StatusCode == http.StatusNotFound {
++			if transportErr, ok := errors.AsType[*transport.Error](err); ok && !transportErr.Temporary() {
+ 				continue
+ 			}
  
--// NetAppSuite tests deploying NetApp Trident against ONTAP SAN and NAS backends.
-+// NetAppSuite tests deploying NetApp Trident against ONTAP SAN (iSCSI, NVMe/TCP) and NAS backends.
- type NetAppSuite struct {
- 	base.K8sSuite
- }
-@@ -61,7 +67,7 @@ func (suite *NetAppSuite) SuiteName() string {
- 	return "k8s.NetAppSuite"
- }
+@@ -487,8 +487,7 @@ func processCosignSignature(
  
--// TestDeploy tests deploying Trident and running fio against ONTAP SAN and NAS storage classes.
-+// TestDeploy tests deploying Trident and running fio against ONTAP iSCSI, NVMe/TCP and NAS storage classes.
- func (suite *NetAppSuite) TestDeploy() {
- 	if suite.Cluster == nil {
- 		suite.T().Skip("without full cluster state reaching out to the node IP is not reliable")
-@@ -124,8 +130,8 @@ func (suite *NetAppSuite) TestDeploy() {
- 	suite.Mapper.Reset()
+ 		sigRmt, err := remote.Get(sigRef, remoteOpts...)
+ 		if err != nil {
+-			var transportErr *transport.Error
+-			if errors.As(err, &transportErr) && transportErr.StatusCode == http.StatusNotFound {
++			if transportErr, ok := errors.AsType[*transport.Error](err); ok && !transportErr.Temporary() {
+ 				continue
+ 			}
  
- 	// On failure, dump the trident-node CSI plugin logs. Attach/mount errors (iSCSI login,
--	// multipath, NFS mount) are reported by the node plugin, not the fio pod. Registered here so
--	// it covers the backend applies and both fio runs.
-+	// multipath, NVMe connect, NFS mount) are reported by the node plugin, not the fio pod.
-+	// Registered here so it covers the backend applies and all fio runs.
- 	suite.T().Cleanup(func() {
- 		if !suite.T().Failed() {
- 			return
-@@ -140,25 +146,32 @@ func (suite *NetAppSuite) TestDeploy() {
- 
- 	sanBackend := suite.ParseManifests(suite.renderTridentBackend(tridentBackendSANTemplate, ontap))
- 	nasBackend := suite.ParseManifests(suite.renderTridentBackend(tridentBackendNASTemplate, ontap))
-+	nvmeBackend := suite.ParseManifests(suite.renderTridentBackend(tridentBackendNVMeTemplate, ontap))
- 
- 	sanStorageClass := suite.ParseManifests(tridentStorageClassSAN)
- 	nasStorageClass := suite.ParseManifests(tridentStorageClassNAS)
-+	nvmeStorageClass := suite.ParseManifests(tridentStorageClassNVMe)
- 
- 	suite.ApplyManifests(ctx, sanBackend)
- 	suite.ApplyManifests(ctx, nasBackend)
-+	suite.ApplyManifests(ctx, nvmeBackend)
- 	suite.ApplyManifests(ctx, sanStorageClass)
- 	suite.ApplyManifests(ctx, nasStorageClass)
-+	suite.ApplyManifests(ctx, nvmeStorageClass)
- 
- 	suite.T().Cleanup(func() {
- 		suite.DeleteManifests(ctx, sanStorageClass)
- 		suite.DeleteManifests(ctx, nasStorageClass)
-+		suite.DeleteManifests(ctx, nvmeStorageClass)
- 		suite.DeleteManifests(ctx, sanBackend)
- 		suite.DeleteManifests(ctx, nasBackend)
-+		suite.DeleteManifests(ctx, nvmeBackend)
- 	})
- 
- 	// A TridentBackendConfig reaches phase "Bound" once Trident has validated the ONTAP connection.
- 	suite.Require().NoError(suite.WaitForResource(ctx, "trident", "trident.netapp.io", "TridentBackendConfig", "v1", "backend-ontap-san", "{.status.phase}", "Bound"))
- 	suite.Require().NoError(suite.WaitForResource(ctx, "trident", "trident.netapp.io", "TridentBackendConfig", "v1", "backend-ontap-nas", "{.status.phase}", "Bound"))
-+	suite.Require().NoError(suite.WaitForResource(ctx, "trident", "trident.netapp.io", "TridentBackendConfig", "v1", "backend-ontap-nvme", "{.status.phase}", "Bound"))
- 
- 	// The CSI node plugin must be running on every node before a volume can attach/mount, so wait
- 	// for the trident-node DaemonSet to be fully ready before exercising fio.
-@@ -174,6 +187,10 @@ func (suite *NetAppSuite) TestDeploy() {
- 	suite.Run("fio-ontap-nas", func() {
- 		suite.Require().NoError(suite.RunFIOTestWithConfig(ctx, "trident-ontap-nas", "10G", tridentFIOConfig))
- 	})
-+
-+	suite.Run("fio-ontap-nvme", func() {
-+		suite.Require().NoError(suite.RunFIOTestWithConfig(ctx, "trident-ontap-nvme", "10G", tridentFIOConfig))
-+	})
- }
- 
- // renderTridentBackend templates the ONTAP connection details (from CI secrets) into a backend manifest.
 ```
 
-**File**: `internal/integration/k8s/testdata/trident-backend-nvme.yaml` (added, +27/-0)
+**File**: `pkg/imager/cache/cache_test.go` (modified, +49/-0)
 ```diff
-@@ -0,0 +1,27 @@
-+apiVersion: v1
-+kind: Secret
-+metadata:
-+  name: backend-ontap-nvme-secret
-+  namespace: trident
-+type: Opaque
-+stringData:
-+  username: "{{ .Username }}"
-+  password: "{{ .Password }}"
-+---
-+apiVersion: trident.netapp.io/v1
-+kind: TridentBackendConfig
-+metadata:
-+  name: backend-ontap-nvme
-+  namespace: trident
-+spec:
-+  version: 1
-+  storageDriverName: ontap-san
-+  backendName: ontap-nvme
-+  managementLIF: "{{ .ManagementLIF }}"
-+  svm: "{{ .SVM }}"
-+  credentials:
-+    name: backend-ontap-nvme-secret
-+  labels:
-+    protocol: nvme
-+  sanType: nvme
-+  useREST: true
-\ No newline at end of file
-```
-
-**File**: `internal/integration/k8s/testdata/trident-storageclass-nvme.yaml` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+apiVersion: storage.k8s.io/v1
-+kind: StorageClass
-+metadata:
-+  name: trident-ontap-nvme
-+provisioner: csi.trident.netapp.io
-+parameters:
-+  backendType: "ontap-san"
-+  fsType: "ext4"
-+  selector: "protocol=nvme"
-+allowVolumeExpansion: true
-+reclaimPolicy: Delete
-+volumeBindingMode: Immediate
+@@ -14,6 +14,7 @@ import (
+ 	"strings"
+ 	"sync/atomic"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/google/go-containerregistry/pkg/name"
+ 	"github.com/google/go-containerregistry/pkg/registry"
+@@ -204,3 +205,51 @@ func TestGenerateReproducible(t *testing.T) {
+ 
+ 	require.Equal(t, indexes[0], indexes[1], "image cache index is not reproducible")
+ }
++
++func TestGenerateRetriesRegistryErrors(t *testing.T) {
++	// go-containerregistry retries 5xx itself before returning the error to the image cache.
++	const transportAttempts = 3
++
++	for _, test := range []struct {
++		status   int
++		requests int32
++	}{
++		{http.StatusUnauthorized, 1},
++		{http.StatusForbidden, 1},
++		{http.StatusNotFound, 1},
++		// the image cache retries once the transport gives up, and stops on the following 404
++		{http.StatusInternalServerError, transportAttempts + 1},
++	} {
++		t.Run(http.StatusText(test.status), func(t *testing.T) {
++			var manifestRequests atomic.Int32
++
++			server := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {
++				if strings.Contains(request.URL.Path, "/manifests/") {
++					if manifestRequests.Add(1) <= transportAttempts {
++						writer.WriteHeader(test.status)
++					} else {
++						writer.WriteHeader(http.StatusNotFound)
++					}
++				}
++			}))
++			t.Cleanup(server.Close)
++
++			ref := strings.TrimPrefix(server.URL, "http://") + "/test/image:missing"
++
++			errCh := make(chan error, 1)
++
++			go func() {
++				errCh <- cache.Generate([]string{ref}, []string{"linux/amd64"}, true /* insecure */, "", filepath.Join(t.TempDir(), "cache"), true /* flat */, false /* cosign */)
++			}()
++
++			select {
++			case err := <-errCh:
++				require.Error(t, err)
++			case <-time.After(30 * time.Second):
++				t.Fatalf("image cache generation is still retrying after HTTP %d", test.status)
++			}
++
++			require.Equal(t, test.requests, manifestRequests.Load())
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15302** (2026-12-14): fix: bump default open file limit for containers (@majabojarska)
-- **PR #15300** (2026-12-14): test: cover Trident NVMe/TCP in the NetApp suite (@frezbo)
-- **PR #15299** (2026-12-15): feat: container `bridge` network mode machine config (@majabojarska)
-- **PR #15297** (2026-12-15): docs: document the threat model (@smira)
-- **PR #15296** (2026-12-15): fix: report restart pending for deferred VM profile edits (@shanduur)
-- **PR #15294** (2026-12-15): refactor: split container controller helpers into packages (@majabojarska)
+- **PR #15322** (2026-12-16): refactor: drop k8s.io/utils from machinery (@frezbo)
+- **PR #15315** (2026-12-16): fix: apply more redaction to manifest URLs (@smira)
+- **PR #15311** (2026-12-16): feat: seed disk image GUIDs with the UKI digest (@smira)
+- **PR #15310** (2026-12-15): feat: update Linux to 7.3.9 (@smira)
+- **PR #15309** (2026-12-16): feat: map Container bridges to `Container*Spec` resources (@majabojarska)
+- **PR #15308** (2026-12-15): fix: report PCI driver rebind phases (@shanduur)
 
 ---
 
@@ -2674,25 +2808,48 @@ Signed-off-by: Noel Georgi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. report restart pending for deferred VM profile edits
+## X. seed disk image GUIDs with the UKI digest
 
 **RULE**:
-When implementing operations in `api/resource/definitions/hypervisor/hypervisor.proto`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/installer/pkg/install/imageguid/imageguid.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a4b82ad1`: report restart pending for deferred VM profile edits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `31a1325a`: seed disk image GUIDs with the UKI digest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/resource/definitions/hypervisor/hypervisor.proto`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/installer/pkg/install/imageguid/imageguid.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  // Definition is the digest of the definition Talos started the domain from, empty when unowned.
-  string definition = 9;
-  // RestartPending reports that the running domain was started from an older definition, which
-  // differs only in its hardware profile: the change applies at the next cold boot.
-  bool restart_pending = 8;
+// This Source Code Form is subject to the terms of the Mozilla Public
+// License, v. 2.0. If a copy of the MPL was not distributed with this
+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+// Package imageguid derives the namespace of the GUIDs and UUIDs of a Talos disk image.
+//
+// The GUIDs of a disk image (the disk GUID, the partition GUIDs and the filesystem UUIDs) are deterministic,
+// so that the image is reproducible. But they shouldn't be the same in every Talos disk image: Talos finds the disk
+// it was booted from by the boot partition GUID, and the disks created from different images should not share it
+// (e.g. the disk of a Talos host and the disks of its Talos guests).
+//
+// So the GUIDs are derived (see makefs.GUIDFromLabel) in a namespace which is the digest of the UKI: it is specific
+// to the Talos version, the kernel arguments and the set of system extensions.
+package imageguid
+
+import (
+	"crypto/sha256"
+	"fmt"
+	"io"
+	"os"
+
+	"github.com/google/uuid"
+)
+
+// version is mixed into the digest, it should be bumped if the digest changes in an incompatible way.
+const version = "talos-disk-image-guid-v1"
+
+// Namespace returns the namespace of the GUIDs of th
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2702,7 +2859,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a4b82ad1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `31a1325a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

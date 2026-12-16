@@ -19503,3 +19503,6 @@
 | `CYCLE-20261216-8S51` | `2026-12-16T18:41:50.965Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14466` | Yes (`d0cdfe5c...`) |
 | `CYCLE-20261216-8X18` | `2026-12-16T18:41:57.308Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14467` | Yes (`49aab20d...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T18:42:35.800Z` | `loft-sh-vcluster` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-354850F2` [Domain K] | Yes (`d71bb325...`) |
+| `CYCLE-20261216-QR0U` | `2026-12-16T18:55:49.326Z` | `LiquidAI/LFM3-1.7B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-gguf-learnings.md` | Yes (`17c6327b...`) |
+| `CYCLE-20261216-QZLH` | `2026-12-16T18:56:00.437Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14468` | Yes (`9d833a78...`) |
+| `CYCLE-20261216-R0OO` | `2026-12-16T18:56:01.848Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14469` | Yes (`f185d72f...`) |

@@ -2123,10 +2123,10 @@
     "repository": "microsoft/agent-governance-toolkit",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "sourceVersion": "9a34cb44",
+    "sourceVersion": "b455f4ea",
     "license": "MIT",
-    "contentHash": "f37f3ca48392a14bf22eb9ceb12a435641f175333265bd76d33377c184a6508f",
-    "lastHarvestedAt": "2026-12-15T21:09:14.995Z",
+    "contentHash": "f185d72fe8bdfc65571bcb394d081cf3547d4985b7817c5af0db263e06f5ac8e",
+    "lastHarvestedAt": "2026-12-16T18:56:01.853Z",
     "learningId": "learn-github-microsoft-agent-governance-toolkit"
   },
   "synalinks-synalinks-skills": {
@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "e7a7d5c8",
+    "sourceVersion": "1e37270b",
     "license": "MPL-2.0",
-    "contentHash": "8475e52a3295f8976c53e08ff52178235b6591e8c2cdaf563775d39f5210d68e",
-    "lastHarvestedAt": "2026-12-15T15:20:48.948Z",
+    "contentHash": "9d833a782ff89af17b2153f4867fdb5c57c3b2feb9f1db60192cf46444165deb",
+    "lastHarvestedAt": "2026-12-16T18:56:00.442Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -11595,8 +11595,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
     "sourceVersion": "hf-liquidai-lfm3-1.7b-gguf",
     "license": "Open-Source",
-    "contentHash": "84dd1a1bfba418a903bef219939428636fa1c10b439599e70b4821dbe52ac317",
-    "lastHarvestedAt": "2026-12-08T14:57:28.655Z",
+    "contentHash": "17c6327bfce3939449923a9a2b110c9bbc2052a176376935ae4fecd251729a03",
+    "lastHarvestedAt": "2026-12-16T18:55:49.331Z",
     "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf"
   },
   "hf-speridlabs-idol": {
