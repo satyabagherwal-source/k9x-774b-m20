@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T06:46:10.404Z",
+  "timestamp": "2026-12-16T19:46:03.114Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-pinot-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-pinot-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T06:46:10.404Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T19:46:03.114Z`  
 > **Learning ID**: `LEARN-EVO-apache-pinot-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache-pinot-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source**: github ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
-> **Source Version**: `dcfe4dba`  
+> **Source Version**: `8b7f5081`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T06:46:01.886Z  
+> **Timestamp**: 2026-12-16T19:45:53.464Z  
 > **Learning ID**: `learn-github-apache-pinot`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T06:46:01.882Z  
+> **Harvest Timestamp**: 2026-12-16T19:45:53.458Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Pinot: a real-time analytics database for low-latency SQL and vector search, serving user-facing and agent-facing applications
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6182 stars
+- **Stars / Engagement**: 6183 stars
 
 ---
 
@@ -2000,13 +2000,11 @@ const syncTableSchemaData = (data, showFieldType) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #20554** (2026-12-15): **Fix BIG_DECIMAL return type of GREATEST and LEAST with a small decimal operand**
+  *Symptoms*: #18171 made `greatest`, `least`, `moduloOrZero`, `positiveModulo` and `negate` polymorphic. With a `DECIMAL` operand, the return type became a bare `DECIMAL`, which maps to `BIG_DECIMAL`.  A literal such as `1.0` is `DECIMAL(2, 1)`. So the planner typed `greatest(doubleExpr, 1.0)` as `BIG_DECIMAL`. But at run time, `RelToPlanNodeConverter#resolveDecimal` gives `DECIMAL(2, 1)` the `DOUBLE` type. The function then runs its `DOUBLE` implementation and returns a double. As a result: - The multi-stage engine returns a `BIG_DECIMAL` column that holds a double. - Code that uses the planned type gets a double where it expects a `BIG_DECIMAL`. For example, `CAST(greatest(x, 1.0) AS DOUBLE)` is planned as a cast from `BIG_DECIMAL`.  Before #18171, `greatest(doubleExpr, 1.0)` returned `DOUBLE`.  This change types a fractional `DECIMAL` operand (scale more than 0) with precision 30 or less as `DOUBLE`, the same limit as `resolveDecimal`. All other decimals stay `DECIMAL`: - A larger fractional decimal runs as `BIG_DECIMAL`. - A scale-zero decimal keeps decimal semantics in the enclosing arithmetic. If it were typed `INTEGER`, `greatest(intCol, CAST(3 AS DECIMAL(5, 0))) / 2` would divide as integers. Paired with `REAL`, the result would be `REAL`, which rounds large values.  **Behavior change:** the result type of `greatest(doubleCol, 1.0)` and similar expressions changes from `BIG_DECIMAL` back to `DOUBLE`. The value does not change. The broker decides the type, and the server function l
+
 - **Issue #20538** (2026-12-12): **Preserve realtime stream metadata errors**
   *Symptoms*: Fixes #18935. Pinot 1.5.1 ships only the Kafka 3 plugin for Kafka ingestion. Configuring the `kafka40` factory on 1.5.1 throws `ClassNotFoundException` before the controller contacts Kafka. [Issue investigation](https://github.com/apache/pinot/issues/18935#issuecomment-7344357646)  `master` already ships the Kafka 4 plugin. This fix preserves the original exception when a stream consumer factory is missing, so the controller reports the factory, table, and topic. [Kafka 4 packaging change](https://github.com/apache/pinot/pull/20112)  ### How to reproduce  Start stock Pinot 1.5.1 and Kafka 4.0.0, create the `pinot-test` topic, and upload the issue’s schema with `POST /schemas`. Submit the issue’s `kafka40` config with `POST /tables` and observe HTTP 500 with `"error": null`. Change only the factory to `kafka30` and retry to get HTTP 200 and an initial realtime segment.  ### Tests  The missing-factory regression failed on unpatched `master` with a null error message and passed with the fix. All 16 targeted JDK 25 tests passed, along with controller Spotless, Checkstyle, and license checks. 
-
-- **Issue #20524** (2026-12-11): **Upgrade ZooKeeper to 3.10.0**
-  *Symptoms*: Replaces #20386. Upgrade ZooKeeper to 3.10.0 and update Pinot’s TLS adapter and existing handshake test for the new client APIs.  ### How to reproduce  On the base branch, run `./mvnw -pl pinot-common -am -Dzookeeper.version=3.10.0 -DskipTests compile` with JDK 25. The version bump alone fails because ZooKeeper removed `SSLContextAndOptions.getSSLContext()`. 
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/apache/pinot/pull/20524?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 71.56%. Comparing base ([`196ccdb`](https://app.codecov.io/gh/apache/pinot/commit/196ccdbf3ade88f7ed83ce764269f053334ffdd5?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)) to head ([`9ab3de2`](https://app.codecov.io/gh/apache/pinot/commit/9ab3de2cc3ac01d00e519b1a9370956f1b6e7778?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=apache)). :warning: Report is 1 commits behind head on master.  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff            @@ ##             master   #20
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2023,387 +2021,1510 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fc20aee8` (2026-12-14)
-**Commit Message**: Plan IS NULL / IS NOT NULL as a constant filter when the column has no nulls (#20498)
+### Incident Patch 1: `825456a9` (2026-12-16)
+**Commit Message**: Withhold error messages from the broker response when row-level security applies (#20560)
 
-**File**: `pinot-core/src/main/java/org/apache/pinot/core/plan/FilterPlanNode.java` (modified, +10/-7)
-```diff
-@@ -74,7 +74,6 @@
- import org.apache.pinot.segment.spi.index.reader.FilterAwareVectorIndexReader;
- import org.apache.pinot.segment.spi.index.reader.ForwardIndexReader;
- import org.apache.pinot.segment.spi.index.reader.JsonIndexReader;
--import org.apache.pinot.segment.spi.index.reader.NullValueVectorReader;
- import org.apache.pinot.segment.spi.index.reader.TextIndexReader;
- import org.apache.pinot.segment.spi.index.reader.VectorIndexReader;
- import org.apache.pinot.spi.config.table.FieldConfig;
-@@ -412,18 +411,22 @@ private BaseFilterOperator constructPhysicalOperator(FilterContext filter, int n
-             case VECTOR_SIMILARITY_RADIUS:
-               return constructVectorRadiusOperator(dataSource,
-                   (VectorSimilarityRadiusPredicate) predicate, column, numDocs);
-+            // A column without any null row gives the null checks a constant answer, whether the segment has no null
-+            // value vector for it or an empty one. Returning the constant operator instead of an operator over the
-+            // empty bitmap lets the callers that test for a match-all or empty filter see it (AND/OR simplification,
-+            // dictionary/metadata based aggregation, fast filtered count).
-             case IS_NULL: {
--              NullValueVectorReader nullValueVector = dataSource.getNullValueVector();
--              if (nullValueVector != null) {
--                return new BitmapBasedFilterOperator(nullValueVector.getNullBitmap(), false, numDocs);
-+              ImmutableRoaringBitmap nullBitmap = FilterOperatorUtils.getNullBitmap(dataSource);
-+              if (nullBitmap != null) {
-+                return new BitmapBasedFilterOperator(nullBitmap, false, numDocs);
-               } else {
-                 return EmptyFilterOperator.getInstance();
-               }
-             }
-             case IS_NOT_NULL: {
--              NullValueVectorReader nullValueVector = dataSource.getNullValueVector();
--              if (nullValueVector != null) {
--                return new BitmapBasedFilterOperator(nullValueVector.getNullBitmap(), true, numDocs);
-+              ImmutableRoaringBitmap nullBitmap = FilterOperatorUtils.getNullBitmap(dataSource);
-+              if (nullBitmap != null) {
-+                return new BitmapBasedFilterOperator(nullBitmap, true, numDocs);
-               } else {
-                 return new MatchAllFilterOperator(numDocs);
-               }
-```
+* Withhold error messages from the broker response when row-level security applies
 
-**File**: `pinot-core/src/test/java/org/apache/pinot/core/plan/FilterPlanNodeTest.java` (modified, +49/-0)
+An error message can quote a row: a scalar function that throws is reported with its
+arguments, a cast with the string it could not parse. The principal writes the query, so
+it can make an expression fail on purpose. The servers already evaluate expressions only
+on the rows the row filter allows, so no known path quotes a hidden row; this is a second
+line of defense that keeps row data out of the message altogether.
+
+When row-column-level auth is on and row filters apply to a query, every error in its
+response keeps its code and gets a message that names the request id. The original
+messages go to the broker log. A message that is only the default message of its code is
+kept.
+
+- Single-stage: doHandleRequest redacts the response, which also covers IN_SUBQUERY
+  subqueries. A query that throws is answered with a redacted error response instead of
+  the exception's message; a WebApplicationException is still thrown.
+- Multi-stage: handleRequest redacts the response, which already carries every failure
+  but a We
+
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/BaseSingleStageBrokerRequestHandler.java` (modified, +41/-0)
 ```diff
-@@ -25,6 +25,7 @@
- import org.apache.commons.lang3.tuple.Pair;
- import org.apache.pinot.common.request.context.ExpressionContext;
- import org.apache.pinot.common.request.context.FilterContext;
-+import org.apache.pinot.common.request.context.predicate.IsNotNullPredicate;
- import org.apache.pinot.common.request.context.predicate.IsNullPredicate;
- import org.apache.pinot.common.request.context.predicate.Predicate;
- import org.apache.pinot.common.request.context.predicate.RegexpLikePredicate;
-@@ -617,6 +618,54 @@ public void testMutableVectorFallbackReasonForMissingIndex()
-     assertEquals(reason, "vector_index_missing_on_mutable_segment");
+@@ -454,10 +454,51 @@ public CompileResult(BrokerResponse errorOrLiteralOnlyBrokerResponse) {
+     }
    }
  
-+  @DataProvider(name = "nullValueVectorsWithoutNulls")
-+  public Object[][] nullValueVectorsWithoutNulls() {
-+    NullValueVectorReader emptyNullValueVector = mock(NullValueVectorReader.class);
-+    when(emptyNullValueVector.getNullBitmap()).thenReturn(bitmapOf());
-+    return new Object[][]{{null}, {emptyNullValueVector}};
++  /// Handles one single-stage query. Every single-stage query runs through this method: [#handleRequest] calls it, and
++  /// an `IN_SUBQUERY` subquery, which runs as a query of its own, calls it directly. The subquery runs while the outer
++  /// query is compiled, before the outer query has row filters attached, so this is where its errors get redacted.
++  ///
++  /// When row-level security applies to the query, its error messages are withheld, see
++  /// [RlsResponseUtils#redactErrorMessages]. That includes a query that fails with an exception: most failures come
++  /// back as an error in the response, but some, such as a timeout, a termination or a failed scatter, leave as an
++  /// exception, which the REST resource answers with its message. Such an exception is replaced by one without the
++  /// details, see [RlsResponseUtils#getRedactedException]. The query still fails the same way: the REST resource
++  /// answers with HTTP 500, and an `IN_SUBQUERY` subquery reports the same error code to the outer query. A
++  /// [WebApplicationException] is always thrown as it is: it is an HTTP error the broker wrote on purpose, such as the
++  /// 403 for a table the principal may not read, the client depends on its status, and its message describes the
++  /// request, not a row.
++  ///
++  /// For an exception, only the options of the request can say whether row filters apply, as there is no response to
++  /// carry the `rlsFiltersApplied` flag. The row filters go into the options of the server query, which are those of
++  /// the request unless a rewrite gave the server query options of its own; an exception such a query throws keeps
++  /// its message.
+   protected BrokerResponse doHandleRequest(long requestId, String query, SqlNodeAndOptions sqlNodeAndOptions,
+       JsonNode request, @Nullable RequesterIdentity requesterIdentity, RequestContext requestContext,
+       @Nullable HttpHeaders httpHeaders, AccessControl accessControl, boolean queryWasLogged)
+       throws Exception {
++    BrokerResponse brokerResponse;
++    try {
++      brokerResponse = doHandleRequestWithoutRedaction(requestId, query, sqlNodeAndOptions, request, requesterIdentity,
++          requestContext, httpHeaders, accessControl, queryWasLogged);
++    } catch (Exception e) {
++      if (!_enableRowColumnLevelAuth || e instanceof WebApplicationException
++          || !RlsResponseUtils.hasRowFilters(sqlNodeAndOptions.getOptions())) {
++        throw e;
++      }
++      throw RlsResponseUtils.getRedactedException(requestId, e);
++    }
++    if (_enableRowColumnLevelAuth) {
++      // The options are read after the query ran, because the handler attaches the row filters while it runs.
++      RlsResponseUtils.redactErrorMessages(requestId, sqlNodeAndOptions.getOptions(), brokerResponse);
++    }
++    return brokerResponse;
 +  }
 +
-+  /// A column without any null row gives the null checks a constant answer, whether the segment has no null value
-+  /// vector for the column or an empty one. The callers that look for a match-all or empty filter (for example to
-+  /// aggregate from the dictionary) only see it when the planner returns the constant operator.
-+  @Test(dataProvider = "nullValueVectorsWithoutNulls")
-+  public void testNullChecksAreConstantOnColumnWithoutNulls(@Nullable NullValueVectorReader nullValueVector) {
-+    assertTrue(planNullCheck(nullValueVector, false).isResultEmpty());
-+    assertTrue(planNullCheck(nullValueVector, true).isResultMatchingAll());
-+  }
-+
-+  @Test
-+  public void testNullChecksReadTheNullValueVectorOnColumnWithNulls() {
-+    NullValueVectorReader nullValueVector = mock(NullValueVectorReader.class);
-+    when(nullValueVector.getNullBitmap()).thenReturn(bitmapOf(1, 3));
-+
-+    BaseFilterOperator isNull = planNullCheck(nullValueVector, false);
-+    assertFalse(isNull.isResultEmpty());
-+    assertEquals(getFilteredDocIds(isNull), bitmapOf(1, 3));
-+
-+    BaseFilterOperator isNotNull = planNullCheck(nullValueVector, true);
-+    assertFalse(isNotNull.isResultMatchingAll());
-+    assertEquals(getFilteredDocIds(isNotNull), bitmapOf(0, 2, 4));
-+  }
-+
-+  /// Plans `col IS NULL` or `col IS NOT NULL` on a segment of 5 documents.
-+  private static BaseFilterOperator planNullCheck(@Nullable NullValueVectorReader nullValueVector,
-+      boolean isNotNull) {
-+    DataSource dataSource = mock(DataSource.class);
-+    when(dataSource.getNullValueVector()).thenReturn(nullValueVector);
-+    IndexSegment segment = mock(IndexSegment.class);
-+    SegmentMetadata metadata = mock(SegmentMetadata.class);
-+    when(metadata.getTotalDocs()).thenReturn(5);
-+    when(segment.getSegmentMetadata()).thenReturn(metadata);
-+    when(segment.getDataSource("col", null)).thenReturn(dataSource);
-+
-+    ExpressionContext column = ExpressionContext.forIdentifier("col");
-+    QueryContext queryContext = mock(QueryContext.class);
-+    when(queryContext.getFilter()).thenReturn(
-+        FilterContext.forPredicate(isNotNull ? new IsNotNullPredicate(column) : new IsNullPredicate(column)));
-+    return new FilterPlanNode(new SegmentContext(segment), queryContext).run();
-+  }
-+
-   private int getNumberOfFilteredDocs(SegmentContext segmentContext, QueryContext queryContext) {
-     FilterPlanNode node = new FilterPlanNode(segmentContext, queryContext);
-     BaseFilterOperator op = node.run();
-```
-
-**File**: `pinot-core/src/test/java/org/apache/pinot/queries/NullHandlingEnabledQueriesTest.java` (modified, +37/-0)
-```diff
-@@ -30,6 +30,7 @@
- import org.apache.pinot.common.utils.DataSchema.ColumnDataType;
- import org.apache.pinot.core.operator.BaseOperator;
- import org.apache.pinot.core.operator.blocks.results.SelectionResultsBlock;
-+import org.apache.pinot.core.operator.query.NonScanBasedAggregationOperator;
- import org.apache.pinot.core.operator.query.SelectionPartiallyOrderedByDescOperation;
- import org.apache.pinot.core.plan.DocIdSetPlanNode;
- import org.apache.pinot.segment.local.indexsegment.immutable.ImmutableSegmentLoader;
-@@ -40,6 +41,7 @@
- import org.apache.pinot.segment.spi.ImmutableSegment;
- import org.apache.pinot.segment.spi.IndexSegment;
- import org.apache.pinot.segment.spi.creator.SegmentGeneratorConfig;
-+import org.apache.pinot.segment.spi.index.reader.NullValueVectorReader;
- import org.apache.pinot.spi.config.table.TableConfig;
- import org.apache.pinot.spi.config.table.TableType;
- import org.apache.pinot.spi.data.FieldSpec;
-@@ -478,6 +480,41 @@ public void testFastFilteredCountExcludesNullsOnMutableSegment()
-         (long) NUM_OF_SEGMENT_COPIES);
-   }
- 
-+  /// A consuming segment keeps a null value vector for a nullable column that holds no null yet. A null check on such
-+  /// a column is a constant, and has to be planned as one: only then can the query be answered from the dictionary
-+  /// and the segment metadata instead of the rows.
-+  @Test
-+  public void testNullCheckOnMutableSegmentColumnWithoutNullsIsPlannedAsConstant()
++  private BrokerResponse doHandleRequestWithoutRedaction(long requestId, String query,
++      SqlNodeAndOptions sqlNodeAndOptions, JsonNode request, @Nullable RequesterIdentity requesterIdentity,
++      RequestContext requestContext, @Nullable HttpHeaders httpHeaders, AccessControl accessControl,
++      boolean queryWasLogged)
 +      throws Exception {
-+    Schema schema = schemaBuilder().addSingleValueDimension(COLUMN1, DataType.INT).build();
-+    MutableSegmentImpl mutableSegment =
-+        MutableSegmentImplTestUtils.createMutableSegmentImpl(schema, Set.of(), Set.of(), Set.of(COLUMN1), false, true);
-+    for (int value : new int[]{1, 2, 2}) {
-+      GenericRow row = new GenericRow();
-+      row.putValue(COLUMN1, value);
-+      mutableSegment.index(row, null);
+     boolean materializedViewRefresh = GrpcRequesterIdentity.isMaterializedViewRefresh(requesterIdentity);
+     if (materializedViewRefresh && _enableRowColumnLevelAuth) {
+       // A Minion's policy cannot establish which rows or columns the view creator may materialize.
+```
+
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/MultiStageBrokerRequestHandler.java` (modified, +16/-0)
+```diff
+@@ -321,10 +321,26 @@ public void shutDown() {
+     _queryDispatcher.shutdown();
+   }
+ 
++  /// Handles one multi-stage query. When row-level security applies to the query, its error messages are withheld,
++  /// see [RlsResponseUtils#redactErrorMessages]. Every failure but a [WebApplicationException] comes back as an error
++  /// in the response, so the response is all there is to redact. The query is compiled with the options of the
++  /// request, so they hold its row filters even when it failed after they were attached.
+   @Override
+   protected BrokerResponse handleRequest(long requestId, String query, SqlNodeAndOptions sqlNodeAndOptions,
+       JsonNode request, @Nullable RequesterIdentity requesterIdentity, RequestContext requestContext,
+       HttpHeaders httpHeaders, AccessControl accessControl) {
++    BrokerResponse brokerResponse =
++        handleRequestWithoutRedaction(requestId, query, sqlNodeAndOptions, requesterIdentity, requestContext,
++            httpHeaders);
++    if (_enableRowColumnLevelAuth) {
++      RlsResponseUtils.redactErrorMessages(requestId, sqlNodeAndOptions.getOptions(), brokerResponse);
 +    }
-+    _indexSegment = mutableSegment;
-+    _indexSegments = List.of(mutableSegment, mutableSegment);
-+    NullValueVectorReader nullValueVector = mutableSegment.getDataSource(COLUMN1).getNullValueVector();
-+    assertNotNull(nullValueVector);
-+    assertTrue(nullValueVector.getNullBitmap().isEmpty());
-+
-+    for (String options : new String[]{"", "SET enableNullHandling = true; "}) {
-+      String query = String.format("%sSELECT DISTINCTCOUNT(%2$s), COUNT(*) FROM testTable WHERE %2$s IS NOT NULL",
-+          options, COLUMN1);
-+      BaseOperator<?> operator = getOperator(query);
-+      assertTrue(operator instanceof NonScanBasedAggregationOperator, "Got: " + operator.getClass().getSimpleName());
-+      operator.nextBlock();
-+      assertEquals(operator.getExecutionStatistics().getNumDocsScanned(), 3L);
-+      assertEquals(operator.getExecutionStatistics().getNumEntriesScannedPostFilter(), 0L);
-+    }
-+
-+    assertEquals(getRows(String.format("SELECT DISTINCTCOUNT(%1$s), COUNT(*) FROM testTable WHERE %1$s IS NOT NULL",
-+        COLUMN1)).get(0), new Object[]{2, 3L * NUM_OF_SEGMENT_COPIES});
-+    assertEquals(getRows(String.format("SELECT COUNT(*) FROM testTable WHERE %s IS NULL", COLUMN1)).get(0)[0], 0L);
++    return brokerResponse;
 +  }
 +
-   /// The index-based distinct takes the filter's bitmap as its set of rows, so the null row has to be gone from the
-   /// bitmap already, or it would surface as a distinct `null`.
-   @Test(dataProvider = "IndexedTableConfigs")
++  private BrokerResponse handleRequestWithoutRedaction(long requestId, String query,
++      SqlNodeAndOptions sqlNodeAndOptions, @Nullable RequesterIdentity requesterIdentity,
++      RequestContext requestContext, HttpHeaders httpHeaders) {
+     try {
+       BrokerResponse brokerResponse = handleRequestThrowing(requestId, query, sqlNodeAndOptions, requesterIdentity,
+           requestContext, httpHeaders);
+```
+
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/RlsResponseUtils.java` (modified, +118/-1)
+```diff
+@@ -18,17 +18,29 @@
+  */
+ package org.apache.pinot.broker.requesthandler;
+ 
++import java.util.ArrayList;
+ import java.util.List;
++import java.util.Map;
++import javax.annotation.Nullable;
+ import org.apache.pinot.common.response.BrokerResponse;
+ import org.apache.pinot.common.response.broker.BrokerResponseNative;
+ import org.apache.pinot.common.response.broker.BrokerResponseNativeV2;
+ import org.apache.pinot.common.response.broker.BrokerResponseNativeV2.StatKey;
++import org.apache.pinot.common.response.broker.QueryProcessingException;
++import org.apache.pinot.spi.exception.QueryErrorCode;
++import org.apache.pinot.spi.exception.QueryException;
++import org.apache.pinot.sql.parsers.rewriter.RlsUtils;
++import org.slf4j.Logger;
++import org.slf4j.LoggerFactory;
+ 
+ 
+-/// Response handling for queries with a row-level security (RLS) filter.
++/// Response handling for queries with a row-level security (RLS) filter: it hides the stats that show the layout of
++/// the whole table, and it withholds the error messages, which can quote a row.
+ ///
+ /// Stateless and thread-safe.
+ public class RlsResponseUtils {
++  private static final Logger LOGGER = LoggerFactory.getLogger(RlsResponseUtils.class);
++
+   /// The multi-stage stats that show the layout of the whole table.
+   private static final List<StatKey> TABLE_LAYOUT_STAT_KEYS = List.of(StatKey.TOTAL_DOCS,
+       StatKey.NUM_SEGMENTS_QUERIED, StatKey.NUM_SEGMENTS_PROCESSED, StatKey.NUM_SEGMENTS_MATCHED,
+@@ -69,4 +81,109 @@ public static void hideTableLayoutStats(BrokerResponse brokerResponse) {
+       }
+     }
+   }
++
++  /// Withholds the error messages of the response to a query that RLS applies to. The caller checks that the broker
++  /// enables row-column-level auth.
++  ///
++  /// An error message says what failed, and when an expression failed on a row it quotes the row: a scalar function
++  /// that throws is reported with its arguments, a cast with the string it could not parse, a date function with the
++  /// text it could not parse. The principal writes the query, so it can make an expression fail on purpose, and a
++  /// message must never quote a row the principal is not allowed to see. The servers evaluate the expressions of a
++  /// query only on the rows its row filter allows, and the broker rejects cross-table functions under row filters, so
++  /// no known path does that today. This method is a second line of defense, for a path that is missed now or opened
++  /// by a later change: it keeps the data out of the message altogether.
++  ///
++  /// RLS applies when the response says that row filters were applied or the query options hold an
++  /// [RlsUtils#extractRlsFilters(Map)] entry. Both engines write the entry into the options map of the request for
++  /// every table the principal has row filters on, so the entry is there even when the query failed after the filters
++  /// were attached and the error response does not have the flag set.
++  ///
++  /// Each error keeps its code, and its message is replaced by one that names the request. The original messages go
++  /// to the broker log under the request id, where an administrator can find them. A message that is only the default
++  /// message of its code says nothing about the data and is kept, which also leaves the shared responses of
++  /// [BrokerResponseNative] unchanged. A replacement is a new [QueryProcessingException], because the broker shares
++  /// some of them between requests.
++  ///
++  /// @param requestId the request the response answers, named in the replacement messages and in the log
++  /// @param queryOptions the options of the query as the request handler left them, if any
++  /// @param brokerResponse the response to the query, whose error list is changed in place
++  public static void redactErrorMessages(long requestId, @Nullable Map<String, String> queryOptions,
++      BrokerResponse brokerResponse) {
++    // Checked first, because most responses have no errors and the options would otherwise be scanned for each one.
++    List<QueryProcessingException> exceptions = brokerResponse.getExceptions();
++    if (exceptions == null || exceptions.isEmpty()) {
++      return;
++    }
++    if (!brokerResponse.getRLSFiltersApplied() && !hasRowFilters(queryOptions)) {
++      return;
++    }
++    List<String> withheld = null;
++    for (int i = 0; i < exceptions.size(); i++) {
++      QueryProcessingException exception = exceptions.get(i);
++      int errorCode = exception.getErrorCode();
++      QueryErrorCode queryErrorCode = getQueryErrorCode(errorCode);
++      if (queryErrorCode != null && queryErrorCode.getDefaultMessage().equals(exception.getMessage())) {
++        continue;
++      }
++      if (withheld == null) {
++        withheld = new ArrayList<>();
++      }
++      withheld.add(exception.toString());
++      exceptions.set(i, new QueryProcessingException(errorCode, getRedactedMessage(requestId, errorCode,
++          queryErrorCode)));
++    }
++    if (withheld != null) {
++      LOGGER.info("Reques
+```
+
+**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/requesthandler/BaseSingleStageBrokerRequestHandlerTest.java` (modified, +132/-0)
+```diff
+@@ -38,6 +38,7 @@
+ import java.util.concurrent.atomic.AtomicReference;
+ import java.util.function.BiConsumer;
+ import java.util.function.Consumer;
++import java.util.regex.Pattern;
+ import javax.annotation.Nullable;
+ import javax.ws.rs.WebApplicationException;
+ import javax.ws.rs.core.Response;
+@@ -123,6 +124,7 @@
+ import org.slf4j.MDC;
+ import org.testng.Assert;
+ import org.testng.annotations.AfterMethod;
++import org.testng.annotations.DataProvider;
+ import org.testng.annotations.Test;
+ 
+ import static org.mockito.ArgumentMatchers.any;
+@@ -2072,6 +2074,136 @@ protected BrokerResponseNative processBrokerRequest(long requestId,
+     };
+   }
+ 
++  /// What a server reports when a scalar function fails: the function and its arguments, which are the values of the
++  /// row it failed on.
++  private static final String LEAKING_ERROR = "Query execution error on: Server_1 Caught exception while invoking "
++      + "method: fromDateTime with arguments: [California, yyyy]";
++  private static final String ROW_FILTER = "level > 0";
++  /// The end of every message the broker writes in place of an error message, but for the request id and the period.
++  private static final String WITHHELD = ": error details are withheld because row-level security applies to this "
++      + "query. An administrator can find them in the broker log under request id ";
++
++  /// Drives the single-stage pipeline (compile, authorize, attach the row filters, route) and fails the query the way
++  /// a server does. The error must come back without the row values.
++  @Test
++  public void testRowFilteredQueryErrorsCarryNoRowValues()
++      throws Exception {
++    BrokerResponse response =
++        newLeakingRlsHandler(true, List.of(ROW_FILTER)).handleRequest("SELECT ts FROM faroEvents LIMIT 10");
++
++    assertTrue(response.getRLSFiltersApplied());
++    assertEquals(response.getExceptions().size(), 1);
++    QueryProcessingException error = response.getExceptions().get(0);
++    assertEquals(error.getErrorCode(), QueryErrorCode.QUERY_EXECUTION.getId());
++    assertEquals(error.getMessage(), "QueryExecutionError" + withheldFrom(response));
++  }
++
++  /// Without row filters, or with row-column-level auth off, errors and exceptions keep their message.
++  @DataProvider
++  public Object[][] unredactedQueries() {
++    return new Object[][]{
++        {"no row filters", true, List.of()},
++        {"row-column-level auth off", false, List.of(ROW_FILTER)},
++    };
++  }
++
++  @Test(dataProvider = "unredactedQueries")
++  public void testUnfilteredQueryErrorsKeepTheirMessage(String name, boolean enableRls, List<String> rowFilters)
++      throws Exception {
++    BrokerResponse response =
++        newLeakingRlsHandler(enableRls, rowFilters).handleRequest("SELECT ts FROM faroEvents LIMIT 10");
++
++    assertFalse(response.getRLSFiltersApplied(), name);
++    assertEquals(response.getExceptions().size(), 1, name);
++    assertEquals(response.getExceptions().get(0).getMessage(), LEAKING_ERROR, name);
++  }
++
++  /// Fails the query with an exception that leaves `doHandleRequest` instead of an error in the response. The REST
++  /// resource would answer it with HTTP 500 and its message, so the handler throws one without the details instead,
++  /// which still fails the call. No such exception is known to quote a row today; the message here stands in for one
++  /// that does.
++  @Test
++  public void testRowFilteredQueryExceptionsCarryNoRowValues() {
++    BaseSingleStageBrokerRequestHandler handler = newThrowingRlsHandler(true, List.of(ROW_FILTER));
++
++    RuntimeException thrown =
++        expectThrows(RuntimeException.class, () -> handler.handleRequest("SELECT ts FROM faroEvents LIMIT 10"));
++
++    // The original carries no error code, and neither does its replacement, so the caller falls back to its own.
++    assertEquals(thrown.getClass(), RuntimeException.class);
++    assertNull(thrown.getCause());
++    String message = thrown.getMessage();
++    assertTrue(message.matches(Pattern.quote("Query failed" + WITHHELD) + "\\d+\\."), message);
++  }
++
++  @Test(dataProvider = "unredactedQueries")
++  public void testUnfilteredQueryExceptionsAreThrown(String name, boolean enableRls, List<String> rowFilters) {
++    BaseSingleStageBrokerRequestHandler handler = newThrowingRlsHandler(enableRls, rowFilters);
++
++    IllegalStateException thrown = expectThrows(IllegalStateException.class,
++        () -> handler.handleRequest("SELECT ts FROM faroEvents LIMIT 10"));
++
++    assertEquals(thrown.getMessage(), LEAKING_ERROR, name);
++  }
++
++  /// An `IN_SUBQUERY` subquery fails the outer query with its error in the message, whether the subquery returns
++  /// the error or throws it.
++  @DataProvider
++  public Object[][] subqueryFailures() {
++    return new Object[][]{
++        {"returned", false, "Caught exception while executing subquery: ", "QueryExecutionError"},
++        {"thrown", true, "QueryExecutionError: ", "Query failed"},
++    };
++  }
++
++  /// An `IN_SUBQUERY` subquery runs while the o
+```
+
+**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/requesthandler/MultiStageBrokerRequestHandlerTest.java` (modified, +99/-0)
+```diff
+@@ -45,6 +45,7 @@
+ import org.apache.pinot.common.proto.Broker;
+ import org.apache.pinot.common.response.BrokerResponse;
+ import org.apache.pinot.common.response.broker.BrokerResponseNativeV2;
++import org.apache.pinot.common.response.broker.QueryProcessingException;
+ import org.apache.pinot.common.response.broker.ResultTable;
+ import org.apache.pinot.common.utils.DataSchema;
+ import org.apache.pinot.common.utils.DataSchema.ColumnDataType;
+@@ -109,6 +110,7 @@
+ import org.mockito.MockedConstruction;
+ import org.mockito.Mockito;
+ import org.testng.Assert;
++import org.testng.annotations.DataProvider;
+ import org.testng.annotations.Test;
+ 
+ import static org.mockito.ArgumentMatchers.any;
+@@ -128,6 +130,7 @@
+ import static org.testng.Assert.assertEquals;
+ import static org.testng.Assert.assertNotNull;
+ import static org.testng.Assert.assertNull;
++import static org.testng.Assert.assertTrue;
+ import static org.testng.Assert.expectThrows;
+ 
+ 
+@@ -968,6 +971,102 @@ public void testAllLeafStagesEmptyReducerWithJoin() {
+     assertEquals(rows.get(0)[0], 0L);
+   }
+ 
++  /// What a leaf stage reports when a scalar function fails: the function and its arguments, which are the values of
++  /// the row it failed on.
++  private static final String LEAKING_ERROR = "Received error query execution result block: {200=Caught exception "
++      + "while invoking method: fromDateTime with arguments: [California, yyyy]}";
++  private static final long FAILING_REQUEST_ID = 4242L;
++
++  @DataProvider
++  public Object[][] failureModes() {
++    return new Object[][]{
++        {"errors returned in the response", false},
++        {"exception thrown after the row filters were attached", true},
++    };
++  }
++
++  /// The handler attaches the row filters to the query options before planning, so a query that fails afterwards has
++  /// them in its options whether it returns its errors or throws them. A thrown error has no `rlsFiltersApplied` flag
++  /// on the response built from it, so that case is the one the options have to carry.
++  @Test(dataProvider = "failureModes")
++  public void testRowFilteredQueryErrorsCarryNoRowValues(String name, boolean thrown)
++      throws Exception {
++    BrokerResponse response = runFailingQuery(true, true, thrown);
++
++    assertEquals(response.getExceptions().size(), 1, name);
++    QueryProcessingException error = response.getExceptions().get(0);
++    assertEquals(error.getErrorCode(), QueryErrorCode.QUERY_EXECUTION.getId(), name);
++    assertEquals(error.getMessage(), "QueryExecutionError: error details are withheld because row-level security "
++        + "applies to this query. An administrator can find them in the broker log under request id 4242.", name);
++  }
++
++  /// Without row filters, or with row-column-level auth off, the error keeps its message, including the row values.
++  @DataProvider
++  public Object[][] unredactedQueries() {
++    return new Object[][]{
++        {"no row filters, errors returned", true, false, false},
++        {"no row filters, exception thrown", true, false, true},
++        {"row-column-level auth off, errors returned", false, true, false},
++        {"row-column-level auth off, exception thrown", false, true, true},
++    };
++  }
++
++  @Test(dataProvider = "unredactedQueries")
++  public void testUnfilteredQueryErrorsKeepTheirMessage(String name, boolean rowColumnLevelAuth, boolean rowFiltered,
++      boolean thrown)
++      throws Exception {
++    BrokerResponse response = runFailingQuery(rowColumnLevelAuth, rowFiltered, thrown);
++
++    assertEquals(response.getExceptions().size(), 1, name);
++    String message = response.getExceptions().get(0).getMessage();
++    assertTrue(message.contains(LEAKING_ERROR), name + ": " + message);
++  }
++
++  /// Sends `SELECT 1` through `handleRequest` of a handler whose `handleRequestThrowing` stands in for a query that
++  /// got its row filters attached (when `rowFiltered`) and then failed on a row, either returning the error or
++  /// throwing it.
++  private static BrokerResponse runFailingQuery(boolean rowColumnLevelAuth, boolean rowFiltered, boolean thrown)
++      throws Exception {
++    PinotConfiguration config = new PinotConfiguration();
++    config.setProperty(MultiStageQueryRunner.KEY_OF_QUERY_RUNNER_HOSTNAME, "localhost");
++    config.setProperty(MultiStageQueryRunner.KEY_OF_QUERY_RUNNER_PORT, Integer.toString(NetUtils.findOpenPort()));
++    config.setProperty(CommonConstants.Broker.CONFIG_OF_BROKER_ENABLE_ROW_COLUMN_LEVEL_AUTH, rowColumnLevelAuth);
++    BrokerQueryEventListenerFactory.init(config);
++    BrokerMetrics.register(mock(BrokerMetrics.class));
++    // The handler never dispatches, so a mock dispatcher keeps it from opening a mailbox server.
++    try (MockedConstruction<QueryDispatcher> ignored = mockConstruction(QueryDispatcher.class)) {
++      MultiStageBrokerRequestHandler handler = new MultiStageBrokerRequestHandler(config, "testBrokerId",
++          new BrokerRequestIdGenerator(), mock(RoutingManager.class), new AllowAllAcc
+```
+
+**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/requesthandler/RlsResponseUtilsTest.java` (modified, +210/-0)
+```diff
+@@ -18,15 +18,225 @@
+  */
+ package org.apache.pinot.broker.requesthandler;
+ 
++import java.util.HashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.concurrent.TimeoutException;
++import javax.annotation.Nullable;
+ import org.apache.pinot.common.datatable.StatMap;
++import org.apache.pinot.common.response.BrokerResponse;
++import org.apache.pinot.common.response.broker.BrokerResponseNative;
+ import org.apache.pinot.common.response.broker.BrokerResponseNativeV2;
+ import org.apache.pinot.common.response.broker.BrokerResponseNativeV2.StatKey;
++import org.apache.pinot.common.response.broker.QueryProcessingException;
++import org.apache.pinot.spi.exception.BadQueryRequestException;
++import org.apache.pinot.spi.exception.QueryErrorCode;
++import org.apache.pinot.spi.exception.QueryException;
++import org.apache.pinot.sql.parsers.rewriter.RlsUtils;
++import org.testng.annotations.DataProvider;
+ import org.testng.annotations.Test;
+ 
+ import static org.testng.Assert.assertEquals;
++import static org.testng.Assert.assertFalse;
++import static org.testng.Assert.assertNotSame;
++import static org.testng.Assert.assertNull;
++import static org.testng.Assert.assertSame;
++import static org.testng.Assert.assertTrue;
+ 
+ 
+ public class RlsResponseUtilsTest {
++  private static final long REQUEST_ID = 4242L;
++  // What a failed scalar function reports: the values of the row are its arguments.
++  private static final String ROW_VALUE = "California";
++  private static final String LEAKING_MESSAGE = "Query execution error on: Server_1 Caught exception while invoking "
++      + "method: fromDateTime with arguments: [" + ROW_VALUE + ", yyyy]";
++  private static final String WITHHELD = ": error details are withheld because row-level security applies to this "
++      + "query. An administrator can find them in the broker log under request id 4242.";
++  private static final Map<String, String> RLS_OPTIONS =
++      Map.of(RlsUtils.buildRlsFilterKey("mytable"), "( tenant = 7 )", "timeoutMs", "1000");
++  private static final Map<String, String> PLAIN_OPTIONS = Map.of("timeoutMs", "1000");
++
++  @DataProvider
++  public Object[][] withoutRowFilters() {
++    return new Object[][]{
++        {"no filter option", PLAIN_OPTIONS},
++        {"no options", null},
++    };
++  }
++
++  @Test(dataProvider = "withoutRowFilters")
++  public void testRedactErrorMessagesKeepsMessagesWithoutRowFilters(String name,
++      @Nullable Map<String, String> options) {
++    BrokerResponseNative response = new BrokerResponseNative(QueryErrorCode.QUERY_EXECUTION, LEAKING_MESSAGE);
++    QueryProcessingException before = response.getExceptions().get(0);
++
++    RlsResponseUtils.redactErrorMessages(REQUEST_ID, options, response);
++
++    assertSame(response.getExceptions().get(0), before, name);
++    assertTrue(before.getMessage().contains(ROW_VALUE), name);
++  }
++
++  /// The flag covers a query whose row filters went into the options of an inner query, such as gapfill.
++  @DataProvider
++  public Object[][] withRowFilters() {
++    return new Object[][]{
++        {"filter option, flag not set", RLS_OPTIONS, false},
++        {"flag set, no filter option", PLAIN_OPTIONS, true},
++        {"flag set, no options", null, true},
++    };
++  }
++
++  @Test(dataProvider = "withRowFilters")
++  public void testRedactErrorMessagesReplacesEveryMessageAndKeepsEveryCode(String name,
++      @Nullable Map<String, String> options, boolean flag) {
++    BrokerResponseNative response = new BrokerResponseNative(QueryErrorCode.QUERY_EXECUTION, LEAKING_MESSAGE);
++    response.addException(new QueryProcessingException(QueryErrorCode.EXECUTION_TIMEOUT,
++        "Timed out on Server_2 while evaluating fromDateTime(" + ROW_VALUE + ")"));
++    response.setRLSFiltersApplied(flag);
++
++    RlsResponseUtils.redactErrorMessages(REQUEST_ID, options, response);
++
++    List<QueryProcessingException> exceptions = response.getExceptions();
++    assertEquals(exceptions.size(), 2, name);
++    assertEquals(exceptions.get(0).getErrorCode(), QueryErrorCode.QUERY_EXECUTION.getId(), name);
++    assertEquals(exceptions.get(0).getMessage(), "QueryExecutionError" + WITHHELD, name);
++    assertEquals(exceptions.get(1).getErrorCode(), QueryErrorCode.EXECUTION_TIMEOUT.getId(), name);
++    assertEquals(exceptions.get(1).getMessage(), "ExecutionTimeoutError" + WITHHELD, name);
++  }
++
++  @Test
++  public void testRedactErrorMessagesKeepsAMessageThatIsOnlyTheDefaultMessageOfItsCode() {
++    BrokerResponseNative response = new BrokerResponseNative(QueryErrorCode.TABLE_DOES_NOT_EXIST);
++    response.addException(new QueryProcessingException(QueryErrorCode.QUERY_EXECUTION, LEAKING_MESSAGE));
++    QueryProcessingException defaultOnly = response.getExceptions().get(0);
++
++    RlsResponseUtils.redactErrorMessages(REQUEST_ID, RLS_OPTIONS, response);
++
++    assertSame(response.getExceptions().get(0), defaultOnly);
++    assertEquals(defaultOnly.getMessage(), QueryErrorCode.TABLE_DOES_NOT_EXIST.getDefaultMessage());
++    assertEquals(re
+```
+
+**File**: `pinot-integration-tests/src/test/java/org/apache/pinot/integration/tests/RowLevelSecurityIntegrationTest.java` (modified, +34/-0)
+```diff
+@@ -381,6 +381,40 @@ public void testUserFilterDoesNotRunOnHiddenRows(boolean useMultiStageQueryEngin
+     }
+   }
+ 
++  /// A function that fails on a row reports the row: `fromDateTime` quotes the text it could not parse, here the
++  /// `DestStateName` of the row. The query fails on a row the principal may see, so the message would quote a visible
++  /// value; the broker withholds it anyway, because it cannot tell which values a message quotes.
++  @Test(dataProvider = "useBothQueryEngines")
++  public void testErrorMessagesCarryNoRowValuesForPrincipalWithRowFilters(boolean useMultiStageQueryEngine)
++      throws Exception {
++    setUseMultiStageQueryEngine(useMultiStageQueryEngine);
++    String query =
++        "SELECT fromDateTime(DestStateName, 'yyyy') FROM mytable WHERE DestStateName = 'California' LIMIT 1";
++
++    // Without row filters the message quotes the row. The query holds the value in single quotes, so the
++    // double-quoted form can only come from the error.
++    JsonNode adminResponse = queryBroker(query, AUTH_HEADER);
++    assertFalse(adminResponse.get("rlsFiltersApplied").asBoolean());
++    JsonNode adminError = firstError(adminResponse);
++    assertTrue(adminError.get("message").asText().contains("\"California\""), adminError.toString());
++
++    JsonNode userResponse = queryBroker(query, AUTH_HEADER_USER);
++    assertTrue(userResponse.get("rlsFiltersApplied").asBoolean(), userResponse.toString());
++    JsonNode userError = firstError(userResponse);
++    assertEquals(userError.get("errorCode").asInt(), adminError.get("errorCode").asInt(), userResponse.toString());
++    String message = userError.get("message").asText();
++    assertFalse(message.contains("California"), message);
++    assertTrue(message.endsWith(": error details are withheld because row-level security applies to this query. An "
++        + "administrator can find them in the broker log under request id " + userResponse.get("requestId").asText()
++        + "."), message);
++  }
++
++  private static JsonNode firstError(JsonNode response) {
++    JsonNode exceptions = response.get("exceptions");
++    assertTrue(exceptions != null && !exceptions.isEmpty(), "Expected the query to fail, got " + response);
++    return exceptions.get(0);
++  }
++
+   /// Returns whether the JSON tree holds a field with the given name at any depth.
+   private static boolean containsField(JsonNode node, String fieldName) {
+     if (node == null) {
 ```
 
 ---
 
-### Incident Patch 2: `4f27bd41` (2026-12-14)
-**Commit Message**: Allow star-tree when the filter has a null check on a column without nulls (#20499)
+### Incident Patch 2: `0681a032` (2026-12-16)
+**Commit Message**: Add an OFFLINE upsert table to the batch quickstart (#20559)
 
-**File**: `pinot-core/src/main/java/org/apache/pinot/core/startree/StarTreeUtils.java` (modified, +61/-2)
+* Add an OFFLINE upsert table to the batch quickstart
+
+The batch quickstart now loads upsertOrders, an OFFLINE upsert table with a delete
+column, snapshot and metadataTTL. Its 3 daily segments cover updates in the same and in
+later segments, out-of-order rows, a delete, and keys that expire. The quickstart prints
+the latest row of each order, and the quickstart CI job checks those rows and the total
+row count.
+
+* Keep the upsertOrders quickstart result independent of segment load order
+
+No quickstart showed an OFFLINE upsert table. With a 1 day metadataTTL, the server
+would expire orders during the demo once OFFLINE tables remove expired keys, and the
+result would then depend on segment push order and on restarts. A 7 day TTL covers the
+3 days of data, so no order expires. The README now describes what master does, and
+the count query uses SET skipUpsert=true. Relates to #20391.
+
+* Clarify the upsertOrders README
+
+Say that OFFLINE snapshots and metadataTTL key removal need #20391, say what an
+expired order looks like, and split the 2 sample queries so each can be pasted.
+
+* Add more segments, updates and deletes to the u
+
+**File**: `.github/workflows/scripts/.pinot_quickstart.sh` (modified, +17/-0)
 ```diff
-@@ -110,6 +110,10 @@ public static AggregationFunctionColumnPair[] extractAggregationFunctionPairs(
-   /// A predicate that is always true over a column's values is left out of the map, unless null handling is enabled
-   /// and the column holds nulls: a null row is UNKNOWN rather than true, so the predicate is kept, and the column stays
-   /// visible to the null checks that decide whether a star-tree can serve the query.
-+  ///
-+  /// An `IS_NULL` / `IS_NOT_NULL` predicate is solved only when it is constant in the segment, which is when its
-+  /// column holds no null, see [#getConstantNullCheckResult]. It is then treated like any other always true or always
-+  /// false predicate.
-   @Nullable
-   public static Map<String, List<CompositePredicateEvaluator>> extractPredicateEvaluatorsMap(IndexSegment indexSegment,
-       @Nullable FilterContext filter, List<Pair<Predicate, PredicateEvaluator>> predicateEvaluatorMapping,
-@@ -145,6 +149,15 @@ public static Map<String, List<CompositePredicateEvaluator>> extractPredicateEva
-             FilterContext.Type type = negatedChild.getType();
-             if (type == FilterContext.Type.PREDICATE) {
-               Predicate predicate = negatedChild.getPredicate();
-+              Boolean constantNullCheckResult = getConstantNullCheckResult(indexSegment, predicate);
-+              if (constantNullCheckResult != null) {
-+                // Do not use star-tree when the null check is always false
-+                if (constantNullCheckResult == negated) {
-+                  return null;
-+                }
-+                // Skip adding always true null check
-+                break;
-+              }
-               PredicateEvaluator predicateEvaluator =
-                   getPredicateEvaluator(indexSegment, predicate, predicateEvaluatorMapping);
-               // Do not use star-tree when the predicate cannot be solved with star-tree
-@@ -175,6 +188,15 @@ public static Map<String, List<CompositePredicateEvaluator>> extractPredicateEva
-           break;
-         case PREDICATE:
-           Predicate predicate = filterNode.getPredicate();
-+          Boolean constantNullCheckResult = getConstantNullCheckResult(indexSegment, predicate);
-+          if (constantNullCheckResult != null) {
-+            // Do not use star-tree when the null check is always false
-+            if (!constantNullCheckResult) {
-+              return null;
-+            }
-+            // Skip adding always true null check
-+            break;
-+          }
-           PredicateEvaluator predicateEvaluator =
-               getPredicateEvaluator(indexSegment, predicate, predicateEvaluatorMapping);
-           // Do not use star-tree when the predicate cannot be solved with star-tree or is always false
-@@ -252,13 +274,22 @@ private static Pair<String, CompositePredicateEvaluator> isOrClauseValidForStarT
-     String identifier = null;
-     List<ObjectBooleanPair<PredicateEvaluator>> predicateEvaluators = new ArrayList<>();
-     for (ObjectBooleanPair<Predicate> predicate : predicates) {
-+      boolean negated = predicate.rightBoolean();
-+      Boolean constantNullCheckResult = getConstantNullCheckResult(indexSegment, predicate.left());
-+      if (constantNullCheckResult != null) {
-+        // Use a pair of null values to represent always true
-+        if (constantNullCheckResult != negated) {
-+          return Pair.of(null, null);
-+        }
-+        // Skip the always false null check
-+        continue;
-+      }
-       PredicateEvaluator predicateEvaluator =
-           getPredicateEvaluator(indexSegment, predicate.left(), predicateEvaluatorMapping);
-       if (predicateEvaluator == null) {
-         // The predicate cannot be solved with star-tree
-         return null;
-       }
--      boolean negated = predicate.rightBoolean();
-       // Use a pair of null values to represent always true
-       if (isAlwaysTrue(predicateEvaluator, negated, indexSegment, predicate.left().getLhs().getIdentifier(),
-           nullHandlingEnabled)) {
-@@ -341,6 +372,33 @@ private static boolean isAlwaysTrue(PredicateEvaluator predicateEvaluator, boole
-         && !(nullHandlingEnabled && FilterOperatorUtils.hasNulls(indexSegment.getDataSource(column)));
-   }
+@@ -330,6 +330,23 @@ wait_for_query 8000 \
+   '(.exceptions | length) == 0 and (.resultTable.rows | length) == 1' \
+   'timestamp index generated columns on airlineStats' || PASS=0
  
-+  /// Returns the result of an `IS_NULL` / `IS_NOT_NULL` predicate when it is the same for every row of the segment,
-+  /// or `null` when it is not, or when the predicate is of another type.
-+  ///
-+  /// A column that holds no null in the segment makes `IS_NOT_NULL` select every row and `IS_NULL` select none, which
-+  /// is also how `FilterPlanNode` plans them. Such a predicate is never applied to the tree, so its column neither has
-+  /// to be one of the star-tree dimensions nor to have a dictionary. Null handling does not change the result either,
-+  /// because a null check is never UNKNOWN.
-+  ///
-+  /// A null check on a column that holds nulls is not constant, and cannot be solved with star-tree (see
-+  /// [#getPredicateEvaluator]).
-+  @Nullable
-+  private static Boole
++# OFFLINE upsert: one row per order with its latest status, deleted orders hidden, and every row with skipUpsert
++wait_for_query 8000 \
++  'select orderId, status from upsertOrders order by orderId limit 20' \
++  '(.exceptions | length) == 0 and .resultTable.rows == [["o1","DELIVERED"],["o10","PLACED"],["o12","SHIPPED"],["o14","PACKED"],["o2","SHIPPED"],["o3","PACKED"],["o5","PLACED"],["o6","SHIPPED"],["o7","PLACED"],["o8","PLACED"],["o9","PLACED"]]' \
++  'latest row of each order on upsertOrders' || PASS=0
++
++# o10 is deleted on day three and placed again on day five: the visible row must be the day-five one
++wait_for_query 8000 \
++  "select updatedAt from upsertOrders where orderId = 'o10'" \
++  '(.exceptions | length) == 0 and .resultTable.rows == [[1767578400000]]' \
++  'reinserted order o10 on upsertOrders' || PASS=0
++
++wait_for_query 8000 \
++  'SET skipUpsert=true; select count(*) from upsertOrders' \
++  '(.exceptions | length) == 0 and .resultTable.rows[0][0] == 36' \
++  'all rows of upsertOrders with skipUpsert' || PASS=0
++
+ cleanup "${PID}"
+ if [ "${PASS}" -eq 0 ]; then
+   echo 'Batch Quickstart failed: see the query check failures above.'
 ```
 
-**File**: `pinot-core/src/test/java/org/apache/pinot/core/startree/StarTreeUtilsTest.java` (modified, +127/-0)
+**File**: `pinot-tools/src/main/java/org/apache/pinot/tools/QuickStartBase.java` (modified, +1/-0)
 ```diff
-@@ -21,16 +21,25 @@
- import com.fasterxml.jackson.databind.node.ObjectNode;
+@@ -90,6 +90,7 @@ public abstract class QuickStartBase {
+       "examples/batch/billing",
+       "examples/batch/fineFoodReviews",
+       "examples/batch/testUnnest",
++      "examples/batch/upsertOrders",
+       // Star Schema Benchmark tables, used by the multi-stage engine sample queries.
+       "examples/batch/ssb/customer",
+       "examples/batch/ssb/dates",
+```
+
+**File**: `pinot-tools/src/main/java/org/apache/pinot/tools/Quickstart.java` (modified, +13/-0)
+```diff
+@@ -176,6 +176,7 @@ public void runSampleQueries(QuickstartRunner runner)
+     runJsonIndexQueries(runner);
+     runComplexTypeQueries(runner);
+     runTimestampIndexQueries(runner);
++    runUpsertQueries(runner);
+     if (hasTables(runner, "fineFoodReviews")) {
+       runVectorQueryExamples(runner);
+     }
+@@ -260,6 +261,18 @@ private void runComplexTypeQueries(QuickstartRunner runner)
+             + "limit 10");
+   }
+ 
++  private void runUpsertQueries(QuickstartRunner runner)
++      throws Exception {
++    if (!hasTables(runner, "upsertOrders")) {
++      return;
++    }
++    printStatus(Color.YELLOW, "***** OFFLINE upsert *****");
++    runAndPrintQuery(runner, "Latest row of each order; deleted orders are hidden",
++        "select orderId, status, updatedAt from upsertOrders order by orderId limit 20");
++    runAndPrintQuery(runner, "All rows of all orders, including the replaced and deleted ones",
++        "SET skipUpsert=true; select count(*) from upsertOrders");
++  }
++
+   private void runTimestampIndexQueries(QuickstartRunner runner)
+       throws Exception {
+     if (!hasTables(runner, "airlineStats")) {
+```
+
+**File**: `pinot-tools/src/main/resources/examples/batch/upsertOrders/ingestionJobSpec.yaml` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++#
++# Licensed to the Apache Software Foundation (ASF) under one
++# or more contributor license agreements.  See the NOTICE file
++# distributed with this work for additional information
++# regarding copyright ownership.  The ASF licenses this file
++# to you under the Apache License, Version 2.0 (the
++# "License"); you may not use this file except in compliance
++# with the License.  You may obtain a copy of the License at
++#
++#   http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing,
++# software distributed under the License is distributed on an
++# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++# KIND, either express or implied.  See the License for the
++# specific language governing permissions and limitations
++# under the License.
++#
++
++executionFrameworkSpec:
++  name: 'standalone'
++  segmentGenerationJobRunnerClassName: 'org.apache.pinot.plugin.ingestion.batch.standalone.SegmentGenerationJobRunner'
++  segmentTarPushJobRunnerClassName: 'org.apache.pinot.plugin.ingestion.batch.standalone.SegmentTarPushJobRunner'
++  segmentUriPushJobRunnerClassName: 'org.apache.pinot.plugin.ingestion.batch.standalone.SegmentUriPushJobRunner'
++  segmentMetadataPushJobRunnerClassName: 'org.apache.pinot.plugin.ingestion.batch.standalone.SegmentMetadataPushJobRunner'
++jobType: SegmentCreationAndTarPush
++inputDirURI: 'examples/batch/upsertOrders/rawdata'
++includeFileNamePattern: 'glob:**/*.csv'
++outputDirURI: 'examples/batch/upsertOrders/segments'
++overwriteOutput: true
++pinotFSSpecs:
++  - scheme: file
++    className: org.apache.pinot.spi.filesystem.LocalPinotFS
++recordReaderSpec:
++  dataFormat: 'csv'
++  className: 'org.apache.pinot.plugin.inputformat.csv.CSVRecordReader'
++  configClassName: 'org.apache.pinot.plugin.inputformat.csv.CSVRecordReaderConfig'
++tableSpec:
++  tableName: 'upsertOrders'
++  schemaURI: 'http://localhost:9000/tables/upsertOrders/schema'
++  tableConfigURI: 'http://localhost:9000/tables/upsertOrders'
++pinotClusterSpecs:
++  - controllerURI: 'http://localhost:9000'
++pushJobSpec:
++  pushAttempts: 2
++  pushRetryIntervalMillis: 1000
+```
+
+**File**: `pinot-tools/src/main/resources/examples/batch/upsertOrders/rawdata/orders_day2.csv` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++orderId,customerId,status,amount,deleted,updatedAt
++o1,c1,PACKED,120.0,false,1767315600000
++o4,c1,CANCELLED,300.0,true,1767319200000
++o5,c4,PLACED_LATE,15.25,false,1767227400000
++o6,c2,PACKED,99.99,false,1767322800000
++o12,c8,PLACED,210.0,false,1767326400000
++o15,c7,PACKED,150.0,false,1767319200000
+```
+
+**File**: `pinot-tools/src/main/resources/examples/batch/upsertOrders/rawdata/orders_day3.csv` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++orderId,customerId,status,amount,deleted,updatedAt
++o1,c1,SHIPPED,120.0,false,1767402000000
++o6,c2,SHIPPED,99.99,false,1767405600000
++o9,c5,PLACED,42.0,false,1767409200000
++o10,c6,CANCELLED,75.0,true,1767402000000
++o11,c7,PLACED,18.5,false,1767405600000
++o11,c7,CANCELLED,18.5,true,1767412800000
++o13,c6,PLACED,33.0,false,1767416400000
++o15,c7,SHIPPED,150.0,false,1767409200000
+```
+
+**File**: `pinot-tools/src/main/resources/examples/batch/upsertOrders/rawdata/orders_day4.csv` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++orderId,customerId,status,amount,deleted,updatedAt
++o1,c1,OUT_FOR_DELIVERY,120.0,false,1767488400000
++o12,c8,SHIPPED,210.0,false,1767492000000
++o13,c6,CANCELLED,33.0,true,1767495600000
++o14,c9,PLACED,64.0,false,1767499200000
+```
+
+**File**: `pinot-tools/src/main/resources/examples/batch/upsertOrders/rawdata/orders_day5.csv` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++orderId,customerId,status,amount,deleted,updatedAt
++o1,c1,DELIVERED,120.0,false,1767574800000
++o10,c6,PLACED,75.0,false,1767578400000
++o12,c8,CANCELLED,210.0,true,1767420000000
++o13,c6,PACKED,33.0,false,1767488400000
++o14,c9,PACKED,64.0,false,1767582000000
++o15,c7,CANCELLED,150.0,true,1767585600000
+```
+
+---
+
+### Incident Patch 3: `86f265ff` (2026-12-15)
+**Commit Message**: Build file-backed Arrow IPC segments one record batch at a time (#20551)
+
+Scan each Arrow record batch once for statistics and once for indexing, keeping document IDs consistent across batches.
+Reuse UTF-8 buffers and cache strings from small dictionaries within a per-file memory budget.
+
+**File**: `pinot-plugins/pinot-input-format/pinot-arrow/src/main/java/org/apache/pinot/plugin/inputformat/arrow/ArrowColumnReader.java` (modified, +34/-6)
+```diff
+@@ -32,6 +32,7 @@
+ import org.apache.arrow.vector.VarBinaryVector;
+ import org.apache.arrow.vector.VarCharVector;
+ import org.apache.arrow.vector.complex.ListVector;
++import org.apache.arrow.vector.util.ReusableByteArray;
+ import org.apache.pinot.spi.data.readers.ColumnReader;
+ import org.apache.pinot.spi.data.readers.MultiValueResult;
+ import org.apache.pinot.spi.utils.PinotDataType;
+@@ -52,18 +53,22 @@
+ ///   `DECIMAL256`, `LARGEVARCHAR` / `LARGEVARBINARY` / fixed-size binary, and complex types (Map, Struct, Union) —
+ ///   reports `null` and is read through the generic [#getValue(int)] accessor
+ ///
+-/// [#getValue(int)] delegates to [ArrowToPinotTypeConverter] and returns the same canonical JDK types as the row-major
++/// [#getValue(int)] returns the same canonical JDK types as the row-major
+ /// path ([ArrowRecordExtractor]) — e.g. `Boolean` for `Bool`, `Map<String, Object>` for Struct / Map, `Object[]` for
+ /// List variants, and `LocalDate` / `LocalTime` / `Timestamp` (or the raw epoch value under `extractRawTimeValues`)
+ /// for temporal types.
+ ///
+ /// This class is not thread-safe.
+ public class ArrowColumnReader implements ColumnReader {
++  // Don't pin the largest outlier for the lifetime of an in-memory column reader.
++  private static final int MAX_RETAINED_UTF8_SCRATCH_BYTES = 64 * 1024;
+   private final String _columnName;
+   private final FieldVector _vector;
+   private final int _totalDocs;
+   private final boolean _isSingleValue;
+   private final boolean _extractRawTimeValues;
++  @Nullable
++  private ReusableByteArray _utf8Scratch;
+ 
+   /// Construct an ArrowColumnReader for the given vector, surfacing converted (non-raw) temporal
+   /// values — equivalent to [#ArrowColumnReader(String, FieldVector, boolean)] with
+@@ -83,9 +88,13 @@ public ArrowColumnReader(String columnName, FieldVector vector) {
+   ///        via the generic [#getValue(int)] path rather than canonical JDK temporal types,
+   ///        mirroring `ArrowRecordExtractorConfig.EXTRACT_RAW_TIME_VALUES` on the row-major path
+   public ArrowColumnReader(String columnName, FieldVector vector, boolean extractRawTimeValues) {
++    this(columnName, vector, extractRawTimeValues, vector.getValueCount());
++  }
++
++  ArrowColumnReader(String columnName, FieldVector vector, boolean extractRawTimeValues, int totalDocs) {
+     _columnName = columnName;
+     _vector = vector;
+-    _totalDocs = vector.getValueCount();
++    _totalDocs = totalDocs;
+     _isSingleValue = !(vector instanceof ListVector);
+     _extractRawTimeValues = extractRawTimeValues;
+   }
+@@ -119,6 +128,9 @@ public boolean isNull(int docId) {
+   public Object getValue(int docId)
+       throws IOException {
+     checkBounds(docId);
++    if (_vector instanceof VarCharVector strings) {
++      return readUtf8(strings, docId);
++    }
+     Object value = _vector.getObject(docId);
+     if (value == null) {
+       return null;
+@@ -184,13 +196,29 @@ public BigDecimal getBigDecimal(int docId)
+   public String getString(int docId)
+       throws IOException {
+     checkBounds(docId);
+-    if (_vector instanceof VarCharVector) {
+-      byte[] bytes = ((VarCharVector) _vector).get(docId);
+-      return bytes == null ? null : new String(bytes, StandardCharsets.UTF_8);
++    if (_vector instanceof VarCharVector strings) {
++      return readUtf8(strings, docId);
+     }
+     throw typeMismatch("STRING");
+   }
+ 
++  @Nullable
++  final String readUtf8(VarCharVector strings, int index) {
++    if (strings.isNull(index)) {
++      return null;
++    }
++    if (_utf8Scratch == null) {
++      _utf8Scratch = new ReusableByteArray();
++    }
++    strings.read(index, _utf8Scratch);
++    byte[] bytes = _utf8Scratch.getBuffer();
++    int length = (int) _utf8Scratch.getLength();
++    if (bytes.length > MAX_RETAINED_UTF8_SCRATCH_BYTES) {
++      _utf8Scratch = null;
++    }
++    return new String(bytes, 0, length, StandardCharsets.UTF_8);
++  }
++
+   @Override
+   public byte[] getBytes(int docId)
+       throws IOException {
+@@ -392,7 +420,7 @@ private void requireListVector()
+     }
+   }
+ 
+-  private void checkBounds(int docId) {
++  final void checkBounds(int docId) {
+     if (docId < 0 || docId >= _totalDocs) {
+       throw new IndexOutOfBoundsException(
+           "docId " + docId + " is out of range [0, " + _totalDocs + ") for column " + _columnName);
+```
+
+**File**: `pinot-plugins/pinot-input-format/pinot-arrow/src/main/java/org/apache/pinot/plugin/inputformat/arrow/ArrowFileColumnReaderFactory.java` (modified, +43/-8)
+```diff
+@@ -18,6 +18,7 @@
+  */
+ package org.apache.pinot.plugin.inputformat.arrow;
+ 
++import com.google.common.base.Preconditions;
  import java.io.File;
- import java.util.ArrayList;
-+import java.util.HashMap;
-+import java.util.Iterator;
+ import java.io.IOException;
+ import java.util.Collections;
+@@ -26,36 +27,38 @@
+ import java.util.Set;
+ import javax.annotation.Nullable;
+ import org.apache.pinot.spi.data.Schema;
++import org.apache.pinot.spi.data.readers.BatchColumnReaderFactory;
+ import org.apache.pinot.spi.data.readers.ColumnReader;
+-import org.apache.pinot.spi.data.readers.ColumnReaderFactory;
+ 
+ 
+-/// [ColumnReaderFactory] backed by an Apache Arrow IPC file on disk.
++/// [BatchColumnReaderFactory] backed by an Apache Arrow IPC file on disk.
+ ///
+ /// File-specialised companion to [ArrowColumnReaderFactory] (which takes a caller-managed
+ /// reader): this class opens and owns the file, the [org.apache.arrow.vector.ipc.ArrowFileReader],
+ /// and a private allocator sized by [#CONFIG_ALLOCATOR_LIMIT], all wrapped in a
+ /// [BatchedArrowFileSource], and closes them on [#close].
+ ///
+ /// **Memory model — one record batch resident.** See [BatchedArrowFileSource] for the
+-/// batch-bounded reading model and its read-amplification trade-off; the per-column [BatchedArrowColumnReader] s
+-/// created here share that source's single batch cursor. A pathological
++/// batch-bounded reading model. [#scanBatches] serves all selected columns from the resident batch;
++/// the whole-column readers also share the same cursor. A pathological
+ /// single oversized batch is bounded by [#CONFIG_ALLOCATOR_LIMIT], which throws a catchable
+ /// Arrow `OutOfMemoryException` at the ceiling rather than exhausting the heap.
++/// Initialization reads the schema and footer, not the record batches. A malformed record batch
++/// can therefore fail on a later read or during segment building rather than during initialization.
+ ///
+ /// [#getAvailableColumns()] reports the columns actually present in the Arrow source. A
+ /// target-schema column that is NOT present is absent from that set, and [#getColumnReader(String)] returns `null` for
+ /// it; supplying schema-evolution defaults for such
+ /// columns is the columnar build driver's responsibility.
+ ///
+-/// Dictionary-encoded columns are supported; see [BatchedArrowFileSource] for how each batch
+-/// is decoded against its bound dictionary.
++/// The file must remain unchanged across passes. See [BatchedArrowFileSource] for dictionary lookup
++/// and the lifetime of decoded values.
+ ///
+-/// This class is not thread-safe. `@SuppressWarnings("serial")`: [ColumnReaderFactory]
++/// This class is not thread-safe. `@SuppressWarnings("serial")`: [BatchColumnReaderFactory]
+ /// is [java.io.Serializable] by SPI contract, but this factory holds non-serializable Arrow
+ /// handles and is never serialized.
+ @SuppressWarnings("serial")
+-public class ArrowFileColumnReaderFactory implements ColumnReaderFactory {
++public class ArrowFileColumnReaderFactory implements BatchColumnReaderFactory {
+ 
+   /// Default allocator limit when no `configs` override is supplied. Matches
+   /// [ArrowRecordReaderConfig#DEFAULT_ALLOCATOR_LIMIT] so users get the same
+@@ -169,6 +172,38 @@ public Map<String, ColumnReader> getAllColumnReaders() {
+     return Collections.unmodifiableMap(_columnReaders);
+   }
+ 
++  /// Batch scans read the file directly. Subclasses may customize the whole-column readers, so
++  /// they must explicitly opt in if their batch scans expose the same values.
++  @Override
++  public boolean supportsBatchScan() {
++    return getClass() == ArrowFileColumnReaderFactory.class;
++  }
++
++  @Override
++  public int scanBatches(Set<String> columns, ColumnBatchConsumer consumer)
++      throws IOException {
++    requireInitialized();
++    int totalDocs = 0;
++    for (int batch = 0; batch < _source.numBatches(); batch++) {
++      int rows = _source.loadBatch(batch);
++      if (rows == 0) {
++        continue;
++      }
++      for (String column : columns) {
++        Preconditions.checkState(_columnReaders.containsKey(column), "Failed to find column reader for column: %s",
++            column);
++        _source.visitColumn(column, totalDocs, consumer);
++      }
++      totalDocs = Math.addExact(totalDocs, rows);
++    }
++    return totalDocs;
++  }
++
++  long bytesRead() {
++    requireInitialized();
++    return _source.bytesRead();
++  }
++
+   private void requireInitialized() {
+     if (!_initialized) {
+       throw new IllegalStateException("ArrowFileColumnReaderFactory must be initialized before use");
+```
+
+**File**: `pinot-plugins/pinot-input-format/pinot-arrow/src/main/java/org/apache/pinot/plugin/inputformat/arrow/BatchedArrowColumnReader.java` (modified, +19/-16)
+```diff
+@@ -19,6 +19,7 @@
+ package org.apache.pinot.plugin.inputformat.arrow;
+ 
+ import java.io.IOException;
++import java.io.UncheckedIOException;
+ import java.math.BigDecimal;
+ import javax.annotation.Nullable;
+ import org.apache.arrow.vector.FieldVector;
+@@ -35,29 +36,27 @@
+ /// peak resident memory is one batch (see [BatchedArrowFileSource]).
+ ///
+ /// Random access (`getXxx(docId)`) seeks to the owning batch and reads it. The value type is derived from the column's
+-/// (decoded) Arrow [Field], so it needs no batch load. The column-major segment build consumes each column to
+-/// completion (by ascending docId), one column at a time.
++/// (decoded) Arrow [Field], so it needs no batch load.
+ ///
+ /// The per-batch delegate is invalidated when the shared source moves to another batch (whether this reader advanced
+ /// it or a different one did); [#delegate(int)] documents why and rebuilds it. Interleaving readers therefore stays
+-/// correct (it just re-loads batches); the build never interleaves.
++/// correct even across batch scans.
+ ///
+ /// This class is not thread-safe.
+ public class BatchedArrowColumnReader implements ColumnReader {
+   private final BatchedArrowFileSource _source;
+   private final String _columnName;
+   private final boolean _extractRawTimeValues;
+-  private final int _totalDocs;
+   private final Field _effectiveField;
+ 
+   private int _delegateBatchIdx = -1;
++  private long _delegateGeneration;
+   private ArrowColumnReader _delegate;
+ 
+   BatchedArrowColumnReader(BatchedArrowFileSource source, String columnName) {
+     _source = source;
+     _columnName = columnName;
+     _extractRawTimeValues = source.extractRawTimeValues();
+-    _totalDocs = source.getTotalDocs();
+     _effectiveField = source.effectiveField(columnName);
+   }
+ 
+@@ -76,19 +75,20 @@ public PinotDataType getValueType() {
+ 
+   @Override
+   public int getTotalDocs() {
+-    return _totalDocs;
++    try {
++      return _source.getTotalDocs();
++    } catch (IOException e) {
++      throw new UncheckedIOException("Failed reading row count for column " + _columnName, e);
++    }
+   }
+ 
+   // Random access seeks to the owning batch and reads it.
+   @Override
+-  public boolean isNull(int docId) {
++  public boolean isNull(int docId)
++      throws IOException {
+     checkBounds(docId);
+     int batchIdx = _source.batchIndexForDoc(docId);
+-    try {
+-      return delegate(batchIdx).isNull(localRow(docId, batchIdx));
+-    } catch (IOException e) {
+-      throw new RuntimeException("Failed reading column " + _columnName + " at doc " + docId, e);
+-    }
++    return delegate(batchIdx).isNull(localRow(docId, batchIdx));
+   }
+ 
+   @Override
+@@ -222,10 +222,11 @@ private ArrowColumnReader delegate(int batchIdx)
+     // source has since been moved to a different batch (another reader advanced the cursor) — the
+     // delegate wraps the source's current-batch vector, which is refilled (raw) or released
+     // (decoded) once the source loads a different batch.
+-    if (_delegate == null || _delegateBatchIdx != batchIdx || _source.loadedBatchIdx() != batchIdx) {
++    if (_delegate == null || _delegateBatchIdx != batchIdx || _delegateGeneration != _source.batchGeneration()) {
+       FieldVector vector = _source.columnVector(_columnName, batchIdx);
+       _delegate = new ArrowColumnReader(_columnName, vector, _extractRawTimeValues);
+       _delegateBatchIdx = batchIdx;
++      _delegateGeneration = _source.batchGeneration();
+     }
+     return _delegate;
+   }
+@@ -234,10 +235,12 @@ private int localRow(int docId, int batchIdx) {
+     return docId - _source.batchStartDoc(batchIdx);
+   }
+ 
+-  private void checkBounds(int docId) {
+-    if (docId < 0 || docId >= _totalDocs) {
++  private void checkBounds(int docId)
++      throws IOException {
++    int totalDocs = _source.getTotalDocs();
++    if (docId < 0 || docId >= totalDocs) {
+       throw new IndexOutOfBoundsException(
+-          "docId " + docId + " is out of range [0, " + _totalDocs + ") for column " + _columnName);
++          "docId " + docId + " is out of range [0, " + totalDocs + ") for column " + _columnName);
+     }
+   }
+ 
+```
+
+**File**: `pinot-plugins/pinot-input-format/pinot-arrow/src/main/java/org/apache/pinot/plugin/inputformat/arrow/BatchedArrowFileSource.java` (modified, +121/-49)
+```diff
+@@ -25,13 +25,15 @@
+ import java.io.IOException;
+ import java.util.Collections;
+ import java.util.HashMap;
+-import java.util.LinkedHashSet;
++import java.util.LinkedHashMap;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Set;
+ import javax.annotation.Nullable;
+ import org.apache.arrow.memory.RootAllocator;
+ import org.apache.arrow.vector.FieldVector;
++import org.apache.arrow.vector.IntVector;
++import org.apache.arrow.vector.VarCharVector;
+ import org.apache.arrow.vector.VectorSchemaRoot;
+ import org.apache.arrow.vector.dictionary.Dictionary;
+ import org.apache.arrow.vector.dictionary.DictionaryEncoder;
+@@ -40,40 +42,44 @@
+ import org.apache.arrow.vector.types.pojo.DictionaryEncoding;
+ import org.apache.arrow.vector.types.pojo.Field;
+ import org.apache.pinot.common.utils.ArrowAllocators;
++import org.apache.pinot.spi.data.readers.BatchColumnReaderFactory.ColumnBatchConsumer;
+ 
+ 
+ /// Reads an Apache Arrow IPC file **one record batch at a time** through the seekable
+ /// [ArrowFileReader] ([ArrowFileReader#getRecordBlocks()] +
+-/// [ArrowFileReader#loadRecordBatch]), so peak resident off-heap memory is a single record
+-/// batch rather than the whole materialised column set. Shared by the per-column
++/// [ArrowFileReader#loadRecordBatch]), without materializing whole columns. Shared by the per-column
+ /// [BatchedArrowColumnReader]s created over it: at most one batch is loaded at any instant.
+ ///
+-/// Peak memory therefore equals the largest record batch, which is a write-time, producer-chosen
+-/// property — the same memory model as the row-major [ArrowRecordReader]. Reading a column to
+-/// completion re-loads every batch (Arrow Java loads whole batches), so the column-major consumer
+-/// pays `N x` batch loads across `N` columns; this read amplification is the accepted
+-/// cost of Arrow's horizontal record-batch layout. Dictionary-encoded columns are decoded per batch
+-/// (mirroring the row-major [ArrowRecordExtractor]); the transient decoded vectors are released
+-/// when the next batch loads.
++/// Reading one column to completion can reload every batch. Batch scans instead visit all selected columns
++/// while the batch is resident. For small UTF-8 dictionaries with Int32 keys, scans cache immutable strings
++/// across passes within a file-wide heap budget. Other dictionaries use a temporary decoded vector, or
++/// borrow the resident decoded vector if a whole-column reader has already loaded it.
+ ///
+ /// This class is not thread-safe.
+ final class BatchedArrowFileSource implements Closeable {
++  private static final int MAX_STRING_DICTIONARY_ENTRIES = 4096;
++  private static final long STRING_DICTIONARY_BUDGET_BYTES = 4L << 20;
++  // String object, backing array header and cache slot, excluding character data.
++  private static final long ESTIMATED_STRING_ENTRY_OVERHEAD_BYTES = 64L;
+ 
+   private final RootAllocator _allocator;
+   private final FileInputStream _fileInputStream;
+   private final ArrowFileReader _reader;
+   private final VectorSchemaRoot _root;
+   private final List<ArrowBlock> _blocks;
+   private final Map<Long, Dictionary> _dictionaries;
+-  private final Set<String> _availableColumns;
++  private final Map<String, FieldVector> _vectors;
+   private final boolean _extractRawTimeValues;
+   // Cumulative first global docId of each batch; length numBatches + 1, last entry == total docs.
+   private final int[] _batchStartDoc;
+-  private final int _totalDocs;
++  private int _numIndexedBatches;
+ 
+   private int _loadedBatchIdx = -1;
++  private long _batchGeneration;
+   // Decoded vectors for the currently-loaded batch, keyed by column; closed when the next batch loads.
+   private final Map<String, FieldVector> _decodedCache = new HashMap<>();
++  private final Map<Long, String[]> _stringsByDictionaryId = new HashMap<>();
++  private long _remainingStringCacheBytes = STRING_DICTIONARY_BUDGET_BYTES;
+ 
+   BatchedArrowFileSource(File dataFile, long allocatorLimit, boolean extractRawTimeValues)
+       throws IOException {
+@@ -87,27 +93,15 @@ final class BatchedArrowFileSource implements Closeable {
+       _blocks = _reader.getRecordBlocks();
+       _dictionaries = _reader.getDictionaryVectors();
+ 
+-      Set<String> names = new LinkedHashSet<>();
+-      for (FieldVector vector : _root.getFieldVectors()) {
+-        names.add(vector.getField().getName());
++      // VectorSchemaRoot.getVector(String) scans the schema. Index its stable vector handles once.
++      Map<String, FieldVector> vectors = new LinkedHashMap<>();
++      for (Field field : _root.getSchema().getFields()) {
++        vectors.putIfAbsent(field.getName(), _root.getVector(field));
+       }
+-      _availableColumns = Collections.unmodifiableSet(names);
++      _vectors = Collections.unmodifiableMap(vectors);
+ 
+-      // One up-front pass over the batch footers to learn each batch's row count, giving total docs
+-      // and the per-batch global docId offsets. This loads one batch at a time (one-batch-resident);
+-      // i
+```
+
+**File**: `pinot-plugins/pinot-input-format/pinot-arrow/src/main/java/org/apache/pinot/plugin/inputformat/arrow/DictionaryStringColumnReader.java` (added, +80/-0)
+```diff
+@@ -0,0 +1,80 @@
++/**
++ * Licensed to the Apache Software Foundation (ASF) under one
++ * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information
++ * regarding copyright ownership.  The ASF licenses this file
++ * to you under the Apache License, Version 2.0 (the
++ * "License"); you may not use this file except in compliance
++ * with the License.  You may obtain a copy of the License at
++ *
++ *   http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing,
++ * software distributed under the License is distributed on an
++ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++ * KIND, either express or implied.  See the License for the
++ * specific language governing permissions and limitations
++ * under the License.
++ */
++package org.apache.pinot.plugin.inputformat.arrow;
++
++import javax.annotation.Nullable;
++import org.apache.arrow.vector.IntVector;
++import org.apache.arrow.vector.VarCharVector;
++
++
++/// Batch-scoped view of an Int32-keyed UTF-8 column. The file owns the dictionary and its string cache;
++/// the reader exposes logical values, never Arrow dictionary keys. Not thread-safe.
++final class DictionaryStringColumnReader extends ArrowColumnReader {
++  private final IntVector _keys;
++  private final VarCharVector _values;
++  private final String[] _strings;
++
++  DictionaryStringColumnReader(String column, IntVector keys, VarCharVector values, String[] strings) {
++    // The superclass derives the logical type from values, but docIds index keys. Read values via keyForRow().
++    super(column, values, false, keys.getValueCount());
++    _keys = keys;
++    _values = values;
++    _strings = strings;
++  }
++
++  @Override
++  public boolean isNull(int docId) {
++    int key = keyForRow(docId);
++    return key < 0 || _values.isNull(key);
++  }
++
++  @Override
++  @Nullable
++  public String getValue(int docId) {
++    return getString(docId);
++  }
++
++  @Override
++  @Nullable
++  public String getString(int docId) {
++    int key = keyForRow(docId);
++    if (key < 0) {
++      return null;
++    }
++    String value = _strings[key];
++    if (value == null) {
++      value = readUtf8(_values, key);
++      _strings[key] = value;
++    }
++    return value;
++  }
++
++  private int keyForRow(int docId) {
++    checkBounds(docId);
++    if (_keys.isNull(docId)) {
++      return -1;
++    }
++    int key = _keys.get(docId);
++    if (key < 0 || key >= _strings.length) {
++      throw new IllegalArgumentException("Invalid Arrow dictionary key " + key + " for column " + getColumnName()
++          + " with " + _strings.length + " entries");
++    }
++    return key;
++  }
++}
+```
+
+**File**: `pinot-plugins/pinot-input-format/pinot-arrow/src/test/java/org/apache/pinot/plugin/inputformat/arrow/ArrowColumnReaderTest.java` (modified, +24/-0)
+```diff
+@@ -18,12 +18,15 @@
+  */
+ package org.apache.pinot.plugin.inputformat.arrow;
+ 
++import java.io.IOException;
++import java.nio.charset.StandardCharsets;
+ import java.sql.Timestamp;
+ import java.time.LocalDateTime;
+ import java.time.ZoneOffset;
+ import org.apache.arrow.memory.RootAllocator;
+ import org.apache.arrow.vector.BitVector;
+ import org.apache.arrow.vector.TimeStampMilliVector;
++import org.apache.arrow.vector.VarCharVector;
+ import org.testng.annotations.Test;
+ 
+ import static org.testng.Assert.assertEquals;
+@@ -35,6 +38,27 @@
+ /// a `Boolean` for `Bool`; a `Timestamp`, or a raw epoch `Long` under `extractRawTimeValues`, for `Timestamp`.
+ public class ArrowColumnReaderTest {
+ 
++  @Test
++  public void testUtf8ReadsReturnIndependentStrings()
++      throws IOException {
++    try (RootAllocator allocator = new RootAllocator(Long.MAX_VALUE);
++        VarCharVector strings = new VarCharVector("s", allocator)) {
++      strings.allocateNew();
++      String multibyte = "long-\u20ac-\ud83d\udc1f";
++      strings.setSafe(0, multibyte.getBytes(StandardCharsets.UTF_8));
++      strings.setSafe(1, new byte[0]);
++      strings.setNull(2);
++      strings.setSafe(3, new byte[]{(byte) 0xc3, '('});
++      strings.setValueCount(4);
++      ArrowColumnReader reader = new ArrowColumnReader("s", strings);
++      Object first = reader.getValue(0);
++      assertEquals(reader.getString(1), "");
++      assertNull(reader.getValue(2));
++      assertEquals(reader.getValue(3), "\ufffd(");
++      assertEquals(first, multibyte);
++    }
++  }
++
+   @Test
+   public void testBooleanReadsAsBooleanThroughGetValue()
+       throws Exception {
+```
+
+**File**: `pinot-plugins/pinot-input-format/pinot-arrow/src/test/java/org/apache/pinot/plugin/inputformat/arrow/ArrowColumnarBuildIntegrationTest.java` (modified, +120/-14)
+```diff
+@@ -28,8 +28,11 @@
+ import java.nio.charset.StandardCharsets;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import java.util.ArrayList;
+ import java.util.Arrays;
  import java.util.List;
 +import java.util.Map;
- import org.apache.commons.io.FileUtils;
- import org.apache.pinot.common.request.context.ExpressionContext;
- import org.apache.pinot.common.request.context.predicate.EqPredicate;
- import org.apache.pinot.core.operator.blocks.ValueBlock;
-+import org.apache.pinot.core.operator.blocks.results.GroupByResultsBlock;
-+import org.apache.pinot.core.operator.filter.FilterOperatorUtils;
- import org.apache.pinot.core.operator.filter.predicate.BaseRawValueBasedPredicateEvaluator;
- import org.apache.pinot.core.operator.filter.predicate.EqualsPredicateEvaluatorFactory;
- import org.apache.pinot.core.operator.filter.predicate.PredicateEvaluator;
-+import org.apache.pinot.core.operator.query.GroupByOperator;
- import org.apache.pinot.core.plan.FilterPlanNode;
-+import org.apache.pinot.core.plan.maker.InstancePlanMakerImplV2;
- import org.apache.pinot.core.query.aggregation.function.AggregationFunctionUtils.AggregationInfo;
-+import org.apache.pinot.core.query.aggregation.groupby.AggregationGroupByResult;
-+import org.apache.pinot.core.query.aggregation.groupby.GroupKeyGenerator;
- import org.apache.pinot.core.query.request.context.QueryContext;
- import org.apache.pinot.core.query.request.context.utils.QueryContextConverterUtils;
++import java.util.Set;
+ import org.apache.arrow.memory.RootAllocator;
+ import org.apache.arrow.vector.BigIntVector;
+ import org.apache.arrow.vector.BitVector;
+@@ -41,6 +44,7 @@
+ import org.apache.arrow.vector.complex.impl.UnionListWriter;
+ import org.apache.arrow.vector.dictionary.Dictionary;
+ import org.apache.arrow.vector.dictionary.DictionaryProvider;
++import org.apache.arrow.vector.ipc.ArrowFileReader;
+ import org.apache.arrow.vector.ipc.ArrowFileWriter;
+ import org.apache.arrow.vector.ipc.ArrowStreamReader;
+ import org.apache.arrow.vector.ipc.ArrowStreamWriter;
+@@ -52,18 +56,23 @@
+ import org.apache.arrow.vector.types.pojo.Schema;
  import org.apache.pinot.segment.local.indexsegment.immutable.ImmutableSegmentLoader;
-@@ -55,13 +64,15 @@
+ import org.apache.pinot.segment.local.segment.creator.impl.SegmentIndexCreationDriver;
+-import org.apache.pinot.segment.local.utils.CrcUtils;
++import org.apache.pinot.segment.local.segment.readers.DefaultValueColumnReader;
+ import org.apache.pinot.segment.spi.ColumnMetadata;
+ import org.apache.pinot.segment.spi.IndexSegment;
+ import org.apache.pinot.segment.spi.SegmentMetadata;
++import org.apache.pinot.segment.spi.V1Constants;
+ import org.apache.pinot.segment.spi.creator.SegmentGeneratorConfig;
++import org.apache.pinot.segment.spi.datasource.DataSource;
++import org.apache.pinot.segment.spi.store.SegmentDirectoryPaths;
+ import org.apache.pinot.spi.config.table.TableConfig;
+ import org.apache.pinot.spi.config.table.TableType;
+ import org.apache.pinot.spi.data.DimensionFieldSpec;
+ import org.apache.pinot.spi.data.FieldSpec.DataType;
++import org.apache.pinot.spi.data.readers.ColumnReader;
+ import org.apache.pinot.spi.data.readers.GenericRow;
+ import org.apache.pinot.spi.utils.ReadMode;
  import org.apache.pinot.spi.utils.builder.TableConfigBuilder;
- import org.testng.annotations.AfterClass;
- import org.testng.annotations.BeforeClass;
++import org.roaringbitmap.buffer.MutableRoaringBitmap;
+ import org.testng.annotations.AfterMethod;
+ import org.testng.annotations.BeforeMethod;
+ import org.testng.annotations.Test;
+@@ -354,14 +363,11 @@ private File writeInt64SourceArrowFileFixture(String fileName)
+   }
+ 
+   /// Guardrail for any change that processes the Arrow source one record batch at a time: a segment
+-  /// built from a multi-batch file must be byte-identical (same-path data CRC) and per-docId equal to
++  /// built from a multi-batch file must have byte-identical indexes and be per-docId equal to
+   /// one built from a single-batch file carrying the same logical rows, and the naturally-ascending
+   /// column must stay sorted across the batch boundary. A batch-boundary ordering bug would change
+   /// `isSorted`, the inverted index on `category`, or the per-doc values. Also cross-checks
+   /// the multi-batch columnar segment against the row-major segment from the same file.
+-  ///
+-  /// Passes on the current materialize-all build; its purpose is to fail loudly if a future
+-  /// batch-bounded reader misorders docs across a boundary.
+   @Test
+   public void testMultiBatchColumnarEquivalence()
+       throws Exception {
+@@ -373,9 +379,8 @@ public void testMultiBatchColumnarEquivalence()
+     File multiColSeg = buildGuardrailSegment(multiBatchFile, "guardMultiCol", true);
+     File multiRowSeg = buildGuardrailSegment(multiBatchFile, "guardMultiRow", false);
+ 
+-    // Same logical data, different batching -> byte-identical data files and per-doc values.
+-    assertEquals(CrcUtils.computeDataCrc(multiColSeg), CrcUtils.computeDataCrc(singleColSeg),
+-        "Multi-batch and single-batch columnar segments must have identical data CRC");
++    // Same logical data, different batching -> byte-identical indexes and per-doc values.
++    assertIndexPayloadEquivalence(singleColSeg, multiColSeg);
+     assertPerDocRecordEquivalence(singleColSeg, multiColSeg, columns);
+     // Cross-path: multi-batch columnar == row-major.
+     assertPerDocRecordEquivalence(multiRowSeg, multiColSeg, columns);
+@@ -471,7 +476,7 @@ private File writeGuardrailArrowFile(String fileName, int batchCount, int rowsPe
+   @Test
+   public void testRichMultiBatchEquivalence()
+       throws Exception {
+-    File arrowFile = writeRichMultiBatchArrowFile("rich-multi.arrow", 3, 10); // 30 docs, nulls at 0,5,10,...
++    File arrowFile = writeRichMultiBatchArrowFile("rich-multi.arrow", 7, 0, 12, 11);
+     String[] columns = {"id", "color", "score", "flag", "ts"};
+ 
+     org.apache.pinot.spi.data.Schema schema = new org.apache.pinot.spi.data.Schema();
+@@ -482,23 +487,111 @@ public void testRichMultiBatchEquivalence()
+     schema.addField(new DimensionFieldSpec("flag", DataType.BOOLEAN, true));
+     schema.addField(new DimensionFieldSpec("ts", DataType.TIMESTAMP, true));
+     TableConfig tableConfig = new TableConfigBuilder(TableType.OFFLINE).setTableName(TABLE_NAME)
+-        .setNullHandlingEnabled(true).build();
+
+```
+
+**File**: `pinot-plugins/pinot-input-format/pinot-arrow/src/test/java/org/apache/pinot/plugin/inputformat/arrow/ArrowFileColumnReaderFactoryTest.java` (modified, +194/-0)
+```diff
+@@ -21,15 +21,20 @@
+ import java.io.File;
+ import java.io.FileOutputStream;
+ import java.io.IOException;
++import java.io.UncheckedIOException;
+ import java.nio.channels.FileChannel;
+ import java.nio.charset.StandardCharsets;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+ import java.sql.Timestamp;
++import java.util.ArrayList;
+ import java.util.Arrays;
++import java.util.LinkedHashSet;
+ import java.util.List;
+ import java.util.Map;
++import java.util.Set;
+ import org.apache.arrow.memory.RootAllocator;
++import org.apache.arrow.vector.BaseIntVector;
+ import org.apache.arrow.vector.BigIntVector;
+ import org.apache.arrow.vector.Float4Vector;
+ import org.apache.arrow.vector.Float8Vector;
+@@ -40,10 +45,13 @@
+ import org.apache.arrow.vector.VectorSchemaRoot;
+ import org.apache.arrow.vector.complex.ListVector;
+ import org.apache.arrow.vector.complex.impl.UnionListWriter;
++import org.apache.arrow.vector.dictionary.Dictionary;
++import org.apache.arrow.vector.dictionary.DictionaryProvider;
+ import org.apache.arrow.vector.ipc.ArrowFileWriter;
+ import org.apache.arrow.vector.types.FloatingPointPrecision;
+ import org.apache.arrow.vector.types.TimeUnit;
+ import org.apache.arrow.vector.types.pojo.ArrowType;
++import org.apache.arrow.vector.types.pojo.DictionaryEncoding;
+ import org.apache.arrow.vector.types.pojo.Field;
+ import org.apache.arrow.vector.types.pojo.FieldType;
+ import org.apache.arrow.vector.types.pojo.Schema;
+@@ -54,14 +62,18 @@
+ import org.apache.pinot.spi.utils.PinotDataType;
+ import org.testng.annotations.AfterMethod;
+ import org.testng.annotations.BeforeMethod;
 +import org.testng.annotations.DataProvider;
  import org.testng.annotations.Test;
  
- import static org.mockito.Mockito.mock;
- import static org.mockito.Mockito.when;
  import static org.testng.Assert.assertEquals;
  import static org.testng.Assert.assertFalse;
  import static org.testng.Assert.assertNotNull;
-+import static org.testng.Assert.assertNull;
- import static org.testng.Assert.assertSame;
+ import static org.testng.Assert.assertNull;
++import static org.testng.Assert.assertSame;
+ import static org.testng.Assert.assertThrows;
  import static org.testng.Assert.assertTrue;
++import static org.testng.Assert.expectThrows;
++import static org.testng.Assert.fail;
  
-@@ -76,6 +87,9 @@
- public class StarTreeUtilsTest {
  
-   private static final String COLUMN = "raw_dim_with_dict";
-+  // Neither of these is a star-tree dimension. The first has no dictionary and no null, the second holds nulls.
-+  private static final String NO_DICT_COLUMN = "raw_dim_without_dict";
-+  private static final String NULLABLE_COLUMN = "dim_with_nulls";
- 
-   //-------------------------------------------------------------------------
-   // Unit tests for the private helper
-@@ -146,6 +160,8 @@ public void setUp()
- 
-     Schema schema = new Schema.SchemaBuilder()
-         .addSingleValueDimension(COLUMN, DataType.STRING)
-+        .addSingleValueDimension(NO_DICT_COLUMN, DataType.STRING)
-+        .addSingleValueDimension(NULLABLE_COLUMN, DataType.STRING)
-         .build();
- 
-     // Explicit indexes JSON:
-@@ -167,12 +183,16 @@ public void setUp()
-     TableConfig tableConfig = new TableConfigBuilder(TableType.OFFLINE)
-         .setTableName(TABLE_NAME)
-         .setFieldConfigList(List.of(rawWithDict))
-+        .setNoDictionaryColumns(List.of(NO_DICT_COLUMN))
-+        .setNullHandlingEnabled(true)
-         .build();
- 
-     List<GenericRow> rows = new ArrayList<>(NUM_ROWS);
-     for (int i = 0; i < NUM_ROWS; i++) {
-       GenericRow row = new GenericRow();
-       row.putValue(COLUMN, "v" + (i % CARDINALITY));
-+      row.putValue(NO_DICT_COLUMN, "r" + i);
-+      row.putValue(NULLABLE_COLUMN, i % 4 == 0 ? null : "n" + (i % 3));
-       rows.add(row);
+ /// Unit tests for [ArrowFileColumnReaderFactory] and [ArrowColumnReader].
+@@ -433,6 +445,188 @@ public void testBatchBoundedConsumptionUnderTightAllocatorLimit()
      }
- 
-@@ -240,4 +260,111 @@ public void testStarTreeAcceleratesEqualityFilterOnRawWithDictionary() {
-     assertEquals(block.getNumDocs(), 1,
-         "Expected exactly one aggregated star-tree document for the EQ filter; got " + block.getNumDocs());
    }
-+
-+  //-------------------------------------------------------------------------
-+  // Null checks
-+  //-------------------------------------------------------------------------
-+
-+  /// Sanity check of the columns the null check tests rely on.
+ 
 +  @Test
-+  public void testNullCheckColumns() {
-+    assertFalse(FilterOperatorUtils.hasNulls(_segment.getDataSource(COLUMN)));
-+    DataSource noDictDataSource = _segment.getDataSource(NO_DICT_COLUMN);
-+    assertNull(noDictDataSource.getDictionary());
-+    assertFalse(FilterOperatorUtils.hasNulls(noDictDataSource));
-+    assertTrue(FilterOperatorUtils.hasNulls(_segment.getDataSource(NULLABLE_COLUMN)));
++  public void testFirstRandomReadPropagatesOffsetScanIOException()
++      throws IOException {
++    File file = writeMultiBatchFixture("io-error.arrow", 2, 4);
++    try (ArrowFileColumnReaderFactory factory = new ArrowFileColumnReaderFactory(file)) {
++      factory.init(oneIntColumnSchema("seqCol"));
++      ColumnReader reader = factory.getColumnReader("seqCol");
++      Files.write(file.toPath(), new byte[0]); // Footer was read at init; the payload read must now fail.
++      assertThrows(IOException.class, () -> reader.isNull(0));
++      assertThrows(IOException.class, () -> reader.getValue(0));
++      assertThrows(IOException.class, () -> reader.getInt(0));
++      assertThrows(UncheckedIOException.class, reader::getTotalDocs);
++    }
 +  }
 +
-+  @DataProvider(name = "nullCheckFilters")
-+  public Object[][] nullCheckFilters() {
-+    return new Object[][]{
-+        // A null check on a column without nulls is always true and is dropped. The column does not have to be a
-+        // star-tree dimension or to have a dictionary.
-+        {COLUMN + " IS NOT NULL", true},
-+        {COLUMN + " = 'v3' AND " + COLUMN + " IS NOT NULL", true},
-+        {COLUMN + " = 'v3' AND " + NO_DICT_COLUMN +
++  @Test
++  public void testReloadRejectsChangedBatchLengthBeforeVisitingColumns()
++      throws IOException {
++    File file = writeMultiBatchFixture("changed.arrow", 2, 4);
++    try (ArrowFileColumnReaderFactory factory = new ArrowFileColumnReaderFactory(file)) {
++      factory.init(oneIntColumnSchema("seqCol"));
++      assertEquals(factory.scanBatches(Set.of("seqCol"), (start, reader) -> assertEquals(reader.getTotalDocs(), 4)), 8);
++      // Three and four Int32 values have the same padded IPC body size. The old footer still locates both blocks.
++      writeMultiBatchFixture("changed.arrow", 2, 3);
++      IOException error = expectThrows(IOException.class, () -> factory.scanBatches(Set.of("seqCol"),
++          (start, reader) -> fail("Must not visit a batch with stale offsets")));
++      assertTrue(error.getMessage().contains("record batch 0: expected 4, got 3"), error.getMessage());
++    }
++  }
++
++  @Test
++  public void testScanBorrowsResidentDecodedVector()
++      throws IOException {
++    String value = "wide-".repeat(300);
++    Integer[] keys = new Integer[256];
++    Arrays.fill(keys, 0);
++    // Int64 keys use the vector decode fallback. One expanded vector fits; a second concurrent copy does not.
++    File file = writeStringDictionaryFixture("resident.arrow", 64, new String[]{value}, keys, 1);
++    try (ArrowFileColumnReaderFactory factory = new ArrowFileColumnReaderFactory(file)) {
++      factory.init(colorSchema(), null, Map.of(ArrowFileColumnReaderFactory.CONFIG_ALLOCATOR_LIMIT, "1048576"));
++      ColumnReader wholeColumn = factory.getColumnReader("color");
++      assertEquals(wholeColumn.getString(0), value);
++      assertEquals(factory.scanBatches(Set.of("color"),
++          (start, reader) -> assertEquals(reader.getValue(255), value)), 256);
++      assertEquals(wholeColumn.getString(255), value, "The scan must not close the borrowed vector");
++    }
++  }
++
++  @Test
++  public void testBatchScansReuseLogicalDictionaryS
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20543** (2026-12-12): Fix GroupByWithoutOrderByQueriesTest compile after SegmentIndexCreationDriverImpl removal (@seunggabi)
-- **PR #20538** (2026-12-12): Preserve realtime stream metadata errors (@xiangfu0)
-- **PR #20534** (2026-12-11): Bump org.apache.httpcomponents.client5:httpclient5 from 5.6.5 to 5.6.6 (@dependabot[bot])
-- **PR #20533** (2026-12-11): Bump org.apache.maven:apache-maven from 3.10.2 to 3.10.3 (@dependabot[bot])
-- **PR #20532** (2026-12-11): Bump org.roaringbitmap:RoaringBitmap from 1.6.31 to 1.6.32 (@dependabot[bot])
-- **PR #20531** (2026-12-11): Bump org.apache.maven:maven-core from 3.10.2 to 3.10.3 (@dependabot[bot])
+- **PR #20584** (2026-12-16): Bump joda-time:joda-time from 2.15.1 to 2.15.2 (@dependabot[bot])
+- **PR #20583** (2026-12-16): Bump com.fasterxml.jackson:jackson-bom from 2.23.0 to 2.23.1 (@dependabot[bot])
+- **PR #20577** (2026-12-16): Make Pinot Unit Check optional on master (@xiangfu0)
+- **PR #20571** (2026-12-15): Bump io.opentelemetry:opentelemetry-api-incubator from 1.68.0-alpha to 1.69.0-alpha (@dependabot[bot])
+- **PR #20570** (2026-12-15): Bump com.google.cloud:libraries-bom from 26.95.0 to 26.96.0 (@dependabot[bot])
+- **PR #20569** (2026-12-16): Bump at.yawk.lz4:lz4-java from 1.15.0 to 1.16.0 (@dependabot[bot])
 
 ---
 
@@ -2423,46 +3544,42 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Plan IS NULL / IS NOT NULL as a constant filter when the column has no nulls
+## X. Withhold error messages from the broker response when row-level security applies
 
 **RULE**:
-When implementing operations in `pinot-core/src/main/java/org/apache/pinot/core/plan/FilterPlanNode.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/BaseSingleStageBrokerRequestHandler.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fc20aee8`: Plan IS NULL / IS NOT NULL as a constant filter when the column has no nulls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `825456a9`: Withhold error messages from the broker response when row-level security applies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-core/src/main/java/org/apache/pinot/core/plan/FilterPlanNode.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-broker/src/main/java/org/apache/pinot/broker/requesthandler/BaseSingleStageBrokerRequestHandler.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-            // A column without any null row gives the null checks a constant answer, whether the segment has no null
-            // value vector for it or an empty one. Returning the constant operator instead of an operator over the
-            // empty bitmap lets the callers that test for a match-all or empty filter see it (AND/OR simplification,
-            // dictionary/metadata based aggregation, fast filtered count).
-              ImmutableRoaringBitmap nullBitmap = FilterOperatorUtils.getNullBitmap(dataSource);
-              if (nullBitmap != null) {
-                return new BitmapBasedFilterOperator(nullBitmap, false, numDocs);
-              ImmutableRoaringBitmap nullBitmap = FilterOperatorUtils.getNullBitmap(dataSource);
-              if (nullBitmap != null) {
-                return new BitmapBasedFilterOperator(nullBitmap, true, numDocs);
+  /// Handles one single-stage query. Every single-stage query runs through this method: [#handleRequest] calls it, and
+  /// an `IN_SUBQUERY` subquery, which runs as a query of its own, calls it directly. The subquery runs while the outer
+  /// query is compiled, before the outer query has row filters attached, so this is where its errors get redacted.
+  ///
+  /// When row-level security applies to the query, its error messages are withheld, see
+  /// [RlsResponseUtils#redactErrorMessages]. That includes a query that fails with an exception: most failures come
+  /// back as an error in the response, but some, such as a timeout, a termination or a failed scatter, leave as an
+  /// exception, which the REST resource answers with its message. Such an exception is replaced by one without the
+  /// details, see [RlsResponseUtils#getRedactedException]. The query still fails the same way: the REST resource
+  /// answers with HTTP 500, and an `IN_SUBQUERY` subquery reports the same error code to the outer query. A
+  /// [WebApplicationException] is always thrown as it is: it is an HTTP error the broker wrote on purpose, such as the
+  /// 403 for a table the principal may not read, the cli
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-import org.apache.pinot.segment.spi.index.reader.NullValueVectorReader;
-              NullValueVectorReader nullValueVector = dataSource.getNullValueVector();
-              if (nullValueVector != null) {
-                return new BitmapBasedFilterOperator(nullValueVector.getNullBitmap(), false, numDocs);
-              NullValueVectorReader nullValueVector = dataSource.getNullValueVector();
-              if (nullValueVector != null) {
-                return new BitmapBasedFilterOperator(nullValueVector.getNullBitmap(), true, numDocs);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fc20aee8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `825456a9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

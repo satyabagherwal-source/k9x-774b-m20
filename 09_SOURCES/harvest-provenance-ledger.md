@@ -19546,3 +19546,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-efficient-large-model-open-h3-regenerate-2k` | `https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K` | `hf-efficie` | Multi-dimensional audit evidence | 2026-12-16T19:32:26.297Z |
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `2568fb93` | Multi-dimensional audit evidence | 2026-12-16T19:32:39.716Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `b745f526` | Multi-dimensional audit evidence | 2026-12-16T19:32:42.031Z |
+| `learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf` | `https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-16T19:45:39.164Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `bc0ff105` | Multi-dimensional audit evidence | 2026-12-16T19:45:50.037Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `8b7f5081` | Multi-dimensional audit evidence | 2026-12-16T19:45:55.065Z |

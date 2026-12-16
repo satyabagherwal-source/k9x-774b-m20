@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T19:32:42.041Z",
+  "last_updated": "2026-12-16T19:45:55.074Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3651,14 +3651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chaos-mesh-chaos-mesh",
-      "content_hash": "43f9ace40e3b4115cc85059f8a11e804706e95a50bc9b7ca5029f963448aedd9",
-      "verified_at": "2026-12-15T16:23:56.540Z",
+      "content_hash": "cc194faadce743a19bae710a588ec9520c15b6ea51b75710830221624d00d55f",
+      "verified_at": "2026-12-16T19:45:50.046Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T16:23:56.540Z"
+      "last_updated": "2026-12-16T19:45:50.046Z"
     },
     "nolabs-ai/nono": {
       "repository": "nolabs-ai/nono",
@@ -17541,14 +17541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
-      "content_hash": "bfcf3e699b1358f427b917d488880e5130a24e14cd23420a4fe86d788f08dd90",
-      "verified_at": "2026-12-08T15:49:24.321Z",
+      "content_hash": "e3c02b567e00da5720ca86e884f2182a5bbf98243604d3de41fdb898bfe3d688",
+      "verified_at": "2026-12-16T19:45:39.179Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T15:49:24.321Z"
+      "last_updated": "2026-12-16T19:45:39.179Z"
     },
     "Edge0/Audio8-TTS-Realistic-0.6b": {
       "repository": "Edge0/Audio8-TTS-Realistic-0.6b",
@@ -18006,14 +18006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-pinot",
-      "content_hash": "fff6579022cace51f9e1252931dbd96b6c3dcb58882d39dcf4513c250581a161",
-      "verified_at": "2026-12-15T13:00:19.515Z",
+      "content_hash": "9ec95a5daed01b93891313a601484010476083e025abf6d63509db5d72ab4c78",
+      "verified_at": "2026-12-16T19:45:55.074Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T13:00:19.515Z"
+      "last_updated": "2026-12-16T19:45:55.074Z"
     },
     "N1nEmAn/sapper-v2": {
       "repository": "N1nEmAn/sapper-v2",

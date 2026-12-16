@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T19:32:49.516Z",
+  "last_updated": "2026-12-16T19:46:03.578Z",
   "total_records": 4233,
   "domains": {
     "A": {
@@ -13926,8 +13926,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/LFM3-1.7B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-lfm3-1-7b-uncensored-gguf-research-knowledge-intelligence-atomicch.md",
       "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
-      "content_hash": "2247755e5c643be8623b5678bf9783bcdb4f9ef1db593e6555dc593b4a6add6e",
-      "created_at": "2026-12-08T15:49:24.723Z"
+      "content_hash": "40d4aa9774b9ae6c89ebd653476a6a01af302ba063bf4c45192ad5a5ae16cf92",
+      "created_at": "2026-12-16T19:45:39.515Z"
     },
     "domain_intelligence-design-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dathere-qsv-core-invariants",
@@ -13986,8 +13986,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-lfm3-1-7b-uncensored-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings",
-      "content_hash": "7448d68403db83baa004a22bcdcddcfe45a1e32d7eb6c189a5984fc69a6251e0",
-      "created_at": "2026-12-08T15:49:43.508Z"
+      "content_hash": "d9e6a502892f74e1d1aa9ed76ef92cbf52387bd1935811d689c0640c0ed1516b",
+      "created_at": "2026-12-16T19:45:59.404Z"
     },
     "domain_intelligence-design-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dathere-qsv-learnings-core-invariants",
@@ -19028,8 +19028,8 @@
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "42c67c3509adecb7196426739cfcba35a88ef85eaa287bf90f720e6fdb90dc8b",
-      "created_at": "2026-12-15T13:00:20.168Z"
+      "content_hash": "4427468ccf27caf8d0f744ff3888f1d6d484ffb8ac89f2b91426a927d0d405b7",
+      "created_at": "2026-12-16T19:45:55.706Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -27055,8 +27055,8 @@
       "title": "Content & Information Intelligence: chaos-mesh/chaos-mesh Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-content-information-intelligence-chaos-mesh-chaos-mesh-cor.md",
       "repository": "chaos-mesh/chaos-mesh",
-      "content_hash": "0b836581003b9449adba63d3e41252d509e9acf068710291481ea39afffee99a",
-      "created_at": "2026-12-15T16:23:57.411Z"
+      "content_hash": "095568c33e584c7acaff0032dba063377882bc1013dc5b76f62ca37921da12dc",
+      "created_at": "2026-12-16T19:45:50.684Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-learnings-core-invariants",
@@ -27073,8 +27073,8 @@
       "title": "Content & Information Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-chaos-mesh-chaos-mesh-learnings-content-information-intelligence-chaos-mesh-chao.md",
       "repository": "chaos-mesh-chaos-mesh-learnings",
-      "content_hash": "e6daf8f5ef8a703d14c0b6b3083601918e4cde24e01fc36de9036efc2dea699d",
-      "created_at": "2026-12-15T16:24:13.249Z"
+      "content_hash": "17693f3326ef8fc12465916f6c37ae34766f4e05cfa929b2e2c70b9b67fb4b13",
+      "created_at": "2026-12-16T19:46:01.656Z"
     },
     "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aio-libs-aiohttp-core-invariants",
@@ -29157,8 +29157,8 @@
       "title": "Content & Information Intelligence: apache-pinot-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-learnings-content-information-intelligence-apache-pinot-learnings-c.md",
       "repository": "apache-pinot-learnings",
-      "content_hash": "2a4de4dbd594a03d6a8ca0cf87ea77099ad96d6cd4429b74f6da8145b5415f31",
-      "created_at": "2026-12-14T06:46:10.798Z"
+      "content_hash": "411c9c56fd9d16282f3a208312d8110021627ef564963d57c386e3a26a7b855f",
+      "created_at": "2026-12-16T19:46:03.578Z"
     },
     "domain_intelligence-research-knowledge-intelligence-speridlabs-idol-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-speridlabs-idol-core-invariants",

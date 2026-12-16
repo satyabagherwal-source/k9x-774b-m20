@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T19:32:45.797Z",
-    "lastVerified": "2026-12-16T19:32:45.797Z",
+    "lastChecked": "2026-12-16T19:45:58.789Z",
+    "lastVerified": "2026-12-16T19:45:58.789Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-16T18:56:00.953Z",
+    "lastChecked": "2026-12-16T19:45:50.728Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-16T18:56:00.953Z"
+    "lastVerified": "2026-12-16T19:45:50.728Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -663,9 +663,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-16T11:13:04.807Z",
+    "lastChecked": "2026-12-16T19:45:45.396Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-16T11:13:04.807Z"
+    "lastVerified": "2026-12-16T19:45:45.396Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant/qdrant",
@@ -2130,12 +2130,12 @@
     "officialUrl": "https://github.com/chaos-mesh/chaos-mesh",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T16:23:54.248Z",
-    "lastVerified": "2026-12-15T16:23:54.248Z",
+    "lastChecked": "2026-12-16T19:45:48.389Z",
+    "lastVerified": "2026-12-16T19:45:48.389Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chaos-mesh-chaos-mesh",
-    "contentHash": "43f9ace40e3b4115cc85059f8a11e804706e95a50bc9b7ca5029f963448aedd9",
+    "contentHash": "cc194faadce743a19bae710a588ec9520c15b6ea51b75710830221624d00d55f",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
@@ -2572,9 +2572,9 @@
   "boardgameio-boardgame.io": {
     "name": "boardgame.io",
     "officialUrl": "https://github.com/boardgameio/boardgame.io",
-    "lastChecked": "2026-12-13T14:05:00.815Z",
+    "lastChecked": "2026-12-16T19:45:40.538Z",
     "revisionIdentifier": "47adef2b",
-    "lastVerified": "2026-12-13T14:05:00.815Z"
+    "lastVerified": "2026-12-16T19:45:40.538Z"
   },
   "permify-permify": {
     "name": "permify",
@@ -3429,9 +3429,9 @@
   "vi-websocat": {
     "name": "websocat",
     "officialUrl": "https://github.com/vi/websocat",
-    "lastChecked": "2026-12-15T04:04:10.251Z",
+    "lastChecked": "2026-12-16T19:45:35.329Z",
     "revisionIdentifier": "c8d91850",
-    "lastVerified": "2026-12-15T04:04:10.251Z"
+    "lastVerified": "2026-12-16T19:45:35.329Z"
   },
   "hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2": {
     "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -7260,14 +7260,14 @@
     "officialUrl": "https://github.com/apache/pinot",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-15T13:00:17.873Z",
-    "lastVerified": "2026-12-15T13:00:17.873Z",
+    "lastChecked": "2026-12-16T19:45:53.458Z",
+    "lastVerified": "2026-12-16T19:45:53.458Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-pinot",
-    "contentHash": "fff6579022cace51f9e1252931dbd96b6c3dcb58882d39dcf4513c250581a161",
+    "contentHash": "9ec95a5daed01b93891313a601484010476083e025abf6d63509db5d72ab4c78",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13043,6 +13043,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
     "contentHash": "ede99e111ccb3a146faf6a9f8a91a1e1dcc5587f5ba5110aaab6ed5ba05dec83",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-atomicchat-lfm3-1.7b-uncensored-gguf": {
+    "name": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T19:45:38.194Z",
+    "lastVerified": "2026-12-16T19:45:38.194Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
+    "contentHash": "e3c02b567e00da5720ca86e884f2182a5bbf98243604d3de41fdb898bfe3d688",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

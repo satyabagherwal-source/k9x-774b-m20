@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "c90bdb36",
+    "sourceVersion": "bc0ff105",
     "license": "Apache-2.0",
-    "contentHash": "43f9ace40e3b4115cc85059f8a11e804706e95a50bc9b7ca5029f963448aedd9",
-    "lastHarvestedAt": "2026-12-15T16:23:56.529Z",
+    "contentHash": "cc194faadce743a19bae710a588ec9520c15b6ea51b75710830221624d00d55f",
+    "lastHarvestedAt": "2026-12-16T19:45:50.037Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {
@@ -11655,8 +11655,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-lfm3-1.7b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "bfcf3e699b1358f427b917d488880e5130a24e14cd23420a4fe86d788f08dd90",
-    "lastHarvestedAt": "2026-12-08T15:49:24.310Z",
+    "contentHash": "e3c02b567e00da5720ca86e884f2182a5bbf98243604d3de41fdb898bfe3d688",
+    "lastHarvestedAt": "2026-12-16T19:45:39.164Z",
     "learningId": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf"
   },
   "hf-edge0-audio8-tts-realistic-0.6b": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "a93796b1",
+    "sourceVersion": "8b7f5081",
     "license": "Apache-2.0",
-    "contentHash": "fff6579022cace51f9e1252931dbd96b6c3dcb58882d39dcf4513c250581a161",
-    "lastHarvestedAt": "2026-12-15T13:00:19.506Z",
+    "contentHash": "9ec95a5daed01b93891313a601484010476083e025abf6d63509db5d72ab4c78",
+    "lastHarvestedAt": "2026-12-16T19:45:55.065Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {
