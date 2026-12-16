@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T07:02:05.219Z",
+  "last_updated": "2026-12-16T07:13:58.354Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6981,14 +6981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-slatedb-slatedb",
-      "content_hash": "5b637b27ef0e9aad5e95b56677b80ece73b0ec1ad4598bb5b1be8259863f46e9",
-      "verified_at": "2026-12-15T02:21:44.266Z",
+      "content_hash": "5eb8584bb75aaa9b3fa9e868fb9bcb1b1172722860cb0d4ea49c8c8e3b0b49f6",
+      "verified_at": "2026-12-16T07:13:58.353Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T02:21:44.266Z"
+      "last_updated": "2026-12-16T07:13:58.353Z"
     },
     "react-component/slider": {
       "repository": "react-component/slider",
@@ -15651,14 +15651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
-      "content_hash": "3a48d4e2a49707b08e3001ff7e43c3d71a6615be4bfc0822a1880066bf74b191",
-      "verified_at": "2026-12-08T04:38:17.697Z",
+      "content_hash": "54070750eb109d44d7a696a0cf37857a11de918cdb4ea09b9242409fe33caff2",
+      "verified_at": "2026-12-16T07:13:43.279Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T04:38:17.697Z"
+      "last_updated": "2026-12-16T07:13:43.279Z"
     },
     "mrjackwills/oxker": {
       "repository": "mrjackwills/oxker",
@@ -20361,14 +20361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oshai-kotlin-logging",
-      "content_hash": "dc5c17191ffa66d5baf5ee689b52f43a9e86a724e07c0f6ff7e8a29c2278d5dc",
-      "verified_at": "2026-12-06T06:54:37.405Z",
+      "content_hash": "711383e83a1e9264a5cca2530272ac12915ad922c55451527d7610f4b19a0f85",
+      "verified_at": "2026-12-16T07:13:50.500Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T06:54:37.405Z"
+      "last_updated": "2026-12-16T07:13:50.500Z"
     },
     "nexu-io/openmotion": {
       "repository": "nexu-io/openmotion",
@@ -22604,6 +22604,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-15T18:41:10.000Z"
+    },
+    "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF": {
+      "repository": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf",
+      "content_hash": "9a48eaf1c24f80ae0420a940df324d6cbab806a1b8658c8d2d6cc28a68a4e324",
+      "verified_at": "2026-12-16T07:13:40.532Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-16T07:13:40.532Z"
     }
   },
   "repos": {

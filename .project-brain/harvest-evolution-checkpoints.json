@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T07:02:14.028Z",
+  "last_updated": "2026-12-16T07:14:07.548Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T06:38:01.603Z",
@@ -1518,7 +1518,7 @@
       "staged_for_review": 0
     },
     "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings.md": {
-      "processed_at": "2026-12-08T04:38:41.618Z",
+      "processed_at": "2026-12-16T07:14:03.136Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3948,7 +3948,7 @@
       "staged_for_review": 1
     },
     "oshai-kotlin-logging-learnings.md": {
-      "processed_at": "2026-12-06T06:54:42.962Z",
+      "processed_at": "2026-12-16T07:14:03.870Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4926,9 +4926,14 @@
       "processed_at": "2026-12-15T18:42:00.649Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings.md": {
+      "processed_at": "2026-12-16T07:14:02.317Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11250,
+  "total_dossiers_evaluated": 11253,
   "total_canonical_promoted": 999,
-  "total_staged_for_review": 8401
+  "total_staged_for_review": 8403
 }

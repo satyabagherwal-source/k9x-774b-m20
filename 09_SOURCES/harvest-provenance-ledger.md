@@ -19371,3 +19371,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-lodestones-kromoss` | `https://huggingface.co/lodestones/Kromoss` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-16T07:01:58.083Z |
 | `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `faec6108` | Multi-dimensional audit evidence | 2026-12-16T07:02:00.525Z |
 | `learn-github-alejandrobujan-tendedero` | `https://github.com/alejandrobujan/tendedero` | `30dcee2e` | Multi-dimensional audit evidence | 2026-12-16T07:02:05.206Z |
+| `learn-huggingface-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf` | `https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-16T07:13:40.523Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-16T07:13:43.270Z |
+| `learn-github-oshai-kotlin-logging` | `https://github.com/oshai/kotlin-logging` | `eebf59ec` | Multi-dimensional audit evidence | 2026-12-16T07:13:50.491Z |
+| `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `b9c64652` | Multi-dimensional audit evidence | 2026-12-16T07:13:58.344Z |

@@ -4573,10 +4573,10 @@
     "repository": "slatedb/slatedb",
     "platform": "github",
     "sourceUrl": "https://github.com/slatedb/slatedb",
-    "sourceVersion": "43682ed8",
+    "sourceVersion": "b9c64652",
     "license": "Apache-2.0",
-    "contentHash": "5b637b27ef0e9aad5e95b56677b80ece73b0ec1ad4598bb5b1be8259863f46e9",
-    "lastHarvestedAt": "2026-12-15T02:21:44.141Z",
+    "contentHash": "5eb8584bb75aaa9b3fa9e868fb9bcb1b1172722860cb0d4ea49c8c8e3b0b49f6",
+    "lastHarvestedAt": "2026-12-16T07:13:58.344Z",
     "learningId": "learn-github-slatedb-slatedb"
   },
   "react-component-slider": {
@@ -10415,8 +10415,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
     "sourceVersion": "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16",
     "license": "Open-Source",
-    "contentHash": "3a48d4e2a49707b08e3001ff7e43c3d71a6615be4bfc0822a1880066bf74b191",
-    "lastHarvestedAt": "2026-12-08T04:38:17.686Z",
+    "contentHash": "54070750eb109d44d7a696a0cf37857a11de918cdb4ea09b9242409fe33caff2",
+    "lastHarvestedAt": "2026-12-16T07:13:43.270Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16"
   },
   "mrjackwills-oxker": {
@@ -13493,10 +13493,10 @@
     "repository": "oshai/kotlin-logging",
     "platform": "github",
     "sourceUrl": "https://github.com/oshai/kotlin-logging",
-    "sourceVersion": "e398364f",
+    "sourceVersion": "eebf59ec",
     "license": "Apache-2.0",
-    "contentHash": "dc5c17191ffa66d5baf5ee689b52f43a9e86a724e07c0f6ff7e8a29c2278d5dc",
-    "lastHarvestedAt": "2026-12-06T06:54:37.393Z",
+    "contentHash": "711383e83a1e9264a5cca2530272ac12915ad922c55451527d7610f4b19a0f85",
+    "lastHarvestedAt": "2026-12-16T07:13:50.491Z",
     "learningId": "learn-github-oshai-kotlin-logging"
   },
   "nexu-io-openmotion": {
@@ -14928,5 +14928,15 @@
     "contentHash": "8353fb24ff0731fba722ee82600eed84239af9a4e7853e5eae9090f18c1f547e",
     "lastHarvestedAt": "2026-12-15T18:41:09.990Z",
     "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1214-gguf"
+  },
+  "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf": {
+    "repository": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+    "sourceVersion": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf",
+    "license": "Open-Source",
+    "contentHash": "9a48eaf1c24f80ae0420a940df324d6cbab806a1b8658c8d2d6cc28a68a4e324",
+    "lastHarvestedAt": "2026-12-16T07:13:40.523Z",
+    "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1214-uncensored-gsq-rco-gguf"
   }
 }

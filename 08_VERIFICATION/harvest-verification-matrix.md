@@ -19338,3 +19338,7 @@
 | `CYCLE-20261216-8Q7Y` | `2026-12-16T07:01:58.078Z` | `lodestones/Kromoss` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-kromoss-learnings.md` | Yes (`e825a483...`) |
 | `CYCLE-20261216-8S3R` | `2026-12-16T07:02:00.519Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14331` | Yes (`089840be...`) |
 | `CYCLE-20261216-8VPT` | `2026-12-16T07:02:05.201Z` | `alejandrobujan/tendedero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14332` | Yes (`4b7c58f8...`) |
+| `CYCLE-20261216-NS85` | `2026-12-16T07:13:40.517Z` | `AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings.md` | Yes (`9a48eaf1...`) |
+| `CYCLE-20261216-NUCF` | `2026-12-16T07:13:43.263Z` | `nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings.md` | Yes (`54070750...`) |
+| `CYCLE-20261216-NZX1` | `2026-12-16T07:13:50.485Z` | `oshai/kotlin-logging` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14333` | Yes (`711383e8...`) |
+| `CYCLE-20261216-O5Z6` | `2026-12-16T07:13:58.338Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14334` | Yes (`5eb8584b...`) |

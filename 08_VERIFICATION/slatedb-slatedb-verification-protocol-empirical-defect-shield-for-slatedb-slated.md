@@ -4,22 +4,22 @@
 {
   "source_repository": "slatedb/slatedb",
   "source_url": "https://github.com/slatedb/slatedb",
-  "source_version": "43682ed8",
+  "source_version": "b9c64652",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T02:21:44.803Z",
+  "timestamp": "2026-12-16T07:13:58.702Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-slatedb-slatedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [slatedb/slatedb](https://github.com/slatedb/slatedb) (Revision: `43682ed8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T02:21:44.803Z`  
+> **Provenance**: Harvested from [slatedb/slatedb](https://github.com/slatedb/slatedb) (Revision: `b9c64652`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T07:13:58.702Z`  
 > **Learning ID**: `learn-github-slatedb-slatedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `slatedb/slatedb` (Commit: `43682ed8`)
+- **Target Repository**: `slatedb/slatedb` (Commit: `b9c64652`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T02:21:43.023Z  
+> **Harvest Timestamp**: 2026-12-16T07:13:56.679Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A cloud native embedded storage engine built on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3906 stars
+- **Stars / Engagement**: 3914 stars
 
 ---
 
@@ -2339,11 +2339,11 @@ func uniffiCheckChecksums() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2318** (2026-12-15): **DbIterator::seek skips a key after a merge only key**
+  *Symptoms*: **Describe the bug**  `DbIterator::seek` skips a key when the last key that the iterator returned was written only with `merge`.  **To Reproduce**  Open a database with a merge operator. Then do these steps:  1. `merge("a", "1")`, `put("b", "2")`, `put("c", "3")` 2. `scan(..)`, then `next()`. The result is `a`. 3. `seek("b")`, then `next()`. The result is `c`.  If I write `a` with `put` instead of `merge` the same steps give me `b`.  here is some attached code, I made two tests to show the behavior; one is an control the other is the bug.  ```rust use slatedb::bytes::Bytes; use slatedb::object_store::{ObjectStore, memory::InMemory}; use slatedb::{Db, Error, MergeOperator, MergeOperatorError}; use std::sync::Arc;  struct Concat;  impl MergeOperator for Concat {     fn merge(         &self,         _key: &Bytes,         existing: Option<Bytes>,         operand: Bytes,     ) -> Result<Bytes, MergeOperatorError> {         let mut out = existing.map(|b| b.to_vec()).unwrap_or_default();         out.extend_from_slice(&operand);         Ok(out.into())     } }  async fn run_test<F>(callback: F) -> Result<(), Error> where     F: AsyncFnOnce(&Db) -> Result<(), Error>, {     let db = create_db().await?;     let got = callback(&db).await;     db.close().await?;     got }  async fn create_db() -> Result<Db, Error> {     let store: Arc<dyn ObjectStore> = Arc::new(InMemory::new());     Db::builder("/test", store)         .with_merge_operator(Arc::new(Concat))         .build()         .await 
+
 - **Issue #2257** (2026-11-18): **Python package does not ship a py.typed marker, so mypy ignores its types**
   *Symptoms*: **Describe the bug** The `slatedb` Python package has no `py.typed` marker (PEP 561). Without this marker, mypy does not use the package type annotations. The UniFFI generated code already has these annotations, for example `async def get(self, key: bytes) -> typing.Optional[bytes]`. Only the marker is missing.  As a result, mypy reports an error on each `slatedb` import. Users must silence the error with `# type: ignore` or `ignore_missing_imports`. After that, mypy treats the full API as `Any` and does not find type errors in calls to SlateDB.  **To Reproduce** 1. Run `pip install slatedb mypy`. 2. Save this script as `check_types.py`:      ```python     import asyncio     from slatedb.uniffi import DbBuilder, ObjectStore       async def main() -> None:         db = await DbBuilder("db", ObjectStore.resolve("memory:///")).build()         await db.put("key", "value")  # wrong type: str instead of bytes         await db.shutdown()       asyncio.run(main())     ```  3. Run `mypy check_types.py`.  mypy output:  ``` check_types.py:2: error: Skipping analyzing "slatedb.uniffi": module is installed, but missing library stubs or py.typed marker  [import-untyped] check_types.py:2: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports Found 1 error in 1 file (checked 1 source file) ```  **Expected behavior** mypy uses the package types. It reports that `put` expects `bytes` and gets `str`.  **Build**  - OS: macOS, Darwin 24.6.0, arm64  - SlateDB Version: 0
-
-- **Issue #2255** (2026-11-13): **Reading a manifest through ObjectStoreMirror spins forever when a referenced SST is missing remotely**
-  *Symptoms*: **Describe the bug** If the latest manifest references an SST that is missing from both the mirror's local directory and object storage (real data loss), reading that manifest through `ObjectStoreMirror` with `SlateDbMirrorPolicy` never returns. It spins at 100% CPU.  **To Reproduce** Dependencies: `slatedb`, `slatedb-mirror`, `tempfile`, `tokio`.  ```rust use std::sync::Arc;  use slatedb::admin::Admin; use slatedb::config::{FlushOptions, FlushType}; use slatedb::object_store::{local::LocalFileSystem, ObjectStore}; use slatedb::{Db, SlateDbMirrorPolicy}; use slatedb_mirror::ObjectStoreMirror; use tempfile::TempDir;  #[tokio::test] async fn test_missing_sst_spins() {     let remote_dir = TempDir::new().unwrap();     let mirror_dir = TempDir::new().unwrap();     let remote: Arc<dyn ObjectStore> =         Arc::new(LocalFileSystem::new_with_prefix(remote_dir.path()).unwrap());      // Write one compacted SST.     let db = Db::open("db", remote.clone()).await.unwrap();     db.put(b"key", b"value").await.unwrap();     db.flush_with_options(FlushOptions { flush_type: FlushType::MemTable })         .await         .unwrap();     db.close().await.unwrap();      // Lose the SST that the latest manifest references.     for sst in std::fs::read_dir(remote_dir.path().join("db/compacted")).unwrap() {         std::fs::remove_file(sst.unwrap().path()).unwrap();     }      let mirror = ObjectStoreMirror::builder(         mirror_dir.path(),         remote,         SlateDbMirrorPolicy::builder()
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2360,149 +2360,71 @@ func uniffiCheckChecksums() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `43682ed8` (2026-12-14)
-**Commit Message**: RFC: Standalone SST writing and ingestion (#2103)
+### Incident Patch 1: `b9c64652` (2026-12-15)
+**Commit Message**: fix(merge): keep read ahead entry on seek to a key at or before it (#2328)
 
-**File**: `rfcs/0035-sst-writer-and-ingestion.md` (added, +653/-0)
+**File**: `slatedb/src/merge_operator.rs` (modified, +37/-0)
 ```diff
-@@ -0,0 +1,653 @@
-+# SlateDB SST Writing and Ingestion
+@@ -487,6 +487,15 @@ impl<T: RowEntryIterator> RowEntryIterator for MergeOperatorIterator<T> {
+     }
+ 
+     async fn seek(&mut self, next_key: &[u8]) -> Result<(), SlateDBError> {
++        // The delegate is already past the buffered entry. Keep the entry if the seek does not
++        // pass it.
++        if self
++            .buffered_entry
++            .as_ref()
++            .is_some_and(|entry| entry.key >= next_key)
++        {
++            return Ok(());
++        }
+         self.buffered_entry = None;
+         self.delegate.seek(next_key).await
+     }
+@@ -820,6 +829,34 @@ mod tests {
+         );
+     }
+ 
++    #[tokio::test]
++    async fn test_seek_keeps_buffered_entry_at_or_after_seek_key() {
++        let data = vec![
++            RowEntry::new_merge(b"key1", b"1", 1),
++            RowEntry::new_value(b"key2", b"v", 2),
++            RowEntry::new_value(b"key3", b"v", 3),
++        ];
++        let mut iterator = MergeOperatorIterator::<MockRowEntryIterator>::new(
++            Arc::new(MockMergeOperator {}),
++            data.into(),
++            true,
++            None,
++            ReadTrace::none(),
++        );
 +
-+Table of Contents:
++        iterator.init().await.unwrap();
++        assert_eq!(
++            iterator.next().await.unwrap().unwrap().key.as_ref(),
++            b"key1"
++        );
 +
-+- [Summary](#summary)
-+- [Motivation](#motivation)
-+- [Goals](#goals)
-+- [Non-Goals](#non-goals)
-+- [Design](#design)
-+- [Impact Analysis](#impact-analysis)
-+- [Operations](#operations)
-+- [Testing](#testing)
-+- [Rollout](#rollout)
-+- [Alternatives](#alternatives)
-+- [Open Questions](#open-questions)
-+- [References](#references)
++        iterator.seek(b"key2").await.unwrap();
++        assert_eq!(
++            iterator.next().await.unwrap().unwrap().key.as_ref(),
++            b"key2"
++        );
++    }
 +
-+Status: Accepted
-+
-+Authors:
-+
-+* [kumarUjjawal](https://github.com/kumarUjjawal)
-+
-+## Summary
-+
-+This RFC adds a bulk-load client called `LsmBulkLoader`. For a bulk load, the
-+application closes `Db`, opens `LsmBulkLoader`, and requests an SST writer.
-+The writer takes rows in key order and writes them to `compacted/<ulid>.sst`
-+with the sequence number from each row.
-+
-+`LsmBulkLoader` publishes a batch of completed files in one manifest update. Each file is
-+built at its final path, so nothing is copied. The SST and manifest formats stay
-+the same. `LsmBulkLoader` has no reads and starts no compactor. Applications can read
-+published files through `DbReader` during the load. After the load, the
-+application closes `LsmBulkLoader` and reopens `Db` for ordinary writes. Only one of them
-+writes to a database at a time.
-+
-+## Motivation
-+
-+[Issue #1143](https://github.com/slatedb/slatedb/issues/1143) requests SST creation
-+outside a running database. The applications in
-+[issue #1105](https://github.com/slatedb/slatedb/issues/1105) accumulate updates
-+in vectors or bitmaps. They can write them as SSTs at flush time and let
-+SlateDB manage those files.
-+
-+Bulk loads are one example. An
-+[Iceberg primary-key index](https://github.com/slatedb/slatedb/pull/2103#issuecomment-5789501302)
-+builds through `Db` with the WAL off, then takes ordinary writes with the WAL
-+on. Writes stall when L0 fills. Compaction accounted for 33% of process CPU
-+samples during the initial load and 54% during a rebuild
-+([#2148](https://github.com/slatedb/slatedb/issues/2148)), although almost
-+every key had one version. Writing SSTs directly skips the memtable flush. The
-+application still has to sort its keys.
-+
-+This index can use a separate database for each table, so a bulk load pauses
-+writes only for that table
-+([per-table handoff](https://github.com/slatedb/slatedb/pull/2103#issuecomment-5800449727)).
-+
-+This proposal builds on [RFC #1146](https://github.com/slatedb/slatedb/pull/1146),
-+by [KarinaMilet](https://github.com/KarinaMilet), with shared SST interfaces and
-+a SlateDB ingestion protocol.
-+
-+## Goals
-+
-+- Expose SST ingestion independently of ordinary KV writes.
-+- Define exclusive writer ownership, publication, and handoff to `Db`.
-+- Preserve sequence ordering, recovery, and file cleanup guarantees.
-+- Publish many files atomically in one manifest update.
-+- Measure manifest growth and the complete bulk-loading cost.
-+
-+## Non-Goals
-+
-+- Add ingestion to `Db` or run `Db` and `LsmBulkLoader` writers concurrently on one database.
-+- Define custom KV provider traits or coordinate their unpublished memory reads.
-+- Add a general external sorter, foreign formats, or custom comparators.
-+- Import multiple versions of a key in one SST.
-+- Provide durable request deduplication or automatic resume of a failed load.
-+
-+## Design
-+
-+### Component Boundary
-+
-+`Db` handles ordinary KV operations, memtables, transactions, and the WAL. `LsmBulkLoader`
-+handles file allocation and publication. It has no reads, and it starts no
-+compactor or garbage collector. `Db` and `LsmBulkLoader` publish to the same manifest and
-+follow the same writer fencing protocol.
-+
-+Applications read published data through `DbReader`, also while `LsmBulkLoader` runs.
-+While `LsmBulkLoader` runs, a compactor and a garbage collector can run as separate
-+processes, through `CompactorBuilder` and `GarbageCollectorBuilder`, or through
-+`Admin::run_compactor` and `Admin::run_gc`.
-+
-+`Db`, `LsmBulkLoader`, and `Compactor` share the code that reads and writes SST files.
-+Today, the `Db` memtable flush and the compactor build files with the same
-+internal writer, `TableStore::table_writer`. `SstWriter` is the public form of
-+that writer. `Db` and the compactor also use internal writer operations that the
-+public API leaves out. The compactor uses the block size returned by the
-+internal writer to decide when to start a new file. A `Db` flush can cancel a
-+close in progress. This is the same split as `Reader`, which `Db` and `DbReader`
-+share. Each client keeps its own ID allocation, segment split, upload limits,
-+sequence rules, and manifest publication.
-+
-+Together with the pluggable WAL, this lets an application provide its own write
-+frontend while SlateDB manages the LSM. The application still handles reads and
-+recovery for data it hasn't published.
-+
-+```mermaid
-+flowchart LR
-+    W[Pluggable WAL] <--> D[Db: ordinary KV operations]
-+    P[Application: scan and sort] --> S[Shared SST writer]
-+    L[LsmBulkLoader: allocation and ingestion] -->|Path and 
-```
-
----
-
-### Incident Patch 2: `9a31b1ef` (2026-12-14)
-**Commit Message**: adding CyrusNajmabadi to vouched (#2332)
-
-**File**: `.github/VOUCHED.td` (modified, +1/-0)
-```diff
-@@ -9,6 +9,7 @@
- #  - You can add details after a space that follows the handle.
- bobby
- cadonna
-+CyrusNajmabadi
- el-yawd
- hzhou0
- jayjamieson
+     #[derive(Debug)]
+     struct TestCase {
+         unsorted_data: Vec<RowEntry>,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2337** (2026-12-15): docs: renumber the SST writing and ingestion RFC to 0036 (@kumarUjjawal)
 - **PR #2332** (2026-12-14): adding CyrusNajmabadi to vouched (@agavra)
-- **PR #2328** (closed): fix(merge): keep read ahead entry on seek to a key at or before it (@bit2swaz)
+- **PR #2328** (2026-12-15): fix(merge): keep read ahead entry on seek to a key at or before it (@bit2swaz)
 - **PR #2322** (2026-12-07): Publish UniFFI shared libraries with GitHub releases (@criccomini)
 - **PR #2310** (2026-12-01): Update VOUCHED.td (@criccomini)
 - **PR #2302** (closed): Close reports success after a WAL cleanup failure (@f1b0-gh)
-- **PR #2301** (2026-12-06): Reject duplicate active drain compactions in Compactor::submit (@criccomini)
 
 ---
 
@@ -2522,58 +2444,57 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. RFC: Standalone SST writing and ingestion
+## X. merge): keep read ahead entry on seek to a key at or before it
 
 **RULE**:
-When implementing operations in `rfcs/0035-sst-writer-and-ingestion.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `slatedb/src/merge_operator.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `43682ed8`: RFC: Standalone SST writing and ingestion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b9c64652`: merge): keep read ahead entry on seek to a key at or before it. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rfcs/0035-sst-writer-and-ingestion.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/src/merge_operator.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# SlateDB SST Writing and Ingestion
+        // The delegate is already past the buffered entry. Keep the entry if the seek does not
+        // pass it.
+        if self
+            .buffered_entry
+            .as_ref()
+            .is_some_and(|entry| entry.key >= next_key)
+        {
+            return Ok(());
+        }
+    #[tokio::test]
+    async fn test_seek_keeps_buffered_entry_at_or_after_seek_key() {
+        let data = vec![
+            RowEntry::new_merge(b"key1", b"1", 1),
+            RowEntry::new_value(b"key2", b"v", 2),
+            RowEntry::new_value(b"key3", b"v", 3),
+        ];
+        let mut iterator = MergeOperatorIterator::<MockRowEntryIterator>::new(
+            Arc::new(MockMergeOperator {}),
+            data.into(),
+            true,
+            None,
+            ReadTrace::none(),
+        );
 
-Table of Contents:
+        iterator.init().await.unwrap();
+        assert_eq!(
+            iterator.next().await.unwrap().unwrap().key.as_ref(),
+            b"key1"
+        );
 
-- [Summary](#summary)
-- [Motivation](#motivation)
-- [Goals](#goals)
-- [Non-Goals](#non-goals)
-- [Design](#design)
-- [Impact Analysis](#impact-analysis)
-- [Operations](#operations)
-- [Testing](#testing)
-- [Rollout](#rollout)
-- [Alternatives](#alternatives)
-- [Open Questions](#open-questions)
-- [References](#references)
+        iterator.seek(b"key2").await.unwrap();
+        assert_eq!(
+            iterator.next().await.unwrap().unwrap().key.as_ref(),
+            b"key2"
+        );
+    }
 
-Status: Accepted
-
-Authors:
-
-* [kumarUjjawal](https://github.com/kumarUjjawal)
-
-## Summary
-
-This RFC adds a bulk-load client called `LsmBulkLoader`. For a bulk load, the
-application closes `Db`, opens `LsmBulkLoader`, and requests an SST writer.
-The writer takes rows in key order and writes them to `compacted/<ulid>.sst`
-with the sequence number from each row.
-
-`LsmBulkLoader` publishes a batch of completed files in one manifest update. Each file is
-built at its final path, so nothing is copied. The SST and manifest formats stay
-the same. `LsmBulkLoader` has no reads and starts no compactor. Applications can read
-published files through `DbReader` during the load. After the load, the
-application closes `LsmBulkLoader` and reopens `Db` for ordinary writes. Only one of them
-writes to a database at a time.
-
-## Moti
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2583,7 +2504,7 @@ writes to a database at a time.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `43682ed8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b9c64652` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

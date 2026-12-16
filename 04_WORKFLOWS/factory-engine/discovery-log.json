@@ -24259,5 +24259,17 @@
     "downloads": 32508,
     "qualityScore": 4010,
     "discoveredAt": "2026-12-15T18:38:55.102Z"
+  },
+  {
+    "name": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+    "fullName": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+    "url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF (359 likes, 20800 downloads)",
+    "likes": 359,
+    "downloads": 20800,
+    "qualityScore": 5590,
+    "discoveredAt": "2026-12-16T07:11:25.651Z"
   }
 ]
