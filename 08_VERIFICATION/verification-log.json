@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-XGP3",
-    "timestamp": "2026-12-14T22:41:39.015Z",
-    "repository": "metalbear-co/mirrord",
-    "learningId": "learn-github-metalbear-co-mirrord",
-    "contentHash": "cfb4f075ab30425865ca56a9999a8738161a9c4c50cbe0fdda514a8e6bedbd62",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-XOFG",
     "timestamp": "2026-12-14T22:41:49.036Z",
     "repository": "mitmproxy/mitmproxy",
@@ -7490,6 +7475,21 @@
     "repository": "wasm-bindgen/wasm-pack",
     "learningId": "learn-github-wasm-bindgen-wasm-pack",
     "contentHash": "88a49ca5f8f06b8a6f0c8f0a450ded7d2ee83c2880fbbea54677d832703146e0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-YORH",
+    "timestamp": "2026-12-16T22:17:56.957Z",
+    "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+    "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
+    "contentHash": "24dfe8e4970bed10e885df5ab20177bf26e7d74763c9d94947cdcce6ddc8f9d8",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

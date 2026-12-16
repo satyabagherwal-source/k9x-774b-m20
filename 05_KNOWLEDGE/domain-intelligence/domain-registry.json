@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T22:04:28.692Z",
+  "last_updated": "2026-12-16T22:18:13.322Z",
   "total_records": 4241,
   "domains": {
     "A": {
@@ -10011,8 +10011,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "e076866c5c42941d6f06369a65968f0d1b203e254890a58578aa7f10fa88072e",
-      "created_at": "2026-12-16T06:38:04.808Z"
+      "content_hash": "544d3fb0e1378cf67f44e1027caf4d3251ea2d01eec5c0c5bb0d0a6caed1eb95",
+      "created_at": "2026-12-16T22:18:13.322Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -25958,8 +25958,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/DeepSeek-V4.1-Flash-1017-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-deepseek-v4-1-flash-1017-gguf-research-knowledge-intelligence-unsloth.md",
       "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
-      "content_hash": "ab9d30c111be0b2d04c497bf0fae6ced7df21db23064117286dd7e35ed78d034",
-      "created_at": "2026-12-08T18:26:41.938Z"
+      "content_hash": "a55d5a9e92ae0644f82306348281f322055e71c9c5995cf6d79302375348cfaf",
+      "created_at": "2026-12-16T22:17:57.452Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-deepseek-v4-1-flash-1017-gguf-learnin": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-deepseek-v4-1-flash-1017-gguf-learnin",
@@ -25967,8 +25967,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-deepseek-v4-1-flash-1017-gguf-learnings-research-knowledge-intelligen.md",
       "repository": "hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings",
-      "content_hash": "2f4890c472057bc8d35f1376ec147d63f371439d1c2f8e44630dfc5f716f74fd",
-      "created_at": "2026-12-08T18:27:08.196Z"
+      "content_hash": "a94be0532688d3429666c5e6c7deff73453a128dcaaed4d98e2f5b02bbb4357d",
+      "created_at": "2026-12-16T22:18:09.021Z"
     },
     "domain_intelligence-architecture-intelligence-juicedata-juicefs-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-juicedata-juicefs-learnings-core-invariants",
@@ -33337,8 +33337,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "269a4a9d57f2e102feb9d97a61f20af281b44534cf4182f10ee797a352a5f460",
-      "created_at": "2026-12-16T21:34:54.750Z"
+      "content_hash": "1e974137e6e84902ee2bb634d173cb53f6f01c0b0995c84dcaf99eb0716c4efd",
+      "created_at": "2026-12-16T22:18:10.680Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",

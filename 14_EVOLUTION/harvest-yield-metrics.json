@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T22:03:38.446Z",
-  "total_cycles_completed": 18392,
-  "total_learnings_persisted": 18392,
+  "last_updated": "2026-12-16T22:17:56.971Z",
+  "total_cycles_completed": 18393,
+  "total_learnings_persisted": 18393,
   "total_rules_promoted": 15678,
   "history": [
-    {
-      "timestamp": "2026-12-16T05:56:49.815Z",
-      "repository": "yazinsai/OpenOats",
-      "learningId": "learn-github-yazinsai-openoats",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T05:56:54.696Z",
       "repository": "Checkmarx/kics",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-16T22:03:38.446Z",
       "repository": "wasm-bindgen/wasm-pack",
       "learningId": "learn-github-wasm-bindgen-wasm-pack",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T22:17:56.971Z",
+      "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+      "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

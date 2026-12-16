@@ -11805,8 +11805,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
     "sourceVersion": "hf-unsloth-deepseek-v4.1-flash-1017-gguf",
     "license": "Open-Source",
-    "contentHash": "0b06062203fdf3b90354d0f3af1595893ba7381f8edf94f5f084c060e01f1828",
-    "lastHarvestedAt": "2026-12-08T18:26:41.638Z",
+    "contentHash": "24dfe8e4970bed10e885df5ab20177bf26e7d74763c9d94947cdcce6ddc8f9d8",
+    "lastHarvestedAt": "2026-12-16T22:17:56.964Z",
     "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf"
   },
   "kortix-ai-companyos": {

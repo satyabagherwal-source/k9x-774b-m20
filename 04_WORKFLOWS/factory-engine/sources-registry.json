@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T22:03:47.290Z",
-    "lastVerified": "2026-12-16T22:03:47.290Z",
+    "lastChecked": "2026-12-16T22:18:08.206Z",
+    "lastVerified": "2026-12-16T22:18:08.206Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T21:22:15.992Z",
-    "lastVerified": "2026-12-16T21:22:15.992Z",
+    "lastChecked": "2026-12-16T22:18:08.194Z",
+    "lastVerified": "2026-12-16T22:18:08.194Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -402,12 +402,12 @@
     "lastVerified": "2026-12-16T19:09:32.512Z"
   },
   "run-llama-llama_index": {
-    "name": "run-llama/llama_index",
+    "name": "llama_index",
     "officialUrl": "https://github.com/run-llama/llama_index",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-15T16:23:59.099Z",
-    "lastVerified": "2026-12-15T16:23:59.099Z",
+    "lastChecked": "2026-12-16T22:18:05.760Z",
+    "lastVerified": "2026-12-16T22:18:05.760Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-run-llama-llama_index",
@@ -416,7 +416,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "50047554"
   },
   "tabbyml-tabby": {
     "name": "tabby",
@@ -1479,9 +1480,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-16T15:36:12.722Z",
+    "lastChecked": "2026-12-16T22:18:03.224Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-16T15:36:12.722Z"
+    "lastVerified": "2026-12-16T22:18:03.224Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2902,9 +2903,9 @@
   "openkruise-kruise": {
     "name": "kruise",
     "officialUrl": "https://github.com/openkruise/kruise",
-    "lastChecked": "2026-12-15T19:28:11.459Z",
+    "lastChecked": "2026-12-16T22:18:00.706Z",
     "revisionIdentifier": "4a40f56a",
-    "lastVerified": "2026-12-15T19:28:11.459Z"
+    "lastVerified": "2026-12-16T22:18:00.706Z"
   },
   "pingcap-autoflow": {
     "name": "autoflow",
@@ -3204,12 +3205,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "i18next-react-i18next": {
-    "name": "i18next/react-i18next",
+    "name": "react-i18next",
     "officialUrl": "https://github.com/i18next/react-i18next",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-13T16:49:24.412Z",
-    "lastVerified": "2026-12-13T16:49:24.412Z",
+    "lastChecked": "2026-12-16T22:17:58.559Z",
+    "lastVerified": "2026-12-16T22:17:58.559Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-i18next-react-i18next",
@@ -3218,7 +3219,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f26f752a"
   },
   "kumahq-kuma": {
     "name": "kumahq/kuma",
@@ -3963,9 +3965,9 @@
   "aome510-spotify-player": {
     "name": "spotify-player",
     "officialUrl": "https://github.com/aome510/spotify-player",
-    "lastChecked": "2026-12-15T06:11:13.806Z",
+    "lastChecked": "2026-12-16T22:17:53.115Z",
     "revisionIdentifier": "8d17edec",
-    "lastVerified": "2026-12-15T06:11:13.806Z"
+    "lastVerified": "2026-12-16T22:17:53.115Z"
   },
   "hf-compvis-stable-diffusion-v1-4": {
     "name": "CompVis/stable-diffusion-v1-4",
@@ -13281,6 +13283,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
     "contentHash": "33871397b2eb09270b03ebd227a53cd7fcbfff872311949f73a37f5da0f56794",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-unsloth-deepseek-v4.1-flash-1017-gguf": {
+    "name": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+    "officialUrl": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T22:17:55.778Z",
+    "lastVerified": "2026-12-16T22:17:55.778Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
+    "contentHash": "24dfe8e4970bed10e885df5ab20177bf26e7d74763c9d94947cdcce6ddc8f9d8",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T22:04:28.246Z",
+  "last_updated": "2026-12-16T22:18:12.930Z",
   "directives": [
     {
       "id": "CD-001",
@@ -152775,11 +152775,11 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-DZLM",
+      "id": "CD-Z0GQ",
       "directive_title": "Immediate Deserialization Buffer Release Invariant",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-DZLM-immediate-deserialization-buffer-release-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z0GQ-immediate-deserialization-buffer-release-invariant.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
@@ -152912,11 +152912,11 @@
       "staged_date": "2026-12-15"
     },
     {
-      "id": "CD-DZLL",
+      "id": "CD-Z0GP",
       "directive_title": "Dual-Lock Location Arbitration & State Invalidation Invariant",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-DZLL-dual-lock-location-arbitration-state-invalidation-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z0GP-dual-lock-location-arbitration-state-invalidation-invariant.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
@@ -156835,11 +156835,11 @@
       "staged_date": "2026-12-16"
     },
     {
-      "id": "CD-FBYN",
+      "id": "CD-YZ1K",
       "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-FBYN-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-YZ1K-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
@@ -157862,6 +157862,26 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-51ECA7-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-REV-6EF1EF",
+      "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6EF1EF-email-mirror-fix-the-text-of-attached-em.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-Z0GQ",
+      "directive_title": "Static Native C-Runtime Dependency Isolation Invariant",
+      "source_repo": "zvec-ai-zvec-grep-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z0GQ-static-native-c-runtime-dependency-isolation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
     }
   ]
 }

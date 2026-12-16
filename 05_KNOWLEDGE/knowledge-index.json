@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T22:04:29.037Z",
+  "last_updated": "2026-12-16T22:18:14.049Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e076866c5c42941d6f06369a65968f0d1b203e254890a58578aa7f10fa88072e",
+      "content_hash": "544d3fb0e1378cf67f44e1027caf4d3251ea2d01eec5c0c5bb0d0a6caed1eb95",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T06:38:04.808Z"
+      "persisted_at": "2026-12-16T22:18:13.322Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f020cabeb405ab839a4d37671f2418f45bbfc397ae4a2cbc3f66e9d47be768f",
+      "content_hash": "9cb2a11b1e2b327b25faf4a3541cf798e0d053555ce0b939306a28c9a3759f48",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T06:38:05.109Z"
+      "persisted_at": "2026-12-16T22:18:13.722Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ac014c1a4d03e7f1b8ce0be6ee08be9c485eb101ea60763f37eb7915c998ee4",
+      "content_hash": "153e4b4421f8fcefcc44603367380a8d2baf8de92eb830e79f014fb7e75559cb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T06:38:05.357Z"
+      "persisted_at": "2026-12-16T22:18:14.049Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3136613ef4e77b55eacf2749d40639c6eaa0580b69709eefd485fd188162648c",
+      "content_hash": "7d5f24abd7fbf3e56e50bee05534244d374cdaab52dd40f56c603f4f2488a725",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T21:34:55.065Z"
+      "persisted_at": "2026-12-16T22:18:11.051Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -273645,7 +273645,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
       "source_version": "hf-unsloth-deepseek-v4.1-flash-1017-gguf",
-      "content_hash": "0b06062203fdf3b90354d0f3af1595893ba7381f8edf94f5f084c060e01f1828",
+      "content_hash": "24dfe8e4970bed10e885df5ab20177bf26e7d74763c9d94947cdcce6ddc8f9d8",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md",
       "promoted_rules": [],
@@ -273654,7 +273654,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T18:26:41.295Z",
+      "verified_at": "2026-12-16T22:17:56.524Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273671,9 +273671,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/DeepSeek-V4.1-Flash-1017-GGUF Core Invariants",
       "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
       "source_version": "hf-unsloth-deepseek-v4.1-flash-1017-gguf",
-      "content_hash": "ab9d30c111be0b2d04c497bf0fae6ced7df21db23064117286dd7e35ed78d034",
+      "content_hash": "a55d5a9e92ae0644f82306348281f322055e71c9c5995cf6d79302375348cfaf",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T18:26:41.938Z"
+      "persisted_at": "2026-12-16T22:17:57.452Z"
     },
     "learn-github-meilisearch-meilisearch": {
       "learning_id": "learn-github-meilisearch-meilisearch",
@@ -273802,9 +273802,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f4890c472057bc8d35f1376ec147d63f371439d1c2f8e44630dfc5f716f74fd",
+      "content_hash": "a94be0532688d3429666c5e6c7deff73453a128dcaaed4d98e2f5b02bbb4357d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T18:27:08.196Z"
+      "persisted_at": "2026-12-16T22:18:09.021Z"
     },
     "candidate_directive-ci-fix-cimodel-expectations-and-tiup-bootstrap-failures": {
       "item_id": "candidate_directive-ci-fix-cimodel-expectations-and-tiup-bootstrap-failures",
@@ -309526,9 +309526,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "269a4a9d57f2e102feb9d97a61f20af281b44534cf4182f10ee797a352a5f460",
+      "content_hash": "1e974137e6e84902ee2bb634d173cb53f6f01c0b0995c84dcaf99eb0716c4efd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T21:34:54.750Z"
+      "persisted_at": "2026-12-16T22:18:10.680Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -507431,37 +507431,37 @@
       "item_id": "candidate_directive-dual-lock-location-arbitration-state-invalidation-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DZLL-dual-lock-location-arbitration-state-invalidation-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z0GP-dual-lock-location-arbitration-state-invalidation-invariant.md",
       "title": "Dual-Lock Location Arbitration & State Invalidation Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "027e67cdeb3256a237cdd183f2bc02d585d1068c7e371591ae66c68547b0b5e1",
+      "content_hash": "332d6f957225553f4395b9c5391c606b699e2977f4bc5407c782bcc6bb5e4ef3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T06:38:03.899Z"
+      "persisted_at": "2026-12-16T22:18:12.123Z"
     },
     "candidate_directive-static-native-c-runtime-dependency-isolation-invariant": {
       "item_id": "candidate_directive-static-native-c-runtime-dependency-isolation-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DZLM-static-native-c-runtime-dependency-isolation-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z0GQ-static-native-c-runtime-dependency-isolation-invariant.md",
       "title": "Static Native C-Runtime Dependency Isolation Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "49a48263ae88cf493f8baebf79871b7dced9dce90dbee0373746fe660820e5db",
+      "content_hash": "7e68925851d3f0382c56d511a1edc9ed7d861c638867347d947ea0b29d955729",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T06:38:04.214Z"
+      "persisted_at": "2026-12-16T22:18:12.538Z"
     },
     "candidate_directive-immediate-deserialization-buffer-release-invariant": {
       "item_id": "candidate_directive-immediate-deserialization-buffer-release-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DZLM-immediate-deserialization-buffer-release-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z0GQ-immediate-deserialization-buffer-release-invariant.md",
       "title": "Immediate Deserialization Buffer Release Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d4abfcb5255a2d4301e816fe5448c1f0b46234d5d204cd73b9aeb3d6bfd30ce9",
+      "content_hash": "f55ed6301e5bf434fd45636033121bfde471285c5fe9b8a6c5a278fe3bf04e99",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T06:38:04.512Z"
+      "persisted_at": "2026-12-16T22:18:12.930Z"
     },
     "rule-14227": {
       "learning_id": "rule-14227",
@@ -515223,13 +515223,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FBYN-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YZ1K-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "281ad4a6b2366a583c1be2f7ae024a31916e7778b2a45e12a4c355f3b00170bd",
+      "content_hash": "bf8c16f2d98ad186a49e937f5b4221518450d78beaa694b4b6b6ec4f51ff0f69",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T21:34:54.287Z"
+      "persisted_at": "2026-12-16T22:18:10.281Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
