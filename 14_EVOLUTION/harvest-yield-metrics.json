@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T08:35:06.203Z",
-  "total_cycles_completed": 18229,
-  "total_learnings_persisted": 18229,
-  "total_rules_promoted": 15546,
+  "last_updated": "2026-12-16T08:51:15.843Z",
+  "total_cycles_completed": 18233,
+  "total_learnings_persisted": 18233,
+  "total_rules_promoted": 15557,
   "history": [
-    {
-      "timestamp": "2026-12-15T15:38:01.880Z",
-      "repository": "moby/buildkit",
-      "learningId": "learn-github-moby-buildkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T15:38:05.413Z",
-      "repository": "Mintplex-Labs/anything-llm",
-      "learningId": "learn-github-mintplex-labs-anything-llm",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T15:52:40.262Z",
-      "repository": "nodejs/undici",
-      "learningId": "learn-github-nodejs-undici",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T15:52:49.677Z",
-      "repository": "meilisearch/meilisearch",
-      "learningId": "learn-github-meilisearch-meilisearch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T16:05:10.224Z",
       "repository": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
@@ -1403,6 +1375,34 @@
       "repository": "Qwen/Qwen3-14B",
       "learningId": "learn-huggingface-qwen-qwen3-14b",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T08:50:18.856Z",
+      "repository": "sqlpage/SQLPage",
+      "learningId": "learn-github-sqlpage-sqlpage",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T08:51:02.478Z",
+      "repository": "open-policy-agent/opa",
+      "learningId": "learn-github-open-policy-agent-opa",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T08:51:11.072Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T08:51:15.843Z",
+      "repository": "Comfy-Org/Z-Image-Turbo",
+      "learningId": "learn-huggingface-comfy-org-z-image-turbo",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

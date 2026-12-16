@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T08:35:06.206Z",
+  "last_updated": "2026-12-16T08:51:15.848Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "47e714a5b6abc2c76e1298f53b22cd928d5e0f437af5db46ef3eae03eedfb6fc",
-      "verified_at": "2026-12-15T23:47:46.723Z",
+      "content_hash": "70f047915ad3a312b5e2d10d80911f680645ca61d057d6fff0ce656c1908a2bd",
+      "verified_at": "2026-12-16T08:51:11.075Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T23:47:46.723Z"
+      "last_updated": "2026-12-16T08:51:11.075Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -7206,14 +7206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sqlpage-sqlpage",
-      "content_hash": "d3fd05ed7bb5f806c30fbb383cb991471af5a15efc81bceb1634814adada8289",
-      "verified_at": "2026-12-15T03:36:32.204Z",
+      "content_hash": "479d3c4992381c5f4e94c41188efdcbe1b54e2612197d16466fd82950eb59dc7",
+      "verified_at": "2026-12-16T08:50:18.919Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T03:36:32.204Z"
+      "last_updated": "2026-12-16T08:50:18.919Z"
     },
     "DouyinFE/semi-design": {
       "repository": "DouyinFE/semi-design",
@@ -9291,14 +9291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-opa",
-      "content_hash": "d119ad903cccc9ab69cf4b8e3140d8ba7bb8382f821a9f2d77521cf3375f07d7",
-      "verified_at": "2026-12-15T06:01:18.068Z",
+      "content_hash": "1336e59bd6028a47ba5ccc0ec8debd5d49b8da99717a8252e7c4cb2cd869aa18",
+      "verified_at": "2026-12-16T08:51:02.481Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T06:01:18.068Z"
+      "last_updated": "2026-12-16T08:51:02.481Z"
     },
     "dragonflydb/dragonfly": {
       "repository": "dragonflydb/dragonfly",
@@ -15845,15 +15845,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-comfy-org-z_image_turbo",
-      "content_hash": "e74695e3071b1dd29c34985274f5cb2e701790c08ae2889552a3f95acf944ab8",
-      "verified_at": "2026-12-16T05:31:24.326Z",
+      "learning_id": "learn-huggingface-comfy-org-z-image-turbo",
+      "content_hash": "c07bc0163e3a3f4f13865526472905043c959a43b55e930db429c85e393b36f8",
+      "verified_at": "2026-12-16T08:51:15.847Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T05:31:24.326Z"
+      "last_updated": "2026-12-16T08:51:15.847Z"
     },
     "unsloth/flint-GGUF": {
       "repository": "unsloth/flint-GGUF",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T08:35:49.237Z",
+  "last_updated": "2026-12-16T08:52:46.938Z",
   "directives": [
     {
       "id": "CD-001",
@@ -155634,6 +155634,116 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8A0238-silent-eof-and-python-process-de-sync-vi.md",
       "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-42LQ",
+      "directive_title": "Connection Pool Recursive Evaluation Deadlock Prevention",
+      "source_repo": "sqlpage/SQLPage",
+      "source_commit": "49c24ae3",
+      "staged_file": "11_INBOX/candidate-directives/CD-42LQ-connection-pool-recursive-evaluation-deadlock-prevention.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-42LR",
+      "directive_title": "Generation-Locked Asynchronous Race Isolation",
+      "source_repo": "sqlpage/SQLPage",
+      "source_commit": "49c24ae3",
+      "staged_file": "11_INBOX/candidate-directives/CD-42LR-generation-locked-asynchronous-race-isolation.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-77WG",
+      "directive_title": "Fixed-Width Binary Encoding from Arbitrary-Precision Math",
+      "source_repo": "open-policy-agent-opa-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-77WG-fixed-width-binary-encoding-from-arbitrary-precision-math.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-77WH",
+      "directive_title": "File Extension Equivalence in Cryptographic Hash Trees & Signatures",
+      "source_repo": "open-policy-agent-opa-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-77WH-file-extension-equivalence-in-cryptographic-hash-trees-signatures.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-507Q",
+      "directive_title": "File Extension Equivalence in Cryptographic Hash Trees & Signatures",
+      "source_repo": "open-policy-agent/opa",
+      "source_commit": "c0a60c29",
+      "staged_file": "11_INBOX/candidate-directives/CD-507Q-file-extension-equivalence-in-cryptographic-hash-trees-signatures.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-658L",
+      "directive_title": "Two-Phase Leases with Invariant Restorations Must Guard Asynchronous Execution Starts",
+      "source_repo": "hmbown-codewhale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-658L-two-phase-leases-with-invariant-restorations-must-guard-asynchronous-execution-s.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-658M",
+      "directive_title": "Path Splitting Over Formatted User Text Must Pin Delimiters via Structural Precedence",
+      "source_repo": "hmbown-codewhale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-658M-path-splitting-over-formatted-user-text-must-pin-delimiters-via-structural-prece.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-658M",
+      "directive_title": "Privilege Clamping by Non-Escalating Mathematical Set Intersection",
+      "source_repo": "hmbown-codewhale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-658M-privilege-clamping-by-non-escalating-mathematical-set-intersection.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-68I6",
+      "directive_title": "Invariant Outlier Rotation for Low-Bit Integer Quantization (ConvRot Invariant)",
+      "source_repo": "hf-comfy-org-z-image-turbo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-68I6-invariant-outlier-rotation-for-low-bit-integer-quantization-convrot-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-68I7",
+      "directive_title": "Heterogeneous Safetensors Layout Partitioning",
+      "source_repo": "hf-comfy-org-z-image-turbo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-68I7-heterogeneous-safetensors-layout-partitioning.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "F"
     }
   ]
 }

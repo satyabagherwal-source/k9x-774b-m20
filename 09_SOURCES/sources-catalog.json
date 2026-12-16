@@ -2603,10 +2603,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "903acff1",
+    "sourceVersion": "0ce734e6",
     "license": "MIT",
-    "contentHash": "a48f3e53f92952b71637dc2be2cd12bf0a0e93af9c92fa7c5fc1bc5c8174bfbe",
-    "lastHarvestedAt": "2026-12-14T20:51:55.336Z",
+    "contentHash": "70f047915ad3a312b5e2d10d80911f680645ca61d057d6fff0ce656c1908a2bd",
+    "lastHarvestedAt": "2026-12-16T08:51:11.065Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {
@@ -4723,10 +4723,10 @@
     "repository": "sqlpage/SQLPage",
     "platform": "github",
     "sourceUrl": "https://github.com/sqlpage/SQLPage",
-    "sourceVersion": "fe3ef336",
+    "sourceVersion": "49c24ae3",
     "license": "MIT",
-    "contentHash": "d3fd05ed7bb5f806c30fbb383cb991471af5a15efc81bceb1634814adada8289",
-    "lastHarvestedAt": "2026-12-15T03:36:32.193Z",
+    "contentHash": "479d3c4992381c5f4e94c41188efdcbe1b54e2612197d16466fd82950eb59dc7",
+    "lastHarvestedAt": "2026-12-16T08:50:18.794Z",
     "learningId": "learn-github-sqlpage-sqlpage"
   },
   "douyinfe-semi-design": {
@@ -6113,10 +6113,10 @@
     "repository": "open-policy-agent/opa",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/opa",
-    "sourceVersion": "1721d07a",
+    "sourceVersion": "c0a60c29",
     "license": "Apache-2.0",
-    "contentHash": "d119ad903cccc9ab69cf4b8e3140d8ba7bb8382f821a9f2d77521cf3375f07d7",
-    "lastHarvestedAt": "2026-12-15T06:01:18.060Z",
+    "contentHash": "1336e59bd6028a47ba5ccc0ec8debd5d49b8da99717a8252e7c4cb2cd869aa18",
+    "lastHarvestedAt": "2026-12-16T08:51:02.472Z",
     "learningId": "learn-github-open-policy-agent-opa"
   },
   "dragonflydb-dragonfly": {
@@ -10545,8 +10545,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
     "sourceVersion": "hf-comfy-org-z-image-turbo",
     "license": "Open-Source",
-    "contentHash": "aec86df6248a41c9daff004dda016c3134d71bd6df6f283b6d19be082213c339",
-    "lastHarvestedAt": "2026-12-08T05:45:29.350Z",
+    "contentHash": "c07bc0163e3a3f4f13865526472905043c959a43b55e930db429c85e393b36f8",
+    "lastHarvestedAt": "2026-12-16T08:51:15.836Z",
     "learningId": "learn-huggingface-comfy-org-z-image-turbo"
   },
   "hf-unsloth-flint-gguf": {

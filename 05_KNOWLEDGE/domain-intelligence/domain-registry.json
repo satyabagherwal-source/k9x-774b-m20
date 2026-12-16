@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T08:35:49.550Z",
-  "total_records": 4186,
+  "last_updated": "2026-12-16T08:52:47.331Z",
+  "total_records": 4191,
   "domains": {
     "A": {
       "total": 45,
@@ -2373,7 +2373,7 @@
       ]
     },
     "H": {
-      "total": 1110,
+      "total": 1115,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3484,7 +3484,12 @@
         "domain_intelligence-technical-construction-intelligence-uzairansaruzi-hermex-learnings-core-invarian",
         "domain_intelligence-technical-construction-intelligence-qwen-qwen3-14b-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hf-qwen-qwen3-14b-learnings-core-invariants",
-        "DOM-H-32BB2961"
+        "DOM-H-32BB2961",
+        "domain_intelligence-technical-construction-intelligence-sqlpage-sqlpage-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-comfy-org-z-image-turbo-core-invariants",
+        "DOM-H-69AF0801",
+        "domain_intelligence-technical-construction-intelligence-hf-comfy-org-z-image-turbo-learnings-core-in",
+        "DOM-H-1475D0FD"
       ]
     },
     "I": {
@@ -12218,8 +12223,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "repository": "open-policy-agent/opa",
-      "content_hash": "a62922a695996f8156262b0e41ea3533b5d4fd0a39cf76edf0db1d34ffe98728",
-      "created_at": "2026-12-15T06:01:18.675Z"
+      "content_hash": "740b151d6eb3ea6de762bb1c17234400ac8b9c183bd9a305efa1f398c72930e8",
+      "created_at": "2026-12-16T08:51:03.863Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants",
@@ -12287,8 +12292,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-learnings-technical-construction-intelligence-open-policy-.md",
       "repository": "open-policy-agent-opa-learnings",
-      "content_hash": "b00c90c426e467046b06f458b7632ec325a26b95f4cc1ed141b754e4af729a8b",
-      "created_at": "2026-12-15T06:01:28.526Z"
+      "content_hash": "e8daaa3fb63fb6d9bad6a1a39f11c14c7e384f1f4cdf0015035efb0019ad0294",
+      "created_at": "2026-12-16T08:52:47.331Z"
     },
     "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-",
@@ -18025,10 +18030,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "2c347bce68f187a03d4b4a794c1fa6a05edd5b647dbeec5f09803ccac5d7203a",
-      "created_at": "2026-12-15T23:47:47.423Z"
+      "content_hash": "481f32679e54de71f16bb80a1129f6e2d5531ccc3547a87b66a1f020ce63a619",
+      "created_at": "2026-12-16T08:51:12.529Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -20518,8 +20523,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "0a43d5101ae41681d4350e6d6501f2a75c6bacb607cf4f4c4180bf389c85dc37",
-      "created_at": "2026-12-13T09:47:54.345Z"
+      "content_hash": "fc4f9c829cc42a8a7e872e9e4626e17013597bc2e328528ab343df3eadd200f5",
+      "created_at": "2026-12-16T08:51:58.644Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -74584,6 +74589,101 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T08:35:44.205Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sqlpage-sqlpage-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-sqlpage-sqlpage-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: sqlpage/SQLPage Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sqlpage-sqlpage-technical-construction-intelligence-sqlpage-sqlpage-core-invaria.md",
+      "repository": "sqlpage/SQLPage",
+      "content_hash": "068421fab131a17243ef70970bed2a94e34a2997583ab843e1af28b2c3b3d456",
+      "created_at": "2026-12-16T08:50:20.509Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-comfy-org-z-image-turbo-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-comfy-org-z-image-turbo-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-comfy-org-z-image-turbo-technical-construction-intelligence-comfy-org-z-image.md",
+      "repository": "Comfy-Org/Z-Image-Turbo",
+      "content_hash": "66639dea08f3b1d10c59fc938c11f414877246a08b5d4af329f43c2983113fbb",
+      "created_at": "2026-12-16T08:51:16.536Z"
+    },
+    "DOM-H-69AF0801": {
+      "record_id": "DOM-H-69AF0801",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Unstarted Fleet Revive Mutates Attempt and Masks Completed Results (BUG-FLEET-01)",
+      "content": "Separate lease reservation (`begin`) from commit (`confirm`). Guard asynchronous dispatch failures with atomic compensations (`withdraw`) validated against the current sequence counter.",
+      "content_hash": "3c98afc9dc6cf9fc4cd90b799eee158ae7d45d050de2382f77f612feafc34861",
+      "summary": "Premature single-phase execution. The mutation of the persisted attempt counter was conflated with the runtime lease reservation. The revoca -> Separate lease reservation (`begin`) from commit (`confirm`). Guard asynchronous dispatch failures with atomic compensations (`withdraw`) va",
+      "provenance": {
+        "source_uri": "project://hmbown-codewhale/hmbown-codewhale-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T08:51:20.764Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hmbown-codewhale)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `78246163`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T08:51:55.058Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-comfy-org-z-image-turbo-learnings-core-in": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-comfy-org-z-image-turbo-learnings-core-in",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-comfy-org-z-image-turbo-learnings-technical-construction-intelligence-hf-comf.md",
+      "repository": "hf-comfy-org-z-image-turbo-learnings",
+      "content_hash": "ad93a37bb26d419211742bf403624f985093d315eb4919560331daa4f163f829",
+      "created_at": "2026-12-16T08:52:01.030Z"
+    },
+    "DOM-H-1475D0FD": {
+      "record_id": "DOM-H-1475D0FD",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Engineering Pattern: - Calloc  Heap Memory Model",
+      "content": "- Calloc / Heap Memory Model",
+      "content_hash": "9601dfc6e505b9dd37f61f21bec239dfd8e8e4f9593ee55d7797f9079b26d471",
+      "summary": "- Calloc / Heap Memory Model -> - Calloc / Heap Memory Model",
+      "provenance": {
+        "source_uri": "project://open-policy-agent-opa/open-policy-agent-opa-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16",
+        "author_or_entity": "AI-Builder-Brain Project Learning (open-policy-agent-opa)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of open-policy-agent-opa"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T08:52:45.261Z"
     }
   }
 }

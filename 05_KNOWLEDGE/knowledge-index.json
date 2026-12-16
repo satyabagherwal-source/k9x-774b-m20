@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T08:35:49.848Z",
+  "last_updated": "2026-12-16T08:52:47.750Z",
   "total_verified_learnings": 9331,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36549,
+  "total_items": 36578,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -215126,8 +215126,8 @@
       "slug": "open-policy-agent-opa",
       "platform": "github",
       "source_url": "https://github.com/open-policy-agent/opa",
-      "source_version": "1721d07a",
-      "content_hash": "d119ad903cccc9ab69cf4b8e3140d8ba7bb8382f821a9f2d77521cf3375f07d7",
+      "source_version": "c0a60c29",
+      "content_hash": "1336e59bd6028a47ba5ccc0ec8debd5d49b8da99717a8252e7c4cb2cd869aa18",
       "dossier_path": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "promoted_rules": [
@@ -215215,6 +215215,21 @@
           "number": 14111,
           "title": "require the PR template's why section to be filled in",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14368,
+          "title": "Fixed-Width Binary Encoding from Arbitrary-Precision Math",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14369,
+          "title": "Make Implicit Suffix Rule Cancellation Syntax",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14370,
+          "title": "File Extension Equivalence in Cryptographic Hash Trees & Signatures",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215222,7 +215237,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T06:01:17.702Z",
+      "verified_at": "2026-12-16T08:51:01.862Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215264,10 +215279,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "repository": "open-policy-agent/opa",
-      "source_version": "1721d07a",
-      "content_hash": "a62922a695996f8156262b0e41ea3533b5d4fd0a39cf76edf0db1d34ffe98728",
+      "source_version": "c0a60c29",
+      "content_hash": "740b151d6eb3ea6de762bb1c17234400ac8b9c183bd9a305efa1f398c72930e8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T06:01:18.675Z"
+      "persisted_at": "2026-12-16T08:51:03.863Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa",
@@ -215276,10 +215291,10 @@
       "relative_path": "08_VERIFICATION/open-policy-agent-opa-verification-protocol-empirical-defect-shield-for-open-pol.md",
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent/opa",
       "repository": "open-policy-agent/opa",
-      "source_version": "1721d07a",
-      "content_hash": "bf663b0ace0ce53f67ae771908bb2809a98ceee5a106caf4746e3be5af868978",
+      "source_version": "c0a60c29",
+      "content_hash": "a4f4d10576e1062a5be794d9463356aa08660937bb989b97ab9e5ef32e86192d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:01:18.938Z"
+      "persisted_at": "2026-12-16T08:51:04.218Z"
     },
     "learn-github-cilium-cilium": {
       "learning_id": "learn-github-cilium-cilium",
@@ -215995,9 +216010,9 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "b00c90c426e467046b06f458b7632ec325a26b95f4cc1ed141b754e4af729a8b",
+      "content_hash": "e8daaa3fb63fb6d9bad6a1a39f11c14c7e384f1f4cdf0015035efb0019ad0294",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T06:01:28.526Z"
+      "persisted_at": "2026-12-16T08:52:47.331Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning",
@@ -216007,9 +216022,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent-opa-learnings",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7265cb12afbd4bd0a049b83afb87fb3987c1aab66c11c3f1e60c1282e2fd885",
+      "content_hash": "5510e6b891c49b82d7dc10f93417f3242e8ac0a5b671efd2624dbc7c4c9ef2cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:01:28.773Z"
+      "persisted_at": "2026-12-16T08:52:47.750Z"
     },
     "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
       "learning_id": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
@@ -239894,13 +239909,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "903acff1",
-      "content_hash": "47e714a5b6abc2c76e1298f53b22cd928d5e0f437af5db46ef3eae03eedfb6fc",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "0ce734e6",
+      "content_hash": "70f047915ad3a312b5e2d10d80911f680645ca61d057d6fff0ce656c1908a2bd",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -240131,6 +240146,21 @@
           "number": 14254,
           "title": "fix the install rollback steps and the Fleet workflow example",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14371,
+          "title": "Two-Phase Leases with Invariant Restorations Must Guard Asynchronous Execution Starts",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14372,
+          "title": "Privilege Clamping by Non-Escalating Mathematical Set Intersection",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14373,
+          "title": "Path Splitting Over Formatted User Text Must Pin Delimiters via Structural Precedence",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240138,7 +240168,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T23:47:46.282Z",
+      "verified_at": "2026-12-16T08:51:10.436Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240177,13 +240207,13 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "903acff1",
-      "content_hash": "2c347bce68f187a03d4b4a794c1fa6a05edd5b647dbeec5f09803ccac5d7203a",
+      "source_version": "0ce734e6",
+      "content_hash": "481f32679e54de71f16bb80a1129f6e2d5531ccc3547a87b66a1f020ce63a619",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T23:47:47.423Z"
+      "persisted_at": "2026-12-16T08:51:12.529Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
@@ -240192,10 +240222,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "903acff1",
-      "content_hash": "3a7c278a521524393d0d0acf43a411ce5061f7bbd0a3a0f72d3b849359af707c",
-      "domain_letter": "I",
-      "persisted_at": "2026-12-14T20:51:56.250Z"
+      "source_version": "0ce734e6",
+      "content_hash": "7f370e38b7f18d074fe7deb5dbf0fb3706842d308009242c8d90fc017ad6454e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T08:51:12.888Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
@@ -240204,10 +240234,10 @@
       "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "903acff1",
-      "content_hash": "e9563dd46465d873d6521eb388c52d00bbfd4ef96cc741771fb7cfc49155efed",
+      "source_version": "0ce734e6",
+      "content_hash": "bbe8b67432302a4064c7977c00836b96e1b337de373a12681b393ff96502e3d0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T20:51:56.531Z"
+      "persisted_at": "2026-12-16T08:51:13.172Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -252104,9 +252134,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a43d5101ae41681d4350e6d6501f2a75c6bacb607cf4f4c4180bf389c85dc37",
+      "content_hash": "fc4f9c829cc42a8a7e872e9e4626e17013597bc2e328528ab343df3eadd200f5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T09:47:54.345Z"
+      "persisted_at": "2026-12-16T08:51:58.644Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -252128,9 +252158,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "42f10c36b1013baa210cb5dc8eb452487c442371cefcb3418e2366c85d7743e1",
-      "domain_letter": "I",
-      "persisted_at": "2026-12-14T20:52:05.126Z"
+      "content_hash": "d96018408b91ef976bdc3616fa32a4e4320fd83819f70dd35992e0d112f53ea6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T08:51:59.001Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -252140,9 +252170,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "ffe2203e1a9aa56d424668764c7f45fe89bbb890071906d15f1f9d484d42c988",
+      "content_hash": "e5a463de7acca1d31260aab43c92e1d3ec8b0aef085d13ad037271a390b9dacb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T20:52:05.350Z"
+      "persisted_at": "2026-12-16T08:51:59.390Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -296327,16 +296357,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
       "source_version": "hf-comfy-org-z-image-turbo",
-      "content_hash": "aec86df6248a41c9daff004dda016c3134d71bd6df6f283b6d19be082213c339",
+      "content_hash": "c07bc0163e3a3f4f13865526472905043c959a43b55e930db429c85e393b36f8",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-z-image-turbo-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14374,
+          "title": "Invariant Outlier Rotation for Low-Bit Integer Quantization (ConvRot Invariant)",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14375,
+          "title": "Heterogeneous Safetensors Layout Partitioning",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T05:45:28.903Z",
+      "verified_at": "2026-12-16T08:51:15.383Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305194,8 +305235,8 @@
       "slug": "sqlpage-sqlpage",
       "platform": "github",
       "source_url": "https://github.com/sqlpage/SQLPage",
-      "source_version": "3d64627e",
-      "content_hash": "cfe0a0e68904d52115a74f15295192f23686cc36e6ac4656554866744569cdac",
+      "source_version": "49c24ae3",
+      "content_hash": "479d3c4992381c5f4e94c41188efdcbe1b54e2612197d16466fd82950eb59dc7",
       "dossier_path": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "promoted_rules": [
@@ -305273,6 +305314,21 @@
           "number": 13896,
           "title": "Keep charts MIT-licensed and fix fresh Cargo installs with updated dependencies",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14365,
+          "title": "HTTP Date Granularity Truncation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14366,
+          "title": "Connection Pool Recursive Evaluation Deadlock Prevention",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14367,
+          "title": "Generation-Locked Asynchronous Race Isolation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -305280,7 +305336,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T23:33:46.303Z",
+      "verified_at": "2026-12-16T08:50:18.312Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305334,10 +305390,10 @@
       "relative_path": "08_VERIFICATION/sqlpage-sqlpage-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpag.md",
       "title": "Verification Protocol: Empirical Defect Shield for sqlpage/SQLPage",
       "repository": "sqlpage/SQLPage",
-      "source_version": "fe3ef336",
-      "content_hash": "6759adac40c803d26de740fb13657ef50a5db0e0c2dde3dd9f4e8c355ee1a4b7",
+      "source_version": "49c24ae3",
+      "content_hash": "1eb98ac9b7090c5e9a843de2cfe9afba3a386aa8e0fd71b8368978617bd00076",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T03:36:33.308Z"
+      "persisted_at": "2026-12-16T08:50:20.871Z"
     },
     "rule-9143": {
       "learning_id": "rule-9143",
@@ -511733,6 +511789,376 @@
       "content_hash": "04b4e742785ea6517358f4487a93bd30e62bce48bc96127aa8f9970dbffc939c",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T08:35:47.496Z"
+    },
+    "rule-14365": {
+      "learning_id": "rule-14365",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14365,
+      "title": "HTTP Date Granularity Truncation Invariant",
+      "source_url": "https://github.com/sqlpage/SQLPage",
+      "source_version": "49c24ae3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:50:18.312Z"
+    },
+    "rule-14366": {
+      "learning_id": "rule-14366",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14366,
+      "title": "Connection Pool Recursive Evaluation Deadlock Prevention",
+      "source_url": "https://github.com/sqlpage/SQLPage",
+      "source_version": "49c24ae3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:50:18.312Z"
+    },
+    "rule-14367": {
+      "learning_id": "rule-14367",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14367,
+      "title": "Generation-Locked Asynchronous Race Isolation",
+      "source_url": "https://github.com/sqlpage/SQLPage",
+      "source_version": "49c24ae3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:50:18.312Z"
+    },
+    "candidate_directive-http-date-granularity-truncation-invariant": {
+      "item_id": "candidate_directive-http-date-granularity-truncation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-42LQ-http-date-granularity-truncation-invariant.md",
+      "title": "HTTP Date Granularity Truncation Invariant",
+      "repository": "sqlpage/SQLPage",
+      "source_version": "49c24ae3",
+      "content_hash": "2159e98ecfdd1ad29afb0cac3e20ead51a495a8ca6800974e04306caedc4ef83",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T08:50:19.312Z"
+    },
+    "candidate_directive-connection-pool-recursive-evaluation-deadlock-prevention": {
+      "item_id": "candidate_directive-connection-pool-recursive-evaluation-deadlock-prevention",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-42LQ-connection-pool-recursive-evaluation-deadlock-prevention.md",
+      "title": "Connection Pool Recursive Evaluation Deadlock Prevention",
+      "repository": "sqlpage/SQLPage",
+      "source_version": "49c24ae3",
+      "content_hash": "3fa8163cb96ddf73f2eaf6b21edebade210b110bdd40f2ab9852f622be34547c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T08:50:19.773Z"
+    },
+    "candidate_directive-generation-locked-asynchronous-race-isolation": {
+      "item_id": "candidate_directive-generation-locked-asynchronous-race-isolation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-42LR-generation-locked-asynchronous-race-isolation.md",
+      "title": "Generation-Locked Asynchronous Race Isolation",
+      "repository": "sqlpage/SQLPage",
+      "source_version": "49c24ae3",
+      "content_hash": "8a86231f4f2d9c813dcc989ab80d30f5ec1244f2407fd504e47a1e291810758e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T08:50:20.165Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-sqlpage-sqlpage-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-sqlpage-sqlpage-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-sqlpage-sqlpage-technical-construction-intelligence-sqlpage-sqlpage-core-invaria.md",
+      "title": "Technical Construction Intelligence: sqlpage/SQLPage Core Invariants",
+      "repository": "sqlpage/SQLPage",
+      "source_version": "49c24ae3",
+      "content_hash": "068421fab131a17243ef70970bed2a94e34a2997583ab843e1af28b2c3b3d456",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T08:50:20.509Z"
+    },
+    "rule-14368": {
+      "learning_id": "rule-14368",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14368,
+      "title": "Fixed-Width Binary Encoding from Arbitrary-Precision Math",
+      "source_url": "https://github.com/open-policy-agent/opa",
+      "source_version": "c0a60c29",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:51:01.862Z"
+    },
+    "rule-14369": {
+      "learning_id": "rule-14369",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14369,
+      "title": "Make Implicit Suffix Rule Cancellation Syntax",
+      "source_url": "https://github.com/open-policy-agent/opa",
+      "source_version": "c0a60c29",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:51:01.862Z"
+    },
+    "rule-14370": {
+      "learning_id": "rule-14370",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14370,
+      "title": "File Extension Equivalence in Cryptographic Hash Trees & Signatures",
+      "source_url": "https://github.com/open-policy-agent/opa",
+      "source_version": "c0a60c29",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:51:01.862Z"
+    },
+    "candidate_directive-fixed-width-binary-encoding-from-arbitrary-precision-math": {
+      "item_id": "candidate_directive-fixed-width-binary-encoding-from-arbitrary-precision-math",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-77WG-fixed-width-binary-encoding-from-arbitrary-precision-math.md",
+      "title": "Fixed-Width Binary Encoding from Arbitrary-Precision Math",
+      "repository": "open-policy-agent-opa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3842e85640473dc4fb5923ed68d5ead936d3c89abbc35d0552d04388cf31d5fb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T08:52:46.145Z"
+    },
+    "candidate_directive-make-implicit-suffix-rule-cancellation-syntax": {
+      "item_id": "candidate_directive-make-implicit-suffix-rule-cancellation-syntax",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-77WH-make-implicit-suffix-rule-cancellation-syntax.md",
+      "title": "Make Implicit Suffix Rule Cancellation Syntax",
+      "repository": "open-policy-agent-opa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cdb25bd3a5f9bb4e59a36f83b0129d9585c9b992353807301a5f993660729518",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T08:52:46.549Z"
+    },
+    "candidate_directive-file-extension-equivalence-in-cryptographic-hash-trees-signatures": {
+      "item_id": "candidate_directive-file-extension-equivalence-in-cryptographic-hash-trees-signatures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-77WH-file-extension-equivalence-in-cryptographic-hash-trees-signatures.md",
+      "title": "File Extension Equivalence in Cryptographic Hash Trees & Signatures",
+      "repository": "open-policy-agent-opa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e93bbc2e799dd1aa446824c34bace1e10d52d59fbf4daa9980ce33bb31897ee6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T08:52:46.938Z"
+    },
+    "rule-14371": {
+      "learning_id": "rule-14371",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14371,
+      "title": "Two-Phase Leases with Invariant Restorations Must Guard Asynchronous Execution Starts",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "0ce734e6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:51:10.436Z"
+    },
+    "rule-14372": {
+      "learning_id": "rule-14372",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14372,
+      "title": "Privilege Clamping by Non-Escalating Mathematical Set Intersection",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "0ce734e6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:51:10.436Z"
+    },
+    "rule-14373": {
+      "learning_id": "rule-14373",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14373,
+      "title": "Path Splitting Over Formatted User Text Must Pin Delimiters via Structural Precedence",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "0ce734e6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:51:10.436Z"
+    },
+    "candidate_directive-two-phase-leases-with-invariant-restorations-must-guard-asynchronous-execution-s": {
+      "item_id": "candidate_directive-two-phase-leases-with-invariant-restorations-must-guard-asynchronous-execution-s",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-658L-two-phase-leases-with-invariant-restorations-must-guard-asynchronous-execution-s.md",
+      "title": "Two-Phase Leases with Invariant Restorations Must Guard Asynchronous Execution Starts",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5e719f36269df4d8b4ef28df1c93492b6fe0e888ef98801fbffb5e0d7a57601b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T08:51:56.039Z"
+    },
+    "candidate_directive-privilege-clamping-by-non-escalating-mathematical-set-intersection": {
+      "item_id": "candidate_directive-privilege-clamping-by-non-escalating-mathematical-set-intersection",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-658M-privilege-clamping-by-non-escalating-mathematical-set-intersection.md",
+      "title": "Privilege Clamping by Non-Escalating Mathematical Set Intersection",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9840e20acd0abfd4458817d19e05ab19ccd11354123e91fba4793d3320b5b962",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T08:51:57.880Z"
+    },
+    "candidate_directive-path-splitting-over-formatted-user-text-must-pin-delimiters-via-structural-prece": {
+      "item_id": "candidate_directive-path-splitting-over-formatted-user-text-must-pin-delimiters-via-structural-prece",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-658M-path-splitting-over-formatted-user-text-must-pin-delimiters-via-structural-prece.md",
+      "title": "Path Splitting Over Formatted User Text Must Pin Delimiters via Structural Precedence",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bc063f91498cd3c9c3716930a7c095a8fce82db519fe20a68fad23cccdc7c348",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-16T08:51:58.266Z"
+    },
+    "rule-14374": {
+      "learning_id": "rule-14374",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14374,
+      "title": "Invariant Outlier Rotation for Low-Bit Integer Quantization (ConvRot Invariant)",
+      "source_url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
+      "source_version": "hf-comfy-org-z-image-turbo",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:51:15.383Z"
+    },
+    "rule-14375": {
+      "learning_id": "rule-14375",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14375,
+      "title": "Heterogeneous Safetensors Layout Partitioning",
+      "source_url": "https://huggingface.co/Comfy-Org/Z-Image-Turbo",
+      "source_version": "hf-comfy-org-z-image-turbo",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T08:51:15.383Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-comfy-org-z-image-turbo-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-comfy-org-z-image-turbo-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-comfy-org-z-image-turbo-technical-construction-intelligence-comfy-org-z-image.md",
+      "title": "Technical Construction Intelligence: Comfy-Org/Z-Image-Turbo Core Invariants",
+      "repository": "Comfy-Org/Z-Image-Turbo",
+      "source_version": "hf-comfy-org-z-image-turbo",
+      "content_hash": "66639dea08f3b1d10c59fc938c11f414877246a08b5d4af329f43c2983113fbb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T08:51:16.536Z"
+    },
+    "agent_contract-agent-contract-comfy-org-z-image-turbo-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-comfy-org-z-image-turbo-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-comfy-org-z-image-turbo-agent-contract-comfy-org-z-image-turbo-autonomous-spe.md",
+      "title": "Agent Contract: Comfy-Org/Z-Image-Turbo Autonomous Specialist Persona",
+      "repository": "Comfy-Org/Z-Image-Turbo",
+      "source_version": "hf-comfy-org-z-image-turbo",
+      "content_hash": "609b1cdbc8910b59ffaeb42c72fa69f9ab0846c129139158515e8988744e28a2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T08:51:17.110Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-comfy-org-z-image-turbo": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-comfy-org-z-image-turbo",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-comfy-org-z-image-turbo-verification-protocol-empirical-defect-shield-for-com.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Comfy-Org/Z-Image-Turbo",
+      "repository": "Comfy-Org/Z-Image-Turbo",
+      "source_version": "hf-comfy-org-z-image-turbo",
+      "content_hash": "a2cdfd83292068a6132e749253e1d63340952931884a5c8c19a3a4b8b7dd4bdc",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T08:51:17.385Z"
+    },
+    "candidate_directive-invariant-outlier-rotation-for-low-bit-integer-quantization-convrot-invariant": {
+      "item_id": "candidate_directive-invariant-outlier-rotation-for-low-bit-integer-quantization-convrot-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-68I6-invariant-outlier-rotation-for-low-bit-integer-quantization-convrot-invariant.md",
+      "title": "Invariant Outlier Rotation for Low-Bit Integer Quantization (ConvRot Invariant)",
+      "repository": "hf-comfy-org-z-image-turbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a01d21b1590489aedc66a0d25956bb3f1aa4a049226e92c37e1d301700699054",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T08:52:00.271Z"
+    },
+    "candidate_directive-heterogeneous-safetensors-layout-partitioning": {
+      "item_id": "candidate_directive-heterogeneous-safetensors-layout-partitioning",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-68I7-heterogeneous-safetensors-layout-partitioning.md",
+      "title": "Heterogeneous Safetensors Layout Partitioning",
+      "repository": "hf-comfy-org-z-image-turbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "daf4b27bd808de712cedada3a5d1f82347670d95818d1615d49ddd6691707051",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-16T08:52:00.656Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-comfy-org-z-image-turbo-learnings-core-in": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-comfy-org-z-image-turbo-learnings-core-in",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-comfy-org-z-image-turbo-learnings-technical-construction-intelligence-hf-comf.md",
+      "title": "Technical Construction Intelligence: hf-comfy-org-z-image-turbo-learnings Core Invariants",
+      "repository": "hf-comfy-org-z-image-turbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ad93a37bb26d419211742bf403624f985093d315eb4919560331daa4f163f829",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T08:52:01.030Z"
+    },
+    "agent_contract-agent-contract-hf-comfy-org-z-image-turbo-learnings-autonomous-specialist-person": {
+      "item_id": "agent_contract-agent-contract-hf-comfy-org-z-image-turbo-learnings-autonomous-specialist-person",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/hf-comfy-org-z-image-turbo-learnings-agent-contract-hf-comfy-org-z-image-turbo-l.md",
+      "title": "Agent Contract: hf-comfy-org-z-image-turbo-learnings Autonomous Specialist Persona",
+      "repository": "hf-comfy-org-z-image-turbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0e8d89354fe073ec48c39e553aa70d31ea19e06100c6699108a544002f465fe4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T08:52:01.389Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-comfy-org-z-image-turbo-lea": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-comfy-org-z-image-turbo-lea",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-comfy-org-z-image-turbo-learnings-verification-protocol-empirical-defect-shie.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-comfy-org-z-image-turbo-learnings",
+      "repository": "hf-comfy-org-z-image-turbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "877e0a7c16d012471bae4f34e1296e37673f3ea828d910da7d3f228af8361a1e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T08:52:01.766Z"
     }
   },
   "ai-builder-brain": {

@@ -19397,3 +19397,9 @@ Every entry in this ledger must capture:
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `5ffb9831` | Multi-dimensional audit evidence | 2026-12-16T08:34:17.410Z |
 | `learn-huggingface-qwen-qwen3-14b` | `https://huggingface.co/Qwen/Qwen3-14B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-16T08:35:06.196Z |
 | `learn-dom-h-32bb2961` | `project://anymorph-ai-morph-code` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/anymorph-ai-morph-code-learnings.md` | 2026-12-16T08:35:44.261Z |
+| `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `49c24ae3` | Multi-dimensional audit evidence | 2026-12-16T08:50:18.794Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `c0a60c29` | Multi-dimensional audit evidence | 2026-12-16T08:51:02.472Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `0ce734e6` | Multi-dimensional audit evidence | 2026-12-16T08:51:11.065Z |
+| `learn-huggingface-comfy-org-z-image-turbo` | `https://huggingface.co/Comfy-Org/Z-Image-Turbo` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-16T08:51:15.836Z |
+| `learn-dom-h-69af0801` | `project://hmbown-codewhale` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hmbown-codewhale-learnings.md` | 2026-12-16T08:51:55.135Z |
+| `learn-dom-h-1475d0fd` | `project://open-policy-agent-opa` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md` | 2026-12-16T08:52:45.333Z |

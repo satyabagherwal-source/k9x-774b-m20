@@ -19364,3 +19364,9 @@
 | `CYCLE-20261216-JGE6` | `2026-12-16T08:34:17.406Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14359, Rule 14360, Rule 14361` | Yes (`f0766600...`) |
 | `CYCLE-20261216-KI1C` | `2026-12-16T08:35:06.192Z` | `Qwen/Qwen3-14B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14362, Rule 14363, Rule 14364` | Yes (`2edbae24...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T08:35:44.261Z` | `anymorph-ai-morph-code` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-32BB2961` [Domain H] | Yes (`88ac8575...`) |
+| `CYCLE-20261216-4277` | `2026-12-16T08:50:18.787Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14365, Rule 14366, Rule 14367` | Yes (`479d3c49...`) |
+| `CYCLE-20261216-4ZWI` | `2026-12-16T08:51:02.466Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14368, Rule 14369, Rule 14370` | Yes (`1336e59b...`) |
+| `CYCLE-20261216-56J8` | `2026-12-16T08:51:11.060Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14371, Rule 14372, Rule 14373` | Yes (`70f04791...`) |
+| `CYCLE-20261216-5A7R` | `2026-12-16T08:51:15.831Z` | `Comfy-Org/Z-Image-Turbo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14374, Rule 14375` | Yes (`c07bc016...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T08:51:55.135Z` | `hmbown-codewhale` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-69AF0801` [Domain H] | Yes (`3c98afc9...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T08:52:45.333Z` | `open-policy-agent-opa` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-1475D0FD` [Domain H] | Yes (`9601dfc6...`) |
