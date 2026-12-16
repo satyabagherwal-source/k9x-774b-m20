@@ -19279,3 +19279,5 @@
 | `CYCLE-20261216-J74U` | `2026-12-16T02:30:10.398Z` | `gauthierpiarrette/highball` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14288` | Yes (`f1c9a9d0...`) |
 | `CYCLE-20261216-J9DS` | `2026-12-16T02:30:13.312Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14289` | Yes (`e4f981c7...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T02:30:56.596Z` | `pulumi-pulumi` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-39C427B7` [Domain H] | Yes (`5419afc5...`) |
+| `CYCLE-20261216-Z8RL` | `2026-12-16T02:42:39.009Z` | `ShiGuangSchedule/shiguangschedule` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14290` | Yes (`e70f2755...`) |
+| `CYCLE-20261216-ZDTG` | `2026-12-16T02:42:45.556Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14291` | Yes (`12593a10...`) |

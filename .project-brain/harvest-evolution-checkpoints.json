@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T02:30:59.488Z",
+  "last_updated": "2026-12-16T02:42:54.836Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T00:39:00.484Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 0
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-16T01:03:08.019Z",
+      "processed_at": "2026-12-16T02:42:52.727Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -373,7 +373,7 @@
       "staged_for_review": 1
     },
     "doobidoo-mcp-memory-service-learnings.md": {
-      "processed_at": "2026-12-14T22:03:29.941Z",
+      "processed_at": "2026-12-16T02:42:51.028Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3653,7 +3653,7 @@
       "staged_for_review": 1
     },
     "shiguangschedule-shiguangschedule-learnings.md": {
-      "processed_at": "2026-12-03T12:57:33.162Z",
+      "processed_at": "2026-12-16T02:42:49.751Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4928,7 +4928,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11187,
+  "total_dossiers_evaluated": 11190,
   "total_canonical_promoted": 996,
-  "total_staged_for_review": 8351
+  "total_staged_for_review": 8354
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T02:30:58.748Z",
+  "last_updated": "2026-12-16T02:42:54.563Z",
   "total_records": 4159,
   "domains": {
     "A": {
@@ -15109,8 +15109,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "c06c0283934012b870db99376064e8d443ab5e720df4d6ef727a12dbd357e3e3",
-      "created_at": "2026-12-14T22:03:24.605Z"
+      "content_hash": "4effbafa57bc2eadf7970eaa95ca10b02d4eb4106cd3e2b23515d762632da37f",
+      "created_at": "2026-12-16T02:42:46.191Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -19809,8 +19809,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "902be20dddd417d91de9423ca1805541a03d91d06985cd34b31f41113430d4b8",
-      "created_at": "2026-12-16T01:03:09.965Z"
+      "content_hash": "8b2d3cfff36d0778e8bebce964459526fd93112a0b723e374d515d3fa8f21d0b",
+      "created_at": "2026-12-16T02:42:54.563Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -23825,8 +23825,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "74d284e885207c78ad3ac700cbb500ef76a0ff3ec08712ad38a32d3d0d147e96",
-      "created_at": "2026-12-14T22:03:31.174Z"
+      "content_hash": "d969760477b5abb749af0b4dab2d977f1af9cab26c93ca9379e8c36bf4a1c854",
+      "created_at": "2026-12-16T02:42:51.899Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",
@@ -39289,8 +39289,8 @@
       "title": "Content & Information Intelligence: ShiGuangSchedule/shiguangschedule Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shiguangschedule-shiguangschedule-content-information-intelligence-shiguangsched.md",
       "repository": "ShiGuangSchedule/shiguangschedule",
-      "content_hash": "1340fe4ece3b17d46587bc8e785ffa83490aaea695f281d461fa349624356c98",
-      "created_at": "2026-11-21T03:36:43.351Z"
+      "content_hash": "ee4a9c47cc624d031bebaec0112b63dbd2de57624c3ba1132ecc7c24c62d5e79",
+      "created_at": "2026-12-16T02:42:39.648Z"
     },
     "domain_intelligence-content-information-intelligence-shiguangschedule-shiguangschedule-learnings-cor": {
       "record_id": "domain_intelligence-content-information-intelligence-shiguangschedule-shiguangschedule-learnings-cor",
@@ -39298,8 +39298,8 @@
       "title": "Content & Information Intelligence: shiguangschedule-shiguangschedule-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shiguangschedule-shiguangschedule-learnings-content-information-intelligence-shi.md",
       "repository": "shiguangschedule-shiguangschedule-learnings",
-      "content_hash": "65c0a6bd77747bcb66b1bc14fbf5f7908b05e3806108ae13aacc55a5fe6ec3fd",
-      "created_at": "2026-11-21T03:36:54.690Z"
+      "content_hash": "6935e21f2c93a9845246f621fde69b53d63b2355db083ee2ca808b82ff295a6a",
+      "created_at": "2026-12-16T02:42:50.426Z"
     },
     "domain_intelligence-content-information-intelligence-infracost-infracost-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-infracost-infracost-core-invariants",

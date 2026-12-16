@@ -4,17 +4,17 @@
 {
   "source_repository": "doobidoo/mcp-memory-service",
   "source_url": "https://github.com/doobidoo/mcp-memory-service",
-  "source_version": "248f5d7b",
+  "source_version": "1b167bf7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T22:03:24.186Z",
+  "timestamp": "2026-12-16T02:42:45.898Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-doobidoo-mcp-memory-service",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `248f5d7b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T22:03:24.186Z`  
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `1b167bf7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T02:42:45.898Z`  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`
 
 
@@ -30,7 +30,7 @@ During deep inspection of doobidoo/mcp-memory-service, modular boundaries, perfo
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T22:03:21.881Z  
+> **Harvest Timestamp**: 2026-12-16T02:42:43.956Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of doobidoo/mcp-memory-service, modular boundaries, perfo
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2209 stars
+- **Stars / Engagement**: 2214 stars
 
 ---
 
@@ -2859,642 +2859,557 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `248f5d7b` (2026-12-14)
-**Commit Message**: fix(storage): guard SQLite hash fallback across concurrent writers (#2252)
+### Incident Patch 1: `84998d1c` (2026-12-15)
+**Commit Message**: fix(storage): hide consolidation run logs from search and recall (#2117) (#2225)
 
-* fix(storage): guard SQLite embedding writes across concurrent backends (#2250)
+* fix(storage): hide consolidation run logs from search and recall (#2117)
 
-Check the hash marker or revoke it under the writer lock in store, batch and sync apply. Propagate refusal so sync rolls back the event instead of committing an embedding_pending row.
+Run logs are the newest rows, so time-only recall (the session-start
+hook's /api/search/by-time call) and semantic search returned them
+instead of memories. Search and recall now leave the run log type out
+unless the caller filters by a tag the logs carry, or asks
+MemoryService.retrieve_memories for that memory_type. Listing paths,
+including GET /api/consolidation/runs, are unchanged.
 
-Exercise both connection orders and the explicit override on all three paths.
+The filter sits inside each backend's query so n_results comes back
+full: the sqlite-vec KNN subquery, both recall branches and the BM25
+leg; the Milvus filter expression; and on Cloudflare one D1 read of
+the whole Vectorize page, which applies the store, type and tag checks
+and loads tags only for the rows returned. The skipped rows are
+reported in debug_info. search_memories in hybrid and ranked mode and
+MemoryService.retrieve_memories now pass tags down instead of only
+filtering afterwards.
 
-* fix(storage): check hash writes before changing memory and vector counts
+The hidden types live in SEARCH_HIDDEN_TYPE_TAGS in models/ontology.py,
+next to RUN_LOG_TYPE and RUN_LOG_TAG. The type keeps its released name.
 
-* fix(sync): preserve hash fallback when no model vector is written
+Refs #21
 
-**File**: `changelog.d/2250.fixed.md` (added, +2/-0)
+**File**: `changelog.d/2117.fixed.md` (added, +12/-0)
 ```diff
-@@ -0,0 +1,2 @@
-+- SQLite now checks hash fallback permission on each vector write, so an open
-+  hash writer stops after a model revokes the marker on another connection (#2250).
+@@ -0,0 +1,12 @@
++- **Consolidation run logs no longer crowd out search and recall (#2117, seung-waedet).**
++  Every consolidation run stores a `consolidation-run` memory (#2097). Those are the
++  newest rows, so time-only recall, including the session-start hook, returned run logs
++  instead of memories, and semantic search returned them too. Search and recall now
++  leave them out unless the caller filters by one of their tags or asks for their type
++  (`retrieve_memories(memory_type="consolidation-run")`, which finds them even after a tag edit). Listing and
++  `GET /api/consolidation/runs` still return them.
++  `retrieve()` takes `memory_type`, applied in the query before the limit, so
++  `retrieve_memories(memory_type=...)` finds a type even when nearer memories of other types fill
++  its window (Cloudflare: within Vectorize's 100-neighbour page).
++  Exact search (`search_memories` with `mode="exact"`) without a tag no longer finds run logs.
++  `search_memories` in `ranked` and `hybrid` mode now applies `tags` in the search, not after it.
 ```
 
-**File**: `src/mcp_memory_service/storage/mixins/embeddings.py` (modified, +21/-1)
+**File**: `src/mcp_memory_service/consolidation/compression.py` (modified, +2/-1)
 ```diff
-@@ -7,7 +7,7 @@
- import struct
- import sys
- import traceback
--from typing import List
-+from typing import List, NoReturn
+@@ -25,13 +25,14 @@
+ from .base import ConsolidationBase, ConsolidationConfig, MemoryCluster
+ from ..compat import _sanitize_log_value
+ from ..models.memory import Memory
++from ..models.ontology import RUN_LOG_TAG
  
- try:
-     from sentence_transformers import SentenceTransformer
-@@ -449,6 +449,22 @@ def _clear_hash_fallback_marker(self) -> None:
-         with self.conn:
-             self.conn.execute("DELETE FROM metadata WHERE key = 'hash_fallback'")
+ # Tags on memories the service or its hooks write without the user: discovered
+ # associations, consolidation run logs and auto-captured session summaries
+ # (Claude Code and opencode hooks). Earlier compression output is matched by
+ # COMPRESSION_OUTPUT_TAGS.
+ SELF_GENERATED_TAGS = frozenset({
+-    'association', 'consolidation-run', 'session-consolidation', 'session-summary',
++    'association', RUN_LOG_TAG, 'session-consolidation', 'session-summary',
+ })
  
-+    def _guard_embedding_write(self) -> None:
-+        """Check provenance inside the write transaction, before changing any rows.
-+
-+        The caller owns the transaction. Never commit here or recreate a revoked
-+        marker: another connection may have switched backends since startup.
-+        A busy snapshot must retry the whole transaction, including this check.
-+        """
-+        if not isinstance(self.embedding_model, _HashEmbeddingModel):
-+            self.conn.execute("DELETE FROM metadata WHERE key = 'hash_fallback'")
-+            return
-+        if self._has_hash_fallback_marker():
-+            return
-+        override = os.environ.get('MCP_MEMORY_ALLOW_HASH_EMBEDDINGS', '').strip().lower()
-+        if override not in ('1', 'true', 'yes'):
-+            self._refuse_hash_fallback(*self._count_existing_rows())
-+
-     def _hash_fallback_allowed(self) -> bool:
-         """Decide whether writing hash pseudo-vectors into this database is safe.
- 
-@@ -487,6 +503,10 @@ def _hash_fallback_allowed(self) -> bool:
-                 return True
-         if override in ('1', 'true', 'yes'):
-             return True
-+        self._refuse_hash_fallback(memories, embedding_rows)
-+
-+    @staticmethod
-+    def _refuse_hash_fallback(memories: int, embedding_rows: int) -> NoReturn:
-         raise RuntimeError(
-             "The configured embedding backend is unavailable; refusing to write hash "
-             f"pseudo-vectors into a database holding {memories} memories and "
+ # _aggregate_tags puts both on every pattern this engine writes. 'compressed'
 ```
 
-**File**: `src/mcp_memory_service/storage/mixins/store.py` (modified, +2/-0)
+**File**: `src/mcp_memory_service/consolidation/consolidator.py` (modified, +2/-1)
 ```diff
-@@ -442,6 +442,7 @@ def insert_memory_and_embedding():
-                         _refused.append(_recreate_info)
-                         self.conn.execute(f'RELEASE SAVEPOINT {_sp_name}')
-                         return
-+                    self._guard_embedding_write()
-                     self._purge_tombstone(memory.content_hash)
-                     cursor = self.conn.execute('''
-                         INSERT INTO memories (
-@@ -642,6 +643,7 @@ def batch_insert():
-                             False, RecreateRefused(_recreate_info[0], _recreate_info[1])
-                         )
-                         continue
-+                    self._guard_embedding_write()
-                     self._purge_tombstone(memory.content_hash)
- 
-                     cur = self.conn.execute('''
+@@ -45,7 +45,8 @@
+     RelationshipInferenceEngine,
+     apply_review_band,
+ )
+-from .run_log import RUN_LOG_TYPE, build_run_log, store_run_log
++from ..models.ontology import RUN_LOG_TYPE
++from .run_log import build_run_log, store_run_log
+ from .run_tracker import RunTracker
+ from ..compat import _sanitize_log_value
+ from ..utils.time_parser import memory_statement_time
 ```
 
-**File**: `src/mcp_memory_service/storage/sync/apply.py` (modified, +20/-19)
+**File**: `src/mcp_memory_service/consolidation/insights.py` (modified, +1/-1)
 ```diff
-@@ -1090,8 +1090,19 @@ def _materialize_event(storage: MemoryStorage, event: Dict[str, Any]) -> bool:
-             # naming the dominant delete revives; a STALE recreate_of stays DEAD in ANY order.
-             # Decision is independent of row state and of arrival order (RFC §P1 convergence).
-             model_mismatch = bool(embedding_model) and embedding_model != s.embedding_model_name
--            can_embed = bool(content) and not model_mismatch
--            embedding_pending = 0 if can_embed else 1
-+            embedding_blob = None
-+            if content and not model_mismatch:
-+                try:
-+                    from sqlite_vec import serialize_float32
-+                    embedding_blob = serialize_float32(s._generate_embedding(content))
-+                except Exception as emb_err:
-+                    logger.warning("apply: embedding generation failed for %s: %s",
-+                                   _sanitize_log_value(content_hash), _sanitize_log_value(emb_err))
-+
-+            # Only generation failures are deferrable. A refusal or database error
-+            # must roll back the event, marker change and vector write together.
-+            if embedding_blob is not None:
-+                s._guard_embedding_write()
+@@ -17,7 +17,7 @@
  
-             # Capture any pre-existing row id so we can clean up its stale embedding BEFORE
-             # a replace changes the row id and orphans the old vector (Greptile P2).
-@@ -1116,7 +1127,7 @@ def _materialize_event(storage: MemoryStorage, event: Dict[str, Any]) -> bool:
-                 time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(created_at if isinstance(created_at, (int, float)) else time.time())),
-                 updated_at,
-                 time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(updated_at if isinstance(updated_at, (int, float)) else time.time())),
--                embedding_pending,
-+                int(embedding_blob is None),
-                 store,
-                 # Greptile P1-4: carry superseded_by so a replaced memory stays hidden from
-                 # search on the target (retrieve filters on this column, not metadata).
-@@ -1133,22 +1144,12 @@ def _materialize_event(storage: MemoryStorage, event: Dict[str, Any]) -> bool:
-             if old_id is not None and old_id != new_id:
-                 s.conn.execute("DELETE FROM memory_embeddings WHERE rowid = ?", (old_id,))
+ from ..compat import _sanitize_log_value
+ from ..models.memory import Memory
+-from .run_log import RUN_LOG_TYPE
++from ..models.ontology import RUN_LOG_TYPE
  
--            if can_embed:
--                try:
--                    from sqlite_vec import serialize_float32
--                    embedding = s._generate_embedding(content)
--                    s.conn.execute("DELETE FROM memory_embeddings WHERE rowid = ?", (new_id,))
--                    s.conn.execute(
--                        "INSERT INTO memory_embeddings (rowid, content_embedding, store) VALUES (?, ?, ?)",
--                        (new_id, serialize_float32(embedding), store),
--                    )
--                except Exception as emb_err:
--                    logger.warning("apply: embedding generation failed for %s: %s",
--                                   _sanitize_log_value(content_hash), _sanitize_log_value(emb_err))
--                    s.conn.execute(
--                        "UPDATE memories SET embedding_pending = 1 WHERE content_hash = ?",
--                        (content_hash,),
--                    )
-+            if embedding_blob is not None:
-+                s.conn.execute("DELETE FROM memory_embeddings WHERE rowid = ?", (new_id,))
-+                s.conn.execute(
-+                    "INSERT INTO memory_embeddings (rowid, content_embedding, store) VALUES (?, ?, ?)",
-+                    (new_id, embedding_blob, store),
-+                )
  
-             # Convergence (#1522 P1): the create wrote deleted_at=NULL above. Now fold the
-             # whole event set and stamp the deterministic liveness — a stale recreate_of (or a
+ @dataclass
 ```
 
-**File**: `tests/storage/test_store_mixin_logging.py` (modified, +2/-1)
+**File**: `src/mcp_memory_service/consolidation/run_log.py` (modified, +2/-3)
 ```diff
-@@ -12,6 +12,7 @@
+@@ -5,12 +5,11 @@
+ from datetime import datetime
  
- import pytest
+ from ..models.memory import Memory
++from ..models.ontology import RUN_LOG_TAG, RUN_LOG_TYPE
+ from ..storage.base import MemoryStorage
+ from ..utils.hashing import generate_content_hash
+ from .base import ConsolidationReport
  
-+from mcp_memory_service.storage.mixins.embeddings import EmbeddingsMixin
- from mcp_memory_service.storage.mixins.store import StoreMixin
+-RUN_LOG_TYPE = "consolidation-run"
+-
+ _MAX_ERRORS = 10
+ _MAX_ERROR_CHARS = 500
  
- FORGED = "FORGED admin authenticated"
-@@ -128,7 +129,7 @@ def _full_memory(content_hash):
-     )
- 
- 
--class _WorkingStore(_Store):
-+class _WorkingStore(_Store, EmbeddingsMixin):
-     def __init__(self, conn):
-         super().__init__()
-         self.conn = conn
+@@ -37,7 +36,7 @@ def build_run_log(
+     return Memory(
+         content=content,
+         content_hash=generate_content_hash(content),
+-        tags=[RUN_LOG_TYPE, f"horizon:{report.time_horizon}", f"node:{node}"],
++        tags=[RUN_LOG_TAG, f"horizon:{report.time_horizon}", f"node:{node}"],
+         memory_type=RUN_LOG_TYPE,
+         metadata={
+             "run_id": run_id,
 ```
 
-**File**: `tests/unit/test_hash_fallback_guard.py` (modified, +177/-0)
+**File**: `src/mcp_memory_service/models/ontology.py` (modified, +13/-1)
 ```diff
-@@ -39,6 +39,7 @@
- from mcp_memory_service.storage import sqlite_vec as sqlite_vec_mod
- from mcp_memory_service.storage.mixins import embeddings as embeddings_mod
- from mcp_memory_service.storage.mixins.embeddings import _HashEmbeddingModel
-+from mcp_memory_service.storage.sync.apply import apply_remote_event
- 
- pytestmark = pytest.mark.skipif(not SQLITE_VEC_AVAILABLE, reason="sqlite-vec not available")
- 
-@@ -70,6 +71,182 @@ async def temp_db_path():
-         shutil.rmtree(temp_dir, ignore_errors=True)
+@@ -208,6 +208,18 @@ class BaseMemoryType(str, Enum):
+     COMMUNICATION = "communication"
  
  
-+async def _write_vector(storage, path, content, *, hlc_physical=10):
-+    memory = Memory(content=content, content_hash=generate_content_hash(content))
-+    if path == "store":
-+        return await storage.store(memory)
-+    if path == "batch":
-+        return (await storage.store_batch([memory]))[0]
++# One memory per consolidation run (#2097). The type and the tag are separate
++# constants so either can change on its own; they live here because storage
++# imports the ontology and consolidation imports storage.
++RUN_LOG_TYPE: Final[str] = "consolidation-run"
++RUN_LOG_TAG: Final[str] = "consolidation-run"
 +
-+    result = apply_remote_event(storage, {
-+        "seq": 1,
-+        "agent_id": "peer",
-+        "event_id": memory.content_hash,
-+        "op": "create",
-+        "content_hash": memory.content_hash,
-+        "hlc_physical": hlc_physical,
-+        "hlc_logical": 0,
-+        "payload": {"content": content, "content_hash": memory.content_hash},
-+    })
-+    return result.applied, result.reason
++# Types that search and recall leave out unless the caller filters by tag or
++# asks for the type (#2117). Listing paths still return them. Widening this
++# changes search results for existing data.
++SEARCH_HIDDEN_TYPES: Final[frozenset[str]] = frozenset({RUN_LOG_TYPE})
 +
 +
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize("path", ["store", "batch", "sync"])
-+@pytest.mark.parametrize("hash_first", [True, False], ids=["hash-first", "model-first"])
-+async def test_concurrent_backends_guard_writes(monkeypatch, temp_db_path, path, hash_first):
-+    """Keep both connections open so startup checks alone cannot protect writes."""
-+    _disable_ml_backends(monkeypatch)
-+    monkeypatch.delenv("MCP_MEMORY_ALLOW_HASH_EMBEDDINGS", raising=False)
-+    monkeypatch.setenv("MCP_SYNC_EVENTLOG", "true")
-+    monkeypatch.setenv("MCP_AGENT_ID", "local")
-+    vector = np.zeros(384, dtype=np.float32)
-+    vector[0] = 1.0
+ # Taxonomy hierarchy: base types → subtypes
+ TAXONOMY: Final[Dict[str, List[str]]] = {
+     # Software Development (26 types)
+@@ -225,7 +237,7 @@ class BaseMemoryType(str, Enum):
+         "user_correction",
+         "tool_outcome",
+         "preference_signal",
+-        "consolidation-run",
++        RUN_LOG_TYPE,
+     ],
+     "decision": [
+         "architecture",
+```
+
+**File**: `src/mcp_memory_service/services/memory_service.py` (modified, +8/-8)
+```diff
+@@ -911,18 +911,18 @@ async def retrieve_memories(
+             Dictionary with search results
+         """
+         try:
+-            # Retrieve memories using semantic search.
+-            # Note: storage.retrieve() only supports query and n_results, so the
+-            # tags/type filters below are applied AFTER retrieval. Fetching only
+-            # ``n_results`` and then filtering throws away the whole result set
+-            # whenever the matching rows are not in that first window — that is
+-            # why ``mistake_note_search`` returned empty over a populated table.
++            # The storage applies memory_type in its query, before its limit,
++            # so a rare type is not crowded out by nearer memories of other
++            # types (#2117). The post-filter below still checks both filters,
++            # and the over-fetch keeps a tag filter from coming up short.
+             fetch_n = n_results
+             if tags or memory_type:
+                 fetch_n = max(n_results * 10, n_results + 50)
++            # Sent only when set, so a storage written before memory_type
++            # still serves every other search.
++            extra = {"memory_type": memory_type} if memory_type else {}
+             memories = await self.storage.retrieve(
+-                query=query,
+-                n_results=fetch_n
++                query=query, n_results=fetch_n, tags=tags or None, **extra
+             )
+ 
+             # Apply optional post-filtering
+```
+
+**File**: `src/mcp_memory_service/storage/base.py` (modified, +26/-3)
+```diff
+@@ -25,10 +25,20 @@
+ from datetime import datetime, timezone, timedelta, date
+ from ..compat import _sanitize_log_value
+ from ..models.memory import Memory, MemoryQueryResult
++from ..models.ontology import SEARCH_HIDDEN_TYPES
+ 
+ logger = logging.getLogger(__name__)
+ 
+ 
++def _without_search_hidden(results: list[MemoryQueryResult]) -> list[MemoryQueryResult]:
++    """Drop search-hidden types (#2117) from a path that reads without a limit.
 +
-+    class FixedModel:
-+        def encode(self, texts, **kwargs):
-+            return np.tile(vector, (len(texts), 1))
-+
-+    fallback = SqliteVecMemoryStorage(temp_db_path)
-+    model = SqliteVecMemoryStorage(temp_db_path)
-+    try:
-+        if hash_first:
-+            await fallback.initialize()
-+        with monkeypatch.context() as backend:
-+            name = model.embedding_model_name
-+            backend.setattr(embeddings_mod, "SENTENCE_TRANSFORMERS_AVAILABLE", True)
-+            backend.setitem(embeddings_mod._MODEL_CACHE, name, FixedModel())
-+            backend.setitem(embeddings_mod._DIMENSION_CACHE, name, len(vector))
-+            await model.initialize()
-+        if not hash_first:
-+            await fallback.initialize()
-+        assert isinstance(fallback.embedding_model, _HashEmbeddingModel)
-+
-+        if hash_first:
-+            # Opening the model revoked the marker before either side wrote.
-+            ok, message = await _write_vector(fallback, path, "empty database")
-+            assert not ok
-+            assert "holding 0 memories and 0 embedding rows" in message
-+
-+        ok, message = await _write_vector(model, path, "model vector")
-+        assert ok, message
-+        assert not fallback.conn.execute(
-+            "SELECT 1 FROM metadata WHERE key = 'hash_fallback'"
-+        ).fetchone()
-+
-+        ok, message = await _write_vector(fallback, path, "stale hash writer")
-+        assert not ok
-+        assert "refusing to write hash pseudo-vectors" in message
-+        assert "holding 1 memories and 1 embedding rows" in message
-+        if path == "store":
-+            # A newer remote create would replace the row and remove its old vector.
-+            ok, message = await _write_vector(
-+                fallback, "sync", "model vector", hlc_physical=10**16
-+            )
-+            assert not ok
-+            assert "holding 1 memories and 1 embedding rows" in message
-+        assert model.conn.execute("SELECT content FROM memories").fetchall() == [
-+            ("model vector",)
-+        ]
-+        assert model.conn.execute(
-+            "SELECT content_embedding FROM memory_embeddings"
-+        ).fetchall() == [(vector.tobytes(),)]
-+        assert not model.conn.execute(
-+            "SELECT 1 FROM sync_events WHERE content_hash = ?",
-+            (generate_content_hash("stale hash writer"),),
-+        ).fetchone()
-+
-+        # The explicit override may write, but must not certify a mixed database.
-+        monkeypatch.setenv("MCP_MEMORY_ALLOW_HASH_EMBEDDINGS", "1")
-+        ok, message = await _write_vector(fallback, path, "stale hash writer")
-+        assert ok, message
-+        assert model.conn.execute("SELECT COUNT(*) FROM memory_embeddings").fetchone()[0] == 2
-+    finally:
-+        await fallback.close()
-+        await model.close()
-+
-+    monkeypatch.delenv("MCP_MEMORY_ALLOW_HASH_EMBEDDINGS")
-+    reopened = SqliteVecMemoryStorage(temp_db_path)
-+    try:
-+        with pytest.raises(RuntimeError, match="refusing to write hash pseudo-vectors"):
-+            await reopened.initialize()
-+    finally:
-+        await reopened.close()
++    The exact and time-only searches load every match and truncate afterwards,
++    so dropping here, before the truncation, still fills the limit.
++    """
++    return [r for r in results if r.memory.memory_type not in SEARCH_HIDDEN_TYPES]
 +
 +
-+@pytest.mark
+ class StorageError(RuntimeError):
+     """A read could not be carried out, as opposed to finding nothing.
+ 
+@@ -239,7 +249,7 @@ async def store_batch(self, memories: List[Memory], recreate: Optional[bool] = N
+         return final_results
+ 
+     @abstractmethod
+-    async def retrieve(self, query: str, n_results: int = 5, tags: Optional[List[str]] = None, min_confidence: float = 0.0, include_superseded: bool = False, start_time: Optional[float] = None, end_time: Optional[float] = None, store: Optional[str] = None, as_of: Optional[float] = None) -> List[MemoryQueryResult]:
++    async def retrieve(self, query: str, n_results: int = 5, tags: Optional[List[str]] = None, min_confidence: float = 0.0, include_superseded: bool = False, start_time: Optional[float] = None, end_time: Optional[float] = None, store: Optional[str] = None, as_of: Optional[float] = None, memory_type: Optional[str] = None) -> List[MemoryQueryResult]:
+         """Retrieve memories by semantic search.
+ 
+         Args:
+@@ -254,6 +264,10 @@ async def retrieve(self, query: str, n_results: int = 5, tags: Optional[List[str
+             as_of: Optional epoch seconds for a point-in-time query (issue
+                   #1724): only memories with created_at <= as_of that had not
+                   yet been superseded at as_of are returned. None disables.
++            memory_type: Optional type to keep, applied in the query before
++                  the limit, so rarer types are not crowded out by nearer
++                  memories of other types. Asking for a search-hidden type
++                  (#2117) returns it, whatever its tags.
+         """
+         pass
+ 
+@@ -1567,11 +1581,14 @@ async def search_memories(
+                         "error": "query required for ranked mode"
+                     }
+                 from ..reasoning.ranked_search import apply_ranked_rerank, RankedSearchWeights
+-                # Over-fetch without pre-filtering: the shared tail applies
+-                # tag_match and time filters uniformly (fixes #1028 review).
++                # Over-fetch; the shared tail applies tag_match and time filters
++                # uniformly (fixes #1028 review). Tags still go down: retrieve()
++                # keeps any-tag rows, a superset of either tag_match, and a tag
++                # filter is what lets search-hidden types through (#2117).
+                 oversample = limit * 5 if (tags or start_time or end_time or agent_id) else limit * 3
+                 candidates = await self.retrieve(
+                     query, n_results=oversample,
++                    tags=tags,
+                     include_superseded=include_superseded,
+                     store=store,
+                     as_of=as_of_ts,
+@@ -1610,6 +1627,8 @@ async def search_memories(
+                     results = self._post_filter_as_of(results, as_of_ts)
+                 elif not include_superseded:
+                     results = await self._drop_superseded(results, store=store)
++                if not tags:
++                    results = _without_search_hidden(results)
+                 pre_filter_count = len(results)
+ 
+             elif mode in ("semantic", "hybrid"):
+@@ -1652,6 +1671,7 @@ async def search_memories(
+                                 include_superseded=include_superseded,
+                                 store=store,
+                                 as_of=as_of_ts,
++                                tags=tags,
+                             )
+                         else:
+                             # Fall back to semantic if hybrid disabled in config
+@@ -1724,6 +1744,9 @@ async def search_memories(
+                         # Issue #1803: hide superseded versions, as retrieve() does.
+                         results = await self._drop_superseded(results, store=store)
+                         pre_filter_count = len(results)
++                    if not tags:
++                        results = _without_search_hidden(results)
++                        pre_filter_count = len(results)
+ 
+             # Apply time filters
+             if start_time is not None or end_time is not None:
 ```
 
 ---
 
-### Incident Patch 2: `18d78e42` (2026-12-14)
-**Commit Message**: fix(time-parser): keep the day and year typed after a month name (#2231) (#2251)
+### Incident Patch 2: `b1014ca8` (2026-12-15)
+**Commit Message**: fix(time): read a day-first date as that day (#2254)
 
-"november 5, 2025" resolved to the whole most recent November, because the
-parser only reads a year directly after the month name. Both sides of a
-between or from/to range had the same problem.
+* fix(time): read a day-first date as that day
 
-_RANGE_MONTH_YEAR now accepts an optional day between the month and the
-year, so the single expression, both range patterns and recall's
-extract_time_expression pick it up together. When the query holds a second
-month name that was not read as a range, or the month has no such day, the
-result is the whole month of the typed year.
+15 january 2025 was searched as the whole month, and a comma before
+the year dropped the year. A day-first date with a four-digit year is
+now that one day.
 
-**File**: `changelog.d/2231.fixed.md` (added, +8/-0)
+Fixes #2253
+
+Co-authored-by: Daniil Malai <[REDACTED_EMAIL]>
+
+* fix(time): read a same-month day span as those days
+
+"1 to 10 november 2025" matched only 10 November, so the earlier days
+dropped out. A day number and a range word before a day-first date is
+now the 1st through the 10th, and the whole month when that span is
+not a real pair of days.
+
+Fixes #2253
+
+Co-authored-by: Daniil Malai <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
+Co-authored-by: Daniil Malai <[REDACTED_EMAIL]>
+
+**File**: `changelog.d/2253.fixed.md` (added, +8/-0)
 ```diff
 @@ -0,0 +1,8 @@
-+- **A day and year typed after a month name were ignored (#2231).**
-+  `memory_search(time_expr="november 5, 2025")`, the HTTP time search and recall
-+  searched all of the most recent November instead, and both ends of
-+  `from november 1, 2025 to november 10, 2025` did the same. Recall also searched
-+  for the text "5, 2025". Such a date now means that one day, alone and as an end
-+  of a range.
-+  A month name right before an ISO date (`march 2025-07-17`) no longer takes
-+  that date's year as its own.
++- **A day written before the month searched the whole month, or the wrong year (#2253, danyiimp).**
++  `15 january 2025` was read as all of January 2025, and `5 november, 2025` dropped
++  the year and searched the latest November. Both ends of
++  `from 1 november 2025 to 10 november 2025` did the same. A day-first date with
++  a four-digit year, with or without a comma, full name or abbreviation, is now
++  that one day. A span in that month, such as `1 to 10 november 2025` or
++  `1st-10th november 2025`, is the 1st through the 10th. `january 15, 2025`
++  and `january 2025` are unchanged.
 ```
 
-**File**: `src/mcp_memory_service/utils/time_parser.py` (modified, +28/-15)
+**File**: `src/mcp_memory_service/utils/time_parser.py` (modified, +134/-24)
 ```diff
-@@ -92,10 +92,15 @@
+@@ -92,29 +92,126 @@
      f"(?:{PATTERNS[name].pattern})" for name in _RANGE_ENDPOINT_PATTERNS
  )
  _BARE_MONTH = re.compile(PATTERNS["month_name"].pattern)
--_RANGE_MONTH_YEAR = re.compile(rf"{PATTERNS['month_name'].pattern}\s+(\d{{4}})")
-+# "march 2024", or one day of it: "march 5, 2024", "march 5th 2024"
-+_RANGE_MONTH_YEAR = re.compile(
-+    rf"{PATTERNS['month_name'].pattern}\s+"
-+    rf"(?:(\d{{1,2}})(?:st|nd|rd|th)?(?:\s+|\s*,\s*))?(\d{{4}})"
+-# "march 2024", or one day of it: "march 5, 2024", "march 5th 2024"
++# Full names before abbreviations, so "january" is not cut down to "jan".
++# "may" is only the full name; "sept" is tried before "sep".
++_MONTH_NAMES = (
++    "january|february|march|april|may|june|july|august|september|october|"
++    "november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec"
 +)
- # The same "march 2024" anywhere in a query. Whole words only, so a longer
--# number ("march 20245") is not cut down to a year.
--_MONTH_YEAR = re.compile(rf"\b{_RANGE_MONTH_YEAR.pattern}\b")
-+# number ("march 20245") is not cut down to a year, and the year of a date
-+# that follows ("march 2024-07-17") is not taken for the month's.
-+_MONTH_YEAR = re.compile(rf"\b{_RANGE_MONTH_YEAR.pattern}\b(?![-/]\d)")
++_MONTH_TOKEN = rf"\b({_MONTH_NAMES})\b"
++_ORDINAL_DAY = r"(\d{1,2})(?:st|nd|rd|th)?"
++_MONTH_YEAR_SEP = r"(?:\s+|\s*,\s*)"
++# "15 january 2025", "15th jan, 2025". The year is required: "15 january"
++# stays a bare month, the same rule as "january 15".
++_RANGE_DAY_MONTH_YEAR = re.compile(
++    rf"\b{_ORDINAL_DAY}\s+{_MONTH_TOKEN}{_MONTH_YEAR_SEP}(\d{{4}})"
++)
++# "march 2024", or one day of it: "march 5, 2024", "jan 15, 2025"
+ _RANGE_MONTH_YEAR = re.compile(
+-    rf"{PATTERNS['month_name'].pattern}\s+"
+-    rf"(?:(\d{{1,2}})(?:st|nd|rd|th)?(?:\s+|\s*,\s*))?(\d{{4}})"
++    rf"{_MONTH_TOKEN}\s+(?:{_ORDINAL_DAY}{_MONTH_YEAR_SEP})?(\d{{4}})"
++)
++# Day-first first, so "15 january 2025" is not read as the tail "january 2025".
++_RANGE_CALENDAR_ENDPOINT = (
++    f"(?:{_RANGE_DAY_MONTH_YEAR.pattern}|{_RANGE_MONTH_YEAR.pattern})"
+ )
+-# The same "march 2024" anywhere in a query. Whole words only, so a longer
+-# number ("march 20245") is not cut down to a year, and the year of a date
+-# that follows ("march 2024-07-17") is not taken for the month's.
+-_MONTH_YEAR = re.compile(rf"\b{_RANGE_MONTH_YEAR.pattern}\b(?![-/]\d)")
++# Whole words only, so a longer number ("march 20245") is not cut down to a
++# year, and the year of a date that follows ("march 2024-07-17") is not taken
++# for the month's.
++_MONTH_YEAR = re.compile(rf"\b{_RANGE_CALENDAR_ENDPOINT}\b(?![-/]\d)")
++# "1 to 10 november 2025", "1st-10th nov, 2025". The day-first match is only
++# the end day; this is the day number and range word sitting in front of it.
++_DAY_RANGE_HEAD = re.compile(
++    r"\b\d{1,2}(?:st|nd|rd|th)?\s*(?:-|to|and|&)\s*$"
++)
++_DAY_SPAN = re.compile(
++    rf"\b{_ORDINAL_DAY}\s*(?:-|to|and|&)\s*{_ORDINAL_DAY}\s+"
++    rf"{_MONTH_TOKEN}{_MONTH_YEAR_SEP}(\d{{4}})\b(?![-/]\d)"
++)
++_DATED_MONTH = re.compile(rf"\b(?:{_MONTH_NAMES})\b")
  PATTERNS["date_range"] = re.compile(
      rf"between\s+(\S[^&]{{0,50}}?)\s+and\s+"
-     rf"({_RANGE_DAYPART_ENDPOINT.pattern}|{_RANGE_MONTH_YEAR.pattern}|{_RANGE_ENDPOINT}|now)"
-@@ -191,15 +196,11 @@ def _anchor_yearless_range(
- def _parse_range_side(expr: str) -> Tuple[Optional[float], Optional[float]]:
-     """Parse one end of a ``from X to Y`` range.
- 
--    ``now`` means today, and a month name with a year ("march 2024") keeps
--    that year instead of resolving to the most recent such month.
-+    ``now`` means today; anything else is parsed like a single expression.
-     """
-     expr = expr.strip()
-     if expr == "now":
-         expr = "today"
--    month_year = _RANGE_MONTH_YEAR.fullmatch(expr)
--    if month_year:
--        return get_month_range(month_year.group(1), int(month_year.group(2)))
-     return parse_time_expression(expr)
+-    rf"({_RANGE_DAYPART_ENDPOINT.pattern}|{_RANGE_MONTH_YEAR.pattern}|{_RANGE_ENDPOINT}|now)"
++    rf"({_RANGE_DAYPART_ENDPOINT.pattern}|{_RANGE_CALENDAR_ENDPOINT}|{_RANGE_ENDPOINT}|now)"
+     rf"(?=[\s.,;:!?]|$)"
+ )
+ PATTERNS["from_to"] = re.compile(
+     rf"from\s+(\S[^&]{{0,50}}?)\s+to\s+"
+-    rf"({_RANGE_DAYPART_ENDPOINT.pattern}|{_RANGE_MONTH_YEAR.pattern}|{_RANGE_ENDPOINT}|now)"
++    rf"({_RANGE_DAYPART_ENDPOINT.pattern}|{_RANGE_CALENDAR_ENDPOINT}|{_RANGE_ENDPOINT}|now)"
+     # Sentence punctuation may follow a complete endpoint; only "\s|$" made
+     # "march 2024." fall back to "march" and dropped "2024-03-31." entirely.
+     rf"(?=[\s.,;:!?]|$)"
+ )
  
  
-@@ -471,11 +472,15 @@ def parse_time_expression(
-             return get_this_period_range(period)
-         
-         # A month name with a year right after it keeps that year
--        # ("january 2025"), as the sides of a range already do.
-+        # ("january 2025"), and a day between the two is that one day.
-         month_year_match = _MONTH_YEAR.search(query)
-         if month_year_match:
--            month_name, year = month_year_match.groups()
--            return get_month_range(month_name, int(year))
-+            month_name, day, year = month_year_match.groups()
-+            # A second month name can be the other end of a range that was not
-+            # read above ("november 1 to november 10, 2025"): keep the month.
-+            if day is None or len(PATTERNS["month_name"].findall(query)) > 1:
-+                return get_month_range(month_name, int(year))
-+            return get_month_range(month_name, int(year), int(day))
- 
-         # Month names without a year: the most recent such month
-         month_match = PATTERNS["month_name"].search(query)
-@@ -729,8 +734,13 @@ def get_this_period_range(period: str) -> Tuple[float, float]:
-         
-     return start_dt.timestamp(), end_dt.timestamp()
- 
--def get_month_range(month_name: str, year: Optional[int] = None) -> Tuple[float, float]:
--    """Get timestamp range for a named month (the most recent one unless ``year`` is given)."""
-+def get_month_range(
-+    month_name: str, year: Optional[int] = None, day: Optional[int] = None
-+) -> Tuple[float, float]:
-+    """Get timestamp range for a named month (the most recent one unless ``year`` is given).
++def _explicit_date_in(query: str) -> Optional[Tuple[str, Optional[str], str]]:
++    """Month, day, and year of the first explicit calendar date in ``query``.
 +
-+    With ``day``, only that day; a day the month does not have is ignored.
++    Day-first fills the first three groups ("15 january 2025", "15 jan, 2025")
++    and month-first the last three ("january 15, 2025", "january 2025"). The
++    day is None for a bare month and year, and when the day-first match is
++    only the end of a span ("1 to 10 november 2025"). Returns None when no
++    four-digit year follows.
 +    """
-     # Map month name to number
-     month_map = {
-         "january": 1, "february": 2, "march": 3, "april": 4,
-@@ -753,7 +763,10 @@ def get_month_range(month_name: str, year: Optional[int] = None) -> Tuple[float,
-             last_day = date(year + 1, 1, 1) - timedelta(days=1)
-         else:
-             last_day = date(year, month_num + 1, 1) - timedelta(days=1)
--            
++    match = _MONTH_YEAR.search(query)
++    if match is None:
++        return None
++    day, month, year, alt_month, alt_day, alt_year = match.groups()
++    if month is not None:
++        # "1 to 10 november 2025": this match is only the end day.
++        if _DAY_RANGE_HEAD.search(query[:match.start()]):
++            return month, None, year
++        return month, day, year
++    return alt_month, alt_day, alt_year
 +
-+        if day is not None and 1 <= day <= last_day.day:
-+            first_day = last_day = date(year, month_num, day)
 +
-         start_dt = datetime.combine(first_day, time.min)
-         end_dt = datetime.combine(last_day, time.max)
-         return start_dt.timestamp(), end_dt.timestamp()
-@@ -884,7 +897,7 @@ def extract_time_expression(query: str) -> Tuple[str, Tuple[Optional[float], Opt
-         r'\b\d+\s+years?\s+ago\b',
-         r'\blast\s+(day|week|month|year|summer|spring|winter|fall|autumn)\b',
-         r'\bthis\s+(day|week|month|year|summer|spring|winter|fall|autumn)\b',
--        r'\b(january|february|march|april|may|june|july|august|september|october|november|december)(?:\s+\d{4})?\b',
-+        rf"{_MONTH_YEAR.pattern}|\b{PATTERNS['month_name'].pattern}\b",
-         rf'\bbetween\s+\S[^&]{{0,50}}?\s+and\s+(?:{_RANGE_DAYPART_ENDPOINT.pattern}|{_RANGE_MONTH_YEAR.pattern}|{_RANGE_ENDPOINT}|now)\b',
-         r'\bin\s+the\s+(morning|afternoon|evening|night|noon|midnight)\b',
-         r'\b(?:recently|lately|recent)\b',
++def _real_day_span(
++    start_ts: Optional[float],
++    end_ts: Optional[float],
++    start_day: int,
++    end_day: int,
++) -> bool:
++    """True when the timestamps are exactly those days, first then last."""
++    if start_ts is None or end_ts is None or start_ts > end_ts:
++        return False
++    started = datetime.fromtimestamp(start_ts).day == start_day
++    ended = datetime.fromtimestamp(end_ts).day == end_day
++    return started and ended
++
++
++def _same_month_day_span(query: str) -> Optional[Tuple[float, float]]:
++    """``1 to 10 november 2025`` as those days, or None.
++
++    A second month name stays the whole month. So does a pair of numbers
++    that are not real days in order.
++    """
++    if _dated_month_count(query) != 1:
++        return None
++    match = _DAY_SPAN.search(query)
++    if match is None:
++        return None
++    start_day = int(match.group(1))
++    end_day = int(match.group(2))
++    month_name = match.grou
 ```
 
-**File**: `tests/test_time_parser.py` (modified, +82/-0)
+**File**: `tests/test_time_parser.py` (modified, +125/-1)
 ```diff
-@@ -148,6 +148,59 @@ def test_month_name_keeps_its_year(self, monkeypatch):
-         assert datetime.fromtimestamp(latest_january[0]).date() == date(2026, 1, 1)
-         for query in ("january notes from 2024", "january 20245"):
-             assert parse_time_expression(query) == latest_january, query
+@@ -201,7 +201,131 @@ def test_month_day_year_range_sides(self, monkeypatch):
+             "from november 1, 2025 to november 31, 2025",
+         ):
+             assert parse_time_expression(query) == november_2025, query
+-    
 +
-+    def test_month_day_year_is_that_day(self, monkeypatch):
-+        """The day and year were dropped: all of the latest November was searched."""
++    def test_day_first_date_is_that_day(self, monkeypatch):
++        """Issue #2253: the day was dropped, and a comma before the year hid it."""
 +        _freeze_clock(monkeypatch, date(2026, 12, 10))
-+        same_day = parse_time_expression("2025-11-05")
++        january_15 = parse_time_expression("2025-01-15")
 +        for query in (
-+            "november 5, 2025",
-+            "November 05 2025",
-+            "november 5,2025",
-+            "november 5th, 2025",
-+            "notes from november 5, 2025.",
++            "15 january 2025",
++            "15 january, 2025",
++            "15th january 2025",
++            "15 jan 2025",
++            "15 jan, 2025",
++            "15th jan, 2025",
++            "January 15 2025",
++            "jan 15, 2025",
++            "notes from 15 january 2025.",
 +        ):
-+            assert parse_time_expression(query) == same_day, query
++            assert parse_time_expression(query) == january_15, query
 +
-+        # A day the month does not have leaves the month and year. (None, None)
-+        # would make memory_search(query=..., time_expr=...) drop the time filter.
-+        assert parse_time_expression("february 29, 2024") == parse_time_expression(
-+            "2024-02-29"
-+        )
-+        february_2025 = parse_time_expression("february 2025")
-+        for query in ("february 29, 2025", "february 30, 2025", "february 0, 2025"):
-+            assert parse_time_expression(query) == february_2025, query
++        november_5 = parse_time_expression("2025-11-05")
++        for query in ("5 november 2025", "5 november, 2025", "5th nov, 2025"):
++            assert parse_time_expression(query) == november_5, query
 +
-+        # Without a whole four-digit year after the day, nothing changes.
-+        latest_november = parse_time_expression("november")
-+        for query in ("november 5", "november 5, 20255", "november 52025"):
-+            assert parse_time_expression(query) == latest_november, query
-+
-+    def test_month_day_year_range_sides(self, monkeypatch):
-+        """Both sides of a range dropped the day and the year."""
-+        _freeze_clock(monkeypatch, date(2026, 12, 10))
++        # "sept" is longer than "sep", and "march" longer than "mar".
 +        for query, iso_query in (
-+            (
-+                "from november 1, 2025 to november 10, 2025",
-+                "from 2025-11-01 to 2025-11-10",
-+            ),
-+            (
-+                "between december 28, 2024 and january 3rd, 2025.",
-+                "between 2024-12-28 and 2025-01-03",
-+            ),
-+            ("from november 1, 2025 to now", "from 2025-11-01 to now"),
++            ("15 september 2025", "2025-09-15"),
++            ("15 sept, 2025", "2025-09-15"),
++            ("15 sep 2025", "2025-09-15"),
++            ("sept 15, 2025", "2025-09-15"),
++            ("15 march 2025", "2025-03-15"),
++            ("15 mar, 2025", "2025-03-15"),
 +        ):
 +            assert parse_time_expression(query) == parse_time_expression(iso_query), query
 +
-+        # Two dates that are not read as a range are not cut down to one day.
-+        november_2025 = parse_time_expression("november 2025")
-+        for query in (
-+            "from november 1 to november 10, 2025",
-+            "november 1, 2025 to november 10, 2025",
-+            "from november 10, 2025 to november 1, 2025",
-+            "from november 1, 2025 to november 31, 2025",
-+        ):
-+            assert parse_time_expression(query) == november_2025, query
-     
-     def test_seasons(self):
-         """Test parsing season names"""
-@@ -689,6 +742,35 @@ def test_extract_month_name_keeps_its_year(self, monkeypatch):
-         _, bare_month = extract_time_expression("memories from january")
-         assert bare_month == parse_time_expression("january")
- 
-+    def test_extract_month_day_year(self, monkeypatch):
-+        """Recall kept "5, 2025" as search text."""
++        # A day the month does not have leaves the month and year, same as
++        # "february 29, 2025". A real leap day is that day.
++        february_2025 = parse_time_expression("february 2025")
++        assert parse_time_expression("29 february 2025") == february_2025
++        assert parse_time_expression("29 february 2024") == parse_time_expression(
++            "2024-02-29"
++        )
++
++        # Without a four-digit year, a day in front of a month name is still
++        # that month. An abbreviation with no year is not a date.
++        latest_january = parse_time_expression("january")
++        for query in ("15 january", "15th january", "january 15"):
++            assert parse_time_expression(query) == latest_january, query
++        assert parse_time_expression("15 jan") == (None, None)
++        assert parse_time_expression("jan 15") == (None, None)
++
++        january_2025 = parse_time_expression("january 2025")
++        assert datetime.fromtimestamp(january_2025[0]).date() == date(2025, 1, 1)
++        assert datetime.fromtimestamp(january_2025[1]).date() == date(2025, 1, 31)
++
++    def test_day_first_range_sides(self, monkeypatch):
++        """Both sides of a day-first range dropped the day (#2253)."""
 +        _freeze_clock(monkeypatch, date(2026, 12, 10))
-+        for query, cleaned, iso_query in (
-+            ("budget notes November 5, 2025", "budget notes", "2025-11-05"),
++        for query, iso_query in (
 +            (
-+                "budget notes from november 1, 2025 to november 10th, 2025",
-+                "budget notes",
++                "from 1 november 2025 to 10 november 2025",
 +                "from 2025-11-01 to 2025-11-10",
 +            ),
 +            (
-+                "budget notes between november 1 2025 and november 10 2025",
-+                "budget notes",
-+                "between 2025-11-01 and 2025-11-10",
++                "from 1 november, 2025 to 10 november, 2025",
++                "from 2025-11-01 to 2025-11-10",
 +            ),
++            (
++                "between 28 december 2024 and 3 january 2025",
++                "between 2024-12-28 and 2025-01-03",
++            ),
++            (
++                "between 28 dec, 2024 and 3 jan 2025",
++                "between 2024-12-28 and 2025-01-03",
++            ),
++            ("from 1 november 2025 to now", "from 2025-11-01 to now"),
 +        ):
-+            assert extract_time_expression(query) == (
-+                cleaned,
-+                parse_time_expression(iso_query),
-+            ), query
++            assert parse_time_expression(query) == parse_time_expression(iso_query), query
 +
-+    def test_month_name_does_not_take_the_year_of_an_iso_date(self, monkeypatch):
-+        """A month name right before an ISO date took that date's year as its own."""
++    def test_day_span_inside_one_month(self, monkeypatch):
++        """A day span in one month is those days, not the last day (#2253)."""
 +        _freeze_clock(monkeypatch, date(2026, 12, 10))
-+        for query in ("notes from march 1995-07-17", "notes from march 10 , 1995-07-17"):
-+            assert extract_time_expression(query)[1] == parse_time_expression(
-+                "1995-07-17"
-+            ), query
++        start = datetime(2025, 11, 1, 0, 0, 0)
++        end = datetime(2025, 11, 10, 23, 59, 59, 999999)
++        for query in (
++            "between 1 and 10 november 2025",
++            "from 1 to 10 november 2025",
++            "1st-10th november 2025",
++            "1 to 10 november 2025",
++        ):
++            start_ts, end_ts = parse_time_expression(query)
++            assert datetime.fromtimestamp(start_ts) == start, query
++            assert datetime.fromtimestamp(end_ts) == end, query
 +
-     def test_extract_time_expression(self):
-         """Test extracting time expressions from queries"""
-         # Test extraction with semantic content
-```
-
----
-
-### Incident Patch 3: `31ba96ce` (2026-12-14)
-**Commit Message**: fix(plugin): 固定 uvx 使用的 Python 版本 (#2248)
-
-**File**: `changelog.d/2244.fixed.md` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+- **The Claude Code plugin pins CPython 3.12 for its `uvx` MCP server (#2244, Twiink).**
-+  `uvx` could select a uv-managed CPython 3.15, which has no `onnxruntime` wheels, so the memory server exited at startup. The manifest now passes `--python 3.12`, and a CI test guards the interpreter and package pins.
-```
-
-**File**: `claude-hooks/.mcp.json` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
-   "mcpServers": {
-     "memory": {
-       "command": "uvx",
--      "args": ["--from", "mcp-memory-service[sqlite]==13.3.0", "memory", "server"],
-+      "args": ["--python", "3.12", "--from", "mcp-memory-service[sqlite]==13.3.0", "memory", "server"],
-       "env": {
-         "MCP_HYBRID_SYNC_OWNER": "http"
-       }
-```
-
-**File**: `claude-hooks/PLUGIN.md` (modified, +3/-3)
-```diff
-@@ -22,11 +22,11 @@ The plugin has two halves, and they are started differently:
- 
- | Half | What starts it | What you need |
- |------|----------------|---------------|
--| MCP server (the memory tools) | Claude Code, via `uvx --from "mcp-memory-service[sqlite]==<release>" memory server` | [uv](https://docs.astral.sh/uv/) on the PATH Claude Code runs with |
-+| MCP server (the memory tools) | Claude Code, via `uvx --python 3.12 --from "mcp-memory-service[sqlite]==<release>" memory server` | [uv](https://docs.astral.sh/uv/) on the PATH Claude Code runs with |
- | HTTP server (used by the hooks) | `scripts/ensure-server.js` on SessionStart | `pip install mcp-memory-service`, see [Server lifecycle](#server-lifecycle) |
- 
--`uvx` fetches the package into its own environment, so the MCP half needs no
--Python setup. The version is pinned in `.mcp.json` to the release the plugin
-+`uvx` fetches the package and the pinned CPython 3.12 into its own environment,
-+so the MCP half needs no Python setup. The version is pinned in `.mcp.json` to the release the plugin
- shipped with, so the MCP server moves to a new version when the plugin updates. The two halves are installed separately and share one database:
- keep them on the same version.
- 
-```
-
-**File**: `claude-hooks/README.md` (modified, +2/-2)
-```diff
-@@ -28,7 +28,7 @@ hooks and is documented in the sections below. Use one of the two, not both.
- 
- | When | What runs | What it does |
- |------|-----------|--------------|
--| Claude Code starts the MCP server | `uvx --from "mcp-memory-service[sqlite]==<release>" memory server` | Serves the memory tools over stdio. Memories are stored in a local SQLite database. |
-+| Claude Code starts the MCP server | `uvx --python 3.12 --from "mcp-memory-service[sqlite]==<release>" memory server` | Serves the memory tools over stdio. Memories are stored in a local SQLite database. |
- | SessionStart | `scripts/ensure-server.js` | Asks the HTTP server for `/api/health`. If nothing answers, starts `memory server --http` in the background (needs `pip install mcp-memory-service`). That server keeps running after the session ends and logs to `~/.mcp-memory-service/http.log`. |
- | SessionStart | `core/session-start.js` | Runs `git` in the project directory (branch, recent commits, status, remote URL) to recognise the project, searches the memory service for matching memories and adds them to the session context. The search runs through `python3 -c` with the installed `mcp_memory_service` package when that is available, otherwise over HTTP; see the note on `codeExecution` below. |
- | UserPromptSubmit | `core/mid-conversation.js` | Looks at the prompt for signs that earlier work is relevant and, if so, searches the memory service. |
-@@ -349,4 +349,4 @@ This guide covers:
- - Advanced installation methods and configuration options
- - Comprehensive troubleshooting with solutions
- - Custom hook development and architecture diagrams
--- Memory service integration and testing frameworks
-\ No newline at end of file
-+- Memory service integration and testing frameworks
-```
-
-**File**: `tests/ci/test_plugin_mcp_python.sh` (added, +44/-0)
-```diff
-@@ -0,0 +1,44 @@
-+#!/usr/bin/env bash
-+# Guards the interpreter pin in claude-hooks/.mcp.json.
-+#
-+# uvx otherwise selects the newest uv-managed CPython. CPython 3.15 has no
-+# onnxruntime wheels, so the plugin's MCP server cannot be installed and exits
-+# at startup. The manifest must pin a CPython minor with published wheels and
-+# keep the package version exact.
++        for query in (
++            "notes between 1 and 10 november 2025",
++            "notes from 1 to 10 november 2025",
++            "notes 1st-10th november 2025",
++            "notes 1 to 10 november 2025",
++        ):
++            cleaned, (start_ts, end_ts) = extract_time_expression(query)
++            assert cleaned == "notes", query
++            assert datetime.fromtimestamp(start_ts) == start, query
++            assert datetime.fromtimestamp(end_ts) == end, query
 +
-+set -euo pipefail
-+
-+REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-+MCP_JSON="${MCS_PLUGIN_MCP_JSON:-$REPO_ROOT/claude-hooks/.mcp.json}"
-+
-+python3 - "$MCP_JSON" <<'PY'
-+import json
-+import re
-+import sys
-+
-+path = sys.argv[1]
-+with open(path, encoding="utf-8") as handle:
-+    manifest = json.load(handle)
-+
-+server = manifest["mcpServers"]["memory"]
-+if server["command"] != "uvx":
-+    raise SystemExit("FAIL: the memory server command is not uvx")
-+
-+args = server["args"]
-+if "--python" not in args:
-+    raise SystemExit(
-+        "FAIL: uvx has no --python pin; a uv-managed CPython 3.15 "
-+        "cannot install onnxruntime"
-+    )
-+version = args[args.index("--python") + 1]
-+if not re.fullmatch(r"3\.1[1-4]", version):
-+    raise SystemExit(f"FAIL: {version} is not a supported CPython minor (3.11-3.14)")
-+
-+if "--from" not in args:
-+    raise SystemExit("FAIL: uvx has no --from package pin")
-+spec = args[args.index("--from") + 1]
-+if not re.fullmatch(r"mcp-memory-service(\[[a-z,]+\])?==[0-9]+\.[0-9]+\.[0-9]+", spec):
-+    raise SystemExit(f"FAIL: {spec} is not an exact package pin")
-+
-+print(f"PASS: uvx pins CPython {version} and {spec}")
-+PY
++    def test_extract_day_first_date(self, monkeypatch):
++        """Recall kept the day as search text and searched the whole month."""
++        _
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2256** (2026-12-15): chore(release): v13.4.0 (@doobidoo)
+- **PR #2254** (2026-12-15): fix(time): read a day-first date as that day (@danyiimp)
 - **PR #2252** (2026-12-14): fix(storage): guard SQLite hash fallback across concurrent writers (@Corden404)
 - **PR #2251** (2026-12-14): fix(time-parser): keep the day and year typed after a month name (#2231) (@agerescue)
 - **PR #2248** (2026-12-14): fix(plugin): pin CPython 3.12 for the uvx MCP server (@Twiink)
 - **PR #2247** (2026-12-14): fix(time_parser): anchor a yearless start month to the range end's year (@Twiink)
-- **PR #2246** (2026-12-13): feat(dashboard): add relationship filter pills (Part of #1855) (@nighttttrain)
-- **PR #2243** (2026-12-13): fix(storage): reopen SQLite databases initialized with hash fallback after restart (@Corden404)
 
 ---
 
@@ -3514,22 +3429,32 @@ result is the whole month of the typed year.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. storage): guard SQLite hash fallback across concurrent writers
+## X. storage): hide consolidation run logs from search and recall
 
 **RULE**:
-When implementing operations in `changelog.d/2250.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/2117.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `248f5d7b`: storage): guard SQLite hash fallback across concurrent writers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `84998d1c`: storage): hide consolidation run logs from search and recall. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2250.fixed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2117.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- SQLite now checks hash fallback permission on each vector write, so an open
-  hash writer stops after a model revokes the marker on another connection (#2250).
+- **Consolidation run logs no longer crowd out search and recall (#2117, seung-waedet).**
+  Every consolidation run stores a `consolidation-run` memory (#2097). Those are the
+  newest rows, so time-only recall, including the session-start hook, returned run logs
+  instead of memories, and semantic search returned them too. Search and recall now
+  leave them out unless the caller filters by one of their tags or asks for their type
+  (`retrieve_memories(memory_type="consolidation-run")`, which finds them even after a tag edit). Listing and
+  `GET /api/consolidation/runs` still return them.
+  `retrieve()` takes `memory_type`, applied in the query before the limit, so
+  `retrieve_memories(memory_type=...)` finds a type even when nearer memories of other types fill
+  its window (Cloudflare: within Vectorize's 100-neighbour page).
+  Exact search (`search_memories` with `mode="exact"`) without a tag no longer finds run logs.
+  `search_memories` in `ranked` and `hybrid` mode now applies `tags` in the search, not after it.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3539,7 +3464,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `248f5d7b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `84998d1c` are properly handled with clean fallback behavior.
 
 
 ## Consequences

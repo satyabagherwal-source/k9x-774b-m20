@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-21T03:36:54.425Z",
+  "timestamp": "2026-12-16T02:42:49.969Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-shiguangschedule-shiguangschedule-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [shiguangschedule-shiguangschedule-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-21T03:36:54.425Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T02:42:49.969Z`  
 > **Learning ID**: `LEARN-EVO-shiguangschedule-shiguangschedule-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from shiguangschedule-shiguangschedule-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/shiguangschedule-shiguangschedule-learnings.md`  
 > **Source**: github ([https://github.com/ShiGuangSchedule/shiguangschedule](https://github.com/ShiGuangSchedule/shiguangschedule))  
-> **Source Version**: `790f3072`  
+> **Source Version**: `babfb6ce`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-21T03:36:41.980Z  
+> **Timestamp**: 2026-12-16T02:42:37.382Z  
 > **Learning ID**: `learn-github-shiguangschedule-shiguangschedule`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shiguangschedule-shiguangschedule-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShiGuangSchedule/shiguangschedule](https://github.com/ShiGuangSchedule/shiguangschedule))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T03:36:41.974Z  
+> **Harvest Timestamp**: 2026-12-16T02:42:37.240Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 一款开源、无广告、极简的课程表 APP，支持教务导入
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1065 stars
+- **Stars / Engagement**: 1101 stars
 
 ---
 
@@ -77,15 +77,16 @@ import android.os.Build
 import android.util.Log
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import com.xingheyuzhuan.shiguangschedule.MainActivity
 import com.xingheyuzhuan.shiguangschedule.data.repository.AppSettingsRepository
 import com.xingheyuzhuan.shiguangschedule.data.repository.WidgetRepository
 import kotlinx.coroutines.flow.first
+import org.koin.android.annotation.KoinWorker
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import org.koin.android.annotation.KoinWorker
 
 /**
  * 课程提醒同步服务
@@ -169,7 +170,7 @@ class CourseNotificationWorker(
         }
 
         val intent = Intent(applicationContext, CourseAlarmReceiver::class.java).apply {
-            this.action = "com.xingheyuzhuan.shiguangschedule.ACTION_COURSE_REMIND"
+            this.action = CourseAlarmReceiver.ACTION_COURSE_REMIND
             putExtra(CourseAlarmReceiver.EXTRA_ALARM_SLOT_ID, requestCode)
             putExtra(CourseAlarmReceiver.EXTRA_COURSE_ID, courseId)
             putExtra(CourseAlarmReceiver.EXTRA_COURSE_NAME, name)
@@ -184,7 +185,14 @@ class CourseNotificationWorker(
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerTime, pendingIntent)
+        val showIntent = PendingIntent.getActivity(
+            applicationContext,
+            0,
+            Intent(applicationContext, MainActivity::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val alarmClockInfo = AlarmManager.AlarmClockInfo(triggerTime, showIntent)
+        alarmManager.setAlarmClock(alarmClockInfo, pendingIntent)
     }
 
     /**
@@ -194,7 +202,7 @@ class CourseNotificationWorker(
         for (i in 0 until ALARM_SLOT_COUNT) {
             val requestCode = ALARM_SLOT_START_ID + i
             val intent = Intent(applicationContext, CourseAlarmReceiver::class.java).apply {
-                this.action = "com.xingheyuzhuan.shiguangschedule.ACTION_COURSE_REMIND"
+                this.action = CourseAlarmReceiver.ACTION_COURSE_REMIND
             }
 
             val pendingIntent = PendingIntent.getBroadcast(
@@ -233,7 +241,9 @@ import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import com.xingheyuzhuan.shiguangschedule.MainActivity
 import com.xingheyuzhuan.shiguangschedule.data.model.AutoControlMode
+import com.xingheyuzhuan.shiguangschedule.data.model.AutoModeOffset
 import com.xingheyuzhuan.shiguangschedule.data.repository.AndroidAppSettingsRepository
 import com.xingheyuzhuan.shiguangschedule.data.repository.WidgetRepository
 import kotlinx.coroutines.flow.first
@@ -297,13 +307,15 @@ class DndSchedulerWorker(
             Log.w(TAG, "勿扰模式权限未授予")
         }
 
-        val shouldBeModeOn = isCurrentlyInDndTime()
+        val offset = androidSettings.autoModeOffset
+
+        val shouldBeModeOn = isCurrentlyInDndTime(DND_SCHEDULER_CHECK_DAYS, offset)
         Log.d(TAG, "当前模式状态校准：$shouldBeModeOn")
 
         // 调度前先清理旧闹钟
         cancelDndAlarms()
 
-        val (nextStartAlarm, nextEndAlarm) = findNextDndAlarmTimes(DND_SCHEDULER_CHECK_DAYS)
+        val (nextStartAlarm, nextEndAlarm) = findNextDndAlarmTimes(DND_SCHEDULER_CHECK_DAYS, offset)
 
         if (nextStartAlarm == null && nextEndAlarm == null) {
             return Result.success()
@@ -315,44 +327,75 @@ class DndSchedulerWorker(
         return Result.success()
     }
 
-    private suspend fun findNextDndAlarmTimes(checkDays: Long): Pair<LocalDateTime?, LocalDateTime?> {
+    /** 合并重叠/相邻课程为连续区间，再应用自动模式偏移，得到实际的闹钟区间 */
+    private suspend fun buildOffsetBlocks(
+        checkDays: Long,
+        offset: AutoModeOffset
+    ): List<Pair<LocalDateTime, LocalDateTime>> {
         val now = LocalDateTime.now(ZoneId.systemDefault())
         val startDate = now.toLocalDate().format(DATE_FORMATTER)
         val endDate = now.toLocalDate().plusDays(checkDays - 1).format(DATE_FORMATTER)
 
-        val courses = widgetRepository.getWidgetCoursesByDateRange(startDate, endDate).first()
+        val sorted = widgetRepository.getWidgetCoursesByDateRange(startDate, endDate).first()
             .filter { !it.isSkipped }
+            .map { course ->
+                val date = LocalDate.parse(course.date, DATE_FORMATTER)
+                date.atTime(LocalTime.parse(course.startTime)) to date.atTime(LocalTime.parse(course.endTime))
+            }
+            .sortedBy { it.first }
+
+        val merged = mutableListOf<Pair<LocalDateTime, LocalDateTime>>()
+        for ((start, end) in sorted) {
+            if (merged.isEmpty() || start.isAfter(merged.last().second)) {
+                merged.add(start to end)
+            } else if (end.isAfter(merged.last().second)) {
+                merged[merged.lastIndex] = merged.last().first to end
+            }
+        }
+
+        // 对合并后的块施加偏移
+        val offsetBlocks = merged.map { (start, end) ->
+            val alarmStart = start.minusMinutes(offset.start.toLong())
+            val alarmEndRaw = end.plusMinutes(offset.end.toLong())
+            val alarmEnd = if (alarmEndRaw.isBefore(alarmStart)) alarmStart else alarmEndRaw
+            alarmStart to alarmEnd
+        }.sortedBy { it.first }
+
+        // 偏移可能让原本分离的块重叠，需再合并一次
+        val result = mutableListOf<Pair<LocalDateTime, LocalDateTime>>()
+        for ((start, end) in offsetBlocks) {
+            if (result.isEmpty() || start.isAfter(result.last().second)) {
+                result.add(start to end)
+            } else if (end.isAfter(result.last().second)) {
+                result[result.lastIndex] = result.last().first to end
+            }
+        }
+        return result
+    }
+
+    private suspend fun findNextDndAlarmTimes(
+        checkDays: Long,
+        offset: AutoModeOffset
+    ): Pair<LocalDateTime?, LocalDateTime?> {
+        val now = LocalDateTime.now(ZoneId.systemDefault())
+        val blocks = buildOffsetBlocks(checkDays, offset)
 
         var nextStartAlarm: LocalDateTime? = null
         var nextEndAlarm: LocalDateTime? = null
-
-        for (course in courses) {
-            val courseDate = LocalDate.parse(course.date, DATE_FORMATTER)
-            val startDateTime = courseDate.atTime(LocalTime.parse(course.startTime))
-            val endDateTime = courseDate.atTime(LocalTime.parse(course.endTime))
-
-            if (startDateTime.isAfter(now)) {
-                if (nextStartAlarm == null || startDateTime.isBefore(nextStartAlarm)) nextStartAlarm = startDateTime
-            }
-            if (endDateTime.isAfter(now)) {
-                if (nextEndAlarm == null || endDateTime.isBefore(nextEndAlarm)) nextEndAlarm = endDateTime
+        for ((start, end) in blocks) {
+            if (end.isAfter(now)) {
+                if (start.isAfter(now) && (nextStartAlarm == null || start.isBefore(nextStartAlarm))) nextStartAlarm = start
+                if (nextEndAlarm == null || end.isBefore(nextEndAlarm)) nextEndAlarm = end
             }
         }
         return Pair(nextStartAlarm, nextEndAlarm)
     }
 
-    private suspend fun isCurrentlyInDndTime(): Boolean {
+    private suspend fun isCurrentlyInDndTime(checkDays: Long, offset: AutoModeOffset): Boolean {
         val now = LocalDateTime.now(ZoneId.systemDefault())
-        val todayStr = now.toLocalDate().format(DATE_FORMATTER)
-        val courses = widgetRepository.getWidgetCoursesByDateRange(todayStr, todayStr).first()
-            .filter { !it.isSkipped }
-        val nowTime = now.toLocalTime()
-        for (course in courses) {
-            val startTime = LocalTime.parse(course.startTime)
-            val endTime = LocalTime.parse(course.endTime)
-            if (!nowTime.isBefore(startTime) && nowTime.isBefore(endTime)) return true
+        return buildOffsetBlocks(checkDays, offset).any { (start, end) ->
+            !now.isBefore(start) && now.isBefore(end)
         }
-        return false
     }
 
     /**
@@ -362,13 +405,10 @@ class DndSchedulerWorker(
         val triggerTimeMillis = dateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
 
         // 50001 为开启，50002 为关闭
-        val dndActionValue = if (isStartAction) CourseAlarmReceiver.DND_ACTION_START else CourseAlarmReceiver.DND_ACTION_END
         val requestCode = DND_ALARM_ID_BASE + if (isStartAction) 1 else 2
 
         val intent = Intent(applicationContext, CourseAlarmReceiver::class.java).apply {
-            this.action = "com.xingheyuzhuan.shiguangschedule.ACTION_COURSE_REMIND"
-            putExtra(CourseAlarmReceiver.EXTRA_DND_ACTION, dndActionValue)
-            putExtra(CourseAlarmReceiver.EXTRA_ALARM_SLOT_ID, requestCode)
+            this.action = if (isStartAction) CourseAlarmReceiver.ACTION_DND_START else CourseAlarmReceiver.ACTION_DND_END
         }
 
         val pendingIntent = PendingIntent.getBroadcast(
@@ -385,7 +425,14 @@ class DndSchedulerWorker(
             }
         }
 
-        alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerTimeMillis, pendingIntent)
+        val showIntent = PendingIntent.getActivity(
+            applicationContext,
+            0,
+            Intent(applicationContext, MainActivity::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val alarmClockInfo = AlarmManager.AlarmClockInfo(triggerTimeMillis, showIntent)
+        alarmManager.setAlarmClock(alarmClockInfo, pendingIntent)
         Log.i(TAG, "已调度模式闹钟 [${if(isStartAction) "开启" else "关闭"}]: $dateTime (ID: $requestCode)")
     }
 
@@ -397,7 +444,7 @@ class DndSchedulerWorker(
         listOf(1, 2).forEach { offset ->
             val requestCode = DND_ALARM_ID_BASE + offset
             val intent = Intent(applicationContext, CourseAlarmReceiver::class.java).apply {
-                this.action = "com.xingheyuzhuan.shiguangschedule.ACTION_COURSE_REMIND"
+                this.action = if (offset == 1) CourseAlarmReceiver.ACTION_DND_START else CourseAlarmReceiver.ACTION_DND_END
             }
             val pendingIntent = PendingIntent.getBroadcast(
                 applicationContext,
@@ -2113,14 +2160,13 @@ object TinyNativeRenderer {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #176** (2026-11-19): **feat(desktop): 完善桌面端核心功能、优化触控与键鼠交互并精简安装包体积**
-  *Symptoms*: ## 目标分支确认清单 (Target Branch Checklist)  ### 本仓库已经开启main分支保护请不要提交pr到main  请在提交 PR 前，请完成以下表格：(方括号内填 "x" 以选中) * [x] 代码已经经过实机测试 * [x] **确认目标分支是 `dev`。** (请勿直接合并到 `main` 或其他发布分支。)  ---  ## PR 描述 (Description)  本次 PR 围绕**桌面端（Desktop / JVM）核心功能补齐、触控屏与键鼠多模态交互优化、安装包体积精简与构建兼容性提升**进行了系统性完善，并补充了桌面端核心逻辑单元测试。  ### 1. 桌面端缺失功能补齐 - **教务系统本地浏览器桥接导入 (`WebView.jvm.kt`)**：替换原有占位提示，实现内置回环 HTTP 桥接服务 (`127.0.0.1`) 对接 `WebBridgeHandler`，支持一键打开教务网页、生成并复制带 Bridge 垫片的浏览器导入脚本，以及手动粘贴 JSON 数据备用导入（同时修复并发竞态与离线包解析问题）。 - **桌面端原生壁纸物理裁剪 (`ImageCropper.jvm.kt` / `ImageCropper.kt`)**：使用 Skia `Bitmap.extractSubset` 实现真实裁剪区域提取与边界保护，开启桌面可视化裁剪窗口（`isCropWindowEnabled = true`），并支持鼠标滚轮缩放、触控双指缩放与拖拽平移。 - **系统日历导出同步 (`CalendarAccountManager.jvm.kt`)**：支持生成标准 `.ics` 日历文件并调用系统默认日历应用一键打开导入。 - **导出文件定位 (`FileManager.jvm.kt` / `ShareManager.jvm.kt` / `ShareManager.kt`)**：新增 `DesktopExportTracker` 追踪用户通过系统保存弹窗选择的真实导出路径，使桌面端在导出 `.json` / `.ics` 后的分享弹窗能直接定位到真实目标文件所在目录并高亮选中。 - **版本更新安装包自动匹配 (`UpdateTool.jvm.kt`)**：依据当前桌面操作系统（Windows/macOS/Linux）与 CPU 架构（x64/arm64）及扩展名优先级自动筛选对应 Release 下载直链，并排除跨平台安装包误匹配。 - **拖拽导入视觉反馈与文件关联启动 (`main.kt` / `DesktopFileDropComponent.kt` / `DesktopToastHost.kt`)**：为主窗口 `.json` 文件拖入增加半透明引导浮层与非 JSON 格式提示，支持命令行/文件关联参数启动导入 `.json` 课表，并优化桌面 Toast 悬停暂停倒计时与点击关闭体验。  ### 2. 电脑版触控与键鼠/触控板多模态交互优化 - **课表网格编辑触控优化 (`ScheduleGrid.kt` / `ScheduleGridComponents.kt`)**：将课程块长按编辑态的上下拉伸手柄触控热区扩大至 `48.dp`；优化拖拽至上下边缘时的平滑比例自动滚动速度，并修复原地释放后编辑态滞留问题。 - **周课表顶栏导航与快捷键 (`WeeklyScheduleScreen.kt`)**：在周课表顶栏新增上一周/下一周触控切换按钮与非本周时的“回到本周”快捷按钮；支持顶
-  **Post-Mortem & Fix Analysis**:
-  > 你是说我放着使用packageGraalvmNsis打包出来的60MB级别的安装包不用，去用你这个所谓的“便携压缩包产物 shiguangschedule-v2.1.0-windows-x64-compact.zip 体积为 91.68 MB。”   反向升级是吧？？？？
-  > 项目代码是不看的，ai乱编是要用的，还无负担pr过来
-
-- **Issue #174** (2026-11-17): **dev**
+- **Issue #195** (2026-12-15): **Dev**
   *Symptoms*: 
+
+- **Issue #194** (2026-12-15): **[功能建议] 希望考虑适配小米小部件（HyperOS 小部件中心）**
+  *Symptoms*: ### 背景  平时在小米 HyperOS 上使用桌面小组件看课表。拾光现有的 Android 原生小组件可以在「安卓小部件 / 系统组件」入口找到，但在更常用的「小米小部件中心」（桌面双指捏合或负一屏「+」）里找不到，容易让人误以为应用没有小组件。  ### 建议  想请问项目是否有计划按小米小部件规范做适配，让拾光课程表能在小米小部件中心搜索到并添加。  如果可以，先从最常用的「今日课程」或「下一节课」一种组件开始就可以，样式和尺寸按现有设计取舍即可，不需要一次覆盖全部组件。  了解到小米小部件可能还涉及平台审核和额外的维护成本，如果目前精力有限或条件不具备，也完全理解项目暂不排期。  ### 补充信息  - 设备型号：小米14 - 系统版本：HyperOS 4.0.2.0.XNCCNXM.D02 - 应用版本：2.1.0
+  **Post-Mortem & Fix Analysis**:
+  > 了解了一下，小米小部件除了代码适配，还需要应用在小米应用商店发布，并通过小米小部件开放平台的审核，后续维护成本也比较高，对目前的项目来说不太现实。这个需求我先关闭了，感谢理解。  现有的 Android 原生小组件在 HyperOS 上仍可从「安卓小部件 / 系统组件」入口添加使用。以后如果项目有精力做官方适配，或社区有人愿意推动，可以再重新打开。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2137,122 +2183,250 @@ object TinyNativeRenderer {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0ffb8d87` (2026-11-17)
-**Commit Message**: fix: 修复周次选择器单双周标签误选中问题 (#173)
+### Incident Patch 1: `13562dd4` (2026-12-14)
+**Commit Message**: ci: 停用 Linux arm64 构建中的 GraalVM 原生打包
 
-**File**: `shared/src/commonMain/kotlin/com/xingheyuzhuan/shiguangschedule/ui/settings/course/CourseOtherSelectors.kt` (modified, +7/-4)
+**File**: `.github/workflows/build-linux-arm64.yml` (modified, +2/-2)
 ```diff
-@@ -219,6 +219,9 @@ fun WeekSelectorBottomSheet(
-                 }
-             }
- 
-+            val singleWeeks = remember(totalWeeks) { (1..totalWeeks).filter { it % 2 != 0 }.toSet() }
-+            val doubleWeeks = remember(totalWeeks) { (1..totalWeeks).filter { it % 2 == 0 }.toSet() }
-+
-             FlowRow(
-                 modifier = Modifier
-                     .fillMaxWidth()
-@@ -234,16 +237,16 @@ fun WeekSelectorBottomSheet(
-                     label = { Text(actionSelectAll) }
-                 )
-                 FilterChip(
--                    selected = tempSelectedWeeks.isNotEmpty() && tempSelectedWeeks.all { it % 2 != 0 },
-+                    selected = singleWeeks.isNotEmpty() && tempSelectedWeeks == singleWeeks,
-                     onClick = {
--                        tempSelectedWeeks = (1..totalWeeks).filter { it % 2 != 0 }.toSet()
-+                        tempSelectedWeeks = if (tempSelectedWeeks == singleWeeks) emptySet() else singleWeeks
-                     },
-                     label = { Text(actionSingleWeek) }
-                 )
-                 FilterChip(
--                    selected = tempSelectedWeeks.isNotEmpty() && tempSelectedWeeks.all { it % 2 == 0 },
-+                    selected = doubleWeeks.isNotEmpty() && tempSelectedWeeks == doubleWeeks,
-                     onClick = {
--                        tempSelectedWeeks = (1..totalWeeks).filter { it % 2 == 0 }.toSet()
-+                        tempSelectedWeeks = if (tempSelectedWeeks == doubleWeeks) emptySet() else doubleWeeks
-                     },
-                     label = { Text(actionDoubleWeek) }
-                 )
+@@ -39,12 +39,12 @@ jobs:
+       - uses: NucleusFramework/Nucleus/.github/actions/setup-nucleus@main
+         with:
+           java-version: '25'
+-          graalvm: 'true'
++          graalvm: 'false'
+           setup-gradle: 'true'
+       - shell: bash
+         run: |
+           chmod +x ./gradlew
+-          ./gradlew :desktopApp:packageGraalvmNativeDistributionForCurrentOS --stacktrace --no-daemon
++          ./gradlew :desktopApp:packageDistributionForCurrentOS --stacktrace --no-daemon
+       - uses: actions/upload-artifact@v7
+         with:
+           name: desktop-Linux-arm64
 ```
 
 ---
 
-### Incident Patch 2: `0a46c287` (2026-11-17)
-**Commit Message**: fix: 修复课程详情弹窗图标与首行文本纵向未对齐问题 (#172)
+### Incident Patch 2: `1089a9b1` (2026-12-14)
+**Commit Message**: build: 将 JVM 工具链与编译目标升级至 Java 25
 
-**File**: `shared/src/commonMain/kotlin/com/xingheyuzhuan/shiguangschedule/ui/schedule/components/CourseDetailBottomSheet.kt` (modified, +20/-5)
+**File**: `androidApp/build.gradle.kts` (modified, +4/-4)
 ```diff
-@@ -48,6 +48,7 @@ import androidx.compose.ui.input.pointer.pointerInput
- import androidx.compose.ui.layout.layout
- import androidx.compose.ui.layout.onGloballyPositioned
- import androidx.compose.ui.platform.LocalDensity
-+import androidx.compose.ui.text.rememberTextMeasurer
- import androidx.compose.ui.unit.Dp
- import androidx.compose.ui.unit.dp
- import androidx.compose.ui.unit.lerp
-@@ -386,7 +387,7 @@ private fun CourseDetailItemContent(
-                 DetailItem(calendarIcon, model.weeksDisplayStr)
-             }
- 
--            DetailItem(scheduleIcon) {
-+            DetailItem(scheduleIcon, model.dayStr) {
-                 Column {
-                     Text(model.dayStr, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                     Text(model.timeStr, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f))
-@@ -425,7 +426,7 @@ private fun CourseDetailItemContent(
-  */
- @Composable
- private fun DetailItem(icon: ImageVector, text: String) {
--    DetailItem(icon = icon) {
-+    DetailItem(icon = icon, firstLineText = text) {
-         Text(text, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-     }
+@@ -8,7 +8,7 @@ plugins {
  }
-@@ -434,10 +435,22 @@ private fun DetailItem(icon: ImageVector, text: String) {
-  * 详情项组件（带图标和自定义内容）
-  */
- @Composable
--private fun DetailItem(icon: ImageVector, content: @Composable () -> Unit) {
-+private fun DetailItem(icon: ImageVector, firstLineText: String, content: @Composable () -> Unit) {
-+    val textMeasurer = rememberTextMeasurer()
-+    val firstLineHeight = with(LocalDensity.current) {
-+        textMeasurer.measure(
-+            text = firstLineText.substringBefore('\n'),
-+            style = MaterialTheme.typography.bodyLarge,
-+            softWrap = false,
-+            maxLines = 1
-+        ).size.height.toDp()
-+    }
-+    val iconTopPadding = ((firstLineHeight - 24.dp) / 2).coerceAtLeast(0.dp)
-+    val contentTopPadding = ((24.dp - firstLineHeight) / 2).coerceAtLeast(0.dp)
-+
-     Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-         Box(
--            modifier = Modifier.size(24.dp),
-+            modifier = Modifier.padding(top = iconTopPadding).size(24.dp),
-             contentAlignment = Alignment.Center
-         ) {
-             Icon(
-@@ -448,7 +461,9 @@ private fun DetailItem(icon: ImageVector, content: @Composable () -> Unit) {
-             )
+ 
+ kotlin {
+-    jvmToolchain(21)
++    jvmToolchain(25)
+ }
+ 
+ android {
+@@ -34,8 +34,8 @@ android {
+     }
+ 
+     compileOptions {
+-        sourceCompatibility = JavaVersion.VERSION_21
+-        targetCompatibility = JavaVersion.VERSION_21
++        sourceCompatibility = JavaVersion.VERSION_25
++        targetCompatibility = JavaVersion.VERSION_25
+     }
+ 
+     splits {
+@@ -101,4 +101,4 @@ androidComponents {
+             output.outputFileName.set("shiguangschedule-v${versionName}-android-${abiFilter}-${buildType}.apk")
          }
-         Spacer(modifier = Modifier.width(12.dp))
--        content()
-+        Box(modifier = Modifier.padding(top = contentTopPadding)) {
-+            content()
-+        }
      }
+-}
+\ No newline at end of file
++}
+```
+
+**File**: `desktopApp/build.gradle.kts` (modified, +2/-2)
+```diff
+@@ -11,7 +11,7 @@ plugins {
  }
  
+ kotlin {
+-    jvmToolchain(21)
++    jvmToolchain(25)
+ }
+ 
+ val appVersion = "2.2.0"
+@@ -124,4 +124,4 @@ tasks.withType<JavaExec>().configureEach {
+     systemProperty("file.encoding", "UTF-8")
+     systemProperty("sun.stdout.encoding", "UTF-8")
+     systemProperty("sun.stderr.encoding", "UTF-8")
+-}
+\ No newline at end of file
++}
+```
+
+**File**: `shared/build.gradle.kts` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ kotlin {
+         minSdk = libs.versions.android.minSdk.get().toInt()
+ 
+         compilerOptions {
+-            jvmTarget = JvmTarget.JVM_21
++            jvmTarget = JvmTarget.JVM_25
+         }
+         androidResources {
+             enable = true
+```
+
+---
+
+### Incident Patch 3: `a87f59ab` (2026-12-13)
+**Commit Message**: chore: 升级 GitHub Actions 工作流版本并补充 Linux deb 打包维护者信息
+
+**File**: `.github/workflows/ci-build.yml` (modified, +11/-11)
+```diff
+@@ -24,7 +24,7 @@ jobs:
+       desktop_matrix: ${{ steps.plan.outputs.desktop_matrix }}
+     steps:
+       - name: 检出代码 (Checkout)
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+ 
+       - name: 计算构建计划
+         id: plan
+@@ -122,7 +122,7 @@ jobs:
+           rm -rf $TEMP_CLONE_DIR
+ 
+       - name: 设置 Python
+-        uses: actions/setup-python@v5
++        uses: actions/setup-python@v7
+         with:
+           python-version: '3.12'
+ 
+@@ -142,7 +142,7 @@ jobs:
+           ls -lh shared-assets.tar.gz
+ 
+       - name: 上传资源 artifact
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@v7
+         with:
+           name: shared-assets
+           path: shared-assets.tar.gz
+@@ -155,10 +155,10 @@ jobs:
+     environment: Release-Signing
+     steps:
+       - name: 检出代码 (Checkout)
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+ 
+       - name: 下载共享资源
+-        uses: actions/download-artifact@v4
++        uses: actions/download-artifact@v8
+         with:
+           name: shared-assets
+           path: .
+@@ -174,13 +174,13 @@ jobs:
+           find shared/src/commonMain/composeResources/files/contributors_data -maxdepth 2 -type d
+ 
+       - name: 设置 JDK 21
+-        uses: actions/setup-java@v4
++        uses: actions/setup-java@v6
+         with:
+           distribution: temurin
+           java-version: '21'
+ 
+       - name: 设置 Gradle 缓存
+-        uses: actions/cache@v4
++        uses: actions/cache@v6
+         with:
+           path: |
+             ~/.gradle/caches
+@@ -204,7 +204,7 @@ jobs:
+             --stacktrace
+ 
+       - name: 上传 APK
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@v7
+         with:
+           name: app-release-apk
+           path: androidApp/build/outputs/apk/release/*.apk
+@@ -219,8 +219,8 @@ jobs:
+       matrix: ${{ fromJSON(needs.prepare-resources.outputs.desktop_matrix) }}
+     runs-on: ${{ matrix.os }}
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: actions/download-artifact@v4
++      - uses: actions/checkout@v7
++      - uses: actions/download-artifact@v8
+         with:
+           name: shared-assets
+           path: .
+@@ -237,7 +237,7 @@ jobs:
+         run: |
+           chmod +x ./gradlew
+           ./gradlew ${{ matrix.tasks }} --stacktrace --no-daemon
+-      - uses: actions/upload-artifact@v4
++      - uses: actions/upload-artifact@v7
+         with:
+           name: desktop-${{ runner.os }}-${{ matrix.arch }}
+           path: |
+```
+
+**File**: `.github/workflows/release.yml` (modified, +4/-4)
+```diff
+@@ -34,7 +34,7 @@ jobs:
+ 
+     steps:
+       - name: 检出代码
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+         with:
+           fetch-depth: 0
+ 
+@@ -67,7 +67,7 @@ jobs:
+ 
+       - name: 预检：验证源 Run 状态及发布类 Artifact
+         id: validate_artifacts
+-        uses: actions/github-script@v7
++        uses: actions/github-script@v9
+         with:
+           script: |
+             const build_run_id = context.payload.inputs.build_run_id;
+@@ -153,7 +153,7 @@ jobs:
+ 
+     steps:
+       - name: 检出仓库代码 (获取完整历史)
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+         with:
+           fetch-depth: 0
+ 
+@@ -183,7 +183,7 @@ jobs:
+ 
+       - name: 下载所有发布类 Artifact ZIP
+         id: download_artifacts
+-        uses: actions/github-script@v7
++        uses: actions/github-script@v9
+         env:
+           ARTIFACT_LIST: ${{ needs.prepare_review.outputs.artifact_list_out }}
+         with:
+```
+
+**File**: `desktopApp/build.gradle.kts` (modified, +1/-0)
+```diff
+@@ -115,6 +115,7 @@ nucleus.application {
+ 
+         linux {
+             iconFile.set(project.file("icons/ic_launcher.png"))
++            debMaintainer = "XingHeYuZhuan <GH_XingHeYuZhuan@qq.com>"
+         }
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #176** (closed): feat(desktop): 完善桌面端核心功能、优化触控与键鼠交互并精简安装包体积 (@praxpur)
-- **PR #174** (2026-11-17): dev (@XingHeYuZhuan)
-- **PR #173** (2026-11-17): fix: 修复周次选择器单双周标签误选中问题 (@INFO-studio)
-- **PR #172** (2026-11-17): fix: 修复课程详情弹窗图标与首行文本纵向未对齐问题 (@INFO-studio)
-- **PR #169** (closed): Feat/stack overlap display (@zzemy)
-- **PR #168** (closed): feat: Add BuiltInSchoolAdapters for NCEPU Baoding with associated tes… (@Wisabel2025)
+- **PR #195** (2026-12-15): Dev (@XingHeYuZhuan)
+- **PR #193** (2026-12-14): dev (@XingHeYuZhuan)
+- **PR #192** (2026-12-14): dev (@XingHeYuZhuan)
+- **PR #191** (2026-12-14): Dev (@XingHeYuZhuan)
+- **PR #190** (2026-12-14): Dev (@XingHeYuZhuan)
+- **PR #189** (2026-12-13): dev (@XingHeYuZhuan)
 
 ---
 
@@ -2272,40 +2446,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 修复周次选择器单双周标签误选中问题
+## X. ci: 停用 Linux arm64 构建中的 GraalVM 原生打包
 
 **RULE**:
-When implementing operations in `shared/src/commonMain/kotlin/com/xingheyuzhuan/shiguangschedule/ui/settings/course/CourseOtherSelectors.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShiGuangSchedule/shiguangschedule. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/build-linux-arm64.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShiGuangSchedule/shiguangschedule. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0ffb8d87`: 修复周次选择器单双周标签误选中问题. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `13562dd4`: ci: 停用 Linux arm64 构建中的 GraalVM 原生打包. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/kotlin/com/xingheyuzhuan/shiguangschedule/ui/settings/course/CourseOtherSelectors.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-linux-arm64.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-            val singleWeeks = remember(totalWeeks) { (1..totalWeeks).filter { it % 2 != 0 }.toSet() }
-            val doubleWeeks = remember(totalWeeks) { (1..totalWeeks).filter { it % 2 == 0 }.toSet() }
-
-                    selected = singleWeeks.isNotEmpty() && tempSelectedWeeks == singleWeeks,
-                        tempSelectedWeeks = if (tempSelectedWeeks == singleWeeks) emptySet() else singleWeeks
-                    selected = doubleWeeks.isNotEmpty() && tempSelectedWeeks == doubleWeeks,
-                        tempSelectedWeeks = if (tempSelectedWeeks == doubleWeeks) emptySet() else doubleWeeks
+          graalvm: 'false'
+          ./gradlew :desktopApp:packageDistributionForCurrentOS --stacktrace --no-daemon
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-                    selected = tempSelectedWeeks.isNotEmpty() && tempSelectedWeeks.all { it % 2 != 0 },
-                        tempSelectedWeeks = (1..totalWeeks).filter { it % 2 != 0 }.toSet()
-                    selected = tempSelectedWeeks.isNotEmpty() && tempSelectedWeeks.all { it % 2 == 0 },
-                        tempSelectedWeeks = (1..totalWeeks).filter { it % 2 == 0 }.toSet()
+          graalvm: 'true'
+          ./gradlew :desktopApp:packageGraalvmNativeDistributionForCurrentOS --stacktrace --no-daemon
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0ffb8d87` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `13562dd4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

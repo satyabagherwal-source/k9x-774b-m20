@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-H1K9",
-    "timestamp": "2026-12-13T22:13:12.873Z",
-    "repository": "openai/gpt-oss-20b",
-    "learningId": "learn-huggingface-openai-gpt-oss-20b",
-    "contentHash": "8a46592dddb317fbaac36b8acd3e268ef7dc0b832f34983452b63119330e6871",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-TGLM",
-    "timestamp": "2026-12-13T22:22:52.234Z",
-    "repository": "bigscience/bloom",
-    "learningId": "learn-huggingface-bigscience-bloom",
-    "contentHash": "430aa8b7d8b6059486e995498523cac8e923e61e1038b05799c6cae39fa86b2d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-TLQL",
     "timestamp": "2026-12-13T22:22:58.893Z",
     "repository": "crazycodeboy/react-native-splash-screen",
@@ -7490,6 +7460,36 @@
     "repository": "pulumi/pulumi",
     "learningId": "learn-github-pulumi-pulumi",
     "contentHash": "e4f981c71b8f6c0a603c4db63434b8f7c7225fd7fe7269e2f2355ebb5800e872",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-Z8RL",
+    "timestamp": "2026-12-16T02:42:39.009Z",
+    "repository": "ShiGuangSchedule/shiguangschedule",
+    "learningId": "learn-github-shiguangschedule-shiguangschedule",
+    "contentHash": "e70f2755b74fe4a36baacdf6d651d926164d8e87a6a3c44a969d8d5cb96076ed",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-ZDTG",
+    "timestamp": "2026-12-16T02:42:45.556Z",
+    "repository": "doobidoo/mcp-memory-service",
+    "learningId": "learn-github-doobidoo-mcp-memory-service",
+    "contentHash": "12593a10780c6de9c5723522da64971999e9f8ab023ebeefa32ce5e16d1daba1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

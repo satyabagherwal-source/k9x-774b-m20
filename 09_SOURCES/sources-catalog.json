@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "248f5d7b",
+    "sourceVersion": "1b167bf7",
     "license": "Apache-2.0",
-    "contentHash": "11c0b364e09f5b7d5ebc243df7d9e4cb23eb7dada47fe95a7fbf9844b1f4fcf0",
-    "lastHarvestedAt": "2026-12-14T22:03:23.766Z",
+    "contentHash": "12593a10780c6de9c5723522da64971999e9f8ab023ebeefa32ce5e16d1daba1",
+    "lastHarvestedAt": "2026-12-16T02:42:45.562Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -10643,10 +10643,10 @@
     "repository": "ShiGuangSchedule/shiguangschedule",
     "platform": "github",
     "sourceUrl": "https://github.com/ShiGuangSchedule/shiguangschedule",
-    "sourceVersion": "46d89d65",
+    "sourceVersion": "babfb6ce",
     "license": "Apache-2.0",
-    "contentHash": "2d195e35bf224dbb5ae9a5bb1355f279c078eb4dc7a504e1ac02374976ac2566",
-    "lastHarvestedAt": "2026-12-03T12:57:22.245Z",
+    "contentHash": "e70f2755b74fe4a36baacdf6d651d926164d8e87a6a3c44a969d8d5cb96076ed",
+    "lastHarvestedAt": "2026-12-16T02:42:39.014Z",
     "learningId": "learn-github-shiguangschedule-shiguangschedule"
   },
   "glincker-thesvg": {

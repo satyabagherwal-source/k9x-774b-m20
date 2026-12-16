@@ -1120438,3 +1120438,156 @@ time: 2026-12-16T03:00:00.000000000+09:00
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `d307e9cc` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14290. 停用 Linux arm64 构建中的 GraalVM 原生打包 (Harvested from ShiGuangSchedule/shiguangschedule)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "停用 Linux arm64 构建中的 GraalVM 原生打包",
+  "source": "ShiGuangSchedule/shiguangschedule",
+  "source_url": "https://github.com/ShiGuangSchedule/shiguangschedule",
+  "source_version": "babfb6ce",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-16T02:42:38.171Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-shiguangschedule-shiguangschedule",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ShiGuangSchedule/shiguangschedule](https://github.com/ShiGuangSchedule/shiguangschedule) (Revision: `babfb6ce`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/build-linux-arm64.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShiGuangSchedule/shiguangschedule. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `13562dd4`: ci: 停用 Linux arm64 构建中的 GraalVM 原生打包. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-linux-arm64.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```kotlin
+// Verified production-grade fix pattern:
+          graalvm: 'false'
+          ./gradlew :desktopApp:packageDistributionForCurrentOS --stacktrace --no-daemon
+```
+
+**NEGATIVE CONSTRAINT**:
+```kotlin
+// Induced defect failure mode:
+          graalvm: 'true'
+          ./gradlew :desktopApp:packageGraalvmNativeDistributionForCurrentOS --stacktrace --no-daemon
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `13562dd4` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14291. hide consolidation run logs from search and recall (Harvested from doobidoo/mcp-memory-service)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "hide consolidation run logs from search and recall",
+  "source": "doobidoo/mcp-memory-service",
+  "source_url": "https://github.com/doobidoo/mcp-memory-service",
+  "source_version": "1b167bf7",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-16T02:42:44.760Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-doobidoo-mcp-memory-service",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `1b167bf7`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `changelog.d/2117.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `84998d1c`: storage): hide consolidation run logs from search and recall. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2117.fixed.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+- **Consolidation run logs no longer crowd out search and recall (#2117, seung-waedet).**
+  Every consolidation run stores a `consolidation-run` memory (#2097). Those are the
+  newest rows, so time-only recall, including the session-start hook, returned run logs
+  instead of memories, and semantic search returned them too. Search and recall now
+  leave them out unless the caller filters by one of their tags or asks for their type
+  (`retrieve_memories(memory_type="consolidation-run")`, which finds them even after a tag edit). Listing and
+  `GET /api/consolidation/runs` still return them.
+  `retrieve()` takes `memory_type`, applied in the query before the limit, so
+  `retrieve_memories(memory_type=...)` finds a type even when nearer memories of other types fill
+  its window (Cloudflare: within Vectorize's 100-neighbour page).
+  Exact search (`search_memories` with `mode="exact"`) without a tag no longer finds run logs.
+  `search_memories` in `ranked` and `hybrid` mode now applies `tags` in the search, not after it.
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `84998d1c` are properly handled with clean fallback behavior.

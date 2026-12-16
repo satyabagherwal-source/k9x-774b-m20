@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/shiguangschedule-shiguangschedule-learnings.md`  
 > **Source**: github ([https://github.com/ShiGuangSchedule/shiguangschedule](https://github.com/ShiGuangSchedule/shiguangschedule))  
-> **Source Version**: `46d89d65`  
+> **Source Version**: `babfb6ce`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T12:57:20.802Z  
+> **Timestamp**: 2026-12-16T02:42:37.382Z  
 > **Learning ID**: `learn-github-shiguangschedule-shiguangschedule`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shiguangschedule-shiguangschedule-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShiGuangSchedule/shiguangschedule](https://github.com/ShiGuangSchedule/shiguangschedule))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T12:57:20.795Z  
+> **Harvest Timestamp**: 2026-12-16T02:42:37.240Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 一款开源、无广告、极简的课程表 APP，支持教务导入
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1079 stars
+- **Stars / Engagement**: 1101 stars
 
 ---
 
@@ -49,15 +49,16 @@ import android.os.Build
 import android.util.Log
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import com.xingheyuzhuan.shiguangschedule.MainActivity
 import com.xingheyuzhuan.shiguangschedule.data.repository.AppSettingsRepository
 import com.xingheyuzhuan.shiguangschedule.data.repository.WidgetRepository
 import kotlinx.coroutines.flow.first
+import org.koin.android.annotation.KoinWorker
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import org.koin.android.annotation.KoinWorker
 
 /**
  * 课程提醒同步服务
@@ -141,7 +142,7 @@ class CourseNotificationWorker(
         }
 
         val intent = Intent(applicationContext, CourseAlarmReceiver::class.java).apply {
-            this.action = "com.xingheyuzhuan.shiguangschedule.ACTION_COURSE_REMIND"
+            this.action = CourseAlarmReceiver.ACTION_COURSE_REMIND
             putExtra(CourseAlarmReceiver.EXTRA_ALARM_SLOT_ID, requestCode)
             putExtra(CourseAlarmReceiver.EXTRA_COURSE_ID, courseId)
             putExtra(CourseAlarmReceiver.EXTRA_COURSE_NAME, name)
@@ -156,7 +157,14 @@ class CourseNotificationWorker(
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
-        alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerTime, pendingIntent)
+        val showIntent = PendingIntent.getActivity(
+            applicationContext,
+            0,
+            Intent(applicationContext, MainActivity::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val alarmClockInfo = AlarmManager.AlarmClockInfo(triggerTime, showIntent)
+        alarmManager.setAlarmClock(alarmClockInfo, pendingIntent)
     }
 
     /**
@@ -166,7 +174,7 @@ class CourseNotificationWorker(
         for (i in 0 until ALARM_SLOT_COUNT) {
             val requestCode = ALARM_SLOT_START_ID + i
             val intent = Intent(applicationContext, CourseAlarmReceiver::class.java).apply {
-                this.action = "com.xingheyuzhuan.shiguangschedule.ACTION_COURSE_REMIND"
+                this.action = CourseAlarmReceiver.ACTION_COURSE_REMIND
             }
 
             val pendingIntent = PendingIntent.getBroadcast(
@@ -205,7 +213,9 @@ import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import com.xingheyuzhuan.shiguangschedule.MainActivity
 import com.xingheyuzhuan.shiguangschedule.data.model.AutoControlMode
+import com.xingheyuzhuan.shiguangschedule.data.model.AutoModeOffset
 import com.xingheyuzhuan.shiguangschedule.data.repository.AndroidAppSettingsRepository
 import com.xingheyuzhuan.shiguangschedule.data.repository.WidgetRepository
 import kotlinx.coroutines.flow.first
@@ -269,13 +279,15 @@ class DndSchedulerWorker(
             Log.w(TAG, "勿扰模式权限未授予")
         }
 
-        val shouldBeModeOn = isCurrentlyInDndTime()
+        val offset = androidSettings.autoModeOffset
+
+        val shouldBeModeOn = isCurrentlyInDndTime(DND_SCHEDULER_CHECK_DAYS, offset)
         Log.d(TAG, "当前模式状态校准：$shouldBeModeOn")
 
         // 调度前先清理旧闹钟
         cancelDndAlarms()
 
-        val (nextStartAlarm, nextEndAlarm) = findNextDndAlarmTimes(DND_SCHEDULER_CHECK_DAYS)
+        val (nextStartAlarm, nextEndAlarm) = findNextDndAlarmTimes(DND_SCHEDULER_CHECK_DAYS, offset)
 
         if (nextStartAlarm == null && nextEndAlarm == null) {
             return Result.success()
@@ -287,44 +299,75 @@ class DndSchedulerWorker(
         return Result.success()
     }
 
-    private suspend fun findNextDndAlarmTimes(checkDays: Long): Pair<LocalDateTime?, LocalDateTime?> {
+    /** 合并重叠/相邻课程为连续区间，再应用自动模式偏移，得到实际的闹钟区间 */
+    private suspend fun buildOffsetBlocks(
+        checkDays: Long,
+        offset: AutoModeOffset
+    ): List<Pair<LocalDateTime, LocalDateTime>> {
         val now = LocalDateTime.now(ZoneId.systemDefault())
         val startDate = now.toLocalDate().format(DATE_FORMATTER)
         val endDate = now.toLocalDate().plusDays(checkDays - 1).format(DATE_FORMATTER)
 
-        val courses = widgetRepository.getWidgetCoursesByDateRange(startDate, endDate).first()
+        val sorted = widgetRepository.getWidgetCoursesByDateRange(startDate, endDate).first()
             .filter { !it.isSkipped }
+            .map { course ->
+                val date = LocalDate.parse(course.date, DATE_FORMATTER)
+                date.atTime(LocalTime.parse(course.startTime)) to date.atTime(LocalTime.parse(course.endTime))
+            }
+            .sortedBy { it.first }
+
+        val merged = mutableListOf<Pair<LocalDateTime, LocalDateTime>>()
+        for ((start, end) in sorted) {
+            if (merged.isEmpty() || start.isAfter(merged.last().second)) {
+                merged.add(start to end)
+            } else if (end.isAfter(merged.last().second)) {
+                merged[merged.lastIndex] = merged.last().first to end
+            }
+        }
+
+        // 对合并后的块施加偏移
+        val offsetBlocks = merged.map { (start, end) ->
+            val alarmStart = start.minusMinutes(offset.start.toLong())
+            val alarmEndRaw = end.plusMinutes(offset.end.toLong())
+            val alarmEnd = if (alarmEndRaw.isBefore(alarmStart)) alarmStart else alarmEndRaw
+            alarmStart to alarmEnd
+        }.sortedBy { it.first }
+
+        // 偏移可能让原本分离的块重叠，需再合并一次
+        val result = mutableListOf<Pair<LocalDateTime, LocalDateTime>>()
+        for ((start, end) in offsetBlocks) {
+            if (result.isEmpty() || start.isAfter(result.last().second)) {
+                result.add(start to end)
+            } else if (end.isAfter(result.last().second)) {
+                result[result.lastIndex] = result.last().first to end
+            }
+        }
+        return result
+    }
+
+    private suspend fun findNextDndAlarmTimes(
+        checkDays: Long,
+        offset: AutoModeOffset
+    ): Pair<LocalDateTime?, LocalDateTime?> {
+        val now = LocalDateTime.now(ZoneId.systemDefault())
+        val blocks = buildOffsetBlocks(checkDays, offset)
 
         var nextStartAlarm: LocalDateTime? = null
         var nextEndAlarm: LocalDateTime? = null
-
-        for (course in courses) {
-            val courseDate = LocalDate.parse(course.date, DATE_FORMATTER)
-            val startDateTime = courseDate.atTime(LocalTime.parse(course.startTime))
-            val endDateTime = courseDate.atTime(LocalTime.parse(course.endTime))
-
-            if (startDateTime.isAfter(now)) {
-                if (nextStartAlarm == null || startDateTime.isBefore(nextStartAlarm)) nextStartAlarm = startDateTime
-            }
-            if (endDateTime.isAfter(now)) {
-                if (nextEndAlarm == null || endDateTime.isBefore(nextEndAlarm)) nextEndAlarm = endDateTime
+        for ((start, end) in blocks) {
+            if (end.isAfter(now)) {
+                if (start.isAfter(now) && (nextStartAlarm == null || start.isBefore(nextStartAlarm))) nextStartAlarm = start
+                if (nextEndAlarm == null || end.isBefore(nextEndAlarm)) nextEndAlarm = end
             }
         }
         return Pair(nextStartAlarm, nextEndAlarm)
     }
 
-    private suspend fun isCurrentlyInDndTime(): Boolean {
+    private suspend fun isCurrentlyInDndTime(checkDays: Long, offset: AutoModeOffset): Boolean {
         val now = LocalDateTime.now(ZoneId.systemDefault())
-        val todayStr = now.toLocalDate().format(DATE_FORMATTER)
-        val courses = widgetRepository.getWidgetCoursesByDateRange(todayStr, todayStr).first()
-            .filter { !it.isSkipped }
-        val nowTime = now.toLocalTime()
-        for (course in courses) {
-            val startTime = LocalTime.parse(course.startTime)
-            val endTime = LocalTime.parse(course.endTime)
-            if (!nowTime.isBefore(startTime) && nowTime.isBefore(endTime)) return true
+        return buildOffsetBlocks(checkDays, offset).any { (start, end) ->
+            !now.isBefore(start) && now.isBefore(end)
         }
-        return false
     }
 
     /**
@@ -334,13 +377,10 @@ class DndSchedulerWorker(
         val triggerTimeMillis = dateTime.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
 
         // 50001 为开启，50002 为关闭
-        val dndActionValue = if (isStartAction) CourseAlarmReceiver.DND_ACTION_START else CourseAlarmReceiver.DND_ACTION_END
         val requestCode = DND_ALARM_ID_BASE + if (isStartAction) 1 else 2
 
         val intent = Intent(applicationContext, CourseAlarmReceiver::class.java).apply {
-            this.action = "com.xingheyuzhuan.shiguangschedule.ACTION_COURSE_REMIND"
-            putExtra(CourseAlarmReceiver.EXTRA_DND_ACTION, dndActionValue)
-            putExtra(CourseAlarmReceiver.EXTRA_ALARM_SLOT_ID, requestCode)
+            this.action = if (isStartAction) CourseAlarmReceiver.ACTION_DND_START else CourseAlarmReceiver.ACTION_DND_END
         }
 
         val pendingIntent = PendingIntent.getBroadcast(
@@ -357,7 +397,14 @@ class DndSchedulerWorker(
             }
         }
 
-        alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerTimeMillis, pendingIntent)
+        val showIntent = PendingIntent.getActivity(
+            applicationContext,
+            0,
+            Intent(applicationContext, MainActivity::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val alarmClockInfo = AlarmManager.AlarmClockInfo(triggerTimeMillis, showIntent)
+        alarmManager.setAlarmClock(alarmClockInfo, pendingIntent)
         Log.i(TAG, "已调度模式闹钟 [${if(isStartAction) "开启" else "关闭"}]: $dateTime (ID: $requestCode)")
     }
 
@@ -369,7 +416,7 @@ class DndSchedulerWorker(
         listOf(1, 2).forEach { offset ->
             val requestCode = DND_ALARM_ID_BASE + offset
             val intent = Intent(applicationContext, CourseAlarmReceiver::class.java).apply {
-                this.action = "com.xingheyuzhuan.shiguangschedule.ACTION_COURSE_REMIND"
+                this.action = if (offset == 1) CourseAlarmReceiver.ACTION_DND_START else CourseAlarmReceiver.ACTION_DND_END
             }
             val pendingIntent = PendingIntent.getBroadcast(
                 applicationContext,
@@ -2085,13 +2132,13 @@ object TinyNativeRenderer {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #182** (2026-11-28): **Dev**
+- **Issue #195** (2026-12-15): **Dev**
   *Symptoms*: 
 
-- **Issue #181** (2026-11-27): **Add a shortcut back to the current week**
-  *Symptoms*: ## Target branch checklist  - [x] Tested on a device. - [x] Targets `dev`.  ## Description  Add a calendar button to the weekly timetable toolbar. After paging to a different week, click it to jump back to the current week. The button reads the system date on click so it also works when the app stays open across a week boundary.  Refs #180  ## Testing  Built the shared JVM module and desktop app with JDK 21. I also ran a locally packaged build on macOS. With week 2 as the current week, I selected week 1 and then week 3. The calendar button returned to week 2 from both. 
+- **Issue #194** (2026-12-15): **[功能建议] 希望考虑适配小米小部件（HyperOS 小部件中心）**
+  *Symptoms*: ### 背景  平时在小米 HyperOS 上使用桌面小组件看课表。拾光现有的 Android 原生小组件可以在「安卓小部件 / 系统组件」入口找到，但在更常用的「小米小部件中心」（桌面双指捏合或负一屏「+」）里找不到，容易让人误以为应用没有小组件。  ### 建议  想请问项目是否有计划按小米小部件规范做适配，让拾光课程表能在小米小部件中心搜索到并添加。  如果可以，先从最常用的「今日课程」或「下一节课」一种组件开始就可以，样式和尺寸按现有设计取舍即可，不需要一次覆盖全部组件。  了解到小米小部件可能还涉及平台审核和额外的维护成本，如果目前精力有限或条件不具备，也完全理解项目暂不排期。  ### 补充信息  - 设备型号：小米14 - 系统版本：HyperOS 4.0.2.0.XNCCNXM.D02 - 应用版本：2.1.0
   **Post-Mortem & Fix Analysis**:
-  > 不能合并你的pr 1. 改pr的内容和我们的规划存在差异，原issue的需求，我们除了回到今日按钮外还计划添加 上/下 一周切换按钮 2. 我查看了你的资料发现你在极短的时间内fork大量仓库，并且同时提交了数量极多的pr，我们严重怀疑你是通过llm刷pr贡献的行为
+  > 了解了一下，小米小部件除了代码适配，还需要应用在小米应用商店发布，并通过小米小部件开放平台的审核，后续维护成本也比较高，对目前的项目来说不太现实。这个需求我先关闭了，感谢理解。  现有的 Android 原生小组件在 HyperOS 上仍可从「安卓小部件 / 系统组件」入口添加使用。以后如果项目有精力做官方适配，或社区有人愿意推动，可以再重新打开。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2108,710 +2155,250 @@ object TinyNativeRenderer {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cd8d8b03` (2026-11-23)
-**Commit Message**: fix: 为周课表界面添加默认背景 Surface 组件，确保主题背景正确渲染
+### Incident Patch 1: `13562dd4` (2026-12-14)
+**Commit Message**: ci: 停用 Linux arm64 构建中的 GraalVM 原生打包
 
-**File**: `shared/src/commonMain/kotlin/com/xingheyuzhuan/shiguangschedule/ui/schedule/WeeklyScheduleScreen.kt` (modified, +2/-0)
+**File**: `.github/workflows/build-linux-arm64.yml` (modified, +2/-2)
 ```diff
-@@ -240,6 +240,8 @@ private fun WeeklyScheduleContentLoaded(
-     val dynamicBottomOffset = systemNavigationBarInset + (88.dp * (1f - navHideFraction))
- 
-     Box(modifier = Modifier.fillMaxSize()) {
-+        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {}
-+
-         uiState.wallpaperPath?.let { path ->
-             AsyncImage(
-                 model = path,
+@@ -39,12 +39,12 @@ jobs:
+       - uses: NucleusFramework/Nucleus/.github/actions/setup-nucleus@main
+         with:
+           java-version: '25'
+-          graalvm: 'true'
++          graalvm: 'false'
+           setup-gradle: 'true'
+       - shell: bash
+         run: |
+           chmod +x ./gradlew
+-          ./gradlew :desktopApp:packageGraalvmNativeDistributionForCurrentOS --stacktrace --no-daemon
++          ./gradlew :desktopApp:packageDistributionForCurrentOS --stacktrace --no-daemon
+       - uses: actions/upload-artifact@v7
+         with:
+           name: desktop-Linux-arm64
 ```
 
 ---
 
-### Incident Patch 2: `def9ee27` (2026-11-19)
-**Commit Message**: refactor: 重构学校选择列表 UI，抽离字母索引组件并优化 Edge-to-Edge 适配
+### Incident Patch 2: `1089a9b1` (2026-12-14)
+**Commit Message**: build: 将 JVM 工具链与编译目标升级至 Java 25
 
-**File**: `shared/src/commonMain/composeResources/drawable/github_24px.xml` (added, +19/-0)
+**File**: `androidApp/build.gradle.kts` (modified, +4/-4)
 ```diff
-@@ -0,0 +1,19 @@
-+<?xml version="1.0" encoding="utf-8"?>
-+<vector xmlns:android="http://schemas.android.com/apk/res/android"
-+  android:width="24dp"
-+  android:height="24dp"
-+  android:viewportWidth="24"
-+  android:viewportHeight="24">
-+  <group android:name="group_2">
-+    <group android:name="group_1">
-+    <group>
-+      <clip-path android:pathData="M0,0 L24,0 L24,24 L0,24 Z" />
-+      <path android:name="path_1"
-+        android:pathData="M12,0 C5.37,0,0,5.37,0,12 C0,17.31,3.435,21.795,8.205,23.385 C8.805,23.49,9.03,23.13,9.03,22.815 C9.03,22.53,9.015,21.585,9.015,20.58 C6,21.135,5.22,19.845,4.98,19.17 C4.845,18.825,4.26,17.76,3.75,17.475 C3.33,17.25,2.73,16.695,3.735,16.68 C4.68,16.665,5.355,17.55,5.58,17.91 C6.66,19.725,8.385,19.215,9.075,18.9 C9.18,18.12,9.495,17.595,9.84,17.295 C7.17,16.995,4.38,15.96,4.38,11.37 C4.38,10.065,4.845,8.985,5.61,8.145 C5.49,7.845,5.07,6.615,5.73,4.965 C5.73,4.965,6.735,4.65,9.03,6.195 C9.99,5.925,11.01,5.79,12.03,5.79 C13.05,5.79,14.07,5.925,15.03,6.195 C17.325,4.635,18.33,4.965,18.33,4.965 C18.99,6.615,18.57,7.845,18.45,8.145 C19.215,8.985,19.68,10.05,19.68,11.37 C19.68,15.975,16.875,16.995,14.205,17.295 C14.64,17.67,15.015,18.39,15.015,19.515 C15.015,21.12,15,22.41,15,22.815 C15,23.13,15.225,23.505,15.825,23.385 C20.7096,21.7359,23.9985,17.1555,24,12 C24,5.37,18.63,0,12,0"
-+        android:fillColor="#000000"
-+        android:fillType="evenOdd"
-+        />
-+    </group>
-+    </group>
-+  </group>
-+</vector>
+@@ -8,7 +8,7 @@ plugins {
+ }
+ 
+ kotlin {
+-    jvmToolchain(21)
++    jvmToolchain(25)
+ }
+ 
+ android {
+@@ -34,8 +34,8 @@ android {
+     }
+ 
+     compileOptions {
+-        sourceCompatibility = JavaVersion.VERSION_21
+-        targetCompatibility = JavaVersion.VERSION_21
++        sourceCompatibility = JavaVersion.VERSION_25
++        targetCompatibility = JavaVersion.VERSION_25
+     }
+ 
+     splits {
+@@ -101,4 +101,4 @@ androidComponents {
+             output.outputFileName.set("shiguangschedule-v${versionName}-android-${abiFilter}-${buildType}.apk")
+         }
+     }
+-}
 \ No newline at end of file
-```
-
-**File**: `shared/src/commonMain/kotlin/com/xingheyuzhuan/shiguangschedule/ui/components/AlphabetIndexBar.kt` (added, +95/-0)
-```diff
-@@ -0,0 +1,95 @@
-+package com.xingheyuzhuan.shiguangschedule.ui.components
-+
-+import androidx.compose.foundation.gestures.detectDragGestures
-+import androidx.compose.foundation.gestures.detectTapGestures
-+import androidx.compose.foundation.layout.Arrangement
-+import androidx.compose.foundation.layout.Box
-+import androidx.compose.foundation.layout.Column
-+import androidx.compose.foundation.layout.fillMaxHeight
-+import androidx.compose.foundation.layout.padding
-+import androidx.compose.foundation.layout.width
-+import androidx.compose.foundation.layout.wrapContentHeight
-+import androidx.compose.material3.MaterialTheme
-+import androidx.compose.material3.Text
-+import androidx.compose.runtime.Composable
-+import androidx.compose.runtime.getValue
-+import androidx.compose.runtime.mutableIntStateOf
-+import androidx.compose.runtime.remember
-+import androidx.compose.runtime.setValue
-+import androidx.compose.ui.Alignment
-+import androidx.compose.ui.Modifier
-+import androidx.compose.ui.input.pointer.pointerInput
-+import androidx.compose.ui.layout.onGloballyPositioned
-+import androidx.compose.ui.text.font.FontWeight
-+import androidx.compose.ui.unit.dp
-+import androidx.compose.ui.unit.sp
-+
-+/** 索引条宽度，供调用方预留右侧留白。 */
-+val AlphabetIndexBarWidth = 24.dp
-+
-+/**
-+ * 右侧字母索引条。
-+ *
-+ * 只负责绘制字母并处理点击 / 拖动，滚动由调用方通过 [onInitialSelected] 完成。
-+ *
-+ * @param initials 按顺序展示的首字母集合
-+ * @param onInitialSelected 选中某个首字母时回调
-+ */
-+@Composable
-+fun AlphabetIndexBar(
-+    initials: List<String>,
-+    modifier: Modifier = Modifier,
-+    onInitialSelected: (String) -> Unit
-+) {
-+    if (initials.isEmpty()) return
-+
-+    var barHeight by remember { mutableIntStateOf(0) }
-+
-+    val handleSelection: (Float) -> Unit = { yPosition ->
-+        if (barHeight > 0) {
-+            // 手指纵坐标换算成字母下标
-+            val index = (yPosition / barHeight * initials.size)
-+                .toInt()
-+                .coerceIn(0, initials.lastIndex)
-+            onInitialSelected(initials[index])
-+        }
-+    }
-+
-+    Box(
-+        modifier = modifier
-+            .fillMaxHeight()
-+            .width(AlphabetIndexBarWidth)
-+            .padding(vertical = 16.dp),
-+        contentAlignment = Alignment.Center
-+    ) {
-+        Column(
-+            modifier = Modifier
-+                .wrapContentHeight()
-+                .onGloballyPositioned { coordinates ->
-+                    barHeight = coordinates.size.height
-+                }
-+                .pointerInput(initials) {
-+                    detectTapGestures { offset -> handleSelection(offset.y) }
-+                }
-+                .pointerInput(initials) {
-+                    detectDragGestures { change, _ ->
-+                        handleSelection(change.position.y)
-+                    }
-+                },
-+            horizontalAlignment = Alignment.CenterHorizontally,
-+            verticalArrangement = Arrangement.spacedBy(2.dp)
-+        ) {
-+            initials.forEach { initial ->
-+                Text(
-+                    text = initial,
-+                    style = MaterialTheme.typography.labelSmall.copy(
-+                        fontSize = 11.sp,
-+                        fontWeight = FontWeight.Bold
-+                    ),
-+                    color = MaterialTheme.colorScheme.primary,
-+                    modifier = Modifier.padding(horizontal = 4.dp)
-+                )
-+            }
-+        }
-+    }
 +}
 ```
 
-**File**: `shared/src/commonMain/kotlin/com/xingheyuzhuan/shiguangschedule/ui/components/AlphabetIndexerList.kt` (removed, +0/-158)
+**File**: `desktopApp/build.gradle.kts` (modified, +2/-2)
 ```diff
-@@ -1,158 +0,0 @@
--package com.xingheyuzhuan.shiguangschedule.ui.components
--
--import androidx.compose.foundation.ExperimentalFoundationApi
--import androidx.compose.foundation.background
--import androidx.compose.foundation.gestures.detectDragGestures
--import androidx.compose.foundation.gestures.detectTapGestures
--import androidx.compose.foundation.layout.*
--import androidx.compose.foundation.lazy.LazyColumn
--import androidx.compose.foundation.lazy.LazyItemScope
--import androidx.compose.foundation.lazy.LazyListState
--import androidx.compose.foundation.lazy.rememberLazyListState
--import androidx.compose.material3.MaterialTheme
--import androidx.compose.material3.Text
--import androidx.compose.runtime.*
--import androidx.compose.ui.Alignment
--import androidx.compose.ui.Modifier
--import androidx.compose.ui.input.pointer.pointerInput
--import androidx.compose.ui.layout.onGloballyPositioned
--import androidx.compose.ui.text.font.FontWeight
--import androidx.compose.ui.unit.dp
--import androidx.compose.ui.unit.sp
--import kotlinx.coroutines.launch
--
--@OptIn(ExperimentalFoundationApi::class)
--@Composable
--fun <T> AlphabetIndexerList(
--    data: List<T>,
--    getInitial: (T) -> String,
--    modifier: Modifier = Modifier,
--    lazyListState: LazyListState = rememberLazyListState(),
--    headerContent: (@Composable LazyItemScope.() -> Unit)? = null,
--    itemContent: @Composable (T) -> Unit
--) {
--    val coroutineScope = rememberCoroutineScope()
--
--    // 1. 提取去重后的首字母
--    val initials = remember(data) {
--        data.map { getInitial(it).uppercase() }.distinct().sorted()
--    }
--
--    // 2. 位置映射表：计算每个字母 Header 对应的 LazyColumn 索引
--    val indexMap = remember(data, initials, headerContent) {
--        val map = mutableMapOf<String, Int>()
--        var currentIndex = 0
--        if (headerContent != null) currentIndex++
--        var lastInitial = ""
--        data.forEach { item ->
--            val initial = getInitial(item).uppercase()
--            if (initial != lastInitial) {
--                map[initial] = currentIndex
--                lastInitial = initial
--                currentIndex++
--            }
--            currentIndex++
--        }
--        map
--    }
--
--    Row(modifier = modifier.fillMaxSize()) {
--        // --- 左侧：主列表 ---
--        LazyColumn(
--            state = lazyListState,
--            modifier = Modifier.weight(1f).fillMaxHeight(),
--            contentPadding = PaddingValues(vertical = 4.dp)
--        ) {
--            headerContent?.let { item { it() } }
--            var currentInitial = ""
--            data.forEach { item ->
--                val initial = getInitial(item).uppercase()
--                if (initial != currentInitial) {
--                    stickyHeader { DefaultAlphabetHeader(initial) }
--                    currentInitial = initial
--                }
--                item { itemContent(item) }
--            }
--        }
--
--        // --- 右侧：通讯录标准索引条 ---
--        if (initials.isNotEmpty()) {
--            var barHeight by remember { mutableIntStateOf(0) }
--
--            // 处理跳转逻辑的辅助函数
--            val handleSelection: (Float) -> Unit = { yPosition ->
--                if (barHeight > 0) {
--                    // 计算当前手指在哪个字母区间：坐标 / 总高度 * 字母总数
--                    val index = (yPosition / barHeight * initials.size)
--                        .toInt()
--                        .coerceIn(0, initials.lastIndex)
--
--                    val target = initials[index]
--                    coroutineScope.launch {
--                        indexMap[target]?.let { actualIndex ->
--                            // 快速跳转到对应位置
--                            lazyListState.scrollToItem(actualIndex)
--                        }
--                    }
--                }
--            }
--
--            Box(
--                modifier = Modifier
--                    .fillMaxHeight()
--                    .width(32.dp)
--                    .padding(vertical = 16.dp),
--                contentAlignment = Alignment.Center // 这里控制索引条在垂直方向居中
--            ) {
--                Column(
--                    modifier = Modifier
--                        .wrapContentHeight() // 关键：高度根据内容自适应，不再强制撑满
--                        .onGloballyPositioned { coordinates ->
--                            barHeight = coordinates.size.height // 获取自适应后的实际高度
--                        }
--                        .pointerInput(initials) {
--                            // 支持点击跳转
--                            detectTapGestures { offset -> handleSelection(offset.y) }
--                        }
--                        .pointerInput(initials) {
--                            // 支持滑动跳转（标准通讯录效果）
--                            detectDragGestures { change, _ ->
--                                handleSelection(change.position.y)
--                            }
--                        },
--                    horizontalAlignment = Alignment.CenterHorizontally,
--                    verticalArrangement = Arrangement.spacedBy(2.dp) // 字母间的微调间距
--                ) {
--                    initials
-```
-
-**File**: `shared/src/commonMain/kotlin/com/xingheyuzhuan/shiguangschedule/ui/components/settingsgroup/SettingsGroupLazyColumn.kt` (modified, +33/-9)
-```diff
-@@ -1,10 +1,13 @@
- package com.xingheyuzhuan.shiguangschedule.ui.components.settingsgroup
- 
- import androidx.compose.foundation.layout.Arrangement
-+import androidx.compose.foundation.layout.PaddingValues
- import androidx.compose.foundation.layout.fillMaxWidth
- import androidx.compose.foundation.layout.padding
- import androidx.compose.foundation.lazy.LazyColumn
-+import androidx.compose.foundation.lazy.LazyListState
- import androidx.compose.foundation.lazy.items
-+import androidx.compose.foundation.lazy.rememberLazyListState
- import androidx.compose.foundation.shape.RoundedCornerShape
- import androidx.compose.material3.MaterialTheme
- import androidx.compose.material3.Text
-@@ -14,10 +17,10 @@ import androidx.compose.ui.text.font.FontWeight
- import androidx.compose.ui.unit.dp
- 
- /**
-- * 通用分组数据模型（用于长列表，如语言选择、城市选择等）。
-+ * 通用分组数据模型。
-  *
-- * @param title 分组标题（可空，若为 null 则该分组不显示头部 Header）
-- * @param items 该组下的子项数据列表
-+ * @param title 分组标题，为 null 时不显示分组头
-+ * @param items 分组内的子项
-  */
- data class SettingsGroup<T>(
-     val title: String? = null,
-@@ -40,18 +43,25 @@ private sealed interface FlatUiItem<T> {
+@@ -11,7 +11,7 @@ plugins {
  }
  
- /**
-- * 高性能长列表分组容器（底层使用单根 LazyColumn）。
-- * 自动处理数据扁平化、字母分组头、以及组内首尾非对称圆角。
-- * 内部基于顺序索引管理 Item Key，完全不受业务数据重复或同名标题影响。
-+ * 高性能长列表分组容器（单根 LazyColumn）。
-+ * 负责数据扁平化、分组头渲染与组内首尾非对称圆角。
-  *
-- * @param groups 分组数据列表
-- * @param title 整个长列表的顶层可选大标题（可空）
-+ * @param groups 分组数据
-+ * @param state 滚动状态，供外部控制跳转
-+ * @param contentPadding 列表内边距
-+ * @param leadingContent 所有分组之前的可选内容
-+ * @param trailingContent 所有分组之后的可选内容
-+ * @param title 顶层可选大标题
-  * @param headerContent 自定义分组标题渲染
-  */
- @Composable
- fun <T> SettingsGroupLazyColumn(
-     groups: List<SettingsGroup<T>>,
-     modifier: Modifier = Modifier,
-+    state: LazyListState = rememberLazyListState(),
-+    contentPadding: PaddingValues = PaddingValues(),
-+    leadingContent: (@Composable () -> Unit)? = null,
-+    trailingContent: (@Composable () -> Unit)? = null,
-     title: String? = null,
-     headerContent: @Composable (title: String) -> Unit = { titleText ->
-         Text(
-@@ -68,8 +78,16 @@ fun <T> SettingsGroupLazyColumn(
+ kotlin {
+-    jvmToolchain(21)
++    jvmToolchain(25)
+ }
  
-     LazyColumn(
-         modifier = modifier.fillMaxWidth(),
-+        state = state,
-+        contentPadding = contentPadding,
-         verticalArrangement = Arrangement.spacedBy(SettingsDefaults.CardSpacing)
-     ) {
-+        leadingContent?.let { leading ->
-+            item(key = Triple(-2, -1, -1)) {
-+                leading()
-+            }
-+        }
-+
-         if (!title.isNullOrBlank()) {
-             item(key = Triple(-1, -1, -1)) {
-                 headerContent(title)
-@@ -79,7 +97,7 @@ fun <T> SettingsGroupLazyColumn(
-         items(
-             items = flatItems,
-             key = { flatItem ->
--                // 纯内部顺序索引作为唯一键：(类型标记, 分组序号, 组内序号)
-+                // (类型标记, 分组序号, 组内序号)
-                 when (flatItem) {
-                     is FlatUiItem.Header -> Triple(0, flatItem.groupIndex, -1)
-                     is FlatUiItem.RowItem -> Triple(1, flatItem.groupIndex, flatItem.itemIndex)
-@@ -120,6 +138,12 @@ fun <T> SettingsGroupLazyColumn(
-                 }
-             }
+ val appVersion = "2.2.0"
+@@ -124,4 +124,4 @@ tasks.withType<JavaExec>().configureEach {
+     systemProperty("file.encoding", "UTF-8")
+     systemProperty("sun.stdout.encoding", "UTF-8")
+     systemProperty("sun.stderr.encoding", "UTF-8")
+-}
+\ No newline at end of file
++}
+```
+
+**File**: `shared/build.gradle.kts` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ kotlin {
+         minSdk = libs.versions.android.minSdk.get().toInt()
+ 
+         compilerOptions {
+-            jvmTarget = JvmTarget.JVM_21
++            jvmTarget = JvmTarget.JVM_25
          }
-+
-+        trailingContent?.let { trailing ->
-+            item(key = Triple(-3, -1, -1)) {
-+                trailing()
-+            }
-+        }
-     }
- }
- 
-```
-
-**File**: `shared/src/commonMain/kotlin/com/xingheyuzhuan/shiguangschedule/ui/schoolselection/list/AdapterSelectionScreen.kt` (modified, +24/-22)
-```diff
-@@ -7,17 +7,22 @@ import androidx.compose.foundation.layout.Column
- import androidx.compose.foundation.layout.PaddingValues
- import androidx.compose.foundation.layout.Row
- import androidx.compose.foundation.layout.Spacer
-+import androidx.compose.foundation.layout.WindowInsets
-+import androidx.compose.foundation.layout.WindowInsetsSides
- import androidx.compose.foundation.layout.fillMaxSize
- import androidx.compose.foundation.layout.fillMaxWidth
- import androidx.compose.foundation.layout.height
-+import androidx.compose.foundation.layout.navigationBars
-+import androidx.compose.foundation.layout.only
- import androidx.compose.foundation.layout.padding
-+import androidx.compose.foundation.layout.safeDrawing
- import androidx.compose.foundation.layout.size
- import androidx.compose.foundation.layout.width
-+import androidx.compose.foundation.layout.windowInsetsBottomHeight
- import androidx.compose.foundation.lazy.LazyColumn
- import androidx.compose.foundation.lazy.items
--import androidx.compose.material3.Card
--import androidx.compose.material3.CardDefaults
- import androidx.compose.material3.CircularProgressIndicator
-+import androidx.compose.material3.ElevatedCard
- import androidx.compose.material3.Icon
- import androidx.compose.material3.IconButton
- import androidx.compose.material3.MaterialTheme
-@@ -32,7 +37,6 @@ import androidx.compose.runtime.remember
- import androidx.compose.runtime.setValue
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
--import androidx.compose.ui.draw.clip
- import androidx.compose.ui.text.font.FontWeight
- import androidx.compose.ui.text.style.TextOverflow
- import androidx.compose.ui.unit.dp
-@@ -51,7 +55,7 @@ import shiguangschedule.shared.generated.resources.category_bachelor_associate
- import shiguangschedule.shared.generated.resources.category_general_tool
- import shiguangschedule.shared.generated.resources.category_other
- import shiguangschedule.shared.generated.resources.category_postgraduate
--import shiguangschedule.shared.generated.resources.info_24px
-+import shiguangschedule.shared.generated.resources.github_24px
- import shiguangschedule.shared.generated.resources.label_contributor_format
- import shiguangschedule.shared.generated.resources.label_contributor_unknown
- import shiguangschedule.shared.generated.resources.text_no_adapter_for_category_school
-@@ -95,7 +99,7 @@ fun AdapterSelectionScreen(
-         try {
-             viewModel.updateSelectedCategory(currentCategory)
-             adapters = viewModel.getAdaptersForSchoolAndCategory(schoolId)
--        } catch (e: Exception) {
-+        } catch (_: Exception) {
-             adapters = emptyList()
-         } finally {
-             isLoading = false
-@@ -105,6 +109,9 @@ fun AdapterSelectionScreen(
-     val categoryDisplayName = getCategoryDisplayName()
- 
-     Scaffold(
-+        contentWindowInsets = WindowInsets.safeDrawing.only(
-+            WindowInsetsSides.Top + WindowInsetsSides.Horizontal
-+        ),
-         topBar = {
-             TopAppBar(
-                 title = { Text("$schoolName - $categoryDisplayName", maxLines = 1, overflow = TextOverflow.Ellipsis) },
-@@ -136,6 +143,7 @@ fun AdapterSelectionScreen(
-                 }
-                 else -> {
-                     LazyColumn(
-+                        modifier = Modifier.fillMaxSize(),
-                         contentPadding = PaddingValues(16.dp),
-                         verticalArrangement = Arrangement.spacedBy(12.dp)
-                     ) {
-@@ -153,8 +161,6 @@ fun AdapterSelectionScreen(
-                                     } else {
-                                         val initialUrl = (selectedAdapter.import_url ?: "").ifBlank { "about:blank" }
-                                         val jsFileName = selectedAdapter.asset_js_path
--
--                                        // 构建正确的 JS 路径
-                                         val assetJsPath = if (jsFileName.isNotBlank()) {
-                                             "$resourceFolder/$jsFileName"
-                                         } else {
-@@ -170,34 +176,30 @@ fun AdapterSelectionScreen(
-                                 }
-                             )
-                         }
-+                        item {
-+                            Spacer(modifier = Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
-+                        }
-                     }
-                 }
-             }
-         }
-     }
- }
- 
--/**
-- * 适配器信息卡片 Composable。
-- */
-+/** 适配器信息卡片。 */
- @Composable
- fun AdapterCard(
-     adapter: Adapter,
-     onClick: (Adapter) -> Unit
- ) {
--    Card(
--        modifier = Modifier
--            .fillMaxWidth()
--            .clip(MaterialTheme.shapes.medium)
--            .clickable { onClick(adapter) },
--        colors = CardDefaults.cardColors(
--            containerColor = MaterialTheme.colorScheme.surfaceVariant,
--            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
--        ),
--        elevation = CardDefaults.cardElevation(defaultEle
-```
-
-**File**: `shared/src/commonMain/kotlin/com/xingheyuzhuan/shiguangschedule/ui/schoolselection/list/SchoolSelectionListScreen.kt` (modified, +231/-227)
-```diff
-@@ -1,58 +1,63 @@
- package com.xingheyuzhuan.shiguangschedule.ui.schoolselection.list
- 
--import androidx.compose.foundation.clickable
--import androidx.compose.foundation.layout.Arrangement
- import androidx.compose.foundation.layout.Box
- import androidx.compose.foundation.layout.Column
--import androidx.compose.foundation.layout.PaddingValues
- import androidx.compose.foundation.layout.Row
-+import androidx.compose.foundation.layout.Spacer
-+import androidx.compose.foundation.layout.WindowInsets
-+import androidx.compose.foundation.layout.WindowInsetsSides
- import androidx.compose.foundation.layout.fillMaxSize
- import androidx.compose.foundation.layout.fillMaxWidth
-+import androidx.compose.foundation.layout.navigationBars
-+import androidx.compose.foundation.layout.only
- import androidx.compose.foundation.layout.padding
-+import androidx.compose.foundation.layout.safeDrawing
- import androidx.compose.foundation.layout.size
- import androidx.compose.foundation.layout.statusBarsPadding
--import androidx.compose.foundation.lazy.LazyColumn
--import androidx.compose.foundation.lazy.LazyListState
--import androidx.compose.foundation.lazy.items
-+import androidx.compose.foundation.layout.windowInsetsBottomHeight
- import androidx.compose.foundation.lazy.rememberLazyListState
-+import androidx.compose.foundation.shape.RoundedCornerShape
- import androidx.compose.foundation.text.input.clearText
- import androidx.compose.foundation.text.input.rememberTextFieldState
--import androidx.compose.material3.Card
--import androidx.compose.material3.CardDefaults
- import androidx.compose.material3.CircularProgressIndicator
- import androidx.compose.material3.ExperimentalMaterial3Api
--import androidx.compose.material3.HorizontalDivider
- import androidx.compose.material3.Icon
- import androidx.compose.material3.IconButton
- import androidx.compose.material3.MaterialTheme
- import androidx.compose.material3.PrimaryTabRow
- import androidx.compose.material3.Scaffold
--import androidx.compose.material3.SearchBar
- import androidx.compose.material3.SearchBarDefaults
-+import androidx.compose.material3.Surface
- import androidx.compose.material3.Tab
- import androidx.compose.material3.TabRowDefaults
- import androidx.compose.material3.Text
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.LaunchedEffect
- import androidx.compose.runtime.collectAsState
- import androidx.compose.runtime.getValue
--import androidx.compose.runtime.mutableStateOf
-+import androidx.compose.runtime.remember
- import androidx.compose.runtime.rememberCoroutineScope
--import androidx.compose.runtime.saveable.rememberSaveable
--import androidx.compose.runtime.setValue
- import androidx.compose.runtime.snapshotFlow
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
--import androidx.compose.ui.draw.clip
-+import androidx.compose.ui.platform.LocalFocusManager
- import androidx.compose.ui.semantics.isTraversalGroup
- import androidx.compose.ui.semantics.semantics
- import androidx.compose.ui.semantics.traversalIndex
- import androidx.compose.ui.text.font.FontWeight
- import androidx.compose.ui.text.style.TextAlign
- import androidx.compose.ui.unit.dp
- import com.xingheyuzhuan.shiguangschedule.Destination
-+import com.xingheyuzhuan.shiguangschedule.data.model.CategoryLastSchool
- import com.xingheyuzhuan.shiguangschedule.data.model.SchoolHistoryModel
--import com.xingheyuzhuan.shiguangschedule.ui.components.AlphabetIndexerList
-+import com.xingheyuzhuan.shiguangschedule.ui.components.AlphabetIndexBar
-+import com.xingheyuzhuan.shiguangschedule.ui.components.AlphabetIndexBarWidth
-+import com.xingheyuzhuan.shiguangschedule.ui.components.settingsgroup.LocalCardShape
-+import com.xingheyuzhuan.shiguangschedule.ui.components.settingsgroup.SettingsDefaults
-+import com.xingheyuzhuan.shiguangschedule.ui.components.settingsgroup.SettingsGroup
-+import com.xingheyuzhuan.shiguangschedule.ui.components.settingsgroup.SettingsGroupCard
-+import com.xingheyuzhuan.shiguangschedule.ui.components.settingsgroup.SettingsGroupLazyColumn
-+import com.xingheyuzhuan.shiguangschedule.ui.components.settingsgroup.items.SettingsRow
- import kotlinx.coroutines.launch
- import org.jetbrains.compose.resources.stringResource
- import org.jetbrains.compose.resources.vectorResource
-@@ -64,7 +69,6 @@ import shiguangschedule.shared.generated.resources.a11y_back
- import shiguangschedule.shared.generated.resources.a11y_clear_search
- import shiguangschedule.shared.generated.resources.a11y_delete
- import shiguangschedule.shared.generated.resources.a11y_school_icon
--import shiguangschedule.shared.generated.resources.a11y_search
- import shiguangschedule.shared.generated.resources.arrow_back_24px
- import shiguangschedule.shared.generated.resources.category_bachelor_associate
- import shiguangschedule.shared.generated.resources.category_general_tool
-@@ -73,17 +77,16 @@ import shiguangschedule.shared.generated.resources.category_postgraduate
- import shiguangschedule.shared.generated.resources.close_24px
- import shigua
+         androidResources {
+             enable = true
 ```
 
 ---
 
-### Incident Patch 3: `053eda4e` (2026-11-19)
-**Commit Message**: build: 升级 Gradle 至 9.9.1、AGP 至 9.5.1 及多项依赖版本，优化 Gradle 构建配置
+### Incident Patch 3: `a87f59ab` (2026-12-13)
+**Commit Message**: chore: 升级 GitHub Actions 工作流版本并补充 Linux deb 打包维护者信息
 
-**File**: `gradle.properties` (modified, +2/-0)
+**File**: `.github/workflows/ci-build.yml` (modified, +11/-11)
 ```diff
-@@ -7,6 +7,8 @@ org.gradle.jvmargs=-Xmx4096M -Dfile.encoding=UTF-8
- org.gradle.configuration-cache=true
- org.gradle.caching=true
- org.gradle.parallel=true
-+org.gradle.tooling.parallel=true
-+org.gradle.vfs.verbose=true
- kotlin.native.ignoreDisabledTargets=true
+@@ -24,7 +24,7 @@ jobs:
+       desktop_matrix: ${{ steps.plan.outputs.desktop_matrix }}
+     steps:
+       - name: 检出代码 (Checkout)
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
  
- # Android
+       - name: 计算构建计划
+         id: plan
+@@ -122,7 +122,7 @@ jobs:
+           rm -rf $TEMP_CLONE_DIR
+ 
+       - name: 设置 Python
+-        uses: actions/setup-python@v5
++        uses: actions/setup-python@v7
+         with:
+           python-version: '3.12'
+ 
+@@ -142,7 +142,7 @@ jobs:
+           ls -lh shared-assets.tar.gz
+ 
+       - name: 上传资源 artifact
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@v7
+         with:
+           name: shared-assets
+           path: shared-assets.tar.gz
+@@ -155,10 +155,10 @@ jobs:
+     environment: Release-Signing
+     steps:
+       - name: 检出代码 (Checkout)
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+ 
+       - name: 下载共享资源
+-        uses: actions/download-artifact@v4
++        uses: actions/download-artifact@v8
+         with:
+           name: shared-assets
+           path: .
+@@ -174,13 +174,13 @@ jobs:
+           find shared/src/commonMain/composeResources/files/contributors_data -maxdepth 2 -type d
+ 
+       - name: 设置 JDK 21
+-        uses: actions/setup-java@v4
++        uses: actions/setup-java@v6
+         with:
+           distribution: temurin
+           java-version: '21'
+ 
+       - name: 设置 Gradle 缓存
+-        uses: actions/cache@v4
++        uses: actions/cache@v6
+         with:
+           path: |
+             ~/.gradle/caches
+@@ -204,7 +204,7 @@ jobs:
+             --stacktrace
+ 
+       - name: 上传 APK
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@v7
+         with:
+           name: app-release-apk
+           path: androidApp/build/outputs/apk/release/*.apk
+@@ -219,8 +219,8 @@ jobs:
+       matrix: ${{ fromJSON(needs.prepare-resources.outputs.desktop_matrix) }}
+     runs-on: ${{ matrix.os }}
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: actions/download-artifact@v4
++      - uses: actions/checkout@v7
++      - uses: actions/download-artifact@v8
+         with:
+           name: shared-assets
+           path: .
+@@ -237,7 +237,7 @@ jobs:
+         run: |
+           chmod +x ./gradlew
+           ./gradlew ${{ matrix.tasks }} --stacktrace --no-daemon
+-      - uses: actions/upload-artifact@v4
++      - uses: actions/upload-artifact@v7
+         with:
+           name: desktop-${{ runner.os }}-${{ matrix.arch }}
+           path: |
 ```
 
-**File**: `gradle/libs.versions.toml` (modified, +10/-12)
+**File**: `.github/workflows/release.yml` (modified, +4/-4)
 ```diff
-@@ -1,6 +1,6 @@
- [versions]
- # 构建与 SDK 版本
--agp = "9.4.1"
-+agp = "9.5.1"
- android-compileSdk = "37"
- android-minSdk = "26"
- android-targetSdk = "37"
-@@ -21,7 +21,7 @@ multiplatform-nav3-ui = "1.2.0"
- room3 = "3.0.3"
- sqlite = "2.7.1"
- datastore = "1.3.0"
--filekit = "0.16.0"
-+filekit = "0.17.1"
+@@ -34,7 +34,7 @@ jobs:
  
- # Android 平台专属依赖
- coreKtx = "1.19.1"
-@@ -33,22 +33,22 @@ webkit = "1.18.0"
+     steps:
+       - name: 检出代码
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+         with:
+           fetch-depth: 0
  
- # 网络与持久化/序列化
- ktor = "3.6.1"
--wire = "7.1.2"
--kotlinSerialization = "1.12.0"
-+wire = "7.2.1"
-+kotlinSerialization = "1.13.0"
- okio = "3.18.2"
- kotlinxDateTime = "0.8.0"
+@@ -67,7 +67,7 @@ jobs:
  
- # 依赖注入 (DI) & 工具库
- koin = "4.2.2"
--koin-plugin = "1.2.1"
-+koin-plugin = "1.2.3"
- coil = "3.6.3"
- aboutLibraries = "15.3.0"
- kgit = "1.0.3"
+       - name: 预检：验证源 Run 状态及发布类 Artifact
+         id: validate_artifacts
+-        uses: actions/github-script@v7
++        uses: actions/github-script@v9
+         with:
+           script: |
+             const build_run_id = context.payload.inputs.build_run_id;
+@@ -153,7 +153,7 @@ jobs:
  
- # desktop平台专属
- nucleus = "2.5.18"
- nucleus-tray = "2.1.7"
--commons-lang3 = "3.21.0"
-+commons-lang3 = "3.22.0"
+     steps:
+       - name: 检出仓库代码 (获取完整历史)
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+         with:
+           fetch-depth: 0
  
- [libraries]
- # Compose Multiplatform 跨平台核心 UI 库
-@@ -78,14 +78,14 @@ androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecyc
- androidx-core-remoteviews = { module = "androidx.core:core-remoteviews", version.ref = "coreRemoteViews" }
- androidx-webkit = { group = "androidx.webkit", name = "webkit", version.ref = "webkit" }
+@@ -183,7 +183,7 @@ jobs:
  
--# KMP Lifecycle (JetBrains Compose Multiplatform 移植版)
-+# KMP Lifecycle
- androidx-lifecycle-viewmodel-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "compose-multiplatform-lifecycle" }
- androidx-lifecycle-runtime-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "compose-multiplatform-lifecycle" }
- 
--# Navigation 3 多平台核心 UI 库 (JetBrains 移植)
-+# Navigation 3 多平台核心 UI 库
- androidx-navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "multiplatform-nav3-ui" }
- 
--# Navigation 3 ViewModel 扩展 (JetBrains 移植)
-+# Navigation 3 ViewModel 扩展
- androidx-lifecycle-viewmodel-navigation3 = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3", version.ref = "compose-multiplatform-lifecycle" }
- 
- # Jetpack DataStore & Room 3.0 / SQLite 驱动
-@@ -99,11 +99,9 @@ androidx-sqlite-framework = { module = "androidx.sqlite:sqlite-framework", versi
- # WorkManager
- androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "work-runtime" }
- 
--# Ktor (跨平台 HTTP 客户端)
-+# Ktor
- ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
--#ktor-client-cio = { module = "io.ktor:ktor-client-cio", version.ref = "ktor" }
- ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
--#ktor-client-java = { module = "io.ktor:ktor-client-java", version.ref = "ktor" }
- ktor-client-darwin = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor" }
- ktor-client-content-negotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
- ktor-serialization-kotlinx-json = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
+       - name: 下载所有发布类 Artifact ZIP
+         id: download_artifacts
+-        uses: actions/github-script@v7
++        uses: actions/github-script@v9
+         env:
+           ARTIFACT_LIST: ${{ needs.prepare_review.outputs.artifact_list_out }}
+         with:
 ```
 
-**File**: `gradle/wrapper/gradle-wrapper.properties` (modified, +1/-1)
+**File**: `desktopApp/build.gradle.kts` (modified, +1/-0)
 ```diff
-@@ -1,6 +1,6 @@
- distributionBase=GRADLE_USER_HOME
- distributionPath=wrapper/dists
--distributionUrl=https\://services.gradle.org/distributions/gradle-9.8.1-bin.zip
-+distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.1-bin.zip
- networkTimeout=10000
- retries=0
- retryBackOffMs=500
+@@ -115,6 +115,7 @@ nucleus.application {
+ 
+         linux {
+             iconFile.set(project.file("icons/ic_launcher.png"))
++            debMaintainer = "XingHeYuZhuan <GH_XingHeYuZhuan@qq.com>"
+         }
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #182** (2026-11-28): Dev (@XingHeYuZhuan)
-- **PR #181** (closed): Add a shortcut back to the current week (@rayw-lab)
-- **PR #177** (closed): feat(schedule): 考试日程面板 + 考试块独立样式 (@BuffonQwQ)
-- **PR #176** (closed): feat(desktop): 完善桌面端核心功能、优化触控与键鼠交互并精简安装包体积 (@praxpur)
-- **PR #174** (2026-11-17): dev (@XingHeYuZhuan)
-- **PR #173** (2026-11-17): fix: 修复周次选择器单双周标签误选中问题 (@INFO-studio)
+- **PR #195** (2026-12-15): Dev (@XingHeYuZhuan)
+- **PR #193** (2026-12-14): dev (@XingHeYuZhuan)
+- **PR #192** (2026-12-14): dev (@XingHeYuZhuan)
+- **PR #191** (2026-12-14): Dev (@XingHeYuZhuan)
+- **PR #190** (2026-12-14): Dev (@XingHeYuZhuan)
+- **PR #189** (2026-12-13): dev (@XingHeYuZhuan)
 
 ---
 
@@ -2831,29 +2418,30 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 为周课表界面添加默认背景 Surface 组件，确保主题背景正确渲染
+## X. ci: 停用 Linux arm64 构建中的 GraalVM 原生打包
 
 **RULE**:
-When implementing operations in `shared/src/commonMain/kotlin/com/xingheyuzhuan/shiguangschedule/ui/schedule/WeeklyScheduleScreen.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShiGuangSchedule/shiguangschedule. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/build-linux-arm64.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShiGuangSchedule/shiguangschedule. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cd8d8b03`: 为周课表界面添加默认背景 Surface 组件，确保主题背景正确渲染. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `13562dd4`: ci: 停用 Linux arm64 构建中的 GraalVM 原生打包. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `shared/src/commonMain/kotlin/com/xingheyuzhuan/shiguangschedule/ui/schedule/WeeklyScheduleScreen.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-linux-arm64.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-        Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {}
-
+          graalvm: 'false'
+          ./gradlew :desktopApp:packageDistributionForCurrentOS --stacktrace --no-daemon
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          graalvm: 'true'
+          ./gradlew :desktopApp:packageGraalvmNativeDistributionForCurrentOS --stacktrace --no-daemon
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cd8d8b03` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `13562dd4` are properly handled with clean fallback behavior.

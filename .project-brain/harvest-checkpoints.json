@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T02:30:13.329Z",
+  "last_updated": "2026-12-16T02:42:45.572Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "11c0b364e09f5b7d5ebc243df7d9e4cb23eb7dada47fe95a7fbf9844b1f4fcf0",
-      "verified_at": "2026-12-14T22:03:23.777Z",
+      "content_hash": "12593a10780c6de9c5723522da64971999e9f8ab023ebeefa32ce5e16d1daba1",
+      "verified_at": "2026-12-16T02:42:45.571Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T22:03:23.777Z"
+      "last_updated": "2026-12-16T02:42:45.571Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -15996,14 +15996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-shiguangschedule-shiguangschedule",
-      "content_hash": "2d195e35bf224dbb5ae9a5bb1355f279c078eb4dc7a504e1ac02374976ac2566",
-      "verified_at": "2026-12-03T12:57:22.256Z",
+      "content_hash": "e70f2755b74fe4a36baacdf6d651d926164d8e87a6a3c44a969d8d5cb96076ed",
+      "verified_at": "2026-12-16T02:42:39.023Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T12:57:22.256Z"
+      "last_updated": "2026-12-16T02:42:39.023Z"
     },
     "glincker/thesvg": {
       "repository": "glincker/thesvg",

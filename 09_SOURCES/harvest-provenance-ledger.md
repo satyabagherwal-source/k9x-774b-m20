@@ -19312,3 +19312,5 @@ Every entry in this ledger must capture:
 | `learn-github-gauthierpiarrette-highball` | `https://github.com/gauthierpiarrette/highball` | `ed0b0a0d` | Multi-dimensional audit evidence | 2026-12-16T02:30:10.404Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `55377e80` | Multi-dimensional audit evidence | 2026-12-16T02:30:13.318Z |
 | `learn-dom-h-39c427b7` | `project://pulumi-pulumi` | `55377e80` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md` | 2026-12-16T02:30:56.596Z |
+| `learn-github-shiguangschedule-shiguangschedule` | `https://github.com/ShiGuangSchedule/shiguangschedule` | `babfb6ce` | Multi-dimensional audit evidence | 2026-12-16T02:42:39.014Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `1b167bf7` | Multi-dimensional audit evidence | 2026-12-16T02:42:45.562Z |

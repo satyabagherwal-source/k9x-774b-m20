@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T02:30:13.324Z",
-  "total_cycles_completed": 18150,
-  "total_learnings_persisted": 18150,
-  "total_rules_promoted": 15470,
+  "last_updated": "2026-12-16T02:42:45.569Z",
+  "total_cycles_completed": 18152,
+  "total_learnings_persisted": 18152,
+  "total_rules_promoted": 15472,
   "history": [
-    {
-      "timestamp": "2026-12-15T06:01:23.660Z",
-      "repository": "yugabyte/yugabyte-db",
-      "learningId": "learn-github-yugabyte-yugabyte-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T06:11:25.986Z",
-      "repository": "mikepenz/multiplatform-markdown-renderer",
-      "learningId": "learn-github-mikepenz-multiplatform-markdown-renderer",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T06:11:34.298Z",
       "repository": "GreptimeTeam/greptimedb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-16T02:30:13.324Z",
       "repository": "pulumi/pulumi",
       "learningId": "learn-github-pulumi-pulumi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T02:42:39.021Z",
+      "repository": "ShiGuangSchedule/shiguangschedule",
+      "learningId": "learn-github-shiguangschedule-shiguangschedule",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T02:42:45.569Z",
+      "repository": "doobidoo/mcp-memory-service",
+      "learningId": "learn-github-doobidoo-mcp-memory-service",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

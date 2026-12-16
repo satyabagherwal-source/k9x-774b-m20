@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T02:30:59.108Z",
+  "last_updated": "2026-12-16T02:42:54.563Z",
   "total_verified_learnings": 9329,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36332,
+  "total_items": 36338,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -229692,8 +229692,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "248f5d7b",
-      "content_hash": "11c0b364e09f5b7d5ebc243df7d9e4cb23eb7dada47fe95a7fbf9844b1f4fcf0",
+      "source_version": "1b167bf7",
+      "content_hash": "12593a10780c6de9c5723522da64971999e9f8ab023ebeefa32ce5e16d1daba1",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -229851,6 +229851,11 @@
           "number": 14052,
           "title": "guard SQLite hash fallback across concurrent writers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14291,
+          "title": "hide consolidation run logs from search and recall",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229858,7 +229863,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T22:03:23.255Z",
+      "verified_at": "2026-12-16T02:42:45.216Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229900,10 +229905,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "248f5d7b",
-      "content_hash": "c06c0283934012b870db99376064e8d443ab5e720df4d6ef727a12dbd357e3e3",
+      "source_version": "1b167bf7",
+      "content_hash": "4effbafa57bc2eadf7970eaa95ca10b02d4eb4106cd3e2b23515d762632da37f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T22:03:24.605Z"
+      "persisted_at": "2026-12-16T02:42:46.191Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -229912,10 +229917,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "248f5d7b",
-      "content_hash": "0ce23d5f64b2ce54269d5a00c75e046d810ef57a39bcdfdcc9438c46155ef859",
+      "source_version": "1b167bf7",
+      "content_hash": "c466e3b110883965a63d2d1b8263d23a8c88058cda37e2135547888b9333d371",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T22:03:24.994Z"
+      "persisted_at": "2026-12-16T02:42:46.520Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -229924,10 +229929,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "248f5d7b",
-      "content_hash": "66581c56d89e64e5e5f9f01f1a7809cf32876e2207451fd8a51e048bb0fe2cf8",
+      "source_version": "1b167bf7",
+      "content_hash": "0b858236ddde20bdc6c628aa69aee46b76d14cb64d59957e8bd0bd2974154fd8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T22:03:25.272Z"
+      "persisted_at": "2026-12-16T02:42:46.751Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -248139,9 +248144,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "902be20dddd417d91de9423ca1805541a03d91d06985cd34b31f41113430d4b8",
+      "content_hash": "8b2d3cfff36d0778e8bebce964459526fd93112a0b723e374d515d3fa8f21d0b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T01:03:09.965Z"
+      "persisted_at": "2026-12-16T02:42:54.563Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -264087,9 +264092,9 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "74d284e885207c78ad3ac700cbb500ef76a0ff3ec08712ad38a32d3d0d147e96",
+      "content_hash": "d969760477b5abb749af0b4dab2d977f1af9cab26c93ca9379e8c36bf4a1c854",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T22:03:31.174Z"
+      "persisted_at": "2026-12-16T02:42:51.899Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin",
@@ -264099,9 +264104,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "fcaaf4d94c6fb7dd73e134dbc5e361b6a821f3887cf2e738f049a9d6a863eed0",
+      "content_hash": "2c67e58eadfd549ecb6d43c5a3955f7e3552c7fad03fe14c19a11e8bf7d5c397",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T22:03:31.525Z"
+      "persisted_at": "2026-12-16T02:42:52.174Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le",
@@ -264111,9 +264116,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "2596f595e57a6f00b7833f81baaeba62f2fe4238c7e264e13ae86be2a854bbaf",
+      "content_hash": "fc2e1f92b04f54e1e5c23b2799867f87056bab9f2b9602ce9a3ad1a9c9cf98ad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T22:03:31.809Z"
+      "persisted_at": "2026-12-16T02:42:52.412Z"
     },
     "learn-github-lottie-react-native-lottie-react-native": {
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
@@ -331952,8 +331957,8 @@
       "slug": "shiguangschedule-shiguangschedule",
       "platform": "github",
       "source_url": "https://github.com/ShiGuangSchedule/shiguangschedule",
-      "source_version": "46d89d65",
-      "content_hash": "2d195e35bf224dbb5ae9a5bb1355f279c078eb4dc7a504e1ac02374976ac2566",
+      "source_version": "babfb6ce",
+      "content_hash": "e70f2755b74fe4a36baacdf6d651d926164d8e87a6a3c44a969d8d5cb96076ed",
       "dossier_path": "07_PROJECT_LEARNING/shiguangschedule-shiguangschedule-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/shiguangschedule-shiguangschedule-learnings.md",
       "promoted_rules": [
@@ -331966,6 +331971,11 @@
           "number": 12000,
           "title": "为周课表界面添加默认背景 Surface 组件，确保主题背景正确渲染",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14290,
+          "title": "停用 Linux arm64 构建中的 GraalVM 原生打包",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -331973,7 +331983,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T12:57:21.915Z",
+      "verified_at": "2026-12-16T02:42:38.618Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -332003,10 +332013,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shiguangschedule-shiguangschedule-content-information-intelligence-shiguangsched.md",
       "title": "Content & Information Intelligence: ShiGuangSchedule/shiguangschedule Core Invariants",
       "repository": "ShiGuangSchedule/shiguangschedule",
-      "source_version": "790f3072",
-      "content_hash": "1340fe4ece3b17d46587bc8e785ffa83490aaea695f281d461fa349624356c98",
+      "source_version": "babfb6ce",
+      "content_hash": "ee4a9c47cc624d031bebaec0112b63dbd2de57624c3ba1132ecc7c24c62d5e79",
       "domain_letter": "I",
-      "persisted_at": "2026-11-21T03:36:43.351Z"
+      "persisted_at": "2026-12-16T02:42:39.648Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-shiguangschedule-shiguangsched": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-shiguangschedule-shiguangsched",
@@ -332016,9 +332026,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for shiguangschedule-shiguangschedule-learnings",
       "repository": "shiguangschedule-shiguangschedule-learnings",
       "source_version": "HEAD",
-      "content_hash": "680ebf712dc95b51bfbd5b4affc58b364b72efc5a8e1a28984300278b15bc799",
+      "content_hash": "838ee1e006ebacc29c6c04c12cddd8de73803f0c6afa1e9cb6b03140fe765fdd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:57:34.171Z"
+      "persisted_at": "2026-12-16T02:42:50.737Z"
     },
     "rule-9718": {
       "learning_id": "rule-9718",
@@ -332080,9 +332090,9 @@
       "title": "Content & Information Intelligence: shiguangschedule-shiguangschedule-learnings Core Invariants",
       "repository": "shiguangschedule-shiguangschedule-learnings",
       "source_version": "HEAD",
-      "content_hash": "65c0a6bd77747bcb66b1bc14fbf5f7908b05e3806108ae13aacc55a5fe6ec3fd",
+      "content_hash": "6935e21f2c93a9845246f621fde69b53d63b2355db083ee2ca808b82ff295a6a",
       "domain_letter": "I",
-      "persisted_at": "2026-11-21T03:36:54.690Z"
+      "persisted_at": "2026-12-16T02:42:50.426Z"
     },
     "rule-9720": {
       "learning_id": "rule-9720",
@@ -508592,6 +508602,82 @@
       "content_hash": "333c22b0e8e5f129a763796f85ae93e31e1957795c455f7b8d14adadd47b8b5e",
       "domain_letter": "H",
       "persisted_at": "2026-12-16T02:30:18.286Z"
+    },
+    "rule-14290": {
+      "learning_id": "rule-14290",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14290,
+      "title": "停用 Linux arm64 构建中的 GraalVM 原生打包",
+      "source_url": "https://github.com/ShiGuangSchedule/shiguangschedule",
+      "source_version": "babfb6ce",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T02:42:38.618Z"
+    },
+    "candidate_directive-linux-arm64-graalvm": {
+      "item_id": "candidate_directive-linux-arm64-graalvm",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z90Z-linux-arm64-graalvm.md",
+      "title": "停用 Linux arm64 构建中的 GraalVM 原生打包",
+      "repository": "ShiGuangSchedule/shiguangschedule",
+      "source_version": "babfb6ce",
+      "content_hash": "50ab1ada975f321be327e0c7e7b0800311b0ea2868e5fc6021ea1a71e15f08fb",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T02:42:39.348Z"
+    },
+    "rule-14291": {
+      "learning_id": "rule-14291",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14291,
+      "title": "hide consolidation run logs from search and recall",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "1b167bf7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T02:42:45.216Z"
+    },
+    "candidate_directive-hide-consolidation-run-logs-from-search-and-recall": {
+      "item_id": "candidate_directive-hide-consolidation-run-logs-from-search-and-recall",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZE2X-hide-consolidation-run-logs-from-search-and-recall.md",
+      "title": "hide consolidation run logs from search and recall",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "1b167bf7",
+      "content_hash": "b3c4033f7ba8c9fca4a8ba8d8595a3d64121c7b1973b818384e6a598a3a12540",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-16T02:42:45.899Z"
+    },
+    "candidate_directive-ci-linux-arm64-graalvm": {
+      "item_id": "candidate_directive-ci-linux-arm64-graalvm",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZHCP-ci-linux-arm64-graalvm.md",
+      "title": "ci: 停用 Linux arm64 构建中的 GraalVM 原生打包",
+      "repository": "shiguangschedule-shiguangschedule-learnings",
+      "source_version": "HEAD",
+      "content_hash": "adc9ec2363b117cfb33b40031e902c88f3132aee8437601a2d468d78cade1373",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-16T02:42:50.139Z"
+    },
+    "candidate_directive-storage-hide-consolidation-run-logs-from-search-and-recall": {
+      "item_id": "candidate_directive-storage-hide-consolidation-run-logs-from-search-and-recall",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZIH8-storage-hide-consolidation-run-logs-from-search-and-recall.md",
+      "title": "storage): hide consolidation run logs from search and recall",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b92f01e0fb999612ce8b3e719728d74aac9add477130d91126ccbddfca963cb5",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-16T02:42:51.597Z"
     }
   },
   "ai-builder-brain": {
