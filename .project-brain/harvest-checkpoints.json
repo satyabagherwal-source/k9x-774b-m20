@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T06:12:34.687Z",
+  "last_updated": "2026-12-16T06:26:09.564Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11901,14 +11901,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lapce-lapce",
-      "content_hash": "f27eacc35c1db74e1fc33a3966a2644ffc6fb1926c65302f597f4f69e1d42610",
-      "verified_at": "2026-12-14T18:50:09.621Z",
+      "content_hash": "2ad307cdf50180ba12e77f63c5c553e9ec85963215ff8ea8e63a06724e3f7b44",
+      "verified_at": "2026-12-16T06:26:04.295Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T18:50:09.621Z"
+      "last_updated": "2026-12-16T06:26:04.295Z"
     },
     "sindresorhus/Gifski": {
       "repository": "sindresorhus/Gifski",
@@ -13881,14 +13881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-reflection-beam-1-0-501b-a23b",
-      "content_hash": "644d7fb126ca59ca0057d59f2c448475efe4d4be082e8661952828905cd76406",
-      "verified_at": "2026-12-08T03:44:14.998Z",
+      "content_hash": "d9be0e622529b264a29669c2ade060ca9623cf70c7b447e8ae5a9196e96b858b",
+      "verified_at": "2026-12-16T06:26:02.608Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T03:44:14.998Z"
+      "last_updated": "2026-12-16T06:26:02.608Z"
     },
     "webrecorder/pywb": {
       "repository": "webrecorder/pywb",
@@ -19896,14 +19896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-abue-ammar-tinycast",
-      "content_hash": "24f3552b2ec9f5fcd53f08bc28d468106c2bdf24554b886b27e0930b3cc148ac",
-      "verified_at": "2026-12-09T07:35:13.511Z",
+      "content_hash": "3a900479893c40b9b99a128c178dddbbf45e954278bdbf9aac72fa91bfe70754",
+      "verified_at": "2026-12-16T06:26:09.563Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T07:35:13.511Z"
+      "last_updated": "2026-12-16T06:26:09.563Z"
     },
     "BaaRai/ARTEX": {
       "repository": "BaaRai/ARTEX",

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T06:12:34.683Z",
-  "total_cycles_completed": 18196,
-  "total_learnings_persisted": 18196,
-  "total_rules_promoted": 15508,
+  "last_updated": "2026-12-16T06:26:09.559Z",
+  "total_cycles_completed": 18199,
+  "total_learnings_persisted": 18199,
+  "total_rules_promoted": 15510,
   "history": [
-    {
-      "timestamp": "2026-12-15T11:59:50.898Z",
-      "repository": "ntex-rs/ntex",
-      "learningId": "learn-github-ntex-rs-ntex",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T11:59:53.886Z",
-      "repository": "RevenueCat/purchases-ios",
-      "learningId": "learn-github-revenuecat-purchases-ios",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-15T11:59:55.880Z",
-      "repository": "Kong/kubernetes-ingress-controller",
-      "learningId": "learn-github-kong-kubernetes-ingress-controller",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-15T12:00:01.131Z",
       "repository": "tickernelz/opencode-mem",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-16T06:12:34.683Z",
       "repository": "Kianuni/Erosion-CN",
       "learningId": "learn-github-kianuni-erosion-cn",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T06:26:02.602Z",
+      "repository": "reflection/Beam-1.0-501B-A23B",
+      "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T06:26:04.289Z",
+      "repository": "lapce/lapce",
+      "learningId": "learn-github-lapce-lapce",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-16T06:26:09.559Z",
+      "repository": "abue-ammar/tinycast",
+      "learningId": "learn-github-abue-ammar-tinycast",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

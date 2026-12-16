@@ -7913,10 +7913,10 @@
     "repository": "lapce/lapce",
     "platform": "github",
     "sourceUrl": "https://github.com/lapce/lapce",
-    "sourceVersion": "a2c553f9",
+    "sourceVersion": "0a4078d3",
     "license": "Apache-2.0",
-    "contentHash": "f27eacc35c1db74e1fc33a3966a2644ffc6fb1926c65302f597f4f69e1d42610",
-    "lastHarvestedAt": "2026-12-14T18:50:09.609Z",
+    "contentHash": "2ad307cdf50180ba12e77f63c5c553e9ec85963215ff8ea8e63a06724e3f7b44",
+    "lastHarvestedAt": "2026-12-16T06:26:04.277Z",
     "learningId": "learn-github-lapce-lapce"
   },
   "sindresorhus-gifski": {
@@ -9225,8 +9225,8 @@
     "sourceUrl": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
     "sourceVersion": "hf-reflection-beam-1.0-501b-a23b",
     "license": "Open-Source",
-    "contentHash": "644d7fb126ca59ca0057d59f2c448475efe4d4be082e8661952828905cd76406",
-    "lastHarvestedAt": "2026-12-08T03:44:14.989Z",
+    "contentHash": "d9be0e622529b264a29669c2ade060ca9623cf70c7b447e8ae5a9196e96b858b",
+    "lastHarvestedAt": "2026-12-16T06:26:02.593Z",
     "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b"
   },
   "webrecorder-pywb": {
@@ -13183,10 +13183,10 @@
     "repository": "abue-ammar/tinycast",
     "platform": "github",
     "sourceUrl": "https://github.com/abue-ammar/tinycast",
-    "sourceVersion": "fc3eb71a",
+    "sourceVersion": "ec1dd17d",
     "license": "NOASSERTION",
-    "contentHash": "24f3552b2ec9f5fcd53f08bc28d468106c2bdf24554b886b27e0930b3cc148ac",
-    "lastHarvestedAt": "2026-12-09T07:35:13.502Z",
+    "contentHash": "3a900479893c40b9b99a128c178dddbbf45e954278bdbf9aac72fa91bfe70754",
+    "lastHarvestedAt": "2026-12-16T06:26:09.550Z",
     "learningId": "learn-github-abue-ammar-tinycast"
   },
   "baarai-artex": {

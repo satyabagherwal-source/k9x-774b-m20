@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T06:12:38.413Z",
-    "lastVerified": "2026-12-16T06:12:38.413Z",
+    "lastChecked": "2026-12-16T06:26:13.887Z",
+    "lastVerified": "2026-12-16T06:26:13.887Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T05:31:35.646Z",
-    "lastVerified": "2026-12-16T05:31:35.646Z",
+    "lastChecked": "2026-12-16T06:26:13.874Z",
+    "lastVerified": "2026-12-16T06:26:13.874Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -342,14 +342,14 @@
     "officialUrl": "https://github.com/lapce/lapce",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T18:50:07.112Z",
-    "lastVerified": "2026-12-14T18:50:07.112Z",
+    "lastChecked": "2026-12-16T06:26:02.080Z",
+    "lastVerified": "2026-12-16T06:26:02.080Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lapce-lapce",
-    "contentHash": "f27eacc35c1db74e1fc33a3966a2644ffc6fb1926c65302f597f4f69e1d42610",
+    "contentHash": "2ad307cdf50180ba12e77f63c5c553e9ec85963215ff8ea8e63a06724e3f7b44",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1440,9 +1440,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-16T00:25:23.986Z",
+    "lastChecked": "2026-12-16T06:26:08.941Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-16T00:25:23.986Z"
+    "lastVerified": "2026-12-16T06:26:08.941Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -4434,9 +4434,9 @@
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
     "officialUrl": "https://github.com/skyzh/mini-lsm",
-    "lastChecked": "2026-12-15T01:34:54.649Z",
+    "lastChecked": "2026-12-16T06:26:11.793Z",
     "revisionIdentifier": "4c10ba4b",
-    "lastVerified": "2026-12-15T01:34:54.649Z"
+    "lastVerified": "2026-12-16T06:26:11.793Z"
   },
   "telemt-telemt": {
     "name": "telemt",
@@ -5771,9 +5771,9 @@
   "architect-architect": {
     "name": "architect",
     "officialUrl": "https://github.com/architect/architect",
-    "lastChecked": "2026-12-15T03:49:26.925Z",
+    "lastChecked": "2026-12-16T06:26:06.788Z",
     "revisionIdentifier": "9924cd0a",
-    "lastVerified": "2026-12-15T03:49:26.925Z"
+    "lastVerified": "2026-12-16T06:26:06.788Z"
   },
   "greptimeteam-greptimedb": {
     "name": "GreptimeTeam/greptimedb",
@@ -11880,6 +11880,40 @@
     "contentHash": "ac2b9cb3dc4feb18319c3087bd4483cea903d5257d7a96146734784453faff7f",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-reflection-beam-1.0-501b-a23b": {
+    "name": "reflection/Beam-1.0-501B-A23B",
+    "officialUrl": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T06:26:01.437Z",
+    "lastVerified": "2026-12-16T06:26:01.437Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
+    "contentHash": "d9be0e622529b264a29669c2ade060ca9623cf70c7b447e8ae5a9196e96b858b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "abue-ammar-tinycast": {
+    "name": "abue-ammar/tinycast",
+    "officialUrl": "https://github.com/abue-ammar/tinycast",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-16T06:26:07.469Z",
+    "lastVerified": "2026-12-16T06:26:07.469Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-abue-ammar-tinycast",
+    "contentHash": "3a900479893c40b9b99a128c178dddbbf45e954278bdbf9aac72fa91bfe70754",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

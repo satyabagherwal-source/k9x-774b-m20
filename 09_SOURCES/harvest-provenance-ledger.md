@@ -19361,3 +19361,6 @@ Every entry in this ledger must capture:
 | `learn-github-checkmarx-kics` | `https://github.com/Checkmarx/kics` | `65ff306a` | Multi-dimensional audit evidence | 2026-12-16T05:56:54.689Z |
 | `learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-16T06:12:26.687Z |
 | `learn-github-kianuni-erosion-cn` | `https://github.com/Kianuni/Erosion-CN` | `82ee34b4` | Multi-dimensional audit evidence | 2026-12-16T06:12:34.677Z |
+| `learn-huggingface-reflection-beam-1-0-501b-a23b` | `https://huggingface.co/reflection/Beam-1.0-501B-A23B` | `hf-reflect` | Multi-dimensional audit evidence | 2026-12-16T06:26:02.593Z |
+| `learn-github-lapce-lapce` | `https://github.com/lapce/lapce` | `0a4078d3` | Multi-dimensional audit evidence | 2026-12-16T06:26:04.277Z |
+| `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `ec1dd17d` | Multi-dimensional audit evidence | 2026-12-16T06:26:09.550Z |

@@ -4,24 +4,24 @@
 {
   "source_repository": "abue-ammar/tinycast",
   "source_url": "https://github.com/abue-ammar/tinycast",
-  "source_version": "fc3eb71a",
+  "source_version": "ec1dd17d",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T07:35:13.810Z",
+  "timestamp": "2026-12-16T06:26:10.045Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-abue-ammar-tinycast",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast) (Revision: `fc3eb71a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T07:35:13.810Z`  
+> **Provenance**: Harvested from [abue-ammar/tinycast](https://github.com/abue-ammar/tinycast) (Revision: `ec1dd17d`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-16T06:26:10.045Z`  
 > **Learning ID**: `learn-github-abue-ammar-tinycast`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), E (Creative Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from abue-ammar/tinycast:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/abue-ammar/tinycast](https://github.com/abue-ammar/tinycast))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T07:35:12.016Z  
+> **Harvest Timestamp**: 2026-12-16T06:26:07.469Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native macOS launcher built for productivity. Fast, lightweight, and open source.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10333 stars
+- **Stars / Engagement**: 10483 stars
 
 ---
 
@@ -241,8 +241,8 @@ final class AppCore {
                 title: String(localized: "Enable Dictation?"),
                 message: String(
                     localized: """
-                        Tinycast needs microphone access for dictation and Accessibility to paste into \
-                        other apps. Audio is processed on this Mac.
+                        Dictation needs microphone access. To paste into other apps, allow Tinycast \
+                        under “\(Permissions.appControlName)”. Audio is processed on this Mac.
                         """),
                 symbol: "waveform", confirmTitle: String(localized: "Continue"), tone: .neutral,
                 confirmRole: .standard)
@@ -312,7 +312,7 @@ final class AppCore {
     @ObservationIgnored private(set) lazy var extensionCoordinator = ExtensionCoordinator(
         extensions: extensions, palette: palette, paletteCoordinator: paletteCoordinator,
         settingsCoordinator: settingsCoordinator, settings: settings, core: self)
-    @ObservationIgnored private(set) lazy 
+    @ObservationIg
 ```
 
 ### Core Architecture Module: `Tinycast/App/SharedStateMirror.swift`
@@ -1681,11 +1681,11 @@ struct MathLayoutEngine {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1962** (2026-11-20): **Caps Lock + J also toggles Caps Lock when using Universal Control**
-  *Symptoms*:  ### Discussed in https://github.com/abue-ammar/tinycast/discussions/1956  <div type='discussions-op-text'>  <sup>Originally posted by **webpro** November 20, 2026</sup> ### Existing discussions  - [X] I searched discussions and issues and didn't find this already reported  ### What happened?  I share a NuPhy Air75 V3 between two Macs with Universal Control. I use Caps Lock as Hyper and, for instance, have Hyper+J bound to Left Half. On the Mac the keyboard is paired to, the shortcut works as expected. On the receiving Mac, the window moves left, but the next letter can come out uppercase.  Setting Quick Press to Does Nothing on both Macs avoids it, but I use Caps Lock on its own too.  ### Steps to reproduce  1. On both Macs, set Hyper Key to Caps Lock, Quick Press to Trigger Caps Lock, and bind Hyper+J to Left Half. I had Include Shift and Secure Input Compatibility enabled. 2. Leave the keyboard paired to one Mac over Bluetooth. Use Universal Control to focus a TextEdit window on the other Mac. With Caps Lock off, type a lowercase `a`. 3. Hold Caps Lock, tap J, release both keys, then type another `a` without Shift. The window moves left. When the bug occurs, TextEdit shows `aA` where I expected `aa`.  I traced the same chord on the sending Mac. The physical keyboard reported J while Caps Lock was held. Tinycast's Quartz event tap saw the modifier press and release but missed J, so the chord looked like a solo tap.    I have a local fix that checks the physical keyb
+- **Issue #2107** (2026-12-15): **Disabled Feature still activates on Hotkey (e.g. Emoji & Symbols)**
+  *Symptoms*:  ### Discussed in https://github.com/abue-ammar/tinycast/discussions/2096  <div type='discussions-op-text'>  <sup>Originally posted by **b-mq** December 10, 2026</sup> ### Existing discussions  - [X] I searched discussions and issues and didn't find this already reported  ### What happened?  **Emoji & Symbols** feature is disabled via settings but **Hotkey** still invokes Emoji Search  `CTRL` `CMD` `SPACE` still activates Emoji Serach <img width="1202" height="918" alt="image" src="https://github.com/user-attachments/assets/9069f800-e4b6-4e47-b464-ee9251e9220d" />   ### Steps to reproduce  1. Go to settings -> Emoji & Symbols 2. Set hotkey for `Search Emoji & Symbols` 3. Disable `Search Emoji & Symbols` via checkbox ☐ 4. Press defined hotkey from step 2. 5. `Search Emoji & Symbols` still pops up <img width="1202" height="918" alt="image" src="https://github.com/user-attachments/assets/91a0c64c-bef3-4881-9d94-85a0414b3bcd" />   ### Screenshots or recording  <img width="1202" height="918" alt="image" src="https://github.com/user-attachments/assets/507f6c3d-ecd7-4a1f-86a4-ca6a5d10058b" />  <img width="1202" height="918" alt="image" src="https://github.com/user-attachments/assets/07f9bc35-c82b-4b70-a09c-bc84ba0cb7cc" />   ### Tinycast version + channel  0.19.1 (154)  ### macOS version  27.2.1  ### I confirm that:  - [X] I wrote this in my own words. If I used AI, I checked and edited the text myself ([AI usage](https://github.com/abue-ammar/
 
-- **Issue #1907** (2026-11-16): **"Toggle hidden files" gives error message**
-  *Symptoms*:  ### Discussed in https://github.com/abue-ammar/tinycast/discussions/1891  <div type='discussions-op-text'>  <sup>Originally posted by **DanielEgner** November 13, 2026</sup> ### Existing discussions  - [X] I searched discussions and issues and didn't find this already reported  ### What happened?  I opened Finder, navigated to a directory (tried with several ones, locally and on iCloud and servers), searched for the "toggle hidden files" and after activating it, I received an error.  <img width="547" height="220" alt="Pasted Graphic" src="https://github.com/user-attachments/assets/f4a697aa-3bf3-4970-ab3e-f0bd8d7d334a" />  <img width="271" height="222" alt="Pasted Graphic 1" src="https://github.com/user-attachments/assets/c141556f-af94-475b-9580-e39a48729bdf" />  Toggling with the macOS shortcut **⇧⌘.** works without issues.  I checked whether Tinycast has the full access to the file system in **settings › data protection and security › filesystem full access** and even toggled it off and no again but the error remained. I have a German localization but I guess that would be the English equivalent of the menu path in system settings.  ### Steps to reproduce  see above  ### Screenshots or recording  _No response_  ### Tinycast version + channel  0.12.11 stable  ### macOS version  27.2.1</div>
+- **Issue #2106** (2026-12-15): **Bug Report: Text cursor in "Link" field jumps when replacing placeholder in Quicklink Named Arguments**
+  *Symptoms*:  ### Discussed in https://github.com/abue-ammar/tinycast/discussions/2105  <div type='discussions-op-text'>  <sup>Originally posted by **Leron4551** December 13, 2026</sup> ### Existing discussions  - [X] I searched discussions and issues and didn't find this already reported  ### What happened?  When adding a named argument to a Quicklink's Link field, attempting to overwrite the placeholder "Query" results in the text cursor jumping outside of the double-quotes.  ### Steps to reproduce  1. Edit an existing or create a new Quicklink 2. In the "Link" field, click "Insert Placeholder" and select "Named Argument" 3. Highlight the placeholder (the word "Query" inside of double-quotes) 4. Attempt to type your desired argument name  ### Screenshots or recording  https://github.com/user-attachments/assets/51f94454-c4bd-4d3a-aa8e-5f570cd3c08d  ### Tinycast version + channel  Version 0.19.1 (154)  ### macOS version  26.7.3 (25G342)  ### I confirm that:  - [X] I wrote this in my own words. If I used AI, I checked and edited the text myself ([AI usage](https://github.com/abue-ammar/tinycast/blob/main/CODE_OF_CONDUCT.md#ai-usage)).</div>
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1702,203 +1702,266 @@ struct MathLayoutEngine {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fc3eb71a` (2026-12-08)
-**Commit Message**: Enhance sidebar functionality and integrate custom icons for improved UI
+### Incident Patch 1: `e3343352` (2026-12-14)
+**Commit Message**: Retry a release only after GitHub fails to acquire a Mac (#2112)
 
-**File**: `website/next.config.mjs` (modified, +4/-0)
+**File**: `.github/workflows/macos-fallback.yml` (modified, +19/-63)
 ```diff
-@@ -11,6 +11,10 @@ const config = {
-   // Emits /docs/palette/index.html, the only shape a static host can serve.
-   trailingSlash: true,
-   reactCompiler: true,
-+  turbopack: {
-+    // Fumadocs' own icons, drawn from the site's icon pack instead of lucide.
-+    resolveAlias: { "lucide-react": "./src/components/ui/fumadocs-icons.tsx" },
-+  },
- };
+@@ -3,7 +3,7 @@ name: macOS fallback
+ on:
+   workflow_run:
+     workflows: [Release]
+-    types: [requested, completed]
++    types: [completed]
+     branches: [main]
+   workflow_dispatch:
+     inputs:
+@@ -15,18 +15,20 @@ on:
+ permissions: {}
  
- export default withMDX(config);
+ jobs:
+-  watch:
++  retry:
+     if: >-
+-      github.event_name == 'workflow_run' && vars.MACOS_FALLBACK == 'groundbox-macos' &&
++      github.event_name == 'workflow_run' && github.run_attempt == '1' &&
++      vars.MACOS_FALLBACK == 'groundbox-macos' &&
+       github.event.workflow_run.path == '.github/workflows/release.yml' &&
+       github.event.workflow_run.event == 'workflow_dispatch' &&
+       github.event.workflow_run.run_attempt == 1 &&
+-      (github.event.action == 'requested' || github.event.workflow_run.conclusion == 'failure')
++      github.event.workflow_run.conclusion == 'failure'
+     runs-on: ubuntu-latest
+     permissions:
+       actions: write
++      checks: read
+     concurrency: macos-fallback-${{ github.event.workflow_run.id }}
+-    timeout-minutes: 11
++    timeout-minutes: 2
+     steps:
+       - name: Retry only if GitHub never assigned a Mac
+         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+@@ -35,67 +37,21 @@ jobs:
+             const run = context.payload.workflow_run
+             const params = { ...context.repo, run_id: run.id }
+             const actions = github.rest.actions
+-            const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+-            const queueLimit = 3 * 60 * 1000
+ 
+-            async function unassignedJob() {
+-              const { data } = await actions.listJobsForWorkflowRunAttempt({ ...params, attempt_number: 1 })
+-              if (data.total_count === 0) return null
+-              const [job] = data.jobs
+-              if (data.total_count !== 1 || job?.name !== 'build' || job.labels?.join() !== 'xcode-27') return
+-              // GitHub can populate started_at even when no runner ever picked up the job.
+-              if (![0, null].includes(job.runner_id) || !['', null].includes(job.runner_name)) return
+-              if (job.steps?.length !== 0) return
+-              return job
+-            }
++            const { data } = await actions.listJobsForWorkflowRunAttempt({ ...params, attempt_number: 1 })
++            const [job] = data.jobs
++            if (data.total_count !== 1 || job?.name !== 'build' || job.labels?.join() !== 'xcode-27') return
++            if (job.head_sha !== run.head_sha || job.status !== 'completed' || job.conclusion !== 'cancelled') return
++            if (![0, null].includes(job.runner_id) || !['', null].includes(job.runner_name) || job.steps?.length !== 0) return
+ 
+-            async function currentRun() {
+-              const { data } = await actions.getWorkflowRun(params)
+-              if (data.run_attempt === 1 && data.head_sha === run.head_sha) return data
+-            }
++            // GitHub marks the job cancelled even though the workflow failed to acquire a runner.
++            const { data: annotations } = await github.rest.checks.listAnnotations({ ...context.repo, check_run_id: job.id })
++            const noRunner = 'The job was not acquired by Runner of type hosted even after multiple attempts'
++            if (!annotations.some(a => a.annotation_level === 'failure' && a.message === noRunner)) return
+ 
+-            const expired = context.payload.action === 'completed'
+-            if (!expired) {
+-              // The requested webhook can arrive before GitHub creates the job.
+-              let job = await unassignedJob()
+-              for (let i = 0; job === null && i < 12; i++) {
+-                await sleep(5000)
+-                job = await unassignedJob()
+-              }
+-              if (job?.status !== 'queued') return
+-              const queuedAt = Date.parse(job.created_at)
+-              const deadline = (Number.isFinite(queuedAt) ? queuedAt : Date.now()) + queueLimit
+-              while (Date.now() < deadline) {
+-                await sleep(Math.min(15000, deadline - Date.now()))
+-                if ((await unassignedJob())?.status !== 'queued') return
+-              }
+-              const active = await currentRun()
+-              if (!['queued', 'in_progress'].includes(active?.status)) return
+-              if ((await unassignedJob())?.status !== 'queued') return
+-              core.info(`No runner after three minutes. Cancelling attempt 1 of run ${run.id}.`)
+-              await actions.cancelWorkflowRun(params)
+-            }
+-
+-            // GitHub allows up to five minutes for cancellation.
+-            let state = await currentRun()
+-            const cancelDeadline = Date.now() + 310000
+-            while (state && state.status !== 'completed' && Date.now() < cancelDeadline) {
+-              await sleep(5000)
+-              state = await currentRun()
+-            }
+-            if (!state) return
+-            if (state.status !== 'completed') return core.setFailed('Cancellation was not confirmed
 ```
 
-**File**: `website/src/app/docs/layout.tsx` (modified, +8/-2)
+**File**: `docs/release.md` (modified, +7/-9)
 ```diff
-@@ -1,7 +1,10 @@
- import { DocsLayout } from "fumadocs-ui/layouts/docs";
- import type { ReactNode } from "react";
- import { DocsProvider } from "../../components/docs-provider";
--import { DocsSidebarLinks } from "../../components/docs-sidebar-links";
-+import {
-+  DocsSidebarFooter,
-+  DocsSidebarLinks,
-+} from "../../components/docs-sidebar-links";
- import {
-   DocsSearchButton,
-   DocsSidebarButton,
-@@ -20,7 +23,10 @@ export default function Layout({ children }: { children: ReactNode }) {
-         // screen leaves a dead margin to the left of the sidebar. Full width
-         // collapses that margin so the sidebar sits against the edge.
-         containerProps={{ style: { "--fd-layout-width": "100%" } as never }}
--        sidebar={{ banner: <DocsSidebarLinks /> }}
-+        sidebar={{
-+          banner: <DocsSidebarLinks />,
-+          footer: <DocsSidebarFooter />,
-+        }}
-         themeSwitch={{ enabled: false }}
-         nav={{
-           // Our own bar on phones, laid out like the site nav so nothing moves
-```
-
-**File**: `website/src/components/docs-nav-buttons.tsx` (modified, +16/-1)
-```diff
-@@ -2,7 +2,7 @@
+@@ -100,7 +100,7 @@ checks that its bundle and signing identifiers agree and remain distinct from th
  
- import { useSidebar } from "fumadocs-ui/components/sidebar/base";
- import { useSearchContext } from "fumadocs-ui/contexts/search";
--import { HugeiconsIcon } from "@hugeicons/react";
-+import { HugeiconsIcon, type HugeiconsIconProps } from "@hugeicons/react";
- import {
-   Search01Icon,
-   SidebarLeft01Icon,
-@@ -27,6 +27,21 @@ export function DocsSearchButton() {
-   );
- }
+ ### Automatic macOS fallback
  
-+// The desktop sidebar's collapse toggle: the chevron points where the sidebar will move.
-+export function DocsSidebarCollapseIcon(
-+  props: Omit<HugeiconsIconProps, "icon">,
-+) {
-+  const { collapsed } = useSidebar();
-+
-+  return (
-+    <HugeiconsIcon
-+      icon={collapsed ? SidebarRight01Icon : SidebarLeft01Icon}
-+      aria-hidden="true"
-+      {...props}
-+    />
-+  );
-+}
-+
- export function DocsSidebarButton() {
-   const { open, setOpen } = useSidebar();
+-The [queue watcher](../.github/workflows/macos-fallback.yml) runs from `main`. Enable it separately
++The [fallback workflow](../.github/workflows/macos-fallback.yml) runs from `main`. Enable it separately
+ in each repository.
+ 
+ 1. Connect the repository to [Groundbox](https://groundbox.dev/docs/ci) and check its macOS capacity.
+@@ -111,15 +111,13 @@ in each repository.
+    the **repository variable** `MACOS_FALLBACK` to `groundbox-macos` under **Settings → Secrets and
+    variables → Actions → Variables**. Remove it to disable automatic fallback.
+ 
+-After three minutes in the queue, the watcher requests cancellation. It waits for the original
+-run to finish and checks again for any runner or executed step. Only a confirmed, unassigned
+-cancellation can trigger a single [retry of the same run](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs).
+-The watcher also handles a GitHub acquisition timeout if the queue check missed it.
++GitHub keeps the job until a Mac starts it or GitHub reports that it failed to acquire a runner.
++A late pickup runs on GitHub. The fallback never cancels a queued job.
+ 
+-An assigned runner, a manual cancellation or a failed build stops automatic recovery. If a Mac
+-starts during cancellation, inspect the original run and check the tag and assets before retrying.
+-Manual retries use GitHub. The watcher never signs, uploads, dispatches the website or sends an
+-announcement.
++Only a failed first attempt with GitHub's runner acquisition error, no assigned runner and zero
++steps qualifies for a single [retry of the same run](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs).
++The retry keeps the original commit and build number. A manual cancellation, a failed build or
++missing evidence stops recovery. Manual retries use GitHub.
+ 
+ ### Release notes
  
 ```
 
-**File**: `website/src/components/docs-sidebar-links.tsx` (modified, +11/-0)
+---
+
+### Incident Patch 2: `ec1dd17d` (2026-12-15)
+**Commit Message**: Simplify release packaging and retry unassigned macOS builds
+
+
+
+---
+
+### Incident Patch 3: `521c413e` (2026-12-15)
+**Commit Message**: Keep the caret inside quoted Quicklink arguments (#2124)
+
+AppKit can move the caret past the closing quote when it substitutes smart quotes during an edit. Disable that substitution in the Link field and check the caret and resulting text in the native editor.
+
+**File**: `Tests/TinycastTests/Quicklinks/QuicklinkCoordinatorTests.swift` (modified, +36/-1)
 ```diff
-@@ -9,6 +9,7 @@ import { iconButtonClass } from "./ui/icon-button";
- import { Link } from "./ui/link";
- import { StarCount } from "./ui/star-count";
- import { SiteBrand } from "./ui/site-brand";
-+import { ThemeToggle } from "./ui/theme-toggle";
+@@ -345,6 +345,39 @@ struct QuicklinkCoordinatorTests {
+         #expect(scenario.interactions.messageTones == [writeSucceeds ? .success : .danger])
+     }
  
- const tileClass =
-   "flex h-8 items-center justify-center gap-1.5 rounded-lg text-small text-fg-muted shadow-line transition-[color,background-color,box-shadow] hover:bg-tint/5 hover:text-fg hover:shadow-line-hover";
-@@ -55,6 +56,16 @@ export async function DocsSidebarLinks() {
-   );
- }
- 
-+// Fumadocs renders the sidebar footer at the foot of both the desktop sidebar and the phone drawer.
-+export function DocsSidebarFooter() {
-+  return (
-+    <div className="flex items-center justify-between">
-+      <span className="text-small text-fg-muted">Appearance</span>
-+      <ThemeToggle className="-mr-1.5" />
-+    </div>
-+  );
-+}
++    @Test func replacingANamedArgumentKeepsTheCaretInsideTheQuotes() throws {
++        let scenario = try makeScenario()
++        scenario.coordinator.editQuicklink(nil)
++        let editor = try #require(scenario.coordinator.editor)
++        editor.link = "https://example.com/pages/?q="
++        let hosting = NSHostingView(
++            rootView: QuicklinkEditorView(editor: editor, openMenuCorner: nil, openInputMenu: { _, _, _ in })
++                .environment(scenario.coordinator)
++                .environment(scenario.appIndex)
++                .environment(scenario.palette)
++                .frame(width: Theme.Size.panelWidth, height: Theme.Size.panelHeight))
++        hosting.layoutSubtreeIfNeeded()
++        editor.insert(#"{argument name="Query"}"#)
++        hosting.layoutSubtreeIfNeeded()
++        let field = try #require(Self.linkField(in: hosting))
++        let query = try #require(field.string.range(of: "Query"))
++        let selection = NSRange(query, in: field.string)
++        field.setSelectedRange(selection)
 +
- // The phone drawer's header restates the nav bar, so the logo and toggle hold still on open.
- // It cancels the drawer's 16px padding to sit flush; the desktop sidebar has its own title.
- function DrawerHeader() {
++        field.enabledTextCheckingTypes &= NSTextCheckingResult.CheckingType.quote.rawValue
++        field.insertText("pag", replacementRange: field.selectedRange())
++        field.checkTextInDocument(nil)
++        #expect(field.selectedRange() == NSRange(location: selection.location + "pag".utf16.count, length: 0))
++        field.insertText("e name", replacementRange: field.selectedRange())
++
++        #expect(editor.link == #"https://example.com/pages/?q={argument name="page name"}"#)
++    }
++
++    private static func linkField(in view: NSView) -> FormTextArea.InputView? {
++        if let field = view as? FormTextArea.InputView { return field }
++        return view.subviews.lazy.compactMap { linkField(in: $0) }.first
++    }
++
+     @Test(arguments: [false, true])
+     func savingUsesTheCurrentEnabledStateAndReturnsToTheCallingSurface(_ fromPalette: Bool) throws {
+         let scenario = try makeScenario()
+@@ -581,6 +614,7 @@ struct QuicklinkCoordinatorTests {
+         let store: QuicklinkStore
+         let quicklink: Quicklink
+         let coordinator: QuicklinkCoordinator
++        let appIndex: AppIndex
+ 
+         var palette: PaletteState { interactions.palette }
+ 
+@@ -596,8 +630,9 @@ struct QuicklinkCoordinatorTests {
+ 
+             let ranking = LauncherRankingStore()
+             let aliases = AliasStore(defaults: defaults.defaults)
++            appIndex = AppIndex(ranking: ranking, aliases: aliases)
+             coordinator = QuicklinkCoordinator(
+-                store: store, settings: settings, appIndex: AppIndex(ranking: ranking, aliases: aliases),
++                store: store, settings: settings, appIndex: appIndex,
+                 hotKeys: HotKeyManager(defaults: defaults.defaults, center: FakeHotKeyCenter()),
+                 favorites: FavoritesStore(defaults: defaults.defaults),
+                 visibility: VisibilityStore(defaults: defaults.defaults), ranking: ranking,
 ```
 
-**File**: `website/src/components/hero.tsx` (modified, +1/-1)
+**File**: `Tinycast/DesignSystem/FormTextArea.swift` (modified, +4/-1)
 ```diff
-@@ -82,7 +82,7 @@ export async function Hero() {
-           </div>
+@@ -10,6 +10,7 @@ struct FormTextArea: NSViewRepresentable {
+     var isCode = false
+     /// False for a value that wraps on screen but must stay one line, such as a link.
+     var allowsLineBreaks = true
++    var allowsSmartQuotes = true
+     var moveFocus: (Bool) -> Void
  
-           <ul
--            className="blur-in mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-micro uppercase text-fg-subtle"
-+            className="blur-in mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-eyebrow uppercase text-fg-subtle"
-             style={{ animationDelay: "300ms" }}
-           >
-             {hero.facts.map((fact) => (
+     @Environment(\.metrics) private var metrics
+@@ -25,8 +26,10 @@ struct FormTextArea: NSViewRepresentable {
+         view.isRichText = false
+         view.importsGraphics = false
+         view.allowsUndo = true
+-        if isCode {
++        if isCode || !allowsSmartQuotes {
+             view.isAutomaticQuoteSubstitutionEnabled = false
++        }
++        if isCode {
+             view.isAutomaticDashSubstitutionEnabled = false
+             view.isAutomaticTextReplacementEnabled = false
+             view.isAutomaticSpellingCorrectionEnabled = false
 ```
 
-**File**: `website/src/components/ui/fumadocs-icons.tsx` (added, +62/-0)
+**File**: `Tinycast/Features/Quicklinks/UI/QuicklinkEditorView.swift` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,62 @@
-+import {
-+  Alert02Icon,
-+  ArrowDown01Icon,
-+  ArrowLeft01Icon,
-+  ArrowRight01Icon,
-+  ArrowUpRight01Icon,
-+  BulbIcon,
-+  CancelCircleIcon,
-+  CheckmarkCircle02Icon,
-+  ComputerIcon,
-+  Copy01Icon,
-+  HashtagIcon,
-+  InformationCircleIcon,
-+  LeftToRightListBulletIcon,
-+  Link02Icon,
-+  Moon02Icon,
-+  PencilEdit02Icon,
-+  Search01Icon,
-+  Sun03Icon,
-+  Tick02Icon,
-+  TranslateIcon,
-+  UnfoldMoreIcon,
-+} from "@hugeicons/core-free-icons";
-+import { HugeiconsIcon, type HugeiconsIconProps } from "@hugeicons/react";
-+
-+// Fumadocs draws with lucide-react, which next.config.mjs resolves to this file so the docs use
-+// the site's icon pack. A lucide name a Fumadocs update starts importing fails the build until mapped.
-+type IconProps = Omit<HugeiconsIconProps, "icon">;
-+
-+function hugeicon(icon: HugeiconsIconProps["icon"]) {
-+  return function Icon(props: IconProps) {
-+    return <HugeiconsIcon icon={icon} aria-hidden="true" {...props} />;
-+  };
-+}
-+
-+export const Airplay = hugeicon(ComputerIcon);
-+export const Check = hugeicon(Tick02Icon);
-+export const ChevronDown = hugeicon(ArrowDown01Icon);
-+export const ChevronLeft = hugeicon(ArrowLeft01Icon);
-+export const ChevronRight = hugeicon(ArrowRight01Icon);
-+export const ChevronsUpDown = hugeicon(UnfoldMoreIcon);
-+export const CircleCheck = hugeicon(CheckmarkCircle02Icon);
-+export const CircleX = hugeicon(CancelCircleIcon);
-+export const Clipboard = hugeicon(Copy01Icon);
-+export const Copy = hugeicon(Copy01Icon);
-+export const CopyCheckIcon = hugeicon(Tick02Icon);
-+export const Edit = hugeicon(PencilEdit02Icon);
-+export const ExternalLink = hugeicon(ArrowUpRight01Icon);
-+export const ExternalLinkIcon = ExternalLink;
-+export const Hash = hugeicon(HashtagIcon);
-+export const Info = hugeicon(InformationCircleIcon);
-+export const Languages = hugeicon(TranslateIcon);
-+export const Lightbulb = hugeicon(BulbIcon);
-+export const LinkIcon = hugeicon(Link02Icon);
-+export const Moon = hugeicon(Moon02Icon);
-+export const Search = hugeicon(Search01Icon);
-+export const SearchIcon = Search;
-+export { DocsSidebarCollapseIcon as SidebarIcon } from "../docs-nav-buttons";
-+export const Sun = hugeicon(Sun03Icon);
-+export const Text = hugeicon(LeftToRightListBulletIcon);
-+export const TextIcon = Text;
-+export const TriangleAlert = hugeicon(Alert02Icon);
+@@ -78,7 +78,7 @@ struct QuicklinkEditorView: View {
+                         - metrics.spacing.md * 2 - metrics.spacing.xs
+                         - metrics.typography.textNSFont(.body).boundingRectForFont.height,
+                     label: String(localized: "Quicklink link"), allowsLineBreaks: false,
+-                    moveFocus: editor.advanceFocus
++                    allowsSmartQuotes: false, moveFocus: editor.advanceFocus
+                 )
+                 HStack {
+                     Spacer()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2081** (closed): Fix extension Grid selection and artwork (@abue-ammar)
-- **PR #2078** (2026-12-08): Complete extension previews, forms, and command entry (@abue-ammar)
-- **PR #2075** (2026-12-07): Rework the website and document iCloud Sync (@abue-ammar)
-- **PR #2074** (2026-12-06): Complete extension collection and media UI (@abue-ammar)
-- **PR #2073** (2026-12-06): Add native extension action controls and harden the runtime (@abue-ammar)
-- **PR #2068** (2026-12-05): Show bounded extension media and copy staged files (@abue-ammar)
+- **PR #2124** (2026-12-15): Keep the caret inside quoted Quicklink arguments (@abue-ammar)
+- **PR #2123** (2026-12-15): Clarify shortcut visibility and guide feature setup after import or iCloud sync (@abue-ammar)
+- **PR #2122** (2026-12-15): Add more SF Symbols for Quicklinks and Custom Commands (@abue-ammar)
+- **PR #2121** (2026-12-15): Allow fractional percentages in custom window sizes (@abue-ammar)
+- **PR #2120** (2026-12-15): Show where to select Full Disk Access on macOS 27.3 (@abue-ammar)
+- **PR #2119** (2026-12-15): Clear stale file results and recheck protected items before moving them to Trash (@abue-ammar)
 
 ---
 
@@ -1918,34 +1981,65 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Enhance sidebar functionality and integrate custom icons for improved UI
+## X. Retry a release only after GitHub fails to acquire a Mac
 
 **RULE**:
-When implementing operations in `website/next.config.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in abue-ammar/tinycast. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/macos-fallback.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in abue-ammar/tinycast. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fc3eb71a`: Enhance sidebar functionality and integrate custom icons for improved UI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3343352`: Retry a release only after GitHub fails to acquire a Mac. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `website/next.config.mjs`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/macos-fallback.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-  turbopack: {
-    // Fumadocs' own icons, drawn from the site's icon pack instead of lucide.
-    resolveAlias: { "lucide-react": "./src/components/ui/fumadocs-icons.tsx" },
-  },
+    types: [completed]
+  retry:
+      github.event_name == 'workflow_run' && github.run_attempt == '1' &&
+      vars.MACOS_FALLBACK == 'groundbox-macos' &&
+      github.event.workflow_run.conclusion == 'failure'
+      checks: read
+    timeout-minutes: 2
+            const { data } = await actions.listJobsForWorkflowRunAttempt({ ...params, attempt_number: 1 })
+            const [job] = data.jobs
+            if (data.total_count !== 1 || job?.name !== 'build' || job.labels?.join() !== 'xcode-27') return
+            if (job.head_sha !== run.head_sha || job.status !== 'completed' || job.conclusion !== 'cancelled') return
+            if (![0, null].includes(job.runner_id) || !['', null].includes(job.runner_name) || job.steps?.length !== 0) return
+            // GitHub marks the job cancelled even though the workflow failed to acquire a runner.
+            const { data: annotations } = await github.rest.checks.listAnnotations({ ...context.repo, check_run_id: job.id })
+            const noRunner = 'The job was not acquired by Runner of type hosted even after multiple attempts'
+            if (!annotations.some(a => a.annotation_level === 'failure' && a.message === noRunner)) return
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    types: [requested, completed]
+  watch:
+      github.event_name == 'workflow_run' && vars.MACOS_FALLBACK == 'groundbox-macos' &&
+      (github.event.action == 'requested' || github.event.workflow_run.conclusion == 'failure')
+    timeout-minutes: 11
+            const sleep = ms => new Promise(resolve => setTimeout(resolve, ms))
+            const queueLimit = 3 * 60 * 1000
+            async function unassignedJob() {
+              const { data } = await actions.listJobsForWorkflowRunAttempt({ ...params, attempt_number: 1 })
+              if (data.total_count === 0) return null
+              const [job] = data.jobs
+              if (data.total_count !== 1 || job?.name !== 'build' || job.labels?.join() !== 'xcode-27') return
+              // GitHub can populate started_at even when no runner ever picked up the job.
+              if (![0, null].includes(job.runner_id) || !['', null].includes(job.runner_name)) return
+              if (job.steps?.length !== 0) return
+              return job
+            }
+            async function currentRun() {
+              const { data } = await actions.getWorkflowRun(params)
+              if (data.run_attempt === 1 && data.head_sha === run.head_sh
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fc3eb71a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3343352` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

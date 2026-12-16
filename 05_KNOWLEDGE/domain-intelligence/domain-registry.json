@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T06:12:45.317Z",
+  "last_updated": "2026-12-16T06:26:21.300Z",
   "total_records": 4169,
   "domains": {
     "A": {
@@ -29969,8 +29969,8 @@
       "title": "Research & Knowledge Intelligence: reflection/Beam-1.0-501B-A23B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reflection-beam-1-0-501b-a23b-research-knowledge-intelligence-reflection-beam.md",
       "repository": "reflection/Beam-1.0-501B-A23B",
-      "content_hash": "372244ed9095c552be7d7ed313f0052e47a247a2e2eff552332b0f529d474957",
-      "created_at": "2026-12-08T03:44:15.299Z"
+      "content_hash": "f29c11809265f9894f3103ca3da5ddf6a89b93eaa978fdff28c10ffd6d21a406",
+      "created_at": "2026-12-16T06:26:03.155Z"
     },
     "domain_intelligence-architecture-intelligence-dalance-procs-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dalance-procs-core-invariants",
@@ -30005,8 +30005,8 @@
       "title": "Research & Knowledge Intelligence: hf-reflection-beam-1.0-501b-a23b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reflection-beam-1-0-501b-a23b-learnings-research-knowledge-intelligence-hf-re.md",
       "repository": "hf-reflection-beam-1.0-501b-a23b-learnings",
-      "content_hash": "6d142a4180955a5113cee4b40f21c3ef3018be5ae61ecb00743f909ffbc9857b",
-      "created_at": "2026-12-08T03:44:35.149Z"
+      "content_hash": "1a40245d5e2db6f418e4f94ba6fbcd389e43b75d8c1a5d3df676bd08b13df6cd",
+      "created_at": "2026-12-16T06:26:17.182Z"
     },
     "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-reanimated-lea": {
       "record_id": "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-reanimated-lea",
@@ -41378,8 +41378,8 @@
       "title": "Design Intelligence: abue-ammar/tinycast Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-design-intelligence-abue-ammar-tinycast-core-invariants.md",
       "repository": "abue-ammar/tinycast",
-      "content_hash": "b166b68da780cb7eabdf3c5b7a4a3c4c92af35843459fed310b91edd02687f1b",
-      "created_at": "2026-12-09T07:35:14.103Z"
+      "content_hash": "3bed5c3135d0772e6a76dfa5243efe73ad96f6652f5007421325b547eddb87e8",
+      "created_at": "2026-12-16T06:26:10.460Z"
     },
     "domain_intelligence-design-intelligence-abue-ammar-tinycast-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-abue-ammar-tinycast-learnings-core-invariants",
@@ -41387,8 +41387,8 @@
       "title": "Design Intelligence: abue-ammar-tinycast-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-learnings-design-intelligence-abue-ammar-tinycast-learnings-.md",
       "repository": "abue-ammar-tinycast-learnings",
-      "content_hash": "cd02bfc2a862a878b0c6f1ae90372e5fb88229d6c0e3e3318461760856b1d855",
-      "created_at": "2026-12-09T07:35:29.078Z"
+      "content_hash": "dd5832869e95f993c19290e335ee6bc2e999f3732a6954e9e497b54f0daf80a0",
+      "created_at": "2026-12-16T06:26:21.300Z"
     },
     "domain_intelligence-architecture-intelligence-sfu-db-connector-x-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sfu-db-connector-x-core-invariants",
@@ -72684,8 +72684,8 @@
       "title": "Research & Knowledge Intelligence: lapce/lapce Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-lapce-lapce-research-knowledge-intelligence-lapce-lapce-core-invariants.md",
       "repository": "lapce/lapce",
-      "content_hash": "ced298a71d104de1759e5eef1d93af5ab1f24a83a4bb09e5e04bc3fc840bcd0d",
-      "created_at": "2026-12-14T18:50:10.485Z"
+      "content_hash": "1a09d6435934c5f53b6ca573c45f7b4953ddc41ac15fcc6ba98f7b5b7106c84a",
+      "created_at": "2026-12-16T06:26:05.193Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lapce-lapce-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lapce-lapce-learnings-core-invariants",
@@ -72693,8 +72693,8 @@
       "title": "Research & Knowledge Intelligence: lapce-lapce-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-lapce-lapce-learnings-research-knowledge-intelligence-lapce-lapce-learnings-core.md",
       "repository": "lapce-lapce-learnings",
-      "content_hash": "c2abceffdc436b577c3abaf67166399ae76310d0baeac5724a6ec06e0895b79e",
-      "created_at": "2026-12-14T18:50:28.714Z"
+      "content_hash": "540b19fa64aef6fab4e2ba7f1b0a85b1fac111943042b395d35483d19fcb3aae",
+      "created_at": "2026-12-16T06:26:15.947Z"
     },
     "domain_intelligence-quality-verification-intelligence-mohamedrejeb-calf-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-mohamedrejeb-calf-core-invariants",

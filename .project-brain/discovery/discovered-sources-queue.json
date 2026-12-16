@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T06:12:42.254Z",
+  "updated_at": "2026-12-16T06:26:20.325Z",
   "stats": {
-    "total_discovered": 19145,
-    "approved_pending_harvest": 18206,
+    "total_discovered": 19160,
+    "approved_pending_harvest": 18221,
     "harvested_count": 0,
     "rejected_count": 939,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18164,
-      "OFFICIAL_DOCUMENTATION": 559,
+      "COMMUNITY_AND_EXPERT": 18178,
+      "OFFICIAL_DOCUMENTATION": 560,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
       "SECURITY_ADVISORIES": 153,
@@ -414647,6 +414647,336 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kianuni-erosion-cn-learnings.md",
         "fileName": "kianuni-erosion-cn-learnings.md"
+      }
+    },
+    "SRC-315474F6D254": {
+      "id": "SRC-315474F6D254",
+      "url": "https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a",
+      "title": "https://github.com/lapce/floem?rev=5045e2073ec6a4ecb622a55a7bc0100e505c891a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T06:26:14.623Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lapce-lapce-learnings.md",
+        "fileName": "lapce-lapce-learnings.md"
+      }
+    },
+    "SRC-21E49ABAEC52": {
+      "id": "SRC-21E49ABAEC52",
+      "url": "https://github.com/lapce/floem?rev=50",
+      "title": "https://github.com/lapce/floem?rev=50",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T06:26:14.923Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lapce-lapce-learnings.md",
+        "fileName": "lapce-lapce-learnings.md"
+      }
+    },
+    "SRC-54C93E26475F": {
+      "id": "SRC-54C93E26475F",
+      "url": "https://github.com/abue-ammar/tinycast/discussions/2096",
+      "title": "https://github.com/abue-ammar/tinycast/discussions/2096",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T06:26:17.833Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
+      }
+    },
+    "SRC-5C46FC76095B": {
+      "id": "SRC-5C46FC76095B",
+      "url": "https://github.com/user-attachments/assets/9069f800-e4b6-4e47-b464-ee9251e9220d",
+      "title": "https://github.com/user-attachments/assets/9069f800-e4b6-4e47-b464-ee9251e9220d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T06:26:18.039Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
+      }
+    },
+    "SRC-D10DD9BFEA8B": {
+      "id": "SRC-D10DD9BFEA8B",
+      "url": "https://github.com/user-attachments/assets/91a0c64c-bef3-4881-9d94-85a0414b3bcd",
+      "title": "https://github.com/user-attachments/assets/91a0c64c-bef3-4881-9d94-85a0414b3bcd",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T06:26:18.269Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
+      }
+    },
+    "SRC-8583B52FF30C": {
+      "id": "SRC-8583B52FF30C",
+      "url": "https://github.com/user-attachments/assets/507f6c3d-ecd7-4a1f-86a4-ca6a5d10058b",
+      "title": "https://github.com/user-attachments/assets/507f6c3d-ecd7-4a1f-86a4-ca6a5d10058b",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T06:26:18.465Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
+      }
+    },
+    "SRC-2750915E3B96": {
+      "id": "SRC-2750915E3B96",
+      "url": "https://github.com/user-attachments/assets/07f9bc35-c82b-4b70-a09c-bc84ba0cb7cc",
+      "title": "https://github.com/user-attachments/assets/07f9bc35-c82b-4b70-a09c-bc84ba0cb7cc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T06:26:18.661Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
+      }
+    },
+    "SRC-0FACB51C7CF4": {
+      "id": "SRC-0FACB51C7CF4",
+      "url": "https://github.com/abue-ammar",
+      "title": "https://github.com/abue-ammar",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T06:26:18.869Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
+      }
+    },
+    "SRC-4E191C902875": {
+      "id": "SRC-4E191C902875",
+      "url": "https://github.com/abue-ammar/tinycast/discussions/2105",
+      "title": "https://github.com/abue-ammar/tinycast/discussions/2105",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T06:26:19.100Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
+      }
+    },
+    "SRC-6763F2801F45": {
+      "id": "SRC-6763F2801F45",
+      "url": "https://github.com/user-attachments/assets/51f94454-c4bd-4d3a-aa8e-5f570cd3c08d",
+      "title": "https://github.com/user-attachments/assets/51f94454-c4bd-4d3a-aa8e-5f570cd3c08d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T06:26:19.296Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
+      }
+    },
+    "SRC-AD458BD359D1": {
+      "id": "SRC-AD458BD359D1",
+      "url": "https://github.com/abue-ammar/tinycast/blob/main/CODE_OF_CONDUCT.md",
+      "title": "https://github.com/abue-ammar/tinycast/blob/main/CODE_OF_CONDUCT.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T06:26:19.495Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
+      }
+    },
+    "SRC-3E098872008E": {
+      "id": "SRC-3E098872008E",
+      "url": "https://groundbox.dev/docs/ci",
+      "title": "https://groundbox.dev/docs/ci",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T06:26:19.704Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
+      }
+    },
+    "SRC-1F64E53AC09B": {
+      "id": "SRC-1F64E53AC09B",
+      "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs",
+      "title": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T06:26:19.931Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
+      }
+    },
+    "SRC-9766E91E67A5": {
+      "id": "SRC-9766E91E67A5",
+      "url": "https://example.com/pages/?q=",
+      "title": "https://example.com/pages/?q=",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T06:26:20.126Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
+      }
+    },
+    "SRC-775BF8FAE3AE": {
+      "id": "SRC-775BF8FAE3AE",
+      "url": "https://example.com/pages/?q=%7Bargument",
+      "title": "https://example.com/pages/?q=%7Bargument",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T06:26:20.325Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
+        "fileName": "abue-ammar-tinycast-learnings.md"
       }
     }
   }

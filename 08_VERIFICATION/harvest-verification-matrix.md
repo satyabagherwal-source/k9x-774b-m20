@@ -19328,3 +19328,6 @@
 | `CYCLE-20261216-X2CB` | `2026-12-16T05:56:54.683Z` | `Checkmarx/kics` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14325` | Yes (`cf23e291...`) |
 | `CYCLE-20261216-H1H5` | `2026-12-16T06:12:26.681Z` | `meta-models/Muse-Spark-Open-816B-A42B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings.md` | Yes (`903250ff...`) |
 | `CYCLE-20261216-H7N4` | `2026-12-16T06:12:34.672Z` | `Kianuni/Erosion-CN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14326` | Yes (`ac2b9cb3...`) |
+| `CYCLE-20261216-YJ16` | `2026-12-16T06:26:02.586Z` | `reflection/Beam-1.0-501B-A23B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-reflection-beam-1.0-501b-a23b-learnings.md` | Yes (`d9be0e62...`) |
+| `CYCLE-20261216-YKBY` | `2026-12-16T06:26:04.270Z` | `lapce/lapce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14327` | Yes (`2ad307cd...`) |
+| `CYCLE-20261216-YOEG` | `2026-12-16T06:26:09.544Z` | `abue-ammar/tinycast` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14328` | Yes (`3a900479...`) |

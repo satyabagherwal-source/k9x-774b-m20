@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T06:12:45.317Z",
+  "last_updated": "2026-12-16T06:26:21.673Z",
   "total_verified_learnings": 9330,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36437,
+  "total_items": 36441,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -294476,7 +294476,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
       "source_version": "hf-reflection-beam-1.0-501b-a23b",
-      "content_hash": "644d7fb126ca59ca0057d59f2c448475efe4d4be082e8661952828905cd76406",
+      "content_hash": "d9be0e622529b264a29669c2ade060ca9623cf70c7b447e8ae5a9196e96b858b",
       "dossier_path": "07_PROJECT_LEARNING/hf-reflection-beam-1.0-501b-a23b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-reflection-beam-1.0-501b-a23b-learnings.md",
       "promoted_rules": [],
@@ -294485,7 +294485,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T03:44:14.615Z",
+      "verified_at": "2026-12-16T06:26:02.115Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -294502,9 +294502,9 @@
       "title": "Research & Knowledge Intelligence: reflection/Beam-1.0-501B-A23B Core Invariants",
       "repository": "reflection/Beam-1.0-501B-A23B",
       "source_version": "hf-reflection-beam-1.0-501b-a23b",
-      "content_hash": "f2b4e65dee3059e2ae1001e37bf4372979fb112a7d13f14a92eed1dbcf99dfb7",
+      "content_hash": "f29c11809265f9894f3103ca3da5ddf6a89b93eaa978fdff28c10ffd6d21a406",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T16:36:46.155Z"
+      "persisted_at": "2026-12-16T06:26:03.155Z"
     },
     "learn-github-dalance-procs": {
       "learning_id": "learn-github-dalance-procs",
@@ -294705,9 +294705,9 @@
       "title": "Research & Knowledge Intelligence: hf-reflection-beam-1.0-501b-a23b-learnings Core Invariants",
       "repository": "hf-reflection-beam-1.0-501b-a23b-learnings",
       "source_version": "HEAD",
-      "content_hash": "6d142a4180955a5113cee4b40f21c3ef3018be5ae61ecb00743f909ffbc9857b",
+      "content_hash": "1a40245d5e2db6f418e4f94ba6fbcd389e43b75d8c1a5d3df676bd08b13df6cd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T03:44:35.149Z"
+      "persisted_at": "2026-12-16T06:26:17.182Z"
     },
     "candidate_directive-layoutanimations-keep-ancestor-opacity-and-clipping-during-shared-element-tran": {
       "item_id": "candidate_directive-layoutanimations-keep-ancestor-opacity-and-clipping-during-shared-element-tran",
@@ -319261,8 +319261,8 @@
       "slug": "lapce-lapce",
       "platform": "github",
       "source_url": "https://github.com/lapce/lapce",
-      "source_version": "a2c553f9",
-      "content_hash": "f27eacc35c1db74e1fc33a3966a2644ffc6fb1926c65302f597f4f69e1d42610",
+      "source_version": "0a4078d3",
+      "content_hash": "2ad307cdf50180ba12e77f63c5c553e9ec85963215ff8ea8e63a06724e3f7b44",
       "dossier_path": "07_PROJECT_LEARNING/lapce-lapce-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lapce-lapce-learnings.md",
       "promoted_rules": [
@@ -319285,6 +319285,11 @@
           "number": 14030,
           "title": "Update floem for the macOS titlebar, scroll bars and svg colours",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14327,
+          "title": "Update floem to parley 0.14 and the platform UI font, and centre capitals in fix",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -319292,7 +319297,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T18:50:09.133Z",
+      "verified_at": "2026-12-16T06:26:03.793Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -319346,10 +319351,10 @@
       "relative_path": "08_VERIFICATION/lapce-lapce-verification-protocol-empirical-defect-shield-for-lapce-lapce.md",
       "title": "Verification Protocol: Empirical Defect Shield for lapce/lapce",
       "repository": "lapce/lapce",
-      "source_version": "a2c553f9",
-      "content_hash": "f41d4d61c0ae5a4d07c88f20e93f523d9e486738678ec63d8e7138eda78a99d9",
+      "source_version": "0a4078d3",
+      "content_hash": "45090be0ee64736b17609e94f5a964a5f1e40fa8b9645cbae3d8bbcfe6284268",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:50:10.917Z"
+      "persisted_at": "2026-12-16T06:26:05.665Z"
     },
     "rule-9447": {
       "learning_id": "rule-9447",
@@ -319435,9 +319440,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lapce-lapce-learnings",
       "repository": "lapce-lapce-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9496b211cf13077d70fc52f8f2452da1dda48bb51585189e6fc8b8d5d70427c",
+      "content_hash": "182c23ce268151a610f3fe69c5bb7e67890e4b1a370139a4cb209fe3d782434d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:50:29.080Z"
+      "persisted_at": "2026-12-16T06:26:16.320Z"
     },
     "candidate_directive-scheduler-add-listpeers-and-paginate-listpeers-and-listhosts": {
       "item_id": "candidate_directive-scheduler-add-listpeers-and-paginate-listpeers-and-listhosts",
@@ -340817,8 +340822,8 @@
       "slug": "abue-ammar-tinycast",
       "platform": "github",
       "source_url": "https://github.com/abue-ammar/tinycast",
-      "source_version": "fc3eb71a",
-      "content_hash": "24f3552b2ec9f5fcd53f08bc28d468106c2bdf24554b886b27e0930b3cc148ac",
+      "source_version": "ec1dd17d",
+      "content_hash": "3a900479893c40b9b99a128c178dddbbf45e954278bdbf9aac72fa91bfe70754",
       "dossier_path": "07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/abue-ammar-tinycast-learnings.md",
       "promoted_rules": [
@@ -340856,6 +340861,11 @@
           "number": 13079,
           "title": "Enhance sidebar functionality and integrate custom icons for improved UI",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14328,
+          "title": "Retry a release only after GitHub fails to acquire a Mac",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -340863,7 +340873,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T07:35:13.188Z",
+      "verified_at": "2026-12-16T06:26:09.093Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -340905,10 +340915,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-abue-ammar-tinycast-design-intelligence-abue-ammar-tinycast-core-invariants.md",
       "title": "Design Intelligence: abue-ammar/tinycast Core Invariants",
       "repository": "abue-ammar/tinycast",
-      "source_version": "fc3eb71a",
-      "content_hash": "b166b68da780cb7eabdf3c5b7a4a3c4c92af35843459fed310b91edd02687f1b",
+      "source_version": "ec1dd17d",
+      "content_hash": "3bed5c3135d0772e6a76dfa5243efe73ad96f6652f5007421325b547eddb87e8",
       "domain_letter": "F",
-      "persisted_at": "2026-12-09T07:35:14.103Z"
+      "persisted_at": "2026-12-16T06:26:10.460Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast",
@@ -340917,10 +340927,10 @@
       "relative_path": "08_VERIFICATION/abue-ammar-tinycast-verification-protocol-empirical-defect-shield-for-abue-ammar.md",
       "title": "Verification Protocol: Empirical Defect Shield for abue-ammar/tinycast",
       "repository": "abue-ammar/tinycast",
-      "source_version": "fc3eb71a",
-      "content_hash": "7eb5fd31774faa286eea76274e9c5b55dcf0c46cce8bc8accee4fd1c3a9d62a7",
+      "source_version": "ec1dd17d",
+      "content_hash": "e77f027db22915385a104d921e043319316008f335b1d0918c8cfce54141e1b0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T07:35:14.351Z"
+      "persisted_at": "2026-12-16T06:26:10.927Z"
     },
     "candidate_directive-calendar-stop-re-checking-access-every-minute-without-a-grant": {
       "item_id": "candidate_directive-calendar-stop-re-checking-access-every-minute-without-a-grant",
@@ -340942,9 +340952,9 @@
       "title": "Design Intelligence: abue-ammar-tinycast-learnings Core Invariants",
       "repository": "abue-ammar-tinycast-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd02bfc2a862a878b0c6f1ae90372e5fb88229d6c0e3e3318461760856b1d855",
+      "content_hash": "dd5832869e95f993c19290e335ee6bc2e999f3732a6954e9e497b54f0daf80a0",
       "domain_letter": "F",
-      "persisted_at": "2026-12-09T07:35:29.078Z"
+      "persisted_at": "2026-12-16T06:26:21.300Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-abue-ammar-tinycast-learnings",
@@ -340954,9 +340964,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for abue-ammar-tinycast-learnings",
       "repository": "abue-ammar-tinycast-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c7a2165050cff34a059ffa8a03ffb62434264db820a05d9175e375112daeb56",
+      "content_hash": "a9ba93272e3199c7f007f825b6eac10abecc6a20cd7f2dedfacb63a83c9910e5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-09T07:35:29.343Z"
+      "persisted_at": "2026-12-16T06:26:21.673Z"
     },
     "rule-9924": {
       "learning_id": "rule-9924",
@@ -499447,10 +499457,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-lapce-lapce-research-knowledge-intelligence-lapce-lapce-core-invariants.md",
       "title": "Research & Knowledge Intelligence: lapce/lapce Core Invariants",
       "repository": "lapce/lapce",
-      "source_version": "a2c553f9",
-      "content_hash": "ced298a71d104de1759e5eef1d93af5ab1f24a83a4bb09e5e04bc3fc840bcd0d",
+      "source_version": "0a4078d3",
+      "content_hash": "1a09d6435934c5f53b6ca573c45f7b4953ddc41ac15fcc6ba98f7b5b7106c84a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T18:50:10.485Z"
+      "persisted_at": "2026-12-16T06:26:05.193Z"
     },
     "rule-14031": {
       "learning_id": "rule-14031",
@@ -499486,9 +499496,9 @@
       "title": "Research & Knowledge Intelligence: lapce-lapce-learnings Core Invariants",
       "repository": "lapce-lapce-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2abceffdc436b577c3abaf67166399ae76310d0baeac5724a6ec06e0895b79e",
+      "content_hash": "540b19fa64aef6fab4e2ba7f1b0a85b1fac111943042b395d35483d19fcb3aae",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T18:50:28.714Z"
+      "persisted_at": "2026-12-16T06:26:15.947Z"
     },
     "rule-14032": {
       "learning_id": "rule-14032",
@@ -510113,6 +510123,58 @@
       "content_hash": "f196668e267aae77235a450909167980f08922f3511b5149bc83523512572930",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T06:12:42.643Z"
+    },
+    "rule-14327": {
+      "learning_id": "rule-14327",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14327,
+      "title": "Update floem to parley 0.14 and the platform UI font, and centre capitals in fix",
+      "source_url": "https://github.com/lapce/lapce",
+      "source_version": "0a4078d3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T06:26:03.793Z"
+    },
+    "candidate_directive-update-floem-to-parley-0-14-and-the-platform-ui-font-and-centre-capitals-in-fix": {
+      "item_id": "candidate_directive-update-floem-to-parley-0-14-and-the-platform-ui-font-and-centre-capitals-in-fix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YT10-update-floem-to-parley-0-14-and-the-platform-ui-font-and-centre-capitals-in-fix.md",
+      "title": "Update floem to parley 0.14 and the platform UI font, and centre capitals in fix",
+      "repository": "lapce-lapce-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a28bc72998ea7aabe991b9a812083e02eedccf2f2c6c05fe900fc3ab69578efc",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-16T06:26:15.541Z"
+    },
+    "rule-14328": {
+      "learning_id": "rule-14328",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14328,
+      "title": "Retry a release only after GitHub fails to acquire a Mac",
+      "source_url": "https://github.com/abue-ammar/tinycast",
+      "source_version": "ec1dd17d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T06:26:09.093Z"
+    },
+    "candidate_directive-retry-a-release-only-after-github-fails-to-acquire-a-mac": {
+      "item_id": "candidate_directive-retry-a-release-only-after-github-fails-to-acquire-a-mac",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YX66-retry-a-release-only-after-github-fails-to-acquire-a-mac.md",
+      "title": "Retry a release only after GitHub fails to acquire a Mac",
+      "repository": "abue-ammar-tinycast-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cf550f862a3a6068730792f594c6fcae98167b84d9535bd27c0d2aefb3fa72c9",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-16T06:26:20.911Z"
     }
   },
   "ai-builder-brain": {
