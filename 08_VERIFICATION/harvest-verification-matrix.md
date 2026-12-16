@@ -19545,3 +19545,6 @@
 | `CYCLE-20261216-ZFUV` | `2026-12-16T21:50:32.455Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14487` | Yes (`97386bf5...`) |
 | `CYCLE-20261216-ZJC0` | `2026-12-16T21:50:36.960Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`fb04b1a8...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T21:51:21.559Z` | `kgateway-dev-kgateway` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-8DCD5E09` [Domain K] | Yes (`056573fc...`) |
+| `CYCLE-20261216-G8DZ` | `2026-12-16T22:03:35.927Z` | `AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings.md` | Yes (`33871397...`) |
+| `CYCLE-20261216-GA8Z` | `2026-12-16T22:03:38.339Z` | `wasm-bindgen/wasm-pack` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/wasm-bindgen-wasm-pack-learnings.md` | Yes (`88a49ca5...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T22:04:21.814Z` | `wasm-bindgen-wasm-pack` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-A056FC3F` [Domain H] | Yes (`0a7f7b5f...`) |

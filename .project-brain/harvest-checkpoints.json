@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T21:50:36.979Z",
+  "last_updated": "2026-12-16T22:03:38.454Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7296,14 +7296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wasm-bindgen-wasm-pack",
-      "content_hash": "3c0a9e088ed9a5519f168579e337cc367e4db523ecb55147696df5b4599bc524",
-      "verified_at": "2026-11-12T05:27:03.243Z",
+      "content_hash": "88a49ca5f8f06b8a6f0c8f0a450ded7d2ee83c2880fbbea54677d832703146e0",
+      "verified_at": "2026-12-16T22:03:38.453Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-12T05:27:03.243Z"
+      "last_updated": "2026-12-16T22:03:38.453Z"
     },
     "software-mansion/react-native-gesture-handler": {
       "repository": "software-mansion/react-native-gesture-handler",
@@ -17706,14 +17706,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
-      "content_hash": "e3f236a42c54e30692b83b976b75e5d7a8803aff48d6c6b12582cf44107df9c6",
-      "verified_at": "2026-12-08T18:04:57.983Z",
+      "content_hash": "33871397b2eb09270b03ebd227a53cd7fcbfff872311949f73a37f5da0f56794",
+      "verified_at": "2026-12-16T22:03:35.951Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T18:04:57.983Z"
+      "last_updated": "2026-12-16T22:03:35.951Z"
     },
     "alfa546/Crawler": {
       "repository": "alfa546/Crawler",

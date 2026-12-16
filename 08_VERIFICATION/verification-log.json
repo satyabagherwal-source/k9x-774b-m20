@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261214-I4T1",
-    "timestamp": "2026-12-14T22:29:43.765Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "0762edc9a47d0a78b6bfd08d2164fadd8d6c67f996866d13d0d0ccbca7f2b05a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261214-I7PJ",
-    "timestamp": "2026-12-14T22:29:47.527Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "2678881b275f09941f86769c3e9df68b575ad08851e75bd368d41b8d1f30591a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261214-XGP3",
     "timestamp": "2026-12-14T22:41:39.015Z",
     "repository": "metalbear-co/mirrord",
@@ -7492,6 +7462,36 @@
     "contentHash": "fb04b1a8be43dfcce92a7b2ed122f879d04c90f3f1de55727712b20fa993f5f0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-G8DZ",
+    "timestamp": "2026-12-16T22:03:35.927Z",
+    "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
+    "contentHash": "33871397b2eb09270b03ebd227a53cd7fcbfff872311949f73a37f5da0f56794",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-GA8Z",
+    "timestamp": "2026-12-16T22:03:38.339Z",
+    "repository": "wasm-bindgen/wasm-pack",
+    "learningId": "learn-github-wasm-bindgen-wasm-pack",
+    "contentHash": "88a49ca5f8f06b8a6f0c8f0a450ded7d2ee83c2880fbbea54677d832703146e0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -4783,10 +4783,10 @@
     "repository": "wasm-bindgen/wasm-pack",
     "platform": "github",
     "sourceUrl": "https://github.com/wasm-bindgen/wasm-pack",
-    "sourceVersion": "c262c330",
+    "sourceVersion": "2071114c",
     "license": "Apache-2.0",
-    "contentHash": "3c0a9e088ed9a5519f168579e337cc367e4db523ecb55147696df5b4599bc524",
-    "lastHarvestedAt": "2026-11-12T05:27:03.232Z",
+    "contentHash": "88a49ca5f8f06b8a6f0c8f0a450ded7d2ee83c2880fbbea54677d832703146e0",
+    "lastHarvestedAt": "2026-12-16T22:03:38.344Z",
     "learningId": "learn-github-wasm-bindgen-wasm-pack"
   },
   "software-mansion-react-native-gesture-handler": {
@@ -11765,8 +11765,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
     "sourceVersion": "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "e3f236a42c54e30692b83b976b75e5d7a8803aff48d6c6b12582cf44107df9c6",
-    "lastHarvestedAt": "2026-12-08T18:04:57.975Z",
+    "contentHash": "33871397b2eb09270b03ebd227a53cd7fcbfff872311949f73a37f5da0f56794",
+    "lastHarvestedAt": "2026-12-16T22:03:35.933Z",
     "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf"
   },
   "alfa546-crawler": {

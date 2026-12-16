@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T21:01:23.539Z",
+  "updated_at": "2026-12-16T22:04:24.548Z",
   "stats": {
-    "total_discovered": 19450,
-    "approved_pending_harvest": 18500,
+    "total_discovered": 19455,
+    "approved_pending_harvest": 18505,
     "harvested_count": 0,
     "rejected_count": 950,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18463,
+      "COMMUNITY_AND_EXPERT": 18468,
       "OFFICIAL_DOCUMENTATION": 564,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -421280,6 +421280,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rerun-io-rerun-learnings.md",
         "fileName": "rerun-io-rerun-learnings.md"
+      }
+    },
+    "SRC-085AFC0BEAAD": {
+      "id": "SRC-085AFC0BEAAD",
+      "url": "https://crates.io/crates/zip/versions",
+      "title": "https://crates.io/crates/zip/versions",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:04:22.267Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasm-bindgen-wasm-pack-learnings.md",
+        "fileName": "wasm-bindgen-wasm-pack-learnings.md"
+      }
+    },
+    "SRC-459EA45FD0E9": {
+      "id": "SRC-459EA45FD0E9",
+      "url": "https://github.com/wasm-bindgen/wasm-pack.git",
+      "title": "https://github.com/wasm-bindgen/wasm-pack.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:04:23.577Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasm-bindgen-wasm-pack-learnings.md",
+        "fileName": "wasm-bindgen-wasm-pack-learnings.md"
+      }
+    },
+    "SRC-0EDB38B59E85": {
+      "id": "SRC-0EDB38B59E85",
+      "url": "https://github.com/wasm-bindgen/wasm-pack/releases/tag/v0.15.1",
+      "title": "https://github.com/wasm-bindgen/wasm-pack/releases/tag/v0.15.1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:04:24.128Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasm-bindgen-wasm-pack-learnings.md",
+        "fileName": "wasm-bindgen-wasm-pack-learnings.md"
+      }
+    },
+    "SRC-37881D8816ED": {
+      "id": "SRC-37881D8816ED",
+      "url": "https://github.com/wasm-bindgen/wasm-pack/releases/tag/v0.15.2",
+      "title": "https://github.com/wasm-bindgen/wasm-pack/releases/tag/v0.15.2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:04:24.343Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasm-bindgen-wasm-pack-learnings.md",
+        "fileName": "wasm-bindgen-wasm-pack-learnings.md"
+      }
+    },
+    "SRC-93F26FFF2264": {
+      "id": "SRC-93F26FFF2264",
+      "url": "https://googlechromelabs.github.io/chrome-for-testing/LATEST_RELEASE_STABLE",
+      "title": "https://googlechromelabs.github.io/chrome-for-testing/LATEST_RELEASE_STABLE",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T22:04:24.548Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/wasm-bindgen-wasm-pack-learnings.md",
+        "fileName": "wasm-bindgen-wasm-pack-learnings.md"
       }
     }
   }

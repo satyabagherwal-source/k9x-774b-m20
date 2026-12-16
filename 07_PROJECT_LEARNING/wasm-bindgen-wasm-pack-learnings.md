@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/wasm-bindgen-wasm-pack-learnings.md`  
 > **Source**: github ([https://github.com/wasm-bindgen/wasm-pack](https://github.com/wasm-bindgen/wasm-pack))  
-> **Source Version**: `c262c330`  
+> **Source Version**: `2071114c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-12T05:26:51.829Z  
+> **Timestamp**: 2026-12-16T22:03:37.408Z  
 > **Learning ID**: `learn-github-wasm-bindgen-wasm-pack`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/wasm-bindgen-wasm-pack-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/wasm-bindgen/wasm-pack](https://github.com/wasm-bindgen/wasm-pack))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-12T05:26:51.649Z  
+> **Harvest Timestamp**: 2026-12-16T22:03:37.403Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 📦✨ your favorite rust -> wasm workflow tool!
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7306 stars
+- **Stars / Engagement**: 7317 stars
 
 ---
 
@@ -565,8 +565,11 @@ pub fn login(
 - **Issue #1622** (2026-11-02): **Unable to build on Windows anymore**
   *Symptoms*: ## 🐛 Bug description I don't know what happened but for some reason I am unable to build my project anymore, it was working earlier and then all of a sudden it started having issues. I went and did a clean install of Rust just to make sure but I am getting the below error when I try to run `wasm-pack build`.  ``` [INFO]: Checking for the Wasm target... Error: cannot find binary path Caused by: cannot find binary path ```  I was able to get it to work using the command `wasm-pack build -- --target wasm64-unknown-unknown` but I don't want to build it using the wasm64 target.  #### 🤔 Expected Behavior For my project to compile  #### 👟 Steps to reproduce I am not sure how to reproduce this exactly since it happened out of the blue  #### 🌍 Your environment Windows 11 Pro 25HH2 rustc 1.99.1 wasm-pack 0.15.1
 
-- **Issue #1604** (2026-10-20): **`wasm-opt` download fails with "Unrecognized target!" on Windows ARM64, despite binaryen publishing an arm64-windows build**
-  *Symptoms*: ## 🐛 Bug description  wasm-pack build hard-fails on Windows ARM64 when it tries to download wasm-opt:  ``` Error: no prebuilt wasm-opt binaries are available for this platform: Unrecognized target! To disable `wasm-opt`, add `wasm-opt = false` to your package metadata in your `Cargo.toml`. ```  The root cause is in `prebuilt_url_for`. Its (Os, Arch, Tool) match table has no case for `(Os::Windows, Arch::AArch64, _)` at all, so it falls through to `bail!("Unrecognized target!")`  This isn't actually a case of no binary existing as binaryen's own releases already publish an arm64-windows build (e.g. binaryen-version_132-arm64-windows.tar.gz, https://github.com/WebAssembly/binaryen/releases), following the exact same <arch>-<os> naming convention already used for the other entries in this table ("arm64-macos", "x86_64-windows").   Adding:  `(Os::Windows, Arch::AArch64, Tool::WasmOpt) => "arm64-windows",`  to the match table should be sufficient to fix it 
+- **Issue #1608** (2026-12-16): **Can't build most recent published version**
+  *Symptoms*: ## 🐛 Bug description It's not possible to build the crate on the most recent crates.io version. `wasm-pack v0.15.0` depends on `binary-install v0.4.1` that depends on `zip v2`, but [old `zip` versions](https://crates.io/crates/zip/versions) where recently deprecated.  #### 🤔 Expected Behavior It should have built.  #### 👟 Steps to reproduce `cargo install wasm-pack`  #### 🌍 Your environment rustc version: `rustc 1.99.1 (58cf8f9c3 2026-10-13)`
+  **Post-Mortem & Fix Analysis**:
+  > Yikes! zip v3.0.0 has been out since May of last year, and I thought that was the oldest version I'd possibly have a reason to unyank even for two weeks. How long will it take to update to v9? Backports will be best-effort, and I'm already exhausted from all the security fixes that made these yanks necessary in the first place.
+  > I've cloned the repos, made `binary-install` use zip v9.0.4 and everything seems to work fine. I don't work on this project but I think @drager does.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -583,106 +586,99 @@ pub fn login(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c262c330` (2026-11-11)
-**Commit Message**: Install the native Apple Silicon build in init.sh (#1623)
+### Incident Patch 1: `2071114c` (2026-12-16)
+**Commit Message**: Release 0.15.2 (#1634)
 
-* Install the native Apple Silicon build in init.sh
+Co-authored-by: wasm-bindgen-bot[bot] <321648014+wasm-bindgen-bot[bot]@users.noreply.github.com>
 
-The installer script always replaced aarch64-apple-darwin with
-x86_64-apple-darwin, dating back to before wasm-pack shipped a native
-Apple Silicon build. Releases now include aarch64-apple-darwin, so
-install that, and only fall back to x86_64-apple-darwin for older
-versions that don't have it.
-
-Running the x86_64 build under Rosetta also makes wasm-pack download
-the x86_64 wasm-bindgen-test-runner, which in turn spawns safaridriver
-as an x86_64 process. Rosetta then has to translate Safari's WebDriver
-and WebKit frameworks on first launch, so `wasm-pack test --safari`
-times out waiting for the driver on fresh machines such as CI runners.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Add CHANGELOG entry
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Match CHANGELOG link formatting
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Co-authored-by: Guy Bedford <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +14/-0)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -2,6 +2,20 @@
+@@ -2,6 +2,8 @@
  
  ## 🤍 Unreleased
  
-+- ### 🤕 Fixes
++## 🌷 0.15.2
 +
-+  - **Install the native Apple Silicon build with the installer script - [MattiasBuelens], [issue/1442], [pull/1623]**
-+
-+    The `init.sh` installer always installed the x86_64 build of wasm-pack on Apple Silicon Macs,
-+    which then also downloaded x86_64 builds of wasm-bindgen. Under Rosetta, `wasm-pack test --safari`
-+    could time out waiting for safaridriver to start. The installer now installs the
-+    `aarch64-apple-darwin` build, and only falls back to `x86_64-apple-darwin` for older releases
-+    that don't have one.
-+
-+    [issue/1442]: https://github.com/wasm-bindgen/wasm-pack/issues/1442
-+    [pull/1623]: https://github.com/wasm-bindgen/wasm-pack/pull/1623
-+    [MattiasBuelens]: https://github.com/MattiasBuelens
-+
- - ### 🛠️ Maintenance
+ - ### 🤕 Fixes
  
-   - **Bump binary-install from 0.4.1 to 0.6.1 - [drager], [pull/1624]**
+   - **Install the native Apple Silicon build with the installer script - [MattiasBuelens], [issue/1442], [pull/1623]**
 ```
 
-**File**: `docs/_installer/init.sh` (modified, +12/-6)
+**File**: `Cargo.lock` (modified, +1/-1)
 ```diff
-@@ -106,7 +106,18 @@ main() {
+@@ -2094,7 +2094,7 @@ dependencies = [
  
-     ensure mkdir -p "$_dir"
-     downloader "$_url" "$_file"
--    if [ $? != 0 ]; then
-+    _status=$?
-+    if [ $_status != 0 ] && [ "$_arch" = "aarch64-apple-darwin" ]; then
-+        # Older releases don't have a native Apple Silicon build.
-+        # Fall back to the x86_64 build, which runs under Rosetta.
-+        say "no aarch64-apple-darwin build found for $VERSION, falling back to x86_64-apple-darwin"
-+        _arch="x86_64-apple-darwin"
-+        _tardir="wasm-pack-$VERSION-${_arch}"
-+        _url="$UPDATE_ROOT/${_tardir}.tar.gz"
-+        downloader "$_url" "$_file"
-+        _status=$?
-+    fi
-+    if [ $_status != 0 ]; then
-       say "failed to download $_url"
-       say "this may be a standard network error, but it may also indicate"
-       say "that wasm-pack's release process is not working. When in doubt"
-@@ -187,11 +198,6 @@ get_architecture() {
+ [[package]]
+ name = "wasm-pack"
+-version = "0.15.1"
++version = "0.15.2"
+ dependencies = [
+  "anyhow",
+  "assert_cmd",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ [package]
+ name = "wasm-pack"
+ description = "📦✨ your favorite rust -> wasm workflow tool!"
+-version = "0.15.1"
++version = "0.15.2"
+ authors = ["Ashley Williams <ashley666ashley@gmail.com>", "Jesper Håkansson <jesper@jesperh.se>"]
+ repository = "https://github.com/wasm-bindgen/wasm-pack.git"
+ license = "MIT OR Apache-2.0"
+```
+
+**File**: `docs/index.html` (modified, +3/-3)
+```diff
+@@ -42,9 +42,9 @@ <h1><code>wasm-pack</code></h1>
+           <h2>📦✨ your favorite rust -> wasm workflow tool!</h2>
+         </div>
+         <div class="five columns" id="installer">
+-          <a class="button button-primary" href="/wasm-pack/installer">✨ Install wasm-pack 0.15.1 ✨</a>
+-          <p>30 Oct 2026 |
+-            <a href="https://github.com/wasm-bindgen/wasm-pack/releases/tag/v0.15.1">
++          <a class="button button-primary" href="/wasm-pack/installer">✨ Install wasm-pack 0.15.2 ✨</a>
++          <p>16 Dec 2026 |
++            <a href="https://github.com/wasm-bindgen/wasm-pack/releases/tag/v0.15.2">
+               Release Notes
+             </a>
+           </p>
+```
+
+**File**: `npm/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "wasm-pack",
+-  "version": "0.15.1",
++  "version": "0.15.2",
+   "description": "📦✨ your favorite rust -> wasm workflow tool!",
+   "main": "binary.js",
+   "files": [
+```
+
+**File**: `src/test/webdriver/chromedriver.rs` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ use std::path::PathBuf;
  
-     esac
+ // Keep it up to date with each `wasm-pack` release.
+ // https://googlechromelabs.github.io/chrome-for-testing/LATEST_RELEASE_STABLE
+-const DEFAULT_CHROMEDRIVER_VERSION: &str = "156.0.8078.80";
++const DEFAULT_CHROMEDRIVER_VERSION: &str = "159.0.8154.107";
  
--    # See https://github.com/wasm-bindgen/wasm-pack/pull/1088
--    if [ "$_cputype" = "aarch64" ] && [ "$_ostype" = "apple-darwin" ]; then
--        _cputype="x86_64"
--    fi
--
-     _arch="$_cputype-$_ostype"
- 
-     RETVAL="$_arch"
+ const CHROMEDRIVER_LAST_UPDATED_STAMP: &str = "chromedriver_last_updated";
+ const CHROMEDRIVER_VERSION_STAMP: &str = "chromedriver_version";
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1634** (2026-12-16): Release 0.15.2 (@wasm-bindgen-bot[bot])
 - **PR #1625** (2026-11-11): Only run the release workflow for semver tags (@guybedford)
 - **PR #1624** (2026-11-11): chore(deps): Bump binary-install to 0.6.1 (@drager)
 - **PR #1623** (2026-11-11): Install the native Apple Silicon build in init.sh (@MattiasBuelens)
 - **PR #1621** (2026-10-30): Comment on the release PR when a publish waits for approval (@guybedford)
 - **PR #1620** (2026-10-30): Release 0.15.1 (@wasm-bindgen-bot[bot])
-- **PR #1619** (2026-10-30): Download prebuilt wasm-bindgen on Windows ARM64, Linux RISC-V and musl ARM64 hosts (@guybedford)
 
 ---
 
@@ -702,13 +698,13 @@ Co-authored-by: Guy Bedford <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Install the native Apple Silicon build in init.sh (#1623)
+## X. Release 0.15.2
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wasm-bindgen/wasm-pack. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c262c330`: Install the native Apple Silicon build in init.sh (#1623). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2071114c`: Release 0.15.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -716,27 +712,15 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- ### 🤕 Fixes
-
-  - **Install the native Apple Silicon build with the installer script - [MattiasBuelens], [issue/1442], [pull/1623]**
-
-    The `init.sh` installer always installed the x86_64 build of wasm-pack on Apple Silicon Macs,
-    which then also downloaded x86_64 builds of wasm-bindgen. Under Rosetta, `wasm-pack test --safari`
-    could time out waiting for safaridriver to start. The installer now installs the
-    `aarch64-apple-darwin` build, and only falls back to `x86_64-apple-darwin` for older releases
-    that don't have one.
-
-    [issue/1442]: https://github.com/wasm-bindgen/wasm-pack/issues/1442
-    [pull/1623]: https://github.com/wasm-bindgen/wasm-pack/pull/1623
-    [MattiasBuelens]: https://github.com/MattiasBuelens
+## 🌷 0.15.2
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
-// Anti-pattern to NEVER write (induced failure mode):
+// Induced defect failure mode:
 // Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c262c330` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2071114c` are properly handled with clean fallback behavior.
