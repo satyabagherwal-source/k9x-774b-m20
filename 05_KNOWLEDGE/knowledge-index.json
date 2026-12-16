@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T11:13:55.805Z",
+  "last_updated": "2026-12-16T11:39:37.680Z",
   "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36667,
+  "total_items": 36685,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237111,8 +237111,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "6b042f45",
-      "content_hash": "776731f0fb28d5b188927740c0a303c711234ed702ad0558c270d716c353b8cb",
+      "source_version": "3b3bd832",
+      "content_hash": "3278560eb610c32931798c7fb229b79d910cfca7a2d111125a0ca0873dacfb2a",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -237717,7 +237717,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T07:39:50.928Z",
+      "verified_at": "2026-12-16T11:36:49.331Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237759,10 +237759,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6b042f45",
-      "content_hash": "6e06d794259c36157a9c602cc4c7c16af3711522cd070f79ca0636d36da527a8",
+      "source_version": "3b3bd832",
+      "content_hash": "c9fe27be07e70b721a68efc460d0ddd2f2fb8ae7197cd30daf33cfb2a95b5b6e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T07:39:52.275Z"
+      "persisted_at": "2026-12-16T11:36:50.023Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -254500,8 +254500,8 @@
       "slug": "metalbear-co-mirrord",
       "platform": "github",
       "source_url": "https://github.com/metalbear-co/mirrord",
-      "source_version": "6c52343d",
-      "content_hash": "cfb4f075ab30425865ca56a9999a8738161a9c4c50cbe0fdda514a8e6bedbd62",
+      "source_version": "03e8ae34",
+      "content_hash": "3bc36113ba49200a8a08e9c7d5b3436eff7918c2ab21ba3f18995ba64f4a068a",
       "dossier_path": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "promoted_rules": [
@@ -254629,6 +254629,21 @@
           "number": 14059,
           "title": "Add mirrord guides for GitLab CI and Jenkins",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14405,
+          "title": "Dual-Path Symlink Confinement under Host PID Namespaces",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14406,
+          "title": "Task-Bound Async Cancellation Notification Invariance",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14407,
+          "title": "Delimited Boundary Anchoring for Multi-Tenant Header Infiltration",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254636,7 +254651,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T22:41:38.506Z",
+      "verified_at": "2026-12-16T11:38:25.206Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254678,10 +254693,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "repository": "metalbear-co/mirrord",
-      "source_version": "6c52343d",
-      "content_hash": "d780862200adc88f97fef170869439a091400a8479cea325123a096f07ce10b0",
+      "source_version": "03e8ae34",
+      "content_hash": "28f5c4d94591a53cda9b6ce0f9581112cb3909228cd2ec49e1e5700141e49c33",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T22:41:39.893Z"
+      "persisted_at": "2026-12-16T11:38:26.845Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord",
@@ -254690,10 +254705,10 @@
       "relative_path": "08_VERIFICATION/metalbear-co-mirrord-verification-protocol-empirical-defect-shield-for-metalbear.md",
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co/mirrord",
       "repository": "metalbear-co/mirrord",
-      "source_version": "6c52343d",
-      "content_hash": "87f2d4d680a52e3cc97d0ed23ad9c9868596bc29398df950fecde782b38fc396",
+      "source_version": "03e8ae34",
+      "content_hash": "ed176aeafd647bd3155f208482ab59e2340cec352ddc71400ba6ce4c86339795",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T22:41:40.283Z"
+      "persisted_at": "2026-12-16T11:38:27.144Z"
     },
     "learn-github-run-llama-llama_index": {
       "learning_id": "learn-github-run-llama-llama_index",
@@ -254869,9 +254884,9 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "588715782f17f9f2ef9762d5b8aa03103f41e9e861c00e37bcffda3868fd613c",
+      "content_hash": "0f2a8080ecacbfbf66ad651961ad30ff8d7144abd4fada868c9ace95185ff781",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T22:41:54.773Z"
+      "persisted_at": "2026-12-16T11:38:31.382Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings",
@@ -254881,9 +254896,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co-mirrord-learnings",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "a97271a168408f00f2b803174b94a784719b2074e0c2d0e06a6fbe88ced85899",
+      "content_hash": "41e48211db8a75029911732142daa925d6e479e9d7dba415f1ede1af54ee2610",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T22:41:55.159Z"
+      "persisted_at": "2026-12-16T11:38:31.661Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -278832,8 +278847,8 @@
       "slug": "defguard-defguard",
       "platform": "github",
       "source_url": "https://github.com/DefGuard/defguard",
-      "source_version": "09ab542f",
-      "content_hash": "ebb1323a5df3b13ddd45a556b4ca01ccbc37a048d38d7b7a13670db6bb95f100",
+      "source_version": "bbea5838",
+      "content_hash": "0fb20dd8e08c93c2494cb9e2b96e0597126ca31bfcdc75bf370c8d2897ba56c9",
       "dossier_path": "07_PROJECT_LEARNING/defguard-defguard-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/defguard-defguard-learnings.md",
       "promoted_rules": [
@@ -278898,7 +278913,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T15:07:11.755Z",
+      "verified_at": "2026-12-16T11:36:44.288Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278940,10 +278955,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-human-need-intelligence-defguard-defguard-core-invariants.md",
       "title": "Human & Need Intelligence: DefGuard/defguard Core Invariants",
       "repository": "DefGuard/defguard",
-      "source_version": "09ab542f",
-      "content_hash": "269845eb9975ab68b6714d14bf6a47eaa23ca719a60c606e5b73ceeeb98e06a1",
+      "source_version": "bbea5838",
+      "content_hash": "021936b6e2bcb0f95ea56c9988699dc79cdc43b07c16503e96108b746f31c064",
       "domain_letter": "A",
-      "persisted_at": "2026-12-15T15:07:13.162Z"
+      "persisted_at": "2026-12-16T11:36:44.949Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-defguard-defguard": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-defguard-defguard",
@@ -278989,9 +279004,9 @@
       "title": "Human & Need Intelligence: defguard-defguard-learnings Core Invariants",
       "repository": "defguard-defguard-learnings",
       "source_version": "HEAD",
-      "content_hash": "121c9abbd6a96639469dadabcaec7bc15b1bcaf68d7407d9ed76e679fe6d75c5",
+      "content_hash": "e4074f99032acfec2a98099c32a73d5478b605942265a5c27e05a508c479c63b",
       "domain_letter": "A",
-      "persisted_at": "2026-12-15T15:07:26.380Z"
+      "persisted_at": "2026-12-16T11:39:37.680Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-defguard-defguard-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-defguard-defguard-learnings",
@@ -291123,8 +291138,8 @@
       "slug": "apache-zookeeper",
       "platform": "github",
       "source_url": "https://github.com/apache/zookeeper",
-      "source_version": "2b86687b",
-      "content_hash": "882eaf13564c35d3725c85fb05e1be23b3b3e163a205b3ee7111d91cdf54c56d",
+      "source_version": "bec86297",
+      "content_hash": "b9fe6612dc074c1e97fe71dcdffad193abd8a1736c48a3ab12477097fc6faa61",
       "dossier_path": "07_PROJECT_LEARNING/apache-zookeeper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-zookeeper-learnings.md",
       "promoted_rules": [
@@ -291152,6 +291167,11 @@
           "number": 10492,
           "title": "C client) zoo_multi error handling crashes, misreads results, an",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14401,
+          "title": "Bump cross-spawn, minimatch, ws and React Router in /zookeeper-w",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -291159,7 +291179,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T08:44:11.434Z",
+      "verified_at": "2026-12-16T11:36:47.801Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -291201,10 +291221,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-zookeeper-technical-construction-intelligence-apache-zookeeper-core-invar.md",
       "title": "Technical Construction Intelligence: apache/zookeeper Core Invariants",
       "repository": "apache/zookeeper",
-      "source_version": "2b86687b",
-      "content_hash": "9aa6f8886d2ccc49387bb9916987296a3a3170d0661d2aa7e3991ce49f859f6b",
+      "source_version": "bec86297",
+      "content_hash": "8579d0bb3a536a2423cd202cc660410f5b81ae08cfd1e3b88e8f2bde0d9c0974",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T08:44:12.085Z"
+      "persisted_at": "2026-12-16T11:36:48.849Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-zookeeper": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-zookeeper",
@@ -297403,16 +297423,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
       "source_version": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
-      "content_hash": "d4668000aed5979202b8e18f5edbb65eb129e85fc15be5bb72c29bcc3904ac77",
+      "content_hash": "bc0ce822890ce76478fadd6125462ea2c7a6471ce1f764d939670e919b65f106",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14402,
+          "title": "Zero-Copy Aligned Binary Deserialization Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14403,
+          "title": "Numerical Invariant Preservation During Refusal Orthogonalization",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14404,
+          "title": "MoE/Dense Block-Quantization Dynamic Range Safety Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T07:02:02.026Z",
+      "verified_at": "2026-12-16T11:38:12.795Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -513451,6 +513487,236 @@
       "content_hash": "9b58a980ac5115ef2616b602670e5db8b0c40032ca19992dd6a6b6adb15b4bd3",
       "domain_letter": "I",
       "persisted_at": "2026-12-16T11:13:55.159Z"
+    },
+    "rule-14401": {
+      "learning_id": "rule-14401",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14401,
+      "title": "Bump cross-spawn, minimatch, ws and React Router in /zookeeper-w",
+      "source_url": "https://github.com/apache/zookeeper",
+      "source_version": "bec86297",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T11:36:47.801Z"
+    },
+    "candidate_directive-bump-cross-spawn-minimatch-ws-and-react-router-in-zookeeper-w": {
+      "item_id": "candidate_directive-bump-cross-spawn-minimatch-ws-and-react-router-in-zookeeper-w",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-26BG-bump-cross-spawn-minimatch-ws-and-react-router-in-zookeeper-w.md",
+      "title": "Bump cross-spawn, minimatch, ws and React Router in /zookeeper-w",
+      "repository": "apache/zookeeper",
+      "source_version": "bec86297",
+      "content_hash": "9f48caad4f95dc4ca76a7a5b44fa7cbd3b53306f9134119912b05dde706c6731",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T11:36:48.509Z"
+    },
+    "rule-14402": {
+      "learning_id": "rule-14402",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14402,
+      "title": "Zero-Copy Aligned Binary Deserialization Invariant",
+      "source_url": "https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+      "source_version": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T11:38:12.795Z"
+    },
+    "rule-14403": {
+      "learning_id": "rule-14403",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14403,
+      "title": "Numerical Invariant Preservation During Refusal Orthogonalization",
+      "source_url": "https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+      "source_version": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T11:38:12.795Z"
+    },
+    "rule-14404": {
+      "learning_id": "rule-14404",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14404,
+      "title": "MoE/Dense Block-Quantization Dynamic Range Safety Invariant",
+      "source_url": "https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+      "source_version": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T11:38:12.795Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-orcarouter-deepseek-v4-1-flash-1017-ablitera": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-orcarouter-deepseek-v4-1-flash-1017-ablitera",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf-technical-construction-i.md",
+      "title": "Technical Construction Intelligence: orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF Core Invariants",
+      "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+      "source_version": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
+      "content_hash": "035d1f2ebbd1818f5a13cd5ced3027dc08ba2117941392b6ec155f51ec6e22be",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T11:38:13.861Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-orcarouter-deepseek-v4-1-flash": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-orcarouter-deepseek-v4-1-flash",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf-verification-protocol-em.md",
+      "title": "Verification Protocol: Empirical Defect Shield for orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+      "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+      "source_version": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
+      "content_hash": "b030158ee9912949ea0638a95cb590a57b6a846aed94032207a811b10976071e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T11:38:14.221Z"
+    },
+    "rule-14405": {
+      "learning_id": "rule-14405",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14405,
+      "title": "Dual-Path Symlink Confinement under Host PID Namespaces",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "03e8ae34",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T11:38:25.207Z"
+    },
+    "rule-14406": {
+      "learning_id": "rule-14406",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14406,
+      "title": "Task-Bound Async Cancellation Notification Invariance",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "03e8ae34",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T11:38:25.207Z"
+    },
+    "rule-14407": {
+      "learning_id": "rule-14407",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14407,
+      "title": "Delimited Boundary Anchoring for Multi-Tenant Header Infiltration",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "03e8ae34",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T11:38:25.207Z"
+    },
+    "candidate_directive-dual-path-symlink-confinement-under-host-pid-namespaces": {
+      "item_id": "candidate_directive-dual-path-symlink-confinement-under-host-pid-namespaces",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4D00-dual-path-symlink-confinement-under-host-pid-namespaces.md",
+      "title": "Dual-Path Symlink Confinement under Host PID Namespaces",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7cdeeb348e66278eb79ce629531d5bf6d1fed5abe7ce60099e627830b129ffb7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T11:38:30.482Z"
+    },
+    "candidate_directive-task-bound-async-cancellation-notification-invariance": {
+      "item_id": "candidate_directive-task-bound-async-cancellation-notification-invariance",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4D01-task-bound-async-cancellation-notification-invariance.md",
+      "title": "Task-Bound Async Cancellation Notification Invariance",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "90008c5ae4c4933892cadb37990fdf2bb9e57bb3ecaab2166d4e5eb62c4c84f6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T11:38:30.854Z"
+    },
+    "candidate_directive-delimited-boundary-anchoring-for-multi-tenant-header-infiltration": {
+      "item_id": "candidate_directive-delimited-boundary-anchoring-for-multi-tenant-header-infiltration",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4D01-delimited-boundary-anchoring-for-multi-tenant-header-infiltration.md",
+      "title": "Delimited Boundary Anchoring for Multi-Tenant Header Infiltration",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a3d005ac87a345a09cea653dc74a57be17b516e1c31a1e9a08b4042499b803d5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T11:38:31.119Z"
+    },
+    "candidate_directive-zero-copy-aligned-binary-deserialization-invariant": {
+      "item_id": "candidate_directive-zero-copy-aligned-binary-deserialization-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4Z5R-zero-copy-aligned-binary-deserialization-invariant.md",
+      "title": "Zero-Copy Aligned Binary Deserialization Invariant",
+      "repository": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "68a0e2911081847167541eec25d50e1c0d03988e303a9b4594de15785e103378",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T11:38:59.200Z"
+    },
+    "candidate_directive-numerical-invariant-preservation-during-refusal-orthogonalization": {
+      "item_id": "candidate_directive-numerical-invariant-preservation-during-refusal-orthogonalization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4Z5R-numerical-invariant-preservation-during-refusal-orthogonalization.md",
+      "title": "Numerical Invariant Preservation During Refusal Orthogonalization",
+      "repository": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b85b50c331cb03a04ddba13f03d09f312c4f4f798f87842d915e61dd78d69ecf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T11:38:59.612Z"
+    },
+    "candidate_directive-moe-dense-block-quantization-dynamic-range-safety-invariant": {
+      "item_id": "candidate_directive-moe-dense-block-quantization-dynamic-range-safety-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4Z5S-moe-dense-block-quantization-dynamic-range-safety-invariant.md",
+      "title": "MoE/Dense Block-Quantization Dynamic Range Safety Invariant",
+      "repository": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d146c6547d5919b15b85245895bfa1d1232c194c3d49acedce045b8e18887d12",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T11:39:01.168Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-ablit": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-ablit",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf-learnings-technical-cons.md",
+      "title": "Technical Construction Intelligence: hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings Core Invariants",
+      "repository": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a36d9a20cb1645b3f6ef1cffbc6aa9792191c2bd2295ac38f478c23ac79bd202",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T11:39:01.482Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-orcarouter-deepseek-v4-1-fl": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-orcarouter-deepseek-v4-1-fl",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf-learnings-verification-p.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings",
+      "repository": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "03d563192d2b40e2d630aa19d5e8b6928158642975a0468afc347789ff89ee8b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-16T11:39:01.787Z"
     }
   },
   "ai-builder-brain": {

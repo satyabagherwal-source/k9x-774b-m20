@@ -19436,3 +19436,10 @@ Every entry in this ledger must capture:
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `6b30228e` | Multi-dimensional audit evidence | 2026-12-16T11:13:07.681Z |
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `55cd55e0` | Multi-dimensional audit evidence | 2026-12-16T11:13:13.826Z |
 | `learn-dom-k-dd611727` | `project://storybookjs-storybook` | `ad3ad365` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/storybookjs-storybook-learnings.md` | 2026-12-16T11:13:49.878Z |
+| `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `bbea5838` | Multi-dimensional audit evidence | 2026-12-16T11:36:44.602Z |
+| `learn-github-apache-zookeeper` | `https://github.com/apache/zookeeper` | `bec86297` | Multi-dimensional audit evidence | 2026-12-16T11:36:48.173Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `3b3bd832` | Multi-dimensional audit evidence | 2026-12-16T11:36:49.685Z |
+| `learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf` | `https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-16T11:38:13.178Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `03e8ae34` | Multi-dimensional audit evidence | 2026-12-16T11:38:25.595Z |
+| `learn-dom-h-d2269b52` | `project://hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md` | 2026-12-16T11:38:58.754Z |
+| `learn-dom-d-f801af96` | `project://defguard-defguard` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/defguard-defguard-learnings.md` | 2026-12-16T11:39:36.474Z |

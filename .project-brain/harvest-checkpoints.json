@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T11:13:13.836Z",
+  "last_updated": "2026-12-16T11:38:25.603Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "776731f0fb28d5b188927740c0a303c711234ed702ad0558c270d716c353b8cb",
-      "verified_at": "2026-12-16T07:39:51.387Z",
+      "content_hash": "3278560eb610c32931798c7fb229b79d910cfca7a2d111125a0ca0873dacfb2a",
+      "verified_at": "2026-12-16T11:36:49.693Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T07:39:51.387Z"
+      "last_updated": "2026-12-16T11:36:49.693Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3801,14 +3801,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-defguard-defguard",
-      "content_hash": "ebb1323a5df3b13ddd45a556b4ca01ccbc37a048d38d7b7a13670db6bb95f100",
-      "verified_at": "2026-12-15T15:07:12.245Z",
+      "content_hash": "0fb20dd8e08c93c2494cb9e2b96e0597126ca31bfcdc75bf370c8d2897ba56c9",
+      "verified_at": "2026-12-16T11:36:44.617Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T15:07:12.245Z"
+      "last_updated": "2026-12-16T11:36:44.617Z"
     },
     "tamagui/tamagui": {
       "repository": "tamagui/tamagui",
@@ -4641,14 +4641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metalbear-co-mirrord",
-      "content_hash": "cfb4f075ab30425865ca56a9999a8738161a9c4c50cbe0fdda514a8e6bedbd62",
-      "verified_at": "2026-12-14T22:41:39.032Z",
+      "content_hash": "3bc36113ba49200a8a08e9c7d5b3436eff7918c2ab21ba3f18995ba64f4a068a",
+      "verified_at": "2026-12-16T11:38:25.603Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T22:41:39.032Z"
+      "last_updated": "2026-12-16T11:38:25.603Z"
     },
     "openkruise/kruise": {
       "repository": "openkruise/kruise",
@@ -7806,14 +7806,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-zookeeper",
-      "content_hash": "882eaf13564c35d3725c85fb05e1be23b3b3e163a205b3ee7111d91cdf54c56d",
-      "verified_at": "2026-11-25T08:44:11.678Z",
+      "content_hash": "b9fe6612dc074c1e97fe71dcdffad193abd8a1736c48a3ab12477097fc6faa61",
+      "verified_at": "2026-12-16T11:36:48.182Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T08:44:11.678Z"
+      "last_updated": "2026-12-16T11:36:48.182Z"
     },
     "primer/react": {
       "repository": "primer/react",
@@ -16041,14 +16041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
-      "content_hash": "d4668000aed5979202b8e18f5edbb65eb129e85fc15be5bb72c29bcc3904ac77",
-      "verified_at": "2026-12-08T07:02:02.359Z",
+      "content_hash": "bc0ce822890ce76478fadd6125462ea2c7a6471ce1f764d939670e919b65f106",
+      "verified_at": "2026-12-16T11:38:13.185Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T07:02:02.359Z"
+      "last_updated": "2026-12-16T11:38:13.185Z"
     },
     "makecindy/cindy": {
       "repository": "makecindy/cindy",

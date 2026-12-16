@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-16T11:13:49.873Z",
+  "updated_at": "2026-12-16T11:39:36.471Z",
   "statistics": {
-    "total_nodes": 1022,
+    "total_nodes": 1024,
     "total_edges": 365,
     "domain_distribution": {
-      "D": 510,
+      "D": 511,
       "M": 1,
-      "H": 263,
+      "H": 264,
       "J": 31,
       "K": 89,
       "L": 27,
@@ -22777,6 +22777,50 @@
       ],
       "created_at": "2026-12-16T11:13:49.872Z",
       "updated_at": "2026-12-16T11:13:49.872Z"
+    },
+    "DOM-H-D2269B52": {
+      "id": "DOM-H-D2269B52",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "GGUF Tokenizer Special Token Delimiter Parsing Fault (BUG-GGUF-DELIM-01)",
+      "summary": "GGUF conversion script fell back to standard Llama/Byte-Fallback parsing without checking DeepSeek's custom control token IDs defined in `to -> Serializers MUST explicitly generate paired token classification metadata alongside vocabulary lists; implicit token type deduction at runti",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T11:38:31.890Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-16T11:38:58.749Z",
+      "updated_at": "2026-12-16T11:38:58.749Z"
+    },
+    "DOM-D-F801AF96": {
+      "id": "DOM-D-F801AF96",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): DefGuard/defguard",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  \n> **Source**: github ([https://github.com/DefGuard -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  \n> **Source**: github ([https://github.com/DefGuard",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://defguard-defguard/defguard-defguard-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T11:39:02.131Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (defguard-defguard)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-16T11:39:36.471Z",
+      "updated_at": "2026-12-16T11:39:36.471Z"
     }
   },
   "edges": [

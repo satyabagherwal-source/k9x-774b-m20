@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T11:13:54.662Z",
+  "updated_at": "2026-12-16T11:39:37.141Z",
   "stats": {
-    "total_discovered": 19270,
-    "approved_pending_harvest": 18327,
+    "total_discovered": 19272,
+    "approved_pending_harvest": 18329,
     "harvested_count": 0,
     "rejected_count": 943,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18287,
+      "COMMUNITY_AND_EXPERT": 18289,
       "OFFICIAL_DOCUMENTATION": 560,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -417369,6 +417369,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
         "fileName": "prometheus-prometheus-learnings.md"
+      }
+    },
+    "SRC-D6AC5C87467D": {
+      "id": "SRC-D6AC5C87467D",
+      "url": "https://github.com/DefGuard/defguard/blob/stable/2.x/CLA.md",
+      "title": "https://github.com/DefGuard/defguard/blob/stable/2.x/CLA.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T11:39:36.952Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/defguard-defguard-learnings.md",
+        "fileName": "defguard-defguard-learnings.md"
+      }
+    },
+    "SRC-E7C46137C376": {
+      "id": "SRC-E7C46137C376",
+      "url": "https://github.com/DefGuard/defguard/blob/cla-v1/CLA.md",
+      "title": "https://github.com/DefGuard/defguard/blob/cla-v1/CLA.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T11:39:37.141Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/defguard-defguard-learnings.md",
+        "fileName": "defguard-defguard-learnings.md"
       }
     }
   }

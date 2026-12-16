@@ -19403,3 +19403,10 @@
 | `CYCLE-20261216-7PZU` | `2026-12-16T11:13:07.674Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14399` | Yes (`7f7a41ce...`) |
 | `CYCLE-20261216-7UQL` | `2026-12-16T11:13:13.821Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14400` | Yes (`2c8c613a...`) |
 | `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T11:13:49.878Z` | `storybookjs-storybook` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-DD611727` [Domain K] | Yes (`3d894a50...`) |
+| `CYCLE-20261216-23AU` | `2026-12-16T11:36:44.598Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/defguard-defguard-learnings.md` | Yes (`0fb20dd8...`) |
+| `CYCLE-20261216-2621` | `2026-12-16T11:36:48.169Z` | `apache/zookeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14401` | Yes (`b9fe6612...`) |
+| `CYCLE-20261216-2781` | `2026-12-16T11:36:49.681Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`3278560e...`) |
+| `CYCLE-20261216-3ZN8` | `2026-12-16T11:38:13.172Z` | `orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14402, Rule 14403, Rule 14404` | Yes (`bc0ce822...`) |
+| `CYCLE-20261216-4987` | `2026-12-16T11:38:25.591Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14405, Rule 14406, Rule 14407` | Yes (`3bc36113...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T11:38:58.754Z` | `hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-D2269B52` [Domain H] | Yes (`0cfcb445...`) |
+| `CYCLE-2026-12-16-PROJ-EVOLVE` | `2026-12-16T11:39:36.474Z` | `defguard-defguard` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-F801AF96` [Domain D] | Yes (`3eff6be2...`) |

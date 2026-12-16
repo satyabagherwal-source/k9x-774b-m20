@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "6b042f45",
+    "sourceVersion": "3b3bd832",
     "license": "Apache-2.0",
-    "contentHash": "776731f0fb28d5b188927740c0a303c711234ed702ad0558c270d716c353b8cb",
-    "lastHarvestedAt": "2026-12-16T07:39:51.375Z",
+    "contentHash": "3278560eb610c32931798c7fb229b79d910cfca7a2d111125a0ca0873dacfb2a",
+    "lastHarvestedAt": "2026-12-16T11:36:49.685Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2443,10 +2443,10 @@
     "repository": "DefGuard/defguard",
     "platform": "github",
     "sourceUrl": "https://github.com/DefGuard/defguard",
-    "sourceVersion": "09ab542f",
+    "sourceVersion": "bbea5838",
     "license": "NOASSERTION",
-    "contentHash": "ebb1323a5df3b13ddd45a556b4ca01ccbc37a048d38d7b7a13670db6bb95f100",
-    "lastHarvestedAt": "2026-12-15T15:07:12.233Z",
+    "contentHash": "0fb20dd8e08c93c2494cb9e2b96e0597126ca31bfcdc75bf370c8d2897ba56c9",
+    "lastHarvestedAt": "2026-12-16T11:36:44.602Z",
     "learningId": "learn-github-defguard-defguard"
   },
   "tamagui-tamagui": {
@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "6c52343d",
+    "sourceVersion": "03e8ae34",
     "license": "MIT",
-    "contentHash": "cfb4f075ab30425865ca56a9999a8738161a9c4c50cbe0fdda514a8e6bedbd62",
-    "lastHarvestedAt": "2026-12-14T22:41:39.021Z",
+    "contentHash": "3bc36113ba49200a8a08e9c7d5b3436eff7918c2ab21ba3f18995ba64f4a068a",
+    "lastHarvestedAt": "2026-12-16T11:38:25.595Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -5123,10 +5123,10 @@
     "repository": "apache/zookeeper",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/zookeeper",
-    "sourceVersion": "2b86687b",
+    "sourceVersion": "bec86297",
     "license": "Apache-2.0",
-    "contentHash": "882eaf13564c35d3725c85fb05e1be23b3b3e163a205b3ee7111d91cdf54c56d",
-    "lastHarvestedAt": "2026-11-25T08:44:11.660Z",
+    "contentHash": "b9fe6612dc074c1e97fe71dcdffad193abd8a1736c48a3ab12477097fc6faa61",
+    "lastHarvestedAt": "2026-12-16T11:36:48.173Z",
     "learningId": "learn-github-apache-zookeeper"
   },
   "primer-react": {
@@ -10675,8 +10675,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
     "sourceVersion": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "d4668000aed5979202b8e18f5edbb65eb129e85fc15be5bb72c29bcc3904ac77",
-    "lastHarvestedAt": "2026-12-08T07:02:02.351Z",
+    "contentHash": "bc0ce822890ce76478fadd6125462ea2c7a6471ce1f764d939670e919b65f106",
+    "lastHarvestedAt": "2026-12-16T11:38:13.178Z",
     "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf"
   },
   "makecindy-cindy": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T11:13:55.491Z",
-  "total_records": 4207,
+  "last_updated": "2026-12-16T11:39:37.680Z",
+  "total_records": 4211,
   "domains": {
     "A": {
       "total": 45,
@@ -119,7 +119,7 @@
       ]
     },
     "D": {
-      "total": 1388,
+      "total": 1389,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1508,7 +1508,8 @@
         "DOM-D-081D6BB4",
         "DOM-D-B2F81257",
         "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1214-uncensored-g",
-        "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-deepseek-v4-1-flash-1214-uncensore"
+        "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-deepseek-v4-1-flash-1214-uncensore",
+        "DOM-D-F801AF96"
       ]
     },
     "E": {
@@ -2375,7 +2376,7 @@
       ]
     },
     "H": {
-      "total": 1126,
+      "total": 1129,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3502,7 +3503,10 @@
         "domain_intelligence-technical-construction-intelligence-hf-fishaudio-realtime1-mini-thinker-learning",
         "domain_intelligence-technical-construction-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-",
         "DOM-H-69DFFD81",
-        "DOM-H-A096FC65"
+        "DOM-H-A096FC65",
+        "domain_intelligence-technical-construction-intelligence-orcarouter-deepseek-v4-1-flash-1017-ablitera",
+        "DOM-H-D2269B52",
+        "domain_intelligence-technical-construction-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-ablit"
       ]
     },
     "I": {
@@ -17286,8 +17290,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "6e06d794259c36157a9c602cc4c7c16af3711522cd070f79ca0636d36da527a8",
-      "created_at": "2026-12-16T07:39:52.275Z"
+      "content_hash": "c9fe27be07e70b721a68efc460d0ddd2f2fb8ae7197cd30daf33cfb2a95b5b6e",
+      "created_at": "2026-12-16T11:36:50.023Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -21196,8 +21200,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "d780862200adc88f97fef170869439a091400a8479cea325123a096f07ce10b0",
-      "created_at": "2026-12-14T22:41:39.893Z"
+      "content_hash": "28f5c4d94591a53cda9b6ce0f9581112cb3909228cd2ec49e1e5700141e49c33",
+      "created_at": "2026-12-16T11:38:26.845Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -21223,8 +21227,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "588715782f17f9f2ef9762d5b8aa03103f41e9e861c00e37bcffda3868fd613c",
-      "created_at": "2026-12-14T22:41:54.773Z"
+      "content_hash": "0f2a8080ecacbfbf66ad651961ad30ff8d7144abd4fada868c9ace95185ff781",
+      "created_at": "2026-12-16T11:38:31.382Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -26750,8 +26754,8 @@
       "title": "Human & Need Intelligence: DefGuard/defguard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-human-need-intelligence-defguard-defguard-core-invariants.md",
       "repository": "DefGuard/defguard",
-      "content_hash": "269845eb9975ab68b6714d14bf6a47eaa23ca719a60c606e5b73ceeeb98e06a1",
-      "created_at": "2026-12-15T15:07:13.162Z"
+      "content_hash": "021936b6e2bcb0f95ea56c9988699dc79cdc43b07c16503e96108b746f31c064",
+      "created_at": "2026-12-16T11:36:44.949Z"
     },
     "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-sharkdp-bat-learnings-core-invariants",
@@ -26768,8 +26772,8 @@
       "title": "Human & Need Intelligence: defguard-defguard-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-defguard-defguard-learnings-human-need-intelligence-defguard-defguard-learnings-.md",
       "repository": "defguard-defguard-learnings",
-      "content_hash": "121c9abbd6a96639469dadabcaec7bc15b1bcaf68d7407d9ed76e679fe6d75c5",
-      "created_at": "2026-12-15T15:07:26.380Z"
+      "content_hash": "e4074f99032acfec2a98099c32a73d5478b605942265a5c27e05a508c479c63b",
+      "created_at": "2026-12-16T11:39:37.680Z"
     },
     "domain_intelligence-architecture-intelligence-databendlabs-databend-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-databendlabs-databend-core-invariants",
@@ -29019,8 +29023,8 @@
       "title": "Technical Construction Intelligence: apache/zookeeper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-zookeeper-technical-construction-intelligence-apache-zookeeper-core-invar.md",
       "repository": "apache/zookeeper",
-      "content_hash": "9aa6f8886d2ccc49387bb9916987296a3a3170d0661d2aa7e3991ce49f859f6b",
-      "created_at": "2026-11-25T08:44:12.085Z"
+      "content_hash": "8579d0bb3a536a2423cd202cc660410f5b81ae08cfd1e3b88e8f2bde0d9c0974",
+      "created_at": "2026-12-16T11:36:48.849Z"
     },
     "DOM-D-C917D98C": {
       "record_id": "DOM-D-C917D98C",
@@ -75005,6 +75009,100 @@
       "confidence": 0.63,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T11:13:49.819Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-orcarouter-deepseek-v4-1-flash-1017-ablitera": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-orcarouter-deepseek-v4-1-flash-1017-ablitera",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf-technical-construction-i.md",
+      "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+      "content_hash": "035d1f2ebbd1818f5a13cd5ced3027dc08ba2117941392b6ec155f51ec6e22be",
+      "created_at": "2026-12-16T11:38:13.861Z"
+    },
+    "DOM-H-D2269B52": {
+      "record_id": "DOM-H-D2269B52",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "GGUF Tokenizer Special Token Delimiter Parsing Fault (BUG-GGUF-DELIM-01)",
+      "content": "Serializers MUST explicitly generate paired token classification metadata alongside vocabulary lists; implicit token type deduction at runtime is strictly non-deterministic.",
+      "content_hash": "0cfcb44507f848f369d8e37fcfac5de097cf957ac0488c71239e694a990df216",
+      "summary": "GGUF conversion script fell back to standard Llama/Byte-Fallback parsing without checking DeepSeek's custom control token IDs defined in `to -> Serializers MUST explicitly generate paired token classification metadata alongside vocabulary lists; implicit token type deduction at runti",
+      "provenance": {
+        "source_uri": "project://hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf/hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T11:38:31.890Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Common pattern in unvalidated Hugging Face GGUF exports where `tokenizer.ggml.tokens` is populated, but `tokenizer.ggml.token_type` is omitted or unassigned."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T11:38:58.699Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-ablit": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-orcarouter-deepseek-v4-1-flash-1017-ablit",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf-learnings-technical-cons.md",
+      "repository": "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf-learnings",
+      "content_hash": "a36d9a20cb1645b3f6ef1cffbc6aa9792191c2bd2295ac38f478c23ac79bd202",
+      "created_at": "2026-12-16T11:39:01.482Z"
+    },
+    "DOM-D-F801AF96": {
+      "record_id": "DOM-D-F801AF96",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): DefGuard/defguard",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  \n> **Source**: github ([https://github.com/DefGuard/defguard](https://github.com/DefGuard/defguard))  \n> **Source Version**: `bbea5838`  \n> **License**: NOASSERTION  \n> **Synthesized By**: zero-clone-structural-",
+      "content_hash": "3eff6be2b6a402e979d477b41819f8cd960c193d333ce6d5ea33b77227a46b47",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  \n> **Source**: github ([https://github.com/DefGuard -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/defguard-defguard-learnings.md`  \n> **Source**: github ([https://github.com/DefGuard",
+      "provenance": {
+        "source_uri": "project://defguard-defguard/defguard-defguard-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-16T11:39:02.131Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (defguard-defguard)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of defguard-defguard"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-16T11:39:36.427Z"
     }
   }
 }

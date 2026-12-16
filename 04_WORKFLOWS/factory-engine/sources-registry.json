@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T11:13:17.545Z",
-    "lastVerified": "2026-12-16T11:13:17.545Z",
+    "lastChecked": "2026-12-16T11:38:29.906Z",
+    "lastVerified": "2026-12-16T11:38:29.906Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -320,22 +320,21 @@
     "lastVerified": "2026-12-15T16:05:21.462Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T10:12:47.298Z",
-    "lastVerified": "2026-12-16T10:12:47.298Z",
+    "lastChecked": "2026-12-16T11:36:48.928Z",
+    "lastVerified": "2026-12-16T11:36:48.928Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "776731f0fb28d5b188927740c0a303c711234ed702ad0558c270d716c353b8cb",
-    "promotedRulesCount": 1,
+    "contentHash": "3278560eb610c32931798c7fb229b79d910cfca7a2d111125a0ca0873dacfb2a",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "6b042f45"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -374,9 +373,9 @@
   "enaqx-awesome-react": {
     "name": "awesome-react",
     "officialUrl": "https://github.com/enaqx/awesome-react",
-    "lastChecked": "2026-12-13T07:21:56.717Z",
+    "lastChecked": "2026-12-16T11:36:34.027Z",
     "revisionIdentifier": "e6fd973e",
-    "lastVerified": "2026-12-13T07:21:56.717Z"
+    "lastVerified": "2026-12-16T11:36:34.027Z"
   },
   "nginx-kubernetes-ingress": {
     "name": "nginx/kubernetes-ingress",
@@ -745,22 +744,21 @@
     "lastVerified": "2026-12-15T10:59:15.697Z"
   },
   "defguard-defguard": {
-    "name": "defguard",
+    "name": "DefGuard/defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T04:16:10.393Z",
-    "lastVerified": "2026-12-16T04:16:10.393Z",
+    "lastChecked": "2026-12-16T11:36:43.696Z",
+    "lastVerified": "2026-12-16T11:36:43.696Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-defguard-defguard",
-    "contentHash": "ebb1323a5df3b13ddd45a556b4ca01ccbc37a048d38d7b7a13670db6bb95f100",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "0fb20dd8e08c93c2494cb9e2b96e0597126ca31bfcdc75bf370c8d2897ba56c9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "09ab542f"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "topoteretes-cognee": {
     "name": "topoteretes/cognee",
@@ -1733,13 +1731,13 @@
     "officialUrl": "https://github.com/metalbear-co/mirrord",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-14T22:41:37.024Z",
-    "lastVerified": "2026-12-14T22:41:37.024Z",
+    "lastChecked": "2026-12-16T11:36:33.803Z",
+    "lastVerified": "2026-12-16T11:36:33.803Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-metalbear-co-mirrord",
-    "contentHash": "cfb4f075ab30425865ca56a9999a8738161a9c4c50cbe0fdda514a8e6bedbd62",
-    "promotedRulesCount": 1,
+    "contentHash": "3bc36113ba49200a8a08e9c7d5b3436eff7918c2ab21ba3f18995ba64f4a068a",
+    "promotedRulesCount": 3,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -5577,11 +5575,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "apache-zookeeper": {
-    "name": "zookeeper",
+    "name": "apache/zookeeper",
     "officialUrl": "https://github.com/apache/zookeeper",
-    "lastChecked": "2026-12-15T05:26:32.074Z",
-    "revisionIdentifier": "2b86687b",
-    "lastVerified": "2026-12-15T05:26:32.074Z"
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-16T11:36:46.671Z",
+    "lastVerified": "2026-12-16T11:36:46.671Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-apache-zookeeper",
+    "contentHash": "b9fe6612dc074c1e97fe71dcdffad193abd8a1736c48a3ab12477097fc6faa61",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "golutra-golutra": {
     "name": "golutra",
@@ -6902,12 +6910,12 @@
     "lastVerified": "2026-12-14T05:40:30.338Z"
   },
   "fabio-rovai-open-ontologies": {
-    "name": "fabio-rovai/open-ontologies",
+    "name": "open-ontologies",
     "officialUrl": "https://github.com/fabio-rovai/open-ontologies",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T07:37:03.099Z",
-    "lastVerified": "2026-12-15T07:37:03.099Z",
+    "lastChecked": "2026-12-16T11:36:36.452Z",
+    "lastVerified": "2026-12-16T11:36:36.452Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fabio-rovai-open-ontologies",
@@ -6916,7 +6924,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "520c7ec9"
   },
   "tursodatabase-limbo": {
     "name": "tursodatabase/turso",
@@ -12479,6 +12488,23 @@
     "learningId": "learn-huggingface-ornith-ai-ornith-1-5-122b",
     "contentHash": "c8f6f8c1e2d423a3befb0a684bc5430c0cfc18d4b321568e00d2fe214d07f7a1",
     "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-orcarouter-deepseek-v4.1-flash-1017-abliterated-gguf": {
+    "name": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+    "officialUrl": "https://huggingface.co/orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-16T11:36:31.571Z",
+    "lastVerified": "2026-12-16T11:36:31.571Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
+    "contentHash": "bc0ce822890ce76478fadd6125462ea2c7a6471ce1f764d939670e919b65f106",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
