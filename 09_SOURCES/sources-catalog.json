@@ -3463,10 +3463,10 @@
     "repository": "okteto/okteto",
     "platform": "github",
     "sourceUrl": "https://github.com/okteto/okteto",
-    "sourceVersion": "273683a8",
+    "sourceVersion": "fc1f4f6b",
     "license": "Apache-2.0",
-    "contentHash": "4e16d0e6edeff0755ed5e120e4f911c08b68b9dc23737e9d75e0dd20594d3693",
-    "lastHarvestedAt": "2026-12-15T21:22:02.763Z",
+    "contentHash": "c8403f4d2c7c0e24cfb6dbeabd68108678b1f3d787db3162274a549c330c82d6",
+    "lastHarvestedAt": "2026-12-16T23:57:29.987Z",
     "learningId": "learn-github-okteto-okteto"
   },
   "supervc-stack-vectorchord": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "913b5165",
+    "sourceVersion": "ae1087cf",
     "license": "BSD-3-Clause",
-    "contentHash": "2b644642a9c8b7681f27b7f9b315ad6aab86fa8557ece27c15f5231840f6d398",
-    "lastHarvestedAt": "2026-12-16T17:43:32.414Z",
+    "contentHash": "d9e519f02e7a6f1179fbc676eb8a777548599168b3acee33ac485413e381926a",
+    "lastHarvestedAt": "2026-12-16T23:57:30.393Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -5343,10 +5343,10 @@
     "repository": "embassy-rs/embassy",
     "platform": "github",
     "sourceUrl": "https://github.com/embassy-rs/embassy",
-    "sourceVersion": "44fecf29",
+    "sourceVersion": "e50e85ff",
     "license": "Apache-2.0",
-    "contentHash": "5f00682c976aecada517c59b0a150d251729b77373ad4f24a50bacb9e310c69b",
-    "lastHarvestedAt": "2026-12-15T07:49:03.677Z",
+    "contentHash": "baaea78f2943474aef8480219f82375d48bb5a76f6770b16e36210f0cebbe72f",
+    "lastHarvestedAt": "2026-12-16T23:57:21.841Z",
     "learningId": "learn-github-embassy-rs-embassy"
   },
   "jpush-aurora-imui": {
@@ -11925,8 +11925,8 @@
     "sourceUrl": "https://huggingface.co/PrunaAI/P-H3-Image-Comfy",
     "sourceVersion": "hf-prunaai-p-h3-image-comfy",
     "license": "Open-Source",
-    "contentHash": "3b58f6cc1258929185d06b916eb8bac2ef6580b7418e295263843d538b43aa0d",
-    "lastHarvestedAt": "2026-12-08T20:26:45.889Z",
+    "contentHash": "43f4f8f4c91d1582cdd6381c6a085e8a8998c049001b59a0e417cfddf56b5d30",
+    "lastHarvestedAt": "2026-12-16T23:57:18.616Z",
     "learningId": "learn-huggingface-prunaai-p-h3-image-comfy"
   },
   "jarvis322-macos-sysdata": {

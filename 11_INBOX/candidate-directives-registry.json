@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T23:44:00.673Z",
+  "last_updated": "2026-12-16T23:57:41.727Z",
   "directives": [
     {
       "id": "CD-001",
@@ -158185,6 +158185,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5E2A1C-require-rollout-and-symptom-evidence-aft.md",
       "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-IUSJ",
+      "directive_title": "stm32/ltdc, stm32/dma2d: line interrupt, RGB888 size and low-power",
+      "source_repo": "embassy-rs-embassy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IUSJ-stm32-ltdc-stm32-dma2d-line-interrupt-rgb888-size-and-low-power.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-IPZK",
+      "directive_title": "download the git source from cdn.kernel.org",
+      "source_repo": "okteto/okteto",
+      "source_commit": "fc1f4f6b",
+      "staged_file": "11_INBOX/candidate-directives/CD-IPZK-download-the-git-source-from-cdn-kernel-org.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-IQAM",
+      "directive_title": "tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans",
+      "source_repo": "tailscale/tailscale",
+      "source_commit": "ae1087cf",
+      "staged_file": "11_INBOX/candidate-directives/CD-IQAM-tool-listpkgs-avoid-needcompiledgofiles-and-parallelize-build-tag-scans.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-BC40EA",
+      "directive_title": "stm32/ltdc, stm32/dma2d: line interrupt, RGB888 size and low-power",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "embassy-rs-embassy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BC40EA-stm32-ltdc-stm32-dma2d-line-interrupt-rg.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-IYN2",
+      "directive_title": "docker): download the git source from cdn.kernel.org",
+      "source_repo": "okteto-okteto-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IYN2-docker-download-the-git-source-from-cdn-kernel-org.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "D"
     }
   ]
 }

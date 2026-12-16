@@ -19605,3 +19605,7 @@ Every entry in this ledger must capture:
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `359f13dc` | Multi-dimensional audit evidence | 2026-12-16T23:43:42.776Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `1b6c76a7` | Multi-dimensional audit evidence | 2026-12-16T23:43:45.451Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `7e47152f` | Multi-dimensional audit evidence | 2026-12-16T23:43:48.731Z |
+| `learn-huggingface-prunaai-p-h3-image-comfy` | `https://huggingface.co/PrunaAI/P-H3-Image-Comfy` | `hf-prunaai` | Multi-dimensional audit evidence | 2026-12-16T23:57:18.616Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `e50e85ff` | Multi-dimensional audit evidence | 2026-12-16T23:57:21.841Z |
+| `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `fc1f4f6b` | Multi-dimensional audit evidence | 2026-12-16T23:57:29.987Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `ae1087cf` | Multi-dimensional audit evidence | 2026-12-16T23:57:30.393Z |

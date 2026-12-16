@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `913b5165`  
+> **Source Version**: `ae1087cf`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T17:43:30.949Z  
+> **Timestamp**: 2026-12-16T23:57:28.208Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T17:43:30.943Z  
+> **Harvest Timestamp**: 2026-12-16T23:57:28.200Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40926 stars
+- **Stars / Engagement**: 40935 stars
 
 ---
 
@@ -821,319 +821,267 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `913b5165` (2026-12-11)
-**Commit Message**: wgengine/magicsock: add clientmetrics for disco & wg DERP drops
+### Incident Patch 1: `62898ec3` (2026-12-16)
+**Commit Message**: tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans
 
-Updates tailscale/corp#53293
+We noticed `listpkgs --affected-by-tag="$TAG" ./...` taking 45-60+ seconds
+on CI runners in our large internal monorepo before tests even started.
 
-Signed-off-by: Jordan Whited <[REDACTED_EMAIL]>
+The culprit was requesting packages.LoadFiles
+(NeedName|NeedFiles|NeedCompiledGoFiles) and reading pkg.CompiledGoFiles,
+which caused go/packages to invoke `go list -compiled=true`. Combined with
+Tests: true (--affected-by-tag), that forced cmd/go to plan cgo/compile
+actions across all packages and fire ~20,000 GOCACHEPROG lookups (49.2s of
+cumulative Get latency even on a warm shared cache, and 45-60+ seconds of
+wall time when cache misses triggered cgo/compile work) just to obtain
+source filenames and imports.
 
-**File**: `wgengine/magicsock/magicsock.go` (modified, +30/-10)
+Request NeedName|NeedFiles instead, inspect pkg.GoFiles rather than
+pkg.CompiledGoFiles, skip non-source extensions when scanning //go:build
+and //go:generate directives, and scan packages in parallel in
+computeAffected.
+
+Measured on our large monorepo with `--affected-by-tag="$TAG" ./...`
+(byte-for-byte identical output):
+
+- CI runner with cache misses: ~60s -> ~7-8s
+- Fresh CI VM (warm shared cache): 14.3s -> 7.7s wall; GOCACHEPROG Gets
+  dropped 12x (20
+
+**File**: `tool/listpkgs/listpkgs.go` (modified, +74/-15)
 ```diff
-@@ -1818,14 +1818,24 @@ func (c *Conn) sendAddr(addr netip.AddrPort, pubKey key.NodePublic, b []byte, is
- 			return true, nil
- 		default:
- 			select {
--			case <-ch:
-+			case headDroppedPkt := <-ch:
- 				metricSendDERPDropped.Add(1)
-+				if headDroppedPkt.isDisco {
-+					metricSendDERPDroppedDisco.Add(1)
-+				} else if looksLikeHandshakeMsg(headDroppedPkt.b) {
-+					metricSendDERPDroppedWGHandshake.Add(1)
-+				}
- 			default:
- 			}
- 		}
- 	}
- 	// gave up after 3 write attempts
- 	metricSendDERPErrorQueue.Add(1)
-+	if isDisco {
-+		metricSendDERPErrorQueueDisco.Add(1)
-+	} else if looksLikeHandshakeMsg(pkt) {
-+		metricSendDERPErrorQueueWGHandshake.Add(1)
-+	}
- 	// Too many writes queued. Drop packet.
- 	return false, errDropDerpPacket
- }
-@@ -1936,6 +1946,12 @@ func (c *Conn) mkReceiveFunc(cfg udpReceiveConfig) conn.ReceiveFunc {
- 	}
- }
- 
-+// looksLikeHandshakeMsg returns true if b looks like a WireGuard initiation
-+// or response message, otherwise it returns false.
-+func looksLikeHandshakeMsg(b []byte) bool {
-+	return looksLikeInitiationMsg(b) || looksLikeResponseMsg(b)
-+}
-+
- // looksLikeInitiationMsg returns true if b looks like a WireGuard initiation
- // message, otherwise it returns false.
- func looksLikeInitiationMsg(b []byte) bool {
-@@ -2008,7 +2024,7 @@ func (c *Conn) receiveIP(b []byte, ipp netip.AddrPort, cache *epAddrEndpointCach
- 		if isGeneveEncap {
- 			offset = packet.GeneveFixedHeaderLength
- 		}
--		if looksLikeInitiationMsg(b[offset:]) || looksLikeResponseMsg(b[offset:]) {
-+		if looksLikeHandshakeMsg(b[offset:]) {
- 			return false, false
- 		}
- 	}
-@@ -4545,14 +4561,18 @@ var (
- 	metricUpdateEndpoints = clientmetric.NewCounter("magicsock_update_endpoints")
- 
- 	// Sends (data or disco)
--	metricSendDERPQueued      = clientmetric.NewCounter("magicsock_send_derp_queued")
--	metricSendDERPErrorChan   = clientmetric.NewCounter("magicsock_send_derp_error_chan")
--	metricSendDERPErrorClosed = clientmetric.NewCounter("magicsock_send_derp_error_closed")
--	metricSendDERPErrorQueue  = clientmetric.NewCounter("magicsock_send_derp_error_queue")
--	metricSendDERPDropped     = clientmetric.NewCounter("magicsock_send_derp_dropped")
--	metricSendUDPError        = clientmetric.NewCounter("magicsock_send_udp_error")
--	metricSendPeerRelayError  = clientmetric.NewCounter("magicsock_send_peer_relay_error")
--	metricSendDERPError       = clientmetric.NewCounter("magicsock_send_derp_error")
-+	metricSendDERPQueued                = clientmetric.NewCounter("magicsock_send_derp_queued")
-+	metricSendDERPErrorChan             = clientmetric.NewCounter("magicsock_send_derp_error_chan")
-+	metricSendDERPErrorClosed           = clientmetric.NewCounter("magicsock_send_derp_error_closed")
-+	metricSendDERPErrorQueue            = clientmetric.NewCounter("magicsock_send_derp_error_queue")
-+	metricSendDERPErrorQueueDisco       = clientmetric.NewCounter("magicsock_send_derp_error_queue_disco")
-+	metricSendDERPErrorQueueWGHandshake = clientmetric.NewCounter("magicsock_send_derp_error_queue_wg_handshake")
-+	metricSendDERPDropped               = clientmetric.NewCounter("magicsock_send_derp_dropped")
-+	metricSendDERPDroppedDisco          = clientmetric.NewCounter("magicsock_send_derp_dropped_disco")
-+	metricSendDERPDroppedWGHandshake    = clientmetric.NewCounter("magicsock_send_derp_dropped_wg_handshake")
-+	metricSendUDPError                  = clientmetric.NewCounter("magicsock_send_udp_error")
-+	metricSendPeerRelayError            = clientmetric.NewCounter("magicsock_send_peer_relay_error")
-+	metricSendDERPError                 = clientmetric.NewCounter("magicsock_send_derp_error")
- 
- 	// Total UDP read errors.
- 	metricRecvUDPError = clientmetric.NewCounter("magicsock_recv_udp_error")
-```
-
----
-
-### Incident Patch 2: `b9dd394a` (2026-12-16)
-**Commit Message**: ipn/localapi: stream watch notification JSON (#23221)
-
-Encode watch notifications directly to the response writer instead of
-buffering each complete JSON message. Preserve v1 JSON options and
-newline framing, and stop the watch on encoding or write errors.
-
-For 5,000-peer initial status notifications on darwin/arm64, encoding
-allocations fall from 3.12 MB to 1.01 MB with ordinary buffer reuse,
-and from 22.12 MB to 1.02 MB with cold pools.
-
-Updates tailscale/corp#53470
-
-Change-Id: I9af0e39b5b8d7b77aa558ff7b46b7d0691ac5a12
-
-Signed-off-by: Taylor <[REDACTED_EMAIL]>
-
-**File**: `ipn/localapi/localapi.go` (modified, +13/-2)
-```diff
-@@ -10,6 +10,7 @@ import (
- 	"context"
- 	"crypto/subtle"
- 	"encoding/json"
-+	jsonv2 "encoding/json/v2"
- 	"errors"
- 	"fmt"
- 	"io"
-@@ -915,9 +916,8 @@ func (h *Handler) serveWatchIPNBus(w http.ResponseWriter, r *http.Request) {
- 
- 	w.Header().Set("Content-Type", "application/json")
- 	ctx := r.Context()
--	enc := json.NewEncoder(w)
- 	h.b.WatchNotificationsAs(ctx, h.Actor, mask, f.Flush, func(roNotify *ipn.Notify) (keepGoing bool) {
--		err := enc.Encode(roNotify)
-+		err := encodeWatchNotification(w, roNotify)
- 		if err != nil {
- 			if !neterror.IsClosedPipeError(err) {
- 				h.logf("json.Encode: %v", err)
-@@ -929,6 +929,17 @@ func (h *Handler) serveWatchIPNBus(w http.ResponseWriter, r *http.Request) {
- 	})
- }
- 
-+// encodeWatchNotification streams a newline-delimited notification without
-+// buffering the entire peer list as JSON. Preserve the existing v1 wire format.
-+// On error the caller must close the watch: a partial record may have been sent.
-+func encodeWatchNotification(w io.Writer, n *ipn.Notify) error {
-+	if err := jsonv2.MarshalWrite(w, n, json.DefaultOptionsV1()); err != nil {
-+		return err
-+	}
-+	_, err := io.WriteString(w, "\n")
-+	return err
-+}
-+
- // serveResumeIPNBus resumes a suspended watch-ipn-bus session.
- // See [ipn.NotifySuspendWhenBehind].
- func (h *Handler) serveResumeIPNBus(w http.ResponseWriter, r *http.Request) {
-```
-
-**File**: `ipn/localapi/watch_encode_test.go` (added, +176/-0)
-```diff
-@@ -0,0 +1,176 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package localapi
-+
-+import (
-+	"bytes"
-+	"encoding/json"
-+	"errors"
-+	"fmt"
-+	"net/netip"
+@@ -14,6 +14,7 @@ import (
+ 	"log"
+ 	"os"
+ 	"path/filepath"
 +	"runtime"
-+	"testing"
-+	"time"
+ 	"slices"
+ 	"sort"
+ 	"strings"
+@@ -48,8 +49,11 @@ func main() {
+ 		os.Exit(1)
+ 	}
+ 
++	// Request NeedName|NeedFiles instead of packages.LoadFiles so go/packages
++	// does not set NeedCompiledGoFiles, which forces `go list -compiled=true`
++	// and runs cgo/gcc across the module just to list source files.
+ 	cfg := &packages.Config{
+-		Mode: packages.LoadFiles,
++		Mode: packages.NeedName | packages.NeedFiles,
+ 		Env:  os.Environ(),
+ 	}
+ 	if *affectedByTag != "" {
+@@ -157,16 +161,25 @@ func computeAffected(pkgs []*packages.Package, tags []string) map[string]bool {
+ 		byID[pkg.ID] = pkg
+ 	}
+ 
+-	// First pass: find directly affected package IDs. A mention in a
+-	// non-test file propagates through reverse dependencies; a mention
+-	// only in a _test.go file affects only that package's test binary.
++	// First pass: find directly affected package IDs in parallel. A mention in
++	// a non-test file propagates through reverse dependencies; a mention only
++	// in a _test.go file affects only that package's test binary.
++	type tagResult struct {
++		nonTest bool
++		test    bool
++	}
++	results := make([]tagResult, len(pkgs))
++	parallelFor(len(pkgs), func(i int) {
++		nt, tt := pkgMentionsTags(pkgs[i], tags)
++		results[i] = tagResult{nonTest: nt, test: tt}
++	})
 +
-+	"tailscale.com/ipn"
-+	"tailscale.com/ipn/ipnstate"
-+	"tailscale.com/tailcfg"
-+	"tailscale.com/tstest/largetailnet"
-+	"tailscale.com/types/key"
-+)
+ 	directlyAffected := make(map[string]bool)
+ 	affected := make(map[string]bool)
+-	for _, pkg := range pkgs {
+-		nonTest, test := pkgMentionsTags(pkg, tags)
+-		if nonTest {
++	for i, pkg := range pkgs {
++		if results[i].nonTest {
+ 			directlyAffected[pkg.ID] = true
+-		} else if test {
++		} else if results[i].test {
+ 			affected[basePkgPath(pkg)] = true
+ 		}
+ 	}
+@@ -225,11 +238,53 @@ func isThirdParty(pkg string) bool {
+ 	return strings.HasPrefix(pkg, "tailscale.com/tempfork/")
+ }
+ 
++// parallelFor runs fn(i) for i in [0, n) across up to GOMAXPROCS workers.
++func parallelFor(n int, fn func(i int)) {
++	if n <= 0 {
++		return
++	}
++	if n == 1 {
++		fn(0)
++		return
++	}
++	workers := min(n, max(1, runtime.GOMAXPROCS(0)))
++	ch := make(chan int, workers*2)
++	var wg sync.WaitGroup
++	defer wg.Wait()
++	for range workers {
++		wg.Go(func() {
++			for i := range ch {
++				fn(i)
++			}
++		})
++	}
++	for i := range n {
++		ch <- i
++	}
++	close(ch)
++}
 +
-+func memoryNotifyFixtures(count int) map[string]*ipn.Notify {
-+	peers := make([]*tailcfg.Node, 0, count)
-+	status := &ipnstate.Status{Peer: make(map[key.NodePublic]*ipnstate.PeerStatus)}
-+	for i := range count {
-+		n := largetailnet.MakePeer(tailcfg.NodeID(i+2), largetailnet.SelfUserID)
-+		n.LastSeen = new(time.Unix(1700000000, 0).UTC())
-+		peers = append(peers, n)
-+		status.Peer[n.Key] = &ipnstate.PeerStatus{
-+			ID: n.StableID, NodeID: n.ID, PublicKey: n.Key,
-+			HostName: fmt.Sprintf("peer-%d<&>\u2028", i), DNSName: n.Name,
-+			UserID: n.User, LastSeen: *n.LastSeen,
-+			TailscaleIPs: []netip.Addr{n.Addresses[0].Addr()},
++// pkgSourceFiles returns all raw Go, cgo/asm, and build-ignored source files
++// belonging to pkg.
++func pkgSourceFiles(pkg *packages.Package) []string {
++	return slices.Concat(pkg.GoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
++}
++
++// isBuildConstraintFile reports whether filename is a Go, C/ObjC, or assembly
++// source file that can carry a //go:build constraint.
++func isBuildConstraintFile(filename string) bool {
++	switch filepath.Ext(filename) {
++	case ".go", ".s", ".S", ".c", ".h", ".cc", ".cpp", ".cxx", ".hh", ".hpp", ".hxx", ".m", ".mm":
++		return true
++	default:
++		return false
++	}
++}
++
+ // hasBuildTag reports whether any source file in pkg mentions tag
+ // in a //go:build constraint or filename suffix.
+ func hasBuildTag(pkg *packages.Package, tag string) bool {
+-	all := slices.Concat(pkg.CompiledGoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
+-	for _, name := range all {
++	for _, name := range pkgSourceFiles(pkg) {
+ 		if fileHasBuildTag(name, tag) {
+ 			return true
+ 		}
+@@ -240,8 +295,7 @@ func hasBuildTag(pkg *packages.Package, tag string) bool {
+ // pkgMentionsTags reports whether pkg directly mentions any of tags in its
+ // non-test files or its _test.go files.
+ func pkgMentionsTags(pkg *packages.Package, tags []string) (nonTest, test bool) {
+-	all := slices.Concat(pkg.CompiledGoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
+-	for _, name := range all {
++	for _, name := range pkgSourceFiles(pkg) {
+ 		isTest := strings.HasSuffix(name, "_test.go")
+ 		if isTest && test {
+ 			continue
+@@ -267,6 +321,9 @@ func pkgMentionsTags(pkg *packages.Package, tags []string) (nonTest, test bool)
+ }
+ 
+ func fileHasBuildTag(name, tag string) bool {
++	if !isBuildConstraintFile(name) {
++		return false
++	}
+ 	if strings.HasSuffix(name, "_"+tag+".go") || strings.HasSuffix(name, "_"+tag+"_test.go") {
+ 		return true
+ 	}
+@@ -346,14 +403,16 @@ func fileMentionsTag(filename, tag string) (bool, error) {
+ 	return tags[tag], nil
+ }
+ 
+-// pkgHasGoGenerate reports whether any source file in pkg contains a
++// pkgHasGoGenerate reports whether any Go source file in pkg contains a
+ // //go:generate directive.
+ func pkgHasGoGenerate(pkg *packages.Package) bool {
+ 	// Include IgnoredFiles so directives behind build constraints are still
+ 	// found; the caller can narrow by tag via -with-tags-all/-without-tags-any
+ 	// if they care.
+-	all := slices.Concat(pkg.CompiledGoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
+-	for _, name := range all {
++	for _, name := range pkgSourceFiles(pkg) {
++		if !strings.HasSuffix(name, ".go") {
++			continue
 +		}
-+	}
-+	return map[string]*ipn.Notify{
-+		"initial":      {InitialStatus: status},
-+		"changed":      {PeersChanged: peers},
-+		"empty":        {},
-+		"empty-slices": {PeersChanged: []*tailcfg.Node{}, PeersRemoved: []tailcfg.NodeID{}},
-+	}
-+}
+ 		ok, err := fileHasGoGenerate(name)
+ 		if err != nil {
+ 			log.Printf("reading %s: %v", name, err)
+```
+
+**File**: `tool/listpkgs/listpkgs_test.go` (modified, +27/-3)
+```diff
+@@ -130,8 +130,20 @@ func TestAffectedByTag(t *testing.T) {
+ 		"real_ext_test/real.go":          "package real_ext_test\n\nfunc F() int { return 1 }\n",
+ 		"real_ext_test/real_ext_test.go": "package real_ext_test_test\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/leaf\"\n)\n\nfunc TestF(t *testing.T) { _ = leaf.Value() }\n",
+ 
++		// cgopkg uses import "C" in a mytag-gated file (ignored under default
++		// tags), and cgoactive uses import "C" in an active !mytag-gated file
++		// (selected under default tags). Together with CC=/nonexistent-cc below,
++		// these verify that both ignored and active cgo files are detected
++		// without NeedCompiledGoFiles invoking cgo/gcc.
++		"cgopkg/cgo.go":              "//go:build mytag\n\npackage cgopkg\n\n/*\nint fortytwo(void) { return 42; }\n*/\nimport \"C\"\n\nfunc Value() int { return int(C.fortytwo()) }\n",
++		"cgopkg/nocgo.go":            "//go:build !mytag\n\npackage cgopkg\n\nfunc Value() int { return 0 }\n",
++		"depofcgo/depofcgo.go":       "package depofcgo\n\nimport \"example.com/mod/cgopkg\"\n\nfunc F() int { return cgopkg.Value() }\n",
++		"cgoactive/cgo.go":           "//go:build !mytag\n\npackage cgoactive\n\n/*\nint seven(void) { return 7; }\n*/\nimport \"C\"\n\nfunc Value() int { return int(C.seven()) }\n",
++		"depofcgoact/depofcgoact.go": "package depofcgoact\n\nimport \"example.com/mod/cgoactive\"\n\nfunc F() int { return cgoactive.Value() }\n",
 +
-+func TestMemoryNotifyStreamingCompatibility(t *testing.T) {
-+	for name, n := range memoryNotifyFixtures(3500) {
-+		t.Run(name, func(t *testing.T) {
-+			var baseline, candidate bytes.Buffer
-+			// Two records check newline framing as well as exact wire bytes.
-+			for range 2 {
-+				if err := json.NewEncoder(&baseline).Encode(n); err != nil {
-+					t.Fatal(err)
-+				}
-+				if err := encodeWatchNotification(&candidate, n); err != nil {
-+					t.Fatal(err)
-+				}
-+			}
-+			if !bytes.Equal(baseline.Bytes(), candidate.Bytes()) {
-+				t.Fatalf("wire bytes differ: baseline=%d candidate=%d", baseline.Len(), candidate.Len())
-+			}
-+		})
-+	}
-+}
-+
-+type memoryFailWriter struct {
-+	err error
-+}
-+
-+func (w memoryFailWriter) Write([]byte) (int, error) { return 0, w.err }
-+
-+func TestMemoryNotifyStreamingWriteError(t *testing.T) {
-+	want := errors.New("disconnected consumer")
-+	if err := encodeWatchNotification(memoryFailWriter{want}, &ipn.Notify{}); !errors.Is(err, want) {
-+		t.Fatalf("got %v, want %v", err, want)
-+	}
-+}
-+
-+type memoryWriteFunc func([]byte) (int, error)
-+
-+func (f memoryWriteFunc) Write(p []byte) (int, error) { return f(p) }
-+
-+func TestMemoryNotifyStreamingPartialWrite(t *testing.T) {
-+	n := memoryNotifyFixtures(3500)["changed"]
-+	var baseline bytes.Buffer
-+	if err := json.NewEncoder(&baseline).Encode(n); err != nil {
-+		t.Fatal(err)
-+	}
-+	for _, limit := range []int{8192, baseline.Len() - 1} {
-+		t.Run(fmt.Sprint(limit), func(t *testing.T) {
-+			var accepted bytes.Buffer
-+			want := errors.New("consumer disconnected mid-record")
-+			failed := false
-+			writer := memoryWriteFunc(func(p []byte) (int, error) {
-+				if failed {
-+					t.Fatal("attempted write after failure")
-+				}
-+				remaining := limit - accepted.Len()
-+				if len(p) > remaining {
-+					accepted.Write(p[:remaining])
-+					failed = true
-+					return remaining, want
-+				}
-+				return accepted.Write(p)
-+			})
-+			if err := encodeWatchNotification(writer, n); !errors.Is(err, want) {
-+				t.Fatalf("got %v, want %v", err, want)
-+			}
-+			if !bytes.Equal(accepted.Bytes(), baseline.Bytes()[:limit]) {
-+				t.Fatal("partial record differs from expected prefix")
-+			}
-+			if bytes.ContainsRune(accepted.Bytes(), '\n') {
-+				t.Fatal("failed record must not have a newline terminator")
-+			}
-+		})
-+	}
-+}
-+
-+// This sink retains no output. maxWrite measures write granularity, NOT peak
-+// memory; B/op measures total allocations, NOT retained heap or device footprint.
-+type memoryEncodingSink struct {
-+	bytes, writes, maxWrite int64
-+}
-+
-+func (w *memoryEncodingSink) Write(p []byte) (int, error) {
-+	w.bytes += int64(len(p))
-+	w.writes++
-+	w.maxWrite = max(w.maxWrite, int64(len(p)))
-+	return len(p), nil
-+}
-+
-+func BenchmarkMemoryNotifyEncoding(b *testing.B) {
-+	benchmarkMemoryNotifyEncoding(b, false)
-+}
-+
-+// Clear sync.Pool's current and victim caches outside the measured operation.
-+// This isolates allocation cost without buffer reuse. It does not simulate
-+// device footprint, concurrent map work, or GC during encoding.
-+func BenchmarkMemoryNotifyEncodingCold(b *testing.B) {
-+	benchmarkMemoryNotifyEncoding(b, true)
-+}
-+
-+func benchmarkMemoryNotifyEncoding(b *testing.B, cold bool) {
-+	for _, count := range []int{3500, 5000} {
-+		fixtures := memoryNotifyFixtures(count)
-+		for _, kind := range []string{"initial", "changed"} {
-+			n := fixtures[kind]
-+			for _, mode := range []string{"buffered", "streaming"} {
-+				b.Run(fmt.Sprintf("%d/%s/%s", count, kind, mode), func(b *testing.B) {
-+					var sink memoryEncodingSink
-+					enc := json.NewEncoder(&sink)
-+					encode := enc.Encode
-+					if mode == "streaming" {
-+						encode = func(v any) error { return encodeWatchNotification(&sink, v.(*ipn.Notify)) }
-+					}
-+			
+ 		// These packages are unrelated or depend only on packages whose tests (not library code) are affected.
+ 		"unrelated/unrelated.go":           "package unrelated\n\nfunc F() int { return 1 }\n",
++		"unrelated/huge.txt":               strings.Repeat("x", 100<<10) + "\n",
+ 		"depofinttest/depofinttest.go":     "package depofinttest\n\nimport \"example.com/mod/inttest\"\n\nfunc F() int { return inttest.F() }\n",
+ 		"depofexttest/depofexttest.go":     "package depofexttest\n\nimport \"example.com/mod/exttest\"\n\nfunc F() int { return exttest.F() }\n",
+ 		"depoftaggedext/depoftaggedext.go": "package depoftaggedext\n\nimport \"example.com/mod/taggedext\"\n\nfunc F() int { return taggedext.F() }\n",
+@@ -156,10 +168,14 @@ func TestAffectedByTag(t *testing.T) {
+ 		t.Fatalf("go build listpkgs: %v\n%s", err, out)
+ 	}
+ 
+-	runListPkgs := func(tags string) []string {
++	fakeCC := filepath.Join(modDir, "nonexistent-cc-must-not-run")
++	runListPkgs := func(t *testing.T, tags string) []string {
+ 		t.Helper()
+ 		cmd := exec.Command(bin, "--affected-by-tag="+tags, "./...")
+ 		cmd.Dir = modDir
++		// Force CC to a nonexistent absolute path so any regression that
++		// re-enables go list -compiled=true (NeedCompiledGoFiles) fails.
++		cmd.Env = append(os.Environ(), "CGO_ENABLED=1", "CC="+fakeCC)
+ 		out, err := cmd.CombinedOutput()
+ 		if err != nil {
+ 			t.Fatalf("listpkgs --affected-by-tag=%s: %v\n%s", tags, err, out)
+@@ -176,10 +192,14 @@ func TestAffectedByTag(t *testing.T) {
+ 	}
+ 
+ 	t.Run("single_tag", func(t *testing.T) {
+-		got := runListPkgs("mytag")
++		got := runListPkgs(t, "mytag")
+ 		want := []string{
++			"example.com/mod/cgoactive",
++			"example.com/mod/cgopkg",
+ 			"example.com/mod/cmdext",
+ 			"example.com/mod/cyclepkg",
++			"example.com/mod/depofcgo",
++			"example.com/mod/depofcgoact",
+ 			"example.com/mod/direct",
+ 			"example.com/mod/exttest",
+ 			"example.com/mod/inttest",
+@@ -198,10 +218,14 @@ func TestAffectedByTag(t *testing.T) {
+ 	})
+ 
+ 	t.Run("comma_separated_tags", func(t *testing.T) {
+-		got := runListPkgs("mytag,othertag")
++		got := runListPkgs(t, "mytag,othertag")
+ 		want := []string{
++			"example.com/mod/cgoactive",
++			"example.com/mod/cgopkg",
+ 			"example.com/mod/cmdext",
+ 			"example.com/mod/cyclepkg",
++			"example.com/mod/depofcgo",
++			"example.com/mod/depofcgoact",
+ 			"example.com/mod/direct",
+ 			"example.com/mod/exttest",
+ 			"example.com/mod/exttest2",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23257** (closed): tsnet,ipn/ipnlocal,net/memnet: keep ListenService listeners off the host network (@bcreane)
+- **PR #23259** (2026-12-16): tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans (@bradfitz)
+- **PR #23256** (2026-12-16): fuzz: remove FuzzAppendToLower from oss-fuzz (@jentfoo)
 - **PR #23229** (closed): cmd/k8s-operator: advertise sole-owner HTTPS-only HA Ingress without a cert (@chrisjhchung)
 - **PR #23222** (2026-12-16): wgengine/magicsock: store single discovery-key owners inline (@hiimtmac)
 - **PR #23221** (2026-12-16): ipn/localapi: stream watch notification JSON (@hiimtmac)
 - **PR #23220** (closed): ipn: avoid temporary peer status allocations during merging (@hiimtmac)
-- **PR #23217** (2026-12-16): wgengine/magicsock: allocate endpoint state map lazily (@hiimtmac)
 
 ---
 
@@ -1153,60 +1101,83 @@ Signed-off-by: Taylor <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. wgengine/magicsock: add clientmetrics for disco & wg DERP drops
+## X. tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans
 
 **RULE**:
-When implementing operations in `wgengine/magicsock/magicsock.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tool/listpkgs/listpkgs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `913b5165`: wgengine/magicsock: add clientmetrics for disco & wg DERP drops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `62898ec3`: tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `wgengine/magicsock/magicsock.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tool/listpkgs/listpkgs.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			case headDroppedPkt := <-ch:
-				if headDroppedPkt.isDisco {
-					metricSendDERPDroppedDisco.Add(1)
-				} else if looksLikeHandshakeMsg(headDroppedPkt.b) {
-					metricSendDERPDroppedWGHandshake.Add(1)
-				}
-	if isDisco {
-		metricSendDERPErrorQueueDisco.Add(1)
-	} else if looksLikeHandshakeMsg(pkt) {
-		metricSendDERPErrorQueueWGHandshake.Add(1)
+	"runtime"
+	// Request NeedName|NeedFiles instead of packages.LoadFiles so go/packages
+	// does not set NeedCompiledGoFiles, which forces `go list -compiled=true`
+	// and runs cgo/gcc across the module just to list source files.
+		Mode: packages.NeedName | packages.NeedFiles,
+	// First pass: find directly affected package IDs in parallel. A mention in
+	// a non-test file propagates through reverse dependencies; a mention only
+	// in a _test.go file affects only that package's test binary.
+	type tagResult struct {
+		nonTest bool
+		test    bool
 	}
-// looksLikeHandshakeMsg returns true if b looks like a WireGuard initiation
-// or response message, otherwise it returns false.
-func looksLikeHandshakeMsg(b []byte) bool {
-	return looksLikeInitiationMsg(b) || looksLikeResponseMsg(b)
-}
+	results := make([]tagResult, len(pkgs))
+	parallelFor(len(pkgs), func(i int) {
+		nt, tt := pkgMentionsTags(pkgs[i], tags)
+		results[i] = tagResult{nonTest: nt, test: tt}
+	})
 
-		if looksLikeHandshakeMsg(b[offset:]) {
-	metricSendDERPQueued                = clientmetric.NewCounter("magicsock_send_derp_queued")
-	metricSendDERPErrorChan             = clientmetric.NewCounter("magicsock_send_derp_error_chan")
-	metricSendDERPErrorClosed           = clientmetric.NewCounter("magicsock_send_derp_error_closed")
-	metricSendDERPErrorQueue            = clientmetric.NewCounter("magicsock_send_derp_error_queue")
-	metricSendDERPErrorQueueDisco       = clientmetric.NewCounter("magicsock_send_derp_error_queue_disco")
-	metricSendDERPErrorQueueWGHandshake = clientmetric.NewCounter("magicsock_send_d
+	for i, pkg := range pkgs {
+		if results[i].nonTest {
+		} else if results[i].test {
+// parallelFor runs fn(i) for i in [0, n) across up to GOMAXPROCS workers.
+func parallelFor(n int, fn func(i int)) {
+	if n <= 0 {
+		return
+	}
+	if n == 1 {
+		fn(0)
+		return
+	}
+	workers := min(n, max(1, runtime.GOMAXPROCS(0)))
+	ch := make(chan int, workers*2)
+	var wg sync.WaitGroup
+	defer wg.Wait()
+	for range workers {
+		wg.Go(func() {
+			for i := range ch {
+				fn(i)
+			}
+		})
+	}
+	for i 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			case <-ch:
-		if looksLikeInitiationMsg(b[offset:]) || looksLikeResponseMsg(b[offset:]) {
-	metricSendDERPQueued      = clientmetric.NewCounter("magicsock_send_derp_queued")
-	metricSendDERPErrorChan   = clientmetric.NewCounter("magicsock_send_derp_error_chan")
-	metricSendDERPErrorClosed = clientmetric.NewCounter("magicsock_send_derp_error_closed")
-	metricSendDERPErrorQueue  = clientmetric.NewCounter("magicsock_send_derp_error_queue")
-	metricSendDERPDropped     = clientmetric.NewCounter("magicsock_send_derp_dropped")
-	metricSendUDPError        = clientmetric.NewCounter("magicsock_send_udp_error")
-	metricSendPeerRelayError  = clientmetric.NewCounter("magicsock_send_peer_relay_error")
-	metricSendDERPError       = clientmetric.NewCounter("magicsock_send_derp_error")
+		Mode: packages.LoadFiles,
+	// First pass: find directly affected package IDs. A mention in a
+	// non-test file propagates through reverse dependencies; a mention
+	// only in a _test.go file affects only that package's test binary.
+	for _, pkg := range pkgs {
+		nonTest, test := pkgMentionsTags(pkg, tags)
+		if nonTest {
+		} else if test {
+	all := slices.Concat(pkg.CompiledGoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
+	for _, name := range all {
+	all := slices.Concat(pkg.CompiledGoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
+	for _, name := range all {
+// pkgHasGoGenerate reports whether any source file in pkg contains a
+	all := slices.Concat(pkg.CompiledGoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
+	for _, name := range all {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `913b5165` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `62898ec3` are properly handled with clean fallback behavior.

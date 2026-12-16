@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T23:44:01.060Z",
+  "last_updated": "2026-12-16T23:57:42.133Z",
   "total_records": 4242,
   "domains": {
     "A": {
@@ -12055,8 +12055,8 @@
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "repository": "embassy-rs/embassy",
-      "content_hash": "077f301f7afe36ab94fa2195c863d018e6da4f7c8b8d8c666adece20eace87de",
-      "created_at": "2026-12-15T07:49:04.315Z"
+      "content_hash": "bbab08483242de3de39208a032d3e40fc5a4a940c4f9d92096af9cf652c6ff03",
+      "created_at": "2026-12-16T23:57:23.013Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core",
@@ -12100,8 +12100,8 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-learnings-architecture-intelligence-embassy-rs-embassy-learni.md",
       "repository": "embassy-rs-embassy-learnings",
-      "content_hash": "5c798a7dc589fe73578d89258f6b36daccab8d7b4f8c5cddbeecab871ac167b7",
-      "created_at": "2026-12-15T07:49:18.258Z"
+      "content_hash": "a0e0ec463d696443bb0990999aedae73fbeeed40c073e7cbdb3bc7aeacaa7938",
+      "created_at": "2026-12-16T23:57:37.139Z"
     },
     "DOM-D-4AA06C1E": {
       "record_id": "DOM-D-4AA06C1E",
@@ -12247,8 +12247,8 @@
       "title": "Research & Knowledge Intelligence: hf-prunaai-p-h3-image-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prunaai-p-h3-image-comfy-learnings-research-knowledge-intelligence-hf-prunaai.md",
       "repository": "hf-prunaai-p-h3-image-comfy-learnings",
-      "content_hash": "1074956e1a3a9e1d144a43eeaf0a9161a30292c864c1cb6334a1c47d4d3ada07",
-      "created_at": "2026-12-08T20:27:01.043Z"
+      "content_hash": "b3cd780e7fc28a6b8a3f27a67a7afa0e7b477780359d4ce883f87cf6d989b784",
+      "created_at": "2026-12-16T23:57:38.398Z"
     },
     "domain_intelligence-architecture-intelligence-krishhgg-insomnia-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-krishhgg-insomnia-learnings-core-invariants",
@@ -17303,8 +17303,8 @@
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "repository": "okteto/okteto",
-      "content_hash": "a650a4e572d6bae9b62fbd17dd7ac8852fc2ba3ada657c727bc0b38da9612d0b",
-      "created_at": "2026-12-15T21:22:03.429Z"
+      "content_hash": "c679b8739bf3c70fa43dc7f37b558a18600dafdb0e1bbebf5b305cec639abb45",
+      "created_at": "2026-12-16T23:57:30.945Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants",
@@ -17390,8 +17390,8 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-learnings-content-information-intelligence-okteto-okteto-learnings.md",
       "repository": "okteto-okteto-learnings",
-      "content_hash": "6f2ec08b3bff9d14ccfcc72ceb90f9172487d8ea8a7890a656e64b6c28995871",
-      "created_at": "2026-12-15T21:22:14.820Z"
+      "content_hash": "f09d2f6942f05a153a3d5677f552a7d2ba5c44da18bbf3f40415172cf9f3f2da",
+      "created_at": "2026-12-16T23:57:42.133Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
@@ -33884,8 +33884,8 @@
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "34f7092f343a3d71f334b365c6c94e7b162b05c102cfde8a2b9914aa204b35cc",
-      "created_at": "2026-12-16T17:43:33.035Z"
+      "content_hash": "2b422234a5ba99c2fe2cab9b84c1244903c5c33029a48d6160685a407e8bbe07",
+      "created_at": "2026-12-16T23:57:31.342Z"
     },
     "DOM-D-714854BB": {
       "record_id": "DOM-D-714854BB",
@@ -46902,8 +46902,8 @@
       "title": "Research & Knowledge Intelligence: PrunaAI/P-Image-OSS-Comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prunaai-p-h3-image-comfy-research-knowledge-intelligence-prunaai-p-image-oss-.md",
       "repository": "PrunaAI/P-Image-OSS-Comfy",
-      "content_hash": "2d42fc5ddb83d40a11943d1627a0cef2b0eefce411076644ec364a2f1afdd640",
-      "created_at": "2026-12-08T20:26:46.232Z"
+      "content_hash": "c22fcff8a2899d6e78ed462eed541a79c255509707f97fcaf634824444a939d2",
+      "created_at": "2026-12-16T23:57:19.109Z"
     },
     "domain_intelligence-architecture-intelligence-kianuni-erosion-cn-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kianuni-erosion-cn-core-invariants",

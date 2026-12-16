@@ -19572,3 +19572,7 @@
 | `CYCLE-20261216-0ZAN` | `2026-12-16T23:43:42.767Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md` | Yes (`d5587fd5...`) |
 | `CYCLE-20261216-11D0` | `2026-12-16T23:43:45.444Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14499` | Yes (`daf649c0...`) |
 | `CYCLE-20261216-13W4` | `2026-12-16T23:43:48.724Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14500` | Yes (`ff9b7c40...`) |
+| `CYCLE-20261216-IGSY` | `2026-12-16T23:57:18.610Z` | `PrunaAI/P-Image-OSS-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prunaai-p-h3-image-comfy-learnings.md` | Yes (`43f4f8f4...`) |
+| `CYCLE-20261216-IJAI` | `2026-12-16T23:57:21.834Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14501` | Yes (`baaea78f...`) |
+| `CYCLE-20261216-IPKT` | `2026-12-16T23:57:29.981Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14502` | Yes (`c8403f4d...`) |
+| `CYCLE-20261216-IPW3` | `2026-12-16T23:57:30.387Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14503` | Yes (`d9e519f0...`) |

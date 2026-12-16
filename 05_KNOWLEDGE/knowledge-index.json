@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T23:44:01.376Z",
+  "last_updated": "2026-12-16T23:57:42.505Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36947,
+  "total_items": 36953,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "913b5165",
-      "content_hash": "0c07446459848192f7eb9a4eb4c8560c44705bc6a0fc07f04427a9351fa3074c",
+      "source_version": "ae1087cf",
+      "content_hash": "286d3725b3de7ec6bdd07aa0648f974c49c948457a2b4cbdd0ed06055662aad1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T17:43:33.430Z"
+      "persisted_at": "2026-12-16T23:57:31.836Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -213506,8 +213506,8 @@
       "slug": "embassy-rs-embassy",
       "platform": "github",
       "source_url": "https://github.com/embassy-rs/embassy",
-      "source_version": "44fecf29",
-      "content_hash": "5f00682c976aecada517c59b0a150d251729b77373ad4f24a50bacb9e310c69b",
+      "source_version": "e50e85ff",
+      "content_hash": "baaea78f2943474aef8480219f82375d48bb5a76f6770b16e36210f0cebbe72f",
       "dossier_path": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "promoted_rules": [
@@ -213625,6 +213625,11 @@
           "number": 14128,
           "title": "panic on RwLock reader count overflow",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14501,
+          "title": "stm32/ltdc, stm32/dma2d: line interrupt, RGB888 size and low-power",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213632,7 +213637,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T07:49:03.292Z",
+      "verified_at": "2026-12-16T23:57:21.364Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213674,10 +213679,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "repository": "embassy-rs/embassy",
-      "source_version": "44fecf29",
-      "content_hash": "077f301f7afe36ab94fa2195c863d018e6da4f7c8b8d8c666adece20eace87de",
+      "source_version": "e50e85ff",
+      "content_hash": "bbab08483242de3de39208a032d3e40fc5a4a940c4f9d92096af9cf652c6ff03",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T07:49:04.315Z"
+      "persisted_at": "2026-12-16T23:57:23.013Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy",
@@ -213686,10 +213691,10 @@
       "relative_path": "08_VERIFICATION/embassy-rs-embassy-verification-protocol-empirical-defect-shield-for-embassy-rs-.md",
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs/embassy",
       "repository": "embassy-rs/embassy",
-      "source_version": "44fecf29",
-      "content_hash": "3282ce8f68f8386adf422e426b535ff8d201778d4470c84a5470ce8e8d94ab52",
+      "source_version": "e50e85ff",
+      "content_hash": "7b6048a6290006ae6d84daafa441153dc462c9c274680624ee3d945024852847",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T07:49:04.592Z"
+      "persisted_at": "2026-12-16T23:57:23.499Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
@@ -214704,9 +214709,9 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c798a7dc589fe73578d89258f6b36daccab8d7b4f8c5cddbeecab871ac167b7",
+      "content_hash": "a0e0ec463d696443bb0990999aedae73fbeeed40c073e7cbdb3bc7aeacaa7938",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T07:49:18.258Z"
+      "persisted_at": "2026-12-16T23:57:37.139Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings",
@@ -214716,9 +214721,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs-embassy-learnings",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "631fca65c166e008bea7c9e194f2455b6dd551b75d001907c0723243173f939f",
+      "content_hash": "2a96aeb09188932853b9258ba582e6e0052569e049c1e1f5df4f2ba24500dedd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T07:49:18.513Z"
+      "persisted_at": "2026-12-16T23:57:37.514Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l",
@@ -214872,7 +214877,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/PrunaAI/P-H3-Image-Comfy",
       "source_version": "hf-prunaai-p-h3-image-comfy",
-      "content_hash": "3b58f6cc1258929185d06b916eb8bac2ef6580b7418e295263843d538b43aa0d",
+      "content_hash": "43f4f8f4c91d1582cdd6381c6a085e8a8998c049001b59a0e417cfddf56b5d30",
       "dossier_path": "07_PROJECT_LEARNING/hf-prunaai-p-h3-image-comfy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prunaai-p-h3-image-comfy-learnings.md",
       "promoted_rules": [
@@ -214892,7 +214897,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T20:26:45.445Z",
+      "verified_at": "2026-12-16T23:57:18.161Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215043,9 +215048,9 @@
       "title": "Research & Knowledge Intelligence: hf-prunaai-p-h3-image-comfy-learnings Core Invariants",
       "repository": "hf-prunaai-p-h3-image-comfy-learnings",
       "source_version": "HEAD",
-      "content_hash": "1074956e1a3a9e1d144a43eeaf0a9161a30292c864c1cb6334a1c47d4d3ada07",
+      "content_hash": "b3cd780e7fc28a6b8a3f27a67a7afa0e7b477780359d4ce883f87cf6d989b784",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T20:27:01.043Z"
+      "persisted_at": "2026-12-16T23:57:38.398Z"
     },
     "domain_intelligence-architecture-intelligence-krishhgg-insomnia-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-krishhgg-insomnia-learnings-core-invariants",
@@ -228917,8 +228922,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "913b5165",
-      "content_hash": "2b644642a9c8b7681f27b7f9b315ad6aab86fa8557ece27c15f5231840f6d398",
+      "source_version": "ae1087cf",
+      "content_hash": "d9e519f02e7a6f1179fbc676eb8a777548599168b3acee33ac485413e381926a",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -229351,6 +229356,11 @@
           "number": 14457,
           "title": "wgengine/magicsock: add clientmetrics for disco & wg DERP drops",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14503,
+          "title": "tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229358,7 +229368,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T17:43:32.092Z",
+      "verified_at": "2026-12-16T23:57:29.911Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238000,9 +238010,9 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f2ec08b3bff9d14ccfcc72ceb90f9172487d8ea8a7890a656e64b6c28995871",
+      "content_hash": "f09d2f6942f05a153a3d5677f552a7d2ba5c44da18bbf3f40415172cf9f3f2da",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T21:22:14.820Z"
+      "persisted_at": "2026-12-16T23:57:42.133Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings",
@@ -238012,9 +238022,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for okteto-okteto-learnings",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "c281e2009158abe935c48cac7a1a9d94b6eb37ea7131dfdd449d1eeadcac51c1",
+      "content_hash": "4d91a8d34fd04c912bfbfe1bb982ca591f195e7052ec0dcd219e1663d3e1736b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T21:22:15.115Z"
+      "persisted_at": "2026-12-16T23:57:42.505Z"
     },
     "learn-huggingface-nomic-ai-nomic-embed-text-v1-5": {
       "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
@@ -311977,10 +311987,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "913b5165",
-      "content_hash": "34f7092f343a3d71f334b365c6c94e7b162b05c102cfde8a2b9914aa204b35cc",
+      "source_version": "ae1087cf",
+      "content_hash": "2b422234a5ba99c2fe2cab9b84c1244903c5c33029a48d6160685a407e8bbe07",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T17:43:33.035Z"
+      "persisted_at": "2026-12-16T23:57:31.342Z"
     },
     "rule-9268": {
       "learning_id": "rule-9268",
@@ -368232,9 +368242,9 @@
       "title": "Research & Knowledge Intelligence: PrunaAI/P-Image-OSS-Comfy Core Invariants",
       "repository": "PrunaAI/P-Image-OSS-Comfy",
       "source_version": "hf-prunaai-p-h3-image-comfy",
-      "content_hash": "2d42fc5ddb83d40a11943d1627a0cef2b0eefce411076644ec364a2f1afdd640",
+      "content_hash": "c22fcff8a2899d6e78ed462eed541a79c255509707f97fcaf634824444a939d2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T20:26:46.232Z"
+      "persisted_at": "2026-12-16T23:57:19.109Z"
     },
     "rule-10562": {
       "learning_id": "rule-10562",
@@ -517565,6 +517575,82 @@
       "content_hash": "2fbf4a9e2789901270a59e504c04c7ddd5ab75fa5e2932ec2e124bea66a9c6ff",
       "domain_letter": "G",
       "persisted_at": "2026-12-16T23:43:55.580Z"
+    },
+    "rule-14501": {
+      "learning_id": "rule-14501",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14501,
+      "title": "stm32/ltdc, stm32/dma2d: line interrupt, RGB888 size and low-power",
+      "source_url": "https://github.com/embassy-rs/embassy",
+      "source_version": "e50e85ff",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T23:57:21.364Z"
+    },
+    "candidate_directive-stm32-ltdc-stm32-dma2d-line-interrupt-rgb888-size-and-low-power": {
+      "item_id": "candidate_directive-stm32-ltdc-stm32-dma2d-line-interrupt-rgb888-size-and-low-power",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IUSJ-stm32-ltdc-stm32-dma2d-line-interrupt-rgb888-size-and-low-power.md",
+      "title": "stm32/ltdc, stm32/dma2d: line interrupt, RGB888 size and low-power",
+      "repository": "embassy-rs-embassy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0d563d317811664d5966d615d12920d0dd2bc94c68beb21c2e5c08cd67b286e1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T23:57:36.741Z"
+    },
+    "rule-14503": {
+      "learning_id": "rule-14503",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14503,
+      "title": "tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "ae1087cf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T23:57:29.911Z"
+    },
+    "candidate_directive-download-the-git-source-from-cdn-kernel-org": {
+      "item_id": "candidate_directive-download-the-git-source-from-cdn-kernel-org",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IPZK-download-the-git-source-from-cdn-kernel-org.md",
+      "title": "download the git source from cdn.kernel.org",
+      "repository": "okteto/okteto",
+      "source_version": "fc1f4f6b",
+      "content_hash": "f5de5c3934d38b78295bebc956f01fece9e90ae4e0e92e11e78e80f1a8c1cf3b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-16T23:57:30.513Z"
+    },
+    "candidate_directive-tool-listpkgs-avoid-needcompiledgofiles-and-parallelize-build-tag-scans": {
+      "item_id": "candidate_directive-tool-listpkgs-avoid-needcompiledgofiles-and-parallelize-build-tag-scans",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IQAM-tool-listpkgs-avoid-needcompiledgofiles-and-parallelize-build-tag-scans.md",
+      "title": "tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans",
+      "repository": "tailscale/tailscale",
+      "source_version": "ae1087cf",
+      "content_hash": "79551371ea16641505734b81ce1d1364a41a0ebe2f68c63f064fcdbf993d897c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T23:57:30.912Z"
+    },
+    "candidate_directive-docker-download-the-git-source-from-cdn-kernel-org": {
+      "item_id": "candidate_directive-docker-download-the-git-source-from-cdn-kernel-org",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IYN2-docker-download-the-git-source-from-cdn-kernel-org.md",
+      "title": "docker): download the git source from cdn.kernel.org",
+      "repository": "okteto-okteto-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ef2b2e8aa80edd2be41cd42dc83b38b6daa7eaa05325f95f94bb2924a71b9932",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-16T23:57:41.727Z"
     }
   },
   "ai-builder-brain": {

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T23:44:01.656Z",
+  "last_updated": "2026-12-16T23:57:42.834Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T23:30:06.662Z",
@@ -738,7 +738,7 @@
       "staged_for_review": 0
     },
     "okteto-okteto-learnings.md": {
-      "processed_at": "2026-12-15T21:22:10.424Z",
+      "processed_at": "2026-12-16T23:57:38.895Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -908,7 +908,7 @@
       "staged_for_review": 0
     },
     "embassy-rs-embassy-learnings.md": {
-      "processed_at": "2026-12-15T07:49:17.456Z",
+      "processed_at": "2026-12-16T23:57:35.030Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2108,7 +2108,7 @@
       "staged_for_review": 1
     },
     "hf-prunaai-p-h3-image-comfy-learnings.md": {
-      "processed_at": "2026-12-08T20:27:00.657Z",
+      "processed_at": "2026-12-16T23:57:37.879Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4958,7 +4958,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11430,
+  "total_dossiers_evaluated": 11433,
   "total_canonical_promoted": 1024,
-  "total_staged_for_review": 8512
+  "total_staged_for_review": 8514
 }

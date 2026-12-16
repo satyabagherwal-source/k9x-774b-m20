@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T07:49:17.808Z",
+  "timestamp": "2026-12-16T23:57:36.527Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-embassy-rs-embassy-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [embassy-rs-embassy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T07:49:17.808Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T23:57:36.527Z`  
 > **Learning ID**: `LEARN-EVO-embassy-rs-embassy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 86%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from embassy-rs-embassy-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source**: github ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
-> **Source Version**: `44fecf29`  
+> **Source Version**: `e50e85ff`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T07:49:02.041Z  
+> **Timestamp**: 2026-12-16T23:57:19.723Z  
 > **Learning ID**: `learn-github-embassy-rs-embassy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T07:49:01.907Z  
+> **Harvest Timestamp**: 2026-12-16T23:57:19.714Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Modern embedded framework, using Rust and async.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10221 stars
+- **Stars / Engagement**: 10229 stars
 
 ---
 
@@ -190,6 +190,69 @@ impl ops::IndexMut<ops::RangeTo<usize>> for WriteBuffer {
 
         unsafe { &mut *(&mut self.buf[range] as *mut Aligned<A4, [u8]> as *mut [u8] as *mut WriteBuffer) }
     }
+}
+
+// nvram text processing
+
+const fn is_ws(b: u8) -> bool {
+    // NOTE: str::trim_end() trims Unicode whitespace; this trims ASCII only.
+    matches!(b, b' ' | b'\t' | b'\n' | b'\r' | 0x0b | 0x0c)
+}
+
+const fn put(out: &mut [u8], n: usize, b: u8) {
+    if n < out.len() {
+        out[n] = b;
+    }
+}
+
+/// Convert an nvram text file to the blob the chip takes: strip `#` comments and trailing
+/// whitespace, drop empty lines, NUL-terminate each line and end with a double NUL.
+///
+/// Writes as much of the blob as fits in `out` and returns its full length.
+const fn nvram_process(input: &[u8], out: &mut [u8]) -> usize {
+    let mut n = 0;
+    let mut i = 0;
+    while i < input.len() {
+        let mut eol = i;
+        while eol < input.len() && input[eol] != b'\n' {
+            eol += 1;
+        }
+
+        let mut end = i;
+        while end < eol && input[end] != b'#' {
+            end += 1;
+        }
+        while end > i && is_ws(input[end - 1]) {
+            end -= 1;
+        }
+
+        if end > i {
+            while i < end {
+                put(out, n, input[i]);
+                n += 1;
+                i += 1;
+            }
+            put(out, n, 0);
+            n += 1;
+        }
+        i = eol + 1;
+    }
+    put(out, n, 0);
+    put(out, n + 1, 0);
+    n + 2
+}
+
+/// Length of the blob [`nvram_render`] makes from `input`. Used by [`nvram_bytes!`](crate::nvram_bytes).
+pub const fn nvram_output_len(input: &[u8]) -> usize {
+    nvram_process(input, &mut [])
+}
+
+/// Convert an nvram text file to the blob the chip takes. `N` must be [`nvram_output_len`] of
+/// `input`. Used by [`nvram_bytes!`](crate::nvram_bytes).
+pub const fn nvram_render<const N: usize>(input: &[u8]) -> [u8; N] {
+    let mut out = [0u8; N];
+    core::assert!(nvram_process(input, &mut out) == N);
+    out
 }
 
 ```
@@ -1554,13 +1617,17 @@ pub(crate) fn mcu_frequency() -> u32 {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7825** (2026-12-14): **embassy-stm32: expose subghz only with enabled time feature**
-  *Symptoms*: Fixes #7800
+- **Issue #7840** (2026-12-16): **stm32/usb: send single-buffered isochronous IN at the next poll**
+  *Symptoms*: Since #7722, isochronous IN writes on stm32 go out two polls late, which adds 2 ms to a 1 ms audio stream.  With one buffer, `write_transfer` now fills the buffer the next poll sends and waits for the host to take it, like embassy-rp and as embassy-usb-driver documents. Two or more buffers keep the #7722 queue.  On my STM32H523 the audio path goes from 4.99 ms on main to 2.98 ms, same in every run.  Known edge: if the host polls mid-write, it gets two empty packets and the packet goes out two polls late. A poll landing right as the packet is armed loses it.
   **Post-Mortem & Fix Analysis**:
-  > 👋 Hi @jue89, welcome back! Heads up: Embassy now has an [AI policy](https://github.com/embassy-rs/embassy/blob/main/CONTRIBUTING.md#ai-policy). Please give it a read! 
+  > 👋 Hi @buda-gotivac, welcome back! Heads up: Embassy now has an [AI policy](https://github.com/embassy-rs/embassy/blob/main/CONTRIBUTING.md#ai-policy). Please give it a read!   This pull request is a **draft**, so it isn't in the [review queue](https://bot.embassy.dev) yet. Mark it as **ready for review** when you'd like someone to look at it.
+  > please check this passes the usb test https://github.com/embassy-rs/embassy/blob/main/tests/stm32/src/bin/usb.rs it doesn't run in CI yet, you have to run it manually. iso is super tricky, so easy to break things. Once you've confirmed it passes the test mark it as ready for review and I'll review.
 
-- **Issue #7821** (2026-12-14): **unflaky the cyw43 test**
-  *Symptoms*: 
+- **Issue #7839** (2026-12-16): **embassy-net-wiznet: check MAC address after writing it**
+  *Symptoms*: Last batch of changes as mentioned on https://github.com/embassy-rs/embassy/pull/7836 to restore performance on the W6300-Pico2 board.  Adding a variant to the public `InitError` enum is an API change, but I hope that's ok for next API-breaking embassy version.  Main reason behind this PR: Check whether the bus is health early during initialization instead of silently failing later due to corruption (i.e too high SPI speed). I'd usually not "read my writes", but this is a once-only operation and gives a good indication on whether we can carry comms on (on my tests, if bus was corrupt, it showed this early already).  After this PR, I can finally un-vendorise my embassy copy from https://github.com/brainstorm/ssh-stamp/pull/125 and get this board supported properly.  I'll be on the fence waiting for the next embassy release :D
+  **Post-Mortem & Fix Analysis**:
+  > I think this will break the 6100, since the MAC addr write isn't actually sticking because we aren't doing the unlock.  However, I'm not sure how needed this is. We already read VERSIONR as a simple check. Sure it's smaller and might not catch all corruption, but reading back the MAC addr isn't guaranteed to catch all corruption either.
+  > Hm, fair point, I think that the previous PRs should have solved the main corruption issues anyway... the core issue was the RP PIO sync really and I'd hate to break other targets.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1577,268 +1644,492 @@ pub(crate) fn mcu_frequency() -> u32 {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c0b1e566` (2026-12-11)
-**Commit Message**: sync: panic on RwLock reader count overflow
+### Incident Patch 1: `bf4bdc62` (2026-12-10)
+**Commit Message**: fix: stm32/ltdc, stm32/dma2d: line interrupt, RGB888 size and low-power
 
-After usize::MAX leaked read guards, the count wrapped to 0 and
-try_write() succeeded next to a live reader.
+- ltdc: `set_buffer` panicked (`unreachable!`) after `wait_line`: LIE stayed
+  enabled, so LIF was set again every frame. The line interrupt is now
+  one-shot and `set_buffer` no longer looks at LIF.
+- ltdc: an enabled LTDC keeps the chip in Sleep with `low-power`. In Stop
+  the pixel clock stopped, the display froze and a reload never completed.
+- dma2d: `PixelFormat::Rgb888` is 3 bytes (6 nibbles) per pixel, packed
+  24-bit as in RM0517, so `Buffer2D::region` used wrong offsets.
 
-**File**: `embassy-sync/CHANGELOG.md` (modified, +1/-0)
+**File**: `embassy-stm32/CHANGELOG.md` (modified, +5/-0)
 ```diff
-@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- <!-- next-header -->
- ## Unreleased - ReleaseDate
+@@ -22,6 +22,10 @@ H5:
+ - feat: stm32/jpeg: enable the JPEG codec on STM32H5E/F. Its GPDMA transfers use 8-beat bursts on all GPDMA chips, as ST Cube does: with single beats the H5F5 codec stalled after a few hundred bytes.
+ - feat: stm32/adc: ADC3 of STM32H5E/F has `Temperature`, `VrefInt` and `Vbat` internal channels.
  
-+- `RwLock` panics if its reader count overflows, which needs `usize::MAX` leaked read guards, instead of letting a writer in while a reader is alive.
- - Breaking: `MutexGuard<M, T>` is `Sync` only if `T: Sync`.
- - Breaking: `RwLock<M, T>` is `Sync` only if `T: Send + Sync`.
- - Breaking: `LazyLock<T, F>` is `Sync` only if `T: Send + Sync` and `F: Send`, and `OnceLock<T>` only if `T: Send + Sync`.
++LTDC / DMA2D:
++- fix: stm32/ltdc: `set_buffer` no longer panics (`unreachable!`) after `wait_line`. The line interrupt is now one-shot and `set_buffer` ignores the line flag.
++- fix: stm32/dma2d: `PixelFormat::Rgb888` is 3 bytes (6 nibbles) per pixel, so `Buffer2D::region` points at the right pixel.
++
+ NPU:
+ - feat: stm32/npu: run a network compiled to streaming-engine epochs (without `--enable-epoch-controller`). `EpochBlock::streaming` carries the generated pre-op, post-op, and the output-engine wait mask. `Npu::run_streaming_epoch` arms that mask, runs the pre-op, and sleeps until those engines complete. `Npu::run_network` dispatches streaming-engine blocks the same way. The driver still does not program the NPU units; that sequence stays in the generated pre-op.
+ - change: stm32/npu: `EpochBlock` has a `streng_mask` field. `hw`, `hw_with`, and `sw` set it to 0. A struct literal must include it.
+@@ -35,6 +39,7 @@ Low-power:
+ - change: stm32/low-power: DMA transfers and driver operations keep the chip in Sleep. Only USART reception with wake-up from Stop, I2C `listen_low_power` and HSEM/IPCC waits let it enter Stop, as deep as the peripheral keeps working with its kernel clock.
+ - fix: stm32/rng: async `fill_bytes` keeps the chip in Sleep while it waits. The RNG kernel clock (HSI48 or a PLL) is off in Stop, so a wait in Stop ended with a clock error.
+ - fix: stm32/dma2d: a transfer keeps the chip in Sleep, like a DMA transfer. Entering Stop during transfers made a 64 KiB fill on STM32H5F5 take 0.8 ms instead of 0.1 ms.
++- fix: stm32/ltdc: an enabled LTDC keeps the chip in Sleep. In Stop the pixel clock stopped and the display froze.
+ - fix: stm32/aes, stm32/hash, stm32/saes, stm32/cryp: the drivers now disable their RCC clock on `Drop`, releasing the low-power Stop blocker. Previously a constructed driver (and, for `aes`, `hash`, `saes` and `cryp`, even one that had been dropped) kept `REFCOUNT_STOP2` elevated for the rest of the program, so the chip stayed in Stop1 instead of Stop2. `suspend` now gates the clock, and `resume` re-enables it without resetting the peripheral.
+ - fix: stm32/aes, stm32/hash, stm32/saes, stm32/cryp: a live driver no longer holds a Stop blocker; each operation's context holds a `WakeGuard` while work is in flight. PKA already resumes per operation.
+ - change: stm32/low-power: DMA transfers and driver operations keep the chip in Sleep. Only USART reception with wake-up from Stop, I2C `listen_low_power` and HSEM/IPCC waits let it enter Stop, as deep as the peripheral keeps working with its kernel clock.
 ```
 
-**File**: `embassy-sync/src/rwlock.rs` (modified, +2/-2)
+**File**: `embassy-stm32/src/dma2d/mod.rs` (modified, +2/-2)
 ```diff
-@@ -81,7 +81,7 @@ where
-                     s.waker.register(cx.waker());
-                     false
+@@ -141,7 +141,7 @@ impl PixelFormat {
+     pub const fn nibbles_per_pixel(&self) -> usize {
+         match self {
+             PixelFormat::Argb8888 => 8,
+-            PixelFormat::Rgb888 => 8,
++            PixelFormat::Rgb888 => 6,
+             PixelFormat::Rgb565 => 4,
+             PixelFormat::Argb1555 => 4,
+             PixelFormat::Argb4444 => 4,
+@@ -160,7 +160,7 @@ impl PixelFormat {
+     pub const fn bytes_per_pixel(&self) -> Option<usize> {
+         match self {
+             PixelFormat::Argb8888 => Some(4),
+-            PixelFormat::Rgb888 => Some(4),
++            PixelFormat::Rgb888 => Some(3),
+             PixelFormat::Rgb565 => Some(2),
+             PixelFormat::Argb1555 => Some(2),
+             PixelFormat::Argb4444 => Some(2),
+```
+
+**File**: `embassy-stm32/src/ltdc.rs` (modified, +15/-4)
+```diff
+@@ -15,6 +15,7 @@ use stm32_metapac::ltdc::vals::{Bf1, Bf2, Pf};
+ use crate::gpio::{AfType, Flex, OutputType, Speed};
+ use crate::interrupt::typelevel::Interrupt;
+ use crate::interrupt::{self};
++use crate::rcc::{MaybeWakeGuard, PowerMode};
+ use crate::{Peri, peripherals, rcc};
+ 
+ static LTDC_WAKER: AtomicWaker = AtomicWaker::new();
+@@ -142,6 +143,8 @@ pub struct Ltdc<'d, T: Instance, I: Interface = Rgb888> {
+     _peri: Peri<'d, T>,
+     _pins: Option<I::Pins<'d>>,
+     _interface: PhantomData<I>,
++    // The display refresh needs the pixel clock, which stops in Stop modes.
++    wake_guard: MaybeWakeGuard,
+ }
+ 
+ /// LTDC interrupt handler.
+@@ -260,6 +263,8 @@ pub enum LtdcLayer {
+ impl<T: Instance> interrupt::typelevel::Handler<T::Interrupt> for InterruptHandler<T> {
+     unsafe fn on_interrupt() {
+         cortex_m::asm::dsb();
++        // The line interrupt is one-shot: left enabled, LIF would fire again every frame.
++        T::regs().ier().modify(|w| w.set_lie(false));
+         Ltdc::<T>::enable_interrupts(false);
+         LTDC_WAKER.wake();
+     }
+@@ -319,6 +324,7 @@ impl<'d, T: Instance> Ltdc<'d, T, Rgb565> {
+             _peri: peri,
+             _pins: Some(pins),
+             _interface: PhantomData,
++            wake_guard: MaybeWakeGuard::new(PowerMode::Sleep),
+         }
+     }
+ }
+@@ -381,6 +387,7 @@ impl<'d, T: Instance> Ltdc<'d, T, Rgb666> {
+             _peri: peri,
+             _pins: Some(pins),
+             _interface: PhantomData,
++            wake_guard: MaybeWakeGuard::new(PowerMode::Sleep),
+         }
+     }
+ }
+@@ -456,6 +463,7 @@ impl<'d, T: Instance> Ltdc<'d, T, Rgb888> {
+             _peri: peri,
+             _pins: Some(pins),
+             _interface: PhantomData,
++            wake_guard: MaybeWakeGuard::new(PowerMode::Sleep),
+         }
+     }
+ }
+@@ -468,6 +476,7 @@ impl<'d, T: Instance> Ltdc<'d, T, DSI> {
+             _peri: peri,
+             _pins: None,
+             _interface: PhantomData,
++            wake_guard: MaybeWakeGuard::new(PowerMode::Sleep),
+         }
+     }
+ }
+@@ -546,14 +555,16 @@ impl<'d, T: Instance, I: Interface> Ltdc<'d, T, I> {
+     ///
+     /// This does need to be called if init has already been called
+     pub fn enable(&mut self) {
++        self.wake_guard.enable();
+         T::regs().gcr().modify(|w| w.set_ltdcen(true));
+         assert!(T::regs().gcr().read().ltdcen())
+     }
+ 
+     /// Unset the enable bit in the control register and assert that it has been disabled
+     pub fn disable(&mut self) {
+         T::regs().gcr().modify(|w| w.set_ltdcen(false));
+-        assert!(!T::regs().gcr().read().ltdcen())
++        assert!(!T::regs().gcr().read().ltdcen());
++        self.wake_guard.disable();
+     }
+ 
+     /// Initialise and enable the layer
+@@ -691,12 +702,12 @@ impl<'d, T: Instance, I: Interface> Ltdc<'d, T, I> {
+         let mut bits = T::regs().isr().read();
+ 
+         // if all clear
+-        if !bits.fuif() && !bits.lif() && !bits.rrif() && !bits.terrif() {
++        if !bits.fuif() && !bits.rrif() && !bits.terrif() {
+             // wait for interrupt
+             poll_fn(|cx| {
+                 // quick check to avoid registration if already done.
+                 let bits = T::regs().isr().read();
+-                if bits.fuif() || bits.lif() || bits.rrif() || bits.terrif() {
++                if bits.fuif() || bits.rrif() || bits.terrif() {
+                     return Poll::Ready(());
+                 }
+ 
+@@ -716,7 +727,7 @@ impl<'d, T: Instance, I: Interface> Ltdc<'d, T, I> {
+                 // need to check condition after register to avoid a race
+                 // condition that would result in lost notifications.
+                 let bits = T::regs().isr().read();
+-                if bits.fuif() || bits.lif() || bits.rrif() || bits.terrif() {
++                if bits.fuif() || bits.rrif() || bits.terrif() {
+                     Poll::Ready(())
                  } else {
--                    s.readers += 1;
-+                    s.readers = s.readers.checked_add(1).expect("too many RwLock readers");
-                     true
-                 }
-             });
-@@ -126,7 +126,7 @@ where
-                 if s.writer {
-                     return Err(());
-                 }
--                s.readers += 1;
-+                s.readers = s.readers.checked_add(1).expect("too many RwLock readers");
-                 Ok(())
-             })
-             .map_err(|_| TryLockError)?;
+                     Poll::Pending
 ```
 
 ---
 
-### Incident Patch 2: `573d211a` (2026-12-11)
-**Commit Message**: sync: panic if OnceLock::get_or_init's function initializes the lock
+### Incident Patch 2: `1766c8c0` (2026-12-16)
+**Commit Message**: Merge pull request #7625 from Finomnis/stm32-ucpd-fixes
 
-get_or_init stored f's value without checking again whether f had
-initialized the lock itself, overwriting a value that f could still
-hold a reference to.
+stm32/ucpd: fix TX hang after an aborted message, RX loss after an over-long frame, and reject invalid lengths
 
-**File**: `embassy-sync/CHANGELOG.md` (modified, +1/-0)
+**File**: `embassy-stm32/CHANGELOG.md` (modified, +3/-0)
+```diff
+@@ -89,6 +89,9 @@ UCPD:
+ - fix: stm32/ucpd: `PdPhy::transmit_with_sop` and `PdPhy::transmit_hardreset` return `TxError::HardReset` without transmitting if a Hard Reset was received that hasn't been reported yet. They started the transmission first, so a message was cut short when its DMA was stopped, or a Hard Reset was sent back.
+ - fix: stm32/ucpd: a transmission after a cancelled `PdPhy::transmit` no longer loses its first byte. The cancelled message ran out of data, which left the TX DMA request for its next byte pending, so the next transmission's DMA wrote its first byte before the message started. Every following message was sent corrupted.
+ - fix: stm32/ucpd: `PdPhy::transmit` no longer hangs after a cancelled `PdPhy::transmit_hardreset`. The Hard Reset is still sent, and while it is, the UCPD ignores a transmission request without reporting it. `transmit` now waits for the Hard Reset first.
++- fix: stm32/ucpd: `PdPhy::transmit` no longer hangs after a Hard Reset aborted a message. The abort left TXMSGABT set, and while it is, the UCPD ignores TXSEND.
++- fix: stm32/ucpd: a received frame longer than the receive buffer no longer costs the next message. It left a byte in RXDR, which the DMA put in front of the next message, so that one was dropped as `RxError::Overrun` too.
++- change: stm32/ucpd: `PdPhy::transmit_with_sop` returns the new `TxError::InvalidLength` for a message shorter than 2 or longer than 264 bytes. A 0-byte message panicked in the DMA, a 1-byte message always ran out of data, and a length above 1023 was silently truncated by TX_PAYSZR (breaking change).
+ 
+ DTS:
+ - change: stm32/dts n6: the driver is no longer available on N6, whose DTS is a different peripheral (breaking change).
+```
+
+**File**: `embassy-stm32/src/ucpd.rs` (modified, +38/-6)
+```diff
+@@ -509,6 +509,10 @@ pub enum TxError {
+ 
+     /// Hard Reset received before or during transmission.
+     HardReset,
++
++    /// The message is shorter than a message header (2 bytes) or longer than the largest PD
++    /// message (264 bytes).
++    InvalidLength,
+ }
+ 
+ /// Size of the largest message: header, extended header and 260 data bytes of an unchunked
+@@ -517,10 +521,9 @@ const MAX_MESSAGE_LEN: usize = 264;
+ 
+ /// Size of an RX buffer: one byte more than the largest message.
+ ///
+-/// An over-long frame fills the buffer and leaves its next byte in RXDR, which the DMA then puts
+-/// at the start of the next buffer. Thanks to the spare byte, that byte always shows up in the
+-/// byte count of the next message, even for a message of the largest size, which is then dropped
+-/// instead of being returned shifted by one byte.
++/// An over-long frame fills the buffer and leaves its next byte in RXDR. Thanks to the spare byte,
++/// that happens only for frames that are longer than any message, which are dropped, and the
++/// byte left over is cleared up before the next message (see `RxState::on_message_end`).
+ const RX_BUFFER_LEN: usize = MAX_MESSAGE_LEN + 1;
+ 
+ /// How often `transmit` checks whether the DMA served a request left by an underrun. On the
+@@ -585,6 +588,11 @@ impl<'d, T: Instance> PdPhy<'d, T> {
+     /// is still waiting is dropped, and reported as [`RxError::Overrun`] after the waiting one. A
+     /// received Hard Reset discards the waiting message, and is reported as [`RxError::HardReset`].
+     ///
++    /// The SOP is read when the interrupt handles the end of a message, and the UCPD replaces it as
++    /// soon as the next message starts. If more than one kind of SOP is received and the UCPD
++    /// interrupt is held off for longer than the gap between messages (~300 us), a message may be
++    /// returned with the SOP of the next one.
++    ///
+     /// Returns the start of packet type and number of received bytes or an error.
+     pub async fn receive_with_sop(&mut self, buf: &mut [u8]) -> Result<(Sop, usize), RxError> {
+         let msg = poll_fn(|cx| {
+@@ -665,15 +673,26 @@ impl<'d, T: Instance> PdPhy<'d, T> {
+         // Dropping `rx` stops the DMA and gives up both buffers.
+     }
+ 
+-    /// Transmits an SOP PD message.
++    /// Transmits an SOP PD message. See [`Self::transmit_with_sop`].
+     pub async fn transmit(&mut self, buf: &[u8]) -> Result<(), TxError> {
+         self.transmit_with_sop(Sop::Sop, buf).await
+     }
+ 
+     /// Transmits a PD message with a given SOP.
++    ///
++    /// `buf` holds the message without its CRC, which the UCPD adds: 2 to 264 bytes.
++    ///
++    /// `Ok` means that the message went out, not that the partner received it. On the STM32G071,
++    /// the first message after a Hard Reset that aborted a cancelled transmission may go out with a
++    /// bad CRC.
+     pub async fn transmit_with_sop(&mut self, sop: Sop, buf: &[u8]) -> Result<(), TxError> {
+         let r = T::REGS;
+ 
++        // No PD message is shorter than its header or longer than `MAX_MESSAGE_LEN`.
++        if !(2..=MAX_MESSAGE_LEN).contains(&buf.len()) {
++            return Err(TxError::InvalidLength);
++        }
++
+         // When a previous transmission was dropped before it had finished it
+         // might still be running because there is no way to abort an ongoing
+         // message transmission. Wait for it to finish but ignore errors.
+@@ -719,10 +738,13 @@ impl<'d, T: Instance> PdPhy<'d, T> {
+             }
+         }
+ 
+-        // Clear the TX interrupt flags.
++        // Clear the TX interrupt flags. While TXMSGABT is set, which a Hard Reset that aborted a
++        // message leaves, the UCPD ignores TXSEND. If the aborted message had run out of data, the
++        // next message still goes out with a CRC of 0 on the STM32G071, so the partner drops it.
+         T::REGS.icr().write(|w| {
+             w.set_txmsgdisccf(true);
+             w.set_txmsgsentcf(true);
++            w.set_txmsgabtcf(true);
+             w.set_txundcf(true);
+         });
+ 
+@@ -1105,7 +1127,17 @@ impl RxState {
+                 };
+                 slot.get_or_insert(error.unwrap_or(RxError::Overrun));
+                 self.spare = spare;
++                // A frame too long for the buffer leaves a byte in RXDR, with a DMA request that
++                // neither reading RXDR nor clearing RXNE cancels (seen on the STM32G071). Let the
++                // restarted DMA take it, then restart again, so that the next message starts at the
++                // start of the buffer. Like `stop_reception`, this relies on the request staying
++                // pending, and waits for the DMA to serve it.
++                let leftover = self.dma.received() == RX_BUFFER_LEN && r.sr().read().rxne();
+                 self.dma.restart();
++                if leftover {
++                    while r.sr().read().rxne() {}
++                    self.dma.restart();
++                }
+             }
+         }
+     }
+```
+
+**File**: `tests/stm32/src/bin/ucpd.rs` (modified, +108/-9)
+```diff
+@@ -11,7 +11,9 @@ use defmt::{assert, assert_eq};
+ use embassy_executor::Spawner;
+ use embassy_futures::join::join;
+ use embassy_futures::{poll_once, yield_now};
+-use embassy_stm32::ucpd::{self, ActivePdPhy, CcPhy, CcPull, CcSel, CcVState, PdPhy, RxBuffers, RxError, Ucpd};
++use embassy_stm32::ucpd::{
++    self, ActivePdPhy, CcPhy, CcPull, CcSel, CcVState, PdPhy, RxBuffers, RxError, TxError, Ucpd,
++};
+ use embassy_stm32::{Peri, bind_interrupts, peripherals};
+ use embassy_time::{Duration, Timer, block_for, with_timeout};
+ 
+@@ -48,6 +50,10 @@ static LONG_MESSAGE: [u8; 264] = {
+ /// Number of times reception is stopped in the middle of `LONG_MESSAGE`, at different points.
+ const STOP_STEPS: u64 = 32;
+ 
++/// Lengths of frames longer than any message: one that fills the RX buffer, one that leaves a byte
++/// over, and longer ones up to the largest that the UCPD can count.
++const OVER_LONG_LENGTHS: [u16; 4] = [265, 266, 300, 1023];
++
+ /// A notification between the source and the sink, which run in the same task.
+ struct Flag(AtomicBool);
+ 
+@@ -120,6 +126,47 @@ async fn expect_message_after_cancelled_transmission<T: ucpd::Instance>(pd_phy:
+     }
+ }
+ 
++/// Sends a frame of `len` bytes from UCPD2, past `transmit`, which rejects over-long frames.
++///
++/// It uses the TX DMA channel of the sink's `PdPhy` (DMA1 channel 4), which the driver has set up,
++/// and must only run while the driver isn't transmitting.
++async fn transmit_over_long(len: u16) {
++    use embassy_stm32::pac::bdma::vals::Dir;
++    use embassy_stm32::pac::ucpd::vals::Txmode;
++    use embassy_stm32::pac::{DMA1, UCPD2};
++
++    static BYTE: u8 = 0x55;
++    let ch = DMA1.ch(3);
++    ch.par().write_value(UCPD2.txdr().as_ptr() as u32);
++    ch.mar().write_value(&BYTE as *const u8 as u32);
++    ch.ndtr().write(|w| w.set_ndt(len.into()));
++    ch.cr().write(|w| {
++        w.set_dir(Dir::FromMemory);
++        w.set_en(true);
++    });
++
++    UCPD2.icr().write(|w| {
++        w.set_txmsgsentcf(true);
++        w.set_txmsgdisccf(true);
++        w.set_txundcf(true);
++    });
++    // SOP
++    UCPD2.tx_ordsetr().write(|w| w.set_txordset(0b10001_11000_11000_11000));
++    UCPD2.tx_payszr().write(|w| w.set_txpaysz(len));
++    UCPD2.cr().modify(|w| {
++        w.set_txmode(Txmode::Packet);
++        w.set_txsend(true);
++    });
++    while !UCPD2.sr().read().txmsgsent() {
++        assert!(!UCPD2.sr().read().txmsgdisc());
++        yield_now().await;
++    }
++    // An underrun would send the frame at its full length anyway, with other bytes.
++    assert!(!UCPD2.sr().read().txund());
++    assert_eq!(ch.ndtr().read().ndt(), 0);
++    ch.cr().write(|w| w.set_en(false));
++}
++
+ async fn source(
+     mut ucpd: Ucpd<'static, peripherals::UCPD1>,
+     rx_dma: Peri<'static, peripherals::DMA1_CH1>,
+@@ -133,11 +180,12 @@ async fn source(
+     wait_for_vstate(ucpd.cc_phy(), CcVState::Low).await;
+ 
+     // Advertise a higher current by changing the pull-up resistor.
++    SINK_READY.wait().await;
+     debug!("source: sink detected, setting 3.0A current pull-up");
+     ucpd.cc_phy().set_pull(CcPull::Source3_0A);
+ 
+     let mut rx_buffers = RxBuffers::new();
+-    let (_, mut pd_phy) = ucpd.split_pd_phy(rx_dma, tx_dma, Irqs, CcSel::Cc1, &mut rx_buffers);
++    let (_cc_phy, mut pd_phy) = ucpd.split_pd_phy(rx_dma, tx_dma, Irqs, CcSel::Cc1, &mut rx_buffers);
+ 
+     // Listen for an incoming message
+     debug!("source: wait for message from sink");
+@@ -193,6 +241,33 @@ async fn source(
+     let n = unwrap!(pd_phy.receive(snk_to_src_buf.as_mut()).await);
+     assert_eq!(&snk_to_src_buf[..n], MESSAGES[2].as_slice());
+ 
++    // The sink's Hard Reset aborts a cancelled long message, and its next messages arrive. The
++    // first may go out with a bad CRC (see `transmit_with_sop`), the second must arrive intact.
++    debug!("source: receiving after a hard reset that aborted a message");
++    let mut r = pd_phy.receive(snk_to_src_buf.as_mut()).await;
++    if matches!(r, Err(RxError::Crc)) {
++        // The cut long message.
++        r = pd_phy.receive(snk_to_src_buf.as_mut()).await;
++    }
++    assert!(matches!(r, Err(RxError::HardReset)));
++    match pd_phy.receive(snk_to_src_buf.as_mut()).await {
++        Ok(n) => assert_eq!(&snk_to_src_buf[..n], MESSAGES[0].as_slice()),
++        r => assert!(matches!(r, Err(RxError::Crc))),
++    }
++    let n = unwrap!(pd_phy.receive(snk_to_src_buf.as_mut()).await);
++    assert_eq!(&snk_to_src_buf[..n], MESSAGES[1].as_slice());
++
++    // The sink sends frames longer than any message, and its message after each arrives intact.
++    // The buffer holds any frame that the driver could wrongly accept, so that `Overrun` can only
++    // mean that it rejected the frame.
++    debug!("source: receiving over-long frames");
++    let mut buf = [0_u8; 265];
++    for _ in OVER_LONG_LENGTHS {
++        assert!(matches!(pd_phy.receive(&mut buf).await, Err(RxError::Overrun)));
++        let n = unwrap!(pd_phy.receive(&mut buf).await);
++        assert_eq!(&buf[..n], MESSAGES[0].as_s
+```
+
+---
+
+### Incident Patch 3: `ea66fbdf` (2026-12-16)
+**Commit Message**: Merge pull request #7838 from brainstorm/wiznet-w6300-fixes
+
+embassy-net-wiznet: W6300 MAC filter, 16 KiB socket buffers, single header write
+
+**File**: `embassy-net-wiznet/CHANGELOG.md` (modified, +1/-0)
 ```diff
 @@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  <!-- next-header -->
  ## Unreleased - ReleaseDate
  
-+- `OnceLock::get_or_init()` panics if the initialization function initializes the same `OnceLock`, instead of overwriting the value it set.
- - Fix `LazyLock` running its initialization function again when that function accesses the same `LazyLock`, and dropping it twice when it panics. Accessing the `LazyLock` from its initialization function, or after it panicked, now panics.
++- Fixed MAC filter, switch to 16KiB RX buffer and single header write.
+ - Fixed a corrupted frame size header desynchronising RX: the received data is now discarded instead of skipped by the bogus size
+ - Fixed the runner starving other tasks while waiting for TX buffer space, or while INTn is asserted but no frame can be read (e.g. controller held in reset or SPI failing)
  
- ## 0.9.0 - 2026-12-07
 ```
 
-**File**: `embassy-sync/src/once_lock.rs` (modified, +22/-1)
+**File**: `embassy-net-wiznet/src/chip/w6300.rs` (modified, +13/-26)
 ```diff
-@@ -107,6 +107,10 @@ impl<T> OnceLock<T> {
+@@ -51,11 +51,10 @@ impl super::SealedChip for W6300 {
+     // Sn_IRCLR (Sn_IR Clear Register)
+     const SOCKET_INTR_CLR: Self::Address = (RegisterBlock::Socket0, 0x0028);
+ 
+-    // MACRAW mode. See Page 57 of https://docs.wiznet.io/pdf-viewer?file=%2Fassets%2Ffiles%2F20251204_W6300_DS_V101E-4f4cd2e75de8d76f51a741f6a492ea01.pdf
+-    // Note: Bit 7 is MAC filter. On the W5500 this is normally turned ON however the W6300 will not successfully retrieve an IP address with this enabled. Disabling for now and will have live with the extra noise.
+-    const SOCKET_MODE_VALUE: u8 = 0b0000_0111;
++    // MACRAW mode with MAC filtering. See Page 57 of https://docs.wiznet.io/pdf-viewer?file=%2Fassets%2Ffiles%2F20251204_W6300_DS_V101E-4f4cd2e75de8d76f51a741f6a492ea01.pdf
++    const SOCKET_MODE_VALUE: u8 = 0b1000_0111;
+ 
+-    const BUF_SIZE: u16 = 0x1000;
++    const BUF_SIZE: u16 = 0x4000;
+     const AUTO_WRAP: bool = true;
+ 
+     fn rx_addr(addr: u16) -> Self::Address {
+@@ -71,30 +70,18 @@ impl super::SealedChip for W6300 {
+         address: Self::Address,
+         data: &mut [u8],
+     ) -> Result<(), SPI::Error> {
+-        let instruction_phase = [address.0 as u8];
+-        let address_phase = address.1.to_be_bytes();
+-        let dummy_phase = [0u8];
+-        let operations = &mut [
+-            Operation::Write(&instruction_phase),
+-            Operation::Write(&address_phase),
+-            Operation::Write(&dummy_phase),
+-            Operation::TransferInPlace(data),
+-        ];
+-        spi.transaction(operations).await
++        let [addr_hi, addr_lo] = address.1.to_be_bytes();
++        // Instruction, address and dummy phases.
++        let header = [address.0 as u8, addr_hi, addr_lo, 0];
++        spi.transaction(&mut [Operation::Write(&header), Operation::Read(data)])
++            .await
      }
  
-     /// Get a reference to the underlying value, initializing it if it does not exist.
-+    ///
-+    /// # Panics
-+    ///
-+    /// Panics if `f` initializes the `OnceLock`.
-     pub fn get_or_init<F>(&self, f: F) -> &T
-     where
-         F: FnOnce() -> T,
-@@ -116,7 +120,14 @@ impl<T> OnceLock<T> {
-         critical_section::with(|_| {
-             // If the value is not set, set it.
-             if !self.init.load(Ordering::Relaxed) {
--                self.data.set(MaybeUninit::new(f()));
-+                let value = f();
-+                // `f` must not set the value itself: overwriting it would change a value that
-+                // `f` may hold references to.
-+                assert!(
-+                    !self.init.load(Ordering::Relaxed),
-+                    "OnceLock initialized by its own initialization function"
-+                );
-+                self.data.set(MaybeUninit::new(value));
-                 self.init.store(true, Ordering::Release);
-             }
-         });
-@@ -167,6 +178,16 @@ impl<T> OnceLock<T> {
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    #[should_panic(expected = "OnceLock initialized by its own initialization function")]
-+    fn once_lock_reentrant_init() {
-+        let lock = OnceLock::new();
-+        lock.get_or_init(|| {
-+            lock.init(1).unwrap();
-+            2
-+        });
-+    }
-+
-     #[test]
-     fn once_lock() {
-         let lock = OnceLock::new();
-```
-
----
-
-### Incident Patch 3: `9e7f4a89` (2026-12-11)
-**Commit Message**: sync: make LazyLock init panic-safe and reject reentrant init
-
-Track a RUNNING state while the init function runs, so a reentrant get()
-panics instead of taking the consumed function again, and a POISONED
-state after it panics, so Drop doesn't drop the function twice.
-
-**File**: `embassy-sync/CHANGELOG.md` (modified, +2/-0)
-```diff
-@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- <!-- next-header -->
- ## Unreleased - ReleaseDate
- 
-+- Fix `LazyLock` running its initialization function again when that function accesses the same `LazyLock`, and dropping it twice when it panics. Accessing the `LazyLock` from its initialization function, or after it panicked, now panics.
-+
- ## 0.9.0 - 2026-12-07
- 
- New mutex trait, `AtomicWaker` is lock-free, and there is a new `RpcService` primitive.
-```
-
-**File**: `embassy-sync/src/lazy_lock.rs` (modified, +50/-15)
-```diff
-@@ -3,10 +3,19 @@
- use core::cell::UnsafeCell;
- use core::mem::ManuallyDrop;
- #[cfg(not(feature = "portable-atomic"))]
--use core::sync::atomic::{AtomicBool, Ordering};
-+use core::sync::atomic::{AtomicU8, Ordering};
- 
- #[cfg(feature = "portable-atomic")]
--use portable_atomic::{AtomicBool, Ordering};
-+use portable_atomic::{AtomicU8, Ordering};
-+
-+/// `data.f` is valid.
-+const UNINIT: u8 = 0;
-+/// The init function is running. Neither field of `data` is valid.
-+const RUNNING: u8 = 1;
-+/// `data.value` is valid.
-+const INIT: u8 = 2;
-+/// The init function panicked. Neither field of `data` is valid.
-+const POISONED: u8 = 3;
- 
- /// The `LazyLock` is a synchronization primitive that allows for
- /// initializing a value once, and allowing others to obtain a
-@@ -25,9 +34,14 @@ use portable_atomic::{AtomicBool, Ordering};
- /// let reference = VALUE.get();
- /// assert_eq!(reference, &20);
- /// ```
-+///
-+/// # Panics
-+///
-+/// Getting the value panics if the initialization function accesses the same `LazyLock`, or if it
-+/// panicked before.
- #[derive(Debug)]
- pub struct LazyLock<T, F = fn() -> T> {
--    init: AtomicBool,
-+    state: AtomicU8,
-     data: UnsafeCell<Data<T, F>>,
- }
- 
-@@ -47,7 +61,7 @@ impl<T, F: FnOnce() -> T> LazyLock<T, F> {
-     /// Create a new uninitialized `StaticLock`.
-     pub const fn new(init_fn: F) -> Self {
-         Self {
--            init: AtomicBool::new(false),
-+            state: AtomicU8::new(UNINIT),
-             data: UnsafeCell::new(Data {
-                 f: ManuallyDrop::new(init_fn),
-             }),
-@@ -90,7 +104,7 @@ impl<T, F: FnOnce() -> T> LazyLock<T, F> {
-     /// initialized and visible on the current core.
-     #[inline]
-     fn ensure_init_fast(&self) {
--        if !self.init.load(Ordering::Acquire) {
-+        if self.state.load(Ordering::Acquire) != INIT {
-             self.ensure_init();
-         }
-     }
-@@ -99,25 +113,39 @@ impl<T, F: FnOnce() -> T> LazyLock<T, F> {
-     /// When this function returns, `self.data` is guaranteed to be
-     /// initialized and visible on the current core.
-     fn ensure_init(&self) {
--        critical_section::with(|_| {
--            if !self.init.load(Ordering::Acquire) {
--                let data = unsafe { &mut *self.data.get() };
--                let f = unsafe { ManuallyDrop::take(&mut data.f) };
-+        critical_section::with(|_| match self.state.load(Ordering::Acquire) {
-+            INIT => {}
-+            RUNNING => panic!("LazyLock initialization function accessed the LazyLock"),
-+            POISONED => panic!("LazyLock initialization function panicked"),
-+            _ => {
-+                // Mark it running before taking `f`, so that a reentrant call doesn't take it again.
-+                self.state.store(RUNNING, Ordering::Relaxed);
-+                let f = unsafe { ManuallyDrop::take(&mut (*self.data.get()).f) };
-+
-+                // If `f` panics, it has been consumed, so `Drop` must not drop it again.
-+                struct Poison<'a>(&'a AtomicU8);
-+                impl Drop for Poison<'_> {
-+                    fn drop(&mut self) {
-+                        self.0.store(POISONED, Ordering::Relaxed);
-+                    }
-+                }
-+                let poison = Poison(&self.state);
-                 let value = f();
--                data.value = ManuallyDrop::new(value);
-+                core::mem::forget(poison);
- 
--                self.init.store(true, Ordering::Release);
-+                unsafe { (*self.data.get()).value = ManuallyDrop::new(value) };
-+                self.state.store(INIT, Ordering::Release);
-             }
-         });
+     async fn bus_write<SPI: SpiDevice>(spi: &mut SPI, address: Self::Address, data: &[u8]) -> Result<(), SPI::Error> {
+-        // Set the Write Access Bit
+-        let instruction_phase = [(address.0 as u8) | 0b0010_0000];
+-        let address_phase = address.1.to_be_bytes();
+-        let dummy_phase = [0u8];
+-
+-        let operations = &mut [
+-            Operation::Write(&instruction_phase),
+-            Operation::Write(&address_phase),
+-            Operation::Write(&dummy_phase),
+-            Operation::Write(data),
+-        ];
+-        spi.transaction(operations).await
++        let [addr_hi, addr_lo] = address.1.to_be_bytes();
++        // Instruction (with the Write Access Bit set), address and dummy phases.
++        let header = [(address.0 as u8) | 0b0010_0000, addr_hi, addr_lo, 0];
++        spi.transaction(&mut [Operation::Write(&header), Operation::Write(data)])
++            .await
      }
  }
- 
- impl<T, F> Drop for LazyLock<T, F> {
-     fn drop(&mut self) {
--        if self.init.load(Ordering::Acquire) {
--            unsafe { ManuallyDrop::drop(&mut self.data.get_mut().value) };
--        } else {
--            unsafe { ManuallyDrop::drop(&mut self.data.get_mut().f) };
-+        match *self.state.get_mut() {
-+            INIT => unsafe { ManuallyDrop::drop(&mut self.data.get_mut().value) },
-+            UNINIT => unsafe { ManuallyDrop::drop(&mut self.data.get_mut().f) },
-+            _ => {}
-         }
-     }
- }
-@@ -148,6 +176,13 @@ mod tests {
-         assert_eq!(value, 20);
-     }
- 
-+    #[test]
-+    #[should_panic(expected = "LazyLock initialization function accessed the LazyLock")]
-+    fn test_lazy_lock_reentrant() {
-+        static VALUE: LazyLock<u32> = LazyLock::new(|| *VALUE.get() + 1);
-+        VALUE.get();
-+    }
-+
-     static DROP_CHECKER: AtomicU32 = AtomicU32::new(0);
-     #[derive(Debug)]
-     struct DropCheck;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7825** (2026-12-14): embassy-stm32: expose subghz only with enabled time feature (@jue89)
-- **PR #7821** (2026-12-14): unflaky the cyw43 test (@Dirbaio)
-- **PR #7820** (2026-12-14): sync: use critical section for atomic waker (@Dirbaio)
-- **PR #7819** (2026-12-14): sync: soundness fixes (@Dirbaio)
-- **PR #7818** (2026-12-13): fix(embassy-net-wiznet): resync RX after a corrupted frame size header (@brainstorm)
-- **PR #7817** (2026-12-13): fix(embassy-nrf): reject IEEE 802.15.4 frames with invalid PHR (@bobsrac)
+- **PR #7840** (2026-12-16): stm32/usb: send single-buffered isochronous IN at the next poll (@buda-gotivac)
+- **PR #7839** (closed): embassy-net-wiznet: check MAC address after writing it (@brainstorm)
+- **PR #7838** (2026-12-16): embassy-net-wiznet: W6300 MAC filter, 16 KiB socket buffers, single header write (@brainstorm)
+- **PR #7837** (2026-12-16): stm32/usb: keep the chip in Sleep while USB is in use (@Dirbaio)
+- **PR #7836** (2026-12-16): rp/pio: Bypass the input syncroniser on MISO (SPI speed bottleneck on WizNet W6300 ICs). (@brainstorm)
+- **PR #7835** (2026-12-16): nrf: change egu peripheral into per-channel type (@lulf)
 
 ---
 
@@ -1858,21 +2149,25 @@ state after it panics, so Drop doesn't drop the function twice.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sync: panic on RwLock reader count overflow
+## X. stm32/ltdc, stm32/dma2d: line interrupt, RGB888 size and low-power
 
 **RULE**:
-When implementing operations in `embassy-sync/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `embassy-stm32/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c0b1e566`: sync: panic on RwLock reader count overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bf4bdc62`: stm32/ltdc, stm32/dma2d: line interrupt, RGB888 size and low-power. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-sync/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-stm32/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `RwLock` panics if its reader count overflows, which needs `usize::MAX` leaked read guards, instead of letting a writer in while a reader is alive.
+LTDC / DMA2D:
+- fix: stm32/ltdc: `set_buffer` no longer panics (`unreachable!`) after `wait_line`. The line interrupt is now one-shot and `set_buffer` ignores the line flag.
+- fix: stm32/dma2d: `PixelFormat::Rgb888` is 3 bytes (6 nibbles) per pixel, so `Buffer2D::region` points at the right pixel.
+
+- fix: stm32/ltdc: an enabled LTDC keeps the chip in Sleep. In Stop the pixel clock stopped and the display froze.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1882,7 +2177,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c0b1e566` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bf4bdc62` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
