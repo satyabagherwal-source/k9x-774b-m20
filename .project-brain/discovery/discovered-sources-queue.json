@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-15T23:48:32.593Z",
+  "updated_at": "2026-12-16T00:00:11.671Z",
   "stats": {
-    "total_discovered": 18946,
-    "approved_pending_harvest": 18024,
+    "total_discovered": 18954,
+    "approved_pending_harvest": 18032,
     "harvested_count": 0,
     "rejected_count": 922,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 17971,
+      "COMMUNITY_AND_EXPERT": 17979,
       "OFFICIAL_DOCUMENTATION": 555,
       "STANDARDS_AND_SPECIFICATIONS": 236,
       "ENGINEERING_BLOGS": 11,
@@ -410388,6 +410388,182 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
         "fileName": "webdriverio-webdriverio-learnings.md"
+      }
+    },
+    "SRC-BDF5E96F376A": {
+      "id": "SRC-BDF5E96F376A",
+      "url": "https://github.com/changesets/format/issues/56",
+      "title": "https://github.com/changesets/format/issues/56",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:00:09.692Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
+        "fileName": "biomejs-biome-learnings.md"
+      }
+    },
+    "SRC-465F1857F161": {
+      "id": "SRC-465F1857F161",
+      "url": "https://github.com/biomejs/biome/new/dyc3/fix-failing-biome-ci-job-on-main-thr_tg67ib4ifq?filename=.changeset%2Fpuny-otters-pump.md&value=---%0A%0A---%0A%0Aci%3A+fix+release+job+failing+on+main%0A",
+      "title": "https://github.com/biomejs/biome/new/dyc3/fix-failing-biome-ci-job-on-main-thr_tg67ib4ifq?filename=.changeset%2Fpuny-otters-pump.md&value=---%0A%0A---%0A%0Aci%3A+fix+release+job+failing+on+main%0A",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:00:09.894Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
+        "fileName": "biomejs-biome-learnings.md"
+      }
+    },
+    "SRC-72A8DCD5B2E1": {
+      "id": "SRC-72A8DCD5B2E1",
+      "url": "https://github.com/changesets/format/pull/57",
+      "title": "https://github.com/changesets/format/pull/57",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:00:10.046Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
+        "fileName": "biomejs-biome-learnings.md"
+      }
+    },
+    "SRC-5E70305F83ED": {
+      "id": "SRC-5E70305F83ED",
+      "url": "https://github.com/made-in-common/package-manager-detector/pull/98",
+      "title": "https://github.com/made-in-common/package-manager-detector/pull/98",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:00:10.203Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
+        "fileName": "biomejs-biome-learnings.md"
+      }
+    },
+    "SRC-4D614E3B60E0": {
+      "id": "SRC-4D614E3B60E0",
+      "url": "https://unpkg.com/@changesets/config@4.0.0/schema.json",
+      "title": "https://unpkg.com/@changesets/config@4.0.0/schema.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:00:11.153Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
+        "fileName": "biomejs-biome-learnings.md"
+      }
+    },
+    "SRC-47DA733F1FFB": {
+      "id": "SRC-47DA733F1FFB",
+      "url": "https://github.com/biomejs/biome/issues/12791",
+      "title": "https://github.com/biomejs/biome/issues/12791",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:00:11.367Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
+        "fileName": "biomejs-biome-learnings.md"
+      }
+    },
+    "SRC-546C7A6F172D": {
+      "id": "SRC-546C7A6F172D",
+      "url": "https://biomejs.dev/linter/rules/no-duplicate-properties",
+      "title": "https://biomejs.dev/linter/rules/no-duplicate-properties",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:00:11.521Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
+        "fileName": "biomejs-biome-learnings.md"
+      }
+    },
+    "SRC-241AAD23D28C": {
+      "id": "SRC-241AAD23D28C",
+      "url": "https://biomejs.dev/linter/rules/no-invalid-direction-in-linear-gradient",
+      "title": "https://biomejs.dev/linter/rules/no-invalid-direction-in-linear-gradient",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T00:00:11.671Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md",
+        "fileName": "biomejs-biome-learnings.md"
       }
     }
   }

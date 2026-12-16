@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261213-CVV1",
-    "timestamp": "2026-12-13T17:30:02.701Z",
-    "repository": "Cloudflare/clef-flash",
-    "learningId": "learn-huggingface-cloudflare-clef-flash",
-    "contentHash": "c68a3d14c3bec7cddcb0a6cd5ae3cc2d211962a7e9d6afc7bb77697675bceeb1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261213-D7JQ",
-    "timestamp": "2026-12-13T17:30:17.846Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "9f41d34d05613970b9da7e52eecebc6eb2280b7cc240319bf2303394f9ec5078",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261213-SPTL",
     "timestamp": "2026-12-13T17:42:21.369Z",
     "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -7490,6 +7460,36 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "364cf3fd8d49e39cb1df836063a9df4496d62f8bd0877a34789614a36163120b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-63W7",
+    "timestamp": "2026-12-16T00:00:01.591Z",
+    "repository": "biomejs/biome",
+    "learningId": "learn-github-biomejs-biome",
+    "contentHash": "b94a12fee8284d2089978c6074377b4e40b552f44ecc33cff62671aa951c40a9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261216-66TN",
+    "timestamp": "2026-12-16T00:00:05.387Z",
+    "repository": "Planetable/Planet",
+    "learningId": "learn-github-planetable-planet",
+    "contentHash": "80d2b9bb20fa1545d9be3ca829cf370956ccd66545f2574f6cf21a1bfbeac573",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

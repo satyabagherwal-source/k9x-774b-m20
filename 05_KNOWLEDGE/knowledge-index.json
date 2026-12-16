@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-15T23:48:36.877Z",
+  "last_updated": "2026-12-16T00:00:16.337Z",
   "total_verified_learnings": 9328,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36245,
+  "total_items": 36250,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "85ff853fbb5b098226463eb15c83ae519481af5ab44588bb3176f8166b625868",
+      "content_hash": "765043dcc6914d029a31b39a13e8e8281c28b6b8ad9dcb9ba552ec8cfa3dc37d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T23:08:33.825Z"
+      "persisted_at": "2026-12-16T00:00:16.056Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "52ee195bd5fcda38a6c7e86f938eb427dd5afb6159b8964e6364c0753b252ba1",
+      "content_hash": "e9ad11448b2d96d19dca6938d0ca16572fa502192a9e3be18f99896f5f1d781c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:08:34.265Z"
+      "persisted_at": "2026-12-16T00:00:16.337Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -240671,8 +240671,8 @@
       "slug": "biomejs-biome",
       "platform": "github",
       "source_url": "https://github.com/biomejs/biome",
-      "source_version": "2dd7b02f",
-      "content_hash": "b0b4d84353feb57619334d0583967c194743efc726380a04885b383f3abaf973",
+      "source_version": "f634a7c6",
+      "content_hash": "b94a12fee8284d2089978c6074377b4e40b552f44ecc33cff62671aa951c40a9",
       "dossier_path": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "promoted_rules": [
@@ -240805,6 +240805,11 @@
           "number": 13954,
           "title": "update @biomejs packages",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14257,
+          "title": "fix release job failing on main",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240812,7 +240817,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T09:24:03.411Z",
+      "verified_at": "2026-12-16T00:00:01.253Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240854,10 +240859,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-architecture-intelligence-biomejs-biome-core-invariants.md",
       "title": "Architecture Intelligence: biomejs/biome Core Invariants",
       "repository": "biomejs/biome",
-      "source_version": "522d2c6b",
-      "content_hash": "1b45bfb9631752fc1a4f39b89d0b5420015d6b708d74250cff149a6ed9f3f576",
+      "source_version": "f634a7c6",
+      "content_hash": "98ddbb2d2f23f68aab46f31c67320fec6ff001e2c6ca4b5e9f91bc34bae3858e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T14:51:32.786Z"
+      "persisted_at": "2026-12-16T00:00:02.237Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome",
@@ -240866,10 +240871,10 @@
       "relative_path": "08_VERIFICATION/biomejs-biome-verification-protocol-empirical-defect-shield-for-biomejs-biome.md",
       "title": "Verification Protocol: Empirical Defect Shield for biomejs/biome",
       "repository": "biomejs/biome",
-      "source_version": "2dd7b02f",
-      "content_hash": "334593bf1262aae8a00cf5f0b6718ce28703c23a0e1357d13375aac39c08cae3",
+      "source_version": "f634a7c6",
+      "content_hash": "24a7d108b52bcb4df3380011409e49cf19d6a6f3fdcf20032678ec8c1c887b70",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T09:24:04.741Z"
+      "persisted_at": "2026-12-16T00:00:02.512Z"
     },
     "rule-8497": {
       "learning_id": "rule-8497",
@@ -241095,9 +241100,9 @@
       "title": "Architecture Intelligence: biomejs-biome-learnings Core Invariants",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "57aa38752f668f337e88fe6dbd5dc70ebc1ad6c054cfbfc2050e1d565dce72d9",
+      "content_hash": "3cae8b1dc77f7885e28514b2002e0c26b1b8150e0fd373bcffa419ae2ab8e357",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T14:51:41.664Z"
+      "persisted_at": "2026-12-16T00:00:12.411Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome-learnings",
@@ -241107,9 +241112,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for biomejs-biome-learnings",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "e266ceb9a32a9518adc021fe278066fd382b12a551f8c7f24f7470c50d4921dd",
+      "content_hash": "8e98646ebcdbc94832dbb62271d1f168fda59720be8fa9d32bd511d5cd771d82",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T09:26:55.078Z"
+      "persisted_at": "2026-12-16T00:00:12.685Z"
     },
     "candidate_directive-deps-bump-aiohttp": {
       "item_id": "candidate_directive-deps-bump-aiohttp",
@@ -370472,14 +370477,19 @@
       "slug": "planetable-planet",
       "platform": "github",
       "source_url": "https://github.com/Planetable/Planet",
-      "source_version": "d5f852df",
-      "content_hash": "0af879bd13a74ea2b00d201918c740a18651002113d8e7f82c2afb96f9ef41b9",
+      "source_version": "9fb630f0",
+      "content_hash": "80d2b9bb20fa1545d9be3ca829cf370956ccd66545f2574f6cf21a1bfbeac573",
       "dossier_path": "07_PROJECT_LEARNING/planetable-planet-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/planetable-planet-learnings.md",
       "promoted_rules": [
         {
           "number": 10645,
           "title": "Add a script to release insider builds from a Mac",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14258,
+          "title": "Prevent app quit hang when IPFS daemon wedges during shutdown",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -370488,7 +370498,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T10:19:20.970Z",
+      "verified_at": "2026-12-16T00:00:05.016Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -370530,10 +370540,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-planetable-planet-technical-construction-intelligence-planetable-planet-core-inv.md",
       "title": "Technical Construction Intelligence: Planetable/Planet Core Invariants",
       "repository": "Planetable/Planet",
-      "source_version": "d5f852df",
-      "content_hash": "44596e19f332f57a8b306b3289c64f5c6a8a4388952e19d760c9cd92c1593dc1",
+      "source_version": "9fb630f0",
+      "content_hash": "9668683c0b00978fdace26930f0410d62c90c04c14c9da37396c09494e7d93bc",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T10:19:21.760Z"
+      "persisted_at": "2026-12-16T00:00:06.074Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-planetable-planet": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-planetable-planet",
@@ -370542,10 +370552,10 @@
       "relative_path": "08_VERIFICATION/planetable-planet-verification-protocol-empirical-defect-shield-for-planetable-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for Planetable/Planet",
       "repository": "Planetable/Planet",
-      "source_version": "d5f852df",
-      "content_hash": "8da230e755f57bd18d83cdcf8833290da39bc4497638d72c0e9324f5471c8bcb",
+      "source_version": "9fb630f0",
+      "content_hash": "7b154f3d1a8ef7526349a29ab4cc9e09e08890538c4658f7ec5613ab239c3b09",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T10:19:22.020Z"
+      "persisted_at": "2026-12-16T00:00:06.419Z"
     },
     "rule-10646": {
       "learning_id": "rule-10646",
@@ -370633,9 +370643,9 @@
       "title": "Technical Construction Intelligence: planetable-planet-learnings Core Invariants",
       "repository": "planetable-planet-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cc087c7af057acf99e727fea437940d5328d23b17950f390998fc05ccbd5183",
+      "content_hash": "05100aa2664820cbaa8ae17c2ab9be2151b29ede7be3198bf72f84e3dfb9182f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T10:19:35.793Z"
+      "persisted_at": "2026-12-16T00:00:14.390Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-planetable-planet-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-planetable-planet-learnings",
@@ -370645,9 +370655,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for planetable-planet-learnings",
       "repository": "planetable-planet-learnings",
       "source_version": "HEAD",
-      "content_hash": "15c2326e778cb73183fcafd27efdc3067af13aff2db408517070dfd52e8364da",
+      "content_hash": "1fc5c8f85895ead3265bea444d4b3d313efe1b370899621ba2c040711f9a3dd7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T10:19:35.996Z"
+      "persisted_at": "2026-12-16T00:00:14.670Z"
     },
     "rule-10649": {
       "learning_id": "rule-10649",
@@ -493935,13 +493945,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BX02-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6ETC-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "cfeab78b1006767dd0b0553cada87ce7815788a664e9becb51bfa819d8fad266",
+      "content_hash": "ae4719fe3c0dd967bafb3b0e14929d5edada721ee2549284795137020f25ed61",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T23:08:33.363Z"
+      "persisted_at": "2026-12-16T00:00:15.745Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -507307,6 +507317,70 @@
       "content_hash": "f8eabaa5c00d74650eed72ed5e9865595930b201ce465df2a738f81b5b5e9c47",
       "domain_letter": "H",
       "persisted_at": "2026-12-15T23:48:36.209Z"
+    },
+    "rule-14257": {
+      "learning_id": "rule-14257",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14257,
+      "title": "fix release job failing on main",
+      "source_url": "https://github.com/biomejs/biome",
+      "source_version": "f634a7c6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T00:00:01.253Z"
+    },
+    "candidate_directive-fix-release-job-failing-on-main": {
+      "item_id": "candidate_directive-fix-release-job-failing-on-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6460-fix-release-job-failing-on-main.md",
+      "title": "fix release job failing on main",
+      "repository": "biomejs/biome",
+      "source_version": "f634a7c6",
+      "content_hash": "ca7ddbf9e70d3cf1b44c6c96916c0b03888d54f0ef86dbcf7bf303a6ecfb61e8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T00:00:01.945Z"
+    },
+    "rule-14258": {
+      "learning_id": "rule-14258",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14258,
+      "title": "Prevent app quit hang when IPFS daemon wedges during shutdown",
+      "source_url": "https://github.com/Planetable/Planet",
+      "source_version": "9fb630f0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T00:00:05.016Z"
+    },
+    "candidate_directive-prevent-app-quit-hang-when-ipfs-daemon-wedges-during-shutdown": {
+      "item_id": "candidate_directive-prevent-app-quit-hang-when-ipfs-daemon-wedges-during-shutdown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6DIU-prevent-app-quit-hang-when-ipfs-daemon-wedges-during-shutdown.md",
+      "title": "Prevent app quit hang when IPFS daemon wedges during shutdown",
+      "repository": "planetable-planet-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ff00db3a2e6c440cfe6460af916173830015765cc46c8e302415ae68c5b1e777",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-16T00:00:14.071Z"
+    },
+    "candidate_directive-ci-fix-release-job-failing-on-main": {
+      "item_id": "candidate_directive-ci-fix-release-job-failing-on-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6C0B-ci-fix-release-job-failing-on-main.md",
+      "title": "ci: fix release job failing on main",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "45805dcef71e0f24649baa4403a98f0c28dec7fe69cba21230dfdf2f529b6094",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T00:00:12.108Z"
     }
   },
   "ai-builder-brain": {

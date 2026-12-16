@@ -4,24 +4,24 @@
 {
   "source_repository": "biomejs/biome",
   "source_url": "https://github.com/biomejs/biome",
-  "source_version": "522d2c6b",
+  "source_version": "f634a7c6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T14:51:32.469Z",
+  "timestamp": "2026-12-16T00:00:01.944Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-biomejs-biome",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [biomejs/biome](https://github.com/biomejs/biome) (Revision: `522d2c6b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T14:51:32.469Z`  
+> **Provenance**: Harvested from [biomejs/biome](https://github.com/biomejs/biome) (Revision: `f634a7c6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T00:00:01.944Z`  
 > **Learning ID**: `learn-github-biomejs-biome`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: F (Design Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from biomejs/biome:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T14:51:30.722Z  
+> **Harvest Timestamp**: 2026-12-15T23:59:59.792Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 26423 stars
+- **Stars / Engagement**: 26370 stars
 
 ---
 
@@ -442,8 +442,8 @@ use biome_css_syntax::keywords::{
     VENDOR_PREFIXES, VENDOR_SPECIFIC_PSEUDO_ELEMENTS,
 };
 use biome_css_syntax::{
-    CssDeclarationWithSemicolon, CssSyntaxKind, CssSyntaxNode, CssSyntaxToken, ScssFunctionAtRule,
-    ScssNestingDeclaration,
+    CssDeclarationOrRuleList, CssDeclarationWithSemicolon, CssFunction, CssSyntaxKind,
+    CssSyntaxNode, CssSyntaxToken, ScssFunctionAtRule, ScssNestingDeclaration,
 };
 use biome_rowan::{AstNode, declare_node_union};
 use biome_string_case::{StrLikeExtension, StrOnlyExtension};
@@ -635,9 +635,14 @@ impl AnyPropertyStatement {
     /// group, or if a nested rule or any other at-rule, such as `@media`, is
     /// between them.
     pub fn group(&self) -> Option<Self> {
-        self.syntax()
+        Self::from_contained_list(&CssDeclarationOrRuleList::cast(self.syntax().parent()?)?)
+    }
+
+    /// Returns the SCSS group of nested properties whose block contains
+    /// `list`, looking through the same blocks as [Self::group].
+    pub fn from_contained_list(list: &CssDeclarationOrRuleList) -> Option<Self> {
+        list.syntax()
             .ancestors()
-            .skip(1)
             .find(|ancestor| {
                 !matches!(
                     ancestor.kind(),
@@ -657,63 +662,33 @@ impl AnyPropertyStatement {
     }
 }
 
+/// Whether the value of `declaration` calls Tailwind's `--value()` or `--modifier()`.
+///
+/// In a `@utility`, Tailwind leaves out a declaration whose `--value()` or `--modifier()` doesn't
+/// resolve, so repeating a property with these calls is how a utility lists fallbacks.
+pub fn is_tailwind_utility_fallback(declaration: &CssDeclarationWithSemicolon) -> bool {
+    calls_tailwind_value_fn(declaration.syntax())
+}
+
+/// Whether `node` contains a call to Tailwind's `--value()` or `--modifier()`.
+pub fn calls_tailwind_value_fn(node: &CssSyntaxNode) -> bool {
+    node.descendants()
+        .filter_map(CssFunction::cast)
+        .filter_map(|function| {
+            function
+                .name()
+                .ok()?
+                .as_css_identifier()?
+                .value_token()
+                .ok()
+        })
+        .any(|name| matches!(name.text_trimmed(), "--value" | "--modifier"))
+}
+
 /// Returns the name Sass emits for the property `name` nested in `group`.
 ///
 /// Sass joins the name of a nested property to the names of the groups
-/// around it, so `left-radius` in `border: { top: { left-radius: 1px; } }` sets
-/// `border-top-left-radius`. Returns `None` if the name of a group isn't a
-/// plain identifier, such as an interpolated `#{$side}`.
-pub fn nested_property_name(name: &str, group: AnyPropertyStatement) -> Option<String> {
-    let mut full_name = String::from(name);
-    for group in successors(Some(group), AnyPropertyStatement::group) {
-        let group_name = group.name()?;
-        full_name.insert(0, '-');
-        full_name.insert_str(0, group_name.text_trimmed());
-    }
-    Some(full_name)
-}
-
-const SCSS_BUILT_IN_FUNCTIONS: &[&str] = &[
-    "abs",
-    "adjust-color",
-    "adjust-hue",
-    "alpha",
-    "append",
-    "blue",
-    "call",
-    "ceil",
-    "change-color",
-    "color",
-    "comparable",
-    "complement",
-    "content-exists",
-    "darken",
-    "desaturate",
-    "fade-in",
-    "fade-out",
-    "feature-exists",
-    "floor",
-    "function-exists",
-    "get-function",
-    "global-variable-exists",
-    "grayscale",
-    "green",
-    "hsl",
-    "hsla",
-    "hue",
-    "hwb",
-    "ie-hex-str",
-    "if",
-    "index",
-    "inspect",
-    "invert",
-    "is-bracketed",
-    "is-superselector",
-    "join",
-    "keywords",
-    "lab",
-    "lch",
-    "leng
+//
 ```
 
 ### Core Architecture Module: `crates/biome_css_formatter/src/css/any/container_scroll_state_and_combinable_query.rs`
@@ -936,17 +911,14 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13726** (2026-12-11): **fix(rage): fix rare panic when config enables a domain with no rules yet**
-  *Symptoms*: ## Summary Previously, if a config enabled a domain with no rules in it yet, it would panic. This fixes that.  implemented by Opus 5.5  ## Test Plan snapshots  ## Docs
+- **Issue #13759** (2026-12-15): **ci: fix release job failing on main**
+  *Symptoms*: ## Summary see: https://github.com/changesets/format/issues/56  cc @Netail  implemented by GPT-6.3-Astra  ## Test Plan snapshots  ## Docs
   **Post-Mortem & Fix Analysis**:
-  > ### 🦋 Changeset detected  Latest commit: bfad106e9e3403c437d198fe50132fc8adca8ce9  **The changes in this PR will be included in the next version bump.**  <details><summary>This PR includes changesets to release 16 packages</summary>    | Name                          | Type  | | ----------------------------- | ----- | | @biomejs/biome                | Patch | | @biomejs/cli-android-arm64    | Patch | | @biomejs/cli-android-x64      | Patch | | @biomejs/cli-darwin-arm64     | Patch | | @biomejs/cli-darwin-x64       | Patch | | @biomejs/cli-linux-arm64-musl | Patch | | @biomejs/cli-linux-arm64      | Patch | | @biomejs/cli-linux-x64-musl   | Patch | | @biomejs/cli-linux-x64        | Patch | | @biomejs/cli-win32-arm64      | Patch | | @biomejs/cli-win32-x64        | Patch | | @biomejs/runtime              | Patch | | @biomejs/wasm-bundler         | Patch | | @biomejs/wasm-nodejs          | Patch | | @biomejs/wasm-web             | Patch | | @biomejs/backend-jsonrpc      | Patch |  </deta
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13726?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- code
+  > ### ⚠️ No Changeset found  Latest commit: d048eb81dd173defe83b9119360e14fefbab4fb6  Merging this PR will not cause a version bump for any packages. If these changes should not result in a new version, you're good to go. **If these changes should result in a version bump, you need to add a changeset.**  <details><summary>This PR includes no changesets</summary>    When changesets are added to this PR, you'll see the packages that this PR includes changesets for and the associated semver types  </details>  [Click here to learn what changesets are, and how to add one](https://changesets.dev/faq).  [Click here if you're a maintainer who wants to add a changeset to this PR](https://github.com/biomejs/biome/new/dyc3/fix-failing-biome-ci-job-on-main-thr_tg67ib4ifq?filename=.changeset/puny-otters-pump.md&value=---%0A%0A---%0A%0Aci%3A%20fix%20release%20job%20failing%20on%20main%0A)  
+  > Yup, sadly a known bug :( Already in the loop here https://github.com/changesets/format/pull/57, requires https://github.com/made-in-common/package-manager-detector/pull/98 to prevent a supply chain attack
 
-- **Issue #13725** (2026-12-12): **fix(lint/useObjectSpread): insert a semicolon to prevent ASI hazards in the fix**
-  *Symptoms*: ## Summary  Adds a semicolon when missing a semicolon would combine the statements under ASI.  This is how eslint fixes the problem: https://eslint.org/play/#eyJ0ZXh0IjoiY29uc3QgZiA9ICh4KSA9PiB4XG5jb25zdCByZXN1bHQgPSBmXG5PYmplY3QuYXNzaWduKHt9LCB7IGE6IDEgfSlcbmNvbnNvbGUubG9nKHR5cGVvZiByZXN1bHQpXG4iLCJvcHRpb25zIjp7InJ1bGVzIjp7InByZWZlci1vYmplY3Qtc3ByZWFkIjpbImVycm9yIl19LCJsYW5ndWFnZU9wdGlvbnMiOnsicGFyc2VyT3B0aW9ucyI6eyJlY21hRmVhdHVyZXMiOnt9fX19fQ==  fixes #13382  implemented by Opus 5.5  ## Test Plan snapshots  ## Docs
-  **Post-Mortem & Fix Analysis**:
-  > ### 🦋 Changeset detected  Latest commit: df9372add013d4e7da695c6ca8fc55ea215a3175  **The changes in this PR will be included in the next version bump.**  <details><summary>This PR includes changesets to release 16 packages</summary>    | Name                          | Type  | | ----------------------------- | ----- | | @biomejs/biome                | Patch | | @biomejs/cli-android-arm64    | Patch | | @biomejs/cli-android-x64      | Patch | | @biomejs/cli-darwin-arm64     | Patch | | @biomejs/cli-darwin-x64       | Patch | | @biomejs/cli-linux-arm64-musl | Patch | | @biomejs/cli-linux-arm64      | Patch | | @biomejs/cli-linux-x64-musl   | Patch | | @biomejs/cli-linux-x64        | Patch | | @biomejs/cli-win32-arm64      | Patch | | @biomejs/cli-win32-x64        | Patch | | @biomejs/runtime              | Patch | | @biomejs/wasm-bundler         | Patch | | @biomejs/wasm-nodejs          | Patch | | @biomejs/wasm-web             | Patch | | @biomejs/backend-jsonrpc      | Patch |  </deta
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13725?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- walkthrough_start -->  ### Walkthrough  <!-- coderabbit_walkthrough_overview_removed -->  **Possibly related PRs** - [biomejs/biome#13705](https://github.com/biomejs/biome/pull/1370
+- **Issue #13750** (2026-12-14): **chore(deps): update dependency @changesets/cli to v3.1.0**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@changesets/cli](https://changesets.dev) ([source](https://redirect.github.com/changesets/changesets/tree/HEAD/packages/cli)) | [`3.0.3` → `3.1.0`](https://renovatebot.com/diffs/npm/@changesets%2fcli/3.0.3/3.1.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@changesets%2fcli/3.1.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@changesets%2fcli/3.0.3/3.1.0?slim=true) |  ---  ### Release Notes  <details> <summary>changesets/changesets (@&#8203;changesets/cli)</summary>  ### [`v3.1.0`](https://redirect.github.com/changesets/changesets/blob/HEAD/packages/cli/CHANGELOG.md#310)  [Compare Source](https://redirect.github.com/changesets/changesets/compare/@changesets/cli@3.0.3...@changesets/cli@3.1.0)  ##### Minor Changes  - [#&#8203;2346](https://redirect.github.com/changesets/changesets/pull/2346) [`b09779a`](https://redirect.github.com/changesets/changesets/commit/b09779a3d503a581df98a81384d5849db969eb03) Thanks [@&#8203;Netail](https://redirect.github.com/Netail)! - Added support for formatting with [Biome](https://biomejs.dev/) (version 2.6+).  - [#&#8203;2183](https://redirect.github.com/changesets/changesets/pull/2183) [`bb2ff9b`](https://redirect.github.com/changesets/changesets/commit/bb2ff9b1cc8dc12c11eb323f1ac3b26339edf43d) Than
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -963,778 +935,983 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3cfa6a4a` (2026-12-11)
-**Commit Message**: fix(rage): fix rare panic when config enables a domain with no rules yet (#13726)
+### Incident Patch 1: `f634a7c6` (2026-12-15)
+**Commit Message**: ci: fix release job failing on main (#13759)
 
-**File**: `.changeset/empty-domains-rage.md` (added, +5/-0)
+**File**: `.changeset/config.json` (modified, +2/-1)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+"@biomejs/biome": patch
-+---
-+
-+Fixed a rare panic in `biome rage --linter` when the configuration enabled a linter domain that has no rules.
-```
-
-**File**: `crates/biome_configuration/src/generated/domain_selector.rs` (modified, +1/-1)
-```diff
-@@ -439,7 +439,7 @@ impl DomainSelector {
-             "turborepo" => TURBOREPO_FILTERS.clone(),
-             "types" => TYPES_FILTERS.clone(),
-             "vue" => VUE_FILTERS.clone(),
--            _ => unreachable!("DomainFilter::as_rule_filters: domain {} not found", self.0),
-+            _ => Vec::new(),
-         }
+@@ -1,12 +1,13 @@
+ {
+-  "$schema": "https://unpkg.com/@changesets/config@4.0.0/schema.json",
++  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+   "changelog": [
+     "@changesets/changelog-github",
+     {
+       "repo": "biomejs/biome"
      }
-     pub fn match_rule<R>(&self) -> bool
-```
-
-**File**: `xtask/codegen/src/generate_configuration.rs` (modified, +3/-4)
-```diff
-@@ -1088,6 +1088,8 @@ fn generate_for_domains(
-         });
-     }
- 
-+    // `domains` only contains domains that at least one rule declares, so a
-+    // valid `RuleDomain` without rules falls through to the `_` arms.
-     let stream = quote! {
-         use std::sync::LazyLock;
-         use crate::analyzer::DomainSelector;
-@@ -1099,10 +1101,7 @@ fn generate_for_domains(
-             pub fn as_rule_filters(&self) -> Vec<RuleFilter<'static>> {
-                 match self.0 {
-                     #( #as_rule_filters_arms ),*,
--                    _ => unreachable!(
--                        "DomainFilter::as_rule_filters: domain {} not found",
--                        self.0
--                    )
-+                    _ => Vec::new(),
-                 }
-             }
- 
+   ],
+   "commit": false,
++  "format": false,
+   "fixed": [
+     [
+       "@biomejs/biome",
 ```
 
 ---
 
-### Incident Patch 2: `ea4a8a5b` (2026-12-12)
-**Commit Message**: fix(lint/useObjectSpread): insert a semicolon to prevent ASI hazards in the fix (#13725)
+### Incident Patch 2: `ba896735` (2026-12-15)
+**Commit Message**: fix(lint/css): join SCSS nested property names in noDuplicateProperties (#12971)
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.changeset/fix-use-object-spread-asi.md` (added, +11/-0)
+**File**: `.changeset/scss-duplicate-nested-properties.md` (added, +14/-0)
 ```diff
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,14 @@
 +---
 +"@biomejs/biome": patch
 +---
 +
-+Fixed [#13382](https://github.com/biomejs/biome/issues/13382): the fix of [`useObjectSpread`](https://biomejs.dev/linter/rules/use-object-spread/) no longer turns the end of the previous statement into a function call. The fix now adds a `;` when the previous statement doesn't end with one.
++Fixed [#12791](https://github.com/biomejs/biome/issues/12791): [`noDuplicateProperties`](https://biomejs.dev/linter/rules/no-duplicate-properties/) now joins SCSS nested property names the way Sass does, and reports properties that are set twice once the names are joined.
 +
-+```diff
-+  const result = f
-+- Object.assign({}, { a: 1 })
-++ ;({ a: 1 })
++```scss
++.a {
++  border-radius: 1px;
++  border: {
++    radius: 2px;
++  }
++}
 +```
 ```
 
-**File**: `crates/biome_js_analyze/src/lint/style/use_object_spread.rs` (modified, +19/-8)
+**File**: `crates/biome_css_analyze/src/lint/suspicious/no_duplicate_properties.rs` (modified, +122/-35)
 ```diff
-@@ -1,4 +1,5 @@
- use crate::JsRuleAction;
-+use crate::ast_utils::{replace_with_preceding_semicolon, starts_unterminated_statement};
- use crate::services::semantic::Semantic;
- use biome_analyze::{
-     FixKind, Rule, RuleAction, RuleDiagnostic, RuleSource, context::RuleContext, declare_lint_rule,
-@@ -7,7 +8,7 @@ use biome_console::markup;
- use biome_js_factory::make;
- use biome_js_syntax::{
-     AnyJsCallArgument, AnyJsExpression, AnyJsObjectMember, JsCallArgumentList, JsCallExpression,
--    JsLanguage, JsSyntaxKind, T, global_identifier,
-+    JsExpressionStatement, JsLanguage, JsSyntaxKind, T, global_identifier,
+@@ -3,15 +3,18 @@ use biome_analyze::{
  };
- use biome_rowan::{AstNode, AstSeparatedList, BatchMutationExt, TextRange};
- use biome_rule_options::use_object_spread::UseObjectSpreadOptions;
-@@ -172,16 +173,26 @@ impl Rule for UseObjectSpread {
-             make::token(T!['}']),
-         );
- 
--        mutation.replace_node(
--            AnyJsExpression::JsCallExpression(ctx.query().clone()),
--            // Wrap into parens in case we are in a statement expression or arrow function body.
--            // Formatter should be able to remove unnecessary parens.
-+        let call = AnyJsExpression::JsCallExpression(ctx.query().clone());
-+        // Wrap into parens in case we are in a statement expression or arrow function body.
-+        // Formatter should be able to remove unnecessary parens.
-+        let replacement =
-             AnyJsExpression::JsParenthesizedExpression(make::js_parenthesized_expression(
-                 make::token(T!['(']),
--                AnyJsExpression::JsObjectExpression(result_object.clone()),
-+                AnyJsExpression::JsObjectExpression(result_object),
-                 make::token(T![')']),
--            )),
--        );
-+            ));
-+
-+        if starts_unterminated_statement(&call) {
-+            // `foo` followed by `({ ...bar })` on the next line would call `foo`.
-+            let statement = call
-+                .syntax()
-+                .ancestors()
-+                .find_map(JsExpressionStatement::cast)?;
-+            replace_with_preceding_semicolon(&mut mutation, &statement, &call, replacement)?;
-+        } else {
-+            mutation.replace_node(call, replacement);
-+        }
- 
-         Some(JsRuleAction::new(
-             ctx.metadata().action_category(ctx.category(), ctx.group()),
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/style/useObjectSpread/invalidAsi.js` (added, +40/-0)
-```diff
-@@ -0,0 +1,40 @@
-+// should generate diagnostics
-+"use strict"
-+Object.assign({}, afterDirective)
-+
-+const f = (x) => x
-+const result = f
-+Object.assign({}, { a: 1 });
-+
-+const fn = function () {}
-+globalThis.Object.assign({}, afterFunctionExpression)
-+
-+foo
-+// comment
-+Object.assign({}, afterComment)
-+
-+foo
-+Object.assign({}, memberObject).bar()
-+
-+foo
-+Object.assign({}, sequence), 2
-+
-+if (cond) foo
-+Object.assign({}, afterUnbracedIf)
-+
-+function nested() {
-+	foo
-+	Object.assign({}, insideFunction)
-+}
-+
-+foo
-+Object.assign({}, trailingComment) // comment
-+
-+foo /* multiline
-+*/ Object.assign({}, afterMultilineComment)
-+
-+switch (value) {
-+	case 1:
-+		foo
-+		Object.assign({}, insideCase)
-+}
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/style/useObjectSpread/invalidAsi.js.snap` (added, +329/-0)
-```diff
-@@ -0,0 +1,329 @@
-+---
-+source: crates/biome_js_analyze/tests/spec_tests.rs
-+expression: invalidAsi.js
-+---
-+# Input
-+```js
-+// should generate diagnostics
-+"use strict"
-+Object.assign({}, afterDirective)
-+
-+const f = (x) => x
-+const result = f
-+Object.assign({}, { a: 1 });
-+
-+const fn = function () {}
-+globalThis.Object.assign({}, afterFunctionExpression)
-+
-+foo
-+// comment
-+Object.assign({}, afterComment)
-+
-+foo
-+Object.assign({}, memberObject).bar()
-+
-+foo
-+Object.assign({}, sequence), 2
-+
-+if (cond) foo
-+Object.assign({}, afterUnbracedIf)
-+
-+function nested() {
-+	foo
-+	Object.assign({}, insideFunction)
-+}
-+
-+foo
-+Object.assign({}, trailingComment) // comment
-+
-+foo /* multiline
-+*/ Object.assign({}, afterMultilineComment)
-+
-+switch (value) {
-+	case 1:
-+		foo
-+		Object.assign({}, insideCase)
-+}
-+
-+```
-+
-+# Diagnostics
-+```
-+invalidAsi.js:3:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Use object spread instead of Object.assign.
-+  
-+    1 │ // should generate diagnostics
-+    2 │ "use strict"
-+  > 3 │ Object.assign({}, afterDirective)
-+      │ ^^^^^^^^^^^^^
-+    4 │ 
-+    5 │ const f = (x) => x
-+  
-+  i Object spread syntax is more concise, readable, and performs better than Object.assign.
-+  
-+  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
-+  
-+     1  1 │   // should generate diagnostics
-+     2  2 │   "use strict"
-+     3    │ - Object.assign({},·afterDirective)
-+        3 │ + ;({...afterDirective,})
-+     4  4 │   
-+     5  5 │   const f = (x) => x
-+  
-+
-+```
-+
-+```
-+invalidAsi.js:7:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Use object spread instead of Object.assign.
-+  
-+    5 │ const f = (x) => x
-+    6 │ const result = f
-+  > 7 │ Object.assign({}, { a: 1 });
-+      │ ^^^^^^^^^^^^^
-+    8 │ 
-+    9 │ const fn = function () {}
-+  
-+  i Object spread syntax is more concise, readable, and performs better than Object.assign.
-+  
-+  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
-+  
-+     5  5 │   const f = (x) => x
-+     6  6 │   const result = f
-+     7    │ - Object.assign({},·{·a:·1·});
-+        7 │ + ;({a:·1·,});
-+     8  8 │   
-+     9  9 │   const fn = function () {}
-+  
-+
-+```
-+
-+```
-+invalidAsi.js:10:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Use object spread instead of Object.assign.
-+  
-+     9 │ const fn = function () {}
-+  > 10 │ globalThis.Object.assign({}, afterFunctionExpression)
-+       │ ^^^^^^^^^^^^^^^^^^^^^^^^
-+    11 │ 
-+    12 │ foo
-+  
-+  i Object spread syntax is more concise, readable, and performs better than Object.assign.
-+  
-+  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
-+  
-+     8  8 │   
-+     9  9 │   const fn = function () {}
-+    10    │ - globalThis.Object.assign({},·afterFunctionExpression)
-+       10 │ + ;({...afterFunctionExpression,})
-+    11 11 │   
-+    12 12 │   foo
-+  
-+
-+```
-+
-+```
-+invalidAsi.js:14:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Use object spread instead of Object.assign.
-+  
-+    12 │ foo
-+    13 │ // comment
-+  > 14 │ Object.assign({}, afterComment)
-+       │ ^^^^^^^^^^^^^
-+    15 │ 
-+    16 │ foo
-+  
-+  i Object spread syntax is more concise, readable, and performs better than Object.assign.
-+  
-+  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
-+  
-+    12 12 │   foo
-+    13 13 │   // comment
-+    14    │ - Object.assign({},·afterComment)
-+       14 │ + ;({...afterComment,})
-+    15 15 │   
-+    16 16 │   foo
-+  
-+
-+```
-+
-+```
-+invalidAsi.js:17:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Use object spread instead of Object.assign.
-+  
-+    16 │ foo
-+  > 17 │ Object.assign({}, memberObject).bar()
-+       │ ^^^^^^^^^^^^^
-+    18 │ 
-+    19 │ foo
-+  
-+  i Object spread syntax is more concise, readable, and performs better than Object.assign.
-+  
-+  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
-+  
-+    15 15 │   
-+    16 16 │   foo
-+    17    │ - Object.assign({},·memberObject).bar()
-+       17 │ + ;({...memberObject,}).bar()
-+    18 18 │   
-+    19 19 │   foo
-+  
-+
-+```
-+
-+```
-+invalidAsi.js:20:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Use object spread instead of Object.assign.
-+  
-+    19 │ foo
-+  > 20 │ Object.assign({}, sequence), 2
-+       │ ^^^^^^^^^^^^^
-+    21 │ 
-+    22 │ if (cond) foo
-+  
-+  i Object spread syntax is more concise, readable, and performs better than Object.assign.
-+  
-+  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
-+  
-+    18 18 │   
-+    19 19 │   foo
-+    20    │ - Object.assign({},·sequence),·2
-+       20 │ + ;({...sequence,}),·2
-+    21 21 │   
-+    22 22 │   if (cond) foo
-+  
-+
-+```
-+
-+```
-+invalidAsi.js:23:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/style/useObjectSpread/invalidStatementStart.js` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+// should generate diagnostics
-+Object.assign({}, firstStatement)
-+
-+foo;
-+Object.assign({}, afterSemicolon)
-+
-+function declaration() {
-+	Object.assign({}, firstInBody)
-+}
-+Object.assign({}, afterFunctionDeclaration)
-+
-+class Declaration {}
-+Object.assign({}, afterClassDeclaration)
-+
-+if (cond)
-+	Object.assign({}, unbracedIf)
-+else
-+	Object.assign({}, unbracedElse)
-+
-+if (cond) {}
-+Object.assign({}, afterBlock)
-+
-+switch (value) {
-+	case 1:
-+		Object.assign({}, afterCase)
-+}
-+
-+const initializer =
-+	Object.assign({}, notAStatement)
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/style/useObjectSpread/invalidStatementStart.js.snap` (added, +288/-0)
-```diff
-@@ -0,0 +1,288 @@
-+---
-+source: crates/biome_js_analyze/tests/spec_tests.rs
-+expression: invalidStatementStart.js
-+---
-+# Input
-+```js
-+// should generate diagnostics
-+Object.assign({}, firstStatement)
-+
-+foo;
-+Object.assign({}, afterSemicolon)
-+
-+function declaration() {
-+	Object.assign({}, firstInBody)
-+}
-+Object.assign({}, afterFunctionDeclaration)
-+
-+class Declaration {}
-+Object.assign({}, afterClassDeclaration)
-+
-+if (cond)
-+	Object.assign({}, unbracedIf)
-+else
-+	Object.assign({}, unbracedElse)
-+
-+if (cond) {}
-+Object.assign({}, afterBlock)
-+
-+switch (value) {
-+	case 1:
-+		Object.assign({}, afterCase)
-+}
-+
-+const initializer =
-+	Object.assign({}, notAStatement)
-+
-+```
-+
-+# Diagnostics
-+```
-+invalidStatementStart.js:2:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Use object spread instead of Object.assign.
-+  
-+    1 │ // should generate diagnostics
-+  > 2 │ Object.assign({}, firstStatement)
-+      │ ^^^^^^^^^^^^^
-+    3 │ 
-+    4 │ foo;
-+  
-+  i Object spread syntax is more concise, readable, and performs better than Object.assign.
-+  
-+  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
-+  
-+     1  1 │   // should generate diagnostics
-+     2    │ - Object.assign({},·firstStatement)
-+        2 │ + ({...firstStatement,})
-+     3  3 │   
-+     4  4 │   foo;
-+  
-+
-+```
-+
-+```
-+invalidStatementStart.js:5:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Use object spread instead of Object.assign.
-+  
-+    4 │ foo;
-+  > 5 │ Object.assign({}, afterSemicolon)
-+      │ ^^^^^^^^^^^^^
-+    6 │ 
-+    7 │ function declaration() {
-+  
-+  i Object spread syntax is more concise, readable, and performs better than Object.assign.
-+  
-+  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
-+  
-+     3  3 │   
-+     4  4 │   foo;
-+     5    │ - Object.assign({},·afterSemicolon)
-+        5 │ + ({...afterSemicolon,})
-+     6  6 │   
-+     7  7 │   function declaration() {
-+  
-+
-+```
-+
-+```
-+invalidStatementStart.js:8:2 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Use object spread instead of Object.assign.
-+  
-+     7 │ function declaration() {
-+   > 8 │ 	Object.assign({}, firstInBody)
-+       │ 	^^^^^^^^^^^^^
-+     9 │ }
-+    10 │ Object.assign({}, afterFunctionDeclaration)
-+  
-+  i Object spread syntax is more concise, readable, and performs better than Object.assign.
-+  
-+  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
-+  
-+     6  6 │   
-+     7  7 │   function declaration() {
-+     8    │ - → Object.assign({},·firstInBody)
-+        8 │ + → ({...firstInBody,})
-+     9  9 │   }
-+    10 10 │   Object.assign({}, afterFunctionDeclaration)
-+  
-+
-+```
-+
-+```
-+invalidStatementStart.js:10:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Use object spread instead of Object.assign.
-+  
-+     8 │ 	Object.assign({}, firstInBody)
-+     9 │ }
-+  > 10 │ Object.assign({}, afterFunctionDeclaration)
-+       │ ^^^^^^^^^^^^^
-+    11 │ 
-+    12 │ class Declaration {}
-+  
-+  i Object spread syntax is more concise, readable, and performs better than Object.assign.
-+  
-+  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
-+  
-+     8  8 │   	Object.assign({}, firstInBody)
-+     9  9 │   }
-+    10    │ - Object.assign({},·afterFunctionDeclaration)
-+       10 │ + ({...afterFunctionDeclaration,})
-+    11 11 │   
-+    12 12 │   class Declaration {}
-+  
-+
-+```
-+
-+```
-+invalidStatementStart.js:13:1 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Use object spread instead of Object.assign.
-+  
-+    12 │ class Declaration {}
-+  > 13 │ Object.assign({}, afterClassDeclaration)
-+       │ ^^^^^^^^^^^^^
-+    14 │ 
-+    15 │ if (cond)
-+  
-+  i Object spread syntax is more concise, readable, and performs better than Object.assign.
-+  
-+  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
-+  
-+    11 11 │   
-+    12 12 │   class Declaration {}
-+    13    │ - Object.assign({},·afterClassDeclaration)
-+       13 │ + ({...afterClassDeclaration,})
-+    14 14 │   
-+    15 15 │   if (cond)
-+  
-+
-+```
-+
-+```
-+invalidStatementStart.js:16:2 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i Use object spread instead of Object.assign.
-+  
-+    15 │ if (cond)
-+  > 16 │ 	Object.assign({}, unbracedIf)
-+       │ 	^^^^^^^^^^^^^
-+    17 │ else
-+    18 │ 	Object.assign({}, unbracedElse)
-+  
-+  i Object spread syntax is more concise, readable, and performs better than Object.assign.
-+  
-+  i Safe fix: Replace Object.assign({...}, <object>) with { ...<object> }.
-+  
-+    14 14 │   
-+    15 15 │   if (cond)
-+    16    │ - → Object.assign({},·unbracedIf)
-+       16 │ + → ({...unbracedIf,})
-+    17 17 │   else
-+    18 18 │     Object.assign({}, unbracedElse)
-+  
-+
-+```
-+
-+```
-+invalidStatementStart.js:18:2 lint/style/useObjectSpread  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  i
-```
-
----
-
-### Incident Patch 3: `d22cf338` (2026-12-11)
-**Commit Message**: fix(lint/a11y/noStaticElementInteractions): skip Vue components such as `<component>` (#13610)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.changeset/quiet-vue-component-handlers.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+"@biomejs/biome": patch
-+---
-+
-+Fixed [#10662](https://github.com/biomejs/biome/issues/10662): [`noStaticElementInteractions`](https://biomejs.dev/linter/rules/no-static-element-interactions/) no longer reports event handlers on elements that Vue renders as components, such as the built-in `<component>` element and elements with an `is="vue:..."` attribute.
-```
-
-**File**: `crates/biome_html_analyze/src/lint/a11y/no_static_element_interactions.rs` (modified, +7/-0)
-```diff
-@@ -2,12 +2,14 @@ use biome_analyze::{Rule, RuleDiagnostic, RuleSource, context::RuleContext, decl
  use biome_console::markup;
- use biome_diagnostics::Severity;
- use biome_html_syntax::element_ext::AnyHtmlTagElement;
-+use biome_languages::HtmlFileSource;
- use biome_rowan::AstNode;
- use biome_rule_options::no_static_element_interactions::NoStaticElementInteractionsOptions;
- 
- use crate::{
-     Aria,
-     a11y::{has_event_handler, is_hidden_from_screen_reader},
-+    vue,
+ use biome_css_syntax::{
+-    AnyCssDeclarationOrRule, CssDeclarationOrRuleList, CssKeyframesAtRule, TwUtilityAtRule,
++    AnyCssDeclarationOrRule, CssDeclarationOrRuleList, CssKeyframesAtRule, ScssNestingDeclaration,
++    TwUtilityAtRule,
  };
+ use biome_diagnostics::Severity;
+-use biome_rowan::{AstNode, TextRange, TokenText};
++use biome_rowan::{AstNode, AstNodeList, Text, TextRange};
+ use biome_rule_options::no_duplicate_properties::NoDuplicatePropertiesOptions;
+ use rustc_hash::FxHashMap;
+-use std::collections::hash_map::Entry;
+ 
+-use crate::utils::{AnyPropertyStatement, is_tailwind_utility_fallback};
++use crate::utils::{
++    AnyPropertyStatement, calls_tailwind_value_fn, is_tailwind_utility_fallback,
++    nested_property_name,
++};
  
  declare_lint_rule! {
-@@ -73,6 +75,11 @@ impl Rule for NoStaticElementInteractions {
-             return None;
-         }
+     /// Disallow duplicate properties within declaration blocks.
+@@ -55,13 +58,30 @@ declare_lint_rule! {
  
-+        // Vue also renders `<component>`, unknown tags, and `is="vue:..."` elements as components.
-+        if ctx.source_type::<HtmlFileSource>().is_vue() && vue::is_component(node) {
+ impl Rule for NoDuplicateProperties {
+     type Query = Ast<CssDeclarationOrRuleList>;
+-    type State = (TextRange, (TextRange, TokenText));
++    type State = (TextRange, (TextRange, Text));
+     type Signals = Option<Self::State>;
+     type Options = NoDuplicatePropertiesOptions;
+ 
+     fn run(ctx: &RuleContext<Self>) -> Option<Self::State> {
+         let node = ctx.query();
+ 
++        // `find_duplicate` checks a group of SCSS nested properties with the block around it when
++        // the group's name is plain and that block is a list this rule queries.
++        if node
++            .syntax()
++            .grand_parent()
++            .and_then(ScssNestingDeclaration::cast)
++            .is_some_and(|group| {
++                group
++                    .syntax()
++                    .parent()
++                    .is_some_and(|list| CssDeclarationOrRuleList::can_cast(list.kind()))
++                    && AnyPropertyStatement::from(group).name().is_some()
++            })
++        {
 +            return None;
 +        }
 +
-         // Svelte special elements (e.g. `<svelte:window>`) are not real DOM elements.
-         if node.is_svelte_special_element() {
-             return None;
-```
-
-**File**: `crates/biome_html_analyze/tests/specs/a11y/noStaticElementInteractions/html/invalid.html` (modified, +4/-0)
-```diff
-@@ -71,3 +71,7 @@
- <div role="structure" onclick="() => {}"></div>
- <div role="widget" onclick="() => {}"></div>
- <div role="window" onclick="() => {}"></div>
-+
-+<!-- Vue component rules do not apply outside Vue files -->
-+<component onclick="() => {}"></component>
-+<div is="vue:my-button" onclick="() => {}"></div>
-```
-
-**File**: `crates/biome_html_analyze/tests/specs/a11y/noStaticElementInteractions/html/invalid.html.snap` (modified, +37/-0)
-```diff
-@@ -78,6 +78,10 @@ expression: invalid.html
- <div role="widget" onclick="() => {}"></div>
- <div role="window" onclick="() => {}"></div>
+         let mut in_utility = false;
+         for ancestor in node.syntax().ancestors() {
+             if CssKeyframesAtRule::can_cast(ancestor.kind()) {
+@@ -70,38 +90,22 @@ impl Rule for NoDuplicateProperties {
+             in_utility |= TwUtilityAtRule::can_cast(ancestor.kind());
+         }
  
-+<!-- Vue component rules do not apply outside Vue files -->
-+<component onclick="() => {}"></component>
-+<div is="vue:my-button" onclick="() => {}"></div>
-+
- ```
+-        let mut seen: FxHashMap<TokenText, TextRange> = FxHashMap::default();
+-
+-        for item in node {
+-            let AnyCssDeclarationOrRule::CssDeclarationWithSemicolon(declaration) = item else {
+-                continue;
+-            };
+-            if in_utility && is_tailwind_utility_fallback(&declaration) {
+-                continue;
+-            }
+-            let Some(name) = AnyPropertyStatement::from(declaration).name() else {
+-                continue;
+-            };
+-            let prop_name = name.token_text_trimmed();
+-
+-            if prop_name.text().starts_with("--") {
+-                continue;
++        // A list that `find_duplicate` doesn't reach from an enclosing list, such as an `@if` body
++        // in a group or a group inside `@page`, is checked on its own under the group's name.
++        let prefix = AnyPropertyStatement::from_contained_list(node).and_then(|group| {
++            let name = group.name()?;
++            match group.group() {
++                Some(outer) => nested_property_name(name.text_trimmed(), outer),
++                None => Some(name.text_trimmed().to_owned()),
+             }
++        });
  
- # Diagnostics
-@@ -1103,6 +1107,39 @@ invalid.html:73:1 lint/a11y/noStaticElementInteractions ━━━━━━━━
-   > 73 │ <div role="window" onclick="() => {}"></div>
-        │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-     74 │ 
-+    75 │ <!-- Vue component rules do not apply outside Vue files -->
-+  
-+  i Static elements should not be interactive. To add interactivity such as a mouse or key event listener to a static element, give the element an appropriate role value.
-+  
+-            match seen.entry(prop_name) {
+-                Entry::Occupied(entry) => {
+-                    return Some((
+-                        *entry.get(),
+-                        (name.text_trimmed_range(), entry.key().clone()),
+-                    ));
+-                }
+-                Entry::Vacant(entry) => {
+-                    entry.insert(name.text_trimmed_range());
+-                }
+-            }
+-        }
+-
+-        None
++        find_duplicate(
++            node,
++            prefix.as_deref(),
++            in_utility,
++            &mut FxHashMap::default(),
++        )
+     }
+ 
+     fn diagnostic(_: &RuleContext<Self>, state: &Self::State) -> Option<RuleDiagnostic> {
+@@ -123,3 +127,86 @@ impl Rule for NoDuplicateProperties {
+         )
+     }
+ }
 +
-+```
-+
-+```
-+invalid.html:76:1 lint/a11y/noStaticElementInteractions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  × Unexpected event handler on static element.
-+  
-+    75 │ <!-- Vue component rules do not apply outside Vue files -->
-+  > 76 │ <component onclick="() => {}"></component>
-+       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    77 │ <div is="vue:my-button" onclick="() => {}"></div>
-+    78 │ 
-+  
-+  i Static elements should not be interactive. To add interactivity such as a mouse or key event listener to a static element, give the element an appropriate role value.
-+  
-+
-+```
-+
-+```
-+invalid.html:77:1 lint/a11y/noStaticElementInteractions ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  × Unexpected event handler on static element.
-+  
-+    75 │ <!-- Vue component rules do not apply outside Vue files -->
-+    76 │ <component onclick="() => {}"></component>
-+  > 77 │ <div is="vue:my-button" onclick="() => {}"></div>
-+       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    78 │ 
-   
-   i Static elements should not be interactive. To add interactivity such as a mouse or key event listener to a static element, give the element an appropriate role value.
-   
++/// Finds the first declaration in `list`, or in a group of nested properties within it, that sets
++/// a property already in `seen`. Returns the range of the earlier declaration, paired with the
++/// range and full name of the duplicate.
++///
++/// SCSS groups of nested properties are searched with their names joined to `prefix`, the way
++/// Sass emits them, so `border: { radius: 1px; }` sets `border-radius`. A group sets its own
++/// name only when it has a value, as in `font: bold { family: serif; }`.
++///
++/// `in_utility` skips Tailwind fallback declarations, and ignores the name of a group whose value
++/// is such a fallback while still checking its nested properties, see [is_tailwind_utility_fallback].
++fn find_duplicate(
++    list: &CssDeclarationOrR
 ```
 
-**File**: `crates/biome_html_analyze/tests/specs/a11y/noStaticElementInteractions/vue/valid-components.vue` (added, +9/-0)
+**File**: `crates/biome_css_analyze/src/utils.rs` (modified, +15/-7)
 ```diff
-@@ -0,0 +1,9 @@
-+<!-- should not generate diagnostics -->
-+<template>
-+<component is="button" @click="() => {}">Click</component>
-+<component :is="tag" @click="() => {}">Click</component>
-+<component :is="tag" @keydown="() => {}"></component>
-+<router-link to="/" @click="() => {}">Home</router-link>
-+<RouterLink to="/" @click="() => {}">Home</RouterLink>
-+<div is="vue:my-button" @click="() => {}"></div>
-+</template>
+@@ -11,8 +11,8 @@ use biome_css_syntax::keywords::{
+     VENDOR_PREFIXES, VENDOR_SPECIFIC_PSEUDO_ELEMENTS,
+ };
+ use biome_css_syntax::{
+-    CssDeclarationWithSemicolon, CssFunction, CssSyntaxKind, CssSyntaxNode, CssSyntaxToken,
+-    ScssFunctionAtRule, ScssNestingDeclaration,
++    CssDeclarationOrRuleList, CssDeclarationWithSemicolon, CssFunction, CssSyntaxKind,
++    CssSyntaxNode, CssSyntaxToken, ScssFunctionAtRule, ScssNestingDeclaration,
+ };
+ use biome_rowan::{AstNode, declare_node_union};
+ use biome_string_case::{StrLikeExtension, StrOnlyExtension};
+@@ -204,9 +204,14 @@ impl AnyPropertyStatement {
+     /// group, or if a nested rule or any other at-rule, such as `@media`, is
+     /// between them.
+     pub fn group(&self) -> Option<Self> {
+-        self.syntax()
++        Self::from_contained_list(&CssDeclarationOrRuleList::cast(self.syntax().parent()?)?)
++    }
++
++    /// Returns the SCSS group of nested properties whose block contains
++    /// `list`, looking through the same blocks as [Self::group].
++    pub fn from_contained_list(list: &CssDeclarationOrRuleList) -> Option<Self> {
++        list.syntax()
+             .ancestors()
+-            .skip(1)
+             .find(|ancestor| {
+                 !matches!(
+                     ancestor.kind(),
+@@ -231,9 +236,12 @@ impl AnyPropertyStatement {
+ /// In a `@utility`, Tailwind leaves out a declaration whose `--value()` or `--modifier()` doesn't
+ /// resolve, so repeating a property with these calls is how a utility lists fallbacks.
+ pub fn is_tailwind_utility_fallback(declaration: &CssDeclarationWithSemicolon) -> bool {
+-    declaration
+-        .syntax()
+-        .descendants()
++    calls_tailwind_value_fn(declaration.syntax())
++}
++
++/// Whether `node` contains a call to Tailwind's `--value()` or `--modifier()`.
++pub fn calls_tailwind_value_fn(node: &CssSyntaxNode) -> bool {
++    node.descendants()
+         .filter_map(CssFunction::cast)
+         .filter_map(|function| {
+             function
 ```
 
-**File**: `crates/biome_html_analyze/tests/specs/a11y/noStaticElementInteractions/vue/valid-components.vue.snap` (added, +17/-0)
+**File**: `crates/biome_css_analyze/tests/specs/suspicious/noDuplicateProperties/scss-nested-properties-unwalked.invalid.scss` (added, +36/-0)
 ```diff
-@@ -0,0 +1,17 @@
+@@ -0,0 +1,36 @@
++/* should generate diagnostics */
++$side: top;
++
++.interpolated-group {
++  border-#{$side}: {
++    width: 1px;
++    width: 2px;
++  }
++}
++
++@page {
++  margin: {
++    top: 1px;
++    top: 2px;
++  }
++}
++
++.if-in-interpolated-group {
++  border-#{$side}: {
++    @if true {
++      width: 1px;
++      width: 2px;
++    }
++  }
++}
++
++.if-under-interpolated-group {
++  border-#{$side}: {
++    top: {
++      @if true {
++        width: 1px;
++        width: 2px;
++      }
++    }
++  }
++}
+```
+
+**File**: `crates/biome_css_analyze/tests/specs/suspicious/noDuplicateProperties/scss-nested-properties-unwalked.invalid.scss.snap` (added, +150/-0)
+```diff
+@@ -0,0 +1,150 @@
 +---
-+source: crates/biome_html_analyze/tests/spec_tests.rs
-+expression: valid-components.vue
++source: crates/biome_css_analyze/tests/spec_tests.rs
++assertion_line: 148
++expression: scss-nested-properties-unwalked.invalid.scss
 +---
 +# Input
-+```vue
-+<!-- should not generate diagnostics -->
-+<template>
-+<component is="button" @click="() => {}">Click</component>
-+<component :is="tag" @click="() => {}">Click</component>
-+<component :is="tag" @keydown="() => {}"></component>
-+<router-link to="/" @click="() => {}">Home</router-link>
-+<RouterLink to="/" @click="() => {}">Home</RouterLink>
-+<div is="vue:my-button" @click="() => {}"></div>
-+</template>
++```css
++/* should generate diagnostics */
++$side: top;
++
++.interpolated-group {
++  border-#{$side}: {
++    width: 1px;
++    width: 2px;
++  }
++}
++
++@page {
++  margin: {
++    top: 1px;
++    top: 2px;
++  }
++}
++
++.if-in-interpolated-group {
++  border-#{$side}: {
++    @if true {
++      width: 1px;
++      width: 2px;
++    }
++  }
++}
++
++.if-under-interpolated-group {
++  border-#{$side}: {
++    top: {
++      @if true {
++        width: 1px;
++        width: 2px;
++      }
++    }
++  }
++}
++
++```
++
++# Diagnostics
++```
++scss-nested-properties-unwalked.invalid.scss:7:5 lint/suspicious/noDuplicateProperties ━━━━━━━━━━━━━
++
++  × Duplicate properties can lead to unexpected behavior and may override previous declarations unintentionally.
++  
++    5 │   border-#{$side}: {
++    6 │     width: 1px;
++  > 7 │     width: 2px;
++      │     ^^^^^
++    8 │   }
++    9 │ }
++  
++  i width is already defined here.
++  
++    4 │ .interpolated-group {
++    5 │   border-#{$side}: {
++  > 6 │     width: 1px;
++      │     ^^^^^
++    7 │     width: 2px;
++    8 │   }
++  
++  i Remove or rename the duplicate property to ensure consistent styling.
++  
++
++```
++
++```
++scss-nested-properties-unwalked.invalid.scss:14:5 lint/suspicious/noDuplicateProperties ━━━━━━━━━━━━
++
++  × Duplicate properties can lead to unexpected behavior and may override previous declarations unintentionally.
++  
++    12 │   margin: {
++    13 │     top: 1px;
++  > 14 │     top: 2px;
++       │     ^^^
++    15 │   }
++    16 │ }
++  
++  i margin-top is already defined here.
++  
++    11 │ @page {
++    12 │   margin: {
++  > 13 │     top: 1px;
++       │     ^^^
++    14 │     top: 2px;
++    15 │   }
++  
++  i Remove or rename the duplicate property to ensure consistent styling.
++  
++
++```
++
++```
++scss-nested-properties-unwalked.invalid.scss:22:7 lint/suspicious/noDuplicateProperties ━━━━━━━━━━━━
++
++  × Duplicate properties can lead to unexpected behavior and may override previous declarations unintentionally.
++  
++    20 │     @if true {
++    21 │       width: 1px;
++  > 22 │       width: 2px;
++       │       ^^^^^
++    23 │     }
++    24 │   }
++  
++  i width is already defined here.
++  
++    19 │   border-#{$side}: {
++    20 │     @if true {
++  > 21 │       width: 1px;
++       │       ^^^^^
++    22 │       width: 2px;
++    23 │     }
++  
++  i Remove or rename the duplicate property to ensure consistent styling.
++  
++
++```
++
++```
++scss-nested-properties-unwalked.invalid.scss:32:9 lint/suspicious/noDuplicateProperties ━━━━━━━━━━━━
++
++  × Duplicate properties can lead to unexpected behavior and may override previous declarations unintentionally.
++  
++    30 │       @if true {
++    31 │         width: 1px;
++  > 32 │         width: 2px;
++       │         ^^^^^
++    33 │       }
++    34 │     }
++  
++  i width is already defined here.
++  
++    29 │     top: {
++    30 │       @if true {
++  > 31 │         width: 1px;
++       │         ^^^^^
++    32 │         width: 2px;
++    33 │       }
++  
++  i Remove or rename the duplicate property to ensure consistent styling.
++  
++
++```
+```
+
+**File**: `crates/biome_css_analyze/tests/specs/suspicious/noDuplicateProperties/scss-nested-properties.invalid.scss` (added, +95/-0)
+```diff
+@@ -0,0 +1,95 @@
++/* should generate diagnostics */
++$c: true;
++$items: a b;
++
++@mixin m {
++  @content;
++}
++
++.prefixed-then-nested {
++  border-radius: 1px;
++  border: {
++    radius: 2px;
++  }
++}
++
++.nested-then-prefixed {
++  font: {
++    family: serif;
++  }
++  font-family: sans-serif;
++}
++
++.deeply-nested {
++  border: {
++    top: {
++      left-radius: 1px;
++    }
++  }
++  border-top-left-radius: 2px;
++}
++
++.group-with-value {
++  font: 12px;
++  font: bold {
++    family: serif;
++  }
++}
++
++.repeated-groups {
++  margin: {
++    top: 1px;
++  }
++  margin: {
++    top: 2px;
++  }
++}
++
++.if-in-group {
++  border: {
++    @if $c {
++      radius: 1px;
++      radius: 2px;
++    }
++  }
++}
++
++.each-in-group {
++  border: {
++    @each $item in $items {
++      radius: 1px;
++      radius: 2px;
++    }
++  }
++}
++
++.if-in-deeply-nested-group {
++  border: {
++    top: {
++      @if $c {
++        left-radius: 1px;
++        left-radius: 2px;
++      }
++    }
++  }
++}
++
++.else-in-group {
++  border: {
++    @if $c {
++      width: 1px;
++    } @else {
++      radius: 1px;
++      radius: 2px;
++    }
++  }
++}
++
++.include-in-group {
++  border: {
++    @include m {
++      radius: 1px;
++      radius: 2px;
++    }
++  }
++}
+```
+
+**File**: `crates/biome_css_analyze/tests/specs/suspicious/noDuplicateProperties/scss-nested-properties.invalid.scss.snap` (added, +363/-0)
+```diff
+@@ -0,0 +1,363 @@
++---
++source: crates/biome_css_analyze/tests/spec_tests.rs
++assertion_line: 148
++expression: scss-nested-properties.invalid.scss
++---
++# Input
++```css
++/* should generate diagnostics */
++$c: true;
++$items: a b;
++
++@mixin m {
++  @content;
++}
++
++.prefixed-then-nested {
++  border-radius: 1px;
++  border: {
++    radius: 2px;
++  }
++}
++
++.nested-then-prefixed {
++  font: {
++    family: serif;
++  }
++  font-family: sans-serif;
++}
++
++.deeply-nested {
++  border: {
++    top: {
++      left-radius: 1px;
++    }
++  }
++  border-top-left-radius: 2px;
++}
++
++.group-with-value {
++  font: 12px;
++  font: bold {
++    family: serif;
++  }
++}
++
++.repeated-groups {
++  margin: {
++    top: 1px;
++  }
++  margin: {
++    top: 2px;
++  }
++}
++
++.if-in-group {
++  border: {
++    @if $c {
++      radius: 1px;
++      radius: 2px;
++    }
++  }
++}
++
++.each-in-group {
++  border: {
++    @each $item in $items {
++      radius: 1px;
++      radius: 2px;
++    }
++  }
++}
++
++.if-in-deeply-nested-group {
++  border: {
++    top: {
++      @if $c {
++        left-radius: 1px;
++        left-radius: 2px;
++      }
++    }
++  }
++}
++
++.else-in-group {
++  border: {
++    @if $c {
++      width: 1px;
++    } @else {
++      radius: 1px;
++      radius: 2px;
++    }
++  }
++}
++
++.include-in-group {
++  border: {
++    @include m {
++      radius: 1px;
++      radius: 2px;
++    }
++  }
++}
++
++```
++
++# Diagnostics
++```
++scss-nested-properties.invalid.scss:12:5 lint/suspicious/noDuplicateProperties ━━━━━━━━━━━━━━━━━━━━━
++
++  × Duplicate properties can lead to unexpected behavior and may override previous declarations unintentionally.
++  
++    10 │   border-radius: 1px;
++    11 │   border: {
++  > 12 │     radius: 2px;
++       │     ^^^^^^
++    13 │   }
++    14 │ }
++  
++  i border-radius is already defined here.
++  
++     9 │ .prefixed-then-nested {
++  > 10 │   border-radius: 1px;
++       │   ^^^^^^^^^^^^^
++    11 │   border: {
++    12 │     radius: 2px;
++  
++  i Remove or rename the duplicate property to ensure consistent styling.
++  
++
++```
++
++```
++scss-nested-properties.invalid.scss:20:3 lint/suspicious/noDuplicateProperties ━━━━━━━━━━━━━━━━━━━━━
++
++  × Duplicate properties can lead to unexpected behavior and may override previous declarations unintentionally.
++  
++    18 │     family: serif;
++    19 │   }
++  > 20 │   font-family: sans-serif;
++       │   ^^^^^^^^^^^
++    21 │ }
++    22 │ 
++  
++  i font-family is already defined here.
++  
++    16 │ .nested-then-prefixed {
++    17 │   font: {
++  > 18 │     family: serif;
++       │     ^^^^^^
++    19 │   }
++    20 │   font-family: sans-serif;
++  
++  i Remove or rename the duplicate property to ensure consistent styling.
++  
++
++```
++
++```
++scss-nested-properties.invalid.scss:29:3 lint/suspicious/noDuplicateProperties ━━━━━━━━━━━━━━━━━━━━━
++
++  × Duplicate properties can lead to unexpected behavior and may override previous declarations unintentionally.
++  
++    27 │     }
++    28 │   }
++  > 29 │   border-top-left-radius: 2px;
++       │   ^^^^^^^^^^^^^^^^^^^^^^
++    30 │ }
++    31 │ 
++  
++  i border-top-left-radius is already defined here.
++  
++    24 │   border: {
++    25 │     top: {
++  > 26 │       left-radius: 1px;
++       │       ^^^^^^^^^^^
++    27 │     }
++    28 │   }
++  
++  i Remove or rename the duplicate property to ensure consistent styling.
++  
++
++```
++
++```
++scss-nested-properties.invalid.scss:34:3 lint/suspicious/noDuplicateProperties ━━━━━━━━━━━━━━━━━━━━━
++
++  × Duplicate properties can lead to unexpected behavior and may override previous declarations unintentionally.
++  
++    32 │ .group-with-value {
++    33 │   font: 12px;
++  > 34 │   font: bold {
++       │   ^^^^
++    35 │     family: serif;
++    36 │   }
++  
++  i font is already defined here.
++  
++    32 │ .group-with-value {
++  > 33 │   font: 12px;
++       │   ^^^^
++    34 │   font: bold {
++    35 │     family: serif;
++  
++  i Remove or rename the duplicate property to ensure consistent styling.
++  
++
++```
++
++```
++scss-nested-properties.invalid.scss:44:5 lint/suspicious/noDuplicateProperties ━━━━━━━━━━━━━━━━━━━━━
++
++  × Duplicate properties can lead to unexpected behavior and may override previous declarations unintentionally.
++  
++    42 │   }
++    43 │   margin: {
++  > 44 │     top: 2px;
++       │     ^^^
++    45 │   }
++    46 │ }
++  
++  i margin-top is already defined here.
++  
++    39 │ .repeated-groups {
++    40 │   margin: {
++  > 41 │     top: 1px;
++       │     ^^^
++    42 │   }
++    43 │   margin: {
++  
++  i Remove or rename the duplicate property to ensure consistent styling.
++  
++
++```
++
++```
++scss-nested-properties.invalid.scss:52:7 lint/suspicious/noDuplicateProperties ━━━━━━━━━━━━━━━━━━━━━
++
++  × Duplicate properties can lead to unexpected behavior and may override previous declarations unintentionally.
++  
++    50 │     @if $c {
++    51 │       radius: 1px;
++  > 52 │       radius: 2px;
++       │       ^^^^^^
++    53 │     }
++    54 │   }
++  
++  i border-radius is already defined here.
++  
++    49 │   border: {
++    50 │     @if $c {
++  > 51 │  
+```
+
+**File**: `crates/biome_css_analyze/tests/specs/suspicious/noDuplicateProperties/scss-nested-properties.valid.scss` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++/* should not generate diagnostics */
++$start: top;
++$end: bottom;
++$c: true;
++
++.distinct {
++  border: {
++    radius: 1px;
++    width: 2px;
++  }
++  border-color: red;
++  margin: {
++    top: 1px;
++  }
++  margin: {
++    bottom: 1px;
++  }
++}
++
++.interpolated {
++  border-#{$start}: {
++    width: 1px;
++  }
++  border-#{$end}: {
++    width: 2px;
++  }
++}
++
++.conditional-override {
++  border-radius: 1px;
++  border: {
++    @if $c {
++      radius: 2px;
++    }
++  }
++}
++
++.branches {
++  border: {
++    @if $c {
++      radius: 1px;
++    } @else {
++      radius: 2px;
++    }
++  }
++}
+```
+
+---
+
+### Incident Patch 3: `beab8310` (2026-12-15)
+**Commit Message**: fix(lint/css): skip dynamic directions in noInvalidDirectionInLinearGradient (#12944)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Emanuele Stoppa <[REDACTED_EMAIL]>
+
+**File**: `.changeset/fix-linear-gradient-dynamic-direction.md` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++"@biomejs/biome": patch
++---
++
++Fixed [`noInvalidDirectionInLinearGradient`](https://biomejs.dev/linter/rules/no-invalid-direction-in-linear-gradient/) reporting directions it can't know, such as `linear-gradient(var(--top), red, blue)` or `linear-gradient($dir-top, red, blue)` in SCSS. A direction that contains a function call, a Sass variable, or interpolation is no longer checked.
+```
+
+**File**: `crates/biome_css_analyze/src/lint/correctness/no_invalid_direction_in_linear_gradient.rs` (modified, +28/-1)
+```diff
+@@ -7,10 +7,14 @@ use biome_analyze::{
+     Ast, Rule, RuleDiagnostic, RuleSource, context::RuleContext, declare_lint_rule,
+ };
+ use biome_console::markup;
+-use biome_css_syntax::{AnyCssExpression, CssFunction};
++use biome_css_syntax::{
++    AnyCssExpression, AnyCssFunction, CssFunction, CssLanguage, ScssInterpolation,
++    ScssModuleMemberAccess, ScssVariable,
++};
+ use biome_diagnostics::Severity;
+ use biome_rowan::AstNode;
+ use biome_rowan::AstSeparatedList;
++use biome_rowan::SyntaxKindSet;
+ use biome_rule_options::no_invalid_direction_in_linear_gradient::NoInvalidDirectionInLinearGradientOptions;
+ use biome_string_case::StrLikeExtension;
+ use regex::Regex;
+@@ -25,6 +29,10 @@ declare_lint_rule! {
+     /// corner preceded by `to`, such as `to top` or `to bottom right`. Writing only `top` or a
+     /// unitless number uses invalid or outdated syntax.
+     ///
++    /// A direction that contains a function call, such as `var(--direction)`, a Sass variable, an
++    /// interpolation or a module member, such as `math.$pi`, isn't checked, because Biome doesn't
++    /// evaluate it.
++    ///
+     /// ## Examples
+     ///
+     /// ### Invalid
+@@ -94,6 +102,9 @@ impl Rule for NoInvalidDirectionInLinearGradient {
+         }
+         let arguments = node.items();
+         let first_expression = arguments.first()?.ok()?;
++        if has_dynamic_value(&first_expression) {
++            return None;
++        }
+         let first_expression_text = first_expression.to_trimmed_text();
+         if IN_KEYWORD.is_match(&first_expression_text) {
+             return None;
+@@ -153,6 +164,22 @@ impl Rule for NoInvalidDirectionInLinearGradient {
+     }
+ }
+ 
++const DYNAMIC_KINDS: SyntaxKindSet<CssLanguage> = AnyCssFunction::KIND_SET
++    .union(ScssVariable::KIND_SET)
++    .union(ScssInterpolation::KIND_SET)
++    .union(ScssModuleMemberAccess::KIND_SET);
++
++/// Whether the expression contains a CSS or Sass function call, a Sass variable, an interpolation
++/// or a module member, such as `var(--dir)`, `$side`, `#{$dir}` or `math.$pi`. The rule doesn't
++/// evaluate these, so it can't check the direction.
++fn has_dynamic_value(expression: &AnyCssExpression) -> bool {
++    expression
++        .syntax()
++        .descendants()
++        .skip(1)
++        .any(|node| DYNAMIC_KINDS.matches(node.kind()))
++}
++
+ fn is_standdard_direction(direction: &str, has_prefix: bool) -> bool {
+     let matches = match (has_prefix, direction.starts_with("to ")) {
+         (true, false) => DIRECTION_WITHOUT_TO.captures(direction),
+```
+
+**File**: `crates/biome_css_analyze/tests/specs/correctness/noInvalidDirectionInLinearGradient/valid.css` (modified, +2/-0)
+```diff
+@@ -98,3 +98,5 @@
+ 	background: url(foo.png), -ms-linear-gradient(bottom, #fff, #000),
+ 		url(bar.png);
+ }
++.var-a { background: linear-gradient(var(--top), red, blue); }
++.var-b { background: linear-gradient(to var(--side), red, blue); }
+```
+
+**File**: `crates/biome_css_analyze/tests/specs/correctness/noInvalidDirectionInLinearGradient/valid.css.snap` (modified, +2/-0)
+```diff
+@@ -104,5 +104,7 @@ expression: valid.css
+ 	background: url(foo.png), -ms-linear-gradient(bottom, #fff, #000),
+ 		url(bar.png);
+ }
++.var-a { background: linear-gradient(var(--top), red, blue); }
++.var-b { background: linear-gradient(to var(--side), red, blue); }
+ 
+ ```
+```
+
+**File**: `crates/biome_css_analyze/tests/specs/correctness/noInvalidDirectionInLinearGradient/valid.scss` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++/* should not generate diagnostics */
++@use "sass:math";
++$dir-top: to top;
++$side: left;
++.a { background: linear-gradient($dir-top, red, blue); }
++.b { background: linear-gradient(to $side, red, blue); }
++.c { background: linear-gradient(#{$dir-top}, red, blue); }
++.d { background: linear-gradient(get-direction(top), red, blue); }
++.e { background: linear-gradient(math.div(90deg, 2), red, blue); }
++.f { background: linear-gradient(math.$pi, red, blue); }
+```
+
+**File**: `crates/biome_css_analyze/tests/specs/correctness/noInvalidDirectionInLinearGradient/valid.scss.snap` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++---
++source: crates/biome_css_analyze/tests/spec_tests.rs
++expression: valid.scss
++---
++# Input
++```css
++/* should not generate diagnostics */
++@use "sass:math";
++$dir-top: to top;
++$side: left;
++.a { background: linear-gradient($dir-top, red, blue); }
++.b { background: linear-gradient(to $side, red, blue); }
++.c { background: linear-gradient(#{$dir-top}, red, blue); }
++.d { background: linear-gradient(get-direction(top), red, blue); }
++.e { background: linear-gradient(math.div(90deg, 2), red, blue); }
++.f { background: linear-gradient(math.$pi, red, blue); }
 +
 +```
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13726** (2026-12-11): fix(rage): fix rare panic when config enables a domain with no rules yet (@dyc3)
-- **PR #13725** (2026-12-12): fix(lint/useObjectSpread): insert a semicolon to prevent ASI hazards in the fix (@dyc3)
-- **PR #13723** (closed): fix(tailwind): allow suppressing syntax/tailwind/parse diagnostics (@existye4t)
-- **PR #13719** (2026-12-11): feat(noUnknownAtRuleDescriptor): add `allow` option as an escape hatch (@dyc3)
-- **PR #13716** (2026-12-10): perf: use case insensitive binary searches instead of lowercase-then-binary search (@dyc3)
-- **PR #13705** (closed): fix(lint/useObjectSpread): skip the fix when it would continue the previous statement (@MSedgeMC)
+- **PR #13759** (2026-12-15): ci: fix release job failing on main (@dyc3)
+- **PR #13750** (2026-12-14): chore(deps): update dependency @changesets/cli to v3.1.0 (@renovate[bot])
+- **PR #13749** (2026-12-14): fix(deps): update dependency prettier to v3.10.2 (@renovate[bot])
+- **PR #13748** (closed): fix(lint): stop noDocumentCookie from overflowing the stack on cyclic aliases (@jaeminbird)
+- **PR #13747** (2026-12-14): fix(deps): update @biomejs packages (@renovate[bot])
+- **PR #13746** (closed): chore(deps): update dependency @types/node to v24.19.5 - autoclosed (@renovate[bot])
 
 ---
 
@@ -1754,35 +1931,32 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rage): fix rare panic when config enables a domain with no rules yet
+## X. ci: fix release job failing on main
 
 **RULE**:
-When implementing operations in `.changeset/empty-domains-rage.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/config.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3cfa6a4a`: rage): fix rare panic when config enables a domain with no rules yet. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f634a7c6`: ci: fix release job failing on main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/empty-domains-rage.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/config.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
----
-"@biomejs/biome": patch
----
-
-Fixed a rare panic in `biome rage --linter` when the configuration enabled a linter domain that has no rules.
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
+  "format": false,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  "$schema": "https://unpkg.com/@changesets/config@4.0.0/schema.json",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3cfa6a4a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f634a7c6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -4,22 +4,22 @@
 {
   "source_repository": "Planetable/Planet",
   "source_url": "https://github.com/Planetable/Planet",
-  "source_version": "d5f852df",
+  "source_version": "9fb630f0",
   "license": "MIT",
-  "timestamp": "2026-11-26T10:19:21.534Z",
+  "timestamp": "2026-12-16T00:00:05.764Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-planetable-planet",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Planetable/Planet](https://github.com/Planetable/Planet) (Revision: `d5f852df`).  
-> **License**: MIT | **Timestamp**: `2026-11-26T10:19:21.534Z`  
+> **Provenance**: Harvested from [Planetable/Planet](https://github.com/Planetable/Planet) (Revision: `9fb630f0`).  
+> **License**: MIT | **Timestamp**: `2026-12-16T00:00:05.764Z`  
 > **Learning ID**: `learn-github-planetable-planet`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Planetable/Planet` (Commit: `d5f852df`)
+- **Target Repository**: `Planetable/Planet` (Commit: `9fb630f0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/planetable-planet-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Planetable/Planet](https://github.com/Planetable/Planet))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T10:19:19.984Z  
+> **Harvest Timestamp**: 2026-12-16T00:00:03.691Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Build and host decentralized blogs and websites on your Mac
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1807 stars
+- **Stars / Engagement**: 1808 stars
 
 ---
 
@@ -1448,6 +1448,7 @@ class IPFSState: ObservableObject {
     @Published private(set) var serverInfo: ServerInfo?
     @Published private(set) var bandwidths: [Int: IPFSBandwidth] = [:]
     private var statusRetryTask: Task<Void, Never>?
+    private var isTerminating = false
 
     init() {
         debugPrint("IPFS State Manager Init")
@@ -1489,12 +1490,18 @@ class IPFSState: ObservableObject {
     }
 
     @MainActor
+    func prepareForTermination() {
+        isTerminating = true
+        cancelStatusRetry()
+    }
+
+    @MainActor
     func updateOnlineStatus(_ flag: Bool) {
         self.online = flag
         if flag {
             cancelStatusRetry()
         } else {
-            if shouldAutoLaunchDaemon() {
+            if !isTerminating && shouldAutoLaunchDaemon() {
                 scheduleOfflineRetryIfNeeded()
             } else {
                 cancelStatusRetry()
@@ -1918,159 +1925,531 @@ struct PlanetAPIConsoleView: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f435fa05` (2026-11-24)
-**Commit Message**: Add a script to release insider builds from a Mac
+### Incident Patch 1: `9fb630f0` (2026-12-11)
+**Commit Message**: Prevent app quit hang when IPFS daemon wedges during shutdown
 
-Releases now run from a Mac instead of the self-hosted GitHub runner,
-whose insider workflow is disabled. The script does what the workflow
-did, in separate steps so the local build can be checked before
-anything is published:
+go-ipfs 0.15 can hang indefinitely on `ipfs shutdown` after closing its API
+and gateway listeners, leaving `process.waitUntilExit()` blocked on a Swift
+Concurrency thread and preventing `NSApplication` from ever receiving
+`reply(toApplicationShouldTerminate: true)`.
 
-- build: tags main, archives a clean checkout of the tag with the
-  insider feed, icon and API keys passed to xcodebuild, re-signs Sparkle
-  and CodeMirror with Developer ID, notarizes and staples, zips the app
-  and dSYM, and makes appcast.xml with Sparkle's own tools. It checks
-  the feed URL, icon, keys, signature, Gatekeeper, and the appcast's
-  URL, length, build and EdDSA signature.
-- push-tag, github, spaces, verify: push the tag, create the GitHub
-  prerelease, upload the zip and appcast to DigitalOcean Spaces and
-  purge the appcast from the CDN, then check the live feed.
+- Add non-blocking `IPFSCommand.run(timeout:)` with thread-safe pipe capture,
+  bounded EOF draining on normal exit, and `SIGTERM` -> `SIGKILL` cleanup on
+  timeout or task cancellation.
+- Update `IPFSDaemon.shutdown(forAppTermination:)` and `launch()` to run
+  `ipfs shutdown` asynchronously with a 3s timeout, wait for clean daemon exit,
+  escalate `SIGTERM` -> `SIGKILL` with `pid > 0` guards if still running,
+  deduplicate concurrent shutdowns, and abort superseded launches via a
+  monotonic generation counter.
+- Add `IPFSState.prepareForTermination()` to cancel offline status retries
+  during quit.
+- Guard `PlanetStatusManager.terminate()` against re-entrancy, invalidate the
+  scheduled tasks timer on the main thread, cancel cleanup work on timeout,
+  and enforce an 8s hard termination deadline with a nonisolated daemon kill
+  fallback so quitting always 
 
-Secrets stay in the keychain and in Planet/local.xcconfig.
+**File**: `Planet/IPFS/IPFSCommand.swift` (modified, +312/-0)
+```diff
+@@ -1,5 +1,211 @@
+ import Foundation
+ 
++struct IPFSCommandResult: Sendable {
++    let ret: Int
++    let out: Data
++    let err: Data
++    let timedOut: Bool
++}
++
++private final class LockedDataBuffer: @unchecked Sendable {
++    private let lock = NSLock()
++    private var data = Data()
++
++    func append(_ chunk: Data) {
++        lock.lock()
++        data.append(chunk)
++        lock.unlock()
++    }
++
++    func snapshot() -> Data {
++        lock.lock()
++        let copy = data
++        lock.unlock()
++        return copy
++    }
++}
++
++private final class PipeEOFTracker: @unchecked Sendable {
++    private let condition = NSCondition()
++    private var remainingPipes = 2
++
++    func markEOF() {
++        condition.lock()
++        if remainingPipes > 0 {
++            remainingPipes -= 1
++            if remainingPipes == 0 {
++                condition.broadcast()
++            }
++        }
++        condition.unlock()
++    }
++
++    func waitForAll(timeout: TimeInterval) {
++        let clamped = timeout.isFinite ? min(max(timeout, 0), 5.0) : 0.1
++        let deadline = Date(timeIntervalSinceNow: clamped)
++        condition.lock()
++        while remainingPipes > 0 {
++            if !condition.wait(until: deadline) {
++                break
++            }
++        }
++        condition.unlock()
++    }
++}
++
++private final class AsyncProcessRunner: @unchecked Sendable {
++    private let process: Process
++    private let outputPipe: Pipe
++    private let errorPipe: Pipe
++    private let outputBuffer: LockedDataBuffer
++    private let errorBuffer: LockedDataBuffer
++    private let eofTracker: PipeEOFTracker
++    private let lock = NSLock()
++
++    private var continuation: CheckedContinuation<IPFSCommandResult, Never>?
++    private var timeoutWorkItem: DispatchWorkItem?
++    private var pendingResult: IPFSCommandResult?
++    private var didTimeOut = false
++    private var didFinish = false
++
++    init(
++        process: Process,
++        outputPipe: Pipe,
++        errorPipe: Pipe,
++        outputBuffer: LockedDataBuffer,
++        errorBuffer: LockedDataBuffer,
++        eofTracker: PipeEOFTracker
++    ) {
++        self.process = process
++        self.outputPipe = outputPipe
++        self.errorPipe = errorPipe
++        self.outputBuffer = outputBuffer
++        self.errorBuffer = errorBuffer
++        self.eofTracker = eofTracker
++    }
++
++    private static func clampedTimeout(
++        _ timeout: TimeInterval,
++        minimum: TimeInterval,
++        fallback: TimeInterval
++    ) -> TimeInterval {
++        guard timeout.isFinite else { return fallback }
++        return min(max(timeout, minimum), 86_400)
++    }
++
++    func attach(continuation: CheckedContinuation<IPFSCommandResult, Never>, timeout: TimeInterval) {
++        let clamped = Self.clampedTimeout(timeout, minimum: 0.1, fallback: 3.0)
++        lock.lock()
++        if let pendingResult {
++            self.pendingResult = nil
++            lock.unlock()
++            continuation.resume(returning: pendingResult)
++            return
++        }
++        self.continuation = continuation
++        let workItem: DispatchWorkItem?
++        if didFinish {
++            workItem = nil
++        } else {
++            let item = DispatchWorkItem { [weak self] in
++                self?.terminateForTimeout()
++            }
++            self.timeoutWorkItem = item
++            workItem = item
++        }
++        lock.unlock()
++
++        if let workItem {
++            DispatchQueue.global(qos: .userInitiated).asyncAfter(
++                deadline: .now() + clamped,
++                execute: workItem
++            )
++        }
++    }
++
++    func handleProcessTermination(status: Int) {
++        finish(status: status)
++    }
++
++    func terminateForTimeout() {
++        lock.lock()
++        if didFinish || didTimeOut {
++            lock.unlock()
++            return
++        }
++        didTimeOut = true
++        let workItem = timeoutWorkItem
++        timeoutWorkItem = nil
++        lock.unlock()
++
++        workItem?.cancel()
++
++        if process.isRunning {
++            process.terminate()
++            if !waitForExit(timeout: 0.5) && process.isRunning {
++                let pid = process.processIdentifier
++                if pid > 0 && process.isRunning {
++                    _ = Darwin.kill(pid, SIGKILL)
++                    _ = waitForExit(timeout: 0.5)
++                }
++            }
++        }
++
++        finish(status: -1)
++    }
++
++    private func waitForExit(timeout: TimeInterval) -> Bool {
++        let clamped = Self.clampedTimeout(timeout, minimum: 0.0, fallback: 0.5)
++        let timeoutNanoseconds = UInt64(clamped * 1_000_000_000)
++        let deadline = DispatchTime.now().uptimeNanoseconds &+ timeoutNanoseconds
++        while process.isRunning && DispatchTime.now().uptimeNanoseconds < deadline {
++            Thread.sleep(forTimeInterval: 0.05)
++        }
++        return !process.isRunning
++    }
++
++    private func finish(status: Int) {
++        lock.lock()
++        if didFinish {
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+```
+
+**File**: `Planet/IPFS/IPFSDaemon.swift` (modified, +261/-29)
+```diff
+@@ -12,11 +12,55 @@ struct IPFSDaemonHealthStatus: Sendable {
+     }
+ }
+ 
++private final class TrackedDaemonProcessBox: @unchecked Sendable {
++    private let lock = NSLock()
++    private var process: Process?
++
++    func set(_ process: Process?) {
++        lock.lock()
++        self.process = process
++        lock.unlock()
++    }
++
++    func get() -> Process? {
++        lock.lock()
++        let current = process
++        lock.unlock()
++        return current
++    }
++
++    func clearIfMatching(_ target: Process) {
++        lock.lock()
++        if process === target {
++            process = nil
++        }
++        lock.unlock()
++    }
++
++    func clearIfNotRunning() {
++        lock.lock()
++        if let current = process, !current.isRunning {
++            process = nil
++        }
++        lock.unlock()
++    }
++}
++
+ actor IPFSDaemon {
+     static let shared = IPFSDaemon()
+ 
++    private static let shutdownCommandTimeout: TimeInterval = 3.0
++    private static let daemonGracefulExitTimeout: TimeInterval = 2.0
++    private static let daemonTerminateGraceTimeout: TimeInterval = 1.0
++    private static let daemonKillWaitTimeout: TimeInterval = 0.5
++
+     private var settingUp: Bool = false
++    private var launching: Bool = false
++    private var isTerminating: Bool = false
++    private var launchGeneration: UInt64 = 0
++    private var shutdownTask: Task<Void, Never>?
+     private var daemonProcess: Process?
++    private let trackedDaemonProcess = TrackedDaemonProcessBox()
+     private var swarmPort: UInt16!
+     private var apiPort: UInt16!
+     private var gatewayPort: UInt16!
+@@ -303,13 +347,13 @@ actor IPFSDaemon {
+         Self.logger.info("IPFS Setup Completed")
+ 
+         if launch {
+-            try? self.launch()
++            try? await self.launch()
+         }
+     }
+ 
+     func healthStatus(apiPort: UInt16, gatewayPort: UInt16) -> IPFSDaemonHealthStatus {
+         if let daemonProcess, !daemonProcess.isRunning {
+-            self.daemonProcess = nil
++            clearDaemonProcess(daemonProcess)
+         }
+ 
+         let hasTrackedProcess = daemonProcess?.isRunning == true
+@@ -322,23 +366,50 @@ actor IPFSDaemon {
+         )
+     }
+ 
+-    func launch() throws {
++    func launch() async throws {
+         Self.logger.info("Launching daemon")
++        if isTerminating {
++            Self.logger.info("Application is terminating, skipping daemon launch")
++            return
++        }
++        if let existingShutdown = shutdownTask {
++            await existingShutdown.value
++        }
++        if isTerminating {
++            Self.logger.info("Application is terminating, skipping daemon launch")
++            return
++        }
+         if let daemonProcess, daemonProcess.isRunning {
+             Self.logger.info("Daemon is already running")
+             Task.detached(priority: .utility) {
+                 await IPFSState.shared.updateStatus()
+             }
+             return
+         }
++        if launching {
++            Self.logger.info("Daemon launch is already in progress")
++            return
++        }
+         if swarmPort == nil || apiPort == nil || gatewayPort == nil {
+             Self.logger.info("IPFS is not ready, abort launching process, trying to setup again.")
+             Task.detached(priority: .utility) {
+                 await self.setupIPFS(andLaunch: true)
+             }
+             throw PlanetError.IPFSError
+         }
+-        _ = try? IPFSCommand.shutdownDaemon().run()
++        launching = true
++        defer {
++            launching = false
++        }
++        launchGeneration &+= 1
++        let generation = launchGeneration
++        if Self.hasAPIFile() {
++            _ = await runShutdownCommand(timeout: Self.shutdownCommandTimeout)
++        }
++        if isTerminating || launchGeneration != generation {
++            Self.logger.info("Daemon launch superseded by shutdown or termination, aborting")
++            return
++        }
+         do {
+             Task { @MainActor in
+                 IPFSState.shared.updateOperatingStatus(true)
+@@ -374,7 +445,7 @@ actor IPFSDaemon {
+                     }
+                 }
+             )
+-            self.daemonProcess = launchedProcess
++            setDaemonProcess(launchedProcess)
+         }
+         catch {
+             Self.logger.error(
+@@ -392,50 +463,207 @@ actor IPFSDaemon {
+         }
+     }
+ 
+-    func shutdown() throws {
++    func shutdown(forAppTermination: Bool = false) async throws {
++        launchGeneration &+= 1
++        if forAppTermination {
++            isTerminating = true
++        }
++        if let existingTask = shutdownTask {
++            await existingTask.value
++            return
++        }
++        let task = Task {
++            await self.performShutdown()
++        }
++        shutdownTask = task
++        await task.value
++        if shutdownTask == task {
++            shutdownTask = nil
++        }
++    }
++
++    nonisolated func forceTerminateTrackedDaemonForAppQuit() {
++        guard let process = trackedDa
+```
+
+**File**: `Planet/IPFS/IPFSState.swift` (modified, +8/-1)
+```diff
+@@ -23,6 +23,7 @@ class IPFSState: ObservableObject {
+     @Published private(set) var serverInfo: ServerInfo?
+     @Published private(set) var bandwidths: [Int: IPFSBandwidth] = [:]
+     private var statusRetryTask: Task<Void, Never>?
++    private var isTerminating = false
+ 
+     init() {
+         debugPrint("IPFS State Manager Init")
+@@ -63,13 +64,19 @@ class IPFSState: ObservableObject {
+         self.isOperating = flag
+     }
+ 
++    @MainActor
++    func prepareForTermination() {
++        isTerminating = true
++        cancelStatusRetry()
++    }
++
+     @MainActor
+     func updateOnlineStatus(_ flag: Bool) {
+         self.online = flag
+         if flag {
+             cancelStatusRetry()
+         } else {
+-            if shouldAutoLaunchDaemon() {
++            if !isTerminating && shouldAutoLaunchDaemon() {
+                 scheduleOfflineRetryIfNeeded()
+             } else {
+                 cancelStatusRetry()
+```
+
+**File**: `Planet/Labs/Status Manager/PlanetStatusManager.swift` (modified, +78/-7)
+```diff
+@@ -7,10 +7,41 @@ import Foundation
+ import SwiftUI
+ 
+ 
++private final class CancellableTaskBox: @unchecked Sendable {
++    private let lock = NSLock()
++    private var task: Task<Void, Never>?
++    private var cancelled = false
++
++    func set(_ task: Task<Void, Never>) {
++        lock.lock()
++        let shouldCancel = cancelled
++        if !shouldCancel {
++            self.task = task
++        }
++        lock.unlock()
++        if shouldCancel {
++            task.cancel()
++        }
++    }
++
++    func cancel() {
++        lock.lock()
++        cancelled = true
++        let current = task
++        task = nil
++        lock.unlock()
++        current?.cancel()
++    }
++}
++
+ class PlanetStatusManager: ObservableObject {
+     static let shared = PlanetStatusManager()
+ 
++    private static let terminationTimeoutNanoseconds: UInt64 = 8_000_000_000
++
+     @Published private(set) var isClear: Bool = true
++    private var isTerminating: Bool = false
++    @MainActor private var didReplyToTermination: Bool = false
+ 
+     @MainActor
+     func updateStatus() {
+@@ -27,6 +58,9 @@ class PlanetStatusManager: ObservableObject {
+ 
+     // PlanetStatusManager controls current app termination status, if there're ongoing processes, notify user (with options) before termination.
+     func reply() -> NSApplication.TerminateReply {
++        if isTerminating {
++            return .terminateLater
++        }
+         if isClear {
+             terminate()
+         } else {
+@@ -59,24 +93,61 @@ class PlanetStatusManager: ObservableObject {
+     }
+ 
+     private func terminate() {
++        guard !isTerminating else { return }
++        isTerminating = true
+         debugPrint("Main application is terminating...")
+-        Task.detached(priority: .userInitiated) {
++
++        if Thread.isMainThread {
++            ScheduledTasksManager.shared.stopTasks()
++        }
++
++        let shouldStopAPI = UserDefaults.standard.bool(forKey: .settingsAPIEnabled)
++        let cleanupTaskBox = CancellableTaskBox()
++
++        let timeoutTask = Task.detached(priority: .userInitiated) {
++            try? await Task.sleep(nanoseconds: Self.terminationTimeoutNanoseconds)
++            guard !Task.isCancelled else { return }
++            debugPrint("Application termination timed out; forcing IPFS daemon exit and completing quit.")
++            cleanupTaskBox.cancel()
++            IPFSDaemon.shared.forceTerminateTrackedDaemonForAppQuit()
++            await MainActor.run {
++                self.finishTermination(timedOut: true)
++            }
++        }
++
++        let cleanupTask = Task.detached(priority: .userInitiated) {
++            await MainActor.run {
++                ScheduledTasksManager.shared.stopTasks()
++                IPFSState.shared.prepareForTermination()
++            }
+             await withTaskGroup(of: Void.self) { group in
+-                if UserDefaults.standard.bool(forKey: .settingsAPIEnabled) {
++                if shouldStopAPI {
+                     group.addTask {
+                         try? await PlanetAPIController.shared.stop(skipStatus: true)
+                     }
+                 }
+                 group.addTask {
+-                    try? await IPFSDaemon.shared.shutdown()
+-                }
+-                group.addTask {
+-                    ScheduledTasksManager.shared.stopTasks()
++                    try? await IPFSDaemon.shared.shutdown(forAppTermination: true)
+                 }
+                 await group.waitForAll()
+             }
+-            await NSApplication.shared.reply(toApplicationShouldTerminate: true)
++            timeoutTask.cancel()
++            await MainActor.run {
++                self.finishTermination(timedOut: false)
++            }
++        }
++        cleanupTaskBox.set(cleanupTask)
++    }
++
++    @MainActor
++    private func finishTermination(timedOut: Bool) {
++        guard !didReplyToTermination else { return }
++        didReplyToTermination = true
++        if timedOut {
++            debugPrint("Main application terminated after shutdown timeout")
++        } else {
+             debugPrint("Main application terminated")
+         }
++        NSApplication.shared.reply(toApplicationShouldTerminate: true)
+     }
+ }
+```
 
 **File**: `Planet/versioning.xcconfig` (modified, +1/-1)
 ```diff
 @@ -1 +1 @@
--CURRENT_PROJECT_VERSION = 2860
-+CURRENT_PROJECT_VERSION = 2861
-```
-
-**File**: `tools/release-insider.sh` (added, +263/-0)
-```diff
-@@ -0,0 +1,263 @@
-+#!/bin/bash
-+#
-+# Build and publish a Planet insider release from this Mac.
-+# Replaces .github/workflows/insider.yml (disabled on 2026-11-24).
-+#
-+#   tools/release-insider.sh build [tag]   Local only: tag main, archive, sign, notarize, zip, make the appcast.
-+#   tools/release-insider.sh push-tag <tag>
-+#   tools/release-insider.sh github <tag>  GitHub prerelease with the app and dSYM zips.
-+#   tools/release-insider.sh spaces <tag>  Upload the zip and appcast.xml to DigitalOcean Spaces, purge the appcast from the CDN.
-+#   tools/release-insider.sh verify <tag>  Check the live appcast and download.
-+#
-+# Everything after `build` publishes something; run those only after the build has been checked.
-+#
-+# Needs on this Mac:
-+#   - Developer ID Application certificate and the "Developer ID Profile" provisioning profile
-+#   - notarytool keychain profile "planet-notary"
-+#   - Sparkle EdDSA private key in the login keychain (generate_keys -f)
-+#   - Planet/local.xcconfig with WALLETCONNECTV2_PROJECT_ID and ETHERSCAN_API_TOKEN
-+#   - keychain items planet-release.digitalocean-api (account planetable) and
-+#     planet-release.spaces.planetable (accounts access_key and secret_key)
-+#   - gh, git-lfs, rclone, xmlstarlet
-+
-+set -euo pipefail
-+
-+REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-+WORKSPACE=${PLANET_RELEASE_DIR:-$HOME/Developer/planet-releases}
-+SRC=$WORKSPACE/src
-+DERIVED_DATA=$WORKSPACE/DerivedData
-+
-+if [ -d /Applications/Xcode.app/Contents/Developer ]; then
-+  export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-+else
-+  export DEVELOPER_DIR=/Applications/Xcode-16.4.0.app/Contents/Developer
-+fi
-+
-+SIGN_IDENTITY="Developer ID Application: Xin Liu (66KP7KX9MX)"
-+NOTARY_PROFILE=planet-notary
-+FEED_URL=https://opensource.planetable.xyz/planet-insider/appcast.xml
-+DOWNLOAD_BASE=https://opensource.planetable.xyz/planet-insider
-+WEBSITE_LINK=https://planetable.eth.limo/insider/
-+RELEASE_NOTES_URL=https://insider.planetable.xyz/
-+SPACE=planetable
-+SPACE_ENDPOINT=sfo3.digitaloceanspaces.com
-+CDN_ENDPOINT_ID=fc623564-5ed6-4a82-844c-d4faf3bde159
-+APP_NAME=Planet-Insider
-+
-+step() { printf '\n==> %s\n' "$*"; }
-+die() { printf 'error: %s\n' "$*" >&2; exit 1; }
-+
-+xcconfig_value() {
-+  sed -nE "s/^[[:space:]]*$2[[:space:]]*=[[:space:]]*\"?([^\";]*)\"?;?[[:space:]]*$/\1/p" "$1" | tail -1
-+}
-+
-+sparkle_bin() {
-+  local bin=$DERIVED_DATA/SourcePackages/artifacts/sparkle/Sparkle/bin
-+  [ -x "$bin/generate_appcast" ] || die "Sparkle tools not found in $bin; run build first"
-+  echo "$bin"
-+}
-+
-+next_tag() {
-+  local today n=1
-+  today=$(date +%Y%m%d)
-+  git -C "$REPO" fetch -q --tags origin
-+  while git -C "$REPO" rev-parse -q --verify "refs/tags/insider-$today-$n" >/dev/null; do
-+    n=$((n + 1))
-+  done
-+  echo "insider-$today-$n"
-+}
-+
-+out_dir() { echo "$WORKSPACE/$1"; }
-+
-+plist() { /usr/libexec/PlistBuddy -c "Print :$2" "$1" 2>/dev/null || true; }
-+
-+build() {
-+  local tag=${1:-}
-+
-+  step "Checking the repository"
-+  [ -z "$(git -C "$REPO" status --porcelain)" ] || die "working tree is not clean"
-+  [ "$(git -C "$REPO" branch --show-current)" = main ] || die "not on main"
-+  git -C "$REPO" fetch -q origin main
-+  [ "$(git -C "$REPO" rev-parse main)" = "$(git -C "$REPO" rev-parse origin/main)" ] \
-+    || die "main and origin/main differ; push or pull first"
-+
-+  [ -n "$tag" ] || tag=$(next_tag)
-+  if git -C "$REPO" rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
-+    echo "Using existing tag $tag at $(git -C "$REPO" rev-parse --short "$tag^{commit}")"
-+  else
-+    git -C "$REPO" tag -a "$tag" -m "Insider ${tag#insider-}" main
-+    echo "Created local tag $tag at $(git -C "$REPO" rev-parse --short main)"
-+  fi
-+
-+  local wc_id etherscan
-+  wc_id=$(xcconfig_value "$REPO/Planet/local.xcconfig" WALLETCONNECTV2_PROJECT_ID)
-+  etherscan=$(xcconfig_value "$REPO/Planet/local.xcconfig" ETHERSCAN_API_TOKEN)
-+  [ -n "$wc_id" ] && [ -n "$etherscan" ] || die "WALLETCONNECTV2_PROJECT_ID or ETHERSCAN_API_TOKEN missing in Planet/local.xcconfig"
-+
-+  step "Checking out $tag in $SRC"
-+  mkdir -p "$WORKSPACE"
-+  if [ -d "$SRC" ]; then
-+    git -C "$SRC" checkout -q --detach "$tag"
-+    git -C "$SRC" clean -q -ffdx
-+  else
-+    git -C "$REPO" worktree add -q --detach "$SRC" "$tag"
-+  fi
-+  git -C "$SRC" lfs pull
-+
-+  local out
-+  out=$(out_dir "$tag")
-+  rm -rf "$out"
-+  mkdir -p "$out"
-+
-+  step "Resolving packages"
-+  xcodebuild -project "$SRC/Planet.xcodeproj" -scheme Planet -derivedDataPath "$DERIVED_DATA" \
-+    -resolvePackageDependencies -onlyUsePackageVersionsFromResolvedFile > "$out/resolve.log" 2>&1 \
-+    || { tail -20 "$out/resolve.log"; die "package resolution failed"; }
-+
-+  step "Archiving (log: $out/archive.log)"
-+  xcodebuild archive -project "$SRC/Planet.xcodeproj" -scheme Planet -configuration Release \
-+    -destination 'generic/platform=macOS' -archivePath "$out/Planet.xcarchive" \
-+    -derivedDataPath "$DERIVED_DATA" -allowProvisioningUpdates \
-+    PLANET_ENABLE_
+-CURRENT_PROJECT_VERSION = 2863
++CURRENT_PROJECT_VERSION = 2864
 ```
 
 #### Recent Merged Pull Requests:
@@ -2099,41 +2478,70 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add a script to release insider builds from a Mac
+## X. Prevent app quit hang when IPFS daemon wedges during shutdown
 
 **RULE**:
-When implementing operations in `tools/release-insider.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Planetable/Planet. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Planet/IPFS/IPFSCommand.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Planetable/Planet. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f435fa05`: Add a script to release insider builds from a Mac. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9fb630f0`: Prevent app quit hang when IPFS daemon wedges during shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/release-insider.sh`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Planet/IPFS/IPFSCommand.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-#!/bin/bash
-#
-# Build and publish a Planet insider release from this Mac.
-# Replaces .github/workflows/insider.yml (disabled on 2026-11-24).
-#
-#   tools/release-insider.sh build [tag]   Local only: tag main, archive, sign, notarize, zip, make the appcast.
-#   tools/release-insider.sh push-tag <tag>
-#   tools/release-insider.sh github <tag>  GitHub prerelease with the app and dSYM zips.
-#   tools/release-insider.sh spaces <tag>  Upload the zip and appcast.xml to DigitalOcean Spaces, purge the appcast from the CDN.
-#   tools/release-insider.sh verify <tag>  Check the live appcast and download.
-#
-# Everything after `build` publishes something; run those only after the build has been checked.
-#
-# Needs on this Mac:
-#   - Developer ID Application certificate and the "Developer ID Profile" provisioning profile
-#   - notarytool keychain profile "planet-notary"
-#   - Sparkle EdDSA private key in the login keychain (generate_keys -f)
-#   - Planet/local.xcconfig with WALLETCONNECTV2_PROJECT_ID and ETHERSCAN_API_TOKEN
-#   - keychain items planet-release.digitalocean-api (account planetable) and
-#     planet-release.spaces.planetable (accounts access_key and secret_key)
-#   - gh, git-lfs, rclo
+struct IPFSCommandResult: Sendable {
+    let ret: Int
+    let out: Data
+    let err: Data
+    let timedOut: Bool
+}
+
+private final class LockedDataBuffer: @unchecked Sendable {
+    private let lock = NSLock()
+    private var data = Data()
+
+    func append(_ chunk: Data) {
+        lock.lock()
+        data.append(chunk)
+        lock.unlock()
+    }
+
+    func snapshot() -> Data {
+        lock.lock()
+        let copy = data
+        lock.unlock()
+        return copy
+    }
+}
+
+private final class PipeEOFTracker: @unchecked Sendable {
+    private let condition = NSCondition()
+    private var remainingPipes = 2
+
+    func markEOF() {
+        condition.lock()
+        if remainingPipes > 0 {
+            remainingPipes -= 1
+            if remainingPipes == 0 {
+                condition.broadcast()
+            }
+        }
+        condition.unlock()
+    }
+
+    func waitForAll(timeout: TimeInterval) {
+        let clamped = timeout.isFinite ? min(max(timeout, 0), 5.0) : 0.1
+        let deadline = Date(timeIntervalSinceNow: clamped)
+        condition.lock()
+        while remainingPipes > 0 {
+            if !condition.wait(until: deadline) {
+                break
+            }
+        }
+        conditi
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2143,7 +2551,7 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f435fa05` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9fb630f0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
