@@ -19350,3 +19350,7 @@
 | `CYCLE-20261216-L9AX` | `2026-12-16T07:39:42.297Z` | `erkamyaman/unslop-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14338` | Yes (`cfb7a2e4...`) |
 | `CYCLE-20261216-LC8U` | `2026-12-16T07:39:46.110Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14339` | Yes (`42818343...`) |
 | `CYCLE-20261216-LGAX` | `2026-12-16T07:39:51.369Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14340` | Yes (`776731f0...`) |
+| `CYCLE-20261216-967C` | `2026-12-16T07:58:18.024Z` | `XHToken/Spark-X2.6-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xhtoken-spark-x2.6-4b-learnings.md` | Yes (`3f4944ad...`) |
+| `CYCLE-20261216-9CN9` | `2026-12-16T07:58:26.373Z` | `gee1k/uPic` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14341` | Yes (`348ae31f...`) |
+| `CYCLE-20261216-9EV8` | `2026-12-16T07:58:29.252Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14342` | Yes (`fc435b61...`) |
+| `CYCLE-20261216-9G9P` | `2026-12-16T07:58:31.069Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14343` | Yes (`aeda5d5d...`) |

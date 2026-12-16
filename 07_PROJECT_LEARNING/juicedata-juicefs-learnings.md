@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source**: github ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
-> **Source Version**: `39f5afb5`  
+> **Source Version**: `60f8f6af`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T05:26:32.757Z  
+> **Timestamp**: 2026-12-16T07:58:26.880Z  
 > **Learning ID**: `learn-github-juicedata-juicefs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T05:26:32.632Z  
+> **Harvest Timestamp**: 2026-12-16T07:58:26.871Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14846 stars
+- **Stars / Engagement**: 14851 stars
 
 ---
 
@@ -1159,13 +1159,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8050** (2026-12-15): **refactor/object: split helpers into list.go, tier.go and file.go**
-  *Symptoms*: `object_storage.go` has grown into a catch-all file. This moves self-contained groups into their own files:  - `list.go`: `ListAll`/`maxResults` (from `sharding.go`), `ListAllWithDelimiter`, `listThread`, `WithOnPermissionError`, `genNextKey`, `generateListResult` - `tier.go`: `Tier`/`Tiers`/`NewTiers`, `TierKey`, `DefaultRestoreDays`, `SupportTier`, `InitStorageTiers`, `tierStorage`, `ValidateTag`/`encodeTag`, `getOrDefaultScValue` - `file.go`: path-based storage helpers `CheckKey`, `TmpFilePath`, `onlyWriter`  `(*sharded).ListAll` stays in `sharding.go`.  Pure code move within the same package: no logic, signature or API change (review with `git diff --color-moved`).
-  **Post-Mortem & Fix Analysis**:
-  > [![CLA assistant check](https://cla-assistant.io/pull/badge/signed)](https://cla-assistant.io/juicedata/juicefs?pullRequest=8050) <br/>All committers have signed the CLA.
+- **Issue #8062** (2026-12-16): **gateway: validate multipart upload IDs against object keys**
+  *Symptoms*: ## Problem  The gateway checks that a multipart upload exists but does not verify that the requested object key matches the one recorded at initiation.  ## Change  Replace the upload directory `Stat` with a read of the existing `s3-object` attribute. Return `InvalidUploadID` if the key is missing or does not match. If storing the key fails, clean up the new directory and return the error.  ## Validation  - Extended `TestMultipartUploadIDValidation` on memkv. The mismatched key, missing key and failed attribute write cases all failed before the fix and passed afterward. - `go test ./pkg/gateway -count=1` passed. 
 
-- **Issue #8049** (2026-12-15): **gateway,webdav: block access to internal .trash directory**
-  *Symptoms*: ## Problem  Fixes #8028.  In single-bucket S3 Gateway mode, `isReservedObject()` blocked `.sys` and `.minio.sys`, but did not block `meta.TrashName` (`.trash` by default). Similarly, WebDAV (`pkg/fs/http.go`) passed `/.trash/...` directly to `FileSystem` path resolution. When trash is enabled (`TrashDays > 0`), an authenticated S3 Gateway or WebDAV user could list `.trash/` and read deleted files' contents and metadata.  ## Change  - **`pkg/gateway/gateway.go`**:   - Add `meta.TrashName` to the reserved prefix list in `isReservedObject()` so single-bucket S3 operations (`GetObject*`, `PutObject`, `CopyObject*`, `DeleteObject*`, multipart uploads, object tags, and `listDirFactory`) deny `.trash` and normalization variants (e.g. `/.trash/...`, `a/../.trash/...`) with `PrefixAccessDenied`.   - Skip `meta.TrashName` at the root directory in `listDirFactory()`, guard `ListObjects`'s `getObjectInfo` callback against reserved objects, and include `meta.TrashName` in `isReservedOrInvalidBucket()`.   - Lookalike keys (`.trash2/...`), nested keys (`sub/.trash/...`), and multi-bucket object keys (`<bucket>/.trash/...`) remain allowed. - **`pkg/fs/http.go`**:   - Add `isTrashPath()` using `path.Clean("/" + removeNewLine(name))` against `meta.TrashName` and return `os.ErrPermission` in `webdavFS.Mkdir`, `OpenFile`, `RemoveAll`, `Rename`, and `Stat`.  ## Validation  Ran inside `golang:1.24-bookworm` (Go `1.25.10`, `memkv` + `mem` object store, and `sqlite3` for `-tags security`): - `gofmt 
+- **Issue #8060** (2026-12-16): **meta: reset ACL IDs when unmarshaling attrs without ACL**
+  *Symptoms*: ## Problem  `Attr.Marshal` omits `AccessACL`/`DefaultACL` when both are none, but `Attr.Unmarshal` leaves them untouched in that case while still marking the attr `Full`. Path resolution in `pkg/fs` reuses the parent's attr buffer for the child lookup, so on Redis and KV engines a child without ACL inherits the parent directory's access ACL ID, and `Access()` checks the child against the parent's rule.  Example: `/shared` has `user:bob:-wx` (access ACL only), `/shared/a.txt` is `0644` with no ACL. bob resolving and opening `a.txt` for read via the SDK path gets `EACCES`, although `other` grants `r`. Found while reviewing #8048, whose new permission check in `fs.CopyFileRange` goes through the same path.  ## Change  Reset both ACL IDs to `aclAPI.None` when the encoded attr has no ACL fields, matching how `Tier` is already handled. No format change.  ## Validation  - New `Access/ACL/LookupReusedAttr` case in the shared meta tests: fails on Redis and MemKV before the fix (stale `AccessACL`, `Access` returns `EACCES`), passes after. - `go test ./pkg/meta -run 'TestMemKVClient$|TestRedisClient$|TestSQLiteClient$'` passes. - `SKIP_NON_CORE=true go test ./pkg/meta/...` locally: no failures until the TiKV-dependent load/dump test, which aborted because there is no local TiKV. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1182,195 +1180,206 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e351483` (2026-12-14)
-**Commit Message**: sync: avoid deadlock when temporary file creation fails (#8025)
+### Incident Patch 1: `60f8f6af` (2026-12-16)
+**Commit Message**: gateway: validate multipart upload IDs against object keys (#8062)
 
-**File**: `pkg/sync/sync.go` (modified, +9/-8)
+**File**: `pkg/gateway/gateway.go` (modified, +7/-4)
 ```diff
-@@ -704,20 +704,21 @@ func inMap(obj object.ObjectStorage, m map[string]struct{}) bool {
- func doCopySingle(src, dst object.ObjectStorage, key string, size int64, calChksum bool) (uint32, error) {
- 	if size > maxBlock && !inMap(dst, readInMem) && !inMap(src, fastStreamRead) {
- 		var err error
--		var in io.Reader
--		downer := newParallelDownloader(src, key, size, downloadBufSize, concurrent)
--		defer downer.Close()
--		if inMap(dst, streamWrite) {
--			in = downer
--		} else {
--			var f *os.File
--			// download the object into disk
-+		var f *os.File
-+		if !inMap(dst, streamWrite) {
-+			// Prefetch can take all the slots needed by the fallback.
- 			if f, err = os.CreateTemp("", "rep"); err != nil {
- 				logger.Warnf("create temp file: %s", err)
- 				return doCopySingle0(src, dst, key, size, calChksum)
- 			}
- 			_ = os.Remove(f.Name()) // will be deleted after Close()
- 			defer f.Close()
-+		}
-+
-+		downer := newParallelDownloader(src, key, size, downloadBufSize, concurrent)
-+		defer downer.Close()
-+		var in io.Reader = downer
-+		if f != nil {
- 			buf := bufPool.Get().(*[]byte)
- 			defer bufPool.Put(buf)
- 			// hide f.ReadFrom to avoid discarding buf
-```
-
-**File**: `pkg/sync/sync_test.go` (modified, +39/-0)
-```diff
-@@ -35,6 +35,7 @@ import (
- 	"strings"
- 	"sync/atomic"
- 	"testing"
-+	"testing/synctest"
- 	"time"
- 
- 	"github.com/juicedata/juicefs/pkg/object"
-@@ -1547,6 +1548,44 @@ func TestGlobalLimitDrainWaitersOnFailure(t *testing.T) {
+@@ -1156,9 +1156,9 @@ func (n *jfsObjects) NewMultipartUpload(ctx context.Context, bucket string, obje
+ 			_ = n.fs.Delete(mctx, p)
+ 			return
+ 		}
+-		eno := n.fs.SetXattr(mctx, p, uploadKeyName, []byte(object), 0)
+-		if eno != 0 {
+-			logger.Warnf("set object %s on upload %s: %s", object, uploadID, eno)
++		if eno := n.fs.SetXattr(mctx, p, uploadKeyName, []byte(object), 0); eno != 0 {
++			_ = n.fs.Delete(mctx, p)
++			return "", jfsToObjectErr(ctx, eno, bucket, object)
+ 		}
+ 		if n.gConf.ObjTag && opts.UserDefined != nil {
+ 			if tagStr := opts.UserDefined[xhttp.AmzObjectTagging]; tagStr != "" {
+@@ -1370,7 +1370,10 @@ func (n *jfsObjects) checkUploadIDExists(ctx context.Context, bucket, object, up
+ 	if err = n.checkObject(ctx, bucket, object); err != nil {
+ 		return
  	}
+-	_, eno := n.fs.Stat(mctx, n.upath(bucket, uploadID))
++	key, eno := n.fs.GetXattr(mctx, n.upath(bucket, uploadID), uploadKeyName)
++	if eno == meta.ENOATTR || (eno == 0 && string(key) != object) {
++		return minio.InvalidUploadID{Bucket: bucket, Object: object, UploadID: uploadID}
++	}
+ 	return jfsToObjectErr(ctx, eno, bucket, object, uploadID)
  }
  
-+func TestCopyDataTempFileFallback(t *testing.T) {
-+	missing := t.TempDir() + "/missing"
-+	t.Setenv("TMPDIR", missing)
-+	t.Setenv("TMP", missing) // Windows
-+
-+	// A sharded store takes the temporary file path even with in-memory shards.
-+	store, err := object.NewSharded("mem", "dst-%d", "", "", "", 2)
-+	if err != nil {
-+		t.Fatal(err)
+```
+
+**File**: `pkg/gateway/gateway_test.go` (modified, +16/-1)
+```diff
+@@ -28,6 +28,7 @@ import (
+ 	"path/filepath"
+ 	"reflect"
+ 	"runtime"
++	"strings"
+ 	"sync"
+ 	"syscall"
+ 	"testing"
+@@ -1248,7 +1249,7 @@ func TestDeleteObjects(t *testing.T) {
+ }
+ 
+ func TestMultipartUploadIDValidation(t *testing.T) {
+-	g, _, bucket := newTestGateway(t, Config{})
++	g, jfs, bucket := newTestGateway(t, Config{})
+ 	ctx := context.Background()
+ 	const object = "object"
+ 	opts := minio.ObjectOptions{}
+@@ -1260,6 +1261,20 @@ func TestMultipartUploadIDValidation(t *testing.T) {
+ 	if _, err := g.GetMultipartInfo(ctx, bucket, object, uploadID, opts); err != nil {
+ 		t.Fatalf("look up server-issued upload ID: %v", err)
+ 	}
++	if _, err := g.GetMultipartInfo(ctx, bucket, "other/object", uploadID, opts); !errors.As(err, &minio.InvalidUploadID{}) {
++		t.Errorf("different object: got %v, want InvalidUploadID", err)
 +	}
-+	oldConcurrent, oldCopiedBytes := concurrent, copiedBytes
-+	t.Cleanup(func() { concurrent, copiedBytes = oldConcurrent, oldCopiedBytes })
-+	copiedBytes = nil
++	if eno := jfs.RemoveXattr(mctx, g.upath(bucket, uploadID), uploadKeyName); eno != 0 {
++		t.Fatalf("remove upload key: %s", eno)
++	}
++	if _, err := g.GetMultipartInfo(ctx, bucket, object, uploadID, opts); !errors.As(err, &minio.InvalidUploadID{}) {
++		t.Errorf("missing upload key: got %v, want InvalidUploadID", err)
++	}
 +
-+	synctest.Test(t, func(t *testing.T) {
-+		// Leave room for both prefetched blocks so a regression fails without hanging.
-+		concurrent = make(chan int, 3)
-+		src := &zeroStore{store}
-+		dst := &hookPutStore{ObjectStorage: store, onPut: func(string) {
-+			synctest.Wait()
-+			if n := len(concurrent); n != 1 {
-+				t.Errorf("fallback holds %d slots, want 1", n)
-+			}
-+		}}
-+		const size = maxBlock + 1
-+		if _, err := CopyData(src, dst, "key", size, false); err != nil {
-+			t.Fatal(err)
-+		}
-+		if n := len(concurrent); n != 0 {
-+			t.Fatalf("fallback retained %d slots", n)
-+		}
-+		obj, err := dst.Head(ctx, "key")
-+		if err != nil || obj.Size() != size {
-+			t.Fatalf("copied object: %v, error: %v", obj, err)
-+		}
-+	})
-+}
-+
- func TestCopyDataWithoutProgress(t *testing.T) {
- 	savedCopied, savedCopiedBytes := copied, copiedBytes
- 	copied, copiedBytes = nil, nil
++	// Exceed the xattr size limit to force SetXattr to fail.
++	if _, err := g.NewMultipartUpload(ctx, bucket, strings.Repeat("a", 1<<16+1), opts); !errors.Is(err, syscall.E2BIG) {
++		t.Errorf("store upload key: got %v, want E2BIG", err)
++	}
+ 
+ 	for _, tc := range []struct {
+ 		name     string
 ```
 
 ---
 
-### Incident Patch 2: `a326094f` (2026-12-14)
-**Commit Message**: object: filter pending uploads by prefix in ListUploads (#8020)
+### Incident Patch 2: `39611e0d` (2026-12-16)
+**Commit Message**: webdav: enforce --disallowList for PROPFIND and Readdir (#8058)
 
-Co-authored-by: yyywah <[REDACTED_EMAIL]>
-
-**File**: `pkg/object/prefix.go` (modified, +6/-2)
+**File**: `pkg/fs/http.go` (modified, +15/-0)
 ```diff
-@@ -200,10 +200,14 @@ func (p *withPrefix) CompleteUpload(ctx context.Context, key string, uploadID st
- 
- func (p *withPrefix) ListUploads(ctx context.Context, marker string) ([]*PendingPart, string, error) {
- 	parts, nextMarker, err := p.os.ListUploads(ctx, marker)
-+	filtered := parts[:0]
- 	for _, part := range parts {
--		part.Key = part.Key[len(p.prefix):]
-+		if key, ok := strings.CutPrefix(part.Key, p.prefix); ok {
-+			part.Key = key
-+			filtered = append(filtered, part)
-+		}
- 	}
--	return parts, nextMarker, err
-+	return filtered, nextMarker, err
+@@ -256,6 +256,9 @@ func (f *davFile) Write(buf []byte) (n int, err error) {
  }
  
- func (p *withPrefix) Restore(ctx context.Context, key string, days int32) error {
+ func (f *davFile) Readdir(count int) (fi []os.FileInfo, err error) {
++	if f.config.DisallowList {
++		return nil, os.ErrPermission
++	}
+ 	fi, err = f.File.Readdir(f.mctx, count)
+ 	// skip the first two (. and ..)
+ 	for len(fi) > 0 && (fi[0].Name() == "." || fi[0].Name() == "..") {
+@@ -321,6 +324,18 @@ func (h *indexHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+ 			}
+ 		}
+ 	}
++	if h.DisallowList && strings.HasPrefix(r.URL.Path, h.Handler.Prefix) {
++		depth := r.Header.Get("Depth")
++		disallow := (r.Method == "PROPFIND" && (depth == "" || depth == "1" || depth == "infinity")) ||
++			(r.Method == "COPY" && (depth == "" || depth == "infinity"))
++		if disallow {
++			info, err := h.Handler.FileSystem.Stat(r.Context(), strings.TrimPrefix(r.URL.Path, h.Handler.Prefix))
++			if err == nil && info.IsDir() {
++				http.Error(w, "Forbidden", http.StatusForbidden)
++				return
++			}
++		}
++	}
+ 
+ 	// The next line would normally be:
+ 	//	http.Handle("/", h)
 ```
 
-**File**: `pkg/object/prefix_test.go` (modified, +46/-0)
+**File**: `pkg/fs/http_test.go` (modified, +73/-0)
 ```diff
-@@ -17,9 +17,55 @@
- package object
- 
- import (
-+	"context"
- 	"testing"
-+	"time"
+@@ -483,3 +483,76 @@ func TestWebdavDirPermissions(t *testing.T) {
+ 		})
+ 	}
+ }
 +
-+	"github.com/stretchr/testify/require"
- )
- 
-+type uploadListStore struct {
-+	ObjectStorage
-+}
++func TestWebdavDisallowList(t *testing.T) {
++	jfs := createTestFS(t)
++	ctx := meta.NewContext(uint32(os.Getpid()), uint32(utils.GetCurrentUID()), []uint32{uint32(utils.GetCurrentGID())})
++	if err := jfs.Mkdir(ctx, "/dir", 0755, 0); err != 0 {
++		t.Fatal(err)
++	}
++	f, err := jfs.Create(ctx, "/dir/secret.txt", 0644, 0)
++	if err != 0 {
++		t.Fatal(err)
++	}
++	_, _ = f.Write(ctx, []byte("hello"))
++	_ = f.Close(ctx)
++	ef, err := jfs.Create(ctx, "/existing", 0644, 0)
++	if err != 0 {
++		t.Fatal(err)
++	}
++	_, _ = ef.Write(ctx, []byte("keep"))
++	_ = ef.Close(ctx)
 +
-+func (uploadListStore) ListUploads(_ context.Context, marker string) ([]*PendingPart, string, error) {
-+	switch marker {
-+	case "":
-+		return []*PendingPart{{Key: "a"}, {Key: "other/file"}}, "other/file", nil
-+	case "other/file":
-+		return []*PendingPart{
-+			{Key: "vol/file", UploadID: "id", Created: time.Unix(1, 0)},
-+			{Key: "vol/sub/file"},
-+			{Key: "vol2/file"},
-+		}, "", nil
-+	default:
-+		return nil, "", context.Canceled
++	ts := httptest.NewServer(newWebdavHandler(jfs, WebdavConfig{DisallowList: true}))
++	defer ts.Close()
++
++	for _, tc := range []struct {
++		method, path, depth, dst string
++		wantCode                 int
++		wantLeak                 bool
++	}{
++		{"GET", "/dir", "", "", http.StatusForbidden, false},
++		{"PROPFIND", "/dir", "", "", http.StatusForbidden, false},
++		{"PROPFIND", "/dir", "1", "", http.StatusForbidden, false},
++		{"PROPFIND", "/dir", "infinity", "", http.StatusForbidden, false},
++		{"PROPFIND", "/dir", "0", "", http.StatusMultiStatus, false},
++		{"PROPFIND", "/dir", "2", "", http.StatusBadRequest, false},
++		{"COPY", "/dir", "", "/copied-dir", http.StatusForbidden, false},
++		{"COPY", "/dir", "infinity", "/existing", http.StatusForbidden, false},
++		{"COPY", "/dir", "0", "/shallow-dir", http.StatusCreated, false},
++		{"GET", "/dir/secret.txt", "", "", http.StatusOK, false},
++		{"PROPFIND", "/dir/secret.txt", "0", "", http.StatusMultiStatus, true},
++	} {
++		req, err := http.NewRequest(tc.method, ts.URL+tc.path, nil)
++		if err != nil {
++			t.Fatal(err)
++		}
++		if tc.depth != "" {
++			req.Header.Set("Depth", tc.depth)
++		}
++		if tc.dst != "" {
++			req.Header.Set("Destination", ts.URL+tc.dst)
++		}
++		resp, err := http.DefaultClient.Do(req)
++		if err != nil {
++			t.Fatal(err)
++		}
++		body, _ := io.ReadAll(resp.Body)
++		_ = resp.Body.Close()
++		if resp.StatusCode != tc.wantCode {
++			t.Fatalf("%s %s (Depth=%q): status=%d, want %d", tc.method, tc.path, tc.depth, resp.StatusCode, tc.wantCode)
++		}
++		if !tc.wantLeak && strings.Contains(string(body), "secret.txt") {
++			t.Fatalf("%s %s (Depth=%q): leaked secret.txt in body", tc.method, tc.path, tc.depth)
++		}
++	}
++	if _, errno := jfs.Stat(ctx, "/copied-dir"); errno != syscall.ENOENT {
++		t.Fatalf("COPY /dir created /copied-dir: stat=%s", errno)
++	}
++	if info, errno := jfs.Stat(ctx, "/existing"); errno != 0 || info.IsDir() || info.Size() != 4 {
++		t.Fatalf("COPY /dir modified /existing: info=%v errno=%s", info, errno)
++	}
++	if _, errno := jfs.Stat(ctx, "/shallow-dir/secret.txt"); errno != syscall.ENOENT {
++		t.Fatalf("COPY /dir (Depth=0) copied child: stat=%s", errno)
 +	}
 +}
-+
-+func TestPrefixListUploads(t *testing.T) {
-+	store := WithPrefix(uploadListStore{}, "vol/")
-+	parts, marker, err := store.ListUploads(t.Context(), "")
-+	require.NoError(t, err)
-+	require.Empty(t, parts)
-+	require.Equal(t, "other/file", marker)
-+
-+	parts, marker, err = store.ListUploads(t.Context(), marker)
-+	require.NoError(t, err)
-+	require.Equal(t, []*PendingPart{
-+		{Key: "file", UploadID: "id", Created: time.Unix(1, 0)},
-+		{Key: "sub/file"},
-+	}, parts)
-+	require.Empty(t, marker)
-+
-+	_, _, err = store.ListUploads(t.Context(), "invalid")
-+	require.ErrorIs(t, err, context.Canceled)
-+
-+	parts, _, err = WithPrefix(uploadListStore{}, "").ListUploads(t.Context(), "")
-+	require.NoError(t, err)
-+	require.Equal(t, []*PendingPart{{Key: "a"}, {Key: "other/file"}}, parts)
-+}
-+
- func TestDirStorage(t *testing.T) {
- 	base, _ := CreateStorage("mem", "bucket", "", "", "")
- 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8050** (2026-12-15): refactor/object: split helpers into list.go, tier.go and file.go (@jiefenghuang)
-- **PR #8049** (closed): gateway,webdav: block access to internal .trash directory (@wangyajundoc)
-- **PR #8042** (2026-12-15): mount: log cleanup errors and exit normally after unmount (@jiefenghuang)
-- **PR #8026** (2026-12-14): test: avoid assuming slice ID 1 in TestWarmup (@jiefenghuang)
-- **PR #8025** (2026-12-14): sync: avoid deadlock when temporary file creation fails (@jiefenghuang)
-- **PR #8020** (2026-12-14): object: filter pending uploads by prefix in ListUploads (@yyywah)
+- **PR #8062** (2026-12-16): gateway: validate multipart upload IDs against object keys (@myangitzh)
+- **PR #8060** (2026-12-16): meta: reset ACL IDs when unmarshaling attrs without ACL (@jiefenghuang)
+- **PR #8058** (2026-12-16): webdav: enforce --disallowList for PROPFIND and Readdir (@zxh326)
+- **PR #8055** (2026-12-15): chore: bump github.com/klauspost/compress to v1.20.2 (@zxh326)
+- **PR #8053** (2026-12-15): refactor/sync: split sync.go by responsibility (@zxh326)
+- **PR #8051** (2026-12-15): refactor/test: refactor shared metadata tests (@jiefenghuang)
 
 ---
 
@@ -1390,43 +1399,37 @@ Co-authored-by: yyywah <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sync: avoid deadlock when temporary file creation fails
+## X. gateway: validate multipart upload IDs against object keys
 
 **RULE**:
-When implementing operations in `pkg/sync/sync.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/gateway/gateway.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e351483`: sync: avoid deadlock when temporary file creation fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60f8f6af`: gateway: validate multipart upload IDs against object keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sync/sync.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/gateway/gateway.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		var f *os.File
-		if !inMap(dst, streamWrite) {
-			// Prefetch can take all the slots needed by the fallback.
-		}
-
-		downer := newParallelDownloader(src, key, size, downloadBufSize, concurrent)
-		defer downer.Close()
-		var in io.Reader = downer
-		if f != nil {
+		if eno := n.fs.SetXattr(mctx, p, uploadKeyName, []byte(object), 0); eno != 0 {
+			_ = n.fs.Delete(mctx, p)
+			return "", jfsToObjectErr(ctx, eno, bucket, object)
+	key, eno := n.fs.GetXattr(mctx, n.upath(bucket, uploadID), uploadKeyName)
+	if eno == meta.ENOATTR || (eno == 0 && string(key) != object) {
+		return minio.InvalidUploadID{Bucket: bucket, Object: object, UploadID: uploadID}
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		var in io.Reader
-		downer := newParallelDownloader(src, key, size, downloadBufSize, concurrent)
-		defer downer.Close()
-		if inMap(dst, streamWrite) {
-			in = downer
-		} else {
-			var f *os.File
-			// download the object into disk
+		eno := n.fs.SetXattr(mctx, p, uploadKeyName, []byte(object), 0)
+		if eno != 0 {
+			logger.Warnf("set object %s on upload %s: %s", object, uploadID, eno)
+	_, eno := n.fs.Stat(mctx, n.upath(bucket, uploadID))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e351483` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60f8f6af` are properly handled with clean fallback behavior.

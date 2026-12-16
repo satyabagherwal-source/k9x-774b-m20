@@ -19383,3 +19383,7 @@ Every entry in this ledger must capture:
 | `learn-github-erkamyaman-unslop-anything` | `https://github.com/erkamyaman/unslop-anything` | `7187fca7` | Multi-dimensional audit evidence | 2026-12-16T07:39:42.304Z |
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `2de515af` | Multi-dimensional audit evidence | 2026-12-16T07:39:46.116Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `6b042f45` | Multi-dimensional audit evidence | 2026-12-16T07:39:51.375Z |
+| `learn-huggingface-xhtoken-spark-x2-6-4b` | `https://huggingface.co/XHToken/Spark-X2.6-4B` | `hf-xhtoken` | Multi-dimensional audit evidence | 2026-12-16T07:58:18.030Z |
+| `learn-github-gee1k-upic` | `https://github.com/gee1k/uPic` | `2bf53dd4` | Multi-dimensional audit evidence | 2026-12-16T07:58:26.379Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `60f8f6af` | Multi-dimensional audit evidence | 2026-12-16T07:58:29.258Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `b08108be` | Multi-dimensional audit evidence | 2026-12-16T07:58:31.075Z |

@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "6ffc7e32",
+    "sourceVersion": "b08108be",
     "license": "AGPL-3.0",
-    "contentHash": "3048733c10de4552fe6d69fc314ecaf95b4d33cb68ff73c15ab5679a95cc97a5",
-    "lastHarvestedAt": "2026-12-16T01:54:16.317Z",
+    "contentHash": "aeda5d5d359240b4702c6a1cc280e1dc711747f3ef987d4b313be1b87e8869c4",
+    "lastHarvestedAt": "2026-12-16T07:58:31.075Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -6013,10 +6013,10 @@
     "repository": "juicedata/juicefs",
     "platform": "github",
     "sourceUrl": "https://github.com/juicedata/juicefs",
-    "sourceVersion": "39f5afb5",
+    "sourceVersion": "60f8f6af",
     "license": "Apache-2.0",
-    "contentHash": "9ca2e1d16bea0bd1311dc5db5c7bbe662d2adc11c7cdfbf657d7ed2ff45a57eb",
-    "lastHarvestedAt": "2026-12-15T05:26:34.791Z",
+    "contentHash": "fc435b618404b472ea633e444f514debe5c9a04374d21ee6072abd28083c26fb",
+    "lastHarvestedAt": "2026-12-16T07:58:29.258Z",
     "learningId": "learn-github-juicedata-juicefs"
   },
   "redisearch-redisearch": {
@@ -10495,8 +10495,8 @@
     "sourceUrl": "https://huggingface.co/XHToken/Spark-X2.6-4B",
     "sourceVersion": "hf-xhtoken-spark-x2.6-4b",
     "license": "Open-Source",
-    "contentHash": "1f174e10b41e8b816fd33cd48887fbdf0d113b765837badbe0318e8aafe6a07f",
-    "lastHarvestedAt": "2026-12-08T05:11:52.542Z",
+    "contentHash": "3f4944adeea3ab3cddc61a6562f3effbce75a6c4d53e73670e8c9d2f83305427",
+    "lastHarvestedAt": "2026-12-16T07:58:18.030Z",
     "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b"
   },
   "hf-internscience-sage-a1.5": {
@@ -14023,10 +14023,10 @@
     "repository": "gee1k/uPic",
     "platform": "github",
     "sourceUrl": "https://github.com/gee1k/uPic",
-    "sourceVersion": "541c5d31",
+    "sourceVersion": "2bf53dd4",
     "license": "Apache-2.0",
-    "contentHash": "66e287602a275dd978cfb9549d2666206349f3acebc2849debf6dc3c85a05f33",
-    "lastHarvestedAt": "2026-12-06T02:55:10.335Z",
+    "contentHash": "348ae31f9ece7613bb5967ea5233661646f7f1ad2785b298e60d0d1e8cefc2a9",
+    "lastHarvestedAt": "2026-12-16T07:58:26.379Z",
     "learningId": "learn-github-gee1k-upic"
   },
   "hf-openbmb-minicpm5-15b-a2.5b": {

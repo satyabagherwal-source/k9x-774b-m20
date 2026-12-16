@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T07:40:06.529Z",
+  "updated_at": "2026-12-16T07:58:37.190Z",
   "stats": {
-    "total_discovered": 19221,
-    "approved_pending_harvest": 18281,
+    "total_discovered": 19224,
+    "approved_pending_harvest": 18284,
     "harvested_count": 0,
     "rejected_count": 940,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18239,
+      "COMMUNITY_AND_EXPERT": 18242,
       "OFFICIAL_DOCUMENTATION": 560,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -416312,6 +416312,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
         "fileName": "argoproj-argo-workflows-learnings.md"
+      }
+    },
+    "SRC-3F66596D214D": {
+      "id": "SRC-3F66596D214D",
+      "url": "https://{bucket/",
+      "title": "https://{bucket/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T07:58:36.676Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gee1k-upic-learnings.md",
+        "fileName": "gee1k-upic-learnings.md"
+      }
+    },
+    "SRC-F21FB2E36385": {
+      "id": "SRC-F21FB2E36385",
+      "url": "https://github.com/gee1k/uPic-Integrations",
+      "title": "https://github.com/gee1k/uPic-Integrations",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T07:58:36.977Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gee1k-upic-learnings.md",
+        "fileName": "gee1k-upic-learnings.md"
+      }
+    },
+    "SRC-E146D7B6B610": {
+      "id": "SRC-E146D7B6B610",
+      "url": "https://upic.svend.cc/",
+      "title": "https://upic.svend.cc/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T07:58:37.190Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gee1k-upic-learnings.md",
+        "fileName": "gee1k-upic-learnings.md"
       }
     }
   }

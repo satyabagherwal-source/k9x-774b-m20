@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T07:40:07.612Z",
-  "total_records": 4173,
+  "last_updated": "2026-12-16T07:58:40.416Z",
+  "total_records": 4175,
   "domains": {
     "A": {
       "total": 45,
@@ -1715,7 +1715,7 @@
       ]
     },
     "G": {
-      "total": 649,
+      "total": 651,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2365,7 +2365,9 @@
         "domain_intelligence-architecture-intelligence-aio-libs-aiohttp-core-invariants",
         "domain_intelligence-architecture-intelligence-aio-libs-aiohttp-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-iliyami-macsai-core-invariants",
-        "domain_intelligence-architecture-intelligence-iliyami-macsai-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-iliyami-macsai-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-gee1k-upic-core-invariants",
+        "domain_intelligence-architecture-intelligence-gee1k-upic-learnings-core-invariants"
       ]
     },
     "H": {
@@ -11941,8 +11943,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "27def219fb1e1e255bb59a754d37104658895ba775c91bcb10d5078b158e5f17",
-      "created_at": "2026-12-15T05:26:35.655Z"
+      "content_hash": "49edbd928be982449751f4b843d9f9814cf9412ebd83cbe9f5b3465e97c77313",
+      "created_at": "2026-12-16T07:58:30.156Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -14887,8 +14889,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "f3ea20797f96b91d48c3ec5136b466e7f564464ada76f2b5679fc9ba639a14e6",
-      "created_at": "2026-12-16T01:54:16.977Z"
+      "content_hash": "2f622eb5748706868831345b7bff402e5be926df9f13948f4afeb598f2fbb515",
+      "created_at": "2026-12-16T07:58:31.924Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -25908,8 +25910,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "37ef466350a9f75fa711d4fb2a6088aa94f3c06189f341497ff63b631703c6d8",
-      "created_at": "2026-12-15T05:26:40.706Z"
+      "content_hash": "d8fb037f3afef17f243b16c2a2f749a452c21fa3b4d21babfa6e5b54a0cf7015",
+      "created_at": "2026-12-16T07:58:40.416Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",
@@ -30171,8 +30173,8 @@
       "title": "Research & Knowledge Intelligence: XHToken/Spark-X2.6-4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-c.md",
       "repository": "XHToken/Spark-X2.6-4B",
-      "content_hash": "89f87715d15371ccfdfefcd84f1ddb7996869d7f737f822ff6008bfeeb215748",
-      "created_at": "2026-12-08T05:11:52.954Z"
+      "content_hash": "2fb9a83aa19bc4f1fb26b92abe26b9901c793c411123bf58190397c14d0c28e6",
+      "created_at": "2026-12-16T07:58:18.547Z"
     },
     "domain_intelligence-technical-construction-intelligence-surrealdb-surrealdb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-surrealdb-surrealdb-core-invariants",
@@ -30189,8 +30191,8 @@
       "title": "Research & Knowledge Intelligence: hf-xhtoken-spark-x2.6-4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xhtoken-spark-x2-6-4b-learnings-research-knowledge-intelligence-hf-xhtoken-sp.md",
       "repository": "hf-xhtoken-spark-x2.6-4b-learnings",
-      "content_hash": "0e34ab51adf3a44e0c891585ac5248f15eb837fa88709e079434e4f0ba03dc06",
-      "created_at": "2026-12-08T05:12:14.477Z"
+      "content_hash": "9e5095d75da55eaf3bd5ded312eb0cfbd3e4092aa858d8fc84513d0d0c6197be",
+      "created_at": "2026-12-16T07:58:36.011Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sensenova-sensenova-loop-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sensenova-sensenova-loop-9b-core-invariants",
@@ -74379,6 +74381,24 @@
       "repository": "hf-atomicchat-deepseek-v4.1-flash-1214-uncensored-gsq-rco-gguf-learnings",
       "content_hash": "f94e4e422f93ffb9df9ba9fa633245deef1df282075c4853e9bbce1ac1c1d2fb",
       "created_at": "2026-12-16T07:14:02.817Z"
+    },
+    "domain_intelligence-architecture-intelligence-gee1k-upic-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-gee1k-upic-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: gee1k/uPic Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gee1k-upic-architecture-intelligence-gee1k-upic-core-invariants.md",
+      "repository": "gee1k/uPic",
+      "content_hash": "2ee6599186776f5d4c3c376621c1759fbcc111d92e76fa4ee472f70d489d977d",
+      "created_at": "2026-12-16T07:58:27.287Z"
+    },
+    "domain_intelligence-architecture-intelligence-gee1k-upic-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-gee1k-upic-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: gee1k-upic-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gee1k-upic-learnings-architecture-intelligence-gee1k-upic-learnings-core-invaria.md",
+      "repository": "gee1k-upic-learnings",
+      "content_hash": "c1242c8819aec6e2a4f6ebc49ad03256f399d5cdaeaaa3a7df53da56f198b804",
+      "created_at": "2026-12-16T07:58:38.255Z"
     }
   }
 }

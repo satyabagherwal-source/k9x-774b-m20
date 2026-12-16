@@ -4,22 +4,22 @@
 {
   "source_repository": "gee1k/uPic",
   "source_url": "https://github.com/gee1k/uPic",
-  "source_version": "541c5d31",
+  "source_version": "2bf53dd4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-06T02:55:10.626Z",
+  "timestamp": "2026-12-16T07:58:26.860Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gee1k-upic",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gee1k/uPic](https://github.com/gee1k/uPic) (Revision: `541c5d31`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-06T02:55:10.626Z`  
+> **Provenance**: Harvested from [gee1k/uPic](https://github.com/gee1k/uPic) (Revision: `2bf53dd4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T07:58:26.860Z`  
 > **Learning ID**: `learn-github-gee1k-upic`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `gee1k/uPic` (Commit: `541c5d31`)
+- **Target Repository**: `gee1k/uPic` (Commit: `2bf53dd4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gee1k-upic-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gee1k/uPic](https://github.com/gee1k/uPic))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T02:55:09.077Z  
+> **Harvest Timestamp**: 2026-12-16T07:58:24.143Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 📤 uPic — Native image & file uploader for macOS, iOS, and iPadOS. Upload directly to your own storage.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3759 stars
+- **Stars / Engagement**: 3767 stars
 
 ---
 
@@ -47,6 +47,716 @@ PROVENANCE_END -->
 ### D1: Architecture & Structural Boundaries
 - Entry configurations inspected via direct stream: README.md.
 - Evaluated system abstractions and modular contracts.
+
+### Core Architecture Module: `Packages/UPicKit/Sources/UPicAutomation/AutomationEngine.swift`
+```
+import Foundation
+import UPicDomain
+import UPicEngine
+import UPicLocalization
+
+/// Unified execution engine shared by the built-in MCP Server (`/mcp`) and the
+/// local CLI / HTTP endpoints (`/v1/tools/*`, `/v1/upload`).
+public final class AutomationEngine: Sendable {
+    public static let mcpProtocolVersion = "2025-11-25"
+    public static let maxInlineContentBytes = 20 * 1024 * 1024 // 20 MiB
+    public static let maxStreamedUploadBytes = 200 * 1024 * 1024 // 200 MiB
+
+    public let store: AutomationStore
+    public let backend: any AutomationBackend
+    public let folderAccess: AuthorizedFolderAccess
+    private let onAuditUpdated: (@Sendable () -> Void)?
+
+    public init(
+        store: AutomationStore,
+        backend: any AutomationBackend,
+        folderAccess: AuthorizedFolderAccess = AuthorizedFolderAccess(),
+        onAuditUpdated: (@Sendable () -> Void)? = nil
+    ) {
+        self.store = store
+        self.backend = backend
+        self.folderAccess = folderAccess
+        self.onAuditUpdated = onAuditUpdated
+    }
+
+    public func invoke(
+        tool: String,
+        arguments: [String: JSONValue],
+        source: String = "mcp"
+    ) async -> AutomationToolResponse {
+        let start = ContinuousClock.now
+        let summaryHint = summarizeInvocation(tool: tool, arguments: arguments)
+        let response: AutomationToolResponse
+        do {
+            response = try await dispatch(tool: tool, arguments: arguments)
+        } catch let error as AutomationError {
+            response = .error(error)
+        } catch {
+            response = .error(AutomationError(.internalError, error.localizedDescription))
+        }
+
+        let elapsed = start.duration(to: .now)
+        let ms = max(0, Int(elapsed.components.seconds * 1000) + Int(elapsed.components.attoseconds / 1_000_000_000_000_000))
+        store.appendAuditEntry(
+            AutomationAuditEntry(
+                source: source,
+                tool: tool,
+                summary: summaryHint,
+                succeeded: !response.isError,
+                errorCode: response.errorCode?.rawValue,
+                durationMs: ms
+            )
+        )
+        onAuditUpdated?()
+        return response
+    }
+
+    /// Handles raw binary upload streamed from the companion `upic` CLI or
+    /// `stdio` MCP bridge so arbitrary user files outside the app sandbox can
+    /// still run through uPic's full native upload pipeline.
+    public func uploadStreamedFile(
+        data: Data,
+        filename: String,
+        sourcePathHint: String?,
+        destinationHint: String?,
+        format: AutomationLinkFormatOption,
+        customTemplate: String?,
+        copyToClipboard: Bool,
+        allowSensitive: Bool = false,
+        source: String = "cli"
+    ) async -> AutomationToolResponse {
+        let start = ContinuousClock.now
+        let cleanFilename = sanitizeFilename(filename)
+        let displayInput = sourcePathHint?.isEmpty == false ? sourcePathHint! : cleanFilename
+        let response: AutomationToolResponse
+        do {
+            guard !data.isEmpty else {
+                throw AutomationError(.invalidArgument, L10n.tr("上传内容为空。"))
+            }
+            guard data.count <= Self.maxStreamedUploadBytes else {
+                throw AutomationError(.payloadTooLarge, L10n.tr("单个流式上传文件不能超过 200 MB。"))
+            }
+            if !allowSensitive {
+                if let sourcePathHint, let reason = SensitivePathGuard.blockedReason(for: sourcePathHint) {
+                    throw AutomationError(.sensitivePathBlocked, reason)
+                }
+                if let reason = SensitivePathGuard.blockedReason(for: cleanFilename) {
+                    throw AutomationError(.sensitivePathBlocked, reason)
+                }
+            }
+            let stagedURL = try await TemporaryUploadFiles.write(data, filename: cleanFilename)
+            defer { TemporaryUploadFiles.cleanUp([stagedURL]) }
+            let input = AutomationStagedInput(
+                displayPath: displayInput,
+                filename: cleanFilename,
+                localURL: stagedURL
+            )
+            let result = try await backend.uploadStagedFiles(
+                [input],
+                destinationHint: destinationHint,
+                format: format,
+                customTemplate: customTemplate,
+                copyToClipboard: copyToClipboard
+            )
+            response = try makeUploadBatchResponse(result)
+        } catch let error as AutomationError {
+            response = .error(error)
+        } catch {
+            response = .error(AutomationError(.uploadFailed, error.localizedDescription))
+        }
+
+        let elapsed = start.duration(to: .now)
+        let ms = max(0, Int(elapsed.components.seconds * 1000) + Int(elapsed.components.attoseconds / 1_000_000_000_000_000))
+        store.appendAuditEntry(
+            AutomationAuditEntry(
+                source: source,
+                tool: "upload_file_stream",
+                summary: cleanFilename,
+                succeeded: !response.isError,
+                errorCode: response.errorCode?.rawValue,
+                durationMs: ms
+            )
+        )
+        onAuditUpdated?()
+        return response
+    }
+
+    // MARK: - Tool Dispatch
+
+    private func dispatch(tool: String, arguments: [String: JSONValue]) async throws -> AutomationToolResponse {
+        let permissions = store.configuration().permissions
+
+        switch tool {
+        case "get_status":
+            let snapshot = try await backend.statusSnapshot()
+            let status = AutomationStatusSummary(
+                appVersion: snapshot.appVersion,
+                protocolVersion: Self.mcpProtocolVersion,
+                canUpload: snapshot.canUpload,
+                isPro: snapshot.isPro,
+                remainingTrialDays: snapshot.remainingTrialDays,
+                entitlementStatus: snapshot.entitlementStatus,
+                defaultDestinationID: snapshot.defaultDestinationID,
+                defaultDestinationName: snapshot.defaultDestinationName,
+                defaultLinkFormat: snapshot.defaultLinkFormat,
+                encodeURLPath: snapshot.encodeURLPath,
+                destinationCount: snapshot.destinationCount,
+                historyCount: snapshot.historyCount,
+                authorizedFolderCount: store.authorizedFolders().count,
+                permissions: permissions
+            )
+            let summary = "uPic \(status.appVersion) · \(status.entitlementStatus) · default=\(status.defaultDestinationName ?? "none") · destinations=\(status.destinationCount) · history=\(status.historyCount)"
+            return AutomationToolResponse(
+                isError: false,
+                summaryText: summary,
+                structured: try JSONValue.fromEncodable(status)
+            )
+
+        case "list_destinations":
+            let destinations = try await backend.listDestinations()
+            let lines = destinations.map { item in
+                let marker = item.isDefault ? " [default]" : ""
+                let ready = item.isReady ? "ready" : "needs-setup"
+                return "- \(item.name) (\(item.serviceName), id=\(item.id), \(ready))\(marker)"
+            }
+            let text = destinations.isEmpty
+                ? "No destinations configured in uPic yet."
+                : lines.joined(separator: "\n")
+            return AutomationToolResponse(
+                isError: false,
+                summaryText: text,
+                structured: .object([
+                    "count": .int(Int64(destinations.count)),
+                    "destinations": try JSONValue.fromEncodable(destinations)
+                ])
+            )
+
+        case "search_history":
+            let query = arguments["query"]?.stringValue?.trimmingCharacters(in: .whitespacesAndNewlines)
+            let destinationHint = arguments["destination"]?.stringValue?.trimmingCharacters(in: .whitespacesAndNewlines)
+            let fileTypeRaw = arguments["file_type"]?.stringValue ?? "all"
+            guard let fileType = AutomationHistoryFileType(rawValue: fileTypeRaw) else {
+                throw AutomationError(.invalidArgument, L10n.tr("不支持的文件类型筛选：\(fileTypeRaw)"))
+            }
+            let orderRaw = arguments["order"]?.stringValue ?? "newest"
+            guard let order = AutomationHistoryOrder(rawValue: orderRaw) else {
+                throw AutomationError(.invalidArgument, L10n.tr("不支持的排序方式：\(orderRaw)"))
+            }
+            let limit = min(max(arguments["limit"]?.intValue ?? 20, 1), 100)
+            let offset = max(arguments["offset"]?.intValue ?? 0, 0)
+            let result = try await backend.searchHistory(
+                query: query?.isEmpty == true ? nil : query,
+                destinationHint: destinationHint?.isEmpty == true ? nil : destinationHint,
+                fileType: fileType,
+                order: order,
+                limit: limit,
+                offset: offset
+            )
+            let lines = result.records.map { record in
+                "- [\(record.id)] \(record.filename) (\(record.destinationName)) -> \(record.formattedLink)"
+            }
+            let text = result.records.isEmpty
+                ? "No matching upload records found."
+                : "Showing \(result.records.count) of \(result.total) records:\n" + lines.joined(separator: "\n")
+            return AutomationToolResponse(
+                isError: false,
+                summaryText: text,
+                structured: try JSONValue.fromEncodable(result)
+            )
+
+        case "format_links":
+            let format = try parseLinkFormat(arguments["link_format"]?.stringValue)
+            let customTemplate = arguments["custom_template"]?.stringValue
+            let destinationHint = arguments["destination"]?.stringValue
+            let urls = (arguments["urls"]?.arrayValue ?? []).compactMap(\.stringValue)
+            let filenames = (arguments["filenames"]?.arrayValue ?? []).compactMap(\.stringValue)
+            let recor
+```
+
+### Core Architecture Module: `Packages/UPicKit/Sources/UPicAutomation/LoopbackHTTPServer.swift`
+```
+import Foundation
+import Network
+import UPicLocalization
+
+/// Pure-Swift `Network.framework` HTTP/1.1 loopback server strictly bound to
+/// `127.0.0.1`. Serves standard MCP Streamable HTTP (`/mcp`) alongside local
+/// CLI endpoints (`/v1/health`, `/v1/tools/<name>`, `/v1/upload`).
+public actor LoopbackHTTPServer {
+    public struct HTTPRequest: Sendable {
+        public let method: String
+        public let path: String
+        public let headers: [String: String]
+        public let body: Data
+    }
+
+    public struct HTTPResponse: Sendable {
+        public let statusCode: Int
+        public let reasonPhrase: String
+        public let headers: [String: String]
+        public let body: Data
+
+        public init(
+            statusCode: Int,
+            reasonPhrase: String,
+            headers: [String: String] = [:],
+            body: Data = Data()
+        ) {
+            self.statusCode = statusCode
+            self.reasonPhrase = reasonPhrase
+            self.headers = headers
+            self.body = body
+        }
+
+        public static func json(_ statusCode: Int, _ reason: String, value: JSONValue, extraHeaders: [String: String] = [:]) -> HTTPResponse {
+            let data = (try? value.encodedData()) ?? Data("{}".utf8)
+            var headers = extraHeaders
+            headers["Content-Type"] = "application/json; charset=utf-8"
+            return HTTPResponse(statusCode: statusCode, reasonPhrase: reason, headers: headers, body: data)
+        }
+
+        public func serialized() -> Data {
+            var lines: [String] = [
+                "HTTP/1.1 \(statusCode) \(reasonPhrase)",
+                "Content-Length: \(body.count)",
+                "Connection: close",
+                "Cache-Control: no-store",
+                "X-Content-Type-Options: nosniff"
+            ]
+            for (key, value) in headers.sorted(by: { $0.key < $1.key }) {
+                lines.append("\(key): \(value)")
+            }
+            var raw = Data((lines.joined(separator: "\r\n") + "\r\n\r\n").utf8)
+            raw.append(body)
+            return raw
+        }
+    }
+
+    private let engine: AutomationEngine
+    private let mcpHandler: MCPHandler
+    private let serverVersion: String
+    private let queue = DispatchQueue(label: "com.svend.uPic.automation.http", qos: .userInitiated)
+
+    private var listener: NWListener?
+    private var activeConnections: [ObjectIdentifier: NWConnection] = [:]
+    public private(set) var boundPort: UInt16?
+    public var isRunning: Bool { listener != nil && boundPort != nil }
+
+    public init(engine: AutomationEngine, serverVersion: String = "2.1.0") {
+        self.engine = engine
+        self.serverVersion = serverVersion
+        self.mcpHandler = MCPHandler(engine: engine, serverVersion: serverVersion)
+    }
+
+    /// Starts listening strictly on `127.0.0.1`. Pass `0` for an ephemeral port.
+    public func start(port: UInt16) async throws -> UInt16 {
+        stop()
+
+        let parameters = NWParameters.tcp
+        parameters.allowLocalEndpointReuse = true
+        let nwPort: NWEndpoint.Port = port == 0 ? .any : (NWEndpoint.Port(rawValue: port) ?? .any)
+        parameters.requiredLocalEndpoint = .hostPort(host: .ipv4(.loopback), port: nwPort)
+
+        let newListener = try NWListener(using: parameters)
+        self.listener = newListener
+
+        let actualPort: UInt16 = try await withCheckedThrowingContinuation { continuation in
+            let resumeGate = OneShotFlag()
+
+            newListener.stateUpdateHandler = { [weak self] state in
+                switch state {
+                case .ready:
+                    let resolvedPort = newListener.port?.rawValue
+                    if resumeGate.claim() {
+                        if let resolvedPort, resolvedPort > 0 {
+                            continuation.resume(returning: resolvedPort)
+                        } else {
+                            continuation.resume(throwing: AutomationError(.internalError, L10n.tr("无法分配本地监听端口。")))
+                        }
+                    }
+                case let .failed(error):
+                    if resumeGate.claim() {
+                        continuation.resume(throwing: error)
+                    } else {
+                        Task { await self?.stop() }
+                    }
+                case .cancelled:
+                    if resumeGate.claim() {
+                        continuation.resume(throwing: CancellationError())
+                    }
+                default:
+                    break
+                }
+            }
+
+            newListener.newConnectionHandler = { [weak self] connection in
+                Task { await self?.accept(connection) }
+            }
+
+            newListener.start(queue: queue)
+        }
+
+        self.boundPort = actualPort
+        return actualPort
+    }
+
+    public func stop() {
+        listener?.stateUpdateHandler = nil
+        listener?.newConnectionHandler = nil
+        listener?.cancel()
+        listener = nil
+        boundPort = nil
+        for connection in activeConnections.values {
+            connection.cancel()
+        }
+        activeConnections.removeAll()
+    }
+
+    // MARK: - Connection Handling
+
+    private func accept(_ connection: NWConnection) {
+        let id = ObjectIdentifier(connection)
+        activeConnections[id] = connection
+        connection.stateUpdateHandler = { [weak self] state in
+            if case .cancelled = state {
+                Task { await self?.removeConnection(id) }
+            } else if case .failed = state {
+                Task { await self?.removeConnection(id) }
+            }
+        }
+        connection.start(queue: queue)
+        Task { [weak self] in
+            guard let self else {
+                connection.cancel()
+                return
+            }
+            defer {
+                Task { await self.removeConnection(id) }
+            }
+            let response = await self.readAndHandle(connection)
+            await Self.send(response.serialized(), over: connection)
+            connection.cancel()
+        }
+    }
+
+    private func removeConnection(_ id: ObjectIdentifier) {
+        activeConnections.removeValue(forKey: id)
+    }
+
+    private func readAndHandle(_ connection: NWConnection) async -> HTTPResponse {
+        do {
+            guard let request = try await Self.readHTTPRequest(from: connection) else {
+                return .json(400, "Bad Request", value: ["error": "Malformed HTTP request"])
+            }
+            return await route(request)
+        } catch let error as AutomationError {
+            let status: Int
+            let reason: String
+            switch error.code {
+            case .payloadTooLarge: status = 413; reason = "Payload Too Large"
+            default: status = 400; reason = "Bad Request"
+            }
+            return .json(status, reason, value: [
+                "ok": false,
+                "errorCode": .string(error.code.rawValue),
+                "message": .string(error.message)
+            ])
+        } catch {
+            return .json(400, "Bad Request", value: ["error": .string(error.localizedDescription)])
+        }
+    }
+
+    // MARK: - Routing & Security Validation
+
+    /// Exposed internally for deterministic security/routing unit tests without sockets.
+    public func route(_ request: HTTPRequest) async -> HTTPResponse {
+        // 1. Strict Origin rejection (DNS rebinding & browser CSRF defense).
+        if let origin = request.headers["origin"], !origin.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return .json(403, "Forbidden", value: [
+                "ok": false,
+                "errorCode": "ORIGIN_FORBIDDEN",
+                "message": "Cross-origin browser requests to uPic local automation service are forbidden."
+            ])
+        }
+
+        // 2. Strict Host header validation (DNS rebinding defense).
+        if let host = request.headers["host"], !Self.isLoopbackHost(host) {
+            return .json(403, "Forbidden", value: [
+                "ok": false,
+                "errorCode": "HOST_FORBIDDEN",
+                "message": "Host header must target localhost or 127.0.0.1."
+            ])
+        }
+
+        let cleanPath = request.path.split(separator: "?", maxSplits: 1).first.map(String.init) ?? request.path
+
+        // 3. Unauthenticated lightweight health endpoint (never returns user data or tokens).
+        if request.method == "GET" && cleanPath == "/v1/health" {
+            return .json(200, "OK", value: [
+                "ok": true,
+                "app": "uPic",
+                "version": .string(serverVersion),
+                "protocolVersion": .string(AutomationEngine.mcpProtocolVersion)
+            ])
+        }
+
+        // 4. Mandatory Bearer token verification for every functional endpoint.
+        guard verifyBearerToken(headers: request.headers) else {
+            return .json(
+                401,
+                "Unauthorized",
+                value: [
+                    "ok": false,
+                    "errorCode": "UNAUTHORIZED",
+                    "message": "Missing or invalid Bearer token."
+                ],
+                extraHeaders: ["WWW-Authenticate": "Bearer realm=\"uPic\""]
+            )
+        }
+
+        // 5. MCP Streamable HTTP endpoint (/mcp)
+        if cleanPath == "/mcp" {
+            switch request.method {
+            case "POST":
+                return await handleMCPPost(request)
+            case "GET":
+                return HTTPResponse(
+                    statusCode: 405,
+                    reasonPhrase: "Method Not Allowed",
+                    headers: ["Allow": "POST, DELETE"]
+                )
+            case "DELETE":
+                return HTTPResponse(statusCode: 204, reasonPhrase: "No Content")
+            default:
+                return HTTPResponse(
+                    statusCode: 405,
+                    reasonPhrase: "Method Not Allowed",
+                    headers: ["Allow": "POST, DELETE"]
+                )
+            }
+        }
+
+    
+```
+
+### Core Architecture Module: `Packages/UPicKit/Sources/UPicDomain/PluginEndpointComposerEngine.swift`
+```
+import Foundation
+import UPicLocalization
+
+/// Pure declarative engine for `PluginEndpointComposer` and `PluginPreset` resolution.
+/// Handles template parsing, composition, reverse decomposition of existing endpoints,
+/// and strict host/placeholder validation with zero provider-specific branching.
+public enum PluginEndpointComposerEngine {
+    public struct ValidationError: Error, Equatable, Sendable {
+        public let fieldID: String
+        public let message: String
+        public init(fieldID: String, message: String) {
+            self.fieldID = fieldID
+            self.message = message
+        }
+    }
+
+    public struct DecomposedEndpoint: Equatable, Sendable {
+        /// Values extracted for virtual composer parts (keyed by `Part.id`).
+        public let partValues: [String: String]
+        /// Values extracted for real manifest fields referenced by the template.
+        public let fieldValues: [String: String]
+        public init(partValues: [String: String], fieldValues: [String: String]) {
+            self.partValues = partValues
+            self.fieldValues = fieldValues
+        }
+    }
+
+    public enum TemplateSegment: Equatable, Sendable {
+        case literal(String)
+        case placeholder(String)
+    }
+
+    /// Parses an HTTPS template such as `"https://{bucket}.oss-{region}.aliyuncs.com"`
+    /// into literal and `{placeholder}` segments. Returns `nil` if braces are malformed.
+    public static func parseTemplate(_ template: String) -> [TemplateSegment]? {
+        guard !template.isEmpty, template.utf8.count <= 512,
+              !template.unicodeScalars.contains(where: { $0.value <= 32 || $0.value == 127 }),
+              !template.contains("?"), !template.contains("#"), !template.contains("@") else {
+            return nil
+        }
+        var segments: [TemplateSegment] = []
+        var literal = ""
+        var index = template.startIndex
+        while index < template.endIndex {
+            let ch = template[index]
+            if ch == "{" {
+                if !literal.isEmpty {
+                    segments.append(.literal(literal))
+                    literal = ""
+                }
+                let nameStart = template.index(after: index)
+                guard let close = template[nameStart...].firstIndex(of: "}") else { return nil }
+                let name = String(template[nameStart..<close])
+                guard name.range(of: "^[A-Za-z][A-Za-z0-9_]{0,63}$", options: .regularExpression) != nil else {
+                    return nil
+                }
+                segments.append(.placeholder(name))
+                index = template.index(after: close)
+            } else if ch == "}" {
+                return nil
+            } else {
+                literal.append(ch)
+                index = template.index(after: index)
+            }
+        }
+        if !literal.isEmpty { segments.append(.literal(literal)) }
+        guard case .literal(let first) = segments.first,
+              first.lowercased().hasPrefix("https://") else {
+            return nil
+        }
+        return segments
+    }
+
+    /// Extracts ordered unique placeholder IDs from a valid template.
+    public static func placeholderIDs(in template: String) -> [String]? {
+        guard let segments = parseTemplate(template) else { return nil }
+        var seen = Set<String>()
+        var ids: [String] = []
+        for segment in segments {
+            if case .placeholder(let id) = segment, seen.insert(id).inserted {
+                ids.append(id)
+            }
+        }
+        return ids
+    }
+
+    /// Returns the effective fields for a manifest after applying an optional preset's overrides.
+    public static func effectiveFields(for manifest: PluginManifest, preset: PluginPreset?) -> [PluginField] {
+        guard let overrides = preset?.fieldOverrides, !overrides.isEmpty else { return manifest.fields }
+        return manifest.fields.map { field in
+            guard let override = overrides[field.id] else { return field }
+            var merged = field
+            if let label = override.label { merged.label = label }
+            if let placeholder = override.placeholder { merged.placeholder = placeholder }
+            if let help = override.help { merged.help = help }
+            if let defaultValue = override.defaultValue { merged.defaultValue = defaultValue }
+            if let options = override.options { merged.options = options }
+            return merged
+        }
+    }
+
+    /// Effective composer for a manifest + selected preset (preset wins over manifest-level).
+    public static func effectiveComposer(for manifest: PluginManifest, preset: PluginPreset?) -> PluginEndpointComposer? {
+        preset?.endpointComposer ?? manifest.endpointComposer
+    }
+
+    /// Checks whether a field should be hidden by the active preset's `hiddenWhenDefault`.
+    public static func isFieldHiddenByPreset(
+        _ field: PluginField,
+        preset: PluginPreset?,
+        values: [String: String]
+    ) -> Bool {
+        guard let override = preset?.fieldOverrides?[field.id], override.hiddenWhenDefault == true else {
+            return false
+        }
+        guard let expected = override.defaultValue ?? field.defaultValue, !expected.isEmpty else {
+            return false
+        }
+        let current = values[field.id]
+        if current == expected { return true }
+        return !field.required && (current == nil || current?.isEmpty == true)
+    }
+
+    /// Composes the concrete target endpoint URL for preview (returns `nil` while incomplete/invalid).
+    public static func previewURL(
+        composer: PluginEndpointComposer,
+        partValues: [String: String],
+        fieldValues: [String: String],
+        allowInsecureHTTP: Bool = false
+    ) -> String? {
+        try? compose(
+            composer: composer,
+            partValues: partValues,
+            fieldValues: fieldValues,
+            allowInsecureHTTP: allowInsecureHTTP
+        )
+    }
+
+    /// Validates inputs and composes the final URL written into `composer.targetField`.
+    public static func compose(
+        composer: PluginEndpointComposer,
+        partValues: [String: String],
+        fieldValues: [String: String],
+        allowInsecureHTTP: Bool = false
+    ) throws -> String {
+        switch composer.mode {
+        case .appendPath:
+            guard let parts = composer.parts, parts.count == 2 else {
+                throw ValidationError(fieldID: composer.targetField, message: L10n.tr("请填写有效的地址。"))
+            }
+            let basePart = parts[0]
+            let segmentPart = parts[1]
+            let rawBase = (partValues[basePart.id] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            let baseURL = try validateBaseURL(rawBase, part: basePart, allowInsecureHTTP: allowInsecureHTTP)
+            let rawSegment = (partValues[segmentPart.id] ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            let segment = try validateValue(rawSegment, id: segmentPart.id, label: segmentPart.label, pattern: segmentPart.pattern)
+            return baseURL.appendingPathComponent(segment).absoluteString
+
+        case .template:
+            guard let baseTemplate = composer.template else {
+                throw ValidationError(fieldID: composer.targetField, message: L10n.tr("请填写有效的地址。"))
+            }
+            let partsByID = Dictionary(uniqueKeysWithValues: (composer.parts ?? []).map { ($0.id, $0) })
+            let requiredIDs = placeholderIDs(in: baseTemplate) ?? []
+            var resolved: [String: String] = [:]
+            for id in requiredIDs {
+                let part = partsByID[id]
+                let raw = (part != nil ? partValues[id] : fieldValues[id]) ?? ""
+                let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+                let inferredPattern: PluginEndpointComposer.PartPattern? = part?.pattern
+                    ?? (id == "bucket" ? .bucket : id == "region" ? .region : nil)
+                let label = part?.label ?? id
+                let normalized = try validateValue(trimmed, id: id, label: label, pattern: inferredPattern)
+                resolved[id] = normalized
+            }
+            let selectedTemplate = selectTemplate(composer: composer, values: resolved)
+            guard let segments = parseTemplate(selectedTemplate) else {
+                throw ValidationError(fieldID: composer.targetField, message: L10n.tr("请填写有效的地址。"))
+            }
+            var built = ""
+            for segment in segments {
+                switch segment {
+                case .literal(let text):
+                    built += text
+                case .placeholder(let id):
+                    built += resolved[id] ?? ""
+                }
+            }
+            guard let url = URL(string: built),
+                  url.scheme?.lowercased() == "https",
+                  let host = url.host, !host.isEmpty,
+                  url.user == nil, url.password == nil, url.query == nil, url.fragment == nil else {
+                throw ValidationError(fieldID: composer.targetField, message: L10n.tr("请填写有效的地址。"))
+            }
+            return url.absoluteString
+        }
+    }
+
+    /// Attempts to reverse-parse an existing endpoint URL back into composer parts and fields.
+    /// Returns `nil` when the endpoint does not match (caller should show the raw endpoint field).
+    public static func decompose(
+        endpoint: String,
+        composer: PluginEndpointComposer,
+        existingFieldValues: [String: String] = [:]
+    ) -> DecomposedEndpoint? {
+        let trimmed = endpoint.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+
+        switch composer.mode {
+        case .appendPath:
+            guard let parts = composer.parts, parts.count == 2,
+                  var components = URLComponents(string: trimmed),
+                  let url = components.url,
+                  url.pathComponents.filter({ $0 != "/" }).count == 1,
+                  components.query == 
+```
 
 ### Core Architecture Module: `Packages/UPicKit/Sources/UPicEngine/ContinuedUploadSession.swift`
 ```
@@ -1131,459 +1841,6 @@ import StoreKit
 
 ```
 
-### Core Architecture Module: `Packages/UPicKit/Sources/UPicEngine/TemporaryUploadFiles.swift`
-```
-import UPicLocalization
-import Darwin
-import Foundation
-import UPicDomain
-
-/// Own short-lived copies from Photos and Shortcuts until the upload queue has
-/// staged them. Each file keeps its name in a separate private directory.
-public enum TemporaryUploadFiles {
-    private static let prefix = "uPicImport-"
-    private static let blockSize = 256 * 1024
-
-    /// Always copies off the caller's actor, but returns only when the source is
-    /// no longer needed. In a Transferable importer, await this before returning.
-    @concurrent public static func copy(_ source: URL, filename: String? = nil) async throws -> URL {
-        try copyFile(source, filename: filename, checkCancellation: Task.checkCancellation)
-    }
-
-    @concurrent public static func write(_ data: Data, filename: String) async throws -> URL {
-        try writeData(data, filename: filename, checkCancellation: Task.checkCancellation)
-    }
-
-    /// Creates a new private `uPicImport-<UUID>` directory managed by `cleanUp(_:)`.
-    public static func makeStagingDirectory() throws -> URL {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(prefix + UUID().uuidString, isDirectory: true)
-        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
-        return root
-    }
-
-    public static func cleanUp(_ files: [URL]) {
-        for root in Set(files.compactMap(ownedRoot)) { try? FileManager.default.removeItem(at: root) }
-    }
-
-    static func copyFile(_ source: URL, filename: String?, checkCancellation: () throws -> Void) throws -> URL {
-        try checkCancellation()
-        guard source.isFileURL else { throw UPicError.message(L10n.tr("请选择本机文件，不能直接上传网址。")) }
-        let name = try checkedFilename(filename ?? source.lastPathComponent)
-        let scoped = source.startAccessingSecurityScopedResource()
-        defer { if scoped { source.stopAccessingSecurityScopedResource() } }
-        let descriptor = open(source.path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC)
-        guard descriptor >= 0 else { throw posixError() }
-        let reader = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
-        defer { try? reader.close() }
-        var initial = stat()
-        guard fstat(descriptor, &initial) == 0, initial.st_mode & S_IFMT == S_IFREG, initial.st_size >= 0 else {
-            throw UPicError.message(L10n.tr("请选择普通文件，暂不支持文件夹、符号链接或特殊文件。"))
-        }
-        return try createFile(filename: name, checkCancellation: checkCancellation) { writer in
-            var remaining = initial.st_size
-            while remaining > 0 {
-                try autoreleasepool {
-                    try checkCancellation()
-                    let block = try reader.read(upToCount: Int(min(remaining, Int64(blockSize)))) ?? Data()
-                    guard !block.isEmpty else { throw UPicError.message(L10n.tr("文件在读取时发生变化，请重新选择。")) }
-                    try checkCancellation()
-                    try writer.write(contentsOf: block)
-                    remaining -= Int64(block.count)
-                }
-            }
-            var final = stat()
-            guard fstat(descriptor, &final) == 0, final.st_size == initial.st_size,
-                  final.st_mtimespec.tv_sec == initial.st_mtimespec.tv_sec,
-                  final.st_mtimespec.tv_nsec == initial.st_mtimespec.tv_nsec else {
-                throw UPicError.message(L10n.tr("文件在读取时发生变化，请重新选择。"))
-            }
-        }
-    }
-
-    static func writeData(_ data: Data, filename: String, checkCancellation: () throws -> Void) throws -> URL {
-        try checkCancellation()
-        let name = try checkedFilename(filename)
-        return try createFile(filename: name, checkCancellation: checkCancellation) { writer in
-            var offset = data.startIndex
-            while offset < data.endIndex {
-                try autoreleasepool {
-                    try checkCancellation()
-                    let end = min(offset + blockSize, data.endIndex)
-                    try writer.write(contentsOf: data[offset..<end])
-                    offset = end
-                }
-            }
-        }
-    }
-
-    private static func createFile(filename: String, checkCancellation: () throws -> Void,
-                                   write: (FileHandle) throws -> Void) throws -> URL {
-        try checkCancellation()
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(prefix + UUID().uuidString, isDirectory: true)
-        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
-        var completed = false
-        defer { if !completed { try? FileManager.default.removeItem(at: root) } }
-        let directoryDescriptor = open(root.path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
-        guard directoryDescriptor >= 0 else { throw posixError() }
-        defer { close(directoryDescriptor) }
-        let descriptor = openat(directoryDescriptor, filename, O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0o600)
-        guard descriptor >= 0 else { throw posixError() }
-        let writer = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
-        defer { try? writer.close() }
-        try write(writer)
-        try checkCancellation()
-        try writer.close()
-        try checkCancellation()
-        completed = true
-        return root.appendingPathComponent(filename)
-    }
-
-    private static func checkedFilename(_ name: String) throws -> String {
-        guard !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-              name != ".", name != "..", !name.contains("/"), !name.contains("\\"),
-              name.rangeOfCharacter(from: .controlCharacters) == nil, name.utf8.count <= 255 else {
-            throw UPicError.message(L10n.tr("文件名无效，请重命名后再上传。"))
-        }
-        return name
-    }
-
-    private static func ownedRoot(_ file: URL) -> URL? {
-        guard file.isFileURL, !file.pathComponents.contains(".."), !file.pathComponents.contains(".") else { return nil }
-        let root = file.deletingLastPathComponent()
-        let name = root.lastPathComponent
-        guard name.hasPrefix(prefix), UUID(uuidString: String(name.dropFirst(prefix.count))) != nil,
-              root.deletingLastPathComponent().standardizedFileURL.resolvingSymlinksInPath()
-                == FileManager.default.temporaryDirectory.standardizedFileURL.resolvingSymlinksInPath() else { return nil }
-        var attributes = stat()
-        guard lstat(root.path, &attributes) == 0, attributes.st_mode & S_IFMT == S_IFDIR else { return nil }
-        return root
-    }
-
-    private static func posixError() -> POSIXError { POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
-}
-
-```
-
-### Core Architecture Module: `Packages/UPicKit/Sources/UPicEngine/UploadCheckpoint.swift`
-```
-import UPicLocalization
-import Foundation
-import Security
-import UPicData
-import UPicDomain
-
-/// The exact request and clock values that produced a transfer. This contains
-/// authorization headers and possibly short-lived form tokens: persist only in
-/// the device-local Keychain, never alongside ordinary upload-job metadata.
-public struct UploadCheckpoint: Codable, Equatable, Sendable {
-    public var prepared: PreparedUpload
-    public var file: UploadFileInfo
-    public var timestamp: String
-    public var nowSeconds: Int64
-
-    public init(prepared: PreparedUpload, file: UploadFileInfo, timestamp: String, nowSeconds: Int64) {
-        self.prepared = prepared; self.file = file
-        self.timestamp = timestamp; self.nowSeconds = nowSeconds
-    }
-    public init(prepared: PreparedUpload, context: PluginContext) {
-        self.init(prepared: prepared, file: context.file, timestamp: context.timestamp, nowSeconds: context.nowSeconds)
-    }
-}
-
-public enum UploadCheckpointError: LocalizedError, Equatable, Sendable {
-    case keychain(OSStatus), invalidData, immutableIdentifier, resourceLimit
-
-    public var errorDescription: String? {
-        switch self {
-        case .keychain: L10n.tr("暂时无法访问钥匙串中的上传恢复信息。")
-        case .invalidData: L10n.tr("上传恢复信息已损坏，无法确认原始上传请求。")
-        case .immutableIdentifier: L10n.tr("该上传任务状态已变更，请重新发起上传。")
-        case .resourceLimit: L10n.tr("插件生成的上传恢复信息过大。")
-        }
-    }
-}
-
-public protocol UploadCheckpointing: Sendable {
-    func save(_ checkpoint: UploadCheckpoint, id: UUID) throws
-    func load(id: UUID) throws -> UploadCheckpoint?
-    func remove(id: UUID) throws
-}
-
-/// Checkpoints have their own Keychain namespace, are never synchronizable, and
-/// cannot migrate to another device through a backup. There is no disk fallback.
-/// Reusing a job ID requires explicit removal before saving a different request.
-public struct UploadCheckpointStore: UploadCheckpointing {
-    private let accessGroup: String?
-    private let service: String
-    private static let maximumBytes = 2 * 1024 * 1024
-
-    public init(privateVault: CredentialVault) {
-        accessGroup = privateVault.accessGroup
-        service = privateVault.service + ".upload-checkpoints"
-    }
-
-    public func save(_ checkpoint: UploadCheckpoint, id: UUID) throws {
-        let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
-        let data = try encoder.encode(checkpoint)
-        guard data.count <= Self.maximumBytes else { throw UploadCheckpointError.resourceLimit }
-        var query = baseQuery(id: id)
-        query[kSecValueData as String] = data
-        query[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-        let status = SecItemAdd(query as CFDictionary, nil)
-        if status == errSecDuplicateItem {
-            guard try load(id: id) == checkpoint else { throw UploadCheckpointError.immutableIdentifier }
-        } else if status != errSecSuccess { throw UploadCheckpointError.keychain(status) }
-    }
-
-    public func load(id: UUID) throws -> UploadCheckpoint? {
-        var query = baseQuery(id: id)
-        query[kSecReturnData as String] = true
-        query[kSecMatchLimit as String] = kSecMatchLimitOne
-        var result: CFTypeRef?
-        let status = SecItemCopyMatching(query as CFDictionary, &result)
-        if status == errSecItemNotFound { return nil }
-        guard status == errSecSuccess else { throw UploadCheckpointError.keychain(status) }
-        guard let data = result as? Data, data.count <= Self.maximumBytes,
-              let checkpoint = try? JSONDecoder().decode(UploadCheckpoint.self, from: data) else {
-            throw UploadCheckpointError.invalidData
-        }
-        return checkpoint
-    }
-
-    public func remove(id: UUID) throws {
-        let status = SecItemDelete(baseQuery(id: id) as CFDictionary)
-        guard status == errSecSuccess || status == errSecItemNotFound else { throw UploadCheckpointError.keychain(status) }
-    }
-
-    /// Internal so namespace and non-synchronization can be tested without
-    /// accessing the developer's Keychain or requiring signing entitlements.
-    func baseQuery(id: UUID) -> [String: Any] {
-        var query: [String: Any] = [
-            kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: service,
-            kSecAttrAccount as String: id.uuidString.lowercased(),
-            kSecAttrSynchronizable as String: false
-        ]
-        #if os(macOS)
-        query[kSecUseDataProtectionKeychain as String] = true
-        #endif
-        if let accessGroup { query[kSecAttrAccessGroup as String] = accessGroup }
-        return query
-    }
-}
-
-/// Explicitly ephemeral implementation for tests and non-persistent callers.
-/// Production callers inject UploadCheckpointStore; failed Keychain operations
-/// must never silently fall back to this store or to ordinary files.
-public final class MemoryUploadCheckpointStore: UploadCheckpointing, @unchecked Sendable {
-    private let lock = NSLock()
-    private var checkpoints: [UUID: UploadCheckpoint] = [:]
-    public init() {}
-
-    public func save(_ checkpoint: UploadCheckpoint, id: UUID) throws {
-        try lock.withLock {
-            if let previous = checkpoints[id], previous != checkpoint { throw UploadCheckpointError.immutableIdentifier }
-            checkpoints[id] = checkpoint
-        }
-    }
-    public func load(id: UUID) throws -> UploadCheckpoint? { lock.withLock { checkpoints[id] } }
-    public func remove(id: UUID) throws { lock.withLock { checkpoints[id] = nil } }
-}
-
-```
-
-### Core Architecture Module: `Packages/UPicKit/Sources/UPicEngine/UploadCoordinator.swift`
-```
-import UPicLocalization
-import Foundation
-import Darwin
-import UniformTypeIdentifiers
-import UPicDomain
-import UPicPlugins
-import UPicData
-
-/// Main-app coordinators resume the library. A share session may only execute
-/// jobs it admitted itself, including a retry the person explicitly requested.
-public enum UploadExecutionScope: Sendable, Equatable {
-    case library
-    case newJobsOnly
-}
-
-public actor UploadCoordinator {
-    public let store: LibraryStore
-    public nonisolated let executionScope: UploadExecutionScope
-    private let catalog: PluginCatalog
-    private let runtime: any PluginExecuting
-    private let checkpoints: any UploadCheckpointing
-    private let fileActivity: FileRuntimeActivity.Factory
-    public nonisolated let transfer: NativeTransfer
-    private var processing: Set<UUID> = []
-    private var processingTasks: [UUID: Task<Void, Never>] = [:]
-    private var generations: [UUID: UUID] = [:]
-    private var processingAttempts: [UUID: UUID] = [:]
-    private var cancellations: [UUID: UUID] = [:]
-    private var lastPersistedProgress: [UUID: Double] = [:]
-    private var needsRescheduleAfterSlotFrees = false
-    private var didPruneTaskLocks = false
-    private struct ScopedAdmission: Equatable {
-        let generation: UUID
-        let attemptID: UUID
-        let token = UUID()
-    }
-    private var scopedAdmissions: [UUID: ScopedAdmission] = [:]
-    // Completion ends permission to execute that attempt, but the share UI
-    // may still present or auto-copy its own completed results.
-    private var sessionJobs: [UUID: ScopedAdmission] = [:]
-    private var presentationAttempts: [UUID: ScopedAdmission] = [:]
-    private static let maxConcurrentUploads = 3
-    private static let activeStates: Set<UploadState> = [.queued, .preparing, .uploading, .finishing]
-
-    public init(store: LibraryStore, catalog: PluginCatalog, runtime: any PluginExecuting,
-                transfer: NativeTransfer,
-                checkpoints: any UploadCheckpointing = MemoryUploadCheckpointStore(),
-                executionScope: UploadExecutionScope = .library,
-                fileActivity: @escaping FileRuntimeActivity.Factory = FileRuntimeActivity.begin) {
-        self.store = store; self.catalog = catalog; self.runtime = runtime
-        self.transfer = transfer
-        self.checkpoints = checkpoints
-        self.executionScope = executionScope
-        self.fileActivity = fileActivity
-        transfer.setProgressHandler { [weak self] id, progress in
-            Task { await self?.updateProgress(id, progress) }
-        }
-    }
-
-    /// Admission is checked by the caller before this operation. A batch admitted before trial expiry continues.
-    public func enqueue(files: [URL], destination: Destination, expectedGeneration: UUID? = nil) async throws -> [UUID] {
-        try Task.checkCancellation()
-        let namingDate = Date.now
-        let namingTimeZone = TimeZone.current
-        let generation: UUID
-        if let expectedGeneration { generation = expectedGeneration }
-        else { generation = try await store.accountGeneration() }
-        guard let currentDestination = try await store.destination(id: destination.id, expectedGeneration: generation),
-              currentDestination.revision == destination.revision else {
-            throw UPicError.message(L10n.tr("上传目标已更改，请重新选择后上传。"))
-        }
-        let package: PluginPackage
-        do {
-            package = try await catalog.authorizedPackage(id: destination.pluginID).package
-        } catch PluginFailure.untrusted {
-            throw UPicError.message(L10n.tr("请先在插件中确认此插件的发布者和权限。"))
-        }
-        _ = try PluginConfiguration(destination.configuration, manifest: package.manifest,
-                                    displayManifest: package.localizedManifest())
-        let capability = package.manifest.effectiveFileSaveCapability
-        try destination.fileSaveOptions.validate(capability: capability)
-        let batchID = UUID()
-        var jobs: [UploadJob] = []
-        var stagedFiles: [URL] = []
-        var admitted = false
-        do {
-            for (position, source) in files.enumerated() {
-                try Task.checkCancellation()
-                let id = UUID()
-                let staged = try await UploadPreparation.stageWithMetadata(source, directory: store.stagingDirectory, id: id, options: destination.imageOptions)
-                let file = staged.url
-                stagedFiles.append(file)
-                let name: String
-                if file.pathExtension != source.pathExtension { name = source.deletingPathExtension().lastPathComponent + "." + file.pathExtension }
-                else { name = source.lastPathComponent }
-                let location: FileSaveLocation
-                if capability == .serverAssigned {
-                    // Old plugins have not promised naming control. Preserve their ABI input.
-                    let date = namingDate.formatted(.iso8601.year().month().day().dateSeparator(.dash))
-                    location = .init(objectKey: "\(date)/\(id.uuidString.lowercased()).\(file.pathExtension.isEmpty ? "bin" : file.pathExtension)", filename: name)
-                } else {
-                    var rules = destination.fileSaveOptions
-                    if capability == .filename { rules.directoryMode = .root }
-                    location = try rules.resolve(filename: name, date: namingDate, identifier: id, timeZone: namingTimeZone, contentMD5: staged.md5)
-                }
-                jobs.append(UploadJob(id: id, batchID: batchID, position: position, destination: destination,
-                    pluginVersion: package.manifest.version, filename: source.lastPathComponent, stagedFileName: file.lastPathComponent, objectKey: location.objectKey,
-                    createdAt: namingDate, transferSessionID: transfer.identifier, uploadFilename: location.filename,
-                    originalByteCount: staged.originalByteCount, uploadedByteCount: staged.stagedByteCount,
-                    stagedSHA256: staged.sha256, stagedMD5: staged.md5, hasCheckpoint: false))
-            }
-            try Task.checkCancellation()
-            try await store.saveJobs(jobs, expectedGeneration: generation, requiringDestination: destination)
-            admitted = true
-            recordAdmissions(jobs, generation: generation)
-            if Task.isCancelled {
-                // Cancellation may arrive while the database commits. Preserve
-                // the admitted files and explicitly stop the whole batch before
-                // throwing, since the caller will not receive its job IDs.
-                if executionScope == .newJobsOnly {
-                    try? await cancelOwnedAdmissions(Set(jobs.map(\.id)), expectedGeneration: generation)
-                } else {
-                    for job in jobs { try? await cancel(job.id, expectedGeneration: generation) }
-                }
-                throw CancellationError()
-            }
-        } catch {
-            if !admitted {
-                for file in stagedFiles { try? FileManager.default.removeItem(at: file) }
-            }
-            throw error
-        }
-        Task { await self.runPending() }
-        return jobs.map(\.id)
-    }
-
-    public func runPending() async {
-        guard !Task.isCancelled else { return }
-        guard let generation = try? await store.accountGeneration() else { return }
-        var attemptedAttempts: [UUID: UUID] = [:]
-        let initialBatch = await launchAvailableJobs(in: generation, excluding: &attemptedAttempts)
-        guard !initialBatch.isEmpty else { return }
-
-        // Cancelling this scheduler only stops launching additional jobs.
-        // Already-admitted unstructured upload tasks stop only through cancel/account/runtime expiration.
-        await withTaskGroup(of: Void.self) { group in
-            for task in initialBatch {
-                group.addTask { await task.value }
-            }
-            while await group.next() != nil {
-                guard !Task.isCancelled else { continue }
-                guard (try? await store.accountGeneration()) == generation else { continue }
-                let nextBatch = await launchAvailableJobs(in: generation, excluding: &attemptedAttempts)
-                for task in nextBatch {
-                    group.addTask { await task.value }
-                }
-            }
-        }
-    }
-
-    private func launchAvailableJobs(in generation: UUID,
-                                     excluding attemptedAttempts: inout [UUID: UUID]) async -> [Task<Void, Never>] {
-        guard !Task.isCancelled else { return [] }
-        let admissionsBeforeFetch = scopedAdmissions
-        guard let jobs = try? await store.jobs(expectedGeneration: generation) else { return [] }
-        guard !Task.isCancelled else { return [] }
-        let currentJobs = Dictionary(uniqueKeysWithValues: jobs.map { ($0.id, $0) })
-        for (id, admission) in admissionsBeforeFetch where admission.generation == generation &&
-            (currentJobs[id]?.state.isTerminal != false || currentJobs[id]?.executionAttemptID != admission.attemptID) {
-            retireAdmission(id, matching: admission)
-            if currentJobs[id]?.state != .succeeded || currentJobs[id]?.executionAttemptID != admission.attemptID {
-                retireResultOwnership(id, matching: admission)
-            }
-        }
-        if !didPruneTaskLocks {
-            didPruneTaskLocks = true
-            let activeIDs = Set(jobs.lazy.filter { !$0.state.isTerminal }.map(\.id)).union(processing)
-            pruneStaleTaskLocks(keeping: activeIDs)
-        }
-        let externallyCancelled = processing.filter { currentJobs[$0]?.state == .cancelled }
-        for id in externallyCancelled {
-            cancellations[id] = generation
-            processingTasks[id]?.cancel()
-            transfer.cancelImmediately(id)
-        }
-        var started: [Task<Void, Never>] = []
-        var sawUnstartedEligible = false
-        for job in jobs where !job.stat
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1611,1547 +1868,720 @@ public actor UploadCoordinator {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bd83fc60` (2026-12-05)
-**Commit Message**: fix(ios,ui): prevent 0xdead10cc background lock crash and History context menu flicker
+### Incident Patch 1: `2bf53dd4` (2026-12-13)
+**Commit Message**: Add in-app plugin update badges, streamlined official updates, and batch actions (2.1.2 Build 141)
 
-**File**: `Apps/iOS/UPicIOSApp.swift` (modified, +69/-11)
+**File**: `Packages/UPicKit/Sources/UPicLocalization/Resources/en.lproj/Localizable.strings` (modified, +29/-0)
 ```diff
-@@ -16,15 +16,22 @@ import UPicEngine
-                 LibraryStartupFailureView(error: error)
-             }
-         }.onChange(of: scenePhase) { _, value in
--            if value == .active {
--                Task {
--                    await AppEnvironment.model?.prepareAutomaticSync()
--                    if let model = AppEnvironment.model {
--                        UPicWidgetSnapshotPublisher.shared.publish(from: model)
--                    }
-+            switch value {
-+            case .active:
-+                delegate.cancelBackgroundDrain()
-+                AppEnvironment.model?.setForegroundActive(true)
-+                if let model = AppEnvironment.model {
-+                    delegate.beginForegroundActivation(model: model)
-                 }
--            } else if value == .background, let model = AppEnvironment.model {
--                UPicWidgetSnapshotPublisher.shared.publish(from: model, force: true)
-+            case .inactive:
-+                AppEnvironment.model?.setForegroundActive(false)
-+            case .background:
-+                AppEnvironment.model?.setForegroundActive(false)
-+                if let model = AppEnvironment.model {
-+                    delegate.beginBackgroundDrain(model: model)
-+                }
-+            @unknown default:
-+                break
-             }
-         }
-     }
-@@ -72,6 +79,56 @@ private struct IOSAppRootContainer: View {
-         init(ids: [UUID], generation: UUID) { jobIDs = Set(ids); self.generation = generation }
-     }
-     private var continuedScope: ContinuedScope?
-+    private var foregroundActivationTask: Task<Void, Never>?
-+    private var backgroundDrainTask: Task<Void, Never>?
-+    private var backgroundTaskID: UIBackgroundTaskIdentifier = .invalid
-+
-+    func beginForegroundActivation(model: AppModel) {
-+        foregroundActivationTask?.cancel()
-+        foregroundActivationTask = Task { @MainActor [weak self] in
-+            await model.prepareAutomaticSync()
-+            guard !Task.isCancelled else { return }
-+            UPicWidgetSnapshotPublisher.shared.publish(from: model)
-+            self?.foregroundActivationTask = nil
-+        }
-+    }
-+
-+    func cancelBackgroundDrain() {
-+        backgroundDrainTask?.cancel()
-+        backgroundDrainTask = nil
-+        endBackgroundDrainTask()
-+    }
-+
-+    func beginBackgroundDrain(model: AppModel) {
-+        foregroundActivationTask?.cancel()
-+        foregroundActivationTask = nil
-+        cancelBackgroundDrain()
-+        let taskID = UIApplication.shared.beginBackgroundTask(withName: "uPic Background Drain") { [weak self] in
-+            Task { @MainActor in
-+                model.cancelActiveRefresh()
-+                self?.backgroundDrainTask?.cancel()
-+                self?.backgroundDrainTask = nil
-+                UPicWidgetSnapshotPublisher.shared.cancelPending()
-+                self?.endBackgroundDrainTask()
-+            }
-+        }
-+        backgroundTaskID = taskID
-+        backgroundDrainTask = Task { @MainActor [weak self] in
-+            await model.drainActiveRefresh()
-+            if !Task.isCancelled {
-+                await UPicWidgetSnapshotPublisher.shared.publishAndWait(from: model, force: true)
-+            }
-+            self?.backgroundDrainTask = nil
-+            self?.endBackgroundDrainTask()
-+        }
-+    }
-+
-+    private func endBackgroundDrainTask() {
-+        guard backgroundTaskID != .invalid else { return }
-+        let id = backgroundTaskID
-+        backgroundTaskID = .invalid
-+        UIApplication.shared.endBackgroundTask(id)
-+    }
-     func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
-         application.registerForRemoteNotifications()
-         UPicUploadActivityManager.shared.cleanupStaleActivities()
-@@ -138,8 +195,9 @@ private struct IOSAppRootContainer: View {
-             } else { continued.update(completed: tracked.reduce(0) { $0 + ($1.state.isTerminal ? 1 : $1.progress) }, total: Double(scope.jobIDs.count)) }
-         }
-         Task {
-+            AppEnvironment.model?.setForegroundActive(application.applicationState != .background)
-             await AppEnvironment.model?.start()
--            if let model = AppEnvironment.model {
-+            if let model = AppEnvironment.model, application.applicationState != .background {
-                 UPicWidgetSnapshotPublisher.shared.publish(from: model)
-             }
-         }
-@@ -150,9 +208,9 @@ private struct IOSAppRootContainer: View {
-         // NSPersistentCloudKitContainer owns import scheduling. Refresh only the
-         // locally available state; receipt of a push does not prove new data.
-         Task { @MainActor in
--            await AppEnvironment.model?.refresh()
-             if let model = AppEnvironment.model {
--                UPicWidgetSnapshotPublisher.shared.publish(from: model)
-+                await model.refresh(includePlugins: false)
-+                await UPicWidgetS
+@@ -1313,3 +1313,32 @@
+ "复制地址" = "Copy URL";
+ "区域代码" = "Region ID";
+ "自定义值" = "Custom Value";
++"版本 %@ 已下载，请确认权限后升级" = "Version %@ downloaded. Review permissions to upgrade.";
++"1 个插件有可用更新或待确认" = "1 plugin update or review needed";
++"%@ 个插件有可用更新或待确认" = "%@ plugin updates or reviews needed";
++"正在检查…" = "Checking…";
++"关闭提示" = "Dismiss Notice";
++"待确认更新" = "Review Update";
++"有可用更新" = "Updates Available";
++"全部确认（%@）" = "Approve All (%@)";
++"全部更新（%@）" = "Update All (%@)";
++"全部信任（%@）" = "Trust All (%@)";
++"取消全选" = "Deselect All";
++"核对权限与更新来源后点击信任即可启用。" = "Review permissions and update sources, then trust to enable.";
++"核对权限与更新来源后点击信任即可启用。同一插件一次选择一个版本，未勾选的版本保持待确认。" = "Review permissions and update sources, then trust to enable. Select one version per plugin; unchecked versions remain pending.";
++"可更新 v%@" = "Update v%@";
++"已自动更新 1 个插件。" = "Automatically updated 1 plugin.";
++"已自动更新 %@ 个插件。" = "Automatically updated %@ plugins.";
++"已更新至版本 %@" = "Updated to version %@";
++"已将 %@ 更新至 v%@。" = "Updated %@ to v%@.";
++"已更新 1 个插件。" = "Updated 1 plugin.";
++"已更新 %@ 个插件。" = "Updated %@ plugins.";
++"已更新 1 个插件，另有 1 个插件需要确认权限。" = "Updated 1 plugin; 1 more needs permission approval.";
++"已更新 1 个插件，另有 %@ 个插件需要确认权限。" = "Updated 1 plugin; %@ more need permission approval.";
++"已更新 %@ 个插件，另有 1 个插件需要确认权限。" = "Updated %@ plugins; 1 more needs permission approval.";
++"已更新 %@ 个插件，另有 %@ 个插件需要确认权限。" = "Updated %@ plugins; %@ more need permission approval.";
++"已下载 1 个插件更新，请确认权限。" = "Downloaded 1 plugin update for permission review.";
++"已下载 %@ 个插件更新，请确认权限。" = "Downloaded %@ plugin updates for permission review.";
++"部分插件更新失败，请稍后重试。" = "Some plugin updates failed. Try again later.";
++"全部插件已是最新版本。" = "All plugins are up to date.";
++"部分插件检查更新失败，请稍后重试。" = "Could not check some plugins for updates. Try again later.";
 ```
 
-**File**: `Apps/iOS/UPicWidgetSnapshotPublisher.swift` (modified, +22/-2)
+**File**: `Packages/UPicKit/Sources/UPicLocalization/Resources/zh-Hans.lproj/Localizable.strings` (modified, +29/-0)
 ```diff
-@@ -85,8 +85,11 @@ import UPicUI
-         case .custom: "TPL"
-         }
- 
--        publishTask?.cancel()
--        publishTask = Task {
-+        let previous = publishTask
-+        previous?.cancel()
-+        let task = Task {
-+            await previous?.value
-+            guard !Task.isCancelled else { return }
-             await Self.writeSnapshot(
-                 records: formattedPairs,
-                 totalCount: snapshot.records.count,
-@@ -96,6 +99,23 @@ import UPicUI
-                 generation: generation
-             )
-         }
-+        publishTask = task
-+    }
-+
-+    func publishAndWait(from model: AppModel, force: Bool = false) async {
-+        publish(from: model, force: force)
-+        if let task = publishTask {
-+            await withTaskCancellationHandler {
-+                await task.value
-+            } onCancel: {
-+                task.cancel()
-+            }
-+        }
-+    }
-+
-+    func cancelPending() {
-+        publishTask?.cancel()
-+        publishTask = nil
-     }
- 
-     private static func writeSnapshot(
+@@ -1313,3 +1313,32 @@
+ "复制地址" = "复制地址";
+ "区域代码" = "区域代码";
+ "自定义值" = "自定义值";
++"版本 %@ 已下载，请确认权限后升级" = "版本 %@ 已下载，请确认权限后升级";
++"1 个插件有可用更新或待确认" = "1 个插件有可用更新或待确认";
++"%@ 个插件有可用更新或待确认" = "%@ 个插件有可用更新或待确认";
++"正在检查…" = "正在检查…";
++"关闭提示" = "关闭提示";
++"待确认更新" = "待确认更新";
++"有可用更新" = "有可用更新";
++"全部确认（%@）" = "全部确认（%@）";
++"全部更新（%@）" = "全部更新（%@）";
++"全部信任（%@）" = "全部信任（%@）";
++"取消全选" = "取消全选";
++"核对权限与更新来源后点击信任即可启用。" = "核对权限与更新来源后点击信任即可启用。";
++"核对权限与更新来源后点击信任即可启用。同一插件一次选择一个版本，未勾选的版本保持待确认。" = "核对权限与更新来源后点击信任即可启用。同一插件一次选择一个版本，未勾选的版本保持待确认。";
++"可更新 v%@" = "可更新 v%@";
++"已自动更新 1 个插件。" = "已自动更新 1 个插件。";
++"已自动更新 %@ 个插件。" = "已自动更新 %@ 个插件。";
++"已更新至版本 %@" = "已更新至版本 %@";
++"已将 %@ 更新至 v%@。" = "已将 %@ 更新至 v%@。";
++"已更新 1 个插件。" = "已更新 1 个插件。";
++"已更新 %@ 个插件。" = "已更新 %@ 个插件。";
++"已更新 1 个插件，另有 1 个插件需要确认权限。" = "已更新 1 个插件，另有 1 个插件需要确认权限。";
++"已更新 1 个插件，另有 %@ 个插件需要确认权限。" = "已更新 1 个插件，另有 %@ 个插件需要确认权限。";
++"已更新 %@ 个插件，另有 1 个插件需要确认权限。" = "已更新 %@ 个插件，另有 1 个插件需要确认权限。";
++"已更新 %@ 个插件，另有 %@ 个插件需要确认权限。" = "已更新 %@ 个插件，另有 %@ 个插件需要确认权限。";
++"已下载 1 个插件更新，请确认权限。" = "已下载 1 个插件更新，请确认权限。";
++"已下载 %@ 个插件更新，请确认权限。" = "已下载 %@ 个插件更新，请确认权限。";
++"部分插件更新失败，请稍后重试。" = "部分插件更新失败，请稍后重试。";
++"全部插件已是最新版本。" = "全部插件已是最新版本。";
++"部分插件检查更新失败，请稍后重试。" = "部分插件检查更新失败，请稍后重试。";
 ```
 
-**File**: `Packages/UPicKit/Sources/UPicDomain/Models.swift` (modified, +1/-1)
+**File**: `Packages/UPicKit/Sources/UPicPlugins/PluginCatalog.swift` (modified, +237/-15)
 ```diff
-@@ -420,7 +420,7 @@ public struct UploadJob: Codable, Identifiable, Equatable, Sendable {
+@@ -23,6 +23,13 @@ public struct PluginUpdateSource: Codable, Equatable, Sendable {
      }
  }
  
--public struct LibrarySnapshot: Codable, Sendable {
-+public struct LibrarySnapshot: Codable, Equatable, Sendable {
-     public var destinations: [Destination]
-     public var records: [UploadRecord]
-     public var jobs: [UploadJob]
-```
-
-**File**: `Packages/UPicKit/Sources/UPicPlugins/PluginCatalog.swift` (modified, +133/-0)
-```diff
-@@ -48,6 +48,26 @@ public struct PluginCatalogInventory: Equatable, Sendable {
-     public var issues: [PluginCatalogIssue]
- }
- 
-+/// Complete UI-facing snapshot resolved under a single cross-process catalog lock.
-+public struct PluginCatalogOverview: Equatable, Sendable {
-+    public var current: [PluginPackage]
-+    public var pending: [PluginPackage]
-+    public var disabled: [PluginPackage]
-+    public var installedVersions: [String: [PluginPackage]]
-+    public var untrustedIDs: Set<String>
-+    public var issues: [PluginCatalogIssue]
++public enum PluginAutomaticUpdateOutcome: Equatable, Sendable {
++    case upToDate
++    case installed(PluginPackage)
++    case approvalRequired(PluginPackage)
++    case available(PluginUpdateOffer)
 +}
 +
-+/// Lightweight lock-free metadata stamp of `catalog.json` used by foreground
-+/// polling to avoid taking cross-process file locks when nothing changed.
-+public struct PluginCatalogFingerprint: Equatable, Sendable {
-+    let exists: Bool
-+    let inode: UInt64
-+    let size: Int64
-+    let mtimeSec: Int
-+    let mtimeNsec: Int
-+}
-+
- /// Store packages and trust in a device-local App Group directory. Every read
- /// refreshes under the same cross-process lock used by installs and trust edits.
- public actor PluginCatalog {
-@@ -117,6 +137,119 @@ public actor PluginCatalog {
+ /// A package-local failure, suitable for display without raw paths or NSError
+ /// diagnostics. An unreadable bundled manifest may have only a bundle name.
+ public struct PluginCatalogIssue: Equatable, Sendable, Identifiable {
+@@ -486,6 +493,11 @@ public actor PluginCatalog {
          }
      }
  
-+    /// Lock-free `stat` check of `catalog.json` so periodic foreground polling can
-+    /// skip acquiring cross-process `flock` locks when the catalog file is unchanged.
-+    public func catalogFingerprint() -> PluginCatalogFingerprint {
-+        let stateURL = root.appendingPathComponent("catalog.json")
-+        var info = stat()
-+        guard lstat(stateURL.path, &info) == 0 else {
-+            return PluginCatalogFingerprint(exists: false, inode: 0, size: 0, mtimeSec: 0, mtimeNsec: 0)
-+        }
-+        return PluginCatalogFingerprint(
-+            exists: true,
-+            inode: info.st_ino,
-+            size: info.st_size,
-+            mtimeSec: info.st_mtimespec.tv_sec,
-+            mtimeNsec: info.st_mtimespec.tv_nsec
-+        )
-+    }
-+
-+    /// Resolve the full plugin inventory, active/disabled/pending selections,
-+    /// trust status, and issues under a single cross-process catalog lock.
-+    public func overview() throws -> PluginCatalogOverview {
-+        try Self.withStore(root: root) { state in
-+            var inventory = try Self.inventory(root: root, records: state.packages)
-+            inventory.issues += bootstrapIssues.filter { initial in
-+                !inventory.issues.contains { $0.pluginID == initial.pluginID && $0.version == initial.version && $0.reason == initial.reason }
-+            }
-+            let versions = Dictionary(grouping: inventory.packages, by: \.manifest.id)
-+            var current: [PluginPackage] = []
-+            var pending: [PluginPackage] = []
-+            var disabled: [PluginPackage] = []
-+            var untrusted: Set<String> = []
-+            var issues = inventory.issues
-+            let packagesByKey = Dictionary(
-+                inventory.packages.map { ("\($0.manifest.id)@\($0.manifest.version)", $0) },
-+                uniquingKeysWith: { first, _ in first }
-+            )
-+            let recordsByKey = Dictionary(
-+                state.packages.map { ("\($0.id)@\($0.version)", $0) },
-+                uniquingKeysWith: { first, _ in first }
-+            )
-+            let ids = Set(inventory.packages.map(\.manifest.id) + inventory.issues.compactMap(\.pluginID))
-+            for id in ids.sorted() {
-+                try Task.checkCancellation()
-+                try FileRuntimeActivity.checkCurrent()
-+                var selectedVersion = state.selectedVersions?[id]
-+                let isInstalled = state.packages.contains { $0.id == id }
-+                if !isInstalled {
-+                    let issue = PluginCatalogIssue(pluginID: id, version: selectedVersion, origin: .selection, error: PluginFailure.notInstalled)
-+                    if !issues.contains(where: { $0.pluginID == id && $0.reason == issue.reason }) { issues.append(issue) }
-+                    continue
-+                }
-+                if state.disabledPlugins?.contains(id) == true {
-+                    if let selectedVersion {
-+                        if let cached = packagesByKey["\(id)@\(selectedVersion)"] {
-+                            disabled.append(cached)
-+                        } else {
-+                            do {
-+                                let resolved = try Self.resolve(id: id, version: selectedVersion, root: root, state: state)
-+                                disabled.append(resolved)
-+                            } catch is CancellationError {
-+                                throw CancellationError()
-+                            } catch {
-+                                let issue = PluginCatalogIssue(pluginID: id, version: selectedVersion, origin: .selection, error: error)
-+                                if !issues.contains(where: { $0.pluginID == id && $0.reason == issue.reason }) { issues.append(issue) }
-+                            }
-+                        }
-+                    } else if let first = versi
-```
-
-**File**: `Packages/UPicKit/Sources/UPicUI/AppModel.swift` (modified, +157/-53)
-```diff
-@@ -166,6 +166,11 @@ public struct ExternalOpenResult {
-     @ObservationIgnored private var preparationTask: Task<Void, Never>?
-     @ObservationIgnored private var preferenceUpdateTask: Task<Void, Never>?
-     @ObservationIgnored private var preferenceUpdateRevision: UUID?
-+    @ObservationIgnored private var isForegroundActive = true
-+    @ObservationIgnored private var foregroundWaiters: [UUID: CheckedContinuation<Void, Never>] = [:]
-+    @ObservationIgnored private var activeRefreshTasks: [UUID: Task<Void, Never>] = [:]
-+    @ObservationIgnored private var lastCatalogFingerprint: PluginCatalogFingerprint?
-+    @ObservationIgnored private var lastPluginInventoryRefresh: Date = .distantPast
-     private var preparationRequested = false
-     private var didPrepareStore = false
-     private let usesICloud: Bool
-@@ -254,10 +259,73 @@ public struct ExternalOpenResult {
-     }
-     public func stopMonitoring() {
-         monitoringTask?.cancel(); monitoringTask = nil
-+        resumeForegroundWaiters()
-         entitlements.cancelTransactionObservation()
-         if let accountObservation { NotificationCenter.default.removeObserver(accountObservation) }
-         accountObservation = nil
-     }
-+
-+    /// iOS pauses foreground polling while inactive/backgrounded so App Group file
-+    /// locks (`NativePersistence` / `PluginCatalog`) are never acquired mid-suspension
-+    /// (`RUNNINGBOARD 0xdead10cc`). macOS and extensions stay active by default.
-+    public func setForegroundActive(_ active: Bool) {
-+        guard isForegroundActive != active else { return }
-+        isForegroundActive = active
-+        if active {
-+            resumeForegroundWaiters()
-+        }
-+    }
-+
-+    /// Waits for any in-flight `prepareAutomaticSync()` or `refresh()` calls to
-+    /// finish and release their file locks before iOS completes a background
-+    /// transition assertion.
-+    public func drainActiveRefresh() async {
-+        while !Task.isCancelled {
-+            let prep = preparationTask
-+            let pending = Array(activeRefreshTasks.values)
-+            if prep == nil && pending.isEmpty { break }
-+            if let prep { await prep.value }
-+            for task in pending {
-+                await task.value
-+            }
-+        }
-+    }
-+
-+    /// Cancels in-flight sync preparation and refresh work when iOS signals
-+    /// background task expiration so locks unwind before process suspension.
-+    public func cancelActiveRefresh() {
-+        preparationTask?.cancel()
-+        for task in activeRefreshTasks.values {
-+            task.cancel()
-+        }
-+    }
-+
-+    private func resumeForegroundWaiters() {
-+        let waiters = foregroundWaiters
-+        foregroundWaiters.removeAll()
-+        for continuation in waiters.values {
-+            continuation.resume()
-+        }
-+    }
-+
-+    private func waitUntilForegroundActive() async {
-+        guard !isForegroundActive, !Task.isCancelled else { return }
-+        let id = UUID()
-+        await withTaskCancellationHandler {
-+            await withCheckedContinuation { continuation in
-+                if isForegroundActive || Task.isCancelled {
-+                    continuation.resume()
-+                } else {
-+                    foregroundWaiters[id] = continuation
-+                }
-+            }
-+        } onCancel: {
-+            Task { @MainActor [weak self] in
-+                self?.foregroundWaiters.removeValue(forKey: id)?.resume()
-+            }
-+        }
-+    }
-+
-     private func accountDidChange() async {
-         invalidateFileSelection()
-         // Sign-out may make CloudKit unavailable before it can identify a new
-@@ -269,6 +337,10 @@ public struct ExternalOpenResult {
-         await prepareAutomaticSync()
-     }
-     private func monitorChanges() async {
-+        if !isForegroundActive {
-+            await waitUntilForegroundActive()
-+            guard !Task.isCancelled else { return }
-+        }
-         await prepareAutomaticSync()
-         await entitlements.refresh()
-         guard !Task.isCancelled else { return }
-@@ -278,8 +350,32 @@ public struct ExternalOpenResult {
-         var lastQueueCheck = Date.distantPast
-         var lastCommerceCheck = Date.now
-         while !Task.isCancelled {
-+            if !isForegroundActive {
-+                let hasActiveJobs = snapshot.jobs.contains { !$0.state.isTerminal }
-+                if !hasActiveJobs {
-+                    await waitUntilForegroundActive()
-+                    guard !Task.isCancelled else { break }
-+                    await refresh(includePlugins: true)
-+                    continue
-+                }
-+                do { try await Task.sleep(for: .seconds(1)) } catch { break }
-+                guard !Task.isCancelled else { break }
-+                if isForegroundActive {
-+                    await refresh(includePlugins: true)
-+                } else if snapshot.jobs.contains(where: { !$0.state.isTerminal }) {
-+                    // Track active background upload
-```
-
-**File**: `Packages/UPicKit/Sources/UPicUI/HistoryView.swift` (modified, +9/-4)
-```diff
-@@ -922,15 +922,18 @@ struct HistoryView: View {
-         }
-         ShareLink(item: model.output(for: record)) { Label(L10n.tr("分享链接"), systemImage: "square.and.arrow.up") }
-         if let url = URL(string: record.url), HistoryPreviewRequest.isPublicLink(url) {
--            Link(L10n.tr("在浏览器中打开"), destination: url)
-+            Link(destination: url) {
-+                Label(L10n.tr("在浏览器中打开"), systemImage: "safari")
-+            }
-         }
-         reuploadMenu(for: record, generation: generation)
-         if !batchSelection.isActive {
-             Button(L10n.tr("选择多项"), systemImage: "checkmark.circle") {
-                 batchSelection.enter(selecting: record.id)
-             }
-         }
--        Button(L10n.tr("删除历史记录"), role: .destructive) { requestRecordDeletion(record, generation: generation) }
-+        Divider()
-+        Button(L10n.tr("删除历史记录"), systemImage: "trash", role: .destructive) { requestRecordDeletion(record, generation: generation) }
++    /// Security/compatibility boundary for third-party or general plugin upgrades.
++    /// Adding optional non-secret, non-endpoint configuration fields or updating options/copy
++    /// on non-endpoint fields stays eligible for silent automatic updates, whereas changing
++    /// credentials, network hosts/endpoints, endpoint templates, capabilities, or update source
++    /// requires explicit user approval.
+     public static func requiresUpgradeApproval(from old: PluginManifest, to new: PluginManifest) -> Bool {
+         old.id != new.id || old.publisher != new.publisher || old.updateURL != new.updateURL ||
+         old.sdkVersion != new.sdkVersion ||
+@@ -498,27 +510,68 @@ public actor PluginCatalog {
+         !Set(new.endpointFields).isSubset(of: Set(old.endpointFields))
      }
  
-     @ViewBuilder private func historyRow(_ record: UploadRecord) -> some View {
-@@ -1541,7 +1544,9 @@ struct HistoryView: View {
-         }
-         ShareLink(item: model.output(for: record)) { Label(L10n.tr("分享链接"), systemImage: "square.and.arrow.up") }
-         if let url = URL(string: record.url), HistoryPreviewRequest.isPublicLink(url) {
--            Link(L10n.tr("在浏览器中打开"), destination: url)
-+            Link(destination: url) {
-+                Label(L10n.tr("在浏览器中打开"), systemImage: "safari")
-+            }
-         }
-         reuploadMenu(for: record, generation: generation)
-         if !batchSelection.isActive {
-@@ -1550,7 +1555,7 @@ struct HistoryView: View {
-             }
-         }
-         Divider()
--        Button(L10n.tr("删除历史记录"), role: .destructive) { requestRecordDeletion(record, generation: generation) }
-+        Button(L10n.tr("删除历史记录"), systemImage: "trash", role: .destructive) { requestRecordDeletion(record, generation: generation) }
-     }
- 
-     private func macTable(records: [UploadRecord], generation: UUID?) -> some View {
-```
-
-**File**: `Packages/UPicKit/Tests/UPicUITests/AppModelRefreshLifecycleTests.swift` (added, +148/-0)
-```diff
-@@ -0,0 +1,148 @@
-+import Foundation
-+import Observation
-+import Testing
-+import UPicData
-+import UPicDomain
-+@testable import UPicPlugins
-+@testable import UPicUI
-+
-+@Suite("AppModel refresh stability and iOS background lifecycle")
-+@MainActor
-+struct AppModelRefreshLifecycleTests {
-+    private func makeFixtureDirectory() throws -> URL {
-+        let dir = FileManager.default.temporaryDirectory
-+            .appendingPathComponent("UPicRefreshLifecycle-\(UUID().uuidString)", isDirectory: true)
-+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-+        return dir
+-    /// Structural/security field comparison: updating display-only copy or editable preset
+-    /// `options` on a non-endpoint `.text` field (e.g. a cloud provider adding a new region)
+-    /// stays eligible for silent automatic updates, whereas any change to IDs, types, secrets,
+-    /// defaults, multiline/credentialRole, choice options, or endpointField options requires approval.
++    /// Streamlined security boundary for official bundled plugins receiving verified updates
++    /// from their original official update source: routine fixes, new configuration fields,
++    /// presets, and host-supported capabilities auto-update silently, while host/endpoint
++    /// escalation, publisher/updateURL changes, or secret credential changes still require review.
++    public static func requiresOfficialBundledUpgradeApproval(from old: PluginManifest, to new: PluginManifest) -> Bool {
++        old.id != new.id || old.publisher != new.publisher || old.updateURL != new.updateURL ||
++        !secretFieldsAreUpgradeCompatible(from: old.fields, to: new.fields) ||
++        !Set(new.allowedHosts).isSubset(of: Set(old.allowedHosts)) ||
++        !Set(new.endpointFields).isSubset(of: Set(old.endpointFields))
 +    }
 +
-+    private func writePlugin(at root: URL, id: String, version: String) throws -> URL {
-+        let dir = root.appendingPathComponent("\(id)-\(version)", isDirectory: true)
-+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-+        let manifest = """
-+        {
-+          "id": "\(id)",
-+          "name": "\(id.uppercased())",
-+          "version": "\(version)",
-+          "sdkVersion": 1,
-+          "publisher": "uPic Test",
-+          "description": "Test plugin",
-+          "entry": "plugin.js",
-+          "allowedHosts": ["example.com"],
-+          "endpointFields": [],
-+          "fields": []
-+        }
-+        """
-+        try Data(manifest.utf8).write(to: dir.appendingPathComponent("manifest.json"))
-+        try Data("globalThis.uPicPlugin = { prepareUpload() { return { method: 'PUT', url: 'https://example.com/a', body: { kind: 'file' } }; }, parseResponse() { return { url: 'https://example.com/a' }; } };".utf8)
-+            .write(to: dir.appendingPathComponent("plugin.js"))
-+        return dir
-+    }
-+
-+    @Test func unchangedRefreshTriggersZeroObservableInvalidations() async throws {
-+        let dir = try makeFixtureDirectory()
-+        defer { try? FileManager.default.removeItem(at: dir) }
-+
-+        let model = try AppModel(directory: dir, allowsCloudSync: false, entitlementSource: .sharedSnapshot)
-+        await model.refresh()
-+
-+        final class InvalidationFlag: @unchecked Sendable {
-+            private let lock = NSLock()
-+            private var value = false
-+            var triggered: Bool { lock.withLock { value } }
-+            func mark() { lock.withLock { value = true } }
-+        }
-+        let invalidated = InvalidationFlag()
-+        withObservationTracking {
-+            _ = model.snapshot
-+            _ = model.records
-+            _ = model.destinations
-+            _ = model.jobs
-+            _ = model.snapshotGeneration
-+            _ = model.plugins
-+            _ = model.pendingPlugins
-+            _ = model.disabledPlugins
-+            _ = model.installedPluginVersions
-+            _ = model.untrustedPluginIDs
-+            _ = model.pluginIssues
-+            _ = model.syncPhase
-+            _ = model.syncMessage
-+            _ = model.lastExport
-+            _ = model.lastImport
-+        } onChange: {
-+            invalidated.mark()
-+        }
-+
-+        // Calling refresh repeatedly when nothing changed must not invalidate
-+        // SwiftUI views (which previously caused live iOS context menus to flicker).
-+        await model.refresh()
-+        await model.refresh(includePlugins: false)
-+        #expect(!invalidated.triggered)
-+
-+        // Real mutations MUST still invalidate observation cleanly.
-+        let generation = try #require(model.snapshotGeneration)
-+        let destination = Destination(name: "Demo", pluginID: "s3")
-+        try await model.store.saveDestination(destination, expectedGeneration: generation)
-+        await model.refresh()
-+        #expect(invalidated.triggered)
-+        #expect(model.destinations.count == 1)
-+    }
-+
-+    @Test func backgroundTransitionPausesMonitoringAndDrainsCleanly() async throws {
-+        let dir = try makeFixtureDirectory()
-+        defer { try? FileManager.default.removeItem(at: dir) }
-+
-+        let model = try AppModel(directory: dir, allowsCloudSync: false, entitlementSource: .sharedSnapshot)
-+        model.setForegroundActive(false)
-+        await model.start()
-+
-+        // While backgrounded with no active uploads, monitorChanges stays parked
-+        // and does not acquire App Group locks for background polling.
-+        try await Task.sleep(for: .milliseconds(150))
-+        #expect(model.snapshotGeneration == nil)
-+
-+        // Returning to foreground immediately wakes monitorChanges and refreshes.
-+        model.setForegroundActive(true)
-+        let deadline = ContinuousClock.now.advanced(by: .seconds(3))
-+        while model.snapshotGeneration == nil && ContinuousClock.now < deadline {
-+            try await Task.sleep(for: .milliseconds(25))
-+        }
-+        #expect(model.snapshotGeneration != nil)
-+
-+        // Pausing again and draining completes cleanly with no deadlock.
-+        model.setForegroundActive(false)
-+        await model.drainActiveRefresh()
-+        model.stopMonitoring()
-+    }
-+
-+    @Test func pluginCatalogOverviewResolve
-```
-
-**File**: `Tests/UITests/HistoryAccessibilityUITests.swift` (modified, +64/-0)
-```diff
-@@ -347,8 +347,72 @@ final class HistoryAccessibilityUITests: XCTestCase {
-         }
-     }
- 
-+    @MainActor func testHistoryContextMenuStaysStableAcrossPollIntervals() async throws {
-+        continueAfterFailure = true
-+        XCUIDevice.shared.orientation = .portrait
-+        let group = try XCTUnwrap(FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.svend.uPic"))
-+        let directory = group.appendingPathComponent("HistoryContextMenuFixtures", isDirectory: true)
-+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
-+        let store = try LibraryStore(directory: directory, allowsCloudSync: false)
-+        let generation = try await store.accountGeneration()
-+        let bytes = UIGraphicsImageRenderer(size: CGSize(width: 240, height: 180)).pngData { context in
-+            UIColor.systemBlue.setFill(); context.fill(CGRect(x: 0, y: 0, width: 240, height: 180))
-+            UIColor.white.setFill(); context.fill(CGRect(x: 60, y: 50, width: 120, height: 80))
-+        }
-+        let id = UUID()
-+        let thumbnail = try await store.writeThumbnail(bytes, for: id)
-+        let record = UploadRecord(
-+            id: id,
-+            destinationID: UUID(),
-+            destinationName: "Cloudflare R2",
-+            pluginID: "test.upic.history-context-menu",
-+            filename: "IMG_2589.png",
-+            mimeType: "image/png",
-+            byteCount: 8_192,
-+            url: "https://history-context-menu-fixture.invalid/IMG_2589.png",
-+            thumbnailName: thumbnail
-+        )
-+        try await store.saveRecord(record, expectedGeneration: generation)
-+
-+        let app = XCUIApplication()
-+        app.launchEnvironment["UPIC_TEST_DATA_DIR"] = directory.path
-+        app.launchEnvironment.removeValue(forKey: "UPIC_TEST_STORAGE_NAME")
-+        app.launchArguments = ["-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN"]
-+        defer { app.terminate() }
-+        app.launch()
-+
-+        let history = app.tabBars.buttons["历史"].firstMatch
-+        guard require(history.waitForExistence(timeout: 20), "History tab must be available", in: app) else { return }
-+        history.tap()
-+
-+        let card = app.descendants(matching: .any)["history.record.\(record.id.uuidString)"].firstMatch
-+        guard require(card.waitForExistence(timeout: 10), "History card must appear", in: app) else { return }
-+        card.press(forDuration: 1.2)
-+
-+        let openInBrowser = app.buttons["在浏览器中打开"].firstMatch
-+        let copyAction = app.buttons["复制链接"].firstMatch
-+        let shareAction = app.buttons["分享链接"].firstMatch
-+        let deleteAction = app.buttons["删除历史记录"].firstMatch
-+        guard require(openInBrowser.waitForExistence(timeout: 5), "Context menu must show Open in Browser", in: app),
-+              require(copyAction.exists && shareAction.exists && deleteAction.exists, "Context menu actions must all appear", in: app) else { return }
-+        capture("history-context-menu-open", app)
-+
-+        let initialFrame = openInBrowser.frame
-+        // Hold the context menu open across >3 poll cycles (AppModel polls every 1s).
-+        // Unchanged polls must not invalidate SwiftUI state or recreate the menu.
-+        for sample in 1...6 {
-+            try await Task.sleep(for: .milliseconds(500))
-+            guard require(openInBrowser.exists && openInBrowser.isHittable,
-+                          "Context menu must remain open and hittable on sample \(sample)", in: app) else { return }
-+            XCTAssertEqual(openInBrowser.frame.minY, initialFrame.minY, accuracy: 2,
-+                           "Context menu row geometry must stay stable across poll intervals")
-+        }
-+        capture("history-context-menu-after-3s", app)
-+    }
-+
-     @MainActor func testAX5HistoryShowsFullNamesCopyControlsAndReadableDetails() async throws {
-         continueAfterFailure = true
-+        XCUIDevice.shared.orientation = .portrait
-         let previousPasteboardItems = UIPasteboard.general.items
-         defer { UIPasteboard.general.items = previousPasteboardItems }
-         let group = try XCTUnwrap(FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.svend.uPic"))
-```
-
----
-
-### Incident Patch 2: `c2f8a428` (2026-12-05)
-**Commit Message**: perf(engine,ui): memory-safe image flattening, file I/O, transfer lock, HTTP reuse, Keychain dedupe, and lazy clipboard
-
-**File**: `Apps/Shared/UploadIntent.swift` (modified, +7/-11)
-```diff
-@@ -293,7 +293,7 @@ struct UPicShortcuts: AppShortcutsProvider {
-         guard configuration == .ready else {
-             throw UPicError.message(configuration.uploadIssue)
-         }
--        await model.entitlements.refresh()
-+        await model.entitlements.refreshIfNeeded()
-         try Task.checkCancellation()
-         guard try await model.store.accountGeneration() == generation else {
-             throw UPicError.message(L10n.tr("资料库正在切换，请稍后重试。"))
-@@ -436,18 +436,14 @@ enum UPicIntentContentLoader {
-         guard isPublicHTTPURL(url) else {
-             throw UPicError.message(String(localized: "请提供有效的 HTTP 或 HTTPS 链接。"))
-         }
--        let stagingDir = FileManager.default.temporaryDirectory
--            .appendingPathComponent("uPicRemote-\(UUID().uuidString)", isDirectory: true)
--        try FileManager.default.createDirectory(
--            at: stagingDir,
--            withIntermediateDirectories: true,
--            attributes: [.posixPermissions: 0o700]
--        )
--        defer { try? FileManager.default.removeItem(at: stagingDir) }
-+        let ownedDir = try TemporaryUploadFiles.makeStagingDirectory()
-+        var completed = false
-+        defer { if !completed { try? FileManager.default.removeItem(at: ownedDir) } }
- 
--        let downloaded = try await RemoteURLDownloader.download(from: url, into: stagingDir)
-+        let downloaded = try await RemoteURLDownloader.download(from: url, into: ownedDir)
-         try Task.checkCancellation()
--        return try await TemporaryUploadFiles.copy(downloaded, filename: downloaded.lastPathComponent)
-+        completed = true
-+        return downloaded
-     }
- 
-     static func loadLatestScreenshotFile() async throws -> URL {
-```
-
-**File**: `Packages/UPicKit/Sources/UPicEngine/Entitlements.swift` (modified, +99/-17)
-```diff
-@@ -48,14 +48,49 @@ enum EntitlementPolicy {
-         // Bound the floating-point input before Int conversion, including a moved-back clock.
-         return Int(ceil(min(trialDuration, seconds) / 86_400))
-     }
-+
-+    static let sharedSnapshotRepublishInterval: TimeInterval = 60 * 60
-+
-+    /// Returns `false` when the candidate snapshot has identical authorization
-+    /// fields and the previously published `verifiedAt` is still fresh (within
-+    /// `minRepublishInterval`, well inside 24h trial / 30d permanent windows).
-+    static func shouldPublishSharedSnapshot(candidate: SharedCommerceSnapshot,
-+                                            previous: SharedCommerceSnapshot?,
-+                                            minRepublishInterval: TimeInterval = sharedSnapshotRepublishInterval) -> Bool {
-+        guard let previous else { return true }
-+        guard previous.platform == candidate.platform,
-+              previous.productID == candidate.productID,
-+              previous.trialProductID == candidate.trialProductID,
-+              previous.isPro == candidate.isPro,
-+              previous.trialStartedAt == candidate.trialStartedAt,
-+              previous.hasActiveTrialTransaction == candidate.hasActiveTrialTransaction else {
-+            return true
-+        }
-+        let elapsedSinceVerified = candidate.verifiedAt.timeIntervalSince(previous.verifiedAt)
-+        guard elapsedSinceVerified.isFinite, elapsedSinceVerified >= 0,
-+              elapsedSinceVerified < minRepublishInterval else {
-+            return true
-+        }
-+        let latestAge = candidate.latestSeen.timeIntervalSince(previous.verifiedAt)
-+        guard latestAge.isFinite, latestAge >= 0, latestAge < minRepublishInterval else {
-+            return true
-+        }
-+        return false
-+    }
- }
- 
- @MainActor @Observable public final class Entitlements {
-     /// Ordinary extensions cannot use StoreKit. They read only state published
-     /// by their containing application after Apple transaction verification.
-     public enum Source: Sendable { case appStore, sharedSnapshot }
-+    public static let defaultRefreshCooldown: TimeInterval = 30
-     private let source: Source
-     private let sharedCommerceStore: SharedCommerceStore
-+    private let publishSnapshotHandler: (SharedCommerceSnapshot) throws -> Void
-+    private let loadSnapshotHandler: (Date) throws -> SharedCommerceSnapshot?
-+    private let scanOverride: (() async -> Bool)?
-+    private var lastPublishedSnapshot: SharedCommerceSnapshot?
-+    private var lastCompletedScanAt: ContinuousClock.Instant?
-     private var extensionSnapshot: SharedCommerceSnapshot?
-     public var isExtensionReader: Bool { source == .sharedSnapshot }
-     public private(set) var isPro = false
-@@ -91,17 +126,29 @@ enum EntitlementPolicy {
-         if trialStartedAt == nil { return L10n.tr("尚未开始体验") }
-         return remainingDays > 0 ? L10n.tr("体验还剩 \(remainingDays) 天") : L10n.tr("体验已结束")
-     }
--    public init(vault: CredentialVault, productID: String, trialProductID: String, source: Source = .appStore) {
-+    public convenience init(vault: CredentialVault, productID: String, trialProductID: String, source: Source = .appStore) {
-+        self.init(vault: vault, productID: productID, trialProductID: trialProductID, source: source,
-+                  publishSnapshot: nil, loadSnapshot: nil, scanOverride: nil)
-+    }
-+
-+    init(vault: CredentialVault, productID: String, trialProductID: String, source: Source = .appStore,
-+         publishSnapshot: ((SharedCommerceSnapshot) throws -> Void)?,
-+         loadSnapshot: ((Date) throws -> SharedCommerceSnapshot?)?,
-+         scanOverride: (() async -> Bool)?) {
-         self.productID = productID; self.trialProductID = trialProductID
-         self.source = source
-         #if os(macOS)
-         let platform = SharedCommerceSnapshot.Platform.macOS
-         #else
-         let platform = SharedCommerceSnapshot.Platform.iOS
-         #endif
--        sharedCommerceStore = SharedCommerceStore(vault: vault, platform: platform,
-+        let store = SharedCommerceStore(vault: vault, platform: platform,
-             productID: productID, trialProductID: trialProductID,
-             role: source == .appStore ? .publisher : .reader)
-+        sharedCommerceStore = store
-+        self.publishSnapshotHandler = publishSnapshot ?? { try store.publish($0) }
-+        self.loadSnapshotHandler = loadSnapshot ?? { try store.load(now: $0) }
-+        self.scanOverride = scanOverride
-         // This is a local clock-rollback guard, never evidence of ownership.
-         // The old development Keychain trial is deliberately not consulted.
-         clockDefaultsKey = vault.service + "." + trialProductID + ".lastSeen"
-@@ -121,6 +168,7 @@ enum EntitlementPolicy {
-     public func cancelTransactionObservation() {
-         refreshTask?.cancel()
-         if !isExtensionReader { StoreKitTransactionHub.shared.unsubscribe(self) }
-+        lastCompletedScanAt = nil
-         ent
-```
-
-**File**: `Packages/UPicKit/Sources/UPicEngine/NativeTransfer.swift` (modified, +100/-40)
-```diff
-@@ -10,20 +10,34 @@ public struct TransferReceipt: Codable, Sendable {
- 
- /// A URLSession owns file transfers, not the JavaScript VM. Receipts survive process termination.
- public final class NativeTransfer: NSObject, URLSessionDataDelegate, URLSessionTaskDelegate, @unchecked Sendable {
-+    private struct ProgressState {
-+        var lastProgress: Double
-+        var lastReportedAt: ContinuousClock.Instant
-+    }
-+
-     public let identifier: String?
-     private let directory: URL
-+    private let fileActivity: FileRuntimeActivity.Factory
-     private let lock = NSLock()
-     private var buffers: [Int: Data] = [:]
-     private var waiters: [UUID: [CheckedContinuation<TransferReceipt, Never>]] = [:]
-     private var tasks: [UUID: URLSessionUploadTask] = [:]
-     private var completed: [UUID: TransferReceipt] = [:]
-     private var cancellations: Set<UUID> = []
-     private var responseErrors: [Int: String] = [:]
-+    private var progressStates: [UUID: ProgressState] = [:]
-     private var progressHandler: (@Sendable (UUID, Double) -> Void)?
-     private var session: URLSession!
- 
--    public init(directory: URL, identifier: String? = nil, sharedContainerIdentifier: String? = nil) throws {
-+    public convenience init(directory: URL, identifier: String? = nil, sharedContainerIdentifier: String? = nil) throws {
-+        try self.init(directory: directory, identifier: identifier, sharedContainerIdentifier: sharedContainerIdentifier,
-+                      fileActivity: FileRuntimeActivity.begin, protocolClasses: nil)
-+    }
-+
-+    init(directory: URL, identifier: String? = nil, sharedContainerIdentifier: String? = nil,
-+         fileActivity: @escaping FileRuntimeActivity.Factory, protocolClasses: [AnyClass]? = nil) throws {
-         self.directory = directory; self.identifier = identifier
-+        self.fileActivity = fileActivity
-         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
-                                                 attributes: [.posixPermissions: 0o700])
-         try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: directory.path)
-@@ -36,6 +50,7 @@ public final class NativeTransfer: NSObject, URLSessionDataDelegate, URLSessionT
-         configuration.urlCredentialStorage = nil; configuration.urlCache = nil
-         configuration.timeoutIntervalForRequest = 90
-         configuration.timeoutIntervalForResource = 24 * 3600
-+        if let protocolClasses { configuration.protocolClasses = protocolClasses }
-         session = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
-     }
- 
-@@ -60,7 +75,7 @@ public final class NativeTransfer: NSObject, URLSessionDataDelegate, URLSessionT
-             if FileManager.default.fileExists(atPath: receiptURL(id).path) {
-                 try FileManager.default.removeItem(at: receiptURL(id))
-             }
--            completed.removeValue(forKey: id); cancellations.remove(id)
-+            completed.removeValue(forKey: id); cancellations.remove(id); progressStates.removeValue(forKey: id)
-         }
-     }
-     private func receiptURL(_ id: UUID) -> URL { directory.appendingPathComponent(id.uuidString + ".json") }
-@@ -78,42 +93,53 @@ public final class NativeTransfer: NSObject, URLSessionDataDelegate, URLSessionT
-         task?.cancel()
-     }
-     public func upload(id: UUID, request: URLRequest, file: URL) async -> TransferReceipt {
--        await withTaskCancellationHandler {
-+        enum Action {
-+            case resume(TransferReceipt)
-+            case start(URLSessionUploadTask)
-+        }
-+        return await withTaskCancellationHandler {
-             await withCheckedContinuation { continuation in
--                let task: URLSessionUploadTask? = lock.withLock {
-+                let action: Action = lock.withLock {
-                     guard !Task.isCancelled, !cancellations.contains(id) else {
--                        continuation.resume(returning: TransferReceipt(response: nil, error: nil, cancelled: true))
--                        return nil
-+                        return .resume(TransferReceipt(response: nil, error: nil, cancelled: true))
-                     }
-                     if let receipt = completed[id] ?? persistedReceipt(for: id) {
--                        continuation.resume(returning: receipt)
--                        return nil // Reusing an ID requires an explicit forget/retry.
-+                        return .resume(receipt) // Reusing an ID requires an explicit forget/retry.
-                     }
-                     guard tasks[id] == nil else {
--                        continuation.resume(returning: TransferReceipt(response: nil, error: L10n.tr("此任务已有正在运行的传输。"), cancelled: false))
--                        return nil
-+                        return .resume(TransferReceipt(response: nil, error: L10n.tr("此任务已有正在运行的传输。"), cancelled: false))
-                     }
-                     let task = session.uploadTask(with: request, f
-```
-
-**File**: `Packages/UPicKit/Sources/UPicEngine/NoRedirectHTTPClient.swift` (modified, +114/-53)
-```diff
-@@ -2,39 +2,57 @@ import UPicLocalization
- import Foundation
- import UPicDomain
- 
--/// Executes one short-lived HTTP request without following redirects, cookies,
-+/// Executes short-lived HTTP requests without following redirects, cookies,
- /// or shared credential storage. Used for WebDAV MKCOL preflight and remote delete.
-+/// Reuses a shared `URLSession` for default requests so connection pools stay warm.
- final class NoRedirectHTTPClient: NSObject, URLSessionDataDelegate, URLSessionTaskDelegate, @unchecked Sendable {
-     private static let maximumResponseBytes = 2 * 1024 * 1024
--    private let lock = NSLock()
--    private var continuation: CheckedContinuation<PluginResponse, any Error>?
--    private var session: URLSession?
--    private var task: URLSessionDataTask?
--    private var buffer = Data()
--    private var terminalError: (any Error)?
--    private var cancelled = false
-+    static let shared = NoRedirectHTTPClient(protocolClasses: nil, ownsSession: false)
- 
--    static func send(_ request: URLRequest, protocolClasses: [AnyClass]? = nil) async throws -> PluginResponse {
--        try Task.checkCancellation()
--        let client = NoRedirectHTTPClient()
--        return try await withTaskCancellationHandler {
--            try await withCheckedThrowingContinuation { continuation in
--                client.start(request, protocolClasses: protocolClasses, continuation: continuation)
-+    private struct TaskState {
-+        var continuation: CheckedContinuation<PluginResponse, any Error>
-+        var task: URLSessionDataTask
-+        var buffer = Data()
-+        var terminalError: (any Error)?
-+        var cancelled = false
-+        var redirectDenied = false
-+    }
-+
-+    private final class CancellationHandle: @unchecked Sendable {
-+        private let lock = NSLock()
-+        private var cancelled = false
-+        private weak var client: NoRedirectHTTPClient?
-+        private var taskID: Int?
-+
-+        func attach(client: NoRedirectHTTPClient, taskID: Int) -> Bool {
-+            lock.withLock {
-+                if cancelled { return false }
-+                self.client = client
-+                self.taskID = taskID
-+                return true
-             }
--        } onCancel: {
--            client.cancel()
-         }
--    }
- 
--    private func start(_ request: URLRequest, protocolClasses: [AnyClass]?,
--                       continuation: CheckedContinuation<PluginResponse, any Error>) {
--        lock.lock()
--        if cancelled {
--            lock.unlock()
--            continuation.resume(throwing: CancellationError())
--            return
-+        func cancel() {
-+            let target: (NoRedirectHTTPClient, Int)? = lock.withLock {
-+                cancelled = true
-+                guard let client, let taskID else { return nil }
-+                return (client, taskID)
-+            }
-+            if let (client, taskID) = target {
-+                client.cancelTask(id: taskID)
-+            }
-         }
--        self.continuation = continuation
-+    }
-+
-+    private let lock = NSLock()
-+    private let ownsSession: Bool
-+    private var tasks: [Int: TaskState] = [:]
-+    private(set) var session: URLSession!
-+
-+    init(protocolClasses: [AnyClass]? = nil, ownsSession: Bool = true) {
-+        self.ownsSession = ownsSession
-+        super.init()
-         let configuration = URLSessionConfiguration.ephemeral
-         configuration.httpCookieStorage = nil
-         configuration.httpShouldSetCookies = false
-@@ -43,68 +61,111 @@ final class NoRedirectHTTPClient: NSObject, URLSessionDataDelegate, URLSessionTa
-         configuration.timeoutIntervalForRequest = 30
-         configuration.timeoutIntervalForResource = 120
-         if let protocolClasses { configuration.protocolClasses = protocolClasses }
--        let session = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
--        self.session = session
-+        self.session = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
-+    }
-+
-+    static func send(_ request: URLRequest, protocolClasses: [AnyClass]? = nil) async throws -> PluginResponse {
-+        try Task.checkCancellation()
-+        if let protocolClasses {
-+            let client = NoRedirectHTTPClient(protocolClasses: protocolClasses, ownsSession: true)
-+            return try await client.send(request)
-+        }
-+        return try await shared.send(request)
-+    }
-+
-+    func send(_ request: URLRequest) async throws -> PluginResponse {
-+        try Task.checkCancellation()
-+        let cancellation = CancellationHandle()
-+        return try await withTaskCancellationHandler {
-+            try await withCheckedThrowingContinuation { continuation in
-+                start(request, cancellation: cancellation, continuation: continuation)
-+            }
-+        } onCancel: {
-+            cancellation.cancel()
-+        }
-+    }
-+
-+    func invalidate() {
-+        session.invalidateAndCancel()
-+    }
-+
-+    private func start(_ reques
-```
-
-**File**: `Packages/UPicKit/Sources/UPicEngine/RemoteURLDownloader.swift` (modified, +3/-4)
-```diff
-@@ -307,7 +307,9 @@ public enum RemoteURLDownloader {
-                     return true
-                 }
-                 do {
--                    try handle.write(contentsOf: data)
-+                    try autoreleasepool {
-+                        try handle.write(contentsOf: data)
-+                    }
-                     bytesWritten += Int64(data.count)
-                     return false
-                 } catch {
-@@ -332,9 +334,6 @@ public enum RemoteURLDownloader {
-                 var closeError: (any Error)?
-                 if let handle {
-                     do {
--                        if !cancelled && terminalError == nil && error == nil {
--                            try handle.synchronize()
--                        }
-                         try handle.close()
-                     } catch {
-                         closeError = error
-```
-
-**File**: `Packages/UPicKit/Sources/UPicEngine/TemporaryUploadFiles.swift` (modified, +21/-10)
-```diff
-@@ -19,6 +19,13 @@ public enum TemporaryUploadFiles {
-         try writeData(data, filename: filename, checkCancellation: Task.checkCancellation)
-     }
- 
-+    /// Creates a new private `uPicImport-<UUID>` directory managed by `cleanUp(_:)`.
-+    public static func makeStagingDirectory() throws -> URL {
-+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(prefix + UUID().uuidString, isDirectory: true)
-+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
-+        return root
-+    }
-+
-     public static func cleanUp(_ files: [URL]) {
-         for root in Set(files.compactMap(ownedRoot)) { try? FileManager.default.removeItem(at: root) }
-     }
-@@ -40,12 +47,14 @@ public enum TemporaryUploadFiles {
-         return try createFile(filename: name, checkCancellation: checkCancellation) { writer in
-             var remaining = initial.st_size
-             while remaining > 0 {
--                try checkCancellation()
--                let block = try reader.read(upToCount: Int(min(remaining, Int64(blockSize)))) ?? Data()
--                guard !block.isEmpty else { throw UPicError.message(L10n.tr("文件在读取时发生变化，请重新选择。")) }
--                try checkCancellation()
--                try writer.write(contentsOf: block)
--                remaining -= Int64(block.count)
-+                try autoreleasepool {
-+                    try checkCancellation()
-+                    let block = try reader.read(upToCount: Int(min(remaining, Int64(blockSize)))) ?? Data()
-+                    guard !block.isEmpty else { throw UPicError.message(L10n.tr("文件在读取时发生变化，请重新选择。")) }
-+                    try checkCancellation()
-+                    try writer.write(contentsOf: block)
-+                    remaining -= Int64(block.count)
-+                }
-             }
-             var final = stat()
-             guard fstat(descriptor, &final) == 0, final.st_size == initial.st_size,
-@@ -62,10 +71,12 @@ public enum TemporaryUploadFiles {
-         return try createFile(filename: name, checkCancellation: checkCancellation) { writer in
-             var offset = data.startIndex
-             while offset < data.endIndex {
--                try checkCancellation()
--                let end = min(offset + blockSize, data.endIndex)
--                try writer.write(contentsOf: data[offset..<end])
--                offset = end
-+                try autoreleasepool {
-+                    try checkCancellation()
-+                    let end = min(offset + blockSize, data.endIndex)
-+                    try writer.write(contentsOf: data[offset..<end])
-+                    offset = end
-+                }
-             }
-         }
-     }
-```
-
-**File**: `Packages/UPicKit/Sources/UPicEngine/UploadFiles.swift` (modified, +400/-126)
-```diff
-@@ -16,11 +16,13 @@ public enum UploadFiles {
-         public let originalByteCount: Int64
-         public let stagedByteCount: Int64
-         public let md5: String
--        public init(url: URL, originalByteCount: Int64, stagedByteCount: Int64, md5: String) {
-+        public let sha256: String
-+        public init(url: URL, originalByteCount: Int64, stagedByteCount: Int64, md5: String, sha256: String = "") {
-             self.url = url
-             self.originalByteCount = originalByteCount
-             self.stagedByteCount = stagedByteCount
-             self.md5 = md5
-+            self.sha256 = sha256
-         }
-     }
- 
-@@ -33,43 +35,40 @@ public enum UploadFiles {
-     }
- 
-     public static func describe(_ url: URL, name: String) throws -> UploadFileInfo {
--        try Task.checkCancellation()
--        let handle = try FileHandle(forReadingFrom: url)
--        defer { try? handle.close() }
--        var sha = SHA256(), md5 = Insecure.MD5(), size: Int64 = 0
--        while true {
--            try Task.checkCancellation()
--            guard let block = try handle.read(upToCount: 1024 * 1024), !block.isEmpty else { break }
--            try Task.checkCancellation()
--            sha.update(data: block); md5.update(data: block); size += Int64(block.count)
--        }
--        try Task.checkCancellation()
--        return UploadFileInfo(name: name, size: size,
-+        let measured = try measureAndHash(url)
-+        return UploadFileInfo(name: name, size: measured.byteCount,
-             mimeType: mimeType(forExtension: (name as NSString).pathExtension),
--            sha256: sha.finalize().map { String(format: "%02x", $0) }.joined(),
--            md5: md5.finalize().map { String(format: "%02x", $0) }.joined())
-+            sha256: measured.sha256,
-+            md5: measured.md5)
-     }
- 
-     public static func md5(of url: URL) throws -> String {
-         try measureAndHash(url).md5
-     }
- 
--    private static func measureAndHash(_ url: URL) throws -> (byteCount: Int64, md5: String) {
-+    private static func measureAndHash(_ url: URL) throws -> (byteCount: Int64, sha256: String, md5: String) {
-         try Task.checkCancellation()
-         let handle = try FileHandle(forReadingFrom: url)
-         defer { try? handle.close() }
--        var hasher = Insecure.MD5()
-+        var sha = SHA256()
-+        var md5 = Insecure.MD5()
-         var size: Int64 = 0
-         while true {
--            try Task.checkCancellation()
--            guard let block = try handle.read(upToCount: 1024 * 1024), !block.isEmpty else { break }
--            try Task.checkCancellation()
--            hasher.update(data: block)
--            size += Int64(block.count)
-+            let finished: Bool = try autoreleasepool {
-+                try Task.checkCancellation()
-+                guard let block = try handle.read(upToCount: 1024 * 1024), !block.isEmpty else { return true }
-+                try Task.checkCancellation()
-+                sha.update(data: block)
-+                md5.update(data: block)
-+                size += Int64(block.count)
++    private static func secretFieldsAreUpgradeCompatible(from old: [PluginField], to new: [PluginField]) -> Bool {
++        let oldSecrets = old.filter { $0.type == .secret }
++        let newSecrets = new.filter { $0.type == .secret }
++        guard oldSecrets.count == newSecrets.count else { return false }
++        let newByID = Dictionary(uniqueKeysWithValues: newSecrets.map { ($0.id, $0) })
++        for lhs in oldSecrets {
++            guard let rhs = newByID[lhs.id],
++                  lhs.type == rhs.type,
++                  lhs.required == rhs.required,
++                  lhs.defaultValue == rhs.defaultValue,
++                  lhs.credentialRole == rhs.credentialRole,
++                  lhs.multiline == rhs.multiline else {
 +                return false
 +            }
-+            if finished { break }
-         }
-         try Task.checkCancellation()
--        let digest = hasher.finalize().map { String(format: "%02x", $0) }.joined()
--        return (size, digest)
-+        let sha256Digest = sha.finalize().map { String(format: "%02x", $0) }.joined()
-+        let md5Digest = md5.finalize().map { String(format: "%02x", $0) }.joined()
-+        return (size, sha256Digest, md5Digest)
-     }
- 
-     public static func stage(_ source: URL, directory: URL, id: UUID, options: ImageOptions) throws -> URL {
-@@ -108,34 +107,73 @@ public enum UploadFiles {
-               !suffix.contains("/"), !suffix.contains("\\") else { throw UPicError.message(L10n.tr("文件扩展名无效。")) }
-         let filename = id.uuidString + (suffix.isEmpty ? "" : "." + suffix)
-         let destination = directory.appendingPathComponent(filename)
-+        if isOwnedTemporaryFile(source) {
-+            try Task.checkCancellation()
-+            let cloned = filename.withCString { cName in
-+                fclonefileat(descriptor, directoryDescriptor, cName, 0)
-+            }
-+            if cloned == 0 {
-+                do {
-+                    let clonedFD = openat(directoryDescriptor, filename, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)
-+                    if clonedFD >= 0 {
-+                        defer { close(clonedFD) }
-+                        _ = fchmod(clonedFD, 0o600)
-+                    }
-+                    try Task.checkCancellation()
-+                    let output = try transform(destination, options: options, supportedDestinations: supportedDestinations)
-+                    do {
-+                        let measured = try measureAndHash(output)
-+                        let originalBytes = (output == destination) ? measured.byteCount : Int64(attributes.st_size)
-+                        return StagedUploadFile(url: output, originalByteCount: originalBytes,
-+  
-```
-
-**File**: `Packages/UPicKit/Sources/UPicUI/ClipboardImagePayload.swift` (modified, +53/-9)
-```diff
-@@ -92,17 +92,60 @@ public struct ClipboardImagePayload: Sendable, Equatable {
-     private static func isImageType(_ identifier: String) -> Bool {
-         UTType(identifier)?.conforms(to: .image) == true
-     }
-+
-+    /// Formats that may carry multi-frame animation and are not routinely
-+    /// synthesized as static preview fallbacks by AppKit/UIKit alongside JPEG/HEIC.
-+    private static let dedicatedAnimatedTypes: Set<String> = [
-+        UTType.gif.identifier,
-+        "public.heics",
-+        "public.heifs",
-+        UTType.webP.identifier,
-+        "public.avis",
-+    ]
-+
-     private static func priority(for identifier: String) -> Int {
-         switch identifier {
-         case UTType.gif.identifier: 0
-         case UTType.heic.identifier, UTType.heif.identifier, "public.heics", "public.heifs": 10
-         case UTType.jpeg.identifier: 20
-         case UTType.png.identifier: 40
-         case UTType.tiff.identifier: 50
-+        case UTType.image.identifier: 60
-         default: 30
-         }
-     }
- 
-+    /// Ranks advertised pasteboard image UTIs by `priority(for:)` first and
-+    /// materializes only the highest-priority representation (plus any
-+    /// dedicated animation-capable alternative so multi-frame GIF/WebP/HEICS
-+    /// still beats a static poster frame) without eagerly realizing bulky
-+    /// uncompressed TIFF or synthesized PNG previews on the main actor.
-+    static func captureRepresentations(
-+        advertisedTypes: [String],
-+        checkCancellation: () throws -> Void = {},
-+        fetchData: (String) -> Data?
-+    ) throws -> [Representation] {
-+        let ranked = advertisedTypes.enumerated()
-+            .filter { isImageType($0.element) }
-+            .sorted { lhs, rhs in
-+                let lp = priority(for: lhs.element)
-+                let rp = priority(for: rhs.element)
-+                return lp == rp ? lhs.offset < rhs.offset : lp < rp
-+            }
-+        guard let primary = ranked.first else { return [] }
-+        var captured: [Representation] = []
-+        try checkCancellation()
-+        captured.append(Representation(declaredType: primary.element, data: fetchData(primary.element)))
-+        var seenTypes: Set<String> = [primary.element]
-+        for candidate in ranked.dropFirst() {
-+            guard dedicatedAnimatedTypes.contains(candidate.element),
-+                  seenTypes.insert(candidate.element).inserted else { continue }
-+            try checkCancellation()
-+            captured.append(Representation(declaredType: candidate.element, data: fetchData(candidate.element)))
 +        }
-+        return captured
++        return true
 +    }
 +
-     #if os(macOS)
-     /// Synchronous capture of the first image item (or TIFF fallback) from an
-     /// AppKit pasteboard. Safe to invoke inside `NSDraggingDestination.performDragOperation`
-@@ -114,9 +157,10 @@ public struct ClipboardImagePayload: Sendable, Equatable {
++    /// Structural/security field comparison: updating display copy, adding optional non-secret
++    /// non-endpoint fields (e.g. an optional ACL selector), or updating options/defaults on
++    /// non-endpoint fields stays eligible for silent automatic updates; any change to secrets,
++    /// endpointFields, existing field types, field removals, or newly required fields requires approval.
+     private static func fieldsAreUpgradeCompatible(
+         from old: [PluginField],
+         to new: [PluginField],
+         endpointFields: Set<String>
+     ) -> Bool {
+-        guard old.count == new.count else { return false }
+-        for (lhs, rhs) in zip(old, new) {
+-            guard lhs.id == rhs.id,
++        let oldByID = Dictionary(uniqueKeysWithValues: old.map { ($0.id, $0) })
++        let newByID = Dictionary(uniqueKeysWithValues: new.map { ($0.id, $0) })
++        for lhs in old {
++            guard let rhs = newByID[lhs.id],
+                   lhs.type == rhs.type,
+-                  lhs.required == rhs.required,
+-                  lhs.defaultValue == rhs.defaultValue,
+                   lhs.credentialRole == rhs.credentialRole,
+                   lhs.multiline == rhs.multiline else {
+                 return false
+             }
+-            if lhs.type != .text || endpointFields.contains(lhs.id) {
+-                if lhs.options != rhs.options { return false }
++            if lhs.type == .secret || endpointFields.contains(lhs.id) {
++                guard lhs.required == rhs.required,
++                      lhs.defaultValu
+```
+
+**File**: `Packages/UPicKit/Sources/UPicUI/AppModel.swift` (modified, +105/-18)
+```diff
+@@ -124,8 +124,37 @@ public struct ExternalOpenResult {
+     public private(set) var trustedVersionKeys: Set<String> = []
+     public private(set) var automaticUpdatesEnabledIDs: Set<String> = []
+     public private(set) var updateSources: [String: PluginUpdateSource] = [:]
++    public internal(set) var availablePluginUpdates: [String: PluginUpdateOffer] = [:]
++    public private(set) var isCheckingPluginUpdates = false
++    public private(set) var lastAutomaticPluginUpdateHadFailure = false
++    @ObservationIgnored private var activePluginUpdateChecks = 0
+     public private(set) var hasLoadedPluginInventory = false
+     public private(set) var pluginInventoryError: String?
++
++    /// Returns an un-downloaded update offer for `plugin` when newer than its active
++    /// version and not already staged for approval.
++    public func availableUpdate(for plugin: PluginPackage) -> PluginUpdateOffer? {
++        let id = plugin.manifest.id
++        guard let offer = availablePluginUpdates[id],
++              offer.version != plugin.manifest.version,
++              !disabledPlugins.contains(where: { $0.manifest.id == id }),
++              !pendingPlugins.contains(where: { $0.manifest.id == id && $0.manifest.version == offer.version }),
++              !(installedPluginVersions[id] ?? []).contains(where: { $0.manifest.version == offer.version }) else {
++            return nil
++        }
++        return offer
++    }
++
++    /// Deduplicated count of plugins needing user attention (staged updates/untrusted
++    /// versions awaiting approval, or newer versions available while auto-update is off).
++    public var pluginUpdateAttentionCount: Int {
++        var ids = Set(pendingPlugins.map(\.manifest.id))
++        ids.formUnion(untrustedPluginIDs)
++        for plugin in plugins where availableUpdate(for: plugin) != nil {
++            ids.insert(plugin.manifest.id)
++        }
++        return ids.count
++    }
+     public var selectedDestinationID: UUID?
+     public var error: String?
+     var modalErrorPresenterCount = 0
+@@ -833,6 +862,18 @@ public struct ExternalOpenResult {
+                 automaticUpdatesEnabledIDs = overview.automaticUpdatesEnabledIDs
+             }
+             if updateSources != overview.updateSources { updateSources = overview.updateSources }
++            if !availablePluginUpdates.isEmpty {
++                let disabledIDs = Set(overview.disabled.map(\.manifest.id))
++                let activeVersions = Dictionary(uniqueKeysWithValues: overview.current.map { ($0.manifest.id, $0.manifest.version) })
++                availablePluginUpdates = availablePluginUpdates.filter { id, offer in
++                    guard !disabledIDs.contains(id), overview.updateSources[id] != nil else { return false }
++                    if activeVersions[id] == offer.version { return false }
++                    if (overview.installedVersions[id] ?? []).contains(where: { $0.manifest.version == offer.version }) {
++                        return false
++                    }
++                    return true
++                }
++            }
+             if !hasLoadedPluginInventory { hasLoadedPluginInventory = true }
+             if pluginInventoryError != nil { pluginInventoryError = nil }
+         } catch is CancellationError {
+@@ -1246,37 +1287,83 @@ public struct ExternalOpenResult {
+         } catch { self.error = error.localizedDescription; await refresh() }
+     }
+     public func checkAutomaticPluginUpdates() async {
+-        await checkAutomaticPluginUpdates { [catalog] id in
+-            try await catalog.installVerifiedUpdate(for: id)
+-        }
++        await checkAutomaticPluginUpdates(check: { [catalog] id in
++            try await catalog.checkAndApplyAutomaticUpdate(for: id)
++        })
+     }
  
-     @MainActor public static func captureMacSnapshot(from pasteboard: NSPasteboard) -> MacImageSnapshot? {
-         for item in pasteboard.pasteboardItems ?? [] {
--            let representations = item.types.filter { isImageType($0.rawValue) }.map {
--                Representation(declaredType: $0.rawValue, data: item.data(forType: $0))
--            }
-+            let advertised = item.types.map(\.rawValue)
-+            let representations = (try? captureRepresentations(advertisedTypes: advertised) { identifier in
-+                item.data(forType: .init(identifier))
-+            }) ?? []
-             if !representations.isEmpty {
-                 return MacImageSnapshot(representations: representations, fallbackTIFF: nil)
+-    /// The same orchestration accepts an already-downloaded, verified Catalog
+-    /// operation for deterministic tests; the public path always downloads.
++    /// Legacy test seam forwarding single-package install closures into the
++    /// unified automatic update orchestrator.
+     func checkAutomaticPluginUpdates(install: @MainActor (String) async throws -> PluginPackage?) async {
++        await checkAutomaticPluginUpdates(check: { [catalog] id in
++            guard try await catalog.automaticUpdatesEnabled(for: id) else { return .upToDate }
++            if let installed = try await install(id) {
++                return .installed(installed)
++            }
++            return .upToDate
++        })
++    }
++
++    /// Checks every active plugin with a trusted update source. Compatible updates
++    /// activate silently when automatic updates are enabled; permission-changing
++    /// updates are staged untrusted for review; when automatic updates are off,
++    /// available offers are surfaced via `availablePluginUpdates`.
++    func checkAutomaticPluginUpdates(check: @MainActor (String) async throws -> PluginAutomaticUpdateOutcome) async {
++        activePluginUpdateChecks += 1
++        isCheckingPluginUpdates = tr
+```
+
+**File**: `Packages/UPicKit/Sources/UPicUI/PluginManagementModels.swift` (modified, +14/-0)
+```diff
+@@ -165,3 +165,17 @@ enum PluginReviewAuthorization {
+         try await catalog.trustUpdateSource(source)
+     }
+ }
++
++enum PluginUpdateBadgeCopy {
++    static func badgeText(for count: Int) -> String {
++        count > 99 ? "99+" : "\(count)"
++    }
++
++    static func attentionSummary(count: Int) -> String {
++        guard count > 0 else { return "" }
++        if count == 1 {
++            return L10n.tr("1 个插件有可用更新或待确认")
++        }
++        return L10n.tr("\(count) 个插件有可用更新或待确认")
++    }
++}
+```
+
+**File**: `Packages/UPicKit/Sources/UPicUI/PluginsView+Sheets.swift` (modified, +28/-4)
+```diff
+@@ -318,7 +318,7 @@ extension PluginsView {
+                     HStack(alignment: .top, spacing: 14) {
+                         IOSTintedSymbolBadge(symbol: "exclamationmark.shield.fill", color: .orange, size: 44)
+                         VStack(alignment: .leading, spacing: 4) {
+-                            Text(L10n.tr("请逐个核对权限与更新来源，勾选即表示信任对应版本。"))
++                            Text(L10n.tr("核对权限与更新来源后点击信任即可启用。"))
+                                 .font(.subheadline)
+                                 .fixedSize(horizontal: false, vertical: true)
+                             Text(L10n.tr("同一插件一次选择一个版本，未勾选的版本保持待确认。"))
+@@ -328,6 +328,13 @@ extension PluginsView {
+                         }
+                     }
+                     .padding(.vertical, 4)
++                    if batchReview.count >= 2 {
++                        Button(allLatestBatchSelected ? L10n.tr("取消全选") : L10n.tr("全选")) {
++                            toggleSelectAllBatchReview()
++                        }
++                        .disabled(approvingBatch)
++                        .accessibilityIdentifier("plugin.batchReview.toggleAll")
++                    }
+                 }
+                 ForEach(batchReview, id: \.directory) { plugin in
+                     Section {
+@@ -378,8 +385,13 @@ extension PluginsView {
+                     Button(L10n.tr("关闭")) { batchReview = [] }.disabled(approvingBatch)
+                 }
+                 ToolbarItem(placement: .confirmationAction) {
+-                    Button(L10n.tr("信任已核对的 \(reviewedVersions.count) 项")) { trustReviewedPlugins() }
++                    Button(
++                        allLatestBatchSelected && reviewedVersions.count >= 2
++                            ? L10n.tr("全部信任（\(reviewedVersions.count)）")
++                            : L10n.tr("信任已核对的 \(reviewedVersions.count) 项")
++                    ) { trustReviewedPlugins() }
+                         .disabled(reviewedVersions.isEmpty || approvingBatch)
++                        .accessibilityIdentifier("plugin.batchReview.confirm")
+                 }
              }
-@@ -153,13 +197,13 @@ public struct ClipboardImagePayload: Sendable, Equatable {
-             let itemSet = IndexSet(integer: index)
-             let identifiers = (pasteboard.types(forItemSet: itemSet)?.first ?? []).sorted()
-             // The items/value getters can decode encoded GIF/JPEG into UIImage.
--            // Request the original Data for this one item before suspending;
-+            // Request the highest-priority original Data lazily before suspending;
-             // otherwise converting that UIImage loses animation and encoding.
--            var representations: [Representation] = []
--            for identifier in identifiers where isImageType(identifier) {
--                try Task.checkCancellation()
--                let data = pasteboard.data(forPasteboardType: identifier, inItemSet: itemSet)?.first
--                representations.append(Representation(declaredType: identifier, data: data))
-+            let representations = try captureRepresentations(
-+                advertisedTypes: identifiers,
-+                checkCancellation: Task.checkCancellation
-+            ) { identifier in
-+                pasteboard.data(forPasteboardType: identifier, inItemSet: itemSet)?.first
+         }
+@@ -621,7 +633,7 @@ extension PluginsView {
+             DesktopPanelHeader(title: L10n.tr("批量审核插件"), symbol: "checkmark.shield.fill", tint: .orange)
+             ScrollView {
+                 VStack(alignment: .leading, spacing: 14) {
+-                    Text(L10n.tr("请逐个核对权限与更新来源。同一插件一次选择一个版本，未勾选的版本保持待确认。"))
++                    Text(L10n.tr("核对权限与更新来源后点击信任即可启用。同一插件一次选择一个版本，未勾选的版本保持待确认。"))
+                         .font(.callout).foregroundStyle(.secondary)
+                     ForEach(batchReview, id: \.directory) { plugin in
+                         DesktopPanelGroup {
+@@ -657,10 +669,22 @@ extension PluginsView {
              }
-             if !representations.isEmpty { return try await select(from: representations) }
-             // Onl
+             DesktopPanelFooter {
+                 Button(L10n.tr("关闭")) { batchReview = [] }.keyboardShortcut(.cancelAction).disabled(approvingBatch)
++                if batchReview.count >= 2 {
++                    Button(allLatestBatchSelected ? L10n.tr("取消全选") : L10n.tr("全选")) {
++                        toggleSelectAllBatchReview()
++                    }
++                    .disabled(approvingBatch)
++                    .accessibilityIdentifier("plugin.batchReview.toggleAll")
++                }
+                 Spacer()
+-                Button(L10n.tr("信任已核对的 \(reviewedVersions.count) 项")) { trustReviewedPlugins() }
++                Button(
++                    allLatestBatchSelected && reviewedVersions.count >= 2
++                        ? L10n.tr("全部信任（\(reviewedVersions.count)）")
++                        : L10n.tr("信任已核对的 \(reviewedVersions.count) 项")
++                ) { trustReviewedPlugins() }
+                     .buttonStyle(.borderedProminent).tint(UPicTheme.brandAzure)
+                     .disabled(reviewedVersions.isEmpty || approvingBatch)
++                    .accessibilityIdentifier("plugin.batchReview.confirm")
+             }
+         }.background(MacCanvasBackground()).frame(width: 560, height: 480)
+             .interactiveDismissDisabled(approvingBatch)
+```
+
+**File**: `Packages/UPicKit/Sources/UPicUI/PluginsView.swift` (modified, +428/-51)
+```diff
+@@ -26,6 +26,7 @@ struct PluginsView: View {
+     @State var pendingSelection: String?
+     @State var repairTarget: PluginRepairTarget?
+     @State var installationNotice: String?
++    @State var updateCheckNotice: String?
+     @State var optimisticAutomaticUpdates: [String: Bool] = [:]
+     @State var busy: Set<String> = []
+     @State var authorizationLoadError: String?
+@@ -48,6 +49,7 @@ struct PluginsView: View {
+     @State var reviewErrors: [String: String] = [:]
+     @State var reviewNotices: [String: String] = [:]
+     @State var approvingBatch = false
++    @State var updatingAllAvailable = false
+     @State var deactivating: PluginPackage?
+     @State var selectedPlugin: PluginPackage?
+     @State var showingURLInstall = false
+@@ -77,6 +79,61 @@ struct PluginsView: View {
+         })
+     }
+ 
++    private var availableUpdateEntries: [(plugin: PluginPackage, offer: PluginUpdateOffer)] {
++        model.plugins.compactMap { plugin in
++            guard let offer = model.availableUpdate(for: plugin) else { return nil }
++            return (plugin, offer)
++        }
++    }
++
++    func latestReviewCandidateKeys(from candidates: [PluginPackage]) -> Set<String> {
++        var latestByID: [String: PluginPackage] = [:]
++        for plugin in candidates where !unavailableVersions.contains(versionKey(plugin)) {
++            let id = plugin.manifest.id
++            if let existing = latestByID[id] {
++                let isNewer = plugin.manifest.version.compare(existing.manifest.version, options: .numeric) == .orderedDescending
++                if isNewer { latestByID[id] = plugin }
++            } else {
++                latestByID[id] = plugin
++            }
++        }
++        return Set(latestByID.values.map { versionKey($0) })
++    }
++
++    var allLatestBatchSelected: Bool {
++        let latest = latestReviewCandidateKeys(from: batchReview)
++        return !latest.isEmpty && latest.isSubset(of: reviewedVersions)
++    }
++
++    func toggleSelectAllBatchReview() {
++        let latest = latestReviewCandidateKeys(from: batchReview)
++        reviewedVersions = allLatestBatchSelected ? [] : latest
++    }
++
++    private func openBatchReview(preselectAll: Bool) {
++        reviewErrors = [:]
++        batchReview = reviewCandidates
++        reviewedVersions = preselectAll ? latestReviewCandidateKeys(from: reviewCandidates) : []
++    }
++
++    private func activeVersionBeforeUpgrade(for candidate: PluginPackage) -> String? {
++        guard let active = model.plugins.first(where: { $0.manifest.id == candidate.manifest.id }),
++              trusted.contains(versionKey(active)),
++              active.manifest.version != candidate.manifest.version else {
++            return nil
++        }
++        return active.manifest.version
++    }
++
++    private func pendingUpgradeVersion(for plugin: PluginPackage) -> String? {
++        if let staged = reviewCandidates.first(where: {
++            $0.manifest.id == plugin.manifest.id && $0.manifest.version != plugin.manifest.version
++        }) {
++            return staged.manifest.version
++        }
++        return model.availableUpdate(for: plugin)?.version
++    }
++
+     var body: some View {
+         pageContent
+         .fileImporter(
+@@ -157,6 +214,23 @@ struct PluginsView: View {
+                 MacMetadataPill(text: L10n.tr("\(model.plugins.count + model.disabledPlugins.count) 个插件"))
+                     .fixedSize()
+                 Spacer()
++                Button {
++                    checkAllUpdates()
++                } label: {
++                    if model.isCheckingPluginUpdates {
++                        HStack(spacing: 6) {
++                            ProgressView().controlSize(.small)
++                            Text(L10n.tr("正在检查…"))
++                        }
++                    } else {
++                        Label(L10n.tr("检查更新"), systemImage: "arrow.clockwise")
++                    }
++                }
++                .buttonStyle(.bordered)
++                .controlSize(.regular)
++                .fixedSize()
++                .disabled(model.isCheckingPluginUpdates || updatingAllAvailable || installing)
++                .accessibilityIdentifier("plugin.checkAllUpdates")
+                 installMenu
+                     .menuStyle(.button)
+                     .buttonStyle(.borderedProminent)
+@@ -209,7 +283,23 @@ struct PluginsView: View {
+             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+             .background(Color(uiColor: .systemGroupedBackground))
+             .navigationTitle(L10n.tr("插件"))
+-            .toolbar { ToolbarItem(placement: .primaryAction) { installMenu } }
++            .toolbar {
++                ToolbarItemGroup(placement: .primaryAction) {
++                    Button {
++                        checkAllUpdates()
++                    } label: {
++                        if model.isCheckingPluginUpdates {
++                            ProgressView()
++                        } else {
++                          
+```
+
+**File**: `Packages/UPicKit/Sources/UPicUI/PreferencesView.swift` (modified, +15/-1)
+```diff
+@@ -254,9 +254,23 @@ struct PreferencesView: View {
+                 NavigationLink {
+                     PluginsView(model: model).navigationTitle(L10n.tr("插件")).navigationBarTitleDisplayMode(.inline)
+                 } label: {
+-                    settingsRowLabel(L10n.tr("插件"), symbol: "puzzlepiece.extension.fill", color: .indigo)
++                    HStack(spacing: 8) {
++                        settingsRowLabel(L10n.tr("插件"), symbol: "puzzlepiece.extension.fill", color: .indigo)
++                        if model.pluginUpdateAttentionCount > 0 {
++                            Spacer(minLength: 8)
++                            Text(PluginUpdateBadgeCopy.badgeText(for: model.pluginUpdateAttentionCount))
++                                .font(.caption2.weight(.bold).monospacedDigit())
++                                .foregroundStyle(.white)
++                                .padding(.horizontal, model.pluginUpdateAttentionCount > 9 ? 6 : 0)
++                                .frame(minWidth: 20, minHeight: 20)
++                                .background(Color.red, in: Capsule(style: .continuous))
++                                .fixedSize()
++                                .accessibilityHidden(true)
++                        }
++                    }
+                 }
+                 .accessibilityIdentifier("settings.plugins")
++                .accessibilityValue(PluginUpdateBadgeCopy.attentionSummary(count: model.pluginUpdateAttentionCount))
+             }
+ 
+             #if os(iOS)
 ```
 
 ---
 
-### Incident Patch 3: `1041192f` (2026-12-05)
-**Commit Message**: fix(ui): guard monitorCoalesceTask token, cancellation/drain races, and remaining snapshot.preferences reads
+### Incident Patch 2: `a4456636` (2026-12-13)
+**Commit Message**: docs(release): record 2.1.2 (build 140) macOS and iOS App Review submission
 
-**File**: `Packages/UPicKit/Sources/UPicUI/AppModel.swift` (modified, +67/-23)
+**File**: `docs/STATUS.md` (modified, +4/-4)
 ```diff
-@@ -192,6 +192,8 @@ public struct ExternalOpenResult {
+@@ -1,6 +1,6 @@
+ # uPic 工程与发行状态
  
-     @ObservationIgnored private var monitoringTask: Task<Void, Never>?
-     @ObservationIgnored private var monitorCoalesceTask: Task<Void, Never>?
-+    @ObservationIgnored private var monitorCoalesceToken: UUID?
-+    @ObservationIgnored private var activeMonitorFlushTasks: [UUID: Task<Void, Never>] = [:]
-     @ObservationIgnored private var pendingMonitorEvents = PendingMonitorEvents()
-     @ObservationIgnored private var accountObservation: (any NSObjectProtocol)?
-     @ObservationIgnored private var preparationTask: Task<Void, Never>?
-@@ -210,11 +212,14 @@ public struct ExternalOpenResult {
-     @ObservationIgnored private var clipboardGeneration: UUID?
-     @ObservationIgnored internal var monitorCoalesceDelay: Duration = .milliseconds(60)
-     @ObservationIgnored internal var monitorEventStreamsForTesting: (@MainActor () async -> (AsyncStream<LibraryChangeKind>, AsyncStream<Void>))?
-+    @ObservationIgnored internal var shouldRefreshPluginsHookForTesting: (@MainActor () async -> Void)?
-     @ObservationIgnored internal private(set) var refreshCountForTesting = 0
-     @ObservationIgnored internal private(set) var syncStatusRefreshCountForTesting = 0
-     @ObservationIgnored internal private(set) var pluginInventoryRefreshCountForTesting = 0
-     @ObservationIgnored internal private(set) var prepareAutomaticSyncExecutionCountForTesting = 0
-     internal var copiedBatchIDsForTesting: Set<UUID> { copiedBatches }
-+    internal var hasTrackedMonitorCoalesceTaskForTesting: Bool { monitorCoalesceTask != nil }
-+    internal var activeMonitorFlushCountForTesting: Int { activeMonitorFlushTasks.count }
-     public static let groupID = "group.svend.uPic"
+-更新日期：2026-12-11。
++更新日期：2026-12-13。
  
-     public init(bundle: Bundle = .main, directory: URL? = nil, backgroundIdentifier: String? = nil, allowsCloudSync: Bool = true,
-@@ -331,14 +336,23 @@ public struct ExternalOpenResult {
-     }
-     public func stopMonitoring() {
-         monitoringTask?.cancel(); monitoringTask = nil
--        monitorCoalesceTask?.cancel(); monitorCoalesceTask = nil
-+        cancelPendingMonitorFlushes()
-         pendingMonitorEvents = PendingMonitorEvents()
-         resumeForegroundWaiters()
-         entitlements.cancelTransactionObservation()
-         if let accountObservation { NotificationCenter.default.removeObserver(accountObservation) }
-         accountObservation = nil
-     }
+ ## 核心能力
  
-+    private func cancelPendingMonitorFlushes() {
-+        monitorCoalesceTask?.cancel()
-+        monitorCoalesceTask = nil
-+        monitorCoalesceToken = nil
-+        for task in activeMonitorFlushTasks.values {
-+            task.cancel()
-+        }
-+    }
-+
-     /// iOS pauses event refreshes while inactive/backgrounded so App Group file
-     /// locks (`NativePersistence` / `PluginCatalog`) are never acquired mid-suspension
-     /// (`RUNNINGBOARD 0xdead10cc`). macOS and extensions stay active by default.
-@@ -351,32 +365,35 @@ public struct ExternalOpenResult {
-                 enqueueMonitorEvent(foregroundCatchUp: true)
-             }
-         } else if !hasActiveJobs {
--            monitorCoalesceTask?.cancel()
--            monitorCoalesceTask = nil
-+            cancelPendingMonitorFlushes()
-         }
-     }
- 
--    /// Waits for any in-flight `prepareAutomaticSync()` or `refresh()` calls to
--    /// finish and release their file locks before iOS completes a background
--    /// transition assertion.
-+    /// Waits for any in-flight `prepareAutomaticSync()`, monitor flushes, or
-+    /// `refresh()` calls to finish and release their file locks before iOS
-+    /// completes a background transition assertion.
-     public func drainActiveRefresh() async {
-         while !Task.isCancelled {
-             let prep = preparationTask
-+            let flushes = Array(activeMonitorFlushTasks.values)
-             let pending = Array(activeRefreshTasks.values)
--            if prep == nil && pending.isEmpty { break }
-+            if prep == nil && flushes.isEmpty && pending.isEmpty { break }
-             if let prep { await prep.value }
-+            for task in flushes {
-+                await task.value
-+            }
-             for task in pending {
-                 await task.value
-             }
-         }
-     }
- 
--    /// Cancels in-flight sync preparation and refresh work when iOS signals
--    /// background task expiration so locks unwind before process suspension.
-+    /// Cancels in-flight sync preparation, monitor flushes, and refresh work
-+    /// when iOS signals background task expiration so locks unwind before
-+    /// process suspension.
-     public func cancelActiveRefresh() {
-         preparationTask?.cancel()
--        monitorCoalesceTask?.cancel()
--        monitorCoalesceTask = nil
-+        cancelPendingMonitorFlushes()
-         for task in activeRefreshTasks.values {
-             task.cancel()
-         }
-@@ -550,27 +567,37 @@ public struct ExternalOpenResult {
-         if immediate, let existing = monitorCoalesceTask {
-       
+@@ -12,7 +12,7 @@
+ | 原生 AI、MCP 与 CLI（`UPicAutomation`） | 已完成 | macOS 主应用在“设置 → 集成”中融合原生纯 Swift 回环 Streamable HTTP MCP Server（`127.0.0.1` + Bearer 密钥 + Origin/Host 防护 + 授权目录白名单 + 敏感路径硬黑名单 + 三档权限控制 + 审计日志）、AI 客户端一键接入向导（Claude Code / Codex / Cursor / Claude Desktop / VS Code / Cherry Studio / WorkBuddy）与官方 `SKILL.md` 导出；生态仓配套单文件原生 `upic` CLI（Homebrew / Releases）与 `@upic/mcp`（npm 同时提供 `upic` CLI 与 `upic-mcp`），Obsidian / Raycast / Alfred / `upic-upload.sh` 均优先使用 `upic` CLI 或本地服务直传，Apple 快捷指令降为可选备用通道；设计见 [AI、MCP 与 CLI 架构设计](design/ai-mcp-and-cli.md) |
+ | 系统入口与生态集成 | 已完成 | macOS 菜单栏拖拽与缩略图（`⌥ Option` 复制备用格式）、带缩略图与压缩统计的上传完成通知、内置与第三方截图接入、Finder 右键扩展、系统分享、全局快捷键、「设置 → 集成」引导页（一键导入快捷指令、内置/导出 `upic-upload.sh`，以及官方 Obsidian 插件、Raycast 扩展、Alfred 工作流、`upic` CLI 与 `@upic/mcp` [gee1k/uPic-Integrations](https://github.com/gee1k/uPic-Integrations)，[生态集成指南](integrations/README-cn.md)）；iOS / iPadOS 与 macOS 共享 8 项 App Intents（上传/转存/列目标/搜历史/取链接/切默认目标），适配 Siri、Apple Intelligence 与快捷指令 |
+ | iCloud 同步 | 已完成 | 上传目标、偏好与历史跨设备自动同步；原文件与上传队列留在本机 |
+-| 插件系统与 10 个官方插件 | 已完成 | 内置 S3 兼容（`1.1.0`）、OSS（`1.1.0`）、COS（`1.1.0`）、七牛云（`1.1.0`）、GitHub（`1.0.2`）、Imgur（`1.1.1`，支持 `upload.steps` OAuth2 Refresh Token 自动续期与按相册 ID/名称上传）、兰空图床（`1.0.2`）、S.EE（`1.0.2`）、WebDAV（`1.0.2`）、自定义 HTTP（`1.0.2`）（7 个支持远端删除），支持 `config.presets` 多变体与中英文地域下拉、`.upicplugin` 安装与 HTTPS + SHA-256 更新 |
++| 插件系统与 10 个官方插件 | 已完成 | 内置 S3 兼容（`1.2.0`，支持可选对象 ACL 覆盖）、OSS（`1.1.1`）、COS（`1.1.1`）、七牛云（`1.1.1`）、GitHub（`1.0.3`）、Imgur（`1.1.2`，支持 `upload.steps` OAuth2 Refresh Token 自动续期与按相册 ID/名称上传）、兰空图床（`1.0.3`）、S.EE（`1.0.3`）、WebDAV（`1.0.3`）、自定义 HTTP（`1.0.3`）（7 个支持远端删除），支持 `config.presets` 多变体、中英文地域下拉、HTTP/HTTPS 公开访问地址、`.upicplugin` 安装与 HTTPS + SHA-256 更新 |
+ | 中英文双语 | 已完成 | 主应用、全部系统扩展与 10 个官方插件均提供完整中英文资源（`Scripts/check-localization.py` 校验 0 错误） |
+ | StoreKit 商业化 | 已完成 | 7 天免费试用（不自动续费）+ 按平台一次性永久 Pro 解锁；macOS 1.x 老用户自动继承永久 Pro |
+ | 官网与品牌视觉 | 已完成 | 5 张跨平台宣传视觉图（`Brand/Promo/`）与双语官网、支持页、隐私政策（[upic.svend.cc](https://upic.svend.cc/)） |
+@@ -37,5 +37,5 @@ CI（`.github/workflows/ci.yml`）与本地发布前检查：
+ - [x] 上线双语官网、支持页与隐私政策并接入应用内入口。
+ - [x] 完成 TestFlight 构建（macOS Build 133 / iOS Build 134）上传与外部测试分发/提审。
+ - [x] 2.0.0（macOS Build 133 / iOS Build 134）及四项内购商品均已通过审核并正式上架 App Store（`可分发`）。
+-- [x] 完成 2.1.1（macOS Build 138 / iOS Build 138）全量验证、归档上传与商店资料更新：含原生 MCP / `upic` CLI / `upload.steps` 与 Imgur `1.1.1`、`config.presets` 多变体与四大云存储中英文地域下拉、全新 iOS 胶囊表单与双端字段顺序统一、全量 10 个官方插件文案精简与 S.EE 修复、全新品牌化 iOS 灵动岛，以及 macOS `com.apple.security.network.server` 沙盒审核说明与 iOS 4K 产品页创意素材；两端均已撤回未发布的 2.1.0 并提交 2.1.1（Build 138）至 App Review 审核（`WAITING_FOR_REVIEW`，手动发布 `MANUAL`）。
+-- [ ] 等待 Apple App Review 审核通过后手动发布 2.1.1 正式版，随后同步发布 `1.1.0` / `1.0.2` / `1.1.1` 官方插件包至 R2 与 `uPic-Plugins/registry.json`。
++- [x] 完成 2.1.2（macOS Build 140 / iOS Build 140）全量验证、归档上传与商店资料更新：在 2.1.1 全量升级（原生 MCP / `upic` CLI / `upload.steps`、`config.presets` 多变体与地域下拉、全新 iOS 表单、品牌化 iOS 灵动岛）基础上，新增 S3 兼容存储可选对象 ACL 覆盖（默认沿用存储桶权限，R2 预设默认隐藏）、放开各官方插件公开访问地址的 HTTP/HTTPS 支持、优化全部 10 个官方插件文案与 iOS 预览链接自然折行（S3 `1.2.0`、OSS/COS/七牛 `1.1.1`、Imgur `1.1.2`、GitHub/兰空/S.EE/WebDAV/自定义 HTTP `1.0.3`）；两端均已取消/撤回未发布的 2.1.1（Build 138）并同步提交 2.1.2（Build 140）至 App Review 审核（`WAITING_FOR_REVIEW`，手动发布 `MANUAL`）。
++- [ ] 等待 Apple App Review 审核通过并手动发布双端 2.1.2 正式版，随后同步发布 `1.2.0` / `1.1.1` / `1.1.2` / `1.0.3` 官方插件包至 R2 与 `uPic-Plugins/registry.json`。
 ```
 
-**File**: `Packages/UPicKit/Sources/UPicUI/HistoryPreviewView.swift` (modified, +1/-1)
+**File**: `docs/release/app-store-connect.md` (modified, +2/-2)
 ```diff
-@@ -432,7 +432,7 @@ enum HistoryCopyFormatting {
-                 url: record.url,
-                 filename: record.filename,
-                 template: customTemplate,
--                encodeURLPath: model.snapshot.preferences.encodeURLPath,
-+                encodeURLPath: model.preferences.encodeURLPath,
-                 urlSuffix: suffix
-             )
-         }
+@@ -11,7 +11,7 @@
+ | iOS `com.svend.uPic.ios.pro` | 非消耗型，美区 US$4.99／中国大陆 ¥28（国区定向定价），无家庭共享 |
+ | macOS `com.svend.uPic.macos.pro` | 非消耗型，美区 US$7.99／中国大陆 ¥48（国区定向定价），无家庭共享 |
+ 
+-四个内购商品的双语元数据、价格计划、审核备注与未裁剪购买页截图均已随 2.0.0 通过审核并正式上线（macOS / iOS 2.0.0 均已 `可分发`）。当前 2.1.1（macOS Build `138` / iOS Build `138`）已提交 App Review 审核（`WAITING_FOR_REVIEW`，手动发布 `MANUAL`，已撤回未发布的 `2.1.0`）：包含原生 MCP / `upic` CLI、`config.presets` 多变体与中英文地域下拉、重做后的 iOS 表单与全量 10 个官方插件升级（S3/OSS/COS/七牛 `1.1.0`、Imgur `1.1.1`、GitHub/兰空/S.EE/WebDAV/自定义 HTTP `1.0.2`）、全新品牌化 iOS 灵动岛，macOS 保留 `com.apple.security.network.server` 审核备注与 App 沙盒说明，iOS 保留 4K `标题` 与 `搜索结果` 产品页创意素材；未改变现有线上价格。
++四个内购商品的双语元数据、价格计划、审核备注与未裁剪购买页截图均已随 2.0.0 通过审核并正式上线（macOS / iOS 2.0.0 均已 `可分发`）。当前 2.1.2（macOS Build `140` / iOS Build `140`）已提交 App Review 审核（`WAITING_FOR_REVIEW`，手动发布 `MANUAL`，已取消/撤回未发布的 `2.1.1`）：包含原生 MCP / `upic` CLI、`config.presets` 多变体与中英文地域下拉、S3 可选对象 ACL 覆盖与 HTTP/HTTPS 公开访问地址支持、重做后的 iOS 表单与预览链接自然折行、全量 10 个官方插件升级（S3 `1.2.0`、OSS/COS/七牛 `1.1.1`、Imgur `1.1.2`、GitHub/兰空/S.EE/WebDAV/自定义 HTTP `1.0.3`）、全新品牌化 iOS 灵动岛，macOS 保留 `com.apple.security.network.server` 审核备注与 App 沙盒说明，iOS 保留 4K `标题` 与 `搜索结果` 产品页创意素材；未改变现有线上价格。
+ 
+ ## 1. 核对工程对应的 App 身份
+ 
+@@ -22,7 +22,7 @@
+ | Finder Sync 扩展 / 小组件扩展 | `com.svend.uPic.macos.FinderExtension` | `com.svend.uPic.ios.widgets` |
+ | 永久 Pro 商品 ID | `com.svend.uPic.macos.pro` | `com.svend.uPic.ios.pro` |
+ | 新增免费试用商品 ID | `com.svend.uPic.macos.trial7` | `com.svend.uPic.ios.trial7` |
+-| 当前提交市场版本 / Build | `2.1.1` (`138`) | `2.1.1` (`138`) |
++| 当前提交市场版本 / Build | `2.1.2` (`140`) | `2.1.2` (`140`) |
+ | 最低系统 | macOS 26 | iOS / iPadOS 26 |
+ 
+ 项目团队为 `W863J6W8DZ`，两端共享 App Group `group.svend.uPic` 和 CloudKit 容器 `iCloud.com.svend.uPic.ios`。现有 Keychain access group 使用 `$(AppIdentifierPrefix)com.svend.uPic.shared`；发行 profile 中的实际 App ID Prefix 以开发者后台为准，不能只把 Team ID 拼进去。
 ```
 
-**File**: `Packages/UPicKit/Sources/UPicUI/MacConfigurationViews.swift` (modified, +4/-4)
+---
+
+### Incident Patch 3: `8de29f97` (2026-12-13)
+**Commit Message**: chore(release): bump version to 2.1.2 (build 140)
+
+**File**: `project.yml` (modified, +2/-2)
 ```diff
-@@ -35,7 +35,7 @@ struct MacDestinationsView: View {
-     }
- 
-     private var selectedDestinationIsDefault: Bool {
--        selectedID != nil && selectedID == model.snapshot.preferences.defaultDestinationID
-+        selectedID != nil && selectedID == model.preferences.defaultDestinationID
-     }
- 
-     var body: some View {
-@@ -52,7 +52,7 @@ struct MacDestinationsView: View {
-                             let service = StorageService.identify(destination, plugin: model.plugins.first { $0.manifest.id == destination.pluginID })
-                             let state = model.configurationState(for: destination)
-                             let subtitle = summary(for: destination, service: service, state: state)
--                            let isDefault = destination.id == model.snapshot.preferences.defaultDestinationID
-+                            let isDefault = destination.id == model.preferences.defaultDestinationID
-                             let isSelected = selectedID == destination.id
-                             HStack(spacing: 10) {
-                                 MacServiceIconTile(service: service, tileSize: 34, iconSize: 20)
-@@ -274,7 +274,7 @@ struct MacDestinationsView: View {
-     }
-     private func showAvailableTarget(preferred: UUID?) {
-         let id = model.destinations.first(where: { $0.id == preferred })?.id
--            ?? model.destinations.first(where: { $0.id == model.snapshot.preferences.defaultDestinationID })?.id
-+            ?? model.destinations.first(where: { $0.id == model.preferences.defaultDestinationID })?.id
-             ?? model.destinations.first?.id
-         // Keep the current query after saving a matching target. A rename,
-         // cancelled draft or deletion may require revealing its replacement.
-@@ -371,7 +371,7 @@ struct MacPreferencesView: View {
-             loginItem.refresh()
-         }
-         .task(id: model.snapshotGeneration) { await state.load(from: model) }
--        .onChange(of: model.snapshot.preferences) { _, value in
-+        .onChange(of: model.preferences) { _, value in
-             state.applyExternalUpdate(value, model: model)
-         }
-         .onChange(of: state.preferences) { oldValue, value in
+@@ -19,8 +19,8 @@ settings:
+     SWIFT_VERSION: '6.0'
+     DEVELOPMENT_TEAM: W863J6W8DZ
+     CODE_SIGN_STYLE: Automatic
+-    MARKETING_VERSION: 2.1.1
+-    CURRENT_PROJECT_VERSION: 138
++    MARKETING_VERSION: 2.1.2
++    CURRENT_PROJECT_VERSION: 140
+     ENABLE_USER_SCRIPT_SANDBOXING: YES
+     GENERATE_INFOPLIST_FILE: NO
+ packages:
 ```
 
-**File**: `Packages/UPicKit/Sources/UPicUI/OutputTemplateEditor.swift` (modified, +1/-1)
+**File**: `uPic.xcodeproj/project.pbxproj` (modified, +156/-156)
 ```diff
-@@ -502,7 +502,7 @@ struct OutputTemplateEditor: View {
-                 model.error = L10n.tr("资料库已切换，此模板未保存到新账户。")
-                 return
-             }
--            guard model.snapshot.preferences.outputTemplate.utf8.elementsEqual(value.utf8) else { return }
-+            guard model.preferences.outputTemplate.utf8.elementsEqual(value.utf8) else { return }
-             draft = OutputTemplateDraft(saved: value)
-             savedMessage = true
-         }
-```
-
-**File**: `Packages/UPicKit/Tests/UPicUITests/AppModelRefreshLifecycleTests.swift` (modified, +162/-0)
-```diff
-@@ -428,6 +428,168 @@ struct AppModelRefreshLifecycleTests {
-         #expect(model.existingRecord(for: jobs[4]) == nil)
-     }
- 
-+    @Test func rapidForegroundBackgroundCancellationPreservesReplacementTokenAndDrainsSafely() async throws {
-+        let dir = try makeFixtureDirectory()
-+        defer { try? FileManager.default.removeItem(at: dir) }
-+
-+        var libraryContinuation: AsyncStream<LibraryChangeKind>.Continuation?
-+        var catalogContinuation: AsyncStream<Void>.Continuation?
-+        let libraryStream = AsyncStream<LibraryChangeKind> { libraryContinuation = $0 }
-+        let catalogStream = AsyncStream<Void> { catalogContinuation = $0 }
-+
-+        let model = try AppModel(directory: dir, allowsCloudSync: false, entitlementSource: .sharedSnapshot)
-+        model.monitorCoalesceDelay = .milliseconds(10)
-+        model.monitorEventStreamsForTesting = { (libraryStream, catalogStream) }
-+
-+        var hookContinuations: [CheckedContinuation<Void, Never>] = []
-+        defer {
-+            while !hookContinuations.isEmpty {
-+                hookContinuations.removeFirst().resume()
-+            }
-+            libraryContinuation?.finish()
-+            catalogContinuation?.finish()
-+            model.stopMonitoring()
-+        }
-+
-+        await model.prepareAutomaticSync()
-+        await model.start()
-+        try await Task.sleep(for: .milliseconds(50))
-+
-+        model.shouldRefreshPluginsHookForTesting = {
-+            await withCheckedContinuation { continuation in
-+                hookContinuations.append(continuation)
-+            }
-+        }
-+
-+        let baselineRefresh = model.refreshCountForTesting
-+        let baselinePlugins = model.pluginInventoryRefreshCountForTesting
-+
-+        // Trigger flush task1 and wait until it suspends mid-flight before refresh().
-+        catalogContinuation?.yield(())
-+        let waitTask1 = ContinuousClock.now.advanced(by: .seconds(5))
-+        while hookContinuations.count < 1 && ContinuousClock.now < waitTask1 {
-+            try await Task.sleep(for: .milliseconds(10))
-+        }
-+        #expect(hookContinuations.count == 1)
-+        #expect(model.hasTrackedMonitorCoalesceTaskForTesting)
-+        #expect(model.activeMonitorFlushCountForTesting == 1)
-+
-+        // Rapid .inactive -> .active cancels task1 and immediately installs replacement task2.
-+        model.setForegroundActive(false)
-+        model.setForegroundActive(true)
-+        let waitTask2 = ContinuousClock.now.advanced(by: .seconds(5))
-+        while hookContinuations.count < 2 && ContinuousClock.now < waitTask2 {
-+            try await Task.sleep(for: .milliseconds(10))
-+        }
-+        #expect(hookContinuations.count == 2)
-+        #expect(model.activeMonitorFlushCountForTesting == 2)
-+        #expect(model.hasTrackedMonitorCoalesceTaskForTesting)
-+
-+        // Release task1 first so its defer unwinds while task2 is still running.
-+        // Token-guarded cleanup must NOT clobber task2's tracked reference, and
-+        // task1 must exit without touching store/catalog locks.
-+        hookContinuations.removeFirst().resume()
-+        let waitTask1Exit = ContinuousClock.now.advanced(by: .seconds(5))
-+        while model.activeMonitorFlushCountForTesting > 1 && ContinuousClock.now < waitTask1Exit {
-+            try await Task.sleep(for: .milliseconds(10))
-+        }
-+        #expect(model.activeMonitorFlushCountForTesting == 1)
-+        #expect(model.hasTrackedMonitorCoalesceTaskForTesting)
-+        #expect(model.refreshCountForTesting == baselineRefresh)
-+        #expect(model.pluginInventoryRefreshCountForTesting == baselinePlugins)
-+
-+        // Transitioning to background cancels task2, and drainActiveRefresh() must wait
-+        // until task2 finishes unwinding (preventing any post-drain 0xdead10cc DB lock).
-+        model.setForegroundActive(false)
-+        var drainCompleted = false
-+        let drainTask = Task { @MainActor in
-+            await model.drainActiveRefresh()
-+            drainCompleted = true
-+        }
-+        try await Task.sleep(for: .milliseconds(60))
-+        #expect(!drainCompleted)
-+
-+        // Release task2; drain finishes cleanly with zero post-cancellation DB/catalog locks.
-+        hookContinuations.removeFirst().resume()
-+        await drainTask.value
-+        #expect(drainCompleted)
-+        #expect(model.activeMonitorFlushCountForTesting == 0)
-+        #expect(!model.hasTrackedMonitorCoalesceTaskForTesting)
-+        #expect(model.refreshCountForTesting == baselineRefresh)
-+        #expect(model.pluginInventoryRefreshCountForTesting == baselinePlugins)
-+    }
-+
-+    @Test func cancelledRefreshAndCancelActiveRefreshSkipStoreAndCatalogAccess() async throws {
-+        let dir = try makeFixtureDirectory()
-+        defer { try? FileManager.default.removeItem(at: dir) }
-+
-+        var libraryContinuation: AsyncStream<LibraryChangeKind>.Continuation?
-+        var catalogContinuation: AsyncStream<Void>.Continuation?
-+        let libraryStream = AsyncStrea
+@@ -476,240 +476,240 @@
+ 		01F3A5F50A4F481B73A877C0 /* CopyFiles */ = {
+ 			isa = PBXCopyFilesBuildPhase;
+ 			buildActionMask = 2147483647;
+-			dstPath = OfficialPlugins/oss;
++			dstPath = OfficialPlugins/see;
+ 			dstSubfolderSpec = 7;
+ 			files = (
+-				D4E9AEADEAC7FD8FDFFBDFA3 /* locales in CopyFiles */,
+-				B8D4EEC8CB5258C0C6E70C6B /* manifest.json in CopyFiles */,
+-				98FEC1A8FCFF91A8253921E9 /* plugin.js in CopyFiles */,
++				7CC10153A5F43CCAB3435D78 /* locales in CopyFiles */,
++				C4E127D28D39D514C2EA85B9 /* manifest.json in CopyFiles */,
++				45F896E5575B42647FADC5DC /* plugin.js in CopyFiles */,
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
+ 		06657F67CB113AA846D1A098 /* CopyFiles */ = {
+ 			isa = PBXCopyFilesBuildPhase;
+ 			buildActionMask = 2147483647;
+-			dstPath = OfficialPlugins/oss;
++			dstPath = OfficialPlugins/qiniu;
+ 			dstSubfolderSpec = 7;
+ 			files = (
+-				4432887E4DF3E6BA3AABE511 /* locales in CopyFiles */,
+-				671C8F202C2B9F23DA4AC97D /* manifest.json in CopyFiles */,
+-				A273CBA90F92AD380EEB1EBF /* plugin.js in CopyFiles */,
++				3C79C0201B4AD8DA294E99F1 /* locales in CopyFiles */,
++				592594A29F6ED2799EF028C5 /* manifest.json in CopyFiles */,
++				001C070A9057BD243B8BC6B2 /* plugin.js in CopyFiles */,
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
+ 		18481F5CCDA956A0532EE4AD /* CopyFiles */ = {
+ 			isa = PBXCopyFilesBuildPhase;
+ 			buildActionMask = 2147483647;
+-			dstPath = OfficialPlugins/lsky;
++			dstPath = OfficialPlugins/github;
+ 			dstSubfolderSpec = 7;
+ 			files = (
+-				13FE59A57B4B67987705C88F /* locales in CopyFiles */,
+-				064670AB7AEFE57E0F33ABC7 /* manifest.json in CopyFiles */,
+-				E29095EEC9140F354265E3A9 /* plugin.js in CopyFiles */,
++				CFE85C787E3CBF1DB710CD80 /* locales in CopyFiles */,
++				7FA1751D66396C2813972B25 /* manifest.json in CopyFiles */,
++				EEA286D9B4B1B567FBAF3434 /* plugin.js in CopyFiles */,
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
+ 		18E7FD547F417CD632DA3035 /* CopyFiles */ = {
+ 			isa = PBXCopyFilesBuildPhase;
+ 			buildActionMask = 2147483647;
+-			dstPath = OfficialPlugins/github;
++			dstPath = OfficialPlugins/webdav;
+ 			dstSubfolderSpec = 7;
+ 			files = (
+-				31312176C0EA2603233B9E31 /* locales in CopyFiles */,
+-				AE33D71B92A92361396DDA9C /* manifest.json in CopyFiles */,
+-				E499F6682E44F19DC6EC91B1 /* plugin.js in CopyFiles */,
++				069E139C4F8F5A4868D59CEB /* locales in CopyFiles */,
++				10CA5DA15C14F54256317931 /* manifest.json in CopyFiles */,
++				7401BDB3B914D36AF07916EC /* plugin.js in CopyFiles */,
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
+ 		1B32CAD5F0C06035FDEDFE6B /* CopyFiles */ = {
+ 			isa = PBXCopyFilesBuildPhase;
+ 			buildActionMask = 2147483647;
+-			dstPath = "OfficialPlugins/custom-http";
++			dstPath = OfficialPlugins/oss;
+ 			dstSubfolderSpec = 7;
+ 			files = (
+-				14A24A451A6F79C43E79A557 /* locales in CopyFiles */,
+-				CCF24575CB9841638F0485A8 /* manifest.json in CopyFiles */,
+-				EB2D88DDF1F6D154ECADF53C /* plugin.js in CopyFiles */,
++				F2644F50DAB131F697F690C0 /* locales in CopyFiles */,
++				9BD466CB6EF8033C4692D60F /* manifest.json in CopyFiles */,
++				A2DDA33B2B426AF658D751C6 /* plugin.js in CopyFiles */,
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
+ 		1BAB611AF302145B31138C13 /* CopyFiles */ = {
+ 			isa = PBXCopyFilesBuildPhase;
+ 			buildActionMask = 2147483647;
+-			dstPath = OfficialPlugins/imgur;
++			dstPath = OfficialPlugins/qiniu;
+ 			dstSubfolderSpec = 7;
+ 			files = (
+-				22FFC0B22B96B0ECF362E707 /* locales in CopyFiles */,
+-				572FBE9EEF6F0B977CCBB586 /* manifest.json in CopyFiles */,
+-				906956FF6CB01F7332129A71 /* plugin.js in CopyFiles */,
++				A1A126C4284403AEA106A49A /* locales in CopyFiles */,
++				7160BD54534F7AFE6C80424B /* manifest.json in CopyFiles */,
++				D6B041F9D943DB3F9E8464C7 /* plugin.js in CopyFiles */,
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
+ 		2AD4F97F2EB8C1CBC1AEA146 /* CopyFiles */ = {
+ 			isa = PBXCopyFilesBuildPhase;
+ 			buildActionMask = 2147483647;
+-			dstPath = OfficialPlugins/webdav;
++			dstPath = OfficialPlugins/cos;
+ 			dstSubfolderSpec = 7;
+ 			files = (
+-				ABDA90F4B8455CE00EDF9B3B /* locales in CopyFiles */,
+-				5AC00F5986F53DC1505537DB /* manifest.json in CopyFiles */,
+-				3B20063DE332B3F3409EDA61 /* plugin.js in CopyFiles */,
++				67E0216BAC523380768E5E88 /* locales in CopyFiles */,
++				4E961266E1488D39EF4C85DB /* manifest.json in CopyFiles */,
++				8A9BA538763E79FD0B69F132 /* plugin.js in CopyFiles */,
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
+ 		2B60D2538496970FBA016A6A /* CopyFiles */ = {
+ 			isa = PBXCopyFilesBuildPhase;
+ 			buildActionMask = 2147483647;
+-			dstPath = OfficialPlugins/qiniu;
++			dstPath = OfficialPlugins/github;
+ 			dstSubfolderSpec = 7;
+ 			files = (
+-				A1A126C4284403AEA106A49A /* locales in CopyFiles */,
+-				7160BD54534F7AFE6C80424B /* manifest.json in CopyFiles */,
+-				D6B041F9D943DB3F9E8464C7 /* plugin.js in CopyFiles */,
++				
 ```
 
 #### Recent Merged Pull Requests:
@@ -3180,66 +2610,53 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ios,ui): prevent 0xdead10cc background lock crash and History context menu flick
+## X. Add in-app plugin update badges, streamlined official updates, and batch actions
 
 **RULE**:
-When implementing operations in `Apps/iOS/UPicIOSApp.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gee1k/uPic. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Packages/UPicKit/Sources/UPicLocalization/Resources/en.lproj/Localizable.strings`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gee1k/uPic. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bd83fc60`: ios,ui): prevent 0xdead10cc background lock crash and History context menu flicker. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2bf53dd4`: Add in-app plugin update badges, streamlined official updates, and batch actions (2.1.2 Build 141). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Apps/iOS/UPicIOSApp.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Packages/UPicKit/Sources/UPicLocalization/Resources/en.lproj/Localizable.strings`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-            switch value {
-            case .active:
-                delegate.cancelBackgroundDrain()
-                AppEnvironment.model?.setForegroundActive(true)
-                if let model = AppEnvironment.model {
-                    delegate.beginForegroundActivation(model: model)
-            case .inactive:
-                AppEnvironment.model?.setForegroundActive(false)
-            case .background:
-                AppEnvironment.model?.setForegroundActive(false)
-                if let model = AppEnvironment.model {
-                    delegate.beginBackgroundDrain(model: model)
-                }
-            @unknown default:
-                break
-    private var foregroundActivationTask: Task<Void, Never>?
-    private var backgroundDrainTask: Task<Void, Never>?
-    private var backgroundTaskID: UIBackgroundTaskIdentifier = .invalid
-
-    func beginForegroundActivation(model: AppModel) {
-        foregroundActivationTask?.cancel()
-        foregroundActivationTask = Task { @MainActor [weak self] in
-            await model.prepareAutomaticSync()
-            guard !Task.isCancelled else { return }
-            UPicWidgetSnapshotPublisher.shared.publish(from: model)
-            s
+"版本 %@ 已下载，请确认权限后升级" = "Version %@ downloaded. Review permissions to upgrade.";
+"1 个插件有可用更新或待确认" = "1 plugin update or review needed";
+"%@ 个插件有可用更新或待确认" = "%@ plugin updates or reviews needed";
+"正在检查…" = "Checking…";
+"关闭提示" = "Dismiss Notice";
+"待确认更新" = "Review Update";
+"有可用更新" = "Updates Available";
+"全部确认（%@）" = "Approve All (%@)";
+"全部更新（%@）" = "Update All (%@)";
+"全部信任（%@）" = "Trust All (%@)";
+"取消全选" = "Deselect All";
+"核对权限与更新来源后点击信任即可启用。" = "Review permissions and update sources, then trust to enable.";
+"核对权限与更新来源后点击信任即可启用。同一插件一次选择一个版本，未勾选的版本保持待确认。" = "Review permissions and update sources, then trust to enable. Select one version per plugin; unchecked versions remain pending.";
+"可更新 v%@" = "Update v%@";
+"已自动更新 1 个插件。" = "Automatically updated 1 plugin.";
+"已自动更新 %@ 个插件。" = "Automatically updated %@ plugins.";
+"已更新至版本 %@" = "Updated to version %@";
+"已将 %@ 更新至 v%@。" = "Updated %@ to v%@.";
+"已更新 1 个插件。" = "Updated 1 plugin.";
+"已更新 %@ 个插件。" = "Updated %@ plugins.";
+"已更新 1 个插件，另有 1 个插件需要确认权限。" = "Updated 1 plugin; 1 more needs permission approval.";
+"已更新 1 个插件，另有 %@ 个插件需要确认权限。" = "Updated 1 plugin; %@ more need permission approval.";
+"已更新 %@ 个插件，另有 1 个插件需要确认权限。" = "Updated %@ plugins;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-            if value == .active {
-                Task {
-                    await AppEnvironment.model?.prepareAutomaticSync()
-                    if let model = AppEnvironment.model {
-                        UPicWidgetSnapshotPublisher.shared.publish(from: model)
-                    }
-            } else if value == .background, let model = AppEnvironment.model {
-                UPicWidgetSnapshotPublisher.shared.publish(from: model, force: true)
-            if let model = AppEnvironment.model {
-            await AppEnvironment.model?.refresh()
-                UPicWidgetSnapshotPublisher.shared.publish(from: model)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bd83fc60` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2bf53dd4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

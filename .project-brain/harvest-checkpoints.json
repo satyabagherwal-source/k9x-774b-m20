@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T07:39:51.387Z",
+  "last_updated": "2026-12-16T07:58:31.087Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "3048733c10de4552fe6d69fc314ecaf95b4d33cb68ff73c15ab5679a95cc97a5",
-      "verified_at": "2026-12-16T01:54:16.326Z",
+      "content_hash": "aeda5d5d359240b4702c6a1cc280e1dc711747f3ef987d4b313be1b87e8869c4",
+      "verified_at": "2026-12-16T07:58:31.086Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T01:54:16.326Z"
+      "last_updated": "2026-12-16T07:58:31.086Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "9ca2e1d16bea0bd1311dc5db5c7bbe662d2adc11c7cdfbf657d7ed2ff45a57eb",
-      "verified_at": "2026-12-15T05:26:34.802Z",
+      "content_hash": "fc435b618404b472ea633e444f514debe5c9a04374d21ee6072abd28083c26fb",
+      "verified_at": "2026-12-16T07:58:29.270Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T05:26:34.802Z"
+      "last_updated": "2026-12-16T07:58:29.270Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",
@@ -15771,14 +15771,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xhtoken-spark-x2-6-4b",
-      "content_hash": "1f174e10b41e8b816fd33cd48887fbdf0d113b765837badbe0318e8aafe6a07f",
-      "verified_at": "2026-12-08T05:11:52.553Z",
+      "content_hash": "3f4944adeea3ab3cddc61a6562f3effbce75a6c4d53e73670e8c9d2f83305427",
+      "verified_at": "2026-12-16T07:58:18.041Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T05:11:52.553Z"
+      "last_updated": "2026-12-16T07:58:18.041Z"
     },
     "InternScience/Sage-A1.5": {
       "repository": "InternScience/Sage-A1.5",
@@ -21201,14 +21201,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gee1k-upic",
-      "content_hash": "66e287602a275dd978cfb9549d2666206349f3acebc2849debf6dc3c85a05f33",
-      "verified_at": "2026-12-06T02:55:10.343Z",
+      "content_hash": "348ae31f9ece7613bb5967ea5233661646f7f1ad2785b298e60d0d1e8cefc2a9",
+      "verified_at": "2026-12-16T07:58:26.391Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T02:55:10.343Z"
+      "last_updated": "2026-12-16T07:58:26.391Z"
     },
     "openbmb/MiniCPM5-15B-A2.5B": {
       "repository": "openbmb/MiniCPM5-15B-A2.5B",
