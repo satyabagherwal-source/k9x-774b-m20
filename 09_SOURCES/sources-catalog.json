@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "0272daa9",
+    "sourceVersion": "0ec07a61",
     "license": "Apache-2.0",
-    "contentHash": "ec76fc325150f1597e97dc505efe8851ad4013af228eaa57df0c715634fd9f0e",
-    "lastHarvestedAt": "2026-12-16T16:08:48.492Z",
+    "contentHash": "dd7882d2c7442838b1b37a981776ee652ab2f43840b7edef8ee1dff8f20dce80",
+    "lastHarvestedAt": "2026-12-16T17:10:26.227Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5973,10 +5973,10 @@
     "repository": "genkit-ai/genkit",
     "platform": "github",
     "sourceUrl": "https://github.com/genkit-ai/genkit",
-    "sourceVersion": "75630998",
+    "sourceVersion": "87378d65",
     "license": "Apache-2.0",
-    "contentHash": "0fc4e147bb7c8308a4a66cafc26087769e76e8f699ce5574ef38e4e76778282b",
-    "lastHarvestedAt": "2026-12-15T09:11:21.284Z",
+    "contentHash": "483ee9f2b3f09cf2c9c386de848ceaa781d7d4ac112bef25588a764132d96a92",
+    "lastHarvestedAt": "2026-12-16T17:10:25.830Z",
     "learningId": "learn-github-genkit-ai-genkit"
   },
   "guokaigdg-animal-island-ui": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "48190973",
+    "sourceVersion": "998f7d7b",
     "license": "Apache-2.0",
-    "contentHash": "24c8c8858e65da13b4cab0641885ac3a08f732911899b43254c3e35b6ac86917",
-    "lastHarvestedAt": "2026-12-15T13:00:15.871Z",
+    "contentHash": "889c74076077ef046733f200082e78d9ed3f8dcbfe097ed72adceaae51e6202c",
+    "lastHarvestedAt": "2026-12-16T17:10:20.466Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {
@@ -11465,8 +11465,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
     "sourceVersion": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf",
     "license": "Open-Source",
-    "contentHash": "d31c39d37b7b49f5cfe1b8d1c360dbd2872badc1874314399a54a973c821fba5",
-    "lastHarvestedAt": "2026-12-08T13:34:40.712Z",
+    "contentHash": "d8b4efd9927cf09a8ce22b6ec86f48f4b1bc207be28be5f6435fee25027ac40d",
+    "lastHarvestedAt": "2026-12-16T17:10:08.067Z",
     "learningId": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf"
   },
   "liketrek-trek": {

@@ -19469,3 +19469,7 @@
 | `CYCLE-20261216-DXG4` | `2026-12-16T16:53:52.660Z` | `LiquidAI/LFM3-VL-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-vl-2b-learnings.md` | Yes (`67eecb0b...`) |
 | `CYCLE-20261216-E3J8` | `2026-12-16T16:54:00.548Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14446` | Yes (`8f8a42c1...`) |
 | `CYCLE-20261216-E8WB` | `2026-12-16T16:54:07.499Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14447` | Yes (`dd9a750b...`) |
+| `CYCLE-20261216-YU2L` | `2026-12-16T17:10:08.061Z` | `unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings.md` | Yes (`d8b4efd9...`) |
+| `CYCLE-20261216-Z3N0` | `2026-12-16T17:10:20.460Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14448` | Yes (`889c7407...`) |
+| `CYCLE-20261216-Z7S0` | `2026-12-16T17:10:25.824Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14449` | Yes (`483ee9f2...`) |
+| `CYCLE-20261216-Z831` | `2026-12-16T17:10:26.221Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`dd7882d2...`) |

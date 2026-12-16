@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T16:54:20.207Z",
+  "last_updated": "2026-12-16T17:10:34.612Z",
   "total_records": 4221,
   "domains": {
     "A": {
@@ -17300,8 +17300,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "c4c5dad4e09db28234ffbd9c4b5d38957dd2262e2b57927f24c120b256ab4f2c",
-      "created_at": "2026-12-16T13:19:45.696Z"
+      "content_hash": "9bdb69c5b1a53f57e6cbf8117f5dc130325a85c91cb6134ffbbaa719c0449d8a",
+      "created_at": "2026-12-16T17:10:27.227Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -20091,8 +20091,8 @@
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "repository": "genkit-ai/genkit",
-      "content_hash": "3872e32b1d16154f5bd095a9ba188c9e5ec0e4dfa6e6b09e15581dd0ba389fec",
-      "created_at": "2026-12-15T09:11:22.118Z"
+      "content_hash": "58b220948e0cb74080ac226c6e23edd934160abcda5a2100664d8e9891362964",
+      "created_at": "2026-12-16T17:10:26.724Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants",
@@ -23608,8 +23608,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-research-knowledge-intelligence-uns.md",
       "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
-      "content_hash": "9399b0467132158f906cf5ef0ae36f2219dc8271c3f33cb4c3bb8d90461c06f9",
-      "created_at": "2026-12-08T13:34:41.101Z"
+      "content_hash": "d6796f5891a2c0c0c9d90acef4ced4e2394ddde13c053af256d973fd7c5f0277",
+      "created_at": "2026-12-16T17:10:08.488Z"
     },
     "domain_intelligence-architecture-intelligence-tableproapp-tablepro-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tableproapp-tablepro-core-invariants",
@@ -23668,8 +23668,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-learnings-research-knowledge-intell.md",
       "repository": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings",
-      "content_hash": "ba53ee23b5f9661677bc312824d4229f93453d8a8ce39792d1820a112cba4c01",
-      "created_at": "2026-12-08T13:35:02.414Z"
+      "content_hash": "6cf4185b3e795a40d722d6a0e0bade68c860230640f10c1855d4dcb37915cf3a",
+      "created_at": "2026-12-16T17:10:31.137Z"
     },
     "domain_intelligence-architecture-intelligence-tableproapp-tablepro-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tableproapp-tablepro-learnings-core-invariants",
@@ -34901,8 +34901,8 @@
       "title": "Technical Construction Intelligence: genkit-ai-genkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-learnings-technical-construction-intelligence-genkit-ai-genkit-.md",
       "repository": "genkit-ai-genkit-learnings",
-      "content_hash": "d513bbdb0900c3557dc6e29701ffc1a24964ac6971f61796e84517567398e0b0",
-      "created_at": "2026-12-15T09:11:37.166Z"
+      "content_hash": "99383e172b774470ea21cfb8482ba792c8406dd44bad13f4340f31dd608dcfdc",
+      "created_at": "2026-12-16T17:10:34.612Z"
     },
     "domain_intelligence-technical-construction-intelligence-onejs-one-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onejs-one-core-invariants",
@@ -48636,8 +48636,8 @@
       "title": "Architecture Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pingcap-tidb-architecture-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "6096733c639ef1e62014663a3048e690076b91f90787c100432ad022744ce1a8",
-      "created_at": "2026-12-07T18:02:03.856Z"
+      "content_hash": "e78467e9d955759b680186b048084b2973a5a220f963f85368f8b4ddf888b82e",
+      "created_at": "2026-12-16T17:10:21.277Z"
     },
     "domain_intelligence-architecture-intelligence-pingcap-tidb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pingcap-tidb-learnings-core-invariants",
@@ -48645,8 +48645,8 @@
       "title": "Architecture Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pingcap-tidb-learnings-architecture-intelligence-pingcap-tidb-learnings-core-inv.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "4955c2717cd8a7e4c551896e3efef05f992c3ab4ea6e5fc74d7f8e980ddde772",
-      "created_at": "2026-12-07T18:02:39.977Z"
+      "content_hash": "c682faa75695afb0f0257abc82e0e3bf3fbe70b2e9defd77e18dade64aca0ec3",
+      "created_at": "2026-12-16T17:10:32.837Z"
     },
     "domain_intelligence-quality-verification-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sfu-db-connector-x-learnings-core-invariants",

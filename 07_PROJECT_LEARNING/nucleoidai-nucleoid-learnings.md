@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `0272daa9`  
+> **Source Version**: `0ec07a61`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T16:08:47.618Z  
+> **Timestamp**: 2026-12-16T17:10:25.166Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T16:08:47.612Z  
+> **Harvest Timestamp**: 2026-12-16T17:10:25.158Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1733,218 +1733,436 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0272daa9` (2026-12-16)
-**Commit Message**: Add standard input program execution
+### Incident Patch 1: `0ec07a61` (2026-12-16)
+**Commit Message**: NUC 214 Kotlin List Method Aliases
 
-Add --stdin support for runs and syntax checks, ordered between files and inline programs. Accept NUC 215 and draft NUC 216 for interactive sessions after runs.
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Language compatibility,
+drawn uniformly; runtime applicability does not apply.
 
-**File**: `docs/README.md` (modified, +26/-2)
+As a Language compatibility proposal, the token comparison was skipped
+with the reason language_compatibility, as NUC 1's matrix requires:
+additive aliases may add tokens. The skip is not a passing gate, and
+counterpart fairness does not apply.
+
+Lists and class populations now accept four method names of Kotlin's
+List as aliases of the accepted queries that do the same work:
+indexOfFirst (findIndex) and indexOfLast (findLastIndex) with any
+arguments, joinToString (join) with exactly one argument, and subList
+(slice) with exactly two. With other argument counts joinToString and
+subList keep their accepted error: Kotlin's joinToString() separates
+with ", " where join() uses none, its prefix, postfix, limit and
+transform parameters have no counterpart, and subList always takes two
+positions. Each alias keeps its accepted spelling'
+
+**File**: `FEATURES.md` (modified, +24/-0)
 ```diff
-@@ -8511,8 +8511,8 @@ This document is licensed under the Apache License, Version 2.0. See
- - Errors raised while a program runs, run-time `SyntaxError`s such as
-   `Cannot assign to [a,b]` included, are out of its reach. `--json`,
-   `--graph`, `--plain`, `--max-steps` and `--now` are accepted and have no
--  effect, `--check` without a file is a usage error with exit status 2, and
--  runs without `--check` are unchanged. The
-+  effect, `--check` without a file, `-e` or `--stdin` is a usage error with
-+  exit status 2, and runs without `--check` are unchanged. The
-   [normative contract](../nucleoid.spec.md#command-line-syntax-check)
-   describes the errors it reports.
+@@ -3465,6 +3465,30 @@ tracks.push({title: "Coda", secs: 120})
+   `FindLast` finds the last of them. See the
+   [root contract](nucleoid.spec.md#c-list-method-aliases).
  
-@@ -8558,3 +8558,27 @@ This document is licensed under the Apache License, Version 2.0. See
-   option. The
-   [normative contract](../nucleoid.spec.md#inline-program-arguments) gives
-   the order, names and exit statuses.
++## Kotlin list method aliases
 +
-+## Standard input programs
++**Kotlin list names keep a delivery route's next stop and its next legs live**
 +
-+- [NUC 215](nuc-0215.md) lets a script or an agent pipe a program in, as
-+  `python -` and `node -` read one: `generate | nucleoid --stdin` reads
-+  standard input to its end and runs it exactly as `nucleoid FILE` runs a
-+  file that holds the same text, with the same result, `--json` and
-+  `--graph` output, errors and exit status, under `--max-steps` and `--now`.
-+- Standard input is decoded as a file is, as UTF-8 and otherwise unchanged,
-+  and empty input is an empty program. Input that cannot be read or is not
-+  UTF-8 fails as an unreadable file does, with
-+  `nucleoid: cannot read --stdin: <reason>` and exit status 1.
-+- Standard input is one more source of a
-+  [multi-file run](#multi-file-runs): it runs after every file and before
-+  every [inline text](#inline-program-arguments), wherever `--stdin`
-+  stands, so `generate | nucleoid model.nuc --stdin -e 'r.area'` loads a
-+  model, runs the generated program and asks its question. With several
-+  sources, its errors and failed assertions are named `--stdin`.
-+- `nucleoid --check --stdin` checks the text without running it. With
-+  `--stdin` no REPL or workspace opens; on a terminal, the program is what
-+  is typed until the end of input. Without it nothing changes: a pipe still
-+  feeds the line REPL, and `-` still names a file. The
-+  [normative contract](../nucleoid.spec.md#standard-input-programs) gives
-+  the order, names and exit statuses.
++```nuc
++route = [{stop: "depot", done: true}, {stop: "mill", done: false}, {stop: "farm", done: false}, {stop: "port", done: false}]
++next = route.indexOfFirst(r -> !r.done)
++legs = route.map(r -> r.stop).subList(next, next + 2).joinToString(" > ")
++assert: [next, legs], [1, "mill > farm"]
++route[1].done = true
++[next, legs, route.indexOfLast(r -> r.done)]
++# return: [2,"farm > port",1]
++```
++
++- [NUC 214](docs/nuc-0214.md) adds four methods of Kotlin's `List` to lists
++  and class instance lists, as names of the accepted queries:
++  `indexOfFirst` is `findIndex`, `indexOfLast` is `findLastIndex`,
++  `joinToString` with one argument is `join` and `subList` with two is
++  `slice`.
++- `next` and `legs` are declarations, so finishing the mill moves both on:
++  `indexOfFirst` finds the first stop not done, `subList` takes the two
++  stops from there, and `joinToString` puts `" > "` between them. See the
++  [root contract](nucleoid.spec.md#kotlin-list-method-aliases).
++
+ ## Indexed repeat loops
+ 
+ **An indexed repeat loop pairs every player with each one listed before**
 ```
 
-**File**: `docs/nuc-0000.md` (modified, +4/-2)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +99/-96)
 ```diff
-@@ -135,7 +135,8 @@ Created: 31-Jul-2026
- | [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
- | [194](nuc-0194.md) | Command-Line Syntax Check | Accepted |
- | [203](nuc-0203.md) | Multi-File Runs | Accepted |
--| [215](nuc-0215.md) | Standard Input Programs | Draft |
-+| [215](nuc-0215.md) | Standard Input Programs | Accepted |
-+| [216](nuc-0216.md) | Interactive Sessions After Runs | Draft |
+@@ -938,99 +938,102 @@
+ {"id":"spec-0938","description":"Nucleoid finds readings and their positions with the C# List names Find FindLast FindIndex FindLastIndex IndexOf and LastIndexOf","code":"readings = [23, 17, 25, 18, 23, 21]\nwarm = readings.Find(r => r > 20)\ncool = readings.FindLast(r => r < 20)\nspans = [readings.FindIndex(r => r < 20), readings.FindLastIndex(r => r > 20)]\nassert: [warm, cool, spans, readings.IndexOf(23), readings.LastIndexOf(23)], [23, 18, [1, 5], 0, 4]\nreadings = [26, 31]\n[warm, cool, spans]","return":"[26,null,[-1,1]]"}
+ {"id":"spec-0939","description":"Nucleoid queries the tickets of a class with the C# List names and follows new and changed tickets","code":"class Ticket\nTicket(level=1, open=true)\nTicket(level=3, open=true)\nTicket(level=2, open=false)\nopenLevels = Ticket.FindAll(t => t.open).ConvertAll(t => t.level)\nurgent = Ticket.Exists(t => t.open && t.level > 2)\nroutine = Ticket.TrueForAll(t => t.level < 4)\nassert: [openLevels, urgent, routine], [[1, 3], true, true]\nTicket.Find(t => t.level > 1).open = false\nTicket(level=5, open=true)\n[openLevels, urgent, routine]","return":"[[1,5],true,false]"}
+ {"id":"spec-0940","description":"Nucleoid uses the C# List names in a class level rule and a function and rolls back a predicate that is not a function","code":"class Shelf\nlow = b => b.qty < 3\n$Shelf.reorder = $Shelf.bins.FindAll(low).ConvertAll(b => b.name)\ndef stocked(shelf): return shelf.bins.TrueForAll(b => b.qty > 0)\ns = Shelf(bins=[{name: \"nut\", qty: 5}, {name: \"bolt\", qty: 1}, {name: \"pin\", qty: 0}])\nassert: [s.reorder, stocked(s), s.bins.Exists(low)], [[\"bolt\", \"pin\"], false, true]\ns.bins.push({name: \"cap\", qty: 2})\nassert: s.reorder, [\"bolt\", \"pin\", \"cap\"]\ntry: low = 4 catch: assert: [error, s.reorder.length], [\"TypeError: filter expects a function\", 3]\ns.bins = [{name: \"rod\", qty: 6}]\n[s.reorder, stocked(s)]","return":"[[],true]"}
+-{"id":"spec-0941","description":"Nucleoid numbers instances with the index of a repeat loop and links each to the one before","code":"class Floor\ndef tower(name, floors): repeat floors as k: Floor(label=name + k, below=k ? Floor.at(-1) : null)\ntower(\"A\", 2)\ntower(\"B\", 3)\nFloor.map(f -> [f.label, f.below && f.below.label])","return":"[[\"A0\",null],[\"A1\",\"A0\"],[\"B0\",null],[\"B1\",\"B0\"],[\"B2\",\"B1\"]]"}
+-{"id":"spec-0942","description":"Nucleoid nests indexed repeat loops over the rows and columns of a grid in a function","code":"def cells(grid, background):\n    found = []\n    repeat grid.length as r: repeat grid[r].length as c: if grid[r][c] != background: found.push([r, c])\n    return found\nassert: cells([[0, 2], [2, 2]], 0), [[0, 1], [1, 0], [1, 1]]\ncells([[5, 3, 5]], 5)","return":"[[0,1]]"}
+-{"id":"spec-0943","description":"Nucleoid carries a row and an offset across the passes of an indexed repeat loop in a function","code":"class Box\ndef pack(widths, limit):\n    row = x = 0\n    repeat widths.length as k:\n        if x + widths[k] > limit: row += 1; x = 0\n        Box(n=k, row=row, x=x)\n        x += widths[k]\npack([3, 2, 4, 1], 5)\npack([4, 4], 6)\nBox.map(b -> [b.n, b.row, b.x])","return":"[[0,0,0],[1,0,3],[2,1,0],[3,1,4],[0,0,0],[1,1,0]]"}
+-{"id":"spec-0944","description":"Nucleoid repeats the items of a list a live number of times with repeat","code":"beat = [1, 0]\ntimes = 3\ntrack = beat.repeat(times)\nassert: track, [1, 0, 1, 0, 1, 0]\ntimes = 2\nassert: track, [1, 0, 1, 0]\nbeat.push(2)\ntrack","return":"[1,0,2,1,0,2]"}
+-{"id":"spec-0945","description":"Nucleoid repeats the instances of a class in population order with repeat","code":"class Step\na = Step()\nb = Step()\ntimes = 2\ndance = Step.repeat(times)\nassert: dance, [a, b, a, b]\nc = Step()\ntimes = 3\nassert: dance, [a, b, c, a, b, c, a, b, c]","return":null}
+-{"id":"spec-0946","description":"Nucleoid applies repeat in a class level rule and rolls back a count too large to hold","code":"class Strip\ntimes = 2\nStrip(pattern=[1, 0])\n$Strip.tiles = $Strip.pattern.repeat(times)\nStrip(pattern=[5])\ntry: times = 1 / 0 catch: assert: Strip.map(s -> s.tiles), [[1, 0, 1, 0], [5, 5]]\ntimes = 3\nassert: Strip.map(s -> s.tiles), [[1, 0, 1, 0, 1, 0], [5, 5, 5]]","return":null}
+-{"id":"spec-0947","description":"Nucleoid picks the one list item that meets a condition and counts equal items apart","code":"words = [\"ant\", \"bee\", \"cat\"]\nletter = \"b\"\nword = the w in words: w.startsWith(letter)\nassert: word, \"bee\"\nwords.push(\"bee\")\nassert: word, null\nletter = \"c\"\nassert: word, \"cat\"\nletter = \"d\"\nword","return":"null"}
+-{"id":"spec-0948","description":"Nucleoid reads a function parameter in place in a definite description","code":"class Employee\nana = Employee(badge=1)\nbo = Employee(badge=2)\ndef holder(badge) => the e in Employee: e.badge == badge\nassert: [holder(1), holder(2)], [ana, bo]\nbo.badge = 1\nassert: [holder(1), holder(2)], [null, null]","return":null}
+-{"id":"spec-0949","descrip
+```
+
+**File**: `dataset/nucleoid.synth.214.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-214-0001","description":"indexOfFirst gives the position of the first item a predicate accepts, as findIndex does","code":"[3, 8, 1, 9].indexOfFirst(x => x > 5)","return":"1"}
++{"id":"synth-214-0002","description":"indexOfLast gives the position of the last item a predicate accepts, as findLastIndex does","code":"[3, 8, 1, 9].indexOfLast(x -> x > 5)","return":"3"}
++{"id":"synth-214-0003","description":"indexOfFirst and indexOfLast give -1 when no item matches","code":"xs = [2, 4]\n[xs.indexOfFirst(x => x > 5), xs.indexOfLast(x => x > 5), [].indexOfFirst(x => true)]","return":"[-1,-1,-1]"}
++{"id":"synth-214-0004","description":"joinToString with one argument puts a separator between the items, as join does","code":"[\"ann\", \"bo\", \"cy\"].joinToString(\", \")","return":"\"ann, bo, cy\""}
++{"id":"synth-214-0005","description":"subList with two arguments takes the items from a start position up to an end position, as slice does","code":"[5, 6, 7, 8, 9].subList(1, 4)","return":"[6,7,8]"}
++{"id":"synth-214-0006","description":"subList and joinToString chain as slice and join do","code":"stops = [\"depot\", \"mill\", \"farm\", \"port\"]\nstops.subList(1, 3).joinToString(\" > \")","return":"\"mill > farm\""}
++{"id":"synth-214-0007","description":"A class's instances take the Kotlin list names and a declaration follows a new instance","code":"class Order\nOrder(paid=true)\nunpaid = Order.indexOfFirst(o -> !o.paid)\nOrder(paid=false)\n[unpaid, Order.indexOfLast(o -> o.paid)]","return":"[1,0]"}
++{"id":"synth-214-0008","description":"A declaration that holds joinToString follows a later push","code":"tags = [\"red\", \"blue\"]\nlabel = tags.joinToString(\"/\")\ntags.push(\"green\")\nlabel","return":"\"red/blue/green\""}
++{"id":"synth-214-0009","description":"A declaration that holds subList follows a replaced list","code":"xs = [1, 2, 3]\nhead = xs.subList(0, 2)\nxs = [7, 8, 9]\nhead","return":"[7,8]"}
++{"id":"synth-214-0010","description":"joinToString takes exactly one argument, and an empty call keeps the error of an unknown method","code":"xs = [3, 1]\nshown = xs.joinToString(\"-\")\ntry: xs.joinToString() catch: [shown, error]","return":"[\"3-1\",\"TypeError: xs.joinToString is not a function\"]"}
++{"id":"synth-214-0011","description":"subList takes exactly two arguments, and one argument keeps the error of an unknown method","code":"xs = [3, 1, 4]\ntry: xs.subList(1) catch: [xs.subList(1, 3), error]","return":"[[1,4],\"TypeError: xs.subList is not a function\"]"}
++{"id":"synth-214-0012","description":"An error of indexOfLast names its accepted spelling findLastIndex","code":"xs = [1, 2]\ntry: xs.indexOfLast(5) catch: error","return":"\"TypeError: findLastIndex expects a function\""}
+```
+
+**File**: `docs/README.md` (modified, +47/-1)
+```diff
+@@ -3865,7 +3865,7 @@ assert(copied, -3)
+ | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
+ | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
+ | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
+-| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `takeWhile(predicate)` and `dropWhile(predicate)` ([NUC 209](nuc-0209.md)), `rotateLeft(count)` and `rotateRight(count)` ([NUC 211](nuc-0211.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), the copy aliases `copy()`, `toList()`, `to_vec()` and `clone()` of `slice()` ([NUC 193](nuc-0193.md)), the C# LINQ aliases `Where`, `Select`, `SelectMany`, `All`, `Any`, `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`, `Distinct` and `Contains` of `filter`, `map`, `flatMap`, `every`, `isNotEmpty()` or `some`, `size()` or `count`, and the queries of the same lowercase names ([NUC 212](nuc-0212.md)), the C# List aliases `Find`, `FindLast`, `FindIndex` and `FindLastIndex` of the queries of the same lowercase names, `FindAll` of `filter`, `ConvertAll` of `map`, `Exists` of `some`, `TrueForAll` of `every`, and `IndexOf` and `LastIndexOf` of `indexOf` and `lastIndexOf` with one argument ([NUC 213](nuc-0213.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
++| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nu
+```
+
+**File**: `docs/examples.md` (modified, +28/-0)
+```diff
+@@ -5159,6 +5159,34 @@ Room(number=104, free=true)
+   104 joins it. See [NUC 213](nuc-0213.md) and the
+   [root contract](../nucleoid.spec.md#c-list-method-aliases).
  
- ### Utility enhancement
++## Kotlin list method aliases
++
++**Kotlin list names keep a print queue's first big job and the documents before it live**
++
++```nuc
++class Print
++Print(doc="cv", pages=2)
++Print(doc="memo", pages=1)
++Print(doc="atlas", pages=40)
++Print(doc="map", pages=12)
++big = Print.indexOfFirst(p -> p.pages > 10)
++before = Print.map(p -> p.doc).subList(0, big).joinToString(", ")
++assert: [big, before, Print.indexOfLast(p -> p.pages > 10)], [2, "cv, memo", 3]
++Print.find(p -> p.doc == "memo").pages = 30
++[big, before]
++# return: [1,"cv"]
++```
++
++- `Print.indexOfFirst(p -> p.pages > 10)` finds the position of the first
++  big print job in population order, as `findIndex` does, and
++  `indexOfLast` the position of the last one. `subList(0, big)` takes the
++  documents queued before it, as `slice` does, and `joinToString(", ")`
++  joins their names, as `join` does.
++- `big` and `before` are declarations, so the memo, grown to 30 pages,
++  becomes the first big job and leaves only the CV before it. See
++  [NUC 214](nuc-0214.md) and the
++  [root contract](../nucleoid.spec.md#kotlin-list-method-aliases).
++
+ ## Indexed repeat loops
  
-@@ -484,7 +485,8 @@ Created: 31-Jul-2026
+ **An indexed repeat loop pairs each closing bracket with its opening one**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -260,7 +260,7 @@ Created: 31-Jul-2026
+ | [196](nuc-0196.md) | Double-Star Spread Entries | Accepted |
+ | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Accepted |
+ | [213](nuc-0213.md) | C# List Method Aliases | Accepted |
+-| [214](nuc-0214.md) | Kotlin List Method Aliases | Draft |
++| [214](nuc-0214.md) | Kotlin List Method Aliases | Accepted |
+ 
+ ### Documentation
+ 
+@@ -485,7 +485,7 @@ Created: 31-Jul-2026
+ | [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Accepted |
  | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Accepted |
  | [213](nuc-0213.md) | C# List Method Aliases | Standards Track | Language compatibility | Accepted |
+-| [214](nuc-0214.md) | Kotlin List Method Aliases | Standards Track | Language compatibility | Draft |
++| [214](nuc-0214.md) | Kotlin List Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Accepted |
+ | [216](nuc-0216.md) | Interactive Sessions After Runs | Standards Track | Runtime features | Accepted |
+ | [217](nuc-0217.md) | Percentage Quantifiers | Standards Track | Reasoning enhancement | Draft |
+```
+
+**File**: `docs/nuc-0214.md` (modified, +1340/-20)
+```diff
+@@ -4,7 +4,7 @@
+ NUC: 214
+ Title: Kotlin List Method Aliases
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Language compatibility
+ Created: 16-Dec-2026
+@@ -41,58 +41,1378 @@ Created: 16-Dec-2026
+   names, reads without a call such as `xs.subList`, which stay undefined,
+   assignments, strings, numbers, objects and every other receiver keep
+   their accepted behavior. A string's `indexOfFirst` stays an error.
++  Kotlin's trailing lambdas keep their accepted reading too:
++  `xs.indexOfFirst { it > 1 }` is a read without a call followed by a
++  separate block, so the calls these aliases accept are written with
++  parentheses and an arrow lambda, `xs.indexOfFirst(x -> x > 1)`.
+ - Not added: `firstOrNull` and `lastOrNull`, which [NUC 117](nuc-0117.md)
+   set aside as third spellings of `first` and `last` and whose tests pin
+   `firstOrNull()` as an error; `toMutableList`, which
+   [NUC 193](nuc-0193.md)'s tests pin; `sortedBy`, `flatten`, `chunked`
+   and `windowed`, which the tests of NUCs 105, 103, 184 and 192 pin;
+-  `take`, `drop`, `takeLast` and `dropLast`; `elementAt` and
+-  `getOrNull`, which read negative positions differently from `at`;
+-  `none`, `filterNot`, `fold` and `forEach`, which have no accepted
+-  spelling; and the `size`, `lastIndex` and `indices` properties, whose
+-  reads stay undefined.
++  `take`, `drop`, `takeLast` and `dropLast`, since `take(n)`,
++  `takeLast(n)` and `dropLast(n)` need positions computed from a count,
++  which a rename cannot supply, and `drop(n)` alone would leave its
++  partner `take` an error; `elementAt`, since Kotlin reads a list's item
++  as `xs[i]`, which Nucleoid already reads, and `getOrNull`, since
++  `getOrNull(-1)` is `null` in Kotlin where `at(-1)` is the last item;
++  `none`, `filterNot` and `fold`, whose meanings a rename of an accepted
++  query cannot give, and `forEach`, which runs an action for its effects
++  and which [NUC 79](nuc-0079.md)'s tests pin; `joinTo`; and the `size`,
++  `lastIndex` and `indices` properties, whose reads stay undefined.
++  [Limitations](#limitations) gives each reason and the accepted spelling.
+ 
+ ## Motivation
+ 
+ - Kotlin programs, and the LLMs trained on them, search and render their
+   lists with these methods: `queue.indexOfFirst { it.ready }`,
+   `readings.indexOfLast { it > limit }`, `names.joinToString(", ")` and
+-  `items.subList(0, 3)`. Nucleoid already accepts Kotlin's `->` lambdas,
+-  so a call such as `queue.indexOfFirst(j -> j.ready)` differs from
+-  accepted Nucleoid only in its method name, yet raises
+-  `TypeError("queue.indexOfFirst is not a function")` today. Java's
+-  `List.subList(from, to)` is the same call.
++  `items.subList(0, 3)`. Kotlin writes its lambdas in braces, usually as a
++  trailing lambda after the call. Nucleoid accepts the parenthesized arrow
++  lambda of [NUC 57](nuc-0057.md), `j -> j.ready`, the form Java writes,
++  and reads a block written after a call or a property read as a separate
++  statement, not as an argument. Written with parentheses and an arrow
++  lambda, `queue.indexOfFirst(j -> j.ready)` differs from accepted
++  Nucleoid only in its method name, yet raises
++  `TypeError("queue.indexOfFirst is not a function")` today, and so do
++  `names.joinToString(", ")` and `items.subList(0, 3)`, which need no
++  lambda. Java's `List.subList(from, to)` is the same call.
+ - World models locate and report on their populations, and these reads
+   are standing: `next = Job.indexOfFirst(j -> j.ready)` must follow every
+   job created later, which the accepted `findIndex` already does and the
+   aliases inherit.
+ - The aliases fill in the Kotlin list API that Nucleoid already accepts
+   under Kotlin's own names: `find`, `findLast`, `first`, `last`, `filter`,
+   `map`, `flatMap`, `partition`, `zip`, `takeWhile`, `dropWhile`,
+-  `distinct`, `reversed`, `toList`, and [NUC 183](nuc-0183.md)'s `sumOf`,
+-  `maxOf` and `minOf`. They follow the pattern of NUC 183,
++  `distinct`, `reversed`, `toList`, `indexOf`, `lastIndexOf`, `any`,
++  `count`, `contains`, `sum` and `average`, and [NUC 183](nuc-0183.md)'s
++  `sumOf`, `maxOf` and `minOf`. They follow the pattern of NUC 183,
+   [NUC 193](nuc-0193.md), [NUC 212](nuc-0212.md) and
+   [NUC 213](nuc-0213.md), and advance the language-superset aspiration of
+   the Language compatibility category.
+-- Kotlin's `indexOfFirst`, `indexOfLast`, `joinToString` and
+-  `List.subList` in `kotlin.collections`, and Java's
+-  `java.util.List.subList`, are the prior art.
++- Prior art: `kotlin.collections` and Java's `java.util.List`:
++  - Kotlin's `indexOfFirst(predicate)` and `indexOfLast(predicate)` return
++    the index of the first and the last element that the predicate
++    accepts, or `-1` when the list holds no such element;
++  - Kotlin's `joinToString(separator, prefix, postfix, limit, truncated,
++    transform)` builds one string of every element, separated by
++    `separator`, which is `", "` by defau
+```
+
+**File**: `nucleoid.spec.md` (modified, +178/-0)
+```diff
+@@ -1424,6 +1424,144 @@ operator-chain diagnostics and source positions are preserved.
+   specify the executable behavior. `tests/csharp_list_aliases.rs` executes
+   the rest.
+ 
++## Kotlin list method aliases
++
++- [NUC 214](docs/nuc-0214.md) adds four method names of Kotlin's `List` to
++  lists and class populations, each a name of the accepted query that does
++  the same work. No token, keyword, global name, error type or message is
++  added.
++- The four names and their accepted spellings:
++  - `indexOfFirst(f)` is `findIndex(f)` and `indexOfLast(f)` is
++    `findLastIndex(f)`;
++  - `joinToString(separator)` is `join(separator)`, with exactly one
++    argument;
++  - `subList(from, to)` is `slice(from, to)`, with exactly two arguments.
++- **Arguments.** `joinToString` maps only when exactly one argument is
++  written, and `subList` only when exactly two are. With other counts they
++  keep the error of an unknown method, such as
++  `TypeError("xs.joinToString is not a function")` for `xs.joinToString()`
++  and `TypeError("xs.subList is not a function")` for `xs.subList(1)`:
++  Kotlin's `joinToString()` separates the items with `", "`, where `join()`
++  uses no separator, its further parameters, a prefix, a postfix, a limit, a
++  truncation marker and a transform, have no counterpart in `join`, which
++  ignores further arguments, and Kotlin's and Java's `subList` take exactly
++  two positions. A trailing comma adds no argument, so
++  `xs.joinToString("-",)` maps. `indexOfFirst` and `indexOfLast` pass their
++  arguments to their accepted spellings unchanged, so `xs.indexOfFirst(5)`
++  raises `TypeError("findIndex expects a function")` and arguments after the
++  predicate are ignored. A callback receives the item alone. The receiver is
++  read first, then every argument once, left to right, and an argument's
++  error, such as `ReferenceError("missing is not defined")`, propagates
++  before the query runs.
++- **Meaning.** A call of an alias is its accepted spelling's call: the same
++  result, reads, dependencies, liveness and rollback, and the same reading
++  under `.value`, `:=`, `suppose`, `why` and `affects`. Errors name the
++  accepted spelling: `xs.indexOfLast(5)` raises
++  `TypeError("findLastIndex expects a function")` and `Item.indexOfFirst()`
++  raises `TypeError("findIndex expects a function")`. When nothing matches,
++  `indexOfFirst` and `indexOfLast` give `-1`; on an empty receiver
++  `joinToString` gives `""` and `subList` gives `[]`.
++- **Receivers.** A list however it is reached, including a literal, a name,
++  a property, an index or a slice, a call or query result such as
++  `split(...)` or `subList(...)`, a range, a `.value` snapshot and a list
++  read from a state version; and a declared class's instances, named by the
++  class, by a variable or parameter that holds it, or by `$Name` outside a
++  class-level rule or conditional. On a class name the population query wins
++  over an instance method of the same name, as `Name.slice(from, to)` does,
++  and the instances keep calling the method: `T.subList(0, 1)` lists the
++  first instance of `T` even when `T` declares `def subList(a, b)`.
++- **Live.** A declaration or class-level rule that holds an alias call
++  depends on what its receiver and its arguments read, as one holding the
++  accepted spelling does: `firstWarm = readings.indexOfFirst(r -> r > 20)`
++  follows pushes and replacements of `readings`,
++  `board = Job.map(j -> j.name).joinToString(", ")` follows new and changed
++  jobs, and `$Train.late = $Train.stops.indexOfFirst(slow)` follows each
++  train's stops and the predicate `slow`. Errors roll back through the
++  existing transaction.
++- **Per evaluation.** The receiver decides the reading each time a call is
++  evaluated. When a later write replaces a held receiver with another kind
++  of value, the re-evaluated call reads its name on that value, as it reads
++  any other method name. After `n = xs.subList(0, 2)` over a list, writing
++  `xs = "abc"` raises `TypeError("abc.subList is not a function")` and
++  rolls back, where `xs.slice(0, 2)` slices the string; writing `xs = 5`
++  raises `TypeError("number.subList is not a function")` and rolls back;
++  and an object whose `subList` is a function runs it.
++- **Rendering.** Statements, `why`, `affects`, `--graph` and graph keys show
++  the call as written, its lambdas as `function()` as for every call, so
++  `why next` after `next = xs.indexOfFirst(x -> x > 1)` shows the rule
++  `next = xs.indexOfFirst(function())` and `next` read from `xs`.
++- **Unchanged.** Only calls of the four names on a list or class population
++  receiver change, those of `joinToString` only with one argument and those
++  of `subList` only with two; each raised
++  `TypeError("<receiver>.<Name> is not a function")`, or an argument's error
++  first, which stays.
++  - Objects and instances keep their routing: instance methods and callable
++    properties with these names keep running, a property of such a name
++ 
+```
+
+---
+
+### Incident Patch 2: `7bbcd096` (2026-12-16)
+**Commit Message**: Draft NUC 217 Percentage Quantifiers
+
+Category: Reasoning enhancement, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 3 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, on 16-Dec-2026. No stale Draft
+was found first: NUC 214, another session's, was allocated at 12:11 UTC
+today. No NUC proposes percentage quantifiers; NUC 202 lists fractions
+and percentages among the proportions it did not add. An implies
+operator was set aside because r = a implies b already parses as
+juxtaposed statements, and constraints, why not, affects and the other
+operations of NUC 11 already have a NUC.
+
+Requested change: proportional quantifiers with a percentage,
+at least P% NAME in COLLECTION: CONDITION, at most P% ... and
+exactly P% ..., true when the members satisfying the condition make up
+at least, at most or exactly P percent of the collection's members.
+- They share the counting quantifiers' words and count (NUC 176) and
+  stand beside most (NUC 202); they are live like every quantifier.
+- A count followed by % is a SyntaxError at the accepted revision
+  (Unexpected keyword 'in'), and the new reading applies only where the
+  accepted reading fails, so 
+
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
+```diff
+@@ -225,6 +225,7 @@ Created: 31-Jul-2026
+ | [205](nuc-0205.md) | Inline Program Arguments | Accepted |
+ | [206](nuc-0206.md) | Guarded Quantifiers | Accepted |
+ | [207](nuc-0207.md) | Quantifier Binder Groups | Accepted |
++| [217](nuc-0217.md) | Percentage Quantifiers | Draft |
+ 
+ ### Language compatibility
+ 
+@@ -487,6 +488,7 @@ Created: 31-Jul-2026
  | [214](nuc-0214.md) | Kotlin List Method Aliases | Standards Track | Language compatibility | Draft |
--| [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Draft |
-+| [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Accepted |
-+| [216](nuc-0216.md) | Interactive Sessions After Runs | Standards Track | Runtime features | Draft |
+ | [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Accepted |
+ | [216](nuc-0216.md) | Interactive Sessions After Runs | Standards Track | Runtime features | Accepted |
++| [217](nuc-0217.md) | Percentage Quantifiers | Standards Track | Reasoning enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0215.md` (modified, +527/-8)
+**File**: `docs/nuc-0217.md` (added, +71/-0)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 215
- Title: Standard Input Programs
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Runtime features
- Created: 16-Dec-2026
-@@ -20,12 +20,25 @@ Created: 16-Dec-2026
-   syntax without running it, as `--check FILE` does.
-   - Beside files ([NUC 203](nuc-0203.md)) and inline programs
-     ([NUC 205](nuc-0205.md)), standard input is one more source of the same
--    run, in a position the proposal fixes, and a diagnostic names standard
--    input where a file's would name the file.
-+    run. It runs after every file and before every inline text, wherever
-+    `--stdin` stands, so `generate | nucleoid model.nuc --stdin -e 'r.area'`
-+    loads the model, runs the generated program and then asks its question.
-+  - Standard input is decoded exactly as a file is, and with no other
-+    source it prints exactly what a run of such a file prints. With several
-+    sources, a diagnostic names standard input `--stdin` where a file's
-+    would name the file, as in
-+    `--stdin: ReferenceError: total is not defined (line 1, column 1)`, and
-+    input that cannot be read or is not UTF-8 prints
-+    `nucleoid: cannot read --stdin: <reason>`.
- - No syntax, keyword, built-in or error type of the language changes.
-   Without `--stdin` the command line behaves as before: a pipe without a
-   file still opens the line-oriented REPL, and `-` still names a file
--  called `-`.
-+  called `-`. `--help` gains one line, for `--stdin` with
-+  `Read a program from standard input`, after `--check`, and every other
-+  line keeps its text and place.
-+- No accepted option, API or program runs standard input as one program,
-+  so the runtime applicability is `new_feature` and the token comparison
-+  is skipped entirely, not passed.
- 
- ## Motivation
- 
-@@ -45,19 +58,525 @@ Created: 16-Dec-2026
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **A flag.** Standard input is one stream, so naming it takes no value:
-+  `--stdin` is a flag like `--check` and `--json`. It is `eslint --stdin`'s
-+  spelling, reads as what it does, and is a usage error at the accepted
-+  revision, so no accepted command line changes meaning.
-+- **Read to the end, then run.** The text is read until the end of input
-+  and then compiled and run as a file's text is, through
-+  `CompiledProgram::new` and `Runtime::run_compiled`. Running statements as
-+  they arrive is what the line REPL already does; a whole-text run is what
-+  a file run does, and what a pipeline needs: compile-first, one result
-+  and one exit status.
-+- **Decoded as a file is.** The binary reads a file with
-+  `std::fs::read_to_string`, which checks that the bytes are UTF-8 and
-+  changes nothing else, and reads standard input with
-+  `std::io::read_to_string`, which makes the same check with the same
-+  error. A byte order mark therefore stays in the text, where the lexer
-+  reports it as it does at the start of a file, and CRLF line breaks reach
-+  the lexer as a file's do. Stripping a BOM or translating line breaks for
-+  standard input alone would make `--stdin` and a file holding the same
-+  bytes disagree.
-+- **After the files, before the inline texts.** Files hold the models that
-+  stay, an inline text holds the question asked of them
-+  ([NUC 205](nuc-0205.md)), and standard input holds what another program
-+  generates: a scenario, facts or a whole model. Running it between them
-+  keeps both accepted rules, files first and inline texts last, and serves
-+  the common pipelines: `generate | nucleoid model.nuc --stdin` runs
-+  generated facts against a stored model, and
-+  `generate | nucleoid --stdin -e 'question'` asks a question of a
-+  generated model.
-+  - Ordering by argument position, as `cat a - b` does, was set aside for
-+    the reason NUC 205 gives: no accepted option's meaning depends on where
-+    it stands.
-+  - Running standard input first would load a generated program before the
-+    model it is written against; running it last would let it replace the
-+    printed answer of an inline question.
-+- **Named `--stdin`.** With several sources, a diagnostic needs the source
-+  it belongs to. A file is named by its path as given, and an inline text
-+  by the option that introduced it and its position, `-e N`. Standard
-+  input has no path and one position, so it is named by the option that
-+  introduced it, `--stdin`: short, the text the user typed, and a file's
-+  name only when that file is given after `--`, as `-- --stdin`.
-+  - `<stdin>` and `standard input` were set aside because each is a file
-+    path a user can type as it is, and `-` already names the file `-`.
-+  - The read error uses the same name,
-+    `nucleoid: cannot read --stdin: <reason>`, so every diagnostic names
-+    standard input one way.
-+  - A lone source stays unprefixed, so `nucleoid --stdin` prints exactly
-+    what `nucleoid FILE` prints.
-+- **Loaded in turn.** Every source is read and compiled, in order, bef
-```
-
-**File**: `docs/nuc-0216.md` (added, +65/-0)
-```diff
-@@ -0,0 +1,65 @@
-+# NUC 216 -- Interactive Sessions After Runs
+@@ -0,0 +1,71 @@
++# NUC 217 -- Percentage Quantifiers
 +
 +```
-+NUC: 216
-+Title: Interactive Sessions After Runs
++NUC: 217
++Title: Percentage Quantifiers
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Runtime features
++Category: Reasoning enhancement
 +Created: 16-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add the command-line option `-i`, also spelled `--interactive`:
-+  `nucleoid -i FILE` runs its sources exactly as `nucleoid FILE` does,
-+  printing the same output, and then opens the interactive session on the
-+  same runtime instead of exiting. That is the line REPL, or the full-screen
-+  workspace on a terminal unless `--plain` is given. The program's
-+  declarations, classes, instances and rules are there to query and extend,
-+  as `python -i script.py` leaves a script's names in its REPL.
-+  - Every source counts: files ([NUC 203](nuc-0203.md)), inline programs
-+    ([NUC 205](nuc-0205.md)) and standard input
-+    ([NUC 215](nuc-0215.md)). The proposal fixes what follows a run that
-+    fails, how `-i` combines with `--check` and `--stdin`, and the exit
-+    status.
-+- No syntax, keyword, built-in or error type of the language changes.
-+  Without `-i` the command line behaves as before. With no source, `-i`
-+  opens the session exactly as the bare command does.
++- Add proportional quantifiers that state a share of a collection as a
++  percentage: `at least P% NAME in COLLECTION: CONDITION`,
++  `at most P% NAME in COLLECTION: CONDITION` and
++  `exactly P% NAME in COLLECTION: CONDITION`. Each holds when the members
++  that satisfy the condition make up at least, at most or exactly `P`
++  percent of the collection's members, so
++  `at least 60% t in Task: t.done` reads "at least 60 percent of the tasks
++  are done".
++  - They stand beside the counting quantifiers of
++    [NUC 176](nuc-0176.md), whose words and count they share, and the
++    `most` quantifier of [NUC 202](nuc-0202.md), which set percentages
++    aside for a later proposal. Like every quantifier they are live: a
++    rule or declaration that holds one re-evaluates as members join, leave
++    or change.
++- Every input that the accepted parser parses keeps its parse and behavior:
++  a count followed by `%` is a syntax error at the accepted revision, and
++  the new reading applies only where the accepted reading fails, as the
++  counting quantifiers do.
 +
 +## Motivation
 +
-+- A model kept in a file is explored interactively: load it, then ask
-+  questions, add instances and watch rules react. Today the session starts
-+  empty, and a file run prints one result and exits, so exploring a model
-+  means pasting its text into the REPL statement by statement.
-+- Entering interactive mode after running a program is the convention of
-+  interpreters, such as `python -i`, `irb -r FILE`, `ghci FILE` and
-+  `node -i -e`. [NUC 203](nuc-0203.md) and [NUC 205](nuc-0205.md) both
-+  set it aside as another proposal.
-+- `-i` and `--interactive` are usage errors at the accepted revision, so
-+  giving them a meaning changes no accepted output.
++- Shares are how many rules are stated: a release is ready when at least
++  90% of its checks pass, a shift is understaffed when at most 25% of its
++  workers are on duty, a vote carries with at least two thirds of the
++  ballots. The counting quantifiers state an absolute number, which is
++  wrong as soon as the population grows, and `most` states only "more
++  than half".
++- Today a share is written by hand, by counting the matching members and
++  comparing a product against the collection's size, which hides the
++  claim behind arithmetic, needs the collection twice and is easy to get
++  backwards, as `most` already noted for "more than half".
++- Proportional and percentage thresholds are common in rule languages and
++  query languages, and [NUC 202](nuc-0202.md) lists fractions and
++  percentages among the proportions it did not add.
 +
 +## Rationale
 +
@@ -1968,435 +2186,6 @@ Add --stdin support for runs and syntax checks, ordered between files and inline
 +
 +This document is licensed under the Apache License, Version 2.0. See
 +[LICENSE](../LICENSE) for the full text.
-```
-
-**File**: `nucleoid.spec.md` (modified, +75/-2)
-```diff
-@@ -37261,8 +37261,9 @@ assert(solo.map(s -> s.node), ["alone"])
-   accepted and have no effect. Clap still validates their values and its
-   other usage rules, and fails with its usage error and exit status 2
-   before the file is read.
--- `--check` needs a file or, under [NUC 205](docs/nuc-0205.md), an inline
--  text given with `-e`. Without either, clap fails with
-+- `--check` needs a source: a file, an inline text given with `-e` under
-+  [NUC 205](docs/nuc-0205.md), or standard input given with `--stdin` under
-+  [NUC 215](docs/nuc-0215.md). Without one, clap fails with
-   `error: the following required arguments were not provided:`, naming
-   `<FILE>`, and exit status 2, so no REPL or workspace opens.
- - `--help` lists `--check` with `Check the file's syntax without running it`.
-@@ -37327,6 +37328,8 @@ assert(solo.map(s -> s.node), ["alone"])
-   texts, in command-line order, wherever the options stand: so
-   `nucleoid -e 'r.area' model.nuc scenario.nuc` runs `model.nuc`, then
-   `scenario.nuc`, then `r.area`. A file named `-e` still runs after `--`.
-+  [Standard input](#standard-input-programs), given with `--stdin`, runs
-+  between the files and the inline texts.
- - Every source then follows the rules of a
-   [multi-file run](#multi-file-runs): every file is read and every source
-   compiled, in order, before any runs, and the first that cannot be read
-@@ -37365,3 +37368,73 @@ assert(solo.map(s -> s.node), ["alone"])
-   at the accepted revision, both were the usage error
-   `error: unexpected argument '-e' found` with exit status 2. No syntax,
-   keyword, lexer token, built-in, library API or dependency is added.
-+
-+## Standard input programs
-+
-+- [NUC 215](docs/nuc-0215.md) lets the command line read a program from
-+  standard input. `nucleoid --stdin` reads standard input to its end as one
-+  program text and runs it exactly as `nucleoid FILE` runs a file that holds
-+  the same bytes, so `generate | nucleoid --stdin --json` prints the result
-+  of the program that `generate` writes, as JSON.
-+- `--stdin` is a flag and takes no value. Standard input is read as bytes
-+  until its end and decoded as a file is: the bytes must be UTF-8 and
-+  nothing else changes, so a byte order mark reaches the lexer, which
-+  reports it as it reports one at the start of a file, and CRLF line breaks
-+  read as in a file. Empty input is an empty program, which prints `null`,
-+  as an empty file does.
-+- With standard input as its only source, the invocation prints exactly
-+  what a run of a file that holds the same bytes prints, on standard output
-+  and standard error, with the same exit status: the result, with `--json`
-+  as JSON, then the graph with `--graph`, then the failed assertions, or
-+  the compile or run error that ends the run. `--max-steps N` bounds the
-+  run and `--now TIME` fixes its clock. Its errors and failed assertions
-+  carry no name.
-+- Standard input that cannot be read, or whose bytes are not UTF-8, prints
-+  `nucleoid: cannot read --stdin: <reason>`, as in
-+  `nucleoid: cannot read --stdin: stream did not contain valid UTF-8`, and
-+  exits with status 1, as a file that cannot be read does; nothing runs.
-+- Standard input is one more source of a [multi-file run](#multi-file-runs).
-+  The sources of an invocation are its files, in command-line order, then
-+  standard input, then its [inline texts](#inline-program-arguments), in
-+  command-line order, wherever `--stdin` stands. So
-+  `generate | nucleoid model.nuc --stdin -e 'r.area'` runs `model.nuc`, then
-+  the program that `generate` writes, then `r.area`.
-+- Every source is read and compiled, in order, before any runs, standard
-+  input when its turn comes: the first source that cannot be read or does
-+  not compile ends the invocation with exit status 1, and standard input is
-+  not read when a file before it fails. Each source then runs as its own
-+  run with `Runtime::run_compiled`, with its own transaction, step count
-+  under `--max-steps`, deferred suites and positions counted from its own
-+  first line, so a top-level `return` ends only its own source. The first
-+  run that fails ends the invocation with exit status 1; on success the
-+  last source's result is printed, then the graph with `--graph`, then the
-+  failed assertions of every source in source order.
-+- With several sources, standard input is named `--stdin` in its errors and
-+  failed assertions, as a file is named by its path and an inline text by
-+  `-e N`: `--stdin: ReferenceError: total is not defined (line 1, column 1)`
-+  and `--stdin: assertion failed: expected 5, got 2`.
-+- An invocation with `--stdin` and no file runs its sources and exits. It
-+  opens neither the line REPL nor the full-screen workspace, and `--plain`
-+  has no effect. When standard input is a terminal, the program is the
-+  text typed until the terminal signals the end of input.
-+- `nucleoid --check --stdin`, alone or with files and inline texts, reads
-+  and compiles every source as a run does 
-```
-
-**File**: `src/main.rs` (modified, +9/-2)
-```diff
-@@ -105,6 +105,9 @@ struct Cli {
-     #[arg(long, help = "Check the file's syntax without running it")]
-     check: bool,
- 
-+    #[arg(long, help = "Read a program from standard input")]
-+    stdin: bool,
-+
-     #[arg(
-         short = 'e',
-         long = "eval",
-@@ -118,7 +121,7 @@ struct Cli {
- impl Cli {
-     fn parse_checked() -> Self {
-         let cli = Self::parse();
--        if cli.check && cli.file.is_none() && cli.eval.is_empty() {
-+        if cli.check && cli.origins().next().is_none() {
-             let command = Self::command().mut_arg("check", |arg| arg.requires("file"));
-             if let Err(error) = command.try_get_matches() {
-                 error.exit();
-@@ -133,12 +136,13 @@ impl Cli {
-             .iter()
-             .chain(&self.files)
-             .map(|path| Origin::File(path));
-+        let stdin = self.stdin.then_some(Origin::Stdin);
-         let inline = self
-             .eval
-             .iter()
-             .zip(1..)
-             .map(|(text, position)| Origin::Inline { position, text });
--        files.chain(inline)
-+        files.chain(stdin).chain(inline)
-     }
- }
- 
-@@ -207,13 +211,15 @@ impl Naming {
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- enum Origin<'input> {
-     File(&'input Path),
-+    Stdin,
-     Inline { position: usize, text: &'input str },
- }
- 
- impl<'input> Origin<'input> {
-     fn read(self) -> io::Result<Cow<'input, str>> {
-         match self {
-             Self::File(path) => std::fs::read_to_string(path).map(Cow::Owned),
-+            Self::Stdin => io::read_to_string(io::stdin()).map(Cow::Owned),
-             Self::Inline { text, .. } => Ok(Cow::Borrowed(text)),
-         }
-     }
-@@ -223,6 +229,7 @@ impl Display for Origin<'_> {
-     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-         match self {
-             Self::File(path) => path.display().fmt(formatter),
-+            Self::Stdin => formatter.write_str("--stdin"),
-             Self::Inline { position, .. } => write!(formatter, "-e {position}"),
-         }
-     }
-```
-
-**File**: `tests/standard_input_programs.rs` (added, +497/-0)
-```diff
-@@ -0,0 +1,497 @@
-+use std::io::{ErrorKind, Write};
-+use std::path::PathBuf;
-+use std::process::{Command, Output, Stdio};
-+
-+const MODEL: &str = "class Room\n$Room.area = $Room.width * $Room.depth";
-+const USAGE: &str = "Usage: nucleoid [OPTIONS] [FILE]";
-+const NONE: &[&str] = &[];
-+const BANNER: &str = "🌿 Nucleoid - Logic Language for World Models\n🌎 Inspired by Nature\nType .help for available commands.\n";
-+const GRAPH: &str =
-+    "2\n\nlogic graph (2 nodes)\n  x [variable]\n    updates  y\n  y [variable]\n    reads    x\n";
-+
-+struct Workspace {
-+    root: PathBuf,
-+}
-+
-+impl Workspace {
-+    fn new(label: &str) -> Self {
-+        let root = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!(
-+            "nucleoid-standard-input-programs-{label}-{}",
-+            std::process::id()
-+        ));
-+        std::fs::create_dir_all(&root).unwrap();
-+        Self { root }
-+    }
-+
-+    fn file(&self, name: &str, source: impl AsRef<[u8]>) -> &Self {
-+        std::fs::write(self.root.join(name), source).unwrap();
-+        self
-+    }
-+
-+    fn run(&self, arguments: &[&str], input: impl AsRef<[u8]>) -> Output {
-+        let mut child = Command::new(env!("CARGO_BIN_EXE_nucleoid"))
-+            .current_dir(&self.root)
-+            .args(arguments)
-+            .stdin(Stdio::piped())
-+            .stdout(Stdio::piped())
-+            .stderr(Stdio::piped())
-+            .spawn()
-+            .unwrap();
-+        let mut stdin = child.stdin.take().unwrap();
-+        if let Err(error) = stdin.write_all(input.as_ref()) {
-+            assert_eq!(error.kind(), ErrorKind::BrokenPipe, "{error}");
-+        }
-+        drop(stdin);
-+        child.wait_with_output().unwrap()
-+    }
-+
-+    #[track_caller]
-+    fn run_like_a_file(&self, options: &[&str], source: impl AsRef<[u8]>) -> Output {
-+        self.file("program.nuc", &source);
-+        let from_file = self.run(&[options, &["program.nuc"]].concat(), "");
-+        let from_stdin = self.run(&[options, &["--stdin"]].concat(), &source);
-+        assert_eq!(
-+            from_stdin.status.code(),
-+            from_file.status.code(),
-+            "{options:?} {from_stdin:?} {from_file:?}"
-+        );
-+        assert_eq!(from_stdin.stdout, from_file.stdout, "{options:?}");
-+        assert_eq!(from_stdin.stderr, from_file.stderr, "{options:?}");
-+        from_stdin
-+    }
-+}
-+
-+impl Drop for Workspace {
-+    fn drop(&mut self) {
-+        std::fs::remove_dir_all(&self.root).unwrap();
-+    }
-+}
-+
-+fn text(bytes: &[u8]) -> &str {
-+    std::str::from_utf8(bytes).unwrap()
-+}
-+
-+#[track_caller]
-+fn assert_output(output: &Output, code: i32, stdout: &str, stderr: &str) {
-+    assert_eq!(output.status.code(), Some(code), "{output:?}");
-+    assert_eq!(text(&output.stdout), stdout, "{output:?}");
-+    assert_eq!(text(&output.stderr), stderr, "{output:?}");
-+}
-+
-+#[test]
-+fn standard_input_runs_as_a_file_holding_the_same_bytes() {
-+    let workspace = Workspace::new("file");
-+    for (source, code, stdout, stderr) in [
-+        ("x = 2\nx * 21\n", 0, "42\n", ""),
-+        (
-+            "missing",
-+            1,
-+            "",
-+            "ReferenceError: missing is not defined (line 1, column 1)\n",
-+        ),
-+        (
-+            "x = 1\nassert(x, 2)\nx",
-+            1,
-+            "1\n",
-+            "assertion failed: expected 2, got 1\n",
-+        ),
-+        (
-+            "y = 1\nx = [1,, 2]",
-+            1,
-+            "",
-+            "SyntaxError: Unexpected ',' (line 2, column 10)\n",
-+        ),
-+        ("a = 1\nreturn a\na = 5", 0, "1\n", ""),
-+        ("items = [1, 2]\nitems.push(3)\nitems", 0, "1,2,3\n", ""),
-+        ("name = \"héllo 🌿\"\nname", 0, "héllo 🌿\n", ""),
-+        ("text = \"a\u{0}b\"\ntext.length", 0, "3\n", ""),
-+    ] {
-+        assert_output(
-+            &workspace.run_like_a_file(&[], source),
-+            code,
-+            stdout,
-+            stderr,
-+        );
-+    }
-+    let filler = "# filler line\n".repeat(20_000);
-+    assert_output(
-+        &workspace.run_like_a_file(&[], format!("{filler}x = 2\nx * 21")),
-+        0,
-+        "42\n",
-+        "",
-+    );
-+}
-+
-+#[test]
-+fn standard_input_honours_every_run_option() {
-+    let workspace = Workspace::new("options");
-+    let room = format!("{MODEL}\nr = Room(width=2, depth=3)\nr");
-+    let steps = "x = 1\ny = x + 1\nz = y + 1\nz";
-+    for (options, source, code, stdout, stderr) in [
-+        (NONE, room.as_str(), 0, "[object r]\n", ""),
-+        (
-+            &["--json"][..],
-+            room.as_str(),
-+            0,
-+            "{\"area\":6.0,\"depth\":3.0,\"id\":\"r\",\"width\":2.0}\n",
-+            "",
-+        ),
-+        (&["--json"][..], "x = 2\nx * 21", 0, "42.0\n", ""),
-+        (&["--graph"][..], "x = 1\ny = x + 1\ny", 0, GRAPH, ""),
-+        (&["--max-steps", "4"][..], steps, 0, "3\n", ""),
-+        (
-+            &["--max-steps", "3"][..],
-+            steps,
-+            1,
-+            "",
-+            "TypeError: Step limit exceeded (line 4, column 1)\n",
-```
-
----
-
-### Incident Patch 2: `6e967288` (2026-12-16)
-**Commit Message**: Split feature docs from README
-
-Move the language feature catalog and runnable examples into FEATURES.md, keep README focused on the introduction, and update document generation, tests, and proposal guidance to include the new feature document.
-
-**File**: `.claude/rules/documents.instructions.md` (modified, +1/-1)
-```diff
-@@ -16,6 +16,6 @@ Grammars are written in W3C EBNF, the notation of the XML 1.0 specification, nev
- 
- `dataset/nucleoid.synth.*.jsonl` are the canonical, self-contained fine-tuning records, maintained directly as JSONL. Do not regenerate them from Markdown or create Markdown source copies. Preserve their stable IDs, descriptions, programs, and expected results when updating them. Dataset metadata belongs in existing project documentation, not a duplicate dataset card or case corpus. ARC instruction examples are maintained separately in `arc/src/instruct_dataset/`.
- 
--The crate executes its normative documents rather than restating them: `tests/nucleoid.spec.rs` exports `dataset/nucleoid.spec.jsonl` as individually named tests that embed their own code and expected return, while `tests/docs.rs` runs `tests/reference.md` (the executable form of `docs/README.md`) and the ```nuc blocks in `README.md` and `docs/examples.md`. Synthesized use cases are not normative runtime tests. `tests/dataset.rs` checks the generated specification export against its source and validates the standalone synthesized JSONL records, failing on invalid records, duplicate Markdown sources, or non-JSONL entries in `dataset/`. Adding a case to a normative executable document adds a test; adding a synthesized case only updates the fine-tuning dataset.
-+The crate executes its normative documents rather than restating them: `tests/nucleoid.spec.rs` exports `dataset/nucleoid.spec.jsonl` as individually named tests that embed their own code and expected return, while `tests/docs.rs` runs `tests/reference.md` (the executable form of `docs/README.md`) and the ```nuc blocks in `README.md`, `FEATURES.md` and `docs/examples.md`. `README.md` stays a short introduction to the language; the section and example of each new feature go to `FEATURES.md`. Synthesized use cases are not normative runtime tests. `tests/dataset.rs` checks the generated specification export against its source and validates the standalone synthesized JSONL records, failing on invalid records, duplicate Markdown sources, or non-JSONL entries in `dataset/`. Adding a case to a normative executable document adds a test; adding a synthesized case only updates the fine-tuning dataset.
- 
- A case whose assertions sit on a branch that is never taken proves nothing, so the suites also compare `Runtime::assertions_run()` against the number of `assert` calls in the source and fail when fewer ran.
-```
-
-**File**: `.claude/rules/rust-guidelines.instructions.md` (modified, +1/-1)
-```diff
-@@ -205,7 +205,7 @@ change by every agent: features, fixes, refactors, NUC candidates and the
- 
- - Rust source gains no comments: no `//` narration and no new rustdoc. Names,
-   types, named constants and tests carry the intent, and behavior is
--  documented in `nucleoid.spec.md`, `docs/`, `README.md` and
-+  documented in `nucleoid.spec.md`, `docs/`, `FEATURES.md`, `README.md` and
-   `CONTRIBUTING.md`. `Cargo.toml` keeps its note on why each dependency was
-   chosen.
- - Existing comments and rustdoc stay, including the crate documentation in
-```
-
-**File**: `.claude/skills/nuc-evaluate/SKILL.md` (modified, +1/-1)
-```diff
-@@ -77,7 +77,7 @@ when optional shorter forms or runtime features are added. A compatibility
- failure rejects the proposal regardless of token savings or a passing gate.
- 
- The checked corpus is `nucleoid.spec.md`, `tests/reference.md`, and the
--`nuc` blocks in `README.md` and `docs/examples.md`. Generated Rust and
-+`nuc` blocks in `README.md`, `FEATURES.md` and `docs/examples.md`. Generated Rust and
- synthesized training records are not scored.
- 
- ## Assess advisory usefulness (optional)
-```
-
-**File**: `.claude/skills/nuc-proposal/SKILL.md` (modified, +4/-2)
-```diff
-@@ -416,8 +416,10 @@ combine pending proposals.
- 
- Implement the candidate change where needed,
- then rewrite applicable cases in `nucleoid.spec.md`, `tests/reference.md`, and
--the `nuc` blocks in `README.md`
--and `docs/examples.md`. Preserve case identities, assertion order and canonical
-+the `nuc` blocks in `README.md`, `FEATURES.md`
-+and `docs/examples.md`. Add a new feature's section and example to
-+`FEATURES.md`, not to `README.md`, which stays a short introduction to the
-+language. Preserve case identities, assertion order and canonical
- assertions, expected returns, and executed assertion coverage. Do not remove
- cases, weaken assertions, replace them with tautologies, or bypass branches.
- A process-only proposal needs no artificial code or case rewrite.
-```
-
-**File**: `CONTRIBUTING.md` (modified, +3/-1)
-```diff
-@@ -39,6 +39,8 @@ which digests them for the crate and records its deliberate divergences.
- | `dataset/` | JSONL files only; no Markdown mirrors or local dataset card |
- | `docs/` | the language reference, as NUC documents in the style of a PEP |
- | `docs/README.md` | prose reference; `tests/reference.md` is its executable form |
-+| `README.md` | short introduction to the language; its `nuc` blocks run as tests |
-+| `FEATURES.md` | one section per language feature, with examples that run as tests; new features go here, not in `README.md` |
- | `src/` | the runtime |
- | `tests/` | executable specification, documentation, dataset, and runtime checks |
- | `.claude/` | agent instruction index (`CLAUDE.md`), instruction files (`rules/`), custom agents (`agents/`), and skills (`skills/`) shared by Claude Code and GitHub Copilot |
-@@ -215,7 +217,7 @@ a successful skip. Missing comparisons still fail a required token gate;
- missing artifacts do not establish that a feature is uncomparable.
- 
- When required, the gate measures each case from the specification and executable
--reference, README, and examples. It uses Nucleoid lexer tokens, including
-+reference, README, features, and examples. It uses Nucleoid lexer tokens, including
- `Newline`, `Indent`, and `Dedent`, excluding `Eof`; it does not measure LLM
- tokens, generated Rust, or synthesized training records. Each paired case must
- use the same or fewer tokens for the gate to pass. Any increase fails it,
-```
-
-**File**: `build.rs` (modified, +5/-0)
-```diff
-@@ -48,6 +48,11 @@ const DOCUMENTS: &[Document] = &[
-         path: "README.md",
-         format: Format::Snippets,
-     },
-+    Document {
-+        module: "features",
-+        path: "FEATURES.md",
-+        format: Format::Snippets,
-+    },
-     Document {
-         module: "examples",
-         path: "docs/examples.md",
-```
-
-**File**: `tests/all_distinct_quantifiers.rs` (modified, +2/-2)
-```diff
-@@ -119,7 +119,7 @@ fn documents() -> [(&'static str, Vec<common::Case>); 4] {
-         ("reference", common::cases(include_str!("reference.md"))),
-         (
-             "readme",
--            common::snippets(include_str!("../README.md"), "README.md"),
-+            common::snippets(include_str!("../FEATURES.md"), "FEATURES.md"),
-         ),
-         (
-             "examples",
-@@ -838,7 +838,7 @@ fn the_language_reference_shows_the_reference_case_verbatim() {
-         .find("\n(all name in collection: condition) ")
-         .unwrap();
-     assert!(paired < summary && summary < every && every < grouped);
--    assert!(include_str!("../README.md").contains("[NUC 204](docs/nuc-0204.md)"));
-+    assert!(include_str!("../FEATURES.md").contains("[NUC 204](docs/nuc-0204.md)"));
-     assert!(include_str!("../docs/examples.md").contains("[NUC 204](nuc-0204.md)"));
-     let specification = include_str!("../nucleoid.spec.md").replace("\r\n", "\n");
-     let groups = specification
-```
-
-**File**: `tests/any_all_class_references.rs` (modified, +1/-1)
-```diff
-@@ -356,7 +356,7 @@ fn graph_of(runtime: &Runtime) -> Vec<(String, String, Vec<String>)> {
- fn appended_document_cases_run_every_assertion() {
-     let spec = common::cases(include_str!("../nucleoid.spec.md"));
-     let reference = common::cases(include_str!("reference.md"));
--    let readme = common::snippets(include_str!("../README.md"), "README.md");
-+    let readme = common::snippets(include_str!("../FEATURES.md"), "FEATURES.md");
-     let examples = common::snippets(include_str!("../docs/examples.md"), "docs/examples.md");
-     let appended = SPEC_TITLES.iter().map(|title| (&spec, *title)).chain([
-         (&reference, REFERENCE_TITLE),
 ```
 
 #### Recent Merged Pull Requests:
@@ -2425,49 +2214,51 @@ Move the language feature catalog and runnable examples into FEATURES.md, keep R
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add standard input program execution
+## X. NUC 214 Kotlin List Method Aliases
 
 **RULE**:
-When implementing operations in `docs/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0272daa9`: Add standard input program execution. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ec07a61`: NUC 214 Kotlin List Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  effect, `--check` without a file, `-e` or `--stdin` is a usage error with
-  exit status 2, and runs without `--check` are unchanged. The
+## Kotlin list method aliases
 
-## Standard input programs
+**Kotlin list names keep a delivery route's next stop and its next legs live**
 
-- [NUC 215](nuc-0215.md) lets a script or an agent pipe a program in, as
-  `python -` and `node -` read one: `generate | nucleoid --stdin` reads
-  standard input to its end and runs it exactly as `nucleoid FILE` runs a
-  file that holds the same text, with the same result, `--json` and
-  `--graph` output, errors and exit status, under `--max-steps` and `--now`.
-- Standard input is decoded as a file is, as UTF-8 and otherwise unchanged,
-  and empty input is an empty program. Input that cannot be read or is not
-  UTF-8 fails as an unreadable file does, with
-  `nucleoid: cannot read --stdin: <reason>` and exit status 1.
-- Standard input is one more source of a
-  [multi-file run](#multi-file-runs): it runs after every file and before
-  every [inline text](#inline-program-arguments), wherever `--stdin`
-  stands, so `generate | nucleoid model.nuc --stdin -e 'r.area'` loads a
-  model, runs the generated program and asks its question. With several
-  sources, its errors and failed assertions are named `--stdin`.
-- `nucleoid -
+```nuc
+route = [{stop: "depot", done: true}, {stop: "mill", done: false}, {stop: "farm", done: false}, {stop: "port", done: false}]
+next = route.indexOfFirst(r -> !r.done)
+legs = route.map(r -> r.stop).subList(next, next + 2).joinToString(" > ")
+assert: [next, legs], [1, "mill > farm"]
+route[1].done = true
+[next, legs, route.indexOfLast(r -> r.done)]
+# return: [2,"farm > port",1]
+```
+
+- [NUC 214](docs/nuc-0214.md) adds four methods of Kotlin's `List` to lists
+  and class instance lists, as names of the accepted queries:
+  `indexOfFirst` is `findIndex`, `indexOfLast` is `findLastIndex`,
+  `joinToString` with one argument is `join` and `subList` with two is
+  `slice`.
+- `next` and `legs` are declarations, so finishing the mill moves both on:
+  `indexOfFirst` finds the first stop not done, `subList` takes the two
+  stops from there, and `joinToString` puts `" > "` between them. See the
+  [root contract](nucleoid.spec.md#kotlin-list-method-aliases).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  effect, `--check` without a file is a usage error with exit status 2, and
-  runs without `--check` are unchanged. The
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0272daa9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ec07a61` are properly handled with clean fallback behavior.

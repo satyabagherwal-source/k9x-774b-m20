@@ -19502,3 +19502,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-lfm3-vl-2b` | `https://huggingface.co/LiquidAI/LFM3-VL-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-16T16:53:52.666Z |
 | `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `f584e513` | Multi-dimensional audit evidence | 2026-12-16T16:54:00.554Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `3348d7c8` | Multi-dimensional audit evidence | 2026-12-16T16:54:07.505Z |
+| `learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf` | `https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-16T17:10:08.067Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `998f7d7b` | Multi-dimensional audit evidence | 2026-12-16T17:10:20.466Z |
+| `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `87378d65` | Multi-dimensional audit evidence | 2026-12-16T17:10:25.830Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `0ec07a61` | Multi-dimensional audit evidence | 2026-12-16T17:10:26.227Z |

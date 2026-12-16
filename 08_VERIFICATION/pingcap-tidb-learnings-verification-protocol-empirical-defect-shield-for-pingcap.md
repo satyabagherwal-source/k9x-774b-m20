@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T13:00:34.196Z",
+  "timestamp": "2026-12-16T17:10:32.320Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pingcap-tidb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pingcap-tidb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T13:00:34.196Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T17:10:32.320Z`  
 > **Learning ID**: `LEARN-EVO-pingcap-tidb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
-> **Source Version**: `48190973`  
+> **Source Version**: `998f7d7b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T13:00:14.077Z  
+> **Timestamp**: 2026-12-16T17:10:18.671Z  
 > **Learning ID**: `learn-github-pingcap-tidb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T13:00:14.072Z  
+> **Harvest Timestamp**: 2026-12-16T17:10:18.666Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40834 stars
+- **Stars / Engagement**: 40841 stars
 
 ---
 
@@ -1951,11 +1951,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #74715** (2026-12-15): **ingestor: organize duplicate detection scans and streams**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #72437  Problem Summary:  Duplicate detection keeps scanned regions and their clipped key ranges in parallel slices. This obscures their pairing across scan and dispatch. Local and remote duplicate KV stream implementations also interrupt the detector orchestration in duplicate.go.  ### What changed and how does it work?  - Return each region together with its clipped key range from the region scan. - Dispatch duplicate detection using these paired values, preserving existing scan and error behavior. - Move the existing local and remote duplicate KV stream implementations into duplicate_stream.go without changing their executable code. - Test clipped and aligned boundaries, empty intersections, malformed region keys, cancellation, and scan error propagation.  This is extracted from #74049; the original PR retains the change until this PR merges.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or st
+- **Issue #74810** (2026-12-16): **ingestor: isolate target cluster information**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #72437  Problem Summary:  The local backend file contains target cluster version checks, TiFlash compatibility checks, and region split configuration lookup alongside engine and ingestion code. Keeping these target information helpers together makes their ownership easier to see.  ### What changed and how does it work?  - Move `TargetInfoGetter`, target version limits, TiFlash checks, and region split configuration lookup into `target_info.go`. - Keep the existing implementations and call sites; this is a source organization change.  This is extracted from #74049; that PR retains the change until this PR merges.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  Validation (Ready profile):  - `make bazel_prepare` - `./tools/check/failpoint-go-test.sh pk
 
-- **Issue #74711** (2026-12-15): **br: rebuild global indexes when restoring read-only databases**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #73645  Problem Summary:  Restoring a read-only database with a partitioned table and a global index fails with error 3989. The database's read-only flag is restored before index repair runs, and replaying the checkpointed repair SQL fails at the same check.  ### What changed and how does it work?  Reuse BR's database-scoped read-only authorization for the internal DDL that rebuilds each index. The worker restores its previous session authorization on exit. The database remains read-only throughout index repair.  Add a RealTiKV regression test for a fresh SQL restore and for a retry from the original checkpoint after an interruption between dropping and recreating the global index. Both cases verify the read-only flag, the rejection of ordinary writes, and index consistency.  ### Check List  Tests <!-- At least one of them must be included. -->  - [ ] Unit test - [x] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files
+- **Issue #74796** (2026-12-16): **executor, ddl: cast materialized view refresh results to target column types**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #74795  Problem Summary:  FAST and COMPLETE DELTA APPLY write records directly. They skipped the target column conversions that `INSERT ... SELECT` performs. For example, a `SUM` of `1.4e35` written to `DECIMAL(65,30)` could become `4e34` even in strict mode. A fixed-scale `DOUBLE` could also retain extra digits.  ### What changed and how does it work?  - Use `table.CastColumnValue` on inserted rows and changed columns in both refresh writers. Use the SQL mode saved at creation for the target column conversions. - Initialize the internal FAST and COMPLETE DELTA APPLY statements with the same type flags and error levels as `INSERT ... SELECT`. Previously, the default statement context silently ignored truncation while evaluating source expressions. Return truncation and division-by-zero warnings to the caller after a successful refresh, without exposing hints from the generated maintenance plan. - Compare converted values with the stored row so rounding or clipping can turn an update into a no-op. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1972,453 +1972,549 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `48190973` (2026-12-15)
-**Commit Message**: executor: fix GROUP_CONCAT ORDER BY sorting ENUM by internal index (#74415)
+### Incident Patch 1: `998f7d7b` (2026-12-16)
+**Commit Message**: ddl, executor: remove the DDL analyze timeout and scan with tidb_distsql_scan_concurrency (#74517)
 
-close pingcap/tidb#74354
+ref pingcap/tidb#63326
 
-**File**: `pkg/executor/aggfuncs/func_group_concat.go` (modified, +17/-1)
+**File**: `docs/agents/ddl/06-add-index.md` (modified, +1/-1)
 ```diff
-@@ -16,6 +16,7 @@ package aggfuncs
+@@ -71,7 +71,7 @@ At each boundary, the worker updates table metadata and schema version so all no
+    - State machine: `job.ReorgMeta.AnalyzeState` (see `pkg/ddl/index.go:onCreateIndex`)
+    - Execution: `pkg/ddl/index.go:startAnalyzeAndWait`
  
- import (
- 	"bytes"
-+	"cmp"
- 	"container/heap"
- 	"sort"
- 	"sync/atomic"
-@@ -401,10 +402,25 @@ func (h topNRows) Len() int {
- 	return len(h.rows)
+-Only after analyze is **done/skipped/timeout/failed** does the worker finalize the index to `StatePublic` and finish the job.
++Only after analyze is **done/skipped/timeout/failed** does the worker finalize the index to `StatePublic` and finish the job. The worker waits for the analyze with no time limit; `timeout` occurs only in jobs from earlier versions. If the job finishes first, for example after a cancel, the worker stops the analyze (`pkg/ddl/ddl.go:removeJobCtx`). The analyze scans with the `tidb_distsql_scan_concurrency` of the session that submitted the DDL, which the job records, not with `tidb_sysproc_scan_concurrency`. Jobs from earlier versions do not record it and use the default, 15.
+ 
+ ## Reorg meta: what controls backfill mode
+ 
+```
+
+**File**: `pkg/ddl/ddl.go` (modified, +5/-69)
+```diff
+@@ -480,7 +480,7 @@ func (dc *ddlCtx) getResourceGroupTaggerForTopSQL(jobID int64) *kv.ResourceGroup
+ 	return ctx.getResourceGroupTaggerForTopSQL()
  }
  
-+// compareByItem compares two ORDER BY values with the same semantics as a plain
-+// ORDER BY. ENUM and SET are sorted by their index/value instead of their string
-+// name, so types.Datum.Compare cannot be used directly for them.
-+func compareByItem(ctx types.Context, l, r *types.Datum, ctor collate.Collator) (int, error) {
-+	if l.Kind() == r.Kind() {
-+		switch l.Kind() {
-+		case types.KindMysqlEnum:
-+			return cmp.Compare(l.GetMysqlEnum().Value, r.GetMysqlEnum().Value), nil
-+		case types.KindMysqlSet:
-+			return cmp.Compare(l.GetMysqlSet().Value, r.GetMysqlSet().Value), nil
-+		}
+-func (dc *ddlCtx) setAnalyzeDoneCh(jobID int64, ch chan error) {
++func (dc *ddlCtx) setRunningAnalyze(jobID int64, ch chan error, cancel context.CancelFunc) {
+ 	dc.jobCtx.Lock()
+ 	defer dc.jobCtx.Unlock()
+ 	ctx, exists := dc.jobCtx.jobCtxMap[jobID]
+@@ -489,6 +489,7 @@ func (dc *ddlCtx) setAnalyzeDoneCh(jobID int64, ch chan error) {
+ 		dc.jobCtx.jobCtxMap[jobID] = ctx
+ 	}
+ 	ctx.analyzeDone = ch
++	ctx.analyzeCancel = cancel
+ }
+ 
+ func (dc *ddlCtx) getAnalyzeDoneCh(jobID int64) chan error {
+@@ -501,77 +502,12 @@ func (dc *ddlCtx) getAnalyzeDoneCh(jobID int64) chan error {
+ 	return ctx.analyzeDone
+ }
+ 
+-// setAnalyzeStartTime sets the analyze start time for a given job ID.
+-func (dc *ddlCtx) setAnalyzeStartTime(jobID int64, t time.Time) {
+-	dc.jobCtx.Lock()
+-	defer dc.jobCtx.Unlock()
+-	ctx, exists := dc.jobCtx.jobCtxMap[jobID]
+-	if !exists {
+-		ctx = NewReorgContext()
+-		dc.jobCtx.jobCtxMap[jobID] = ctx
+-	}
+-	ctx.analyzeStartTime = t
+-}
+-
+-// getAnalyzeStartTime returns the analyze start time for a given job ID. If not set, returns zero time and false.
+-func (dc *ddlCtx) getAnalyzeStartTime(jobID int64) (time.Time, bool) {
+-	dc.jobCtx.RLock()
+-	defer dc.jobCtx.RUnlock()
+-	ctx, exists := dc.jobCtx.jobCtxMap[jobID]
+-	if !exists {
+-		return time.Time{}, false
+-	}
+-	t := ctx.analyzeStartTime
+-	return t, !t.IsZero()
+-}
+-
+-// clearAnalyzeStartTime clears the analyze start time for a given job ID.
+-func (dc *ddlCtx) clearAnalyzeStartTime(jobID int64) {
+-	dc.jobCtx.Lock()
+-	defer dc.jobCtx.Unlock()
+-	if ctx, exists := dc.jobCtx.jobCtxMap[jobID]; exists {
+-		ctx.analyzeStartTime = time.Time{}
+-	}
+-}
+-
+-// setAnalyzeCumulativeTimeout sets the computed cumulative timeout for analyze for a given job ID.
+-func (dc *ddlCtx) setAnalyzeCumulativeTimeout(jobID int64, dur time.Duration) {
+-	dc.jobCtx.Lock()
+-	defer dc.jobCtx.Unlock()
+-	ctx, exists := dc.jobCtx.jobCtxMap[jobID]
+-	if !exists {
+-		ctx = NewReorgContext()
+-		dc.jobCtx.jobCtxMap[jobID] = ctx
+-	}
+-	ctx.analyzeCumulativeTimeout = dur
+-}
+-
+-// getAnalyzeCumulativeTimeout returns the stored analyze cumulative timeout and true if set.
+-func (dc *ddlCtx) getAnalyzeCumulativeTimeout(jobID int64) (time.Duration, bool) {
+-	dc.jobCtx.RLock()
+-	defer dc.jobCtx.RUnlock()
+-	ctx, exists := dc.jobCtx.jobCtxMap[jobID]
+-	if !exists {
+-		return 0, false
+-	}
+-	if ctx.analyzeCumulativeTimeout == 0 {
+-		return 0, false
+-	}
+-	return ctx.analyzeCumulativeTimeout, true
+-}
+-
+-// clearAnalyzeCumulativeTimeout clears the stored analyze cumulative timeout for a given job ID.
+-func (dc *ddlCtx) clearAnalyzeCumulativeTimeout(jobID int64) {
+-	dc.jobCtx.Lock()
+-	defer dc.jobCtx.Unlock()
+-	if ctx, exists := dc.jobCtx.jobCtxMap[jobID]; exists {
+-		ctx.analyzeCumulativeTimeout = 0
+-	}
+-}
+-
+ func (dc *ddlCtx) removeJobCtx(job *model.Job) {
+ 	dc.jobCtx.Lock()
+ 	defer dc.jobCtx.Unlock()
++	if ctx, exists := dc.jobCtx.jobCtxMap[job.ID]; exists && ctx.analyzeCancel != nil {
++		ctx.analyzeCancel()
 +	}
-+	return l.Compare(ctx, r, ctor)
-+}
-+
- func (h topNRows) Less(i, j int) bool {
- 	n := len(h.rows[i].byItems)
- 	for k := range n {
--		ret, err := h.rows[i].byItems[k].Compare(h.sctx.TypeCtx(), h.rows[j].byItems[k], h.collators[k])
-+		ret, err := compareByItem(h.sctx.TypeCtx(), h.rows[i].byItems[k], h.rows[j].byItems[k], h.collators[k])
- 		if err != nil {
- 			// TODO: check whether it's appropriate to just ignore the error here.
- 			//
-```
-
-**File**: `pkg/executor/aggfuncs/func_group_concat_test.go` (modified, +42/-0)
-```diff
-@@ -49,6 +49,48 @@ func TestGroupConcat(t *testing.T) {
- 	test2.orderBy = true
- 	testMultiArgsAggFunc(t, ctx, test2)
- 
-+	// GROUP_CONCAT ... ORDER BY on an ENUM column should sort by the enum index,
-+	// consistent with a plain ORDER BY, instead of by the element name.
-+	elems := []string{"b", "a", "C"}
-+	enumTp := types.NewFieldType(mysql.TypeEnum)
-+	enumTp.SetElems(elems)
-+	enumTp.SetCollate("utf8mb4_general_ci")
-+	testMultiArgsAggFunc(t, ctx, multiArgsAggTest{
-+		dataTypes: []*types.FieldType{enumTp},
-+		retType:   types.NewFieldType(mysql.TypeString),
-+		numRows:   len(elems),
-+		dataGens: []func(i int) types.Datum{
-+			func(i int) types.Datum {
-+				e, err := types.ParseEnumValue(elems, uint64(i+1))
-+				require.NoError(t, err)
-+				return types.NewCollateMysqlEnumDatum(e, enumTp.GetCollate())
-+			},
-+		},
-+		funcName: ast.AggFuncGroupConcat,
-+		results:  []types.Datum{types.NewDatum(nil), types.NewDatum("C a b")},
-+		orderBy:  true,
-+	})
-+
-+	// SET is also ordered by its numeric value, so cover it as well.
-+	setTp := types.NewFieldType(mysql.TypeSet)
-+	setTp.SetElems(elems)
-+	setTp.SetCollate("utf8mb4_general_ci")
-+	testMultiArgsAggFunc(t, ctx, multiArgsAggTest{
-+		dataTypes: []*types.FieldType{setTp},
-+		retType:   types.NewFieldType(mysql.TypeString),
-+		numRows:   len(elems),
-+		dataGens: []func(i int) types.Datum{
-+			func(i int) types.Datum {
-+				e, err := types.ParseSetValue(elems, uint64(1)<<i)
-+				require.NoError(t, err)
-+				return types.NewMysqlSetDatum(e, setTp.GetCollate())
-+			},
-+		},
-+		funcName: ast.AggFuncGroupConcat,
-+		results:  []types.Datum{types.NewDatum(nil), types.NewDatum("C a b")},
-+		orderBy:  true,
-+	})
-+
- 	defer func() {
- 		err := ctx.GetSessionVars().SetSystemVar(vardef.GroupConcatMaxLen, "1024")
- 		require.NoError(t, err)
-```
-
----
-
-### Incident Patch 2: `73dee4a1` (2026-12-15)
-**Commit Message**: br: rebuild global indexes when restoring read-only databases (#74711)
-
-close pingcap/tidb#73645
-
-**File**: `br/pkg/restore/indexrepair/BUILD.bazel` (modified, +1/-0)
-```diff
-@@ -13,6 +13,7 @@ go_library(
-         "//pkg/meta/model",
-         "//pkg/objstore/storeapi",
-         "//pkg/parser/ast",
-+        "//pkg/privilege",
-         "//pkg/util",
-         "//pkg/util/sqlescape",
-         "@com_github_fatih_color//:color",
-```
-
-**File**: `br/pkg/restore/indexrepair/index_repair.go` (modified, +4/-0)
-```diff
-@@ -30,6 +30,7 @@ import (
- 	"github.com/pingcap/tidb/pkg/meta/model"
- 	"github.com/pingcap/tidb/pkg/objstore/storeapi"
- 	"github.com/pingcap/tidb/pkg/parser/ast"
-+	"github.com/pingcap/tidb/pkg/privilege"
- 	tidbutil "github.com/pingcap/tidb/pkg/util"
- 	"github.com/pingcap/tidb/pkg/util/sqlescape"
- 	"go.uber.org/zap"
-@@ -386,6 +387,9 @@ func RepairIndexes(
- 			defer w.Done()
- 
- 			indexSession := indexSessions[id%uint64(len(indexSessions))]
-+			if sctx := indexSession.GetSessionCtx(); sctx != nil {
-+				defer privilege.WithInternalSchemaReadOnlyBypass(sctx, sql.SchemaName.L)()
-+			}
- 			// TODO: When the TiDB supports the DROP and CREATE the same name index in one SQL,
- 			//   the checkpoint for ingest recorder can be removed and directly use the SQL:
- 			//      ALTER TABLE db.tbl DROP INDEX `i_1`, ADD IDNEX `i_1` ...
-```
-
-**File**: `tests/realtikvtest/brietest/BUILD.bazel` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ go_test(
-     ],
-     flaky = True,
-     race = "on",
--    shard_count = 32,
-+    shard_count = 33,
-     deps = [
-         "//br/pkg/checkpoint",
-         "//br/pkg/gc",
-```
-
-**File**: `tests/realtikvtest/brietest/brie_test.go` (modified, +55/-0)
-```diff
-@@ -51,6 +51,61 @@ func makeTempDirForBackup(t *testing.T) string {
- 	return d
+ 	delete(dc.jobCtx.jobCtxMap, job.ID)
  }
  
-+func TestRestoreReadOnlyDatabaseWithGlobalIndex(t *testing.T) {
-+	for _, tc := range []struct {
-+		name      string
-+		interrupt bool
-+	}{
-+		{name: "initial_restore"},
-+		{name: "checkpoint_retry", interrupt: true},
+```
+
+**File**: `pkg/ddl/executor.go` (modified, +4/-0)
+```diff
+@@ -2621,6 +2621,7 @@ func (e *executor) multiSchemaChange(ctx sessionctx.Context, ti ast.Ident, info
+ 	}
+ 	job.AddSystemVars(vardef.TiDBEnableDDLAnalyze, getEnableDDLAnalyze(ctx))
+ 	job.AddSystemVars(vardef.TiDBAnalyzeVersion, getAnalyzeVersion(ctx))
++	job.AddSystemVars(vardef.TiDBDistSQLScanConcurrency, strconv.Itoa(ctx.GetSessionVars().DistSQLScanConcurrency()))
+ 	err = checkMultiSchemaInfo(info, t, e.infoCache.GetLatest(), ctx, schema.Name)
+ 	if err != nil {
+ 		return errors.Trace(err)
+@@ -4023,6 +4024,7 @@ func (e *executor) ChangeColumn(ctx context.Context, sctx sessionctx.Context, id
+ 
+ 	jobW.AddSystemVars(vardef.TiDBEnableDDLAnalyze, getEnableDDLAnalyze(sctx))
+ 	jobW.AddSystemVars(vardef.TiDBAnalyzeVersion, getAnalyzeVersion(sctx))
++	jobW.AddSystemVars(vardef.TiDBDistSQLScanConcurrency, strconv.Itoa(sctx.GetSessionVars().DistSQLScanConcurrency()))
+ 
+ 	failpoint.InjectCall("beforeSubmitModifyColumnJob")
+ 	err = e.DoDDLJobWrapper(sctx, jobW)
+@@ -4167,6 +4169,7 @@ func (e *executor) ModifyColumn(ctx context.Context, sctx sessionctx.Context, id
+ 
+ 	jobW.AddSystemVars(vardef.TiDBEnableDDLAnalyze, getEnableDDLAnalyze(sctx))
+ 	jobW.AddSystemVars(vardef.TiDBAnalyzeVersion, getAnalyzeVersion(sctx))
++	jobW.AddSystemVars(vardef.TiDBDistSQLScanConcurrency, strconv.Itoa(sctx.GetSessionVars().DistSQLScanConcurrency()))
+ 
+ 	failpoint.InjectCall("beforeSubmitModifyColumnJob")
+ 	err = e.DoDDLJobWrapper(sctx, jobW)
+@@ -6146,6 +6149,7 @@ func (e *executor) createIndex(ctx sessionctx.Context, ti ast.Ident, keyType ast
+ 	job.CDCWriteSource = ctx.GetSessionVars().CDCWriteSource
+ 	job.AddSystemVars(vardef.TiDBEnableDDLAnalyze, getEnableDDLAnalyze(ctx))
+ 	job.AddSystemVars(vardef.TiDBAnalyzeVersion, getAnalyzeVersion(ctx))
++	job.AddSystemVars(vardef.TiDBDistSQLScanConcurrency, strconv.Itoa(ctx.GetSessionVars().DistSQLScanConcurrency()))
+ 
+ 	err = initJobReorgMetaFromVariables(e.ctx, job, t, ctx)
+ 	if err != nil {
+```
+
+**File**: `pkg/ddl/index.go` (modified, +42/-88)
+```diff
+@@ -107,10 +107,6 @@ const (
+ 
+ var telemetryAddIndexIngestUsage = metrics.TelemetryAddIndexIngestCnt
+ 
+-// DefaultCumulativeTimeout is the default cumulative timeout for analyze operation.
+-// exported for testing.
+-var DefaultCumulativeTimeout = 1 * time.Minute
+-
+ // DefaultAnalyzeCheckInterval is the interval for checking analyze status.
+ // exported for testing.
+ var DefaultAnalyzeCheckInterval = 10 * time.Second
+@@ -1744,45 +1740,30 @@ func (w *worker) queryAnalyzeStatusSince(startTS uint64, dbName, tblName string)
+ // the analyze status for a table. It returns three booleans:
+ //
+ //	done: whether the caller should consider analyze finished (true) and continue DDL;
+-//	timedOut: whether the analyze has exceeded cumulative timeout and caller should proceed with timeout handling;
+ //	failed: whether the analyze has failed;
+ //	proceed: whether the caller should proceed to start ANALYZE locally (true for unknown status).
+-func (w *worker) analyzeStatusDecision(job *model.Job, dbName, tblName string, status analyzeStatus, cumulativeTimeout time.Duration) (done, timedOut, failed, proceed bool) {
++func (w *worker) analyzeStatusDecision(job *model.Job, dbName, tblName string, status analyzeStatus) (done, failed, proceed bool) {
+ 	switch status {
+ 	case analyzeFinished:
+ 		logutil.DDLLogger().Info("analyze already finished by other owner", zap.Int64("jobID", job.ID), zap.String("db", dbName), zap.String("table", tblName))
+-		w.ddlCtx.clearAnalyzeStartTime(job.ID)
+-		w.ddlCtx.clearAnalyzeCumulativeTimeout(job.ID)
+-		return true, false, false, false
++		return true, false, false
+ 	case analyzeFailed:
+ 		logutil.DDLLogger().Warn("analyze previously failed on another owner, continue finishing DDL", zap.Int64("jobID", job.ID), zap.String("db", dbName), zap.String("table", tblName))
+-		w.ddlCtx.clearAnalyzeStartTime(job.ID)
+-		w.ddlCtx.clearAnalyzeCumulativeTimeout(job.ID)
+-		return true, false, true, false
++		return true, true, false
+ 	case analyzeRunning:
+-		// If analyze is running, respect cumulative timeout. If expired, return timeout to let caller proceed.
+-		if start, ok := w.ddlCtx.getAnalyzeStartTime(job.ID); ok {
+-			if time.Since(start) > cumulativeTimeout {
+-				logutil.DDLLogger().Warn("analyze table is running but exceeded cumulative timeout, proceeding to finish DDL", zap.Int64("jobID", job.ID), zap.Duration("elapsed", time.Since(start)))
+-				w.ddlCtx.clearAnalyzeStartTime(job.ID)
+-				w.ddlCtx.clearAnalyzeCumulativeTimeout(job.ID)
+-				return false, true, false, false
+-			}
+-		} else {
+-			w.ddlCtx.setAnalyzeStartTime(job.ID, time.Now())
+-		}
++		// Wait with no time limit, as analyzeTableInner does. If the TiDB instance
++		// that runs this ANALYZE is gone, the stats owner marks its row failed after
++		// 10 minutes (CleanupCorruptedAnalyzeJobsOnDeadInstances), which ends the wait.
+ 		select {
+ 		case <-w.ctx.Done():
+ 			logutil.DDLLogger().Info("analyze table after create index context done", zap.Int64("jobID", job.ID), zap.Error(w.ctx.Err()))
+-			w.ddlCtx.clearAnalyzeStartTime(job.ID)
+-			w.ddlCtx.clearAnalyzeCumulativeTimeout(job.ID)
+-			return true, false, false, false
++			return true, false, false
+ 		case <-time.After(DefaultAnalyzeCheckInterval):
+-			return false, false, false, false
++			return false, false, false
+ 		}
+ 	default:
+ 		// analyzeUnknown: caller should proceed to start ANALYZE locally.
+-		return false, false, false, true
++		return false, false, true
+ 	}
+ }
+ 
+@@ -1809,37 +1790,22 @@ func (w *worker) doAnalyzeWithoutReorg(job *model.Job, tblInfo *model.TableInfo)
+ }
+ 
+ func (w *worker) startAnalyzeAndWait(job *model.Job, tblInfo *model.TableInfo) {
+-	done, timedOut, failed := w.analyzeTableInner(job, tblInfo, job.SchemaName)
+-	failpoint.InjectCall("analyzeTableDone", job)
+-	if done || timedOut || failed {
+-		if done {
+-			job.ReorgMeta.AnalyzeState = model.AnalyzeStateDone
+-		}
+-		if timedOut {
+-			job.ReorgMeta.AnalyzeState = model.AnalyzeStateTimeout
+-		}
+-		if failed {
+-			job.ReorgMeta.AnalyzeState = model.AnalyzeStateFailed
+-		}
++	done, failed := w.analyzeTableInner(job, tblInfo, job.SchemaName)
++	if done {
++		job.ReorgMeta.AnalyzeState = model.AnalyzeStateDone
++	}
++	if failed {
++		job.ReorgMeta.AnalyzeState = model.AnalyzeStateFailed
+ 	}
++	failpoint.InjectCall("analyzeTableDone", job)
+ }
+ 
+ // analyzeTableInner analyzes the table after creating index/modify column.
+-func (w *worker) analyzeTableInner(job *model.Job, tblInfo *model.TableInfo, dbName string) (done, timedOut, failed bool) {
++// The wait has no time limit, so that the new index has statistics when it
++// becomes public.
++func (w *worker) analyzeTableInner(job *model.Job, tblInfo *model.TableInfo, dbName string) (done, failed bool) {
+ 	doneCh := w.ddlCtx.getAnalyzeDoneCh(job.ID)
+ 	tblName := tblInfo.Name.L
+-	cumulativeTimeout, found := w.ddlCtx.getAnalyzeCumulativeTimeout(job.ID)
+-	if !found {
+-		cumulativeTimeout = DefaultCumulativeTimeout
+-		if job.RealStartTS != 0 {
+-			addStart := model.TSConvert2Time(job.RealS
+```
+
+**File**: `pkg/ddl/index_modify_test.go` (modified, +96/-47)
+```diff
+@@ -376,73 +376,122 @@ func TestAddIndexForGeneratedColumn(t *testing.T) {
+ 	tk.MustExec("admin check table gcai_table")
+ }
+ 
+-func TestAnalyzeStuck(t *testing.T) {
++// TestDDLWaitsForAnalyze checks that a DDL waits for a slow ANALYZE over many status
++// checks, and that the job then records a finished ANALYZE.
++func TestDDLWaitsForAnalyze(t *testing.T) {
+ 	store := testkit.CreateMockStoreWithSchemaLease(t, indexModifyLease, mockstore.WithDDLChecker())
+-
+ 	tk := testkit.NewTestKit(t, store)
+ 	tk.MustExec("set @@tidb_stats_update_during_ddl = 1")
+ 	tk.MustExec("use test")
+-	tk.MustExec("drop table if exists t_add_index_stuck")
+-	tk.MustExec("create table t_add_index_stuck (c1 int, c2 int, c3 int)")
+-
+-	for i := 0; i < 10; i++ {
+-		tk.MustExec("insert into t_add_index_stuck values (?, ?, ?)", i, i, i)
+-	}
++	tk.MustExec("create table t (a int, b int, key idx_b(b))")
++	tk.MustExec("insert into t values (1, 1)")
+ 
+-	oldCumulativeTimeout := ddl.DefaultCumulativeTimeout
+-	defer func() {
+-		ddl.DefaultCumulativeTimeout = oldCumulativeTimeout
+-	}()
+-	ddl.DefaultCumulativeTimeout = 2 * time.Second
++	oldCheckInterval := ddl.DefaultAnalyzeCheckInterval
++	ddl.DefaultAnalyzeCheckInterval = 50 * time.Millisecond
++	t.Cleanup(func() { ddl.DefaultAnalyzeCheckInterval = oldCheckInterval })
+ 
+-	// enable failpoint to simulate analyze stuck
++	started := make(chan struct{}, 1)
++	release := make(chan struct{})
++	// Unblock the ANALYZE also when the test fails, so that the store can close.
++	t.Cleanup(func() { close(release) })
+ 	testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/beforeAnalyzeTable", func() {
+-		time.Sleep(ddl.DefaultCumulativeTimeout + 10*time.Second)
++		started <- struct{}{}
++		<-release
++	})
++	var jobID atomic.Int64
++	testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/analyzeTableDone", func(job *model.Job) {
++		jobID.Store(job.ID)
+ 	})
+ 
+-	done := make(chan error, 1)
+-	go func() {
+-		_, err := tk.Session().Execute(context.Background(), "alter table t_add_index_stuck add index c3_index(c3)")
+-		done <- err
+-	}()
+-	select {
+-	case err := <-done:
++	for _, sql := range []string{
++		"alter table t add index idx_a(a)",
++		"alter table t modify column b varchar(16)", // rebuilds idx_b
 +	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			tk := initTestKit(t)
-+			cleanupRestoreRegistry(tk)
-+			testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/ddl/mockModifySchemaReadOnlyDDL", "return")
-+			db := "br_read_only_" + tc.name
-+			table := db + ".t"
-+			tk.MustExec("CREATE DATABASE " + db)
-+			t.Cleanup(func() {
-+				cleanupRestoreRegistry(tk)
-+				if len(tk.MustQuery("SELECT 1 FROM information_schema.schemata WHERE schema_name = '"+db+"'").Rows()) > 0 {
-+					tk.MustExec("ALTER DATABASE " + db + " READ ONLY = 0")
-+					tk.MustExec("DROP DATABASE " + db)
-+				}
-+			})
-+			tk.MustExec("CREATE TABLE " + table + ` (id INT PRIMARY KEY CLUSTERED, a INT, KEY idx(a) GLOBAL)
-+				PARTITION BY RANGE(id) (PARTITION p0 VALUES LESS THAN (10), PARTITION p1 VALUES LESS THAN MAXVALUE)`)
-+			tk.MustExec("INSERT INTO " + table + " VALUES (1, 1), (11, 2)")
-+			tk.MustExec("ALTER DATABASE " + db + " READ ONLY = 1")
-+
-+			storage := "'local://" + strings.ReplaceAll(makeTempDirForBackup(t), "'", "''") + "'"
-+			tk.MustQuery("BACKUP DATABASE " + db + " TO " + storage)
-+			tk.MustExec("ALTER DATABASE " + db + " READ ONLY = 0")
-+			tk.MustExec("DROP DATABASE " + db)
-+
-+			restoreSQL := "RESTORE DATABASE " + db + " FROM " + storage
-+			if tc.interrupt {
-+				const failBeforeCreate = "github.com/pingcap/tidb/br/pkg/restore/indexrepair/failed-before-create-ingest-index"
-+				testfailpoint.Enable(t, failBeforeCreate, "return(true)")
-+				rs, err := tk.Exec(restoreSQL)
-+				require.NoError(t, err)
-+				_, err = session.GetRows4Test(context.Background(), tk.Session(), rs)
-+				require.NoError(t, rs.Close())
-+				require.ErrorContains(t, err, "failed before create ingest index")
-+				testfailpoint.Disable(t, failBeforeCreate)
-+				tk.MustQuery("SHOW CREATE DATABASE " + db).CheckContain("READ ONLY = 1")
-+				tk.MustQuery("SHOW INDEX FROM " + table + " WHERE Key_name = 'idx'").Check(testkit.Rows())
-+			}
-+			tk.MustQuery(restoreSQL)
-+			tk.MustQuery("SHOW CREATE DATABASE " + db).CheckContain("READ ONLY = 1")
-+			tk.MustGetErrCode("INSERT INTO "+table+" VALUES (2, 3)", 3989)
-+			tk.MustExec("SET tidb_enable_fast_table_check=0")
-+			tk.MustExec("ADMIN CHECK TABLE " + table)
-+			tk.MustQuery("SELECT id, a FROM " + table + " FORCE INDEX(idx) ORDER BY id").Check(testkit.Rows("1 1", "11 2"))
-+		})
-+	}
++		done := make(chan error, 1)
++		go func() {
++			_, err := tk.Session().Execute(context.Background(), sql)
++			done <- err
++		}()
++		<-started
++		select {
++		case err := <-done:
++			t.Fatalf("%q finished before its ANALYZE, err: %v", sql, err)
++		case <-time.After(2 * time.Second):
++		}
++		release <- struct{}{}
++		require.NoError(t, <-done)
++		historyJob, err := ddl.GetHistoryJobByID(tk.Session(), jobID.Load())
+ 		require.NoError(t, err)
+-	case <-time.After(10*time.Second + time.Minute):
+-		t.Fatalf("add index did not finish in expected time")
++		require.Equal(t, int8(model.AnalyzeStateDone), historyJob.ReorgMeta.AnalyzeState, sql)
+ 	}
 +}
-+
- func TestShowBackupQuery(t *testing.T) {
- 	tk := initTestKit(t)
- 	executor.ResetGlobalBRIEQueueForTest()
-```
-
----
-
-### Incident Patch 3: `bb878540` (2026-12-15)
-**Commit Message**: planner: consider prefix scans for large IN lists on composite unique indexes (#73772)
-
-close pingcap/tidb#73346
-
-**File**: `pkg/planner/core/find_best_task.go` (modified, +31/-13)
-```diff
-@@ -1821,8 +1821,10 @@ func getIndexCandidate(ds *logicalop.DataSource, path *util.AccessPath, prop *pr
- }
  
- // buildPrunedRangeAccessPath creates a new AccessPath that uses only the first `cutoff` index columns
--// for range construction. This reduces the number of ranges when IN-list columns are dropped.
--func buildPrunedRangeAccessPath(ds *logicalop.DataSource, originalPath *util.AccessPath, cutoff int) (*util.AccessPath, error) {
-+// for range construction, reducing the number of ranges when IN-list columns are dropped.
-+// uniquePointLookup indicates originalPath probes single unique keys whose CountAfterAccess reflects
-+// probe count (at most one row per key, including misses) rather than matching rows.
-+func buildPrunedRangeAccessPath(ds *logicalop.DataSource, originalPath *util.AccessPath, cutoff int, uniquePointLookup bool) (*util.AccessPath, error) {
- 	if cutoff >= len(originalPath.IdxCols) || cutoff < 1 {
- 		return nil, nil
- 	}
-@@ -1901,20 +1903,32 @@ func buildPrunedRangeAccessPath(ds *logicalop.DataSource, originalPath *util.Acc
- 	if needPruneEstimateRange {
- 		count = cardinality.AdjustRowCountForAppendedHandleColumns(sctx, ds.TableStats.HistColl, prunedPath.Ranges, prunedPath.IdxCols, len(indexCols), count)
- 	}
--	// The pruned ranges are a superset of the original ranges, so they cannot return fewer rows.
--	// Bound the estimate by the original path's CountAfterAccess, which has already been through
--	// adjustCountAfterAccess. Calling adjustCountAfterAccess here instead would charge the
--	// SelectionFactor penalty a second time whenever the original multi-range estimate exceeds
--	// the coarser prefix estimate, which is common because per-range estimates are summed.
--	prunedPath.CountAfterAccess = max(count.Est, originalPath.CountAfterAccess)
-+	filteredLowerBound := ds.StatsInfo().RowCount
-+	if uniquePointLookup {
-+		// For a unique point lookup, originalPath.CountAfterAccess counts probes
-+		// (including missing keys) rather than actual matches. A sparse prefix can
-+		// scan fewer rows than probes (where max would inflate scan cost), while a
-+		// dense prefix can scan many more (where min would undercount it). Use the
-+		// prefix estimate directly and cap the post-filter floor so CountAfterIndex
-+		// cannot exceed CountAfterAccess.
-+		prunedPath.CountAfterAccess = count.Est
-+		filteredLowerBound = min(filteredLowerBound, count.Est)
-+	} else {
-+		// Prefix ranges are a superset of the original ranges, so they cannot return
-+		// fewer rows. Floor by originalPath.CountAfterAccess, which already passed
-+		// through adjustCountAfterAccess; calling adjustCountAfterAccess here would
-+		// charge the SelectionFactor penalty twice whenever summed per-range estimates
-+		// exceed the coarser prefix estimate.
-+		prunedPath.CountAfterAccess = max(count.Est, originalPath.CountAfterAccess)
-+	}
- 	prunedPath.MinCountAfterAccess = count.MinEst
- 	prunedPath.MaxCountAfterAccess = max(count.MaxEst, prunedPath.CountAfterAccess)
- 	if prunedPath.IndexFilters != nil {
- 		selectivity, sErr := cardinality.Selectivity(sctx, ds.TableStats.HistColl, prunedPath.IndexFilters, nil)
- 		if sErr != nil {
- 			selectivity = cost.SelectionFactor
- 		}
--		prunedPath.CountAfterIndex = max(prunedPath.CountAfterAccess*selectivity, ds.StatsInfo().RowCount)
-+		prunedPath.CountAfterIndex = max(prunedPath.CountAfterAccess*selectivity, filteredLowerBound)
- 	} else {
- 		prunedPath.CountAfterIndex = prunedPath.CountAfterAccess
- 	}
-@@ -1957,15 +1971,19 @@ func appendPrunedRangeCandidates(ds *logicalop.DataSource, prop *property.Physic
- 		if (path.EqCondCount <= 1 && inListCount < 2) || !indexHasAnalyzedStats(ds, path) {
- 			continue
- 		}
--		// Full-key ranges on a unique index read at most one row each and can become a
--		// [Batch]PointGet; shortening them saves no meaningful work.
--		if path.Index.Unique && rangesCoverAllIndexColumns(path) {
-+		// Full-key ranges on a unique index match at most one row each and can become a
-+		// [Batch]PointGet, so shortening them normally adds scan work for no benefit.
-+		// Above a positive RangeMaxCount, still consider shorter prefixes in case
-+		// probing many missing keys costs more than scanning a prefix.
-+		threshold := ds.SCtx().GetSessionVars().RangeMaxCount
-+		if path.Index.Unique && rangesCoverAllIndexColumns(path) && (threshold == 0 || int64(len(path.Ranges)) <= threshold) {
- 			continue
- 		}
-+		uniquePointLookup := isPointGetPath(ds, path)
- 		for cutoff := max(1, path.EqCondCount); cutoff < path.EqOrInCondCount; cutoff++ {
- 			// The pruned path is only an optional alternative: if building it fails, log it and
- 			// skip it, keeping the original path.
--			prunedPath, err := buildPrunedRangeAccessPath(ds, path, cutoff)
-+			prunedPath, err := buildPrunedRangeAccessPath(ds, path, cutoff, uniquePointLookup)
- 			if err != nil {
- 				logSkippedPrunedRangePath(path, cutoff, err)
- 				continue
-```
-
-**File**: `pkg/planner/core/issuetest/BUILD.bazel` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@ go_test(
-     ],
-     data = glob(["testdata/**"]),
-     flaky = True,
--    shard_count = 8,
-+    shard_count = 9,
-     deps = [
-         "//pkg/errno",
-         "//pkg/parser",
-```
-
-**File**: `pkg/planner/core/issuetest/planner_issue_test.go` (modified, +75/-0)
-```diff
-@@ -1258,3 +1258,78 @@ func TestExpressionIndexMergeSort(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestIssue73346(t *testing.T) {
-+	store, dom := testkit.CreateMockStoreAndDomain(t)
+-	tbl := external.GetTableByName(t, tk, "test", "t_add_index_stuck")
+-	var found bool
+-	for _, idx := range tbl.Indices() {
+-		if strings.EqualFold(idx.Meta().Name.L, "c3_index") {
+-			found = true
+-			break
+-		}
++// TestDDLAnalyzeScanConcurrency checks the scan concurrency of the ANALYZE that
++// each kind of DDL runs, when the DDL session has tidb_distsql_scan_concurrency 7.
++func TestDDLAnalyzeScanConcurrency(t *testing.T) {
++	store := testkit.CreateMockStoreWithSchemaLease(t, indexModifyLease, mockstore.WithDDLChecker())
 +	tk := testkit.NewTestKit(t, store)
 +	tk.MustExec("use test")
-+	tk.MustExec("create table p (id bigint primary key, state varchar(20) not null)")
-+	tk.MustExec("create table i (id bigint primary key, p_id bigint not null, e_id bigint not null, excluded tinyint not null, unique key uk(p_id,e_id), key pe(p_id,excluded,e_id), key ep(excluded,p_id,e_id))")
-+	tk.MustExec(`insert into p with recursive c(n) as (select 1 union all select n+1 from c where n<1000)
-+		select n, if(n%9=0,'pending','paid') from c`)
-+	tk.MustExec(`insert into i select p.id*10+k, p.id, p.id*10+k, (p.id*10+k)%6=0
-+		from p join (select 0 k union all select 1 union all select 2 union all select 3 union all select 4 union all select 5) d`)
-+	h := dom.StatsHandle()
-+	analyze := func(table string) {
-+		require.NoError(t, h.Usage().DumpStatsDeltaToKV(true))
-+		tk.MustExec("analyze table " + table)
-+		require.NoError(t, h.Cache().Update(context.Background(), dom.InfoSchema()))
-+	}
-+	analyze("p")
-+	analyze("i")
-+	parents := make([]string, 100)
-+	allChildren := make([]string, len(parents))
-+	for i := range parents {
-+		id := 100 + i*7
-+		parents[i] = fmt.Sprint(id)
-+		allChildren[i] = fmt.Sprint(id*10 + 1)
-+	}
-+	children := allChildren[:50]
-+	query := func(p, e []string) string {
-+		return "select i.id from p join i on p.id=i.p_id where p.state in ('paid','pending') and i.excluded=0 and p.id in (" +
-+			strings.Join(p, ",") + ") and i.e_id in (" + strings.Join(e, ",") + ")"
-+	}
-+	plan := func(sql string) string {
-+		return fmt.Sprint(tk.MustQuery("explain format='plan_tree' " + sql).Rows())
-+	}
-+	large := query(parents, children)
-+	// At the threshold, the 5,000 unique keys still use BatchPointGet.
-+	// Lowering it by one lets the same query choose the sparse p_id prefix.
-+	tk.MustExec("set @@tidb_opt_range_max_count = 5000")
-+	require.Contains(t, plan(large), "Batch_Point_Get root table:i")
-+	tk.MustExec("set @@tidb_opt_range_max_count = 4999")
-+	sparsePlan := plan(large)
-+	require.Contains(t, sparsePlan, "index:uk(p_id, e_id) range:[100,100]")
-+	require.Contains(t, sparsePlan, "in(test.i.e_id")
-+	tk.MustQuery(large).Sort().Check(testkit.Rows(children...))
-+	require.Contains(t, plan(query(parents[:2], children[:2])), "Batch_Point_Get root table:i")
++	tk.MustExec("create table t (a int, b int, c int, key idx_b(b), key idx_c(c))")
++	tk.MustExec("insert into t values (1, 1, 1)")
++	tk.MustExec("set @@tidb_stats_update_during_ddl = 1")
++	tk.MustExec("set @@tidb_distsql_scan_concurrency = 7")
 +
-+	// Swap the list widths so the single-table scans have 50 prefixes for the same 5,000 keys.
-+	where := " where p_id in (" + strings.Join(parents[:50], ",") + ") and e_id in (" + strings.Join(allChildren, ",") + ")"
-+	for _, tc := range []struct{ columns, reader string }{
-+		{"e_id", "IndexReader"},
-+		{"e_id, excluded", "IndexLookUp"},
++	var concurrency atomic.Int64
++	testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/executor/analyzeColumnsRequestBuilt", func(req *kv.Request) {
++		concurrency.Store(int64(req.Concurrency))
++	})
++	for _, sql := range []string{
++		"alter table t add index idx_a(a)",
++		"alter table t modify column b varchar(16)",   // rebuilds idx_b
++		"alter table t change column c c varchar(16)", // rebuilds idx_c
++		"alter table t add index idx_ab(a, b), add column d int",
 +	} {
-+		query := "select " + tc.columns + " from i"
-+		singlePlan := plan(query + where)
-+		require.Contains(t, singlePlan, tc.reader)
-+		require.Contains(t, singlePlan, "index:uk(p_id, e_id) range:[100,100]")
-+		tk.MustQuery(query + where).Sort().Check(tk.MustQuery(query + " use index(primary)" + where).Sort().Rows())
-+	}
-+
-+	// Disabling the threshold keeps full-key BatchPointGet on i. With threshold 32,
-+	// a single IN on p.id (100 values) cannot shorten further and still uses BatchPointGet on p.
-+	tk.MustExec("set @@tidb_opt_range_max_count = 0")
-+	require.Contains(t, plan(large), "Batch_Point_Get root table:i")
-+	tk.MustExec("set @@tidb_opt_range_max_count = 32")
-+	require.Contains(t, plan(large), "Batch_Point_Get root table:p")
-+	tk.MustExec("set @@tidb_opt_range_max_count = default")
-+
-+	// Keep the same lookup keys, but populate dense prefixes so prefix scans cost more than BatchPointGet.
-+	for _, parent := range parents {
-+		tk.MustExec(`insert into i with recursive d(k) as (select 1 union all select k+1 from d where k<500)
-+			select 100000+?*500+k, ?, 100000+?*500+k, 0 from d`, parent, parent, parent)
-+	}
-+	analyze("i")
-+	require.Contains(t, plan(large), "Batch_Point_Get root table:i")
++		concurrency.Store(0)
++		tk.MustExec(sql)
++		require.Equal(t, int64(7), concurrency.Load(), sql)
+ 	}
+-	require.True(t, found)
 +}
++
++// TestCancelDDLStopsAnalyze checks that cancelling a DDL that waits for its
++// ANALYZE also stops the ANALYZE.
++func TestCancelDDLStopsAnalyze(t *testing.T) {
++	store := testkit.CreateMockStoreWithSchemaLease(t, indexModifyLease, mockstore.WithDDLChecker())
++	tk := testkit.NewTestKit(t, store)
++	tk.MustExec("use test")
++	tk.MustExec("create table t (a int)")
++	tk.MustExec("insert into t values (1)")
++	tk.MustExec("set @@tidb_stats_update_during_ddl = 1")
+ 
+-	// verify analyze eventually executes successfully by checking stats_meta
+-	require.Eventually(t, func() bool {
+-		rows := tk.MustQuery("show stats_meta where table_name = 't_add_index_stuck'").R
 ```
 
-**File**: `pkg/sessionctx/vardef/tidb_vars.go` (modified, +4/-3)
+**File**: `pkg/ddl/job_worker.go` (modified, +2/-4)
 ```diff
-@@ -1092,8 +1092,9 @@ const (
- 	// ranges would exceed the limit, it chooses less accurate ranges such as full range. 0 indicates that there is no memory
- 	// limit for ranges.
- 	TiDBOptRangeMaxSize = "tidb_opt_range_max_size"
--	// TiDBOptRangeMaxCount is the range-count threshold above which skyline pruning does not prefer an access path
--	// for having more equality/IN predicates. It does not limit range construction. 0 disables the threshold.
-+	// TiDBOptRangeMaxCount is the range-count threshold above which skyline pruning stops preferring an access path
-+	// solely for having more equality/IN predicates, and full-key unique index lookups may consider shorter prefix-scan
-+	// alternatives. It does not limit range construction. 0 disables the threshold.
- 	TiDBOptRangeMaxCount = "tidb_opt_range_max_count"
+@@ -234,10 +234,8 @@ type ReorgContext struct {
+ 	resourceGroupName string
+ 	cloudStorageURI   string
+ 	analyzeDone       chan error
+-	// analyzeStartTime records when the analyze for a job was started.
+-	analyzeStartTime time.Time
+-	// analyzeCumulativeTimeout stores the computed cumulative timeout for analyze
+-	analyzeCumulativeTimeout time.Duration
++	// analyzeCancel stops the ANALYZE that reports to analyzeDone.
++	analyzeCancel context.CancelFunc
+ }
  
- 	// TiDBOptAdvancedJoinHint indicates whether the join method hint is compatible with join order hint.
-@@ -1887,7 +1888,7 @@ const (
- 	DefTiDBOptAdvancedJoinHint                = true
- 	DefTiDBAnalyzePartitionConcurrency        = 2
- 	DefTiDBOptRangeMaxSize                    = 64 * int64(size.MB) // 64 MB
--	// DefTiDBOptRangeMaxCount is the default range-count threshold for equality/IN preference in skyline pruning.
-+	// DefTiDBOptRangeMaxCount is the default range-count threshold for equality/IN access path selection.
- 	DefTiDBOptRangeMaxCount             int64 = 1000
- 	DefTiDBCostModelVer                       = 2
- 	DefTiDBServerMemoryLimitSessMinSize       = 128 << 20
+ // NewReorgContext returns a new ddl job context.
 ```
 
-**File**: `pkg/sessionctx/variable/session.go` (modified, +2/-1)
+**File**: `pkg/ddl/multi_schema_change_test.go` (modified, +16/-46)
 ```diff
-@@ -1739,7 +1739,8 @@ type SessionVars struct {
- 	// ranges would exceed the limit, it chooses less accurate ranges such as full range. 0 indicates that there is no
- 	// memory limit for ranges.
- 	RangeMaxSize int64
--	// RangeMaxCount is the range-count threshold for preferring more equality/IN predicates in skyline pruning.
-+	// RangeMaxCount is the range-count threshold above which skyline pruning stops preferring more equality/IN
-+	// predicates and full-key unique index lookups may consider shorter prefix-scan alternatives.
- 	// It does not limit range construction. 0 disables the threshold.
- 	RangeMaxCount int64
+@@ -419,52 +419,20 @@ func TestMultiSchemaChangeWithoutAsyncNotifySetSchemaDiffAndResetRetry(t *testin
+ 		tk.MustQuery("select * from t order by id").Check(testkit.Rows("1 7", "2 42"))
+ 	})
  
+-	t.Run("analyze_timeout_preserved_across_metadata_update_error", func(t *testing.T) {
++	t.Run("analyze_done_preserved_across_metadata_update_error", func(t *testing.T) {
+ 		store := testkit.CreateMockStore(t)
+ 		tk := testkit.NewTestKit(t, store)
+ 		tk.MustExec("use test")
+-		tk.MustExec("create table t_analyze_timeout (a int, b int)")
+-		tk.MustExec("insert into t_analyze_timeout values (1, 1)")
++		tk.MustExec("create table t_analyze_done (a int, b int)")
++		tk.MustExec("insert into t_analyze_done values (1, 1)")
+ 		tk.MustExec("set @@tidb_stats_update_during_ddl = 1")
+ 		t.Cleanup(func() {
+ 			tk.MustExec("set @@tidb_stats_update_during_ddl = 0")
+ 		})
+ 		originalWait := ddl.GetWaitTimeWhenErrorOccurred()
+ 		ddl.SetWaitTimeWhenErrorOccurred(time.Millisecond)
+ 		t.Cleanup(func() { ddl.SetWaitTimeWhenErrorOccurred(originalWait) })
+-
+-		oldCheckInterval := ddl.DefaultAnalyzeCheckInterval
+-		oldCumulativeTimeout := ddl.DefaultCumulativeTimeout
+-		ddl.DefaultAnalyzeCheckInterval = 25 * time.Millisecond
+-		ddl.DefaultCumulativeTimeout = 10 * time.Millisecond
+-		releaseAnalyze := make(chan struct{})
+-		analyzeExited := make(chan struct{})
+-		var (
+-			releaseOnce    sync.Once
+-			exitedOnce     sync.Once
+-			analyzeStarted atomic.Bool
+-		)
+-
+-		testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/beforeAnalyzeTable", func() {
+-			analyzeStarted.Store(true)
+-			<-releaseAnalyze
+-		})
+-		testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/afterAnalyzeTable", func(_ *error) {
+-			exitedOnce.Do(func() { close(analyzeExited) })
+-		})
+-		testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/ddl/mockAnalyzeTimeout", "1*return(1)")
+-		// Register after EnableCall so LIFO cleanup releases and drains the
+-		// background ANALYZE goroutine while afterAnalyzeTable is still active.
+ 		t.Cleanup(func() {
+-			releaseOnce.Do(func() { close(releaseAnalyze) })
+-			if analyzeStarted.Load() {
+-				select {
+-				case <-analyzeExited:
+-				case <-time.After(5 * time.Second):
+-				}
+-			}
+-			ddl.DefaultAnalyzeCheckInterval = oldCheckInterval
+-			ddl.DefaultCumulativeTimeout = oldCumulativeTimeout
+ 			_ = failpoint.Disable("github.com/pingcap/tidb/pkg/ddl/mockUpdateVersionAndTableInfoErr")
+ 		})
+ 
+@@ -482,12 +450,14 @@ func TestMultiSchemaChangeWithoutAsyncNotifySetSchemaDiffAndResetRetry(t *testin
+ 				return
+ 			}
+ 			jobID.Store(job.ID)
++			// Skip the checks that end while the ANALYZE still runs.
++			if job.ReorgMeta.AnalyzeState != model.AnalyzeStateDone {
++				return
++			}
+ 			analyzeDoneCalls.Add(1)
+ 			if !injectedMetaErr.Swap(true) {
+-				// Raise timeout before injecting the transient metadata write error so
+-				// a retry that wrongly resets AnalyzeState back to Running would stall
+-				// and re-enter startAnalyzeAndWait instead of advancing immediately.
+-				ddl.DefaultCumulativeTimeout = 10 * time.Second
++				// A retry that wrongly resets AnalyzeState back to Running would call
++				// startAnalyzeAndWait again.
+ 				err := failpoint.Enable("github.com/pingcap/tidb/pkg/ddl/mockUpdateVersionAndTableInfoErr", "1*return(1)")
+ 				mu.Lock()
+ 				fpErr = err
+@@ -503,26 +473,26 @@ func TestMultiSchemaChangeWithoutAsyncNotifySetSchemaDiffAndResetRetry(t *testin
+ 			}
+ 		})
+ 
+-		tk.MustExec("alter table t_analyze_timeout add index idx_a(a), add column c int")
++		tk.MustExec("alter table t_analyze_done add index idx_a(a), add column c int")
+ 
+ 		mu.Lock()
+ 		gotFPErr := fpErr
+ 		mu.Unlock()
+ 		require.NoError(t, gotFPErr)
+ 		require.True(t, injectedMetaErr.Load())
+ 		require.True(t, rolledBack.Load(), "transient updateVersionAndTableInfo error must discard step via stepSavepoint")
+-		require.Equal(t, int32(model.AnalyzeStateTimeout), restoredAnalyzeState.Load())
+-		require.Equal(t, int64(1), analyzeDoneCalls.Load(), "retry must not re-enter startAnalyzeAndWait after timeout")
++		require.Equal(t, int32(model.AnalyzeStateDone), restoredAnalyzeState.Load())
++		require.Equal(t, int64(1), analyzeDoneCalls.Load(), "retry must not re-enter startAnalyzeAndWait after the analyze is done")
+ 
+ 		historyJob, err := ddl.GetHistoryJobByID(tk.Session(), jobID.Load())
+ 		require.NoError(t, err)
+ 		require.NotNil(t, historyJob)
+ 		require.NotNil(t, historyJob.ReorgMeta)
+-		require.Equal(t, int8(model.AnalyzeStateTimeout), historyJob.ReorgMeta.AnalyzeState)
++		require.Equal(t, int8(model.AnalyzeStateDone), historyJob.ReorgMeta.AnalyzeState)
+ 
+-		tk.MustExec("admin check table t_analyze_timeout")
+-		tk.MustExec("insert into t_analyze_timeout (a, b, c) values (2, 2, 3)")
+-		tk.MustQuery("select a, b, c from t_analyze_timeout use index(idx_a) order by a").Check(testkit.Rows("1 1 <nil>", "2 2 3"))
++		tk.MustExec("admin check table t_analyze_done")
++		tk.MustExec("insert into t_analyze_done (a, b, c) values (2, 2, 3)")
++		tk.MustQuery("select a,
+```
+
+**File**: `pkg/executor/adapter.go` (modified, +3/-1)
+```diff
+@@ -756,7 +756,9 @@ func (a *ExecStmt) Exec(ctx context.Context) (rs sqlexec.RecordSet, err error) {
+ 		}
+ 		sVal, err2 := sctx.GetSessionVars().GetSessionOrGlobalSystemVar(ctx, vardef.TiDBSysProcScanConcurrency)
+ 		terror.Log(err2)
+-		if err2 == nil {
++		// A DDL waits for its ANALYZE, so the background scan concurrency does not
++		// apply to it. The DDL worker sets the scan concurrency of this session.
++		if err2 == nil && !sctx.GetSessionVars().EnableDDLAnalyzeExecOpt {
+ 			concurrency, err3 := strconv.ParseInt(sVal, 10, 64)
+ 			terror.Log(err3)
+ 			if err3 == nil {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #74715** (2026-12-15): ingestor: organize duplicate detection scans and streams (@D3Hunter)
-- **PR #74711** (2026-12-15): br: rebuild global indexes when restoring read-only databases (@expxiaoli)
-- **PR #74666** (2026-12-14): ingestor: isolate and simplify range property handling (@D3Hunter)
-- **PR #74665** (closed): server: correct the comment for ValueHandler.ServeHTTP (@qw4990)
-- **PR #74572** (closed): [release-8.5] Makefile: inherit Jenkins Bazel resource limits for unit tests (@joechenrh)
-- **PR #74571** (2026-12-14): executor: fix BIT masking in point reads (@expxiaoli)
+- **PR #74810** (2026-12-16): ingestor: isolate target cluster information (@D3Hunter)
+- **PR #74796** (2026-12-16): executor, ddl: cast materialized view refresh results to target column types (@windtalker)
+- **PR #74794** (closed): executor: push down MV-index check buckets (@joechenrh)
+- **PR #74771** (2026-12-16): ingestor: extract local SST ingest progress tracking (@D3Hunter)
+- **PR #74769** (2026-12-16): planner: reuse table revisions for plan cache snapshots without session overrides (#74765) [release-8.5] (@qw4990)
+- **PR #74767** (2026-12-16): br: invalidate stale Region cache entries after splitting for table restores (@RidRisR)
 
 ---
 
@@ -2438,47 +2534,31 @@ close pingcap/tidb#73346
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. executor: fix GROUP_CONCAT ORDER BY sorting ENUM by internal index
+## X. ddl, executor: remove the DDL analyze timeout and scan with tidb_distsql_scan_co
 
 **RULE**:
-When implementing operations in `pkg/executor/aggfuncs/func_group_concat.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/agents/ddl/06-add-index.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `48190973`: executor: fix GROUP_CONCAT ORDER BY sorting ENUM by internal index. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `998f7d7b`: ddl, executor: remove the DDL analyze timeout and scan with tidb_distsql_scan_concurrency. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/executor/aggfuncs/func_group_concat.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/agents/ddl/06-add-index.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"cmp"
-// compareByItem compares two ORDER BY values with the same semantics as a plain
-// ORDER BY. ENUM and SET are sorted by their index/value instead of their string
-// name, so types.Datum.Compare cannot be used directly for them.
-func compareByItem(ctx types.Context, l, r *types.Datum, ctor collate.Collator) (int, error) {
-	if l.Kind() == r.Kind() {
-		switch l.Kind() {
-		case types.KindMysqlEnum:
-			return cmp.Compare(l.GetMysqlEnum().Value, r.GetMysqlEnum().Value), nil
-		case types.KindMysqlSet:
-			return cmp.Compare(l.GetMysqlSet().Value, r.GetMysqlSet().Value), nil
-		}
-	}
-	return l.Compare(ctx, r, ctor)
-}
-
-		ret, err := compareByItem(h.sctx.TypeCtx(), h.rows[i].byItems[k], h.rows[j].byItems[k], h.collators[k])
+Only after analyze is **done/skipped/timeout/failed** does the worker finalize the index to `StatePublic` and finish the job. The worker waits for the analyze with no time limit; `timeout` occurs only in jobs from earlier versions. If the job finishes first, for example after a cancel, the worker stops the analyze (`pkg/ddl/ddl.go:removeJobCtx`). The analyze scans with the `tidb_distsql_scan_concurrency` of the session that submitted the DDL, which the job records, not with `tidb_sysproc_scan_concurrency`. Jobs from earlier versions do not record it and use the default, 15.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		ret, err := h.rows[i].byItems[k].Compare(h.sctx.TypeCtx(), h.rows[j].byItems[k], h.collators[k])
+Only after analyze is **done/skipped/timeout/failed** does the worker finalize the index to `StatePublic` and finish the job.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `48190973` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `998f7d7b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

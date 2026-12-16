@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T16:54:20.606Z",
+  "last_updated": "2026-12-16T17:10:34.931Z",
   "total_verified_learnings": 9333,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36787,
+  "total_items": 36793,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225491,8 +225491,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "48190973",
-      "content_hash": "24c8c8858e65da13b4cab0641885ac3a08f732911899b43254c3e35b6ac86917",
+      "source_version": "998f7d7b",
+      "content_hash": "889c74076077ef046733f200082e78d9ed3f8dcbfe097ed72adceaae51e6202c",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -225640,6 +225640,11 @@
           "number": 14171,
           "title": "fix GROUP_CONCAT ORDER BY sorting ENUM by internal index",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14448,
+          "title": "ddl, executor: remove the DDL analyze timeout and scan with tidb_distsql_scan_co",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225647,7 +225652,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T13:00:15.496Z",
+      "verified_at": "2026-12-16T17:10:20.053Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225701,10 +225706,10 @@
       "relative_path": "08_VERIFICATION/pingcap-tidb-verification-protocol-empirical-defect-shield-for-pingcap-tidb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/tidb",
       "repository": "pingcap/tidb",
-      "source_version": "48190973",
-      "content_hash": "9e4b6e7757463e8b0b6ec07906de74d603adc00ff69577a80a7af3bd699e4b64",
+      "source_version": "998f7d7b",
+      "content_hash": "cc7ae815a76482b83bd55b99d2e38c6c82333a414058817291670a08febdc6e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T13:00:17.093Z"
+      "persisted_at": "2026-12-16T17:10:21.738Z"
     },
     "rule-8415": {
       "learning_id": "rule-8415",
@@ -225788,9 +225793,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pingcap-tidb-learnings",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "69fc21f46062bce346a54b321d7f2e91b26550847624e7f4c654ff5171805744",
+      "content_hash": "f0f4d8f69823d2507c7f09d5918b5d48981d08453a0a9c1ad543a7bf6a763884",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T13:00:35.173Z"
+      "persisted_at": "2026-12-16T17:10:33.158Z"
     },
     "candidate_directive-deps-bump-lock-file": {
       "item_id": "candidate_directive-deps-bump-lock-file",
@@ -237161,8 +237166,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "0272daa9",
-      "content_hash": "ec76fc325150f1597e97dc505efe8851ad4013af228eaa57df0c715634fd9f0e",
+      "source_version": "0ec07a61",
+      "content_hash": "dd7882d2c7442838b1b37a981776ee652ab2f43840b7edef8ee1dff8f20dce80",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -237777,7 +237782,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T16:08:48.116Z",
+      "verified_at": "2026-12-16T17:10:25.742Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237819,10 +237824,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "192c2006",
-      "content_hash": "c4c5dad4e09db28234ffbd9c4b5d38957dd2262e2b57927f24c120b256ab4f2c",
+      "source_version": "0ec07a61",
+      "content_hash": "9bdb69c5b1a53f57e6cbf8117f5dc130325a85c91cb6134ffbbaa719c0449d8a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T13:19:45.696Z"
+      "persisted_at": "2026-12-16T17:10:27.227Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -237831,10 +237836,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "0272daa9",
-      "content_hash": "03cc353fff5c0c188378a586586ec73f0ef85dc38d2a2ffce4a385d5e21b6f37",
+      "source_version": "0ec07a61",
+      "content_hash": "bfe58cc15b3bc0a210928a1ed717bdffb570a7d9283387a6dabe4fa00fd6b452",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T16:08:49.580Z"
+      "persisted_at": "2026-12-16T17:10:27.588Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -249910,8 +249915,8 @@
       "slug": "genkit-ai-genkit",
       "platform": "github",
       "source_url": "https://github.com/genkit-ai/genkit",
-      "source_version": "75630998",
-      "content_hash": "0fc4e147bb7c8308a4a66cafc26087769e76e8f699ce5574ef38e4e76778282b",
+      "source_version": "87378d65",
+      "content_hash": "483ee9f2b3f09cf2c9c386de848ceaa781d7d4ac112bef25588a764132d96a92",
       "dossier_path": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "promoted_rules": [
@@ -250024,6 +250029,11 @@
           "number": 14142,
           "title": "js/plugins/otel): map googlegenai prefix to gcp.gemini",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14449,
+          "title": "remove concurrency cancellation from commitlint workflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250031,7 +250041,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T09:11:20.754Z",
+      "verified_at": "2026-12-16T17:10:25.288Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263114,7 +263124,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
       "source_version": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf",
-      "content_hash": "d31c39d37b7b49f5cfe1b8d1c360dbd2872badc1874314399a54a973c821fba5",
+      "content_hash": "d8b4efd9927cf09a8ce22b6ec86f48f4b1bc207be28be5f6435fee25027ac40d",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings.md",
       "promoted_rules": [
@@ -263139,7 +263149,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T13:34:40.229Z",
+      "verified_at": "2026-12-16T17:10:07.580Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263156,9 +263166,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF Core Invariants",
       "repository": "unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
       "source_version": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf",
-      "content_hash": "9399b0467132158f906cf5ef0ae36f2219dc8271c3f33cb4c3bb8d90461c06f9",
+      "content_hash": "d6796f5891a2c0c0c9d90acef4ced4e2394ddde13c053af256d973fd7c5f0277",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T13:34:41.101Z"
+      "persisted_at": "2026-12-16T17:10:08.488Z"
     },
     "learn-github-tableproapp-tablepro": {
       "learning_id": "learn-github-tableproapp-tablepro",
@@ -263301,9 +263311,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-nvidia-nemotron-3.5-bolt-e4b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba53ee23b5f9661677bc312824d4229f93453d8a8ce39792d1820a112cba4c01",
+      "content_hash": "6cf4185b3e795a40d722d6a0e0bade68c860230640f10c1855d4dcb37915cf3a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T13:35:02.414Z"
+      "persisted_at": "2026-12-16T17:10:31.137Z"
     },
     "candidate_directive-duckdb-keep-duckdb-s-expression-recursion-within-the-stacks-it-runs-on": {
       "item_id": "candidate_directive-duckdb-keep-duckdb-s-expression-recursion-within-the-stacks-it-runs-on",
@@ -314951,9 +314961,9 @@
       "title": "Technical Construction Intelligence: genkit-ai-genkit-learnings Core Invariants",
       "repository": "genkit-ai-genkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "d513bbdb0900c3557dc6e29701ffc1a24964ac6971f61796e84517567398e0b0",
+      "content_hash": "99383e172b774470ea21cfb8482ba792c8406dd44bad13f4340f31dd608dcfdc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T09:11:37.166Z"
+      "persisted_at": "2026-12-16T17:10:34.612Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit-learnings",
@@ -314963,9 +314973,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for genkit-ai-genkit-learnings",
       "repository": "genkit-ai-genkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7f9fa52da2ba6020f676dcb032fc3fe805991e180387bc3a9b19eb3b46d4f56",
+      "content_hash": "3d2dca572dd6222b345a20662d6bcaf367261b578820f2f18f9051cf4f2cb985",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T09:11:37.474Z"
+      "persisted_at": "2026-12-16T17:10:34.931Z"
     },
     "rule-9334": {
       "learning_id": "rule-9334",
@@ -378176,10 +378186,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pingcap-tidb-architecture-intelligence-pingcap-tidb-core-invariants.md",
       "title": "Architecture Intelligence: pingcap/tidb Core Invariants",
       "repository": "pingcap/tidb",
-      "source_version": "b9c05e66",
-      "content_hash": "6096733c639ef1e62014663a3048e690076b91f90787c100432ad022744ce1a8",
+      "source_version": "998f7d7b",
+      "content_hash": "e78467e9d955759b680186b048084b2973a5a220f963f85368f8b4ddf888b82e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T18:02:03.856Z"
+      "persisted_at": "2026-12-16T17:10:21.277Z"
     },
     "candidate_directive-dxf-support-cancelling-paused-tasks-and-drain-paused-subtasks-before-reverting": {
       "item_id": "candidate_directive-dxf-support-cancelling-paused-tasks-and-drain-paused-subtasks-before-reverting",
@@ -378201,9 +378211,9 @@
       "title": "Architecture Intelligence: pingcap-tidb-learnings Core Invariants",
       "repository": "pingcap-tidb-learnings",
       "source_version": "HEAD",
-      "content_hash": "4955c2717cd8a7e4c551896e3efef05f992c3ab4ea6e5fc74d7f8e980ddde772",
+      "content_hash": "c682faa75695afb0f0257abc82e0e3bf3fbe70b2e9defd77e18dade64aca0ec3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-07T18:02:39.977Z"
+      "persisted_at": "2026-12-16T17:10:32.837Z"
     },
     "candidate_directive-analyzer-preserve-incomplete-protected-write-scans-skip-ci": {
       "item_id": "candidate_directive-analyzer-preserve-incomplete-protected-write-scans-skip-ci",
@@ -515215,6 +515225,82 @@
       "content_hash": "176b2cb25336c1608882c5c604a90a9648e0deb5ee4af7d9de1277b8599e761a",
       "domain_letter": "B",
       "persisted_at": "2026-12-16T16:54:19.672Z"
+    },
+    "rule-14448": {
+      "learning_id": "rule-14448",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14448,
+      "title": "ddl, executor: remove the DDL analyze timeout and scan with tidb_distsql_scan_co",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "998f7d7b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T17:10:20.053Z"
+    },
+    "candidate_directive-ddl-executor-remove-the-ddl-analyze-timeout-and-scan-with-tidb_distsql_scan_co": {
+      "item_id": "candidate_directive-ddl-executor-remove-the-ddl-analyze-timeout-and-scan-with-tidb_distsql_scan_co",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZCX6-ddl-executor-remove-the-ddl-analyze-timeout-and-scan-with-tidb_distsql_scan_co.md",
+      "title": "ddl, executor: remove the DDL analyze timeout and scan with tidb_distsql_scan_co",
+      "repository": "pingcap-tidb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "54b8237633230a623fda315f5dfae0e0f5eec69d8a944e38cf59b7b4e02d24cc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T17:10:32.491Z"
+    },
+    "rule-14449": {
+      "learning_id": "rule-14449",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14449,
+      "title": "remove concurrency cancellation from commitlint workflow",
+      "source_url": "https://github.com/genkit-ai/genkit",
+      "source_version": "87378d65",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-16T17:10:25.288Z"
+    },
+    "candidate_directive-remove-concurrency-cancellation-from-commitlint-workflow": {
+      "item_id": "candidate_directive-remove-concurrency-cancellation-from-commitlint-workflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z84V-remove-concurrency-cancellation-from-commitlint-workflow.md",
+      "title": "remove concurrency cancellation from commitlint workflow",
+      "repository": "genkit-ai/genkit",
+      "source_version": "87378d65",
+      "content_hash": "2c2366f4819f70a920aeb364c5b904e032609550ffef99fb285351b9edf84dec",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-16T17:10:26.289Z"
+    },
+    "candidate_directive-nuc-214-kotlin-list-method-aliases": {
+      "item_id": "candidate_directive-nuc-214-kotlin-list-method-aliases",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z8IO-nuc-214-kotlin-list-method-aliases.md",
+      "title": "NUC 214 Kotlin List Method Aliases",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "0ec07a61",
+      "content_hash": "262f629604f80223f40fac75996d6754ca65fa2854a342c28fb50dc4dc8db2e9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-16T17:10:26.785Z"
+    },
+    "candidate_directive-ci-remove-concurrency-cancellation-from-commitlint-workflow": {
+      "item_id": "candidate_directive-ci-remove-concurrency-cancellation-from-commitlint-workflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZE7W-ci-remove-concurrency-cancellation-from-commitlint-workflow.md",
+      "title": "ci): remove concurrency cancellation from commitlint workflow",
+      "repository": "genkit-ai-genkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "711ee94555b6c1dc5334cb5a436dd762a3b21e3ab02b08557ef365e4b7de4129",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-16T17:10:34.173Z"
     }
   },
   "ai-builder-brain": {

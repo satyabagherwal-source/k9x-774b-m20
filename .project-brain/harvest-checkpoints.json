@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-16T16:54:07.516Z",
+  "last_updated": "2026-12-16T17:10:26.349Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "ec76fc325150f1597e97dc505efe8851ad4013af228eaa57df0c715634fd9f0e",
-      "verified_at": "2026-12-16T16:08:48.595Z",
+      "content_hash": "dd7882d2c7442838b1b37a981776ee652ab2f43840b7edef8ee1dff8f20dce80",
+      "verified_at": "2026-12-16T17:10:26.348Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T16:08:48.595Z"
+      "last_updated": "2026-12-16T17:10:26.348Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -9081,14 +9081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-genkit-ai-genkit",
-      "content_hash": "0fc4e147bb7c8308a4a66cafc26087769e76e8f699ce5574ef38e4e76778282b",
-      "verified_at": "2026-12-15T09:11:21.295Z",
+      "content_hash": "483ee9f2b3f09cf2c9c386de848ceaa781d7d4ac112bef25588a764132d96a92",
+      "verified_at": "2026-12-16T17:10:25.842Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T09:11:21.295Z"
+      "last_updated": "2026-12-16T17:10:25.842Z"
     },
     "guokaigdg/animal-island-ui": {
       "repository": "guokaigdg/animal-island-ui",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "24c8c8858e65da13b4cab0641885ac3a08f732911899b43254c3e35b6ac86917",
-      "verified_at": "2026-12-15T13:00:15.880Z",
+      "content_hash": "889c74076077ef046733f200082e78d9ed3f8dcbfe097ed72adceaae51e6202c",
+      "verified_at": "2026-12-16T17:10:20.476Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T13:00:15.880Z"
+      "last_updated": "2026-12-16T17:10:20.476Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
@@ -17241,14 +17241,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
-      "content_hash": "d31c39d37b7b49f5cfe1b8d1c360dbd2872badc1874314399a54a973c821fba5",
-      "verified_at": "2026-12-08T13:34:40.724Z",
+      "content_hash": "d8b4efd9927cf09a8ce22b6ec86f48f4b1bc207be28be5f6435fee25027ac40d",
+      "verified_at": "2026-12-16T17:10:08.086Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T13:34:40.724Z"
+      "last_updated": "2026-12-16T17:10:08.086Z"
     },
     "liketrek/TREK": {
       "repository": "liketrek/TREK",

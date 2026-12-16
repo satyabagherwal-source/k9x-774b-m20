@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T18:02:39.560Z",
+  "timestamp": "2026-12-16T17:10:32.320Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pingcap-tidb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pingcap-tidb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T18:02:39.560Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T17:10:32.320Z`  
 > **Learning ID**: `LEARN-EVO-pingcap-tidb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pingcap-tidb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
-> **Source Version**: `b9c05e66`  
+> **Source Version**: `998f7d7b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T18:02:01.819Z  
+> **Timestamp**: 2026-12-16T17:10:18.671Z  
 > **Learning ID**: `learn-github-pingcap-tidb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T18:02:01.814Z  
+> **Harvest Timestamp**: 2026-12-16T17:10:18.666Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40811 stars
+- **Stars / Engagement**: 40841 stars
 
 ---
 
@@ -1954,14 +1954,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #74286** (2026-12-07): **OWNERS: Auto Sync OWNERS files from community membership**
-  *Symptoms*:  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] No need to test   > - [x] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->    <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated links to ownership guidance and community membership references.   * Refreshed the listed approvers and reviewers, including changes to membership and ordering.   * Removed inline descriptions from several approval-group entries; the listed members remain unchanged. No user-facing product behavior changes are included.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
-  **Post-Mortem & Fix Analysis**:
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [time-and-fate](https://github.com/time-and-fate) for approval. For more information see [the Code Review Process](https://book.prow.tidb.net/#/workflows/pr). **Please ensure that each of them provides their approval before proceeding.**  The full list of commands accepted by this bot can be found [here](https://prow.tidb.net/command-help?repo=pingcap%2Ftidb).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/pingcap/tidb/blob/release-8.5-20261207-v8.5.4/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["time-and-fate"]} -->
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/pingcap/tidb/pull/74286?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- This is an auto-generated comment: failure by coderabbit.ai -->  > [!CAUTION] > ## Review failed >  > <!-- failure_reason_start --> > The pull request is closed. > <!-- failure_reaso
+- **Issue #74810** (2026-12-16): **ingestor: isolate target cluster information**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #72437  Problem Summary:  The local backend file contains target cluster version checks, TiFlash compatibility checks, and region split configuration lookup alongside engine and ingestion code. Keeping these target information helpers together makes their ownership easier to see.  ### What changed and how does it work?  - Move `TargetInfoGetter`, target version limits, TiFlash checks, and region split configuration lookup into `target_info.go`. - Keep the existing implementations and call sites; this is a source organization change.  This is extracted from #74049; that PR retains the change until this PR merges.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  Validation (Ready profile):  - `make bazel_prepare` - `./tools/check/failpoint-go-test.sh pk
 
-- **Issue #74216** (2026-12-07): **executor: extend adaptive limit scan to nested index joins**
-  *Symptoms*: ### What problem does this PR solve?  Issue Number: close #74215  Problem Summary:  `tidb_enable_adaptive_limit_scan` attaches an admission controller to an ordered IndexJoin under `LIMIT` only when the join's outer child is a reader. For `Limit -> IndexJoin -> IndexJoin -> reader(keep order)` nothing is attached, so both joins fetch and probe with the normal doubling batches and read far more rows than the LIMIT needs.  ### What changed and how does it work?  - `AdaptiveLimitController` gets a nested mode (`NewAdaptiveLimitNestedJoinController(config, parent)`). A nested join admits outer rows only, like the existing single-read mode, but it has no LIMIT of its own:   - it never stops itself on its output count; only the parent stops it;   - its output demand is the parent's current outer window, so its own window is that demand divided by its observed yield (no extra headroom, the parent's window already has it);   - the parent reports its window after each `ObserveJoinProgress`; `Stop` and `Reset` cascade to the child. The parent never calls the child while holding its own lock and the child never calls the parent, so the two locks are never held together. - `attachAdaptiveLimitController` walks the outer side of the Limit's IndexJoin: a chain of `AdaptiveLimitEligible` IndexLookUpJoins (projections skipped) that ends in a reader accepted by `adaptiveLimitSingleReadEligible`. Each join in the chain gets a nested controller linked to the one above it. Any other shape is lef
+- **Issue #74796** (2026-12-16): **executor, ddl: cast materialized view refresh results to target column types**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #74795  Problem Summary:  FAST and COMPLETE DELTA APPLY write records directly. They skipped the target column conversions that `INSERT ... SELECT` performs. For example, a `SUM` of `1.4e35` written to `DECIMAL(65,30)` could become `4e34` even in strict mode. A fixed-scale `DOUBLE` could also retain extra digits.  ### What changed and how does it work?  - Use `table.CastColumnValue` on inserted rows and changed columns in both refresh writers. Use the SQL mode saved at creation for the target column conversions. - Initialize the internal FAST and COMPLETE DELTA APPLY statements with the same type flags and error levels as `INSERT ... SELECT`. Previously, the default statement context silently ignored truncation while evaluating source expressions. Return truncation and division-by-zero warnings to the caller after a successful refresh, without exposing hints from the generated maintenance plan. - Compare converted values with the stored row so rounding or clipping can turn an update into a no-op. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1978,280 +1975,549 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5c04db44` (2026-12-07)
-**Commit Message**: ddl: persist materialized view build results for metadata retries (#74102)
+### Incident Patch 1: `998f7d7b` (2026-12-16)
+**Commit Message**: ddl, executor: remove the DDL analyze timeout and scan with tidb_distsql_scan_concurrency (#74517)
 
-close pingcap/tidb#74055
+ref pingcap/tidb#63326
 
-**File**: `pkg/ddl/mview_worker.go` (modified, +217/-32)
+**File**: `docs/agents/ddl/06-add-index.md` (modified, +1/-1)
 ```diff
-@@ -16,6 +16,7 @@ package ddl
+@@ -71,7 +71,7 @@ At each boundary, the worker updates table metadata and schema version so all no
+    - State machine: `job.ReorgMeta.AnalyzeState` (see `pkg/ddl/index.go:onCreateIndex`)
+    - Execution: `pkg/ddl/index.go:startAnalyzeAndWait`
  
- import (
- 	"context"
-+	"encoding/json"
- 	"fmt"
- 	"strings"
- 	"time"
-@@ -25,21 +26,29 @@ import (
- 	"github.com/pingcap/tidb/pkg/ddl/logutil"
- 	"github.com/pingcap/tidb/pkg/ddl/notifier"
- 	sess "github.com/pingcap/tidb/pkg/ddl/session"
-+	"github.com/pingcap/tidb/pkg/dxf/framework/handle"
-+	"github.com/pingcap/tidb/pkg/dxf/framework/scheduler"
- 	"github.com/pingcap/tidb/pkg/infoschema"
- 	"github.com/pingcap/tidb/pkg/meta"
- 	"github.com/pingcap/tidb/pkg/meta/model"
- 	"github.com/pingcap/tidb/pkg/parser/ast"
-+	"github.com/pingcap/tidb/pkg/parser/terror"
- 	"github.com/pingcap/tidb/pkg/privilege"
- 	"github.com/pingcap/tidb/pkg/sessionctx"
-+	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
- 	storeerr "github.com/pingcap/tidb/pkg/store/driver/error"
-+	"github.com/pingcap/tidb/pkg/util/backoff"
- 	"github.com/pingcap/tidb/pkg/util/dbterror"
- 	"github.com/pingcap/tidb/pkg/util/dbterror/exeerrors"
- 	"github.com/pingcap/tidb/pkg/util/mviewutil"
- 	"github.com/pingcap/tidb/pkg/util/sqlescape"
- 	"go.uber.org/zap"
- )
+-Only after analyze is **done/skipped/timeout/failed** does the worker finalize the index to `StatePublic` and finish the job.
++Only after analyze is **done/skipped/timeout/failed** does the worker finalize the index to `StatePublic` and finish the job. The worker waits for the analyze with no time limit; `timeout` occurs only in jobs from earlier versions. If the job finishes first, for example after a cancel, the worker stops the analyze (`pkg/ddl/ddl.go:removeJobCtx`). The analyze scans with the `tidb_distsql_scan_concurrency` of the session that submitted the DDL, which the job records, not with `tidb_sysproc_scan_concurrency`. Jobs from earlier versions do not record it and use the default, 15.
  
--const materializedViewInfoDeleteBatchSize = 1000
-+const (
-+	materializedViewInfoDeleteBatchSize = 1000
-+	mviewBuildElementType               = "_mvb_"
-+)
+ ## Reorg meta: what controls backfill mode
  
- func (w *worker) onCreateMaterializedViewLog(jobCtx *jobContext, job *model.Job) (ver int64, _ error) {
- 	args, err := model.GetCreateMaterializedViewLogArgs(job)
-@@ -279,35 +288,46 @@ func (w *worker) onCreateMaterializedView(jobCtx *jobContext, job *model.Job) (v
- 		return ver, nil
- 
- 	case model.StateWriteReorganization:
-+		var buildReadTS uint64
- 		if w.getReorgCtx(job.ID) == nil {
--			hasRows, checkErr := w.hasCreateMaterializedViewBuildRows(jobCtx.stepCtx, job.SchemaName, mviewTableInfo.Name.O)
--			if checkErr != nil {
--				job.State = model.JobStateRollingback
--				return ver, errors.Trace(checkErr)
-+			buildReadTS, err = w.loadCreateMaterializedViewBuildResult(jobCtx.stepCtx, job.ID, job.TableID)
-+			if err != nil {
-+				return ver, errors.Trace(err)
- 			}
--			if hasRows {
--				job.State = model.JobStateRollingback
--				return ver, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: detected residual build rows on retry")
-+			if buildReadTS == 0 {
-+				hasRows, checkErr := w.hasCreateMaterializedViewBuildRows(jobCtx.stepCtx, job.SchemaName, mviewTableInfo.Name.O)
-+				if checkErr != nil {
-+					job.State = model.JobStateRollingback
-+					return ver, errors.Trace(checkErr)
-+				}
-+				if hasRows {
-+					job.State = model.JobStateRollingback
-+					return ver, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: detected residual build rows on retry")
-+				}
- 			}
- 		}
--		reorg := &reorgInfo{Job: job, jobCtx: jobCtx}
--		storeName := ""
--		if jobCtx.store != nil {
--			storeName = jobCtx.store.Name()
--		}
--		err = w.runReorgJob(jobCtx, reorg, mviewTableInfo, func() error {
--			return w.buildCreateMaterializedViewData(jobCtx.stepCtx, storeName, job, mviewTableInfo)
--		})
--		if err != nil {
--			if dbterror.ErrPausedDDLJob.Equal(err) || isCreateMaterializedViewPausedErr(jobCtx, err) || dbterror.ErrWaitReorgTimeout.Equal(err) {
--				return ver, nil
-+		if buildReadTS != 0 {
-+			job.SnapshotVer = buildReadTS
-+		} else {
-+			reorg := &reorgInfo{Job: job, jobCtx: jobCtx}
-+			storeName := ""
-+			if jobCtx.store != nil {
-+				storeName = jobCtx.store.Name()
- 			}
--			if isCreateMaterializedViewCancelledErr(jobCtx, err) {
-+			err = w.runReorgJob(jobCtx, reorg, mviewTableInfo, func() error {
-+				return w.buildCreateMaterializedViewData(jobCtx.stepCtx, storeName, job, mviewTableInfo)
-+			})
-+			if err != nil {
-+				if dbterror.ErrPausedDDLJob.Equal(err) || isCreateMaterializedViewPausedErr(jobCtx, err) || dbterror.ErrWaitReorgTimeout.Equal(err) {
-+					return ver, nil
-+				}
-+				if isCreateMaterializedViewCancelledErr(jobCtx, err) {
-+					job.State = model.JobStateRollingback
-+					return ver, nil
-+				}
- 				job.State = model.JobStateRollingback
--				return ver, nil
-+				return ver, errors.Trace(err)
- 			}
--			job.State = model.JobStateRollingback
--			return ver, errors.Trace(err)
- 		}
- 		failpoint.Inject("mockCreateMaterializedViewPostBuildRetryableErr", func(val failpoint.Value) {
- 			if val.(bool) {
-@@ -331,11 +351,15 @@ func (w *worker) onCreateMaterializedView(jobCtx *jobContext, job *model.Job) (v
- 			mlogIDs = append(mlogIDs, base.MaterializedViewBase.MLogID)
- 		}
- 		if err = w.upsertCreateMaterializedViewRefreshInfo(jobCtx, job.SchemaName, mviewTableInfo, job.SnapshotVer); err != nil {
--			job.State = model.JobStateRollingback
-+			if !isRetryableJobError(err, job.ErrorCount) {
-+				job.State = model.JobStateRollingback
-+			}
- 			return ver, errors.Trace(err)
- 		}
- 		if err := w.insertMViewRefreshSourceInfo(jobCtx, mviewTableInfo.ID, mlogIDs); err != nil {
--			job.State = model.JobStateRollingback
-+			if !isRetryableJobError(err, job.ErrorCount) {
-+				job.State = model.JobStateRollingback
-+			}
- 			return ver, errors.Trace(err)
- 		}
- 		failpoint.InjectCall("afterCreateMaterializedVie
 ```
 
-**File**: `pkg/ddl/tests/materializedview/BUILD.bazel` (modified, +4/-0)
+**File**: `pkg/ddl/ddl.go` (modified, +5/-69)
 ```diff
-@@ -26,15 +26,19 @@ go_test(
-         "//pkg/meta/model",
-         "//pkg/parser/ast",
-         "//pkg/parser/auth",
-+        "//pkg/parser/terror",
-         "//pkg/sessionctx",
-         "//pkg/table",
-         "//pkg/testkit",
-         "//pkg/testkit/testfailpoint",
-         "//pkg/testkit/testsetup",
-         "//pkg/util/mviewutil",
-         "@com_github_pingcap_failpoint//:failpoint",
-+        "@com_github_pingcap_log//:log",
-         "@com_github_stretchr_testify//require",
-         "@com_github_tikv_client_go_v2//tikv",
-         "@org_uber_go_goleak//:goleak",
-+        "@org_uber_go_zap//:zap",
-+        "@org_uber_go_zap//zaptest/observer",
-     ],
- )
-```
-
-**File**: `pkg/ddl/tests/materializedview/materialized_view_create_test.go` (modified, +278/-7)
-```diff
-@@ -25,16 +25,20 @@ import (
- 	"time"
- 
- 	"github.com/pingcap/failpoint"
-+	"github.com/pingcap/log"
- 	"github.com/pingcap/tidb/pkg/ddl"
- 	ddlsess "github.com/pingcap/tidb/pkg/ddl/session"
- 	ddlutil "github.com/pingcap/tidb/pkg/ddl/util"
- 	"github.com/pingcap/tidb/pkg/kv"
- 	"github.com/pingcap/tidb/pkg/meta"
- 	"github.com/pingcap/tidb/pkg/meta/model"
- 	"github.com/pingcap/tidb/pkg/parser/ast"
-+	"github.com/pingcap/tidb/pkg/parser/terror"
- 	"github.com/pingcap/tidb/pkg/testkit"
- 	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
- 	"github.com/stretchr/testify/require"
-+	"go.uber.org/zap"
-+	"go.uber.org/zap/zaptest/observer"
- )
- 
- func newMViewTestKit(t testing.TB, store kv.Storage) *testkit.TestKit {
-@@ -419,6 +423,257 @@ func TestCreateMaterializedViewRefreshInfoUpsertFailureRollback(t *testing.T) {
- 	require.Empty(t, baseTable.Meta().MaterializedViewBase.MViewIDs)
+@@ -480,7 +480,7 @@ func (dc *ddlCtx) getResourceGroupTaggerForTopSQL(jobID int64) *kv.ResourceGroup
+ 	return ctx.getResourceGroupTaggerForTopSQL()
  }
  
-+func TestCreateMaterializedViewRetryUsesBuildResult(t *testing.T) {
-+	for _, tc := range []struct {
-+		name             string
-+		failpoint        string
-+		failResultCommit bool
-+		ambiguousCommit  bool
-+		exhaustRetries   bool
-+		failResultRead   bool
-+		cancelRetry      bool
-+		abortRetry       bool
-+		uncertainAbsent  bool
-+		errorLimit       int
-+		observeRollback  bool
-+		invalidResult    string
-+		wantErr          string
-+		failFinalTxn     bool
-+		failRefreshInfo  bool
-+		empty            bool
-+	}{
-+		{name: "successful result commit", observeRollback: true},
-+		{name: "after build", failpoint: "mockCreateMaterializedViewPostBuildRetryableErr"},
-+		{name: "after refresh info", failpoint: "mockCreateMaterializedViewPostBuildAfterRefreshInfoUpsertRetryableErr"},
-+		{name: "final metadata transaction", failFinalTxn: true},
-+		{name: "refresh info write", failRefreshInfo: true},
-+		{name: "result commit", failResultCommit: true},
-+		{name: "ambiguous result commit", ambiguousCommit: true, observeRollback: true},
-+		{name: "ambiguous result commit retry exhaustion", ambiguousCommit: true, exhaustRetries: true},
-+		{name: "ambiguous result commit read retry", ambiguousCommit: true, exhaustRetries: true, failResultRead: true},
-+		{name: "result commit retry exhaustion", failResultCommit: true, exhaustRetries: true},
-+		{name: "result commit read retry", failResultCommit: true, exhaustRetries: true, failResultRead: true},
-+		{name: "known aborted retry budget", failResultCommit: true, exhaustRetries: true, abortRetry: true, errorLimit: 2, wantErr: kv.ErrTxnRetryable.Error()},
-+		{name: "uncertain commit missing result", ambiguousCommit: true, exhaustRetries: true, failResultRead: true, uncertainAbsent: true, errorLimit: 1},
-+		{name: "cancel result retry", exhaustRetries: true, cancelRetry: true},
-+		{name: "conflicting result", ambiguousCommit: true, exhaustRetries: true, invalidResult: "conflict", wantErr: "conflicting persisted build read tso"},
-+		{name: "invalid result json", ambiguousCommit: true, exhaustRetries: true, invalidResult: "invalid", wantErr: "decode persisted build result"},
-+		{name: "missing result tso", ambiguousCommit: true, exhaustRetries: true, invalidResult: "missing", wantErr: "invalid persisted build read tso"},
-+		{name: "empty build", failpoint: "mockCreateMaterializedViewPostBuildRetryableErr", empty: true},
+-func (dc *ddlCtx) setAnalyzeDoneCh(jobID int64, ch chan error) {
++func (dc *ddlCtx) setRunningAnalyze(jobID int64, ch chan error, cancel context.CancelFunc) {
+ 	dc.jobCtx.Lock()
+ 	defer dc.jobCtx.Unlock()
+ 	ctx, exists := dc.jobCtx.jobCtxMap[jobID]
+@@ -489,6 +489,7 @@ func (dc *ddlCtx) setAnalyzeDoneCh(jobID int64, ch chan error) {
+ 		dc.jobCtx.jobCtxMap[jobID] = ctx
+ 	}
+ 	ctx.analyzeDone = ch
++	ctx.analyzeCancel = cancel
+ }
+ 
+ func (dc *ddlCtx) getAnalyzeDoneCh(jobID int64) chan error {
+@@ -501,77 +502,12 @@ func (dc *ddlCtx) getAnalyzeDoneCh(jobID int64) chan error {
+ 	return ctx.analyzeDone
+ }
+ 
+-// setAnalyzeStartTime sets the analyze start time for a given job ID.
+-func (dc *ddlCtx) setAnalyzeStartTime(jobID int64, t time.Time) {
+-	dc.jobCtx.Lock()
+-	defer dc.jobCtx.Unlock()
+-	ctx, exists := dc.jobCtx.jobCtxMap[jobID]
+-	if !exists {
+-		ctx = NewReorgContext()
+-		dc.jobCtx.jobCtxMap[jobID] = ctx
+-	}
+-	ctx.analyzeStartTime = t
+-}
+-
+-// getAnalyzeStartTime returns the analyze start time for a given job ID. If not set, returns zero time and false.
+-func (dc *ddlCtx) getAnalyzeStartTime(jobID int64) (time.Time, bool) {
+-	dc.jobCtx.RLock()
+-	defer dc.jobCtx.RUnlock()
+-	ctx, exists := dc.jobCtx.jobCtxMap[jobID]
+-	if !exists {
+-		return time.Time{}, false
+-	}
+-	t := ctx.analyzeStartTime
+-	return t, !t.IsZero()
+-}
+-
+-// clearAnalyzeStartTime clears the analyze start time for a given job ID.
+-func (dc *ddlCtx) clearAnalyzeStartTime(jobID int64) {
+-	dc.jobCtx.Lock()
+-	defer dc.jobCtx.Unlock()
+-	if ctx, exists := dc.jobCtx.jobCtxMap[jobID]; exists {
+-		ctx.analyzeStartTime = time.Time{}
+-	}
+-}
+-
+-// setAnalyzeCumulativeTimeout sets the computed cumulative timeout for analyze for a given job ID.
+-func (dc *ddlCtx) setAnalyzeCumulativeTimeout(jobID int64, dur time.Duration) {
+-	dc.jobCtx.Lock()
+-	defer dc.jobCtx.Unlock()
+-	ctx, exists := dc.jobCtx.jobCtxMap[jobID]
+-	if !exists {
+-		ctx = NewReorgContext()
+-		dc.jobCtx.jobCtxMap[jobID] = ctx
+-	}
+-	ctx.analyzeCumulativeTimeout = dur
+-}
+-
+-// getAnalyzeCumulativeTimeout returns the stored analyze cumulative timeout and true if set.
+-func (dc *ddlCtx) getAnalyzeCumulativeTimeout(jobID int64) (time.Duration, bool) {
+-	dc.jobCtx.RLock()
+-	defer dc.jobCtx.RUnlock()
+-	ctx, exists := dc.jobCtx.jobCtxMap[jobID]
+-	if !exists {
+-		return 0, false
+-	}
+-	if ctx.analyzeCumulativeTimeout == 0 {
+-		return 0, false
+-	}
+-	return ctx.analyzeCumulativeTimeout, true
+-}
+-
+-// clearAnalyzeCumulativeTimeout clears the stored analyze cumulative timeout for a given job ID.
+-func (dc *ddlCtx) clearAnalyzeCumulativeTimeout(jobID int64) {
+-	dc.jobCtx.Lock()
+-	defer dc.jobCtx.Unlock()
+-	if ctx, exists := dc.jobCtx.jobCtxMap[jobID]; exists {
+-		ctx.analyzeCumulativeTimeout = 0
+-	}
+-}
+-
+ func (dc *ddlCtx) removeJobCtx(job *model.Job) {
+ 	dc.jobCtx.Lock()
+ 	defer dc.jobCtx.Unlock()
++	if ctx, exists := dc.jobCtx.jobCtxMap[job.ID]; exists && ctx.analyzeCancel != nil {
++		ctx.analyzeCancel()
++	}
+ 	delete(dc.jobCtx.jobCtxMap, job.ID)
+ }
+ 
+```
+
+**File**: `pkg/ddl/executor.go` (modified, +4/-0)
+```diff
+@@ -2621,6 +2621,7 @@ func (e *executor) multiSchemaChange(ctx sessionctx.Context, ti ast.Ident, info
+ 	}
+ 	job.AddSystemVars(vardef.TiDBEnableDDLAnalyze, getEnableDDLAnalyze(ctx))
+ 	job.AddSystemVars(vardef.TiDBAnalyzeVersion, getAnalyzeVersion(ctx))
++	job.AddSystemVars(vardef.TiDBDistSQLScanConcurrency, strconv.Itoa(ctx.GetSessionVars().DistSQLScanConcurrency()))
+ 	err = checkMultiSchemaInfo(info, t, e.infoCache.GetLatest(), ctx, schema.Name)
+ 	if err != nil {
+ 		return errors.Trace(err)
+@@ -4023,6 +4024,7 @@ func (e *executor) ChangeColumn(ctx context.Context, sctx sessionctx.Context, id
+ 
+ 	jobW.AddSystemVars(vardef.TiDBEnableDDLAnalyze, getEnableDDLAnalyze(sctx))
+ 	jobW.AddSystemVars(vardef.TiDBAnalyzeVersion, getAnalyzeVersion(sctx))
++	jobW.AddSystemVars(vardef.TiDBDistSQLScanConcurrency, strconv.Itoa(sctx.GetSessionVars().DistSQLScanConcurrency()))
+ 
+ 	failpoint.InjectCall("beforeSubmitModifyColumnJob")
+ 	err = e.DoDDLJobWrapper(sctx, jobW)
+@@ -4167,6 +4169,7 @@ func (e *executor) ModifyColumn(ctx context.Context, sctx sessionctx.Context, id
+ 
+ 	jobW.AddSystemVars(vardef.TiDBEnableDDLAnalyze, getEnableDDLAnalyze(sctx))
+ 	jobW.AddSystemVars(vardef.TiDBAnalyzeVersion, getAnalyzeVersion(sctx))
++	jobW.AddSystemVars(vardef.TiDBDistSQLScanConcurrency, strconv.Itoa(sctx.GetSessionVars().DistSQLScanConcurrency()))
+ 
+ 	failpoint.InjectCall("beforeSubmitModifyColumnJob")
+ 	err = e.DoDDLJobWrapper(sctx, jobW)
+@@ -6146,6 +6149,7 @@ func (e *executor) createIndex(ctx sessionctx.Context, ti ast.Ident, keyType ast
+ 	job.CDCWriteSource = ctx.GetSessionVars().CDCWriteSource
+ 	job.AddSystemVars(vardef.TiDBEnableDDLAnalyze, getEnableDDLAnalyze(ctx))
+ 	job.AddSystemVars(vardef.TiDBAnalyzeVersion, getAnalyzeVersion(ctx))
++	job.AddSystemVars(vardef.TiDBDistSQLScanConcurrency, strconv.Itoa(ctx.GetSessionVars().DistSQLScanConcurrency()))
+ 
+ 	err = initJobReorgMetaFromVariables(e.ctx, job, t, ctx)
+ 	if err != nil {
+```
+
+**File**: `pkg/ddl/index.go` (modified, +42/-88)
+```diff
+@@ -107,10 +107,6 @@ const (
+ 
+ var telemetryAddIndexIngestUsage = metrics.TelemetryAddIndexIngestCnt
+ 
+-// DefaultCumulativeTimeout is the default cumulative timeout for analyze operation.
+-// exported for testing.
+-var DefaultCumulativeTimeout = 1 * time.Minute
+-
+ // DefaultAnalyzeCheckInterval is the interval for checking analyze status.
+ // exported for testing.
+ var DefaultAnalyzeCheckInterval = 10 * time.Second
+@@ -1744,45 +1740,30 @@ func (w *worker) queryAnalyzeStatusSince(startTS uint64, dbName, tblName string)
+ // the analyze status for a table. It returns three booleans:
+ //
+ //	done: whether the caller should consider analyze finished (true) and continue DDL;
+-//	timedOut: whether the analyze has exceeded cumulative timeout and caller should proceed with timeout handling;
+ //	failed: whether the analyze has failed;
+ //	proceed: whether the caller should proceed to start ANALYZE locally (true for unknown status).
+-func (w *worker) analyzeStatusDecision(job *model.Job, dbName, tblName string, status analyzeStatus, cumulativeTimeout time.Duration) (done, timedOut, failed, proceed bool) {
++func (w *worker) analyzeStatusDecision(job *model.Job, dbName, tblName string, status analyzeStatus) (done, failed, proceed bool) {
+ 	switch status {
+ 	case analyzeFinished:
+ 		logutil.DDLLogger().Info("analyze already finished by other owner", zap.Int64("jobID", job.ID), zap.String("db", dbName), zap.String("table", tblName))
+-		w.ddlCtx.clearAnalyzeStartTime(job.ID)
+-		w.ddlCtx.clearAnalyzeCumulativeTimeout(job.ID)
+-		return true, false, false, false
++		return true, false, false
+ 	case analyzeFailed:
+ 		logutil.DDLLogger().Warn("analyze previously failed on another owner, continue finishing DDL", zap.Int64("jobID", job.ID), zap.String("db", dbName), zap.String("table", tblName))
+-		w.ddlCtx.clearAnalyzeStartTime(job.ID)
+-		w.ddlCtx.clearAnalyzeCumulativeTimeout(job.ID)
+-		return true, false, true, false
++		return true, true, false
+ 	case analyzeRunning:
+-		// If analyze is running, respect cumulative timeout. If expired, return timeout to let caller proceed.
+-		if start, ok := w.ddlCtx.getAnalyzeStartTime(job.ID); ok {
+-			if time.Since(start) > cumulativeTimeout {
+-				logutil.DDLLogger().Warn("analyze table is running but exceeded cumulative timeout, proceeding to finish DDL", zap.Int64("jobID", job.ID), zap.Duration("elapsed", time.Since(start)))
+-				w.ddlCtx.clearAnalyzeStartTime(job.ID)
+-				w.ddlCtx.clearAnalyzeCumulativeTimeout(job.ID)
+-				return false, true, false, false
+-			}
+-		} else {
+-			w.ddlCtx.setAnalyzeStartTime(job.ID, time.Now())
+-		}
++		// Wait with no time limit, as analyzeTableInner does. If the TiDB instance
++		// that runs this ANALYZE is gone, the stats owner marks its row failed after
++		// 10 minutes (CleanupCorruptedAnalyzeJobsOnDeadInstances), which ends the wait.
+ 		select {
+ 		case <-w.ctx.Done():
+ 			logutil.DDLLogger().Info("analyze table after create index context done", zap.Int64("jobID", job.ID), zap.Error(w.ctx.Err()))
+-			w.ddlCtx.clearAnalyzeStartTime(job.ID)
+-			w.ddlCtx.clearAnalyzeCumulativeTimeout(job.ID)
+-			return true, false, false, false
++			return true, false, false
+ 		case <-time.After(DefaultAnalyzeCheckInterval):
+-			return false, false, false, false
++			return false, false, false
+ 		}
+ 	default:
+ 		// analyzeUnknown: caller should proceed to start ANALYZE locally.
+-		return false, false, false, true
++		return false, false, true
+ 	}
+ }
+ 
+@@ -1809,37 +1790,22 @@ func (w *worker) doAnalyzeWithoutReorg(job *model.Job, tblInfo *model.TableInfo)
+ }
+ 
+ func (w *worker) startAnalyzeAndWait(job *model.Job, tblInfo *model.TableInfo) {
+-	done, timedOut, failed := w.analyzeTableInner(job, tblInfo, job.SchemaName)
+-	failpoint.InjectCall("analyzeTableDone", job)
+-	if done || timedOut || failed {
+-		if done {
+-			job.ReorgMeta.AnalyzeState = model.AnalyzeStateDone
+-		}
+-		if timedOut {
+-			job.ReorgMeta.AnalyzeState = model.AnalyzeStateTimeout
+-		}
+-		if failed {
+-			job.ReorgMeta.AnalyzeState = model.AnalyzeStateFailed
+-		}
++	done, failed := w.analyzeTableInner(job, tblInfo, job.SchemaName)
++	if done {
++		job.ReorgMeta.AnalyzeState = model.AnalyzeStateDone
++	}
++	if failed {
++		job.ReorgMeta.AnalyzeState = model.AnalyzeStateFailed
+ 	}
++	failpoint.InjectCall("analyzeTableDone", job)
+ }
+ 
+ // analyzeTableInner analyzes the table after creating index/modify column.
+-func (w *worker) analyzeTableInner(job *model.Job, tblInfo *model.TableInfo, dbName string) (done, timedOut, failed bool) {
++// The wait has no time limit, so that the new index has statistics when it
++// becomes public.
++func (w *worker) analyzeTableInner(job *model.Job, tblInfo *model.TableInfo, dbName string) (done, failed bool) {
+ 	doneCh := w.ddlCtx.getAnalyzeDoneCh(job.ID)
+ 	tblName := tblInfo.Name.L
+-	cumulativeTimeout, found := w.ddlCtx.getAnalyzeCumulativeTimeout(job.ID)
+-	if !found {
+-		cumulativeTimeout = DefaultCumulativeTimeout
+-		if job.RealStartTS != 0 {
+-			addStart := model.TSConvert2Time(job.RealS
+```
+
+**File**: `pkg/ddl/index_modify_test.go` (modified, +96/-47)
+```diff
+@@ -376,73 +376,122 @@ func TestAddIndexForGeneratedColumn(t *testing.T) {
+ 	tk.MustExec("admin check table gcai_table")
+ }
+ 
+-func TestAnalyzeStuck(t *testing.T) {
++// TestDDLWaitsForAnalyze checks that a DDL waits for a slow ANALYZE over many status
++// checks, and that the job then records a finished ANALYZE.
++func TestDDLWaitsForAnalyze(t *testing.T) {
+ 	store := testkit.CreateMockStoreWithSchemaLease(t, indexModifyLease, mockstore.WithDDLChecker())
+-
+ 	tk := testkit.NewTestKit(t, store)
+ 	tk.MustExec("set @@tidb_stats_update_during_ddl = 1")
+ 	tk.MustExec("use test")
+-	tk.MustExec("drop table if exists t_add_index_stuck")
+-	tk.MustExec("create table t_add_index_stuck (c1 int, c2 int, c3 int)")
+-
+-	for i := 0; i < 10; i++ {
+-		tk.MustExec("insert into t_add_index_stuck values (?, ?, ?)", i, i, i)
+-	}
++	tk.MustExec("create table t (a int, b int, key idx_b(b))")
++	tk.MustExec("insert into t values (1, 1)")
+ 
+-	oldCumulativeTimeout := ddl.DefaultCumulativeTimeout
+-	defer func() {
+-		ddl.DefaultCumulativeTimeout = oldCumulativeTimeout
+-	}()
+-	ddl.DefaultCumulativeTimeout = 2 * time.Second
++	oldCheckInterval := ddl.DefaultAnalyzeCheckInterval
++	ddl.DefaultAnalyzeCheckInterval = 50 * time.Millisecond
++	t.Cleanup(func() { ddl.DefaultAnalyzeCheckInterval = oldCheckInterval })
+ 
+-	// enable failpoint to simulate analyze stuck
++	started := make(chan struct{}, 1)
++	release := make(chan struct{})
++	// Unblock the ANALYZE also when the test fails, so that the store can close.
++	t.Cleanup(func() { close(release) })
+ 	testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/beforeAnalyzeTable", func() {
+-		time.Sleep(ddl.DefaultCumulativeTimeout + 10*time.Second)
++		started <- struct{}{}
++		<-release
++	})
++	var jobID atomic.Int64
++	testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/analyzeTableDone", func(job *model.Job) {
++		jobID.Store(job.ID)
+ 	})
+ 
+-	done := make(chan error, 1)
+-	go func() {
+-		_, err := tk.Session().Execute(context.Background(), "alter table t_add_index_stuck add index c3_index(c3)")
+-		done <- err
+-	}()
+-	select {
+-	case err := <-done:
++	for _, sql := range []string{
++		"alter table t add index idx_a(a)",
++		"alter table t modify column b varchar(16)", // rebuilds idx_b
 +	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			store, dom := testkit.CreateMockStoreAndDomain(t)
-+			tk := newMViewTestKit(t, store)
-+			tk.MustExec("use test")
-+			tk.MustExec("create table t (a int, b int not null)")
-+			if !tc.empty {
-+				tk.MustExec("insert into t values (1, 10), (1, 5), (null, 7), (null, 3)")
++		done := make(chan error, 1)
++		go func() {
++			_, err := tk.Session().Execute(context.Background(), sql)
++			done <- err
++		}()
++		<-started
++		select {
++		case err := <-done:
++			t.Fatalf("%q finished before its ANALYZE, err: %v", sql, err)
++		case <-time.After(2 * time.Second):
++		}
++		release <- struct{}{}
++		require.NoError(t, <-done)
++		historyJob, err := ddl.GetHistoryJobByID(tk.Session(), jobID.Load())
+ 		require.NoError(t, err)
+-	case <-time.After(10*time.Second + time.Minute):
+-		t.Fatalf("add index did not finish in expected time")
++		require.Equal(t, int8(model.AnalyzeStateDone), historyJob.ReorgMeta.AnalyzeState, sql)
+ 	}
++}
+ 
+-	tbl := external.GetTableByName(t, tk, "test", "t_add_index_stuck")
+-	var found bool
+-	for _, idx := range tbl.Indices() {
+-		if strings.EqualFold(idx.Meta().Name.L, "c3_index") {
+-			found = true
+-			break
+-		}
++// TestDDLAnalyzeScanConcurrency checks the scan concurrency of the ANALYZE that
++// each kind of DDL runs, when the DDL session has tidb_distsql_scan_concurrency 7.
++func TestDDLAnalyzeScanConcurrency(t *testing.T) {
++	store := testkit.CreateMockStoreWithSchemaLease(t, indexModifyLease, mockstore.WithDDLChecker())
++	tk := testkit.NewTestKit(t, store)
++	tk.MustExec("use test")
++	tk.MustExec("create table t (a int, b int, c int, key idx_b(b), key idx_c(c))")
++	tk.MustExec("insert into t values (1, 1, 1)")
++	tk.MustExec("set @@tidb_stats_update_during_ddl = 1")
++	tk.MustExec("set @@tidb_distsql_scan_concurrency = 7")
++
++	var concurrency atomic.Int64
++	testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/executor/analyzeColumnsRequestBuilt", func(req *kv.Request) {
++		concurrency.Store(int64(req.Concurrency))
++	})
++	for _, sql := range []string{
++		"alter table t add index idx_a(a)",
++		"alter table t modify column b varchar(16)",   // rebuilds idx_b
++		"alter table t change column c c varchar(16)", // rebuilds idx_c
++		"alter table t add index idx_ab(a, b), add column d int",
++	} {
++		concurrency.Store(0)
++		tk.MustExec(sql)
++		require.Equal(t, int64(7), concurrency.Load(), sql)
+ 	}
+-	require.True(t, found)
++}
++
++// TestCancelDDLStopsAnalyze checks that cancelling a DDL that waits for its
++// ANALYZE also stops the ANALYZE.
++func TestCancelDDLStopsAnalyze(t *testing.T) {
++	store := testkit.CreateMockStoreWithSchemaLease(t, indexModifyLease, mockstore.WithDDLChecker())
++	tk := testkit.NewTestKit(t, store)
++	tk.MustExec("use test")
++	tk.MustExec("create table t (a int)")
++	tk.MustExec("insert into t values (1)")
++	tk.MustExec("set @@tidb_stats_update_during_ddl = 1")
+ 
+-	// verify analyze eventually executes successfully by checking stats_meta
+-	require.Eventually(t, func() bool {
+-		rows := tk.MustQuery("show stats_meta where table_name = 't_add_index_stuck'").R
+```
+
+**File**: `pkg/ddl/job_worker.go` (modified, +2/-4)
+```diff
+@@ -234,10 +234,8 @@ type ReorgContext struct {
+ 	resourceGroupName string
+ 	cloudStorageURI   string
+ 	analyzeDone       chan error
+-	// analyzeStartTime records when the analyze for a job was started.
+-	analyzeStartTime time.Time
+-	// analyzeCumulativeTimeout stores the computed cumulative timeout for analyze
+-	analyzeCumulativeTimeout time.Duration
++	// analyzeCancel stops the ANALYZE that reports to analyzeDone.
++	analyzeCancel context.CancelFunc
+ }
+ 
+ // NewReorgContext returns a new ddl job context.
+```
+
+**File**: `pkg/ddl/multi_schema_change_test.go` (modified, +16/-46)
+```diff
+@@ -419,52 +419,20 @@ func TestMultiSchemaChangeWithoutAsyncNotifySetSchemaDiffAndResetRetry(t *testin
+ 		tk.MustQuery("select * from t order by id").Check(testkit.Rows("1 7", "2 42"))
+ 	})
+ 
+-	t.Run("analyze_timeout_preserved_across_metadata_update_error", func(t *testing.T) {
++	t.Run("analyze_done_preserved_across_metadata_update_error", func(t *testing.T) {
+ 		store := testkit.CreateMockStore(t)
+ 		tk := testkit.NewTestKit(t, store)
+ 		tk.MustExec("use test")
+-		tk.MustExec("create table t_analyze_timeout (a int, b int)")
+-		tk.MustExec("insert into t_analyze_timeout values (1, 1)")
++		tk.MustExec("create table t_analyze_done (a int, b int)")
++		tk.MustExec("insert into t_analyze_done values (1, 1)")
+ 		tk.MustExec("set @@tidb_stats_update_during_ddl = 1")
+ 		t.Cleanup(func() {
+ 			tk.MustExec("set @@tidb_stats_update_during_ddl = 0")
+ 		})
+ 		originalWait := ddl.GetWaitTimeWhenErrorOccurred()
+ 		ddl.SetWaitTimeWhenErrorOccurred(time.Millisecond)
+ 		t.Cleanup(func() { ddl.SetWaitTimeWhenErrorOccurred(originalWait) })
+-
+-		oldCheckInterval := ddl.DefaultAnalyzeCheckInterval
+-		oldCumulativeTimeout := ddl.DefaultCumulativeTimeout
+-		ddl.DefaultAnalyzeCheckInterval = 25 * time.Millisecond
+-		ddl.DefaultCumulativeTimeout = 10 * time.Millisecond
+-		releaseAnalyze := make(chan struct{})
+-		analyzeExited := make(chan struct{})
+-		var (
+-			releaseOnce    sync.Once
+-			exitedOnce     sync.Once
+-			analyzeStarted atomic.Bool
+-		)
+-
+-		testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/beforeAnalyzeTable", func() {
+-			analyzeStarted.Store(true)
+-			<-releaseAnalyze
+-		})
+-		testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/afterAnalyzeTable", func(_ *error) {
+-			exitedOnce.Do(func() { close(analyzeExited) })
+-		})
+-		testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/ddl/mockAnalyzeTimeout", "1*return(1)")
+-		// Register after EnableCall so LIFO cleanup releases and drains the
+-		// background ANALYZE goroutine while afterAnalyzeTable is still active.
+ 		t.Cleanup(func() {
+-			releaseOnce.Do(func() { close(releaseAnalyze) })
+-			if analyzeStarted.Load() {
+-				select {
+-				case <-analyzeExited:
+-				case <-time.After(5 * time.Second):
+-				}
+-			}
+-			ddl.DefaultAnalyzeCheckInterval = oldCheckInterval
+-			ddl.DefaultCumulativeTimeout = oldCumulativeTimeout
+ 			_ = failpoint.Disable("github.com/pingcap/tidb/pkg/ddl/mockUpdateVersionAndTableInfoErr")
+ 		})
+ 
+@@ -482,12 +450,14 @@ func TestMultiSchemaChangeWithoutAsyncNotifySetSchemaDiffAndResetRetry(t *testin
+ 				return
+ 			}
+ 			jobID.Store(job.ID)
++			// Skip the checks that end while the ANALYZE still runs.
++			if job.ReorgMeta.AnalyzeState != model.AnalyzeStateDone {
++				return
 +			}
-+			tk.MustExec("create materialized view log on t (a, b) purge next date_add(now(), interval 1 hour)")
-+			if tc.failpoint != "" {
-+				testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/ddl/"+tc.failpoint, "1*return(true)")
-+			}
-+			if tc.exhaustRetries {
-+				testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/ddl/fastCreateMaterializedViewBuildResultRetry", "return(true)")
-+			}
-+			if tc.errorLimit != 0 {
-+				originalLimit := tk.MustQuery("select @@global.tidb_ddl_error_count_limit").Rows()[0][0]
-+				tk.MustExec(fmt.Sprintf("set global tidb_ddl_error_count_limit = %d", tc.errorLimit))
-+				t.Cleanup(func() { tk.MustExec(fmt.Sprintf("set global tidb_ddl_error_count_limit = %v", originalLimit)) })
-+			}
-+			var builds, resultAttempts, resultLoads atomic.Int32
-+			var readTS atomic.Uint64
-+			var jobID atomic.Int64
-+			var changedTS, uncommittedVisible, committedMissing atomic.Bool
-+			testfailpoint.EnableCall(t, "github.com/pingcap/tidb/pkg/ddl/createMaterializedViewBuildMaintainMemQuotaApplied", func(int64) {
-+				builds.Add(1)
-+			})
-+			checkTK := newMViewTestKit(t, store)
-+			checkSession := ddlsess.NewSession(checkTK.Session())
-+			callbackErrors := make(chan error, 1)
-+			recordCallbackError := func(err error) {
-+				if err != nil {
-+					select {
-+					case callbackErrors <- err:
-+					default:
-+					}
-+				}
-+			}
-+			assertNoCallbackError := func() {
-+				t.Helper()
-+		
+ 			analyzeDoneCalls.Add(1)
+ 			if !injectedMetaErr.Swap(true) {
+-				// Raise timeout before injecting the transient metadata write error so
+-				// a retry that wrongly resets AnalyzeState back to Running would stall
+-				// and re-enter startAnalyzeAndWait instead of advancing immediately.
+-				ddl.DefaultCumulativeTimeout = 10 * time.Second
++				// A retry that wrongly resets AnalyzeState back to Running would call
++				// startAnalyzeAndWait again.
+ 				err := failpoint.Enable("github.com/pingcap/tidb/pkg/ddl/mockUpdateVersionAndTableInfoErr", "1*return(1)")
+ 				mu.Lock()
+ 				fpErr = err
+@@ -503,26 +473,26 @@ func TestMultiSchemaChangeWithoutAsyncNotifySetSchemaDiffAndResetRetry(t *testin
+ 			}
+ 		})
+ 
+-		tk.MustExec("alter table t_analyze_timeout add index idx_a(a), add column c int")
++		tk.MustExec("alter table t_analyze_done add index idx_a(a), add column c int")
+ 
+ 		mu.Lock()
+ 		gotFPErr := fpErr
+ 		mu.Unlock()
+ 		require.NoError(t, gotFPErr)
+ 		require.True(t, injectedMetaErr.Load())
+ 		require.True(t, rolledBack.Load(), "transient updateVersionAndTableInfo error must discard step via stepSavepoint")
+-		require.Equal(t, int32(model.AnalyzeStateTimeout), restoredAnalyzeState.Load())
+-		require.Equal(t, int64(1), analyzeDoneCalls.Load(), "retry must not re-enter startAnalyzeAndWait after timeout")
++		require.Equal(t, int32(model.AnalyzeStateDone), restoredAnalyzeState.Load())
++		require.Equal(t, int64(1), analyzeDoneCalls.Load(), "retry must not re-enter startAnalyzeAndWait after the analyze is done")
+ 
+ 		historyJob, err := ddl.GetHistoryJobByID(tk.Session(), jobID.Load())
+ 		require.NoError(t, err)
+ 		require.NotNil(t, historyJob)
+ 		require.NotNil(t, historyJob.ReorgMeta)
+-		require.Equal(t, int8(model.AnalyzeStateTimeout), historyJob.ReorgMeta.AnalyzeState)
++		require.Equal(t, int8(model.AnalyzeStateDone), historyJob.ReorgMeta.AnalyzeState)
+ 
+-		tk.MustExec("admin check table t_analyze_timeout")
+-		tk.MustExec("insert into t_analyze_timeout (a, b, c) values (2, 2, 3)")
+-		tk.MustQuery("select a, b, c from t_analyze_timeout use index(idx_a) order by a").Check(testkit.Rows("1 1 <nil>", "2 2 3"))
++		tk.MustExec("admin check table t_analyze_done")
++		tk.MustExec("insert into t_analyze_done (a, b, c) values (2, 2, 3)")
++		tk.MustQuery("select a,
+```
+
+**File**: `pkg/executor/adapter.go` (modified, +3/-1)
+```diff
+@@ -756,7 +756,9 @@ func (a *ExecStmt) Exec(ctx context.Context) (rs sqlexec.RecordSet, err error) {
+ 		}
+ 		sVal, err2 := sctx.GetSessionVars().GetSessionOrGlobalSystemVar(ctx, vardef.TiDBSysProcScanConcurrency)
+ 		terror.Log(err2)
+-		if err2 == nil {
++		// A DDL waits for its ANALYZE, so the background scan concurrency does not
++		// apply to it. The DDL worker sets the scan concurrency of this session.
++		if err2 == nil && !sctx.GetSessionVars().EnableDDLAnalyzeExecOpt {
+ 			concurrency, err3 := strconv.ParseInt(sVal, 10, 64)
+ 			terror.Log(err3)
+ 			if err3 == nil {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #74286** (2026-12-07): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
-- **PR #74216** (2026-12-07): executor: extend adaptive limit scan to nested index joins (@terry1purcell)
-- **PR #74214** (2026-12-07): planner: estimate LIKE per pattern on general_ci columns and by pattern length (@terry1purcell)
-- **PR #74166** (2026-12-04): lightning: configure MySQL charset across driver versions (@sdojjy)
-- **PR #74159** (2026-12-03): planner: avoid unnecessary index lookups after column pruning and for IS NOT NULL partial indexes (cherry-pick #73744, #73740) (@King-Dylan)
-- **PR #74158** (2026-12-03): OWNERS: Auto Sync OWNERS files from community membership (@ti-chi-bot)
+- **PR #74810** (2026-12-16): ingestor: isolate target cluster information (@D3Hunter)
+- **PR #74796** (2026-12-16): executor, ddl: cast materialized view refresh results to target column types (@windtalker)
+- **PR #74794** (closed): executor: push down MV-index check buckets (@joechenrh)
+- **PR #74771** (2026-12-16): ingestor: extract local SST ingest progress tracking (@D3Hunter)
+- **PR #74769** (2026-12-16): planner: reuse table revisions for plan cache snapshots without session overrides (#74765) [release-8.5] (@qw4990)
+- **PR #74767** (2026-12-16): br: invalidate stale Region cache entries after splitting for table restores (@RidRisR)
 
 ---
 
@@ -2271,86 +2537,31 @@ close pingcap/tidb#74055
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ddl: persist materialized view build results for metadata retries
+## X. ddl, executor: remove the DDL analyze timeout and scan with tidb_distsql_scan_co
 
 **RULE**:
-When implementing operations in `pkg/ddl/mview_worker.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/agents/ddl/06-add-index.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5c04db44`: ddl: persist materialized view build results for metadata retries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `998f7d7b`: ddl, executor: remove the DDL analyze timeout and scan with tidb_distsql_scan_concurrency. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/ddl/mview_worker.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/agents/ddl/06-add-index.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"encoding/json"
-	"github.com/pingcap/tidb/pkg/dxf/framework/handle"
-	"github.com/pingcap/tidb/pkg/dxf/framework/scheduler"
-	"github.com/pingcap/tidb/pkg/parser/terror"
-	"github.com/pingcap/tidb/pkg/sessionctx/vardef"
-	"github.com/pingcap/tidb/pkg/util/backoff"
-const (
-	materializedViewInfoDeleteBatchSize = 1000
-	mviewBuildElementType               = "_mvb_"
-)
-		var buildReadTS uint64
-			buildReadTS, err = w.loadCreateMaterializedViewBuildResult(jobCtx.stepCtx, job.ID, job.TableID)
-			if err != nil {
-				return ver, errors.Trace(err)
-			if buildReadTS == 0 {
-				hasRows, checkErr := w.hasCreateMaterializedViewBuildRows(jobCtx.stepCtx, job.SchemaName, mviewTableInfo.Name.O)
-				if checkErr != nil {
-					job.State = model.JobStateRollingback
-					return ver, errors.Trace(checkErr)
-				}
-				if hasRows {
-					job.State = model.JobStateRollingback
-					return ver, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: detected residual build rows on retry")
-				}
-		if buildReadTS != 0 {
-			job.SnapshotVer = buildReadTS
-		} else {
-			reorg := &reorgInfo{Job: job, jobCtx: jobCtx}
-			storeName := ""
-			if jobCtx.store != nil {
-				storeName = jobCtx.store.Name()
-			err = 
+Only after analyze is **done/skipped/timeout/failed** does the worker finalize the index to `StatePublic` and finish the job. The worker waits for the analyze with no time limit; `timeout` occurs only in jobs from earlier versions. If the job finishes first, for example after a cancel, the worker stops the analyze (`pkg/ddl/ddl.go:removeJobCtx`). The analyze scans with the `tidb_distsql_scan_concurrency` of the session that submitted the DDL, which the job records, not with `tidb_sysproc_scan_concurrency`. Jobs from earlier versions do not record it and use the default, 15.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-const materializedViewInfoDeleteBatchSize = 1000
-			hasRows, checkErr := w.hasCreateMaterializedViewBuildRows(jobCtx.stepCtx, job.SchemaName, mviewTableInfo.Name.O)
-			if checkErr != nil {
-				job.State = model.JobStateRollingback
-				return ver, errors.Trace(checkErr)
-			if hasRows {
-				job.State = model.JobStateRollingback
-				return ver, dbterror.ErrInvalidDDLJob.GenWithStackByArgs("create materialized view: detected residual build rows on retry")
-		reorg := &reorgInfo{Job: job, jobCtx: jobCtx}
-		storeName := ""
-		if jobCtx.store != nil {
-			storeName = jobCtx.store.Name()
-		}
-		err = w.runReorgJob(jobCtx, reorg, mviewTableInfo, func() error {
-			return w.buildCreateMaterializedViewData(jobCtx.stepCtx, storeName, job, mviewTableInfo)
-		})
-		if err != nil {
-			if dbterror.ErrPausedDDLJob.Equal(err) || isCreateMaterializedViewPausedErr(jobCtx, err) || dbterror.ErrWaitReorgTimeout.Equal(err) {
-				return ver, nil
-			if isCreateMaterializedViewCancelledErr(jobCtx, err) {
-				return ver, nil
-			job.State = model.JobStateRollingback
-			return ver, errors.Trace(err)
-			job.State = model.JobStateRollingback
-			job.State = model.JobStateRollingback
+Only after analyze is **done/skipped/timeout/failed** does the worker finalize the index to `StatePublic` and finish the job.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5c04db44` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `998f7d7b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

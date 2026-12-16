@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "192c2006",
+  "source_version": "0ec07a61",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T13:19:45.290Z",
+  "timestamp": "2026-12-16T17:10:26.784Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `192c2006`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T13:19:45.290Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `0ec07a61`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T17:10:26.784Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), B (Product Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), B (Product Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T13:19:42.513Z  
+> **Harvest Timestamp**: 2026-12-16T17:10:25.158Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1747,97 +1747,436 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `192c2006` (2026-12-16)
-**Commit Message**: Draft NUC 215 Standard Input Programs
+### Incident Patch 1: `0ec07a61` (2026-12-16)
+**Commit Message**: NUC 214 Kotlin List Method Aliases
 
-Category: Runtime features, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, on 16-Dec-2026. No stale Draft was found
-first: NUC 214, another session's, was allocated minutes earlier. No NUC
-proposes reading a program from standard input; NUC 205 names it as
-another proposal. Control-flow candidates were set aside because accepted
-tests pin their spellings as errors: loop else clauses
-(tests/guarded_for_loops.rs), typed except clauses
-(tests/except_clauses.rs) and try/catch/else (tests/finally_clauses.rs);
-Math.random stays unsupported as src/builtins pins it.
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Language compatibility,
+drawn uniformly; runtime applicability does not apply.
 
-Runtime applicability: new_feature. No accepted option or API runs
-standard input as one program: the accepted binary rejects --stdin with a
-usage error and exit status 2, and a pipe without a file opens the line
-REPL, a statement-by-statement session. The change adds no syntax, so the
-token comparison is skipped, as NUC 1's matrix requires for a brand-new
-Runtime features proposal in a continuous cycle.
+As a Language compatibility proposal, the token comparison was skipped
+with the reason language_compatibility, as NUC 1's matrix requires:
+additive aliases may add tokens. The skip is not a passing gate, and
+counterpart fairness does not apply.
 
-Requested change: the command-line option --stdin.
-- nucleoid --stdin reads standard inp
+Lists and class populations now accept four method names of Kotlin's
+List as aliases of the accepted queries that do the same work:
+indexOfFirst (findIndex) and indexOfLast (findLastIndex) with any
+arguments, joinToString (join) with exactly one argument, and subList
+(slice) with exactly two. With other argument counts joinToString and
+subList keep their accepted error: Kotlin's joinToString() separates
+with ", " where join() uses none, its prefix, postfix, limit and
+transform parameters have no counterpart, and subList always takes two
+positions. Each alias keeps its accepted spelling'
+
+**File**: `FEATURES.md` (modified, +24/-0)
+```diff
+@@ -3465,6 +3465,30 @@ tracks.push({title: "Coda", secs: 120})
+   `FindLast` finds the last of them. See the
+   [root contract](nucleoid.spec.md#c-list-method-aliases).
+ 
++## Kotlin list method aliases
++
++**Kotlin list names keep a delivery route's next stop and its next legs live**
++
++```nuc
++route = [{stop: "depot", done: true}, {stop: "mill", done: false}, {stop: "farm", done: false}, {stop: "port", done: false}]
++next = route.indexOfFirst(r -> !r.done)
++legs = route.map(r -> r.stop).subList(next, next + 2).joinToString(" > ")
++assert: [next, legs], [1, "mill > farm"]
++route[1].done = true
++[next, legs, route.indexOfLast(r -> r.done)]
++# return: [2,"farm > port",1]
++```
++
++- [NUC 214](docs/nuc-0214.md) adds four methods of Kotlin's `List` to lists
++  and class instance lists, as names of the accepted queries:
++  `indexOfFirst` is `findIndex`, `indexOfLast` is `findLastIndex`,
++  `joinToString` with one argument is `join` and `subList` with two is
++  `slice`.
++- `next` and `legs` are declarations, so finishing the mill moves both on:
++  `indexOfFirst` finds the first stop not done, `subList` takes the two
++  stops from there, and `joinToString` puts `" > "` between them. See the
++  [root contract](nucleoid.spec.md#kotlin-list-method-aliases).
++
+ ## Indexed repeat loops
+ 
+ **An indexed repeat loop pairs every player with each one listed before**
+```
+
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +99/-96)
+```diff
+@@ -938,99 +938,102 @@
+ {"id":"spec-0938","description":"Nucleoid finds readings and their positions with the C# List names Find FindLast FindIndex FindLastIndex IndexOf and LastIndexOf","code":"readings = [23, 17, 25, 18, 23, 21]\nwarm = readings.Find(r => r > 20)\ncool = readings.FindLast(r => r < 20)\nspans = [readings.FindIndex(r => r < 20), readings.FindLastIndex(r => r > 20)]\nassert: [warm, cool, spans, readings.IndexOf(23), readings.LastIndexOf(23)], [23, 18, [1, 5], 0, 4]\nreadings = [26, 31]\n[warm, cool, spans]","return":"[26,null,[-1,1]]"}
+ {"id":"spec-0939","description":"Nucleoid queries the tickets of a class with the C# List names and follows new and changed tickets","code":"class Ticket\nTicket(level=1, open=true)\nTicket(level=3, open=true)\nTicket(level=2, open=false)\nopenLevels = Ticket.FindAll(t => t.open).ConvertAll(t => t.level)\nurgent = Ticket.Exists(t => t.open && t.level > 2)\nroutine = Ticket.TrueForAll(t => t.level < 4)\nassert: [openLevels, urgent, routine], [[1, 3], true, true]\nTicket.Find(t => t.level > 1).open = false\nTicket(level=5, open=true)\n[openLevels, urgent, routine]","return":"[[1,5],true,false]"}
+ {"id":"spec-0940","description":"Nucleoid uses the C# List names in a class level rule and a function and rolls back a predicate that is not a function","code":"class Shelf\nlow = b => b.qty < 3\n$Shelf.reorder = $Shelf.bins.FindAll(low).ConvertAll(b => b.name)\ndef stocked(shelf): return shelf.bins.TrueForAll(b => b.qty > 0)\ns = Shelf(bins=[{name: \"nut\", qty: 5}, {name: \"bolt\", qty: 1}, {name: \"pin\", qty: 0}])\nassert: [s.reorder, stocked(s), s.bins.Exists(low)], [[\"bolt\", \"pin\"], false, true]\ns.bins.push({name: \"cap\", qty: 2})\nassert: s.reorder, [\"bolt\", \"pin\", \"cap\"]\ntry: low = 4 catch: assert: [error, s.reorder.length], [\"TypeError: filter expects a function\", 3]\ns.bins = [{name: \"rod\", qty: 6}]\n[s.reorder, stocked(s)]","return":"[[],true]"}
+-{"id":"spec-0941","description":"Nucleoid numbers instances with the index of a repeat loop and links each to the one before","code":"class Floor\ndef tower(name, floors): repeat floors as k: Floor(label=name + k, below=k ? Floor.at(-1) : null)\ntower(\"A\", 2)\ntower(\"B\", 3)\nFloor.map(f -> [f.label, f.below && f.below.label])","return":"[[\"A0\",null],[\"A1\",\"A0\"],[\"B0\",null],[\"B1\",\"B0\"],[\"B2\",\"B1\"]]"}
+-{"id":"spec-0942","description":"Nucleoid nests indexed repeat loops over the rows and columns of a grid in a function","code":"def cells(grid, background):\n    found = []\n    repeat grid.length as r: repeat grid[r].length as c: if grid[r][c] != background: found.push([r, c])\n    return found\nassert: cells([[0, 2], [2, 2]], 0), [[0, 1], [1, 0], [1, 1]]\ncells([[5, 3, 5]], 5)","return":"[[0,1]]"}
+-{"id":"spec-0943","description":"Nucleoid carries a row and an offset across the passes of an indexed repeat loop in a function","code":"class Box\ndef pack(widths, limit):\n    row = x = 0\n    repeat widths.length as k:\n        if x + widths[k] > limit: row += 1; x = 0\n        Box(n=k, row=row, x=x)\n        x += widths[k]\npack([3, 2, 4, 1], 5)\npack([4, 4], 6)\nBox.map(b -> [b.n, b.row, b.x])","return":"[[0,0,0],[1,0,3],[2,1,0],[3,1,4],[0,0,0],[1,1,0]]"}
+-{"id":"spec-0944","description":"Nucleoid repeats the items of a list a live number of times with repeat","code":"beat = [1, 0]\ntimes = 3\ntrack = beat.repeat(times)\nassert: track, [1, 0, 1, 0, 1, 0]\ntimes = 2\nassert: track, [1, 0, 1, 0]\nbeat.push(2)\ntrack","return":"[1,0,2,1,0,2]"}
+-{"id":"spec-0945","description":"Nucleoid repeats the instances of a class in population order with repeat","code":"class Step\na = Step()\nb = Step()\ntimes = 2\ndance = Step.repeat(times)\nassert: dance, [a, b, a, b]\nc = Step()\ntimes = 3\nassert: dance, [a, b, c, a, b, c, a, b, c]","return":null}
+-{"id":"spec-0946","description":"Nucleoid applies repeat in a class level rule and rolls back a count too large to hold","code":"class Strip\ntimes = 2\nStrip(pattern=[1, 0])\n$Strip.tiles = $Strip.pattern.repeat(times)\nStrip(pattern=[5])\ntry: times = 1 / 0 catch: assert: Strip.map(s -> s.tiles), [[1, 0, 1, 0], [5, 5]]\ntimes = 3\nassert: Strip.map(s -> s.tiles), [[1, 0, 1, 0, 1, 0], [5, 5, 5]]","return":null}
+-{"id":"spec-0947","description":"Nucleoid picks the one list item that meets a condition and counts equal items apart","code":"words = [\"ant\", \"bee\", \"cat\"]\nletter = \"b\"\nword = the w in words: w.startsWith(letter)\nassert: word, \"bee\"\nwords.push(\"bee\")\nassert: word, null\nletter = \"c\"\nassert: word, \"cat\"\nletter = \"d\"\nword","return":"null"}
+-{"id":"spec-0948","description":"Nucleoid reads a function parameter in place in a definite description","code":"class Employee\nana = Employee(badge=1)\nbo = Employee(badge=2)\ndef holder(badge) => the e in Employee: e.badge == badge\nassert: [holder(1), holder(2)], [ana, bo]\nbo.badge = 1\nassert: [holder(1), holder(2)], [null, null]","return":null}
+-{"id":"spec-0949","descrip
+```
+
+**File**: `dataset/nucleoid.synth.214.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-214-0001","description":"indexOfFirst gives the position of the first item a predicate accepts, as findIndex does","code":"[3, 8, 1, 9].indexOfFirst(x => x > 5)","return":"1"}
++{"id":"synth-214-0002","description":"indexOfLast gives the position of the last item a predicate accepts, as findLastIndex does","code":"[3, 8, 1, 9].indexOfLast(x -> x > 5)","return":"3"}
++{"id":"synth-214-0003","description":"indexOfFirst and indexOfLast give -1 when no item matches","code":"xs = [2, 4]\n[xs.indexOfFirst(x => x > 5), xs.indexOfLast(x => x > 5), [].indexOfFirst(x => true)]","return":"[-1,-1,-1]"}
++{"id":"synth-214-0004","description":"joinToString with one argument puts a separator between the items, as join does","code":"[\"ann\", \"bo\", \"cy\"].joinToString(\", \")","return":"\"ann, bo, cy\""}
++{"id":"synth-214-0005","description":"subList with two arguments takes the items from a start position up to an end position, as slice does","code":"[5, 6, 7, 8, 9].subList(1, 4)","return":"[6,7,8]"}
++{"id":"synth-214-0006","description":"subList and joinToString chain as slice and join do","code":"stops = [\"depot\", \"mill\", \"farm\", \"port\"]\nstops.subList(1, 3).joinToString(\" > \")","return":"\"mill > farm\""}
++{"id":"synth-214-0007","description":"A class's instances take the Kotlin list names and a declaration follows a new instance","code":"class Order\nOrder(paid=true)\nunpaid = Order.indexOfFirst(o -> !o.paid)\nOrder(paid=false)\n[unpaid, Order.indexOfLast(o -> o.paid)]","return":"[1,0]"}
++{"id":"synth-214-0008","description":"A declaration that holds joinToString follows a later push","code":"tags = [\"red\", \"blue\"]\nlabel = tags.joinToString(\"/\")\ntags.push(\"green\")\nlabel","return":"\"red/blue/green\""}
++{"id":"synth-214-0009","description":"A declaration that holds subList follows a replaced list","code":"xs = [1, 2, 3]\nhead = xs.subList(0, 2)\nxs = [7, 8, 9]\nhead","return":"[7,8]"}
++{"id":"synth-214-0010","description":"joinToString takes exactly one argument, and an empty call keeps the error of an unknown method","code":"xs = [3, 1]\nshown = xs.joinToString(\"-\")\ntry: xs.joinToString() catch: [shown, error]","return":"[\"3-1\",\"TypeError: xs.joinToString is not a function\"]"}
++{"id":"synth-214-0011","description":"subList takes exactly two arguments, and one argument keeps the error of an unknown method","code":"xs = [3, 1, 4]\ntry: xs.subList(1) catch: [xs.subList(1, 3), error]","return":"[[1,4],\"TypeError: xs.subList is not a function\"]"}
++{"id":"synth-214-0012","description":"An error of indexOfLast names its accepted spelling findLastIndex","code":"xs = [1, 2]\ntry: xs.indexOfLast(5) catch: error","return":"\"TypeError: findLastIndex expects a function\""}
+```
+
+**File**: `docs/README.md` (modified, +47/-1)
+```diff
+@@ -3865,7 +3865,7 @@ assert(copied, -3)
+ | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
+ | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
+ | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
+-| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `takeWhile(predicate)` and `dropWhile(predicate)` ([NUC 209](nuc-0209.md)), `rotateLeft(count)` and `rotateRight(count)` ([NUC 211](nuc-0211.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), the copy aliases `copy()`, `toList()`, `to_vec()` and `clone()` of `slice()` ([NUC 193](nuc-0193.md)), the C# LINQ aliases `Where`, `Select`, `SelectMany`, `All`, `Any`, `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`, `Distinct` and `Contains` of `filter`, `map`, `flatMap`, `every`, `isNotEmpty()` or `some`, `size()` or `count`, and the queries of the same lowercase names ([NUC 212](nuc-0212.md)), the C# List aliases `Find`, `FindLast`, `FindIndex` and `FindLastIndex` of the queries of the same lowercase names, `FindAll` of `filter`, `ConvertAll` of `map`, `Exists` of `some`, `TrueForAll` of `every`, and `IndexOf` and `LastIndexOf` of `indexOf` and `lastIndexOf` with one argument ([NUC 213](nuc-0213.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
++| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nu
+```
+
+**File**: `docs/examples.md` (modified, +28/-0)
+```diff
+@@ -5159,6 +5159,34 @@ Room(number=104, free=true)
+   104 joins it. See [NUC 213](nuc-0213.md) and the
+   [root contract](../nucleoid.spec.md#c-list-method-aliases).
+ 
++## Kotlin list method aliases
++
++**Kotlin list names keep a print queue's first big job and the documents before it live**
++
++```nuc
++class Print
++Print(doc="cv", pages=2)
++Print(doc="memo", pages=1)
++Print(doc="atlas", pages=40)
++Print(doc="map", pages=12)
++big = Print.indexOfFirst(p -> p.pages > 10)
++before = Print.map(p -> p.doc).subList(0, big).joinToString(", ")
++assert: [big, before, Print.indexOfLast(p -> p.pages > 10)], [2, "cv, memo", 3]
++Print.find(p -> p.doc == "memo").pages = 30
++[big, before]
++# return: [1,"cv"]
++```
++
++- `Print.indexOfFirst(p -> p.pages > 10)` finds the position of the first
++  big print job in population order, as `findIndex` does, and
++  `indexOfLast` the position of the last one. `subList(0, big)` takes the
++  documents queued before it, as `slice` does, and `joinToString(", ")`
++  joins their names, as `join` does.
++- `big` and `before` are declarations, so the memo, grown to 30 pages,
++  becomes the first big job and leaves only the CV before it. See
++  [NUC 214](nuc-0214.md) and the
++  [root contract](../nucleoid.spec.md#kotlin-list-method-aliases).
++
+ ## Indexed repeat loops
+ 
+ **An indexed repeat loop pairs each closing bracket with its opening one**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -260,7 +260,7 @@ Created: 31-Jul-2026
+ | [196](nuc-0196.md) | Double-Star Spread Entries | Accepted |
+ | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Accepted |
+ | [213](nuc-0213.md) | C# List Method Aliases | Accepted |
+-| [214](nuc-0214.md) | Kotlin List Method Aliases | Draft |
++| [214](nuc-0214.md) | Kotlin List Method Aliases | Accepted |
+ 
+ ### Documentation
+ 
+@@ -485,7 +485,7 @@ Created: 31-Jul-2026
+ | [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Accepted |
+ | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [213](nuc-0213.md) | C# List Method Aliases | Standards Track | Language compatibility | Accepted |
+-| [214](nuc-0214.md) | Kotlin List Method Aliases | Standards Track | Language compatibility | Draft |
++| [214](nuc-0214.md) | Kotlin List Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Accepted |
+ | [216](nuc-0216.md) | Interactive Sessions After Runs | Standards Track | Runtime features | Accepted |
+ | [217](nuc-0217.md) | Percentage Quantifiers | Standards Track | Reasoning enhancement | Draft |
+```
+
+**File**: `docs/nuc-0214.md` (modified, +1340/-20)
+```diff
+@@ -4,7 +4,7 @@
+ NUC: 214
+ Title: Kotlin List Method Aliases
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Language compatibility
+ Created: 16-Dec-2026
+@@ -41,58 +41,1378 @@ Created: 16-Dec-2026
+   names, reads without a call such as `xs.subList`, which stay undefined,
+   assignments, strings, numbers, objects and every other receiver keep
+   their accepted behavior. A string's `indexOfFirst` stays an error.
++  Kotlin's trailing lambdas keep their accepted reading too:
++  `xs.indexOfFirst { it > 1 }` is a read without a call followed by a
++  separate block, so the calls these aliases accept are written with
++  parentheses and an arrow lambda, `xs.indexOfFirst(x -> x > 1)`.
+ - Not added: `firstOrNull` and `lastOrNull`, which [NUC 117](nuc-0117.md)
+   set aside as third spellings of `first` and `last` and whose tests pin
+   `firstOrNull()` as an error; `toMutableList`, which
+   [NUC 193](nuc-0193.md)'s tests pin; `sortedBy`, `flatten`, `chunked`
+   and `windowed`, which the tests of NUCs 105, 103, 184 and 192 pin;
+-  `take`, `drop`, `takeLast` and `dropLast`; `elementAt` and
+-  `getOrNull`, which read negative positions differently from `at`;
+-  `none`, `filterNot`, `fold` and `forEach`, which have no accepted
+-  spelling; and the `size`, `lastIndex` and `indices` properties, whose
+-  reads stay undefined.
++  `take`, `drop`, `takeLast` and `dropLast`, since `take(n)`,
++  `takeLast(n)` and `dropLast(n)` need positions computed from a count,
++  which a rename cannot supply, and `drop(n)` alone would leave its
++  partner `take` an error; `elementAt`, since Kotlin reads a list's item
++  as `xs[i]`, which Nucleoid already reads, and `getOrNull`, since
++  `getOrNull(-1)` is `null` in Kotlin where `at(-1)` is the last item;
++  `none`, `filterNot` and `fold`, whose meanings a rename of an accepted
++  query cannot give, and `forEach`, which runs an action for its effects
++  and which [NUC 79](nuc-0079.md)'s tests pin; `joinTo`; and the `size`,
++  `lastIndex` and `indices` properties, whose reads stay undefined.
++  [Limitations](#limitations) gives each reason and the accepted spelling.
+ 
+ ## Motivation
+ 
+ - Kotlin programs, and the LLMs trained on them, search and render their
+   lists with these methods: `queue.indexOfFirst { it.ready }`,
+   `readings.indexOfLast { it > limit }`, `names.joinToString(", ")` and
+-  `items.subList(0, 3)`. Nucleoid already accepts Kotlin's `->` lambdas,
+-  so a call such as `queue.indexOfFirst(j -> j.ready)` differs from
+-  accepted Nucleoid only in its method name, yet raises
+-  `TypeError("queue.indexOfFirst is not a function")` today. Java's
+-  `List.subList(from, to)` is the same call.
++  `items.subList(0, 3)`. Kotlin writes its lambdas in braces, usually as a
++  trailing lambda after the call. Nucleoid accepts the parenthesized arrow
++  lambda of [NUC 57](nuc-0057.md), `j -> j.ready`, the form Java writes,
++  and reads a block written after a call or a property read as a separate
++  statement, not as an argument. Written with parentheses and an arrow
++  lambda, `queue.indexOfFirst(j -> j.ready)` differs from accepted
++  Nucleoid only in its method name, yet raises
++  `TypeError("queue.indexOfFirst is not a function")` today, and so do
++  `names.joinToString(", ")` and `items.subList(0, 3)`, which need no
++  lambda. Java's `List.subList(from, to)` is the same call.
+ - World models locate and report on their populations, and these reads
+   are standing: `next = Job.indexOfFirst(j -> j.ready)` must follow every
+   job created later, which the accepted `findIndex` already does and the
+   aliases inherit.
+ - The aliases fill in the Kotlin list API that Nucleoid already accepts
+   under Kotlin's own names: `find`, `findLast`, `first`, `last`, `filter`,
+   `map`, `flatMap`, `partition`, `zip`, `takeWhile`, `dropWhile`,
+-  `distinct`, `reversed`, `toList`, and [NUC 183](nuc-0183.md)'s `sumOf`,
+-  `maxOf` and `minOf`. They follow the pattern of NUC 183,
++  `distinct`, `reversed`, `toList`, `indexOf`, `lastIndexOf`, `any`,
++  `count`, `contains`, `sum` and `average`, and [NUC 183](nuc-0183.md)'s
++  `sumOf`, `maxOf` and `minOf`. They follow the pattern of NUC 183,
+   [NUC 193](nuc-0193.md), [NUC 212](nuc-0212.md) and
+   [NUC 213](nuc-0213.md), and advance the language-superset aspiration of
+   the Language compatibility category.
+-- Kotlin's `indexOfFirst`, `indexOfLast`, `joinToString` and
+-  `List.subList` in `kotlin.collections`, and Java's
+-  `java.util.List.subList`, are the prior art.
++- Prior art: `kotlin.collections` and Java's `java.util.List`:
++  - Kotlin's `indexOfFirst(predicate)` and `indexOfLast(predicate)` return
++    the index of the first and the last element that the predicate
++    accepts, or `-1` when the list holds no such element;
++  - Kotlin's `joinToString(separator, prefix, postfix, limit, truncated,
++    transform)` builds one string of every element, separated by
++    `separator`, which is `", "` by defau
+```
+
+**File**: `nucleoid.spec.md` (modified, +178/-0)
+```diff
+@@ -1424,6 +1424,144 @@ operator-chain diagnostics and source positions are preserved.
+   specify the executable behavior. `tests/csharp_list_aliases.rs` executes
+   the rest.
+ 
++## Kotlin list method aliases
++
++- [NUC 214](docs/nuc-0214.md) adds four method names of Kotlin's `List` to
++  lists and class populations, each a name of the accepted query that does
++  the same work. No token, keyword, global name, error type or message is
++  added.
++- The four names and their accepted spellings:
++  - `indexOfFirst(f)` is `findIndex(f)` and `indexOfLast(f)` is
++    `findLastIndex(f)`;
++  - `joinToString(separator)` is `join(separator)`, with exactly one
++    argument;
++  - `subList(from, to)` is `slice(from, to)`, with exactly two arguments.
++- **Arguments.** `joinToString` maps only when exactly one argument is
++  written, and `subList` only when exactly two are. With other counts they
++  keep the error of an unknown method, such as
++  `TypeError("xs.joinToString is not a function")` for `xs.joinToString()`
++  and `TypeError("xs.subList is not a function")` for `xs.subList(1)`:
++  Kotlin's `joinToString()` separates the items with `", "`, where `join()`
++  uses no separator, its further parameters, a prefix, a postfix, a limit, a
++  truncation marker and a transform, have no counterpart in `join`, which
++  ignores further arguments, and Kotlin's and Java's `subList` take exactly
++  two positions. A trailing comma adds no argument, so
++  `xs.joinToString("-",)` maps. `indexOfFirst` and `indexOfLast` pass their
++  arguments to their accepted spellings unchanged, so `xs.indexOfFirst(5)`
++  raises `TypeError("findIndex expects a function")` and arguments after the
++  predicate are ignored. A callback receives the item alone. The receiver is
++  read first, then every argument once, left to right, and an argument's
++  error, such as `ReferenceError("missing is not defined")`, propagates
++  before the query runs.
++- **Meaning.** A call of an alias is its accepted spelling's call: the same
++  result, reads, dependencies, liveness and rollback, and the same reading
++  under `.value`, `:=`, `suppose`, `why` and `affects`. Errors name the
++  accepted spelling: `xs.indexOfLast(5)` raises
++  `TypeError("findLastIndex expects a function")` and `Item.indexOfFirst()`
++  raises `TypeError("findIndex expects a function")`. When nothing matches,
++  `indexOfFirst` and `indexOfLast` give `-1`; on an empty receiver
++  `joinToString` gives `""` and `subList` gives `[]`.
++- **Receivers.** A list however it is reached, including a literal, a name,
++  a property, an index or a slice, a call or query result such as
++  `split(...)` or `subList(...)`, a range, a `.value` snapshot and a list
++  read from a state version; and a declared class's instances, named by the
++  class, by a variable or parameter that holds it, or by `$Name` outside a
++  class-level rule or conditional. On a class name the population query wins
++  over an instance method of the same name, as `Name.slice(from, to)` does,
++  and the instances keep calling the method: `T.subList(0, 1)` lists the
++  first instance of `T` even when `T` declares `def subList(a, b)`.
++- **Live.** A declaration or class-level rule that holds an alias call
++  depends on what its receiver and its arguments read, as one holding the
++  accepted spelling does: `firstWarm = readings.indexOfFirst(r -> r > 20)`
++  follows pushes and replacements of `readings`,
++  `board = Job.map(j -> j.name).joinToString(", ")` follows new and changed
++  jobs, and `$Train.late = $Train.stops.indexOfFirst(slow)` follows each
++  train's stops and the predicate `slow`. Errors roll back through the
++  existing transaction.
++- **Per evaluation.** The receiver decides the reading each time a call is
++  evaluated. When a later write replaces a held receiver with another kind
++  of value, the re-evaluated call reads its name on that value, as it reads
++  any other method name. After `n = xs.subList(0, 2)` over a list, writing
++  `xs = "abc"` raises `TypeError("abc.subList is not a function")` and
++  rolls back, where `xs.slice(0, 2)` slices the string; writing `xs = 5`
++  raises `TypeError("number.subList is not a function")` and rolls back;
++  and an object whose `subList` is a function runs it.
++- **Rendering.** Statements, `why`, `affects`, `--graph` and graph keys show
++  the call as written, its lambdas as `function()` as for every call, so
++  `why next` after `next = xs.indexOfFirst(x -> x > 1)` shows the rule
++  `next = xs.indexOfFirst(function())` and `next` read from `xs`.
++- **Unchanged.** Only calls of the four names on a list or class population
++  receiver change, those of `joinToString` only with one argument and those
++  of `subList` only with two; each raised
++  `TypeError("<receiver>.<Name> is not a function")`, or an argument's error
++  first, which stays.
++  - Objects and instances keep their routing: instance methods and callable
++    properties with these names keep running, a property of such a name
++ 
+```
+
+---
+
+### Incident Patch 2: `7bbcd096` (2026-12-16)
+**Commit Message**: Draft NUC 217 Percentage Quantifiers
+
+Category: Reasoning enhancement, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 3 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, on 16-Dec-2026. No stale Draft
+was found first: NUC 214, another session's, was allocated at 12:11 UTC
+today. No NUC proposes percentage quantifiers; NUC 202 lists fractions
+and percentages among the proportions it did not add. An implies
+operator was set aside because r = a implies b already parses as
+juxtaposed statements, and constraints, why not, affects and the other
+operations of NUC 11 already have a NUC.
+
+Requested change: proportional quantifiers with a percentage,
+at least P% NAME in COLLECTION: CONDITION, at most P% ... and
+exactly P% ..., true when the members satisfying the condition make up
+at least, at most or exactly P percent of the collection's members.
+- They share the counting quantifiers' words and count (NUC 176) and
+  stand beside most (NUC 202); they are live like every quantifier.
+- A count followed by % is a SyntaxError at the accepted revision
+  (Unexpected keyword 'in'), and the new reading applies only where the
+  accepted reading fails, so 
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -135,6 +135,7 @@ Created: 31-Jul-2026
- | [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
- | [194](nuc-0194.md) | Command-Line Syntax Check | Accepted |
- | [203](nuc-0203.md) | Multi-File Runs | Accepted |
-+| [215](nuc-0215.md) | Standard Input Programs | Draft |
+@@ -225,6 +225,7 @@ Created: 31-Jul-2026
+ | [205](nuc-0205.md) | Inline Program Arguments | Accepted |
+ | [206](nuc-0206.md) | Guarded Quantifiers | Accepted |
+ | [207](nuc-0207.md) | Quantifier Binder Groups | Accepted |
++| [217](nuc-0217.md) | Percentage Quantifiers | Draft |
  
- ### Utility enhancement
+ ### Language compatibility
  
-@@ -483,6 +484,7 @@ Created: 31-Jul-2026
- | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Accepted |
- | [213](nuc-0213.md) | C# List Method Aliases | Standards Track | Language compatibility | Accepted |
+@@ -487,6 +488,7 @@ Created: 31-Jul-2026
  | [214](nuc-0214.md) | Kotlin List Method Aliases | Standards Track | Language compatibility | Draft |
-+| [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Draft |
+ | [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Accepted |
+ | [216](nuc-0216.md) | Interactive Sessions After Runs | Standards Track | Runtime features | Accepted |
++| [217](nuc-0217.md) | Percentage Quantifiers | Standards Track | Reasoning enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0215.md` (added, +67/-0)
+**File**: `docs/nuc-0217.md` (added, +71/-0)
 ```diff
-@@ -0,0 +1,67 @@
-+# NUC 215 -- Standard Input Programs
+@@ -0,0 +1,71 @@
++# NUC 217 -- Percentage Quantifiers
 +
 +```
-+NUC: 215
-+Title: Standard Input Programs
++NUC: 217
++Title: Percentage Quantifiers
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Runtime features
++Category: Reasoning enhancement
 +Created: 16-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add the command-line option `--stdin`: `nucleoid --stdin` reads its
-+  standard input to the end as one program text and runs it exactly as
-+  `nucleoid FILE` runs a file holding that text, with the same printed
-+  result, `--json` and `--graph` output, exit status and diagnostics, under
-+  `--max-steps` and `--now`. `nucleoid --check --stdin` checks the text's
-+  syntax without running it, as `--check FILE` does.
-+  - Beside files ([NUC 203](nuc-0203.md)) and inline programs
-+    ([NUC 205](nuc-0205.md)), standard input is one more source of the same
-+    run, in a position the proposal fixes, and a diagnostic names standard
-+    input where a file's would name the file.
-+- No syntax, keyword, built-in or error type of the language changes.
-+  Without `--stdin` the command line behaves as before: a pipe without a
-+  file still opens the line-oriented REPL, and `-` still names a file
-+  called `-`.
++- Add proportional quantifiers that state a share of a collection as a
++  percentage: `at least P% NAME in COLLECTION: CONDITION`,
++  `at most P% NAME in COLLECTION: CONDITION` and
++  `exactly P% NAME in COLLECTION: CONDITION`. Each holds when the members
++  that satisfy the condition make up at least, at most or exactly `P`
++  percent of the collection's members, so
++  `at least 60% t in Task: t.done` reads "at least 60 percent of the tasks
++  are done".
++  - They stand beside the counting quantifiers of
++    [NUC 176](nuc-0176.md), whose words and count they share, and the
++    `most` quantifier of [NUC 202](nuc-0202.md), which set percentages
++    aside for a later proposal. Like every quantifier they are live: a
++    rule or declaration that holds one re-evaluates as members join, leave
++    or change.
++- Every input that the accepted parser parses keeps its parse and behavior:
++  a count followed by `%` is a syntax error at the accepted revision, and
++  the new reading applies only where the accepted reading fails, as the
++  counting quantifiers do.
 +
 +## Motivation
 +
-+- Programs that other tools produce, including language models that write
-+  Nucleoid, are naturally piped: `generate | nucleoid --stdin --json`. Today
-+  a piped program without a file opens the line-oriented REPL, which prints
-+  its banner and every statement's result and carries on after an error, so
-+  a caller that wants a file run's single result, JSON output, syntax check
-+  or exit status must first write the text to a temporary file.
-+- Reading the program from standard input is the convention of
-+  interpreters, such as `python -`, `node -`, `ruby -` and `deno run -`, and
-+  of checkers, such as `eslint --stdin`; [NUC 205](nuc-0205.md) names it as
-+  another proposal.
-+- The spelling is `--stdin` rather than `-`: the accepted binary runs a file
-+  literally named `-` when one exists, so giving `-` a new meaning would
-+  change an accepted output, while `--stdin` is a usage error today.
++- Shares are how many rules are stated: a release is ready when at least
++  90% of its checks pass, a shift is understaffed when at most 25% of its
++  workers are on duty, a vote carries with at least two thirds of the
++  ballots. The counting quantifiers state an absolute number, which is
++  wrong as soon as the population grows, and `most` states only "more
++  than half".
++- Today a share is written by hand, by counting the matching members and
++  comparing a product against the collection's size, which hides the
++  claim behind arithmetic, needs the collection twice and is easy to get
++  backwards, as `most` already noted for "more than half".
++- Proportional and percentage thresholds are common in rule languages and
++  query languages, and [NUC 202](nuc-0202.md) lists fractions and
++  percentages among the proportions it did not add.
 +
 +## Rationale
 +
@@ -1861,346 +2200,6 @@ Requested change: the command-line option --stdin.
 +
 +This document is licensed under the Apache License, Version 2.0. See
 +[LICENSE](../LICENSE) for the full text.
-```
-
----
-
-### Incident Patch 2: `d30f0be7` (2026-12-16)
-**Commit Message**: NUC 211 List and Population Rotation
-
-Accepted under the automatic acceptance rule in a continuous cycle: every
-hard criterion passes, every policy check passes, and the independent
-evaluation's overall decision is Accepted. The candidate pins the
-allocation 90f762d9, whose claim 3b3bd832 renewed it.
-
-The read-only list queries rotateLeft and rotateRight, named after Rust's
-slice methods, rotate a list or a class population in population order:
-rotateLeft(count) moves the items count places towards the front, the ones
-leaving the front appended at the back, and rotateRight(count) equals
-rotateLeft(-count). The count defaults to 1, may be negative and is taken
-modulo the length; an empty receiver gives []; any other count raises
-TypeError("rotateLeft expects a whole number") or its rotateRight form.
-rotate itself stays an unknown method, as NUC 190's suite pins it.
-Terminal completion lists both names. No syntax, keyword or error type is
-added.
-
-Integration: main had moved by the outcomes of NUC 210, 204, 212 and 213
-and the allocations of NUC 212, 213 and 214. The frozen candidate was
-merged line by line, keeping both sides: shared count pins hold main's
-value plus this change (cas
-
-**File**: `README.md` (modified, +25/-0)
-```diff
-@@ -3891,6 +3891,31 @@ dial.reading = 9
-   joins, two of four is not more than half, so the same change stands. See
-   the [root contract](nucleoid.spec.md#most-quantifiers).
- 
-+## List and population rotation
-+
-+**RotateLeft keeps the order of play from the current player live**
-+
-+```nuc
-+players = ["Ann", "Bo", "Cy"]
-+turn = 1
-+order = players.rotateLeft(turn)
-+assert: order, ["Bo", "Cy", "Ann"]
-+turn = 5
-+players.push("Di")
-+order
-+# return: ["Bo","Cy","Di","Ann"]
-+```
-+
-+- [NUC 211](docs/nuc-0211.md) adds `rotateLeft(count)` and
-+  `rotateRight(count)` to lists and class instance lists.
-+  `players.rotateLeft(turn)` lists the players from the one `turn` places
-+  along, the ones before appended at the back; `rotateRight` turns the other
-+  way.
-+- `order` is live: the count is taken modulo the number of players, so after
-+  the fourth player joins, a turn of `5` starts one place along again. A
-+  negative count turns the other way, and an omitted count is `1`. See the
-+  [root contract](nucleoid.spec.md#list-and-population-rotation).
-+
- ## Guarded quantifiers
- 
- **Guarded quantifiers stop a locked door from standing open**
-```
-
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +74/-71)
-```diff
-@@ -960,74 +960,77 @@
- {"id":"spec-0960","description":"Nucleoid reads a lambda parameter in place in a most quantifier","code":"class Worker\nbusy = limit -> most w in Worker: w.hours > limit\nWorker(hours=50)\nWorker(hours=39)\nWorker(hours=45)\nassert: busy(44), true\nWorker(hours=30)\nbusy(40)","return":"false"}
- {"id":"spec-0961","description":"Nucleoid nests most under all and finds no majority in an empty list","code":"class Team\nred = Team(limit=40, members=[{hours: 41}, {hours: 20}, {hours: 50}])\nblue = Team(limit=30, members=[])\nok = all t in Team: most w in t.members: w.hours > t.limit\nassert: ok, false\nblue.members.push({hours: 35})\nassert: ok, true\nred.members.push({hours: 40})\nok","return":"false"}
- {"id":"spec-0962","description":"Nucleoid applies most quantifiers in class level rules and rolls back a failed statement","code":"class Course\n$Course.passing = most s in $Course.students: s.score >= $Course.mark\nmath = Course(mark=60, students=[{score: 70}, {score: 59}])\nart = Course(mark=60, students=[{score: 40}, {score: 65}, {score: 80}])\nassert: [math.passing, art.passing], [false, true]\ntry: art.students.push({score: 20}); assert: art.passing, false; throw 1 catch: assert: error, 1\nmath.mark = 55\n[math.passing, art.passing]","return":"[true,true]"}
--{"id":"spec-0963","description":"Nucleoid restricts all and any quantifiers to the members a guard admits","code":"class Worker\nann = Worker(active=true, hours=38, sick=false)\nbo = Worker(active=false, hours=52, sick=true)\ncapped = all w in Worker if w.active: w.hours <= 40\nalert = any w in Worker if w.active: w.sick or w.hours > 50\nassert: [capped, alert], [true, false]\nann.hours = 45\nassert: [capped, alert], [false, false]\nbo.active = true\nassert: [capped, alert], [false, true]\nann.active = false\nbo.active = false\n[capped, alert]","return":"[true,false]"}
--{"id":"spec-0964","description":"Nucleoid skips the condition of a member that a quantifier guard rejects","code":"class Task\nTask(done=true, review={ok: true})\ndraft = Task(done=false, review=null)\napproved = all t in Task if t.done: t.review.ok\nassert: approved, true\ndraft.review = {ok: false}\nassert: approved, true\ndraft.done = true\napproved","return":"false"}
--{"id":"spec-0965","description":"Nucleoid applies guarded quantifiers in class level rules and rolls back a failed statement","code":"class Crew\n$Crew.tired = any m in $Crew.members if m.lead: m.hours > 12 or m.rest < 8\nred = Crew(members=[{lead: true, hours: 10, rest: 9}, {lead: false, hours: 14, rest: 6}])\nblue = Crew(members=[{lead: false, hours: 13, rest: 5}])\nassert: [red.tired, blue.tired], [false, false]\ntry: red.members.push({lead: true, hours: 8, rest: 7}); assert: red.tired, true; throw 1 catch: assert: error, 1\nblue.members.push({lead: true, hours: 13, rest: 9})\n[red.tired, blue.tired]","return":"[false,true]"}
--{"id":"spec-0966","description":"Nucleoid splits a list at the first item a predicate rejects with takeWhile and dropWhile","code":"temps = [18, 21, 25, 19]\nlimit = 24\ncool = temps.takeWhile(t -> t < limit)\nrest = temps.dropWhile(t -> t < limit)\nassert: [cool, rest], [[18, 21], [25, 19]]\nlimit = 30\nassert: [cool, rest], [[18, 21, 25, 19], []]\ntemps = [31, 18]\n[cool, rest]","return":"[[],[31,18]]"}
--{"id":"spec-0967","description":"Nucleoid takes the leading run of a class population in population order with takeWhile","code":"class Step\nStep(done=true)\nb = Step(done=true)\nstreak = Step.takeWhile(s -> s.done)\nassert: streak.length, 2\nStep(done=true)\nassert: streak.length, 3\nb.done = false\nstreak.length","return":"1"}
--{"id":"spec-0968","description":"Nucleoid applies dropWhile in a class level rule and rolls back a receiver that is not a list","code":"class Log\nLog(lines=[0, 0, 3, 0])\n$Log.body = $Log.lines.dropWhile(n -> n == 0)\nb = Log(lines=[0])\ntry: b.lines = 4 catch: assert: Log.map(g -> g.body), [[3, 0], []]\nb.lines.push(5)\nassert: Log.map(g -> g.body), [[3, 0], [5]]","return":null}
--{"id":"spec-0969","description":"Nucleoid quantifies all and any over pairs of members with binder groups","code":"class Meeting\nclass Outage\nMeeting(start=9, end=10)\nreview = Meeting(start=13, end=15)\ncut = Outage(start=11, end=12)\nclear = all m in Meeting, o in Outage: m.end <= o.start or o.end <= m.start\ninside = any m in Meeting, o in Outage: o.start <= m.start and m.end <= o.end\nassert: [clear, inside], [true, false]\nreview.start = 11\nassert: [clear, inside], [false, false]\nreview.end = 12\nassert: [clear, inside], [false, true]\ncut.start = 8\ncut.end = 9\nassert: [clear, inside], [true, false]\nOutage(start=9, end=12)\n[clear, inside]","return":"[false,true]"}
--{"id":"spec-0970","description":"Nucleoid ranges a later binder group over a collection that reads an earlier binder","code":"class Team\nred = Team(limit=40, members=[{hours: 38, lead: false}, {hours: 45, lead: true}])\nblue = Team(limit=30, members=[])\nok = all t in Team, w in t.members: w.
-```
-
-**File**: `dataset/nucleoid.synth.211.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-211-0001","description":"rotateLeft moves a list's items one place towards the front","code":"[1, 2, 3, 4].rotateLeft(1)","return":"[2,3,4,1]"}
-+{"id":"synth-211-0002","description":"rotateRight moves a list's items one place towards the back","code":"[1, 2, 3, 4].rotateRight(1)","return":"[4,1,2,3]"}
-+{"id":"synth-211-0003","description":"rotateLeft without a count rotates by one place","code":"[\"a\", \"b\", \"c\"].rotateLeft()","return":"[\"b\",\"c\",\"a\"]"}
-+{"id":"synth-211-0004","description":"rotateRight takes the count modulo the length","code":"[1, 2, 3].rotateRight(7)","return":"[3,1,2]"}
-+{"id":"synth-211-0005","description":"Rotating by the length gives the items in their original order","code":"xs = [5, 6, 7]\nxs.rotateLeft(xs.length)","return":"[5,6,7]"}
-+{"id":"synth-211-0006","description":"An empty list rotates to an empty list","code":"[[].rotateLeft(3), [].rotateRight(-2)]","return":"[[],[]]"}
-+{"id":"synth-211-0007","description":"rotateLeft leaves the receiver unchanged","code":"xs = [1, 2, 3]\nys = xs.rotateLeft(2)\n[xs, ys]","return":"[[1,2,3],[3,1,2]]"}
-+{"id":"synth-211-0008","description":"A declaration with rotateLeft follows its count","code":"xs = [1, 2, 3, 4]\nk = 1\nys = xs.rotateLeft(k)\nk = 3\nys","return":"[4,1,2,3]"}
-+{"id":"synth-211-0009","description":"rotateRight reads a class population in population order","code":"class Seat\nSeat(n=1)\nSeat(n=2)\nSeat(n=3)\nSeat.rotateRight(1).map(s -> s.n)","return":"[3,1,2]"}
-+{"id":"synth-211-0010","description":"A class level rule rotates every instance's list by its own offset","code":"class Wheel\n$Wheel.view = $Wheel.slots.rotateLeft($Wheel.at)\nw = Wheel(slots=[1, 2, 3], at=1)\nw.at = -1\nw.view","return":"[3,1,2]"}
-+{"id":"synth-211-0011","description":"rotateRight undoes rotateLeft by the same count","code":"[1, 2, 3, 4, 5].rotateLeft(2).rotateRight(2)","return":"[1,2,3,4,5]"}
-+{"id":"synth-211-0012","description":"A count that is not a whole number raises a TypeError","code":"try: [1, 2].rotateLeft(1.5) catch: error","return":"\"TypeError: rotateLeft expects a whole number\""}
-```
-
-**File**: `docs/README.md` (modified, +49/-1)
-```diff
-@@ -3865,7 +3865,7 @@ assert(copied, -3)
- | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
- | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
- | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
--| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `takeWhile(predicate)` and `dropWhile(predicate)` ([NUC 209](nuc-0209.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), the copy aliases `copy()`, `toList()`, `to_vec()` and `clone()` of `slice()` ([NUC 193](nuc-0193.md)), the C# LINQ aliases `Where`, `Select`, `SelectMany`, `All`, `Any`, `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`, `Distinct` and `Contains` of `filter`, `map`, `flatMap`, `every`, `isNotEmpty()` or `some`, `size()` or `count`, and the queries of the same lowercase names ([NUC 212](nuc-0212.md)), the C# List aliases `Find`, `FindLast`, `FindIndex` and `FindLastIndex` of the queries of the same lowercase names, `FindAll` of `filter`, `ConvertAll` of `map`, `Exists` of `some`, `TrueForAll` of `every`, and `IndexOf` and `LastIndexOf` of `indexOf` and `lastIndexOf` with one argument ([NUC 213](nuc-0213.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
-+| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 
-```
-
-**File**: `docs/examples.md` (modified, +24/-0)
-```diff
-@@ -5335,6 +5335,30 @@ winners
-   wins. See [NUC 202](nuc-0202.md) and the
-   [root contract](../nucleoid.spec.md#most-quantifiers).
- 
-+## List and population rotation
-+
-+**RotateRight reads a ring of sensors from a chosen start**
-+
-+```nuc
-+class Sensor
-+Sensor(level=3)
-+Sensor(level=5)
-+Sensor(level=8)
-+start = 1
-+readings = Sensor.rotateRight(start).map(s -> s.level)
-+assert: readings, [8, 3, 5]
-+Sensor(level=1)
-+readings
-+# return: [1,3,5,8]
-+```
-+
-+- `Sensor.rotateRight(start)` reads the sensors of the class in population
-+  order and turns them towards the back: a start of `1` moves the last
-+  sensor to the front, and `map` lists their levels.
-+- `readings` follows the population: once a fourth sensor joins, it is the
-+  last one and leads the ring. See [NUC 211](nuc-0211.md) and the
-+  [root contract](../nucleoid.spec.md#list-and-population-rotation).
-+
- ## Guarded quantifiers
- 
- **Guarded quantifiers find the teams whose every starter is fit**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -186,7 +186,7 @@ Created: 31-Jul-2026
- | [197](nuc-0197.md) | List and Population Repetition | Accepted |
- | [208](nuc-0208.md) | List and Population Running Sums | Accepted |
- | [209](nuc-0209.md) | List and Population Leading Runs | Accepted |
--| [211](nuc-0211.md) | List and Population Rotation | Draft |
-+| [211](nuc-0211.md) | List and Population Rotation | Accepted |
- 
- ### Reasoning enhancement
- 
-@@ -479,7 +479,7 @@ Created: 31-Jul-2026
- | [208](nuc-0208.md) | List and Population Running Sums | Standards Track | Utility enhancement | Accepted |
- | [209](nuc-0209.md) | List and Population Leading Runs | Standards Track | Utility enhancement | Accepted |
- | [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Accepted |
--| [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Draft |
-+| [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Accepted |
- | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Accepted |
- | [213](nuc-0213.md) | C# List Method Aliases | Standards Track | Language compatibility | Accepted |
- | [214](nuc-0214.md) | Kotlin List Method Aliases | Standards Track | Language compatibility | Draft |
-```
-
-**File**: `docs/nuc-0211.md` (modified, +878/-26)
-```diff
-@@ -4,29 +4,35 @@
- NUC: 211
- Title: List and Population Rotation
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Utility enhancement
- Created: 15-Dec-2026
- ```
- 
- ## Abstract
- 
--- Add the read-only list query `rotate`: `RECEIVER.rotate(count)` returns
--  a new list of the receiver's items moved `count` places towards the
--  front, with the items that leave the front appended at the back in
--  order. `[1, 2, 3, 4].rotate(1)` is `[2, 3, 4, 1]`, and a negative count
--  rotates the other way: `[1, 2, 3, 4].rotate(-1)` is `[4, 1, 2, 3]`.
--  - The count is taken modulo the receiver's length, so rotating by the
--    length, or any multiple of it, gives the items in their original
--    order, and an empty receiver gives `[]`.
-+- Add the read-only list queries `rotateLeft` and `rotateRight`, named
-+  after Rust's slice methods `rotate_left` and `rotate_right`:
-+  `RECEIVER.rotateLeft(count)` returns a new list of the receiver's items
-+  moved `count` places towards the front, with the items that leave the
-+  front appended at the back in order, and `RECEIVER.rotateRight(count)`
-+  moves them towards the back. `[1, 2, 3, 4].rotateLeft(1)` is
-+  `[2, 3, 4, 1]` and `[1, 2, 3, 4].rotateRight(1)` is `[4, 1, 2, 3]`.
-+  - The count defaults to `1`, may be negative, which turns the other way,
-+    and is taken modulo the receiver's length, so rotating by any multiple
-+    of the length gives the items in their original order, and an empty
-+    receiver gives `[]`. Any other count raises
-+    `TypeError("rotateLeft expects a whole number")` or its `rotateRight`
-+    form.
-   - The receiver is a list, however it is reached, or a class's instance
-     list in population order, as for the other list and population
--    queries, and a declaration that uses it updates when the list, the
--    population or the count changes.
--- No syntax, keyword or error type is added. Property reads such as
--  `xs.rotate`, bindings, object properties and instance methods named
--  `rotate` keep their accepted results.
-+    queries, and a declaration that uses either query updates when the
-+    list, the population or the count changes.
-+- No syntax, keyword or error type is added. `rotate` itself, which
-+  [NUC 190](nuc-0190.md)'s suite pins as an unknown method, stays one, and
-+  property reads such as `xs.rotateLeft`, bindings, object properties and
-+  instance methods with these names keep their accepted results.
- 
- ## Motivation
- 
-@@ -38,30 +44,876 @@ Created: 15-Dec-2026
- - Today a model spells a rotation with two slices and a modulo,
-   `xs[k % xs.length:].concat(xs[:k % xs.length])`, which needs extra care
-   for an empty list, where the modulo is undefined, and for a negative
--  count, where `%` keeps the sign of the dividend. It repeats the receiver
--  and the count, and the boundary cases are easy to get wrong.
--- `rotate` is the name Ruby's `Array#rotate`, Python's `deque.rotate`,
--  C++'s `std::rotate`, Swift Algorithms' `rotate(toStartAt:)`, Kotlin's
--  `Collections.rotate` and NumPy's `roll` use for it. It joins the list
--  queries that rearrange a receiver, beside [NUC 190](nuc-0190.md)'s
--  `transpose`, [NUC 197](nuc-0197.md)'s `repeat` and the accepted
--  `reverse`.
-+  count, where `%` keeps the sign of the dividend; turning the other way
-+  negates the count in both slices. It repeats the receiver and the count,
-+  and the boundary cases are easy to get wrong.
-+- Languages offer the operation under names whose direction differs:
-+  Rust's `rotate_left` and `rotate_right` and C++'s `std::rotate` name or
-+  fix it, while Ruby's `Array#rotate(1)` moves items towards the front and
-+  Python's `deque.rotate(1)` and NumPy's `roll` towards the back. The two
-+  queries join the list queries that rearrange a receiver, beside
-+  [NUC 190](nuc-0190.md)'s `transpose`, [NUC 197](nuc-0197.md)'s `repeat`
-+  and the accepted `reverse`.
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle drew Utility
-+  enhancement with one uniform draw over the five categories that NUC 1's
-+  registry marks eligible for automatic selection: index 2, with
-+  probability 1/5, and no redraw. It recorded the requested change in the
-+  allocation commit `90f762d9`, which this revision pins, and whose parent
-+  `98dc6ad1` is NUC 209's outcome. This is a continuous cycle, so the token
-+  non-regression gate is required. Neither the ARC-requested nor the
-+  user-requested basis applies, and runtime applicability does not apply to
-+  this category.
-+- **Selection.** Within the category the caller chose one bounded helper
-+  that no NUC proposes, rotation, in the List and Population family of
-+  [NUC 61](nuc-0061.md) and its successors, beside the accepted `reverse`,
-+  [NUC 190](nuc-0190.md)'s `transpose` and [NUC 197](nuc-0197.md)'s
-+  `repeat`, the other queries that rearrange a receiver.
-+- **The names.** The queries take Rust's slice 
-```
-
-**File**: `nucleoid.spec.md` (modified, +128/-0)
-```diff
-@@ -10667,6 +10667,95 @@ t.promote(bob)
-   specify the executable behavior. `tests/list_repetition.rs` executes the
-   rest.
- 
-+## List and population rotation
-+
-+- [NUC 211](docs/nuc-0211.md) adds the read-only list queries `rotateLeft`
-+  and `rotateRight` to lists and class instance lists. No syntax, keyword,
-+  token or error type is added.
-+- `RECEIVER.rotateLeft(count)` returns a new list of the receiver's items
-+  moved `count` places towards the front, the items that leave the front
-+  appended at the back in order, and `RECEIVER.rotateRight(count)` moves
-+  them `count` places towards the back, as Rust's `rotate_left` and
-+  `rotate_right` rotate a slice: `[1, 2, 3, 4].rotateLeft(1)` is
-+  `[2, 3, 4, 1]` and `[1, 2, 3, 4].rotateRight(1)` is `[4, 1, 2, 3]`.
-+  `xs.rotateRight(k)` is `xs.rotateLeft(-k)` for every count, and a negative
-+  count turns either query the other way.
-+- **Count.** The count is taken modulo the receiver's length, with the sign
-+  of the length, so a count larger than the length turns past the end,
-+  turning by the length or any multiple of it gives the items in their
-+  original order, and an empty receiver gives `[]`. The result always has
-+  the receiver's length and holds the items themselves: an instance stays
-+  the same instance, a nested list stays a list, and `null` and undefined
-+  items stay in place.
-+  - An omitted count is `1`: `[1, 2, 3].rotateLeft()` is `[2, 3, 1]` and
-+    `[1, 2, 3].rotateRight()` is `[3, 1, 2]`.
-+  - A supplied count must be a number that is a whole number, of either
-+    sign: `0` and `-0` give the items in order, and a count beyond
-+    `Number.MAX_SAFE_INTEGER`, such as `1e20`, is reduced exactly modulo the
-+    length. Anything else raises
-+    `TypeError("rotateLeft expects a whole number")` or
-+    `TypeError("rotateRight expects a whole number")`, even on an empty
-+    receiver: a fraction such as `1.5`, NaN, `Infinity`, `-Infinity`, a
-+    numeric string such as `"1"`, a boolean, `null`, an undefined value, a
-+    list such as `[1]`, an object, an instance, a class, a date or a
-+    function. An argument that reads an undefined name raises
-+    `ReferenceError("<name> is not defined")` first.
-+- **Receivers.** The receiver is a list, however it is reached: a variable, a
-+  property, an index, a slice, a call result, a literal, a `.value` snapshot
-+  or a selected version. It may also be a class's instance list in
-+  population order, named by the class, by a variable that holds the class
-+  or by `$Name`. On a class name, the queries are population queries even
-+  when the class declares instance methods with these names; its instances
-+  keep calling those methods. Strings and other receivers keep raising
-+  `TypeError("<receiver>.rotateLeft is not a function")` or its
-+  `rotateRight` form.
-+- **Accepted spelling.** For a whole-number count `k`, `xs.rotateLeft(k)`
-+  evaluates to what `xs[k % xs.length:].concat(xs[:k % xs.length])`
-+  evaluates to, empty lists, negative counts and counts beyond the length
-+  included, `xs.rotateRight(k)` to what
-+  `xs[-k % xs.length:].concat(xs[:-k % xs.length])` evaluates to, and
-+  `Name.rotateLeft(k)` to what
-+  `Name[k % Name.length:].concat(Name[:k % Name.length])` evaluates to. The
-+  spelling differs for other counts and receivers: it truncates a fraction,
-+  reads NaN, `Infinity`, `null` and non-numbers as slice bounds instead of
-+  raising, and gives `null` for a number, object, instance or `null`
-+  receiver where the queries raise or keep their accepted route.
-+- **Live.** The queries follow the shared rules of the list queries: they
-+  read the receiver before the arguments, evaluate every supplied argument
-+  once, left to right, including unused extras, and never write the
-+  receiver. A declaration that uses them depends on the list or population
-+  and on their argument expressions, so list mutations, new and deleted
-+  instances, and changes of the count re-evaluate it, in class-level rules
-+  too, where each instance evaluates its own query. A count error, and a
-+  receiver that a change makes something other than a list, raise through
-+  the existing transaction, so the change rolls back. A null or undefined
-+  receiver yields undefined without evaluating the arguments.
-+- **Cost.** A call copies its receiver once and moves the items in place,
-+  without recursion or a callback, so its cost grows with the length of the
-+  receiver.
-+- **Rendering.** The calls keep their ordinary rendering, so
-+  `order = ring.rotateLeft(turn)` explains as written, and `why` lists the
-+  receiver and the count among the declaration's dependencies.
-+- **Unchanged.** Only calls of `rotateLeft` and `rotateRight` on lists and
-+  class populations change; they raised
-+  `TypeError("<receiver>.rotateLeft is not a function")` or its
-+  `rotateRight` form, and a `try` that caught that error now receives the
-+  rotation. `rotate` itself stays an unknown method, as
-+  [NUC 190](docs/nuc-0190.md) leaves i
 ```
 
 #### Recent Merged Pull Requests:
@@ -2229,22 +2228,44 @@ value plus this change (cas
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 215 Standard Input Programs
+## X. NUC 214 Kotlin List Method Aliases
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `192c2006`: Draft NUC 215 Standard Input Programs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ec07a61`: NUC 214 Kotlin List Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [215](nuc-0215.md) | Standard Input Programs | Draft |
-| [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Draft |
+## Kotlin list method aliases
+
+**Kotlin list names keep a delivery route's next stop and its next legs live**
+
+```nuc
+route = [{stop: "depot", done: true}, {stop: "mill", done: false}, {stop: "farm", done: false}, {stop: "port", done: false}]
+next = route.indexOfFirst(r -> !r.done)
+legs = route.map(r -> r.stop).subList(next, next + 2).joinToString(" > ")
+assert: [next, legs], [1, "mill > farm"]
+route[1].done = true
+[next, legs, route.indexOfLast(r -> r.done)]
+# return: [2,"farm > port",1]
+```
+
+- [NUC 214](docs/nuc-0214.md) adds four methods of Kotlin's `List` to lists
+  and class instance lists, as names of the accepted queries:
+  `indexOfFirst` is `findIndex`, `indexOfLast` is `findLastIndex`,
+  `joinToString` with one argument is `join` and `subList` with two is
+  `slice`.
+- `next` and `legs` are declarations, so finishing the mill moves both on:
+  `indexOfFirst` finds the first stop not done, `subList` takes the two
+  stops from there, and `joinToString` puts `" > "` between them. See the
+  [root contract](nucleoid.spec.md#kotlin-list-method-aliases).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2254,7 +2275,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `192c2006` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ec07a61` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

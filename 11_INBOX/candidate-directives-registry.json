@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T16:54:19.672Z",
+  "last_updated": "2026-12-16T17:10:34.173Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156968,6 +156968,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5F5A46-clustermesh-apiserver-mcsapi-coredns-cfg.md",
       "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-ZCX6",
+      "directive_title": "ddl, executor: remove the DDL analyze timeout and scan with tidb_distsql_scan_co",
+      "source_repo": "pingcap-tidb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZCX6-ddl-executor-remove-the-ddl-analyze-timeout-and-scan-with-tidb_distsql_scan_co.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-Z8IO",
+      "directive_title": "NUC 214 Kotlin List Method Aliases",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "0ec07a61",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z8IO-nuc-214-kotlin-list-method-aliases.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-Z84V",
+      "directive_title": "remove concurrency cancellation from commitlint workflow",
+      "source_repo": "genkit-ai/genkit",
+      "source_commit": "87378d65",
+      "staged_file": "11_INBOX/candidate-directives/CD-Z84V-remove-concurrency-cancellation-from-commitlint-workflow.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-16",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-REV-22E5A8",
+      "directive_title": "ddl, executor: remove the DDL analyze timeout and scan with tidb_distsql_scan_co",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pingcap-tidb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-22E5A8-ddl-executor-remove-the-ddl-analyze-time.md",
+      "staged_date": "2026-12-16"
+    },
+    {
+      "id": "CD-ZE7W",
+      "directive_title": "ci): remove concurrency cancellation from commitlint workflow",
+      "source_repo": "genkit-ai-genkit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZE7W-ci-remove-concurrency-cancellation-from-commitlint-workflow.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-16",
+      "domain_letter": "A"
     }
   ]
 }
