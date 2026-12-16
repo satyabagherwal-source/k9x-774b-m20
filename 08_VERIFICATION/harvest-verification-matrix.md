@@ -19473,3 +19473,8 @@
 | `CYCLE-20261216-Z3N0` | `2026-12-16T17:10:20.460Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14448` | Yes (`889c7407...`) |
 | `CYCLE-20261216-Z7S0` | `2026-12-16T17:10:25.824Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14449` | Yes (`483ee9f2...`) |
 | `CYCLE-20261216-Z831` | `2026-12-16T17:10:26.221Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`dd7882d2...`) |
+| `CYCLE-20261216-P8QU` | `2026-12-16T17:30:40.134Z` | `mistralai/Mistral-Large-4-1T-A52B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mistral-large-4-1t-a52b-learnings.md` | Yes (`12f06793...`) |
+| `CYCLE-20261216-PBBK` | `2026-12-16T17:30:43.472Z` | `o2sh/onefetch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14450` | Yes (`365b33a5...`) |
+| `CYCLE-20261216-PFJR` | `2026-12-16T17:30:48.951Z` | `feathersjs/feathers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14451` | Yes (`b71f505d...`) |
+| `CYCLE-20261216-PIVU` | `2026-12-16T17:30:53.274Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14452` | Yes (`2f64e993...`) |
+| `CYCLE-20261216-PJQ1` | `2026-12-16T17:30:54.361Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14453` | Yes (`3f11e8dc...`) |

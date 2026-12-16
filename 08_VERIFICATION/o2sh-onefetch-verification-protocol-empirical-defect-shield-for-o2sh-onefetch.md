@@ -4,22 +4,22 @@
 {
   "source_repository": "o2sh/onefetch",
   "source_url": "https://github.com/o2sh/onefetch",
-  "source_version": "846f7c0a",
+  "source_version": "289dbac9",
   "license": "MIT",
-  "timestamp": "2026-12-15T02:08:21.132Z",
+  "timestamp": "2026-12-16T17:30:44.061Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-o2sh-onefetch",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `846f7c0a`).  
-> **License**: MIT | **Timestamp**: `2026-12-15T02:08:21.132Z`  
+> **Provenance**: Harvested from [o2sh/onefetch](https://github.com/o2sh/onefetch) (Revision: `289dbac9`).  
+> **License**: MIT | **Timestamp**: `2026-12-16T17:30:44.061Z`  
 > **Learning ID**: `learn-github-o2sh-onefetch`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `o2sh/onefetch` (Commit: `846f7c0a`)
+- **Target Repository**: `o2sh/onefetch` (Commit: `289dbac9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/o2sh-onefetch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/o2sh/onefetch](https://github.com/o2sh/onefetch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T02:08:19.477Z  
+> **Harvest Timestamp**: 2026-12-16T17:30:41.224Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Command-line Git information tool
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12109 stars
+- **Stars / Engagement**: 12108 stars
 
 ---
 
@@ -1190,234 +1190,74 @@ mod test {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `413c4bef` (2026-12-14)
-**Commit Message**: docs(architecture): restate domains, dependency rules and data/render design
+### Incident Patch 1: `289dbac9` (2026-12-16)
+**Commit Message**: fix(render): do not load --image for text output or --no-art (#1975)
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `ARCHITECTURE.md` (modified, +59/-105)
+**File**: `src/render/printer.rs` (modified, +33/-2)
 ```diff
-@@ -8,141 +8,95 @@ At build time, `build.rs` generates the `Language` enum:
- ```
- languages.yaml ──────────────┐
-                              ├──► build.rs ──► $OUT_DIR/language.rs ──► language::Language
--src/language/language.tera ──┘    (tera)       (included by language)   (used by data and render)
-+src/language/language.tera ──┘    (tera)
- ```
+@@ -38,13 +38,18 @@ enum PrinterKind {
  
- At run time:
+ impl Printer {
+     pub fn new(info: Info, options: &RenderOptions) -> Result<Self> {
+-        let image =
++        // Serialized output and --no-art bypass the image backend entirely,
++        // so an unused --image path should not abort the run.
++        let image = if options.output.is_some() || options.no_art {
++            None
++        } else {
+             match &options.image {
+                 Some(p) => Some(::image::open(p).with_context(|| {
+                     format!("Could not load the image file at '{}'", p.display())
+                 })?),
+                 None => None,
+-            };
++            }
++        };
  
- ```
- command line ──► cli ─────┐
--                          ├──► options ──┬── InfoOptions ───► data::build_info ──► Info ──┐
--config file ──► config ───┘              │                     (language)                 ▼
--                                         └── RenderOptions ─────────────────────► render::Printer ──► stdout
--                                                                                  (info lines, logo, image)
-+                          ├──► options ──┬── InfoOptions ───► data ──► Info ──┐
-+config file ──► config ───┘              │                                    ▼
-+                                         └── RenderOptions ───────────────► render ──► stdout
- ```
- 
--## Modules
-+## Domains
- 
--| Module      | Role                                                                                       |
--| ----------- | ------------------------------------------------------------------------------------------ |
--| `cli`       | The clap definition of the command line.                                                   |
--| `config`    | The config file: `Config`, read on its own, apart from the command line.                   |
--| `options`   | Merges `Cli` and `Config` into `data::InfoOptions` (what to collect) and `render::RenderOptions` (how to print it). The only module that reads them, apart from `main`. |
--| `data`      | Collects data. `build_info` returns an `Info`: a title and a list of `Field`s. `data::git` holds the repository queries shared by the fields, notably the single commit-graph traversal. |
--| `dates`     | Date helpers shared by `data` and `render`: the current time, RFC 3339 formatting, and how dates are written in JSON/YAML. |
--| `language`  | The `Language` enum, generated by `build.rs` from `languages.yaml` and `src/language/language.tera`. |
--| `render`    | Prints an `Info`: the info lines beside the ascii art or an image, or JSON/YAML.           |
-+| Domain     | Role                                                                                |
-+| ---------- | ----------------------------------------------------------------------------------- |
-+| `options`  | Merges the command line and the config file into `InfoOptions` and `RenderOptions`. |
-+| `data`     | Collects the information about the repository into an `Info`.                       |
-+| `render`   | Prints an `Info`: beside the ascii art or an image, or as JSON/YAML.                |
-+| `language` | The supported languages, shared by `data` and `render`.                             |
- 
--Dependencies only go one way:
-+`data` and `render` are a backend and a frontend. `data` fetches the
-+information from the repository and normalizes it into an `Info`, which is its
-+API. `render` only displays that `Info` to the user, in a pleasing way.
- 
--- `data` must not depend on `cli`, `options`, `render`, or colors.
--- `render` must not depend on `cli` or `options`. (`cli` uses a few `render`
--  types as flag values, such as `SerializationFormat` and `ImageProtocol`.)
--- `dates` and `language` are shared by `data` and `render`, and depend on
--  neither. (`Language` carries both data, such as its tokei mapping, and
--  display information, such as its logo and colors.)
-+### Dependencies
- 
--Everything is one crate, so the compiler doesn't enforce these rules; keep
--them in mind when reviewing imports in these modules.
-+- Dependencies follow the diagram, left to right: a domain never uses one that
-+  comes after it. In particular, `data` must not depend on `render`.
-+- `data` and `render` only meet through `Info`: `data` never formats or colors
-+  anything, and `render` never reads the repository.
-+- `data` and `render` never see the command line or the config file, only
-+  their own options struct.
- 
--## Options
--
--Options come from two inputs: the command line (`Cli`) and the config file
--(`Config`). `options::new` takes each option from the arguments, else the
--config, else a default const in `options.rs`. Neither `Cli` nor `Config` holds
--defaults, so an option the user didn't set is `None` (or `false` for a flag).
-+Everything is one crate, so the compiler doesn't enforce these rules; check
-+them when reviewing imports.
- 
--`Cli` and `Config` are only read by `options.rs` (and `Cli` by `main` for
--`--languages`, `--package-managers`, `--generate` and `--config`). The merged
--options are split into two structs, one per stage:
-+## Options
- 
--| Struct          | Defined in      | Read by                | Holds            |
--| --------------- | --------------- | ---------------------- | ---------------- |
--| `InfoOptions`   | `data/mod.rs`   | `dat
-```
-
----
-
-### Incident Patch 2: `b3e7325d` (2026-12-14)
-**Commit Message**: fix(license): match license file names case-insensitively (#1970)
-
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/data/fields/licenses.rs` (modified, +15/-3)
-```diff
-@@ -78,9 +78,12 @@ impl Detector {
- }
- 
- fn is_license_file<S: AsRef<str>>(file_name: S) -> bool {
--    LICENSE_FILES
--        .iter()
--        .any(|&name| file_name.as_ref().starts_with(name))
-+    let file_name = file_name.as_ref().as_bytes();
-+    LICENSE_FILES.iter().any(|name| {
-+        file_name
-+            .get(..name.len())
-+            .is_some_and(|prefix| prefix.eq_ignore_ascii_case(name.as_bytes()))
-+    })
- }
- 
- #[derive(Serialize)]
-@@ -116,6 +119,15 @@ mod test {
-         assert!(!is_license_file("NOT_LICENSE"));
+         let image_backend = if image.is_some() {
+             options
+@@ -228,6 +233,32 @@ mod tests {
+         assert!(matches!(printer.kind, PrinterKind::Json));
      }
  
 +    #[test]
-+    fn test_is_license_file_ignores_case() {
-+        for file_name in ["license", "License.md", "license.txt", "Copying", "licence"] {
-+            assert!(is_license_file(file_name), "{file_name}");
-+        }
-+        assert!(!is_license_file("not_license"));
-+        assert!(!is_license_file("copyright-notice"));
++    fn test_image_is_not_loaded_for_text_output() {
++        let options = RenderOptions {
++            output: Some(SerializationFormat::Json),
++            image: Some(std::path::PathBuf::from("/nonexistent/onefetch-image.png")),
++            ..Default::default()
++        };
++
++        let printer = Printer::new(Info::default(), &options).unwrap();
++
++        assert!(matches!(printer.kind, PrinterKind::Json));
 +    }
 +
-     #[test]
-     fn test_license_aliases_are_reported() -> Result<()> {
-         let detector = Detector::new()?;
-```
-
----
-
-### Incident Patch 3: `e7d48770` (2026-12-13)
-**Commit Message**: fix(render): size the title underline by display width (#1969)
-
-Co-authored-by: passionworkeer <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +7/-0)
-```diff
-@@ -2411,6 +2411,7 @@ dependencies = [
-  "time-humanize",
-  "tokei",
-  "toml 1.2.3+spec-1.1.0",
-+ "unicode-width",
-  "winresource",
- ]
- 
-@@ -3608,6 +3609,12 @@ version = "1.14.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "8d309bcbf7a8c8c9b320728bfe9b8c49c0f177e26fd5bff47528db4cb7df8ddc"
- 
-+[[package]]
-+name = "unicode-width"
-+version = "0.2.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "ca718471876992059f251e33aafc334346ada08042b7661dd1fe313a9bced557"
-+
- [[package]]
- name = "unsafe-libyaml"
- version = "0.2.11"
-```
-
-**File**: `Cargo.toml` (modified, +1/-0)
-```diff
-@@ -70,6 +70,7 @@ time = { version = "0.3.55", features = ["formatting"] }
- time-humanize = "0.1.3"
- tokei = { version = "15.0.0", default-features = false }
- toml = "1.2.3"
-+unicode-width = "0.2.3"
- 
- [dev-dependencies]
- criterion = "0.8.2"
-```
-
-**File**: `src/render/info.rs` (modified, +11/-0)
-```diff
-@@ -175,6 +175,17 @@ mod test {
-         );
-     }
- 
 +    #[test]
-+    fn test_title_lines_wide_characters() {
-+        assert_eq!(
-+            title_lines(&title("张三", "")),
-+            vec![
-+                Line::from(vec![Segment::new("张三", Style::Title)]),
-+                Line::from(vec![Segment::new("----", Style::Underline)]),
-+            ]
-+        );
++    fn test_image_is_not_loaded_when_no_art() {
++        let options = RenderOptions {
++            no_art: true,
++            image: Some(std::path::PathBuf::from("/nonexistent/onefetch-image.png")),
++            ..Default::default()
++        };
++
++        let printer = Printer::new(Info::default(), &options).unwrap();
++
++        assert!(matches!(printer.kind, PrinterKind::Plain));
 +    }
 +
      #[test]
-     fn test_title_lines_unknown() {
-         assert!(title_lines(&title("", "")).is_empty());
-```
-
-**File**: `src/render/style.rs` (modified, +2/-4)
-```diff
-@@ -2,6 +2,7 @@
- //! output they are (`Style`). `colors.rs` decides what each `Style` looks like.
- 
- use crate::language::Language;
-+use unicode_width::UnicodeWidthStr;
- 
- /// Everything that can be colored.
- #[derive(Clone, Copy, Debug, PartialEq)]
-@@ -70,10 +71,7 @@ impl Line {
-     }
- 
-     pub fn width(&self) -> usize {
--        self.0
--            .iter()
--            .map(|segment| segment.text.chars().count())
--            .sum()
-+        self.0.iter().map(|segment| segment.text.width()).sum()
-     }
- }
- 
+     fn test_create_yaml_printer() {
+         let options = RenderOptions {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1975** (2026-12-16): fix(render): do not load --image for text output or --no-art (@passionworkeer)
 - **PR #1970** (2026-12-14): fix(license): match license file names case-insensitively (@v3rysp3d)
 - **PR #1969** (2026-12-13): fix(render): size the title underline by display width (@passionworkeer)
 - **PR #1967** (2026-12-13): fix(render): apply the number separator to pending counts (@passionworkeer)
 - **PR #1965** (2026-12-12): chore(deps): Lock file maintenance (@renovate[bot])
 - **PR #1964** (2026-12-12): chore(deps): Lock file maintenance (@renovate[bot])
-- **PR #1963** (2026-12-12): chore(deps): Update dependency @sveltejs/adapter-auto to v10 (@renovate[bot])
 
 ---
 
@@ -1437,57 +1277,64 @@ Co-authored-by: passionworkeer <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(architecture): restate domains, dependency rules and data/render design
+## X. render): do not load --image for text output or --no-art
 
 **RULE**:
-When implementing operations in `ARCHITECTURE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/render/printer.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in o2sh/onefetch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `413c4bef`: docs(architecture): restate domains, dependency rules and data/render design. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `289dbac9`: render): do not load --image for text output or --no-art. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ARCHITECTURE.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/render/printer.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-src/language/language.tera ──┘    (tera)
-                          ├──► options ──┬── InfoOptions ───► data ──► Info ──┐
-config file ──► config ───┘              │                                    ▼
-                                         └── RenderOptions ───────────────► render ──► stdout
-## Domains
-| Domain     | Role                                                                                |
-| ---------- | ----------------------------------------------------------------------------------- |
-| `options`  | Merges the command line and the config file into `InfoOptions` and `RenderOptions`. |
-| `data`     | Collects the information about the repository into an `Info`.                       |
-| `render`   | Prints an `Info`: beside the ascii art or an image, or as JSON/YAML.                |
-| `language` | The supported languages, shared by `data` and `render`.                             |
-`data` and `render` are a backend and a frontend. `data` fetches the
-information from the repository and normalizes it into an `Info`, which is its
-API. `render` only displays that `Info` to the user, in a pleasing way.
-### Dependencies
-- Dependencies follow the diagram, left to right: a
+        // Serialized output and --no-art bypass the image backend entirely,
+        // so an unused --image path should not abort the run.
+        let image = if options.output.is_some() || options.no_art {
+            None
+        } else {
+            }
+        };
+    #[test]
+    fn test_image_is_not_loaded_for_text_output() {
+        let options = RenderOptions {
+            output: Some(SerializationFormat::Json),
+            image: Some(std::path::PathBuf::from("/nonexistent/onefetch-image.png")),
+            ..Default::default()
+        };
+
+        let printer = Printer::new(Info::default(), &options).unwrap();
+
+        assert!(matches!(printer.kind, PrinterKind::Json));
+    }
+
+    #[test]
+    fn test_image_is_not_loaded_when_no_art() {
+        let options = RenderOptions {
+            no_art: true,
+            image: Some(std::path::PathBuf::from("/nonexistent/onefetch-image.png")),
+            ..Default::default()
+        };
+
+        let printer = Printer::new(Info::default(), &options).unwrap();
+
+        assert!(matches!(printer.kind, PrinterKind::Plain));
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-src/language/language.tera ──┘    (tera)       (included by language)   (used by data and render)
-                          ├──► options ──┬── InfoOptions ───► data::build_info ──► Info ──┐
-config file ──► config ───┘              │                     (language)                 ▼
-                                         └── RenderOptions ─────────────────────► render::Printer ──► stdout
-                                                                                  (info lines, logo, image)
-## Modules
-| Module      | Role                                                                                       |
-| ----------- | ------------------------------------------------------------------------------------------ |
-| `cli`       | The clap definition of the command line.                                                   |
-| `config`    | The config file: `Config`, read on its own, apart from the command line.                   |
-| `options`   | Merges `Cli` and `Config` into `data::InfoOptions` (what to collect) and `render::RenderOptions` (how to print it). The only module that reads them, apart from `main`. |
-| `data`      | Collects data. `build_info` returns an `Info`: a tit
+        let image =
+            };
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `413c4bef` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `289dbac9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -19506,3 +19506,8 @@ Every entry in this ledger must capture:
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `998f7d7b` | Multi-dimensional audit evidence | 2026-12-16T17:10:20.466Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `87378d65` | Multi-dimensional audit evidence | 2026-12-16T17:10:25.830Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `0ec07a61` | Multi-dimensional audit evidence | 2026-12-16T17:10:26.227Z |
+| `learn-huggingface-mistralai-mistral-large-4-1t-a52b` | `https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-16T17:30:40.140Z |
+| `learn-github-o2sh-onefetch` | `https://github.com/o2sh/onefetch` | `289dbac9` | Multi-dimensional audit evidence | 2026-12-16T17:30:43.479Z |
+| `learn-github-feathersjs-feathers` | `https://github.com/feathersjs/feathers` | `d46fa911` | Multi-dimensional audit evidence | 2026-12-16T17:30:48.957Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `44c669d5` | Multi-dimensional audit evidence | 2026-12-16T17:30:53.280Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `a887522f` | Multi-dimensional audit evidence | 2026-12-16T17:30:54.367Z |

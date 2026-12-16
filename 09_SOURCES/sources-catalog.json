@@ -2903,10 +2903,10 @@
     "repository": "feathersjs/feathers",
     "platform": "github",
     "sourceUrl": "https://github.com/feathersjs/feathers",
-    "sourceVersion": "29fdb7f0",
+    "sourceVersion": "d46fa911",
     "license": "MIT",
-    "contentHash": "9a3828df3d89ae22d01dedfcb89e67b422bd6f7bb01258656300c23413fe63bf",
-    "lastHarvestedAt": "2026-12-09T14:21:33.312Z",
+    "contentHash": "b71f505d4efa763fa60896f7696e9e82ecea713155eaffcccfb06edf7c12ce9f",
+    "lastHarvestedAt": "2026-12-16T17:30:48.957Z",
     "learningId": "learn-github-feathersjs-feathers"
   },
   "litmuschaos-litmus": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "b08108be",
+    "sourceVersion": "a887522f",
     "license": "AGPL-3.0",
-    "contentHash": "aeda5d5d359240b4702c6a1cc280e1dc711747f3ef987d4b313be1b87e8869c4",
-    "lastHarvestedAt": "2026-12-16T07:58:31.075Z",
+    "contentHash": "3f11e8dcb15801fe5c9315847a8c09058b3985dc8f252b0002fd978c31a071ab",
+    "lastHarvestedAt": "2026-12-16T17:30:54.367Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -3993,10 +3993,10 @@
     "repository": "o2sh/onefetch",
     "platform": "github",
     "sourceUrl": "https://github.com/o2sh/onefetch",
-    "sourceVersion": "846f7c0a",
+    "sourceVersion": "289dbac9",
     "license": "MIT",
-    "contentHash": "ce4d3ac63abcd3b22188a6a807102376e52f36cad594fa322a73ff532d169468",
-    "lastHarvestedAt": "2026-12-15T02:08:20.614Z",
+    "contentHash": "365b33a59cdf409b14dcd27b99f4486beafe771ff14ebbd87fb3ac7ca7679906",
+    "lastHarvestedAt": "2026-12-16T17:30:43.479Z",
     "learningId": "learn-github-o2sh-onefetch"
   },
   "runanywhereai-runanywhere-sdks": {
@@ -7153,10 +7153,10 @@
     "repository": "zeromicro/go-zero",
     "platform": "github",
     "sourceUrl": "https://github.com/zeromicro/go-zero",
-    "sourceVersion": "40cf0f2e",
+    "sourceVersion": "44c669d5",
     "license": "MIT",
-    "contentHash": "55ab5f04643f6c5a90c7f4063c29287aa795974843d36f7a637188d32a51b1bc",
-    "lastHarvestedAt": "2026-12-15T13:27:37.266Z",
+    "contentHash": "2f64e993e3d22d830be20ea90da7bd130fcac76d4f7d7c174687cc89429bb0ed",
+    "lastHarvestedAt": "2026-12-16T17:30:53.280Z",
     "learningId": "learn-github-zeromicro-go-zero"
   },
   "t8y2-dbx": {
@@ -11485,8 +11485,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B",
     "sourceVersion": "hf-mistralai-mistral-large-4-1t-a52b",
     "license": "Open-Source",
-    "contentHash": "0f143a066efb1db0a6acd2c242a229bbef2308ea87b436d0f97e5759a6c403fb",
-    "lastHarvestedAt": "2026-12-08T13:45:30.512Z",
+    "contentHash": "12f06793cf77b6c71b1c5ba31daa720b7666724073dc7447816feeea7db97b08",
+    "lastHarvestedAt": "2026-12-16T17:30:40.140Z",
     "learningId": "learn-huggingface-mistralai-mistral-large-4-1t-a52b"
   },
   "jakeschincariol-arena-skill": {

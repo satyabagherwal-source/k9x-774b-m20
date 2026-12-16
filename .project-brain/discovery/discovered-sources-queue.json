@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-16T16:54:19.175Z",
+  "updated_at": "2026-12-16T17:31:04.469Z",
   "stats": {
-    "total_discovered": 19364,
-    "approved_pending_harvest": 18419,
+    "total_discovered": 19376,
+    "approved_pending_harvest": 18431,
     "harvested_count": 0,
     "rejected_count": 945,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18380,
+      "COMMUNITY_AND_EXPERT": 18392,
       "OFFICIAL_DOCUMENTATION": 561,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -419423,6 +419423,270 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
         "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-DF20E851E22E": {
+      "id": "SRC-DF20E851E22E",
+      "url": "https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.4.11.tgz",
+      "title": "https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.4.11.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:31:02.195Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
+        "fileName": "feathersjs-feathers-learnings.md"
+      }
+    },
+    "SRC-9255F09DFF1C": {
+      "id": "SRC-9255F09DFF1C",
+      "url": "https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.6.5.tgz",
+      "title": "https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.6.5.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:31:02.390Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
+        "fileName": "feathersjs-feathers-learnings.md"
+      }
+    },
+    "SRC-CE42155B0C86": {
+      "id": "SRC-CE42155B0C86",
+      "url": "https://registry.npmjs.org/@types/webidl-conversions/-/webidl-conversions-7.0.3.tgz",
+      "title": "https://registry.npmjs.org/@types/webidl-conversions/-/webidl-conversions-7.0.3.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:31:02.588Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
+        "fileName": "feathersjs-feathers-learnings.md"
+      }
+    },
+    "SRC-64FF893E1EDA": {
+      "id": "SRC-64FF893E1EDA",
+      "url": "https://registry.npmjs.org/@types/whatwg-url/-/whatwg-url-11.0.5.tgz",
+      "title": "https://registry.npmjs.org/@types/whatwg-url/-/whatwg-url-11.0.5.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:31:02.795Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
+        "fileName": "feathersjs-feathers-learnings.md"
+      }
+    },
+    "SRC-5A15B9370FC2": {
+      "id": "SRC-5A15B9370FC2",
+      "url": "https://registry.npmjs.org/@types/whatwg-url/-/whatwg-url-13.0.0.tgz",
+      "title": "https://registry.npmjs.org/@types/whatwg-url/-/whatwg-url-13.0.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:31:03.026Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
+        "fileName": "feathersjs-feathers-learnings.md"
+      }
+    },
+    "SRC-37FF34DA45BC": {
+      "id": "SRC-37FF34DA45BC",
+      "url": "https://registry.npmjs.org/bson/-/bson-6.10.4.tgz",
+      "title": "https://registry.npmjs.org/bson/-/bson-6.10.4.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:31:03.220Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
+        "fileName": "feathersjs-feathers-learnings.md"
+      }
+    },
+    "SRC-559E2E0463CE": {
+      "id": "SRC-559E2E0463CE",
+      "url": "https://registry.npmjs.org/bson/-/bson-7.3.4.tgz",
+      "title": "https://registry.npmjs.org/bson/-/bson-7.3.4.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:31:03.421Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
+        "fileName": "feathersjs-feathers-learnings.md"
+      }
+    },
+    "SRC-2734451EDB9E": {
+      "id": "SRC-2734451EDB9E",
+      "url": "https://registry.npmjs.org/ip-address/-/ip-address-10.2.0.tgz",
+      "title": "https://registry.npmjs.org/ip-address/-/ip-address-10.2.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:31:03.631Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
+        "fileName": "feathersjs-feathers-learnings.md"
+      }
+    },
+    "SRC-211F1201BD24": {
+      "id": "SRC-211F1201BD24",
+      "url": "https://registry.npmjs.org/memory-pager/-/memory-pager-1.5.0.tgz",
+      "title": "https://registry.npmjs.org/memory-pager/-/memory-pager-1.5.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:31:03.865Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
+        "fileName": "feathersjs-feathers-learnings.md"
+      }
+    },
+    "SRC-8DBC9AA16C1B": {
+      "id": "SRC-8DBC9AA16C1B",
+      "url": "https://registry.npmjs.org/mongodb/-/mongodb-6.21.0.tgz",
+      "title": "https://registry.npmjs.org/mongodb/-/mongodb-6.21.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:31:04.061Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
+        "fileName": "feathersjs-feathers-learnings.md"
+      }
+    },
+    "SRC-5A6FB1892E8B": {
+      "id": "SRC-5A6FB1892E8B",
+      "url": "https://registry.npmjs.org/mongodb/-/mongodb-7.10.0.tgz",
+      "title": "https://registry.npmjs.org/mongodb/-/mongodb-7.10.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:31:04.266Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
+        "fileName": "feathersjs-feathers-learnings.md"
+      }
+    },
+    "SRC-BCCDD9D35E28": {
+      "id": "SRC-BCCDD9D35E28",
+      "url": "https://registry.npmjs.org/mongodb-connection-string-url/-/mongodb-connection-string-url-3.0.2.tgz",
+      "title": "https://registry.npmjs.org/mongodb-connection-string-url/-/mongodb-connection-string-url-3.0.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-16T17:31:04.469Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/feathersjs-feathers-learnings.md",
+        "fileName": "feathersjs-feathers-learnings.md"
       }
     }
   }

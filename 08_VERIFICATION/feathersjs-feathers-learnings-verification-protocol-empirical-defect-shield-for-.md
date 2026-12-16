@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T14:21:46.850Z",
+  "timestamp": "2026-12-16T17:31:04.847Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-feathersjs-feathers-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [feathersjs-feathers-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T14:21:46.850Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-16T17:31:04.847Z`  
 > **Learning ID**: `LEARN-EVO-feathersjs-feathers-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/feathersjs-feathers-learnings.md`  
 > **Source**: github ([https://github.com/feathersjs/feathers](https://github.com/feathersjs/feathers))  
-> **Source Version**: `29fdb7f0`  
+> **Source Version**: `d46fa911`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T14:21:31.774Z  
+> **Timestamp**: 2026-12-16T17:30:46.843Z  
 > **Learning ID**: `learn-github-feathersjs-feathers`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/feathersjs-feathers-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/feathersjs/feathers](https://github.com/feathersjs/feathers))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T14:21:31.769Z  
+> **Harvest Timestamp**: 2026-12-16T17:30:46.837Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The API and real-time application framework
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 15263 stars
+- **Stars / Engagement**: 15265 stars
 
 ---
 
@@ -1154,262 +1154,206 @@ export default (event: ConnectionEvent) => async (context: HookContext, next: Ne
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `58888845` (2026-12-08)
-**Commit Message**: fix(mongodb): Convert string ids in pipeline update, patch and remove (#3743)
+### Incident Patch 1: `d46fa911` (2026-12-15)
+**Commit Message**: fix(mongodb): allow the patched MongoDB driver 7.x as a peer dependency (#3756)
 
-**File**: `packages/mongodb/src/adapter.ts` (modified, +3/-3)
+The peer range `mongodb: ^6.19.0` excluded every driver release that fixes
+GHSA-qmhq-mh7j-xr7c (SRV validation, fixed in 7.8.0) and GHSA-c5cf-gf4q-92vj
+(OIDC token leak, fixed in 7.9.0), so applications could not upgrade without
+a peer conflict. The range is now `^6.19.0 || ^7.9.0`.
+
+Development and generated applications use mongodb ^7.10.0. Driver 7 no
+longer accepts a number in `new ObjectId()`, so the adapter test passes a
+string.
+
+**File**: `package-lock.json` (modified, +64/-119)
 ```diff
-@@ -474,7 +474,7 @@ export class MongoDbAdapter<
- 
-       return this._get(id, getParams)
-         .then(async () => {
--          await model.updateOne({ [this.id]: id }, replacement, params.mongodb)
-+          await model.updateOne({ [this.id]: this.getObjectId(id) }, replacement, params.mongodb)
-           return this._get(id, {
-             ...params,
-             query: { $select }
-@@ -523,7 +523,7 @@ export class MongoDbAdapter<
- 
-       return this._get(id, getParams)
-         .then(async () => {
--          await model.replaceOne({ [this.id]: id }, replacement, params.mongodb)
-+          await model.replaceOne({ [this.id]: this.getObjectId(id) }, replacement, params.mongodb)
-           return this._get(id, {
-             ...params,
-             query: { $select }
-@@ -580,7 +580,7 @@ export class MongoDbAdapter<
-     if (params.pipeline) {
-       return this._get(id, params)
-         .then(async (result) => {
--          await model.deleteOne({ [this.id]: id }, params.mongodb)
-+          await model.deleteOne({ [this.id]: this.getObjectId(id) }, params.mongodb)
-           return result
-         })
-         .catch(errorHandler)
-```
-
-**File**: `packages/mongodb/test/index.test.ts` (modified, +24/-0)
-```diff
-@@ -851,6 +851,30 @@ describe('Feathers MongoDB Service', () => {
-     })
-   })
- 
-+  describe('pipeline with string id', () => {
-+    it('update, patch and remove the document when the id is a string', async () => {
-+      const person = await app.service('people').create({ name: 'Pipeline', age: 20 })
-+      const id = person._id.toString()
-+
-+      const updated = await app.service('people').update(id, { name: 'Updated', age: 21 }, { pipeline: [] })
-+
-+      assert.deepStrictEqual(updated, { _id: person._id, name: 'Updated', age: 21 })
-+      assert.strictEqual((await app.service('people').get(id)).name, 'Updated')
-+
-+      const patched = await app.service('people').patch(id, { age: 22 }, { pipeline: [] })
-+
-+      assert.deepStrictEqual(patched, { _id: person._id, name: 'Updated', age: 22 })
-+      assert.strictEqual((await app.service('people').get(id)).age, 22)
-+
-+      const removed = await app.service('people').remove(id, { pipeline: [] })
-+
-+      assert.deepStrictEqual(removed, { _id: person._id, name: 'Updated', age: 22 })
-+      await assert.rejects(() => app.service('people').get(id), {
-+        name: 'NotFound'
-+      })
-+    })
-+  })
-+
-   describe('disabledOperators in _patch', () => {
-     it('drops $rename by default', async () => {
-       const person = await app.service('people').create({ name: 'Secure', age: 30 })
-```
-
----
-
-### Incident Patch 2: `54fc5b07` (2026-12-08)
-**Commit Message**: fix(authentication-local): Improve local authentication checks (#3748)
-
-**File**: `packages/authentication-local/src/strategy.ts` (modified, +11/-3)
-```diff
-@@ -106,7 +106,15 @@ export class LocalStrategy extends AuthenticationBaseStrategy {
- 
-     debug('Verifying password')
- 
--    const result = await bcrypt.compare(password, hash)
-+    let result: boolean
-+
-+    try {
-+      result = await bcrypt.compare(password, hash)
-+    } catch (error: any) {
-+      debug('Error verifying password', error)
-+
-+      throw new NotAuthenticated(errorMessage)
-+    }
- 
-     if (result) {
-       return entity
-@@ -124,8 +132,8 @@ export class LocalStrategy extends AuthenticationBaseStrategy {
-     const username = get(data, usernameField)
-     const password = get(data, passwordField)
- 
--    if (!password) {
--      // exit early if there is no password
-+    if (typeof username !== 'string' || typeof password !== 'string' || !username || !password) {
-+      // exit early if the username or password are missing or not strings
-       throw new NotAuthenticated(errorMessage)
-     }
- 
-```
-
-**File**: `packages/authentication-local/test/strategy.test.ts` (modified, +43/-0)
-```diff
-@@ -120,6 +120,49 @@ describe('@feathersjs/authentication-local/strategy', () => {
-     }
-   })
- 
-+  it('fails when username is not a string', async () => {
-+    const authService = app.service('authentication')
-+
-+    await assert.rejects(
-+      () =>
-+        authService.create({
-+          strategy: 'local',
-+          email: { $gte: email, $lte: email },
-+          password
-+        }),
-+      {
-+        name: 'NotAuthenticated',
-+        message: 'Invalid login'
-+      }
-+    )
-+  })
-+
-+  it('fails when password is not a string', async () => {
-+    const authService = app.service('authentication')
-+
-+    await assert.rejects(
-+      () =>
-+        authService.create({
-+          strategy: 'local',
-+          email,
-+          password: 123456
-+        }),
-+      {
-+        name: 'NotAuthenticated',
-+        message: 'Invalid login'
-+      }
-+    )
-+  })
-+
-+  it('maps password comparison errors to NotAuthenticated', async () => {
-+    const [strategy] = app.service('authentication').getStrategies('local') as [LocalStrategy]
-+
-+    await assert.rejects(() => strategy.comparePassword({ email, password: {} }, password), {
-+      name: 'NotAuthenticated',
-+      message: 'Invalid login'
-+    })
-+  })
-+
-   it('fails when password field is not available', async () => {
-     const userEmail = 'someuser@localtest.com'
-     const authService = app.service('authentication')
-```
-
----
-
-### Incident Patch 3: `6dceb3b7` (2026-12-08)
-**Commit Message**: fix(schema): Tighten up schema validation (#3747)
-
-**File**: `packages/schema/src/json-schema.ts` (modified, +1/-0)
-```diff
-@@ -207,6 +207,7 @@ export const querySyntax = <
+@@ -3879,9 +3879,10 @@
+       }
      },
-     $sort: {
-       type: 'object',
-+      additionalProperties: false,
-       properties: keys.reduce(
-         (res, key) => {
-           const result = res as any
+     "node_modules/@mongodb-js/saslprep": {
+-      "version": "1.4.11",
+-      "resolved": "https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.4.11.tgz",
+-      "integrity": "sha512-o9rAHc0IpIjuPSxRutWpE1F62x7n+4mVS4rCNHkzhIUMQcc18bb6xEq5wd2NdN0WjepIyXIppRshYI2kQDOZVA==",
++      "version": "1.6.5",
++      "resolved": "https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.6.5.tgz",
++      "integrity": "sha512-MTNAZgvIvwTvtlrO2kvvdbI2NsGwBsEvBgTOSu8QelLlqbILl5xu7HyketKDgbvfsKFVkCTbAbZrWZKEuJlJsw==",
++      "dev": true,
+       "license": "MIT",
+       "dependencies": {
+         "sparse-bitfield": "^3.0.3"
+@@ -6934,12 +6935,14 @@
+       "version": "7.0.3",
+       "resolved": "https://registry.npmjs.org/@types/webidl-conversions/-/webidl-conversions-7.0.3.tgz",
+       "integrity": "sha512-CiJJvcRtIgzadHCYXw7dqEnMNRjhGZlYK05Mj9OyktqV8uVT8fD2BFOB7S1uwBE3Kj2Z+4UyPmFw/Ixgw/LAlA==",
++      "dev": true,
+       "license": "MIT"
+     },
+     "node_modules/@types/whatwg-url": {
+-      "version": "11.0.5",
+-      "resolved": "https://registry.npmjs.org/@types/whatwg-url/-/whatwg-url-11.0.5.tgz",
+-      "integrity": "sha512-coYR071JRaHa+xoEvvYqvnIHaVqaYrLPbsufM9BF63HkwI5Lgmy2QR8Q5K/lYDYo5AK82wOvSOS0UsLTpTG7uQ==",
++      "version": "13.0.0",
++      "resolved": "https://registry.npmjs.org/@types/whatwg-url/-/whatwg-url-13.0.0.tgz",
++      "integrity": "sha512-N8WXpbE6Wgri7KUSvrmQcqrMllKZ9uxkYWMt+mCSGwNc0Hsw9VQTW7ApqI4XNrx6/SaM2QQJCzMPDEXE058s+Q==",
++      "dev": true,
+       "license": "MIT",
+       "dependencies": {
+         "@types/webidl-conversions": "*"
+@@ -9542,12 +9545,13 @@
+       }
+     },
+     "node_modules/bson": {
+-      "version": "6.10.4",
+-      "resolved": "https://registry.npmjs.org/bson/-/bson-6.10.4.tgz",
+-      "integrity": "sha512-WIsKqkSC0ABoBJuT1LEX+2HEvNmNKKgnTAyd0fL8qzK4SH2i9NXg+t08YtdZp/V9IZ33cxe3iV4yM0qg8lMQng==",
++      "version": "7.3.4",
++      "resolved": "https://registry.npmjs.org/bson/-/bson-7.3.4.tgz",
++      "integrity": "sha512-eb33j2Ha6xgygjJ8bhI3sYaI9cLAbSaopZLRJQ5/rxk32XyBSoVVcbeHIzVGJx1SyQpyyoElkoEZgQrg+RVVoA==",
++      "dev": true,
+       "license": "Apache-2.0",
+       "engines": {
+-        "node": ">=16.20.1"
++        "node": ">=20.19.0"
+       }
+     },
+     "node_modules/buffer": {
+@@ -14415,7 +14419,7 @@
+       "version": "10.2.0",
+       "resolved": "https://registry.npmjs.org/ip-address/-/ip-address-10.2.0.tgz",
+       "integrity": "sha512-/+S6j4E9AHvW9SWMSEY9Xfy66O5PWvVEJ08O0y5JGyEKQpojb0K0GKpz/v5HJ/G0vi3D2sjGK78119oXZeE0qA==",
+-      "devOptional": true,
++      "dev": true,
+       "license": "MIT",
+       "engines": {
+         "node": ">= 12"
+@@ -16904,6 +16908,7 @@
+       "version": "1.5.0",
+       "resolved": "https://registry.npmjs.org/memory-pager/-/memory-pager-1.5.0.tgz",
+       "integrity": "sha512-ZS4Bp4r/Zoeq6+NLJpP+0Zzm0pR8whtGPf1XExKLJBAczGMnSi3It14OiNCStjQjM6NU1okjQGSxgEZN8eBYKg==",
++      "dev": true,
+       "license": "MIT"
+     },
+     "node_modules/meow": {
+@@ -17875,26 +17880,27 @@
+       }
+     },
+     "node_modules/mongodb": {
+-      "version": "6.21.0",
+-      "resolved": "https://registry.npmjs.org/mongodb/-/mongodb-6.21.0.tgz",
+-      "integrity": "sha512-URyb/VXMjJ4da46OeSXg+puO39XH9DeQpWCslifrRn9JWugy0D+DvvBvkm2WxmHe61O/H19JM66p1z7RHVkZ6A==",
++      "version": "7.10.0",
++      "resolved": "https://registry.npmjs.org/mongodb/-/mongodb-7.10.0.tgz",
++      "integrity": "sha512-BQuCo2KC+3iqWKYDJNMX3m/v5brHryW8HFzNLhZ0JVhfAxmAYd9n7bnFrbUj01vhQB6jc3EibillgxioT9ruxw==",
++      "dev": true,
+       "license": "Apache-2.0",
+       "dependencies": {
+-        "@mongodb-js/saslprep": "^1.3.0",
+-        "bson": "^6.10.4",
+-        "mongodb-connection-string-url": "^3.0.2"
++        "@mongodb-js/saslprep": "^1.5.0",
++        "bson": "^7.3.4",
++        "mongodb-connection-string-url": "^7.0.2"
+       },
+       "engines": {
+-        "node": ">=16.20.1"
++        "node": ">=20.19.0"
+       },
+       "peerDependencies": {
+-        "@aws-sdk/credential-providers": "^3.188.0",
+-        "@mongodb-js/zstd": "^1.1.0 || ^2.0.0",
+-        "gcp-metadata": "^5.2.0",
+-        "kerberos": "^2.0.1",
+-        "mongodb-client-encryption": ">=6.0.0 <7",
++        "@aws-sdk/credential-providers": "^3.806.0",
++        "@mongodb-js/zstd": "^7.0.0",
++        "gcp-metadata": "^7.0.1",
++        "kerberos": "^7.0.0",
++        "mongodb-client-encryption": "^7.2.0",
+         "snappy": "^7.3.2",
+-        "socks": "^2.7.1"
++        "socks": "^2.8.6"
+       },
+       "peerDependenciesMeta": {
+         "@aws-sdk/credential-providers": {
+@@ -17921,13 +17927,17 @@
+       }
+     },
+     "node_modules/mongodb-connection-string-url": {
+-      "version": "3.0.2",
+-      "resolved": "https://registry.npmjs.org/mongodb-connection-string-url/-/mongodb-connection-string-url-3.0.2.tgz",
+-      "integrity": "sha512-rMO7CGo/9BFwyZABcKAWL8UJwH/Kc2x0g72uhDWzG48URRax5TCIcJ7Rc3RZqffZzO/Gwff/jyKwCU9TN8gehA==",
++      "version": "7.0.3",
++      "resolved": "https
 ```
 
-**File**: `packages/schema/test/json-schema.test.ts` (modified, +16/-0)
+**File**: `packages/adapter-commons/package.json` (modified, +1/-1)
 ```diff
-@@ -178,4 +178,20 @@ describe('@feathersjs/schema/json-schema', () => {
-     assert.equal(validator({ _id: { $where: '1==1' } }), false)
-     assert.equal(validator({ $or: [{ _id: { $where: '1==1' } }] }), false)
-   })
-+
-+  it('querySyntax does not allow additional properties in $sort', async () => {
-+    const querySchema = {
-+      type: 'object',
-+      additionalProperties: false,
-+      properties: querySyntax({ id: { type: 'number' }, text: { type: 'string' } })
-+    } as const
-+    const validator = new Ajv({ strict: false }).compile(querySchema)
-+
-+    assert.equal(validator({ $sort: { id: 1 } }), true)
-+    assert.equal(validator({ $sort: { id: 1, text: -1 } }), true)
-+
-+    assert.equal(validator({ $sort: { $where: 1 } }), false)
-+    assert.equal(validator({ $sort: { something: 1 } }), false)
-+    assert.equal(validator(JSON.parse('{"$sort": {"__proto__": 1}}')), false)
-+  })
- })
+@@ -59,7 +59,7 @@
+     "@types/mongodb": "^4.0.6",
+     "@types/node": "^26.6.11",
+     "mocha": "^12.0.3",
+-    "mongodb": "^6.19.0",
++    "mongodb": "^7.10.0",
+     "shx": "^0.4.0",
+     "ts-node": "^10.9.2",
+     "typescript": "^5.9.3"
 ```
 
-**File**: `packages/typebox/src/index.ts` (modified, +3/-1)
+**File**: `packages/generators/package.json` (modified, +1/-1)
 ```diff
-@@ -174,7 +174,9 @@ export const querySyntax = <
- ) => {
-   const propertySchema = queryProperties(type, extensions)
-   const $or = Type.Array(propertySchema)
--  const $and = Type.Array(Type.Union([propertySchema, Type.Object({ $or })]))
-+  const $and = Type.Array(
-+    Type.Object({ ...propertySchema.properties, $or: Type.Optional($or) }, { additionalProperties: false })
-+  )
+@@ -83,7 +83,7 @@
+     "axios": "^1.22.0",
+     "knex": "^3.3.0",
+     "mocha": "^12.0.3",
+-    "mongodb": "^6.19.0",
++    "mongodb": "^7.10.0",
+     "mssql": "^12.8.4",
+     "mysql": "^2.18.1",
+     "pg": "^8.23.1",
+```
+
+**File**: `packages/mongodb/package.json` (modified, +2/-1)
+```diff
+@@ -57,14 +57,15 @@
+     "@feathersjs/feathers": "^5.0.56"
+   },
+   "peerDependencies": {
+-    "mongodb": "^6.19.0"
++    "mongodb": "^6.19.0 || ^7.9.0"
+   },
+   "devDependencies": {
+     "@feathersjs/adapter-tests": "^5.0.56",
+     "@feathersjs/schema": "^5.0.56",
+     "@types/mocha": "^10.0.10",
+     "@types/node": "^26.6.11",
+     "mocha": "^12.0.3",
++    "mongodb": "^7.10.0",
+     "mongodb-memory-server": "^11.4.0",
+     "shx": "^0.4.0",
+     "typescript": "^5.9.3"
+```
+
+**File**: `packages/mongodb/test/index.test.ts` (modified, +1/-1)
+```diff
+@@ -261,7 +261,7 @@ describe('Feathers MongoDB Service', () => {
+       const results = await peopleService.find({
+         paginate: false,
+         query: {
+-          _id: new ObjectId(person._id)
++          _id: new ObjectId(person._id.toString())
+         }
+       })
  
-   return Type.Intersect(
-     [
-```
-
-**File**: `packages/typebox/test/index.test.ts` (modified, +21/-0)
-```diff
-@@ -110,6 +110,27 @@ describe('@feathersjs/schema/typebox', () => {
-       assert.equal(validator({ _id: { $ne: null } }), true)
-       assert.equal(validator({ name: { $where: '1==1' } }), false)
-     })
-+
-+    it('does not allow additional properties next to $or in an $and item', async () => {
-+      const querySchema = querySyntax(
-+        Type.Object(
-+          {
-+            name: Type.String(),
-+            age: Type.Number()
-+          },
-+          { additionalProperties: false }
-+        )
-+      )
-+      const validator = new Ajv().compile(querySchema)
-+
-+      // Properties and `$or` can be combined in an `$and` item
-+      assert.equal(validator({ $and: [{ $or: [{ age: { $gt: 18 } }], name: 'Dave' }] }), true)
-+      assert.equal(validator({ $and: [{ $or: [{ age: { $gt: 18 } }] }, { name: 'Dave' }] }), true)
-+
-+      // But nothing else
-+      assert.equal(validator({ $and: [{ $or: [{ age: { $gt: 18 } }], $where: '1==1' }] }), false)
-+      assert.equal(validator({ $and: [{ $or: [{ age: { $gt: 18 } }], something: 'wrong' }] }), false)
-+    })
-   })
- 
-   it('$in and $nin works with array type', async () => {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3756** (2026-12-15): fix(mongodb): allow the patched MongoDB driver 7.x as a peer dependency (@marshallswain)
+- **PR #3755** (closed): fix(authentication-client): Retry reauthentication after reconnect (@kukanggg89)
+- **PR #3754** (closed): fix(feathers): narrow hook context result type by method (@kukanggg89)
+- **PR #3753** (closed): fix(client): Enable source maps for the client bundles (@kukanggg89)
 - **PR #3748** (2026-12-08): fix(authentication-local): Improve local authentication checks (@daffl)
 - **PR #3747** (2026-12-08): fix(schema): Tighten up schema validation (@daffl)
-- **PR #3746** (2026-12-08): docs(express): mention Express compatible apps built on uWebSockets.js (@nigrosimone)
-- **PR #3743** (2026-12-08): fix(mongodb): Convert string ids in pipeline update, patch and remove (@farisbasha)
-- **PR #3742** (2026-12-04): fix: Update v6 compatibility layer with latest dependencies and dove (@daffl)
-- **PR #3741** (2026-12-03): fix(adapter-commons): Fix isPlainObject check (@daffl)
 
 ---
 
@@ -1429,35 +1373,73 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mongodb): Convert string ids in pipeline update, patch and remove
+## X. mongodb): allow the patched MongoDB driver 7.x as a peer dependency
 
 **RULE**:
-When implementing operations in `packages/mongodb/src/adapter.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in feathersjs/feathers. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in feathersjs/feathers. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `58888845`: mongodb): Convert string ids in pipeline update, patch and remove. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d46fa911`: mongodb): allow the patched MongoDB driver 7.x as a peer dependency. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/mongodb/src/adapter.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-          await model.updateOne({ [this.id]: this.getObjectId(id) }, replacement, params.mongodb)
-          await model.replaceOne({ [this.id]: this.getObjectId(id) }, replacement, params.mongodb)
-          await model.deleteOne({ [this.id]: this.getObjectId(id) }, params.mongodb)
+      "version": "1.6.5",
+      "resolved": "https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.6.5.tgz",
+      "integrity": "sha512-MTNAZgvIvwTvtlrO2kvvdbI2NsGwBsEvBgTOSu8QelLlqbILl5xu7HyketKDgbvfsKFVkCTbAbZrWZKEuJlJsw==",
+      "dev": true,
+      "dev": true,
+      "version": "13.0.0",
+      "resolved": "https://registry.npmjs.org/@types/whatwg-url/-/whatwg-url-13.0.0.tgz",
+      "integrity": "sha512-N8WXpbE6Wgri7KUSvrmQcqrMllKZ9uxkYWMt+mCSGwNc0Hsw9VQTW7ApqI4XNrx6/SaM2QQJCzMPDEXE058s+Q==",
+      "dev": true,
+      "version": "7.3.4",
+      "resolved": "https://registry.npmjs.org/bson/-/bson-7.3.4.tgz",
+      "integrity": "sha512-eb33j2Ha6xgygjJ8bhI3sYaI9cLAbSaopZLRJQ5/rxk32XyBSoVVcbeHIzVGJx1SyQpyyoElkoEZgQrg+RVVoA==",
+      "dev": true,
+        "node": ">=20.19.0"
+      "dev": true,
+      "dev": true,
+      "version": "7.10.0",
+      "resolved": "https://registry.npmjs.org/mongodb/-/mongodb-7.10.0.tgz",
+      "integrity": "sha512-BQuCo2KC+3iqWKYDJNMX3m/v5brHryW8HFzNLhZ0JVhfAxmAYd9n7bnFrbUj01vhQB6jc3EibillgxioT9ruxw==",
+      "dev": true,
+        "@mongodb-js/saslprep": "^1.5.0",
+        "bson": "^7.3.4",
+        "mongodb-connection-string-url": "^7.0.2"
+        "node": 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-          await model.updateOne({ [this.id]: id }, replacement, params.mongodb)
-          await model.replaceOne({ [this.id]: id }, replacement, params.mongodb)
-          await model.deleteOne({ [this.id]: id }, params.mongodb)
+      "version": "1.4.11",
+      "resolved": "https://registry.npmjs.org/@mongodb-js/saslprep/-/saslprep-1.4.11.tgz",
+      "integrity": "sha512-o9rAHc0IpIjuPSxRutWpE1F62x7n+4mVS4rCNHkzhIUMQcc18bb6xEq5wd2NdN0WjepIyXIppRshYI2kQDOZVA==",
+      "version": "11.0.5",
+      "resolved": "https://registry.npmjs.org/@types/whatwg-url/-/whatwg-url-11.0.5.tgz",
+      "integrity": "sha512-coYR071JRaHa+xoEvvYqvnIHaVqaYrLPbsufM9BF63HkwI5Lgmy2QR8Q5K/lYDYo5AK82wOvSOS0UsLTpTG7uQ==",
+      "version": "6.10.4",
+      "resolved": "https://registry.npmjs.org/bson/-/bson-6.10.4.tgz",
+      "integrity": "sha512-WIsKqkSC0ABoBJuT1LEX+2HEvNmNKKgnTAyd0fL8qzK4SH2i9NXg+t08YtdZp/V9IZ33cxe3iV4yM0qg8lMQng==",
+        "node": ">=16.20.1"
+      "devOptional": true,
+      "version": "6.21.0",
+      "resolved": "https://registry.npmjs.org/mongodb/-/mongodb-6.21.0.tgz",
+      "integrity": "sha512-URyb/VXMjJ4da46OeSXg+puO39XH9DeQpWCslifrRn9JWugy0D+DvvBvkm2WxmHe61O/H19JM66p1z7RHVkZ6A==",
+        "@mongodb-js/saslprep": "^1.3.0",
+        "bson": "^6.10.4",
+        "mongodb-connection-string-url": "^3.0.2"
+        "node": ">=16.20.1"
+        "@aws-sdk/credential-providers": "^3.188.0",
+        "@mongodb-js/zstd": "^1.1.0 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `58888845` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d46fa911` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

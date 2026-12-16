@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T17:10:34.612Z",
-  "total_records": 4221,
+  "last_updated": "2026-12-16T17:31:05.443Z",
+  "total_records": 4223,
   "domains": {
     "A": {
       "total": 45,
@@ -2378,7 +2378,7 @@
       ]
     },
     "H": {
-      "total": 1133,
+      "total": 1135,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3512,7 +3512,9 @@
         "DOM-H-08E68D28",
         "DOM-H-58B76FB0",
         "DOM-H-A5D7CEA9",
-        "DOM-H-5459FB86"
+        "DOM-H-5459FB86",
+        "domain_intelligence-technical-construction-intelligence-zeromicro-go-zero-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-trufflesecurity-trufflehog-core-invariants"
       ]
     },
     "I": {
@@ -23809,8 +23811,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mistral-Large-4-1T-A52B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-large-4-1t-a52b-research-knowledge-intelligence-mistralai-m.md",
       "repository": "mistralai/Mistral-Large-4-1T-A52B",
-      "content_hash": "366a36cbcd573138d9e0a127eda15fa9cf4e6b37eb69a16d23dc5eefaff5924f",
-      "created_at": "2026-12-08T13:45:30.795Z"
+      "content_hash": "06f2062be1ff160a7cec2e047ee354f2bb76cb0c81c14c794d98d6f908343764",
+      "created_at": "2026-12-16T17:30:40.650Z"
     },
     "DOM-D-BBC8733A": {
       "record_id": "DOM-D-BBC8733A",
@@ -23860,8 +23862,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-large-4-1t-a52b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-large-4-1t-a52b-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-mistralai-mistral-large-4-1t-a52b-learnings",
-      "content_hash": "01221c95f283fbdfbd8405c38541bfec1d9d91c518e0b13fe3d27ede2f1be203",
-      "created_at": "2026-12-08T13:45:51.828Z"
+      "content_hash": "9eff46a6143566dd14d7e7d14e16d8372512c7b0b1f49c3c68918212aa40f0a3",
+      "created_at": "2026-12-16T17:31:01.268Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-core-invariants",
@@ -48177,8 +48179,8 @@
       "title": "Technical Construction Intelligence: feathersjs/feathers Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-feathersjs-feathers-technical-construction-intelligence-feathersjs-feathers-core.md",
       "repository": "feathersjs/feathers",
-      "content_hash": "e927c27f68772a03dfa58393ee5fb1e8f4a896fba9ac21bab88750d12a77146c",
-      "created_at": "2026-12-09T14:21:33.903Z"
+      "content_hash": "1cbd2b5bc23b36d6d9d873bf76254e199cc8c15acf12c01e2495032d1f2209fb",
+      "created_at": "2026-12-16T17:30:49.855Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-learnings-core-invariant",
@@ -48186,8 +48188,8 @@
       "title": "Technical Construction Intelligence: feathersjs-feathers-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-feathersjs-feathers-learnings-technical-construction-intelligence-feathersjs-fea.md",
       "repository": "feathersjs-feathers-learnings",
-      "content_hash": "3bcabb45bb010130897bb20c0fbb8a976b66b5eb477a64dae4dae53f3f41e4ae",
-      "created_at": "2026-12-09T14:21:47.260Z"
+      "content_hash": "5a8758c2b56fe7cd4c2e38809e2982eda3323130543e2eadf566cb59f2f39d18",
+      "created_at": "2026-12-16T17:31:05.443Z"
     },
     "domain_intelligence-research-knowledge-intelligence-kandinskylab-kandinsky-imagesr-2-0-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-kandinskylab-kandinsky-imagesr-2-0-core-invarian",
@@ -67289,8 +67291,8 @@
       "title": "Quality & Verification Intelligence: o2sh/onefetch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-o2sh-onefetch-quality-verification-intelligence-o2sh-onefetch-core-invariants.md",
       "repository": "o2sh/onefetch",
-      "content_hash": "6ac1c8800fe7cb96f466efceaf2551b4f9b1147f29f178e2cdb65b82a231c50a",
-      "created_at": "2026-12-15T02:08:21.545Z"
+      "content_hash": "a441aba79f81b411944a4c211761cfcf065e9b5378b8da604aaa958692cfc80b",
+      "created_at": "2026-12-16T17:30:44.508Z"
     },
     "domain_intelligence-technical-construction-intelligence-canberkkkkkk-ema-lightning-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-canberkkkkkk-ema-lightning-core-invariants",
@@ -67307,8 +67309,8 @@
       "title": "Quality & Verification Intelligence: o2sh-onefetch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-o2sh-onefetch-learnings-quality-verification-intelligence-o2sh-onefetch-learning.md",
       "repository": "o2sh-onefetch-learnings",
-      "content_hash": "5956f5a9aad07c6944deae62e8edf3b0fc6bb5fd6a32cd27323b380865053b7e",
-      "created_at": "2026-12-15T02:08:28.344Z"
+      "content_hash": "78737f78839b74aafa9172c0f330f4d6a86bd35e470b6134159519a8b46683fc",
+      "created_at": "2026-12-16T17:31:00.025Z"
     },
     "domain_intelligence-technical-construction-intelligence-hf-canberkkkkkk-ema-lightning-learnings-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-hf-canberkkkkkk-ema-lightning-learnings-core",
@@ -75319,6 +75321,24 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T16:39:02.428Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-zeromicro-go-zero-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-zeromicro-go-zero-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: zeromicro/go-zero Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeromicro-go-zero-technical-construction-intelligence-zeromicro-go-zero-core-inv.md",
+      "repository": "zeromicro/go-zero",
+      "content_hash": "389ad3e726b01f507c7f648eddcfe7b797775d48f966bd0fce7317b86ca3003c",
+      "created_at": "2026-12-16T17:30:54.196Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-trufflesecurity-trufflehog-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-trufflesecurity-trufflehog-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: trufflesecurity/trufflehog Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-trufflesecurity-trufflehog-technical-construction-intelligence-trufflesecurity-t.md",
+      "repository": "trufflesecurity/trufflehog",
+      "content_hash": "97049b1c92a0762868c496cbdbc25c43cc4bf5bd7ec98dce6e7b83e92398e3af",
+      "created_at": "2026-12-16T17:30:55.274Z"
     }
   }
 }
